@@ -1,78 +1,78 @@
 ---
-description: Instructions on how to add Sensor.Community sensors to Home Assistant.
+description: 将 Sensor.Community 传感器添加到 Home Assistant 的说明。
 ha_release: 0.82
 ha_domain: luftdaten
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **Sensor.Community** {% term integration %} brings readings from the [Sensor.Community](https://sensor.community) open data air quality network into Home Assistant. Sensor.Community (formerly known as luftdaten.info) is a global citizen science project that maps air quality and environmental data from thousands of do-it-yourself (DIY) sensor stations around the world.
+**Sensor.Community** {% term integration %} 集成将 [Sensor.Community](https://sensor.community) 开放数据空气质量网络的读数引入 Home Assistant。Sensor.Community（前身为 luftdaten.info）是一个全球性的公民科学项目，汇集了来自世界各地数千个自制（DIY）传感器站的空气质量和环境数据。
 
-Use cases for this integration include:
+此集成的用例包括：
 
-- Tracking air quality in your neighborhood using a nearby public sensor.
-- Displaying readings from your own [DIY Sensor.Community sensor](https://sensor.community/en/sensors/) without running its web interface.
-- Triggering automations, such as closing windows or turning on an air purifier, when particulate matter levels rise.
-- Comparing outdoor air quality against indoor sensors on a single dashboard.
+- 使用附近的公共传感器跟踪您所在社区的空气质量。
+- 显示您自己的 [DIY Sensor.Community 传感器](https://sensor.community/en/sensors/)的读数，而无需运行其网页界面。
+- 当颗粒物浓度升高时触发自动化，例如关闭窗户或打开空气净化器。
+- 在同一个仪表盘上比较室外空气质量与室内传感器。
 
-## Prerequisites
+## 前提条件
 
-You need the **sensor ID** of the Sensor.Community sensor you want to track. The ID is a numeric value, not the sensor type.
+您需要想要跟踪的 Sensor.Community 传感器的**传感器 ID**。该 ID 是一个数字值，而不是传感器类型。
 
-To find a sensor ID:
+要查找传感器 ID：
 
-1. Open the [Sensor.Community map](https://maps.sensor.community/).
-2. Select the sensor you want to track on the map.
-3. The sensor ID is shown in the sidebar with a `#` in front of it, for example, `#12345`.
+1. 打开 [Sensor.Community 地图](https://maps.sensor.community/)。
+2. 在地图上选择您想要跟踪的传感器。
+3. 传感器 ID 显示在侧边栏中，前面带有一个 `#`，例如 `#12345`。
 
-Each physical sensor station usually has multiple sensor IDs, one for each sensor type (particulate matter, temperature, humidity, pressure). Add the integration once per sensor ID you want to track.
+每个物理传感器站通常有多个传感器 ID，每个传感器类型（颗粒物、温度、湿度、气压）各一个。对于您想要跟踪的每个传感器 ID，都需要添加一次集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Sensor ID:
-  description: "The numeric ID of the Sensor.Community sensor you want to track. You can find it on the [Sensor.Community map](https://maps.sensor.community/)."
+  description: "您想要跟踪的 Sensor.Community 传感器的数字 ID。您可以在 [Sensor.Community 地图](https://maps.sensor.community/)上找到它。"
 Show on map:
-  description: "When enabled, the sensor's latitude and longitude are added as attributes so the sensor can be placed on the map dashboard. Disabled by default."
+  description: "启用后，传感器的纬度和经度将作为属性添加，以便传感器可以显示在地图仪表盘上。默认禁用。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The integration creates sensor entities based on the data that the selected Sensor.Community sensor reports. Not every sensor reports every measurement. Sensors that the selected sensor does not provide are not created.
+该集成根据所选 Sensor.Community 传感器报告的数据创建传感器实体。并非每个传感器都会报告所有测量值。所选传感器不提供的传感器不会被创建。
 
-- **PM10 particulate matter**
-  - **Description**: Concentration of particulate matter up to 10 micrometers in diameter, in µg/m³.
-  - **Device class**: PM10
-- **PM2.5 particulate matter**
-  - **Description**: Concentration of particulate matter up to 2.5 micrometers in diameter, in µg/m³.
-  - **Device class**: PM2.5
-- **Temperature**
-  - **Description**: Ambient temperature reported by the sensor, in °C.
-  - **Device class**: Temperature
-- **Humidity**
-  - **Description**: Relative humidity reported by the sensor, in %.
-  - **Device class**: Humidity
-- **Pressure**
-  - **Description**: Atmospheric pressure at the sensor location, in Pa.
-  - **Device class**: Pressure
-- **Pressure at sea level**
-  - **Description**: Atmospheric pressure adjusted to sea level, in Pa.
-  - **Device class**: Pressure
+- **PM10 颗粒物**
+  - **描述**：直径不超过 10 微米的颗粒物浓度，单位为 µg/m³。
+  - **设备类别**：PM10
+- **PM2.5 颗粒物**
+  - **描述**：直径不超过 2.5 微米的颗粒物浓度，单位为 µg/m³。
+  - **设备类别**：PM2.5
+- **温度**
+  - **描述**：传感器报告的环境温度，单位为 °C。
+  - **设备类别**：温度
+- **湿度**
+  - **描述**：传感器报告的相对湿度，单位为 %。
+  - **设备类别**：湿度
+- **气压**
+  - **描述**：传感器所在位置的大气压，单位为 Pa。
+  - **设备类别**：气压
+- **海平面气压**
+  - **描述**：换算到海平面的大气压，单位为 Pa。
+  - **设备类别**：气压
 
-Each sensor includes the Sensor.Community sensor ID as an attribute. When the **Show on map** option is enabled, the sensor's latitude and longitude are also added as attributes so the entity appears on the map dashboard.
+每个传感器都包含 Sensor.Community 传感器 ID 作为属性。当启用**Show on map**选项时，传感器的纬度和经度也会作为属性添加，以便实体显示在地图仪表盘上。
 
-## Data updates
+## 数据更新
 
-The integration polls the Sensor.Community API every 10 minutes over the internet for new readings. This matches how often most Sensor.Community stations upload new data.
+该集成每 10 分钟通过互联网轮询一次 Sensor.Community API 以获取新读数。这与大多数 Sensor.Community 站点上传新数据的频率一致。
 
-## Examples
+## 示例
 
-### Warn when PM2.5 levels are unhealthy
+### 当 PM2.5 水平不健康时发出警告
 
-Send a notification when the PM2.5 concentration exceeds 35 µg/m³. You can adjust this example threshold to match the air quality guidance or standard you want to follow:
+当 PM2.5 浓度超过 35 µg/m³ 时发送通知。您可以调整此示例阈值，以符合您想要遵循的空气质量指南或标准：
 
 ```yaml
 alias: "Unhealthy air quality alert"
@@ -93,9 +93,9 @@ actions:
         Consider closing windows.
 ```
 
-### Turn on an air purifier based on outdoor air quality
+### 根据室外空气质量打开空气净化器
 
-Automatically turn on an indoor air purifier when outdoor particulate matter rises above a threshold:
+当室外颗粒物超过阈值时，自动打开室内空气净化器：
 
 ```yaml
 alias: "Air purifier on high PM"
@@ -109,24 +109,24 @@ actions:
       entity_id: switch.living_room_air_purifier
 ```
 
-## Known limitations
+## 已知限制
 
-- The integration is read-only and relies on data that Sensor.Community stations upload to the public API. If a station stops uploading, the sensors become unavailable.
-- Each Sensor.Community station usually has separate sensor IDs per sensor type. To track particulate matter and temperature from the same station, set up the integration once per sensor ID.
-- The 10-minute polling interval is fixed and matches the upload frequency of most stations. Polling more often does not give you fresher data.
+- 该集成是只读的，依赖于 Sensor.Community 站点上传到公共 API 的数据。如果某个站点停止上传，其传感器将变为不可用。
+- 每个 Sensor.Community 站点通常针对每种传感器类型有单独的传感器 ID。要跟踪同一站点的颗粒物和温度，需要为每个传感器 ID 分别设置一次集成。
+- 10 分钟的轮询间隔是固定的，与大多数站点的上传频率一致。更频繁地轮询不会获得更新的数据。
 
-## Troubleshooting
+## 故障排除
 
-### Sensor not available or invalid
+### 传感器不可用或无效
 
-If you see a "Sensor not available or invalid" error during setup, verify that:
+如果您在设置过程中看到“Sensor not available or invalid”错误，请验证：
 
-1. The Sensor ID you entered is correct. The ID is the number with `#` in front of it on the [Sensor.Community map](https://maps.sensor.community/), not the sensor's physical location or name.
-2. The sensor is still online and uploading data to Sensor.Community. Check its recent values on the map.
-3. Your Home Assistant instance can reach the internet.
+1. 您输入的传感器 ID 是否正确。该 ID 是 [Sensor.Community 地图](https://maps.sensor.community/)上前面带有 `#` 的数字，而不是传感器的物理位置或名称。
+2. 传感器是否仍在线并向 Sensor.Community 上传数据。在地图上检查其最近的数值。
+3. 您的 Home Assistant 实例是否可以访问互联网。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

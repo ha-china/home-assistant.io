@@ -1,34 +1,34 @@
 ---
-title: "Clear skipped update"
+title: "清除跳过的更新"
 action: update.clear_skipped
 domain: update
-description: "Removes the skipped version marker from an update."
+description: "从更新中移除跳过版本的标记。"
 related_actions:
   - update.install
   - update.skip
 ---
 
-Use this action to remove the skipped version marker from an update you previously skipped, so the update notification appears again.
+使用此操作可以从您之前跳过的更新中移除跳过版本的标记，以便更新通知再次显示。
 
 {% include actions/ui_header.md %}
 
-To clear a skipped update from an automation or a script:
+要在自动化或脚本中清除跳过的更新：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the update you want to clear.
-6. From the actions shown for that target, select **Clear skipped update**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要清除的更新。
+6. 在该目标显示的动作中，选择 **Clear skipped update**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此操作除了目标之外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `update.clear_skipped`. A basic example looks like this:
+在 YAML 中，此操作写作 `update.clear_skipped`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,30 +37,30 @@ action: |
     entity_id: update.my_light_bulb
 {% endexample %}
 
-This removes the skipped version marker from `update.my_light_bulb`.
+这会从 `update.my_light_bulb` 中移除跳过版本的标记。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此操作除了目标之外没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only affects updates you previously skipped with the [Skip update](/actions/update.skip/) action.
-- After you clear the marker, the entity returns to the `on` state and the update notification appears again.
+- 此操作仅影响您之前使用[跳过更新（Skip update）](/actions/update.skip/)操作跳过的更新。
+- 清除标记后，实体会恢复为 `on` 状态，更新通知会再次显示。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clear skipped updates every week
+### 自动化：每周清除跳过的更新
 
-Bring back previously skipped updates on a schedule, for example as a weekly reminder to update.
+按计划恢复之前跳过的更新，例如作为每周的更新提醒。
 
-- **Trigger**: Time: Monday at 09:00
-- **Action**: Clear skipped update
-  - **Target**: Office router update
+- **触发器**：时间：周一 09:00
+- **动作**：清除跳过的更新
+  - **目标**：办公室路由器更新
 
 {% details "Show example YAML" %}
 

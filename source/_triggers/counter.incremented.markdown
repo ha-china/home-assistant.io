@@ -1,35 +1,35 @@
 ---
-title: "Counter incremented"
+title: "计数器递增"
 trigger: counter.incremented
 domain: counter
-description: "Triggers when one or more counters increment."
+description: "当一个或多个计数器递增时触发。"
 related_triggers:
   - counter.decremented
   - counter.maximum_reached
 ---
 
-The **Counter incremented** trigger reacts when the value of a counter {% term helper %} goes up by any amount. This happens with the [Increment counter](/actions/counter.increment/) action, and also when [Set counter value](/actions/counter.set_value/) or [Reset counter](/actions/counter.reset/) sets a higher value.
+**计数器递增**（Counter incremented）触发器会在计数器{% term helper %}的值增加任意数量时作出反应。这会在使用[递增计数器](/actions/counter.increment/)动作时发生，也会在[设置计数器值](/actions/counter.set_value/)或[重置计数器](/actions/counter.reset/)设置了更高的值时发生。
 
-Use it when you want another automation to react every time a count goes up, like updating a light, sending a reminder, or starting a follow-up task after a button press or another event increments the counter.
+当你希望另一个自动化在计数每次上升时都作出反应时，可以使用它，比如更新灯光、发送提醒，或在按下按钮或其他事件使计数器递增后启动后续任务。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the counter helper you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Counter incremented**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你想要监控的对象。在**按目标**下（参见[目标](#targets)），选择你想要监控的计数器辅助元素（helper）。你也可以选择一个区域、楼层、设备或标签。
+5. 从该目标显示的触发器中，选择**计数器递增**。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options in the UI.
+此触发器在界面中没有其他选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `counter.incremented`. A basic example looks like this:
+在 YAML 中，此触发器写作 `counter.incremented`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -38,35 +38,35 @@ trigger: |
     entity_id: counter.mail_arrivals
 {% endexample %}
 
-This fires when `counter.mail_arrivals` increments.
+当 `counter.mail_arrivals` 递增时，此触发器会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options.
+此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md %}
 
-## Good to know
+## 了解更多
 
-- For example, setting a counter from 2 to 10 with **Set counter value** triggers it once. The step size of the counter doesn't matter.
-- A counter in the `unknown` or `unavailable` state does not fire the trigger until it has a valid value again.
-- A reset that raises the value also triggers it. At the same time, [Counter reset](/triggers/counter.reset/) reacts, because it reacts whenever the counter returns to its initial value, whatever action caused it.
-- To react only when a counter reaches its configured maximum, use [Counter reached maximum](/triggers/counter.maximum_reached/).
+- 例如，使用**设置计数器值**将计数器从 2 设置为 10，只会触发一次。计数器的步长无关紧要。
+- 处于 `unknown` 或 `unavailable` 状态的计数器在重新拥有有效值之前不会触发此触发器。
+- 使值增加的重置操作也会触发它。同时，[计数器重置](/triggers/counter.reset/)也会作出反应，因为无论是什么动作导致的，只要计数器回到其初始值它就会作出反应。
+- 若只想在计数器达到其配置的最大值时作出反应，请使用[计数器达到最大值](/triggers/counter.maximum_reached/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a porch light after a visitor counter increments
+### 自动化：访客计数器递增后打开门廊灯
 
-If you have created a counter helper that tracks front door visits, you can turn on the porch light each time the count goes up after dark.
+如果你创建了一个用于记录前门来访次数的计数器辅助元素，可以在天黑后每次计数增加时打开门廊灯。
 
-- **Trigger**: Counter incremented
-  - **Target**: Visitor counter
-- **Condition**: Sun is below the horizon
-- **Action**: Turn on light
+- **触发器**：计数器递增
+  - **目标**：访客计数器
+- **条件**：太阳位于地平线以下
+- **动作**：打开灯光
 
-{% details "YAML example for turning on a porch light from a counter" %}
+{% details "使用计数器打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -86,16 +86,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when a package counter increments
+### 自动化：包裹计数器递增时发送通知
 
-If you use a counter helper to log package scans, you can send yourself a notification each time the count increases.
+如果你使用计数器辅助元素来记录包裹扫描，可以在每次计数增加时给自己发送一条通知。
 
-- **Trigger**: Counter incremented
-  - **Target**: Package counter
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：计数器递增
+  - **目标**：包裹计数器
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a package counter notification" %}
+{% details "包裹计数器通知的 YAML 示例" %}
 
 {% example %}
 automation: |

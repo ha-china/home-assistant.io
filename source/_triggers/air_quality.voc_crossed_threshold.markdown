@@ -1,38 +1,38 @@
 ---
-title: "Volatile organic compounds level crossed threshold"
+title: "挥发性有机化合物浓度超过阈值"
 trigger: air_quality.voc_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more volatile organic compounds levels cross a threshold."
+description: "当一个或多个挥发性有机化合物浓度超过阈值时触发。"
 related_triggers:
   - air_quality.voc_changed
 ---
 
-The **Volatile organic compounds level crossed threshold** trigger fires when the <abbr title="volatile organic compounds">VOC</abbr> reading on one or more air quality sensors crosses a specific level. VOCs are invisible gases released by paints, cleaning products, new furniture, adhesives, and many everyday household items. When VOC levels climb above comfortable limits, you might notice headaches, eye irritation, or a general feeling that something is "off" about the air.
+**挥发性有机化合物浓度超过阈值**（Volatile organic compounds level crossed threshold）触发器在一个或多个空气质量传感器上的 <abbr title="volatile organic compounds">VOC</abbr> 读数超过特定浓度时触发。VOC 是由油漆、清洁产品、新家具、粘合剂以及许多日常家居用品释放的看不见的气体。当 VOC 浓度升高到舒适限度以上时，你可能会感到头痛、眼睛不适，或总觉得空气"不太对劲"。
 
-With this trigger, your ventilation starts automatically the moment VOC readings cross your chosen limit, whether that spike comes from mopping the floor or painting a room. You also get a notification on your phone right away, so you know exactly when to step outside for fresh air. Your home takes care of indoor air quality in the background, so you do not have to keep checking a sensor yourself.
+使用此触发器，一旦 VOC 读数超过你设定的限值，通风设备就会自动启动，无论是拖地还是刷墙引起的浓度飙升都能应对。你还会立即在手机上收到通知，因此你确切地知道什么时候该到户外呼吸新鲜空气。你的家会在后台自动照顾室内空气质量，你无需自己反复查看传感器。
 
 {% include triggers/ui_header.md %}
 
 {% include triggers/threshold_crossed_steps.md
-   title="Volatile organic compounds level crossed threshold"
-   sensor="VOC sensor"
-   areas="office or bedroom"
-   unit_phrase_ui="a fixed level"
+   title="挥发性有机化合物浓度超过阈值"
+   sensor="VOC 传感器"
+   areas="办公室或卧室"
+   unit_phrase_ui="固定浓度"
    has_unit="true"
-   unit_label="concentration unit"
-   unit_options="μg/m³ or mg/m³" %}
+   unit_label="浓度单位"
+   unit_options="μg/m³ 或 mg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
-   unit_phrase_ui="a fixed level"
+   unit_phrase_ui="固定浓度"
    has_unit="true"
-   unit_label="concentration unit"
-   unit_options_code="`μg/m³` or `mg/m³`" %}
+   unit_label="浓度单位"
+   unit_options_code="`μg/m³` 或 `mg/m³`" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.voc_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.voc_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,44 +47,44 @@ trigger: |
         unit_of_measurement: "μg/m³"
 {% endexample %}
 
-This fires when the office VOC sensor reading rises above 300 μg/m³.
+当办公室 VOC 传感器读数升至 300 μg/m³ 以上时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
-   unit_phrase_yaml="literal number"
+   unit_phrase_yaml="字面数字"
    has_unit="true"
-   unit_label="concentration unit"
-   unit_options_code="`μg/m³` or `mg/m³`"
+   unit_label="浓度单位"
+   unit_options_code="`μg/m³` 或 `mg/m³`"
    unit_default="μg/m³"
    unit_example_entity="input_number.voc_alert_level"
    unit_example_value="500" %}
 
-{% include triggers/targets.md entity_type="volatile organic compounds sensor" example="sensor.living_room_voc" %}
+{% include triggers/targets.md entity_type="挥发性有机化合物传感器" example="sensor.living_room_voc" %}
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- VOC readings often spike after cleaning, painting, or cooking. A threshold that matches your normal baseline helps avoid false alarms during everyday activities.
-- Pair this trigger with [Volatile organic compounds level changed](/triggers/air_quality.voc_changed/) if you want to react to every change of the level instead.
+- 阈值类型决定触发方向。选择**高于**时，浓度升到阈值以上时触发；选择**低于**时，浓度降到阈值以下时触发。
+- VOC 读数在清洁、刷漆或烹饪后常常会飙升。设置一个与正常基线相符的阈值，有助于避免日常活动中的误报。
+- 如果你想对浓度的每一次变化都做出反应，可以将此触发器与[挥发性有机化合物浓度变化](/triggers/air_quality.voc_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: keep your home office comfortable during long work sessions
+### 自动化：在长时间工作期间保持家庭办公室舒适
 
-Hours of focused work in a closed room lets VOCs build up from furniture, carpet, and electronics. This automation opens the office ventilation when the VOC reading rises above 300 μg/m³, keeping the air fresh so you stay focused and headache-free.
+在密闭房间里长时间专注工作，会让家具、地毯和电子设备释放的 VOC 逐渐积累。此自动化在 VOC 读数升至 300 μg/m³ 以上时打开办公室通风，保持空气清新，让你保持专注、远离头痛。
 
-- **Trigger**: Volatile organic compounds level crossed threshold
-  - **Target**: Office VOC sensor
-  - **Threshold type**: Above 300 μg/m³
-  - **Trigger when**: Each
-- **Action**: Turn on fan (office ventilation)
+- **触发器**：挥发性有机化合物浓度超过阈值
+  - **目标**：办公室 VOC 传感器
+  - **阈值类型**：高于 300 μg/m³
+  - **触发时机**：每次
+- **动作**：打开风扇（办公室通风）
 
-{% details "YAML example for VOC-based office ventilation" %}
+{% details "基于 VOC 的办公室通风 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,6 +1,6 @@
 ---
 title: Level
-description: Connect and control your Level Matter devices using the Matter integration
+description: 使用 Matter 集成连接并控制您的 Level Matter 设备
 ha_release: '2025.10'
 ha_iot_class: Local Push
 ha_categories:
@@ -13,11 +13,10 @@ ha_iot_standard: matter
 ha_brand: true
 ---
 
-[Level](https://level.co/) is committed to making sure their products are up-to-date and ready to use in Home Assistant.
+[Level](https://level.co/) 致力于确保其产品保持最新状态，并可在 Home Assistant 中直接使用。
 
-Level Matter devices work locally and integrate seamlessly with the Matter integration in Home Assistant. As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant.
+Level Matter 设备可在本地运行，并与 Home Assistant 中的 Matter 集成无缝协作。由于所有连接均在本地进行，状态更新和设备控制都能在 Home Assistant 中即时完成。
 
 {% my add_matter_device badge domain=page.ha_domain %}
 
-[Learn more about Matter in Home Assistant.](/integrations/matter/)
-
+[了解更多关于 Home Assistant 中 Matter 的信息。](/integrations/matter/)

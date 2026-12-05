@@ -1,8 +1,8 @@
 ---
-title: "Reload timers"
+title: "重新加载计时器"
 action: timer.reload
 domain: timer
-description: "Reloads timers from the YAML configuration."
+description: "从 YAML 配置中重新加载计时器。"
 related_actions:
   - timer.start
   - timer.pause
@@ -11,41 +11,41 @@ related_actions:
   - timer.change
 ---
 
-Use this action to reload your timers from the YAML configuration. This is handy when you have changed your YAML-defined timers and want Home Assistant to apply those changes without restarting.
+使用此操作从 YAML 配置中重新加载您的计时器。当您修改了以 YAML 定义的计时器，并希望 Home Assistant 在不重启的情况下应用这些更改时，此操作非常方便。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To reload timers from an automation or a script:
+要从自动化或脚本中重新加载计时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Timer: Reload timers**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从操作列表中，搜索并选择 **Timer: Reload timers**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此操作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `timer.reload`. A basic example looks like this:
+在 YAML 中，此操作写作 `timer.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: timer.reload
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此操作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- The **Timer: Reload timers** action applies only to timers configured in YAML. Timers created from the UI are stored in Home Assistant, so reloading does not add, update, or remove them.
+- **Timer: Reload timers** 操作仅适用于在 YAML 中配置的计时器。从界面创建的计时器存储在 Home Assistant 中，因此重新加载不会添加、更新或删除它们。
 
 {% include actions/stuck.md %}
 

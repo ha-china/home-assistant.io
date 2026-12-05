@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to add Pushover notifications to Home Assistant.
+description: 关于如何将 Pushover 通知添加到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: pushover
 ---
 
-The [Pushover action](https://pushover.net/) is a platform for the notify integration. This allows integrations to send messages to the user using Pushover.
+[Pushover action](https://pushover.net/) 是 notify 集成的一个平台。这允许集成使用 Pushover 向用户发送消息。
 
-## Prerequisites
+## 前提条件
 
-To get an API key, you need to [register an application](https://pushover.net/apps/clone/home_assistant) on the Pushover website. Your Pushover user key can be found on the [Pushover dashboard](https://pushover.net/dashboard).
+要获取 API 密钥，您需要在 Pushover 网站上[注册一个应用](https://pushover.net/apps/clone/home_assistant)。您的 Pushover 用户密钥可以在 [Pushover 仪表盘](https://pushover.net/dashboard)上找到。
 
 {% include integrations/config_flow.md %}
 
-## Sending messages
+## 发送消息
 
-Example automation:
+自动化示例：
 
 ```yaml
 - action: notify.entity_id
@@ -28,15 +28,15 @@ Example automation:
       attachment: "local/image.png"
 ```
 
-Integration-specific values in the nested `data` section are optional.
+嵌套的 `data` 部分中特定于集成的值是可选的。
 
-Image attachments can be added using the `attachment` parameter, which must be a local file reference (ex: `/tmp/image.png`).
+可以使用 `attachment` 参数添加图片附件，该参数必须是本地文件引用（例如：`/tmp/image.png`）。
 
-When sending a notification, optional parameters can also be set as per the Pushover [API documentation](https://pushover.net/api).
+发送通知时，还可以按照 Pushover [API 文档](https://pushover.net/api)设置可选参数。
 
-## Targeting specific devices
+## 定向到特定设备
 
-To use a specific Pushover device, set it using `target`. If one of the entered devices doesn't exist or is disabled in your Pushover account it will send a message to all your devices. To send to all devices, just skip the target attribute.
+要使用特定的 Pushover 设备，请使用 `target` 进行设置。如果输入的设备之一不存在或在您的 Pushover 账户中已被禁用，则会向您的所有设备发送消息。要发送到所有设备，只需省略 target 属性即可。
 
 ```yaml
 - action: notify.entity_id
@@ -51,9 +51,9 @@ To use a specific Pushover device, set it using `target`. If one of the entered 
       priority: 0
 ```
 
-## Time-to-live (TTL)
+## 存活时间（TTL）
 
-Using the `ttl` parameter, messages may be set to delete automatically after a certain period of time. This is useful for messages that, at some point, outlive their usefulness. The `ttl` parameter specifies a time-to-live in seconds. In the following example, the message will self-delete from the targeted device(s) after 6 hours.
+使用 `ttl` 参数，可以将消息设置为在一段时间后自动删除。这对于那些在某个时间点之后便失去价值的消息非常有用。`ttl` 参数以秒为单位指定存活时间。在以下示例中，消息将在 6 小时后从目标设备上自动删除。
 
 ```yaml
 - action: notify.pushover
@@ -67,9 +67,9 @@ Using the `ttl` parameter, messages may be set to delete automatically after a c
       ttl: 21600
 ```
 
-## Emergency notifications
+## 紧急通知
 
-To use the highest priority, which repeats the notification every x seconds (`retry`) for the duration of y seconds (`expire`), you MUST specify these parameters. The minimal time for the `retry` parameter is 30 seconds. The `expire` parameter has a maximum of 10800 seconds (3 hours). If you target more than one device, make sure to enable the advanced option "Notification dismissal sync" in the app to be able to dismiss the alert on all devices simultaneously.
+要使用最高优先级（即每 x 秒重复一次通知（`retry`），持续 y 秒（`expire`）），您必须指定这些参数。`retry` 参数的最小时间为 30 秒。`expire` 参数最大为 10800 秒（3 小时）。如果您定向到多个设备，请确保在应用中启用高级选项“Notification dismissal sync”（通知消除同步），以便能够同时在所有设备上消除警报。
 
 ```yaml
 - action: notify.entity_id
@@ -85,9 +85,9 @@ To use the highest priority, which repeats the notification every x seconds (`re
       retry: 30
 ```
 
-### Canceling emergency notifications
+### 取消紧急通知
 
-To cancel an emergency notification before it is acknowledged or expires, assign one or more tags to the message using the `tags` field in the `data` section:
+要在紧急通知被确认或过期之前将其取消，请使用 `data` 部分中的 `tags` 字段为消息分配一个或多个标签：
 
 ```yaml
 - action: notify.pushover
@@ -101,7 +101,7 @@ To cancel an emergency notification before it is acknowledged or expires, assign
       tags: garage_alarm
 ```
 
-Multiple tags can be assigned as a list:
+可以以列表形式分配多个标签：
 
 ```yaml
 - action: notify.pushover
@@ -117,7 +117,7 @@ Multiple tags can be assigned as a list:
         - building_a
 ```
 
-To cancel emergency notifications sent through a specific Pushover account, use the `pushover.cancel` action and select the account. In the UI, the account can be selected from a dropdown; in YAML mode, the `entry_id` field expects the config entry ID of that account:
+要取消通过特定 Pushover 账户发送的紧急通知，请使用 `pushover.cancel` 动作并选择该账户。在 UI 中，可以从下拉菜单中选择账户；在 YAML 模式下，`entry_id` 字段需要该账户的配置条目 ID：
 
 ```yaml
 - action: pushover.cancel
@@ -126,7 +126,7 @@ To cancel emergency notifications sent through a specific Pushover account, use 
     tag: garage_alarm
 ```
 
-Omitting the `tag` field cancels all currently tracked emergency notifications for the selected account:
+省略 `tag` 字段将取消所选账户当前所有正在跟踪的紧急通知：
 
 ```yaml
 - action: pushover.cancel
@@ -134,19 +134,19 @@ Omitting the `tag` field cancels all currently tracked emergency notifications f
     entry_id: 8955375327824e14ba89e4b29cc3ec9a
 ```
 
-Tags are matched independently per message. If a message was sent with multiple tags, it is canceled as soon as any one of its tags matches the tag provided to `pushover.cancel`.
+标签是针对每条消息独立匹配的。如果一条消息带有多个标签，只要其中任何一个标签与提供给 `pushover.cancel` 的标签匹配，该消息就会被取消。
 
-If multiple Pushover accounts are configured, `pushover.cancel` only affects the account selected via `entry_id`. To cancel notifications across multiple accounts, call the action once per account.
+如果配置了多个 Pushover 账户，`pushover.cancel` 仅影响通过 `entry_id` 选择的账户。要取消多个账户的通知，请对每个账户分别调用一次该动作。
 
 {% note %}
-Receipt tracking is kept in memory. Receipts are lost when Home Assistant restarts. In that case, emergency notifications that were sent before the restart must expire naturally or be canceled manually via the Pushover app.
+回执跟踪保存在内存中。Home Assistant 重启时回执会丢失。在这种情况下，重启之前发送的紧急通知必须自然过期，或通过 Pushover 应用手动取消。
 {% endnote %}
 
-## Examples
+## 示例
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-Example notification triggered from the Alexa integration for an intents is shown below which also uses a [template](/docs/templating/) for the message:
+下面显示了由 Alexa 集成针对某个意图（intent）触发的通知示例，其中还使用了[模板](/docs/templating/)来生成消息：
 
 ```yaml
 # Example configuration.yaml entries

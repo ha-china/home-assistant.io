@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to configure Hayward OmniLogic integration.
+description: 配置 Hayward OmniLogic 集成的说明。
 ha_release: 0.116
 ha_domain: omnilogic
 ---
 
-[Hayward OmniLogic](https://www.hayward-pool.com/shop/en/pools/omnilogic-i-auomni--1) smart pool and spa technology control.
+[Hayward OmniLogic](https://www.hayward-pool.com/shop/en/pools/omnilogic-i-auomni--1) 智能泳池和水疗（spa）技术控制。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- ***Sensor*** - Air Temperature, Water Temperature, Variable Pump Speed, Chlorinator Setting, Salt Level, pH, and ORP
-- ***Switch*** - All relays, pumps (single, dual, variable speed), and relay-based lights.
+- ***传感器（sensor）*** - 空气温度、水温、变频泵速度、加氯机设置、盐度、pH 值和 ORP
+- ***开关（switch）*** - 所有继电器、水泵（单速、双速、变速）以及基于继电器的灯具。
 
 {% include integrations/config_flow.md %}
 
-## Known limitations
+## 已知限制
 
-- The platform only supports sensors and switches at the current release. Future releases will include light/water heater for control of Colorlogic lights and pool heaters.
+- 当前版本仅支持传感器和开关。未来版本将加入灯具/热水器控制，用于控制 Colorlogic 灯具和泳池加热器。
 
-## Debugging integration
+## 调试集成
 
-If you have problems with the integration you can add debug prints to the log to aid in troubleshooting.
+如果您在使用该集成时遇到问题，可以在日志中添加调试输出以帮助排查故障。
 
 ```yaml
 logger:

@@ -1,7 +1,7 @@
 ---
-title: "Test if value is numeric: is_number"
+title: "测试值是否为数字：is_number"
 function_name: "is_number"
-description: "Tests whether a value can be converted to a finite number."
+description: "测试某个值是否可以转换为有限数字。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - typeof
 ---
 
-The `is_number` template function tests whether a value can be converted to a valid, finite floating-point number. It returns `true` if the value is numeric and `false` otherwise. Values like `infinity` and `NaN` are not considered numbers and return `false`.
+`is_number` 模板函数测试某个值是否可以转换为有效的有限浮点数。如果该值是数字则返回 `true`，否则返回 `false`。像 `infinity` 和 `NaN` 这样的值不被视为数字，会返回 `false`。
 
-This is a safety check you should use before performing math on values that might not be numeric. {% term Entity %} states in Home Assistant can be `unavailable`, `unknown`, or other non-numeric strings at any time. Trying to do math on these values without checking first causes errors. By testing with `is_number` first, you can branch your logic to handle numeric and non-numeric cases separately. It is also useful as a template test in {% jinja %}{% if %}{% endjinja %} blocks.
+这是一项安全检查，在对可能不是数字的值进行数学运算之前，你应该使用它。Home Assistant 中的{% term Entity %}状态随时可能为 `unavailable`、`unknown` 或其他非数字字符串。在未先检查的情况下对这些值进行数学运算会导致错误。通过先用 `is_number` 进行测试，你可以让逻辑分支分别处理数字和非数字的情况。它在 {% jinja %}{% if %}{% endjinja %} 块中作为模板测试也同样有用。
 
 {% include template_functions/usage.md %}
 
@@ -50,21 +50,21 @@ is_number(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以将以下参数提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value can be converted to a finite float. Returns `false` for non-numeric strings, `None`, `infinity`, and `NaN`.
+    要测试的值。如果该值可以转换为有限浮点数，则返回 `true`。对于非数字字符串、`None`、`infinity` 和 `NaN`，返回 `false`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## What counts as a number
+## 什么算作数字
 
-The function attempts to convert the value to a float. If the conversion succeeds and the result is a finite number (not `infinity` or `NaN`), it returns `true`.
+该函数会尝试将值转换为浮点数。如果转换成功且结果为有限数字（不是 `infinity` 或 `NaN`），则返回 `true`。
 
 {% example %}
 template: |
@@ -81,19 +81,19 @@ output: |
   false
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Returns `false` for `unavailable`, `unknown`, `infinity`, and `NaN`, which catches common unsafe cases for math.
-- Booleans pass this test because Python treats `True` and `False` as `1` and `0`.
-- Numeric strings like `"21.5"` pass. This checks convertibility, not the current type.
+- 对于 `unavailable`、`unknown`、`infinity` 和 `NaN` 返回 `false`，这能捕获数学运算中常见的不安全情况。
+- 布尔值会通过此测试，因为 Python 将 `True` 和 `False` 视为 `1` 和 `0`。
+- 像 `"21.5"` 这样的数字字符串会通过。此项检查的是可转换性，而非当前类型。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Guard a calculation
+### 保护计算
 
-Only perform math if the sensor value is actually a number.
+仅在传感器值确实是数字时才进行数学运算。
 
 {% example %}
 template: |
@@ -106,9 +106,9 @@ type: string
 output: "62.5"
 {% endexample %}
 
-### Filter a list to only numeric values
+### 将列表筛选为仅含数字的值
 
-When working with multiple {% term sensors %}, filter out any that are not reporting numbers before calculating an average.
+在处理多个{% term sensors %}时，在计算平均值之前，请过滤掉所有未报告数字的项。
 
 {% example %}
 template: |
@@ -123,9 +123,9 @@ type: float
 output: "20.65"
 {% endexample %}
 
-### Use in an automation condition
+### 在自动化条件中使用
 
-Only proceed if the sensor is reporting a valid number.
+仅在传感器报告有效数字时才继续执行。
 
 {% example %}
 automation: |

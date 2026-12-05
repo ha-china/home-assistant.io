@@ -1,61 +1,61 @@
 ---
-description: Instructions on how to read user pushes in Home Assistant
+description: 在 Home Assistant 中读取用户推送的说明
 ha_release: 0.44
 ha_domain: pushbullet
 ---
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Sensor](#sensors)
-- [Notifications](#notifications)
+- [传感器](#sensors)
+- [通知](#notifications)
 
 {% note %}
-The free tier is [limited](https://docs.pushbullet.com/#push-limit) to 500 pushes per month.
+免费版每月[限制](https://docs.pushbullet.com/#push-limit)为 500 条推送。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-Notification Mirroring allows users to see their Android device's notifications on their computer. It must be first enabled in the app and is currently only available on the Android platform. For more information, please see [this announcement](https://blog.pushbullet.com/2013/11/12/real-time-notification-mirroring-from-android-to-your-computer/) on the Pushbullet Blog.
+通知镜像（Notification Mirroring）允许用户在电脑上查看其 Android 设备的通知。必须先在应用中启用该功能，目前仅在 Android 平台上可用。更多信息请参阅 Pushbullet 博客上的[这篇公告](https://blog.pushbullet.com/2013/11/12/real-time-notification-mirroring-from-android-to-your-computer/)。
 
-Go to [https://www.pushbullet.com/#settings/account](https://www.pushbullet.com/#settings/account) to retrieve your API key/access token.
+前往 [https://www.pushbullet.com/#settings/account](https://www.pushbullet.com/#settings/account) 获取您的 API 密钥/访问令牌。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The following sensors are created after setting up the integration:
+设置集成后会创建以下传感器：
 
-- Application name: The application sending the push.
-- Body: The notification message body.
-- Notification ID: The ID of the notification.
-- Tag: The notification tag (if the application sending supports it).
-- Package name: The name of the sender’s package.
-- Receiver Email: The email of the push’s target.
-- Sender Email: The email of the sender.
-- Sender device ID: The ID of the sender’s device.
-- Title: The title of the push.
-- Type: The type of the push.
+- 应用名称：发送推送的应用。
+- 正文：通知消息正文。
+- 通知 ID：通知的 ID。
+- 标签：通知标签（如果发送的应用支持）。
+- 包名：发送方包的名称。
+- 接收者邮箱：推送目标的邮箱。
+- 发送者邮箱：发送者的邮箱。
+- 发送者设备 ID：发送者设备的 ID。
+- 标题：推送的标题。
+- 类型：推送的类型。
 
-"Body" and "Title" are enabled by default. The rest can be enabled from the UI.
+“正文”和“标题”默认启用。其余的可以在 UI 中启用。
 
-## Notifications
+## 通知
 
-The Pushbullet notification platform sends messages to [Pushbullet](https://www.pushbullet.com/), a free service to send information between your phones, browsers, and friends. The free tier is [limited](https://docs.pushbullet.com/#push-limit) to 500 pushes per month.
+Pushbullet 通知平台向 [Pushbullet](https://www.pushbullet.com/) 发送消息，这是一项在您的手机、浏览器和朋友之间发送信息的免费服务。免费版每月[限制](https://docs.pushbullet.com/#push-limit)为 500 条推送。
 
-### Usage
+### 用法
 
-Pushbullet is a notify platform and thus can be controlled by calling the notify action [as described here](/integrations/notify/). It will send a notification to all devices registered in the Pushbullet account. An optional **target** parameter can be given to Pushbullet to specify specific account's devices, contacts or channels.
+Pushbullet 是一个通知平台，因此可以通过调用 notify 动作来控制，[具体描述见此处](/integrations/notify/)。它会向 Pushbullet 账户中注册的所有设备发送通知。可以为 Pushbullet 提供一个可选的 **target** 参数，以指定特定账户的设备、联系人或频道。
 
-| Type    | Prefix     | Suffix                  | Example                   |
+| 类型    | 前缀     | 后缀                  | 示例                   |
 | ------- | ---------- | ----------------------- | ------------------------- |
-| Device  | `device/`  | Device nickname         | `device/iphone`           |
-| Channel | `channel/` | Channel tag             | `channel/my_home`         |
-| Email   | `email/`   | Contact's email address | `email/email@example.com` |
-| SMS     | `sms/`     | Contact's phone number  | `sms/0612345678`          |
+| 设备  | `device/`  | 设备昵称         | `device/iphone`           |
+| 频道 | `channel/` | 频道标签             | `channel/my_home`         |
+| 邮箱   | `email/`   | 联系人的邮箱地址 | `email/email@example.com` |
+| 短信     | `sms/`     | 联系人的电话号码  | `sms/0612345678`          |
 
-If using targets, your own account's email address functions as 'send to all devices'. All targets are verified (if exists) before sending, except email.
+如果使用目标，您自己账户的邮箱地址相当于“发送到所有设备”。除邮箱外，所有目标在发送前都会进行验证（如果存在）。
 
-#### Example action payload
+#### 动作载荷示例
 
 ```yaml
 
@@ -68,9 +68,9 @@ If using targets, your own account's email address functions as 'send to all dev
 
 ```
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-### URL support
+### URL 支持
 
 ```yaml
 actions:
@@ -82,9 +82,9 @@ actions:
         url: "google.com"
 ```
 
-- `url` (*Required*): Page URL to send with Pushbullet.
+- `url`（*必填*）：随 Pushbullet 一起发送的页面 URL。
 
-### File support
+### 文件支持
 
 ```yaml
 actions:
@@ -96,9 +96,9 @@ actions:
         file: /path/to/my/file
 ```
 
-- `file` (*Required*): File to send with Pushbullet.
+- `file`（*必填*）：随 Pushbullet 一起发送的文件。
 
-### File URL support
+### 文件 URL 支持
 
 ```yaml
 actions:
@@ -110,9 +110,9 @@ actions:
         file_url:  https://cdn.pixabay.com/photo/2014/06/03/19/38/test-361512_960_720.jpg
 ```
 
-- `file_url` (*Required*): File to send with Pushbullet.
+- `file_url`（*必填*）：随 Pushbullet 一起发送的文件。
 
-### Single target
+### 单一目标
 
 ```yaml
 actions:
@@ -123,8 +123,8 @@ actions:
       target: device/DEVICE_NAME
 ```
 
-- `target`: Pushbullet device to receive the notification.
+- `target`：接收通知的 Pushbullet 设备。
 
 {% important %}
-Don't forget to [allowlist external directories](/integrations/homeassistant/#allowlist_external_dirs), so Home Assistant has access to them.
+不要忘记[将外部目录加入允许列表](/integrations/homeassistant/#allowlist_external_dirs)，以便 Home Assistant 可以访问它们。
 {% endimportant %}

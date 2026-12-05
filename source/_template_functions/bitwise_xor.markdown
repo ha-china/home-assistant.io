@@ -1,7 +1,7 @@
 ---
-title: "Bitwise XOR: bitwise_xor"
+title: "按位异或：bitwise_xor"
 function_name: "bitwise_xor"
-description: "Performs a bitwise XOR (exclusive OR) operation on two values."
+description: "对两个值执行按位异或（XOR，exclusive OR）运算。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - bitwise_or
 ---
 
-The `bitwise_xor` template function performs a bitwise XOR (exclusive OR) operation on two integer values. Each bit in the result is set to 1 only if exactly one of the corresponding bits in the input values is 1.
+`bitwise_xor` 模板函数对两个整数值执行按位异或（XOR，exclusive OR）运算。结果中的每一位仅当输入值中对应的两位恰好有一位为 1 时才置为 1。
 
-This is useful for toggling specific bits in a bitmask or comparing two status values to find which bits differ. For example, you could compare the current and previous status registers of a {% term device %} to detect which flags have changed.
+这对于翻转位掩码中的特定位，或比较两个状态值以找出哪些位不同很有用。例如，你可以比较某个 {% term device %} 的当前状态寄存器与先前状态寄存器，以检测哪些标志发生了变化。
 
 {% include template_functions/usage.md %}
 
@@ -40,35 +40,35 @@ bitwise_xor(
 ) -> int
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 first_value:
   description: >
-    The first integer value for the XOR operation.
+    用于 XOR 运算的第一个整数值。
   required: true
   type: integer
 second_value:
   description: >
-    The second integer value for the XOR operation.
+    用于 XOR 运算的第二个整数值。
   required: true
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Both inputs must be integers. Convert state strings with [`int`](/template-functions/int/) first.
-- XOR-ing a value with itself produces zero, which is a quick way to detect whether two values are identical.
+- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 将一个值与自身进行异或运算会得到零，这是检测两个值是否相同的快捷方法。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Detecting changed bits
+### 检测变化的位
 
-Compare two status values to find which bits changed.
+比较两个状态值以找出哪些位发生了变化。
 
 {% example %}
 template: |

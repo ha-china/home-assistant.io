@@ -1,18 +1,18 @@
 ---
-description: Instructions on how to integrate Kegtron Smart Keg Monitor (Gen 1) into Home Assistant.
+description: 关于如何将 Kegtron Smart Keg Monitor（第一代）集成到 Home Assistant 的说明。
 ha_release: '2022.10'
 ha_domain: kegtron
 ---
 
-Integrates [Kegtron](https://kegtron.com/) Smart Keg Monitor (Gen 1) devices into Home Assistant.
+将 [Kegtron](https://kegtron.com/) Smart Keg Monitor（第一代）设备集成到 Home Assistant。
 
-Supported devices:
+支持的设备：
 
 - KT-100
 - KT-200
 
 {% include integrations/config_flow.md %}
 
-The Kegtron integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+启用并正常使用 [Bluetooth](/integrations/bluetooth) 集成后，Kegtron 集成会自动发现设备。
 
-The integration only supports Smart Keg Monitor devices of the 1st generation, which communicate via Bluetooth LE.
+该集成仅支持通过 Bluetooth LE 通信的第一代 Smart Keg Monitor 设备。

@@ -1,50 +1,50 @@
 ---
-description: Instructions on how to integrate RDW vehicle information with Home Assistant.
+description: 将 RDW 车辆信息与 Home Assistant 集成的说明。
 ha_release: 2021.12
 ha_domain: rdw
 ---
 
-The **RDW** {% term integration %} connects with the [RDW](https://www.rdw.nl) (Netherlands Vehicle Authority) open data service to retrieve and monitor information about your Dutch registered vehicles in Home Assistant. RDW is the government organization responsible for vehicle registration, licensing, supervision, and enforcement in the Netherlands.
+**RDW** {% term integration %} 集成连接 [RDW](https://www.rdw.nl)（荷兰车辆管理局）的开放数据服务，以在 Home Assistant 中检索并监控您在荷兰注册车辆的信息。RDW 是荷兰负责车辆注册、许可、监督和执法的政府机构。
 
-## Use case
+## 使用场景
 
-With this integration, you can keep track of important vehicle information like periodic inspection (<abbr title="Algemene Periodieke Keuring">APK</abbr>) expiration dates, insurance status, and recall notifications directly in your Home Assistant dashboard. This saves you from having to manually check the RDW website or wait for paper notifications in the mail. You can set up automations to receive timely reminders when your vehicle needs attention.
+通过此集成，您可以直接在 Home Assistant 仪表盘中跟踪重要的车辆信息，例如定期检验（<abbr title="Algemene Periodieke Keuring">APK</abbr>）到期日期、保险状态和召回通知。这使您无需手动访问 RDW 网站或等待邮寄的纸质通知。您可以设置自动化，在车辆需要关注时及时收到提醒。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need:
+要使用此集成，您需要：
 
-1. A vehicle with Dutch registration (license plate)
-2. The license plate number of the vehicle you want to monitor
+1. 一辆在荷兰注册（有车牌）的车辆
+2. 您想要监控的车辆的车牌号
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 License plate:
-    description: "The Dutch license plate number of your vehicle. Enter without spaces or dashes (for example, AB123C instead of AB-123-C)."
+    description: "您车辆的荷兰车牌号。输入时不要包含空格或连字符（例如，输入 AB123C 而不是 AB-123-C）。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **RDW** integration provides the following entities for your vehicle:
+**RDW** 集成为您的车辆提供以下实体：
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Liability insured**: Shows whether your vehicle has current liability insurance.
-- **Pending recall**: Indicates if your vehicle has an open recall notice that requires attention.
+- **Liability insured**（责任险已投保）：显示您的车辆是否拥有有效的责任保险。
+- **Pending recall**（待处理召回）：指示您的车辆是否有需要关注的未处理召回通知。
 
-#### Sensors
+#### 传感器
 
-- **APK expiration**: The date when your vehicle's periodic technical inspection (APK) expires.
-- **Ascription date**: The date when your vehicle was registered to its current owner.
+- **APK expiration**（APK 到期）：您车辆定期技术检验（APK）的到期日期。
+- **Ascription date**（登记日期）：您的车辆登记到当前车主名下的日期。
 
-## Examples
+## 示例
 
-### Creating a vehicle recall alert automation
+### 创建车辆召回提醒自动化
 
-This automation sends you an important notification when the RDW reports a safety recall for your vehicle:
+当 RDW 报告您的车辆存在安全召回时，此自动化会向您发送重要通知：
 
 ```yaml
 automation:
@@ -62,35 +62,35 @@ automation:
           message: "Your vehicle has a pending safety recall. Please contact your dealer."
 ```
 
-## Data updates
+## 数据更新
 
-The **RDW** integration {% term polling polls %} data from the RDW open database once an hour. This update frequency is appropriate for vehicle-related information since this data typically doesn't change frequently.
+**RDW** 集成每小时从 RDW 开放数据库 {% term polling polls %} 一次数据。这种更新频率适用于车辆相关信息，因为此类数据通常不会频繁变化。
 
-## Known limitations
+## 已知限制
 
-- This integration only works with Dutch vehicle license plates.
+- 此集成仅适用于荷兰车辆车牌。
 
-## Troubleshooting
+## 故障排除
 
-### Vehicle information not found
+### 找不到车辆信息
 
-#### Symptom: "Unknown license plate"
+#### 症状：“Unknown license plate”（未知车牌）
 
-When trying to set up the integration, the form shows the message "Unknown license plate."
+在尝试设置集成时，表单显示消息“Unknown license plate”（未知车牌）。
 
-##### Description
+##### 描述
 
-This happens when the license plate is valid but RDW doesn't have information about this vehicle in its database.
+当车牌有效但 RDW 数据库中没有该车辆的信息时，会发生这种情况。
 
-##### Resolution
+##### 解决方法
 
-1. Double-check that you've entered the correct license plate number.
-2. Make sure the vehicle is registered in the Netherlands.
-3. Very new registrations might take some time to appear in the open data.
-4. Check the [RDW website](https://www.rdw.nl) to see if it shows up there.
+1. 仔细检查您输入的车牌号是否正确。
+2. 确保车辆已在荷兰注册。
+3. 非常新的注册可能需要一些时间才会出现在开放数据中。
+4. 访问 [RDW 网站](https://www.rdw.nl)查看该车辆是否显示在那里。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No additional steps are required.
+此集成遵循标准的集成移除流程，无需执行其他步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Mark as safe HTML: safe"
+title: "标记为安全 HTML：safe"
 function_name: "safe"
-description: "Marks a string as safe HTML, so a later escape filter leaves it unchanged."
+description: "将字符串标记为安全 HTML，使后续的 escape 过滤器对其不做更改。"
 available_as:
   - filter
 category: strings
@@ -14,15 +14,15 @@ related_functions:
   - striptags
 ---
 
-The `safe` filter marks a string as safe HTML. Some template engines escape HTML characters automatically, and safe text is skipped.
+`safe` 过滤器将字符串标记为安全 HTML。一些模板引擎会自动转义 HTML 字符，而标记为安全的文本会被跳过。
 
-Home Assistant doesn't escape template output. Characters like `<` and `>` stay as they are, with or without `safe`. So when you output text directly, `safe` doesn't change it. You can include HTML markup, such as bold text or line breaks, without it.
+Home Assistant 不会转义模板输出。像 `<` 和 `>` 这样的字符会保持原样，无论是否使用 `safe`。因此，当你直接输出文本时，`safe` 不会改变它。即使不使用它，你也可以包含 HTML 标记，例如粗体文本或换行符。
 
-`safe` matters when something later in the template treats safe text differently. The following cases are the most common:
+当模板中稍后的某些内容对安全文本进行不同处理时，`safe` 才会发挥作用。以下是最常见的情况：
 
-- The [`escape`](/template-functions/escape/) filter leaves safe text unchanged. For example, `{{ '<b>x</b>' | escape }}` escapes the tags, but `{{ '<b>x</b>' | safe | escape }}` keeps them.
-- When you join safe text with other text using `+`, the other text is escaped. For example, `{{ ('<b>' | safe) + '<i>' }}` gives `<b>&lt;i&gt;`.
-- The [`xmlattr`](/template-functions/xmlattr/) filter doesn't escape safe text in attribute values.
+- [`escape`](/template-functions/escape/) 过滤器不会更改安全文本。例如，`{{ '<b>x</b>' | escape }}` 会转义标签，但 `{{ '<b>x</b>' | safe | escape }}` 会保留它们。
+- 当你使用 `+` 将安全文本与其他文本拼接时，其他文本会被转义。例如，`{{ ('<b>' | safe) + '<i>' }}` 的结果是 `<b>&lt;i&gt;`。
+- [`xmlattr`](/template-functions/xmlattr/) 过滤器不会转义属性值中的安全文本。
 
 {% include template_functions/usage.md %}
 
@@ -40,30 +40,30 @@ safe(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to mark as safe.
+    要标记为安全的字符串。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Home Assistant doesn't escape template output. When you output text directly, the result is the same with or without `safe`. Later filters and operations, such as `escape`, `xmlattr`, or joining text with `+`, can treat safe text differently.
-- Use [`forceescape`](/template-functions/forceescape/) downstream to re-escape a value that was marked safe.
+- Home Assistant 不会转义模板输出。当你直接输出文本时，无论是否使用 `safe`，结果都相同。后续的过滤器和操作，例如 `escape`、`xmlattr` 或使用 `+` 拼接文本，可能会对安全文本进行不同处理。
+- 在下游使用 [`forceescape`](/template-functions/forceescape/) 可以重新转义被标记为安全的值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Include HTML formatting in a notification
+### 在通知中包含 HTML 格式
 
-Mark a string as safe to include bold text in an HTML notification. The output is the same without `safe`.
+将字符串标记为安全，以便在 HTML 通知中包含粗体文本。不使用 `safe` 时输出结果相同。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ type: string
 output: "<b>Alert:</b> Motion detected in the living room"
 {% endexample %}
 
-### Add a line break in output
+### 在输出中添加换行符
 
-Include an HTML line break in your template output. The output is the same without `safe`.
+在模板输出中包含 HTML 换行符。不使用 `safe` 时输出结果相同。
 
 {% example %}
 template: '{{ ("Temperature: 22°C<br>Humidity: 65%") | safe }}'

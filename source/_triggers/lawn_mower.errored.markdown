@@ -1,39 +1,39 @@
 ---
-title: "Lawn mower encountered an error"
+title: "割草机遇到错误"
 trigger: lawn_mower.errored
 domain: lawn_mower
-description: "Triggers when one or more lawn mowers encounter an error."
+description: "当一台或多台割草机遇到错误时触发。"
 ---
 
-The **Lawn mower encountered an error** trigger fires when a mower reports a problem while it is working.
-Use it to notify you quickly, pause related automations, or turn on a nearby light before you go outside to check what happened.
+**割草机遇到错误**触发器会在割草机工作时报告问题的情况下触发。
+您可以用它来快速收到通知、暂停相关自动化，或在出门查看情况之前打开附近的灯。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Lawn mower encountered an error**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the mower must stay in the error state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**割草机遇到错误**。
+5. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的割草机所在的区域。您也可以选择楼层、设备、特定实体或标签。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，设置割草机必须保持错误状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple lawn mowers are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted mower reports an error, **First** to fire only when the first targeted mower reports an error, or **All** to fire only after every targeted mower reports an error.
+  description: 当目标为多台割草机时，控制触发器何时触发。选择**每个**表示任何目标割草机报告错误时都触发，**第一个**表示仅当第一台目标割草机报告错误时触发，**全部**表示仅在所有目标割草机都报告错误后触发。
   required: false
 For at least:
-  description: How long the mower must stay in the error state before the trigger fires. Leave it at zero to fire immediately.
+  description: 割草机必须保持错误状态多长时间后触发器才触发。保持为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lawn_mower.errored`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lawn_mower.errored`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -42,22 +42,22 @@ trigger: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This fires when `lawn_mower.backyard` enters the error state.
+当 `lawn_mower.backyard` 进入错误状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多台割草机时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the mower must stay in the error state before the trigger fires.
-    Accepts a duration like `00:01:00` for one minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须保持错误状态多长时间后触发器才触发。
+    接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,25 +67,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 值得了解
 
-- The trigger only fires when a mower changes into the error state from a known state. If a mower comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- Use **For at least** if you want to ignore a brief status change while the mower recovers on its own.
+- 该触发器仅在割草机从已知状态变为错误状态时触发。如果割草机从 `unavailable` 或 `unknown` 恢复，这种恢复不会触发此触发器。
+- 如果您想忽略割草机自行恢复期间的短暂状态变化，可以使用**至少持续**。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: Send an urgent alert when the mower needs help
+### 自动化：当割草机需要帮助时发送紧急警报
 
-If the mower gets stuck under a bush or reports another fault, send an alert right away so you can fix the problem before the schedule falls behind.
+如果割草机卡在灌木下或报告其他故障，请立即发送警报，以便在日程落后之前解决问题。
 
-- **Trigger**: Lawn mower encountered an error
-  - **Target**: Backyard mower
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：割草机遇到错误
+  - **目标**：后院割草机
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an error alert" %}
+{% details "错误警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -107,17 +107,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn on the porch light before you go outside
+### 自动化：在出门之前打开门廊灯
 
-If the mower reports an error after dark, turn on the porch light so you can see the yard before stepping outside.
+如果割草机在天黑后报告错误，请打开门廊灯，以便在出门前看清院子。
 
-- **Trigger**: Lawn mower encountered an error
-  - **Target**: Backyard mower
-  - **For at least**: 00:00:15
-- **Condition**: Sun is set
-- **Action**: Turn on light
+- **触发器**：割草机遇到错误
+  - **目标**：后院割草机
+  - **至少持续**：00:00:15
+- **条件**：太阳已落山
+- **动作**：打开灯
 
-{% details "YAML example for lighting the yard on error" %}
+{% details "出错时照亮院子的 YAML 示例" %}
 
 {% example %}
 automation: |

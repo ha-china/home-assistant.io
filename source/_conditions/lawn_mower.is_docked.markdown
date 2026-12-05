@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower is docked"
+title: "割草机已停靠"
 condition: lawn_mower.is_docked
 domain: lawn_mower
-description: "Tests if one or more lawn mowers are docked."
+description: "测试一台或多台割草机是否已停靠。"
 ---
 
-The **Lawn mower is docked** condition passes when one or more targeted mowers are currently docked.
-Use it when you only want an automation to continue after the mower is safely back at the dock, like before turning off a yard light or sending a completion summary.
+当一台或多台目标割草机当前已停靠时，**割草机已停靠**条件通过。
+当你只希望割草机安全返回停靠点后才让自动化继续时使用此条件，例如在关闭庭院灯或发送完成摘要之前。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Lawn mower is docked**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the mower must stay docked before the condition passes. Leave it at zero to check the current state only.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **且如果** 部分中，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **割草机已停靠**。
+5. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择使用割草机的区域。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过如果** 下（参见[多目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **持续至少** 下，设置条件通过前割草机必须保持停靠的时长。将其保留为零则仅检查当前状态。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lawn mowers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted mower is docked, or **All** to pass only when every targeted mower is docked.
+  description: 当目标为多台割草机时，控制结果的组合方式。选择 **任意**，则至少有一台目标割草机已停靠时即通过；选择 **全部**，则仅当所有目标割草机都已停靠时才通过。
 For at least:
-  description: How long the mower must stay docked before the condition passes. Leave it at zero to check the current state only.
+  description: 条件通过前割草机必须保持停靠的时长。将其保留为零则仅检查当前状态。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lawn_mower.is_docked`. A basic example looks like this:
+在 YAML 中，将此条件称为 `lawn_mower.is_docked`。基本示例如下：
 
 {% example %}
 condition: |
@@ -41,22 +41,22 @@ condition: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This passes when `lawn_mower.backyard` is currently docked.
+当 `lawn_mower.backyard` 当前已停靠时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多台割草机时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the mower must stay docked before the condition passes. Accepts a
-    duration like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前割草机必须保持停靠的时长。接受时长格式，例如
+    `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,26 +66,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- Use **For at least** if you want to wait until the mower has stayed docked for a while before the condition passes.
+- 如果你想等到割草机保持停靠一段时间后条件才通过，请使用 **持续至少**。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: Turn off the yard light once the mower is docked
+### 自动化：割草机停靠后关闭庭院灯
 
-At the end of the evening, you might want the light near the dock to stay on until the mower is fully back in place.
+在傍晚结束时，你可能希望停靠点附近的灯保持亮着，直到割草机完全回到原位。
 
-- **Trigger**: Time: 22:30
-- **Condition**: Lawn mower is docked
-  - **Target**: Backyard mower
-  - **For at least**: 00:05:00
-- **Action**: Turn off light
+- **触发器**：时间：22:30
+- **条件**：割草机已停靠
+  - **目标**：后院割草机
+  - **持续至少**：00:05:00
+- **动作**：关闭灯光
 
-{% details "YAML example for turning off the yard light" %}
+{% details "关闭庭院灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -107,18 +107,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Send a summary only after the mower has stayed docked
+### 自动化：仅在割草机保持停靠后发送摘要
 
-If you want to avoid a message during a brief stop, wait 10 minutes before sending the completion notification.
+如果你希望避免在短暂停留期间发送消息，请等待 10 分钟后再发送完成通知。
 
-- **Trigger**: Time: 21:00
-- **Condition**: Lawn mower is docked
-  - **Target**: Backyard mower
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：21:00
+- **条件**：割草机已停靠
+  - **目标**：后院割草机
+  - **持续至少**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a docked-status summary" %}
+{% details "停靠状态摘要的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,185 +1,185 @@
 ---
-description: Instructions on how to integrate devices with Midea protocol into Home Assistant.
+description: 介绍如何将使用 Midea 协议的设备接入 Home Assistant。
 ha_release: 2026.8
 ha_domain: midea
 ---
 
-The **Midea** {% term integration %} lets you monitor and control home appliances that use the Midea protocol, communicating with them directly over your local network. Because Midea also manufactures appliances for many other brands, this integration works with rebranded devices that speak the same protocol, not only those sold as "Midea".
+**Midea** {% term integration %} 集成让您可以监控和控制使用 Midea 协议的家用电器，并通过本地网络与它们直接通信。由于 Midea 也为许多其他品牌代工生产家电，此集成不仅适用于以“Midea”品牌销售的设备，也适用于使用相同协议的贴牌设备。
 
-All control and status updates happen locally. During setup, you select one of several supported cloud providers, which is only used when needed to obtain the token and key that protocol V3 devices require for their local connection. If you already have these credentials, you can enter them manually and skip the cloud entirely. Once setup is complete, the integration communicates only with the device on your local network.
+所有控制和状态更新均在本地完成。在设置过程中，您需要选择一个受支持的云服务提供商，它仅在需要时用于获取协议 V3 设备进行本地连接所需的 token 和 key。如果您已拥有这些凭据，可以手动输入并完全跳过云端。设置完成后，集成将仅与本地网络上的设备通信。
 
-## Use cases
+## 使用场景
 
-- Keep a room comfortable automatically by starting your Midea air conditioner or heat pump when the temperature rises, then stopping it once the room has cooled down.
-- Save energy by turning off climate control when a window or door is left open, and turning it back on when the room is closed up again.
-- Hold a target humidity in a basement or bedroom by running your Midea dehumidifier or humidifier on a schedule, or based on the humidity reported by another sensor.
-- Include Midea fans, lights, and the bathroom master in presence- or time-based automations so a room is ready before you walk in.
-- Track diagnostic data such as filter life, water tank level, and energy use, and get notified when a filter needs cleaning or a tank needs emptying.
+- 当温度升高时自动启动 Midea 空调或热泵，待房间降温后自动停止，让房间保持舒适。
+- 当窗户或门未关闭时关闭温控设备以节省能源，待房间重新封闭后再开启。
+- 通过按计划运行 Midea 除湿机或加湿器，或根据其他传感器报告的湿度，将地下室或卧室的湿度维持在目标值。
+- 将 Midea 风扇、灯具和浴室主控加入基于人体存在或时间的自动化中，让您走进房间前一切就绪。
+- 跟踪滤网寿命、水箱水位和能耗等诊断数据，并在滤网需要清洁或水箱需要清空时收到通知。
 
-## Supported devices
+## 支持的设备
 
-There is support for the following device types within Home Assistant:
+Home Assistant 支持以下设备类型：
 
-- **Air Box**
-- **Air Conditioner**
-- **Air Purifier**
-- **Bathroom Master**
-- **Clothes Dryer**
-- **Dehumidifier**
-- **Dish Sterilizer**
-- **Dishwasher**
-- **Electric Heater**
-- **Electric Oven**
-- **Electric Pressure Cooker**
-- **Electric Rice Cooker**
-- **Electric Slow Cooker**
-- **Electric Water Heater**
-- **Fan**
-- **Fresh Air Appliance**
-- **Front Load Washer**
-- **Gas Stove**
-- **Gas Water Heater**
-- **Heat Pump Water Heater**
-- **Heat Pump Wi-Fi Controller**
-- **Heat Pump**
-- **Humidifier**
-- **Integrated Ceiling Fan**
-- **Light**
-- **MDV Wi-Fi Controller**
-- **Microwave Oven**
-- **Microwave Steam Oven**
-- **Range Hood**
-- **Refrigerator**
-- **Sink Dishwasher**
-- **Toaster**
-- **Toilet**
-- **Top Load Washer**
-- **Water Drinking Appliance**
+- **Air Box**（空气盒子）
+- **Air Conditioner**（空调）
+- **Air Purifier**（空气净化器）
+- **Bathroom Master**（浴室主控）
+- **Clothes Dryer**（干衣机）
+- **Dehumidifier**（除湿机）
+- **Dish Sterilizer**（餐具消毒柜）
+- **Dishwasher**（洗碗机）
+- **Electric Heater**（电暖器）
+- **Electric Oven**（电烤箱）
+- **Electric Pressure Cooker**（电压力锅）
+- **Electric Rice Cooker**（电饭煲）
+- **Electric Slow Cooker**（电炖锅）
+- **Electric Water Heater**（电热水器）
+- **Fan**（风扇）
+- **Fresh Air Appliance**（新风设备）
+- **Front Load Washer**（滚筒洗衣机）
+- **Gas Stove**（燃气灶）
+- **Gas Water Heater**（燃气热水器）
+- **Heat Pump Water Heater**（热泵热水器）
+- **Heat Pump Wi-Fi Controller**（热泵 Wi-Fi 控制器）
+- **Heat Pump**（热泵）
+- **Humidifier**（加湿器）
+- **Integrated Ceiling Fan**（集成吊扇）
+- **Light**（灯具）
+- **MDV Wi-Fi Controller**（MDV Wi-Fi 控制器）
+- **Microwave Oven**（微波炉）
+- **Microwave Steam Oven**（微波蒸烤一体机）
+- **Range Hood**（油烟机）
+- **Refrigerator**（冰箱）
+- **Sink Dishwasher**（水槽洗碗机）
+- **Toaster**（烤面包机）
+- **Toilet**（智能马桶）
+- **Top Load Washer**（波轮洗衣机）
+- **Water Drinking Appliance**（饮水设备）
 
 {% warning %}
 
-This integration requires devices with protocol V1, V2, and V3.
-It is based on **API v1** while some new devices are based on **API v2**.
+此集成要求设备使用协议 V1、V2 和 V3。
+它基于 **API v1**，而部分新设备基于 **API v2**。
 
 {% endwarning %}
 
 {% include integrations/config_flow.md %}
 
-The integration offers automatic discovery and manual configuration.
+该集成提供自动发现和手动配置两种方式。
 
 {% configuration_basic %}
   name:
-    description: The name of the device.
+    description: 设备的名称。
   appliance code:
-    description: The code of the device. Needs to be retrieved from mobile app.
+    description: 设备的代码。需要从手机应用中获取。
   type:
-    description: The type of the device. See list above
+    description: 设备的类型。请参见上方列表。
   ip_address:
-    description: The IP address of the device.
+    description: 设备的 IP 地址。
   port:
-    description: The TCP/IP port of the device.
+    description: 设备的 TCP/IP 端口。
   protocol:
-    description: The protocol version of the device. Can be V1, V2 or V3.
+    description: 设备的协议版本。可以是 V1、V2 或 V3。
   model:
-    description: The model of the device. Needs to be retrieved from mobile app.
+    description: 设备的型号。需要从手机应用中获取。
   subtype:
-    description: The subtype of the device. Needs to be retrieved from mobile app.
+    description: 设备的子类型。需要从手机应用中获取。
   token:
-    description: The token of the device. Needs to be retrieved from mobile app.
+    description: 设备的 token。需要从手机应用中获取。
   key:
-    description: The key of the device. Needs to be retrieved from mobile app.
+    description: 设备的 key。需要从手机应用中获取。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration pushes updates to Home Assistant upon changes for all main functions of the device.
+当设备的所有主要功能发生变化时，集成会将更新推送到 Home Assistant。
 
-## Supported functionality
+## 支持的功能
 
-The **Midea** {% term integration %} provides the following entities:
+**Midea** {% term integration %} 集成提供以下实体：
 
-- Binary sensor: Door, Motion, Full dust, Salt, Tank full, etc.
-- Button
-- Climate
-- Fan
-- Humidifier
-- Light
-- Number
-- Select
-- Sensor: Various diagnostic sensors.
-- Switch
-- Time
-- Water heater
+- 二进制传感器：门、人体移动、灰尘已满、盐、水箱已满等。
+- 按钮（Button）
+- 温控（Climate）
+- 风扇（Fan）
+- 加湿器（Humidifier）
+- 灯（Light）
+- 数字（Number）
+- 选择（Select）
+- 传感器（Sensor）：各种诊断传感器。
+- 开关（Switch）
+- 时间（Time）
+- 热水器（Water heater）
 
-## Examples
+## 示例
 
-### Turn off climate control when a window or door opens
+### 窗户或门打开时关闭温控
 
-Heating or cooling a room while a window is open wastes energy. Use this blueprint to turn off a Midea climate device when a window or door opens, and turn it back on once everything is closed again.
+在窗户打开时对房间进行制热或制冷会浪费能源。使用此蓝图，当窗户或门打开时关闭 Midea 温控设备，待一切重新关闭后再开启。
 
 {% blueprint_example blueprint="midea/midea_turn_off_climate_on_window_open.yaml" %}
 
-### Cool a room when it gets too warm
+### 房间过热时制冷
 
-Use this blueprint to start cooling with a Midea air conditioner when a temperature sensor rises above a threshold, and stop again once the room has cooled down.
+使用此蓝图，当温度传感器读数超过阈值时启动 Midea 空调制冷，待房间降温后停止。
 
 {% blueprint_example blueprint="midea/midea_cool_room_when_too_warm.yaml" %}
 
-## Known limitations
+## 已知限制
 
-This integration requires devices with protocol V1, V2, and V3.
-It is based on **API v1** while some new devices are based on **API v2**.
+此集成要求设备使用协议 V1、V2 和 V3。
+它基于 **API v1**，而部分新设备基于 **API v2**。
 
-## Troubleshooting
+## 故障排除
 
-### Device cannot be set up
+### 设备无法设置
 
-#### Symptom
+#### 现象
 
-During setup, Home Assistant reports that it is unable to connect to the device.
+在设置过程中，Home Assistant 报告无法连接到设备。
 
-#### Description
+#### 说明
 
-Midea devices typically accept only one local connection at a time, and protocol V3 devices require a valid token and key. Setup fails if another app is already connected, or if the token and key are missing or incorrect.
+Midea 设备通常一次只接受一个本地连接，且协议 V3 设备需要有效的 token 和 key。如果其他应用已连接到设备，或 token 和 key 缺失或不正确，设置将失败。
 
-#### Resolution
+#### 解决方法
 
-1. Close the Midea mobile app, or any other tool that communicates with the device locally, and try again.
-2. When adding the device manually, make sure the token and key match the ones retrieved from the mobile app, and that the protocol version is correct.
-3. Confirm that the device is powered on and reachable on the same network as Home Assistant.
+1. 关闭 Midea 手机应用或任何其他与设备进行本地通信的工具，然后重试。
+2. 手动添加设备时，请确保 token 和 key 与从手机应用中获取的一致，并且协议版本正确。
+3. 确认设备已通电，并且与 Home Assistant 处于同一网络中。
 
-### Device becomes unavailable after some time
+### 设备一段时间后变为不可用
 
-#### Symptom
+#### 现象
 
-A device that worked before shows as unavailable.
+之前正常工作的设备显示为不可用。
 
-#### Description
+#### 说明
 
-The device's IP address has most likely changed after a DHCP lease renewal.
+设备的 IP 地址很可能在 DHCP 租约续期后发生了变化。
 
-#### Resolution
+#### 解决方法
 
-1. If the device is on the same LAN as Home Assistant, local discovery finds the new address automatically after a minute. Wait, or reload the integration entry from {% my integrations title="**Settings** > **Devices & services**" %}.
-2. If the device is on a separate LAN, discovery broadcasts do not reach it. Update the address manually by reconfiguring the integration entry, and assign a DHCP lease reservation or a fixed IP address to the device so it does not happen again.
+1. 如果设备与 Home Assistant 在同一局域网（LAN）中，本地发现会在一分钟后自动找到新地址。请稍候，或从 {% my integrations title="**设置** > **设备与服务**" %} 中重新加载集成条目。
+2. 如果设备位于独立的局域网中，发现广播无法到达它。请通过重新配置集成条目手动更新地址，并为设备分配 DHCP 租约保留或固定 IP 地址，以避免再次发生。
 
-### Some entities or features are missing
+### 部分实体或功能缺失
 
-#### Symptom
+#### 现象
 
-The device is set up, but some controls or sensors you expected are not available.
+设备已设置成功，但您期望的某些控件或传感器不可用。
 
-#### Description
+#### 说明
 
-The entities that are created depend on the device type, model, and the capabilities the device reports. Devices based on API v2 are only partially supported.
+创建的实体取决于设备类型、型号以及设备报告的功能。基于 API v2 的设备仅受部分支持。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the device model and subtype entered during setup are correct.
-2. Check the [list of supported devices](#supported-devices) for your device type.
+1. 确保设置时输入的设备型号和子类型正确无误。
+2. 查看[支持的设备列表](#supported-devices)，确认您的设备类型。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,282 +1,282 @@
 ---
-description: Integrate the NRGkick Gen2 mobile EV charger using the local REST JSON API.
+description: 通过本地 REST JSON API 集成 NRGkick Gen2 便携式电动车充电器。
 ha_release: 2026.2
 ha_domain: nrgkick
 related:
   - url: https://www.nrgkick.com/
-    title: NRGkick Website
+    title: NRGkick 网站
 ---
 
-The **NRGkick** {% term integration %} allows you to monitor the [NRGkick](https://www.nrgkick.com/) mobile EV charger (Wallbox) by DiniTech with Home Assistant. It enables real-time monitoring of charging status, tracking energy consumption, controlling charging behavior, and integrating EV charging data into the Home Assistant energy dashboard.
+**NRGkick** {% term integration %} 集成允许您使用 Home Assistant 监控 DiniTech 的 [NRGkick](https://www.nrgkick.com/) 便携式电动车充电器（Wallbox）。它支持实时监控充电状态、跟踪能耗、控制充电行为，并将电动车充电数据集成到 Home Assistant 能源仪表盘中。
 
-The integration connects directly to the device on your local network using the local REST JSON API. No cloud connection is required.
+该集成通过本地 REST JSON API 直接连接到本地网络中的设备，无需云连接。
 
-## Use cases
+## 使用场景
 
-You can use the NRGkick integration to:
+您可以使用 NRGkick 集成来：
 
-- **Monitor your EV charging in real time** - Track charging status, current power draw, session energy, and per-phase values directly from your dashboard.
-- **Optimize your home energy management** - Add your charger to the Home Assistant energy dashboard to integrate EV charging into your overall energy monitoring system.
-- **Create smart charging automations** such as:
-  - Receiving notifications when charging stops or reaches an energy target
-  - Controlling charging current based on solar surplus (see the [solar surplus charging example](#automation-charge-your-ev-from-solar-surplus))
-  - Pausing charging during expensive peak hours
-  - Reacting to warnings or errors reported by the charger
-- **Track charger location on SIM models** - Use the GPS device tracker in map views and zone-based automations.
+- **实时监控电动车充电** - 直接在仪表盘上跟踪充电状态、当前功率、本次充电电量以及各相位的数值。
+- **优化家庭能源管理** - 将充电器添加到 Home Assistant 能源仪表盘，将电动车充电纳入整体能源监控系统。
+- **创建智能充电自动化**，例如：
+  - 在充电停止或达到电量目标时接收通知
+  - 根据太阳能余量控制充电电流（参见[太阳能余量充电示例](#automation-charge-your-ev-from-solar-surplus)）
+  - 在电价高峰时段暂停充电
+  - 响应充电器报告的警告或错误
+- **在 SIM 型号上跟踪充电器位置** - 在地图视图和基于地理位置区域的自动化中使用 GPS 设备跟踪器。
 
-## Supported devices
+## 支持的设备
 
-The following NRGkick chargers are supported by this integration:
+以下 NRGkick 充电器受此集成支持：
 
-- NRGkick Gen2 (Smart Cable / Flexible Wallbox)
+- NRGkick Gen2（Smart Cable / Flexible Wallbox）
 
-This includes the 16A and 32A variants, as well as models with cellular (SIM) and GPS capabilities.
+包括 16A 和 32A 版本，以及带蜂窝网络（SIM）和 GPS 功能的型号。
 
 {% note %}
-The NRGkick 16A light model requires the "NRGkick App incl. Bluetooth/Wi-Fi connectivity" one-time upgrade to use the local API.
+NRGkick 16A light 型号需要一次性购买"NRGkick App incl. Bluetooth/Wi-Fi connectivity"升级才能使用本地 API。
 {% endnote %}
 
-## Unsupported devices
+## 不支持的设备
 
-- NRGkick Gen1 (Bluetooth-only)
+- NRGkick Gen1（仅支持蓝牙）
 
-## Prerequisites
+## 前提条件
 
-- Home Assistant and the NRGkick device need to be on the same local network.
-- Your NRGkick device needs to have SmartModule firmware 4.0.0.0 or newer.
-- The REST JSON API needs to be enabled in the NRGkick app.
+- Home Assistant 和 NRGkick 设备需要处于同一本地网络。
+- 您的 NRGkick 设备需要 SmartModule 固件 4.0.0.0 或更新版本。
+- 需要在 NRGkick 应用中启用 REST JSON API。
 
-To enable the API:
+启用 API 的步骤：
 
-1. Open the NRGkick app from the manufacturer on your smartphone.
-2. Go to **Extended** > **Local API**.
-3. Enable **JSON API**.
-4. Optional: Enable authentication and set a username and password.
+1. 在智能手机上打开厂商提供的 NRGkick 应用。
+2. 前往 **Extended** > **Local API**。
+3. 启用 **JSON API**。
+4. 可选：启用身份验证并设置用户名和密码。
 
 {% include integrations/config_flow.md %}
 
-If you enabled authentication in the NRGkick app, enter the username and password during setup.
+如果您在 NRGkick 应用中启用了身份验证，请在设置过程中输入用户名和密码。
 
-## Configuration options
+## 配置选项
 
 {% configuration_basic %}
 Host:
   description: |
-    The hostname or IP address of your NRGkick device, for example, `nrgkick.local` or `192.0.2.10`.
+    NRGkick 设备的主机名或 IP 地址，例如 `nrgkick.local` 或 `192.0.2.10`。
 Username:
-  description: Username for HTTP Basic Authentication (optional).
+  description: HTTP Basic Authentication 的用户名（可选）。
 Password:
-  description: Password for HTTP Basic Authentication (optional).
+  description: HTTP Basic Authentication 的密码（可选）。
 {% endconfiguration_basic %}
 
-The above configuration can also be adjusted later via {% my integrations title="**Settings** > **Devices & services**" %}. On the **NRGkick** integration, select {% icon "mdi:dots-vertical" %}, then select **Reconfigure**.
+上述配置之后也可以通过 {% my integrations title="**Settings** > **Devices & services**" %} 进行调整。在 **NRGkick** 集成上，选择 {% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**。
 
-## Supported functionality
+## 支持的功能
 
-Below is a complete overview of the entities this integration provides.
+以下是该集成提供的实体的完整概览。
 
-### Binary sensors
+### 二进制传感器
 
-This integration provides a single binary sensor:
+该集成提供一个二进制传感器：
 
-- **Charge permitted**: Indicates whether the vehicle is currently allowed to charge. If this sensor is on ({% term state %}: `on`), charging is permitted. If it is off ({% term state %}: `off`), charging is not permitted.
+- **Charge permitted**：指示车辆当前是否被允许充电。如果该传感器为开启（{% term state %}：`on`），则允许充电。如果为关闭（{% term state %}：`off`），则不允许充电。
 
-### Sensors
+### 传感器
 
-The integration creates the following sensors:
+该集成会创建以下传感器：
 
 {% tip %}
-The ability to add your charger to the [Home Assistant energy dashboard](/home-energy-management/) is one of the most useful features of this integration. It is recommended to add the **Total charged energy** sensor to the energy dashboard configuration.
+将充电器添加到 [Home Assistant 能源仪表盘](/home-energy-management/)是此集成最实用的功能之一。建议将 **Total charged energy** 传感器添加到能源仪表盘配置中。
 {% endtip %}
 
-#### Device information
+#### 设备信息
 
-##### General
+##### 常规
 
-- **Rated current** (A): Max rated current of the NRGkick.
+- **Rated current**（A）：NRGkick 的最大额定电流。
 
-##### Connector
+##### 连接头
 
-- **Connector phase count**: Phase count of the connected attachment.
-- **Connector max current** (A): Max current of the connected attachment.
-- **Connector type**: Attachment type (for example Type 2, CEE, domestic).
-- **Connector serial**\*\*: Attachment serial number.
+- **Connector phase count**：所连接配件的相数。
+- **Connector max current**（A）：所连接配件的最大电流。
+- **Connector type**：配件类型（例如 Type 2、CEE、家用插头）。
+- **Connector serial**\*\*：配件序列号。
 
-##### Grid
+##### 电网
 
-- **Grid voltage** (V): Detected grid voltage type.
-- **Grid frequency** (Hz): Detected grid frequency.
+- **Grid voltage**（V）：检测到的电网电压类型。
+- **Grid frequency**（Hz）：检测到的电网频率。
 
-##### Network
+##### 网络
 
-- **SSID**\*\*: Wi-Fi network name of the currently connected network.
-- **Signal strength**\*\* (dBm): Wi-Fi signal strength (RSSI).
+- **SSID**\*\*：当前连接的 Wi-Fi 网络名称。
+- **Signal strength**\*\*（dBm）：Wi-Fi 信号强度（RSSI）。
 
-##### Cellular (only if available)
+##### 蜂窝网络（仅在可用时）
 
-These sensors are only available on NRGkick SIM models.
+这些传感器仅在 NRGkick SIM 型号上可用。
 
-- **Cellular operator**\*\*: Cellular network operator.
-- **Cellular signal strength**\*\* (dBm): Cellular signal strength (RSSI).
-- **Cellular mode**\*\*: Cellular mode.
+- **Cellular operator**\*\*：蜂窝网络运营商。
+- **Cellular signal strength**\*\*（dBm）：蜂窝信号强度（RSSI）。
+- **Cellular mode**\*\*：蜂窝网络模式。
 
-#### Device values
+#### 设备数值
 
-##### Energy
+##### 能量
 
-- **Total charged energy** (kWh): Total charged energy overall. This is the recommended sensor to use in the Home Assistant energy dashboard.
-- **Charged energy** (kWh): Charged energy during the most recent charge session. While possible, it is not recommended to use this sensor in the Home Assistant energy dashboard because it resets each session.
+- **Total charged energy**（kWh）：累计总充电能量。这是推荐在 Home Assistant 能源仪表盘中使用的传感器。
+- **Charged energy**（kWh）：最近一次充电会话的充电能量。虽然可以使用，但不建议在 Home Assistant 能源仪表盘中使用此传感器，因为它会在每次会话后重置。
 
-##### Powerflow
+##### 功率流
 
-- **Offered charging current** (A): Max current signaled to the EV. This can differ from the set charging current, for example when load management limits it.
-- **Peak power**\*\* (W): Highest power during the most recent charge session.
-- **Total active power** (W): Total active power across all phases.
-- **Total reactive power**\*\* (var): Total reactive power across all phases.
-- **Total apparent power**\*\* (VA): Total apparent power across all phases.
-- **Total power factor**\*\* (%): Power factor across all phases.
-- **Average voltage** (V): Average voltage across all phases, also while not charging.
-- **Powerflow grid frequency**\*\* (Hz): Grid frequency reported in powerflow data.
-- **L1 voltage**\*\* (V): Voltage on phase L1.
-- **L1 current** (A): Current on phase L1.
-- **L1 active power** (W): Active power on phase L1.
-- **L1 reactive power**\*\* (var): Reactive power on phase L1.
-- **L1 apparent power**\*\* (VA): Apparent power on phase L1.
-- **L1 power factor**\*\* (%): Power factor on phase L1.
-- **L2 voltage**\*\* (V): Voltage on phase L2.
-- **L2 current** (A): Current on phase L2.
-- **L2 active power** (W): Active power on phase L2.
-- **L2 reactive power**\*\* (var): Reactive power on phase L2.
-- **L2 apparent power**\*\* (VA): Apparent power on phase L2.
-- **L2 power factor**\*\* (%): Power factor on phase L2.
-- **L3 voltage**\*\* (V): Voltage on phase L3.
-- **L3 current** (A): Current on phase L3.
-- **L3 active power** (W): Active power on phase L3.
-- **L3 reactive power**\*\* (var): Reactive power on phase L3.
-- **L3 apparent power**\*\* (VA): Apparent power on phase L3.
-- **L3 power factor**\*\* (%): Power factor on phase L3.
-- **Neutral current**\*\* (A): Current on neutral conductor (N).
+- **Offered charging current**（A）：发送给电动车的最大电流信号。这可能与设置的充电电流不同，例如在负载管理进行限制时。
+- **Peak power**\*\*（W）：最近一次充电会话中的最高功率。
+- **Total active power**（W）：所有相位的总有功功率。
+- **Total reactive power**\*\*（var）：所有相位的总无功功率。
+- **Total apparent power**\*\*（VA）：所有相位的总视在功率。
+- **Total power factor**\*\*（%）：所有相位的功率因数。
+- **Average voltage**（V）：所有相位的平均电压，包括未充电时。
+- **Powerflow grid frequency**\*\*（Hz）：功率流数据中报告的电网频率。
+- **L1 voltage**\*\*（V）：L1 相的电压。
+- **L1 current**（A）：L1 相的电流。
+- **L1 active power**（W）：L1 相的有功功率。
+- **L1 reactive power**\*\*（var）：L1 相的无功功率。
+- **L1 apparent power**\*\*（VA）：L1 相的视在功率。
+- **L1 power factor**\*\*（%）：L1 相的功率因数。
+- **L2 voltage**\*\*（V）：L2 相的电压。
+- **L2 current**（A）：L2 相的电流。
+- **L2 active power**（W）：L2 相的有功功率。
+- **L2 reactive power**\*\*（var）：L2 相的无功功率。
+- **L2 apparent power**\*\*（VA）：L2 相的视在功率。
+- **L2 power factor**\*\*（%）：L2 相的功率因数。
+- **L3 voltage**\*\*（V）：L3 相的电压。
+- **L3 current**（A）：L3 相的电流。
+- **L3 active power**（W）：L3 相的有功功率。
+- **L3 reactive power**\*\*（var）：L3 相的无功功率。
+- **L3 apparent power**\*\*（VA）：L3 相的视在功率。
+- **L3 power factor**\*\*（%）：L3 相的功率因数。
+- **Neutral current**\*\*（A）：中性线（N）上的电流。
 
-##### General
+##### 常规
 
-- **Charging rate**: Charging rate based on the user-defined average EV consumption in kilometers per hour.
-- **Vehicle connected since**: Timestamp derived from the device-reported connection time.
-- **Vehicle charging time** (s): Charging time of the most recent charge session.
-- **Status**: Charging status. The state can be one of the following:
-  - _Standby_ ({% term state %}: `standby`): No vehicle is connected and the charger is idle.
-  - _Connected_ ({% term state %}: `connected`): A vehicle is connected and ready.
-  - _Charging_ ({% term state %}: `charging`): The vehicle is currently charging.
-  - _Error_ ({% term state %}: `error`): The charger reported an error.
-  - _Wakeup_ ({% term state %}: `wakeup`): The charger is waking up or preparing a session.
-- **Charge count**: Vehicle plug-in cycle count.
-- **RCD trigger**: Indicates if the RCD got triggered and which type.
-- **Warning**: Current warning code reported by the device.
-- **Error**: Current error code reported by the device.
+- **Charging rate**：基于用户定义的电动车平均能耗计算的充电速率，单位为公里/小时。
+- **Vehicle connected since**：根据设备报告的连接时间得出的时间戳。
+- **Vehicle charging time**（s）：最近一次充电会话的充电时间。
+- **Status**：充电状态。状态可以是以下之一：
+  - _Standby_（{% term state %}：`standby`）：未连接车辆，充电器处于空闲状态。
+  - _Connected_（{% term state %}：`connected`）：车辆已连接并就绪。
+  - _Charging_（{% term state %}：`charging`）：车辆正在充电。
+  - _Error_（{% term state %}：`error`）：充电器报告了错误。
+  - _Wakeup_（{% term state %}：`wakeup`）：充电器正在唤醒或准备会话。
+- **Charge count**：车辆插拔充电次数。
+- **RCD trigger**：指示 RCD 是否被触发以及触发类型。
+- **Warning**：设备报告的当前警告代码。
+- **Error**：设备报告的当前错误代码。
 
-##### Temperatures
+##### 温度
 
-- **Housing temperature** (°C): NRGkick housing temperature.
-- **Connector L1 temperature** (°C): Attachment phase 1 temperature.
-- **Connector L2 temperature** (°C): Attachment phase 2 temperature.
-- **Connector L3 temperature** (°C): Attachment phase 3 temperature.
-- **Domestic plug 1 temperature** (°C): Domestic attachment pin 1 temperature.
-- **Domestic plug 2 temperature** (°C): Domestic attachment pin 2 temperature.
+- **Housing temperature**（°C）：NRGkick 外壳温度。
+- **Connector L1 temperature**（°C）：配件第 1 相温度。
+- **Connector L2 temperature**（°C）：配件第 2 相温度。
+- **Connector L3 temperature**（°C）：配件第 3 相温度。
+- **Domestic plug 1 temperature**（°C）：家用配件第 1 引脚温度。
+- **Domestic plug 2 temperature**（°C）：家用配件第 2 引脚温度。
 
 {% important %}
-The sensors marked with \*\* are disabled by default. If you want to use them, you need to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) documentation for information on how to do this.
+标记有 \*\* 的传感器默认处于禁用状态。如果要使用它们，需要先启用。有关如何操作的详细信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
-### Device tracker
+### 设备跟踪器
 
-The integration creates the following device tracker:
+该集成会创建以下设备跟踪器：
 
-- **GPS tracker**: Current device location (latitude and longitude) and location accuracy.
+- **GPS tracker**：设备当前位置（经纬度）和位置精度。
 
-The device tracker is only available on NRGkick SIM models.
+该设备跟踪器仅在 NRGkick SIM 型号上可用。
 
-### Controls
+### 控制项
 
-The integration creates the following controls.
+该集成会创建以下控制项。
 
-#### Switches
+#### 开关
 
-- **Charging enabled**: Turn on to enable charging. Turn off to pause charging.
+- **Charging enabled**：打开以启用充电。关闭以暂停充电。
 
-#### Numbers
+#### 数字输入
 
-- **Charging current** (A): Set the charging current (6 A to the maximum supported by your device and the connected attachment).
-- **Phase count**: Set the number of phases (1 to 3, depending on the connected attachment).
-- **Energy limit** (Wh): Set an energy limit for the current charging session (0 = no limit).
+- **Charging current**（A）：设置充电电流（6 A 至您的设备和所连接配件支持的最大值）。
+- **Phase count**：设置相数（1 至 3，取决于所连接的配件）。
+- **Energy limit**（Wh）：为当前充电会话设置能量限制（0 = 无限制）。
 
-### Key entities
+### 关键实体
 
-Entity IDs depend on your device name in Home Assistant. The examples below assume the default device name of `NRGkick`.
+实体 ID 取决于设备在 Home Assistant 中的名称。以下示例假设默认设备名称为 `NRGkick`。
 
-- `sensor.nrgkick_offered_charging_current`: Offered charging current.
-- `sensor.nrgkick_charged_energy`: Charged energy.
-- `sensor.nrgkick_total_charged_energy`: Total charged energy. Recommended for the Home Assistant energy dashboard.
-- `sensor.nrgkick_status`: Charging status.
-- `binary_sensor.nrgkick_charge_permitted`: Indicates whether charging is currently permitted.
-- `device_tracker.nrgkick_gps_tracker`: Current location of the device (only on SIM models).
-- `number.nrgkick_charging_current`: Set the charging current.
-- `number.nrgkick_energy_limit`: Set an energy limit for the current charging session (0 = no limit).
-- `number.nrgkick_phase_count`: Set the number of phases.
-- `switch.nrgkick_charging_enabled`: Turn on to enable charging. Turn off to pause charging.
+- `sensor.nrgkick_offered_charging_current`：发送的充电电流。
+- `sensor.nrgkick_charged_energy`：充电能量。
+- `sensor.nrgkick_total_charged_energy`：累计总充电能量。推荐用于 Home Assistant 能源仪表盘。
+- `sensor.nrgkick_status`：充电状态。
+- `binary_sensor.nrgkick_charge_permitted`：指示当前是否允许充电。
+- `device_tracker.nrgkick_gps_tracker`：设备当前位置（仅限 SIM 型号）。
+- `number.nrgkick_charging_current`：设置充电电流。
+- `number.nrgkick_energy_limit`：为当前充电会话设置能量限制（0 = 无限制）。
+- `number.nrgkick_phase_count`：设置相数。
+- `switch.nrgkick_charging_enabled`：打开以启用充电。关闭以暂停充电。
 
-## NRGkick automation examples
+## NRGkick 自动化示例
 
-You can combine the NRGkick controls with other sensors in your home to build smart charging automations. Here is an idea to get you started.
+您可以将 NRGkick 控制项与家中的其他传感器结合，构建智能充电自动化。以下是一个入门示例。
 
-### Automation: Charge your EV from solar surplus
+### 自动化：利用太阳能余量为电动车充电
 
-Charge your EV with solar power that would otherwise be exported to the grid. This blueprint adjusts the charging current to match the available surplus, can switch between 1 and 3 phases, and pauses charging when there isn't enough surplus power.
+使用原本会输送到电网的太阳能为电动车充电。此蓝图会根据可用的余电量调整充电电流，可以在 1 相和 3 相之间切换，并在余电不足时暂停充电。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/nrgkick-charge-your-ev-from-solar-surplus-dynamic-current-1-3-phase-switching/1027907" %}
 
-To use this blueprint, you need a grid power sensor that measures the power at your grid connection point, including the power used by the NRGkick. The sensor must update at least every 10 seconds. A solar production sensor alone is not enough.
+要使用此蓝图，您需要一个电网功率传感器，用于测量电网接入点的功率，包括 NRGkick 使用的功率。该传感器必须至少每 10 秒更新一次。仅靠太阳能发电传感器是不够的。
 
-The blueprint uses the following NRGkick entities:
+该蓝图使用以下 NRGkick 实体：
 
 - **Total active power**
 - **Charging enabled**
 - **Charging current**
 - **Phase count**
 
-While the automation is turned on, it controls charging. To charge from the grid instead, turn off the automation. For the full list of settings, see the [blueprint discussion on the community forum](https://community.home-assistant.io/t/nrgkick-charge-your-ev-from-solar-surplus-dynamic-current-1-3-phase-switching/1027907).
+在自动化开启期间，它会控制充电。如果想改为从电网充电，请关闭该自动化。有关设置的完整列表，请参阅[社区论坛上的蓝图讨论](https://community.home-assistant.io/t/nrgkick-charge-your-ev-from-solar-surplus-dynamic-current-1-3-phase-switching/1027907)。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the device for updates.
+该集成通过 {% term polling 轮询 %} 方式从设备获取更新。
 
-- Polling interval: 30 seconds.
+- 轮询间隔：30 秒。
 
-## Known limitations
+## 已知限制
 
-- The integration can only expose monitoring data and controls that are available through the NRGkick local JSON API. Settings and features that are only available in the NRGkick app and are not exposed through the local JSON API cannot be managed from Home Assistant (for example, time-controlled charging, solar charging). However, you can build similar functionality in Home Assistant using the available controls and automations. For solar charging, you can use the [solar surplus charging blueprint](#automation-charge-your-ev-from-solar-surplus).
-- SIM-specific entities, such as cellular sensors and the GPS device tracker, are only available on SIM-capable models because only those devices provide that data.
+- 该集成只能提供通过 NRGkick 本地 JSON API 可用的监控数据和控制项。仅在 NRGkick 应用中可用且未通过本地 JSON API 公开的设置和功能无法从 Home Assistant 管理（例如定时充电、太阳能充电）。不过，您可以使用可用的控制项和自动化在 Home Assistant 中构建类似功能。对于太阳能充电，您可以使用[太阳能余量充电蓝图](#automation-charge-your-ev-from-solar-surplus)。
+- SIM 专属实体（如蜂窝传感器和 GPS 设备跟踪器）仅在支持 SIM 的型号上可用，因为只有这些设备提供相关数据。
 
-## Troubleshooting
+## 故障排除
 
-### Can't connect to the device
+### 无法连接到设备
 
-If setup fails with a connection error:
+如果设置因连接错误而失败：
 
-- Verify the device is reachable on your network (for example by starting the NRGkick app or entering the device IP in a web browser).
-- Verify the REST JSON API is enabled in the NRGkick app.
-- If you use authentication, verify the username and password.
+- 确认设备在您的网络中可达（例如启动 NRGkick 应用或在网页浏览器中输入设备 IP）。
+- 确认已在 NRGkick 应用中启用 REST JSON API。
+- 如果您使用了身份验证，请核对用户名和密码。
 
-### Entities show unavailable
+### 实体显示不可用
 
-- Verify the device is powered on and connected to the Wi-Fi network.
-- Sometimes the NRGkick device is not reachable on your network. Restart the device by unplugging it from power, waiting 30 seconds, and plugging it back in.
-- Under {% my integrations title="**Settings** > **Devices & services**" %}, select **NRGkick**, then reload the integration.
+- 确认设备已通电并连接到 Wi-Fi 网络。
+- 有时 NRGkick 设备在您的网络中不可达。可以通过拔掉设备电源、等待 30 秒后重新插上来重启设备。
+- 在 {% my integrations title="**Settings** > **Devices & services**" %} 下，选择 **NRGkick**，然后重新加载该集成。
 
-### Some phase sensors are missing or show as unknown
+### 部分相位传感器缺失或显示未知
 
-This is expected when charging with a single-phase power source. Those sensors usually provide values only when a three-phase source is available and active.
+在使用单相电源充电时，这是正常现象。这些传感器通常只在三相电源可用且处于活动状态时才提供数值。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,41 +1,41 @@
 ---
-title: "Gate is closed"
+title: "门已关闭"
 condition: gate.is_closed
 domain: gate
-description: "Tests if one or more gates are closed."
+description: "测试一扇或多扇门是否已关闭。"
 related_conditions:
   - gate.is_open
 ---
 
-The **Gate is closed** condition passes when one or more targeted gates are currently closed. Use it when an automation should continue only after a gate is shut.
+当一扇或多扇目标门当前处于关闭状态时，**门已关闭**条件通过。当自动化应仅在门关闭后才继续时，可使用此条件。
 
-This condition is useful for safety checks and routines that should run only when access is secured, like arming your home or starting irrigation.
+此条件适用于安全检查以及仅应在出入口已受保护时才运行的例行流程，例如给住宅布防或启动灌溉。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Gate is closed**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your gate is in, like your driveway or courtyard. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the gate must have stayed closed before the condition passes.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **门已关闭**。
+5. 选择要检查的内容。在 **按目标**（参见[目标](#targets)）下，选择您的门所在的区域，例如您的车道或庭院。您也可以选择楼层、设备、特定实体或标签。
+6. 在 **通过条件**（参见[行为](#behavior-with-multiple-targets)）下，选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入条件通过前门必须保持关闭的时间长度。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple gates are targeted, controls how results combine. Pick **Any** to pass if at least one targeted gate is closed, or **All** to pass only when every targeted gate is closed.
-For at least:
-  description: How long the gate must have stayed closed before the condition passes.
+通过条件:
+  description: 当以多扇门为目标时，控制结果如何组合。选择 **任意** 表示至少一扇目标门关闭时通过，或选择 **全部** 表示仅当每扇目标门都关闭时才通过。
+至少持续:
+  description: 条件通过前门必须保持关闭的时间长度。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `gate.is_closed`. A basic example looks like this:
+在 YAML 中，将此条件称为 `gate.is_closed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,20 +44,20 @@ condition: |
     entity_id: cover.driveway_gate
 {% endexample %}
 
-This passes when `cover.driveway_gate` is currently closed.
+当 `cover.driveway_gate` 当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple gates are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多扇门为目标时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the gate must have stayed closed before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前门必须保持关闭的时间长度。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,25 +67,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 注意事项
 
-- The target must be a cover entity with the gate device class.
+- 目标必须是具有门设备类别的 cover 实体。
 {% include conditions/unavailable_targets.md entities="gates" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: arm the house at night only when every gate is closed
+### 自动化：仅在每扇门都关闭时于夜间给住宅布防
 
-At bedtime, this automation arms your home only if the driveway gate and courtyard gate are both closed. That keeps you from arming the house while access is still open.
+在就寝时，此自动化仅在车道门和庭院门都关闭时才给住宅布防。这样可以避免在出入口仍然开放时给住宅布防。
 
-- **Trigger**: Time
-- **Condition**: Gate is closed
-   - **Target**: Driveway gate and courtyard gate
-   - **Condition passes if**: All
-- **Action**: Arm alarm away
-  - **Target**: Home alarm
+- **触发器**：时间
+- **条件**：门已关闭
+   - **目标**：车道门和庭院门
+   - **通过条件**：全部
+- **动作**：离家布防报警
+  - **目标**：家庭报警器
 
 {% details "YAML example for arming only after all gates are closed" %}
 
@@ -111,16 +111,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start irrigation only after the side gate has been closed for 5 minutes
+### 自动化：仅在侧门已关闭 5 分钟后启动灌溉
 
-If people often walk through the side gate in the morning, this automation waits until the gate has stayed closed for 5 minutes before it turns on irrigation. That helps avoid spraying someone who is still using the path.
+如果早上经常有人从侧门经过，此自动化会等到门保持关闭 5 分钟后才打开灌溉。这有助于避免喷到仍在使用通道的人。
 
-- **Trigger**: Time
-- **Condition**: Gate is closed
-   - **Target**: Side gate
-   - **For at least**: 00:05:00
-- **Action**: Turn on switch
-  - **Target**: Garden irrigation
+- **触发器**：时间
+- **条件**：门已关闭
+   - **目标**：侧门
+   - **至少持续**：00:05:00
+- **动作**：打开开关
+  - **目标**：花园灌溉
 
 {% details "YAML example for waiting to start irrigation" %}
 

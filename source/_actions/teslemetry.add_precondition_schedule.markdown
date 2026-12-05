@@ -1,62 +1,62 @@
 ---
-title: "Add precondition schedule"
+title: "添加预热计划"
 action: teslemetry.add_precondition_schedule
 domain: teslemetry
-description: "Adds or modifies a preconditioning schedule for the vehicle."
+description: "为车辆添加或修改预热计划。"
 related_actions:
   - teslemetry.remove_precondition_schedule
   - teslemetry.add_charge_schedule
   - teslemetry.set_scheduled_departure
 ---
 
-The **Teslemetry: Add precondition schedule** action creates a location-based preconditioning schedule for your Tesla vehicle, or modifies an existing one. Preconditioning warms the battery for improved performance and warms up or cools down the cabin so the car is comfortable by a set time on the days you choose.
+**Teslemetry: Add precondition schedule** 动作会为您的 Tesla 车辆创建一个基于位置的预热计划，或修改现有计划。预热可以加热电池以提升性能，并加热或冷却座舱，使车辆在您所选日期的指定时间前保持舒适。
 
-Use it to have the cabin ready for your routine, for example preconditioning on weekday mornings before you leave for work. To change an existing schedule, pass its schedule ID.
+您可以用它让座舱为您的日常安排做好准备，例如在工作日早晨出门上班前进行预热。要修改现有计划，请传入其计划 ID。
 
 {% include actions/ui_header.md %}
 
-To add a precondition schedule from an automation or a script:
+要在自动化或脚本中添加预热计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Add precondition schedule**.
-6. Select the **Vehicle** to schedule.
-7. Select the **Days of week** the schedule should run on.
-8. Turn **Enable** on so the schedule is active.
-9. Set the **Precondition time** the vehicle should be ready by.
-10. _Optional_: set the **Location** and a **Name** for the schedule.
-11. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Teslemetry: Add precondition schedule**。
+6. 选择要设置计划的 **车辆**。
+7. 选择计划应在哪些 **星期几** 运行。
+8. 打开 **启用**，使计划生效。
+9. 设置车辆应准备就绪的 **预热时间**。
+10. *可选*：为计划设置 **位置** 和 **名称**。
+11. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to schedule.
+  description: 要设置计划的车辆。
 Days of week:
-  description: The days this schedule runs on. You can select multiple days.
+  description: 此计划运行的日期。您可以选择多天。
 Enable:
-  description: Whether this schedule should be active.
+  description: 此计划是否应处于启用状态。
 Location:
-  description: The approximate location the vehicle must be at to use this schedule. Defaults to your Home Assistant location.
+  description: 车辆必须所处的近似位置才能使用此计划。默认为您的 Home Assistant 位置。
   required: false
 Precondition time:
-  description: The time the vehicle should finish preconditioning, for example 01:05 for 1:05 AM.
+  description: 车辆应完成预热的时间，例如 01:05 表示凌晨 1:05。
 One-time:
-  description: Whether this is a one-time schedule.
+  description: 这是否为一次性计划。
   required: false
 Schedule ID:
-  description: The ID of the schedule. Use an existing ID to modify a schedule.
+  description: 计划的 ID。使用现有 ID 可修改计划。
   required: false
 Name:
-  description: A name for the schedule.
+  description: 计划的名称。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.add_precondition_schedule`. A basic example looks like this:
+在 YAML 中，此动作写作 `teslemetry.add_precondition_schedule`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -73,50 +73,50 @@ action: |
     precondition_time: "07:30"
 {% endexample %}
 
-This preconditions the cabin to be ready by 7:30 AM on weekdays.
+这会使座舱在工作日早上 7:30 前完成预热。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to schedule.
+    要设置计划的车辆 ID。
   required: true
   type: string
 days_of_week:
   description: >
-    The days this schedule runs on. Use the lowercase day names, such as `monday` or `saturday`.
+    此计划运行的日期。使用小写的星期名称，例如 `monday` 或 `saturday`。
   required: true
   type: list
 enable:
   description: >
-    Whether this schedule should be active.
+    此计划是否应处于启用状态。
   required: true
   type: boolean
 location:
   description: >
-    The approximate location the vehicle must be at to use this schedule, as a mapping with `latitude` and `longitude`. Defaults to your Home Assistant location.
+    车辆必须所处的近似位置才能使用此计划，以包含 `latitude` 和 `longitude` 的映射表示。默认为您的 Home Assistant 位置。
   required: false
   type: map
 precondition_time:
   description: >
-    The time the vehicle should finish preconditioning, in `HH:MM` format.
+    车辆应完成预热的时间，格式为 `HH:MM`。
   required: true
   type: string
 id:
   description: >
-    The ID of the schedule. Use an existing ID to modify a schedule.
+    计划的 ID。使用现有 ID 可修改计划。
   required: false
   type: integer
 one_time:
   description: >
-    Whether this is a one-time schedule.
+    这是否为一次性计划。
   required: false
   type: boolean
   default: false
 name:
   description: >
-    A name for the schedule.
+    计划的名称。
   required: false
   type: string
 {% endoptions_yaml %}

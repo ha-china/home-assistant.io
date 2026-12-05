@@ -1,54 +1,54 @@
 ---
-title: "Moisture content changed"
+title: "湿度含量变化"
 trigger: moisture.changed
 domain: moisture
-description: "Triggers when one or more moisture content values change."
+description: "当一个或多个湿度含量值发生变化时触发。"
 related_triggers:
   - moisture.crossed_threshold
   - moisture.detected
   - moisture.cleared
 ---
 
-The **Moisture content changed** trigger fires after a moisture reading changes. Soil moisture in a plant pot drops slowly as the soil dries out, climbs after watering, or hovers in a target zone when conditions are stable. Use the threshold type to filter which changes matter to your automation.
+**湿度含量变化**触发器在湿度读数发生变化后触发。花盆中的土壤湿度会随着土壤变干而缓慢下降，浇水后上升，或在条件稳定时保持在目标区间内。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
-Use **Moisture content changed** to log soil moisture trends, trigger plant watering when the soil becomes too dry, or alert you when a reading shifts in a way that might signal a problem.
+使用**湿度含量变化**来记录土壤湿度趋势、在土壤过于干燥时触发植物浇水，或在读数发生可能预示问题的变化时向你发出警报。
 
 {% include triggers/ui_header.md %}
 
-To use **Moisture content changed** in an automation:
+要在自动化中使用**湿度含量变化**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the moisture sensor (for example, a soil moisture probe). You can also select an area, a device, or a label.
-5. From the triggers shown for that target, select **Moisture content changed**.
-6. Under **Threshold type**, configure what kind of change fires the trigger:
-   - Select **Any change** to fire on any change, regardless of direction or new value.
-   - Select **Above** or **Below** and enter a value to fire only when the new reading is above or below that value.
-   - Select **In range** and enter a lower and upper bound to fire only when the new reading falls inside the range.
-   - Select **Outside range** and enter a lower and upper bound to fire only when the new reading is outside the range.
-   - For each option, you can enter a fixed percentage (0–100%), pick a sensor entity, or a [number helper](/integrations/input_number/) entity as the threshold.
-     - If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择湿度传感器（例如土壤湿度探头）。你也可以选择一个区域、一个设备或一个标签。
+5. 从该目标显示的触发器中，选择**湿度含量变化**。
+6. 在**阈值类型**下，配置哪种类型的变化会触发触发器：
+   - 选择**任意变化**，在任何变化时触发，无论方向或新值如何。
+   - 选择**高于**或**低于**并输入一个值，仅当新读数高于或低于该值时触发。
+   - 选择**在范围内**并输入下限和上限，仅当新读数落在该范围内时触发。
+   - 选择**在范围外**并输入下限和上限，仅当新读数在该范围之外时触发。
+   - 对于每个选项，你可以输入一个固定的百分比（0–100%），选择一个传感器实体，或一个[数字辅助元素](/integrations/input_number/)实体作为阈值。
+     - 如果你还没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which changes fire the trigger:
+    控制哪些变化会触发触发器：
 
-    - **Any change**: fires on any change, regardless of direction or new value.
-    - **Above** or **Below** (exclusive): fires only when the new reading is strictly above or below the threshold. A reading equal to the threshold does not fire the trigger.
-    - **In range** (inclusive): fires when the new reading is between the two bounds. A reading equal to either bound fires the trigger.
-    - **Outside range** (exclusive): fires when the new reading is below the lower bound or above the upper bound. A reading equal to either bound does not fire the trigger.
+    - **任意变化**：在任何变化时触发，无论方向或新值如何。
+    - **高于**或**低于**（不含边界）：仅当新读数严格高于或低于阈值时触发。等于阈值的读数不会触发。
+    - **在范围内**（含边界）：当新读数介于两个边界之间时触发。等于任一边界的读数会触发。
+    - **在范围外**（不含边界）：当新读数低于下限或高于上限时触发。等于任一边界的读数不会触发。
 
-    For each mode you can enter a fixed percentage (0–100%) or reference a sensor entity or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，你可以输入一个固定的百分比（0–100%），或引用一个传感器实体或一个[数字辅助元素](/integrations/input_number/)实体。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Moisture content changed** is referred to as `moisture.changed`. A basic example looks like this:
+在 YAML 中，**湿度含量变化**被称为 `moisture.changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -62,9 +62,9 @@ trigger: |
         number: 25
 {% endexample %}
 
-This fires whenever the soil moisture sensor for the fiddle leaf fig moves to a value below 25%.
+只要琴叶榕的土壤湿度传感器移动到低于 25% 的值，就会触发。
 
-To fire only when the reading stays within a target range:
+要仅在读数保持在目标范围内时触发：
 
 {% example %}
 trigger: |
@@ -82,7 +82,7 @@ trigger: |
         number: 70
 {% endexample %}
 
-To use a number helper as a dynamic threshold that you can adjust without editing the automation:
+要使用数字辅助元素作为动态阈值，无需编辑自动化即可调整：
 
 {% example %}
 trigger: |
@@ -96,44 +96,44 @@ trigger: |
         entity: input_number.plant_dry_threshold
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines which kind of change fires the trigger:
+    一个映射，定义哪种类型的变化会触发触发器：
 
-    - `type: any`: Fires on any moisture change (no additional keys needed).
-    - `type: above` (exclusive): Sets a minimum. Fires when the reading is strictly above `value`. A reading equal to `value` does not fire the trigger. Provide `value` with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: below` (exclusive): Sets a maximum. Fires when the reading is strictly below `value`. A reading equal to `value` does not fire the trigger. Provide `value` with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): Defines a range. Fires when the reading is between `value_min` and `value_max`. Readings equal to either bound fire the trigger. Provide `value_min` and `value_max`, each with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: outside` (exclusive): Defines an outside-range. Fires when the reading is below `value_min` or above `value_max`. Readings equal to either bound do not fire the trigger. Provide `value_min` and `value_max`, each with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
+    - `type: any`：在任何湿度变化时触发（无需其他键）。
+    - `type: above`（不含边界）：设置一个最小值。当读数严格高于 `value` 时触发。等于 `value` 的读数不会触发。`value` 需提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: below`（不含边界）：设置一个最大值。当读数严格低于 `value` 时触发。等于 `value` 的读数不会触发。`value` 需提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（含边界）：定义一个范围。当读数介于 `value_min` 和 `value_max` 之间时触发。等于任一边界的读数会触发。`value_min` 和 `value_max` 各需提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: outside`（不含边界）：定义一个范围外区间。当读数低于 `value_min` 或高于 `value_max` 时触发。等于任一边界的读数不会触发。`value_min` 和 `value_max` 各需提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
   required: true
   type: map
 {% endoptions_yaml %}
 
 {% include triggers/targets.md entity_type="moisture sensor" example="sensor.plant_moisture" %}
 
-## Good to know
+## 值得了解
 
-- This trigger works with sensors that have the **moisture** device class, such as soil moisture probes. For wet/dry leak sensors, use [Moisture detected](/triggers/moisture.detected/) or [Moisture cleared](/triggers/moisture.cleared/) instead.
-- If you use an entity as the threshold, it must use `%` as its unit. If it has a different unit, or no unit, the trigger doesn't react.
-- The threshold type checks only the new value, not the direction of the change. With **Above**, the trigger reacts to every change where the new value is above the threshold, whether the value went up or down. For example, with **Above** 30%, a change from 45% to 35% makes the trigger react. **Below**, **In range**, and **Outside range** work the same way.
-- Use **Any change** to fire on every change regardless of direction or where the new value lands.
-- To react only when moisture first crosses a specific level, use [Moisture content crossed threshold](/triggers/moisture.crossed_threshold/) instead.
+- 此触发器适用于具有 **moisture** 设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/triggers/moisture.detected/)或[湿度消除](/triggers/moisture.cleared/)。
+- 如果你使用实体作为阈值，其实体必须使用 `%` 作为单位。如果单位不同或没有单位，触发器不会响应。
+- 阈值类型只检查新值，而不检查变化的方向。使用**高于**时，只要新值高于阈值，无论数值是上升还是下降，触发器都会响应。例如，使用**高于** 30% 时，从 45% 变为 35% 会使触发器响应。**低于**、**在范围内**和**在范围外**的工作方式相同。
+- 使用**任意变化**可在每次变化时触发，无论方向或新值落在何处。
+- 要仅在湿度首次越过特定水平时响应，请改用[湿度含量越过阈值](/triggers/moisture.crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: water a plant when its soil dries out
+### 自动化：当土壤变干时给植物浇水
 
-When the soil moisture for a houseplant drops below 25%, briefly turn on a smart plug connected to a small pump to water it.
+当室内植物的土壤湿度降至 25% 以下时，短暂打开连接到小型水泵的智能插座来浇水。
 
-- **Trigger**: Moisture content changed
-  - **Target**: Soil moisture sensor
-  - **Threshold type**: Below 25%
-- **Action**: Turn on switch (the watering pump)
+- **触发器**：湿度含量变化
+  - **目标**：土壤湿度传感器
+  - **阈值类型**：低于 25%
+- **动作**：打开开关（浇水水泵）
 
 {% details "YAML example for an automatic plant watering" %}
 

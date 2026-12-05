@@ -1,39 +1,39 @@
 ---
-title: "Activate timer mode"
+title: "激活定时器模式"
 action: watts.activate_timer_mode
 domain: watts
-description: "Set a thermostat to timer mode with a target temperature and duration."
+description: "将温控器设置为定时器模式，并指定目标温度和持续时间。"
 ---
 
-The **Watts Vision +: Activate timer mode** action sets a Watts Vision + thermostat to **Timer** mode with a target temperature and duration. When the timer expires, the thermostat returns to its previous mode.
+**Watts Vision +: 激活定时器模式**动作将 Watts Vision + 温控器设置为**定时器（Timer）**模式，并指定目标温度和持续时间。定时器到期后，温控器会恢复到之前的模式。
 
-Use it when you want a temporary temperature boost, for example, to warm up a bathroom before a shower.
+当您想要临时提升温度时可以使用它，例如在淋浴前预热浴室。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Watts Vision +: Activate timer mode**.
-6. Select the climate entity you want to control.
-7. Set the **Temperature** and **Duration**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Watts Vision +: 激活定时器模式**。
+6. 选择您要控制的气候实体。
+7. 设置**温度**和**持续时间**。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Temperature:
-  description: Target temperature to hold while the timer is active.
+  description: 定时器激活期间保持的目标温度。
 Duration:
-  description: Duration of the timer in minutes (1–1440).
+  description: 定时器的持续时间，单位为分钟（1–1440）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `watts.activate_timer_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `watts.activate_timer_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,45 +45,45 @@ action: |
     duration: 90
 {% endexample %}
 
-This sets the living room thermostat to 21.5°C for 90 minutes, then returns to its previous mode.
+这会将客厅温控器设置为 21.5°C 并持续 90 分钟，然后恢复到之前的模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 temperature:
   description: >
-    Target temperature to hold while the timer is active.
+    定时器激活期间保持的目标温度。
   required: true
   type: float
 duration:
   description: >
-    Duration of the timer in minutes. Accepts a value between 1 and 1440.
+    定时器的持续时间，单位为分钟。接受 1 到 1440 之间的值。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Watts Vision thermostat" example="climate.living_room_thermostat" %}
 
-## Good to know
+## 了解更多
 
-- When the timer expires, the thermostat automatically returns to its previous mode.
-- The maximum duration is 1440 minutes (24 hours).
+- 定时器到期后，温控器会自动恢复到之前的模式。
+- 最大持续时间为 1440 分钟（24 小时）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: warm up the bathroom before a morning shower
+### 自动化：早晨淋浴前预热浴室
 
-Every weekday morning, boost the bathroom thermostat to a comfortable temperature for 30 minutes.
+每个工作日早晨，将浴室温控器提升到舒适温度并持续 30 分钟。
 
-- **Trigger**: Time: 06:30 on weekdays
-- **Action**: Watts Vision +: Activate timer mode
-   - **Target**: Bathroom thermostat
-   - **Temperature**: 23
-   - **Duration**: 30
+- **触发器**：时间：工作日 06:30
+- **动作**：Watts Vision +: 激活定时器模式
+   - **目标**：浴室温控器
+   - **温度**：23
+   - **持续时间**：30
 
-{% details "YAML example for a morning bathroom warm-up" %}
+{% details "早晨浴室预热的 YAML 示例" %}
 
 {% example %}
 automation: |

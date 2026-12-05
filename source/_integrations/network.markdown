@@ -1,26 +1,26 @@
 ---
-description: Network configuration for Home Assistant
+description: Home Assistant 的网络配置
 ha_release: 2021.6
 ha_domain: network
 ---
 
-The **Network configuration** {% term integration %} provides network configuration for integrations such as [Zeroconf](/integrations/zeroconf/). It is managed by going to **{% my network title="Settings > System > Network" %}**. To change the hostname, the IP address, or the Wi-Fi network on {% term "Home Assistant Operating System" %}, refer to [Network](/docs/configuration/network/).
+**网络配置**（Network configuration）{% term integration %} 为 [Zeroconf](/integrations/zeroconf/) 等集成提供网络配置。可以通过 **{% my network title="Settings > System > Network" %}** 进行管理。要在 {% term "Home Assistant Operating System" %} 上更改主机名、IP 地址或 Wi-Fi 网络，请参阅 [Network](/docs/configuration/network/)。
 
 **{% my general badge %}**
 
-## Auto detection
+## 自动检测
 
-Auto detection is based on the system routing next hop for the mDNS broadcast address (`224.0.0.251`).
+自动检测基于 mDNS 广播地址（`224.0.0.251`）的系统路由下一跳。
 
-If the next-hop has non-loopback, non-link-local, non-multicast addresses, auto detection will use the interface that corresponds to the next-hop (commonly referred to as the default interface).
+如果下一跳具有非回环、非链路本地、非多播的地址，自动检测将使用与该下一跳对应的接口（通常称为默认接口）。
 
-If the next-hop cannot be detected or is a loopback address, auto detection will use all interfaces with non-loopback, non-link-local, non-multicast addresses. 
+如果无法检测到下一跳，或者下一跳是回环地址，自动检测将使用所有具有非回环、非链路本地、非多播地址的接口。
 
-## Configuration
+## 配置
 
-This integration is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
+默认情况下，此集成处于启用状态，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
-Add the following section to your {% term "`configuration.yaml`" %} file:
+将以下部分添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry

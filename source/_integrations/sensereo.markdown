@@ -1,6 +1,6 @@
 ---
 title: Sensereo
-description: Control your Sensereo Matter devices using the Matter integration.
+description: 通过 Matter 集成控制您的 Sensereo Matter 设备。
 ha_release: 2026.5
 ha_iot_class: Local Push
 ha_categories:
@@ -17,6 +17,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://sensereo.com/" %}
 
-## Works with Home Assistant certified devices
+## 经 Works with Home Assistant 认证的设备
 
 {% include integrations/device_list.html brand="sensereo" %}

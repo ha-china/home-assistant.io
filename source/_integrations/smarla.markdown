@@ -1,52 +1,52 @@
 ---
-description: Instructions on connecting Swing2Sleep Smarla to Home Assistant.
+description: 将 Swing2Sleep Smarla 连接到 Home Assistant 的说明。
 ha_release: 2025.6
 ha_domain: smarla
 ---
 
-The **Swing2Sleep Smarla** {% term integration %} enables Home Assistant to integrate [Swing2Sleep](https://swing2sleep.de) (Smarla) motorized cradles. This integration will allow you to control your Smarla device.
+**Swing2Sleep Smarla** {% term integration %} 集成（integration）让 Home Assistant 能够集成 [Swing2Sleep](https://swing2sleep.de)（Smarla）电动摇篮。此集成将允许您控制您的 Smarla 设备。
 
-## Requirements
+## 前提条件
 
-- Swing2Sleep Smarla device with Version 1.6.X or later.
-- Swing2Sleep app.
-- Internet connectivity.
+- Swing2Sleep Smarla 设备，版本为 1.6.X 或更高。
+- Swing2Sleep 应用程序。
+- 互联网连接。
 
-## Registration
+## 注册
 
-1. Follow the instructions in the Swing2Sleep app.
-2. Connect the device to your Wi-Fi network.
-3. Follow the steps for **Configuration** until the access token field appears
-4. In the Swing2Sleep app, generate an access token under **Settings**.
-5. Copy the access token and continue with the **Configuration**.
+1. 按照 Swing2Sleep 应用程序中的说明操作。
+2. 将设备连接到您的 Wi-Fi 网络。
+3. 按照**配置**的步骤操作，直到出现访问令牌字段。
+4. 在 Swing2Sleep 应用程序中，在**设置**下生成一个访问令牌。
+5. 复制该访问令牌，然后继续进行**配置**。
 
 {% include integrations/config_flow.md %}
 
-## Provided entities
+## 提供的实体
 
-The **Swing2Sleep Smarla** integration provides one `switch` entity for each configured Smarla device as its main feature, allowing you to toggle the cradle's oscillation.
-The firmware of each device can be monitored and updated through an `update` entity available on the device page.
+**Swing2Sleep Smarla** 集成为每个已配置的 Smarla 设备提供一个 `switch` 实体（entity）作为其主要功能，允许您切换摇篮的摆动。
+每个设备的固件可以通过设备页面上的 `update` 实体进行监控和更新。
 
-Additionally, the integration sets up the following entities:
+此外，该集成还会创建以下实体：
 
-- **Switches**
-  - `Smart mode`: Enables or disables automatic intensity control.
-- **Numbers**
-  - `Intensity`: Sets the intensity level (range: `0` to `100`).
-- **Sensors**
-  - `Amplitude`: Displays the current measured amplitude of the oscillation.
-  - `Period`: Displays the current measured period of the oscillation.
-  - `Activity`: Displays the current measured activity level.
-  - `Spring status`: Displays the current status of the installed spring set on the cradle.
-  - `Swing count`: Displays the total number of swings.
-  - `Total swing time`: Displays the total swing time in seconds.
-- **Buttons**
-  - `Send diagnostics`: Triggers a one-time event to send diagnostic data to the manufacturer.
+- **开关（Switches）**
+  - `Smart mode`：启用或禁用自动强度控制。
+- **数字（Numbers）**
+  - `Intensity`：设置强度级别（范围：`0` 到 `100`）。
+- **传感器（Sensors）**
+  - `Amplitude`：显示当前测量的摆动幅度。
+  - `Period`：显示当前测量的摆动周期。
+  - `Activity`：显示当前测量的活动水平。
+  - `Spring status`：显示摇篮上已安装弹簧组的当前状态。
+  - `Swing count`：显示摆动的总次数。
+  - `Total swing time`：显示总摆动时间（以秒为单位）。
+- **按钮（Buttons）**
+  - `Send diagnostics`：触发一次性事件，将诊断数据发送给制造商。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the Swing2Sleep app and remove the "Home Assistant" entry under **Settings** > **Connected devices** as well.
+删除集成后，请前往 Swing2Sleep 应用程序，在**设置** > **已连接的设备**下同样移除“Home Assistant”条目。

@@ -1,46 +1,46 @@
 ---
-title: "Humidifier is in mode"
+title: "加湿器处于某模式"
 condition: humidifier.is_mode
 domain: humidifier
-description: "Tests if one or more humidifiers are set to a specific mode."
+description: "检查一个或多个加湿器是否设置为特定模式。"
 related_conditions:
   - humidifier.is_on
   - humidifier.is_humidifying
   - humidifier.is_drying
 ---
 
-The **Humidifier is in mode** condition passes when a humidifier {% term entity %} is set to a specific operating mode. Modes are device-specific and typically include options like **Normal**, **Eco**, **Sleep**, **Auto**, or **Baby**, though the exact modes available depend on your device. Use **Humidifier is in mode** to have an automation run only when the humidifier is set to a specific mode. For example, to skip a scene change if the humidifier is already in sleep mode.
+当加湿器 {% term entity %} 设置为特定运行模式时，**加湿器处于某模式** 条件通过。模式因设备而异，通常包括 **Normal**、**Eco**、**Sleep**、**Auto** 或 **Baby** 等选项，但具体可用模式取决于你的设备。使用 **加湿器处于某模式** 可以让自动化仅在加湿器设置为特定模式时运行。例如，如果加湿器已经处于睡眠模式，则跳过场景切换。
 
-When you target more than one humidifier, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted humidifier to be in the selected mode, or demand that all of them are.
+当你指定多个加湿器时，条件的 **条件通过如果** 选项控制如何合并检查结果。你可以要求任一目标加湿器处于所选模式，或要求所有目标加湿器都处于所选模式。
 
 {% include conditions/ui_header.md %}
 
-To use **Humidifier is in mode** in an automation:
+要在自动化中使用 **加湿器处于某模式**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Humidifier is in mode**.
-6. Under **Mode**, select one or more modes to check for. Only modes available on the targeted device are shown.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple humidifiers are targeted.
-8. Under **For at least**, set how long the humidifier must have been in the selected mode before the condition passes. Leave it at zero to pass immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分，选择 **添加条件**。
+4. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择加湿器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **加湿器处于某模式**。
+6. 在 **模式** 下，选择一个或多个要检查的模式。仅显示目标设备上可用的模式。
+7. 在 **条件通过如果** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Any** 或 **All**，以控制指定多个加湿器时检查的行为方式。
+8. 在 **至少持续** 下，设置加湿器必须处于所选模式多长时间后条件才通过。保持为零则立即通过。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Mode:
-  description: The mode or modes to check for. Only the modes available on the targeted device are shown. Typical modes include **Normal**, **Eco**, **Not home**, **Boost**, **Comfort**, **Home**, **Sleep**, **Auto**, and **Baby**, though the exact modes depend on your device.
-Condition passes if:
-  description: When multiple humidifiers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted humidifier is in the selected mode, or **All** to pass only when every targeted humidifier is in the selected mode. Default is **Any**.
-For at least:
-  description: How long the humidifier must have been continuously in the selected mode before the condition passes. Default is `0` (passes immediately).
+模式:
+  description: 要检查的一个或多个模式。仅显示目标设备上可用的模式。典型模式包括 **Normal**、**Eco**、**Not home**、**Boost**、**Comfort**、**Home**、**Sleep**、**Auto** 和 **Baby**，但具体模式取决于你的设备。
+条件通过如果:
+  description: 当指定多个加湿器时，控制如何合并结果。选择 **Any** 表示只要至少一个目标加湿器处于所选模式就通过，选择 **All** 表示仅当所有目标加湿器都处于所选模式时才通过。默认是 **Any**。
+至少持续:
+  description: 加湿器必须连续处于所选模式多长时间后条件才通过。默认是 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Humidifier is in mode** is referred to as `humidifier.is_mode`. A basic example looks like this:
+在 YAML 中，**加湿器处于某模式** 被称为 `humidifier.is_mode`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -51,9 +51,9 @@ condition: |
     mode: "sleep"
 {% endexample %}
 
-This passes when the bedroom humidifier is currently set to sleep mode.
+当卧室加湿器当前设置为睡眠模式时，该条件通过。
 
-To check for any one of several modes:
+要检查多个模式中的任意一个：
 
 {% example %}
 condition: |
@@ -66,23 +66,23 @@ condition: |
       - "eco"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
   description: >
-    The mode or modes to check for. Accepts a single mode string or a list of modes. Typical modes include `normal`, `eco`, `away`, `boost`, `comfort`, `home`, `sleep`, `auto`, and `baby`, though the exact modes available depend on your device.
+    要检查的一个或多个模式。接受单个模式字符串或模式列表。典型模式包括 `normal`、`eco`、`away`、`boost`、`comfort`、`home`、`sleep`、`auto` 和 `baby`，但具体可用模式取决于你的设备。
   required: false
   type: [string, list]
 behavior:
   description: >
-    When multiple humidifiers are targeted, controls how results combine. Accepts `all` or `any`.
+    当指定多个加湿器时，控制如何合并结果。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the humidifier must have been continuously in the selected mode before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须连续处于所选模式多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有接受的格式，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -92,31 +92,31 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target humidifier must support modes.
-- The available modes depend entirely on the device. Check your humidifier's documentation or the entity's attributes in Home Assistant to see which modes are supported.
-- This condition checks the mode the humidifier is _currently set to_, not whether it is actively running in that mode.
-- To check general on/off state instead, use [Humidifier is on](/conditions/humidifier.is_on/).
+- 目标加湿器必须支持模式。
+- 可用模式完全取决于设备。请查看加湿器的文档或 Home Assistant 中实体的属性，以了解支持哪些模式。
+- 此条件检查加湿器*当前设置*的模式，而不是它是否正在该模式下主动运行。
+- 要改为检查一般的开/关状态，请使用[加湿器已开启](/conditions/humidifier.is_on/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: skip the night scene if sleep mode is already active
+### 自动化：如果睡眠模式已激活，则跳过夜间场景
 
-When you press the bedtime button, activate the night  {% term scene %}. But if the bedroom humidifier is already in sleep mode, skip the scene because the room is clearly already set up for rest.
+当你按下就寝按钮时，激活夜间 {% term scene %}。但如果卧室加湿器已经处于睡眠模式，则跳过该场景，因为房间显然已经为休息做好了准备。
 
-- **Trigger**: State changed: Bedtime button pressed
-- **Condition**: Not
-  - **Condition**: Humidifier is in mode
-    - **Target**: Bedroom humidifier
-    - **Mode**: Sleep
-    - **Condition passes if**: Any
-- **Action**: Activate scene
-  - **Target**: Bedroom night scene
+- **触发器**：状态变化：就寝按钮被按下
+- **条件**：非
+  - **条件**：加湿器处于某模式
+    - **目标**：卧室加湿器
+    - **模式**：Sleep
+    - **条件通过如果**：Any
+- **动作**：激活场景
+  - **目标**：卧室夜间场景
 
-{% details "YAML example for skipping the night scene in sleep mode" %}
+{% details "在睡眠模式下跳过夜间场景的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to set up speech-to-text (STT) with Home Assistant.
+description: 有关如何在 Home Assistant 中设置语音转文字（STT）的说明。
 ha_release: '0.102'
 ha_domain: stt
 related:
   - url: https://support.nabucasa.com/hc/articles/29718084245149
-    title: Home Assistant Link speech-to-text service
+    title: Home Assistant Link 语音转文字服务
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Setting up a voice assistant with Home Assistant Link
+    title: 使用 Home Assistant Link 设置语音助手
   - docs: /voice_control/voice_remote_local_assistant/
-    title: Setting up a local voice assistant
+    title: 设置本地语音助手
   - docs: /voice_control/builtin_sentences/
-    title: Supported sentences to use with Assist
+    title: 可与 Assist 配合使用的受支持语句
   - docs: /integrations/?cat=speech-to-text
-    title: Integrations that use the speech-to-text integration
+    title: 使用语音转文字集成的集成
 ---
 
-A speech-to-text (STT) entity allows other integrations or applications to stream speech data to the STT API and get text back.
+语音转文字（STT）实体允许其他集成或应用程序将语音数据流式传输到 STT API 并获取返回的文字。
 
 {% include integrations/building_block_integration.md %}
 
-## Speech-to-text states
+## 语音转文字状态
 
-The {% term state %} of a speech-to-text entity is a timestamp showing the date and time when the entity was last used to process speech. Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123456+00:00`. The Home Assistant interface shows it in your local date and time format.
+语音转文字实体的{% term 状态 %}是一个时间戳，显示该实体最后一次用于处理语音的日期和时间。Home Assistant 以 UTC 格式存储该时间戳，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可能具有以下状态。每一项都显示了界面标签，其后是存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：该实体当前不可用。
+- **未知**（`unknown`）：状态尚未可知。

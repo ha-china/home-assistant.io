@@ -1,41 +1,41 @@
 ---
-title: "Switch is off"
+title: "开关处于关闭状态"
 condition: switch.is_off
 domain: switch
-description: "Tests if one or more switches are off."
+description: "测试一个或多个开关是否处于关闭状态。"
 related_conditions:
   - switch.is_on
 ---
 
-The **Switch is off** condition is useful when an automation should continue only if a switch is not currently activated. Use it to avoid sending repeated off commands, prevent starting a device that is already powered down, or only act when a power plug is known to be off.
+当自动化应仅在开关当前未开启时才继续执行时，**开关处于关闭状态**条件非常有用。使用它可以避免发送重复的关闭命令、防止启动已经断电的设备，或仅在已知电源插头处于关闭状态时才执行操作。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the switch you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Switch is off**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the switch must have been off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择要检查的开关。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择 **开关处于关闭状态**。
+6. 在 **条件满足条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置开关必须已关闭多长时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple switches are targeted, controls whether **Any** targeted switch must be off or **All** targeted switches must be off.
+  description: 当目标为多个开关时，控制是 **任意** 一个目标开关必须关闭，还是 **所有** 目标开关都必须关闭。
   required: false
 For at least:
-  description: How long the switch must have been off for the condition to pass. The default is `0` (no minimum duration).
+  description: 开关必须已关闭多长时间条件才能通过。默认值为 `0`（无最短持续时间要求）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `switch.is_off`. A basic example looks like this:
+在 YAML 中，此条件写作 `switch.is_off`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,18 +44,18 @@ condition: |
     entity_id: switch.porch_light
 {% endexample %}
 
-This passes when `switch.porch_light` is off.
+当 `switch.porch_light` 处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple switches are targeted, controls whether `any` or `all` targeted switches must be off.
+  description: 当目标为多个开关时，控制是 `any`（任意）还是 `all`（所有）目标开关必须关闭。
   required: false
   type: string
   default: any
 for:
-  description: How long the switch must have been off for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 开关必须已关闭多长时间条件才能通过。接受持续时间字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,25 +65,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- You can use switch entities and [toggle helpers](/integrations/input_boolean/) (`input_boolean`) as [targets](/docs/automation/targets/).
+- 你可以使用开关实体和[开关辅助元素（toggle helper）](/integrations/input_boolean/)（`input_boolean`）作为[目标](/docs/automation/targets/)。
 {% include conditions/unavailable_targets.md entities="switches" %}
-- To check for the opposite state, use [Switch is on](/conditions/switch.is_on/).
+- 要检查相反的状态，请使用[开关处于开启状态](/conditions/switch.is_on/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: start the coffee machine in the morning only if it is off
+### 自动化：仅在咖啡机关闭时于早晨启动咖啡机
 
-When your morning routine runs, this avoids sending another start command if the coffee machine's power plug is already on.
+当你的早晨例程运行时，如果咖啡机的电源插头已经开启，这将避免发送另一个启动命令。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Switch is off
-  - **Target**: Coffee machine power plug
-- **Action**: Turn on switch
-  - **Target**: Coffee machine power plug
+- **触发器**：时间：07:00
+- **条件**：开关处于关闭状态
+  - **目标**：咖啡机电源插头
+- **动作**：开启开关
+  - **目标**：咖啡机电源插头
 
 {% details "YAML example for a morning coffee start" %}
 

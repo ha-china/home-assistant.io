@@ -1,52 +1,52 @@
 ---
-description: Connect your SEKO PoolDose water treatment system to Home Assistant.
+description: 将您的 SEKO PoolDose 水处理系统连接到 Home Assistant。
 ha_release: '2025.9'
 ha_domain: pooldose
 ---
 
-The **SEKO PoolDose** {% term integration %} connects a [SEKO](https://www.seko.com/) water treatment system with Home Assistant. SEKO is a manufacturer of various monitoring and control devices for pools and spas.
+**SEKO PoolDose** {% term integration %} 将 [SEKO](https://www.seko.com/) 水处理系统连接到 Home Assistant。SEKO 是一家为泳池和水疗设备制造各种监测与控制装置的厂商。
 
-This integration uses an undocumented local HTTP API. It provides live readings for pool sensors such as temperature, pH, ORP/Redox, alarm status, relay states, as well as configuration parameters.
+此集成使用未公开的本地 HTTP API。它提供泳池传感器的实时读数，例如温度、pH、ORP/Redox、报警状态、继电器状态以及配置参数。
 
-## Prerequisites
+## 前提条件
 
-1. Install and set up the PoolDose device according to its user manual.
-   1. In particular, connect the device to your Wi-Fi network.
-   2. Identify the IP address or hostname of the device.
-2. Browse to the IP address or hostname. Use HTTP and port 80.
-   1. Log in to the web interface.
-   2. Verify that sensor data is displayed, such as water temperature or pH values shown as gauges.
-   3. Deactivate the device password, that is, set it to 0000.
-3. Optional: Block the device’s internet access to guarantee fully local operation and prevent potentially breaking firmware updates.
+1. 按照用户手册安装并设置 PoolDose 设备。
+   1. 特别是，将设备连接到您的 Wi-Fi 网络。
+   2. 确定设备的 IP 地址或主机名。
+2. 浏览到该 IP 地址或主机名。使用 HTTP 和端口 80。
+   1. 登录到 Web 界面。
+   2. 验证传感器数据是否显示，例如以仪表形式显示的水温或 pH 值。
+   3. 停用设备密码，即将其设置为 0000。
+3. 可选：阻止设备的互联网访问，以保证完全本地运行，并防止可能造成破坏的固件更新。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The IP address or hostname of your device. Identify this in the web interface of the device or of your router.
+  description: 您设备的 IP 地址或主机名。可在设备或路由器的 Web 界面中找到。
 {% endconfiguration_basic %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} data from the device every 10 minutes (600 seconds) by default. This polling interval is configured to balance data freshness with device stability:
+此集成默认每 10 分钟（600 秒）从设备{% term polling polls %}一次数据。此轮询间隔经过配置，以在数据新鲜度与设备稳定性之间取得平衡：
 
-- The device does not support frequent requests and may become unstable with shorter intervals
-- Physical water treatment values typically change slowly and do not require frequent monitoring
-- This interval provides adequate monitoring for pool water management while maintaining device reliability
+- 设备不支持频繁请求，较短的间隔可能导致其变得不稳定
+- 物理水处理数值通常变化缓慢，不需要频繁监测
+- 此间隔可为泳池水管理提供足够的监测，同时保持设备可靠性
 
-### Update and write behavior
+### 更新与写入行为
 
-Parallel reads for read-only values are avoided and write operations are serialized (one value at a time). This reduces load on the device's limited hardware and prevents race conditions.
+避免对只读值进行并行读取，写入操作会串行执行（一次一个值）。这减少了设备有限硬件的负载，并防止竞态条件。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+已知此集成支持以下设备：
 
 - SEKO PoolDose Double
 - SEKO PoolDose Double Spa
@@ -59,143 +59,143 @@ The following devices are known to be supported by the integration:
 - KEMI DOSE AQUAVIVA pH-ORP
 - KEMI DOSE AQUAVIVA pH-ORP-CL
 
-## Supported functionality
+## 支持的功能
 
-This integration provides the following entities.
+此集成提供以下实体。
 
-### Binary sensors
+### 二元传感器
 
-- **Recirculation pump alarm**: Recirculation pump issue.
-- **pH tank level alarm**: Low pH dosing solution level.
-- **ORP tank level alarm**: Low ORP dosing solution level.
-- **Chlorine tank level alarm**: Low chlorine dosing solution level.
-- **Flow rate alarm**: Water flow issues.
-- **pH overfeed alarm**: Excessive pH dosing detected.
-- **pH overfeed alarm alternative**: Alternative pH overfeed alarm.
-- **pH too low**: pH level too low.
-- **pH too high**: pH level too high.
-- **ORP overfeed alarm**: Excessive ORP dosing detected.
-- **ORP overfeed alarm alternative**: Alternative ORP overfeed alarm.
-- **Chlorine overfeed alarm**: Excessive chlorine dosing detected.
-- **Chlorine overfeed alarm alternative**: Alternative chlorine overfeed alarm.
-- **Chlorine too low (ORP)**: Chlorine concentration too low based on ORP readings.
-- **Chlorine too high (ORP)**: Chlorine concentration too high based on ORP readings.
-- **Chlorine too high**: Chlorine concentration too high.
-- **Alarm relay**: Main alarm relay state.
-- **Auxiliary relay 1**: Auxiliary relay 1 output state.
-- **Auxiliary relay 2**: Auxiliary relay 2 output state.
-- **Auxiliary relay 3**: Auxiliary relay 3 output state.
-- **Water too cold**: Water temperature too cold.
-- **Water too hot**: Water temperature too hot.
-- **System standby**: System in standby mode.
-- **Circulation pump monitoring**: Whether the controller monitors the pool circulation pump while dosing.
-- **Power-on delay**: Whether to apply a safety delay after the device powers on before enabling pumps and dosing control.
-- **Flow delay**: Whether to apply a delay after water flow is detected before starting dosing, to let circulation stabilize.
+- **循环泵报警**：循环泵问题。
+- **pH 罐液位报警**：pH 投加液液位过低。
+- **ORP 罐液位报警**：ORP 投加液液位过低。
+- **氯罐液位报警**：氯投加液液位过低。
+- **流量报警**：水流问题。
+- **pH 过量投加报警**：检测到 pH 投加过量。
+- **pH 过量投加报警替代**：替代的 pH 过量投加报警。
+- **pH 过低**：pH 水平过低。
+- **pH 过高**：pH 水平过高。
+- **ORP 过量投加报警**：检测到 ORP 投加过量。
+- **ORP 过量投加报警替代**：替代的 ORP 过量投加报警。
+- **氯过量投加报警**：检测到氯投加过量。
+- **氯过量投加报警替代**：替代的氯过量投加报警。
+- **氯过低（ORP）**：基于 ORP 读数的氯浓度过低。
+- **氯过高（ORP）**：基于 ORP 读数的氯浓度过高。
+- **氯过高**：氯浓度过高。
+- **报警继电器**：主报警继电器状态。
+- **辅助继电器 1**：辅助继电器 1 输出状态。
+- **辅助继电器 2**：辅助继电器 2 输出状态。
+- **辅助继电器 3**：辅助继电器 3 输出状态。
+- **水温过低**：水温过低。
+- **水温过高**：水温过高。
+- **系统待机**：系统处于待机模式。
+- **循环泵监测**：控制器在投加时是否监测泳池循环泵。
+- **通电延迟**：是否在设备通电后、启用泵和投加控制前应用安全延迟。
+- **流量延迟**：是否在检测到水流后、开始投加前应用延迟，以便循环稳定。
 
-### Sensors
+### 传感器
 
-- **Temperature**: Water temperature.
-  - **Unit**: °C, °F
-- **pH**: pH value.
-- **ORP**: Current ORP (Redox) value.
-  - **Unit**: mV
-- **Chlorine**: Chlorine concentration.
-  - **Unit**: ppm
-- **Flow rate**: Water flow rate.
-  - **Unit**: L/s, m³/h
-- **pH type dosing**: Type of pH dosing being used.
-  - **Values**: pH+, pH-
-- **Peristaltic pH dosing**: pH peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed
-- **Overfeed alert pH time**: Time threshold for pH overfeed alerts.
-  - **Unit**: min
-- **ORP type dosing**: Type of ORP dosing being used.
-  - **Values**: Low, High
-- **Peristaltic ORP dosing**: ORP peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed
-- **Chlorine type dosing**: Type of chlorine dosing being used.
-  - **Values**: Low, High
-- **Peristaltic chlorine dosing**: Chlorine peristaltic dosing mode.
-  - **Values**: Off, Proportional, On/Off, Timed, Cycle
-- **Overfeed alert ORP time**: Time threshold for ORP overfeed alerts.
-  - **Unit**: min
-- **pH calibration type**: Type of pH calibration being used.
-  - **Values**: Off, Reference, 1 point, 2 points
-- **pH calibration offset**: pH calibration offset value.
-  - **Unit**: mV
-- **pH calibration slope**: pH calibration slope value.
-  - **Unit**: mV
-- **ORP calibration type**: Type of ORP calibration being used.
-  - **Values**: Off, Reference, 1 point
-- **ORP calibration offset**: ORP calibration offset value.
-  - **Unit**: mV
-- **ORP calibration slope**: ORP calibration slope value.
-  - **Unit**: mV
-- **Totalizer**: Total water volume accumulated.
-  - **Unit**: L, m³
-- **Device configuration**: Overall water treatment configuration that defines which measurements and dosing channels are active.
-  - **Values**: pH+ORP (control pH and ORP only), pH+ORP+Chlorine (control pH, ORP, and an additional chlorine dosing channel)
-- **Temperature unit**: Temperature measurement unit.
-  - **Values**: Celsius, Fahrenheit
+- **温度**：水温。
+  - **单位**：°C、°F
+- **pH**：pH 值。
+- **ORP**：当前 ORP（Redox）值。
+  - **单位**：mV
+- **氯**：氯浓度。
+  - **单位**：ppm
+- **流量**：水流量。
+  - **单位**：L/s、m³/h
+- **pH 投加类型**：所使用的 pH 投加类型。
+  - **值**：pH+、pH-
+- **蠕动 pH 投加**：pH 蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时
+- **pH 过量投加报警时间**：pH 过量投加报警的时间阈值。
+  - **单位**：min
+- **ORP 投加类型**：所使用的 ORP 投加类型。
+  - **值**：低、高
+- **蠕动 ORP 投加**：ORP 蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时
+- **氯投加类型**：所使用的氯投加类型。
+  - **值**：低、高
+- **蠕动氯投加**：氯蠕动投加模式。
+  - **值**：关闭、比例、开/关、定时、循环
+- **ORP 过量投加报警时间**：ORP 过量投加报警的时间阈值。
+  - **单位**：min
+- **pH 校准类型**：所使用的 pH 校准类型。
+  - **值**：关闭、参考、1 点、2 点
+- **pH 校准偏移**：pH 校准偏移值。
+  - **单位**：mV
+- **pH 校准斜率**：pH 校准斜率值。
+  - **单位**：mV
+- **ORP 校准类型**：所使用的 ORP 校准类型。
+  - **值**：关闭、参考、1 点
+- **ORP 校准偏移**：ORP 校准偏移值。
+  - **单位**：mV
+- **ORP 校准斜率**：ORP 校准斜率值。
+  - **单位**：mV
+- **总量计**：累计的总水量。
+  - **单位**：L、m³
+- **设备配置**：整体水处理配置，定义哪些测量和投加通道处于活动状态。
+  - **值**：pH+ORP（仅控制 pH 和 ORP）、pH+ORP+氯（控制 pH、ORP 以及一个额外的氯投加通道）
+- **温度单位**：温度测量单位。
+  - **值**：摄氏度、华氏度
 
-### Numbers
+### 数字
 
-- **pH target**: Target pH value for automatic dosing control.
-- **ORP target**: Target ORP (Redox) value for automatic dosing control.
-  - **Unit**: mV
-- **Chlorine target**: Target chlorine concentration for automatic dosing control.
-  - **Unit**: ppm
-- **pH overfeed alarm lower limit**: Lower threshold for pH overfeed detection.
-- **pH overfeed alarm upper limit**: Upper threshold for pH overfeed detection.
-- **ORP overfeed alarm lower limit**: Lower threshold for ORP overfeed detection.
-  - **Unit**: mV
-- **ORP overfeed alarm upper limit**: Upper threshold for ORP overfeed detection.
-  - **Unit**: mV
-- **Chlorine overfeed alarm lower limit**: Lower threshold for chlorine overfeed detection.
-  - **Unit**: ppm
-- **Chlorine overfeed alarm upper limit**: Upper threshold for chlorine overfeed detection.
-  - **Unit**: ppm
-- **pH dosing off-time**: Pause duration between pH dosing cycles.
-  - **Unit**: s
-- **ORP dosing off-time**: Pause duration between ORP dosing cycles.
-  - **Unit**: s
-- **Chlorine dosing off-time**: Pause duration between chlorine dosing cycles.
-  - **Unit**: s
-- **Power-on delay timer**: Delay after power-on before dosing starts.
-  - **Unit**: s
-- **Flow delay timer**: Delay after flow detection before dosing starts.
-  - **Unit**: s
+- **pH 目标**：用于自动投加控制的目标 pH 值。
+- **ORP 目标**：用于自动投加控制的目标 ORP（Redox）值。
+  - **单位**：mV
+- **氯目标**：用于自动投加控制的目标氯浓度。
+  - **单位**：ppm
+- **pH 过量投加报警下限**：pH 过量投加检测的下限阈值。
+- **pH 过量投加报警上限**：pH 过量投加检测的上限阈值。
+- **ORP 过量投加报警下限**：ORP 过量投加检测的下限阈值。
+  - **单位**：mV
+- **ORP 过量投加报警上限**：ORP 过量投加检测的上限阈值。
+  - **单位**：mV
+- **氯过量投加报警下限**：氯过量投加检测的下限阈值。
+  - **单位**：ppm
+- **氯过量投加报警上限**：氯过量投加检测的上限阈值。
+  - **单位**：ppm
+- **pH 投加间隔时间**：pH 投加周期之间的暂停时长。
+  - **单位**：s
+- **ORP 投加间隔时间**：ORP 投加周期之间的暂停时长。
+  - **单位**：s
+- **氯投加间隔时间**：氯投加周期之间的暂停时长。
+  - **单位**：s
+- **通电延迟计时器**：通电后开始投加前的延迟。
+  - **单位**：s
+- **流量延迟计时器**：检测到水流后开始投加前的延迟。
+  - **单位**：s
 
-### Switches
+### 开关
 
-- **Pause dosing**: Pauses or resumes the dosing process.
-- **Pump monitoring**: Enables or disables pump monitoring.
-- **Frequency input**: Enables or disables frequency input for a water meter.
+- **暂停投加**：暂停或恢复投加过程。
+- **泵监测**：启用或禁用泵监测。
+- **频率输入**：启用或禁用流量计的频率输入。
 
-### Selects
+### 选择
 
-- **Water meter unit**: Water meter measurement unit.
-  - **Options**: Liters, Cubic meters
-- **Flow rate unit**: Flow rate measurement unit.
-  - **Options**: Cubic meters per hour, Liters per second
-- **pH dosing type**: pH dosing type.
-  - **Options**: pH+ / alcalyne, pH- / acid
-- **pH dosing method**: pH dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
-- **ORP dosing type**: ORP/Redox dosing type.
-  - **Options**: Low intensity, High intensity
-- **ORP dosing method**: ORP/Redox dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
-- **Chlorine dosing type**: Chlorine dosing type.
-  - **Options**: Low intensity, High intensity
-- **Chlorine dosing method**: Chlorine dosing control method.
-  - **Options**: Disabled, Proportional control, On/Off control, Timed dosing
+- **水表单位**：水表测量单位。
+  - **选项**：升、立方米
+- **流量单位**：流量测量单位。
+  - **选项**：立方米每小时、升每秒
+- **pH 投加类型**：pH 投加类型。
+  - **选项**：pH+ / 碱性、pH- / 酸性
+- **pH 投加方式**：pH 投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
+- **ORP 投加类型**：ORP/Redox 投加类型。
+  - **选项**：低强度、高强度
+- **ORP 投加方式**：ORP/Redox 投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
+- **氯投加类型**：氯投加类型。
+  - **选项**：低强度、高强度
+- **氯投加方式**：氯投加控制方式。
+  - **选项**：禁用、比例控制、开/关控制、定时投加
 
-## Examples
+## 示例
 
-### Monitor ORP levels and send alerts
+### 监测 ORP 水平并发送警报
 
-This automation monitors your pool's ORP level and sends a notification when it goes outside the recommended range.
+此自动化监测泳池的 ORP 水平，并在其超出推荐范围时发送通知。
 
 ```yaml
 automation:
@@ -216,9 +216,9 @@ automation:
           message: "ORP level is {{ trigger.id }}: {{ states('sensor.pool_device_orp') }} mV"
 ```
 
-### Monitor pH levels and send alerts
+### 监测 pH 水平并发送警报
 
-This automation monitors your pool's pH level and sends a notification when it goes outside the recommended range.
+此自动化监测泳池的 pH 水平，并在其超出推荐范围时发送通知。
 
 ```yaml
 automation:
@@ -239,9 +239,9 @@ automation:
           message: "pH level is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
 ```
 
-### Pause dosing when pH is extreme
+### 在 pH 极端时暂停投加
 
-This automation pauses the dosing system when the pH level reaches dangerously high or low values, preventing excessive chemical dosing.
+此自动化在 pH 水平达到危险的高值或低值时暂停投加系统，防止过量投加化学品。
 
 ```yaml
 automation:
@@ -265,9 +265,9 @@ automation:
           message: "Dosing paused - pH is {{ trigger.id }}: {{ states('sensor.pool_device_ph') }}"
 ```
 
-### Pool monitoring dashboard
+### 泳池监测仪表盘
 
-This example combines multiple card types to create a comprehensive pool monitoring view.
+此示例组合多种卡片类型，创建一个全面的泳池监测视图。
 
 ```yaml
 type: vertical-stack
@@ -339,121 +339,121 @@ cards:
         name: Flow rate
 ```
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} data from the device every 10 minutes (600 seconds) by default. This polling interval is configured to balance data freshness with device stability:
+此集成默认每 10 分钟（600 秒）从设备{% term polling polls %}一次数据。此轮询间隔经过配置，以在数据新鲜度与设备稳定性之间取得平衡：
 
-- The device does not support frequent requests and may become unstable with shorter intervals.
-- Physical water treatment values typically change slowly and do not require frequent monitoring.
-- This interval provides adequate monitoring for pool water management while maintaining device reliability.
+- 设备不支持频繁请求，较短的间隔可能导致其变得不稳定。
+- 物理水处理数值通常变化缓慢，不需要频繁监测。
+- 此间隔可为泳池水管理提供足够的监测，同时保持设备可靠性。
 
-### Update and write behavior
+### 更新与写入行为
 
-Parallel reads for read-only values are avoided and write operations are serialized (one value at a time). This reduces load on the device's limited hardware and prevents race conditions.
+避免对只读值进行并行读取，写入操作会串行执行（一次一个值）。这减少了设备有限硬件的负载，并防止竞态条件。
 
-## Known limitations
+## 已知限制
 
-### Hardware and connectivity issues
+### 硬件与连接问题
 
-The PoolDose devices have two characteristics that can affect their network connectivity:
+PoolDose 设备具有两个可能影响其网络连接的特性：
 
-- **Hardware limitations**: The devices use a small-scale controller that is heavily loaded by web server and data processing tasks. This can occasionally cause brief connection interruptions, though devices typically recover quickly.
+- **硬件限制**：这些设备使用小型控制器，Web 服务器和数据处理任务会使其负载较重。这可能偶尔导致短暂的连接中断，不过设备通常能快速恢复。
 
-- **Energy-saving mode**: When the pump monitoring feature is activated in the device settings, the device often enters an energy-saving mode if no pump operation is detected. During this time, the device may be less responsive or temporarily unavailable on the network, for example, at night.
+- **节能模式**：当设备设置中启用泵监测功能时，如果未检测到泵运行，设备通常会进入节能模式。在此期间，设备可能响应较慢或在网络上暂时不可用，例如在夜间。
 
-### Cached data behavior
+### 缓存数据行为
 
-These limitations are normal behavior for the device and not issues with the integration itself. To handle these connectivity issues, the integration caches values for a maximum of 300 seconds (5 minutes) when the device is temporarily unresponsive. After this cache period expires, entities will show as "unavailable" until the device provides new data again.
+这些限制是该设备的正常行为，而非集成本身的问题。为应对这些连接问题，当设备暂时无响应时，集成会缓存数值最多 300 秒（5 分钟）。此缓存期过后，实体将显示为“不可用”，直到设备再次提供新数据。
 
-## Troubleshooting
+## 故障排除
 
-### Device not found
+### 找不到设备
 
-#### Symptom: "Device could not be found on the network"
+#### 症状：“无法在网络上找到设备”
 
-When trying to set up the integration, you receive an error that the device cannot be found.
+尝试设置集成时，您收到无法找到设备的错误。
 
-##### Description
+##### 描述
 
-The device may not be properly connected to your network, or it may be using a different IP address or hostname than expected.
+设备可能未正确连接到您的网络，或者它可能使用了与预期不同的 IP 地址或主机名。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check that your device is powered on and connected to your Wi-Fi network.
-2. Look for a device called "kommspot" in your router's device list or DHCP client table.
-3. Use the IP address shown for "kommspot" in the integration setup.
-4. Ensure the device and Home Assistant are on the same network segment.
+1. 检查您的设备是否已通电并连接到 Wi-Fi 网络。
+2. 在路由器的设备列表或 DHCP 客户端表中查找名为“kommspot”的设备。
+3. 在集成设置中使用“kommspot”显示的 IP 地址。
+4. 确保设备与 Home Assistant 位于同一网段。
 
-### Connection refused
+### 连接被拒绝
 
-#### Symptom: "Connection refused" or authentication errors
+#### 症状：“连接被拒绝”或身份验证错误
 
-The integration cannot connect to the device even though it's found on the network.
+即使设备在网络上被找到，集成也无法连接到设备。
 
-##### Description
+##### 描述
 
-This typically occurs when the device's web interface password is not set to the default value (0000) or not properly deactivated.
+这通常发生在设备的 Web 界面密码未设置为默认值（0000）或未正确停用时。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue:
+要解决此问题：
 
-1. Browse to the device's IP address using a web browser.
-2. Log in to the web interface.
-3. Set the password to the default value (0000) or deactivate password protection.
-4. Try setting up the integration again.
+1. 使用 Web 浏览器浏览到设备的 IP 地址。
+2. 登录到 Web 界面。
+3. 将密码设置为默认值（0000）或停用密码保护。
+4. 再次尝试设置集成。
 
-### Unstable connection
+### 连接不稳定
 
-#### Symptom: Entities frequently become unavailable
+#### 症状：实体频繁变为不可用
 
-Sensor entities show as "unavailable" intermittently, especially during certain times of day.
+传感器实体会间歇性显示为“不可用”，尤其是在一天中的某些时段。
 
-##### Description
+##### 描述
 
-This is normal behavior for the PoolDose device. When the circulation pump is not running, the device enters a kind of sleep mode and becomes less responsive to network requests.
+这是 PoolDose 设备的正常行为。当循环泵未运行时，设备会进入一种睡眠模式，对网络请求的响应变慢。
 
-##### Resolution
+##### 解决方法
 
-This behavior is expected and does not indicate a problem with the integration:
+此行为是预期内的，并不表示集成存在问题：
 
-1. The integration uses cached values when the device is temporarily unresponsive.
-2. Entities will return to normal once the device becomes responsive again.
-3. Consider this behavior when creating automations that depend on these sensors.
+1. 当设备暂时无响应时，集成会使用缓存值。
+2. 一旦设备再次响应，实体将恢复正常。
+3. 在创建依赖这些传感器的自动化时，请考虑此行为。
 
-### Missing peristaltic pump status
+### 缺少蠕动泵状态
 
-#### Symptom: No peristaltic pump status data is available
+#### 症状：没有可用的蠕动泵状态数据
 
-Peristaltic pump status sensors don't show any data or appear as unavailable.
+蠕动泵状态传感器不显示任何数据或显示为不可用。
 
-##### Description
+##### 描述
 
-The PoolDose device only propagates the status of peristaltic dosing pumps when the external relays for these pumps are enabled in the device settings.
+PoolDose 设备仅在设备设置中启用了这些泵的外部继电器时，才会传播蠕动投加泵的状态。
 
-##### Resolution
+##### 解决方法
 
-To get peristaltic pump status data:
+要获取蠕动泵状态数据：
 
-1. Browse to your PoolDose device's settings.
-2. Find the external relay configuration for the pH and ORP pumps.
-3. Enable the external relays for the pumps you want to monitor.
-4. Save the settings and restart the device if required.
+1. 浏览到您的 PoolDose 设备设置。
+2. 找到 pH 和 ORP 泵的外部继电器配置。
+3. 为要监测的泵启用外部继电器。
+4. 保存设置，如有需要则重启设备。
 
-## Diagnostics
+## 诊断
 
-This integration provides diagnostics to help with debugging and troubleshooting. The diagnostics output includes:
+此集成提供诊断信息，以帮助调试和故障排除。诊断输出包括：
 
-- The device information reported by the coordinator with sensitive values redacted.
-- The most recent data fetched from the device by the coordinator.
+- 协调器报告的设备信息，敏感值已隐去。
+- 协调器从设备获取的最新数据。
 
-To collect diagnostics, go to **Settings** > **Devices & services**, open the PoolDose integration,
-click the three-dot menu on the integration entry and choose **Download diagnostics**. Attach the downloaded file when reporting issues to help maintainers investigate.
+要收集诊断信息，请转到 **设置** > **设备与服务**，打开 PoolDose 集成，
+点击集成条目上的三点菜单，选择 **下载诊断**。在报告问题时附上下载的文件，以帮助维护者进行调查。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

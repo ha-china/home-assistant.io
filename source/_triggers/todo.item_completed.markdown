@@ -1,33 +1,33 @@
 ---
-title: "To-do item completed"
+title: "待办事项已完成"
 trigger: todo.item_completed
 domain: todo
-description: "Triggers when one or more to-do items are marked as done."
+description: "当一个或多个待办事项被标记为完成时触发。"
 related_triggers:
   - todo.item_added
   - todo.item_removed
 ---
 
-The **To-do item completed** trigger is useful when you want an automation to run after someone finishes a task on a list. You can use it to lock up for the night, clean up completed items, or send a confirmation that a chore is done.
+当你希望在某人在清单上完成任务后运行自动化时，**待办事项已完成**（To-do item completed）触发器非常有用。你可以用它来在夜间锁门、清理已完成的项目，或发送家务已完成的确认通知。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the to-do list you want to watch. You can also select an area, floor, device, entity, or label if that target resolves to one or more to-do lists.
-5. From the triggers shown for that target, select **To-do item completed**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你想要监控的对象。在**按目标**下（参见[目标](#targets)），选择你想要监视的待办事项清单。如果该目标解析为一个或多个待办事项清单，你也可以选择区域、楼层、设备、实体或标签。
+5. 从该目标显示的触发器中，选择**待办事项已完成**。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `todo.item_completed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `todo.item_completed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -36,44 +36,44 @@ trigger: |
     entity_id: todo.evening_checklist
 {% endexample %}
 
-This fires every time an item is marked complete in `todo.evening_checklist`.
+每当 `todo.evening_checklist` 中的项目被标记为完成时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器响应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the to-do list.
-- `trigger.item_ids`: List of the unique IDs (`uid`) of the to-do items that were completed.
+- `trigger.entity_id`：待办事项清单的实体 ID。
+- `trigger.item_ids`：已完成的待办事项的唯一 ID（`uid`）列表。
 
-This trigger doesn't include the previous or new state of the to-do list. To get the details of the items, such as their summary, use the [Get to-do list items](/actions/todo.get_items/) action with **Status** set to **Completed**, and match the items by `uid`.
+此触发器不包含待办事项清单的先前状态或新状态。要获取项目的详细信息（例如其摘要），请使用[获取待办事项清单项目](/actions/todo.get_items/)动作，并将**状态**设置为**已完成**，然后通过 `uid` 匹配项目。
 
-For the data that all triggers include, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 了解更多
 
-- This trigger fires when an item changes into the completed state.
-- Changes to `unavailable` or `unknown` do not count as an item being completed.
+- 当项目变为已完成状态时，此触发器会触发。
+- 变为 `unavailable` 或 `unknown` 不算作项目完成。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: lock the front door after the last evening task is finished
+### 自动化：在最后一个晚间任务完成后锁上前门
 
-If you use an evening checklist, this automation can lock the front door as soon as the last task is marked complete.
+如果你使用晚间清单，此自动化可以在最后一个任务被标记为完成后立即锁上前门。
 
-- **Trigger**: To-do item completed
-- **Target**: Evening checklist
-- **Condition**: All to-do items completed
-- **Action**: Lock lock
+- **触发器**：待办事项已完成
+- **目标**：晚间清单
+- **条件**：所有待办事项已完成
+- **动作**：上锁
 
-{% details "YAML example for locking the front door after the evening checklist" %}
+{% details "晚间清单完成后锁上前门的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: clear completed chores every night
+### 自动化：每晚清除已完成的家务
 
-If you want to keep a chore list tidy, this automation removes completed items after someone marks a task done late in the evening.
+如果你想保持家务清单整洁，此自动化可以在有人于晚间较晚时完成任务后，移除已完成的项目。
 
-- **Trigger**: To-do item completed
-- **Target**: Chore list
-- **Condition**: Time is after 21:00
-- **Action**: Remove completed to-do list items
+- **触发器**：待办事项已完成
+- **目标**：家务清单
+- **条件**：时间在 21:00 之后
+- **动作**：移除已完成的待办事项清单项目
 
-{% details "YAML example for clearing completed chores at night" %}
+{% details "夜间清除已完成家务的 YAML 示例" %}
 
 {% example %}
 automation: |

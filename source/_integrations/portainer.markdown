@@ -1,120 +1,120 @@
 ---
-description: Instructions on how to integrate Portainer with Home Assistant.
+description: 有关如何将 Portainer 与 Home Assistant 集成的说明。
 ha_release: '2025.10'
 ha_domain: portainer
 ---
 
-The **Portainer** {% term integration %} is used as an interface to the [Portainer API](https://docs.portainer.io/api).
-Portainer is a lightweight management UI that allows you to easily manage your Docker containers, images, networks, and volumes. It works on every Docker host or Swarm cluster.
+**Portainer** {% term integration %} 用作 [Portainer API](https://docs.portainer.io/api) 的接口。
+Portainer 是一个轻量级管理 UI，可让您轻松管理 Docker 容器、镜像、网络和卷。它适用于每个 Docker 主机或 Swarm 集群。
 
-The Portainer API provides a way to manage Docker containers, images, networks, and volumes. It allows you to interact programmatically with your Docker host or Swarm cluster.
+Portainer API 提供了一种管理 Docker 容器、镜像、网络和卷的方式。它允许您以编程方式与 Docker 主机或 Swarm 集群进行交互。
 
-## Prerequisites
+## 前提条件
 
-Before you can configure Portainer within Home Assistant, you need a few things:
+在 Home Assistant 中配置 Portainer 之前，您需要准备以下几项：
 
-- have Portainer installed and a user with administrator rights on Portainer.
-- An access token. 
+- 已安装 Portainer，并拥有一个具有管理员权限的 Portainer 用户。
+- 一个访问令牌（access token）。
 
-Create a Portainer Access Token by following these steps:
+按照以下步骤创建 Portainer 访问令牌：
 
-1. Log in to your Portainer instance.
-2. To create an access token, follow the steps in the [Portainer documentation](https://docs.portainer.io/api/access).
-3. Copy the generated Access Token and store it somewhere safe, you will need it in the next steps.
+1. 登录您的 Portainer 实例。
+2. 按照 [Portainer 文档](https://docs.portainer.io/api/access)中的步骤创建访问令牌。
+3. 复制生成的访问令牌并将其保存在安全的地方，后续步骤中会用到它。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-### Binary sensors
+### 二进制传感器
 
-- **Status**: Reports whether a container is running.
-- **Out of memory**: Reports a problem when the container was stopped because it ran out of memory. It resets when the container starts again.
+- **状态**：报告容器是否正在运行。
+- **内存不足**：当容器因内存耗尽而停止时报告问题。容器重新启动时会重置。
 
-### Buttons
+### 按钮
 
-- **Restart container**: Restarts the container.
-- **Pause container**: Pauses the container.
-- **Resume container**: Resumes the container.
-- **Recreate container**: Recreates the container by pulling the latest tagged image.
-- **Pull image**: Downloads the container's configured image without recreating or restarting the container, so a later recreation can use the downloaded image. The container keeps running the old image until it is recreated, so its image update stays available until then. Disabled by default. Images from a private registry can't be pulled this way; recreate the container instead.
-- **Prune unused images**: Removes unused Docker images from the endpoint.
-- **Prune unused volumes**: Removes unused Docker volumes from the endpoint.
-- **Prune build cache**: Removes the unused Docker build cache from the endpoint.
-- **Prune unused networks**: Removes Docker networks from the endpoint that aren't used by any container. The default Docker networks are kept.
-- **Update stack**: Pulls the latest images and redeploys the stack. Stacks deployed from a Git repository are redeployed from that repository. The stack keeps its environment variables and settings. Not available for Kubernetes stacks.
+- **重启容器**：重启容器。
+- **暂停容器**：暂停容器。
+- **恢复容器**：恢复容器。
+- **重建容器**：通过拉取最新的已标记镜像来重建容器。
+- **拉取镜像**：下载容器配置的镜像，而不重建或重启容器，以便稍后重建时可以使用已下载的镜像。容器会继续运行旧镜像，直到被重建，因此其镜像更新在此之前保持可用。默认禁用。来自私有镜像仓库的镜像无法通过这种方式拉取；请改为重建容器。
+- **清理未使用的镜像**：从端点（endpoint）中移除未使用的 Docker 镜像。
+- **清理未使用的卷**：从端点中移除未使用的 Docker 卷。
+- **清理构建缓存**：从端点中移除未使用的 Docker 构建缓存。
+- **清理未使用的网络**：从端点中移除未被任何容器使用的 Docker 网络。默认的 Docker 网络会被保留。
+- **更新堆栈（stack）**：拉取最新镜像并重新部署堆栈。从 Git 仓库部署的堆栈会从该仓库重新部署。堆栈会保留其环境变量和设置。不适用于 Kubernetes 堆栈。
 
-### Events
+### 事件
 
-- **Docker event**: Fires when Portainer reports a Docker container lifecycle event, such as `start`, `stop`, `restart`, `die`, `pause`, `unpause`, `kill`, `oom`, or `update`, and when the container's health check status changes (`health_status_healthy`, `health_status_unhealthy`, or `health_status_starting`).
+- **Docker 事件**：当 Portainer 报告 Docker 容器生命周期事件（例如 `start`、`stop`、`restart`、`die`、`pause`、`unpause`、`kill`、`oom` 或 `update`），以及容器的健康检查状态发生变化（`health_status_healthy`、`health_status_unhealthy` 或 `health_status_starting`）时触发。
 
-### Sensors
+### 传感器
 
-#### Container sensors
+#### 容器传感器
 
-- **State**: Current container state (such as `running`, `exited`, `paused`).
-- **Image**: The Docker image the container is based on.
-- **CPU usage total**: Total CPU time consumed by the container.
-- **Memory usage**: Current memory usage of the container.
-- **Memory usage percentage**: Memory usage as a percentage of the container's limit.
-- **Memory limit**: Memory limit configured for the container.
-- **Started**: When the container was last started.
-- **Restart count**: How often Docker restarted the container, for example, because of its restart policy.
-- **Last exit code**: The exit code of the container's last run, for example, `137` when it was killed. Only reported while the container is not running, because Docker resets it to `0` when the container starts. Disabled by default.
+- **状态**：当前容器状态（例如 `running`、`exited`、`paused`）。
+- **镜像**：容器所基于的 Docker 镜像。
+- **CPU 使用率总计**：容器消耗的 CPU 总时间。
+- **内存使用量**：容器当前的内存使用量。
+- **内存使用百分比**：内存使用量占容器限制的百分比。
+- **内存限制**：为容器配置的内存限制。
+- **启动时间**：容器上次启动的时间。
+- **重启次数**：Docker 重启容器的次数，例如由于其重启策略。
+- **上次退出代码**：容器上次运行的退出代码，例如被终止时为 `137`。仅在容器未运行时报告，因为容器启动时 Docker 会将其重置为 `0`。默认禁用。
 
-#### Endpoint sensors
+#### 端点传感器
 
-- **Docker version**: Docker engine version running on the host.
-- **API version**: Docker API version on the host.
-- **Kernel version**: Kernel version of the host operating system.
-- **Operating system**: Operating system running on the host.
-- **Total memory**: Total memory available on the host.
-- **Total CPU**: Total CPU cores available on the host.
-- **Containers running**: Number of currently running containers.
-- **Containers stopped**: Number of stopped containers.
-- **Containers paused**: Number of paused containers.
-- **Container count**: Total number of containers on the endpoint.
-- **Image count**: Total number of Docker images.
+- **Docker 版本**：主机上运行的 Docker 引擎版本。
+- **API 版本**：主机上的 Docker API 版本。
+- **内核版本**：主机操作系统的内核版本。
+- **操作系统**：主机上运行的操作系统。
+- **总内存**：主机上可用的总内存。
+- **总 CPU**：主机上可用的 CPU 核心总数。
+- **运行中的容器数**：当前正在运行的容器数量。
+- **已停止的容器数**：已停止的容器数量。
+- **已暂停的容器数**：已暂停的容器数量。
+- **容器总数**：端点上的容器总数。
+- **镜像数量**：Docker 镜像总数。
 
-#### Disk space sensors
+#### 磁盘空间传感器
 
-These sensors are disabled by default, because calculating them can take a long time on slower hardware (see [Data updates](#data-updates)). This also applies to existing installations: when you upgrade, the integration disables these sensors. [Enable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the ones you need. Enabled disk space sensors update every 30 minutes.
+这些传感器默认禁用，因为在较慢的硬件上计算它们可能需要很长时间（参见[数据更新](#data-updates)）。这也适用于现有安装：升级时，集成会禁用这些传感器。请[启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的传感器。已启用的磁盘空间传感器每 30 分钟更新一次。
 
-- **Container disk usage total size**: Total disk space used by containers.
-- **Container disk usage reclaimable**: Disk space used by containers that are not running.
-- **Image disk usage total size**: Total disk space used by images.
-- **Image disk usage reclaimable**: Disk space used by images that no container uses.
-- **Volume disk usage total size**: Total disk space used by volumes.
-- **Volume size**: Disk space used by a single volume. Unknown for volumes whose driver doesn't report a size.
+- **容器磁盘使用总量**：容器使用的磁盘空间总量。
+- **容器磁盘可回收空间**：未运行的容器使用的磁盘空间。
+- **镜像磁盘使用总量**：镜像使用的磁盘空间总量。
+- **镜像磁盘可回收空间**：没有任何容器使用的镜像所占用的磁盘空间。
+- **卷磁盘使用总量**：卷使用的磁盘空间总量。
+- **卷大小**：单个卷使用的磁盘空间。对于其驱动程序不报告大小的卷，此值未知。
 
-#### Stack sensors
+#### 堆栈传感器
 
-- **Status**: Whether the stack is `active` or `inactive`.
-- **Type**: The stack type: `Compose`, `Swarm`, or `Kubernetes`.
-- **Container count**: Number of containers belonging to the stack.
-- **Last deployed**: When the stack was last deployed or updated, including redeploys and Git auto-updates. For a stack that was never updated, this is when it was created.
+- **状态**：堆栈是 `active` 还是 `inactive`。
+- **类型**：堆栈类型：`Compose`、`Swarm` 或 `Kubernetes`。
+- **容器数量**：属于该堆栈的容器数量。
+- **上次部署时间**：堆栈上次部署或更新的时间，包括重新部署和 Git 自动更新。对于从未更新过的堆栈，这是其创建时间。
 
-### Switches
+### 开关
 
-- **Container**: Starts or stops an individual Docker container.
-- **Stack**: Starts or stops all containers in a stack.
+- **容器**：启动或停止单个 Docker 容器。
+- **堆栈**：启动或停止堆栈中的所有容器。
 
-### Updates
+### 更新
 
-- **Image update available**: Shows whether a newer image is available for a container. Installing the update pulls the latest image, showing its download progress, and then recreates the container with it. For images from a private registry, Portainer pulls the image itself and no progress is shown.
-- **Update**: Shows the running Portainer version and the latest release, with a link to its release notes. Portainer itself can't be updated from Home Assistant.
+- **镜像更新可用**：显示容器是否有更新的镜像可用。安装更新会拉取最新镜像（显示其下载进度），然后用它重建容器。对于来自私有镜像仓库的镜像，Portainer 会自行拉取镜像，且不显示进度。
+- **更新**：显示正在运行的 Portainer 版本和最新版本，并带有指向其发行说明的链接。Portainer 本身无法从 Home Assistant 更新。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-The following examples show how to use the Portainer integration in Home Assistant automations. These examples are just a starting point, and you can use them as inspiration to create your own automations.
+以下示例展示了如何在 Home Assistant 自动化中使用 Portainer 集成。这些示例只是一个起点，您可以将其作为灵感来创建自己的自动化。
 
-### Notify when a container went down
+### 容器宕机时通知
 
-The following example sends a notification to your mobile device when a container went down.
+以下示例在容器宕机时向您的移动设备发送通知。
 
 ```yaml
 automation:
@@ -136,68 +136,68 @@ automation:
 ```
 
 
-## Supported devices
+## 支持的设备
 
-The integration creates one device for the Portainer server and one device per Portainer endpoint (Docker host). Containers and stacks appear as child devices under their endpoint. If a container belongs to a stack, it is nested under that stack instead.
+该集成会为 Portainer 服务器创建一个设备，并为每个 Portainer 端点（Docker 主机）创建一个设备。容器和堆栈作为子设备显示在其端点之下。如果容器属于某个堆栈，则它嵌套在该堆栈之下。
 
-### Portainer server
+### Portainer 服务器
 
-The Portainer instance itself is a device, exposing the **Update** entity for Portainer.
+Portainer 实例本身是一个设备，为 Portainer 提供**更新**实体。
 
-### Endpoints
+### 端点
 
-Each Docker host managed by Portainer is represented as an endpoint device, exposing host-level information such as Docker version, memory, CPU, and container counts.
+由 Portainer 管理的每个 Docker 主机都表示为一个端点设备，提供主机级信息，例如 Docker 版本、内存、CPU 和容器数量。
 
-### Containers
+### 容器
 
-Each Docker container is a child device under its endpoint or stack. Container devices expose resource usage sensors, a status binary sensor, a restart button, and a switch to start or stop the container.
+每个 Docker 容器都是其端点或堆栈下的子设备。容器设备提供资源使用传感器、状态二进制传感器、重启按钮以及用于启动或停止容器的开关。
 
-### Stacks
+### 堆栈
 
-Each Docker Compose or Swarm stack is a child device under its endpoint. Stack devices expose a status sensor, a type sensor, a container count sensor, a last deployed sensor, a switch to start or stop the entire stack, and a button to update it.
+每个 Docker Compose 或 Swarm 堆栈都是其端点下的子设备。堆栈设备提供状态传感器、类型传感器、容器数量传感器、上次部署时间传感器、用于启动或停止整个堆栈的开关，以及用于更新它的按钮。
 
-Docker API Engine needs to be equal to or above version 1.44. Older versions are [deprecated](https://docs.docker.com/reference/api/engine/#deprecated-api-versions). 
+Docker API 引擎版本需要等于或高于 1.44。旧版本已被[弃用](https://docs.docker.com/reference/api/engine/#deprecated-api-versions)。
 
-## Data updates
+## 数据更新
 
-The integration normally updates every 60 seconds. The Portainer version is checked every 6 hours, because Portainer looks up the latest release on GitHub for every check. For more detailed steps on how to define a custom polling interval, follow the procedure below.
+该集成通常每 60 秒更新一次。Portainer 版本每 6 小时检查一次，因为 Portainer 每次检查都会在 GitHub 上查询最新版本。有关如何定义自定义轮询间隔的更详细步骤，请按照以下步骤操作。
 
-The [disk space sensors](#disk-space-sensors) update every 30 minutes, and only for endpoints with at least one of them enabled. To calculate them, Docker adds up every file in every volume, which can take minutes on slower hardware.
+[磁盘空间传感器](#disk-space-sensors)每 30 分钟更新一次，且仅针对至少启用了其中一个传感器的端点进行更新。为了计算它们，Docker 会累加每个卷中的每个文件，这在较慢的硬件上可能需要几分钟。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Known limitations
+## 已知限制
 
-Currently, the integration does not support stacks or Edge computing.
+目前，该集成不支持堆栈或边缘计算（Edge computing）。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Sensors are unavailable or the integration times out" %}
+{% details "传感器不可用或集成超时" %}
 
-### Symptom: Timeouts when the integration updates
+### 症状：集成更新时超时
 
-The integration fails to update, or you see timeout errors in the logs such as:
+集成更新失败，或者您在日志中看到超时错误，例如：
 
 - `Timed out fetching DF data for endpoint`
 - `Timeout fetching portainer data`
 
-#### Description
+#### 描述
 
-Docker calculates the disk space sensors by adding up every file in every volume. On lower-end hardware with slower disks, such as a Raspberry Pi, this can take long enough to cause timeouts.
+Docker 通过累加每个卷中的每个文件来计算磁盘空间传感器。在磁盘较慢的低端硬件（例如 Raspberry Pi）上，这可能耗时过长从而导致超时。
 
-#### Resolution
+#### 解决方法
 
-1. [Disable](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) the [disk space sensors](#disk-space-sensors) of the endpoint. Once none of them are enabled, the integration stops fetching disk space data for that endpoint.
-2. If timeouts persist, reduce the load by [setting a longer polling interval](#defining-a-custom-polling-interval).
+1. [禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)该端点的[磁盘空间传感器](#disk-space-sensors)。一旦全部禁用，集成将停止为该端点获取磁盘空间数据。
+2. 如果超时仍然存在，请通过[设置更长的轮询间隔](#defining-a-custom-polling-interval)来减少负载。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, consider deleting the Portainer access token.
+移除集成后，请考虑删除 Portainer 访问令牌。

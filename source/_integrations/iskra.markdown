@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to connect your Iskra energy meters to Home Assistant.
+description: 将 Iskra 电能表连接到 Home Assistant 的说明。
 ha_release: '2024.10'
 ha_domain: iskra
 ---
 
-The [Iskra](https://www.iskra.eu/) {% term integration %} allows you to connect Iskra energy meters and power quality analyzers to Home Assistant. Data is polled using Modbus TCP or the Iskra Smart Gateway's REST API.
+[Iskra](https://www.iskra.eu/) {% term integration %} 集成允许您将 Iskra 电能表和电能质量分析仪连接到 Home Assistant。数据通过 Modbus TCP 或 Iskra Smart Gateway 的 REST API 进行轮询。
 
-## Supported devices
+## 支持的设备
 
-This integration supports Iskra's devices, which should not be confused with Iskraemeco, another manufacturer of energy meters commonly used by electrical distributors for billing purposes.
+本集成支持 Iskra 的设备，请勿将其与 Iskraemeco 混淆，后者是另一家电能表制造商，通常被电力供应商用于计费目的。
 
-### Energy meters
+### 电能表
 
-Most Iskra's DIN rail mountable energy meters support Modbus RTU over RS485 and IR. To integrate them, you will need a Modbus TCP gateway or Iskra's Smart Gateway:
+大多数 Iskra 的 DIN 导轨安装式电能表支持通过 RS485 和 IR 的 Modbus RTU。要集成它们，您需要一个 Modbus TCP 网关或 Iskra 的 Smart Gateway：
 
-- Impact series ([IE38XX / IE14XX](https://www.iskra.eu/en/Iskra-Energy-meters/))
-- WM series ([WM3XX / WM1XX](https://www.iskra.eu/en/Iskra-Energy-meters/))
+- Impact 系列（[IE38XX / IE14XX](https://www.iskra.eu/en/Iskra-Energy-meters/)）
+- WM 系列（[WM3XX / WM1XX](https://www.iskra.eu/en/Iskra-Energy-meters/)）
 
-### Power quality analyzers
+### 电能质量分析仪
 
-These devices typically support Ethernet connections and use Modbus TCP for data polling:
+这些设备通常支持以太网连接，并使用 Modbus TCP 进行数据轮询：
 
-- iMT/MT series ([MTXXX / iMTXXX](https://www.iskra.eu/en/NEW_SERIES_Universal_measuring_devices_/))
-- iMC/MC series ([MCXXX / iMCXXX](https://www.iskra.eu/en/NEW_SERIES_Universal_measuring_devices_/))
+- iMT/MT 系列（[MTXXX / iMTXXX](https://www.iskra.eu/en/NEW_SERIES_Universal_measuring_devices_/)）
+- iMC/MC 系列（[MCXXX / iMCXXX](https://www.iskra.eu/en/NEW_SERIES_Universal_measuring_devices_/)）
 
-## Configuration options
+## 配置选项
 
-There are two ways to configure your devices with Home Assistant:
-- [Using a Smart Gateway with REST API](#smart-gateway-with-rest-api)
-- [Using a Modbus TCP connection](#modbus-tcp-connection)
+有两种方式可以在 Home Assistant 中配置您的设备：
+- [使用带 REST API 的 Smart Gateway](#smart-gateway-with-rest-api)
+- [使用 Modbus TCP 连接](#modbus-tcp-connection)
 
-### Smart Gateway with REST API
+### 带 REST API 的 Smart Gateway
 
-If your device supports Modbus RTU over RS485/IR, you can use Iskra's Smart Gateway to connect them via the REST API:
+如果您的设备支持通过 RS485/IR 的 Modbus RTU，您可以使用 Iskra 的 Smart Gateway 通过 REST API 连接它们：
 
-- **Smart Gateway**: Connect your devices to the Smart Gateway and add your devices to the Smart Gateway's configuration. It's also recommended to set a static IP on your smart gateway.
-- **Home Assistant**: Add the Iskra integration, enter the Smart Gateway's **IP address**, and select **RestAPI** as the connection type within the Home Assistant integration. If authentication is required, Home Assistant will prompt you to enter the Smart Gateway's **credentials**. All devices configured on the Smart Gateway will be automatically added to your Home Assistant.
+- **Smart Gateway**：将您的设备连接到 Smart Gateway，并将设备添加到 Smart Gateway 的配置中。还建议为您的 Smart Gateway 设置静态 IP。
+- **Home Assistant**：添加 Iskra 集成，输入 Smart Gateway 的 **IP 地址**，并在 Home Assistant 集成中选择 **RestAPI** 作为连接类型。如果需要身份验证，Home Assistant 会提示您输入 Smart Gateway 的**凭据**。在 Smart Gateway 上配置的所有设备将自动添加到您的 Home Assistant 中。
 
-### Modbus TCP connection
+### Modbus TCP 连接
 
-If your device supports a direct internet connection, such as PQ meters (iMC/MC series/ iMT/MT series usually), you can use Modbus TCP:
+如果您的设备支持直接网络连接，例如 PQ 分析仪（通常是 iMC/MC 系列/iMT/MT 系列），您可以使用 Modbus TCP：
 
-- **Device**: Find your device using the [MiQen](https://www.iskra.si/sl/Programska-oprema/MiQen/) software and configure it to use a static IP.
-- **Home Assistant**: Add the Iskra integration, enter the device's **IP address**, and select **Modbus TCP** as the connection type within the Home Assistant integration. Home Assistant will prompt you to enter the Modbus TCP port and Modbus address of your device.
+- **设备**：使用 [MiQen](https://www.iskra.si/sl/Programska-oprema/MiQen/) 软件找到您的设备，并将其配置为使用静态 IP。
+- **Home Assistant**：添加 Iskra 集成，输入设备的 **IP 地址**，并在 Home Assistant 集成中选择 **Modbus TCP** 作为连接类型。Home Assistant 会提示您输入设备的 Modbus TCP 端口和 Modbus 地址。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The integration provides detailed information about power, current, and voltage for each phase. The data is updated every minute.
+本集成提供每个相位的功率、电流和电压的详细信息。数据每分钟更新一次。
 
-| Name                     | Unit         | Description                                            |
+| 名称                     | 单位         | 描述                                            |
 | ------------------------ | ------------ | ------------------------------------------------------ |
-| total_active_power       | W            | Total active power                                     |
-| total_reactive_power     | var          | Total reactive power                                   |
-| total_apparent_power     | VA           | Total apparent power                                   |
-| phase1_power             | W            | Phase 1 active power                                   |
-| phase2_power             | W            | Phase 2 active power                                   |
-| phase3_power             | W            | Phase 3 active power                                   |
-| phase1_voltage           | V            | Phase 1 voltage                                        |
-| phase2_voltage           | V            | Phase 2 voltage                                        |
-| phase3_voltage           | V            | Phase 3 voltage                                        |
-| phase1_current           | A            | Phase 1 current                                        |
-| phase2_current           | A            | Phase 2 current                                        |
-| phase3_current           | A            | Phase 3 current                                        |
-| frequency                | Hz           | Frequency                                              |
-| non_resettable_counter_x | Wh/varh/VAh | Non-resettable energy counters as configured on device |
-| resettable_counter_x     | Wh/varh/VAh | Resettable energy counters as configured on device     |
+| total_active_power       | W            | 总有功功率                                     |
+| total_reactive_power     | var          | 总无功功率                                   |
+| total_apparent_power     | VA           | 总视在功率                                   |
+| phase1_power             | W            | 相位 1 有功功率                                   |
+| phase2_power             | W            | 相位 2 有功功率                                   |
+| phase3_power             | W            | 相位 3 有功功率                                   |
+| phase1_voltage           | V            | 相位 1 电压                                        |
+| phase2_voltage           | V            | 相位 2 电压                                        |
+| phase3_voltage           | V            | 相位 3 电压                                        |
+| phase1_current           | A            | 相位 1 电流                                        |
+| phase2_current           | A            | 相位 2 电流                                        |
+| phase3_current           | A            | 相位 3 电流                                        |
+| frequency                | Hz           | 频率                                              |
+| non_resettable_counter_x | Wh/varh/VAh | 按设备配置的不可重置电能计数器 |
+| resettable_counter_x     | Wh/varh/VAh | 按设备配置的可重置电能计数器     |

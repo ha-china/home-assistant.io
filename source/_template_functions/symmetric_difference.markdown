@@ -1,7 +1,7 @@
 ---
-title: "Set symmetric difference: symmetric_difference"
+title: "求对称差集：symmetric_difference"
 function_name: "symmetric_difference"
-description: "Returns items in either list but not in both."
+description: "返回仅在其中一个列表中出现的项目。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - set
 ---
 
-The `symmetric_difference` template function returns a list of items that are in either of the two lists, but not in both. This is the set symmetric difference operation: it gives you the items that are unique to each list, excluding any items that the two lists share.
+`symmetric_difference` 模板函数返回一个列表，其中包含仅存在于两个列表之一、但不同时存在于两者中的项目。这就是集合的对称差集（symmetric difference）运算：它给出每个列表所独有的项目，并排除两个列表共有的项目。
 
-This is useful when you want to find what has changed between two collections. For example, you might compare today's list of active {% term devices %} with yesterday's to see which devices were added or removed. Or you might compare the members of two groups to find which {% term entities %} are exclusive to each group. It effectively combines the results of two [`difference`](/template-functions/difference/) calls in both directions. Duplicates are removed from the result since it operates as a set operation.
+当您想找出两个集合之间发生了什么变化时，这非常有用。例如，您可以将今天的活跃 {% term devices %} 列表与昨天的进行比较，以查看哪些设备被添加或移除。或者，您可以比较两个组的成员，以找出哪些 {% term entities %} 是每个组所独有的。它实际上相当于在两个方向上组合两次 [`difference`](/template-functions/difference/) 调用的结果。由于它作为集合运算运行，因此结果中的重复项会被移除。
 
 {% include template_functions/usage.md %}
 
@@ -42,35 +42,35 @@ symmetric_difference(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The first list. Must be a list or collection.
+    第一个列表。必须是列表或集合。
   required: true
   type: list
 other:
   description: >
-    The second list. Must be a list or collection.
+    第二个列表。必须是列表或集合。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 谨记
 
-- Duplicates within either input list are collapsed: the result treats both inputs as sets.
-- The order of items in the result is not guaranteed, so do not rely on a specific ordering.
+- 任一输入列表内部的重复项都会被合并：结果将两个输入都视为集合。
+- 结果中项目的顺序无法保证，因此不要依赖特定的排序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find devices exclusive to each group
+### 查找每个组所独有的设备
 
-Determine which {% term entities %} are in one group but not the other, and vice versa.
+确定哪些 {% term entities %} 在其中一个组中而不在另一个组中，反之亦然。
 
 {% example %}
 template: |
@@ -82,9 +82,9 @@ type: list
 output: '["light.kitchen", "light.porch", "light.living_room"]'
 {% endexample %}
 
-### Detect changes in a list
+### 检测列表中的变化
 
-Compare a previous and current list to find items that were added or removed.
+比较先前和当前的列表，以找出被添加或移除的项目。
 
 {% example %}
 template: |

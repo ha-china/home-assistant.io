@@ -1,7 +1,7 @@
 ---
-title: "Remap a value between ranges: remap"
+title: "在范围之间重新映射数值：remap"
 function_name: "remap"
-description: "Remaps a value from one numeric range to another, with optional stepping and edge handling."
+description: "将一个数值从一个数字范围重新映射到另一个范围，支持可选的步进和边界处理。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - wrap
 ---
 
-The `remap` template function maps a value from one numeric range to another. Give it a value and its original range, plus the target range, and it returns the proportionally mapped result. For example, a value of 50 in the range 0-100 maps to 127.5 in the range 0-255.
+`remap` 模板函数将一个值从一个数字范围映射到另一个范围。给它一个值及其原始范围，再加上目标范围，它就会返回按比例映射的结果。例如，0-100 范围内的值 50 会映射到 0-255 范围内的 127.5。
 
-This is useful whenever you need to convert a {% term sensor %} reading from one scale to another. For example, you might remap a 0-100% brightness value to the 0-255 range a light expects, convert a temperature from one unit range to another, or map a 0-1023 analog sensor reading to a meaningful percentage. The optional `steps` and `edges` parameters give you fine-grained control over quantization and out-of-bounds behavior.
+每当您需要将{% term sensor %}读数从一个刻度转换为另一个刻度时，这都非常有用。例如，您可以将 0-100% 的亮度值重新映射到灯具所期望的 0-255 范围，将温度从一个单位范围转换为另一个单位范围，或者将 0-1023 的模拟传感器读数映射为有意义的百分比。可选的 `steps` 和 `edges` 参数让您可以对量化和越界行为进行细粒度控制。
 
 {% include template_functions/usage.md %}
 
@@ -46,56 +46,56 @@ remap(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to remap. Must be numeric.
+    要重新映射的值。必须是数字。
   required: true
   type: float
 in_min:
   description: >
-    The minimum of the input range. Must be numeric.
+    输入范围的最小值。必须是数字。
   required: true
   type: float
 in_max:
   description: >
-    The maximum of the input range. Must be numeric.
+    输入范围的最大值。必须是数字。
   required: true
   type: float
 out_min:
   description: >
-    The minimum of the output range. Must be numeric.
+    输出范围的最小值。必须是数字。
   required: true
   type: float
 out_max:
   description: >
-    The maximum of the output range. Must be numeric.
+    输出范围的最大值。必须是数字。
   required: true
   type: float
 steps:
   description: >
-    If greater than 0, quantizes the output into the specified number of discrete steps. For example, `steps=4` divides the output range into 4 equal intervals. Defaults to 0 (continuous output).
+    如果大于 0，则将输出量化为指定数量的离散步数。例如，`steps=4` 将输出范围划分为 4 个相等的区间。默认为 0（连续输出）。
   required: false
   type: integer
 edges:
   description: >
-    Controls how input values outside the input range are handled. Accepts one of four options: `none` (default) performs no special handling, allowing out-of-range values to be extrapolated linearly into the output range. `clamp` constrains out-of-range input values to the nearest boundary before mapping. `wrap` wraps out-of-range input values cyclically within the input range. `mirror` reflects out-of-range input values back into the input range.
+    控制如何处理超出输入范围的输入值。接受以下四个选项之一：`none`（默认）不进行特殊处理，允许将超出范围的值线性外推到输出范围。`clamp` 在映射之前将超出范围的输入值限制到最近的边界。`wrap` 将超出范围的输入值在输入范围内循环折返。`mirror` 将超出范围的输入值反射回输入范围。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Edge handling options
+## 边界处理选项
 
-The `edges` parameter determines what happens when the input value falls outside the input range.
+`edges` 参数决定当输入值超出输入范围时会发生什么。
 
-- **`none`** (default): Values outside the input range are extrapolated linearly. A value of 120 in a 0-100 input range maps proportionally beyond the output range.
-- **`clamp`**: Values are constrained to the input range boundaries before mapping. A value of 120 in a 0-100 input range is treated as 100.
-- **`wrap`**: Values wrap cyclically. A value of 120 in a 0-100 input range wraps to 20 before mapping.
-- **`mirror`**: Values reflect back into the range. A value of 120 in a 0-100 input range mirrors to 80 before mapping.
+- **`none`**（默认）：超出输入范围的值会被线性外推。0-100 输入范围中的值 120 会按比例映射到超出输出范围的位置。
+- **`clamp`**：在映射之前将值限制到输入范围的边界。0-100 输入范围中的值 120 会被视为 100。
+- **`wrap`**：值循环折返。0-100 输入范围中的值 120 在映射之前会折返为 20。
+- **`mirror`**：值被反射回范围内。0-100 输入范围中的值 120 在映射之前会镜像为 80。
 
 {% example %}
 template: |
@@ -104,9 +104,9 @@ type: float
 output: "255.0"
 {% endexample %}
 
-## Using steps for quantized output
+## 使用 steps 进行量化输出
 
-The `steps` parameter divides the output into discrete intervals. This is useful when you need the result to snap to specific levels rather than being a continuous value.
+`steps` 参数将输出划分为离散的区间。当您需要结果对齐到特定级别而不是连续值时，这非常有用。
 
 {% example %}
 template: |
@@ -115,19 +115,19 @@ type: float
 output: "63.75"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- By default, out-of-range inputs are extrapolated beyond the output range. Pass `edges="clamp"` to limit the result to the output range.
-- The output ranges can go in reverse, which produces an inverted mapping.
-- With `steps`, the output is quantized to discrete intervals, which is useful for dimmer steps or discrete sensor levels.
+- 默认情况下，超出范围的输入会被外推到输出范围之外。传入 `edges="clamp"` 可将结果限制在输出范围内。
+- 输出范围可以反向设置，这会产生反转的映射。
+- 使用 `steps` 时，输出会被量化为离散区间，这对于调光步进或离散的传感器级别非常有用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Remapping a sensor percentage to brightness
+### 将传感器百分比重新映射为亮度
 
-Convert a 0-100% sensor value to the 0-255 brightness range a light expects.
+将 0-100% 的传感器值转换为灯具所期望的 0-255 亮度范围。
 
 {% example %}
 template: |
@@ -141,9 +141,9 @@ type: float
 output: "127.5"
 {% endexample %}
 
-### Remapping with wrap edge handling
+### 使用 wrap 边界处理进行重新映射
 
-Wrap out-of-range values cyclically. This keeps the output cycling smoothly.
+将超出范围的值循环折返。这可以使输出平滑地循环。
 
 {% example %}
 template: |
@@ -152,9 +152,9 @@ type: float
 output: "25.0"
 {% endexample %}
 
-### Remapping with mirror edge handling
+### 使用 mirror 边界处理进行重新映射
 
-Mirror out-of-range values back into the range for a ping-pong effect.
+将超出范围的值反射回范围内，产生乒乓效果。
 
 {% example %}
 template: |

@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate Opple lights into Home Assistant.
+description: 将 Opple 灯具集成到 Home Assistant 的说明。
 ha_release: '0.80'
 ha_domain: opple
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Opple** {% term integration %} allows you to control the state of your Opple smart light.
+**Opple** {% term integration %} 允许您控制 Opple 智能灯具的状态。
 
-The platform supports all Opple lights with Wi-Fi support or lights that can be controlled by the App.
+该平台支持所有支持 Wi-Fi 的 Opple 灯具，或可以通过 App 控制的灯具。
 
-To use your Opple light in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 Opple 灯具，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,12 +24,12 @@ light:
 
 {% configuration %}
 name:
-  description: The name to use when displaying this light.
+  description: 显示此灯具时使用的名称。
   required: false
   type: string
   default: opple light
 host:
-  description: "The IP address of your Opple light, e.g., `192.168.0.21`."
+  description: "您的 Opple 灯具的 IP 地址，例如 `192.168.0.21`。"
   required: true
   type: string
 {% endconfiguration %}

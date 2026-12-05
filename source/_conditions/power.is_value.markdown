@@ -1,57 +1,57 @@
 ---
-title: "Power value"
+title: "功率值"
 condition: power.is_value
 domain: power
-description: "Tests the power value of one or more entities."
+description: "测试一个或多个实体的功率值。"
 ---
 
-The **Power value** condition passes when a power reading meets the threshold you define. You can check whether the current reading is above, below, inside, or outside a range.
+当功率读数满足您定义的阈值时，**功率值**条件通过。您可以检查当前读数是高于、低于、在范围内还是在范围外。
 
-Use **Power value** when you want an automation to continue only if the current load is suitable, such as waiting until an appliance is idle or avoiding another high-load action while household power use is already high.
+当您希望自动化仅当前负载合适时才继续执行时，请使用**功率值**，例如等待电器空闲，或在家用电量已经很高时避免另一个高负载操作。
 
 {% include conditions/ui_header.md %}
 
-To use **Power value** in an automation:
+要在自动化中使用**功率值**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your power sensor is in. You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Power value**.
-6. Under **Threshold type**, set the power value the condition checks against:
-   1. Pick whether the reading must be **Above**, **Below**, **In range**, or **Outside range** of the threshold.
-   2. Select **Number** or **Entity**:
-      - **Number**: Enter a fixed power value. For **In range** or **Outside range**, enter both a lower and upper bound.
-      - **Entity**: Use a sensor entity or a user-created [number helper](/integrations/input_number/) as the threshold.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted sensors should behave. The default is **Any**.
-8. Under **For at least**, set how long the reading must meet the threshold before the condition passes. Leave it at zero to pass immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择您要检查的内容。在**按目标**下（参见[目标](#targets)），选择您的功率传感器所在的区域。您也可以选择设备、特定实体或标签。
+5. 在该目标显示的条件中，选择**功率值**。
+6. 在**阈值类型**下，设置条件所检查的功率值：
+   1. 选择读数必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
+   2. 选择**数字**或**实体**：
+      - **数字**：输入固定的功率值。对于**在范围内**或**在范围外**，请输入下限和上限。
+      - **实体**：使用传感器实体或用户创建的[数字辅助元素](/integrations/input_number/)作为阈值。
+7. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标传感器的行为方式。默认为**任意**。
+8. 在**至少持续**下，设置读数必须满足阈值多长时间后条件才通过。保持为零则立即通过。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    The power value the entity has to meet for the condition to pass.
+    条件通过时实体必须满足的功率值。
 
-    - **Above** and **Below** are exclusive. A reading equal to the threshold does not pass.
-    - **In range** includes both bounds.
-    - **Outside range** excludes both bounds. A reading equal to either bound does not pass.
+    - **高于**和**低于**是排他的。等于阈值的读数不会通过。
+    - **在范围内**包含两个边界。
+    - **在范围外**排除两个边界。等于任一边界的读数不会通过。
 
-    Choose **Number** to enter a fixed power value, or **Entity** to use a sensor or a user-created [number helper](/integrations/input_number/) as a dynamic threshold.
+    选择**数字**以输入固定的功率值，或选择**实体**以使用传感器或用户创建的[数字辅助元素](/integrations/input_number/)作为动态阈值。
 Condition passes if:
   description: |
-    When multiple entities are targeted, controls how results combine:
+    当目标为多个实体时，控制结果的组合方式：
 
-    - **Any**: The condition passes if at least one targeted entity meets the threshold (default).
-    - **All**: The condition passes only when every targeted entity meets the threshold.
+    - **任意**：如果至少一个目标实体满足阈值，条件即通过（默认）。
+    - **全部**：只有当所有目标实体都满足阈值时，条件才通过。
 For at least:
-  description: How long the reading must meet the threshold before the condition passes. The default is `0` (passes immediately).
+  description: 读数必须满足阈值多长时间后条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `power.is_value`. A basic example looks like this:
+在 YAML 中，此条件称为 `power.is_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -66,9 +66,9 @@ condition: |
         unit_of_measurement: "W"
 {% endexample %}
 
-This passes when the main power reading is below 2500 W.
+当主功率读数低于 2500 W 时，此条件通过。
 
-To check that multiple sensors are all inside a normal operating range:
+要检查多个传感器是否都在正常工作范围内：
 
 {% example %}
 condition: |
@@ -89,9 +89,9 @@ condition: |
     behavior: all
 {% endexample %}
 
-This passes when both circuit power readings are between 100 W and 1500 W.
+当两个回路的功率读数都在 100 W 到 1500 W 之间时，此条件通过。
 
-To use a user-created {% term helper %} as a dynamic threshold that you can adjust without editing the automation:
+要使用用户创建的 {% term helper %} 作为动态阈值，无需编辑自动化即可调整：
 
 {% example %}
 condition: |
@@ -105,36 +105,36 @@ condition: |
         entity: input_number.max_charger_power
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The power value the entity has to meet for the condition to pass:
+    条件通过时实体必须满足的功率值：
 
-    - `type: above` (exclusive): Sets a minimum. The reading must be strictly above the threshold to pass. Provide `value` with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key.
-    - `type: below` (exclusive): Sets a maximum. The reading must be strictly below the threshold to pass. Provide `value` with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key.
-    - `type: between` (inclusive): Defines a range. The reading must be between the two bounds, or equal to one of them, to pass. Provide `value_min` and `value_max`, each with either a `number` and `unit_of_measurement` or an `entity` key.
-    - `type: outside` (exclusive): Defines an outside-range. The reading must be beyond either bound to pass. Provide `value_min` and `value_max`, each with either a `number` and `unit_of_measurement` or an `entity` key.
+    - `type: above`（排他）：设置最小值。读数必须严格高于阈值才能通过。`value` 需提供 `number` 和 `unit_of_measurement`（用于字面功率值）或 `entity` 键。
+    - `type: below`（排他）：设置最大值。读数必须严格低于阈值才能通过。`value` 需提供 `number` 和 `unit_of_measurement`（用于字面功率值）或 `entity` 键。
+    - `type: between`（包含）：定义一个范围。读数必须介于两个边界之间或等于其中一个边界才能通过。`value_min` 和 `value_max` 各需提供 `number` 和 `unit_of_measurement` 或 `entity` 键。
+    - `type: outside`（排他）：定义一个范围外。读数必须超出任一边界才能通过。`value_min` 和 `value_max` 各需提供 `number` 和 `unit_of_measurement` 或 `entity` 键。
 
-    When you use a literal number, add `unit_of_measurement` with one of the supported power units.
+    使用字面数字时，请添加 `unit_of_measurement`，取值为支持的功率单位之一。
 
-    Supported units are `mW`, `W`, `kW`, `MW`, `GW`, `TW`, and `BTU/h`.
+    支持的单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
 
-    When using the `entity` key, Home Assistant converts the value from the entity's unit. If the entity has no unit, or a unit that Home Assistant can't convert, the condition doesn't pass.
+    使用 `entity` 键时，Home Assistant 会将值从实体的单位进行转换。如果实体没有单位，或其单位 Home Assistant 无法转换，则条件不通过。
   required: true
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls how results combine:
+    当目标为多个实体时，控制结果的组合方式：
 
-    - `any` (default): passes if at least one targeted entity meets the threshold.
-    - `all`: passes only when every targeted entity meets the threshold.
+    - `any`（默认）：如果至少一个目标实体满足阈值，则通过。
+    - `all`：只有当所有目标实体都满足阈值时才通过。
   required: false
   type: string
   default: any
 for:
-  description: How long the reading must meet the threshold before the condition passes. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` requires the reading to stay in range for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 读数必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求读数保持在范围内 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -144,31 +144,31 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use **Power value** to check the current load at the moment the condition runs. If you want to react when a reading changes or crosses a threshold, use [Power changed](/triggers/power.changed/) or [Power crossed threshold](/triggers/power.crossed_threshold/).
-- Supported thresholds can use fixed values, a sensor with the power device class, a number entity with the power device class, or a user-created {% term helper %} from the [Input number integration](/integrations/input_number/).
-- Supported power units are `mW`, `W`, `kW`, `MW`, `GW`, `TW`, and `BTU/h`.
+- 使用**功率值**检查条件运行时的当前负载。如果您想在读数变化或越过阈值时做出反应，请使用[功率变化](/triggers/power.changed/)或[功率越过阈值](/triggers/power.crossed_threshold/)。
+- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/integrations/input_number/)的用户创建的 {% term helper %}。
+- 支持的功率单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- When you use a sensor or helper as a dynamic threshold, its current value is read when the condition runs.
-- This condition works with sensors that have the power device class.
+- 当您使用传感器或辅助元素作为动态阈值时，其当前值会在条件运行时读取。
+- 此条件适用于具有功率设备类别的传感器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only notify when the washing machine is really finished
+### 自动化：仅在洗衣机真正完成时通知
 
-At 22:00, send a notification only if the washing machine power is below 3 W for at least 5 minutes.
+在 22:00，仅当洗衣机功率低于 3 W 并持续至少 5 分钟时，才发送通知。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Power value (below 3 W)
-  - **Target**: Washing machine power sensor
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：22:00
+- **条件**：功率值（低于 3 W）
+  - **目标**：洗衣机功率传感器
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for checking that the washing machine is idle" %}
+{% details "检查洗衣机是否空闲的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -197,17 +197,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: only turn on the water heater boost when power use is low enough
+### 自动化：仅在用电量足够低时开启热水器加热
 
-At 02:00, turn on the water heater boost switch only if the current household power use is below 2500 W.
+在 02:00，仅当当前家庭用电量低于 2500 W 时，才开启热水器加热开关。
 
-- **Trigger**: Time: 02:00
-- **Condition**: Power value (below 2500 W)
-  - **Target**: Main power sensor
-- **Action**: Turn on switch
-  - **Target**: switch.water_heater_boost
+- **触发器**：时间：02:00
+- **条件**：功率值（低于 2500 W）
+  - **目标**：主功率传感器
+- **动作**：开启开关
+  - **目标**：switch.water_heater_boost
 
-{% details "YAML example for checking power before turning on a water heater boost" %}
+{% details "开启热水器加热前检查功率的 YAML 示例" %}
 
 {% example %}
 automation: |

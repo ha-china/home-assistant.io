@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate the Input text integration into Home Assistant.
+description: 关于如何将 Input text 集成接入 Home Assistant 的说明。
 ha_release: 0.53
 ha_domain: input_text
 ---
 
-The **Input text** {% term integration %} lets you create a text {% term helper %}: an entity that stores a text value you can set yourself. Because the value is not tied to a physical device, you can use it as an adjustable text setting for your automations, scripts, and dashboards. For example, you can create a text helper to store a status message, a name, or a code. It can also be set to password mode, which obscures the text as you type.
+**Input text**（输入文本）{% term integration %} 让您可以创建一个文本 {% term helper %}：一个存储您可自行设置的文本值的实体（entity）。由于该值不与物理设备绑定，您可以将其作为自动化、脚本和仪表盘的可调节文本设置。例如，您可以创建一个文本辅助元素来存储状态消息、名称或代码。它还可以设置为密码模式，在您输入时隐藏文本。
 
-On a dashboard, a text helper appears as a text box you can type into. Each time the value changes, Home Assistant records a new {% term state %}, which you can use as a trigger or a condition in your automations. Your automations and scripts can also change the value, which makes a text helper a convenient way to share a setting between the UI and your automations.
+在仪表盘上，文本辅助元素显示为一个可输入的文本框。每次值发生变化时，Home Assistant 都会记录一个新的 {% term state %}，您可以在自动化中将其用作触发器（trigger）或条件（condition）。您的自动化和脚本也可以更改该值，这使文本辅助元素成为在 UI 和自动化之间共享设置的便捷方式。
 
-## Creating a text helper
+## 创建文本辅助元素
 
-The preferred way to create a text helper is through the user interface.
+创建文本辅助元素的首选方式是通过用户界面。
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, and select **Create helper**.
-2. Select **{% my config_flow_start domain="input_text" title="Text" %}**.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，然后选择 **创建辅助元素**。
+2. 选择 **{% my config_flow_start domain="input_text" title="文本" %}**。
 
-It can also be configured via {% term "`configuration.yaml`" %}:
+也可以通过 {% term "`configuration.yaml`" %} 进行配置：
 
 ```yaml
 # Example configuration.yaml entries
@@ -37,51 +37,51 @@ input_text:
 
 {% configuration %}
   input_text:
-    description: Alias for the input. Multiple entries are allowed.
+    description: 输入的别名。允许多个条目。
     required: true
     type: map
     keys:
       name:
-        description: Friendly name of the text input.
+        description: 文本输入的友好名称。
         required: false
         type: string
       min:
-        description: Minimum length for the text value.
+        description: 文本值的最小长度。
         required: false
         type: integer
         default: 0
       max:
-        description: Maximum length for the text value. 255 is the maximum number of characters allowed in an entity state.
+        description: 文本值的最大长度。255 是实体状态允许的最大字符数。
         required: false
         type: integer
         default: 100
       initial:
-        description: Initial value when Home Assistant starts.
+        description: Home Assistant 启动时的初始值。
         required: false
         type: string
       icon:
-        description: Icon to display in front of the input element in the frontend.
+        description: 在前端中显示在输入元素前面的图标。
         required: false
         type: icon
       pattern:
-        description: Regex pattern for client-side validation.
+        description: 用于客户端验证的正则表达式模式。
         required: false
         type: string
         default: empty
       mode:
-        description: Can specify `text` or `password`. Elements of type "password" provide a way for the user to securely enter a value.
+        description: 可以指定 `text` 或 `password`。类型为 "password" 的元素为用户提供了一种安全输入值的方式。
         required: false
         type: string
         default: text
 {% endconfiguration %}
 
-## Restore state
+## 恢复状态
 
-If you set a valid value for `initial` this integration will start with state set to that value. Otherwise, it will restore the state it had before Home Assistant stopping.
+如果您为 `initial` 设置了有效值，此集成将以该值作为状态启动。否则，它将恢复 Home Assistant 停止前的状态。
 
-## Scenes
+## 场景
 
-To set the state of the input_text in a [Scene](/integrations/scene/):
+要在[场景（Scene）](/integrations/scene/)中设置 input_text 的状态：
 
 ```yaml
 # Example configuration.yaml entry
@@ -97,9 +97,9 @@ scene:
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## 自动化示例
 
-Here's an example using `input_text` in an action in an automation.
+以下是在自动化的动作（action）中使用 `input_text` 的示例。
 
 ```yaml
 # Example configuration.yaml entry using 'input_text' in an action in an automation
@@ -131,20 +131,20 @@ automation:
           value: "{{ states('input_select.scene_bedroom') }}"
 ```
 
-## Troubleshooting
+## 故障排除
 
-### The Text helper option is missing from the user interface
+### 用户界面中缺少文本辅助元素选项
 
-#### Symptom
+#### 症状
 
-When you go to **{% my helpers title="Settings > Devices & services > Helpers" %}** to add a helper, the **Text** option is not listed.
+当您前往 **{% my helpers title="设置 > 设备与服务 > 辅助元素" %}** 添加辅助元素时，列表中没有 **文本** 选项。
 
-#### Description
+#### 说明
 
-Text helpers are provided through [`default_config:`](/integrations/default_config/), which is part of your {% term "`configuration.yaml`" %} by default. If you removed `default_config:`, the option is no longer available.
+文本辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认是您 {% term "`configuration.yaml`" %} 的一部分。如果您移除了 `default_config:`，该选项将不再可用。
 
-#### Resolution
+#### 解决方法
 
-1. Add `input_text:` to your {% term "`configuration.yaml`" %}.
-2. Restart Home Assistant.
-3. After the restart, create your text helpers from the user interface.
+1. 在您的 {% term "`configuration.yaml`" %} 中添加 `input_text:`。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建您的文本辅助元素。

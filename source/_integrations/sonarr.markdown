@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to integrate Sonarr with Home Assistant.
+description: 将 Sonarr 与 Home Assistant 集成的说明。
 ha_release: 0.34
 ha_domain: sonarr
 ---
 
-The **Sonarr** {% term integration %} pulls data from a given [Sonarr](https://sonarr.tv/) instance.
+**Sonarr** {% term integration %} 集成会从指定的 [Sonarr](https://sonarr.tv/) 实例中获取数据。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: The URL of your Sonarr instance, including the port number and base path if applicable (for example, `http://localhost:8989` or `http://192.168.1.100:8989/sonarr`).
+  description: 你的 Sonarr 实例的 URL，包括端口号和基础路径（如适用），例如 `http://localhost:8989` 或 `http://192.168.1.100:8989/sonarr`。
 API Key:
-  description: Your Sonarr API key. To find it, open your Sonarr web interface and navigate to **Settings** > **General**. The API key is listed under the **Security** section.
+  description: 你的 Sonarr API 密钥。要找到它，请打开 Sonarr 网页界面并前往 **Settings**（设置）> **General**（常规）。API 密钥列在 **Security**（安全）部分下。
 {% endconfiguration_basic %}
 
-## Calendar
+## 日历
 
-A {% term calendar %} entity is created that shows your upcoming episodes. Each event is titled with the series name, the season and episode number, and the episode title, such as `Bob's Burgers - S04E11 - Easy Com-mercial, Easy Go-mercial`. Events are timed using the episode's air time and the series runtime.
+系统会创建一个 {% term calendar %} 实体，显示即将播出的剧集。每个事件的标题包含剧集名称、季数和集数以及单集标题，例如 `Bob's Burgers - S04E11 - Easy Com-mercial, Easy Go-mercial`。事件的时间根据单集的播出时间和剧集的时长来确定。
 
-## Sensors
+## 传感器
 
-The Sonarr integration will add the following sensors:
+Sonarr 集成将添加以下传感器：
 
-- **Upcoming**: The number of upcoming episodes.
-- **Commands**: The number of commands being run. ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-- **Disk space**: Available disk space in gigabytes. (disabled by default)
-- **Queue**: The number of episodes in the download queue. (disabled by default)
-- **Shows**: The number of series in Sonarr. (disabled by default)
-- **Wanted**: The number of episodes still wanted. (disabled by default)
+- **Upcoming（即将播出）**：即将播出的剧集数量。
+- **Commands（命令）**：正在运行的命令数量。（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Disk space（磁盘空间）**：可用磁盘空间（以 GB 为单位）。（默认禁用）
+- **Queue（队列）**：下载队列中的剧集数量。（默认禁用）
+- **Shows（剧集）**：Sonarr 中的剧集数量。（默认禁用）
+- **Wanted（缺失）**：仍缺失的剧集数量。（默认禁用）
 
-The sensors provide summary counts. For detailed information about each item, such as series details or download progress, use the corresponding {% term actions %} described below.
+这些传感器提供汇总计数。有关每个项目的详细信息（例如剧集详情或下载进度），请使用下文所述的相应 {% term actions %} 动作。
 
 {% include integrations/actions.md %}

@@ -1,21 +1,20 @@
 ---
-description: Instructions on how to integrate OVO Energy with Home Assistant.
+description: 将 OVO Energy 与 Home Assistant 集成的说明。
 ha_release: 0.114
 ha_domain: ovo_energy
 ---
 
-The **OVO Energy** {% term integration %} allows you to monitor your energy consumption data
-in Home Assistant.
+**OVO Energy** {% term integration %}（集成）允许您在 Home Assistant 中监控您的能源消耗数据。
 
-Currently, this integration only supports OVO Energy in the UK.
+目前，此集成仅支持英国的 OVO Energy。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-This integration provides a few sensors for OVO Energy:
+此集成为 OVO Energy 提供了几个传感器：
 
-- Last Electricity Reading - Last meter reading consumption in kWh.
-- Last Gas Reading - Last meter reading consumption in kWh.
-- Last Electricity Cost - Last meter reading electricity cost.
-- Last Gas Cost - Last meter reading gas cost.
+- Last Electricity Reading - 上一次电表读数消耗量（kWh）。
+- Last Gas Reading - 上一次燃气表读数消耗量（kWh）。
+- Last Electricity Cost - 上一次电表读数的电费。
+- Last Gas Cost - 上一次燃气表读数的燃气费。

@@ -1,48 +1,48 @@
 ---
-title: "Thermostat turned off"
+title: "温控器已关闭"
 trigger: climate.turned_off
 domain: climate
-description: "Triggers when one or more thermostats turn off."
+description: "当一个或多个温控器关闭时触发。"
 related_triggers:
   - climate.turned_on
   - climate.hvac_mode_changed
 ---
 
-The **Thermostat turned off** trigger fires after a climate {% term entity %} turns off. Climate entities include thermostats, air conditioners, heat pumps, and evaporative coolers. Use it to react the moment the device is shut down, whether it was switched off manually, by a schedule, through a {% term automation %}, or by a voice command.
+**温控器已关闭**触发器（trigger）在一个气候（climate）{% term entity %}关闭后触发。气候实体包括温控器、空调、热泵和蒸发式冷气机。使用它可以在设备关闭的那一刻做出反应，无论是手动关闭、通过计划、通过{% term automation %}还是语音命令关闭的。
 
-Note: The UI labels this trigger as "Thermostat," but it works with all climate entities.
+注意：界面将此触发器标记为"温控器"，但它适用于所有气候实体。
 
 {% include triggers/ui_header.md %}
 
-To use **Thermostat turned off** in an automation:
+要在自动化中使用**温控器已关闭**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Thermostat turned off**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple thermostats are targeted.
-7. Under **For at least**, set how long the thermostat must stay off before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择温控器所在的区域（如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**温控器已关闭**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个温控器作为目标时触发器的行为。
+7. 在**至少持续**下，设置温控器必须保持关闭多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当多个温控器作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted thermostat turns off.
-    - **First**: fires only when the first of a group turns off.
-    - **All**: fires only after every targeted thermostat is off.
+    - **每个**（默认）：任何目标温控器关闭时都会触发。
+    - **第一个**：仅当组中第一个温控器关闭时触发。
+    - **全部**：仅在所有目标温控器都关闭后触发。
   required: false
 For at least:
-  description: How long the thermostat must stay off before the trigger fires. Default is `0` (fires immediately).
+  description: 温控器必须保持关闭多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Thermostat turned off** is referred to as `climate.turned_off`. A basic example looks like this:
+在 YAML 中，**温控器已关闭**被称为 `climate.turned_off`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,24 +51,24 @@ trigger: |
     entity_id: climate.living_room
 {% endexample %}
 
-This fires every time `climate.living_room` transitions to the off state.
+每当 `climate.living_room` 转换为关闭状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当多个温控器作为目标时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted thermostat turns off.
-    - `first`: fires only when the first thermostat turns off.
-    - `all`: fires only after every targeted thermostat is off.
+    - `each`（默认）：任何目标温控器关闭时都会触发。
+    - `first`：仅当第一个温控器关闭时触发。
+    - `all`：仅在所有目标温控器都关闭后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the thermostat must stay off before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the thermostat has stayed off for 10 seconds, which helps ignore accidental toggles or brief power losses. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    温控器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 仅在温控器保持关闭 10 秒后触发，这有助于忽略意外切换或短暂断电。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -78,25 +78,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Climate entities include thermostats, air conditioners, heat pumps, evaporative coolers, and other HVAC devices.
-- This trigger fires when the HVAC mode changes to **Off**. It does not fire when the device is idle (for example, when a thermostat is in heat mode but not actively heating).
-- Use this trigger to save energy by turning off supplementary systems like fans or space heaters when climate control stops.
+- 气候实体包括温控器、空调、热泵、蒸发式冷气机和其他 HVAC 设备。
+- 此触发器在 HVAC 模式更改为**关闭**时触发。设备处于空闲状态时不触发（例如，温控器处于制热模式但未在主动加热时）。
+- 使用此触发器可以在气候控制停止时关闭风扇或取暖器等辅助系统，以节省能源。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off fans when all thermostats are off
+### 自动化：所有温控器关闭时关闭风扇
 
-When all thermostats in the living room area turn off and stay off for 5 minutes, turn off the ceiling fans to save energy and reduce noise. The delay prevents the fans from turning off during brief manual adjustments, and waiting for all thermostats ensures complete shutdown.
+当客厅区域的所有温控器关闭并保持关闭 5 分钟后，关闭吊扇以节省能源并减少噪音。延迟可防止风扇在短暂的手动调整期间关闭，而等待所有温控器关闭则确保完全关机。
 
-- **Trigger**: Thermostat turned off
-  - **Target**: Living room area
-  - **Trigger when**: All
-  - **For at least**: 5 minutes
-- **Action**: Turn off fan
+- **触发器**：温控器已关闭
+  - **目标**：客厅区域
+  - **触发条件**：全部
+  - **至少持续**：5 分钟
+- **动作**：关闭风扇
 
 {% details "YAML example for turning off fans when all thermostats stop" %}
 

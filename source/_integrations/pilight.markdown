@@ -1,28 +1,28 @@
 ---
-description: Instructions on how to set up Pilight within Home Assistant.
+description: 在 Home Assistant 中设置 Pilight 的说明。
 ha_release: 0.26
 ha_domain: pilight
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-[Pilight](https://www.pilight.org/) is a modular and open source solution to communicate with 433 MHz devices and runs on various small form factor computers. A lot of common [protocols](https://manual.pilight.org/protocols/) are already available.
+[Pilight](https://www.pilight.org/) 是一个模块化的开源解决方案，用于与 433 MHz 设备通信，可运行在多种小型计算机上。许多常见的[协议](https://manual.pilight.org/protocols/)已经可用。
 
-This pilight hub connects to the [pilight-daemon](https://manual.pilight.org/programs/daemon.html) via a socket connection to receive and send codes. Thus Home Assistant does not have to run on the computer in charge of the RF communication.
+这个 pilight 集线器通过套接字连接到 [pilight-daemon](https://manual.pilight.org/programs/daemon.html)，以接收和发送代码。因此，Home Assistant 不必运行在负责射频（RF）通信的计算机上。
 
-The received and supported RF codes are put on the event bus of Home Assistant and are therefore directly usable by other integrations (e.g., automation). Additionally a send action is provided to send RF codes.
+接收到的且受支持的 RF 代码会被发送到 Home Assistant 的事件总线上，因此可以直接被其他集成（例如自动化）使用。此外，还提供了一个发送动作来发送 RF 代码。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Light](#light)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [开关](#switch)
+- [灯](#light)
 
-## Configuration
+## 配置
 
-To integrate pilight into Home Assistant, add the following section to your {% term "`configuration.yaml`" %} file.
+要将 pilight 集成到 Home Assistant 中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下部分。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,29 +32,29 @@ pilight:
 
 {% configuration %}
 host:
-  description: The IP address of the computer running the pilight-daemon, e.g., 192.168.1.32.
+  description: 运行 pilight-daemon 的计算机的 IP 地址，例如 192.168.1.32。
   required: false
   default: 127.0.0.1
   type: string
 port:
-  description: "The network port to connect to, see also: (https://manual.pilight.org/development/socket/)."
+  description: "要连接的网络端口，另请参见：(https://manual.pilight.org/development/socket/)。"
   required: false
   default: 5001
   type: integer
 send_delay:
-  description: You can define a send delay as a fraction of seconds if you experience transmission problems when you try to switch multiple switches at once. This can happen when you use a [pilight USB Nano](https://github.com/pilight/pilight-usb-nano) as hardware and switches a whole group of multiple switches on or off. Tested values are between 0.3 and 0.8 seconds depending on the hardware.
+  description: 如果您在尝试同时切换多个开关时遇到传输问题，可以将发送延迟定义为秒的小数形式。当您使用 [pilight USB Nano](https://github.com/pilight/pilight-usb-nano) 作为硬件并同时打开或关闭一组多个开关时，可能会发生这种情况。经过测试的值在 0.3 到 0.8 秒之间，具体取决于硬件。
   required: false
   default: 0.0
   type: float
 whitelist:
-  description: You can define a whitelist to prevent that too many unwanted RF codes (e.g., the neighbors weather station) are put on your Home Assistant event bus. All defined subsections have to be matched. A subsection is matched if one of the items are true.
+  description: 您可以定义一个白名单，以防止太多不需要的 RF 代码（例如邻居的气象站）被发送到您的 Home Assistant 事件总线上。所有定义的子部分都必须匹配。如果子部分中的某一项为真，则该子部分即匹配。
   required: false
   type: string
 {% endconfiguration %}
 
-In this example only received RF codes using a daycom or Intertechno protocol are put on the event bus and only when the device id is 42. For more possible settings please look at the receiver section of the pilight [API](https://manual.pilight.org/development/).
+在此示例中，只有使用 daycom 或 Intertechno 协议接收到的 RF 代码才会被发送到事件总线上，且仅当设备 ID 为 42 时。有关更多可能的设置，请查看 pilight [API](https://manual.pilight.org/development/) 的接收器部分。
 
-A full configuration sample could look like the sample below:
+完整的配置示例如下所示：
 
 ```yaml
 # Example configuration.yaml entry
@@ -70,11 +70,11 @@ pilight:
       - 42
 ```
 
-## Binary sensor
+## 二进制传感器
 
-The `pilight` binary sensor platform implements the [pilight hub](#configuration) binary sensor functionality. There are two types of Pilight binary sensor configuration: a normal sensor which sends the on and off cyclical state and a trigger sensor which sends only a trigger when an event happened (for example lots of cheap PIR motion detectors).
+`pilight` 二进制传感器平台实现了 [pilight 集线器](#configuration)的二进制传感器功能。Pilight 二进制传感器配置有两种类型：一种是普通传感器，它周期性地发送开和关状态；另一种是触发传感器，它仅在事件发生时发送一个触发信号（例如许多廉价的 PIR 运动探测器）。
 
-To enable a Pilight binary sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用 Pilight 二进制传感器，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -85,44 +85,44 @@ binary_sensor:
 
 {% configuration %}
 variable:
-  description: The variable name in the data stream that defines the sensor value.
+  description: 数据流中定义传感器值的变量名。
   required: true
   type: string
 payload:
   description: >
-    Message payload identifiers.
-    Only if all identifiers are matched the sensor value is set.
+    消息有效负载标识符。
+    只有当所有标识符都匹配时，才会设置传感器值。
   required: true
   type: string
 name:
-  description: Name of the sensor.
+  description: 传感器的名称。
   required: false
   type: string
 payload_on:
-  description: "Variable `on` value. The integration will recognize this as logical '1'."
+  description: "变量 `on` 的值。集成会将其识别为逻辑 '1'。"
   required: false
   type: [string, float, integer]
 payload_off:
-  description: "Variable `off` value. The integration will recognize this as logical '0'."
+  description: "变量 `off` 的值。集成会将其识别为逻辑 '0'。"
   required: false
   type: [string, float, integer]
 disarm_after_trigger:
-  description: Configure sensor as trigger type.
+  description: 将传感器配置为触发类型。
   required: false
   type: boolean
   default: false
 reset_delay_sec:
   description: >
-    Seconds before the sensor is disarmed if
-    `disarm_after_trigger` is set to true.
+    当 `disarm_after_trigger` 设置为 true 时，
+    传感器解除警戒前的秒数。
   required: false
   type: integer
   default: 30
 {% endconfiguration %}
 
-### Full example
+### 完整示例
 
-A full configuration example could look like this:
+完整的配置示例如下所示：
 
 ```yaml
 # Example configuration.yaml entry
@@ -137,11 +137,11 @@ binary_sensor:
     reset_delay_sec: 30
 ```
 
-## Sensor
+## 传感器
 
-This `pilight` sensor platform for 433 MHz devices uses a value in the message payload as the sensor value. Unique identifiers (e.g., _uuid_) can be set to distinguish between multiple pilight devices. To use a pilight sensor the pilight Home Assistant hub has to be set up.
+这个用于 433 MHz 设备的 `pilight` 传感器平台使用消息有效负载中的一个值作为传感器值。可以设置唯一标识符（例如 _uuid_）来区分多个 pilight 设备。要使用 pilight 传感器，必须先设置 pilight Home Assistant 集线器。
 
-To use your sensor via pilight, make sure it is [supported](https://manual.pilight.org/protocols/index.html) and add the following to your {% term "`configuration.yaml`" %} file:
+要通过 pilight 使用您的传感器，请确保它是[受支持的](https://manual.pilight.org/protocols/index.html)，并在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -154,27 +154,27 @@ sensor:
 
 {% configuration %}
 variable:
-  description: The variable name in the data stream that defines the sensor value.
+  description: 数据流中定义传感器值的变量名。
   required: true
   type: string
 payload:
-  description: Message payload identifiers. Only if all identifiers are matched the sensor value is set.
+  description: 消息有效负载标识符。只有当所有标识符都匹配时，才会设置传感器值。
   required: true
   type: string
 name:
-  description: Name of the sensor.
+  description: 传感器的名称。
   required: false
   default: Pilight Sensor
   type: string
 unit_of_measurement:
-  description: Defines the units of measurement of the sensor, if any.
+  description: 定义传感器的测量单位（如果有）。
   required: false
   type: string
 {% endconfiguration %}
 
-### Example: Weather station
+### 示例：气象站
 
-This section shows a real life example how to use values of a weather station.
+本节展示了一个如何使用气象站数值的实际示例。
 
 ```yaml
 # Example configuration.yaml entry
@@ -199,15 +199,15 @@ sensor:
     unit_of_measurement: "%"
 ```
 
-## Switch
+## 开关
 
-The `pilight` switch platform is issuing 433 MHz commands using [pilight](https://www.pilight.org/) to turn a 433 MHz device on or off. The Pilight Home Assistant hub has to be set up.
+`pilight` 开关平台使用 [pilight](https://www.pilight.org/) 发出 433 MHz 命令，以打开或关闭 433 MHz 设备。必须先设置 Pilight Home Assistant 集线器。
 
-Additionally, RF commands can be defined that trigger this switch to turn on and off. This allows you to also use the remote shipped with your 433 MHz switch without mixing up the Home Assistant states. You can even define several on/off commands, thus several RF remotes to toggle this switch.
+此外，还可以定义触发此开关打开和关闭的 RF 命令。这使您也可以使用随 433 MHz 开关附带的遥控器，而不会混淆 Home Assistant 的状态。您甚至可以定义多个开/关命令，即多个 RF 遥控器来切换此开关。
 
-To be really sure that Home Assistant knows the actual state of your device it is recommended to use the RF remote with codes unknown to any of your 433 MHz devices. Thus you use the remote to trigger this switch to send the correct RF code to the device.
+为了确保 Home Assistant 真正知道设备的实际状态，建议使用您的任何 433 MHz 设备都不知道其代码的 RF 遥控器。这样，您可以使用遥控器触发此开关向设备发送正确的 RF 代码。
 
-To define a Pilight switch, add the following lines to your {% term "`configuration.yaml`" %}:
+要定义 Pilight 开关，请在您的 {% term "`configuration.yaml`" %} 中添加以下行：
 
 ```yaml
 # Example configuration.yaml entry
@@ -225,53 +225,53 @@ switch:
 
 {% configuration %}
 switches:
-  description: The list that contains all command switches.
+  description: 包含所有命令开关的列表。
   required: true
   type: string
   keys:
     entry:
-      description: Name of the command switch. Multiple entries are possible.
+      description: 命令开关的名称。可以有多个条目。
       required: true
       type: list
       keys:
         on_code:
-          description: The code to turn the device on.
+          description: 打开设备的代码。
           required: true
           type: list
         off_code:
-          description: The code to turn the device off.
+          description: 关闭设备的代码。
           required: true
           type: list
         on_code_receive:
-          description: If given, this command will turn the switch on if it is received by pilight.
+          description: 如果给出此命令，当 pilight 接收到它时，将打开开关。
           required: false
           type: list
         off_code_receive:
-          description: If given, this command will turn the switch off if it is received by pilight.
+          description: 如果给出此命令，当 pilight 接收到它时，将关闭开关。
           required: false
           type: list
 {% endconfiguration %}
 
-Variables for the different codes (`on_code` and `off_code`):
+不同代码（`on_code` 和 `off_code`）的变量：
 
-- **protocol** (*Required*): Protocol to use, e.g., `intertechno_old` or `daycom`.
-- **systemcode** (*Optional*): The systemcode of the device.
-- **unit** (*Optional*): The unit to use (is equivalent to `pilight-send --unit`).
-- **unitcode** (*Optional*): The unitcode to use (is equivalent to `pilight-send --unitcode`).
-- **id** (*Optional*): ID of the device
-- **state** (*Optional*): `'on'` or `'off'` has to be in apostrophes to be parsed correctly.
-- **'off'** (*Optional*): `1` or `0`
-- **'on'** (*Optional*): `1` or `0`
+- **protocol**（*必填*）：要使用的协议，例如 `intertechno_old` 或 `daycom`。
+- **systemcode**（*可选*）：设备的系统代码。
+- **unit**（*可选*）：要使用的单元（等同于 `pilight-send --unit`）。
+- **unitcode**（*可选*）：要使用的单元代码（等同于 `pilight-send --unitcode`）。
+- **id**（*可选*）：设备的 ID
+- **state**（*可选*）：`'on'` 或 `'off'` 必须放在单引号中才能被正确解析。
+- **'off'**（*可选*）：`1` 或 `0`
+- **'on'**（*可选*）：`1` 或 `0`
 
-For possible code entries, look at the [pilight API](https://manual.pilight.org/development/). All commands allowed by [pilight-send](https://manual.pilight.org/programs/send.html) can be used. Which means that if, for a certain protocol, there are different parameters used, you should be able to replace the variables above by the proper ones required by the specific protocol. When using the `elro_800_switch` or `mumbi` protocol, for example, you will have to replace the variable `unit` with `unitcode` or there will be errors occurring.
+有关可能的代码条目，请查看 [pilight API](https://manual.pilight.org/development/)。[pilight-send](https://manual.pilight.org/programs/send.html) 允许的所有命令都可以使用。这意味着，如果某个协议使用了不同的参数，您应该能够用该特定协议所需的正确变量替换上述变量。例如，使用 `elro_800_switch` 或 `mumbi` 协议时，您必须将变量 `unit` 替换为 `unitcode`，否则会出现错误。
 
-Variables for the different receive codes (`on_code_receive` and `off_code_receive`):
+不同接收代码（`on_code_receive` 和 `off_code_receive`）的变量：
 
-- **echo** (*Optional*) Set to `true` if the on-/off-code should be sent if the given code was received.
+- **echo**（*可选*）如果希望在接收到给定代码时发送开/关代码，则设置为 `true`。
 
-This is useful if you have paired your sender directly with the receiver to prevent sending the signal twice.
+如果您已将发送器与接收器直接配对，这会很有用，可以防止信号被发送两次。
 
-### Examples
+### 示例
 
 ```yaml
 switch:
@@ -302,26 +302,26 @@ switch:
           state: "off"
 ```
 
-## Light
+## 灯
 
-Pilight dimmer devices, which can have different brightness values, can be used as a light.
-The configuration parameters are the same for dimmers and switches, but dimmers support a minimum and maximum dimming level.
+Pilight 调光器设备可以具有不同的亮度值，可以用作灯。
+调光器和开关的配置参数相同，但调光器支持最小和最大调光级别。
 
-The `dimlevel_min` and `dimlevel_max` settings are to be set in the range of `0` to `15`, as used by pilight. Any dimming performed by Home Assistant (most likely in a `0` to `100` range) will be converted as a percentage of the available configured range in Pilight.
+`dimlevel_min` 和 `dimlevel_max` 设置的范围为 `0` 到 `15`，这是 pilight 使用的范围。Home Assistant 执行的任何调光（很可能在 `0` 到 `100` 的范围内）都将转换为 Pilight 中可用配置范围的百分比。
 
 {% configuration %}
 lights:
-  description: The list that contains all command lights.
+  description: 包含所有命令灯的列表。
   required: true
   type: string
   keys:
     entry:
-      description: Name of the command light, which are the same like for switches. Multiple entries are possible.
+      description: 命令灯的名称，与开关的名称相同。可以有多个条目。
       required: true
       type: list
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 light:
@@ -352,11 +352,11 @@ light:
           state: "off"
 ```
 
-## Troubleshooting
+## 故障排除
 
-- A list of tested RF transceiver hardware is available [here](https://manual.pilight.org/electronics/). This might be useful before buying.
-- Sending commands is simple when the protocol is known by pilight, but receiving commands can be rather difficult. It can happen that the code is not correctly recognized due to different timings in the sending hardware or the RF receiver. If this happens follow these steps:
+- 已测试的 RF 收发器硬件列表可在[此处](https://manual.pilight.org/electronics/)找到。在购买之前这可能很有用。
+- 当 pilight 已知该协议时，发送命令很简单，但接收命令可能相当困难。由于发送硬件或 RF 接收器中的时序不同，代码可能无法被正确识别。如果发生这种情况，请按照以下步骤操作：
 
-1. [Install](https://manual.pilight.org/installation.html) pilight from source (do not worry that is very easy) and only activate the protocols you are expecting in the pop up menu. This reduces false positives.
-2. Check the real timings of your device + RF receiver by running `pilight-debug`. Remember the `pulslen` parameter.
-3. Go to the `libs/pilight/protocols/433.92` subfolder of the pilight source code and open the .c file of your protocol. Search for `MIN_PULSE_LENGTH`, `MAX_PULSE_LENGTH ` and `AVG_PULSE_LENGTH`. Change the pulse lengths to match your measured one. Recompile and install pilight by re-running `$ sudo ./setup.sh`.
+1. 从源代码[安装](https://manual.pilight.org/installation.html) pilight（不用担心，这非常简单），并在弹出菜单中仅激活您期望的协议。这可以减少误报。
+2. 通过运行 `pilight-debug` 检查您的设备 + RF 接收器的实际时序。记住 `pulslen` 参数。
+3. 进入 pilight 源代码的 `libs/pilight/protocols/433.92` 子文件夹，并打开您协议的 .c 文件。搜索 `MIN_PULSE_LENGTH`、`MAX_PULSE_LENGTH ` 和 `AVG_PULSE_LENGTH`。将脉冲长度更改为与您测量的值相匹配。重新运行 `$ sudo ./setup.sh` 重新编译并安装 pilight。

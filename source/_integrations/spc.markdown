@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to set up Vanderbilt SPC devices within Home Assistant.
+description: 在 Home Assistant 中设置 Vanderbilt SPC 设备的说明。
 ha_release: 0.47
 ha_domain: spc
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Home Assistant has support to integrate your [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) alarm panel and any connected motion, door, smoke and technical sensors.
+Home Assistant 支持集成您的 [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) 报警面板以及任何连接的运动、门磁、烟雾和技术传感器。
 
-Integration with SPC is done through a third-party API gateway called [SPC Web Gateway](https://www.lundix.se/smarta-losningar/) which must be installed and configured somewhere on your network.
+与 SPC 的集成通过一个名为 [SPC Web Gateway](https://www.lundix.se/smarta-losningar/) 的第三方 API 网关完成，该网关必须安装并配置在您网络中的某处。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Alarm](#alarm)
-- [Binary sensor](#binary-sensor)
+- [报警](#alarm)
+- [二进制传感器](#binary-sensor)
 
-Home Assistant needs to know where to find the SPC Web Gateway API endpoints, to configure this add the following section to your {% term "`configuration.yaml`" %} file.
+Home Assistant 需要知道在哪里可以找到 SPC Web Gateway 的 API 端点，要配置此项，请将以下部分添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,21 +28,21 @@ spc:
 
 {% configuration %}
 api_url:
-  description: URL of the SPC Web Gateway command REST API, e.g., `http://<ip>:8088`.
+  description: SPC Web Gateway 命令 REST API 的 URL，例如 `http://<ip>:8088`。
   required: true
   type: string
 ws_url:
-  description: URL of the SPC Web Gateway WebSocket, e.g., `ws://<ip>:8088/ws/spc`.
+  description: SPC Web Gateway WebSocket 的 URL，例如 `ws://<ip>:8088/ws/spc`。
   required: true
   type: string
 {% endconfiguration %}
 
 
-## Alarm
+## 报警
 
-The `spc` alarm control panel platform allows you to control your [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) alarms.
+`spc` 报警控制面板平台允许您控制您的 [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) 报警系统。
 
-The `changed_by` attribute enables one to be able to take different actions depending on who armed/disarmed the alarm in [automation](/getting-started/automation/).
+`changed_by` 属性使您能够在[自动化](/getting-started/automation/)中根据布防/撤防报警的人员执行不同的动作。
 
 ```yaml
 automation:
@@ -59,10 +59,10 @@ automation:
             by {{ trigger.to_state.attributes.changed_by }}
 ```
 
-## Binary sensor
+## 二进制传感器
 
-The `spc` platform allows you to get data from your [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) binary sensors from within Home Assistant.
+`spc` 平台允许您在 Home Assistant 中从 [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) 二进制传感器获取数据。
 
-Check the [type/class](/integrations/binary_sensor/) list for a possible visualization of your zone. Currently motion, smoke, door and technical sensors are supported.
+请查看[类型/类别](/integrations/binary_sensor/)列表，以了解您的区域（zone）可能的可视化效果。目前支持运动、烟雾、门磁和技术传感器。
 
-Hint: In SPC, Technical zones can be used to track (for example) the status of an output. Virtual zones are supported in SPC firmware from 3.11. You can set up a virtual zone as technical, and link it to a mapping key that is controlling an output.
+提示：在 SPC 中，技术区域可用于跟踪（例如）输出的状态。SPC 固件从 3.11 版本开始支持虚拟区域。您可以将虚拟区域设置为技术区域，并将其链接到控制输出的映射键。

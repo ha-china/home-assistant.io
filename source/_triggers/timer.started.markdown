@@ -1,41 +1,41 @@
 ---
-title: "Timer started"
+title: "计时器已启动"
 trigger: timer.started
 domain: timer
-description: "Triggers when one or more timers are started."
+description: "当一个或多个计时器启动时触发。"
 related_triggers:
   - timer.restarted
   - timer.finished
 ---
 
-The **Timer started** trigger fires when a timer begins from the idle state. Use it when you want something to happen as soon as a countdown starts.
+**Timer started**（计时器已启动）触发器在计时器从空闲状态开始运行时触发。当你希望在倒计时开始后立即执行某些操作时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the timer you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Timer started**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the timer must stay started before the trigger fires. Leave the default to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要监控的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择要监控的计时器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择 **Timer started**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，设置计时器必须保持启动状态多久后触发器才触发。保持默认值则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple timers are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted timer starts, **First** to fire only for the first started timer, or **All** to fire only after all targeted timers start.
+  description: 当目标为多个计时器时，控制触发器何时触发。选择 **Each** 表示每次任一目标计时器启动时都触发，**First** 表示仅在第一个启动的计时器上触发，**All** 表示仅在所有目标计时器都启动后触发。
   required: false
 For at least:
-  description: How long the timer must remain started before the trigger fires. Defaults to firing immediately.
+  description: 计时器必须保持启动状态多久后触发器才触发。默认为立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `timer.started`. A basic example looks like this:
+在 YAML 中，此触发器写作 `timer.started`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,18 +44,18 @@ trigger: |
     entity_id: timer.entryway
 {% endexample %}
 
-This fires when `timer.entryway` starts.
+当 `timer.entryway` 启动时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple timers are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+  description: 当目标为多个计时器时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
-  description: How long the timer must remain started before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 计时器必须保持启动状态多久后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,24 +65,24 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger is for timers that start from `idle`.
-- If you resume a paused timer, use [Timer restarted](/triggers/timer.restarted/) instead.
-- The **For at least** option here adds extra delay after the timer starts. It is separate from the timer's own countdown.
+- 此触发器适用于从 `idle` 状态启动的计时器。
+- 如果恢复已暂停的计时器，请改用 [Timer restarted](/triggers/timer.restarted/)。
+- 此处的 **For at least** 选项会在计时器启动后增加额外延迟。它与计时器自身的倒计时是分开的。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the porch light when the entry timer starts
+### 自动化：入口计时器启动时打开门廊灯
 
-Start a short entry timer when someone arrives home, and switch on the porch light at the same time.
+当有人到家时启动一个较短的入口计时器，同时打开门廊灯。
 
-- **Trigger**: Timer started
-  - **Target**: Entryway timer
-  - **Trigger when**: Each
-- **Action**: Turn on light
+- **触发器**：Timer started
+  - **目标**：入口计时器
+  - **Trigger when**：Each
+- **动作**：打开灯
 
 {% details "YAML example for turning on the porch light when a timer starts" %}
 
@@ -101,15 +101,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: announce when the laundry timer starts
+### 自动化：洗衣计时器启动时发送通知
 
-Send a message when someone starts the laundry timer so everyone knows the cycle has begun.
+当有人启动洗衣计时器时发送消息，让每个人都知道洗衣周期已开始。
 
-- **Trigger**: Timer started
-  - **Target**: Laundry timer
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Timer started
+  - **目标**：洗衣计时器
+  - **Trigger when**：Each
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for a started laundry timer notification" %}
 

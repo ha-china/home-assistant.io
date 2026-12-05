@@ -1,41 +1,41 @@
 ---
-title: "MQTT tag scanner"
-description: "Instructions on how to integrate MQTT scanner within Home Assistant."
+title: "MQTT 标签扫描器"
+description: "有关如何在 Home Assistant 中集成 MQTT 扫描器的说明。"
 ha_release: 0.116
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT tag scanner** {% term integration %} uses an MQTT message payload to generate tag scanned events.
+**MQTT 标签扫描器**{% term integration %}使用 MQTT 消息有效载荷来生成标签扫描事件。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="tag scanner" platform="tag" yaml=false %}
 
-Manual setup through {% term "`configuration.yaml`" %} is not supported.
+不支持通过{% term "`configuration.yaml`" %}进行手动设置。
 
 {% configuration %}
 topic:
-  description: The MQTT topic subscribed to receive tag scanned events.
+  description: 订阅用于接收标签扫描事件的 MQTT 主题。
   required: true
   type: string
 value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that returns a tag ID."
+  description: "定义一个返回标签 ID 的[模板](/docs/templating/where-to-use/#mqtt)。"
   required: false
   type: template
 {% include integrations/mqtt_device.md item="tag scanner" unique_id=false %}
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-In this section, you will find some real-life examples of how to use this sensor.
+在本节中，您将找到一些关于如何使用此传感器的实际示例。
 
-### Full configuration with tag ID extracted from JSON data
+### 从 JSON 数据中提取标签 ID 的完整配置
 
-This is an example of a configuration where the tag ID is extracted from a JSON formatted MQTT message.
-To test, you can use the command line tool `mosquitto_pub` shipped with `mosquitto` or the `mosquitto-clients` package to send MQTT messages.
+这是一个从 JSON 格式的 MQTT 消息中提取标签 ID 的配置示例。
+要进行测试，您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包附带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。
 
-Discover the tag scanner:
+发现标签扫描器：
 
 {% raw %}
 
@@ -45,7 +45,7 @@ mosquitto_pub -h 127.0.0.1 -t homeassistant/tag/0AFFD2/config -m '{"topic": "0AF
 
 {% endraw %}
 
-Generate tag scanned event:
+生成标签扫描事件：
 
 {% raw %}
 

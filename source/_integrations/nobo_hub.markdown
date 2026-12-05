@@ -1,137 +1,137 @@
 ---
-description: Instructions on how to integrate Nobø Ecohub into Home Assistant.
+description: 将 Nobø Ecohub 集成到 Home Assistant 的说明。
 ha_release: '2022.10'
 ha_domain: nobo_hub
 related:
   - docs: /docs/organizing/areas/#creating-an-area
-    title: Areas in Home Assistant
+    title: Home Assistant 中的区域
   - docs: /docs/automation/
-    title: Automations
+    title: 自动化
 ---
 
-The **Nobø Ecohub** {% term integration %} connects Home Assistant to your [Nobø Ecohub](https://en.nobo.no/product/nobo-hub), a Norwegian heating controller from Glen Dimplex Nordic AS. The hub manages electric panel heaters, floor heating, and on/off receivers grouped into zones, and lets you follow weekly heating schedules with eco, comfort, and away setpoints.
+**Nobø Ecohub** {% term integration %} 将 Home Assistant 连接到您的 [Nobø Ecohub](https://en.nobo.no/product/nobo-hub)，这是 Glen Dimplex Nordic AS 出品的一款挪威供暖控制器。该集线器管理电暖器、地暖以及按地理区域（zone）分组的开/关接收器，并让您可以遵循带有节能、舒适和外出设定点的每周供暖计划。
 
-With this integration, you can control your heating zones, switch between week profiles, and read temperatures from any connected Nobø Switch—all locally over your network, without depending on a cloud service.
+通过此集成，您可以控制供暖区域、切换周配置文件，并从任何已连接的 Nobø Switch 读取温度——全部通过本地网络完成，无需依赖云服务。
 
-This integration is not officially supported or endorsed by Glen Dimplex Nordic AS, and the authors and maintainers are not official partners of Glen Dimplex Nordic AS.
+此集成未获得 Glen Dimplex Nordic AS 的官方支持或认可，作者和维护者也不是 Glen Dimplex Nordic AS 的官方合作伙伴。
 
-## How you can use this integration
+## 您可以如何使用此集成
 
-The Nobø Ecohub is mainly used in homes and cabins with electric heating in the Nordic region. Typical things you can do with this integration are:
+Nobø Ecohub 主要用于北欧地区使用电供暖的住宅和度假小屋。使用此集成可以做的典型事情包括：
 
-- Control heating zones directly from your dashboard, with the same eco, comfort, and away presets you have in the Nobø Energy mobile app.
-- Switch the active week profile for a zone from an automation. For example, switch a cabin to its weekend profile when you leave for a trip on Friday.
-- Trigger a global override (such as away or eco) when everyone leaves home, and clear it again when someone returns.
-- Use the temperature reading from a Nobø Switch as a trigger in your automations, or display it on a dashboard alongside other room sensors.
-- Coordinate the Nobø heaters with other heat sources, such as a heat pump, by switching presets or week profiles based on outdoor temperature, electricity price, or solar production.
-- Turn heaters fully off in a zone, for example to switch off cabin heating outside of the heating season. See [Turning a zone fully off](#turning-a-zone-fully-off) for the recommended approach.
+- 直接从仪表盘控制供暖区域，使用与 Nobø Energy 移动应用中相同的节能、舒适和外出预设。
+- 通过自动化切换区域的活动周配置文件。例如，当您周五出发旅行时，将小屋切换到其周末配置文件。
+- 当所有人都离开家时触发全局覆盖（例如外出或节能），并在有人回家时再次清除。
+- 使用 Nobø Switch 的温度读数作为自动化的触发器，或在仪表盘上与其他房间传感器一起显示。
+- 根据室外温度、电价或太阳能发电量切换预设或周配置文件，从而将 Nobø 加热器与热泵等其他热源协调起来。
+- 将某个区域的加热器完全关闭，例如在供暖季之外关闭小屋供暖。请参阅[将区域完全关闭](#turning-a-zone-fully-off)了解推荐的方法。
 
-## Supported devices
+## 支持的设备
 
-The integration is built around the Nobø Ecohub and supports the devices that the hub itself manages:
+此集成围绕 Nobø Ecohub 构建，支持集线器自身管理的设备：
 
-- **Nobø Ecohub**: The bridge between your Nobø system and Home Assistant. Each zone you have configured in the hub is exposed in Home Assistant.
-- **Heaters and on/off receivers**: Floor and wall-mounted heaters, and any on/off receivers in a zone, are controlled through their zone's climate entity. Heaters with a built-in thermostat that supports remote control let you change the zone's eco and comfort temperatures from Home Assistant.
-- **Nobø Switch (SW4)**: Exposed as a temperature {% term sensor %}. If the switch is linked to a zone in the Nobø Energy app, its temperature is also shown as the current temperature of that zone.
+- **Nobø Ecohub**：您的 Nobø 系统与 Home Assistant 之间的桥梁。您在集线器中配置的每个区域都会在 Home Assistant 中呈现。
+- **加热器和开/关接收器**：地暖和壁挂式加热器，以及区域中的任何开/关接收器，都通过其区域的气候（climate）实体进行控制。带有支持远程控制的内置恒温器的加热器，可让您从 Home Assistant 更改区域的节能和舒适温度。
+- **Nobø Switch (SW4)**：作为温度{% term sensor %}呈现。如果该开关在 Nobø Energy 应用中已关联到某个区域，其温度也会显示为该区域的当前温度。
 
-Individual heaters, switches, and zones must be added and configured using the Nobø Energy mobile app. Home Assistant reads whatever the hub already knows about.
+单个加热器、开关和区域必须使用 Nobø Energy 移动应用添加和配置。Home Assistant 只读取集线器已知的所有信息。
 
-Each zone is added as a device in Home Assistant, and its zone name is offered as a suggested [area](/docs/organizing/areas/#creating-an-area). You can accept the suggestion to group the zone's entities with the rest of that room, or pick a different area.
+每个区域都会作为设备添加到 Home Assistant 中，其区域名称会作为建议的[区域（area）](/docs/organizing/areas/#creating-an-area)提供。您可以接受该建议，将区域的实体与该房间的其他实体分组在一起，也可以选择其他区域。
 
-## Prerequisites
+## 前提条件
 
-Before adding the integration, make sure the following is in place:
+在添加此集成之前，请确保满足以下条件：
 
-- Your Nobø Ecohub is powered up and connected to your network.
-- Your zones, heaters, and any Nobø Switches are set up in the Nobø Energy mobile app, and you can control them from the app.
-- You know the last 3 digits of your hub's serial number. The full 12-digit serial number is printed on a label on the back of the hub.
-- If your hub is on a different network than Home Assistant, for example on an IoT VLAN, make sure that network is routable from Home Assistant and that you know the hub's IP address.
+- 您的 Nobø Ecohub 已通电并连接到您的网络。
+- 您的区域、加热器以及任何 Nobø Switch 已在 Nobø Energy 移动应用中设置完成，并且您可以从应用中控制它们。
+- 您知道集线器序列号的最后 3 位数字。完整的 12 位序列号印在集线器背面的标签上。
+- 如果您的集线器与 Home Assistant 不在同一网络中，例如在 IoT VLAN 上，请确保该网络可从 Home Assistant 路由到达，并且您知道集线器的 IP 地址。
 
 {% include integrations/config_flow.md %}
 
-In most cases, the hub is discovered automatically on your network, and you only need to enter the 3-digit serial number suffix. If the hub is not discovered, choose **Manual** in the device list and enter the full 12-digit serial number together with the hub's IP address.
+在大多数情况下，集线器会在您的网络上被自动发现，您只需输入 3 位序列号后缀。如果未发现集线器，请在设备列表中选择**手动**，并输入完整的 12 位序列号以及集线器的 IP 地址。
 
 {% configuration_basic %}
 Discovered hubs:
-  description: "Select the Nobø Ecohub discovered on your local network, or choose **Manual** to enter the details by hand."
+  description: "选择在本地网络上发现的 Nobø Ecohub，或选择**手动**以手动输入详细信息。"
 Serial number suffix (3 digits):
-  description: "The last 3 digits of the serial number printed on the back of your Nobø Ecohub. Used to confirm that you own the discovered hub."
+  description: "印在 Nobø Ecohub 背面的序列号的最后 3 位数字。用于确认您拥有该被发现的集线器。"
 Serial number (12 digits):
-  description: "The full 12-digit serial number printed on the back of your Nobø Ecohub. Only required when adding the hub manually."
+  description: "印在 Nobø Ecohub 背面的完整 12 位序列号。仅在手动添加集线器时需要。"
 IP address:
-  description: "The IP address of your Nobø Ecohub. Only required when adding the hub manually, for example when the hub is on a different network than Home Assistant."
+  description: "您的 Nobø Ecohub 的 IP 地址。仅在手动添加集线器时需要，例如当集线器与 Home Assistant 不在同一网络时。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-You can update the IP address without removing and re-adding the integration.
+您可以在不移除并重新添加集成的情况下更新 IP 地址。
 
-This is useful when:
+这在以下情况下很有用：
 
-- The hub has moved to a new network and the stored IP address no longer reaches it.
-- You want to switch between internal and external addresses (for example, when the hub is reachable on multiple subnets).
+- 集线器已移至新网络，存储的 IP 地址不再能访问它。
+- 您想在内部和外部地址之间切换（例如，当集线器在多个子网上均可访问时）。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **Nobø Ecohub** integration, select the three dots menu {% icon "mdi:dots-vertical" %} and choose **Reconfigure**.
-3. Enter the new IP address.
-4. Select **Submit** to save.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **Nobø Ecohub** 集成上，选择三点菜单 {% icon "mdi:dots-vertical" %} 并选择**重新配置**。
+3. 输入新的 IP 地址。
+4. 选择**提交**以保存。
 
-## Configuration options
+## 配置选项
 
-The integration provides one configuration option that you can change later under {% my integrations title="**Settings** > **Devices & services**" %} by selecting **Configure** on the Nobø Ecohub entry:
+此集成提供了一个配置选项，您稍后可以在 {% my integrations title="**Settings** > **Devices & services**" %} 中通过选择 Nobø Ecohub 条目上的**配置**来更改它：
 
 {% configuration_basic %}
 Override type:
-  description: "Controls how long overrides stay active when you change the preset of a zone or trigger a global override. Select **Constant** to keep the override until you clear it manually, or **Now** to end the override at the next week profile change (the same as duration **Now** in the Nobø Energy app). The default is **Constant**."
+  description: "控制当您更改区域的预设或触发全局覆盖时，覆盖保持活动状态的时长。选择**Constant**可保持覆盖直到您手动清除，或选择**Now**以在下次周配置文件切换时结束覆盖（与 Nobø Energy 应用中的时长**Now**相同）。默认值为**Constant**。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates entities for every zone in the hub, a global override selector for the hub itself, and a temperature sensor for every Nobø Switch and thermostat that reports a temperature. Each zone also gets a switch to exclude it from the global override.
+此集成为集线器中的每个区域创建实体，为集线器本身创建一个全局覆盖选择器，并为每个报告温度的 Nobø Switch 和恒温器创建温度传感器。每个区域还会获得一个开关，用于将其排除在全局覆盖之外。
 
-### Climate entities
+### 气候实体
 
-Each zone in your hub is exposed as a climate entity. You can use it to set the HVAC mode, change the preset, and adjust the eco and comfort target temperatures.
+集线器中的每个区域都呈现为一个气候（climate）实体。您可以使用它设置 HVAC 模式、更改预设以及调整节能和舒适目标温度。
 
-- **HVAC modes**:
-  - **Auto**: The zone follows the active week profile. The preset reflects the state the zone is currently in.
-  - **Heat**: The zone is overridden and stays in the selected preset (away, eco, or comfort) until the override ends.
-  - **Off**: Shown only when the current week profile sets the zone to off. You cannot select this mode manually. See [Turning a zone fully off](#turning-a-zone-fully-off).
-- **Presets**: **None**, **Comfort**, **Eco**, and **Away**. In **Away**, the setpoint is fixed at 7°C for frost protection and cannot be changed, and any on/off receivers in the zone are switched off.
-- **Target temperatures**: Eco (low) and comfort (high) setpoints, between 7°C and 30°C, in steps of 1°C. You can change these setpoints on any zone, but a new value only takes effect if the zone contains a thermostat that supports remote control of its eco or comfort temperature.
+- **HVAC 模式**：
+  - **Auto**：区域遵循活动的周配置文件。预设反映区域当前所处的状态。
+  - **Heat**：区域被覆盖，并保持在所选预设（外出、节能或舒适）中，直到覆盖结束。
+  - **Off**：仅当当前周配置文件将区域设置为关闭时显示。您无法手动选择此模式。请参阅[将区域完全关闭](#turning-a-zone-fully-off)。
+- **预设**：**None**、**Comfort**、**Eco** 和 **Away**。在 **Away** 中，设定点固定为 7°C 以防冻，无法更改，并且区域中的任何开/关接收器都会被关闭。
+- **目标温度**：节能（低）和舒适（高）设定点，介于 7°C 和 30°C 之间，步长为 1°C。您可以在任何区域上更改这些设定点，但只有当该区域包含支持远程控制其节能或舒适温度的恒温器时，新值才会生效。
 
-The HVAC mode and preset are linked, so a change to one updates the other:
+HVAC 模式和预设是相互关联的，因此更改其中一个会更新另一个：
 
-- Selecting a preset of **Away**, **Eco**, or **Comfort** switches the HVAC mode to **Heat**.
-- Selecting preset **None** switches the HVAC mode to **Auto** and updates the preset to match the active week profile.
-- Selecting HVAC mode **Auto** clears the override and updates the preset to match the active week profile.
-- Selecting HVAC mode **Heat** sets the preset to **Comfort**.
+- 选择 **Away**、**Eco** 或 **Comfort** 预设会将 HVAC 模式切换为 **Heat**。
+- 选择预设 **None** 会将 HVAC 模式切换为 **Auto**，并将预设更新为与活动的周配置文件相匹配。
+- 选择 HVAC 模式 **Auto** 会清除覆盖，并将预设更新为与活动的周配置文件相匹配。
+- 选择 HVAC 模式 **Heat** 会将预设设置为 **Comfort**。
 
-### Select entities
+### 选择器实体
 
-- **Week profile**: Per zone. Lets you change which week profile is active. Week profiles must be created and edited in the Nobø Energy mobile app. The selector lists the profiles the hub currently knows about.
-- **Global override**: One per hub. Overrides every zone to the selected preset, except zones that have **Disable global overrides** turned on. The available options are **None**, **Away**, **Eco**, and **Comfort**. The global override uses the same override type as preset changes.
+- **周配置文件**：每个区域一个。让您可以更改哪个周配置文件处于活动状态。周配置文件必须在 Nobø Energy 移动应用中创建和编辑。选择器会列出集线器当前已知的配置文件。
+- **全局覆盖**：每个集线器一个。将每个区域覆盖为所选预设，但开启了**禁用全局覆盖**的区域除外。可用选项为 **None**、**Away**、**Eco** 和 **Comfort**。全局覆盖使用与预设更改相同的覆盖类型。
 
-### Sensor entities
+### 传感器实体
 
-- **Temperature**: One per device that reports a temperature, such as a Nobø Switch (SW4) or a thermostat with a temperature sensor. The reading is in degrees Celsius. If the device is linked to a zone, the same temperature is also shown as the current temperature on that zone's climate entity.
+- **温度**：每个报告温度的设备一个，例如 Nobø Switch (SW4) 或带有温度传感器的恒温器。读数以摄氏度为单位。如果设备已关联到某个区域，则相同的温度也会显示在该区域的气候实体上作为当前温度。
 
-### Switch entities
+### 开关实体
 
-- **Disable global overrides**: Per zone. This configuration entity controls whether the zone reacts to the hub's **Global override** selector. When turned on, the zone ignores the global override and keeps following its own week profile and presets; when off, the zone follows the global override. This mirrors the **Disable global overrides** setting for the zone in the Nobø Energy mobile app.
+- **禁用全局覆盖**：每个区域一个。此配置实体控制该区域是否响应集线器的**全局覆盖**选择器。开启时，区域会忽略全局覆盖，并继续遵循其自己的周配置文件和预设；关闭时，区域会遵循全局覆盖。这对应于 Nobø Energy 移动应用中该区域的**禁用全局覆盖**设置。
 
-## Examples
+## 示例
 
-A few practical ways to use the integration:
+使用此集成的一些实用方法：
 
-- Activate away mode when nobody is home: use a state change on your home and away group or a person {% term entity %} as the trigger, and have the automation select **Away** on the global override selector. When someone returns, change the global override back to **None** to follow the normal week profiles again.
-- Preheat before arrival: when you start the drive to a cabin, set the relevant zones to preset **Comfort**. On arrival, switch them back to preset **None** to let the week profile take over again.
-- Pause heating when the heat pump can carry the load: when your heat pump is producing enough heat, switch the Nobø zones to preset **Eco** to avoid double-heating. Switch back to **None** when the heat pump stops.
-- Show room temperatures on a dashboard: add the temperature sensors from your Nobø Switches to a dashboard alongside your other room sensors to keep an eye on every zone at a glance.
+- 当没人在家时激活外出模式：使用您的家庭和外出分组或人员{% term entity %}的状态更改作为触发器，并让自动化在全局覆盖选择器上选择 **Away**。当有人回家时，将全局覆盖改回 **None**，以再次遵循正常的周配置文件。
+- 到达前预热：当您开始驾车前往小屋时，将相关区域设置为预设 **Comfort**。到达后，将它们切换回预设 **None**，让周配置文件再次接管。
+- 当热泵可以承担负荷时暂停供暖：当您的热泵产生足够的热量时，将 Nobø 区域切换到预设 **Eco**，以避免重复供暖。当热泵停止时切换回 **None**。
+- 在仪表盘上显示房间温度：将来自 Nobø Switch 的温度传感器添加到仪表盘中，与其他房间传感器一起，以便一目了然地关注每个区域。
 
-### Following presence with the global override
+### 使用全局覆盖跟随在家状态
 
-This pair of automations sets the global override to **Away** when everyone leaves home, and clears it again when the first person returns so every zone goes back to its normal week profile. Replace `group.family` with your own presence group or person {% term entity %}, and `select.my_eco_hub_global_override` with the name of your hub's global override selector.
+这对自动化在所有人离开家时将全局覆盖设置为 **Away**，并在第一个人回家时再次清除它，使每个区域回到其正常的周配置文件。将 `group.family` 替换为您自己的在家状态分组或人员{% term entity %}，并将 `select.my_eco_hub_global_override` 替换为您集线器的全局覆盖选择器的名称。
 
 {% example %}
 automation: |
@@ -159,15 +159,15 @@ automation: |
           option: "none"
 {% endexample %}
 
-### Turning a zone fully off
+### 将区域完全关闭
 
-The Nobø system does not expose an off preset, because the away preset doubles as frost protection and is fixed at 7°C. To turn a zone fully off, for example outside of the heating season or while a cabin is empty for a longer time, use a dedicated week profile:
+Nobø 系统不提供关闭预设，因为外出预设兼作防冻保护，并固定在 7°C。要将区域完全关闭，例如在供暖季之外或小屋长时间无人时，请使用专用的周配置文件：
 
-1. In the Nobø Energy mobile app, create a new week profile and set every day to state off.
-2. To turn a zone off, switch that zone to the new week profile. You can do this from Home Assistant by changing the **Week profile** select entity for the zone.
-3. To turn the zone on again, switch back to your normal week profile.
+1. 在 Nobø Energy 移动应用中，创建一个新的周配置文件，并将每一天设置为关闭状态。
+2. 要关闭某个区域，请将该区域切换到新的周配置文件。您可以通过更改该区域的**周配置文件**选择器实体在 Home Assistant 中完成此操作。
+3. 要重新开启该区域，请切换回您的正常周配置文件。
 
-To automate this, use a `select.select_option` action on the zone's week profile selector. Replace `select.cabin_week_profile` with the week profile selector for your zone, and `Off` with the exact name of the profile you created in the Nobø Energy app.
+要将其自动化，请对该区域的周配置文件选择器使用 `select.select_option` 动作。将 `select.cabin_week_profile` 替换为您区域的周配置文件选择器，并将 `Off` 替换为您在 Nobø Energy 应用中创建的配置文件的确切名称。
 
 {% example %}
 action: |
@@ -178,55 +178,55 @@ action: |
       option: "Off"
 {% endexample %}
 
-The climate entity for the zone shows HVAC mode **Off** while the active week profile keeps the zone off. On/off receivers in the zone are switched off, and heaters with their own thermostat are no longer driven by the hub.
+当活动的周配置文件使区域保持关闭时，该区域的气候实体会显示 HVAC 模式 **Off**。区域中的开/关接收器会被关闭，带有自己恒温器的加热器不再由集线器控制。
 
-For more background on week profiles, see the [Nobø Ecohub manual](https://help.nobo.no/en/user-manual/before-you-start/what-is-a-weekly-program/).
+有关周配置文件的更多背景信息，请参阅 [Nobø Ecohub 手册](https://help.nobo.no/en/user-manual/before-you-start/what-is-a-weekly-program/)。
 
-## Data updates
+## 数据更新
 
-The integration uses a local push connection to your Nobø Ecohub. When you set up the integration, Home Assistant opens a persistent TCP connection to the hub and registers for live updates. Any change made on the hub—for example, when a week profile changes state, when the temperature reported by a Nobø Switch changes, or when someone presses a Nobø Switch—is pushed to Home Assistant within seconds.
+此集成使用到您的 Nobø Ecohub 的本地推送连接。当您设置此集成时，Home Assistant 会打开一个到集线器的持久 TCP 连接，并注册以接收实时更新。在集线器上进行的任何更改——例如，当周配置文件更改状态时、当 Nobø Switch 报告的温度发生变化时，或当有人按下 Nobø Switch 时——都会在几秒钟内推送到 Home Assistant。
 
-The current preset of a zone can also change on its own, when the active week profile moves from one scheduled state to the next. The hub does not send an event for this. To keep the zone's preset accurate, the integration re-checks the active week profile against the clock every 60 seconds. This check is local and does not add any traffic to the hub.
+当活动的周配置文件从一个计划状态移动到下一个时，区域的当前预设也可能自行更改。集线器不会为此发送事件。为了保持区域预设的准确性，该集成每 60 秒根据时钟重新检查一次活动的周配置文件。此检查是本地的，不会给集线器增加任何流量。
 
-If the connection to the hub is lost, for example because the hub's IP address has changed, the integration tries to rediscover the hub on your local network using a UDP broadcast and reconnects automatically when it finds the hub again. This rediscovery only works if Home Assistant and the hub are on the same network segment.
+如果与集线器的连接丢失，例如因为集线器的 IP 地址已更改，该集成会尝试使用 UDP 广播在您的本地网络上重新发现集线器，并在再次找到集线器时自动重新连接。此重新发现仅在 Home Assistant 和集线器位于同一网络段时才有效。
 
-## Known limitations
+## 已知限制
 
-The integration cannot manage the configuration of your Nobø system. The following must be done in the Nobø Energy mobile app:
+此集成无法管理您的 Nobø 系统的配置。以下操作必须在 Nobø Energy 移动应用中完成：
 
-- Registering or deregistering Nobø devices: Heaters, on/off receivers, and Nobø Switches have to be paired with and removed from the hub in the Nobø Energy app.
-- Creating or deleting zones: Zones, including their name and which devices belong to them, are defined in the Nobø Energy app.
-- Creating, updating, or deleting week profiles: Week profile schedules can only be edited in the Nobø Energy app. In Home Assistant, you can only select which existing profile is active for a zone.
+- 注册或注销 Nobø 设备：加热器、开/关接收器和 Nobø Switch 必须在 Nobø Energy 应用中与集线器配对和移除。
+- 创建或删除区域：区域（包括其名称以及哪些设备属于它们）在 Nobø Energy 应用中定义。
+- 创建、更新或删除周配置文件：周配置文件计划只能在 Nobø Energy 应用中编辑。在 Home Assistant 中，您只能选择某个区域当前激活的现有配置文件。
 
-## Troubleshooting
+## 故障排除
 
-### Setup fails with "Failed to connect - check serial number"
+### 设置失败，提示“无法连接 - 请检查序列号”
 
-The hub was reachable on the network, but it rejected the serial number you entered. Re-check the last 3 digits of the serial number on the label on the back of the hub and try again. If you set up the hub manually, also check that the full 12-digit serial number matches.
+集线器在网络上可达，但它拒绝了您输入的序列号。请重新检查集线器背面标签上序列号的最后 3 位数字，然后重试。如果您是手动设置集线器的，还请检查完整的 12 位序列号是否匹配。
 
-### Setup fails with "Failed to connect - check IP address"
+### 设置失败，提示“无法连接 - 请检查 IP 地址”
 
-Home Assistant could not open a connection to the IP address you entered. Make sure that:
+Home Assistant 无法打开到您输入的 IP 地址的连接。请确保：
 
-- The hub is powered up and connected to your network.
-- The IP address is correct. To confirm the hub is reachable, check {% my logs title="**Settings** > **System** > **Logs**" %} for connection errors, or ping the hub's IP address from another device on your network.
-- No firewall rule blocks the traffic between Home Assistant and the hub, especially if the hub is on a different VLAN.
+- 集线器已通电并连接到您的网络。
+- IP 地址正确。要确认集线器可达，请检查 {% my logs title="**Settings** > **System** > **Logs**" %} 中的连接错误，或从网络上的另一台设备 ping 集线器的 IP 地址。
+- 没有防火墙规则阻止 Home Assistant 与集线器之间的流量，尤其是当集线器位于不同的 VLAN 上时。
 
-### The hub becomes unavailable after its IP address changes
+### 集线器在 IP 地址更改后变为不可用
 
-The integration tries to rediscover the hub automatically when it cannot reach the stored IP address. This uses a UDP broadcast that only works on the same network segment.
+当集成无法访问存储的 IP 地址时，它会尝试自动重新发现集线器。这使用仅在相同网络段上有效的 UDP 广播。
 
-- If Home Assistant and the hub are on the same network, the integration usually picks up the new IP address on its own.
-- If the hub is on a different network, the rediscovery does not reach it. In that case, update the stored address using [Reconfiguration](#reconfiguration).
+- 如果 Home Assistant 和集线器在同一网络上，集成通常会自行获取新的 IP 地址。
+- 如果集线器在不同的网络上，重新发现无法到达它。在这种情况下，请使用[重新配置](#reconfiguration)更新存储的地址。
 
-To avoid this issue, give the hub a static IP address or a DHCP reservation on your router.
+为避免此问题，请在路由器上为集线器分配静态 IP 地址或 DHCP 保留。
 
-### Setting a target temperature does not seem to do anything
+### 设置目标温度似乎没有任何效果
 
-The eco and comfort setpoints always update, but they only take effect on zones that include a thermostat that supports remote control of the temperature setpoints. Zones that contain only on/off receivers or heaters without this support keep following their own temperature settings and ignore the new setpoint.
+节能和舒适设定点总是会更新，但它们仅在包含支持远程控制温度设定点的恒温器的区域上生效。仅包含开/关接收器或不支持此功能的加热器的区域会继续遵循其自己的温度设置，并忽略新的设定点。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

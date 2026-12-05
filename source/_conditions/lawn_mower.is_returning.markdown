@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower is returning"
+title: "割草机正在返回"
 condition: lawn_mower.is_returning
 domain: lawn_mower
-description: "Tests if one or more lawn mowers are returning to the dock."
+description: "测试一台或多台割草机是否正在返回充电座。"
 ---
 
-The **Lawn mower is returning** condition passes when one or more targeted mowers are on their way back to the dock.
-Use it when an automation should continue only during the return trip, like keeping a path light on or waiting to start another yard task.
+当一台或多台目标割草机正在返回充电座时，**割草机正在返回**条件通过。
+当自动化应仅在返回途中继续运行时使用它，例如保持小径灯亮起，或等待开始另一项庭院任务。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Lawn mower is returning**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the mower must stay in the returning state before the condition passes. Leave it at zero to check the current state only.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **割草机正在返回**。
+5. 选择要检查的对象。在 **按目标** 下（参见[目标](#targets)），选择割草机使用的区域。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置割草机必须保持返回状态多长时间条件才通过。保持为零则仅检查当前状态。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lawn mowers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted mower is returning, or **All** to pass only when every targeted mower is returning.
+  description: 当目标为多台割草机时，控制结果的组合方式。选择 **任意** 表示只要有一台目标割草机正在返回即通过，或选择 **全部** 表示只有所有目标割草机都在返回时才通过。
 For at least:
-  description: How long the mower must stay in the returning state before the condition passes. Leave it at zero to check the current state only.
+  description: 割草机必须保持返回状态多长时间条件才通过。保持为零则仅检查当前状态。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lawn_mower.is_returning`. A basic example looks like this:
+在 YAML 中，此条件写作 `lawn_mower.is_returning`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -41,22 +41,22 @@ condition: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This passes when `lawn_mower.backyard` is currently returning to the dock.
+当 `lawn_mower.backyard` 当前正在返回充电座时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多台割草机时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the mower must stay in the returning state before the condition
-    passes. Accepts a duration like `00:01:00` for one minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须保持返回状态多长时间条件才通过。
+    接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,27 +66,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- Use **For at least** if you want the condition to pass only after the mower has been returning for a short time.
+- 如果你希望条件仅在割草机已返回一小段时间后才通过，请使用 **至少持续**。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: Keep the path light on while the mower returns
+### 自动化：割草机返回时保持小径灯亮起
 
-If the dock is in a darker part of the yard, this automation checks whether the mower is returning before it turns on the path light.
+如果充电座位于庭院较暗的区域，此自动化会在打开小径灯之前检查割草机是否正在返回。
 
-- **Trigger**: Time pattern: Every 5 minutes
-- **Condition**: Lawn mower is returning
-  - **Target**: Backyard mower
-  - **For at least**: 00:00:30
-- **Condition**: Sun is set
-- **Action**: Turn on light
+- **触发器**：时间模式：每 5 分钟
+- **条件**：割草机正在返回
+  - **目标**：后院割草机
+  - **至少持续**：00:00:30
+- **条件**：太阳已落山
+- **动作**：打开灯
 
-{% details "YAML example for keeping the path lit" %}
+{% details "保持小径照明的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -109,17 +109,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Wait to lock the side gate until the mower is on its way home
+### 自动化：等割草机在返程途中再锁侧门
 
-If you use a gate during the mowing run, only lock it after the mower is returning and the yard work is almost done.
+如果你在割草期间使用大门，请仅在割草机正在返回且庭院工作接近完成时才锁门。
 
-- **Trigger**: Time: 20:30
-- **Condition**: Lawn mower is returning
-  - **Target**: Backyard mower
-  - **For at least**: 00:01:00
-- **Action**: Lock lock
+- **触发器**：时间：20:30
+- **条件**：割草机正在返回
+  - **目标**：后院割草机
+  - **至少持续**：00:01:00
+- **动作**：上锁
 
-{% details "YAML example for locking the side gate" %}
+{% details "锁定侧门的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,126 +1,126 @@
 ---
-description: Instructions on how to integrate IMAP unread email into Home Assistant.
+description: 将 IMAP 未读邮件集成到 Home Assistant 的说明。
 ha_release: 0.25
 ha_domain: imap
 ---
 
-The **IMAP** {% term integration %} is observing your [IMAP server](https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol). It can report the number of unread emails and can send a custom event that can be used to trigger an automation. Other search criteria can be used, as shown in the example below.
+**IMAP** {% term integration %} 集成会监视你的 [IMAP 服务器](https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol)。它可以报告未读邮件的数量，并发送可用于触发自动化的自定义事件。还可以使用其他搜索条件，如下例所示。
 
 {% include integrations/config_flow.md %}
 
-### IMAP services with App Passwords
+### 支持 App Passwords 的 IMAP 服务
 
-### Microsoft 365 and Live IMAP services
+### Microsoft 365 和 Live IMAP 服务
 
-Microsoft has removed support for direct use (App) passwords when accessing IMAP without modern verification. You can create an App password, but access is only allowed though OAUTH2 enabled mail clients authorized by Microsoft or via an App registration in Microsoft Entra ID (school or business).
+Microsoft 已移除在不使用现代验证的情况下访问 IMAP 时对直接使用（应用）密码的支持。你可以创建应用密码（App password），但只允许通过经 Microsoft 授权的启用 OAUTH2 的邮件客户端，或通过 Microsoft Entra ID（学校或企业）中的应用注册来访问。
 
-An OAUTH2 authentication flow is not supported for the IMAP integration. This means that unfortunately, it is not possible to use Home Assistant IMAP with Microsoft 365 IMAP services for school and business and the (free) personal Microsoft Live IMAP services.
+IMAP 集成不支持 OAUTH2 身份验证流程。这意味着很遗憾，无法将 Home Assistant IMAP 与 Microsoft 365 的学校和企业 IMAP 服务以及（免费的）个人 Microsoft Live IMAP 服务一起使用。
 
-### Google Gmail IMAP service
+### Google Gmail IMAP 服务
 
-If you’re going to use Gmail, 2-step verification must be enabled on your Gmail account. Once it is enabled, you need to create an [App Password](https://support.google.com/mail/answer/185833).
+如果你要使用 Gmail，必须在你的 Gmail 账户上启用两步验证。启用后，你需要创建一个[应用密码（App Password）](https://support.google.com/mail/answer/185833)。
 
-1. Go to your [Google Account](https://myaccount.google.com/)
-2. Select **Security**
-3. Under “How you sign into Google” select **2-Step Verification**.
-4. Sign in to your Account.
-5. At the bottom of the 2-Step Verification page, click **App Passwords**.
-6. Give your app a name that makes sense to you (Home Assistant IMAP, for example).
-7. Click **Create**, then make a note of your 16-character app password for safekeeping (remove the spaces when you save it).
-8. Click **Done**.
-9. Add the IMAP Integration to your Home Assistant instance using the My button above. Enter the following information as needed:
+1. 前往你的 [Google 账户](https://myaccount.google.com/)
+2. 选择**安全性**
+3. 在“登录 Google 的方式”下选择**两步验证**。
+4. 登录你的账户。
+5. 在两步验证页面底部，点击**应用密码**。
+6. 为你的应用取一个对你有意义的名称（例如 Home Assistant IMAP）。
+7. 点击**创建**，然后记下你的 16 位应用密码并妥善保存（保存时请去除空格）。
+8. 点击**完成**。
+9. 使用上方的 My 按钮将 IMAP 集成添加到你的 Home Assistant 实例。根据需要输入以下信息：
 
-    - Username: Your Gmail email login
-    - Password: your 16-character app password (without the spaces)
-    - Server: `imap.gmail.com`
-    - Port: `993`
+    - 用户名：你的 Gmail 电子邮件登录名
+    - 密码：你的 16 位应用密码（不含空格）
+    - 服务器：`imap.gmail.com`
+    - 端口：`993`
 
-10. Click **Submit**.
-11. Assign your integration to an "Area" if desired, then click **Finish**.
+10. 点击**提交**。
+11. 如果需要，将你的集成分配到一个“区域（Area）”，然后点击**完成**。
 
-Congratulations, you now have a sensor that counts the number of unread emails in your Gmail account. From here you can create additional sensors based upon the data that comes through the event bus when there's a new message detected.
+恭喜，你现在拥有一个统计 Gmail 账户中未读邮件数量的传感器。从这里开始，你可以基于检测到新邮件时通过事件总线传来的数据创建更多传感器。
 
-### Configuring IMAP Searches
+### 配置 IMAP 搜索
 
-By default, this integration will count unread emails. By configuring the search string, you can count other results, for example:
+默认情况下，此集成会统计未读邮件。通过配置搜索字符串，你可以统计其他结果，例如：
 
-- `ALL` to count all emails in a folder
-- `FROM`, `TO`, `SUBJECT` to find emails in a folder (see [IMAP RFC for all standard options](https://tools.ietf.org/html/rfc3501#section-6.4.4))
-- [Gmail's IMAP extensions](https://developers.google.com/gmail/imap/imap-extensions) allow raw Gmail searches, like `X-GM-RAW "in: inbox older_than:7d"` to show emails older than one week in your inbox. Note that raw Gmail searches will ignore your folder configuration and search all emails in your account!
+- `ALL` 统计文件夹中的所有邮件
+- `FROM`、`TO`、`SUBJECT` 查找文件夹中的邮件（参见 [IMAP RFC 了解所有标准选项](https://tools.ietf.org/html/rfc3501#section-6.4.4)）
+- [Gmail 的 IMAP 扩展](https://developers.google.com/gmail/imap/imap-extensions)允许原始 Gmail 搜索，例如 `X-GM-RAW "in: inbox older_than:7d"` 可显示收件箱中超过一周的邮件。请注意，原始 Gmail 搜索会忽略你的文件夹配置，并搜索你账户中的所有邮件！
 
 
-### Selecting a charset supported by the imap server
+### 选择 IMAP 服务器支持的字符集
 
-Some IMAP services, like Yahoo, require a `US-ASCII` charset to be configured.
+某些 IMAP 服务（如 Yahoo）要求配置 `US-ASCII` 字符集。
 
-### Selecting message data to include in the IMAP event
+### 选择要包含在 IMAP 事件中的邮件数据
 
-By default, the IMAP event won't include `text` or `headers` message data. If you want them to be included (`text`, `headers`, or both), you have to manually select them in the option flow.
-Another way to process the `text` data, is to use the `imap.fetch` action. In this case, `text` won't be limited by size.
+默认情况下，IMAP 事件不会包含 `text` 或 `headers` 邮件数据。如果你希望包含它们（`text`、`headers` 或两者），你必须在选项流程中手动选择它们。
+处理 `text` 数据的另一种方法是使用 `imap.fetch` 动作。在这种情况下，`text` 不会受大小限制。
 
-### Selecting an alternate SSL cipher list or disabling SSL verification
+### 选择备用 SSL 加密套件列表或禁用 SSL 验证
 
-If the default IMAP server settings do not work, you might try to set an alternate SSL cipher list.
-The SSL cipher list option allows you to select the list of SSL ciphers to be accepted from this endpoint: `default` (_system default_), `modern` or `intermediate` (_inspired by [Mozilla Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS)_).
+如果默认的 IMAP 服务器设置不起作用，你可以尝试设置备用 SSL 加密套件列表。
+SSL 加密套件列表选项允许你选择此端点接受的 SSL 加密套件列表：`default`（_系统默认_）、`modern` 或 `intermediate`（_灵感来自 [Mozilla Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS)_）。
 
-If you are using self signed certificates, you can turn off SSL verification.
+如果你使用自签名证书，可以关闭 SSL 验证。
 
-### Enable IMAP-Push
+### 启用 IMAP-Push
 
-IMAP-Push is enabled by default if your IMAP server supports it. If you use an unreliable IMAP service that periodically drops the connection and causes issues, you might consider turning off IMAP-Push. This will fall back to polling the IMAP server.
+如果你的 IMAP 服务器支持，IMAP-Push 默认处于启用状态。如果你使用的 IMAP 服务不可靠、会周期性断开连接并导致问题，你可以考虑关闭 IMAP-Push。这将回退为轮询 IMAP 服务器。
 
-### Troubleshooting
+### 故障排除
 
-Email providers may limit the number of reported emails. The number may be less than the limit (10,000 at least for Yahoo) even if you set the `IMAP search` to reduce the number of results. If you are not getting expected events and cleaning your Inbox or the configured folder is not desired, set up an email filter for the specific sender to go into a new folder. Then create a new config entry or modify the existing one with the desired folder.
+电子邮件提供商可能会限制报告的邮件数量。即使你设置了 `IMAP search` 来减少结果数量，该数量也可能低于限制（Yahoo 至少为 10,000）。如果你没有收到预期的事件，且不希望清理收件箱或已配置的文件夹，可以为特定发件人设置一个邮件过滤器，将邮件移入新文件夹。然后创建一个新的配置条目，或修改现有条目以使用所需的文件夹。
 
-### Using events
+### 使用事件
 
-When a new message arrives or a message is removed within the defined search command scope, the `imap` integration will send a custom [event](/docs/automation/trigger/#event-trigger) that can be used to trigger an automation.
-It is also possible to use to create a template [`binary_sensor` or `sensor`](/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors) based the [event data](/docs/automation/trigger-data/#event-triggers).
+当新邮件到达或在定义的搜索命令范围内有邮件被移除时，`imap` 集成将发送一个可用于触发自动化的自定义[事件](/docs/automation/trigger/#event-trigger)。
+也可以基于[事件数据](/docs/automation/trigger-data/#event-triggers)创建模板 [`binary_sensor` 或 `sensor`](/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors)。
 
-The table below shows what attributes come with `trigger.event.data`. The data is a dictionary that has the keys that are shown below.
+下表显示了 `trigger.event.data` 附带的属性。该数据是一个字典，包含如下所示的键。
 
-The attributes shown in the table are also available as variables for the custom event data template. The [example](/integrations/imap/#example---custom-event-data-template) shows how to use this as an event filter.
+表中显示的属性也可作为自定义事件数据模板的变量使用。[示例](/integrations/imap/#example---custom-event-data-template)展示了如何将其用作事件过滤器。
 
 {% note %}
-The `text` attribute is not size limited when used as a variable in the template.
+`text` 属性在模板中作为变量使用时不受大小限制。
 {% endnote %}
 
 {% configuration_basic %}
 server:
-  description: The IMAP server name
+  description: IMAP 服务器名称
 username:
-  description: The IMAP username
+  description: IMAP 用户名
 search:
-  description: The IMAP search configuration
+  description: IMAP 搜索配置
 folder:
-  description: The IMAP folder configuration
+  description: IMAP 文件夹配置
 text:
-  description: The email body `text` of the message. By default, only the first 2048 bytes of the body text will be available; the rest will be clipped off. You can increase the maximum text size of the body, but this is not advised and will never guarantee that the entire message text is available. A better practice is to use a custom event data template that can parse the entire message, not limited by size. The rendered result will then be added as an attribute `custom` to the event data to be used for automations. `text` will be included if it is explicitly selected in the option flow.
+  description: 邮件的正文 `text`。默认情况下，只有正文的前 2048 字节可用；其余部分将被截断。你可以增加正文的最大文本大小，但不建议这样做，并且永远无法保证完整的邮件文本可用。更好的做法是使用自定义事件数据模板，它可以解析整个邮件，不受大小限制。渲染结果将作为属性 `custom` 添加到事件数据中，供自动化使用。如果在选项流程中明确选择，则会包含 `text`。
 sender:
-  description: The `sender` of the message
+  description: 邮件的 `sender`（发件人）
 subject:
-  description: The `subject` of the message
+  description: 邮件的 `subject`（主题）
 date:
-  description: A `datetime` object of the `date` sent
+  description: 发送 `date` 的 `datetime` 对象
 headers:
-  description: The `headers` of the message in the for of a dictionary. The values are iterable as headers can occur more than once. `headers` will be included if it is explicitly selected in the option flow.
+  description: 以字典形式表示的邮件 `headers`（标头）。由于标头可能出现多次，其值是可迭代的。如果在选项流程中明确选择，则会包含 `headers`。
 custom:
-  description: Holds the result of the custom event data [template](/docs/templating). All attributes are available as a variable in the template.
+  description: 保存自定义事件数据[模板](/docs/templating)的结果。所有属性都可作为模板中的变量使用。
 initial:
-  description: Returns `True` if this is the initial event for the last message received. When a message within the search scope is removed and the last message received has not been changed, then an `imap_content` event is generated and the `initial` property is set to `False`. Note that if no `Message-ID` header was set on the triggering email, the `initial` property will always be set to `True`.
+  description: 如果这是收到的最后一封邮件的初始事件，则返回 `True`。当搜索范围内的邮件被移除且收到的最后一封邮件未发生变化时，会生成一个 `imap_content` 事件，并将 `initial` 属性设置为 `False`。请注意，如果触发邮件未设置 `Message-ID` 标头，则 `initial` 属性将始终设置为 `True`。
 parts:
-  description: Returns a dictionary with the available parts in a multipart message. The keys of the dictionary can be used to pass via the `part` option to the `fetch` action to allow you to receive the content of a specific part of the message.
+  description: 返回一个字典，包含多部分邮件中的可用部分。字典的键可通过 `part` 选项传递给 `fetch` 动作，以便你接收邮件特定部分的内容。
 uid:
-  description: Latest `uid` of the message.
+  description: 邮件的最新 `uid`。
 {% endconfiguration_basic %}
 
-The `event_type` for the custom event should be set to `imap_content`. The configuration below shows how you can use the event data in a template `sensor`.
+自定义事件的 `event_type` 应设置为 `imap_content`。下面的配置展示了如何在模板 `sensor` 中使用事件数据。
 
-If the default maximum message size (2048 bytes) used in events is too small for your needs, you can increase this maximum size.
+如果事件中使用的默认最大邮件大小（2048 字节）对你的需求来说太小，你可以增加此最大大小。
 
 {% warning %}
-Increasing the default maximum message size (2048 bytes) could have a negative impact on performance as event data is also logged by the `recorder`. If the total event data size exceeds the maximum event size (32168 bytes), the event will be skipped.
+增加默认最大邮件大小（2048 字节）可能会对性能产生负面影响，因为事件数据也会被 `recorder` 记录。如果事件数据总大小超过最大事件大小（32168 字节），该事件将被跳过。
 {% endwarning %}
 
 ```yaml
@@ -152,9 +152,9 @@ template:
 
 {% include integrations/actions.md %}
 
-## Example - post-processing
+## 示例 - 后处理
 
-The example below filters the event trigger by `entry_id`, fetches the message and stores it in `message_text`. It then marks the message in the event as seen and finally, it adds a notification with the subject of the message. The `seen` action `entry_id` can be a template or literal string. In UI mode you can select the desired entry from a list as well.
+下面的示例按 `entry_id` 过滤事件触发器，获取邮件并将其存储在 `message_text` 中。然后将事件中的邮件标记为已读，最后添加一条包含邮件主题的通知。`seen` 动作的 `entry_id` 可以是模板或字面字符串。在 UI 模式下，你也可以从列表中选择所需的条目。
 
 ```yaml
 alias: "imap fetch and seen example"
@@ -182,7 +182,7 @@ actions:
       message: "{{ message_text['subject'] }}"
 ```
 
-In case you want to process a message part, use the `fetch_part` action, and specify the `part` option. 
+如果你想处理邮件的某个部分，请使用 `fetch_part` 动作，并指定 `part` 选项。
 
 ```yaml
 alias: "imap fetch and seen example"
@@ -216,9 +216,9 @@ actions:
 ```
 
 
-## Example - keyword spotting
+## 示例 - 关键词识别
 
-The following example shows the usage of the IMAP email content sensor to scan the subject of an email for text, in this case, an email from the APC SmartConnect service, which tells whether the UPS is running on battery or not.
+以下示例展示了如何使用 IMAP 邮件内容传感器扫描邮件主题中的文本，在本例中，是来自 APC SmartConnect 服务的邮件，用于告知 UPS 是否正在使用电池供电。
 
 ```yaml
 template:
@@ -239,9 +239,9 @@ template:
           {% endif %}
 ```
 
-## Example - extracting formatted text from an email using template sensors
+## 示例 - 使用模板传感器从邮件中提取格式化文本
 
-This example shows how to extract numbers or other formatted data from an email to change the value of a template sensor to a value extracted from the email. In this example, we will be extracting energy use, cost, and billed amount from an email (from Georgia Power) and putting it into sensor values using a template sensor that runs against our IMAP email sensor already set up. A sample of the body of the email used is below:
+此示例展示了如何从邮件中提取数字或其他格式化数据，以将模板传感器的值更改为从邮件中提取的值。在本例中，我们将从一封（来自 Georgia Power 的）邮件中提取用电量、费用和账单金额，并使用针对我们已设置好的 IMAP 邮件传感器运行的模板传感器将其放入传感器值中。所用邮件正文的示例如下：
 
 ```text
 Yesterday's Energy Use:                             76 kWh
@@ -252,7 +252,7 @@ Monthly estimated energy cost-to-date for 23 days:  $198
 To view your account for details about your energy use, please click here.
 ```
 
-Below is the template sensor which extracts the information from the body of the email in our IMAP email sensor (named sensor.energy_email) into 3 sensors for the energy use, daily cost, and billing cycle total.
+下面是模板传感器，它从我们的 IMAP 邮件传感器（名为 sensor.energy_email）的邮件正文中提取信息，生成 3 个传感器，分别用于用电量、每日费用和账单周期总额。
 
 ```yaml
 template:
@@ -280,12 +280,12 @@ template:
             | regex_findall_index("\ days:\* \$([0-9.]+)") }}
 ```
 
-By making small changes to the regular expressions defined above, a similar structure can parse other types of data out of the body text of other emails.
+通过对上面定义的正则表达式进行少量修改，类似的结构可以从其他邮件的正文中解析出其他类型的数据。
 
-## Example - custom event data template
+## 示例 - 自定义事件数据模板
 
-We can define a custom event data template to help filter events. This can be handy if, for example, we have multiple senders we want to allow.
-We define the following template to return true if part of the `sender` is `@example.com`:
+我们可以定义一个自定义事件数据模板来帮助过滤事件。例如，如果我们想要允许多个发件人，这会非常方便。
+我们定义以下模板，当 `sender` 的一部分为 `@example.com` 时返回 true：
 
 {% raw %}
 
@@ -295,9 +295,9 @@ We define the following template to return true if part of the `sender` is `@exa
 
 {% endraw %}
 
-This will render to `True` if the sender is allowed. The result is added to the event data as `trigger.event.data["custom"]`.
+如果发件人被允许，这将渲染为 `True`。结果将作为 `trigger.event.data["custom"]` 添加到事件数据中。
 
-The example below will only set the state to the subject of the email of template sensor, but only if the sender address matches.
+下面的示例仅在发件人地址匹配时，才将模板传感器的状态设置为邮件的主题。
 
 ```yaml
 template:
@@ -312,8 +312,8 @@ template:
         state: '{{ trigger.event.data["subject"] }}'
 ```
 
-## Remove an IMAP service
+## 移除 IMAP 服务
 
-This integration follows standard config entry removal.
+此集成遵循标准的配置条目移除流程。
 
 {% include integrations/remove_device_service.md %}

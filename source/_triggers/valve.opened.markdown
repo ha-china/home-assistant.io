@@ -1,47 +1,47 @@
 ---
-title: "Valve opened"
+title: "阀门已打开"
 trigger: valve.opened
 domain: valve
-description: "Triggers when one or more valves open."
+description: "当一个或多个阀门打开时触发。"
 related_triggers:
   - valve.closed
 ---
 
-The **Valve opened** trigger fires after a valve {% term entity %} transitions to the open state. Valve entities represent water, gas, or air valves in your home.
+**阀门已打开**（Valve opened）触发器在阀门{% term entity %}转换为打开状态后触发。阀门实体代表家中的水阀、燃气阀或气阀。
 
-Use it to react the moment a valve is opened, whether it was opened manually, by a schedule, through an {% term automation %}, or by a voice command. Use this trigger in an automation to log irrigation activity, send a notification when the main water valve opens unexpectedly, or start a timer to auto-close a valve after a set duration.
+使用它可以在阀门被打开的那一刻做出反应，无论是手动打开、按计划打开、通过{% term automation %}打开，还是通过语音命令打开。在自动化中使用此触发器可以记录灌溉活动、在主水阀意外打开时发送通知，或启动计时器以便在设定的时间后自动关闭阀门。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target**, pick the area your valve is in, such as your garden or utility room. You can also select a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the triggers shown for that target, select **Valve opened**.
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control how the trigger behaves when multiple valves are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the valve must stay open before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下，选择阀门所在的区域，例如花园或设备间。你也可以选择设备、特定实体或标签，如[目标](#targets)中所述。
+5. 从该目标显示的触发器中，选择**阀门已打开**。
+6. 在**触发条件**下，选择**每个**、**第一个**或**全部**，以控制针对多个阀门时触发器的行为，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在**至少持续**下，设置阀门必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple valves are targeted, controls when the trigger fires:
+    当针对多个阀门时，控制触发器何时触发：
 
-    - **Each** (default) fires every time any targeted valve opens.
-    - **First** fires only when the first of a group opens.
-    - **All** fires only after every targeted valve is open.
+    - **每个**（默认）：任何一个目标阀门打开时都会触发。
+    - **第一个**：仅当组中第一个阀门打开时触发。
+    - **全部**：仅在所有目标阀门都打开后触发。
   required: false
 For at least:
-  description: How long the valve must stay open before the trigger fires. Default is 0 (fires immediately). Useful to ignore brief, accidental openings.
+  description: 阀门必须保持打开多长时间后触发器才会触发。默认为 0（立即触发）。可用于忽略短暂、意外的打开。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `valve.opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `valve.opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -50,24 +50,24 @@ trigger: |
     entity_id: valve.garden_irrigation
 {% endexample %}
 
-This fires every time `valve.garden_irrigation` transitions to the **Open** state.
+每当 `valve.garden_irrigation` 转换为**打开**状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple valves are targeted, controls when the trigger fires:
+    当针对多个阀门时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted valve opens.
-    - `first`: fires only when the first valve in the group opens.
-    - `all`: fires only after every targeted valve is open.
+    - `each`：任何一个目标阀门打开时都会触发。
+    - `first`：仅当组中第一个阀门打开时触发。
+    - `all`：仅在所有目标阀门都打开后触发。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the valve must stay open before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:30` fires only after the valve has stayed open for 30 seconds, which helps ignore brief or accidental openings. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    阀门必须保持打开多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:30` 仅在阀门保持打开 30 秒后触发，这有助于忽略短暂或意外的打开。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -77,30 +77,30 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger reacts when the valve reaches the **Open** state. It does not react to the transitional **Opening** state while the valve is still moving. You can check the available states in [Valve states](/integrations/valve/#valve-states).
-- Valves that report position (0 to 100%) are considered open as soon as their position is above 0.
-- Use the **For at least** option to avoid false alarms from brief or accidental openings, such as a momentary network glitch that causes a valve to re-report its state.
-- This trigger works with any valve entity in Home Assistant, including water, gas, and air valves from integrations such as MQTT, Z-Wave, Zigbee, and ESPHome.
-- You can conserve water by pairing this trigger with a timer. Create an automation that, when an irrigation or garden valve opens, starts a countdown and automatically closes it after the intended duration. This prevents over-watering caused by a valve left open, which is one of the most common sources of household water waste.
-- Combine this trigger with a water leak sensor condition to detect unexpected openings that may indicate a burst pipe or a faulty valve. Catching these events immediately can prevent significant water loss and structural damage.
-- Pair this trigger with a weather integration in an automation to water plants smarter, not harder. If rain is forecast or soil moisture sensors report sufficient levels, a condition can block the opening entirely, so your garden only gets watered when it actually needs it.
+- 此触发器在阀门达到**打开**状态时做出反应。它不会对阀门仍在移动过程中的过渡状态**正在打开**做出反应。你可以在[阀门状态](/integrations/valve/#valve-states)中查看可用状态。
+- 报告位置（0 到 100%）的阀门，只要其位置大于 0 即被视为打开。
+- 使用**至少持续**选项可以避免因短暂或意外的打开而产生误报，例如短暂的网络故障导致阀门重新报告其状态。
+- 此触发器适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水阀、燃气阀和气阀。
+- 你可以将此触发器与计时器配合使用来节约用水。创建一个自动化，当灌溉或花园阀门打开时启动倒计时，并在设定的时长后自动关闭它。这可以防止因阀门未关闭而导致的过度浇水，这是家庭用水浪费最常见的原因之一。
+- 将此触发器与水浸传感器条件结合使用，可以检测可能表明管道破裂或阀门故障的意外打开。立即捕获这些事件可以防止严重的水损失和结构损坏。
+- 在自动化中将此触发器与天气集成配合使用，让浇灌植物更智能而不是更费力。如果预报有雨或土壤湿度传感器报告水分充足，条件可以完全阻止打开，这样你的花园只会在真正需要时才被浇水。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: Send a notification when the main water valve opens unexpectedly
+### 自动化：主水阀意外打开时发送通知
 
-A safety automation that alerts you whenever your main water shutoff valve opens outside of a scheduled irrigation window. This is a useful early warning for unexpected water flow.
+一个安全自动化，当你的主水阀在计划灌溉时间之外打开时向你发出警报。这是对意外水流的实用预警。
 
-- **Trigger**: Valve opened
-  - **Target**: `valve.main_water_shutoff`
-- **Condition**: Not
-  - **Condition**: Time (after 06:00 AM and before 08:00 AM)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：阀门已打开
+  - **目标**：`valve.main_water_shutoff`
+- **条件**：非
+  - **条件**：时间（06:00 之后且 08:00 之前）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for an unexpected valve open alert" %}
 
@@ -128,18 +128,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Close irrigation valve automatically after a water-saving time limit
+### 自动化：节水时限后自动关闭灌溉阀门
 
-A water-conservation automation that starts a countdown the moment an irrigation valve opens and closes it automatically once the allowed watering time has elapsed. This prevents over-watering and avoids the water waste caused by a valve left open accidentally or by a schedule that does not account for recent rainfall.
+一个节水自动化，在灌溉阀门打开的那一刻启动倒计时，并在允许的浇水时间结束后自动关闭它。这可以防止过度浇水，并避免因阀门被意外打开或因未考虑近期降雨的计划而造成的水浪费。
 
-- **Trigger**: Valve opened
-  - **Target**: `valve.garden_irrigation`
-- **Condition**: Numeric state (below 5 mm)
-  - **Target**: `sensor.rain_last_24h_mm` (weather or rain sensor entity)
-- **Action**: Wait for time to pass (delay: 15 minutes)
-- **Action**: Close valve
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：阀门已打开
+  - **目标**：`valve.garden_irrigation`
+- **条件**：数值状态（低于 5 mm）
+  - **目标**：`sensor.rain_last_24h_mm`（天气或雨量传感器实体）
+- **动作**：等待时间流逝（延迟：15 分钟）
+- **动作**：关闭阀门
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a water-saving auto-close after irrigation opens" %}
 

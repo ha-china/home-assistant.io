@@ -1,45 +1,45 @@
 ---
-title: Sony Infrared
-description: Control a Sony TV with an infrared emitter.
+title: Sony 红外
+description: 使用红外发射器控制 Sony 电视。
 ha_release: 2026.12
 ha_domain: sony_infrared
 ---
 
-The **Sony Infrared** {% term integration %} lets you control a Sony TV using any infrared emitter you already have set up in Home Assistant.
+**Sony Infrared** {% term integration %} 集成允许您使用已在 Home Assistant 中设置好的任意红外发射器来控制 Sony 电视。
 
-Infrared only goes one way. Commands are sent to the TV, but the TV never reports back, so Home Assistant can't tell whether it's on or how loud it is. The integration uses assumed states.
+红外只能单向传输。命令会发送到电视，但电视不会反馈任何信息，因此 Home Assistant 无法得知电视是否开启或音量大小。该集成使用假定状态（assumed states）。
 
-If your Sony TV is on your network, the [Sony Bravia TV](/integrations/braviatv/) integration can read the TV's real state and is usually the better choice. This integration is for sets that aren't on the network, or when you'd rather not use the network API.
+如果您的 Sony 电视已连接到网络，[Sony Bravia TV](/integrations/braviatv/) 集成可以读取电视的真实状态，通常是更好的选择。本集成适用于未联网的电视，或者您不想使用网络 API 的情况。
 
-## Supported devices
+## 支持的设备
 
-The integration works with Sony TVs that use the standard Sony infrared command set (12-bit SIRC on address 1). That covers Bravia sets from the older KDL models through current Android TV and Google TV models, and many older Sony TVs before them.
+该集成适用于使用标准 Sony 红外命令集（地址 1 上的 12 位 SIRC）的 Sony 电视。这涵盖了从较旧的 KDL 型号到当前的 Android TV 和 Google TV 型号的 Bravia 电视，以及更早的许多旧款 Sony 电视。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-You need an infrared emitter pointed at the TV. For example, an ESPHome device with an IR LED.
+您需要一个对准电视的红外发射器。例如，带有红外 LED 的 ESPHome 设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Device type:
-  description: "The type of Sony device to control. Pick **TV**."
+  description: "要控制的 Sony 设备类型。请选择 **TV**。"
 Infrared emitter:
-  description: "The infrared emitter entity used to send commands to your TV. It must come from a hardware integration (such as ESPHome) that is already set up with an IR emitter."
+  description: "用于向电视发送命令的红外发射器实体。它必须来自已设置好红外发射器的硬件集成（例如 ESPHome）。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Media player
+### 媒体播放器
 
 - **Sony TV**
-  - **Description**: Represents the TV and controls it over infrared.
-  - **Supported features**: Turn on, turn off, volume up, volume down, mute, next track (channel up), and previous track (channel down).
+  - **描述**：代表该电视，并通过红外对其进行控制。
+  - **支持的功能**：打开、关闭、音量增大、音量减小、静音、下一曲（频道加）和上一曲（频道减）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

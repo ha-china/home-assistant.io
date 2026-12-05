@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to add a Synology Chat Bot notifications to Home Assistant.
+description: 有关如何将 Synology Chat 机器人通知添加到 Home Assistant 的说明。
 ha_release: 0.65
 ha_domain: synology_chat
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Synology Chat** {% term integration %} allows you to deliver notifications to your [Synology Chat](https://www.synology.com/en-us/dsm/feature/chat) install as a Synology Chat bot.
+**Synology Chat** {% term integration %} 允许您以 Synology Chat 机器人的身份向您的 [Synology Chat](https://www.synology.com/en-us/dsm/feature/chat) 安装发送通知。
 
-To configure a Synology Chat bot, first you must create a [Synology Chat Integration Incoming Webhook](https://www.synology.com/en-us/knowledgebase/DSM/tutorial/Collaboration/How_to_configure_webhooks_and_slash_commands_in_Chat_Integration#t2.1). After this is complete, you will have a Webhook URL. This is what will be required in the Home Assistant configuration.
+要配置 Synology Chat 机器人，首先必须创建一个 [Synology Chat 集成传入 Webhook](https://www.synology.com/en-us/knowledgebase/DSM/tutorial/Collaboration/How_to_configure_webhooks_and_slash_commands_in_Chat_Integration#t2.1)。完成后，您将获得一个 Webhook URL。这是 Home Assistant 配置中所需要的。
 
-To enable the Synology Chat notification in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 Synology Chat 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,23 +24,23 @@ notify:
 
 {% configuration %}
 name:
-  description: "Setting the  parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action."
+  description: "设置参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: true
   type: string
 verify_ssl:
-  description: If SSL/TLS verification for HTTPS resources needs to be turned off (for self-signed certs).
+  description: 如果需要关闭 HTTPS 资源的 SSL/TLS 验证（用于自签名证书）。
   required: false
   type: boolean
   default: true
 resource:
-  description: The incoming webhook URL.
+  description: 传入 Webhook 的 URL。
   required: true
   type: string
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-A full example of an action:
+一个完整的动作示例：
 
 ```json
 {"message": "This is a test message", 

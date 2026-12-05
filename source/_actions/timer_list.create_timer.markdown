@@ -1,42 +1,42 @@
 ---
-title: "Create timer"
+title: "创建计时器"
 action: timer_list.create_timer
 domain: timer_list
-description: "Creates a timer and starts it immediately."
+description: "创建一个计时器并立即启动。"
 response: optional
 ---
 
-Use this action to start a new countdown on a timer list. You can give the timer a name and keep its ID for later actions.
+使用此动作在计时器列表上启动一个新的倒计时。你可以为计时器命名，并保留其 ID 以便后续动作使用。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Create timer**.
-7. Set **Duration** and, optionally, **Name**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 对于新的自动化，在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在自动化的 **Then do** 部分或脚本的 **Sequence** 部分，选择 **Add action**。
+5. 选择你要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择计时器列表。
+6. 在该目标显示的动作中，选择 **Create timer**。
+7. 设置 **Duration**，以及可选的 **Name**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the new timer should run.
+  description: 新计时器应运行多长时间。
   required: true
 Name:
-  description: An optional name for the timer. No name is set by default.
+  description: 计时器的可选名称。默认不设置名称。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.create_timer` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.create_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration.
+将 `timer_list.kitchen` 替换为你的集成提供的列表。
 
 {% example %}
 action: |
@@ -49,48 +49,48 @@ action: |
   response_variable: new_timer
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
-  description: How long the new timer should run. For accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 新计时器应运行多长时间。有关可接受的格式，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 name:
-  description: An optional name for the timer. No name is set by default.
+  description: 计时器的可选名称。默认不设置名称。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Action response data
+## 动作响应数据
 
 {% include actions/response.md %}
 
-The response is a mapping keyed by the targeted entity ID. Each entry contains `timer_id`, the ID of the newly created timer.
+响应是一个以目标实体 ID 为键的映射。每个条目包含 `timer_id`，即新创建的计时器的 ID。
 
-## Good to know
+## 其他须知
 
-- The timer starts immediately. It does not need a separate start action.
-- Available actions depend on the integration that provides the timer list.
+- 计时器会立即启动。它不需要单独的启动动作。
+- 可用的动作取决于提供计时器列表的集成。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。
 
-### Automation: start a tea timer when the kettle stops
+### 自动化：水壶停止时启动泡茶计时器
 
-When the kettle switches off, start a three-minute timer named Tea. This requires a kettle integration that exposes a switch.
+当水壶关闭时，启动一个名为 Tea 的三分钟计时器。这需要一个提供开关的水壶集成。
 
-- **Trigger**: State changes from `on` to `off`
-  - **Target**: Kettle (`switch.kettle`)
-- **Action**: Create timer
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-  - **Duration**: Three minutes
-  - **Name**: Tea
+- **触发器**：状态从 `on` 变为 `off`
+  - **目标**：水壶（`switch.kettle`）
+- **动作**：Create timer
+  - **目标**：厨房计时器（`timer_list.kitchen`）
+  - **Duration**：三分钟
+  - **Name**：Tea
 
 {% details "YAML for this automation" %}
 
@@ -113,15 +113,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: schedule a stretching break
+### 自动化：安排拉伸休息时间
 
-At 15:00, start a five-minute timer named Stretching on your office timer list.
+在 15:00，在你的办公室计时器列表上启动一个名为 Stretching 的五分钟计时器。
 
-- **Trigger**: Time, at 15:00
-- **Action**: Create timer
-  - **Target**: Office timers (`timer_list.office`)
-  - **Duration**: Five minutes
-  - **Name**: Stretching
+- **触发器**：时间，15:00
+- **动作**：Create timer
+  - **目标**：办公室计时器（`timer_list.office`）
+  - **Duration**：五分钟
+  - **Name**：Stretching
 
 {% details "YAML for this automation" %}
 

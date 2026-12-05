@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to add Rocket.Chat notifications to Home Assistant.
+description: 关于如何将 Rocket.Chat 通知添加到 Home Assistant 的说明。
 ha_release: 0.56
 ha_domain: rocketchat
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Rocket.Chat** {% term integration %} allows you to send messages to your [Rocket.Chat](https://rocket.chat/) instance from Home Assistant.
+**Rocket.Chat** {% term integration %} 集成允许您从 Home Assistant 向您的 [Rocket.Chat](https://rocket.chat/) 实例发送消息。
 
-## Configuration
+## 配置
 
-To add Rocket.Chat to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Rocket.Chat 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,13 +25,13 @@ notify:
     room: YOUR_ROOM_NAME
 ```
 
-- `name` (*Optional*): Name displayed in the frontend. The notifier will bind to the `notify.NOTIFIER_NAME` action.
-- `url` (*Required*): The URL of your Rocket.Chat instance.
-- `username` (*Required*): The Rocket.Chat username.
-- `password` (*Required*): The Rocker.Chat password.
-- `room` (*Required*): The chat room name to send messages to.
+- `name`（*可选*）：在前端显示的名称。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
+- `url`（*必填*）：您的 Rocket.Chat 实例的 URL。
+- `username`（*必填*）：Rocket.Chat 用户名。
+- `password`（*必填*）：Rocket.Chat 密码。
+- `room`（*必填*）：要发送消息到的聊天室名称。
 
-### Script example
+### 脚本示例
 
 ```yaml
 rocketchat_notification:
@@ -43,9 +43,9 @@ rocketchat_notification:
         emoji: ":smirk:"
 ```
 
-#### Message variables
+#### 消息变量
 
-- **message** (*Required*): Message to be displayed.
-- **data** (*Optional*): Dictionary containing any of the variables defined in the [Rocket.Chat documentation](https://developer.rocket.chat/apidocs/post-message)
+- **message**（*必填*）：要显示的消息。
+- **data**（*可选*）：包含 [Rocket.Chat 文档](https://developer.rocket.chat/apidocs/post-message)中定义的任意变量的字典。
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

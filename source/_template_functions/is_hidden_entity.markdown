@@ -1,7 +1,7 @@
 ---
-title: "Test if entity is hidden: is_hidden_entity"
+title: "测试实体是否隐藏：is_hidden_entity"
 function_name: "is_hidden_entity"
-description: "Tests if an entity is hidden in the entity registry."
+description: "测试一个实体（entity）是否在实体注册表中处于隐藏状态。"
 available_as:
   - function
   - test
@@ -16,9 +16,9 @@ related_functions:
   - area_entities
 ---
 
-The `is_hidden_entity` template function checks whether an {% term entity %} has been marked as hidden in the entity registry. It returns `true` if the entity exists and is hidden, and `false` otherwise.
+`is_hidden_entity` 模板函数用于检查某个 {% term entity %} 是否在实体注册表中被标记为隐藏。如果该实体存在且处于隐藏状态，则返回 `true`，否则返回 `false`。
 
-Hidden entities are ones you have chosen to hide from the default user interface. They still exist and still track state, but they are not shown on dashboards by default. This function is useful when you are looping over entities in an {% term area %} or {% term domain %} and want to skip the ones that have been hidden. For example, you might want to count how many visible sensors are in a room, or build a dynamic dashboard card that only lists entities you have not hidden.
+隐藏实体是您选择在默认用户界面中隐藏的实体。它们仍然存在并继续跟踪状态，但默认情况下不会显示在仪表盘上。当您在遍历某个 {% term area %} 或 {% term domain %} 中的实体并希望跳过已隐藏的实体时，此函数非常有用。例如，您可能想统计一个房间里有多少个可见的传感器，或者构建一个仅列出您未隐藏的实体的动态仪表盘卡片。
 
 {% include template_functions/usage.md %}
 
@@ -44,30 +44,30 @@ is_hidden_entity(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 entity_id:
   description: >
-    The entity ID to check. Returns `true` if the entity exists in the registry and is hidden. Returns `false` if the entity is not hidden or does not exist.
+    要检查的实体 ID。如果该实体存在于注册表中且处于隐藏状态，则返回 `true`。如果该实体未隐藏或不存在，则返回 `false`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Returns `false` for entities that do not exist in the registry, not just for visible ones.
-- This checks the registry "hidden" flag only. It does not detect entities filtered out by dashboard cards or custom visibility.
+- 对于注册表中不存在的实体，也会返回 `false`，而不仅仅是可见的实体。
+- 此函数仅检查注册表中的"hidden"标志。它不会检测被仪表盘卡片或自定义可见性设置过滤掉的实体。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count visible entities in an area
+### 统计某个区域中的可见实体
 
-Count the number of entities in an {% term area %} that are not hidden, so you know how many are actually shown on the dashboard.
+统计某个 {% term area %} 中未隐藏的实体数量，以便了解实际有多少实体显示在仪表盘上。
 
 {% example %}
 template: |
@@ -81,9 +81,9 @@ type: integer
 output: "8"
 {% endexample %}
 
-### Filter out hidden entities from a list
+### 从列表中过滤掉隐藏实体
 
-Build a list of only the visible sensor entities in the kitchen.
+构建一个仅包含厨房中可见传感器实体的列表。
 
 {% example %}
 template: |

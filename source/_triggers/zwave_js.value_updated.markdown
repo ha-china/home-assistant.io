@@ -1,59 +1,59 @@
 ---
-title: "Z-Wave JS value updated"
+title: "Z-Wave JS 值更新"
 trigger: zwave_js.value_updated
 domain: zwave_js
-description: "Triggers when a Z-Wave value updates, including values that are not exposed as Home Assistant entities."
+description: "当 Z-Wave 值更新时触发，包括未作为 Home Assistant 实体暴露的值。"
 related_triggers:
   - zwave_js.event
   - state
 ---
 
-The **Z-Wave JS value updated** trigger fires when a Z-Wave value changes on a node. Use it to react to value changes that Home Assistant does not expose as a regular entity state, or to watch a specific Command Class value directly.
+当节点上的 Z-Wave 值发生变化时，**Z-Wave JS 值更新**触发器就会触发。使用它来响应 Home Assistant 未作为常规实体状态暴露的值变化，或直接监视特定的命令类（Command Class）值。
 
-This trigger is useful when:
+此触发器在以下情况下非常有用：
 
-- You want to act on a Z-Wave value that is not represented by a Home Assistant entity.
-- A device sends value updates without changing entity state, for example, when the device does not follow the Z-Wave specification.
-- You need to filter on a specific Command Class, property, property key, or endpoint.
+- 您想对未由 Home Assistant 实体表示的 Z-Wave 值执行操作。
+- 设备发送值更新但未改变实体状态，例如，当设备不遵循 Z-Wave 规范时。
+- 您需要按特定的命令类、属性、属性键或端点进行筛选。
 
 {% include triggers/ui_header.md %}
 
-To use **Z-Wave JS value updated** in an automation:
+要在自动化中使用 **Z-Wave JS 值更新**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for **Z-Wave JS value updated** and select it.
-5. Pick the nodes to watch under **Devices**, **Entities**, or both.
-6. Under **Command class**, pick the Command Class of the value, and under **Property**, enter its property.
-7. Optionally set **Property key** and **Endpoint** to narrow down which value is meant.
-8. Optionally set **From** and **To** to only fire on specific previous or new values.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当…时** 部分，选择 **添加触发器**。
+4. 搜索 **Z-Wave JS 值更新** 并选择它。
+5. 在 **设备**、**实体** 或两者下选择要监视的节点。
+6. 在 **命令类** 下，选择该值的命令类，并在 **属性** 下输入其属性。
+7. 可选地设置 **属性键** 和 **端点**，以进一步缩小所指的值范围。
+8. 可选地设置 **从** 和 **到**，以便仅在特定的先前值或新值时触发。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Devices:
-  description: The Z-Wave devices whose values to watch.
+  description: 要监视其值的 Z-Wave 设备。
 Entities:
-  description: Entities whose devices should be watched.
+  description: 应监视其设备的实体。
 Command class:
-  description: The Command Class of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的命令类。
 Property:
-  description: The property of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的属性。
 Property key:
-  description: The property key of the Z-Wave value, for values that have one.
+  description: Z-Wave 值的属性键（如果该值具有属性键）。
 Endpoint:
-  description: The endpoint of the Z-Wave value.
+  description: Z-Wave 值的端点。
 From:
-  description: One previous value, or a list of them. The trigger fires when the previous value matches any of them.
+  description: 一个先前值，或先前值的列表。当先前值与其中任意一个匹配时，触发器触发。
 To:
-  description: One new value, or a list of them. The trigger fires when the new value matches any of them.
+  description: 一个新值，或新值的列表。当新值与其中任意一个匹配时，触发器触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `zwave_js.value_updated`. A basic example looks like this:
+在 YAML 中，此触发器写作 `zwave_js.value_updated`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -64,89 +64,89 @@ trigger: |
   to: "opened"
 {% endexample %}
 
-This fires whenever the `latchStatus` value of the Door Lock Command Class on the front lock changes to `opened`.
+当前锁的 Door Lock 命令类的 `latchStatus` 值变为 `opened` 时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-At least one of `device_id` or `entity_id` is required. The `command_class` and `property` fields are required to identify the Z-Wave value to watch.
+`device_id` 或 `entity_id` 中至少需要一个。需要 `command_class` 和 `property` 字段来标识要监视的 Z-Wave 值。
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `zwave_js.value_updated`.
+  description: 触发器类型。对于此触发器，使用 `zwave_js.value_updated`。
   required: true
   type: string
 device_id:
-  description: One or more device IDs of Z-Wave devices to watch. At least one of `device_id` or `entity_id` must be set.
+  description: 要监视的 Z-Wave 设备的一个或多个设备 ID。必须设置 `device_id` 或 `entity_id` 中的至少一个。
   required: false
   type: [string, list]
 entity_id:
-  description: One or more entity IDs whose devices should be watched. At least one of `device_id` or `entity_id` must be set.
+  description: 应监视其设备的一个或多个实体 ID。必须设置 `device_id` 或 `entity_id` 中的至少一个。
   required: false
   type: [string, list]
 command_class:
-  description: The numeric ID of the Command Class of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的命令类的数字 ID。
   required: true
   type: integer
 property:
-  description: The property of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的属性。
   required: true
   type: [string, integer]
 property_key:
-  description: The property key of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的属性键。
   required: false
   type: [string, integer]
 endpoint:
-  description: The endpoint of the Z-Wave value to watch.
+  description: 要监视的 Z-Wave 值的端点。
   required: false
   type: integer
 from:
-  description: One previous value or a list of previous values to match against. The trigger fires when the previous value matches any of the listed values.
+  description: 用于匹配的一个先前值或先前值列表。当先前值与列表中的任意值匹配时，触发器触发。
   required: false
   type: [string, integer, list]
 to:
-  description: One new value or a list of new values to match against. The trigger fires when the new value matches any of the listed values.
+  description: 用于匹配的一个新值或新值列表。当新值与列表中的任意值匹配时，触发器触发。
   required: false
   type: [string, integer, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Property names, property keys, and Command Class IDs come from Z-Wave JS. Refer to the [Z-Wave JS documentation](https://zwave-js.github.io/node-zwave-js/#/api/valueid) for the available values.
-- When `from` or `to` is a list, the trigger fires if the value matches any item in the list.
-- At least one of **Devices** or **Entities** is required, and an entity is resolved to the node behind it.
+- 属性名称、属性键和命令类 ID 来自 Z-Wave JS。有关可用值，请参阅 [Z-Wave JS 文档](https://zwave-js.github.io/node-zwave-js/#/api/valueid)。
+- 当 `from` 或 `to` 是列表时，如果值与列表中的任意项匹配，触发器就会触发。
+- **设备** 或 **实体** 中至少需要一个，并且实体会被解析为其背后的节点。
 
-### Available trigger data
+### 可用的触发器数据
 
-In addition to the [standard automation trigger data](/docs/automation/trigger-data/#properties-of-all-triggers), this trigger exposes the following template variables:
+除了[标准自动化触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)之外，此触发器还暴露以下模板变量：
 
-- `trigger.device_id`: Device ID for the device in the device registry.
-- `trigger.node_id`: Z-Wave node ID.
-- `trigger.command_class`: Command Class ID.
-- `trigger.command_class_name`: Command Class name.
-- `trigger.property`: Z-Wave value's property.
-- `trigger.property_name`: Z-Wave value's property name.
-- `trigger.property_key`: Z-Wave value's property key.
-- `trigger.property_key_name`: Z-Wave value's property key name.
-- `trigger.endpoint`: Z-Wave value's endpoint.
-- `trigger.previous_value`: The previous value (translated to a state name when possible).
-- `trigger.previous_value_raw`: The raw previous value.
-- `trigger.current_value`: The current value (translated to a state name when possible).
-- `trigger.current_value_raw`: The raw current value.
+- `trigger.device_id`：设备注册表中设备的设备 ID。
+- `trigger.node_id`：Z-Wave 节点 ID。
+- `trigger.command_class`：命令类 ID。
+- `trigger.command_class_name`：命令类名称。
+- `trigger.property`：Z-Wave 值的属性。
+- `trigger.property_name`：Z-Wave 值的属性名称。
+- `trigger.property_key`：Z-Wave 值的属性键。
+- `trigger.property_key_name`：Z-Wave 值的属性键名称。
+- `trigger.endpoint`：Z-Wave 值的端点。
+- `trigger.previous_value`：先前值（尽可能转换为状态名称）。
+- `trigger.previous_value_raw`：原始先前值。
+- `trigger.current_value`：当前值（尽可能转换为状态名称）。
+- `trigger.current_value_raw`：原始当前值。
 
 {% include triggers/more_examples.md %}
 
-### Automation: refresh related switches when a relay reports a value update
+### 自动化：当继电器报告值更新时刷新相关开关
 
-Some devices report value updates without a corresponding state change. This automation refreshes related switches when the in-wall dual relay switch reports a `currentValue` update.
+某些设备会报告值更新而没有相应的状态变化。当入墙式双继电器开关报告 `currentValue` 更新时，此自动化会刷新相关开关。
 
-- **Trigger**: Z-Wave JS value updated
-  - **Entity**: `switch.in_wall_dual_relay_switch`
-  - **Command Class**: `37` (Switch Binary)
-  - **Property**: `currentValue`
-- **Action**: Refresh values
-  - **Targets**: the related switches
+- **触发器**：Z-Wave JS 值更新
+  - **实体**：`switch.in_wall_dual_relay_switch`
+  - **命令类**：`37`（Switch Binary）
+  - **属性**：`currentValue`
+- **动作**：刷新值
+  - **目标**：相关开关
 
-{% details "YAML example for refreshing related switches" %}
+{% details "刷新相关开关的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -166,20 +166,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: react when a door lock latch opens
+### 自动化：当门锁锁舌打开时做出响应
 
-This automation fires whenever the `latchStatus` value of one of the listed locks changes from `closed` or `jammed` to `opened`.
+当所列锁之一的 `latchStatus` 值从 `closed` 或 `jammed` 变为 `opened` 时，此自动化就会触发。
 
-- **Trigger**: Z-Wave JS value updated
-  - **Device**: Garage Door Lock
-  - **Entities**: `lock.front_lock`, `lock.back_door`
-  - **Command Class**: `98` (Door Lock)
-  - **Property**: `latchStatus`
-  - **From**: `closed`, `jammed`
-  - **To**: `opened`
-- **Action**: Send a notification message
+- **触发器**：Z-Wave JS 值更新
+  - **设备**：Garage Door Lock
+  - **实体**：`lock.front_lock`、`lock.back_door`
+  - **命令类**：`98`（Door Lock）
+  - **属性**：`latchStatus`
+  - **从**：`closed`、`jammed`
+  - **到**：`opened`
+- **动作**：发送通知消息
 
-{% details "YAML example for reacting to a latch opening" %}
+{% details "响应锁舌打开的 YAML 示例" %}
 
 {% example %}
 automation: |

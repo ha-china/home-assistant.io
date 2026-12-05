@@ -1,15 +1,15 @@
 ---
-title: "Radon level changed"
+title: "氡浓度变化"
 trigger: air_quality.radon_changed
 domain: air_quality
-description: "Triggers when one or more radon levels change."
+description: "当一个或多个氡浓度发生变化时触发。"
 related_triggers:
   - air_quality.radon_crossed_threshold
 ---
 
-The **Radon level changed** trigger fires after the radon reading on one or more air quality sensors changes. Radon is a naturally occurring radioactive gas that rises from the soil and seeps into buildings through cracks and gaps in floors and walls, so it tends to collect in basements, crawl spaces, and ground-floor rooms. You cannot see or smell it, and long-term exposure to elevated levels increases the risk of lung cancer. Indoor radon levels also drift up and down over the day with ventilation, weather, and soil conditions, so a live sensor tells you far more than a one-time test.
+**氡浓度变化**（Radon level changed）触发器在一个或多个空气质量传感器上的氡读数发生变化后触发。氡是一种天然存在的放射性气体，从土壤中上升，并通过地板和墙壁的裂缝与缝隙渗入建筑物，因此它往往聚集在地下室、管线空间和一楼房间中。氡既看不见也闻不到，长期暴露于高浓度氡会增加患肺癌的风险。室内氡浓度还会随着通风、天气和土壤条件在一天中上下波动，因此实时传感器提供的信息远比一次性检测要多得多。
 
-Use the threshold type to decide which changes matter. Fire on any change to track trends, or only when the new reading lands above or below a level you choose. Imagine your basement ventilation fan switching on by itself as soon as a reading comes in above your limit, or a notification with the latest value while levels stay elevated. Radon sensors report in becquerels per cubic meter (Bq/m³) or picocuries per liter (pCi/L). You can set the threshold in either unit, and Home Assistant converts between them automatically.
+使用阈值类型来决定哪些变化是重要的。可以在任何变化时触发以跟踪趋势，也可以仅当新读数高于或低于您选择的某个水平时触发。想象一下，一旦读数超过您的限值，地下室通风风扇就自动开启，或者在浓度持续偏高时收到包含最新数值的通知。氡传感器以贝克勒尔每立方米（Bq/m³）或皮居里每升（pCi/L）为单位报告。您可以用任一单位设置阈值，Home Assistant 会自动在两者之间进行换算。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Use the threshold type to decide which changes matter. Fire on any change to tra
    unit_label="radon unit"
    unit_options="Bq/m³ or pCi/L" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed radon concentration"
@@ -33,7 +33,7 @@ Use the threshold type to decide which changes matter. Fire on any change to tra
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.radon_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.radon_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -48,9 +48,9 @@ trigger: |
         unit_of_measurement: "Bq/m³"
 {% endexample %}
 
-This fires whenever the basement radon sensor reading changes to a value above 100 Bq/m³. If the sensor reports in pCi/L, Home Assistant converts the reading before comparing it.
+只要地下室氡传感器的读数变化为高于 100 Bq/m³ 的值，就会触发。如果传感器以 pCi/L 为单位报告，Home Assistant 会在比较之前先对读数进行换算。
 
-To fire on every change, regardless of direction or the new value, use `type: any` and omit `value`:
+要在每次变化时触发，无论方向或新值如何，请使用 `type: any` 并省略 `value`：
 
 {% example %}
 trigger: |
@@ -62,7 +62,7 @@ trigger: |
       type: any
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal radon concentration"
@@ -76,29 +76,29 @@ trigger: |
 
 {% include triggers/targets.md entity_type="radon sensor" example="sensor.basement_radon" %}
 
-## Good to know
+## 须知
 
-- Use a sensor with the radon device class as the target.
-- If you use an entity as the threshold, it must report its unit of measurement as `Bq/m³` or `pCi/L`. A user-created number {% term helper %} without one of those units cannot be used as a threshold, and the trigger does not fire.
-- Radon sensors report in `Bq/m³` or `pCi/L`. You can set the threshold in either unit, and Home Assistant converts the sensor reading and the threshold to the same unit before comparing them, so a sensor that reports in pCi/L works with a threshold set in Bq/m³ and the other way around. 1 pCi/L equals 37 Bq/m³.
-- The threshold type checks only the new value, not the direction of the change. With **Above**, the trigger reacts to every change where the new value is above the threshold, whether the value went up or down. For example, with **Above** 100 Bq/m³, a change from 200 Bq/m³ to 150 Bq/m³ makes the trigger react. **Below**, **In range**, and **Outside range** work the same way.
-- Use **Any change** to fire on every change regardless of direction or where the new value lands.
-- The trigger only fires when a sensor transitions from a known, valid state. If a sensor comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Guidance on indoor radon varies by country. Reference levels between 100 Bq/m³ and 300 Bq/m³ are commonly cited, and 4 pCi/L (about 150 Bq/m³) is a widely used action level. Radon fluctuates from hour to hour and season to season, so look at long-term averages before deciding on remediation, and check the guidance that applies where you live.
-- To react only when radon first crosses a specific level, use [Radon level crossed threshold](/triggers/air_quality.radon_crossed_threshold/) instead.
+- 使用带有氡设备类别的传感器作为目标。
+- 如果您使用实体作为阈值，它必须以 `Bq/m³` 或 `pCi/L` 作为其测量单位报告。没有这些单位之一的用户创建的数字 {% term helper %} 辅助元素（helper）不能用作阈值，触发器也不会触发。
+- 氡传感器以 `Bq/m³` 或 `pCi/L` 为单位报告。您可以用任一单位设置阈值，Home Assistant 会在比较之前将传感器读数和阈值换算为相同单位，因此以 pCi/L 报告的传感器可以与以 Bq/m³ 设置的阈值配合使用，反之亦然。1 pCi/L 等于 37 Bq/m³。
+- 阈值类型只检查新值，而不检查变化的方向。使用**高于**时，只要新值高于阈值，触发器就会对每次变化做出反应，无论数值是上升还是下降。例如，设置为**高于** 100 Bq/m³ 时，从 200 Bq/m³ 变为 150 Bq/m³ 也会使触发器做出反应。**低于**、**在范围内**和**在范围外**的工作方式相同。
+- 使用**任何变化**可在每次变化时触发，无论方向或新值落在何处。
+- 触发器仅在传感器从已知的有效状态发生转变时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 各国对室内氡的指导标准有所不同。通常引用的参考水平在 100 Bq/m³ 到 300 Bq/m³ 之间，而 4 pCi/L（约 150 Bq/m³）是广泛使用的行动水平。氡浓度每小时、每季都在波动，因此在决定采取治理措施之前，请查看长期平均值，并查阅适用于您所在地区的指导标准。
+- 若要仅在氡首次越过特定水平时做出反应，请改用 [氡浓度越过阈值](/triggers/air_quality.radon_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: keep the basement ventilated while radon stays high
+### 自动化：在氡浓度持续偏高时保持地下室通风
 
-Radon collects in the lowest, least ventilated parts of a home. This automation turns on the basement ventilation fan every time a new reading above 100 Bq/m³ comes in, so the fan stays on for as long as the level is elevated, even if someone switched it off by hand.
+氡会聚集在住宅中最低、通风最差的部分。此自动化会在每次收到高于 100 Bq/m³ 的新读数时打开地下室通风风扇，因此只要浓度偏高，风扇就会保持开启，即使有人手动将其关闭。
 
-- **Trigger**: Radon level changed
-  - **Target**: Basement radon sensor
-  - **Threshold type**: Above (100 Bq/m³)
-- **Action**: Turn on fan
+- **触发器**：氡浓度变化
+  - **目标**：地下室氡传感器
+  - **阈值类型**：高于（100 Bq/m³）
+- **动作**：打开风扇
 
 {% details "YAML example for radon-driven basement ventilation" %}
 
@@ -123,15 +123,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: get the latest reading while any room is above 4 pCi/L
+### 自动化：当任一房间高于 4 pCi/L 时获取最新读数
 
-If you have radon sensors in several rooms, this automation keeps you posted with the current reading from whichever sensor reports a value above 4 pCi/L. The threshold is set in pCi/L, and Home Assistant converts readings from sensors that report in Bq/m³ automatically.
+如果您在多个房间中都有氡传感器，此自动化会在任一传感器报告高于 4 pCi/L 的数值时，向您发送该传感器的当前读数。阈值以 pCi/L 设置，Home Assistant 会自动换算以 Bq/m³ 报告的传感器的读数。
 
-- **Trigger**: Radon level changed
-  - **Target**: All radon sensors (by label)
-  - **Threshold type**: Above (4 pCi/L)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：氡浓度变化
+  - **目标**：所有氡传感器（按标签）
+  - **阈值类型**：高于（4 pCi/L）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for an elevated radon reading notification" %}
 

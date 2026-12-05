@@ -1,44 +1,44 @@
 ---
-title: "Update setting"
+title: "更新设置"
 action: vizio.update_setting
 domain: vizio
-description: "Updates the value of a setting on a VIZIO SmartCast device."
+description: "更新 VIZIO SmartCast 设备上某个设置的值。"
 ---
 
-Use this action to update a setting on a VIZIO SmartCast device. You need to know the type and name of the setting you want to change.
+使用此动作更新 VIZIO SmartCast 设备上的设置。您需要知道要更改的设置的类型和名称。
 
-You can find these in the SmartCast app, under the device settings for your device. The setting type is the lowercase version of the first menu item you select, such as `display`, `audio`, or `system`. The setting name is what you see in the app, in lowercase and with spaces replaced by underscores, so "AV delay" becomes `av_delay`.
+您可以在 SmartCast 应用中、您设备的设备设置下找到这些信息。设置类型是您选择的第一个菜单项的小写形式，例如 `display`、`audio` 或 `system`。设置名称是您在应用中看到的名称，转为小写并将空格替换为下划线，因此 "AV delay" 变为 `av_delay`。
 
 {% include actions/ui_header.md %}
 
-To update a setting from an automation or a script:
+要从自动化或脚本中更新设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **VIZIO SmartCast: Update setting**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your VIZIO media player entity.
-7. Enter the **Setting type**, **Setting name**, and **New value**.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **VIZIO SmartCast: Update setting**。
+6. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您的 VIZIO 媒体播放器实体。
+7. 输入 **设置类型**、**设置名称** 和 **新值**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Setting type:
-  description: "The type of setting to change, such as audio, display, or system."
+  description: "要更改的设置类型，例如 audio、display 或 system。"
   required: true
 Setting name:
-  description: "The name of the setting to change, such as eq."
+  description: "要更改的设置名称，例如 eq。"
   required: true
 New value:
-  description: The new value for the setting.
+  description: 设置的新值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vizio.update_setting`. A basic example looks like this:
+在 YAML 中，此动作写作 `vizio.update_setting`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,23 +51,23 @@ action: |
     new_value: Music
 {% endexample %}
 
-This sets the audio equalizer preset to "Music".
+这会将音频均衡器预设设置为 "Music"。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 setting_type:
   description: >
-    The type of setting to change, such as `audio`, `display`, or `system`.
+    要更改的设置类型，例如 `audio`、`display` 或 `system`。
   required: true
   type: string
 setting_name:
   description: >
-    The name of the setting to change, such as `eq`.
+    要更改的设置名称，例如 `eq`。
   required: true
   type: string
 new_value:
-  description: The new value for the setting.
+  description: 设置的新值。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -78,14 +78,14 @@ new_value:
 
 {% include actions/more_examples.md %}
 
-### Automation: switch the equalizer when a movie starts
+### 自动化：电影开始时切换均衡器
 
-This automation switches the TV's audio equalizer to the "Movie" preset whenever the VIZIO media player starts playing, giving you better sound for films.
+此自动化在 VIZIO 媒体播放器开始播放时，将电视的音频均衡器切换到 "Movie" 预设，为电影带来更好的音效。
 
-- **Trigger**: State changed
-  - **Entity**: Vizio smartcast media player
-  - **To**: Playing
-- **Action**: VIZIO SmartCast: Update setting
+- **触发器**：状态改变
+  - **实体**：Vizio smartcast media player
+  - **到**：Playing
+- **动作**：VIZIO SmartCast: Update setting
 
 {% details "YAML example for switching the equalizer on playback" %}
 

@@ -1,54 +1,54 @@
 ---
-description: Instructions on how to integrate SolarEdge sensor within Home Assistant.
+description: 在 Home Assistant 中集成 SolarEdge 传感器的说明。
 ha_release: 0.85
 ha_domain: solaredge
 ---
 
-The **SolarEdge** {% term integration %} allows you to get details from your SolarEdge solar power setup and integrate these in your Home Assistant installation.
-It provides two main features:
+**SolarEdge** {% term integration %} 集成允许您从 SolarEdge 太阳能发电系统中获取详细信息，并将其集成到您的 Home Assistant 安装中。
+它提供两大主要功能：
 
-1.  Site sensors: Provide real-time energy data for your entire site. For example, current power, energy today, and lifetime energy. If your site includes one or more SolarEdge batteries, additional sensors for battery state of charge, power, and daily charge/discharge energy are also created. This requires a site ID and an API key.
-2.  Module-level statistics: Retrieves energy production data per inverter, string, and module, and inserts it into Home Assistant statistics. This is useful for identifying underperforming modules. This requires a site ID, username, and password.
+1.  站点传感器：为您的整个站点提供实时能源数据。例如，当前功率、今日发电量和累计发电量。如果您的站点包含一个或多个 SolarEdge 电池，还会创建用于电池电量状态、功率以及每日充/放电能量的额外传感器。这需要站点 ID 和 API 密钥。
+2.  组件级统计数据：检索每个逆变器、组串和组件的发电数据，并将其插入 Home Assistant 统计数据中。这对于识别性能不佳的组件非常有用。这需要站点 ID、用户名和密码。
 
-You can configure either feature individually or both at the same time for the same site.
+您可以单独配置其中一项功能，也可以为同一站点同时配置两项功能。
 
 {% include integrations/config_flow.md %}
 
-## Site sensors (API key)
+## 站点传感器（API 密钥）
 
-To get sensors for your installation, you need your installation's site ID and an API key. You can get these by logging in to your [SolarEdge web portal](https://monitoring.solaredge.com/). Note: if your portal is not in English, the labels will be different.
+要获取安装的传感器，您需要安装的站点 ID 和 API 密钥。您可以登录 [SolarEdge 网页门户](https://monitoring.solaredge.com/) 获取这些信息。注意：如果您的门户不是英文界面，标签名称会有所不同。
 
-1. Go to **Admin** > **Site Access** > **Access Control** > **API Access**.
-2. Select **Generate key**.
-3. Select **Save**.
+1. 前往 **Admin** > **Site Access** > **Access Control** > **API Access**。
+2. 选择 **Generate key**。
+3. 选择 **Save**。
 
-Access to **API Access** depends on the permissions assigned to your SolarEdge account. If **Admin** is not available, contact your installer or SolarEdge site administrator to obtain access or the API key.
+**API Access** 的访问权限取决于您的 SolarEdge 账户所分配的权限。如果 **Admin** 不可用，请联系您的安装商或 SolarEdge 站点管理员以获取访问权限或 API 密钥。
 
-Sensor data is updated every 15 minutes to stay within the daily rate limit of 300 requests per day.
+传感器数据每 15 分钟更新一次，以保持在每天 300 次请求的每日速率限制之内。
 
-## Module-level statistics (username & password)
+## 组件级统计数据（用户名和密码）
 
-To get detailed per-module production data, you need:
-- A username and password with access to the [SolarEdge web portal](https://monitoring.solaredge.com/) and the **Layout** tab there. If not, you will have to ask your installer to grant you access.
-- Your site ID, which you can get from the URL once you log in (for example, `1234` from `https://monitoring.solaredge.com/solaredge-web/p/site/1234/`).
+要获取详细的每个组件的发电数据，您需要：
+- 一个可以访问 [SolarEdge 网页门户](https://monitoring.solaredge.com/) 及其中 **Layout** 标签页的用户名和密码。如果没有，您需要请安装商为您授予访问权限。
+- 您的站点 ID，登录后可以从 URL 中获取（例如，从 `https://monitoring.solaredge.com/solaredge-web/p/site/1234/` 中获取 `1234`）。
 
-The integration fetches energy production for the past 7 days every 12 hours and inserts the data into statistics.
+该集成每 12 小时获取过去 7 天的发电数据，并将数据插入到统计数据中。
 
-You can find the created statistics under {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}, searching for `solaredge:`.
+您可以在 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} 下找到创建的统计数据，搜索 `solaredge:`。
 
-You can show them in the UI using the [`Statistic card`](/dashboards/statistic/) or [`Statistics graph card`](/dashboards/statistics-graph/).
-You can use them in automations using the [`SQL`](/integrations/sql/) integration.
+您可以使用 [`Statistic card`](/dashboards/statistic/) 或 [`Statistics graph card`](/dashboards/statistics-graph/) 在 UI 中显示它们。
+您可以在自动化中使用 [`SQL`](/integrations/sql/) 集成来使用它们。
 
-### Module statistics examples
+### 组件统计示例
 
-#### Statistics graph
+#### 统计图表
 
-An example of a Statistics graph that shows hourly production per module for the past 7 days.
+一个统计图表示例，显示过去 7 天每个组件的每小时发电量。
 
-![Screenshot of hourly production per module graph](/images/integrations/solaredge/hourly_production.png)
+![每个组件每小时发电量图表截图](/images/integrations/solaredge/hourly_production.png)
 
 {% note %}
-The statistic IDs below are examples. It's recommended to use **SHOW VISUAL EDITOR** to select the statistics by name instead.
+下面的统计 ID 仅为示例。建议改用 **SHOW VISUAL EDITOR** 按名称选择统计数据。
 {% endnote %}
 
 ```yaml
@@ -66,10 +66,10 @@ days_to_show: 7
 title: Hourly production per module on east side
 ```
 
-Another example of a Statistics graph that shows daily production per module for the past 30 days.
-It's easier here to identify any problematic modules.
+另一个统计图表示例，显示过去 30 天每个组件的每日发电量。
+在这里更容易识别有问题的组件。
 
-![Screenshot of daily production per module graph](/images/integrations/solaredge/daily_production.png)
+![每个组件每日发电量图表截图](/images/integrations/solaredge/daily_production.png)
 
 ```yaml
 chart_type: line
@@ -86,19 +86,19 @@ title: Daily production per module on east side
 days_to_show: 30
 ```
 
-#### SQL sensor for low production
+#### 用于低发电量的 SQL 传感器
 
-To identify problematic modules, you could set up the [`SQL`](/integrations/sql/) integration with the following:
+要识别有问题的组件，您可以使用以下内容设置 [`SQL`](/integrations/sql/) 集成：
 
 {% note %}
-The SQL code contains a couple of TODO items for you to adjust the threshold and to select the proper modules based on your solar installation. In the example, the panels on the east side contain "1.1." in their name while the ones on the west contain "1.2.".
+SQL 代码中包含几个 TODO 项，供您调整阈值并根据您的太阳能安装情况选择相应的组件。在示例中，东侧的面板名称中包含 "1.1."，而西侧的面板包含 "1.2."。
 {% endnote %}
 
-Name: SolarEdge low production modules (East)
+名称：SolarEdge low production modules (East)
 
-Column: `problematic_modules`
+列：`problematic_modules`
 
-Query:
+查询：
 
 ```sql
 SELECT * FROM (
@@ -152,14 +152,14 @@ WHERE
 ) AS result
 ```
 
-This will result in a sensor with a state. For example, `SolarEdge 1.1.13 (94.7%), SolarEdge 1.1.14 (94.2%)`
+这将生成一个带有状态的传感器。例如，`SolarEdge 1.1.13 (94.7%), SolarEdge 1.1.14 (94.2%)`
 
-Because this SQL sensor will unnecessarily be updating every 30 seconds, in the [SQL integration entries page](https://my.home-assistant.io/redirect/integration/?domain=sql), select 3 dots, **System options**, uncheck **Enable polling for changes**, and select **UPDATE**.
+由于此 SQL 传感器会不必要地每 30 秒更新一次，请在 [SQL 集成条目页面](https://my.home-assistant.io/redirect/integration/?domain=sql) 中选择三个点，**System options**，取消勾选 **Enable polling for changes**，然后选择 **UPDATE**。
 
-Finally, create an automation that updates the sensors and notifies you. Example:
+最后，创建一个自动化来更新传感器并通知您。示例：
 
 {% note %}
-Update the SQL sensor entity IDs to match your setup.
+请更新 SQL 传感器实体 ID 以匹配您的设置。
 {% endnote %}
 
 ```yaml
@@ -193,13 +193,13 @@ actions:
 mode: single
 ```
 
-## Known limitations
+## 已知限制
 
-Specifically for the module statistics:
+特别是针对组件统计数据：
 
-- The integration intentionally doesn't create any entities/sensors for module data. All data is only available in statistics. This is because data is often delayed by a couple of hours.
-- The statistics are intentionally updated infrequently (every 12 hours). If you want more frequent updates, you can call the [`homeassistant.reload_config_entry`](/integrations/homeassistant/#action-reload-config-entry) action from an automation.
+- 该集成有意不为组件数据创建任何实体/传感器。所有数据仅在统计数据中可用。这是因为数据通常会延迟几个小时。
+- 统计数据有意不频繁更新（每 12 小时一次）。如果您希望更频繁地更新，可以在自动化中调用 [`homeassistant.reload_config_entry`](/integrations/homeassistant/#action-reload-config-entry) 动作。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

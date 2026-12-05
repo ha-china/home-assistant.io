@@ -1,7 +1,7 @@
 ---
-title: "Current UTC date and time: utcnow"
+title: "当前 UTC 日期和时间：utcnow"
 function_name: "utcnow"
-description: "Returns the current date and time in UTC."
+description: "返回当前的 UTC 日期和时间。"
 available_as:
   - function
 category: datetime
@@ -15,9 +15,9 @@ related_functions:
   - today_at
 ---
 
-The `utcnow` template function returns the current date and time in UTC (Coordinated Universal Time). It gives you a full {% term datetime %} object representing the present moment in the UTC time zone, regardless of your local time zone setting.
+`utcnow` 模板函数返回当前的 UTC（协调世界时）日期和时间。它会给你一个完整的 {% term datetime %} 对象，表示 UTC 时区的当前时刻，而不受你本地时区设置的影响。
 
-When you need to compare times across time zones, store timestamps in a universal format, or perform calculations that should not be affected by daylight saving time changes, `utcnow()` is the right choice. It is also useful when interacting with external services that expect UTC timestamps. Like [`now`](/template-functions/now/), using `utcnow()` in a template causes it to be re-evaluated at the start of every new minute, keeping time-dependent values up to date automatically.
+当你需要跨时区比较时间、以通用格式存储时间戳，或进行不应受夏令时变化影响的计算时，`utcnow()` 是正确的选择。在与期望接收 UTC 时间戳的外部服务交互时，它也非常有用。与 [`now`](/template-functions/now/) 一样，在模板中使用 `utcnow()` 会导致模板在每分钟开始时重新求值，从而自动保持与时间相关的值为最新状态。
 
 {% include template_functions/usage.md %}
 
@@ -33,9 +33,9 @@ output: "2024-03-15 13:30:00.123456+00:00"
 utcnow() -> datetime
 ```
 
-## Working with the result
+## 处理结果
 
-`utcnow()` returns a {% term datetime %} object. You can access individual components and format the output, just like with [`now`](/template-functions/now/).
+`utcnow()` 返回一个 {% term datetime %} 对象。你可以像使用 [`now`](/template-functions/now/) 一样访问其各个组成部分并格式化输出。
 
 {% example %}
 template: |
@@ -47,9 +47,9 @@ output: |
   Today is day 15 of month 3
 {% endexample %}
 
-### Formatting with strftime
+### 使用 strftime 进行格式化
 
-You can format the date and time in any way you like using Python's `strftime` method.
+你可以使用 Python 的 `strftime` 方法以任意方式格式化日期和时间。
 
 {% example %}
 template: '{{ utcnow().strftime("%Y-%m-%dT%H:%M:%SZ") }}'
@@ -57,18 +57,18 @@ type: string
 output: "2024-03-15T13:30:00Z"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Templates that reference `utcnow()` are re-evaluated at the start of every minute, the same as [`now`](/template-functions/now/).
-- The returned datetime is time zone aware and always in UTC, so adding a [`timedelta`](/template-functions/timedelta/) or subtracting from a local datetime works without conversion.
+- 引用 `utcnow()` 的模板会在每分钟开始时重新求值，与 [`now`](/template-functions/now/) 相同。
+- 返回的 datetime 带有时区信息且始终为 UTC，因此添加 [`timedelta`](/template-functions/timedelta/) 或与本地 datetime 相减无需转换即可正常工作。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### ISO 8601 formatted UTC timestamp
+### ISO 8601 格式的 UTC 时间戳
 
-Create a standard ISO 8601 timestamp string, useful for logging or sending to external APIs.
+创建标准的 ISO 8601 时间戳字符串，适用于日志记录或发送到外部 API。
 
 {% example %}
 template: '{{ utcnow().isoformat() }}'

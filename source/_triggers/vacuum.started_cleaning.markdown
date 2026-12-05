@@ -1,44 +1,44 @@
 ---
-title: "Vacuum cleaner started cleaning"
+title: "吸尘器开始清扫"
 trigger: vacuum.started_cleaning
 domain: vacuum
-description: "Triggers when one or more vacuum cleaners start cleaning."
+description: "当一个或多个吸尘器开始清扫时触发。"
 related_triggers:
   - vacuum.paused_cleaning
   - vacuum.returned_to_dock
 ---
 
-The **Vacuum cleaner started cleaning** trigger fires when the vacuum begins a new cleaning run. Use it for automations that need to respond when cleaning starts, like announcements, status changes, or notifications.
+**吸尘器开始清扫**触发器在吸尘器开始新一轮清扫时触发。用于需要在清扫开始时做出响应的自动化，例如播报、状态更改或通知。
 
-If you want to mark the house as being cleaned, pause other noisy routines, or let someone know the robot has started, this trigger gives you a reliable starting point.
+如果您想将房屋标记为正在清扫、暂停其他嘈杂的例行任务，或让某人知道机器人已开始工作，此触发器为您提供了一个可靠的起点。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. In the **When** section, select **Add trigger**.
-4. Search for **Vacuum cleaner started cleaning**.
-5. Select targets (area, floor, or vacuums).
-6. Pick **Trigger when**: **Each**, **First**, or **All** as needed.
-7. Under **For at least**, enter how long the vacuum must keep cleaning before the trigger fires.
-8. Save the automation.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开或创建一个自动化。
+3. 在**当**部分，选择**添加触发器**。
+4. 搜索**吸尘器开始清扫**。
+5. 选择目标（区域、楼层或吸尘器）。
+6. 根据需要选择**触发条件**：**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，输入触发器触发前吸尘器必须持续清扫的时长。
+8. 保存自动化。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: If targeting multiple vacuums, determines when the trigger fires. Pick **Each** to fire every time any targeted vacuum starts cleaning, **First** to fire only on the first start event, or **All** to fire only after all targeted vacuums have started cleaning.
+  description: 如果以多个吸尘器为目标，则决定触发器何时触发。选择**每个**可在任意目标吸尘器开始清扫时每次都触发，选择**第一个**仅在第一个开始事件时触发，或选择**全部**仅在所有目标吸尘器都已开始清扫后触发。
   required: false
 For at least:
-  description: The time the vacuum must keep cleaning before the trigger fires.
+  description: 触发器触发前吸尘器必须持续清扫的时长。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `vacuum.started_cleaning`. A basic example looks like this:
+在 YAML 中，此触发器写作 `vacuum.started_cleaning`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,19 +51,19 @@ trigger: |
     behavior: first
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple vacuums are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当以多个吸尘器为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    The time the vacuum must keep cleaning before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发器触发前吸尘器必须持续清扫的时长。
+    接受时长格式，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
 {% endoptions_yaml %}
@@ -72,22 +72,22 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 小贴士
 
-- This trigger fires only when cleaning actually starts.
-- If a vacuum comes back online from `unavailable` or `unknown`, that does not count as starting a cleaning run.
+- 此触发器仅在清扫真正开始时触发。
+- 如果吸尘器从 `unavailable` 或 `unknown` 状态恢复在线，这不算作开始清扫。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: mark cleaning as in progress
+### 自动化：标记清扫正在进行
 
-When the downstairs vacuum starts, turn on a helper that other automations can use to avoid interrupting the cleaning run.
+当下楼层的吸尘器开始工作时，打开一个辅助元素（helper），供其他自动化使用，以避免打断清扫过程。
 
-- **Trigger**: Vacuum cleaner started cleaning
-- **Target**: Downstairs vacuum
-- **Action**: Turn on input boolean
+- **触发器**：吸尘器开始清扫
+- **目标**：下楼层的吸尘器
+- **动作**：打开输入布尔值
 
 {% details "YAML example for tracking an active cleaning run" %}
 

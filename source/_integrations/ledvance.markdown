@@ -1,6 +1,6 @@
 ---
 title: LEDVANCE
-description: Connect and control your LEDVANCE Matter devices using the Matter integration.
+description: 使用 Matter 集成连接并控制您的 LEDVANCE Matter 设备。
 ha_release: '2026.11'
 ha_iot_class: Local Push
 ha_categories:
@@ -18,6 +18,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.ledvance.com/en-int" %}
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="ledvance-osram" name="LEDVANCE" hide_list="true" %}

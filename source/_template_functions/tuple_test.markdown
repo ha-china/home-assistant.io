@@ -1,7 +1,7 @@
 ---
 title: "Test if tuple: tuple"
 function_name: "tuple"
-description: "Tests whether a value is a tuple."
+description: "测试一个值是否为元组（tuple）。"
 available_as:
   - test
 category: type
@@ -13,9 +13,9 @@ related_functions:
   - typeof
 ---
 
-The `tuple` test checks whether a value is a tuple, a fixed sequence of values such as a pair of coordinates. It returns `true` for tuples and `false` for everything else, including lists, sets, dictionaries, and strings.
+`tuple` 测试用于检查一个值是否为元组（tuple），即一组固定的值序列，例如一对坐标。对于元组它返回 `true`，对于其他所有值（包括列表、集合、字典和字符串）则返回 `false`。
 
-Jinja has no built-in test for tuples. Some values in Home Assistant are tuples, and a tuple behaves differently from a list: it cannot be changed after it is created, and it can be used as a dictionary key. This test lets you check the type before you rely on that behavior.
+Jinja 没有内置的元组测试。Home Assistant 中有些值是元组，而元组的行为与列表不同：它在创建后无法更改，并且可以用作字典的键。这个测试让你在依赖这些行为之前先检查类型。
 
 {% include template_functions/usage.md %}
 
@@ -36,30 +36,30 @@ tuple(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a tuple.
+    要测试的值。如果该值是元组，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Only values of the tuple type pass. Lists, sets, dictionaries, and strings do not. To inspect the type of another value, use [`typeof`](/template-functions/typeof/).
-- To convert a value to a tuple, use the [`tuple`](/template-functions/tuple/) function.
+- 只有元组类型的值才能通过测试。列表、集合、字典和字符串都不能。要检查其他值的类型，请使用 [`typeof`](/template-functions/typeof/)。
+- 要将一个值转换为元组，请使用 [`tuple`](/template-functions/tuple/) 函数。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish a tuple from other values
+### 区分元组与其他值
 
-Check whether a value is a tuple rather than a list, set, or string.
+检查一个值是元组，而不是列表、集合或字符串。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Use a value only if it is a tuple
+### 仅当值为元组时才使用它
 
-Read the parts of a coordinate pair after you confirm that it is a tuple.
+在确认一对坐标是元组之后，再读取它的各个部分。
 
 {% example %}
 template: |

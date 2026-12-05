@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate LetPot hydroponic gardens into Home Assistant.
+description: 将 LetPot 水培花园集成到 Home Assistant 的说明。
 ha_release: 2025.2
 ha_domain: letpot
 ---
 
-The **LetPot** {% term integration %} allows you to integrate your [LetPot](https://letpot.com/) hydroponic gardens/systems into Home Assistant.
+**LetPot** {% term integration %} 允许您将 [LetPot](https://letpot.com/) 水培花园/系统集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported by this integration:
+以下设备受此集成支持：
 
 - LetPot Air (LPH-AIR)
 - LetPot Max (LPH-MAX)
@@ -16,104 +16,104 @@ The following devices are supported by this integration:
 - LetPot Pro (LPH-PRO)
 - LetPot Senior (LPH-SE)
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you must first create a LetPot account and connect your hydroponic garden to Wi-Fi using the official app.
+要使用此集成，您必须先创建一个 LetPot 账户，并使用官方应用将您的水培花园连接到 Wi-Fi。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "The email address of your LetPot account."
+    description: "您的 LetPot 账户的电子邮箱地址。"
     required: true
     type: string
 Password:
-    description: "The password of your LetPot account."
+    description: "您的 LetPot 账户的密码。"
     required: true
     type: string
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **LetPot** integration provides the following entities.
+**LetPot** 集成提供以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-- **Pump**: Indicates if the water pump is running (on) or idle (off). Updates may be delayed by the device until another entity updates.
-  - Available for LetPot Air devices, and other device models which report this value.
-  - Not available for LetPot Pro devices.
+- **Pump（水泵）**：指示水泵是否正在运行（开启）或空闲（关闭）。更新可能会被设备延迟，直到另一个实体更新。
+  - 适用于 LetPot Air 设备，以及其他会报告此值的其他设备型号。
+  - 不适用于 LetPot Pro 设备。
 
-Additionally, binary sensors for possible issues are available:
+此外，还提供用于可能问题的二进制传感器：
 
-- **Low nutrients**: Indicates if the nutrient solution tank used for auto mode is (almost) empty and should be refilled.
-  - Available for LetPot Max devices.
-- **Low water**: Indicates if the water tank is (almost) empty and should be refilled.
-  - Available for all devices except LetPot Pro.
-- **Pump error**: Indicates if the water pump detected a flow issue and should be cleaned.
-  - Available for some LetPot Mini and LetPot SE devices which report this value.
-- **Refill error**: Indicates that the external water tank/input used for refilling in auto mode is not filling up the main water tank. If you see a refill error, check the external water tank/input and the connection to the main water tank.
-  - Available for LetPot Max devices.
+- **Low nutrients（营养液不足）**：指示用于自动模式的营养液箱（几乎）已空，需要补充。
+  - 适用于 LetPot Max 设备。
+- **Low water（水位不足）**：指示水箱（几乎）已空，需要补充。
+  - 适用于除 LetPot Pro 之外的所有设备。
+- **Pump error（水泵错误）**：指示水泵检测到水流问题，需要清洁。
+  - 适用于部分会报告此值的 LetPot Mini 和 LetPot SE 设备。
+- **Refill error（补水错误）**：指示用于自动模式补水的外部水箱/进水口未能向主水箱注水。如果您看到补水错误，请检查外部水箱/进水口及其与主水箱的连接。
+  - 适用于 LetPot Max 设备。
 
 {% important %}
-Binary sensors for issues are disabled by default. If you want to use them, you need to enable them first. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) documentation for information on how to do this.
+用于问题检测的二进制传感器默认处于禁用状态。如果您想使用它们，需要先启用它们。有关如何操作的更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
-### Numbers
+### 数字（number）
 
-- **Plants age**: The number of days the plants in the hydroponic garden have been growing/since planting. This value is automatically updated by the device while the **Power** switch is on. Edit the value to restart the counter or use your own logic.
+- **Plants age（植物年龄）**：水培花园中的植物已生长的天数/自种植以来的天数。当 **Power（电源）** 开关开启时，设备会自动更新此值。编辑该值可以重新开始计数，或使用您自己的逻辑。
 
-For LetPot Max devices, the following number is also available:
+对于 LetPot Max 设备，还提供以下数字：
 
-- **Light brightness**: Set the built-in light brightness level. Accepted values are 1 (lowest) to 8 (highest).
+- **Light brightness（灯光亮度）**：设置内置灯光的亮度级别。可接受的值为 1（最低）到 8（最高）。
 
-### Selects
+### 选择（select）
 
-- **Light mode**: Set the built-in light mode to fruits/flowers (red and white LEDs enabled) or veggies/herbs (red, white and blue LEDs enabled).
+- **Light mode（灯光模式）**：将内置灯光模式设置为水果/花卉模式（启用红色和白色 LED）或蔬菜/香草模式（启用红色、白色和蓝色 LED）。
 
-Depending on device support, more selects are available:
+根据设备支持情况，还提供更多选择：
 
-- **Light brightness**: Set the built-in light brightness to low or high.
-  - Available for LetPot Air devices, and some LetPot SE devices which support changing the brightness.
-- **Temperature unit on display**: Set the temperature unit for the temperature shown on the device's display.
-  - Available for LetPot Max devices, excluding devices with a serial number starting with `LPH63`.
+- **Light brightness（灯光亮度）**：将内置灯光亮度设置为低或高。
+  - 适用于 LetPot Air 设备，以及部分支持调节亮度的 LetPot SE 设备。
+- **Temperature unit on display（显示屏温度单位）**：设置设备显示屏上显示的温度单位。
+  - 适用于 LetPot Max 设备，但不适用于序列号以 `LPH63` 开头的设备。
 
-### Sensors
+### 传感器
 
-For LetPot Max devices, the following sensors are available:
+对于 LetPot Max 设备，提供以下传感器：
 
-- **Temperature**: Ambient temperature measured by the device.
-- **Water level**: Percentage of the water tank filled with water. The official app will display 0-30% as "Low", 30-90% as "Medium", and 90% or more as "High".
+- **Temperature（温度）**：设备测量的环境温度。
+- **Water level（水位）**：水箱中水的填充百分比。官方应用会将 0-30% 显示为“低”，30-90% 显示为“中”，90% 或以上显示为“高”。
 
-### Switches
+### 开关
 
-- **Power**: Main switch to turn on/off the device. Device features (like the built-in light and pump) will only operate when the power is on.
-- **Pump cycling**: Turn on/off cycling of the water pump. When on, the pump will run intermittently (controlled by the device), which can be tracked using the **Pump** binary sensor.
+- **Power（电源）**：用于开启/关闭设备的主开关。设备功能（如内置灯光和水泵）仅在电源开启时才会运行。
+- **Pump cycling（水泵循环）**：开启/关闭水泵的循环运行。开启后，水泵将间歇性运行（由设备控制），可以通过 **Pump（水泵）** 二进制传感器进行跟踪。
 
-For devices with an alarm that allows muting the sound, the following switch is also available:
+对于带有可静音警报的设备，还提供以下开关：
 
-- **Alarm sound**: Turn on/off the alarm sound.
+- **Alarm sound（警报声音）**：开启/关闭警报声音。
 
-For LetPot Max devices, the following switch is also available:
+对于 LetPot Max 设备，还提供以下开关：
 
-- **Auto mode**: Turn on/off auto mode, which automatically adds water and nutrients to the garden when needed.
+- **Auto mode（自动模式）**：开启/关闭自动模式，该模式会在需要时自动为花园添加水和营养液。
 
-### Times
+### 时间（time）
 
-- **Light on**: Time when the built-in light turns on.
-- **Light off**: Time when the built-in light turns off.
+- **Light on（灯光开启）**：内置灯光开启的时间。
+- **Light off（灯光关闭）**：内置灯光关闭的时间。
 
 {% note %}
 
-When **Light on** and **Light off** are set to the same time, the built-in light will be turned off.
+当 **Light on（灯光开启）** 和 **Light off（灯光关闭）** 设置为相同时间时，内置灯光将被关闭。
 
 {% endnote %}
 
-## Data updates
+## 数据更新
 
-The integration receives push updates when the device state changes, enabling immediate updates of the data in Home Assistant.
+当设备状态发生变化时，该集成会接收推送更新，从而实现 Home Assistant 中数据的即时更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

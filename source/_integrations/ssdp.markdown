@@ -1,55 +1,55 @@
 ---
-description: Discover integrations on the network using the SSDP protocol.
+description: 使用 SSDP 协议发现网络上的集成。
 ha_release: 0.94
 ha_domain: ssdp
 ---
 
-The **Simple Service Discovery Protocol (SSDP)** (part of UPnP) {% term integration %} will scan the network for supported devices and services. Discovered integrations will show up in the discovered section on the integrations page in the configuration panel.
+**简单服务发现协议（SSDP）**（UPnP 的一部分）{% term integration %} 将扫描网络以查找受支持的设备和服务。发现的集成将显示在配置面板中集成页面的“已发现”部分。
 
-Integrations can opt-in to be found by adding [an SSDP section](https://contributors.home-assistant.io/core/integrations/manifest/#ssdp) to their `manifest.json`.
+集成可以通过在其 `manifest.json` 中添加 [SSDP 部分](https://contributors.home-assistant.io/core/integrations/manifest/#ssdp) 来选择被自动发现。
 
-## Configuration
+## 配置
 
-This integration is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
+此集成默认已启用，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry
 ssdp:
 ```
 
-## Troubleshooting
+## 故障排除
 
-### SSDP/UPnP Browser
+### SSDP/UPnP 浏览器
 
-The **SSDP/UPnP Browser** displays devices discovered by Home Assistant using SSDP (Simple Service Discovery Protocol), a core part of the UPnP (Universal Plug and Play) standard. Devices like smart TVs, media servers, and printers often use SSDP to announce themselves on the network. Home Assistant listens for these broadcasts to automatically detect compatible devices.
+**SSDP/UPnP 浏览器**显示 Home Assistant 使用 SSDP（简单服务发现协议）发现的设备，SSDP 是 UPnP（通用即插即用）标准的核心部分。智能电视、媒体服务器和打印机等设备通常使用 SSDP 在网络上宣告自己。Home Assistant 会监听这些广播以自动检测兼容的设备。
 
-To open the SSDP/UPnP Browser, go to:
+要打开 SSDP/UPnP 浏览器，请前往：
 {% my config_ssdp title="**Settings** > **System** > **Network** > **SSDP Browser**" %}
 
-## Discovered integrations
+## 已发现的集成
 
-The following integrations are automatically discovered by the SSDP integration:
+以下集成可由 SSDP 集成自动发现：
 
- - [Arcam FMJ Receivers](/integrations/arcam_fmj/)
+ - [Arcam FMJ 接收器](/integrations/arcam_fmj/)
  - [AVM FRITZ!Box Tools](/integrations/fritz/)
  - [AVM FRITZ!SmartHome](/integrations/fritzbox/)
  - [Axis](/integrations/axis/)
  - [Belkin WeMo](/integrations/wemo/)
  - [Control4](/integrations/control4/)
  - [deCONZ](/integrations/deconz/)
- - [Denon AVR Network Receivers](/integrations/denonavr/)
+ - [Denon AVR 网络接收器](/integrations/denonavr/)
  - [Denon HEOS](/integrations/heos/)
  - [DirecTV](/integrations/directv/)
- - [DLNA Digital Media Renderer](/integrations/dlna_dmr/)
- - [DLNA Digital Media Server](/integrations/dlna_dms/)
+ - [DLNA 数字媒体渲染器](/integrations/dlna_dmr/)
+ - [DLNA 数字媒体服务器](/integrations/dlna_dms/)
  - [Frontier Silicon](/integrations/frontier_silicon/)
  - [Huawei LTE](/integrations/huawei_lte/)
  - [Hyperion](/integrations/hyperion/)
- - [Imeon Inverter](/integrations/imeon_inverter/)
+ - [Imeon 逆变器](/integrations/imeon_inverter/)
  - [Kaleidescape](/integrations/kaleidescape/)
- - [Keenetic NDMS2 Router](/integrations/keenetic_ndms2/)
+ - [Keenetic NDMS2 路由器](/integrations/keenetic_ndms2/)
  - [LaMetric](/integrations/lametric/)
- - [LG webOS TV](/integrations/webostv/)
+ - [LG webOS 电视](/integrations/webostv/)
  - [Linn / OpenHome](/integrations/openhome/)
  - [Logitech Harmony Hub](/integrations/harmony/)
  - [MusicCast](/integrations/yamaha_musiccast/)
@@ -59,9 +59,9 @@ The following integrations are automatically discovered by the SSDP integration:
  - [Onkyo](/integrations/onkyo/)
  - [Roku](/integrations/roku/)
  - [Samsung Smart TV](/integrations/samsungtv/)
- - [Samsung SyncThru Printer](/integrations/syncthru/)
+ - [Samsung SyncThru 打印机](/integrations/syncthru/)
  - [Sonos](/integrations/sonos/)
- - [Sony Bravia TV](/integrations/braviatv/)
+ - [Sony Bravia 电视](/integrations/braviatv/)
  - [Sony Songpal](/integrations/songpal/)
  - [Synology DSM](/integrations/synology_dsm/)
  - [UniFi Network](/integrations/unifi/)

@@ -1,7 +1,7 @@
 ---
-title: "SHA512 hash: sha512"
+title: "SHA512 哈希：sha512"
 function_name: "sha512"
-description: "Calculates the SHA512 hash of a string."
+description: "计算字符串的 SHA512 哈希值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - sha256
 ---
 
-The `sha512` template function calculates the SHA512 hash of a string and returns the result as a hexadecimal string. SHA512 produces a 512-bit (128-character hex) hash value and is part of the SHA-2 family of cryptographic hash functions.
+`sha512` 模板函数计算字符串的 SHA512 哈希值，并以十六进制字符串的形式返回结果。SHA512 生成 512 位（128 个字符的十六进制）哈希值，是 SHA-2 加密哈希函数家族的一员。
 
-This is the strongest hash function available in Home Assistant {% term templates %}. It produces the longest hash output, which minimizes the chance of collisions. Use it when you need maximum hash strength, or when an external service specifically requires SHA512. For most purposes, [`sha256`](/template-functions/sha256/) is sufficient. For shorter hashes where security is not critical, see [`md5`](/template-functions/md5/) or [`sha1`](/template-functions/sha1/).
+这是 Home Assistant {% term templates %} 中可用的最强哈希函数。它生成最长的哈希输出，从而最大程度地降低碰撞的可能性。当您需要最大的哈希强度，或者外部服务明确要求 SHA512 时，请使用它。对于大多数用途，[`sha256`](/template-functions/sha256/) 已经足够。对于安全性要求不高的较短哈希，请参见 [`md5`](/template-functions/md5/) 或 [`sha1`](/template-functions/sha1/)。
 
 {% include template_functions/usage.md %}
 
@@ -40,30 +40,30 @@ sha512(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to hash. The string is encoded to UTF-8 before hashing.
+    要进行哈希计算的字符串。该字符串在哈希计算前会被编码为 UTF-8。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- The result is always a 128-character lowercase hexadecimal string.
-- SHA512 is cryptographically strong but produces the longest output. Use [`sha256`](/template-functions/sha256/) when you need a shorter but still secure hash.
+- 结果始终是 128 个字符的小写十六进制字符串。
+- SHA512 在密码学上非常强大，但会产生最长的输出。当您需要较短但仍然安全的哈希时，请使用 [`sha256`](/template-functions/sha256/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Generate a long unique identifier
+### 生成长且唯一的标识符
 
-Create a strong hash from an entity ID for use as a unique key.
+从实体（entity）ID 创建一个强哈希，用作唯一键。
 
 {% example %}
 template: '{{ sha512("binary_sensor.front_door") }}'

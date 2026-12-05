@@ -1,7 +1,7 @@
 ---
-title: "Replace using a regex pattern: regex_replace"
+title: "使用正则表达式模式替换：regex_replace"
 function_name: "regex_replace"
-description: "Replaces all occurrences of a regular expression pattern in a string."
+description: "替换字符串中所有匹配正则表达式模式的内容。"
 available_as:
   - filter
 category: regex
@@ -15,9 +15,9 @@ related_functions:
   - regex_findall_index
 ---
 
-The `regex_replace` template filter replaces all occurrences of a regular expression (regex) pattern in a string with a replacement value. A regular expression is a special text pattern that describes what you are looking for; `regex_replace` finds every part of the string that matches and swaps it out. This works like a find-and-replace tool, but with the power of patterns instead of fixed text.
+`regex_replace` 模板过滤器将字符串中所有匹配正则表达式（regex）模式的内容替换为指定的替换值。正则表达式是一种特殊的文本模式，用于描述你要查找的内容；`regex_replace` 会找到字符串中每个匹配的部分并将其替换。它的工作方式类似于查找和替换工具，但使用的是强大的模式而非固定文本。
 
-This is useful when you need to clean up or transform text from {% term sensors %} and other sources. For example, you might want to strip unwanted characters from a sensor value, reformat a phone number, remove units from a measurement string so you can convert it to a number, or clean up device names for display on a dashboard.
+当你需要清理或转换来自 {% term sensors %} 和其他来源的文本时，这非常有用。例如，你可能希望从传感器数值中去除不需要的字符、重新格式化电话号码、从测量字符串中移除单位以便将其转换为数字，或者清理设备名称以便在仪表盘上显示。
 
 {% include template_functions/usage.md %}
 
@@ -38,48 +38,48 @@ regex_replace(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string in which to perform the replacement.
+    要执行替换的字符串。
   required: true
   type: string
 find:
   description: >
-    The regular expression pattern to search for. All matches will be replaced.
+    要搜索的正则表达式模式。所有匹配项都将被替换。
   required: true
   type: string
 replace:
   description: >
-    The string to replace each match with. Can be empty to remove matches entirely.
+    用于替换每个匹配项的字符串。可以为空以完全移除匹配项。
   required: true
   type: string
 ignorecase:
   description: >
-    Set to `true` to make the pattern matching case-insensitive.
+    设置为 `true` 可使模式匹配不区分大小写。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Removing matched text
+## 移除匹配的文本
 
-Pass an empty string as the replacement to remove all matches from the string.
+传入空字符串作为替换值，即可从字符串中移除所有匹配项。
 
 {% example %}
 template: '{{ "Temperature: 23.5 C" | regex_replace("[^0-9.]", "") }}'
-title: Strip everything except numbers and dots
+title: 去除数字和小数点以外的所有内容
 type: string
 output: "23.5"
 {% endexample %}
 
-## Case-insensitive replacement
+## 不区分大小写的替换
 
-Set `ignorecase` to `true` to match and replace regardless of upper or lowercase letters.
+将 `ignorecase` 设置为 `true`，即可在匹配和替换时不区分大小写字母。
 
 {% example %}
 template: |
@@ -91,19 +91,19 @@ type: string
 output: "Warning: DEVICE offline"
 {% endexample %}
 
-## Good to know
+## 小贴士
 
-- Replaces every occurrence, not just the first one.
-- Backreferences in the replacement use `\1`, `\2`, and so on, to refer to capturing groups from the pattern.
-- Passing an empty replacement deletes every match from the string.
+- 替换所有匹配项，而不仅仅是第一个。
+- 替换值中的反向引用使用 `\1`、`\2` 等，来引用模式中的捕获组。
+- 传入空的替换值会从字符串中删除所有匹配项。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Strip units from a sensor value
+### 从传感器数值中去除单位
 
-Remove non-numeric characters from a sensor state so you can use it as a number.
+从传感器状态中移除非数字字符，以便将其作为数字使用。
 
 {% example %}
 template: |
@@ -112,9 +112,9 @@ type: float
 output: "15.3"
 {% endexample %}
 
-### Clean up a device name for display
+### 清理设备名称以便显示
 
-Remove unwanted prefixes or suffixes from a device name.
+从设备名称中移除不需要的前缀或后缀。
 
 {% example %}
 template: |
@@ -127,9 +127,9 @@ type: string
 output: Living Room Sensor
 {% endexample %}
 
-### Mask sensitive information
+### 遮蔽敏感信息
 
-Replace digits in a phone number or account number for display purposes.
+出于显示目的，替换电话号码或账号中的数字。
 
 {% example %}
 template: '{{ "+1-555-123-4567" | regex_replace("\\d(?=\\d{4})", "*") }}'

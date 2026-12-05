@@ -1,18 +1,18 @@
 ---
-description: Instructions on how to integrate Oral-B devices into Home Assistant.
+description: 将 Oral-B 设备集成到 Home Assistant 的说明。
 ha_release: 2022.11
 ha_domain: oralb
 ---
 
-Integrates [Oral-B](https://oralb.com/) devices into Home Assistant.
+将 [Oral-B](https://oralb.com/) 设备集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-The Oral-B integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional. 
+启用并正常运行 [蓝牙](/integrations/bluetooth) 集成后，Oral-B 集成会自动发现设备。
 
-The integration can discover most Bluetooth-enabled Oral-B toothbrushes. Brushes not listed as supported below may not be correctly identified or have some modes missing.
+该集成可以发现大多数支持蓝牙的 Oral-B 电动牙刷。未在下方列为受支持的牙刷可能无法被正确识别，或缺少某些模式。
 
-## Supported devices
+## 支持的设备
 
 - [IO Series 4](https://oralb.com/en-us/products/electric-toothbrushes/oral-b-io-series-4-clean-gum-care-rechargeable-electric-toothbrush-matte-white/)
 - [IO Series 6](https://oralb.com/en-us/products/electric-toothbrushes/oral-b-io-series-6-rechargeable-electric-toothbrush-connected-coach-grey-opal/)
@@ -28,15 +28,15 @@ The integration can discover most Bluetooth-enabled Oral-B toothbrushes. Brushes
 - [Triumph V2](https://www.service.oralb.com/us/en/products/3745/)
 - [Genius X](https://www.service.oralb.com/us/en/products/3771/)
 
-## Sensor
+## 传感器
 
-- Mode - selected cleaning mode e.g. daily clean.
-- Number of sectors - brushing areas set in the **Set Pacer Visualisation** in the brushing preferences in the mobile app.
-- Sector - the current sector of brush goal you are in (that is, if brush goal is 2:00 minutes, and you are at 0:37, you are in sector 2)
-- Time - total brushing time in seconds.
-- Toothbrush state - whether the toothbrush is running, idle.
-- Battery - toothbrush battery percentage.
+- 模式 - 所选的清洁模式，例如日常清洁。
+- 分区数量 - 在移动应用的刷牙偏好中 **Set Pacer Visualisation** 里设置的刷牙区域。
+- 分区 - 当前所处的刷牙目标分区（即，如果刷牙目标为 2:00 分钟，而您已刷到 0:37，则您处于第 2 分区）
+- 时间 - 总刷牙时间（秒）。
+- 牙刷状态 - 牙刷是正在运行还是空闲。
+- 电池 - 牙刷电池电量百分比。
 
 {% important %}
-Updates of the battery sensor require an active Bluetooth connection and relatively close proximity. If you use a <a href="/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">Bluetooth proxy</a>, please ensure it supports active connections. All the other sensors update with active or passive connections.
+电池传感器的更新需要活动的蓝牙连接以及相对较近的距离。如果您使用 <a href="/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">蓝牙代理</a>，请确保其支持活动连接。所有其他传感器均可通过活动或被动连接进行更新。
 {% endimportant %}

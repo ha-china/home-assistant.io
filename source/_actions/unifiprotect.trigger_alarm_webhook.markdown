@@ -1,37 +1,37 @@
 ---
-title: Trigger alarm webhook
+title: 触发警报 webhook
 action: unifiprotect.trigger_alarm_webhook
 domain: unifiprotect
-description: "Fires a UniFi Protect Alarm Manager webhook trigger."
+description: "触发一个 UniFi Protect 警报管理器（Alarm Manager）的 webhook 触发器。"
 ---
 
-With this action, you can fire a webhook trigger from the UniFi Protect Alarm Manager, which runs the alarms that use it.
+通过此动作，您可以触发 UniFi Protect 警报管理器（Alarm Manager）中的 webhook 触发器，从而运行使用该触发器的警报。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Trigger alarm webhook**.
-6. Fill in the fields, then select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **触发警报 webhook**。
+6. 填写各字段，然后选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 NVR:
-  description: The UniFi Protect NVR to send the webhook to.
+  description: 要发送 webhook 的 UniFi Protect NVR。
   required: true
 Trigger ID:
-  description: The ID of the webhook trigger, as shown in the Alarm Manager.
+  description: webhook 触发器的 ID，如警报管理器中所示。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.trigger_alarm_webhook`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifiprotect.trigger_alarm_webhook`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,37 +41,37 @@ action: |
     trigger_id: 0b6c5a2e-9d3f-4c1a-8e7b-2f4d6a8c1e3b
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The config entry ID of the UniFi Protect NVR.
+  description: UniFi Protect NVR 的配置条目 ID。
   required: true
   type: string
 trigger_id:
-  description: The ID of the webhook trigger, as shown in the Alarm Manager.
+  description: webhook 触发器的 ID，如警报管理器中所示。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can use this action.
-- Unlike the other UniFi Protect actions, this one also works in API key only mode.
-- UniFi Protect doesn't always reject an unknown trigger ID, so a typo can fail silently.
+- 只有管理员才能使用此动作。
+- 与其他 UniFi Protect 动作不同，此动作在仅 API 密钥模式下也可用。
+- UniFi Protect 并不总是拒绝未知的触发器 ID，因此拼写错误可能会静默失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start a Protect alarm when the house is armed away
+### 自动化：房屋布防为离家模式时启动 Protect 警报
 
-Fire an Alarm Manager trigger when the Home Assistant alarm is armed away, for example to start recording on all cameras.
+当 Home Assistant 警报布防为离家模式时触发警报管理器触发器，例如让所有摄像头开始录像。
 
-- **Trigger**: State changed: Home alarm changes to _Armed away_
-- **Action**: Trigger alarm webhook
+- **触发器**：状态改变：家庭警报变为 _离家布防_
+- **动作**：触发警报 webhook
 
-{% details "YAML example for firing a trigger when armed away" %}
+{% details "离家布防时触发触发器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -89,15 +89,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: sound a chime when a door opens at night
+### 自动化：夜间开门时发出提示音
 
-Fire an Alarm Manager trigger when the front door opens at night, for example to play a sound on a chime.
+夜间前门打开时触发警报管理器触发器，例如在提示音设备上播放声音。
 
-- **Trigger**: State changed: Front door changes to _Open_
-- **Condition**: Time: after 22:00, before 06:00
-- **Action**: Trigger alarm webhook
+- **触发器**：状态改变：前门变为 _打开_
+- **条件**：时间：22:00 之后，06:00 之前
+- **动作**：触发警报 webhook
 
-{% details "YAML example for firing a trigger when a door opens at night" %}
+{% details "夜间开门时触发触发器的 YAML 示例" %}
 
 {% example %}
 automation: |

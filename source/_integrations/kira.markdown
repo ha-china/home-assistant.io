@@ -1,30 +1,30 @@
 ---
-description: Instructions on how to integrate Keene Electronics IR over IP modules (Kira) into Home Assistant.
+description: 将 Keene Electronics IR over IP 模块（Kira）集成到 Home Assistant 的说明。
 ha_release: 0.45
 ha_domain: kira
 ---
 
-The **Kira** {% term integration %} is the main integration to integrate Keene Electronics IR over IP [Kira](https://k2audio.co.uk/collections/ip-and-internet-control) modules with Home Assistant.
+**Kira** {% term integration %} 是将 Keene Electronics IR over IP [Kira](https://k2audio.co.uk/collections/ip-and-internet-control) 模块与 Home Assistant 集成的主要集成（integration）。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Remote (emit an IR code when instructed by Home Assistant)
-- Sensor (trigger Home Assistant to do something when a particular IR signal is received)
+- 遥控器（在 Home Assistant 指示时发射红外代码）
+- 传感器（在接收到特定红外信号时触发 Home Assistant 执行操作）
 
-Some models (original Kira and Kira128) can be configured to act as either a sensor or as a remote. They are also able act as both when set to Standalone mode. The wireless models are hardware specific so the receiver can only be integrated as a sensor and the transmitter can only be integrated as a remote.
+某些型号（原始 Kira 和 Kira128）可以配置为传感器或遥控器。设置为 Standalone 模式时，它们还可以同时充当两者。无线型号是硬件特定的，因此接收器只能作为传感器集成，发射器只能作为遥控器集成。
 
-If you are using two or more Kira devices for point to point IR transfer across your network they can continue to perform this function while also acting as a sensor or remote for Home Assistant.
+如果您使用两个或更多 Kira 设备在网络中进行点对点红外传输，它们可以继续执行此功能，同时充当 Home Assistant 的传感器或遥控器。
 
-## Configuration
+## 配置
 
 ```yaml
 # Example configuration.yaml entry
 kira:
 ```
 
-Kira modules have no built-in mechanism for auto-discovery, so will need to be configured to send packets to Home Assistant. The process varies according to the module type. The documentation for each can be found on the [manufacturer's website](https://www.info.keene-electronics.co.uk).
+Kira 模块没有内置的自动发现机制，因此需要配置为向 Home Assistant 发送数据包。具体过程因模块类型而异。每种模块的文档可以在[制造商网站](https://www.info.keene-electronics.co.uk)上找到。
 
-### Configuration options
+### 配置选项
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,57 +41,57 @@ kira:
 
 {% configuration %}
 sensors:
-  description: Kira sensors to register.
+  description: 要注册的 Kira 传感器。
   required: false
   type: map
   keys:
     name:
-      description: Name of this sensor.
+      description: 此传感器的名称。
       required: false
       type: string
     host:
-      description: Bind address for this sensor.
+      description: 此传感器的绑定地址。
       required: false
       default: 0.0.0.0
       type: string
     port:
-      description: UDP port to listen for packets on.
+      description: 用于监听数据包的 UDP 端口。
       required: false
       default: 65432
       type: integer
 remotes:
-  description: Remote Kira modules to register.
+  description: 要注册的 Kira 遥控模块。
   required: false
   type: map
   keys:
     name:
-      description: Name of this remote.
+      description: 此遥控器的名称。
       required: false
       type: string
     host:
-      description: IP address of Kira module to send commands to.
+      description: 要向其发送命令的 Kira 模块的 IP 地址。
       required: true
       type: string
     port:
-      description: UDP port to send packets to.
+      description: 用于发送数据包的 UDP 端口。
       required: false
       default: 65432
       type: integer
 {% endconfiguration %}
 
-If no sensors or remotes are specified, a sensor with default values will be added.
+如果未指定传感器或遥控器，将添加一个使用默认值的传感器。
 
-### Entities
+### 实体
 
-Restart Home Assistant and you should now have an entity called `kira_remote` (or whatever you called it). To check, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and start to type “kira” within the entity list.
+重启 Home Assistant 后，您应该会看到一个名为 `kira_remote` 的实体（entity）（或您自己命名的名称）。要检查，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并在实体列表中开始输入“kira”。
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_states.png' />
 </p>
 
-### IR codes
+### 红外代码
 
-The first time the Kira integration is loaded, `kira_codes.yaml` will be created in the Home Assistant configuration directory.
+首次加载 Kira 集成时，将在 Home Assistant 配置目录中创建 `kira_codes.yaml`。
 
 ```yaml
 # Example kira_codes.yaml entry
@@ -110,36 +110,36 @@ The first time the Kira integration is loaded, `kira_codes.yaml` will be created
 
 {% configuration %}
 name:
-  description: The name of this code.
+  description: 此代码的名称。
   required: true
   type: string
 code:
-  description: The data for this code (see below).
+  description: 此代码的数据（见下文）。
   required: true
   type: string
 device:
-  description: The device this code is associated with.
+  description: 此代码关联的设备。
   required: false
   default: unknown
   type: string
 type:
-  description: The type of this code. If this field is omitted, the type will be autodetected if possible.
+  description: 此代码的类型。如果省略此字段，将尽可能自动检测类型。
   required: false
   type: string
 repeat:
-  description: The number of times to repeat this code (on transmit).
+  description: 此代码的重复次数（发送时）。
   required: false
   default: 1
   type: integer
 {% endconfiguration %}
 
-Some manufacturers (e.g., Samsung) require an IR code to be sent a number of times in a row in rapid succession (usually 3). This doesn't apply to the vast majority of devices, but it can be helpful if needed.
+某些制造商（例如 Samsung）要求红外代码以快速连续的方式发送多次（通常为 3 次）。这并不适用于绝大多数设备，但在需要时会有所帮助。
 
-You now need to edit `kira_codes.yaml` to make sure it contains the codes you want the Kira to blast out as a remote or respond to as a sensor. Note that each time you edit and save the `kira_codes.yaml` file you need to restart Home Assistant for the changes to take effect, reloading the automations alone is not sufficient.
+现在您需要编辑 `kira_codes.yaml`，确保其中包含您希望 Kira 作为遥控器发射或作为传感器响应的代码。请注意，每次编辑并保存 `kira_codes.yaml` 文件后，都需要重启 Home Assistant 才能使更改生效，仅重新加载自动化（automation）是不够的。
 
-### Example remote
+### 遥控器示例
 
-Using the number 1 button from a Panasonic DVD player:
+使用 Panasonic DVD 播放器的数字 1 按钮：
 
 ```yaml
 # Example kira_codes.yaml entry
@@ -149,23 +149,23 @@ device: DVD
 type: kira
 ```
 
-Go to "Configuration" and select "Scripts" and click to add a new script. This is an example using the Panasonic code above.
+前往“配置”并选择“脚本”，然后点击添加新脚本。这是一个使用上述 Panasonic 代码的示例。
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_remote_script.png' />
 </p>
 
-When you have filled in the data to match your YAML entry save the script and test it by clicking the play button next to the name you assigned. If all has gone well your Kira module should now blast this IR code and operate your equipment.
+当您填写与 YAML 条目匹配的数据后，保存脚本，并通过点击您所命名名称旁边的播放按钮进行测试。如果一切顺利，您的 Kira 模块现在应该会发射此红外代码并操作您的设备。
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_test_script.png' />
 </p>
 
-Once you know the code is working and procedure is correct you can use the facility in any number of ways, perhaps triggering the output based on sensor readings or by adding several buttons as a virtual remote in the Home Assistant front end.
+一旦您确认代码有效且流程正确，您可以通过多种方式使用此功能，例如基于传感器读数触发输出，或在 Home Assistant 前端中添加多个按钮作为虚拟遥控器。
 
-### Example sensor
+### 传感器示例
 
-Using the number 1 and 2 buttons from a Panasonic DVD player:
+使用 Panasonic DVD 播放器的数字 1 和 2 按钮：
 
 ```yaml
 # Example kira_codes.yaml entry
@@ -180,21 +180,21 @@ Using the number 1 and 2 buttons from a Panasonic DVD player:
   type: kira
 ```
 
-Visit the Kira module configuration page and be sure to make the following changes according to your module use:
+访问 Kira 模块配置页面，并根据您的模块用途确保进行以下更改：
 
-If this is to be the only use of the Kira module then set the TARGET IP address to be that of your Home Assistant installation. Uncheck the “auto find” option box if present. Click on save and reboot the module.
+如果这是 Kira 模块的唯一用途，则将 TARGET IP 地址设置为您的 Home Assistant 安装的地址。如果存在“auto find”选项框，请取消勾选。点击保存并重启模块。
 
-If the Kira module is to used in conjunction with another module be for IR over IP then leave (or set) the TARGET IP address to that of the other Kira module and in this instance set the COMPUTER IP address to the IP address of your Home Assistant installation. Check the option box to "send to alternative device" if present. Click on save and reboot to make the changes effective.
+如果 Kira 模块将与另一个模块一起用于 IR over IP，则将 TARGET IP 地址保留（或设置）为另一个 Kira 模块的地址，在这种情况下，将 COMPUTER IP 地址设置为您的 Home Assistant 安装的 IP 地址。如果存在“send to alternative device”选项框，请勾选。点击保存并重启以使更改生效。
 
-Note that once you changed the COMPUTER IP you will longer be able to use the Kira utiltiy on your PC to capture IR codes.
+请注意，一旦更改了 COMPUTER IP，您将无法再使用 PC 上的 Kira 工具来捕获红外代码。
 
-Next within Home Assistant go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and scroll down the list until you see `sensor.kira_(whatever you called it)`. Aim your remote at the Kira device and press the buttons you stored the code for. If all is well you should see the state change to match the name you gave to the code.
+接下来，在 Home Assistant 中前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并向下滚动列表，直到看到 `sensor.kira_(whatever you called it)`。将遥控器对准 Kira 设备，并按下您存储了代码的按钮。如果一切正常，您应该会看到状态（state）更改为您为该代码指定的名称。
 
 <p class='img'>
   <img src='/images/integrations/kira/kira_sensor_states.png' />
 </p>
 
-Example automation using these IR codes to toggle a Sonoff plug.
+使用这些红外代码切换 Sonoff 插座的自动化示例。
 
 ```yaml
 # Example kira_sensor
@@ -223,12 +223,12 @@ Example automation using these IR codes to toggle a Sonoff plug.
       type: turn_off
 ```
 
-### Code types
+### 代码类型
 
-When creating an entry in `kira_codes.yaml`, a few different kinds of codes can be used.
+在 `kira_codes.yaml` 中创建条目时，可以使用几种不同类型的代码。
 
-- **kira**: This is the native wire protocol used by Kira modules. These can be captured using the free Kira utility available from the manufacturers website.
-- **pronto**: Pronto codes are supported.
-- **nec**: If the device uses NEC IR codes and the manufacturer has published them, they can be used here.
+- **kira**：这是 Kira 模块使用的原生线路协议。可以使用制造商网站上提供的免费 Kira 工具捕获这些代码。
+- **pronto**：支持 Pronto 代码。
+- **nec**：如果设备使用 NEC 红外代码且制造商已发布这些代码，则可以在此处使用。
 
-**NOTE**: NEC codes by themselves contain enough information to recognize an IR sequence, but not enough to reconstruct it. Codes of this type are receive-only (usable by sensors but not remotes).
+**注意**：NEC 代码本身包含足够的信息来识别红外序列，但不足以重建它。此类代码仅用于接收（可由传感器使用，但不能由遥控器使用）。

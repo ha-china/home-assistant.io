@@ -1,7 +1,7 @@
 ---
-title: "Test not equal: ne"
+title: "测试不等于：ne"
 function_name: "ne"
-description: "Tests if two values are not equal. Also known as !=."
+description: "测试两个值是否不相等。也称为 !=。"
 available_as:
   - test
 aliases:
@@ -18,9 +18,9 @@ related_functions:
   - le
 ---
 
-The `ne` test checks whether two values are not equal. It is also available under the alias `!=`. When used with `is`, it reads naturally: `value is ne(other)`.
+`ne` 测试用于检查两个值是否不相等。它也可以通过别名 `!=` 使用。与 `is` 一起使用时，读起来很自然：`value is ne(other)`。
 
-While you can always use `!=` directly in conditions, the `ne` test is particularly useful with [`selectattr`](/template-functions/selectattr/), [`rejectattr`](/template-functions/rejectattr/), [`select`](/template-functions/select/), and [`reject`](/template-functions/reject/). These filters require a test name as a string, and `ne` lets you filter out items matching a specific value without writing a loop.
+虽然你总是可以在条件中直接使用 `!=`，但 `ne` 测试在与 [`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/)、[`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 一起使用时特别有用。这些过滤器需要一个字符串形式的测试名称，而 `ne` 让你无需编写循环即可过滤掉匹配特定值的条目。
 
 {% include template_functions/usage.md %}
 
@@ -42,31 +42,31 @@ ne(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. This is the left-hand side of the comparison.
+    要测试的值。这是比较的左侧。
   required: true
   type: any
 other:
   description: >
-    The value to compare against.
+    要与之比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Aliases
+## 别名
 
-This test can also be used as:
-- `!=` - Only as the name of the test in [`select`](/template-functions/select/) or [`selectattr`](/template-functions/selectattr/), such as `selectattr("state", "!=", "off")`. `value is !=(other)` doesn't work.
+此测试还可以用作：
+- `!=` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中测试的名称，例如 `selectattr("state", "!=", "off")`。`value is !=(other)` 不起作用。
 
-## Using with selectattr
+## 与 selectattr 一起使用
 
-Filter entities whose state is not a specific value. This is useful for finding entities that are in an unexpected or non-default state.
+过滤状态不是特定值的实体。这对于查找处于意外或非默认状态的实体非常有用。
 
 {% example %}
 template: |
@@ -75,23 +75,23 @@ template: |
     | selectattr("state", "ne", "off")
     | map(attribute="name") | list
   }}
-title: Find lights that are not off
+title: 查找未关闭的灯
 type: list
 output: "['Living Room', 'Kitchen']"
 {% endexample %}
 
-## Good to know
+## 需要知道的事
 
-- Numbers and strings are not equal even when they look the same. `"5" is ne(5)` is `true`.
-- Especially useful with [`selectattr`](/template-functions/selectattr/) to skip entities in a specific state like `unavailable`.
+- 数字和字符串即使看起来相同也不相等。`"5" is ne(5)` 的结果是 `true`。
+- 与 [`selectattr`](/template-functions/selectattr/) 一起使用时特别有用，可以跳过处于特定状态（如 `unavailable`）的实体。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Exclude unavailable entities
+### 排除不可用的实体
 
-Filter out entities that are unavailable from a list.
+从列表中过滤掉不可用的实体。
 
 {% example %}
 template: |
@@ -104,9 +104,9 @@ type: list
 output: "['sensor.temperature', 'sensor.humidity']"
 {% endexample %}
 
-### Remove specific values from a list
+### 从列表中移除特定值
 
-Use [`reject`](/template-functions/reject/) to remove items equal to a specific value.
+使用 [`reject`](/template-functions/reject/) 移除等于特定值的条目。
 
 {% example %}
 template: '{{ [1, 0, 3, 0, 5] | reject("eq", 0) | list }}'

@@ -1,125 +1,125 @@
 ---
-description: Instructions on how to integrate Whisker's lineup of Wi-Fi-enabled, automatic, self-cleaning litter boxes and pet feeders to Home Assistant.
+description: 介绍如何将 Whisker 系列支持 Wi-Fi 的自动清洁猫砂盆和宠物喂食器接入 Home Assistant。
 ha_release: 2021.3
 ha_domain: litterrobot
 ---
 
-The **Whisker** {% term integration %} allows you to monitor and control your Wi-Fi-enabled, automatic, self-cleaning litter box and pet feeders. If you have pet profiles set up, you can also track your pet's weight.
+**Whisker** {% term integration %} 集成允许您监控和控制支持 Wi-Fi 的自动清洁猫砂盆和宠物喂食器。如果您设置了宠物档案，还可以追踪宠物的体重。
 
-## Supported devices
+## 支持的设备
 
-Any Wi-Fi connected Whisker device that can be onboarded via the Whisker app should work with this integration.
+任何可以通过 Whisker 应用完成配网的 Wi-Fi 连接 Whisker 设备都应能与此集成配合使用。
 
-## Prerequisites
+## 前提条件
 
-Before using this integration, you’ll need a Whisker account and a Wi-Fi-enabled Litter-Robot or Feeder-Robot linked to it. You can do this via the Whisker app.
+在使用此集成之前，您需要一个 Whisker 账户，并将支持 Wi-Fi 的 Litter-Robot 或 Feeder-Robot 关联到该账户。您可以通过 Whisker 应用完成此操作。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The email address of your Whisker account."
+    description: "您的 Whisker 账户的电子邮箱地址。"
 Password:
-    description: "The password of your Whisker account."
+    description: "您的 Whisker 账户的密码。"
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
 ### Litter-Robot
 
-| Entity                        | Domain          | Description                                                                                                 |
+| 实体                          | 域              | 描述                                                                                                        |
 | ----------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
-| Litter box                    | `vacuum`        | Main entity that represents a Litter-Robot unit.                                                            |
-| Night light                   | `light`         | Controls the night light's color, brightness, and on and off state, only for Litter-Robot 5.                 |
-| Night light mode              | `switch`        | When turned on, automatically turns on the night light in darker settings, only for Litter-Robot 3.         |
-| Panel lockout                 | `switch`        | When turned on, disables the buttons on the unit to prevent changes to settings.                            |
-| Sleep mode (per day)          | `switch`        | Enable or disable each day of the week's sleep schedule, only for Litter-Robot 5.                           |
-| Last seen                     | `sensor`        | Displays the time the unit was last seen / reported an update.                                              |
-| Litter level                  | `sensor`        | Displays the litter level, only for Litter-Robot 4 and 5.                                                   |
-| Next filter replacement       | `sensor`        | Displays the next filter replacement date, only for Litter-Robot 5.                                         |
-| Pet weight                    | `sensor`        | Displays the last measured pet weight, only for Litter-Robot 4 and 5.                                       |
-| Scoops saved                  | `sensor`        | Displays the total number of scoops of litter saved, only for Litter-Robot 5.                               |
-| Sleep mode start time         | `sensor`        | When sleep mode is enabled, displays the current or next sleep mode start time.                             |
-| Sleep mode end time           | `sensor`        | When sleep mode is enabled, displays the current or last sleep mode end time.                               |
-| Status code                   | `sensor`        | Displays the status code (such as Clean Cycle in Progress, Ready, or Drawer Full).                               |
-| Total cycles                  | `sensor`        | Displays the total cycles.                                                                                  |
-| Waste drawer                  | `sensor`        | Displays the current waste drawer level.                                                                    |
-| Bonnet removed                | `binary_sensor` | Indicates whether the bonnet is removed, only for Litter-Robot 5.                                           |
-| Drawer removed                | `binary_sensor` | Indicates whether the waste drawer is removed, only for Litter-Robot 5.                                     |
-| Hopper connected              | `binary_sensor` | Indicates whether a LitterHopper is connected, only for Litter-Robot 5.                                     |
-| Laser dirty                   | `binary_sensor` | Indicates whether the cat detection laser is dirty, only for Litter-Robot 4 and 5.                          |
-| Online                        | `binary_sensor` | Indicates whether the unit is connected to the Whisker cloud, only for Litter-Robot 5.                      |
-| Power status                  | `binary_sensor` | Indicates whether power is currently connected.                                                             |
-| Sleep mode                    | `binary_sensor` | Indicates whether sleep mode is enabled.                                                                    |
-| Sleeping                      | `binary_sensor` | Indicates whether sleep mode is currently active.                                                           |
-| Clean cycle wait time minutes | `select`        | View and select the clean cycle wait time.                                                                  |
-| Globe brightness              | `select`        | View and select the brightness level for the globe light, only for Litter-Robot 4 and 5.                    |
-| Globe light                   | `select`        | View and select the globe light setting, only for Litter-Robot 4 and 5.                                     |
-| Panel brightness              | `select`        | View and select the panel brightness, only for Litter-Robot 4 and 5.                                        |
-| Sleep mode start (per day)    | `time`          | Set each day of the week's sleep mode start time, only for Litter-Robot 5.                                  |
-| Sleep mode end (per day)      | `time`          | Set each day of the week's sleep mode end time, only for Litter-Robot 5.                                    |
-| Change filter                 | `button`        | Button to indicate the filter was changed and reset the replacement date, only for Litter-Robot 5.          |
-| Reset                         | `button`        | Button to reset the robot, clearing errors and potentially cycling, only for Litter-Robot 4 and 5.          |
-| Reset waste drawer            | `button`        | Button to reset the waste drawer level to 0%, only for Litter-Robot 3 and 5.                                |
-| Firmware                      | `update`        | View and update to the latest firmware, only for Litter-Robot 4.                                            |
+| 猫砂盆                        | `vacuum`        | 表示 Litter-Robot 设备的主实体。                                                                            |
+| 夜灯                          | `light`         | 控制夜灯的颜色、亮度以及开和关状态，仅适用于 Litter-Robot 5。                                               |
+| 夜灯模式                      | `switch`        | 开启后，在较暗的环境中自动打开夜灯，仅适用于 Litter-Robot 3。                                               |
+| 面板锁定                      | `switch`        | 开启后，禁用设备上的按钮，以防止更改设置。                                                                  |
+| 睡眠模式（按天）              | `switch`        | 启用或禁用一周中每天的睡眠计划，仅适用于 Litter-Robot 5。                                                   |
+| 最后在线时间                  | `sensor`        | 显示设备最后一次被检测到/报告更新的时间。                                                                   |
+| 猫砂余量                      | `sensor`        | 显示猫砂余量，仅适用于 Litter-Robot 4 和 5。                                                                |
+| 下次滤芯更换                  | `sensor`        | 显示下次滤芯更换日期，仅适用于 Litter-Robot 5。                                                             |
+| 宠物体重                      | `sensor`        | 显示最近一次测量的宠物体重，仅适用于 Litter-Robot 4 和 5。                                                  |
+| 已节省铲砂次数                | `sensor`        | 显示已节省的铲砂总次数，仅适用于 Litter-Robot 5。                                                           |
+| 睡眠模式开始时间              | `sensor`        | 当睡眠模式启用时，显示当前或下一次睡眠模式的开始时间。                                                      |
+| 睡眠模式结束时间              | `sensor`        | 当睡眠模式启用时，显示当前或上一次睡眠模式的结束时间。                                                      |
+| 状态代码                      | `sensor`        | 显示状态代码（例如清洁循环进行中、就绪或集便盒已满）。                                                      |
+| 总循环次数                    | `sensor`        | 显示总循环次数。                                                                                            |
+| 集便盒                        | `sensor`        | 显示当前集便盒的填充程度。                                                                                  |
+| 顶罩已移除                    | `binary_sensor` | 指示顶罩是否已移除，仅适用于 Litter-Robot 5。                                                               |
+| 抽屉已移除                    | `binary_sensor` | 指示集便盒抽屉是否已移除，仅适用于 Litter-Robot 5。                                                         |
+| 料斗已连接                    | `binary_sensor` | 指示是否连接了 LitterHopper，仅适用于 Litter-Robot 5。                                                      |
+| 激光脏污                      | `binary_sensor` | 指示猫咪检测激光是否脏污，仅适用于 Litter-Robot 4 和 5。                                                    |
+| 在线                          | `binary_sensor` | 指示设备是否已连接到 Whisker 云端，仅适用于 Litter-Robot 5。                                                |
+| 电源状态                      | `binary_sensor` | 指示当前是否已接通电源。                                                                                    |
+| 睡眠模式                      | `binary_sensor` | 指示睡眠模式是否已启用。                                                                                    |
+| 睡眠中                        | `binary_sensor` | 指示睡眠模式当前是否处于激活状态。                                                                          |
+| 清洁循环等待时间（分钟）      | `select`        | 查看并选择清洁循环等待时间。                                                                                |
+| 球舱亮度                      | `select`        | 查看并选择球舱灯的亮度级别，仅适用于 Litter-Robot 4 和 5。                                                  |
+| 球舱灯                        | `select`        | 查看并选择球舱灯设置，仅适用于 Litter-Robot 4 和 5。                                                        |
+| 面板亮度                      | `select`        | 查看并选择面板亮度，仅适用于 Litter-Robot 4 和 5。                                                          |
+| 睡眠模式开始（按天）          | `time`          | 设置一周中每天的睡眠模式开始时间，仅适用于 Litter-Robot 5。                                                 |
+| 睡眠模式结束（按天）          | `time`          | 设置一周中每天的睡眠模式结束时间，仅适用于 Litter-Robot 5。                                                 |
+| 更换滤芯                      | `button`        | 用于表示滤芯已更换并重置更换日期的按钮，仅适用于 Litter-Robot 5。                                           |
+| 重置                          | `button`        | 用于重置机器人的按钮，可清除错误并可能执行循环，仅适用于 Litter-Robot 4 和 5。                              |
+| 重置集便盒                    | `button`        | 用于将集便盒填充程度重置为 0% 的按钮，仅适用于 Litter-Robot 3 和 5。                                        |
+| 固件                          | `update`        | 查看并更新到最新固件，仅适用于 Litter-Robot 4。                                                             |
 
 {% note %}
-The per-day sleep schedule entities (**Sleep mode (per day)**, **Sleep mode start (per day)**, and **Sleep mode end (per day)**) are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable the days you want to control in the entity settings.
+按天的睡眠计划实体（**睡眠模式（按天）**、**睡眠模式开始（按天）** 和 **睡眠模式结束（按天）**）[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请在实体设置中启用您想要控制的日期。
 {% endnote %}
 
 ### Feeder-Robot
 
-| Entity               | Domain   | Description                                                                                |
+| 实体                 | 域       | 描述                                                                                       |
 | -------------------- | -------- | ------------------------------------------------------------------------------------------ |
-| Give snack           | `button` | Button to dispense a single snack portion.                                                 |
-| Meal insert size     | `select` | View and select the meal insert size.                                                      |
-| Food dispensed today | `sensor` | Displays the amount of food, in cups, by the feeder.                                       |
-| Food level           | `sensor` | Displays the approximate food level remaining in the hopper.                               |
-| Last feeding         | `sensor` | Displays the timestamp of the last dispensed meal or snack.                                |
-| Next feeding         | `sensor` | Displays the timestamp of the next scheduled meal.                                         |
-| Gravity mode         | `switch` | When turned on, the unit will keep the bowl full by checking the food level every 6 hours. |
-| Night light mode     | `switch` | When turned on, automatically turns on the night light in darker settings.                 |
-| Panel lockout        | `switch` | When turned on, disables the buttons on the unit to prevent changes to settings.           |
+| 给予零食             | `button` | 用于投放一份零食的按钮。                                                                   |
+| 餐食隔板尺寸         | `select` | 查看并选择餐食隔板尺寸。                                                                   |
+| 今日已投放食物       | `sensor` | 显示喂食器投放的食物量（以杯为单位）。                                                     |
+| 食物余量             | `sensor` | 显示料斗中剩余的大致食物量。                                                               |
+| 上次喂食             | `sensor` | 显示上次投放餐食或零食的时间戳。                                                           |
+| 下次喂食             | `sensor` | 显示下一个计划餐食的时间戳。                                                               |
+| 重力模式             | `switch` | 开启后，设备将每 6 小时检查一次食物余量，以保持食碗满盈。                                   |
+| 夜灯模式             | `switch` | 开启后，在较暗的环境中自动打开夜灯。                                                       |
+| 面板锁定             | `switch` | 开启后，禁用设备上的按钮，以防止更改设置。                                                 |
 
-### Pet
+### 宠物
 
-| Entity        | Domain   | Description                                                                                        |
+| 实体          | 域       | 描述                                                                                               |
 | ------------- | -------- | -------------------------------------------------------------------------------------------------- |
-| Profile image | `image`  | Pet's profile picture from the Whisker app, named after the pet. Only created if the pet has one.  |
-| Visits today  | `sensor` | Pet's daily visits to the Litter-Robot.                                                            |
-| Weight        | `sensor` | Pet's weight.                                                                                      |
+| 档案图片      | `image`  | 来自 Whisker 应用的宠物档案照片，以宠物命名。仅在宠物有照片时创建。                                |
+| 今日访问次数  | `sensor` | 宠物当日访问 Litter-Robot 的次数。                                                                 |
+| 体重          | `sensor` | 宠物的体重。                                                                                       |
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-This integration subscribes to updates from Feeder-Robot and Litter-Robot devices to receive new data as soon as it is available.
+此集成订阅来自 Feeder-Robot 和 Litter-Robot 设备的更新，以便在新数据可用时立即接收。
 
-Additionally, this integration {% term polling polls %} for updated device and pet data every 5 minutes.
+此外，此集成每 5 分钟{% term polling 轮询 %}一次以获取更新的设备和宠物数据。
 
-## Examples
+## 示例
 
-### Clean area(s) when a Litter-Robot cycles
+### 当 Litter-Robot 执行循环时清洁区域
 
 {% blueprint_example blueprint="litterrobot/clean_area_on_cycle.yaml" %}
 
-## Known limitations
+## 已知限制
 
-The following features are not currently supported by the integration:
+此集成目前不支持以下功能：
 
-- Access to cameras on Litter-Robot 5 Pro models.
-- Configuring sleep schedules on Litter-Robot 4 and newer models.
-- Certain device settings, including renaming devices, filter replacement resets, and cycle count resets.
-- Reassigning pet visits.
+- 访问 Litter-Robot 5 Pro 型号上的摄像头。
+- 在 Litter-Robot 4 及更新型号上配置睡眠计划。
+- 某些设备设置，包括重命名设备、滤芯更换重置和循环计数重置。
+- 重新分配宠物访问记录。
 
-## Troubleshooting
+## 故障排除
 
-### Device becomes unavailable or unresponsive
+### 设备变为不可用或无响应
 
-The device shows as unavailable when it cannot reach the Whisker cloud service. Check your internet connection first, then open the Whisker app and see if you can still control the device from there. If the app also cannot connect, the Whisker service may be down or your device may be offline.
+当设备无法连接到 Whisker 云服务时，会显示为不可用。请先检查您的互联网连接，然后打开 Whisker 应用，看看是否仍能从那里控制设备。如果应用也无法连接，则 Whisker 服务可能已宕机，或者您的设备可能已离线。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

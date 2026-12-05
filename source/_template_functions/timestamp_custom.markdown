@@ -1,7 +1,7 @@
 ---
-title: "Format timestamp with custom format: timestamp_custom"
+title: "使用自定义格式格式化时间戳：timestamp_custom"
 function_name: "timestamp_custom"
-description: "Formats a UNIX timestamp as a string using a custom format."
+description: "使用自定义格式将 UNIX 时间戳格式化为字符串。"
 available_as:
   - filter
 category: datetime
@@ -15,13 +15,13 @@ related_functions:
   - strptime
 ---
 
-The `timestamp_custom` filter formats a UNIX timestamp into a human-readable string using a format pattern you specify. Give it a timestamp and a format string like "%H:%M" or "%Y-%m-%d", and it returns the formatted date and time.
+`timestamp_custom` 过滤器使用您指定的格式模式，将 UNIX 时间戳格式化为人类可读的字符串。给它一个时间戳和一个格式字符串（如 "%H:%M" 或 "%Y-%m-%d"），它就会返回格式化后的日期和时间。
 
-This is useful whenever you have a UNIX timestamp (a number of seconds since January 1, 1970) and want to display it in a specific format. Many {% term sensors %} expose timestamps as attributes, and external APIs often return times as UNIX timestamps. With `timestamp_custom`, you can turn those numbers into readable dates and times in exactly the format you need. By default, the timestamp is converted to your local time zone, but you can set the second parameter to `false` to keep it in UTC.
+每当您有一个 UNIX 时间戳（自 1970 年 1 月 1 日以来的秒数）并希望以特定格式显示时，这都非常有用。许多{% term sensors %}以属性的形式公开时间戳，外部 API 也经常以 UNIX 时间戳的形式返回时间。使用 `timestamp_custom`，您可以将这些数字转换为您所需格式的可读日期和时间。默认情况下，时间戳会被转换为您所在的本地时区，但您可以将第二个参数设置为 `false` 以保持其为 UTC 时间。
 
 {% include template_functions/usage.md %}
 
-The examples use a time zone of UTC+1.
+示例使用的时区为 UTC+1。
 
 {% template_function_usage %}
 filter: '{{ 1710510600 | timestamp_custom("%H:%M") }}'
@@ -39,33 +39,33 @@ value | timestamp_custom(
 ) -> str | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 date_format:
   description: >
-    The format string describing the desired output. Uses Python strftime format codes such as `%Y` (year), `%m` (month), `%d` (day), `%H` (hour), `%M` (minute), `%S` (second).
+    描述所需输出格式的格式字符串。使用 Python 的 strftime 格式代码，例如 `%Y`（年）、`%m`（月）、`%d`（日）、`%H`（小时）、`%M`（分钟）、`%S`（秒）。
   required: false
   default: '"%Y-%m-%d %H:%M:%S"'
   type: string
 local:
   description: >
-    Whether to convert the timestamp to the local time zone before formatting. Set to `false` to format in UTC.
+    是否在格式化之前将时间戳转换为本地时区。设置为 `false` 则以 UTC 格式化。
   required: false
   default: "true"
   type: boolean
 default:
   description: >
-    The value to return if the formatting fails, such as `"unknown"`. If you leave out `default` and the formatting fails, `timestamp_custom` raises an error and the template fails.
+    格式化失败时返回的值，例如 `"unknown"`。如果省略 `default` 且格式化失败，`timestamp_custom` 会引发错误，模板将失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Formatting in UTC
+## 以 UTC 格式化
 
-By default, `timestamp_custom` converts the timestamp to your local time zone. Pass `false` as the second argument to format in UTC instead.
+默认情况下，`timestamp_custom` 会将时间戳转换为您所在的本地时区。将 `false` 作为第二个参数传入，则以 UTC 格式化。
 
 {% example %}
 template: '{{ 1710510600 | timestamp_custom("%H:%M", false) }}'
@@ -73,31 +73,31 @@ type: string
 output: "13:50"
 {% endexample %}
 
-## Common format patterns
+## 常用格式模式
 
-Here are some patterns that cover the formats you need most often:
+以下是一些涵盖您最常用格式的模式：
 
-- `%Y-%m-%d` produces `2024-03-15`
-- `%H:%M` produces `14:30`
-- `%H:%M:%S` produces `14:30:00`
-- `%d/%m/%Y` produces `15/03/2024`
-- `%A, %B %d` produces `Friday, March 15`
-- `%I:%M %p` produces `02:30 PM`
+- `%Y-%m-%d` 生成 `2024-03-15`
+- `%H:%M` 生成 `14:30`
+- `%H:%M:%S` 生成 `14:30:00`
+- `%d/%m/%Y` 生成 `15/03/2024`
+- `%A, %B %d` 生成 `Friday, March 15`
+- `%I:%M %p` 生成 `02:30 PM`
 
-## Good to know
+## 需要了解的事项
 
-- The input must be a UNIX timestamp (a number of seconds). Pass a datetime object through [`as_timestamp`](/template-functions/as_timestamp/) first.
-- The timestamp is converted to your Home Assistant time zone by default. Pass `false` as the second argument to format in UTC instead.
-- The input must be a number, not text. A numeric string such as `"1700000000"` fails too. Convert states with [`float`](/template-functions/float/) or [`int`](/template-functions/int/) first.
-- Without a `default`, the filter raises an error if the input isn't a number. Provide one to keep templates from breaking on unavailable sensors.
+- 输入必须是 UNIX 时间戳（秒数）。请先通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换 datetime 对象。
+- 默认情况下，时间戳会转换为您 Home Assistant 的时区。将 `false` 作为第二个参数传入，则以 UTC 格式化。
+- 输入必须是数字，而不是文本。数字字符串（如 `"1700000000"`) 也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 如果没有 `default`，当输入不是数字时，过滤器会引发错误。提供一个默认值可以避免模板在传感器不可用时出错。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Format last changed time
+### 格式化最后更改时间
 
-Convert an entity's last changed time to a UNIX timestamp with [`as_timestamp`](/template-functions/as_timestamp/) and then format it.
+使用 [`as_timestamp`](/template-functions/as_timestamp/) 将实体的最后更改时间转换为 UNIX 时间戳，然后进行格式化。
 
 {% example %}
 template: |
@@ -109,9 +109,9 @@ type: string
 output: "14:30"
 {% endexample %}
 
-### Display a full date and time
+### 显示完整的日期和时间
 
-Format a timestamp as a complete, human-readable date and time string.
+将时间戳格式化为完整的、人类可读的日期和时间字符串。
 
 {% example %}
 template: '{{ as_timestamp(now()) | timestamp_custom("%A, %B %d at %H:%M") }}'
@@ -119,9 +119,9 @@ type: string
 output: "Friday, March 15 at 14:30"
 {% endexample %}
 
-### Using a default value
+### 使用默认值
 
-If a sensor might provide an invalid timestamp, use a default to avoid errors. `float(none)` turns an invalid state into `none`, so the default is used.
+如果传感器可能提供无效的时间戳，请使用默认值以避免错误。`float(none)` 会将无效状态转换为 `none`，从而使用默认值。
 
 {% example %}
 template: |

@@ -1,97 +1,97 @@
 ---
-description: Instructions on integrating TP-Link Omada SDN networking devices to Home Assistant.
+description: 将 TP-Link Omada SDN 网络设备集成到 Home Assistant 的说明。
 ha_release: 2023.3
 ha_domain: tplink_omada
 ---
 
-The **TP-Link Omada** {% term integration %} allows you to control your [TP-Link Omada SDN Devices](https://www.tp-link.com/omada-sdn/) such as network switches, access points, and internet gateways.
+**TP-Link Omada** {% term integration %} 允许您控制 [TP-Link Omada SDN 设备](https://www.tp-link.com/omada-sdn/)，例如网络交换机、接入点和互联网网关。
 
-The integration provides basic configuration and status of Omada devices controlled by the controller. All supported devices connected to the controller will be added to Home Assistant.
+该集成提供由控制器管理的 Omada 设备的基本配置和状态。所有连接到控制器的受支持设备都将被添加到 Home Assistant 中。
 
-## Prerequisites
+## 前提条件
 
-- You need a local TP-Link Omada SDN infrastructure
-- A local Omada controller
-  - The TP-Link Omada Cloud Management SaaS Platform is not supported
-- It is recommended to create a dedicated account for Home Assistant to use
-  - The user needs permissions to view and configure the site that you want to manage
+- 您需要一个本地 TP-Link Omada SDN 基础设施
+- 一个本地 Omada 控制器
+  - 不支持 TP-Link Omada 云管理 SaaS 平台
+- 建议为 Home Assistant 创建一个专用账户
+  - 该用户需要具有查看和配置您要管理的站点的权限
 
 {% note %}
-A local account must be used for login. Do not turn on two-factor authentication for local accounts, or the integration will not be able to log in.
+必须使用本地账户登录。请勿为本地账户开启双因素认证，否则集成将无法登录。
 {% endnote %}
 
-### Supported Controllers
+### 支持的控制器
 
-TP-Link Omada Controller:
+TP-Link Omada 控制器：
 
 - OC200
 - OC220
 - OC300
-- Software Controller
+- 软件控制器
 
-Controller versions 5.1.0 and later are supported.
+支持 5.1.0 及更高版本的控制器。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "Enter the URL of the Omada management interface, for example `https://192.168.1.10` or `https://omada.example.com`. If your controller uses a custom port, add it after the address, for example `https://192.168.1.10:8043`. Use the address only, without a page path such as `/login`. If you leave out `http://` or `https://`, Home Assistant uses `https://`. You can get this from your Omada web management interface."
+    description: "输入 Omada 管理界面的 URL，例如 `https://192.168.1.10` 或 `https://omada.example.com`。如果您的控制器使用自定义端口，请在地址后加上端口，例如 `https://192.168.1.10:8043`。仅使用地址，不要包含页面路径，例如 `/login`。如果省略 `http://` 或 `https://`，Home Assistant 将使用 `https://`。您可以从 Omada Web 管理界面获取此地址。"
 Verify SSL Certificates:
-    description: "Un-check this box if you are using an HTTPS URL and you have not installed a matching device certificate for the Omada controller."
+    description: "如果您使用 HTTPS URL 且尚未为 Omada 控制器安装匹配的设备证书，请取消勾选此框。"
 Username:
-    description: "Enter the username of the Omada controller user for Home Assistant to connect as. Make sure the user has sufficient privileges to manage the Omada network."
+    description: "输入供 Home Assistant 连接的 Omada 控制器用户的用户名。请确保该用户具有管理 Omada 网络的足够权限。"
 Password:
-    description: "Enter the password for the user."
+    description: "输入该用户的密码。"
 Site:
-    description: "If your controller manages multiple sites, you will need to select which site to manage from the drop-down."
+    description: "如果您的控制器管理多个站点，您需要从下拉菜单中选择要管理的站点。"
 {% endconfiguration_basic %}
 
-### Multiple Sites
+### 多站点
 
-The integration manages all of the devices in an Omada site. If you have multiple sites managed by your controller, you can set up an instance of the integration to manage each site, if needed.
+该集成管理一个 Omada 站点中的所有设备。如果您的控制器管理多个站点，您可以根据需要为每个站点设置一个集成实例。
 
-## Supported Omada devices
+## 支持的 Omada 设备
 
-All adopted Omada devices expose:
+所有被采用的 Omada 设备都会提供：
 
-- Device status sensors
-- CPU and Memory percentage sensors
-- Firmware updates
+- 设备状态传感器
+- CPU 和内存百分比传感器
+- 固件更新
 
-### Network switches
+### 网络交换机
 
-- Support for enabling/disabling Power over Ethernet on a per-port basis
+- 支持按端口启用/禁用以太网供电（Power over Ethernet）
 
-### Internet gateways
+### 互联网网关
 
-- WAN/LAN Port connectivity sensors
-- WAN Port Online detection sensors
-- WAN Port Connect/Disconnect switches
-- LAN Port PoE activity sensor
-- VPN policy switches
+- WAN/LAN 端口连接传感器
+- WAN 端口在线检测传感器
+- WAN 端口连接/断开开关
+- LAN 端口 PoE 活动传感器
+- VPN 策略开关
 
-### VPN policy switches
+### VPN 策略开关
 
-If your site has an Omada gateway, each VPN policy configured on the controller is added as a switch {% term entity %} on the gateway device. This includes VPN server, VPN client, and site-to-site policies. Turning a switch on or off enables or disables that VPN policy on the controller.
+如果您的站点有 Omada 网关，则在控制器上配置的每个 VPN 策略都会作为开关 {% term entity %} 添加到网关设备上。这包括 VPN 服务器、VPN 客户端和站点到站点策略。打开或关闭开关会在控制器上启用或禁用该 VPN 策略。
 
-VPN policies are polled every 5 minutes. New policies added on the controller are picked up automatically, and switches for deleted policies become unavailable.
+VPN 策略每 5 分钟轮询一次。在控制器上添加的新策略会被自动获取，已删除策略的开关将变为不可用。
 
-## Device trackers
+## 设备追踪器
 
-The integration can track Wi-Fi devices connected to access points managed by the TP-Link Omada controller. All known Wi-Fi clients will be initially created in a disabled state. You then need to enable the entities that you want to track.
+该集成可以追踪连接到由 TP-Link Omada 控制器管理的接入点的 Wi-Fi 设备。所有已知的 Wi-Fi 客户端最初都会以禁用状态创建。然后您需要启用要追踪的实体。
 
-### Data updates
+### 数据更新
 
-The TP-Link Omada integration fetches data from the Omada Controller every 5 minutes by default. If you want to increase the polling frequency of client updates, follow [these instructions](/common-tasks/general/#defining-a-custom-polling-interval). You only need to request a refresh from one of the tracked devices, all of the tracked devices will be refreshed at the same time.
+TP-Link Omada 集成默认每 5 分钟从 Omada 控制器获取一次数据。如果您想提高客户端更新的轮询频率，请按照[这些说明](/common-tasks/general/#defining-a-custom-polling-interval)操作。您只需要请求刷新其中一个被追踪的设备，所有被追踪的设备都会同时刷新。
 
-Note: The TP-Link Omada controller takes a few minutes to detect when a client disconnects from the Wi-Fi network, even with more regular polling updates.
+注意：即使有更频繁的轮询更新，TP-Link Omada 控制器也需要几分钟才能检测到客户端从 Wi-Fi 网络断开。
 
 {% include integrations/actions.md %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If you created a user account on your Omada controller for the integration to use, you could remove this.
+如果您在 Omada 控制器上为该集成创建了用户账户，可以将其删除。

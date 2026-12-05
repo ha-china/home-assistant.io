@@ -1,47 +1,47 @@
 ---
-title: Update devices
+title: 更新设备
 action: vesync.update_devices
 domain: vesync
-description: "Polls the VeSync server to find and add any new devices."
+description: "轮询 VeSync 服务器以查找并添加任何新设备。"
 ---
 
-The **VeSync: Update devices** action polls the VeSync server for your account and adds any new devices to Home Assistant. Use it after you set up a new VeSync device in the VeSync app, so it shows up in Home Assistant without waiting or restarting.
+**VeSync: 更新设备**动作会轮询您账户的 VeSync 服务器，并将任何新设备添加到 Home Assistant。在 VeSync 应用中设置新设备后使用它，这样设备无需等待或重启即可显示在 Home Assistant 中。
 
 {% include actions/ui_header.md %}
 
-To update devices from an automation or a script:
+要从自动化或脚本中更新设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **VeSync: Update devices**.
-6. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **VeSync: 更新设备**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vesync.update_devices`:
+在 YAML 中，此动作引用为 `vesync.update_devices`：
 
 {% example %}
 action: |
   action: vesync.update_devices
 {% endexample %}
 
-This polls the VeSync server and adds any new devices it finds.
+这会轮询 VeSync 服务器，并添加它找到的任何新设备。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Run this action after adding a device in the VeSync app to bring it into Home Assistant right away.
+- 在 VeSync 应用中添加设备后运行此动作，可立即将其引入 Home Assistant。
 
 {% include actions/try_it.md %}
 

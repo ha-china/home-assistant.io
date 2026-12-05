@@ -1,64 +1,64 @@
 ---
-title: "Home Assistant updated"
+title: "Home Assistant 已更新"
 trigger: homeassistant.updated
 domain: homeassistant
-description: "Triggers once after Home Assistant starts on a different version than it ran before."
+description: "在 Home Assistant 以与之前不同的版本启动后触发一次。"
 related_triggers:
   - homeassistant
   - homeassistant.restart_required
 ---
 
-The **Home Assistant updated** trigger fires once, after Home Assistant has started on a different version than it ran before, not only after an update. It doesn't fire on a normal restart.
+**Home Assistant 已更新**触发器会在 Home Assistant 以与之前不同的版本启动后触发一次，而不仅仅是在更新之后。它在正常重启时不会触发。
 
-Use it to do something after an update, for example, to send a notification with the version you updated from and to, or to reload something that needs the new version.
+可以使用它在更新后执行某些操作，例如，发送一条包含更新前后版本的通知，或者重新加载需要新版本的内容。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Home Assistant updated**.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Home Assistant updated**。
+5. 选择 **Save**。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `homeassistant.updated`. It has no options:
+在 YAML 中，此触发器写作 `homeassistant.updated`。它没有任何选项：
 
 {% example %}
 trigger: |
   trigger: homeassistant.updated
 {% endexample %}
 
-## Trigger variables
+## 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器响应时，`trigger` 变量包含以下数据：
 
-- `trigger.from_version`: The version that Home Assistant ran before.
-- `trigger.to_version`: The version that Home Assistant runs now.
+- `trigger.from_version`：Home Assistant 之前运行的版本。
+- `trigger.to_version`：Home Assistant 现在运行的版本。
 
-For the data that all triggers include, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+关于所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 了解更多
 
-- The trigger fires when Home Assistant has finished starting, once per version change.
-- A downgrade, for example, after you restore an older backup, also counts as a version change.
-- The automation must be turned on when Home Assistant starts. If you create or turn on the automation later, the trigger doesn't fire until the next update.
-- To run an automation on every start of Home Assistant, not only after an update, use the [Home Assistant](/triggers/homeassistant/) trigger with **Start**.
+- 该触发器在 Home Assistant 完成启动后触发，每次版本变更仅触发一次。
+- 降级（例如，在恢复较旧的备份之后）也算作版本变更。
+- 自动化必须在 Home Assistant 启动时处于开启状态。如果你在之后才创建或开启自动化，触发器要到下一次更新时才会触发。
+- 要在 Home Assistant 每次启动时（而不仅仅是在更新后）运行自动化，请使用带有 **Start** 的 [Home Assistant](/triggers/homeassistant/) 触发器。
 
 {% include triggers/try_it.md %}
 
-This trigger has no target entity to change. To test it, save and turn on the automation before the next Home Assistant version change. A normal restart won't fire it, and **Run actions** doesn't provide the version variables used by the notification example.
+此触发器没有可更改的目标实体。要测试它，请在下一次 Home Assistant 版本变更之前保存并开启自动化。正常重启不会触发它，并且 **Run actions** 不会提供通知示例中使用的版本变量。
 
 {% include triggers/more_examples.md %}
 
-### Automation: Notify after an update
+### 自动化：更新后发送通知
 
-- **Trigger**: Home Assistant updated
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: `Home Assistant updated from {{ trigger.from_version }} to {{ trigger.to_version }}.`
+- **触发器**：Home Assistant updated
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：`Home Assistant updated from {{ trigger.from_version }} to {{ trigger.to_version }}.`
 
 {% details "YAML example for an update notification" %}
 

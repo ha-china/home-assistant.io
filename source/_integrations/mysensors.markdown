@@ -1,60 +1,59 @@
 ---
-description: Instructions on how to integrate MySensors into Home Assistant.
+description: 将 MySensors 集成到 Home Assistant 的说明。
 ha_release: 0.73
 ha_domain: mysensors
 ---
 
-The [MySensors](https://www.mysensors.org) project combines devices like Arduino, ESP8266, Raspberry Pi, NRF24L01+ and RFM69 to build affordable sensor networks. This integration will automatically add all available devices to Home Assistant, after [presentation](#presentation) is done. That is, you do not need to add anything to your configuration for the devices for them to be added. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %} to find the devices that have been identified.
+[MySensors](https://www.mysensors.org) 项目将 Arduino、ESP8266、Raspberry Pi、NRF24L01+ 和 RFM69 等设备组合起来，构建经济实惠的传感器网络。在完成[呈现（presentation）](#presentation)之后，此集成会自动将所有可用设备添加到 Home Assistant。也就是说，您无需在配置中为这些设备添加任何内容，它们就会被添加。前往 {% my tools_states title="**Settings** > **Tools** > **States**" %} 查找已被识别的设备。
 
 {% include integrations/config_flow.md %}
 
-Configuration depends on the type of Gateway you use:
+配置取决于您使用的网关类型：
 
-### Serial gateway
+### 串口网关
 
-If you are using an original Arduino as a serial gateway, the port will be named `ttyACM*`. The exact number can be determined with the command shown below.
+如果您使用原始 Arduino 作为串口网关，端口将被命名为 `ttyACM*`。具体编号可以通过下面显示的命令确定。
 
 ```bash
 ls /dev/ttyACM*
 ```
 
-In addition to the serial device you also need to enter the baud rate.
+除了串口设备之外，您还需要输入波特率。
 
-### MQTT gateway
+### MQTT 网关
 
-If you are using the MQTT gateway, you will need to enter topic prefixes for input and output. These need to be swapped
-with the settings of the gateway. I.e. the input topic for Home Assistant needs to be the output (publish) topic of the gateway.
+如果您使用 MQTT 网关，则需要输入输入和输出的主题前缀。这些需要与网关的设置互换。也就是说，Home Assistant 的输入主题需要是网关的输出（发布）主题。
 
 {% note %}
-The MQTT gateway requires MySensors version 2.0+ and only the MQTT client gateway is supported.
+MQTT 网关需要 MySensors 2.0+ 版本，并且仅支持 MQTT 客户端网关。
 {% endnote %}
 
-### Ethernet gateway
+### 以太网网关
 
-To use an Ethernet gateway, you need to configure the IP address and port of the gateway.
+要使用以太网网关，您需要配置网关的 IP 地址和端口。
 
-### General options
+### 常规选项
 
-A few options are available for all gateways:
+所有网关都有一些可用选项：
 
-- persistence file:
-  Home Assistant will store detected nodes in a file. This means restarting Home Assistant will not require re-discovering of all the nodes. The persistence file option allows setting the path of the file. Leaving the option empty will make Home Assistant auto-generate a file name in the configuration directory.
+- persistence file（持久化文件）：
+  Home Assistant 会将检测到的节点存储在一个文件中。这意味着重启 Home Assistant 不需要重新发现所有节点。持久化文件选项允许设置该文件的路径。将此选项留空将使 Home Assistant 在配置目录中自动生成一个文件名。
 
-- version:
-  Enter the version of MySensors that you use for your gateway.
+- version（版本）：
+  输入您网关所使用的 MySensors 版本。
 
-## Presentation
+## 呈现（Presentation）
 
-Present a MySensors sensor or actuator, by following these steps:
+按照以下步骤呈现 MySensors 传感器或执行器：
 
-  Enter the version of MySensors that you use
+  输入您使用的 MySensors 版本
 
-1. Start Home Assistant and configure the MySensors integration
-2. Write and upload your MySensors sketch to the sensor. Make sure you:
-    - Send sketch name.
-    - Present the sensor's `S_TYPE`.
-    - Send at least one initial value per `V_TYPE`. In version 2.x of MySensors, this has to be done in the loop function. See below for an example in 2.0 of how to make sure the initial value has been received by the controller.
-3. Start the sensor.
+1. 启动 Home Assistant 并配置 MySensors 集成
+2. 编写您的 MySensors sketch 并上传到传感器。请确保您：
+    - 发送 sketch 名称。
+    - 呈现传感器的 `S_TYPE`。
+    - 为每个 `V_TYPE` 至少发送一个初始值。在 MySensors 2.x 版本中，这必须在 loop 函数中完成。请参阅下面的 2.0 示例，了解如何确保控制器已接收到初始值。
+3. 启动传感器。
 
 ```cpp
 /*
@@ -138,21 +137,21 @@ void receive(const MyMessage &message) {
 
 ## SmartSleep
 
-Sending a heartbeat, `I_HEARTBEAT_RESPONSE`, from the MySensors device to Home Assistant, using MySensors version 2.0 - 2.1, activates the SmartSleep functionality in Home Assistant. This means that messages are buffered and only sent to the device upon receiving a heartbeat from the device. State changes are stored so that only the last requested state change is sent to the device. Other types of messages are queued in a FIFO queue. SmartSleep is useful for battery powered actuators that are waiting for commands. See the MySensors library API for information on how to send heartbeats and sleep the device.
+使用 MySensors 2.0 - 2.1 版本，从 MySensors 设备向 Home Assistant 发送心跳 `I_HEARTBEAT_RESPONSE`，会激活 Home Assistant 中的 SmartSleep 功能。这意味着消息会被缓冲，只有在收到来自设备的心跳时才会发送到设备。状态变化会被存储，因此只有最后一次请求的状态变化会被发送到设备。其他类型的消息会在 FIFO 队列中排队。SmartSleep 对于等待命令的电池供电执行器非常有用。有关如何发送心跳和使设备休眠的信息，请参阅 MySensors 库 API。
 
-In MySensors version 2.2 the serial API changed from using `I_HEARTBEAT_RESPONSE` to signal SmartSleep, to using `I_PRE_SLEEP_NOTIFICATION` and `I_POST_SLEEP_NOTIFICATION`. Home Assistant has been upgraded to support the new message types and will activate SmartSleep when receiving a message of type `I_PRE_SLEEP_NOTIFICATION`, if using MySensors version 2.2.x or higher. If Home Assistant is configured to use MySensors version 2.0 - 2.1 the old SmartSleep behavior is retained.
+在 MySensors 2.2 版本中，串口 API 从使用 `I_HEARTBEAT_RESPONSE` 来发出 SmartSleep 信号，改为使用 `I_PRE_SLEEP_NOTIFICATION` 和 `I_POST_SLEEP_NOTIFICATION`。Home Assistant 已升级以支持新的消息类型，并且在使用 MySensors 2.2.x 或更高版本时，会在收到 `I_PRE_SLEEP_NOTIFICATION` 类型的消息时激活 SmartSleep。如果 Home Assistant 配置为使用 MySensors 2.0 - 2.1 版本，则保留旧的 SmartSleep 行为。
 
-## Message validation
+## 消息验证
 
-Messages sent to or from Home Assistant from or to a MySensors device will be validated according to the MySensors [serial API](https://www.mysensors.org/download/serial_api_20). If a message doesn't pass validation, it will be dropped and not be passed forward either to or from Home Assistant. Make sure you follow the serial API for your version of MySensors when writing your Arduino sketch.
+从 MySensors 设备发送到 Home Assistant 或从 Home Assistant 发送到 MySensors 设备的消息，将根据 MySensors [串口 API](https://www.mysensors.org/download/serial_api_20) 进行验证。如果消息未通过验证，它将被丢弃，不会转发到 Home Assistant 或从 Home Assistant 转发出去。在编写 Arduino sketch 时，请确保遵循您所用 MySensors 版本的串口 API。
 
-The log should warn you of messages that failed validation or if a child value is missing that is required for a certain child type. Home Assistant will log failed validations of child values at warning level if e.g.,  one required value type for a platform has been received, but other required value types are missing.
+日志应会警告您哪些消息未通过验证，或者某个子类型所需的子值缺失。如果例如某个平台所需的一个值类型已收到，但其他所需的值类型缺失，Home Assistant 将以警告级别记录子值验证失败的情况。
 
-Message validation was introduced in version 0.52 of Home Assistant.
+消息验证是在 Home Assistant 0.52 版本中引入的。
 
-## Debug logging
+## 调试日志
 
-If you experience dropped messages or that a device is not added to Home Assistant, please turn on debug logging for the `mysensors` integration and the `mysensors` package. This will help you see what is going on. Make sure you use these logging settings to collect a log sample if you report an issue about the `mysensors` integration in our GitHub issue tracker.
+如果您遇到消息丢失或设备未被添加到 Home Assistant 的情况，请为 `mysensors` 集成和 `mysensors` 包开启调试日志。这将帮助您了解正在发生的情况。如果您在我们的 GitHub issue 跟踪器中报告有关 `mysensors` 集成的问题，请确保使用这些日志设置来收集日志样本。
 
 ```yaml
 logger:
@@ -162,15 +161,15 @@ logger:
     mysensors: debug
 ```
 
-Visit the [library API][MySensors library api] of MySensors for more information.
+更多信息请访问 MySensors 的[库 API][MySensors library api]。
 
 [MySensors library API]: https://www.mysensors.org/download
 
-## Binary sensor
+## 二进制传感器
 
-The following binary sensor types are supported:
+支持以下二进制传感器类型：
 
-### MySensors version 1.4 and higher
+### MySensors 1.4 及更高版本
 
 | S_TYPE   | V_TYPE    |
 | -------- | --------- |
@@ -178,7 +177,7 @@ The following binary sensor types are supported:
 | S_MOTION | V_TRIPPED |
 | S_SMOKE  | V_TRIPPED |
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE       | V_TYPE    |
 | ------------ | --------- |
@@ -188,7 +187,7 @@ The following binary sensor types are supported:
 | S_VIBRATION  | V_TRIPPED |
 | S_MOISTURE   | V_TRIPPED |
 
-### Binary sensor example sketch
+### 二进制传感器示例 sketch
 
 ```cpp
 /**
@@ -236,34 +235,34 @@ void loop()
 }
 ```
 
-## Climate
+## 气候（Climate）
 
-The following actuator types are supported:
+支持以下执行器类型：
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE | V_TYPE                                                                               |
 | ------ | ------------------------------------------------------------------------------------ |
 | S_HVAC | V_HVAC_FLOW_STATE*, V_HVAC_SETPOINT_HEAT, V_HVAC_SETPOINT_COOL, V_HVAC_SPEED, V_TEMP |
 
-V_HVAC_FLOW_STATE is mapped to the state of the Climate integration in Home Assistant as follows:
+V_HVAC_FLOW_STATE 按如下方式映射到 Home Assistant 中气候（Climate）集成的状态：
 
-| Home Assistant State | MySensors State |
+| Home Assistant 状态 | MySensors 状态 |
 | -------------------- | --------------- |
 | HVAC_MODE_COOL       | CoolOn          |
 | HVAC_MODE_HEAT       | HeatOn          |
 | HVAC_MODE_AUTO       | AutoChangeOver  |
 | HVAC_MODE_OFF        | Off             |
 
-Currently humidity, away_mode, aux_heat, swing_mode is not supported. This will be included in later versions as feasible.
+目前不支持湿度（humidity）、离家模式（away_mode）、辅助加热（aux_heat）和摆动模式（swing_mode）。这些将在后续可行版本中包含。
 
-Set the target temperature using V_HVAC_SETPOINT_HEAT in Heat mode, and V_HVAC_SETPOINT_COOL in Cool Mode. In case of any Auto Change Over mode you can use V_HVAC_SETPOINT_HEAT as well as V_HVAC_SETPOINT_COOL to set the both the low bound and the high bound temperature of the device.
+在制热模式下使用 V_HVAC_SETPOINT_HEAT 设置目标温度，在制冷模式下使用 V_HVAC_SETPOINT_COOL。在任何自动切换（Auto Change Over）模式下，您可以同时使用 V_HVAC_SETPOINT_HEAT 和 V_HVAC_SETPOINT_COOL 来设置设备的下限和上限温度。
 
-You can use V_HVAC_SPEED to control the Speed setting of the Fan in the HVAC.
+您可以使用 V_HVAC_SPEED 来控制 HVAC 中风扇的速度设置。
 
-You can use V_TEMP to send the current temperature from the node to Home Assistant.
+您可以使用 V_TEMP 将当前温度从节点发送到 Home Assistant。
 
-### Climate example sketch for MySensors 2.x
+### MySensors 2.x 的气候示例 sketch
 
 ```cpp
 /*
@@ -439,31 +438,31 @@ void sendHeatpumpCommand() {
 }
 ```
 
-## Cover
+## 窗帘（Cover）
 
-The following actuator types are supported:
+支持以下执行器类型：
 
-### MySensors version 1.4
+### MySensors 1.4
 
 | S_TYPE  | V_TYPE                                      |
 | ------- | ------------------------------------------- |
 | S_COVER | V_UP, V_DOWN, V_STOP, [V_DIMMER or V_LIGHT] |
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE  | V_TYPE                                           |
 | ------- | ------------------------------------------------ |
 | S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS] |
 
-### MySensors version 2.4 and higher
+### MySensors 2.4 及更高版本
 
 | S_TYPE  | V_TYPE                                                      |
 | ------- | ----------------------------------------------------------- |
 | S_COVER | V_UP, V_DOWN, V_STOP, [V_PERCENTAGE or V_STATUS], [V_TILT] |
 
-For MySensors version 2.4 and higher, `V_UP`, `V_DOWN`, `V_STOP`, and either `V_PERCENTAGE` or `V_STATUS` are required. `V_TILT` is optional for covers that support tilt position. Use V_PERCENTAGE (or V_DIMMER) if you know the exact position of the cover in percent. Use V_STATUS (or V_LIGHT) if you don't.
+对于 MySensors 2.4 及更高版本，`V_UP`、`V_DOWN`、`V_STOP` 以及 `V_PERCENTAGE` 或 `V_STATUS` 之一是必需的。`V_TILT` 对于支持倾斜位置的窗帘是可选的。如果您知道窗帘的精确百分比位置，请使用 V_PERCENTAGE（或 V_DIMMER）。如果不知道，请使用 V_STATUS（或 V_LIGHT）。
 
-### Cover example sketch
+### 窗帘示例 sketch
 
 ```cpp
 /*
@@ -585,23 +584,23 @@ void receive(const MyMessage &message) {
 }
 ```
 
-#### Cover sketch example with position measurement based on motor running time
+#### 基于电机运行时间进行位置测量的窗帘 sketch 示例
 
-This sketch is ideally for star topology wiring. You can run up to 12 covers with a single Arduino Mega board and some relays. All you need to set is one line of parameters for one Cover. However, you can also use it for a single cover based on an Arduino Nano or even an ESP8266 board.
+此 sketch 非常适合星型拓扑布线。您可以使用一块 Arduino Mega 板和一些继电器运行多达 12 个窗帘。您只需为一个窗帘设置一行参数。不过，您也可以将它用于基于 Arduino Nano 甚至 ESP8266 板的单个窗帘。
 
-[Check out the code on GitHub.](https://github.com/gryzli133/RollerShutterSplit)
+[在 GitHub 上查看代码。](https://github.com/gryzli133/RollerShutterSplit)
 
-## Device tracker
+## 设备跟踪器（Device tracker）
 
-The following sensor types are supported:
+支持以下传感器类型：
 
-### MySensors version 2.0 and higher
+### MySensors 2.0 及更高版本
 
 | S_TYPE | V_TYPE     |
 | ------ | ---------- |
 | S_GPS  | V_POSITION |
 
-### Device tracker example sketch for MySensors 2.x
+### MySensors 2.x 的设备跟踪器示例 sketch
 
 ```cpp
 /**
@@ -674,17 +673,17 @@ void loop()
 }
 ```
 
-## Light
+## 灯（Light）
 
-The following actuator types are supported:
+支持以下执行器类型：
 
-### MySensors version 1.4
+### MySensors 1.4
 
 | S_TYPE   | V_TYPE                |
 | -------- | --------------------- |
 | S_DIMMER | V_DIMMER\*, V_LIGHT\* |
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE       | V_TYPE                                                         |
 | ------------ | -------------------------------------------------------------- |
@@ -692,11 +691,11 @@ The following actuator types are supported:
 | S_RGB_LIGHT  | V_RGB*, [V_LIGHT\* or V_STATUS\*], [V_DIMMER or V_PERCENTAGE]  |
 | S_RGBW_LIGHT | V_RGBW*, [V_LIGHT\* or V_STATUS\*], [V_DIMMER or V_PERCENTAGE] |
 
-V_TYPES with a star (\*) denote V_TYPES that should be sent at sketch startup. For an S_DIMMER, send both a V_DIMMER/V_PERCENTAGE and a V_LIGHT/V_STATUS message. For an S_RGB_LIGHT, send both a V_RGB and a V_LIGHT/V_STATUS message with a V_DIMMER/V_PERCENTAGE message being optional. Same principal applies for S_RGBW_LIGHT and V_RGBW.
+带星号（\*）的 V_TYPES 表示应在 sketch 启动时发送的 V_TYPES。对于 S_DIMMER，请同时发送 V_DIMMER/V_PERCENTAGE 和 V_LIGHT/V_STATUS 消息。对于 S_RGB_LIGHT，请同时发送 V_RGB 和 V_LIGHT/V_STATUS 消息，V_DIMMER/V_PERCENTAGE 消息为可选。同样的原则也适用于 S_RGBW_LIGHT 和 V_RGBW。
 
-Sketch should acknowledge a command sent from controller with the same type. If command invokes a change to off state (including a V_PERCENTAGE, V_RGB, or V_RGBW message of zero), only a V_STATUS of zero message should be sent. See sketches below for examples.
+Sketch 应使用相同类型确认从控制器发送的命令。如果命令将状态更改为关闭状态（包括值为零的 V_PERCENTAGE、V_RGB 或 V_RGBW 消息），则只应发送值为零的 V_STATUS 消息。示例请参阅下面的 sketch。
 
-#### Light example sketch for MySensors 2.x
+#### MySensors 2.x 的灯示例 sketch
 
 ```cpp
 /*
@@ -827,25 +826,25 @@ void send_status_message()
 }
 ```
 
-## Remote
+## 遥控器（Remote）
 
-The following type combinations are supported:
+支持以下类型组合：
 
-### MySensors version 1.4 and higher
+### MySensors 1.4 及更高版本
 
 | S_TYPE | V_TYPE             |
 | ------ | ------------------ |
 | S_IR   | V_IR_SEND, V_LIGHT |
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE | V_TYPE              |
 | ------ | ------------------- |
 | S_IR   | V_IR_SEND, V_STATUS |
 
-V_LIGHT or V_STATUS is required to report the on / off state of the remote. Use either V_LIGHT or V_STATUS depending on library version.
+需要 V_LIGHT 或 V_STATUS 来报告遥控器的开/关状态。根据库版本使用 V_LIGHT 或 V_STATUS。
 
-### IR transceiver example sketch
+### 红外收发器示例 sketch
 
 ```cpp
 /*
@@ -917,11 +916,11 @@ void incomingMessage(const MyMessage &message) {
 }
 ```
 
-## Sensor
+## 传感器（Sensor）
 
-The following sensor types are supported:
+支持以下传感器类型：
 
-### MySensors version 1.4 and higher
+### MySensors 1.4 及更高版本
 
 | S_TYPE             | V_TYPE                                 |
 | ------------------ | -------------------------------------- |
@@ -942,7 +941,7 @@ The following sensor types are supported:
 | S_DUST             | V_DUST_LEVEL                           |
 | S_SCENE_CONTROLLER | V_SCENE_ON, V_SCENE_OFF                |
 
-#### MySensors version 1.5 and higher
+#### MySensors 1.5 及更高版本
 
 | S_TYPE         | V_TYPE                            |
 | -------------- | --------------------------------- |
@@ -955,7 +954,7 @@ The following sensor types are supported:
 | S_AIR_QUALITY  | V_LEVEL (replaces V_DUST_LEVEL)   |
 | S_DUST         | V_LEVEL (replaces V_DUST_LEVEL)   |
 
-### MySensors version 2.0 and higher
+### MySensors 2.0 及更高版本
 
 | S_TYPE          | V_TYPE                    |
 | --------------- | ------------------------- |
@@ -965,13 +964,13 @@ The following sensor types are supported:
 | S_IR            | V_IR_RECORD               |
 | S_WATER_QUALITY | V_TEMP, V_PH, V_ORP, V_EC |
 
-### Custom unit of measurement
+### 自定义计量单位
 
-Some sensor value types are not specific for a certain sensor type. These do not have a default unit of measurement in Home Assistant. For example, the V_LEVEL type can be used for different sensor types, such as dust, sound, or vibration.
+某些传感器值类型并不特定于某种传感器类型。这些类型在 Home Assistant 中没有默认的计量单位。例如，V_LEVEL 类型可用于不同的传感器类型，如灰尘、声音或振动。
 
-By using V_UNIT_PREFIX, it's possible to set a custom unit for any sensor. The string value that is sent for V_UNIT_PREFIX will be used in preference to any other unit of measurement, for the defined sensors. V_UNIT_PREFIX can't be used as a stand-alone sensor value type. Sending a supported value type and value from the tables above is also required. V_UNIT_PREFIX is available with MySensors version 1.5 and later.
+通过使用 V_UNIT_PREFIX，可以为任何传感器设置自定义单位。对于所定义的传感器，为 V_UNIT_PREFIX 发送的字符串值将优先于任何其他计量单位使用。V_UNIT_PREFIX 不能作为独立的传感器值类型使用。还必须从上面的表格中发送受支持的值类型和值。V_UNIT_PREFIX 在 MySensors 1.5 及更高版本中可用。
 
-### Sensor example sketch for MySensors 2.x
+### MySensors 2.x 的传感器示例 sketch
 
 ```cpp
 /**
@@ -1036,11 +1035,11 @@ void receive(const MyMessage &message) {
 }
 ```
 
-## Switch
+## 开关（Switch）
 
-The following actuator types are supported:
+支持以下执行器类型：
 
-### MySensors version 1.4 and higher
+### MySensors 1.4 及更高版本
 
 | S_TYPE   | V_TYPE        |
 | -------- | ------------- |
@@ -1050,7 +1049,7 @@ The following actuator types are supported:
 | S_LIGHT  | V_LIGHT       |
 | S_LOCK   | V_LOCK_STATUS |
 
-### MySensors version 1.5 and higher
+### MySensors 1.5 及更高版本
 
 | S_TYPE       | V_TYPE                |
 | ------------ | --------------------- |
@@ -1062,15 +1061,15 @@ The following actuator types are supported:
 | S_VIBRATION  | V_ARMED               |
 | S_MOISTURE   | V_ARMED               |
 
-### MySensors version 2.0 and higher
+### MySensors 2.0 及更高版本
 
 | S_TYPE          | V_TYPE   |
 | --------------- | -------- |
 | S_WATER_QUALITY | V_STATUS |
 
-All V_TYPES for each S_TYPE above are required to activate the actuator for the platform. Use either V_LIGHT or V_STATUS depending on library version for cases where that V_TYPE is required.
+上面每个 S_TYPE 的所有 V_TYPES 都是激活该平台执行器所必需的。在需要该 V_TYPE 的情况下，根据库版本使用 V_LIGHT 或 V_STATUS。
 
-### Switch example sketch
+### 开关示例 sketch
 
 ```cpp
 /*
@@ -1116,17 +1115,17 @@ void incomingMessage(const MyMessage &message)
 }
 ```
 
-## Text
+## 文本（Text）
 
-The following sensor types are supported:
+支持以下传感器类型：
 
-### MySensors version 2.0 and higher
+### MySensors 2.0 及更高版本
 
 | S_TYPE | V_TYPE |
 | ------ | ------ |
 | S_INFO | V_TEXT |
 
-### Text example sketch
+### 文本示例 sketch
 
 ```cpp
 /*

@@ -1,65 +1,65 @@
 ---
-description: Instructions on how to integrate a Ness D8x/D16x alarm system with Home Assistant.
+description: 将 Ness D8x/D16x 报警系统与 Home Assistant 集成的说明。
 ha_release: 0.85
 ha_domain: ness_alarm
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Ness Alarm** {% term integration %} allows Home Assistant users who own a Ness D8x/D16x alarm system to leverage their alarm system and its sensors to provide Home Assistant with information about their homes. Connectivity between Home Assistant and the alarm is accomplished through an IP232 module that must be connected to the alarm.
+**Ness Alarm** {% term integration %} 集成让拥有 Ness D8x/D16x 报警系统的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供有关家庭的信息。Home Assistant 与报警系统之间的连接通过一个必须连接到报警系统的 IP232 模块来实现。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor: Reports on zone statuses
-- Alarm control panel: Reports on alarm status, and can be used to arm/disarm the system
+- 二进制传感器（binary sensor）：报告区域（zone）状态
+- 报警控制面板：报告报警状态，并可用于布防/撤防系统
 
-The module communicates via the [Ness D8x/D16x ASCII protocol](https://ia802202.us.archive.org/16/items/ness-d-8x-d-16x-serial-interface.-ascii-protocol/Ness%20D8x%20D16x%20Serial%20Interface.%20ASCII%20Protocol.pdf).
+该模块通过 [Ness D8x/D16x ASCII 协议](https://ia802202.us.archive.org/16/items/ness-d-8x-d-16x-serial-interface.-ascii-protocol/Ness%20D8x%20D16x%20Serial%20Interface.%20ASCII%20Protocol.pdf)进行通信。
 
-## Prerequisites
+## 前提条件
 
-As part of the installation process of the IP232 module, the device will need to be configured with the correct settings. From the [iComms Manual](https://ness.zendesk.com/hc/en-us/articles/360021989074-iComms-Manual), there are 3 essential steps:
+在安装 IP232 模块的过程中，需要为设备配置正确的设置。根据 [iComms Manual](https://ness.zendesk.com/hc/en-us/articles/360021989074-iComms-Manual)，有 3 个关键步骤：
 
-1. Setting up the IP232 module with the correct baud rate (9600).
-2. Ensuring connectivity of the device on either a DHCP assigned or Static IP address.
-3. Setting the alarm panel up to allow for serial control. On D8x/D16x panels this is enabled by setting `P 199 E` `1E` to `6E` to be `ON` (6E available on v6 panels and later only).
+1. 为 IP232 模块设置正确的波特率（9600）。
+2. 确保设备通过 DHCP 分配的 IP 地址或静态 IP 地址保持连接。
+3. 设置报警面板以允许串口控制。在 D8x/D16x 面板上，需要将 `P 199 E` `1E` 设置为 `6E` 并设为 `ON`（仅 v6 及更新版本的面板支持 6E）。
 
-If the settings in steps 1 and 2 are not set correctly, the integration will not be able to communicate properly with the device. If the `P 199 E` from step 3 is not configured properly, data will not be sent to the integration when events occur.
+如果步骤 1 和 2 中的设置不正确，该集成将无法与设备正常通信。如果步骤 3 中的 `P 199 E` 配置不当，事件发生时数据将不会发送到该集成。
 
 {% important %}
-Incorrect configuration of these settings will prevent the integration from functioning properly.
+这些设置配置错误将导致该集成无法正常运行。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of the IP232 module on your home network."
+  description: "IP232 模块在您家庭网络中的主机名或 IP 地址。"
 Port:
-  description: "The port on which the IP232 module listens for clients."
+  description: "IP232 模块监听客户端的端口。"
 Infer arming state:
-  description: "Infer the disarmed arming state only via system status events. This works around a bug with some panels (`<v5.8`) which emit `update.status = []` when they are armed."
+  description: "仅通过系统状态事件推断撤防状态。这可以解决某些面板（`<v5.8`）在布防时会发出 `update.status = []` 的缺陷。"
 {% endconfiguration_basic %}
 
-### Managing zones
+### 管理区域
 
-Adding zones allows you to monitor individual areas of your home, such as doors, windows, and motion sensors. Each zone appears as a binary sensor in Home Assistant.
+添加区域（zone）可以让您监控家中的各个独立区域，例如门、窗和移动传感器。每个区域在 Home Assistant 中都会显示为一个二进制传感器。
 
-After setting up the integration, you can add zones through the UI:
+设置好集成后，您可以通过 UI 添加区域：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the **Ness Alarm** integration and select **Configure**.
-3. Select **Add zone** to add a new zone.
-4. Enter the zone number (1-32) and select the zone type (device class).
-5. The zone will appear as a separate device in Home Assistant.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 找到 **Ness Alarm** 集成并选择 **Configure**。
+3. 选择 **Add zone** 以添加新区域。
+4. 输入区域编号（1-32）并选择区域类型（设备类别）。
+5. 该区域将作为独立设备显示在 Home Assistant 中。
 
-You can reconfigure a zone's device class at any time by selecting the zone's configure button.
+您随时可以通过选择区域的配置按钮来重新配置区域的设备类别。
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Show arm home mode:
-  description: "Show the **Arm home** option on the alarm panel. It is on by default."
+  description: "在报警面板上显示 **Arm home** 选项。默认开启。"
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}

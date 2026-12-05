@@ -1,37 +1,37 @@
 ---
-title: "Volatile organic compounds ratio value"
+title: "挥发性有机化合物比率值"
 condition: air_quality.is_voc_ratio_value
 domain: air_quality
-description: "Tests the volatile organic compounds ratio of one or more entities."
+description: "测试一个或多个实体的挥发性有机化合物比率。"
 related_conditions:
   - air_quality.is_voc_value
   - air_quality.is_co2_value
 ---
 
-The **Volatile organic compounds ratio value** condition passes when a <abbr title="volatile organic compounds">VOC</abbr> ratio sensor's reading meets a specific level. Some sensors report VOCs as a ratio: their share of the air, in parts per billion (ppb) or parts per million (ppm), instead of their mass in μg/m³. This condition lets your automation act on that reading, for example sending a reminder to open a window in the bedroom when the VOC ratio climbs after a room has been closed up all day.
+当 <abbr title="volatile organic compounds">VOC</abbr> 比率传感器的读数达到特定水平时，**挥发性有机化合物比率值**条件通过。有些传感器以比率形式报告 VOC：即其在空气中的占比，单位为十亿分率（ppb）或百万分率（ppm），而不是以 μg/m³ 为单位的质量。此条件让您的自动化可以基于该读数执行操作，例如当房间关闭一整天后 VOC 比率上升时，发送提醒打开卧室的窗户。
 
 {% include conditions/ui_header.md %}
 
 {% include conditions/threshold_value_steps.md
-   title="Volatile organic compounds ratio value"
-   sensor="VOC ratio sensor"
-   areas="bedroom or living room"
-   value_long="a fixed level directly, for example `150`"
+   title="挥发性有机化合物比率值"
+   sensor="VOC 比率传感器"
+   areas="卧室或客厅"
+   value_long="直接指定一个固定水平，例如 `150`"
    has_unit="true"
-   unit_label="ratio unit"
-   unit_options="ppb or ppm" %}
+   unit_label="比率单位"
+   unit_options="ppb 或 ppm" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
-   value_short="a fixed level"
+   value_short="一个固定水平"
    has_unit="true"
-   unit_label="ratio unit"
-   unit_options_code="`ppb` or `ppm`" %}
+   unit_label="比率单位"
+   unit_options_code="`ppb` 或 `ppm`" %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_voc_ratio_value`. A basic example looks like this:
+在 YAML 中，此条件写作 `air_quality.is_voc_ratio_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -47,9 +47,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the bedroom VOC ratio sensor reads above 150 ppb.
+当卧室 VOC 比率传感器的读数高于 150 ppb 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -57,34 +57,34 @@ This passes when the bedroom VOC ratio sensor reads above 150 ppb.
    unit_example_entity="input_number.voc_ratio_alert_level"
    unit_example_value="200"
    threshold_required="true"
-   entity_unit_note="Home Assistant converts the value from the entity's unit: `ppb`, `ppm`, or `%`. An entity without a unit is read as a plain ratio, so 150 ppb is `0.00000015`." %}
+   entity_unit_note="Home Assistant 会将值从实体的单位进行转换：`ppb`、`ppm` 或 `%`。没有单位的实体将被视为纯比率读取，因此 150 ppb 为 `0.00000015`。" %}
 
-{% include conditions/targets.md entity_type="volatile organic compounds ratio sensor" example="sensor.living_room_voc_ratio" %}
+{% include conditions/targets.md entity_type="挥发性有机化合物比率传感器" example="sensor.living_room_voc_ratio" %}
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-{% include conditions/unavailable_targets.md entities="sensors" %}
-- If your sensor reports VOC as an absolute concentration instead of a ratio, use [Volatile organic compounds value](/conditions/air_quality.is_voc_value/).
+{% include conditions/unavailable_targets.md entities="传感器" %}
+- 如果您的传感器报告的是 VOC 的绝对浓度而非比率，请使用[挥发性有机化合物值](/conditions/air_quality.is_voc_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: remind you to open a window when your morning alarm goes off
+### 自动化：早晨闹钟响起时提醒您打开窗户
 
-After a full night with the door closed, the bedroom VOC ratio creeps up from off-gassing furniture and bedding. This automation triggers when your morning alarm goes off and checks the current VOC ratio. If the reading is above 150 ppb, you get a reminder to crack a window. On nights when you already slept with the window open, the ratio stays low and no notification is sent.
+在整夜关闭房门后，卧室的 VOC 比率会因家具和床上用品的释放物而逐渐升高。当您的早晨闹钟响起时，此自动化会被触发并检查当前的 VOC 比率。如果读数高于 150 ppb，您会收到一条打开窗户的提醒。在您已经开着窗户睡觉的夜晚，比率会保持在较低水平，因此不会发送通知。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Volatile organic compounds ratio value
-  - **Target**: Bedroom VOC ratio sensor
-  - **Threshold type**: Above 150 ppb
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：07:00
+- **条件**：挥发性有机化合物比率值
+  - **目标**：卧室 VOC 比率传感器
+  - **阈值类型**：高于 150 ppb
+  - **条件通过条件**：任意
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a morning VOC ratio reminder" %}
+{% details "早晨 VOC 比率提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

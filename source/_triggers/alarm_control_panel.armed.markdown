@@ -1,8 +1,8 @@
 ---
-title: "Alarm armed"
+title: "警报已布防"
 trigger: alarm_control_panel.armed
 domain: alarm_control_panel
-description: "Triggers when one or more alarms become armed, regardless of the mode."
+description: "当一个或多个警报布防时触发，无论布防模式如何。"
 related_triggers:
   - alarm_control_panel.armed_away
   - alarm_control_panel.armed_home
@@ -10,35 +10,35 @@ related_triggers:
   - alarm_control_panel.armed_vacation
 ---
 
-The **Alarm armed** trigger fires after an alarm control panel {% term entity %} becomes armed, regardless of the arming mode. It covers away, home, night, vacation, and any other armed state your alarm supports. Use it when you want a single automation to respond the moment the house is secured, like turning off all the lights, locking the front door, or sending a quick confirmation to your phone that the alarm is set.
+**警报已布防**（Alarm armed）触发器在警报控制面板{% term entity %}布防后触发，无论布防模式如何。它涵盖离家、在家、夜间、度假以及您的警报支持的任何其他布防状态。当您希望单个自动化在房屋被布防的瞬间做出响应时使用它，例如关闭所有灯光、锁定前门，或向手机发送警报已设置的快速确认。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Alarm armed**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must stay armed before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择您要监控的对象。在 **By target** 下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或玄关）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择 **Alarm armed**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制当目标为多个警报面板时触发器的行为。
+7. 在 **For at least** 下，设置警报必须保持布防多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple alarm panels are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted panel arms, **First** to fire only when the first panel in a group arms, or **All** to fire only after every targeted panel is armed.
+  description: 当目标为多个警报面板时，控制触发器何时触发。选择 **Each** 表示每次任何目标面板布防时都触发，**First** 表示仅当组中第一个面板布防时触发，或 **All** 表示仅在所有目标面板都布防后才触发。
   required: false
   default: Each
 For at least:
-  description: How long the alarm must stay armed before the trigger fires. Set to zero to fire immediately.
+  description: 警报必须保持布防多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `alarm_control_panel.armed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `alarm_control_panel.armed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,20 +47,20 @@ trigger: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This fires every time `alarm_control_panel.home_alarm` transitions to any armed state.
+每当 `alarm_control_panel.home_alarm` 转换到任何布防状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个警报面板时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    状态在触发前必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,28 +70,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- The trigger only fires when an alarm panel transitions from a known, valid state. If an alarm panel comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- This trigger responds to _any_ armed mode. If you only want to react to a specific mode, use [Alarm armed away](/triggers/alarm_control_panel.armed_away/), [Alarm armed home](/triggers/alarm_control_panel.armed_home/), [Alarm armed night](/triggers/alarm_control_panel.armed_night/), or [Alarm armed vacation](/triggers/alarm_control_panel.armed_vacation/) instead.
-- Pair this trigger with a notification action to confirm that the alarm is set whenever anyone arms it, no matter the mode.
+- 触发器仅在警报面板从已知的有效状态转换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 此触发器响应_任何_布防模式。如果您只想对特定模式做出反应，请改用[离家布防](/triggers/alarm_control_panel.armed_away/)、[在家布防](/triggers/alarm_control_panel.armed_home/)、[夜间布防](/triggers/alarm_control_panel.armed_night/)或[度假布防](/triggers/alarm_control_panel.armed_vacation/)。
+- 将此触发器与通知动作配对，以便无论使用何种模式，只要有人布防警报，就确认警报已设置。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: lock the front door and turn off the living room lights when the alarm is armed
+### 自动化：警报布防时锁定前门并关闭客厅灯光
 
-When someone arms the alarm in any mode, the house locks down. The front door locks, the living room lights turn off, and you get a quick confirmation that everything is secured.
+当有人以任何模式布防警报时，房屋进入锁定状态。前门上锁，客厅灯光关闭，您会收到一切已安全的快速确认。
 
-- **Trigger**: Alarm armed
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Lock lock 
-  - **Target**: Front door
-- **Action**: Turn off light
-  - **Target**: Living room lights
+- **触发器**：警报已布防
+  - **目标**：家庭警报面板
+  - **触发时机**：Each
+  - **至少持续**：00:00:00
+- **动作**：锁定锁
+  - **目标**：前门
+- **动作**：关闭灯
+  - **目标**：客厅灯光
 
 {% details "YAML example for locking down on arm" %}
 
@@ -116,16 +116,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a confirmation notification when any alarm is armed
+### 自动化：任何警报布防时发送确认通知
 
-You want to know the alarm is set, especially when someone else in the household arms it. This automation sends a quick notification to your phone the instant any alarm panel in the house becomes armed.
+您想知道警报已设置，尤其是当家中其他人布防时。此自动化会在家中任何警报面板布防的瞬间向您的手机发送快速通知。
 
-- **Trigger**: Alarm armed
-  - **Target**: All alarm panels (by label)
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：警报已布防
+  - **目标**：所有警报面板（按标签）
+  - **触发时机**：Each
+  - **至少持续**：00:00:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for arm confirmation notification" %}
 

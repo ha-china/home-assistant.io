@@ -1,14 +1,14 @@
 ---
-description: Summary of errors and warnings in Home Assistant during runtime.
+description: Home Assistant 运行时错误和警告的摘要。
 ha_release: 0.58
 ha_domain: system_log
 ---
 
-The **System Log** {% term integration %} stores information about all logged errors and warnings in Home Assistant. To view your logs, navigate to {% my logs title="**Settings** > **System** > **Logs**" %} (condensed and full raw logs are available). To not overload Home Assistant with log data, only the 50 last errors and warnings will be stored inside a condensed log. Older entries are automatically discarded from a condensed log; a full raw log keeps all records. It is possible to change the number of stored log entries in a condensed log using the parameter `max_entries`.
+**系统日志（System Log）**{% term integration %} 集成存储 Home Assistant 中所有已记录的错误和警告信息。要查看日志，请前往 {% my logs title="**Settings** > **System** > **Logs**" %}（提供精简日志和完整原始日志）。为避免日志数据使 Home Assistant 过载，精简日志中仅存储最近 50 条错误和警告。较旧的条目会自动从精简日志中丢弃；完整原始日志则保留所有记录。可以使用参数 `max_entries` 更改精简日志中存储的日志条目数量。
 
-## Configuration
+## 配置
 
-This integration is automatically loaded by the `frontend` (so no need to do anything if you are using the frontend). If you are not doing so, or if you wish to change a parameter, add the following section to your {% term "`configuration.yaml`" %} file:
+此集成由 `frontend` 自动加载（因此如果您正在使用前端，则无需进行任何操作）。如果您没有使用前端，或者希望更改参数，请将以下部分添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 system_log:
@@ -17,12 +17,12 @@ system_log:
 
 {% configuration %}
 max_entries:
-  description: Number of entries to store in a condensed log (older entries are discarded).
+  description: 精简日志中存储的条目数量（较旧的条目会被丢弃）。
   required: false
   type: integer
   default: 50
 fire_event:
-  description: Whether events are fired (required when used for triggers).
+  description: 是否触发事件（当用于触发器时需要）。
   required: false
   type: string
   default: false
@@ -30,20 +30,20 @@ fire_event:
 
 {% include integrations/actions.md %}
 
-## Events
+## 事件
 
-Errors and warnings are posted as the event `system_log_event`, so it is possible to write automations that trigger whenever a warning or error occurs. The following information is included in each event:
+错误和警告会作为事件 `system_log_event` 发布，因此可以编写自动化，在出现警告或错误时触发。每个事件中包含以下信息：
 
-| Field       | Description                                                                 |
+| 字段        | 描述                                                                        |
 | ----------- | --------------------------------------------------------------------------- |
-| `level`     | Either `WARNING` or `ERROR` depending on severity.                          |
-| `source`    | File that triggered the error, e.g., `core.py` or `media_player/yamaha.py`. |
-| `exception` | Full stack trace if available, an empty string otherwise.                   |
-| `message`   | Descriptive message of the error, e.g., "Error handling request".           |
-| `name`      | Name of the integration, e.g., `homeassistant.components.device_tracker`    |
-| `timestamp` | Unix timestamp with as a double, e.g., 1517241010.237416.                   |
+| `level`     | 根据严重程度为 `WARNING` 或 `ERROR`。                                       |
+| `source`    | 触发错误的文件，例如 `core.py` 或 `media_player/yamaha.py`。                |
+| `exception` | 完整的堆栈跟踪（如果可用），否则为空字符串。                                |
+| `message`   | 错误的描述性消息，例如 "Error handling request"。                           |
+| `name`      | 集成的名称，例如 `homeassistant.components.device_tracker`                  |
+| `timestamp` | 双精度 Unix 时间戳，例如 1517241010.237416。                                |
 
-Live examples of these events can be found in the [Home Assistant logs](/integrations/logger/#viewing-logs). An example could, for instance, look like this:
+这些事件的实时示例可以在 [Home Assistant 日志](/integrations/logger/#viewing-logs)中找到。例如，一个示例如下所示：
 
 ```text
 2019-02-14 16:20:35 ERROR (MainThread) [homeassistant.loader] Unable to find integration system_healt
@@ -53,15 +53,15 @@ Traceback (most recent call last):
 [...]
 ```
 
-The message ("Unable to find integration system_healt"), name (`homeassistant.loader`) and level (`ERROR`) can easily be extracted from the log. The exact timestamp and if there is a stack trace that's shown as well. 
+消息（"Unable to find integration system_healt"）、名称（`homeassistant.loader`）和级别（`ERROR`）可以轻松地从日志中提取。同时也会显示确切的时间戳以及是否存在堆栈跟踪。
 
-## Examples 
+## 示例
 
-Here are some examples using the events posted by `system_log`. `fire_event` must be set to `true` for these to work.
+以下是一些使用 `system_log` 发布的事件的示例。要使这些示例生效，必须将 `fire_event` 设置为 `true`。
 
-### Counting Number of Warnings
+### 统计警告数量
 
-This will create a `counter` that increases every time a warning is logged:
+这将创建一个 `counter`，每次记录警告时都会增加：
 
 ```yaml
 counter:
@@ -82,9 +82,9 @@ automation:
           entity_id: counter.warning_counter
 ```
 
-### Conditional Messages
+### 条件消息
 
-This automation will create a persistent notification whenever an error or warning is logged that has the word "action" in the message:
+每当记录的错误或警告的消息中包含单词 "action" 时，此自动化都会创建一个持久通知：
 
 ```yaml
 automation:
@@ -102,9 +102,9 @@ automation:
           message: "{{ trigger.event.data.message[0] }}"
 ```
 
-### Writing to log
+### 写入日志
 
-This automation will create a new log entry when the door is opened:
+当门被打开时，此自动化将创建一条新的日志条目：
 
 ```yaml
 automation:

@@ -1,45 +1,45 @@
 ---
-title: "Set speed limit"
+title: "设置速度限制"
 action: teslemetry.speed_limit
 domain: teslemetry
-description: "Turns the vehicle's speed limit on or off."
+description: "开启或关闭车辆的速度限制。"
 related_actions:
   - teslemetry.valet_mode
   - teslemetry.navigation_gps_request
 ---
 
-The **Teslemetry: Set speed limit** action turns Speed Limit Mode on or off for your Tesla vehicle. When active, it caps the car's maximum speed. The setting is protected by a 4-digit PIN.
+**Teslemetry: 设置速度限制**动作可为您的 Tesla 车辆开启或关闭速度限制模式（Speed Limit Mode）。启用后，它会限制车辆的最高速度。该设置受 4 位 PIN 码保护。
 
-Use it to keep a cap on the car's speed in certain situations, for example when a younger or newer driver is borrowing it.
+您可以在某些情况下用它来限制车辆的速度，例如当较年轻或较新的驾驶员借用车辆时。
 
 {% include actions/ui_header.md %}
 
-To set the speed limit from an automation or a script:
+要在自动化或脚本中设置速度限制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Set speed limit**.
-6. Select the **Vehicle** to control.
-7. Turn **Enable** on to activate the speed limit, or off to deactivate it.
-8. Enter the 4-digit **PIN**.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Teslemetry: 设置速度限制**。
+6. 选择要控制的 **车辆**。
+7. 打开 **启用** 以激活速度限制，或关闭以停用它。
+8. 输入 4 位 **PIN** 码。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to control.
+  description: 要控制的车辆。
 Enable:
-  description: Turn the speed limit on or off.
+  description: 开启或关闭速度限制。
 PIN:
-  description: A 4-digit code used to enable or disable the speed limit.
+  description: 用于启用或禁用速度限制的 4 位代码。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.speed_limit`. A basic example looks like this:
+在 YAML 中，此动作引用为 `teslemetry.speed_limit`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,32 +50,32 @@ action: |
     pin: 1234
 {% endexample %}
 
-This activates the speed limit and protects it with the PIN `1234`.
+这将激活速度限制，并使用 PIN 码 `1234` 对其进行保护。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to control.
+    要控制的车辆的 ID。
   required: true
   type: string
 enable:
   description: >
-    Turn the speed limit on or off.
+    开启或关闭速度限制。
   required: true
   type: boolean
 pin:
   description: >
-    A 4-digit code (1000 to 9999) used to enable or disable the speed limit.
+    用于启用或禁用速度限制的 4 位代码（1000 到 9999）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The PIN must be a 4-digit number between 1000 and 9999.
-- To turn the speed limit off, you must provide the same PIN that was used to turn it on.
+- PIN 码必须是介于 1000 和 9999 之间的 4 位数字。
+- 要关闭速度限制，您必须提供开启它时所使用的相同 PIN 码。
 
 {% include actions/try_it.md %}
 

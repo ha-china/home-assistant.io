@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to use the Taps Aff binary sensor in Home Assistant.
+description: 在 Home Assistant 中使用 Taps Aff 二进制传感器的说明。
 ha_release: 0.47
 ha_domain: tapsaff
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Taps Aff** {% term integration %} provides the 'Taps Aff' status for a given location within the UK using [Taps Aff](https://www.taps-aff.co.uk/).
+**Taps Aff** {% term integration %} 通过 [Taps Aff](https://www.taps-aff.co.uk/) 为英国境内指定位置提供“Taps Aff”状态。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,11 +23,11 @@ binary_sensor:
 
 {% configuration %}
 location:
-  description: The location for the Taps Aff. It must be configured with a UK postcode or city to work.
+  description: Taps Aff 的位置。必须配置为英国邮编或城市才能正常工作。
   required: true
   type: string
 name:
-  description: The name to use when displaying this sensor.
+  description: 显示此传感器时使用的名称。
   required: false
   type: string
   default: Taps Aff

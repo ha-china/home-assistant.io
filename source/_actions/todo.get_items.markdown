@@ -1,41 +1,41 @@
 ---
-title: "Get to-do list items"
+title: "获取待办列表项"
 action: todo.get_items
 domain: todo
 response: required
-description: "Gets the items on a to-do list."
+description: "获取待办列表中的项目。"
 related_actions:
   - todo.add_item
   - todo.update_item
   - todo.remove_item
 ---
 
-Use this action to get the items on a to-do list, for example to read them out loud or send them in a notification.
+使用此动作获取待办列表中的项目，例如将其朗读出来或在通知中发送。
 
 {% include actions/ui_header.md %}
 
-To get to-do list items from an automation or a script:
+要从自动化或脚本中获取待办列表项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the to-do list you want to read.
-6. From the actions shown for that target, select **Get to-do list items**.
-7. Set the **Status** if you only want items with a specific status.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要读取的待办列表。
+6. 在该目标显示的动作中，选择 **获取待办列表项**。
+7. 如果您只想获取具有特定状态的项目，请设置 **状态**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Status:
-  description: Only return to-do items with the selected statuses, either not completed or completed. Returns not completed items by default.
+  description: 仅返回具有所选状态的待办项目，即未完成或已完成。默认返回未完成的项目。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `todo.get_items`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作称为 `todo.get_items`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -47,32 +47,32 @@ action: |
   response_variable: todo_items
 {% endexample %}
 
-This returns all items on `todo.vacation_preparation` that have not been completed.
+这将返回 `todo.vacation_preparation` 中所有尚未完成的待办项目。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 status:
-  description: Only return to-do items with the given status or statuses, either `needs_action` or `completed`. Returns `needs_action` items by default.
+  description: 仅返回具有给定状态（`needs_action` 或 `completed`）的待办项目。默认返回 `needs_action` 项目。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the matching items for each to-do list you targeted. The response is keyed by the to-do list, with an `items` list. Each item includes the following fields:
+该动作会返回您所定位的每个待办列表的匹配项目。响应以待办列表为键，包含一个 `items` 列表。每个项目包含以下字段：
 
-- `summary`: The name of the to-do item.
-- `uid`: A unique identifier for the item, which you can use to reference it in other actions.
-- `status`: Whether the item is `completed` or still `needs_action`.
-- `due`: The due date or date and time, if the item has one.
-- `description`: A longer description of the item, if it has one.
+- `summary`：待办项目的名称。
+- `uid`：项目的唯一标识符，可用于在其他动作中引用它。
+- `status`：项目是 `completed`（已完成）还是仍处于 `needs_action`（待处理）状态。
+- `due`：截止日期或日期时间（如果项目有）。
+- `description`：项目的详细描述（如果有）。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 todo.vacation_preparation:
@@ -85,9 +85,9 @@ todo.vacation_preparation:
       status: needs_action
 ```
 
-## Good to know
+## 需要了解的信息
 
-- The `status` field accepts a single status or a list of statuses. The available statuses are `needs_action` and `completed`.
+- `status` 字段接受单个状态或状态列表。可用状态为 `needs_action` 和 `completed`。
 
 {% include actions/stuck.md %}
 

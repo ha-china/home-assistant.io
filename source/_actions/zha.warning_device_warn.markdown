@@ -1,56 +1,56 @@
 ---
-title: "Warning device starts alert"
+title: "警告设备开始警报"
 action: zha.warning_device_warn
 domain: zha
-description: "Starts a siren and strobe alert on a Zigbee warning device."
+description: "在 Zigbee 警告设备上启动警笛和频闪警报。"
 related_actions:
   - zha.warning_device_squawk
 ---
 
-Use this action to start a full alert on a Zigbee warning device, such as a siren. The device alerts the surrounding area with sound and, optionally, a flashing strobe for a set duration. You identify the device by its IEEE address. A common use is to sound a siren when a motion sensor detects someone while you're away.
+使用此动作在 Zigbee 警告设备（例如警笛）上启动完整警报。设备会以声音向周围区域发出警报，并可选择在设定时长内闪烁频闪灯。您通过设备的 IEEE 地址来识别设备。一个常见用途是当您外出时，运动传感器检测到有人时鸣响警笛。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To start an alert from an automation or a script:
+要从自动化或脚本中启动警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Zigbee Home Automation: Warning device starts alert**.
-6. Set the device and, optionally, the mode, strobe, level, duration, and strobe details.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Zigbee Home Automation: Warning device starts alert**。
+6. 设置设备，以及可选的模式、频闪、音量级别、时长和频闪细节。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 IEEE:
-  description: The IEEE address of the warning device.
+  description: 警告设备的 IEEE 地址。
 Mode:
-  description: The warning mode, which sets the kind of alarm sound, from 0 to 6. Defaults to 3.
+  description: 警告模式，用于设置警报声音的类型，取值 0 到 6。默认为 3。
   required: false
 Strobe:
-  description: Whether the device also flashes its strobe during the alert. Use 1 to flash, 0 for sound only. Defaults to 1.
+  description: 设备在警报期间是否同时闪烁频闪灯。使用 1 表示闪烁，0 表示仅声音。默认为 1。
   required: false
 Level:
-  description: The loudness of the siren, from 0 (low) to 3 (high). Defaults to 2.
+  description: 警笛的音量，取值 0（低）到 3（高）。默认为 2。
   required: false
 Duration:
-  description: How long, in seconds, the alert lasts. Defaults to 5 seconds.
+  description: 警报持续的时长（以秒为单位）。默认为 5 秒。
   required: false
 Duty cycle:
-  description: How much of each second the strobe stays on, from 0 to 100 in steps of 10. For example, 40 flashes on for 4 tenths of a second and off for 6 tenths. Defaults to 0.
+  description: 每秒内频闪灯保持点亮的时间比例，取值 0 到 100，步长为 10。例如，40 表示点亮 0.4 秒、熄灭 0.6 秒。默认为 0。
   required: false
 Intensity:
-  description: The brightness of the strobe, from 0 (low) to 3 (high). Defaults to 2.
+  description: 频闪灯的亮度，取值 0（低）到 3（高）。默认为 2。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.warning_device_warn`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zha.warning_device_warn`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,51 +60,51 @@ action: |
     duration: 10
 {% endexample %}
 
-This sounds the siren for 10 seconds.
+这会让警笛鸣响 10 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 ieee:
-  description: The IEEE address of the warning device.
+  description: 警告设备的 IEEE 地址。
   required: true
   type: string
 mode:
-  description: The warning mode, which sets the kind of alarm sound, from 0 to 6. Defaults to 3.
+  description: 警告模式，用于设置警报声音的类型，取值 0 到 6。默认为 3。
   required: false
   type: integer
 strobe:
-  description: Whether the device also flashes its strobe during the alert. Use 1 to flash, 0 for sound only. Defaults to 1.
+  description: 设备在警报期间是否同时闪烁频闪灯。使用 1 表示闪烁，0 表示仅声音。默认为 1。
   required: false
   type: integer
 level:
-  description: The loudness of the siren, from 0 (low) to 3 (high). Defaults to 2.
+  description: 警笛的音量，取值 0（低）到 3（高）。默认为 2。
   required: false
   type: integer
 duration:
-  description: How long, in seconds, the alert lasts. Defaults to 5 seconds.
+  description: 警报持续的时长（以秒为单位）。默认为 5 秒。
   required: false
   type: integer
 duty_cycle:
-  description: How much of each second the strobe stays on, from 0 to 100 in steps of 10. Defaults to 0.
+  description: 每秒内频闪灯保持点亮的时间比例，取值 0 到 100，步长为 10。默认为 0。
   required: false
   type: integer
 intensity:
-  description: The brightness of the strobe, from 0 (low) to 3 (high). Defaults to 2.
+  description: 频闪灯的亮度，取值 0（低）到 3（高）。默认为 2。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 谨记
 
-- If both the mode and the strobe are set to 0, the duration is ignored and nothing happens.
-- The exact sound for each mode depends on the device.
+- 如果模式和频闪都设置为 0，则时长将被忽略，且不会发生任何事情。
+- 每种模式的具体声音取决于设备。
 
 {% include actions/more_examples.md %}
 
-### Automation: sound the siren when motion is detected while away
+### 自动化：外出时检测到运动则鸣响警笛
 
-Start the siren for 30 seconds when a motion sensor turns on and nobody is home.
+当运动传感器开启且家中无人时，鸣响警笛 30 秒。
 
 {% details "Show example YAML" %}
 

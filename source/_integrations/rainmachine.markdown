@@ -1,46 +1,45 @@
 ---
-description: Instructions on how to integrate RainMachine units within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 RainMachine 设备的说明。
 ha_release: 0.69
 ha_domain: rainmachine
 ---
 
-The **RainMachine** {% term integration %} is the main integration to integrate all platforms related to [RainMachine smart Wi-Fi sprinkler controllers](https://www.rainmachine.com/).
+**RainMachine** {% term integration %} 是用于集成所有与 [RainMachine 智能 Wi-Fi 洒水控制器](https://www.rainmachine.com/) 相关平台的主要集成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor
-- Button
-- Sensor
-- Switch
+- 二进制传感器
+- 按钮
+- 传感器
+- 开关
 
-Note that some entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). If you are missing a sensor or binary sensor, check the configured integration!
+请注意，某些实体（entity）默认处于[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您缺少某个传感器或二进制传感器，请检查已配置的集成！
 
 {% include integrations/config_flow.md %}
 
-## Configuration Options
+## 配置选项
 
-The integration has two configuration options: 
+该集成有两个配置选项：
 
-1. "Default Zone Run Time": sets a default duration when turning on a zone switch (default: 600 seconds). This can be overridden with an action (see below).
-2. "Use Run Times from App": if enabled, will use the zone-specific run times from the last time the zone was turned on manually in the RainMachine App – this allows you to set per-zone default times using the RainMachine app instead of the same default time for all zones.
+1. “默认区域运行时间”：设置打开区域开关时的默认持续时间（默认：600 秒）。可以通过动作（action）覆盖此设置（见下文）。
+2. “使用应用中的运行时间”：如果启用，将使用该区域在 RainMachine 应用中最后一次手动打开时的区域专属运行时间——这允许您使用 RainMachine 应用为每个区域设置默认时间，而不是为所有区域使用相同的默认时间。
 
 {% include integrations/actions.md %}
 
-## Controlling Your Device
+## 控制您的设备
 
-After Home Assistant loads, new switches will be added for every enabled program and zone. These work as expected:
+Home Assistant 加载后，将为每个已启用的程序和区域添加新的开关。它们的工作方式符合预期：
 
-- Program On/Off: starts/stops a program
-- Zone On/Off: starts/stops a zone (using the configuration options described above to determine how long to run for)
+- 程序开/关：启动/停止程序
+- 区域开/关：启动/停止区域（使用上述配置选项确定运行时长）
 
-Programs and zones are linked. While a program is running, you will see both the program and zone switches turned on; turning either one off will turn the other one off (just like in the web app).
+程序和区域是相互关联的。当程序运行时，您会看到程序和区域的开关都处于打开状态；关闭其中任何一个都会关闭另一个（就像在 Web 应用中一样）。
 
-## Entity Availability
+## 实体可用性
 
-Many RainMachine entities are enabled by default. Others, like those related to flow sensors, are disabled by default if they only apply to some controllers. You can view all entities for a controller and enable/disable them as appropriate in the Device screen for your RainMachine controller.
+许多 RainMachine 实体默认处于启用状态。其他实体（例如与流量传感器相关的实体）如果仅适用于部分控制器，则默认处于禁用状态。您可以在 RainMachine 控制器的设备页面中查看该控制器的所有实体，并根据需要启用/禁用它们。
 
 
-## Firmware Updates
+## 固件更新
 
-The integration has an [update entity](/integrations/update/) that provides information on the latest available RainMachine firmware version. The firmware update can be triggered and installed onto your RainMachine controller
-directly from Home Assistant.
+该集成包含一个[更新实体](/integrations/update/)，可提供最新可用 RainMachine 固件版本的信息。固件更新可以直接从 Home Assistant 触发并安装到您的 RainMachine 控制器上。

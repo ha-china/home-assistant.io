@@ -1,177 +1,175 @@
 ---
-description: Instructions on how to set up the Miele integration within Home Assistant.
+description: 在 Home Assistant 中设置 Miele 集成的说明。
 ha_release: '2025.5'
 ha_domain: miele
 ---
 
-The **Miele** {% term integration %} allows users to integrate their home appliances using the [official 3rd party API](https://www.miele.com/developer).
+**Miele** {% term integration %} 集成允许用户通过[官方第三方 API](https://www.miele.com/developer) 集成他们的家用电器。
 
-Miele is known as a manufacturer of premium appliances for cooking, laundry care, and floor care.
+Miele 是一家以生产高端烹饪、衣物护理和地面护理电器而闻名的制造商。
 
-## Use cases
+## 使用场景
 
-- Monitor the multiple sensors of the appliance and trigger automations based on these sensors.
-- Monitor the program status of the appliances.
-- Control settings on the appliances.
-
-{% note %}
-Note that the feature availability depends on the appliance model.
-{% endnote %}
-
-## Supported devices
-
-You can find general information about supported devices on the [Miele website](https://www.miele.com/developer/capabilities.html). The integration supports any Miele appliance connected to a Miele user account. Miele WiFiConn@ct appliances can be connected directly via a Wi-Fi router. Miele Zigbee appliances must use the Miele@home Gateway XGW3000.
-
-The appliance must be connected to the Miele CloudService by using the Miele app.
+- 监控电器的多个传感器，并基于这些传感器触发自动化。
+- 监控电器的程序状态。
+- 控制电器上的设置。
 
 {% note %}
-New generation washer/dryers and new generation vacuum cleaners:
-Endpoints for the new generations are not yet available and will be released in the fall of 2025.
+请注意，功能的可用性取决于电器型号。
 {% endnote %}
 
-## Prerequisites
+## 支持的设备
 
-Make sure that you have your username, password, and country available for your Miele account.
+您可以在 [Miele 网站](https://www.miele.com/developer/capabilities.html)上找到有关支持设备的常规信息。该集成支持任何已连接到 Miele 用户账户的 Miele 电器。Miele WiFiConn@ct 电器可以通过 Wi-Fi 路由器直接连接。Miele Zigbee 电器必须使用 Miele@home 网关 XGW3000。
 
-{% details "I have manually disabled My Home Assistant" %}
+电器必须通过 Miele 应用程序连接到 Miele CloudService。
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+{% note %}
+新一代洗烘一体机和新一代吸尘器：
+新一代产品的端点尚未提供，将于 2025 年秋季发布。
+{% endnote %}
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+## 前提条件
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`.
+请确保您已准备好 Miele 账户的用户名、密码和国家/地区。
+
+{% details "我已手动禁用 My Home Assistant" %}
+
+如果您的安装中没有 [My Home Assistant](/integrations/my)，
+您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
+
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
+
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。
 
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
 
-The integration configuration may ask for *Client ID* and *Client Secret*. See [Troubleshooting](/integrations/miele/#troubleshooting) below and [Application Credentials](/integrations/application_credentials) for more details.
+集成配置可能会要求输入 *Client ID* 和 *Client Secret*。详情请参阅下方的[故障排除](/integrations/miele/#troubleshooting)以及[应用程序凭据](/integrations/application_credentials)。
 
-## Supported functionality
+## 支持的功能
 
 {% note %}
 
-- The entities' availability depends on the appliance type and the generation of the product, and the appliance might not support all the entities for its type. Please refer to the product manual for details on implementation of specific functions.
-- Products from professional and semi-professional series are generally not supported due to the limitations in the Miele 3rd party API.
-- Some appliances don't report data while they are turned off, so corresponding entities will not appear in the Miele integration after loading until the appliances are turned on.
+- 实体的可用性取决于电器类型和产品代次，电器可能不支持其类型的所有实体。有关特定功能实现的详细信息，请参阅产品手册。
+- 由于 Miele 第三方 API 的限制，专业和半专业系列的产品通常不受支持。
+- 某些电器在关闭时不会报告数据，因此在电器开启之前，相应的实体在 Miele 集成加载后不会出现。
 {% endnote %}
 
-### Binary sensor
+### 二进制传感器
 
-{% details "List of binary sensors" %}
+{% details "二进制传感器列表" %}
 
-- **Operation state**:
-  - **Door**: Shows if the door on the appliance is open or closed.
-  - **Full remote control**: Shows the state of Full remote control feature on appliances that supports it.
-  - **Mobile start**: Shows the state of Mobile start feature on appliances that supports it.
-  - **Notification active**: Shows if there is a notification message active on the appliance. The API does not supply any information on the details of the notifications.
-  - **Problem**: Shows if there is an error message active on the appliance. The API does not supply any information on the details of the error.
-  - **Smart grid**: Shows the state of Smart grid feature on appliances that supports it.
+- **运行状态**：
+  - **门**：显示电器门是打开还是关闭。
+  - **完全远程控制**：显示支持该功能的电器上“完全远程控制”功能的状态。
+  - **移动启动**：显示支持该功能的电器上“移动启动”功能的状态。
+  - **通知激活**：显示电器上是否有活动的通知消息。API 不提供有关通知详情的任何信息。
+  - **故障**：显示电器上是否有活动的错误消息。API 不提供有关错误详情的任何信息。
+  - **智能电网**：显示支持该功能的电器上“智能电网”功能的状态。
 {% enddetails %}
 
-### Button
+### 按钮
 
-{% details "List of button entities" %}
+{% details "按钮实体列表" %}
 
-Button entities are used to control program progress in washing machines, dryers, dishwashers, robot vacuum cleaners, and others. The exact response to pressing a button can vary slightly between product models, but the result is usually intuitive. The API enables and disables the buttons according to the actual state of the appliance. Most appliances require you to manually activate mobile start or remote control mode.
+按钮实体用于控制洗衣机、干衣机、洗碗机、扫地机器人等的程序进度。按下按钮的确切响应可能因产品型号而略有不同，但结果通常很直观。API 会根据电器的实际状态启用或禁用按钮。大多数电器需要您手动激活移动启动或远程控制模式。
 
-- **Start**: Starts or resumes a program.
-- **Pause**: Pauses a program.
-- **Stop**: Stops a program.
-
-{% enddetails %}
-
-### Climate
-
-{% details "List of climate entities" %}
-
-Climate entities are used to control target temperatures in refrigerators, freezers, and wine cabinets. One, two, or three zones can be controlled depending on the capabilities of the appliance.
+- **启动**：启动或恢复程序。
+- **暂停**：暂停程序。
+- **停止**：停止程序。
 
 {% enddetails %}
 
-### Fan
+### 气候
 
-{% details "List of fan entities" %}
+{% details "气候实体列表" %}
 
-- **Fan**: The speed of extraction fans can be monitored and controlled in many models of cooker hoods and combined induction hobs with integrated extraction fans.
+气候实体用于控制冰箱、冷冻柜和酒柜的目标温度。根据电器的能力，可以控制一个、两个或三个区域。
 
 {% enddetails %}
 
-### Light
+### 风扇
 
-{% details "List of light entities" %}
+{% details "风扇实体列表" %}
 
-- **Light**: The light can be turned on and off in many models of ovens, cooker hoods, and wine cabinets.
-- **Ambient light**: Some models of cooker hoods have ambient light that can be turned on and off.
+- **风扇**：许多型号的抽油烟机以及带集成抽风功能的组合式电磁灶，其排风扇的速度可以被监控和控制。
+
 {% enddetails %}
 
-### Select
+### 灯
 
-{% details "List of select entities" %}
+{% details "灯实体列表" %}
 
-- **Mode**: Select operating mode for freezers and refrigerators. Available modes vary depending on appliance model.
+- **灯**：许多型号的烤箱、抽油烟机和酒柜的灯可以打开和关闭。
+- **氛围灯**：某些型号的抽油烟机具有可以打开和关闭的氛围灯。
 {% enddetails %}
 
-### Sensor
+### 选择
 
-{% details "List of sensors" %}
+{% details "选择实体列表" %}
 
-- **Operation state**:
-  - **Status**: Represents the current operation state of the device. The default entity name is just the appliance type. For example, "Dishwasher".
-  - **Program**: Shows the currently active program. On coffee machines, the program sensor also provides an extra state attribute `profile` to distinguish which profile is in use on the machine.
-  - **Program phase**: Shows the current phase in the running program.
-  - **Program type**: Shows the current program type.
-  - **Spin speed**: Shows the spin speed selected for the current washing machine program.
-  - **Energy consumption**: Shows the energy consumption during the current program cycle. The value will be reset after finishing the program.
-  - **Energy forecast**: Shows the forecast percentage of the maximum energy the program will consume for a given cycle.
-  - **Water consumption**: Shows the water consumption during the current program cycle. The value will be reset after finishing the program.
-  - **Water forecast**: Shows the forecast percentage of the maximum water the program will consume for a given cycle.
-  - **Temperature**: Represents the current temperature in refrigerators, freezers, and ovens. Entities are created for up to 3 zones depending on the device capabilities. For zones 2 and 3, the temperature sensor is dynamically created when the appliance is turned on and a valid value is reported.
-  - **Target temperature**: Shows the set target temperature for ovens and washing machines.
-  - **Core temperature**: Shows the core temperature of the food in ovens with an appropriate temperature probe. This sensor is dynamically created when the appliance is turned on, a program is started and the temperature probe is connected to the appliance.
-  - **Target core temperature**: Shows the set core target temperature for the food in ovens with an appropriate temperature probe. This sensor is dynamically created when the appliance is turned on, a program is started and the core target temperature is set on the device.
-  - **Drying step**: Shows the selected drying step on tumble dryers.
-  - **Elapsed time**: Shows the number of minutes that the current program has been running.
-  - **Remaining time**: Shows the estimated number of minutes remaining in the current program cycle. This value can fluctuate during a program cycle based on load dirtiness or water‑heating time.
-  - **Start in**: Shows the number of minutes until a delayed program start, if configured.
-  - **Start**: Shows the date and time when the program starts. If you've set a delayed start, it shows when the appliance will actually begin the cycle.
-  - **Finish**: Shows the estimated date and time when the program will finish. If you've set a delayed start, it shows when the appliance is expected to complete the cycle, including the delay time.
-  - **Plate**: Four to six sensors that show the current state of hob heating plates. The status mimics the display on the actual hob. For example, 0 is off, 5 is approximately 50% power, and "B" is power boost. Plates can only be monitored from Home Assistant, not controlled.
-  - **TwinDos level**: Two sensors displaying the remaining level in the detergent containers in applicable washing machines. If the device does not support this sensor, the value is shown as `Unknown`.
-  - **Descaling, degreasing, milk pipework cleaning cycles counter**: A set of sensors displaying the total number of cycles that the appliance has run. These sensors are available only for devices that support these maintenance programs (such as coffee machines or ovens with steam addition).
-  - **PowerDisk level**: A sensor displaying the remaining level in the detergent container in applicable dishwashers. If the device does not support this sensor, the value is shown as `Unknown`.
-  - **Rinse aid level**: A sensor displaying the remaining level in the rinse aid container in dishwashers.
-  - **Salt level**: A sensor displaying the remaining level in the salt container in dishwashers.
+- **模式**：为冷冻柜和冰箱选择运行模式。可用模式因电器型号而异。
 {% enddetails %}
 
-### Switch
+### 传感器
 
-{% details "List of switch entities" %}
+{% details "传感器列表" %}
 
-- **Power**: The Power switch has slightly different characteristics depending on the appliance model. For some devices, it works more or less as a traditional power switch, while it behaves like a wake-up/sleep toggle on others. The availability of the switch is controlled by the API, depending on the operational state of the appliance.
-- **Supercooling**: The switch controls Supercooling mode for refrigerators.
-- **Superfreezing**: The switch controls Superfreezing mode for freezers.
+- **运行状态**：
+  - **状态**：表示设备当前的运行状态。默认实体名称仅为电器类型。例如，“洗碗机”。
+  - **程序**：显示当前活动的程序。在咖啡机上，程序传感器还提供额外的状态属性 `profile`，用于区分机器上正在使用的配置文件。
+  - **程序阶段**：显示正在运行的程序中的当前阶段。
+  - **程序类型**：显示当前的程序类型。
+  - **脱水转速**：显示当前洗衣机程序所选的脱水转速。
+  - **能耗**：显示当前程序周期内的能耗。程序结束后该值将被重置。
+  - **能耗预测**：显示程序在给定周期内将消耗的最大能量的预测百分比。
+  - **水耗**：显示当前程序周期内的水耗。程序结束后该值将被重置。
+  - **水耗预测**：显示程序在给定周期内将消耗的最大水量的预测百分比。
+  - **温度**：表示冰箱、冷冻柜和烤箱中的当前温度。根据设备能力，最多会为 3 个区域创建实体。对于区域 2 和 3，温度传感器是在电器开启且报告了有效值时动态创建的。
+  - **目标温度**：显示烤箱和洗衣机设置的目标温度。
+  - **食物中心温度**：显示带有合适温度探针的烤箱中食物的中心温度。该传感器是在电器开启、程序启动且温度探针连接到电器时动态创建的。
+  - **目标食物中心温度**：显示带有合适温度探针的烤箱中食物设置的目标中心温度。该传感器是在电器开启、程序启动且在设备上设置了目标中心温度时动态创建的。
+  - **烘干程度**：显示滚筒干衣机上所选的烘干程度。
+  - **已运行时间**：显示当前程序已运行的分钟数。
+  - **剩余时间**：显示当前程序周期预计剩余的分钟数。该值在程序周期内可能会根据负载脏污程度或水加热时间而波动。
+  - **延迟启动**：显示延迟程序启动前的分钟数（如果已配置）。
+  - **开始**：显示程序开始的日期和时间。如果您设置了延迟启动，它将显示电器实际开始运行的时间。
+  - **结束**：显示程序预计结束的日期和时间。如果您设置了延迟启动，它将显示电器预计完成运行的时间（包括延迟时间）。
+  - **灶眼**：四到六个传感器，显示灶台加热灶眼的当前状态。其状态模拟实际灶台上的显示。例如，0 表示关闭，5 表示约 50% 功率，“B”表示强力加热。灶眼只能从 Home Assistant 进行监控，无法控制。
+  - **TwinDos 液位**：两个传感器，显示适用洗衣机中洗涤剂容器的剩余液位。如果设备不支持此传感器，该值将显示为 `Unknown`。
+  - **除垢、除脂、奶管清洁周期计数器**：一组传感器，显示电器已运行的总周期数。这些传感器仅适用于支持这些维护程序的设备（例如咖啡机或带蒸汽功能的烤箱）。
+  - **PowerDisk 液位**：一个传感器，显示适用洗碗机中洗涤剂容器的剩余液位。如果设备不支持此传感器，该值将显示为 `Unknown`。
+  - **亮碟剂液位**：一个传感器，显示洗碗机中亮碟剂容器的剩余液位。
+  - **盐液位**：一个传感器，显示洗碗机中盐容器的剩余液位。
 {% enddetails %}
 
-### Vacuum
+### 开关
 
-{% details "List of vacuum entities" %}
+{% details "开关实体列表" %}
 
-- **Robot vacuum cleaner**: Miele robot vacuum cleaners can be monitored and controlled to a limited extent. The device can be started, stopped, and paused. The fan speed can also be set.
+- **电源**：电源开关的特性因电器型号而略有不同。对于某些设备，它的工作方式与传统电源开关差不多，而在其他设备上则表现得像唤醒/休眠切换开关。开关的可用性由 API 根据电器的运行状态进行控制。
+- **超强制冷**：该开关控制冰箱的超强制冷模式。
+- **超强冷冻**：该开关控制冷冻柜的超强冷冻模式。
+{% enddetails %}
+
+### 吸尘器
+
+{% details "吸尘器实体列表" %}
+
+- **扫地机器人**：Miele 扫地机器人可以在有限程度上被监控和控制。设备可以启动、停止和暂停。风扇速度也可以设置。
 {% enddetails %}
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## 自动化示例
 
-Get started with these automation examples
+通过这些自动化示例开始使用
 
-### Send a notification when the appliance ends the program
+### 当电器结束程序时发送通知
 
-{% details "Example YAML configuration" %}
+{% details "YAML 配置示例" %}
 
 ```yaml
 alias: "Notify when program ends"
@@ -187,11 +185,11 @@ actions:
 ```
 {% enddetails %}
 
-### Set program and start washing machine
+### 设置程序并启动洗衣机
 
-Load your washing machine and manually activate mobile start or remote control mode on the machine.
+将衣物装入洗衣机，并在机器上手动激活移动启动或远程控制模式。
 
-{% details "Example YAML configuration" %}
+{% details "YAML 配置示例" %}
 
 ```yaml
 alias: "Wash cottons early in the morning"
@@ -207,65 +205,65 @@ actions:
 ```
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-This integration uses server-sent events from the Miele API to receive live updates from the appliances.
-When the configuration entry is loaded or after a streaming error (for example after disconnection), the integration will request all data (such as appliance info, available commands, programs, settings, and status) for all appliances.
+此集成使用来自 Miele API 的服务器发送事件来接收电器的实时更新。
+当配置条目被加载时或在流式传输错误之后（例如断开连接后），集成将请求所有电器的所有数据（例如电器信息、可用命令、程序、设置和状态）。
 
-## Known limitations
+## 已知限制
 
-- The Miele 3rd party API does not fully match the Miele app. Some programs, options, or settings available in the app may not be accessible or usable via the API.
-- This integration supports only one integration entry, as the Miele 3rd party API does not allow for the unique identification of an account.
+- Miele 第三方 API 与 Miele 应用程序并不完全一致。应用程序中可用的某些程序、选项或设置可能无法通过 API 访问或使用。
+- 此集成仅支持一个集成条目，因为 Miele 第三方 API 不允许对账户进行唯一标识。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Manual entry of authentication credentials" %}
+{% details "手动输入身份验证凭据" %}
 
-Follow these instructions if you are instructed to do so by a developer or by Miele support. It is not needed for normal use of the integration.
+如果您被开发人员或 Miele 支持团队指示这样做，请按照以下说明操作。正常使用该集成时无需这样做。
 
-- Visit [https://www.miele.com/developer](https://www.miele.com/f/com/en/register_api.aspx) and sign up for a developer account.
-- Enter an arbitrary name for your connection and the email of your login for the original Miele app.
-- On success, you will get an email with an activation link. Press the **Activate** button. Make note of the client ID and secret - you will need them for the next step.
-You may be prompted to create an [Application - The provided Miele User Account email address must be all lowercase; otherwise, it will result in authentication failures.
-- The password should not contain any special characters. Even though it works in the Miele app, it may not work with the API.
-- Allow a couple of minutes to get the activation email. All changes in the developer portal take a couple of minutes before the change is implemented. Save your credentials as you will need them later.
-
-{% enddetails %}
-
-{% details "Problem: Unavailable entities for a device" %}
-
-After reloading the Miele integration, the entities related to an appliance that used to be available are no longer available.
-
-Unavailable entities can have multiple causes:
-
-- The appliance is turned off. When it is turned off, the appliance is disconnected and the API does not retrieve information about the appliance.
-- The appliance is experiencing a network issue.
-- The Miele API is experiencing issues.
-
-To try to solve the above issues, follow these steps:
-
-1. Turn on the appliance and reload the Miele integration.
-2. If the appliance is turned on and the issue persists, check the network connection of the appliance and perform a soft reset on the appliance.
-3. If the issue persists, check the connection of the appliance with the Miele API by checking it in the Miele app.
-   1. Open the Miele app.
-   2. Go to the appliance that is experiencing the issue.
-   3. Press the cog-wheel to view more information.
-4. If everything is correct and the issue persists, contact Miele support.
-   - [Miele service and contact](https://www.miele.com/)
-   - [Miele developer Help & Support](https://www.miele.com/developer)
+- 访问 [https://www.miele.com/developer](https://www.miele.com/f/com/en/register_api.aspx) 并注册开发者账户。
+- 为您的连接输入任意名称，并输入用于原始 Miele 应用程序的登录邮箱。
+- 成功后，您将收到一封包含激活链接的电子邮件。点击 **Activate** 按钮。记下 client ID 和 secret——您在下一步中将需要它们。
+系统可能会提示您创建一个 [Application - 提供的 Miele 用户账户电子邮件地址必须全部为小写；否则，将导致身份验证失败。
+- 密码不应包含任何特殊字符。即使它在 Miele 应用程序中有效，也可能无法与 API 一起使用。
+- 请等待几分钟以收到激活电子邮件。开发者门户中的所有更改都需要几分钟时间才能生效。请保存您的凭据，因为稍后您将需要它们。
 
 {% enddetails %}
 
-{% details "Problem: Program or program phase is unknown" %}
+{% details "问题：设备的实体不可用" %}
 
-The most common cause is that the code presented by the API is unknown to the integration. Details of the missing code can be found in the Home Assistant log or in the diagnostic file. Please open an issue on GitHub with the details from the logs. Please also include information on the program or program phase that was active when the message occurred.
+重新加载 Miele 集成后，与某个电器相关的实体之前可用，但现在不再可用。
 
-Unknown can also be displayed if the state is reported as unknown by the API, usually caused by a temporary malfunction in the cloud service.
+实体不可用可能有多种原因：
+
+- 电器已关闭。当电器关闭时，它会断开连接，API 无法检索有关该电器的信息。
+- 电器遇到网络问题。
+- Miele API 出现问题。
+
+要尝试解决上述问题，请按照以下步骤操作：
+
+1. 打开电器并重新加载 Miele 集成。
+2. 如果电器已开启但问题仍然存在，请检查电器的网络连接并对电器执行软重置。
+3. 如果问题仍然存在，请通过在 Miele 应用程序中检查来确认电器与 Miele API 的连接。
+   1. 打开 Miele 应用程序。
+   2. 前往出现问题的电器。
+   3. 按齿轮图标查看更多信息。
+4. 如果一切正常但问题仍然存在，请联系 Miele 支持团队。
+   - [Miele 服务与联系](https://www.miele.com/)
+   - [Miele 开发者帮助与支持](https://www.miele.com/developer)
 
 {% enddetails %}
 
-## Removing the integration
+{% details "问题：程序或程序阶段未知" %}
 
-This integration follows standard integration removal.
+最常见的原因是集成无法识别 API 呈现的代码。缺失代码的详细信息可以在 Home Assistant 日志或诊断文件中找到。请在 GitHub 上使用日志中的详细信息提交 issue。还请提供消息出现时处于活动状态的程序或程序阶段的相关信息。
+
+如果 API 报告状态为未知，也可能显示为未知，这通常是由云服务的临时故障引起的。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

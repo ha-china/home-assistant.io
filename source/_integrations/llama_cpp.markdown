@@ -1,106 +1,106 @@
 ---
-description: Instructions on how to integrate llama.cpp (and other OpenAI-compatible servers) as a conversation agent.
+description: 关于如何将 llama.cpp（及其他 OpenAI 兼容服务器）集成为对话代理的说明。
 ha_release: 2026.8
 ha_domain: llama_cpp
 related:
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 向语音助手公开实体
   - docs: /voice_control/assist_create_open_ai_personality/
-    title: Create an AI personality
+    title: 创建 AI 个性
 ---
 
-The **llama.cpp** {% term integration %} allows you to use a local or remote server that implements the OpenAI-compatible chat completions API as a conversation agent in Home Assistant.
+**llama.cpp** {% term integration %} 集成允许您使用实现了 OpenAI 兼容聊天补全 API 的本地或远程服务器，作为 Home Assistant 中的对话代理。
 
-This integration lets you connect with self-hosted models running on servers such as llama.cpp, llama-cpp-python, vLLM, DeepSeek, or other compatible API backends.
+此集成可让您连接运行在 llama.cpp、llama-cpp-python、vLLM、DeepSeek 或其他兼容 API 后端等服务器上的自托管模型。
 
 {% note %}
-If you are using Ollama, you should prefer the official [Ollama](/integrations/ollama/) integration.
+如果您使用的是 Ollama，建议优先使用官方的 [Ollama](/integrations/ollama/) 集成。
 {% endnote %}
 
 {% note %}
-If you are using OpenRouter, you should prefer the official [OpenRouter](/integrations/open_router/) integration.
+如果您使用的是 OpenRouter，建议优先使用官方的 [OpenRouter](/integrations/open_router/) 集成。
 {% endnote %}
 
-Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you information about your devices and control them.
+控制 Home Assistant 是通过向 AI 提供**设备控制**工具集来实现的。您可以在 {% my voice_assistants title="exposed entities page" %} 中控制它可以访问哪些设备和实体。AI 可以为您提供设备信息并控制它们。
 
-When you talk to a llama.cpp conversation agent through an {% term assistant %}, Home Assistant first checks your [sentence triggers](/triggers/conversation/). If one of them matches, the sentence trigger answers, and the conversation agent doesn't get the sentence. Sentence triggers don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
+当您通过 {% term assistant %} 助手与 llama.cpp 对话代理交谈时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器进行回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，它们也不会运行。
 
-## Prerequisites
+## 前提条件
 
-This integration requires an external server running an OpenAI-compatible API. Standard examples of compatible servers and their typical URLs include:
+此集成需要一个运行 OpenAI 兼容 API 的外部服务器。兼容服务器及其典型 URL 的标准示例包括：
 
-- **llama.cpp**: Running on `http://localhost:8080/v1` or another port of your choosing. See the [llama.cpp quick start guide](https://github.com/ggml-org/llama.cpp/tree/master#quick-start) for more details.
-- **llama-cpp-python**: Running on `http://localhost:8000/v1` or another port of your choosing. See the [llama-cpp-python installation guide](https://llama-cpp-python.readthedocs.io/en/latest/#installation) for more details.
-- **vLLM**: Running on `http://localhost:8000/v1` or another port of your choosing. See the [vLLM installation guide](https://docs.vllm.ai/en/latest/getting_started/installation/) for more details.
-- **LM Studio**: Running on `http://localhost:1234/v1` after you start the server in LM Studio. If Home Assistant runs on another device, turn on **Serve on Local Network** in LM Studio and use the IP address of that computer instead of `localhost`. See the [LM Studio OpenAI compatibility guide](https://lmstudio.ai/docs/developer/openai-compat) for more details.
-- **DeepSeek**: Using the cloud API URL `https://api.deepseek.com`.
+- **llama.cpp**：运行在 `http://localhost:8080/v1` 或您选择的其他端口上。详情请参阅 [llama.cpp 快速入门指南](https://github.com/ggml-org/llama.cpp/tree/master#quick-start)。
+- **llama-cpp-python**：运行在 `http://localhost:8000/v1` 或您选择的其他端口上。详情请参阅 [llama-cpp-python 安装指南](https://llama-cpp-python.readthedocs.io/en/latest/#installation)。
+- **vLLM**：运行在 `http://localhost:8000/v1` 或您选择的其他端口上。详情请参阅 [vLLM 安装指南](https://docs.vllm.ai/en/latest/getting_started/installation/)。
+- **LM Studio**：在 LM Studio 中启动服务器后，运行在 `http://localhost:1234/v1`。如果 Home Assistant 运行在另一台设备上，请在 LM Studio 中开启 **Serve on Local Network**，并使用该计算机的 IP 地址代替 `localhost`。详情请参阅 [LM Studio OpenAI 兼容性指南](https://lmstudio.ai/docs/developer/openai-compat)。
+- **DeepSeek**：使用云端 API URL `https://api.deepseek.com`。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "The base URL of your running OpenAI-compatible server. For example, `http://localhost:8080/v1`."
+  description: "您运行的 OpenAI 兼容服务器的基础 URL。例如，`http://localhost:8080/v1`。"
 API key:
-  description: "The API key to use when connecting to the server. This is optional if your server does not require authentication."
+  description: "连接到服务器时使用的 API 密钥。如果您的服务器不需要身份验证，则此项可选。"
 {% endconfiguration_basic %}
 
-Once the connection is established, you will be prompted to select the chat model to use.
+连接建立后，系统将提示您选择要使用的聊天模型。
 
 {% include integrations/option_flow.md %}
 
-The conversation agent has the following configuration options:
+对话代理具有以下配置选项：
 
 {% configuration_basic %}
 Instructions:
-  description: "Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/)."
+  description: "关于 AI 应如何响应您的请求的指令。使用 [Home Assistant Templating](/docs/templating/) 编写。"
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
+  description: "**设备控制**仅访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅对管理员有效，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。"
 Recommended model settings:
-  description: "Select whether to use recommended model settings. If enabled, default values are used for max tokens, temperature, and top P."
+  description: "选择是否使用推荐的模型设置。如果启用，最大 token 数、温度和 top P 将使用默认值。"
 {% endconfiguration_basic %}
 
-If you choose not to use the recommended settings, you can configure the following options:
+如果您选择不使用推荐设置，则可以配置以下选项：
 
 {% configuration_basic %}
 Model:
-  description: "The language model used for text generation."
+  description: "用于文本生成的语言模型。"
 Maximum tokens to return in response:
-  description: "The maximum number of tokens that the AI model should generate in its completion of the prompt."
+  description: "AI 模型在完成提示时应生成的最大 token 数。"
 Temperature:
-  description: "A value that determines the level of creativity and risk-taking the model should use when generating text. A higher temperature means the model is more likely to generate unexpected results, while a lower temperature results in more deterministic results."
+  description: "决定模型在生成文本时应采用的创造性和冒险程度的值。温度越高，模型越有可能生成意想不到的结果；温度越低，结果则越具确定性。"
 Top P:
-  description: "An alternative to temperature, top P determines the proportion of the most likely word choices the model should consider when generating text."
+  description: "温度的替代方案，top P 决定模型在生成文本时应考虑的最可能的词语选择的比例。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **llama.cpp** integration provides the following entities:
+**llama.cpp** 集成提供以下实体：
 
-- **Conversation agent**: A conversation agent that can handle text-based queries, respond to requests, and control Home Assistant devices when configured to do so
+- **对话代理**：一个可以处理基于文本的查询、响应请求，并在配置后控制 Home Assistant 设备的对话代理
 
-## Known limitations
+## 已知限制
 
-This integration requires an external server that implements the OpenAI-compatible chat completions API. Features that depend on specific proprietary API properties (such as billing or usage tracking) are not supported.
+此集成需要一个实现了 OpenAI 兼容聊天补全 API 的外部服务器。依赖于特定专有 API 属性的功能（例如计费或用量跟踪）不受支持。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect to the server
+### 无法连接到服务器
 
-#### Symptom: Connection failed or timed out during setup
+#### 症状：设置期间连接失败或超时
 
-When configuring the integration, you receive a connection error.
+在配置集成时，您收到连接错误。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Confirm the server is running and reachable from the Home Assistant host.
-2. Verify that the URL contains the correct protocol (HTTP or HTTPS), hostname, port, and path (such as `/v1`).
-3. Ensure any firewall or network settings do not block connections between Home Assistant and the server.
-4. If authentication is required, verify that the API key is correct.
+1. 确认服务器正在运行，并且可以从 Home Assistant 主机访问。
+2. 验证 URL 包含正确的协议（HTTP 或 HTTPS）、主机名、端口和路径（例如 `/v1`）。
+3. 确保任何防火墙或网络设置不会阻止 Home Assistant 与服务器之间的连接。
+4. 如果需要身份验证，请验证 API 密钥是否正确。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

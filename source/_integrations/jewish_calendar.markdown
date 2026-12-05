@@ -1,138 +1,138 @@
 ---
-description: Instructions on integrating the Jewish Calendar integration within Home Assistant.
+description: 在 Home Assistant 中集成犹太历（Jewish Calendar）集成的说明。
 ha_release: 0.79
 ha_domain: jewish_calendar
 ---
 
-The **Jewish Calendar** {% term integration %} exposes Jewish calendar information through multiple sensors.
+**犹太历（Jewish Calendar）**{% term integration %}通过多个传感器提供犹太历信息。
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Language:
-  description: The language to be used for textual sensors in Hebrew (א' תשרי תשע"ט) or English characters (1 Tishrei 5779). Valid options are `english` and `hebrew`. Default value is `english`.
+  description: 用于希伯来字符（א' תשרי תשע"ט）或英文字符（1 Tishrei 5779）的文本传感器所使用的语言。有效选项为 `english` 和 `hebrew`。默认值为 `english`。
 
 Diaspora:
-  description: Consider the location as diaspora (חוץ לארץ) for calculation of the weekly portion and holidays. By default it will consider the location as Israel (One day Yom Tov), setting it to true will show a second day Yom Tov.
+  description: 在计算每周读经篇目和节日时，将所在位置视为流散地（חוץ לארץ）。默认情况下会将位置视为以色列（一天 Yom Tov），设置为 true 则会显示第二天的 Yom Tov。
 
 Latitude, Longitude, Time Zone and Elevation:
-  description: Allows you to override the default location information provided by Home Assistant for the calculations.
+  description: 允许您覆盖 Home Assistant 提供的默认位置信息以用于计算。
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Minutes before sunset for candle lighting:
-  description: How many minutes before sunset is considered candle-lighting time. In Israel, this is usually 20, 30, or 40 minutes depending on your location. Outside of Israel, it's customary to use either 18 or 24. *The default is set to 18 minutes.*
+  description: 日落前多少分钟被视为点烛时间。在以色列，通常为 20、30 或 40 分钟，具体取决于您所在的位置。在以色列以外，习惯上使用 18 或 24。*默认设置为 18 分钟。*
 
 Minutes after sunset for Havdalah:
-  description: By default havdalah time is considered the moment the sun is 8.5 degrees below the horizon. By specifying this offset, havdalah time will be calculated as a static time offset relative to sunset.
+  description: 默认情况下，Havdalah 时间被视为太阳位于地平线以下 8.5 度的时刻。通过指定此偏移量，Havdalah 时间将计算为相对于日落的固定时间偏移。
 
 Daily events to display:
-  description: Select which daily events should appear in the daily events calendar. By default, the Hebrew date, sunrise, sunset, and nightfall are displayed.
+  description: 选择应在每日事件日历中显示的每日事件。默认显示希伯来历日期、日出、日落和天黑。
 
 Learning schedule to display:
-  description: Select which learning schedules should appear in the learning schedule calendar. Currently, Daf Yomi is the only available option.
+  description: 选择应在学习日程日历中显示的学习日程。目前，Daf Yomi 是唯一可用的选项。
 
 Yearly events to display:
-  description: Select which yearly events should appear in the yearly events calendar. By default, holidays, Torah portion, candle lighting, and Havdalah are displayed. You can also add the Omer count.
+  description: 选择应在年度事件日历中显示的年度事件。默认显示节日、每周读经篇目、点烛和 Havdalah。您还可以添加数算俄梅珥（Omer count）。
 {% endconfiguration_basic %}
 
-## Calendars
+## 日历
 
-The **Jewish Calendar** {% term integration %} provides three calendar entities, each focusing on a different type of Jewish calendar event. You can customize which event types are displayed in each calendar through the integration's configuration options.
+**犹太历（Jewish Calendar）**{% term integration %}提供三个日历实体（entity），每个日历侧重于不同类型的犹太历事件。您可以通过集成的配置选项自定义每个日历中显示的事件类型。
 
-### Daily events
+### 每日事件
 
-The daily events calendar shows time-based events that occur every day, such as the Hebrew date and halachic prayer times. The following event types can be configured:
+每日事件日历显示每天发生的基于时间的事件，例如希伯来历日期和哈拉卡（halachic）祈祷时间。可以配置以下事件类型：
 
-- **Hebrew date**: The Hebrew date for each day (for example, "1 Tishrei 5779")
-- **Alot Hashachar**: Halachic dawn
-- **Netz Hachama**: Halachic sunrise
-- **Sof Zman Shema (Gr"A)**: Latest time for Shema according to the Gr"a
-- **Sof Zman Shema (Mg"A)**: Latest time for Shema according to the Mg"A
-- **Sof Zman Tefilla (Gr"A)**: Latest time for Tefilla according to the Gr"a
-- **Sof Zman Tefilla (Mg"A)**: Latest time for Tefilla according to the Mg"A
-- **Chatzot Hayom**: Halachic midday
-- **Mincha Gedola**: Earliest time for Mincha
-- **Mincha Ketana**: Preferable time for Mincha
-- **Plag Hamincha**: Plag Hamincha
-- **Shkia**: Sunset
-- **T'set Hakochavim**: Nightfall
+- **Hebrew date**：每天的希伯来历日期（例如，“1 Tishrei 5779”）
+- **Alot Hashachar**：哈拉卡黎明
+- **Netz Hachama**：哈拉卡日出
+- **Sof Zman Shema (Gr"A)**：根据 Gr"a 计算的诵读 Shema 的最晚时间
+- **Sof Zman Shema (Mg"A)**：根据 Mg"A 计算的诵读 Shema 的最晚时间
+- **Sof Zman Tefilla (Gr"A)**：根据 Gr"a 计算的 Tefilla 的最晚时间
+- **Sof Zman Tefilla (Mg"A)**：根据 Mg"A 计算的 Tefilla 的最晚时间
+- **Chatzot Hayom**：哈拉卡正午
+- **Mincha Gedola**：Mincha 的最早时间
+- **Mincha Ketana**：Mincha 的较佳时间
+- **Plag Hamincha**：Plag Hamincha
+- **Shkia**：日落
+- **T'set Hakochavim**：天黑（夜幕降临）
 
-By default, the Hebrew date, sunrise (Netz Hachama), sunset (Shkia), and nightfall (T'set Hakochavim) are displayed.
+默认显示希伯来历日期、日出（Netz Hachama）、日落（Shkia）和天黑（T'set Hakochavim）。
 
-### Learning schedule
+### 学习日程
 
-The learning schedule calendar shows daily study schedules. This calendar is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and can be enabled through the entity settings. The following event types can be configured:
+学习日程日历显示每日学习日程。此日历[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以通过实体设置启用。可以配置以下事件类型：
 
-- **Daf Yomi**: The daily Talmud study page according to the Daf Yomi cycle
+- **Daf Yomi**：根据 Daf Yomi 周期进行的每日塔木德学习页面
 
-### Yearly events
+### 年度事件
 
-The yearly events calendar shows events tied to the Jewish calendar year, such as holidays and the weekly Torah portion. The following event types can be configured:
+年度事件日历显示与犹太历年相关的事件，例如节日和每周读经篇目。可以配置以下事件类型：
 
-- **Jewish holidays**: Jewish holidays, including Rosh Hashana, Yom Kippur, Sukkot, Chanukah, Purim, Pesach, Shavuot, and more
-- **Torah portion**: The weekly Torah portion (Parshat Hashavua)
-- **Omer count**: The daily Omer count during the 49 days between Pesach and Shavuot
-- **Candle lighting**: Timed events for Shabbat and holiday candle lighting based on your location and configured offset
-- **Havdalah**: Timed events for Shabbat and holiday Havdalah based on your location and configured offset
+- **Jewish holidays**：犹太节日，包括 Rosh Hashana、Yom Kippur、Sukkot、Chanukah、Purim、Pesach、Shavuot 等
+- **Torah portion**：每周读经篇目（Parshat Hashavua）
+- **Omer count**：在 Pesach 和 Shavuot 之间的 49 天内每日数算俄梅珥
+- **Candle lighting**：根据您的位置和配置的偏移量计算的安息日和节日点烛时间事件
+- **Havdalah**：根据您的位置和配置的偏移量计算的安息日和节日 Havdalah 时间事件
 
-By default, holidays, Torah portion, candle lighting, and Havdalah are displayed. The Omer count can be added through the configuration options.
+默认显示节日、每周读经篇目、点烛和 Havdalah。数算俄梅珥可以通过配置选项添加。
 
-## Sensor list
+## 传感器列表
 
-### Data sensors
+### 数据传感器
 
-- `date`: Shows the hebrew date for today.
-- `parshat_hashavua`: Shows the weekly portion (parshat hashavu'a - פרשת השבוע)
-- `holiday`: If it is a holiday, shows the name of the holiday _(see below for more info)_.
-- `day_of_the_omer`: An integer sensor indicating the day of the Omer (1-49) or 0 if it is not currently the Omer.
-- `daf_yomi`: Shows the date's daf yomi page.
+- `date`：显示今天的希伯来历日期。
+- `parshat_hashavua`：显示每周读经篇目（parshat hashavu'a - פרשת השבוע）
+- `holiday`：如果是节日，则显示节日名称 _（更多信息见下文）_。
+- `day_of_the_omer`：一个整数传感器，指示俄梅珥数算的第几天（1-49），如果当前不是数算俄梅珥期间则为 0。
+- `daf_yomi`：显示当天的 daf yomi 页面。
 
-### Time sensors
+### 时间传感器
 
-*Note: Due to the variety of rabbinic opinions on calculating the different times, we do not take any responsibility for your religious reliance upon these calculations.*
+*注意：由于拉比们对计算不同时间的观点各异，我们对您在宗教事务上依赖这些计算不承担任何责任。*
 
-Time sensor states are represented as ISO8601 formatted *UTC time*.
+时间传感器的状态以 ISO8601 格式的 *UTC 时间* 表示。
 
-- `alot_hashachar`: First light of dawn (Alot Hashachar - עלות השחר)
-- `talit_and_tefillin`: Earliest time for tallit and tefillin (Misheyakir - משיכיר)
-- `hanetz_hachama`: Earliest time for Shacharit (Hanetz Hachama - הנץ החמה)
-- `latest_time_for_shma_gr_a`: Last time for the reading of the Shma according to the Gr"a.
-- `latest_time_for_shma_mg_a`: Last time for the reading of the Shma according to the MG"A.
-- `latest_time_for_tefilla_gr_a`: Last time for full shacharit according to the Gr"a.
-- `latest_time_for_tefilla_mg_a`: Last time for full shacharit according to the MG"A.
-- `chatzot_hayom`: Half way through the day (Chatzot Hayom - חצות היום)
-- `mincha_gedola`: Earliest time for Mincha (Mincha Gedola - מנחה גדולה)
-- `mincha_ketana`: Preferable earliest time for Mincha (Mincha Ketana - מנחה קטנה)
-- `plag_hamincha`: Time of the Plag Hamincha (פלג המנחה)
-- `shkia`: Sunset (Shkiya - שקיעה)
-- `t_set_hakochavim`: Time at which the first stars are visible (Tseit Hakochavim - צאת הכוכבים)
-- `t_set_hakochavim_3_stars`: Time at which 3 stars are visible, mostly used for Havdalah
-- `upcoming_shabbat_candle_lighting`: The time of candle lighting for either the current Shabbat (if it is currently Shabbat) or the immediately upcoming Shabbat.
-- `upcoming_shabbat_havdalah`: The time of havdalah for either the current Shabbat (if it is currently Shabbat) or the immediately upcoming Shabbat. If it is currently a three-day holiday, this value *could* be None (that is, if a holiday is Sat./Sun./Mon. and it's Saturday, there will be no `shabbat_havdalah` value. See comments in hdate library for details.)
-- `upcoming_candle_lighting`: The time of candle lighting for either the current Shabbat OR Yom Tov, or the immediately upcoming Shabbat OR Yom Tov. If, for example, today is Sunday, and Rosh Hashana is Monday night through Wednesday night, this reports the candle lighting for Rosh Hashana on Monday night. This avoids a situation of triggering pre-candle-lighting automations while it is currently Yom Tov. To always get the Shabbat times, use the `upcoming_shabbat_candle_lighting` sensor.
-- `upcoming_havdalah`: The time of havdalah for either the current Shabbat OR Yom Tov, or the immediately upcoming Shabbat OR Yom Tov. If, for example, today is Sunday, and Rosh Hashana is Monday night through Wednesday night, this reports the havdalah for Rosh Hashana on Wednesday night. To always get the Shabbat times, use the `upcoming_shabbat_havdalah` sensor.
+- `alot_hashachar`：黎明的第一缕光（Alot Hashachar - עלות השחר）
+- `talit_and_tefillin`：佩戴 tallit 和 tefillin 的最早时间（Misheyakir - משיכיר）
+- `hanetz_hachama`：Shacharit 的最早时间（Hanetz Hachama - הנץ החמה）
+- `latest_time_for_shma_gr_a`：根据 Gr"a 计算的诵读 Shma 的最晚时间。
+- `latest_time_for_shma_mg_a`：根据 MG"A 计算的诵读 Shma 的最晚时间。
+- `latest_time_for_tefilla_gr_a`：根据 Gr"a 计算的完整 shacharit 的最晚时间。
+- `latest_time_for_tefilla_mg_a`：根据 MG"A 计算的完整 shacharit 的最晚时间。
+- `chatzot_hayom`：一天的中点（Chatzot Hayom - חצות היום）
+- `mincha_gedola`：Mincha 的最早时间（Mincha Gedola - מנחה גדולה）
+- `mincha_ketana`：Mincha 的较佳最早时间（Mincha Ketana - מנחה קטנה）
+- `plag_hamincha`：Plag Hamincha 的时间（פלג המנחה）
+- `shkia`：日落（Shkiya - שקיעה）
+- `t_set_hakochavim`：第一颗星星可见的时间（Tseit Hakochavim - צאת הכוכבים）
+- `t_set_hakochavim_3_stars`：三颗星星可见的时间，主要用于 Havdalah
+- `upcoming_shabbat_candle_lighting`：当前安息日（如果当前是安息日）或即将到来的安息日的点烛时间。
+- `upcoming_shabbat_havdalah`：当前安息日（如果当前是安息日）或即将到来的安息日的 Havdalah 时间。如果当前是三天的节日，此值*可能*为 None（即，如果节日是周六/周日/周一，而今天是周六，则将没有 `shabbat_havdalah` 值。详情请参阅 hdate 库中的注释。）
+- `upcoming_candle_lighting`：当前安息日或 Yom Tov，或即将到来的安息日或 Yom Tov 的点烛时间。例如，如果今天是周日，而 Rosh Hashana 是周一晚上至周三晚上，则此传感器报告的是周一晚上 Rosh Hashana 的点烛时间。这避免了在当前是 Yom Tov 期间触发点烛前自动化（automation）的情况。要始终获取安息日时间，请使用 `upcoming_shabbat_candle_lighting` 传感器。
+- `upcoming_havdalah`：当前安息日或 Yom Tov，或即将到来的安息日或 Yom Tov 的 Havdalah 时间。例如，如果今天是周日，而 Rosh Hashana 是周一晚上至周三晚上，则此传感器报告的是周三晚上 Rosh Hashana 的 Havdalah 时间。要始终获取安息日时间，请使用 `upcoming_shabbat_havdalah` 传感器。
 
-### Binary sensors
+### 二进制传感器
 
-- `issur_melacha_in_effect`: A boolean sensor indicating if melacha is currently not permitted. The value is _on_ when it is currently Shabbat or Yom Tov and _off_ otherwise.
-- `erev_shabbat_hag`: A boolean sensor indicating that there is an upcoming Shabbat or Hag.
-- `motzei_shabbat_hag`: A boolean sensor indicating that Shabbat or Hag has ended.
+- `issur_melacha_in_effect`：一个布尔传感器，指示当前是否禁止 melacha。当前是安息日或 Yom Tov 时值为 _on_，否则为 _off_。
+- `erev_shabbat_hag`：一个布尔传感器，指示即将到来的是安息日或节日（Hag）。
+- `motzei_shabbat_hag`：一个布尔传感器，指示安息日或节日（Hag）已经结束。
 
-### Holiday sensor
+### 节日传感器
 
-The holiday sensor includes 2 attributes: *type*, and *id*.
+节日传感器包含 2 个属性：*type* 和 *id*。
 
-The *id* is useful for automations so they're not language-dependent.
+*id* 对于自动化非常有用，因为它不依赖于语言。
 
-On Rosh Chodesh Tevet, which always falls on Chanukah, the sensor will report both values: "Rosh Chodesh, Chanukah".
+在 Rosh Chodesh Tevet（它总是落在 Chanukah 期间），传感器将报告两个值："Rosh Chodesh, Chanukah"。
 
-In Israel, on the 30th of Shvat, the sensor will report: "Rosh Chodesh, Family day". On the 22nd of Tishrei it will report: "Shmini Atzeret, Simchat Torah".
+在以色列，在 Shvat 月 30 日，传感器将报告："Rosh Chodesh, Family day"。在 Tishrei 月 22 日，它将报告："Shmini Atzeret, Simchat Torah"。
 
-The following is the list of holidays the sensor knows about with their selected type:
+以下是传感器已知的节日列表及其选定的类型：
 
 | ID                   | English                    | Hebrew                | Type                      |
 |----------------------|----------------------------|-----------------------|---------------------------|

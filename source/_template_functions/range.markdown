@@ -1,7 +1,7 @@
 ---
-title: "Generate a number sequence: range"
+title: "生成数字序列：range"
 function_name: "range"
-description: "Generates a sequence of numbers, like Python's range(). Commonly used for looping a specific number of times."
+description: "生成一个数字序列，类似于 Python 的 range()。常用于循环特定次数。"
 available_as:
   - function
 category: functional
@@ -13,9 +13,9 @@ related_functions:
   - random
 ---
 
-The `range` template function generates a sequence of numbers. It works just like Python's built-in `range()` function. You can call it with only a stop value to get numbers from 0 up to (but not including) that value, or provide start, stop, and step values for full control over the sequence.
+`range` 模板函数用于生成一个数字序列。它的用法与 Python 内置的 `range()` 函数完全相同。你可以只传入一个结束值，得到从 0 开始到（但不包含）该值的数字，也可以提供起始值、结束值和步长值，以完全控制序列的生成。
 
-This is one of the most commonly used functions in Home Assistant templates, especially when you need to loop a specific number of times or generate a series of numbered values. For example, you might want to check a set of numbered entities, repeat an action a certain number of times, or build a list of values at regular intervals. Since `range` produces values lazily, you may need to pipe it through `| list` to see the full output.
+这是 Home Assistant 模板中最常用的函数之一，尤其当你需要循环特定次数或生成一系列带编号的值时。例如，你可能想检查一组带编号的实体、重复某个动作一定次数，或按固定间隔构建一个值列表。由于 `range` 是惰性生成值的，你可能需要通过 `| list` 管道来查看完整输出。
 
 {% include template_functions/usage.md %}
 
@@ -39,76 +39,76 @@ range(
 ) -> generator[int]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 start:
   description: >
-    The starting number of the sequence. Defaults to `0` when only a stop value is given.
+    序列的起始数字。当只给出结束值时，默认为 `0`。
   required: false
   default: "0"
   type: integer
 stop:
   description: >
-    The end of the sequence. The stop value is not included in the output.
+    序列的结束。结束值不包含在输出中。
   required: true
   type: integer
 step:
   description: >
-    The increment between each number in the sequence. Defaults to `1`. Can be negative to count downward.
+    序列中每个数字之间的增量。默认为 `1`。可以为负数以向下计数。
   required: false
   default: "1"
   type: integer
 {% endfunction_parameters %}
 
-## Specifying start and stop
+## 指定起始值和结束值
 
-Generate numbers starting from a value other than 0.
+生成从 0 以外的某个值开始的数字。
 
 {% example %}
 template: '{{ range(1, 6) | list }}'
-title: Numbers 1 through 5
+title: 数字 1 到 5
 type: list
 output: "[1, 2, 3, 4, 5]"
 {% endexample %}
 
-## Using a step value
+## 使用步长值
 
-Generate every other number or count in custom increments.
+以自定义增量生成每隔一个数字的序列。
 
 {% example %}
 template: '{{ range(0, 10, 2) | list }}'
-title: Even numbers under 10
+title: 10 以下的偶数
 type: list
 output: "[0, 2, 4, 6, 8]"
 {% endexample %}
 
-## Counting downward
+## 向下计数
 
-Use a negative step to count backward.
+使用负步长进行反向计数。
 
 {% example %}
 template: '{{ range(5, 0, -1) | list }}'
-title: Countdown
+title: 倒计时
 type: list
 output: "[5, 4, 3, 2, 1]"
 {% endexample %}
 
-## Good to know
+## 需要知道
 
-- The stop value is exclusive, so `range(1, 5)` produces `1, 2, 3, 4`.
-- Add [`| list`](/template-functions/list/) to materialize the range for length checks or printing. A generator cannot be reused.
-- A negative step is required to count down. `range(5, 0)` with the default step returns an empty sequence.
+- 结束值是排他的，因此 `range(1, 5)` 会生成 `1, 2, 3, 4`。
+- 添加 [`| list`](/template-functions/list/) 以将 range 具体化，用于长度检查或打印。生成器无法重复使用。
+- 向下计数需要负步长。使用默认步长的 `range(5, 0)` 会返回空序列。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check a set of numbered entities
+### 检查一组带编号的实体
 
-Loop through a series of numbered {% term sensors %} to find which are active.
+遍历一系列带编号的 {% term sensors %}，找出哪些处于活动状态。
 
 {% example %}
 template: |
@@ -124,9 +124,9 @@ output: |
   Zone 4 is active
 {% endexample %}
 
-### Count open windows
+### 统计打开的窗户
 
-Use `range` with a [`namespace`](/template-functions/namespace/) to count how many numbered window sensors are open.
+将 `range` 与 [`namespace`](/template-functions/namespace/) 结合使用，统计有多少个带编号的窗户传感器处于打开状态。
 
 {% example %}
 template: |
@@ -141,9 +141,9 @@ type: string
 output: "2 windows open"
 {% endexample %}
 
-### Build a percentage bar
+### 构建百分比条
 
-Create a text-based progress indicator from a sensor value.
+根据传感器数值创建基于文本的进度指示器。
 
 {% example %}
 template: |

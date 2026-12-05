@@ -1,7 +1,7 @@
 ---
-title: "Filter items by attribute test: selectattr"
+title: "按属性筛选条目的测试：selectattr"
 function_name: "selectattr"
-description: "Filters a list, keeping only items where a specified attribute passes a test."
+description: "筛选列表，仅保留指定属性通过测试的条目。"
 available_as:
   - filter
 category: collection
@@ -16,9 +16,9 @@ related_functions:
   - expand
 ---
 
-The `selectattr` filter iterates over a list of objects and keeps only those where a specified attribute passes a given test. It is the attribute-based counterpart of [`select`](/template-functions/select/): while [`select`](/template-functions/select/) tests the item itself, `selectattr` tests an attribute of each item.
+`selectattr` 过滤器遍历对象列表，仅保留指定属性通过给定测试的条目。它是 [`select`](/template-functions/select/) 的基于属性的对应版本：[`select`](/template-functions/select/) 测试条目本身，而 `selectattr` 测试每个条目的属性。
 
-This is one of the most frequently used filters in Home Assistant templates. It is the primary way to filter {% term entity %} state objects returned by [`expand`](/template-functions/expand/). You can filter lights that are on, sensors above a threshold, devices in a specific area, or entities matching any condition based on their attributes. It is incredibly versatile and appears in the vast majority of templates that work with entity collections.
+这是 Home Assistant 模板中最常用的过滤器之一。它是筛选 [`expand`](/template-functions/expand/) 返回的 {% term entity %} 状态对象的主要方式。你可以筛选已开启的灯、超过阈值的传感器、特定区域中的设备，或根据属性匹配任意条件的实体。它非常灵活，出现在绝大多数处理实体集合的模板中。
 
 {% include template_functions/usage.md %}
 
@@ -43,31 +43,31 @@ selectattr(
 ) -> iterable
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list of objects to filter.
+    要筛选的对象列表。
   required: true
   type: list
 attribute:
   description: >
-    The attribute to test on each item. Supports dotted notation for nested attributes (for example, `attributes.device_class`).
+    要在每个条目上测试的属性。支持使用点号表示法访问嵌套属性（例如 `attributes.device_class`）。
   required: true
   type: string
 args:
   description: >
-    The test name and optional arguments. If only an attribute is provided (no test), items are kept when the attribute is truthy. Common tests include [`eq`](/template-functions/eq/), [`ne`](/template-functions/ne/), [`gt`](/template-functions/gt/), [`lt`](/template-functions/lt/), [`ge`](/template-functions/ge/), [`le`](/template-functions/le/), [`contains`](/template-functions/contains/), [`is_state`](/template-functions/is_state/), and `in`.
+    测试名称及可选参数。如果仅提供属性（不提供测试），则当属性为真值时保留条目。常用测试包括 [`eq`](/template-functions/eq/)、[`ne`](/template-functions/ne/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/)、[`ge`](/template-functions/ge/)、[`le`](/template-functions/le/)、[`contains`](/template-functions/contains/)、[`is_state`](/template-functions/is_state/) 和 `in`。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Filter by truthiness
+## 按真值筛选
 
-When no test is specified, items are kept if the attribute value is truthy.
+当未指定测试时，如果属性值为真值，则保留条目。
 
 {% example %}
 template: |
@@ -77,14 +77,14 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Lights that have a brightness attribute set
+title: 设置了亮度属性的灯
 type: list
 output: '["light.kitchen", "light.living_room"]'
 {% endexample %}
 
-## Common tests
+## 常用测试
 
-### Equal to (eq)
+### 等于（eq）
 
 {% example %}
 template: |
@@ -94,12 +94,12 @@ template: |
     | map(attribute="name")
     | join(", ")
   }}
-title: Names of lights that are on
+title: 已开启的灯的名称
 type: string
 output: "Kitchen light, Living room light"
 {% endexample %}
 
-### Not equal to (ne)
+### 不等于（ne）
 
 {% example %}
 template: |
@@ -109,12 +109,12 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Available sensors
+title: 可用的传感器
 type: list
 output: '["sensor.temperature", "sensor.humidity", "sensor.pressure"]'
 {% endexample %}
 
-### Greater than (gt)
+### 大于（gt）
 
 {% example %}
 template: |
@@ -124,24 +124,24 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Sensors above 22
+title: 高于 22 的传感器
 type: list
 output: '["sensor.kitchen_temp"]'
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Returns an iterable, not a list. Add [`| list`](/template-functions/list/) before using it with [`length`](/template-functions/length/), [`first`](/template-functions/first/), [`last`](/template-functions/last/), or looping twice.
-- Without a test name, items are kept when the attribute value is truthy. Zero, empty string, and `None` are treated as false.
-- Numeric comparisons compare state strings alphabetically unless you convert first. `"9"` is greater than `"10"` as strings. Apply `| map(attribute='state') | map('float')` before comparing, or filter with a test that converts on the fly.
+- 返回的是可迭代对象，而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/)、[`last`](/template-functions/last/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 不指定测试名称时，当属性值为真值时保留条目。零、空字符串和 `None` 被视为假值。
+- 数值比较默认按字母顺序比较状态字符串，除非先进行转换。作为字符串，`"9"` 大于 `"10"`。请在比较前应用 `| map(attribute='state') | map('float')`，或使用能即时转换的测试进行筛选。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count lights on in a specific area
+### 统计特定区域中已开启的灯
 
-Filter entities by state and count the results.
+按状态筛选实体并统计结果数量。
 
 {% example %}
 template: |
@@ -155,9 +155,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### Filter by device class
+### 按设备类别筛选
 
-Use dotted notation to filter by nested attributes like device class.
+使用点号表示法按嵌套属性（如设备类别）进行筛选。
 
 {% example %}
 template: |
@@ -173,9 +173,9 @@ output: |
    "sensor.living_room_temp"]
 {% endexample %}
 
-### Find entities with state containing a substring
+### 查找状态包含子字符串的实体
 
-Use the [`contains`](/template-functions/contains/) test to match partial state values.
+使用 [`contains`](/template-functions/contains/) 测试来匹配部分状态值。
 
 {% example %}
 template: |
@@ -189,9 +189,9 @@ type: string
 output: "Living room speaker, Bedroom speaker"
 {% endexample %}
 
-### Chain multiple selectattr filters
+### 链式使用多个 selectattr 过滤器
 
-Apply multiple filters in sequence to narrow down results.
+按顺序应用多个过滤器以缩小结果范围。
 
 {% example %}
 template: |
@@ -202,14 +202,14 @@ template: |
     | map(attribute="name")
     | join(", ")
   }}
-title: Bright lights that are on
+title: 已开启且明亮的灯
 type: string
 output: "Kitchen light, Living room light"
 {% endexample %}
 
-### Filter unavailable entities
+### 筛选不可用的实体
 
-Find entities that are unavailable or unknown.
+查找不可用（unavailable）或未知（unknown）的实体。
 
 {% example %}
 template: |
@@ -219,7 +219,7 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Sensors that need attention
+title: 需要关注的传感器
 type: list
 output: '["sensor.outdoor_temp", "sensor.garage_humidity"]'
 {% endexample %}

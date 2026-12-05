@@ -1,76 +1,76 @@
 ---
-description: Instructions on how to integrate a Tailwind garage door controller with Home Assistant.
+description: 有关如何将 Tailwind 车库门控制器与 Home Assistant 集成的说明。
 ha_release: 2024.1
 ha_domain: tailwind
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **Tailwind** {% term integration %} lets you control your [Tailwind](https://gotailwind.com/) garage door controller fully locally, without relying on cloud services.
+**Tailwind** {% term integration %}（集成）可让您完全在本地控制 [Tailwind](https://gotailwind.com/) 车库门控制器，无需依赖云服务。
 
-Use cases for this integration include:
+此集成的用例包括：
 
-- Opening and closing your garage door from the Home Assistant UI or automations.
-- Monitoring whether the garage door is currently open or closed.
-- Automating your garage door based on presence detection, for example, opening it when you arrive home.
-- Adjusting the brightness of the status LED on the Tailwind device.
+- 从 Home Assistant 用户界面或自动化中打开和关闭车库门。
+- 监控车库门当前是打开还是关闭。
+- 基于在场检测自动化控制车库门，例如在您到家时打开车库门。
+- 调节 Tailwind 设备上状态 LED 的亮度。
 
-## Supported devices
+## 支持的设备
 
-The following Tailwind devices are supported:
+支持以下 Tailwind 设备：
 
 - [Tailwind iQ3](https://gotailwind.com/products/iq3-smart-garage-controller)
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, make sure your Tailwind device is set up, connected to your network, and configured in the Tailwind app.
+在设置此集成之前，请确保您的 Tailwind 设备已完成设置、已连接到您的网络，并已在 Tailwind 应用中完成配置。
 
-You will need the following information during setup:
+在设置过程中，您将需要以下信息：
 
-- **The IP address of your Tailwind device.** In the Tailwind app, select the cog icon on your device. The IP address is shown in the **Device Info** section.
-- **The local control key token.** Go to the [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key), sign in with your Tailwind account, and select the **Local Control Key** tab. The 6-digit number shown is your local control key token.
+- **Tailwind 设备的 IP 地址。** 在 Tailwind 应用中，选择您设备上的齿轮图标。IP 地址显示在 **Device Info**（设备信息）部分。
+- **本地控制密钥令牌。** 前往 [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key)，使用您的 Tailwind 账户登录，然后选择 **Local Control Key**（本地控制密钥）选项卡。显示的 6 位数字就是您的本地控制密钥令牌。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your Tailwind device."
+  description: "Tailwind 设备的主机名或 IP 地址。"
 Local control key token:
-  description: "The 6-digit local control key token from the [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key)."
+  description: "来自 [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key) 的 6 位本地控制密钥令牌。"
 {% endconfiguration_basic %}
 
-To change the host or local control key token after setup, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Tailwind** integration, and select **Reconfigure**.
+要在设置后更改主机或本地控制密钥令牌，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Tailwind** 集成，然后选择 **重新配置**。
 
-## Supported functionality
+## 支持的功能
 
-### Covers
+### 卷帘（cover）
 
-The integration creates a cover entity for each garage door connected to your Tailwind controller. You can open and close the door and see its current state (open or closed).
+此集成为连接到 Tailwind 控制器的每个车库门创建一个卷帘实体（entity）。您可以打开和关闭门，并查看其当前状态（打开或关闭）。
 
-### Binary sensors
+### 二进制传感器
 
-- **Operational problem**
-  - **Description**: Indicates whether the door has an operational problem (locked out).
-  - **Entity category**: Diagnostic
+- **运行问题**
+  - **描述**：指示门是否存在运行问题（被锁定）。
+  - **实体类别**：诊断
 
-### Buttons
+### 按钮
 
-- **Identify**
-  - **Description**: Flashes the status LED on the Tailwind device so you can identify it.
-  - **Entity category**: Configuration
+- **识别**
+  - **描述**：闪烁 Tailwind 设备上的状态 LED，以便您识别该设备。
+  - **实体类别**：配置
 
-### Numbers
+### 数字
 
-- **Status LED brightness**
-  - **Description**: Controls the brightness of the status LED on the Tailwind device (0 to 100%).
-  - **Entity category**: Configuration
+- **状态 LED 亮度**
+  - **描述**：控制 Tailwind 设备上状态 LED 的亮度（0 到 100%）。
+  - **实体类别**：配置
 
-## Examples
+## 示例
 
-### Notify when the garage door is left open
+### 车库门未关时发送通知
 
-Send a mobile notification when the garage door has been open for more than 10 minutes:
+当车库门打开超过 10 分钟时，发送移动设备通知：
 
 ```yaml
 alias: "Notify when garage door left open"
@@ -89,9 +89,9 @@ actions:
       message: "The garage door has been open for 10 minutes."
 ```
 
-### Close the garage door at bedtime if left open
+### 就寝时关闭未关的车库门
 
-Automatically close the garage door when you activate your bedtime scene, but only if it is currently open:
+当您激活就寝场景（scene）时自动关闭车库门，但仅在其当前处于打开状态时：
 
 ```yaml
 alias: "Close garage door at bedtime"
@@ -108,9 +108,9 @@ actions:
       entity_id: cover.garage_door
 ```
 
-### Close the garage door when everyone leaves home
+### 所有人离家时关闭车库门
 
-Close the garage door automatically when nobody is home:
+当家中无人时自动关闭车库门：
 
 ```yaml
 alias: "Close garage door when leaving home"
@@ -128,35 +128,35 @@ actions:
       entity_id: cover.garage_door
 ```
 
-## Data updates
+## 数据更新
 
-The integration polls the Tailwind device every 5 seconds over the local network for updated door and device status.
+此集成每 5 秒通过本地网络轮询一次 Tailwind 设备，以获取更新的门和设备状态。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with the Tailwind device over the local network. If the device is not reachable, the entities become unavailable.
-- The Tailwind device requires a minimum firmware version. If your firmware is too old, the integration will not set up. Update your device to the latest firmware using the Tailwind app.
+- 此集成通过本地网络与 Tailwind 设备通信。如果设备无法访问，实体将变为不可用。
+- Tailwind 设备需要最低固件版本。如果您的固件过旧，集成将无法设置。请使用 Tailwind 应用将设备更新到最新固件。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect during setup
+### 设置期间无法连接
 
-If you see a "Cannot connect" error during setup, verify that:
+如果您在设置期间看到“无法连接”错误，请验证：
 
-1. The Tailwind device is powered on and connected to your network.
-2. The IP address you entered is correct. You can find it in the Tailwind app under the device's cog icon in the **Device Info** section.
-3. Home Assistant can reach the device on the local network.
+1. Tailwind 设备已通电并连接到您的网络。
+2. 您输入的 IP 地址正确。您可以在 Tailwind 应用中设备齿轮图标下的 **Device Info**（设备信息）部分找到它。
+3. Home Assistant 可以在本地网络上访问该设备。
 
-### Invalid authentication
+### 身份验证无效
 
-If you see an "Invalid authentication" error, your local control key token may have changed. Go to the [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key) and verify the current token. You can update it in Home Assistant by selecting **Reconfigure** on the integration card.
+如果您看到“身份验证无效”错误，您的本地控制密钥令牌可能已更改。请前往 [Tailwind web portal](https://web.gotailwind.com/client/integration/local-control-key) 验证当前令牌。您可以在 Home Assistant 中通过在集成卡片上选择 **重新配置** 来更新它。
 
-### Unsupported firmware
+### 不支持的固件
 
-If you see an "Unsupported firmware" message, update your Tailwind device to the latest firmware version using the Tailwind app, then try setting up the integration again.
+如果您看到“不支持的固件”消息，请使用 Tailwind 应用将您的 Tailwind 设备更新到最新固件版本，然后再次尝试设置集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Get floor name: floor_name"
+title: "获取楼层名称：floor_name"
 function_name: "floor_name"
-description: "Returns the name of a floor from its ID, area name, device ID, or entity ID."
+description: "根据楼层 ID、区域名称、设备 ID 或实体 ID 返回楼层的名称。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - area_name
 ---
 
-The `floor_name` template function returns the name of a {% term floor %}, as shown in the UI. You can give it a floor ID, an {% term area %} name or alias, an {% term entity %} ID, or a {% term device %} ID, and it tells you the name of the floor it belongs to.
+`floor_name` 模板函数返回{% term floor %}的名称，与 UI 中显示的一致。你可以传入楼层 ID、{% term area %}名称或别名、{% term entity %} ID 或{% term device %} ID，它会告诉你所属楼层的名称。
 
-This is especially useful for building dynamic messages and {% term notifications %}. Instead of showing a technical floor ID like `ground_floor`, you can show the actual name _"Ground Floor"_ that you (or whoever receives the message) recognize. For example, when a leak sensor triggers, your notification can say _"Water detected on the Ground Floor"_ by looking up the floor name of the {% term sensor %} that triggered.
+这在构建动态消息和{% term notifications %}时特别有用。与其显示像 `ground_floor` 这样技术性的楼层 ID，不如显示你（或消息接收者）能识别的实际名称 _"Ground Floor"_。例如，当漏水传感器触发时，你的通知可以通过查询触发{% term sensor %}的楼层名称，显示 _"Water detected on the Ground Floor"_。
 
 {% include template_functions/usage.md %}
 
@@ -42,32 +42,32 @@ floor_name(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 lookup_value:
   description: >
-    The floor ID, area name, entity ID, or device ID to look up. Returns the name of the floor, or `None` if no matching floor is found.
+    要查询的楼层 ID、区域名称、实体 ID 或设备 ID。返回楼层的名称，如果未找到匹配的楼层则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Returns `None` when the lookup value does not match a floor, or when the area, entity, or device is not assigned to a floor.
-- It doesn't accept a floor name or an area ID. For an area ID, pass the area name instead, for example, `floor_name(area_name(area_id))`.
-- An entity gets its floor through its area. If the entity has no area of its own, it uses the area of its device.
-- The name changes when you rename the floor, so the output can shift over time.
+- 当查询值不匹配任何楼层，或区域、实体、设备未分配到楼层时，返回 `None`。
+- 它不接受楼层名称或区域 ID。对于区域 ID，请改用区域名称，例如 `floor_name(area_name(area_id))`。
+- 实体通过其所属区域获得楼层。如果实体本身没有区域，则使用其设备所属的区域。
+- 重命名楼层后名称会随之改变，因此输出可能随时间变化。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get the floor name from an entity
+### 从实体获取楼层名称
 
-Find out which floor a sensor is on by passing its entity ID.
+通过传入实体的实体 ID，查询传感器所在的楼层。
 
 {% example %}
 template: '{{ floor_name("sensor.living_room_temperature") }}'
@@ -75,9 +75,9 @@ type: string
 output: "Ground Floor"
 {% endexample %}
 
-### Use in a notification with the trigger floor
+### 在使用触发器楼层的通知中使用
 
-A common pattern: when a sensor triggers an {% term automation %}, include the floor name in the notification. This works with any {% term trigger %} that provides `trigger.entity_id`, such as state or leak triggers.
+一个常见模式：当传感器触发{% term automation %}时，在通知中包含楼层名称。这适用于任何提供 `trigger.entity_id` 的{% term trigger %}，例如状态触发器或漏水触发器。
 
 {% example %}
 action: |
@@ -90,9 +90,9 @@ action: |
           Alert on {{ floor_name(trigger.entity_id) }}
 {% endexample %}
 
-### List all floor names
+### 列出所有楼层名称
 
-Loop through all floors and display their names.
+遍历所有楼层并显示其名称。
 
 {% example %}
 template: |
@@ -106,9 +106,9 @@ output: |
   Basement
 {% endexample %}
 
-### Show the floor of each area
+### 显示每个区域的楼层
 
-Build a summary showing which floor each area belongs to, using `floor_name` as a way to resolve the human-readable floor for each area.
+构建一个摘要，显示每个区域属于哪个楼层，使用 `floor_name` 来解析每个区域对应的人类可读楼层。
 
 {% example %}
 template: |

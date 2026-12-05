@@ -1,56 +1,56 @@
 ---
-title: "Restart required"
+title: "需要重启"
 condition: homeassistant.restart_required
 domain: homeassistant
-description: "Tests if Home Assistant needs a restart to apply installed updates or changed settings."
+description: "测试 Home Assistant 是否需要重启才能应用已安装的更新或已更改的设置。"
 related_conditions:
   - homeassistant.host_reboot_required
 ---
 
-The **Restart required** condition passes while Home Assistant needs a restart, for example after you installed an update of a custom integration, or changed a setting that only applies after a restart.
+当 Home Assistant 需要重启时，**需要重启**条件通过，例如在安装自定义集成的更新后，或更改了仅在重启后生效的设置。
 
-Use it to run a routine only while a restart is pending, like a nightly restart that only happens when one is needed. To hold off a routine while a restart is pending instead, wrap this condition in a **Not** condition.
+使用它可让例行任务仅在有待重启时运行，例如在需要时才在夜间重启。若要改为在有待重启时暂缓某项例行任务，可将此条件包装在**非**条件中。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Restart required**.
-5. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分中，选择**添加条件**。
+4. 在搜索框中，搜索并选择**需要重启**。
+5. 选择**保存**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `homeassistant.restart_required`. It has no options:
+在 YAML 中，将此条件称为 `homeassistant.restart_required`。它没有选项：
 
 {% example %}
 condition: |
   condition: homeassistant.restart_required
 {% endexample %}
 
-This passes while a restart is pending.
+当有待重启时，此条件通过。
 
-## Good to know
+## 须知
 
-- The restart stays pending until Home Assistant restarts. Nothing else clears it.
-- To act the moment a restart becomes pending, use the [Restart required](/triggers/homeassistant.restart_required/) trigger.
+- 在 Home Assistant 重启之前，重启将保持待处理状态。没有其他方式可清除此状态。
+- 若要在重启变为待处理时立即执行操作，请使用[需要重启](/triggers/homeassistant.restart_required/)触发器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: restart at night when needed
+### 自动化：需要时在夜间重启
 
-Every night at 4:00, restart Home Assistant, but only when a restart is pending.
+每晚 4:00 重启 Home Assistant，但仅在有待重启时执行。
 
-- **Trigger**: Time
-  - **At time**: 4:00:00 AM
-- **Condition**: Restart required
-- **Action**: Restart Home Assistant
+- **触发器**：时间
+  - **时间**：4:00:00 AM
+- **条件**：需要重启
+- **动作**：重启 Home Assistant
 
-{% details "YAML example for a nightly restart" %}
+{% details "夜间重启的 YAML 示例" %}
 
 {% example %}
 automation: |

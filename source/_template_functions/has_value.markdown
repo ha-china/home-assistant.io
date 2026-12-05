@@ -1,7 +1,7 @@
 ---
-title: "Check if entity has a value: has_value"
+title: "检查实体是否有值：has_value"
 function_name: "has_value"
-description: "Tests if an entity exists and has a valid state (not unavailable or unknown)."
+description: "测试实体是否存在并具有有效状态（不是 unavailable 或 unknown）。"
 available_as:
   - function
   - filter
@@ -16,12 +16,12 @@ related_functions:
   - state_attr
 ---
 
-The `has_value` template function checks whether an {% term entity %} exists and has a meaningful state. It returns `false` if the entity doesn't exist, is `unavailable`, or is `unknown`. Otherwise it returns `true`.
+`has_value` 模板函数用于检查 {% term entity %} 是否存在并具有有意义的状态。如果实体不存在、为 `unavailable` 或为 `unknown`，则返回 `false`。否则返回 `true`。
 
-This is essential for building robust {% term templates %} that don't break when a {% term sensor %} goes offline or hasn't reported yet. Sensors can temporarily become `unavailable` (for example, when a battery-powered {% term device %} goes to sleep) or `unknown` (during Home Assistant startup). By checking with `has_value` first, you can avoid errors in calculations or show a fallback message instead of displaying confusing values.
+这对于构建健壮的 {% term templates %} 至关重要，使其在 {% term sensor %} 离线或尚未上报时不会出错。传感器可能会暂时变为 `unavailable`（例如，当电池供电的 {% term device %} 进入休眠时）或 `unknown`（在 Home Assistant 启动期间）。先通过 `has_value` 进行检查，可以避免计算中出现错误，或者改为显示回退消息，而不是显示令人困惑的值。
 
 {% tip %}
-Automation triggers and conditions let you require an entity to have a valid state through the visual editor. Reach for `has_value()` when you need the check inside a template expression.
+自动化触发器和条件允许你通过可视化编辑器要求实体具有有效状态。当你需要在模板表达式中进行检查时，请使用 `has_value()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -53,36 +53,36 @@ has_value(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 entity_id:
   description: >
-    The entity ID to check. Returns `true` if the entity exists and its state is not `unavailable` or `unknown`.
+    要检查的实体 ID。如果实体存在且其状态不是 `unavailable` 或 `unknown`，则返回 `true`。
   required: true
   type: string
 {% endfunction_parameters %}
 
 {% tip %}
 
-You can check if an entity is `unavailable` or `unknown` by looking it up in {% my tools_states title="**Settings** > **Tools** > **States**" %}. The state column shows the current value.
+你可以通过 {% my tools_states title="**Settings** > **Tools** > **States**" %} 查看实体是否为 `unavailable` 或 `unknown`。状态列会显示当前值。
 
 {% endtip %}
 
-## Good to know
+## 须知
 
-- Returns `false` for missing entities, so use this before reading a state with [`states`](/template-functions/states/) to avoid chasing `unknown` or `unavailable` downstream.
-- Treats both `unavailable` and `unknown` the same. If you only want to exclude one, compare to the specific state with [`is_state`](/template-functions/is_state/).
+- 对于不存在的实体返回 `false`，因此在使用 [`states`](/template-functions/states/) 读取状态之前先使用此函数，可避免在下游处理 `unknown` 或 `unavailable`。
+- 将 `unavailable` 和 `unknown` 同等对待。如果你只想排除其中一种，请使用 [`is_state`](/template-functions/is_state/) 与特定状态进行比较。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Safely read a sensor value with a fallback
+### 安全地读取传感器值并使用回退内容
 
-Only use the sensor value if it's available, otherwise show a default message.
+仅在传感器值可用时使用它，否则显示默认消息。
 
 {% example %}
 template: |
@@ -95,9 +95,9 @@ type: string
 output: "It's 18.5°C outside"
 {% endexample %}
 
-### Guard a calculation
+### 为计算添加防护
 
-Prevent errors by checking that a sensor has a value before doing math with it.
+在进行数学运算之前，先检查传感器是否有值，以防止出错。
 
 {% example %}
 template: |

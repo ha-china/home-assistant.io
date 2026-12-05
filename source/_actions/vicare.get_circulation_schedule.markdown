@@ -1,36 +1,36 @@
 ---
-title: "Get circulation schedule"
+title: "获取生活热水循环计划"
 action: vicare.get_circulation_schedule
 domain: vicare
-description: "Gets the domestic hot water circulation pump schedule."
+description: "获取生活热水循环泵的计划。"
 related_actions:
   - vicare.set_circulation_schedule
 ---
 
-Use this action to read the weekly schedule of the domestic hot water (<abbr title="domestic hot water">DHW</abbr>) circulation pump on your Viessmann device.
+使用此动作读取 Viessmann 设备上生活热水（<abbr title="domestic hot water">DHW</abbr>）循环泵的每周计划。
 
-This action returns its result in a response variable, which you can use in later steps of the same automation or script, for example to save the schedule before changing it and restore it later.
+此动作将结果返回到响应变量中，您可以在同一自动化或脚本的后续步骤中使用它，例如在更改计划之前保存它，并在以后恢复它。
 
 {% include actions/ui_header.md %}
 
-To get the circulation schedule from an automation or a script:
+要从自动化或脚本中获取循环计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater entity of your Viessmann device.
-6. From the actions shown for that target, select **Get circulation schedule**.
-7. In the **Response variable** field, enter a name to store the schedule in, such as `circulation`. You'll use this name to read the schedule in later steps.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您的 Viessmann 设备的热水器实体。
+6. 从该目标显示的动作中，选择 **Get circulation schedule**。
+7. 在 **Response variable** 字段中，输入一个用于存储计划的名称，例如 `circulation`。您将在后续步骤中使用此名称来读取计划。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vicare.get_circulation_schedule`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `vicare.get_circulation_schedule`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -40,23 +40,23 @@ action: |
   response_variable: circulation
 {% endexample %}
 
-This reads the circulation schedule of the water heater and stores it in `circulation`.
+这会读取热水器的生活热水循环计划并将其存储在 `circulation` 中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="water_heater" %}
 
-## Response data
+## 响应数据
 
-The response is keyed by the entity ID of each targeted water heater. Each entry contains one list per weekday, `monday` through `sunday`, with the circulation slots of that day in order. Each slot has the following fields:
+响应以每个目标热水器的实体 ID 为键。每个条目包含每个星期的一个列表，从 `monday` 到 `sunday`，按顺序列出当天的循环时段。每个时段包含以下字段：
 
-- `from`: The time the pump turns on, such as `06:00:00`.
-- `to`: The time the pump turns off. `24:00:00` means the end of the day.
-- `mode`: The circulation mode of the slot: `on`, `cycles_5_25`, or `cycles_5_10`.
+- `from`：水泵开启的时间，例如 `06:00:00`。
+- `to`：水泵关闭的时间。`24:00:00` 表示当天结束。
+- `mode`：该时段的循环模式：`on`、`cycles_5_25` 或 `cycles_5_10`。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 water_heater.main_water_heater:
@@ -71,36 +71,36 @@ water_heater.main_water_heater:
   # ... and so on until sunday
 ```
 
-The schedule of each water heater uses the same format as the [Set circulation schedule](/actions/vicare.set_circulation_schedule/) action, so you can pass it back unchanged.
+每个热水器的计划使用与[设置生活热水循环计划](/actions/vicare.set_circulation_schedule/)动作相同的格式，因此您可以原样传回。
 
-## Good to know
+## 了解更多
 
-Not all devices have a circulation pump. If yours doesn't, the action fails with an error saying the device does not support a domestic hot water circulation schedule.
+并非所有设备都有循环泵。如果您的设备没有，该动作将失败并报错，提示设备不支持生活热水循环计划。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Pause circulation while nobody is home
+### 自动化：家中无人时暂停循环
 
-This automation saves the circulation schedule when everyone leaves, turns the pump off, and restores the saved schedule once someone comes back.
+此自动化在所有人离开时保存循环计划，关闭水泵，并在有人回家后恢复已保存的计划。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Home
-  - **Below**: `1`
-- **Action**: Viessmann ViCare: Get circulation schedule
-  - **Target**: Main water heater
-  - **Response variable**: `saved`
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Monday** to **Sunday**: selected, with no slots
-- **Action**: Wait for a trigger
-  - **Trigger**: Numeric state crossed threshold
-    - **Entity**: Home
-    - **Above**: `0`
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
+- **触发器**：数值状态越过阈值
+  - **实体**：Home
+  - **低于**：`1`
+- **动作**：Viessmann ViCare: Get circulation schedule
+  - **目标**：Main water heater
+  - **响应变量**：`saved`
+- **动作**：Viessmann ViCare: Set circulation schedule
+  - **目标**：Main water heater
+  - **Monday** 至 **Sunday**：已选中，无时段
+- **动作**：等待触发器
+  - **触发器**：数值状态越过阈值
+    - **实体**：Home
+    - **高于**：`0`
+- **动作**：Viessmann ViCare: Set circulation schedule
+  - **目标**：Main water heater
+  - **Data**（YAML 模式下）：热水器已保存的计划，如示例 YAML 所示
 
 {% details "Show example YAML" %}
 
@@ -139,17 +139,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Send today's circulation slots to your phone
+### 自动化：将今天的循环时段发送到您的手机
 
-This automation sends you a notification every morning with the times the circulation pump runs today.
+此自动化每天早上向您发送一条通知，包含循环泵今天运行的时间。
 
-- **Trigger**: Time
-  - **At time**: `07:00:00`
-- **Action**: Viessmann ViCare: Get circulation schedule
-  - **Target**: Main water heater
-  - **Response variable**: `circulation`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **在时间**：`07:00:00`
+- **动作**：Viessmann ViCare: Get circulation schedule
+  - **目标**：Main water heater
+  - **响应变量**：`circulation`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "Show example YAML" %}
 

@@ -1,42 +1,42 @@
 ---
-title: "Navigate to waypoints"
+title: "导航至途经点"
 action: tesla_fleet.navigate_to_waypoints
 domain: tesla_fleet
-description: "Sends an ordered trip to your Tesla vehicle using Google Place IDs."
+description: "使用 Google Place ID 向您的 Tesla 车辆发送有序行程。"
 related_actions:
   - tesla_fleet.navigate_to_destination
   - tesla_fleet.navigate_to_coordinates
 ---
 
-The **Navigate to waypoints** action sends an ordered list of places to your Tesla vehicle's navigation. The last place is the final destination. All earlier places are intermediate stops.
+**导航至途经点**（Navigate to waypoints）动作会向您的 Tesla 车辆导航发送一个有序的地点列表。最后一个地点是最终目的地，之前的所有地点都是中途停靠点。
 
-Use [Google Place IDs](https://developers.google.com/maps/documentation/places/web-service/place-id) to identify the places. You can find an ID with Google's [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder).
+使用 [Google Place ID](https://developers.google.com/maps/documentation/places/web-service/place-id) 来标识地点。您可以通过 Google 的 [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder) 查找 ID。
 
 {% include actions/ui_header.md %}
 
-To send a trip from an automation or a script:
+要从自动化或脚本中发送行程：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tesla Fleet: Navigate to waypoints**.
-6. Select the **Vehicle** to send the trip to.
-7. Enter each **Place ID** in travel order. Put the final destination last.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当（When）** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行（Then do）** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Tesla Fleet: Navigate to waypoints**。
+6. 选择要接收行程的 **车辆**。
+7. 按照行程顺序输入每个 **Place ID**。将最终目的地放在最后。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to send the trip to.
+  description: 要接收行程的车辆。
 Place IDs:
-  description: Google Place IDs in travel order. Enter the bare IDs, without the `refId:` prefix. The last ID is the final destination.
+  description: 按行程顺序排列的 Google Place ID。输入不带 `refId:` 前缀的纯 ID。最后一个 ID 是最终目的地。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tesla_fleet.navigate_to_waypoints`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tesla_fleet.navigate_to_waypoints`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,42 +48,42 @@ action: |
       - ChIJQWCmo89rkFQRZQfQ6oJUz7o
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to send the trip to.
+    要接收行程的车辆的 ID。
   required: true
   type: string
 place_ids:
   description: >
-    A nonempty list of bare Google Place IDs in travel order. The last ID is the final destination.
+    按行程顺序排列的非空 Google Place ID 纯 ID 列表。最后一个 ID 是最终目的地。
   required: true
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 注意事项
 
-- Supply the complete trip, including the final destination, in this action.
-- The vehicle is woken up if needed, and the **Vehicle Commands** scope is required.
-- The action sends the IDs you supply. It does not look up addresses or coordinates, or check the IDs with Google.
-- Place IDs can change. Google recommends refreshing stored IDs older than 12 months. Update your saved IDs if a place moves or an ID stops working.
-- Repeated IDs are forwarded unchanged.
+- 在此动作中提供完整行程，包括最终目的地。
+- 如有需要，车辆会被唤醒，并且需要 **Vehicle Commands** 权限范围。
+- 该动作只发送您提供的 ID。它不会查询地址或坐标，也不会向 Google 验证这些 ID。
+- Place ID 可能会发生变化。Google 建议刷新存储超过 12 个月的 ID。如果地点迁移或某个 ID 失效，请更新您保存的 ID。
+- 重复的 ID 会原样转发。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send the school run on weekday mornings
+### 自动化：工作日早晨发送送学路线
 
-Every weekday morning at 7:30, send the school drop-off plus office route to the car so navigation is ready before you get in.
+每个工作日早上 7:30，向汽车发送送孩子上学加办公室的路线，以便您上车前导航已就绪。
 
-- **Trigger**: Time: 7:30 in the morning
-- **Condition**: Monday to Friday
-- **Action**: Navigate to waypoints, with the school stop and the office destination
+- **触发器**：时间：早上 7:30
+- **条件**：周一至周五
+- **动作**：导航至途经点，包含学校停靠点和办公室目的地
 
-{% details "YAML example for sending the school run on weekday mornings" %}
+{% details "工作日早晨发送送学路线的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,14 +110,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start a saved trip from your dashboard
+### 自动化：从仪表盘启动已保存的行程
 
-Add a button to your dashboard that sends a saved multi-stop trip to the car. The button is an [input button](/integrations/input_button/) {% term helper %} that you create separately.
+在您的仪表盘上添加一个按钮，向汽车发送已保存的多点行程。该按钮是一个需要单独创建的 [input button](/integrations/input_button/) {% term helper %}（辅助元素）。
 
-- **Trigger**: Input button: pressed
-- **Action**: Navigate to waypoints, with the saved stops
+- **触发器**：Input button：按下
+- **动作**：导航至途经点，包含已保存的停靠点
 
-{% details "YAML example for starting a saved trip from your dashboard" %}
+{% details "从仪表盘启动已保存行程的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,6 +1,6 @@
 ---
 title: Poolstar
-description: Connect and control your Poolstar pool controllers using the NeoPool integration
+description: 使用 NeoPool 集成连接并控制您的 Poolstar 泳池控制器
 ha_domain: poolstar_neopool
 ha_integration_type: virtual
 ha_supporting_domain: neopool

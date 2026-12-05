@@ -1,70 +1,70 @@
 ---
-description: Instructions on how to integrate your Wi-Fi enabled Roomba and Braava within Home Assistant.
+description: 有关如何在 Home Assistant 中集成支持 Wi-Fi 的 Roomba 和 Braava 的说明。
 ha_release: 0.51
 ha_domain: roomba
 ---
 
-The **Roomba** {% term integrations %} allows you to control your [iRobot Roomba](https://www.irobot.com/roomba) vacuum or [iRobot Braava](https://www.irobot.com/braava) m-series mop.
+**Roomba** {% term integrations %} 集成允许您控制 [iRobot Roomba](https://www.irobot.com/roomba) 扫地机器人或 [iRobot Braava](https://www.irobot.com/braava) m 系列拖地机器人。
 
 <p class='img'>
 <img src='/images/screenshots/more-info-dialog-roomba.png' />
 </p>
 
 {% note %}
-This {% term integrations %}  has been tested and confirmed to be working with the iRobot Roomba s9+, Roomba 980, Roomba 960, Roomba 890, Roomba Combo Essential, and Braava jet m6 models, but should also work fine with any of the older Wi-Fi enabled Roomba or Braava like the 690. It currently does NOT work with the newer x05 Wi-Fi models, such as Roomba 105, 405, and 505. For auto-discovery, you will need to initiate a Roomba reboot. For example, by holding the clean button for up to 20 seconds on an i7 or 980. [More information about rebooting your robot](https://homesupport.irobot.com/s/article/9087).
+此 {% term integrations %} 集成已经过测试，确认可与 iRobot Roomba s9+、Roomba 980、Roomba 960、Roomba 890、Roomba Combo Essential 和 Braava jet m6 型号正常工作，但也应该适用于任何较旧的支持 Wi-Fi 的 Roomba 或 Braava，例如 690。目前它不适用于较新的 x05 Wi-Fi 型号，例如 Roomba 105、405 和 505。要进行自动发现，您需要重启 Roomba。例如，在 i7 或 980 上按住 clean 按钮最多 20 秒。[有关重启机器人的更多信息](https://homesupport.irobot.com/s/article/9087)。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% warning %}
-The Roomba's MQTT server only allows a single connection. Home Assistant keeps that connection open, so the iRobot app connects to your Roomba through the cloud instead. For more information, refer to the [Roomba 980 repository](https://github.com/NickWaterton/Roomba980-Python#firmware-2xx-notes).
+Roomba 的 MQTT 服务器只允许单个连接。Home Assistant 会保持该连接打开，因此 iRobot 应用程序会改为通过云端连接到您的 Roomba。有关更多信息，请参阅 [Roomba 980 仓库](https://github.com/NickWaterton/Roomba980-Python#firmware-2xx-notes)。
 {% endwarning %}
 
-## Integration entities
+## 集成实体
 
-The **Roomba** {% term integrations %} will add the following sensors.
+**Roomba** {% term integrations %} 集成将添加以下传感器。
 
-Sensors:
+传感器：
 
-- **Battery**: The status of your battery
-- **Bin full** (if Roomba has the capacity to do): If the bin is full
-- **Canceled missions**: Total number of missions that have been canceled
-- **Charging**: Whether the robot is currently charging
-- **Failed missions**: Total number of missions that have failed
-- **Successful missions**: Total number of successful missions
-- **Average mission time**: The amount of time a mission took on average
-- **Total missions**: The total number of all missions
-- **Scrubs**: Total number of times the robot has executed a "scrub"
-- **Total cleaning time**: How many hours the robot has spent cleaning in total
-- **Total cleaned area**: The total area in m² the robot has cleaned
-- **Signal strength**: The Wi-Fi signal strength the robot reports, in dBm. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Battery（电池）**：电池的状态
+- **Bin full（尘盒已满）**（如果 Roomba 具备该功能）：尘盒是否已满
+- **Canceled missions（已取消的任务）**：已取消任务的总数
+- **Charging（充电中）**：机器人当前是否正在充电
+- **Failed missions（失败的任务）**：失败任务的总数
+- **Successful missions（成功的任务）**：成功任务的总数
+- **Average mission time（平均任务时间）**：任务平均耗时
+- **Total missions（任务总数）**：所有任务的总数
+- **Scrubs（擦洗次数）**：机器人执行“擦洗”的总次数
+- **Total cleaning time（总清洁时间）**：机器人用于清洁的总小时数
+- **Total cleaned area（总清洁面积）**：机器人已清洁的总面积（平方米）
+- **Signal strength（信号强度）**：机器人报告的 Wi-Fi 信号强度，单位为 dBm。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Retrieving your credentials
+### 获取您的凭据
 
-Home Assistant discovers the robot's BLID (its device identifier) and tries to retrieve its password during setup. Your iRobot account password is not the password requested by the integration.
+Home Assistant 会在设置过程中发现机器人的 BLID（其设备标识符）并尝试获取其密码。您的 iRobot 账户密码并不是该集成所要求的密码。
 
-To retrieve the password during setup:
+要在设置过程中获取密码：
 
-1. Close the iRobot app on your phone and any other devices.
-2. Follow the instructions in the integration setup to put your robot in the mode needed to retrieve its password. The buttons vary by model: the setup screen asks you to hold **Home**, or **Home** and **Spot**, until the robot makes a sound.
-3. Submit the form within 30 seconds. Home Assistant then tries to retrieve the password from the robot.
+1. 关闭手机上的 iRobot 应用程序以及其他任何设备上的该应用。
+2. 按照集成设置中的说明，让您的机器人进入获取密码所需的模式。按钮因型号而异：设置屏幕会要求您按住 **Home**，或同时按住 **Home** 和 **Spot**，直到机器人发出声音。
+3. 在 30 秒内提交表单。然后 Home Assistant 会尝试从机器人获取密码。
 
-If Home Assistant asks you to enter a password, it could not retrieve it from the robot.
-Some models, including the Roomba j7, do not provide their password through this local method.
+如果 Home Assistant 要求您输入密码，则说明它无法从机器人获取密码。
+某些型号（包括 Roomba j7）不通过这种本地方式提供其密码。
 
-#### Using a third-party tool to retrieve the robot password
+#### 使用第三方工具获取机器人密码
 
-The third-party `dorita980` tool offers a [cloud method for retrieving robot credentials](https://github.com/koalazak/dorita980#how-to-get-your-usernameblid-and-password).
-Home Assistant does not maintain, review, or support this tool.
-Its instructions require you to provide your iRobot account credentials to it.
-If you choose to use it, review the instructions and security implications in its repository before proceeding.
-You do not need to install the tool on your Home Assistant device.
+第三方 `dorita980` 工具提供了[获取机器人凭据的云端方法](https://github.com/koalazak/dorita980#how-to-get-your-usernameblid-and-password)。
+Home Assistant 不维护、审查或支持此工具。
+其说明要求您向该工具提供您的 iRobot 账户凭据。
+如果您选择使用它，请在继续之前查看其仓库中的说明和安全影响。
+您无需在 Home Assistant 设备上安装该工具。
 
-If you retrieve the robot password using an external method, enter that password in the Home Assistant setup form, not your iRobot account password.
-Home Assistant already found the BLID during discovery.
+如果您通过外部方法获取了机器人密码，请在 Home Assistant 设置表单中输入该密码，而不是您的 iRobot 账户密码。
+Home Assistant 在发现过程中已经找到了 BLID。
 
-## Troubleshooting
+## 故障排除
 
-- **Integration wizard shows "Failed to connect" after submitting the password**: Before attempting a factory reset (which can be a cumbersome process), attempt submitting the password in the integration wizard while the Roomba is actively running (that is, cleaning). Avoid opening the app to start a manual job to help with this. Instead, push the physical clean button on the device directly to start the manual job. This appears to resolve the issue on some models because they answer queries only while actively running.
+- **提交密码后集成向导显示“无法连接”**：在尝试恢复出厂设置（这可能是一个繁琐的过程）之前，请尝试在 Roomba 正在运行（即正在清洁）时在集成向导中提交密码。为便于操作，请避免打开应用程序来启动手动任务，而是直接按下设备上的物理 clean 按钮来启动手动任务。这在某些型号上似乎可以解决该问题，因为它们只在主动运行时才响应查询。
 
-  If this still does not resolve the issue, factory reset the model.
+  如果这仍然无法解决问题，请对该型号进行恢复出厂设置。

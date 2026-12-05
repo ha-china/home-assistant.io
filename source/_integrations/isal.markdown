@@ -1,16 +1,16 @@
 ---
-description: Intelligent Storage Acceleration
+description: 智能存储加速
 ha_release: 2024.6
 ha_domain: isal
 ---
 
-[`zlib`](https://github.com/madler/zlib) is a bottleneck for [`aiohttp`](https://github.com/aio-libs/aiohttp), especially for WebSocket connections. [Intelligent Storage Acceleration](https://github.com/intel/isa-l), is used for accelerating [`aiohttp`](https://github.com/aio-libs/aiohttp) since it can [speed up](https://github.com/pycompression/python-isal/tree/develop/benchmark_scripts) compression as much as 5x.
+[`zlib`](https://github.com/madler/zlib) 是 [`aiohttp`](https://github.com/aio-libs/aiohttp) 的一个瓶颈，尤其是对于 WebSocket 连接。[智能存储加速（Intelligent Storage Acceleration）](https://github.com/intel/isa-l)用于加速 [`aiohttp`](https://github.com/aio-libs/aiohttp)，因为它可以将压缩[速度提升](https://github.com/pycompression/python-isal/tree/develop/benchmark_scripts)多达 5 倍。
 
-## Configuration
+## 配置
 
-{% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %} installations already have `isal` pre-installed, and no action is required.
+{% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %} 安装方式已经预装了 `isal`，无需任何操作。
 
-If for some reason you have removed it, and your system supports [`isal`](https://github.com/pycompression/python-isal), it can be enabled with the following configuration:
+如果由于某种原因您已将其移除，并且您的系统支持 [`isal`](https://github.com/pycompression/python-isal)，则可以通过以下配置启用它：
 
 ```yaml
 # Example configuration.yaml entry

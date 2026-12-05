@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to integrate NeoPool / Sugar Valley pool controllers with Home Assistant.
+description: 如何将 NeoPool / Sugar Valley 泳池控制器与 Home Assistant 集成的说明。
 ha_release: 2026.8
 ha_domain: neopool
 ---
 
-The **NeoPool** {% term integration %} integrates pool controllers built around the **NeoPool control system** (originally developed by **Sugar Valley**, acquired by **Hayward** in 2016) with Home Assistant. It communicates entirely locally over Modbus, either over your network (Modbus TCP) or over a direct serial connection (Modbus RTU), providing real-time monitoring of water chemistry, filtration, and hydrolysis without any cloud dependency.
+**NeoPool** {% term integration %} 集成将基于 **NeoPool 控制系统**（最初由 **Sugar Valley** 开发，2016 年被 **Hayward** 收购）构建的泳池控制器接入 Home Assistant。它完全通过 Modbus 在本地通信，可以通过您的网络（Modbus TCP）或直接串口连接（Modbus RTU），实时监控水质、过滤和水解，无需任何云服务依赖。
 
-The same control system is sold under many brand names worldwide, including **Hidrolife**, **Aquascenic**, **Oxilife**, **Bionet**, **Hidroniser**, **UVScenic**, **Station**, and **Aquarite**, distributed by **Hayward**, **Brilix** (Albixon), **Bayrol**, **Certikin**, **Poolstar**, **GrupAquadirect**, **Pentair**, **ProducPool**, **Pool Technologie**, **Kripsol**, and others.
+同一套控制系统在全球以许多品牌名称销售，包括 **Hidrolife**、**Aquascenic**、**Oxilife**、**Bionet**、**Hidroniser**、**UVScenic**、**Station** 和 **Aquarite**，由 **Hayward**、**Brilix**（Albixon）、**Bayrol**、**Certikin**、**Poolstar**、**GrupAquadirect**、**Pentair**、**ProducPool**、**Pool Technologie**、**Kripsol** 等公司分销。
 
 {% note %}
-_VistaPool_ is the name of Hayward's mobile/web app for cloud-based pool management. The **NeoPool** integration works entirely locally via Modbus and does not require or use the VistaPool app or any cloud service. If you prefer to use the cloud API instead, see the [Vistapool integration](/integrations/vistapool/).
+_VistaPool_ 是 Hayward 用于云端泳池管理的移动/网页应用名称。**NeoPool** 集成完全通过 Modbus 在本地工作，不需要也不使用 VistaPool 应用或任何云服务。如果您更希望使用云 API，请参阅 [Vistapool 集成](/integrations/vistapool/)。
 {% endnote %}
 
-## Use cases
+## 使用场景
 
-The NeoPool integration brings your pool controller into Home Assistant, providing comprehensive data and control capabilities. Which entities appear depends on which modules and options the controller reports; unavailable ones are hidden automatically.
+NeoPool 集成将您的泳池控制器接入 Home Assistant，提供全面的数据和控制能力。出现哪些实体取决于控制器报告了哪些模块和选项；不可用的实体会自动隐藏。
 
-- **Monitor water chemistry**: track pH, Redox/ORP, free chlorine, conductivity, and water temperature.
-- **Monitor hydrolysis/electrolysis**: read current production intensity, cell voltage, polarity state, and cell wear counters.
-- **Monitor ionization**: read the current ionization level and polarity.
-- **Monitor filtration**: read the current mode, variable-speed percentage, and Intelligent-mode scheduling data.
-- **Track backwash cycles**: read the remaining time when a Besgo automatic filter valve is running a cycle.
-- **Surface pool-controller problems**: expose alarm states as sensor readings, and raise a repair issue if the controller's GPIO configuration register becomes corrupted.
-- **Control the pool light**: turn the pool light relay on and off when the relay timer is in a manual mode. Opt-in through the integration options.
-- **Control filtration and relays**: run the filtration pump manually, start and stop backwash, drive the auxiliary relays, and toggle the controller's configuration flags.
+- **监控水质**：跟踪 pH、氧化还原电位（Redox/ORP）、游离氯、电导率和水温。
+- **监控水解/电解**：读取当前产氯强度、电解槽电压、极性状态和电解槽磨损计数器。
+- **监控离子化**：读取当前离子化水平和极性。
+- **监控过滤**：读取当前模式、变频百分比和智能（Intelligent）模式的调度数据。
+- **跟踪反冲洗周期**：当 Besgo 自动过滤阀正在运行周期时，读取剩余时间。
+- **呈现泳池控制器的问题**：将报警状态作为传感器读数公开，并在控制器的 GPIO 配置寄存器损坏时提出修复问题。
+- **控制泳池灯**：当继电器定时器处于手动模式时，打开和关闭泳池灯继电器。需通过集成选项启用。
+- **控制过滤和继电器**：手动运行过滤泵、启动和停止反冲洗、驱动辅助继电器，以及切换控制器的配置标志。
 
-## Supported devices
+## 支持的设备
 
-The integration supports any pool controller built on the NeoPool / Sugar Valley platform that exposes the standard Modbus register set, including:
+该集成支持任何基于 NeoPool / Sugar Valley 平台构建、并公开标准 Modbus 寄存器集的泳池控制器，包括：
 
-- **Hayward**: Aquarite (with NeoPool option), Hidroniser, UVScenic, Station
-- **Sugar Valley**: Hidrolife, Aquascenic, Oxilife, Bionet
-- **Brilix** (Albixon), **Bayrol**, **Certikin**, **Poolstar**, **GrupAquadirect**, **Pentair**, **ProducPool**, **Pool Technologie**, **Kripsol**, and other regional rebrands of the same control system
+- **Hayward**：Aquarite（带 NeoPool 选项）、Hidroniser、UVScenic、Station
+- **Sugar Valley**：Hidrolife、Aquascenic、Oxilife、Bionet
+- **Brilix**（Albixon）、**Bayrol**、**Certikin**、**Poolstar**、**GrupAquadirect**、**Pentair**、**ProducPool**、**Pool Technologie**、**Kripsol**，以及同一控制系统的其他区域性贴牌产品
 
-The Modbus protocol implemented here follows the official _NeoPool Control System MODBUS Register description_ documentation by Sugar Valley.
+此处实现的 Modbus 协议遵循 Sugar Valley 官方的 _NeoPool Control System MODBUS Register description_ 文档。
 
-## Prerequisites
+## 前提条件
 
-Your NeoPool controller is reached either over your network through a Modbus TCP gateway, or over a direct serial (RS-485) connection. Either way, the RS-485 wiring is connected to the controller's `WIFI` or `EXTERNAL` port (do **not** use `DISPLAY` unless the internal LCD is disconnected). The pinout (top to bottom) is:
+您的 NeoPool 控制器可以通过网络经由 Modbus TCP 网关访问，或通过直接串口（RS-485）连接访问。无论哪种方式，RS-485 接线都连接到控制器的 `WIFI` 或 `EXTERNAL` 端口（除非内部 LCD 已断开，**不要**使用 `DISPLAY`）。引脚排列（从上到下）为：
 
 ```text
 .  ___
@@ -48,171 +48,170 @@ Your NeoPool controller is reached either over your network through a Modbus TCP
 5 |*__|– GND
 ```
 
-The connector is a standard 2.54 mm 5-pin PCB female header. The NeoPool bus runs at 19200 baud, 1 stop bit, no parity, Modbus RTU.
+该连接器是标准的 2.54 mm 5 针 PCB 母排。NeoPool 总线运行在 19200 波特率、1 个停止位、无校验、Modbus RTU。
 
-For a **network** connection, make sure:
+对于**网络**连接，请确保：
 
-- Your NeoPool controller is connected to a Modbus TCP gateway (any RS-485 to TCP converter, such as the USR-DR164) on your home network.
-- The gateway is configured for 19200 baud, 1 stop bit, no parity, Modbus RTU.
-- You know the hostname or IP address and TCP port of the gateway.
+- 您的 NeoPool 控制器已连接到家庭网络上的 Modbus TCP 网关（任何 RS-485 转 TCP 转换器，例如 USR-DR164）。
+- 网关已配置为 19200 波特率、1 个停止位、无校验、Modbus RTU。
+- 您知道网关的主机名或 IP 地址以及 TCP 端口。
 
-For a **serial** connection, make sure:
+对于**串口**连接，请确保：
 
-- The controller's RS-485 bus is wired to a USB-to-RS485 adapter on your Home Assistant host. Alternatively, an ESPHome serial proxy with an RS-485 interface can share the port with Home Assistant over the network. For details, refer to [Serial proxies](/connectivity/serial/#serial-proxies).
-- You know which serial port the bus is wired to. Use the stable `/dev/serial/by-id/...` path rather than `/dev/ttyUSB0`, whose mapping can change when USB devices are reordered or the host restarts.
+- 控制器的 RS-485 总线已连接到 Home Assistant 主机上的 USB 转 RS485 适配器。或者，带有 RS-485 接口的 ESPHome 串口代理可以通过网络与 Home Assistant 共享该端口。详情请参阅[串口代理](/connectivity/serial/#serial-proxies)。
+- 您知道总线连接到了哪个串口。请使用稳定的 `/dev/serial/by-id/...` 路径，而不是 `/dev/ttyUSB0`，因为当 USB 设备重新排序或主机重启时，后者的映射可能会改变。
 
 {% note %}
-The NeoPool device acts as a Modbus _server_. This integration is a Modbus _client_. Only one Modbus client can be connected to a given Modbus connector at a time.
+NeoPool 设备充当 Modbus _服务器_。本集成是 Modbus _客户端_。同一时间只能有一个 Modbus 客户端连接到给定的 Modbus 连接器。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-Setting up starts by picking how the controller is reached, **Network (Modbus TCP / RTU-over-socket)** or **Serial port (Modbus RTU)**.
+设置开始时，需要选择控制器的访问方式：**网络（Modbus TCP / RTU-over-socket）**或**串口（Modbus RTU）**。
 
-### Configuration parameters
+### 配置参数
 
-For a network connection:
+对于网络连接：
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of your Modbus TCP gateway, for example `192.168.1.50` or `pool-gateway.local`.
+  description: 您的 Modbus TCP 网关的主机名或 IP 地址，例如 `192.168.1.50` 或 `pool-gateway.local`。
 Port:
-  description: The TCP port of your Modbus gateway. Defaults to `502`.
+  description: 您的 Modbus 网关的 TCP 端口。默认为 `502`。
 Modbus framer:
-  description: Protocol framer to use. `tcp` works for most gateways. Pick `rtu` only if your gateway forwards raw RTU frames over TCP, such as an ESPHome stream server.
+  description: 要使用的协议帧格式。`tcp` 适用于大多数网关。仅当您的网关通过 TCP 转发原始 RTU 帧（例如 ESPHome 流服务器）时才选择 `rtu`。
 {% endconfiguration_basic %}
 
-For a serial connection:
+对于串口连接：
 
 {% configuration_basic %}
 Serial port:
-  description: The serial port the controller's RS-485 bus is wired to. Use the stable `/dev/serial/by-id/...` path rather than `/dev/ttyUSB0`, whose mapping can change. Ports shared over the network by an ESPHome serial proxy are listed alongside the local ones.
+  description: 控制器的 RS-485 总线所连接的串口。请使用稳定的 `/dev/serial/by-id/...` 路径，而不是 `/dev/ttyUSB0`，因为后者的映射可能会改变。由 ESPHome 串口代理通过网络共享的端口会与本地端口一起列出。
 Baud rate:
-  description: The baud rate of the RS-485 bus. NeoPool controllers use `19200`.
+  description: RS-485 总线的波特率。NeoPool 控制器使用 `19200`。
 {% endconfiguration_basic %}
 
-Both connection types share the collapsed **More options** section:
+两种连接类型共享折叠的**更多选项**部分：
 
 {% configuration_basic %}
 Unit ID:
-  description: The Modbus unit (server) ID of the NeoPool controller. Defaults to `1`. Change it only if the controller was given another ID, for example because several devices share one connection.
+  description: NeoPool 控制器的 Modbus 单元（服务器）ID。默认为 `1`。仅当控制器被分配了其他 ID 时才需要更改，例如多个设备共享一个连接的情况。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Enable pool light relay:
-  description: Turn on if your pool controller has a pool light wired to the lighting relay. When enabled, a **Pool light** entity is added so you can switch the light from Home Assistant. Off by default because the controller cannot detect whether a physical light is wired to the relay.
+  description: 如果您的泳池控制器有泳池灯连接到照明继电器，请打开此选项。启用后，会添加一个**泳池灯**实体，以便您从 Home Assistant 控制灯光。默认关闭，因为控制器无法检测是否有实体灯连接到继电器。
 Enable auxiliary relays 1 to 4:
-  description: Turn on for each auxiliary relay you have wired to a device. When enabled, an **Auxiliary relay** switch is added for that relay. Off by default because the controller cannot detect what, if anything, is wired to each auxiliary relay.
+  description: 对于每个连接了设备的辅助继电器，请打开此选项。启用后，会为该继电器添加一个**辅助继电器**开关。默认关闭，因为控制器无法检测每个辅助继电器上是否连接了设备。
 Enable cover sensor:
-  description: Turn on if a pool cover sensor is wired to the controller. When enabled, the **Enable cover reduction** switch is added so you can toggle the cover-driven hydrolysis reduction. Off by default because the controller cannot detect whether a cover sensor is present.
+  description: 如果泳池盖传感器连接到控制器，请打开此选项。启用后，会添加**启用泳池盖减量**开关，以便您切换由泳池盖驱动的水解减量。默认关闭，因为控制器无法检测是否存在泳池盖传感器。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration exposes the controller's runtime state as sensor and binary sensor entities, plus an optional light entity for the pool light relay. For control, it adds switch entities for filtration, backwash, the auxiliary relays, and the controller's configuration flags. For configuration, it adds number entities for the controller's writable setpoints and values, select entities for its enumerated settings such as filtration mode and the timer periods and modes, and time entities for the daily timer schedules. Button entities cover device maintenance actions.
+该集成将控制器的运行时状态公开为传感器和二进制传感器实体，并为泳池灯继电器提供可选的灯光实体。在控制方面，它为过滤、反冲洗、辅助继电器和控制器的配置标志添加开关实体。在配置方面，它为控制器的可写设定点和数值添加数字（number）实体，为其枚举设置（如过滤模式以及定时器周期和模式）添加选择（select）实体，并为每日定时计划添加时间（time）实体。按钮实体涵盖设备维护操作。
 
 {% note %}
-Only entities backed by a detected hardware module or an enabled controller option are registered. The rest stay hidden until the module or option becomes available. Each bullet below lists the specific requirement for that entity.
+只有由检测到的硬件模块或已启用的控制器选项支持的实体才会被注册。其余实体保持隐藏，直到相应模块或选项可用。下面每个条目都列出了该实体的具体要求。
 {% endnote %}
 
-### Binary sensors
+### 二进制传感器
 
-- **Relay states**: the on/off state of each controller relay, including the filtration pump, pH acid pump, pool light, and auxiliary relays 1 to 4. The pool light and auxiliary relay states are added when the matching integration option is enabled.
-- **Module status**: whether the pH, Redox, chlorine, and conductivity modules are actively measuring or regulating, and whether their dosing pumps are running. Added when the corresponding module is present. Most of these are diagnostic and [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Hydrolysis status**: whether the hydrolysis module is enabled, regulating, in chlorine shock (boost) mode, or activated by the Redox or chlorine module. Added when the hydrolysis module is present.
-- **Problem indicators**: hydrolysis and ionization production problems, a chlorine flow sensor problem, and an ionization program time exceeded state. Added when the corresponding module is present.
-- **Pool cover**: whether the pool cover is open. Reads `unknown` unless filtration is running, since the controller only reports a valid cover state then. Added when the cover sensor is enabled in the integration options.
-- **Heating** and **UV lamp**: whether the heating relay or UV lamp is on. Added when the controller reports the corresponding relay.
+- **继电器状态**：每个控制器继电器的开/关状态，包括过滤泵、pH 酸泵、泳池灯以及辅助继电器 1 至 4。当相应的集成选项启用时，会添加泳池灯和辅助继电器状态。
+- **模块状态**：pH、Redox、氯和电导率模块是否正在主动测量或调节，以及它们的投药泵是否正在运行。当相应模块存在时添加。其中大多数是诊断性质的，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **水解状态**：水解模块是否已启用、正在调节、处于氯冲击（boost）模式，或被 Redox 或氯模块激活。当水解模块存在时添加。
+- **问题指示器**：水解和离子化产氯问题、氯流量传感器问题，以及离子化程序超时状态。当相应模块存在时添加。
+- **泳池盖**：泳池盖是否打开。除非过滤正在运行，否则读取为 `unknown`，因为控制器只有在那之后才会报告有效的泳池盖状态。当在集成选项中启用了泳池盖传感器时添加。
+- **加热**和**UV 灯**：加热继电器或 UV 灯是否开启。当控制器报告相应继电器时添加。
 
-### Buttons
+### 按钮
 
-- **Synchronize device time**: Writes Home Assistant's current time to the controller's clock.
-- **Clear error messages**: Clears the controller's active error and alarm messages.
-- **Reset cell runtime counter**: Resets the partial cell-runtime counter used to track electrolytic cell wear. Added when the hydrolysis module is present. This button is a configuration entity and is disabled by default, because it clears a wear counter you may want to keep.
+- **同步设备时间**：将 Home Assistant 的当前时间写入控制器的时钟。
+- **清除错误消息**：清除控制器的活动错误和报警消息。
+- **重置电解槽运行时间计数器**：重置用于跟踪电解槽磨损的部分运行时间计数器。当水解模块存在时添加。此按钮是一个配置实体，默认禁用，因为它会清除您可能希望保留的磨损计数器。
 
-### Light
+### 灯光
 
-- **Pool light**: switches the pool light relay on and off. Added when the pool light relay is enabled in the integration options, and the controller has a lighting relay configured. The entity state reflects the relay's actual state, regardless of whether the relay is in automatic or manual mode. Turning the light on or off is only possible when the light timer is set to manual mode. If the timer is in automatic mode, Home Assistant shows an error and does not change the relay, so it does not override the schedule. Set the **Light mode** select to manual to control the light directly.
+- **泳池灯**：打开和关闭泳池灯继电器。当在集成选项中启用了泳池灯继电器，且控制器配置了照明继电器时添加。实体状态反映继电器的实际状态，无论继电器处于自动还是手动模式。只有当灯光定时器设置为手动模式时才能打开或关闭灯光。如果定时器处于自动模式，Home Assistant 会显示错误且不会更改继电器，因此不会覆盖计划。将**灯光模式**选择设置为手动即可直接控制灯光。
 
-### Switches
+### 开关
 
-- **Filtration**: Runs the filtration pump on or off. The entity state reflects the actual pump state, regardless of whether filtration is in automatic or manual mode. Turning it on or off is only possible while the controller is in manual filtration mode. If it is in another mode, or a hydrolysis boost is active, Home Assistant shows an error and does not change the pump, so it does not override the controller.
-- **Backwash**: Starts a backwash cycle for the configured duration, or stops a running one. The entity state reflects the remaining cycle time. Added when a Besgo automatic filter valve is configured. Backwash cannot be started while the filter valve is in an automatic mode.
-- **Auxiliary relays 1 to 4**: Switches an auxiliary relay on and off. Added for each auxiliary relay enabled in the integration options. Like the pool light, an auxiliary relay can only be switched while its mode is manual. Set the relay's mode select to manual first.
-- **Configuration flags**: Toggles controller settings such as the climate mode for heating, UV mode, smart antifreeze, and hydrolysis shutdown on high temperature. Each flag is added when the controller reports the corresponding module.
-- **Enable cover reduction**: Toggles the cover-driven hydrolysis reduction. Added when the cover sensor is enabled in the integration options and the controller has a hydrolysis module.
+- **过滤**：打开或关闭过滤泵。实体状态反映泵的实际状态，无论过滤处于自动还是手动模式。只有当控制器处于手动过滤模式时才能打开或关闭。如果处于其他模式，或水解冲击（boost）处于活动状态，Home Assistant 会显示错误且不会更改泵，因此不会覆盖控制器。
+- **反冲洗**：按配置的时长启动反冲洗周期，或停止正在运行的周期。实体状态反映剩余周期时间。当配置了 Besgo 自动过滤阀时添加。当过滤阀处于自动模式时无法启动反冲洗。
+- **辅助继电器 1 至 4**：打开和关闭辅助继电器。为集成选项中启用的每个辅助继电器添加。与泳池灯一样，辅助继电器只能在其模式为手动时切换。请先将继电器的模式选择设置为手动。
+- **配置标志**：切换控制器设置，例如加热的气候模式、UV 模式、智能防冻以及高温时关闭水解。当控制器报告相应模块时添加每个标志。
+- **启用泳池盖减量**：切换由泳池盖驱动的水解减量。当在集成选项中启用了泳池盖传感器且控制器具有水解模块时添加。
 
-### Numbers
+### 数字
 
-- **pH minimum** and **pH maximum**: the low and high pH regulation setpoints. Added when the pH module is present and the controller reports a valid dosing relay for that setpoint (a base relay for pH minimum, an acid relay for pH maximum).
-- **Redox/ORP setpoint**: the target oxidation-reduction potential in mV. Added when the Redox module is present.
-- **Free chlorine setpoint**: the target free chlorine concentration. Added when the chlorine module is present.
-- **Hydrolysis target production level**: the target production level for the electrolytic cell. Added when the hydrolysis module is present. The maximum, unit, and step follow the controller: a percentage when it reports production in percent, or g/h when it reports a nominal production rate.
-- **Heating mode temperature**: the target water temperature for the heating relay. Added when the controller has a heating relay and a temperature sensor.
-- **Intelligent mode temperature**: the target water temperature for Intelligent filtration mode. Added when the controller has a heating relay and a temperature sensor.
-- **Smart minimum temperature** and **smart maximum temperature**: the low and high water temperatures that bound Smart filtration mode. Added when a temperature sensor is present.
-- **Cover reduction**: the percentage by which hydrolysis production is reduced while the pool cover is closed. Added when the cover sensor is enabled in the integration options and the controller has a hydrolysis module.
-- **Hydrolysis shutdown temperature**: the water temperature below which hydrolysis stops. Added when the cover sensor is enabled in the integration options and the controller has a hydrolysis module and a temperature sensor.
+- **pH 最小值**和 **pH 最大值**：pH 调节的下限和上限设定点。当 pH 模块存在且控制器为该设定点报告了有效的投药继电器时添加（pH 最小值对应碱泵继电器，pH 最大值对应酸泵继电器）。
+- **Redox/ORP 设定点**：以 mV 为单位的目标氧化还原电位。当 Redox 模块存在时添加。
+- **游离氯设定点**：目标游离氯浓度。当氯模块存在时添加。
+- **水解目标产氯水平**：电解槽的目标产氯水平。当水解模块存在时添加。最大值、单位和步长取决于控制器：当它以百分比报告产量时为百分比，当它报告额定产氯速率时为 g/h。
+- **加热模式温度**：加热继电器的目标水温。当控制器具有加热继电器和温度传感器时添加。
+- **智能（Intelligent）模式温度**：智能（Intelligent）过滤模式的目标水温。当控制器具有加热继电器和温度传感器时添加。
+- **智能（Smart）最低温度**和**智能（Smart）最高温度**：限定智能（Smart）过滤模式的下限和上限水温。当存在温度传感器时添加。
+- **泳池盖减量**：泳池盖关闭时水解产量减少的百分比。当在集成选项中启用了泳池盖传感器且控制器具有水解模块时添加。
+- **水解关闭温度**：低于此水温时水解停止。当在集成选项中启用了泳池盖传感器且控制器具有水解模块和温度传感器时添加。
 
-### Sensors
+### 传感器
 
-- **Water temperature**: current pool water temperature (when the temperature sensor is present).
-- **pH**: measured pH level (when the pH module is present).
-- **Redox/ORP**: measured oxidation-reduction potential in mV (when the Redox module is present).
-- **Free chlorine**: measured chlorine concentration (when the chlorine module is present).
-- **Conductivity**: measured water conductivity (when the conductivity module is present).
-- **pH pump status**: current state of the pH dosing pump (off, idle, acid pump, base pump, both pumps) (when the pH module is present).
-- **pH alarm**: latched pH-regulation alarm state (when the pH module is present).
-- **Hydrolysis intensity**: current production level in % (when the hydrolysis module is present).
-- **Hydrolysis voltage**: current cell voltage (when the hydrolysis module is present; diagnostic, disabled by default).
-- **Hydrolysis polarity**: current polarity of the electrolytic cell (when the hydrolysis module is present).
-- **Ionization intensity**: current ionization level (when the ionization module is present).
-- **Ionization polarity**: current polarity of the ionization electrodes (when the ionization module is present).
-- **Filtration mode**: current mode reported by the controller (Manual, Auto, Heating, Smart, Intelligent, Backwash).
-- **Filtration speed**: current variable-speed filtration percentage (when the controller reports a variable-speed pump).
-- **Intelligent-mode intervals** and **time to next interval**: scheduling data for Intelligent mode (when a heating relay and temperature sensor are configured).
-- **Backwash remaining**: time remaining in the active backwash cycle (when a Besgo automatic filter valve is configured).
-- **Filtration time remaining**: time left before the current filtration schedule stops, taken from whichever of the three filtration timers is running. Disabled by default; enable it in the entity registry if you want to track it.
-- **Cell runtime counters**: five diagnostic counters tracking wear on the electrolytic cell (when the hydrolysis module is present), total runtime, runtime since last reset, runtime in polarity 1 and 2, and polarity-change count. All five are diagnostic and disabled by default; enable them in the entity registry if you want to track cell wear over time.
+- **水温**：当前泳池水温（当存在温度传感器时）。
+- **pH**：测得的 pH 水平（当 pH 模块存在时）。
+- **Redox/ORP**：以 mV 为单位测得的氧化还原电位（当 Redox 模块存在时）。
+- **游离氯**：测得的氯浓度（当氯模块存在时）。
+- **电导率**：测得的水的电导率（当电导率模块存在时）。
+- **pH 泵状态**：pH 投药泵的当前状态（关闭、空闲、酸泵、碱泵、双泵）（当 pH 模块存在时）。
+- **pH 报警**：锁存的 pH 调节报警状态（当 pH 模块存在时）。
+- **水解强度**：当前产氯水平，以 % 为单位（当水解模块存在时）。
+- **水解电压**：当前电解槽电压（当水解模块存在时；诊断性质，默认禁用）。
+- **水解极性**：电解槽的当前极性（当水解模块存在时）。
+- **离子化强度**：当前离子化水平（当离子化模块存在时）。
+- **离子化极性**：离子化电极的当前极性（当离子化模块存在时）。
+- **过滤模式**：控制器报告的当前模式（手动、自动、加热、智能（Smart）、智能（Intelligent）、反冲洗）。
+- **过滤速度**：当前变频过滤百分比（当控制器报告变频泵时）。
+- **智能（Intelligent）模式时间间隔**和**距下一时间间隔的时间**：智能（Intelligent）模式的调度数据（当配置了加热继电器和温度传感器时）。
+- **反冲洗剩余时间**：活动反冲洗周期的剩余时间（当配置了 Besgo 自动过滤阀时）。
+- **过滤剩余时间**：当前过滤计划停止前的剩余时间，取自三个过滤定时器中正在运行的那个。默认禁用；如果您想跟踪它，请在实体注册表中启用它。
+- **电解槽运行时间计数器**：五个跟踪电解槽磨损的诊断计数器（当水解模块存在时）：总运行时间、自上次重置以来的运行时间、极性 1 和 2 的运行时间，以及极性切换次数。这五个计数器均为诊断性质且默认禁用；如果您想长期跟踪电解槽磨损，请在实体注册表中启用它们。
 
-### Times
+### 时间
+控制器为每个定时器块存储每日开始和停止时间。这些实体让您可以从 Home Assistant 读取和更改该时间表。设置一个值会将其写回控制器。只有当匹配的过滤或继电器处于自动模式时，控制器才会遵循定时器的时间表。在手动模式下，时间表会被忽略，但时间仍然可读和可编辑。
 
-The controller stores a daily start and stop time for each of its timer blocks. These entities let you read and change that schedule from Home Assistant. Setting a value writes it back to the controller. The controller only follows a timer's schedule while the matching filtration or relay is in an automatic mode. In a manual mode the schedule is ignored, but the times remain readable and editable.
+- **过滤定时器 1 到 3**：三个过滤时间表的开始和停止时间。第一个定时器的实体默认启用。第二和第三个定时器的实体默认禁用，因为大多数泳池只使用一个时间表。如果您的控制器使用多个时间表，请在实体注册表中启用它们。
+- **辅助继电器定时器 1 到 4**：每个辅助继电器时间表的开始和停止时间。为集成选项中启用的每个辅助继电器添加。每个继电器都有一个第二时间表，其实体默认禁用。如果您使用继电器的第二个每日时段，请在实体注册表中启用它们。
+- **泳池灯定时器**：泳池灯时间表的开始和停止时间。当集成选项中启用了泳池灯继电器时添加。
 
-- **Filtration timers 1 to 3**: the start and stop times of the three filtration schedules. The first timer's entities are enabled by default. The second and third timers' entities are disabled by default because most pools use a single schedule. Enable them in the entity registry if your controller uses more than one.
-- **Auxiliary relay timers 1 to 4**: the start and stop times of each auxiliary relay's schedule. Added for each auxiliary relay enabled in the integration options. Each relay has a second schedule whose entities are disabled by default. Enable them in the entity registry if you use the relay's second daily period.
-- **Pool light timer**: the start and stop times of the pool light schedule. Added when the pool light relay is enabled in the integration options.
+### 选择（Select）
 
-### Selects
+这些实体暴露控制器的枚举设置。可用选项会根据控制器报告的硬件进行收窄，因此只有当匹配的模块或功能存在时才会显示相应选项。
 
-These entities expose the controller's enumerated settings. The available options are narrowed to the hardware the controller reports, so an option only appears when the matching module or feature is present.
-
-- **Filtration mode**: the active filtration mode (Manual, Automatic, Heating, Smart, Intelligent). The Heating and Smart options are offered only when the controller has a heating relay and a temperature sensor. Backwash is a display-only mode, shown only while the controller already reports it.
-- **Filtration speed**: the live variable-speed level (Low, Medium, High) for a variable-speed pump. Can be changed only while the controller is in manual filtration mode. Added when the controller reports a variable-speed pump.
-- **Filtration timer speed 1 to 3**: the stored speed for each filtration schedule, written to that timer's own slot so it does not change the running pump speed. The first timer's entity is enabled by default; the second and third are disabled by default. Added when the controller reports a variable-speed pump.
-- **Boost mode**: the hydrolysis chlorine-shock mode (Inactive, Active, Active with Redox control). The Redox-control option is dropped when no Redox module is detected. Added when the hydrolysis module is present and disabled by default.
-- **Backwash valve mode**: switches a Besgo automatic filter valve between automatic and manual operation. Added when a filter valve is configured.
-- **Backwash duration** and **Backwash repeat interval**: how long a backwash runs and how often it repeats. Added when a filter valve is configured.
-- **Intelligent: minimum filtration time**: the minimum daily runtime for Intelligent mode. Added when the controller has a heating relay and a temperature sensor.
-- **pH pump activation delay**: the delay before the pH dosing relay activates. Added when the pH module is present.
-- **Relay modes**: switches each auxiliary relay and the pool light between automatic (timer-driven) and manual operation. Added for each auxiliary relay or the pool light enabled in the integration options.
-- **Timer periods**: how often each filtration, auxiliary relay, and pool light schedule repeats. Added for each schedule, following the same option gating as the matching timer.
+- **过滤模式**：当前活动的过滤模式（手动、自动、加热、智能、智慧）。只有当控制器具有加热继电器和温度传感器时才会提供加热和智能选项。反冲洗是仅显示模式，仅在控制器已经报告它时显示。
+- **过滤速度**：变速泵的实时变速级别（低、中、高）。只能在控制器处于手动过滤模式时更改。当控制器报告变速泵时添加。
+- **过滤定时器速度 1 到 3**：每个过滤时间表存储的速度，写入该定时器自己的槽位，因此不会改变正在运行的泵速度。第一个定时器的实体默认启用；第二和第三个默认禁用。当控制器报告变速泵时添加。
+- **增压模式**：水解氯冲击模式（未激活、激活、带氧化还原控制的激活）。当未检测到氧化还原模块时，氧化还原控制选项会被移除。当水解模块存在时添加，默认禁用。
+- **反冲洗阀门模式**：在自动和手动操作之间切换 Besgo 自动过滤阀。当配置了过滤阀时添加。
+- **反冲洗持续时间**和**反冲洗重复间隔**：反冲洗运行多长时间以及重复的频率。当配置了过滤阀时添加。
+- **智慧模式：最短过滤时间**：智慧（Intelligent）模式的最短每日运行时间。当控制器具有加热继电器和温度传感器时添加。
+- **pH 泵激活延迟**：pH 加药继电器激活前的延迟。当 pH 模块存在时添加。
+- **继电器模式**：在每个辅助继电器和泳池灯的自动（定时器驱动）与手动操作之间切换。为集成选项中启用的每个辅助继电器或泳池灯添加。
+- **定时器周期**：每个过滤、辅助继电器和泳池灯时间表重复的频率。为每个时间表添加，遵循与匹配定时器相同的选项限制。
 
 {% include integrations/actions.md %}
 
-The action that changes the controller (**Set device time**) requires a Home Assistant administrator account. The read-only action (**Get device time**) is available to any user.
+更改控制器的动作（**Set device time**）需要 Home Assistant 管理员账户。只读动作（**Get device time**）可供任何用户使用。
 
-## NeoPool automation examples
+## NeoPool 自动化示例
 
-The actions let you keep the controller in step with Home Assistant. Here is an example to get you started.
+这些动作可让您让控制器与 Home Assistant 保持同步。以下是一个帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Keep the controller clock in sync
+### 自动化：保持控制器时钟同步
 
-The controller's real-time clock can drift over time. Instead of a fixed daily overwrite, this automation checks the drift once an hour and only corrects the clock when it exceeds a threshold you choose. The `neopool.get_device_time` action returns the drift, and the automation acts on it.
+控制器的实时时钟会随时间漂移。此自动化不是每天固定覆盖，而是每小时检查一次漂移，并且只在超过您选择的阈值时才校正时钟。`neopool.get_device_time` 动作返回漂移值，自动化据此采取行动。
 
 {% details "YAML example for keeping the clock in sync" %}
 
@@ -238,112 +237,112 @@ automation: |
 
 {% enddetails %}
 
-Replace `abc123device456` with the device ID of your controller. If you only have one NeoPool controller, you can leave the `device_id` out of both actions. Raise or lower the `120` in the template to change how much drift you tolerate before the clock is corrected.
+将 `abc123device456` 替换为您控制器的设备 ID。如果您只有一个 NeoPool 控制器，可以在两个动作中都省略 `device_id`。调高或调低模板中的 `120` 可以更改在时钟被校正之前您能容忍的漂移量。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the controller over Modbus at a fixed interval. To stay responsive, the integration reads data from the controller in as few requests as possible per update cycle.
+该集成以固定间隔通过 Modbus {% term polling 轮询 %} 控制器。为了保持响应速度，集成在每个更新周期内以尽可能少的请求从控制器读取数据。
 
-If a poll cycle fails (for example, because the Modbus gateway or serial port becomes unreachable), all entities transition to `unavailable` until the next successful poll.
+如果轮询周期失败（例如，因为 Modbus 网关或串口变得不可达），所有实体将转换为 `unavailable`，直到下一次成功轮询。
 
-## Reconfigure
+## 重新配置
 
-If your controller's connection changes, for example a Modbus TCP gateway moves to a different IP address or port, a serial device path changes, or you need to change the unit ID, baud rate, or Modbus framer, you can update the connection settings without removing and re-adding the integration:
+如果您的控制器连接发生变化，例如 Modbus TCP 网关移动到不同的 IP 地址或端口、串口设备路径发生变化，或者您需要更改单元 ID、波特率或 Modbus 帧格式，您可以在不删除并重新添加集成的情况下更新连接设置：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the NeoPool integration.
-3. Open the three-dot {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-4. Update the settings and submit the form.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 NeoPool 集成。
+3. 打开三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+4. 更新设置并提交表单。
 
-The integration verifies the new settings against the controller before saving. If the device reached at the new address reports a different serial number than the one originally configured, the reconfiguration is rejected to prevent pointing the entry at a different controller.
+集成在保存之前会根据控制器验证新设置。如果在新地址访问到的设备报告的序列号与最初配置的序列号不同，重新配置将被拒绝，以防止将配置项指向不同的控制器。
 
-You can't switch between a network and a serial connection this way. To change the connection type, remove the integration and add it again.
+您无法通过这种方式在网络连接和串口连接之间切换。要更改连接类型，请删除集成并重新添加。
 
-## Diagnostics
+## 诊断
 
-This integration provides diagnostic information to help with troubleshooting. To download the diagnostics data:
+此集成提供诊断信息以帮助排除故障。要下载诊断数据：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the NeoPool integration.
-3. Open the three-dot {% icon "mdi:dots-vertical" %} menu and select **Download diagnostics**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 NeoPool 集成。
+3. 打开三点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Download diagnostics**。
 
-The downloaded file includes the config entry, the latest data read from the controller, and connection statistics. Sensitive values such as the host, port, and the controller's serial number are redacted and appear as `**REDACTED**`.
+下载的文件包括配置项、从控制器读取的最新数据以及连接统计信息。主机、端口和控制器序列号等敏感值会被脱敏，显示为 `**REDACTED**`。
 
-## Known limitations
+## 已知限制
 
-- Discovery is not supported. Modbus TCP gateways do not expose a standard discovery protocol that uniquely identifies a NeoPool controller behind the gateway, so the integration must be configured manually.
-- One controller per config entry. Multiple physical controllers are supported, but each one needs its own config entry.
-- Authentication is not used. Modbus TCP itself has no authentication mechanism; the integration relies on network isolation between Home Assistant and the gateway. The gateway should not be exposed to untrusted networks.
-- The DISPLAY connector is reserved. The NeoPool controller exposes the same protocol on its `DISPLAY` connector as on `WIFI` / `EXTERNAL`, but the built-in LCD usually occupies it. Connecting to `DISPLAY` while the LCD is attached will result in collisions.
-- Variable-speed pump support depends on the controller firmware. The Filtration speed entity is registered only when the controller reports a variable-speed pump.
-- The pool light entity is opt-in. The controller does not report whether a physical light is wired to its lighting relay, so the entity is only registered after you enable it in the integration options.
-- The pool light cannot be controlled while its timer is in an automatic mode. Set the **Light mode** select to manual first to turn the light on or off from Home Assistant.
-- The auxiliary relay and cover reduction switches are opt-in. The controller does not report what is wired to each auxiliary relay or whether a cover sensor is present, so these switches are only registered after you enable them in the integration options.
-- Filtration and auxiliary relays can only be switched in a manual mode. Set the **Filtration mode** select, or the relay's mode select, to manual first. When it is in an automatic mode, Home Assistant shows an error rather than overriding the schedule.
+- 不支持发现。Modbus TCP 网关不会暴露能够唯一识别网关后面 NeoPool 控制器的标准发现协议，因此必须手动配置集成。
+- 每个配置项一个控制器。支持多个物理控制器，但每个控制器都需要自己的配置项。
+- 不使用身份验证。Modbus TCP 本身没有身份验证机制；集成依赖于 Home Assistant 与网关之间的网络隔离。网关不应暴露给不受信任的网络。
+- DISPLAY 连接器是保留的。NeoPool 控制器在其 `DISPLAY` 连接器上暴露与 `WIFI` / `EXTERNAL` 上相同的协议，但内置 LCD 通常占用它。在 LCD 已连接的情况下连接到 `DISPLAY` 会导致冲突。
+- 变速泵支持取决于控制器固件。只有当控制器报告变速泵时才会注册过滤速度实体。
+- 泳池灯实体是可选启用的。控制器不会报告是否有物理灯连接到其照明继电器，因此只有在您在集成选项中启用它之后才会注册该实体。
+- 当泳池灯的定时器处于自动模式时，无法控制泳池灯。请先将 **Light mode** 选择设置为手动，然后才能从 Home Assistant 打开或关闭灯。
+- 辅助继电器和盖板下降开关是可选启用的。控制器不会报告每个辅助继电器连接了什么，也不会报告是否存在盖板传感器，因此只有在您在集成选项中启用它们之后才会注册这些开关。
+- 过滤和辅助继电器只能在手动模式下切换。请先将 **Filtration mode** 选择或继电器的模式选择设置为手动。当处于自动模式时，Home Assistant 会显示错误而不是覆盖时间表。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect during setup
+### 设置期间无法连接
 
-#### Symptom: "Cannot connect" during the initial config flow
+#### 症状：初始配置流程期间出现 "Cannot connect"
 
-When trying to set up the integration, the form shows the message **Cannot connect** or **Cannot read Modbus**.
+在尝试设置集成时，表单显示 **Cannot connect** 或 **Cannot read Modbus** 消息。
 
-#### Description
+#### 描述
 
-The integration could not exchange a valid Modbus reply with the controller within the timeout. On a network connection, the gateway may be unreachable or refusing the TCP connection; on a serial connection, the port may be wrong or in use, or the line settings may not match.
+集成未能在超时时间内与控制器交换有效的 Modbus 应答。在网络连接上，网关可能不可达或拒绝 TCP 连接；在串口连接上，端口可能错误或被占用，或者线路设置可能不匹配。
 
-#### Resolution
+#### 解决方法
 
-For a network connection:
+对于网络连接：
 
-1. Verify the Modbus TCP gateway is reachable from Home Assistant by pinging the gateway IP.
-2. Confirm the gateway is configured for 19200 baud, 1 stop bit, no parity (Modbus RTU).
+1. 通过 ping 网关 IP 验证 Home Assistant 可以访问 Modbus TCP 网关。
+2. 确认网关配置为 19200 波特率、1 个停止位、无校验（Modbus RTU）。
 
-For a serial connection:
+对于串口连接：
 
-1. Confirm the serial port is correct and present, for example that the USB adapter is plugged in, or that the ESPHome serial proxy is online and reachable on your network.
-2. Confirm the baud rate matches the controller's bus (`19200`).
+1. 确认串口正确且存在，例如 USB 适配器已插入，或者 ESPHome 串口代理在线且在您的网络上可访问。
+2. 确认波特率与控制器的总线匹配（`19200`）。
 
-For either connection:
+对于任一连接：
 
-1. Check the RS-485 wiring (A+ / B− / GND) and that the connector is plugged into `WIFI` or `EXTERNAL`, not `DISPLAY` (when the LCD is connected).
-2. Make sure the unit ID matches the controller's configured Modbus address (default `1`).
+1. 检查 RS-485 接线（A+ / B− / GND），并确认连接器插入的是 `WIFI` 或 `EXTERNAL`，而不是 `DISPLAY`（当 LCD 已连接时）。
+2. 确保单元 ID 与控制器配置的 Modbus 地址匹配（默认为 `1`）。
 
-### All entities went unavailable suddenly
+### 所有实体突然变为不可用
 
-#### Symptom: every NeoPool entity is `unavailable` at the same time
+#### 症状：每个 NeoPool 实体同时变为 `unavailable`
 
-All entities provided by the integration become `unavailable` simultaneously, often after a network change, a gateway restart, or a serial port or adapter being disconnected.
+集成提供的所有实体同时变为 `unavailable`，通常发生在网络变更、网关重启或串口或适配器断开之后。
 
-#### Description
+#### 描述
 
-The integration has lost contact with the controller. Entities recover automatically on the next successful poll after connectivity is restored.
+集成已失去与控制器的联系。在连接恢复后的下一次成功轮询时，实体会自动恢复。
 
-#### Resolution
+#### 解决方法
 
-If entities stay unavailable for more than a few minutes:
+如果实体在几分钟以上仍不可用：
 
-1. Check the Home Assistant logs for `neopool` errors.
-2. On a network connection, power-cycle the Modbus gateway and verify nothing else has taken over the same connection (only one Modbus client per gateway port at a time).
-3. On a serial connection, confirm the adapter is still connected (or the ESPHome serial proxy is still online) and that no other integration or app is using the same port.
+1. 检查 Home Assistant 日志中的 `neopool` 错误。
+2. 在网络连接上，对 Modbus 网关断电重启，并验证没有其他设备占用了同一连接（每个网关端口一次只能有一个 Modbus 客户端）。
+3. 在串口连接上，确认适配器仍然连接（或 ESPHome 串口代理仍然在线），并且没有其他集成或应用程序使用同一端口。
 
-### Repair issue: "Corrupted GPIO register"
+### 修复问题："Corrupted GPIO register"
 
-#### Symptom: a repair issue is created with the message "Corrupted GPIO register"
+#### 症状：创建了一个消息为 "Corrupted GPIO register" 的修复问题
 
-The integration raises a [repair issue](/integrations/repairs/) shortly after setup or after a controller restart.
+集成在设置后不久或控制器重启后引发一个[修复问题](/integrations/repairs/)。
 
-#### Description
+#### 描述
 
-The integration detected a known-bad value in the controller's GPIO configuration register. This usually points at a relay configuration that was partially written or lost across firmware updates.
+集成在控制器的 GPIO 配置寄存器中检测到一个已知的坏值。这通常指向一个在固件更新期间被部分写入或丢失的继电器配置。
 
-#### Resolution
+#### 解决方法
 
-Follow the steps in the repair flow to acknowledge or fix the condition. The issue clears automatically once the register reads a valid value again.
+按照修复流程中的步骤确认或修复该状况。一旦寄存器再次读取到有效值，该问题会自动清除。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,100 +1,100 @@
 ---
-description: Instructions on how to integrate your LoJack by Spireon vehicle tracking account with Home Assistant.
+description: 有关如何将您的 LoJack by Spireon 车辆追踪账户与 Home Assistant 集成的说明。
 ha_release: 2026.4
 ha_domain: lojack
 ---
 
-The **LoJack** {% term integration %} connects Home Assistant to vehicles equipped with [LoJack by Spireon](https://www.spireon.com/lojack/) GPS tracking hardware. After you authenticate with your Spireon/LoJack account credentials, the integration automatically discovers every vehicle registered to your account and creates a device for each one, with a device tracker entity that shows the vehicle's current or last known GPS location on the map.
+**LoJack** {% term integration 集成 %} 将 Home Assistant 连接到配备了 [LoJack by Spireon](https://www.spireon.com/lojack/) GPS 追踪硬件的车辆。在您使用 Spireon/LoJack 账户凭据完成身份验证后，该集成会自动发现您账户下注册的每辆车辆，并为每辆车创建一个设备，同时创建一个设备追踪器实体（entity），在地图上显示车辆的当前或最后已知 GPS 位置。
 
-LoJack/Spireon is a vehicle tracking and recovery service primarily available in the United States. The hardware is typically installed by a dealership at the time of vehicle purchase. You need an active Spireon/LoJack account with at least one enrolled vehicle to use this integration.
+LoJack/Spireon 是一项主要在美国提供的车辆追踪和寻回服务。该硬件通常在购车时由经销商安装。您需要一个有效的 Spireon/LoJack 账户，且账户中至少注册了一辆车辆，才能使用此集成。
 
-## Supported devices
+## 支持的设备
 
-The integration supports any vehicle enrolled in a Spireon/LoJack account, including:
+该集成支持 Spireon/LoJack 账户中注册的任何车辆，包括：
 
-- Vehicles with factory-installed LoJack hardware
-- Vehicles with dealer-installed LoJack devices
-- Vehicles tracked through the Spireon fleet management platform (consumer accounts)
+- 配有出厂安装 LoJack 硬件的车辆
+- 配有经销商安装 LoJack 设备的车辆
+- 通过 Spireon 车队管理平台追踪的车辆（个人账户）
 
-Each vehicle registered to your account is represented as a separate device in Home Assistant, named after its year, make, and model (for example, "2021 Toyota Camry"). The manufacturer is listed as Spireon LoJack, and the vehicle's VIN is used as the serial number.
+您账户下注册的每辆车辆在 Home Assistant 中都表示为一个独立的设备，以其年份、品牌和型号命名（例如，“2021 Toyota Camry”）。制造商显示为 Spireon LoJack，车辆的 VIN 用作序列号。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, make sure you have the following:
+在设置该集成之前，请确保您具备以下条件：
 
-- An active **Spireon/LoJack account** with valid credentials (username and password)
-- At least one vehicle enrolled and active on the account
-- A working internet connection (the integration communicates with the Spireon cloud API)
+- 一个有效的 **Spireon/LoJack 账户**及有效凭据（用户名和密码）
+- 账户中至少注册并激活了一辆车辆
+- 可用的互联网连接（该集成需要与 Spireon 云端 API 通信）
 
-No additional hardware is required on the Home Assistant side. The LoJack GPS hardware is installed in the vehicle.
+Home Assistant 端无需额外的硬件。LoJack GPS 硬件安装在车辆中。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: "The username (typically an email address) for your Spireon/LoJack account."
+  description: "您的 Spireon/LoJack 账户的用户名（通常是电子邮件地址）。"
 Password:
-  description: "The password for your Spireon/LoJack account."
+  description: "您的 Spireon/LoJack 账户的密码。"
 {% endconfiguration_basic %}
 
-### Reauthentication
+### 重新身份验证
 
-If your credentials expire or you change your password, Home Assistant prompts you to re-authenticate:
+如果您的凭据过期或您更改了密码，Home Assistant 会提示您重新进行身份验证：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and find the **LoJack** integration. It will show a **Re-authenticate** message.
-2. Select the **Reconfigure** button or the re-authenticate prompt.
-3. Enter your new **password**.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}，找到 **LoJack** 集成。它会显示一条 **重新进行身份验证** 的消息。
+2. 选择 **重新配置** 按钮或重新进行身份验证的提示。
+3. 输入您的新 **密码**。
+4. 选择 **提交**。
 
-The integration verifies the password against the same account. Your username cannot be changed during reauthentication. On success, the integration reloads automatically.
+该集成会针对同一账户验证密码。在重新进行身份验证期间，用户名无法更改。成功后，集成会自动重新加载。
 
-### Reconfiguration
+### 重新配置
 
-If you need to update both your username and password (for example, if you changed your Spireon account email):
+如果您需要同时更新用户名和密码（例如，您更改了 Spireon 账户的电子邮件地址）：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and find the **LoJack** integration.
-2. Select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Reconfigure**.
-3. Update your **username** and/or **password**.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}，找到 **LoJack** 集成。
+2. 选择三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
+3. 更新您的 **用户名** 和/或 **密码**。
+4. 选择 **提交**。
 
 {% note %}
-If you change the username to a different account, the reconfiguration will abort with an "account mismatch" error. Each LoJack account must be a separate config entry.
+如果您将用户名更改为其他账户，重新配置将中止并显示“账户不匹配”错误。每个 LoJack 账户必须是一个单独的配置条目。
 {% endnote %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **LoJack** integration provides the following entities for each vehicle.
+**LoJack** 集成为每辆车辆提供以下实体。
 
-#### Device tracker
+#### 设备追踪器
 
-Each vehicle gets a device tracker entity named after the vehicle. It uses GPS as its source type and reports `home`, `not_home`, or a zone name based on the vehicle's GPS coordinates.
+每辆车辆都会获得一个以该车辆命名的设备追踪器实体。它使用 GPS 作为其来源类型，并根据车辆的 GPS 坐标报告 `home`、`not_home` 或地理位置区域（zone）名称。
 
-#### Sensors
+#### 传感器
 
-Each vehicle also gets the following sensors. For example, `sensor.2021_toyota_camry_odometer`.
+每辆车辆还会获得以下传感器。例如，`sensor.2021_toyota_camry_odometer`。
 
-- **Odometer**
-  - **Description**: The vehicle's odometer reading, as reported by the tracker. The sensor is in miles and shown in your unit system.
-- **Speed**
-  - **Description**: The vehicle's current speed. The sensor is in miles per hour and shown in your unit system.
-- **Battery voltage**
-  - **Description**: The vehicle's battery voltage. LoJack devices report battery voltage, not a charge percentage. This sensor is shown under **Diagnostic** on the device page.
-- **Location last reported**
-  - **Description**: When the vehicle last reported its location. This sensor is shown under **Diagnostic** on the device page.
+- **里程表**
+  - **描述**：由追踪器报告的车辆里程表读数。该传感器以英里为单位，并按您的单位系统显示。
+- **速度**
+  - **描述**：车辆的当前速度。该传感器以英里/小时为单位，并按您的单位系统显示。
+- **电池电压**
+  - **描述**：车辆的电池电压。LoJack 设备报告的是电池电压，而非电量百分比。该传感器显示在设备页面的 **诊断** 下方。
+- **最后报告位置的时间**
+  - **描述**：车辆上次报告其位置的时间。该传感器显示在设备页面的 **诊断** 下方。
 
-All sensors update together with the device tracker on each poll and become unavailable while the Spireon API cannot be reached.
+所有传感器会在每次轮询时与设备追踪器一起更新，并在无法访问 Spireon API 时变为不可用。
 
-## Data updates
+## 数据更新
 
-The **LoJack** integration {% term polling polls %} data from the Spireon cloud API every 5 minutes by default. Each poll retrieves the latest vehicle data (location and telemetry) cached on the Spireon server. It does _not_ command the vehicle's hardware to obtain a new GPS fix. The server-side cache is updated whenever the vehicle's LoJack hardware periodically reports in (the reporting interval is determined by the LoJack hardware and firmware and is not configurable).
+**LoJack** 集成默认每 5 分钟从 Spireon 云端 API {% term polling 轮询 %} 一次数据。每次轮询都会获取 Spireon 服务器上缓存的最新车辆数据（位置和遥测数据）。它_不会_命令车辆硬件获取新的 GPS 定位。服务器端缓存会在车辆的 LoJack 硬件定期报告时更新（报告间隔由 LoJack 硬件和固件决定，不可配置）。
 
-Calling the `homeassistant.update_entity` action re-fetches the latest vehicle data already stored on the Spireon server, refreshing the device tracker and sensors together. This is fast and lightweight but only returns whatever data the server already has. If the vehicle has not reported in recently, you will get stale data. Use this approach when you want to check the vehicle more frequently than every 5 minutes, or when you need a quick, low-overhead update.
+调用 `homeassistant.update_entity` 动作会重新获取已存储在 Spireon 服务器上的最新车辆数据，同时刷新设备追踪器和传感器。这种方式快速且开销小，但只会返回服务器上已有的数据。如果车辆最近没有报告，您将获得过时的数据。当您希望以比每 5 分钟更高的频率检查车辆，或者需要快速、低开销的更新时，可以使用此方法。
 
-## Examples
+## 示例
 
-### Arrival and departure notifications
+### 到达和离开通知
 
 ```yaml
 automation:
@@ -111,75 +111,75 @@ automation:
           message: "Your vehicle has arrived home."
 ```
 
-## Known limitations
+## 已知限制
 
-- All data flows through the Spireon cloud API. If the Spireon servers are down, the integration cannot retrieve location data.
-- The integration uses cloud polling. There is no webhook or push mechanism, so location updates depend on the polling interval.
-- The LoJack hardware reporting interval is determined by the LoJack firmware and is not configurable by the user or the integration.
-- LoJack by Spireon is primarily available in the United States. International availability may vary.
-- The integration does not support creating or managing LoJack geofences. Use Home Assistant {% term zones %} for geofence functionality instead.
-- The integration does not support remote commands (no remote start, lock/unlock, or similar vehicle commands).
-- Each LoJack/Spireon account requires its own config entry. You cannot merge vehicles from multiple accounts into a single entry.
+- 所有数据都通过 Spireon 云端 API 传输。如果 Spireon 服务器宕机，集成将无法获取位置数据。
+- 该集成使用云端轮询。没有 webhook 或推送机制，因此位置更新取决于轮询间隔。
+- LoJack 硬件的报告间隔由 LoJack 固件决定，用户或集成均无法配置。
+- LoJack by Spireon 主要在美国提供。国际可用性可能有所不同。
+- 该集成不支持创建或管理 LoJack 地理围栏。请改用 Home Assistant 的 {% term zones 地理位置区域 %} 来实现地理围栏功能。
+- 该集成不支持远程命令（不支持远程启动、锁定/解锁或类似的车辆命令）。
+- 每个 LoJack/Spireon 账户都需要其自己的配置条目。您无法将多个账户的车辆合并到一个条目中。
 
-## Troubleshooting
+## 故障排除
 
-### Can't connect to LoJack servers
+### 无法连接到 LoJack 服务器
 
-#### Symptom: "Failed to connect to LoJack servers"
+#### 症状：“无法连接到 LoJack 服务器”
 
-When trying to set up or use the integration, you see a "Failed to connect to LoJack servers" error.
+在尝试设置或使用该集成时，您看到“无法连接到 LoJack 服务器”的错误。
 
-#### Description
+#### 描述
 
-This means the integration is unable to reach the Spireon cloud API. The issue could be with your internet connection or a temporary Spireon server outage.
+这意味着集成无法访问 Spireon 云端 API。问题可能出在您的互联网连接上，或者是 Spireon 服务器临时故障。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify your internet connection is working.
-2. Check that the Spireon/LoJack API is online by trying to log in at the Spireon website or mobile app.
-3. If the Spireon API is experiencing a temporary outage, try again later.
+1. 确认您的互联网连接正常工作。
+2. 通过尝试登录 Spireon 网站或移动应用，检查 Spireon/LoJack API 是否在线。
+3. 如果 Spireon API 正在经历临时故障，请稍后重试。
 
-### Invalid credentials
+### 凭据无效
 
-#### Symptom: "Invalid username or password"
+#### 症状：“用户名或密码无效”
 
-When trying to set up the integration, you see an "Invalid username or password" error.
+在尝试设置该集成时，您看到“用户名或密码无效”的错误。
 
-#### Description
+#### 描述
 
-The credentials you entered do not match any active Spireon/LoJack account.
+您输入的凭据与任何有效的 Spireon/LoJack 账户都不匹配。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify your credentials work on the official Spireon/LoJack website or mobile app.
-2. Ensure you are using the correct username format (typically an email address).
-3. If you recently changed your password, use the [reauthentication flow](#reauthentication).
+1. 确认您的凭据在官方 Spireon/LoJack 网站或移动应用上有效。
+2. 确保您使用的用户名格式正确（通常是电子邮件地址）。
+3. 如果您最近更改了密码，请使用[重新身份验证流程](#reauthentication)。
 
-### Stale location data
+### 位置数据过时
 
-If the location data seems outdated:
+如果位置数据看起来已过时：
 
-1. Keep in mind that the default polling interval is 5 minutes, so data may be up to 5 minutes old.
-2. The Spireon server may have cached old data if the vehicle's hardware hasn't reported in recently. The vehicle hardware reports in on its own schedule, which is not configurable.
-3. Use the `homeassistant.update_entity` action to re-fetch the latest cached location from the server.
+1. 请记住，默认轮询间隔为 5 分钟，因此数据可能最多有 5 分钟的延迟。
+2. 如果车辆的硬件最近没有报告，Spireon 服务器可能缓存了旧数据。车辆硬件按其自身的时间表报告，该时间表不可配置。
+3. 使用 `homeassistant.update_entity` 动作从服务器重新获取最新的缓存位置。
 
-### Vehicle not appearing
+### 车辆未显示
 
-If a vehicle on your account does not appear in Home Assistant:
+如果您账户中的某辆车辆没有出现在 Home Assistant 中：
 
-1. Verify the vehicle is enrolled and active on your Spireon/LoJack account.
-2. Check that the vehicle appears when you log in to the Spireon website.
-3. Try removing and re-adding the integration.
+1. 确认该车辆已在您的 Spireon/LoJack 账户中注册并激活。
+2. 检查当您登录 Spireon 网站时该车辆是否显示。
+3. 尝试移除并重新添加该集成。
 
-### Enabling debug logging
+### 启用调试日志
 
-For more information about how to enable and use debug logs, refer to the [debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) documentation.
+有关如何启用和使用调试日志的更多信息，请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)文档。
 
-To enable debug logging for the LoJack integration, add the following to your {% term "`configuration.yaml`" %}:
+要为 LoJack 集成启用调试日志，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 logger:
@@ -189,10 +189,10 @@ logger:
     lojack_api: debug
 ```
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration disconnects Home Assistant from the Spireon/LoJack service. Your Spireon/LoJack account and vehicle enrollment are not affected.
+移除该集成会使 Home Assistant 与 Spireon/LoJack 服务断开连接。您的 Spireon/LoJack 账户和车辆注册不受影响。

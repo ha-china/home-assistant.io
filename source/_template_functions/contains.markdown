@@ -1,7 +1,7 @@
 ---
-title: "Check if value contains another: contains"
+title: "检查值是否包含另一个值：contains"
 function_name: "contains"
-description: "Tests if a value contains another value. Works with strings, lists, and dictionaries."
+description: "测试一个值是否包含另一个值。适用于字符串、列表和字典。"
 available_as:
   - filter
   - test
@@ -14,9 +14,9 @@ related_functions:
   - iif
 ---
 
-The `contains` template function checks whether one value is found inside another. It works with strings (substring search), lists (membership check), and dictionaries (key lookup). It uses Python's `in` operator under the hood.
+`contains` 模板函数用于检查一个值是否存在于另一个值之中。它适用于字符串（子串搜索）、列表（成员检查）和字典（键查找）。其底层使用 Python 的 `in` 运算符。
 
-This is useful when you need to check if a {% term sensor %} value includes a specific word, if a list of items includes a particular entry, or if a dictionary has a certain key. For example, you might want to check if a weather condition string contains "rain", if a list of active {% term devices %} includes a specific one, or filter {% term entities %} whose states contain a particular substring.
+当您需要检查某个{% term sensor %}的值是否包含特定词语、某个列表是否包含特定条目，或者某个字典是否具有某个键时，这个函数非常有用。例如，您可能想检查天气状况字符串是否包含 "rain"、活动{% term devices %}列表中是否包含某个特定设备，或者筛选状态中包含特定子串的{% term entities %}。
 
 {% include template_functions/usage.md %}
 
@@ -43,33 +43,33 @@ contains(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to search in. Can be a string (checks for substring), a list (checks for membership), or a dictionary (checks for key).
+    要在其中搜索的值。可以是字符串（检查子串）、列表（检查成员）或字典（检查键）。
   required: true
   type: any
 item:
   description: >
-    The value to search for within the first value.
+    要在第一个值中搜索的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Different container types
+## 不同的容器类型
 
-The `contains` function adapts to the type of value being searched.
+`contains` 函数会根据被搜索值的类型进行调整。
 
 {% example %}
 template: |
   String: {{ "automation running" | contains("running") }}
   List: {{ [1, 2, 3] | contains(2) }}
   Dict: {{ {"name": "test"} | contains("name") }}
-title: Works with strings, lists, and dicts
+title: 适用于字符串、列表和字典
 type: string
 output: |
   String: true
@@ -77,9 +77,9 @@ output: |
   Dict: true
 {% endexample %}
 
-## Using as a test with select
+## 作为测试配合 select 使用
 
-Use `contains` as a test to filter lists of values.
+将 `contains` 作为测试来筛选值列表。
 
 {% example %}
 template: |
@@ -87,24 +87,24 @@ template: |
     ["sunny", "rainy day", "cloudy", "light rain"]
     | select("contains", "rain") | list
   }}
-title: Filter strings containing "rain"
+title: 筛选包含 "rain" 的字符串
 type: list
 output: "['rainy day', 'light rain']"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- On dictionaries, this checks keys, not values. Use `value in my_dict.values()` when you need to match a value.
-- String matching is case-sensitive. Pipe through [`| lower`](/template-functions/lower/) first to make it case-insensitive.
-- Unlike [`in`](/template-functions/in_test/) as a test, the argument order here is container first, item second.
+- 对于字典，此函数检查的是键而不是值。如果需要匹配值，请使用 `value in my_dict.values()`。
+- 字符串匹配区分大小写。可以先通过 [`| lower`](/template-functions/lower/) 管道处理，使其不区分大小写。
+- 与作为测试使用的 [`in`](/template-functions/in_test/) 不同，这里的参数顺序是容器在前，条目在后。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if a weather condition includes rain
+### 检查天气状况是否包含雨
 
-Test the weather state to decide whether to send a reminder to bring an umbrella.
+测试天气状态，以决定是否发送带伞提醒。
 
 {% example %}
 template: |
@@ -117,9 +117,9 @@ type: string
 output: "Don't forget your umbrella!"
 {% endexample %}
 
-### Filter entities by state content
+### 按状态内容筛选实体
 
-Find all sensors whose state contains a specific keyword.
+查找状态中包含特定关键词的所有传感器。
 
 {% example %}
 template: |
@@ -127,7 +127,7 @@ template: |
     ["online", "offline", "online - active", "standby"]
     | select("contains", "online") | list
   }}
-title: Find online items
+title: 查找在线条目
 type: list
 output: "['online', 'online - active']"
 {% endexample %}

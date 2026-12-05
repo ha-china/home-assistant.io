@@ -1,7 +1,7 @@
 ---
-title: "Convert to list: list"
+title: "转换为列表：list"
 function_name: "list"
-description: "Converts a value to a list."
+description: "将值转换为列表。"
 available_as:
   - filter
 category: type
@@ -16,8 +16,8 @@ related_functions:
   - zip
 ---
 
-The `list` filter converts a value to a list. When applied to a string, it splits the string into a list of individual characters. When applied to a dictionary, it returns a list of the dictionary's keys. When applied to other collections like generators or sets, it materializes them into a list.
-This filter is frequently used at the end of a filter chain to materialize the result of [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), [`map`](/template-functions/map/), [`selectattr`](/template-functions/selectattr/), and similar filters into an actual list. These filters return generators (lazy sequences), and converting them to a list is necessary before you can use the result in further operations or display it.
+`list` 过滤器将值转换为列表。应用于字符串时，它将字符串拆分为单个字符组成的列表。应用于字典时，它返回由字典的键组成的列表。应用于生成器或集合等其他集合类型时，它会将它们实体化为列表。
+该过滤器常用于过滤器链的末尾，将 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`map`](/template-functions/map/)、[`selectattr`](/template-functions/selectattr/) 及类似过滤器的结果实体化为实际的列表。这些过滤器返回的是生成器（惰性序列），在进一步操作或显示结果之前，需要先将它们转换为列表。
 
 {% include template_functions/usage.md %}
 
@@ -33,42 +33,42 @@ output: "['h', 'e', 'l', 'l', 'o']"
 value | list() -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a list. Strings become lists of characters, dictionaries become lists of keys, and other collections are materialized into lists.
+    要转换为列表的值。字符串会转换为字符列表，字典会转换为键列表，其他集合会被实体化为列表。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Materializing filter chains
+## 实体化过滤器链
 
-Most template selection filters like [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), and [`map`](/template-functions/map/) return generators. Use the `list` filter to convert them to an actual list.
+大多数模板选择类过滤器（如 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/) 和 [`map`](/template-functions/map/)）都会返回生成器。使用 `list` 过滤器可以将它们转换为实际的列表。
 
 {% example %}
 template: '{{ [1, 2, 3, 4, 5] | select("gt", 3) | list }}'
-title: Materialize a select filter result
+title: 实体化 select 过滤器的结果
 type: list
 output: "[4, 5]"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Use this after [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), [`map`](/template-functions/map/), [`selectattr`](/template-functions/selectattr/), and [`rejectattr`](/template-functions/rejectattr/) so you can count, loop, or slice the result.
-- Applied to a string, this produces a list of single characters. Use `split(" ")` for words.
-- Applied to a dictionary, this produces a list of keys, not values or pairs.
+- 在 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`map`](/template-functions/map/)、[`selectattr`](/template-functions/selectattr/) 和 [`rejectattr`](/template-functions/rejectattr/) 之后使用它，以便对结果进行计数、循环或切片。
+- 应用于字符串时，会生成单个字符组成的列表。如需按单词拆分，请使用 `split(" ")`。
+- 应用于字典时，会生成键的列表，而不是值或键值对。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get dictionary keys as a list
+### 将字典的键获取为列表
 
-Extract the keys from a dictionary into a list.
+从字典中提取键并组成列表。
 
 {% example %}
 template: '{{ {"name": "Kitchen", "temperature": 21.5} | list }}'
@@ -76,9 +76,9 @@ type: list
 output: "['name', 'temperature']"
 {% endexample %}
 
-### Collect entity names into a list
+### 将实体名称收集到列表中
 
-Gather all light names that are currently on into a list for display.
+收集当前处于开启状态的所有灯具名称，组成一个列表用于显示。
 
 {% example %}
 template: |

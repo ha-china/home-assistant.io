@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to use Locative to track devices in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 Locative 追踪设备的说明。
 ha_release: 0.86
 ha_domain: locative
 ---
 
-This {% term integration %} allows you to detect presence using [Locative](https://www.locative.app/). Locative is an open source app for [iOS](https://apps.apple.com/app/id725198453) that allows users to set up a `GET` or `POST` request when a geofence is entered or exited. This can be configured with Home Assistant to update your location.
+此{% term integration %}允许您使用 [Locative](https://www.locative.app/) 检测是否在场。Locative 是一款适用于 [iOS](https://apps.apple.com/app/id725198453) 的开源应用，允许用户在进入或离开地理围栏（geofence）时发送 `GET` 或 `POST` 请求。可以将其与 Home Assistant 配置，以更新您的位置。
 
-Install on your smartphone:
+在您的智能手机上安装：
 
 - [iOS](https://apps.apple.com/app/id725198453)
 
-To configure Locative, you must set it up via the integrations panel in the configuration screen. You must set up the app to send a POST request to your Home Assistant instance at the webhook URL provided by the integration during setup. When you enter or exit a geofence, Locative will send the appropriate request to that URL, updating Home Assistant. You are not able to specify a device name in Locative. Instead, you will need to look in your `dev-state` menu for a new device that Locative will have created on its first `GET`. If you had been or are using Owntracks as well, you will need to update the device name used in the Owntracks setup with the name that Locative generated.
+要配置 Locative，您必须通过配置屏幕中的集成面板进行设置。您必须设置该应用，使其向您的 Home Assistant 实例发送 POST 请求，目标为设置过程中该集成提供的 webhook URL。当您进入或离开地理围栏时，Locative 会向该 URL 发送相应的请求，从而更新 Home Assistant。您无法在 Locative 中指定设备名称。相反，您需要在 `dev-state` 菜单中查找 Locative 在首次 `GET` 时创建的新设备。如果您曾经或正在同时使用 Owntracks，则需要将 Owntracks 设置中使用的设备名称更新为 Locative 生成的名称。
 
 <p class='img'>
   <img src='/images/screenshots/locative.png'/>
 </p>
 
-When you enter a geofence, your location name in Home Assistant will be set to the name of the geofence in Locative. When you exit a geofence, your location name in Home Assistant will be set to "not home".
+当您进入地理围栏时，您在 Home Assistant 中的位置名称将被设置为该地理围栏在 Locative 中的名称。当您离开地理围栏时，您在 Home Assistant 中的位置名称将被设置为“not home”。

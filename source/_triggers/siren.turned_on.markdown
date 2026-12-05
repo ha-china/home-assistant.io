@@ -1,40 +1,40 @@
 ---
-title: "Siren turned on"
+title: "警报器已开启"
 trigger: siren.turned_on
 domain: siren
-description: "Triggers when one or more sirens turn on."
+description: "当一个或多个警报器开启时触发。"
 related_triggers:
   - siren.turned_off
 ---
 
-The **Siren turned on** trigger is useful when you want Home Assistant to react as soon as a siren starts sounding. You can use it to send an alert, turn on lights, or start another automation the moment a siren changes from off to on.
+当你希望 Home Assistant 在警报器开始鸣响时立即做出反应时，**警报器已开启**触发器非常有用。你可以用它来发送警报、打开灯光，或在警报器从关闭变为开启的那一刻启动另一个自动化。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your siren is in. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Siren turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sirens are targeted.
-7. Under **For at least**, set how long the siren must stay on before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你想要监控的对象。在**按目标**下（参见[目标](#targets)），选择你的警报器所在的区域。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**警报器已开启**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制当目标为多个警报器时触发器的行为。
+7. 在**至少持续**下，设置警报器必须保持开启多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple sirens are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted siren turns on, **First** to fire only when the first targeted siren turns on, or **All** to fire only after every targeted siren has turned on.
+  description: 当目标为多个警报器时，控制触发器何时触发。选择**每个**表示任何目标警报器开启时都触发，**第一个**表示仅在第一个目标警报器开启时触发，**全部**表示仅在所有目标警报器都已开启后触发。
   required: false
 For at least:
-  description: How long the siren must stay on before the trigger fires. Set to zero to fire right away.
+  description: 警报器必须保持开启多长时间后触发器才会触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `siren.turned_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `siren.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -43,22 +43,22 @@ trigger: |
     entity_id: siren.entry
 {% endexample %}
 
-This fires every time `siren.entry` turns on.
+每当 `siren.entry` 开启时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sirens are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多个警报器时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the siren must stay on before the trigger fires.
-    Accepts a duration string like `00:05:00`. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    警报器必须保持开启多长时间后触发器才会触发。
+    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,26 +68,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when a siren changes from a known off state to on.
-- If a siren returns from `unavailable` or `unknown`, that recovery does not fire the trigger.
-- To react when a siren stops, use [Siren turned off](/triggers/siren.turned_off/).
+- 该触发器仅在警报器从已知的关闭状态变为开启时触发。
+- 如果警报器从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 要在警报器停止时做出反应，请使用[警报器已关闭](/triggers/siren.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a phone alert when the siren starts
+### 自动化：警报器响起时发送手机警报
 
-If a siren turns on while you are outside or in another room, a phone alert helps you notice it right away. This automation sends a notification as soon as the entry siren starts.
+如果你在室外或另一个房间时警报器响起，手机警报可以帮助你立即注意到。此自动化会在入口警报器开始鸣响时立即发送通知。
 
-- **Trigger**: Siren turned on
-  - **Target**: Entry siren
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：警报器已开启
+  - **目标**：入口警报器
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a siren start notification" %}
+{% details "警报器响起通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -108,16 +108,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the porch lights when the siren starts
+### 自动化：警报器响起时打开门廊灯
 
-At night, a siren can be easier to deal with if the area around your home is lit. This automation turns on the porch lights when the outdoor siren starts, making it easier to check what is happening.
+在夜间，如果房屋周围有灯光，处理警报器响起的情况会更容易。此自动化会在室外警报器响起时打开门廊灯，方便查看发生了什么。
 
-- **Trigger**: Siren turned on
-  - **Target**: Outdoor siren
-  - **For at least**: 00:00:05
-- **Action**: Turn on light
+- **触发器**：警报器已开启
+  - **目标**：室外警报器
+  - **至少持续**：00:00:05
+- **动作**：打开灯
 
-{% details "YAML example for lighting the porch when the siren starts" %}
+{% details "警报器响起时点亮门廊的 YAML 示例" %}
 
 {% example %}
 automation: |

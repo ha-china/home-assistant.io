@@ -1,7 +1,7 @@
 ---
-title: "Get entities for a device: device_entities"
+title: "获取设备的实体：device_entities"
 function_name: "device_entities"
-description: "Returns a list of entity IDs associated with a given device."
+description: "返回与给定设备关联的实体 ID 列表。"
 available_as:
   - function
   - filter
@@ -16,12 +16,12 @@ related_functions:
   - is_device_attr
 ---
 
-The `device_entities` template function returns a list of {% term entity %} IDs that belong to a given {% term device %}. You pass it a device ID, and it gives you every entity that is tied to that device in Home Assistant.
+`device_entities` 模板函数返回属于给定 {% term device %} 的 {% term entity %} ID 列表。传入设备 ID，它就会给出 Home Assistant 中与该设备关联的所有实体。
 
-This is useful when you want to work with all the entities that a single device provides. For example, a smart plug might expose a switch entity, an energy sensor, and a signal strength sensor. With `device_entities`, you can loop through all of those at once. You could use it to check if any entity on a device is unavailable, build a summary card for a specific device, or find all sensors on a particular piece of hardware.
+当你需要处理单个设备提供的所有实体时，这很有用。例如，智能插座可能提供一个开关实体、一个能耗传感器和一个信号强度传感器。借助 `device_entities`，你可以一次遍历所有这些实体。你可以用它检查设备上的任何实体是否不可用、为特定设备构建摘要卡片，或查找某个硬件上的所有传感器。
 
 {% tip %}
-The device's page in {% my integrations title="**Settings** > **Devices & services**" %} lists all entities that belong to it. Reach for `device_entities()` when you need that list inside a template expression.
+{% my integrations title="**Settings** > **Devices & services**" %} 中的设备页面会列出属于该设备的所有实体。当你需要在模板表达式中使用该列表时，请使用 `device_entities()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -55,31 +55,31 @@ device_entities(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 device_id:
   description: >
-    The ID of the device. You can find device IDs by using the [`device_id`](/template-functions/device_id/) function with an entity ID or device name.
+    设备的 ID。你可以使用 [`device_id`](/template-functions/device_id/) 函数搭配实体 ID 或设备名称来查找设备 ID。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Returns an empty list when the device ID does not match. It does not raise an error.
-- Only accepts a device ID, not an entity ID or device name. Use [`device_id`](/template-functions/device_id/) to resolve those first.
-- Hidden entities are included in the result. Disabled entities are not. For the difference, refer to [Hidden versus disabled entities](/docs/configuration/customizing-entities/#hidden-versus-disabled-entities).
+- 当设备 ID 不匹配时，返回空列表。它不会引发错误。
+- 只接受设备 ID，不接受实体 ID 或设备名称。请先使用 [`device_id`](/template-functions/device_id/) 解析这些内容。
+- 结果中包含隐藏实体，但不包含已禁用实体。有关区别，请参阅[隐藏实体与已禁用实体](/docs/configuration/customizing-entities/#hidden-versus-disabled-entities)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count entities on a device
+### 统计设备上的实体数量
 
-Find out how many entities a specific device has registered.
+了解特定设备注册了多少个实体。
 
 {% example %}
 template: '{{ device_entities("a1b2c3d4e5f6a1b2c3d4e5f6") | count }}'
@@ -87,9 +87,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### Check if any entity on a device is unavailable
+### 检查设备上的任何实体是否不可用
 
-This checks whether any entity belonging to a device is currently in an unavailable state. Useful for monitoring device health.
+这会检查属于某个设备的任何实体当前是否处于不可用状态。适用于监控设备健康状况。
 
 {% example %}
 template: |
@@ -103,9 +103,9 @@ type: boolean
 output: "false"
 {% endexample %}
 
-### Get all sensor entities from a device
+### 获取设备上的所有传感器实体
 
-Filter the device's entities to only include sensors.
+将设备的实体筛选为仅包含传感器。
 
 {% example %}
 template: |

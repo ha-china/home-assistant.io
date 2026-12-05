@@ -1,7 +1,7 @@
 ---
-title: "Get entities in an area: area_entities"
+title: "获取区域中的实体：area_entities"
 function_name: "area_entities"
-description: "Returns a list of entity IDs associated with a given area."
+description: "返回与给定区域关联的实体 ID 列表。"
 available_as:
   - function
   - filter
@@ -16,12 +16,12 @@ related_functions:
   - area_devices
 ---
 
-The `area_entities` template function returns a list of entity IDs that belong to a given {% term area %}. You can specify the area by its name (like _"Living Room"_) or by its internal ID. It gives you all {% term entities %} that have been assigned to that area in Home Assistant.
+`area_entities` 模板函数返回属于给定{% term 区域 %}的实体 ID 列表。您可以通过区域名称（如 _"客厅"_）或其内部 ID 来指定区域。它会给出在 Home Assistant 中已分配给该区域的所有{% term 实体 %}。
 
-This is useful when you want to work with all entities in a room at once, without having to list each one by hand. For example, you could turn off every light in the bedroom at bedtime, check if any window in the house is open, or count how many motion sensors are currently active on a {% term floor %}. As you add or remove {% term devices %} from an area in Home Assistant, the list automatically updates, so your {% term automations %} and {% term templates %} always stay in sync with your actual setup.
+当您想一次性处理某个房间中的所有实体，而不必手动逐一列出时，这非常有用。例如，您可以在就寝时关闭卧室里的所有灯，检查家中是否有窗户打开，或者统计某个{% term 楼层 %}上当前有多少个运动传感器处于活动状态。当您在 Home Assistant 中向某个区域添加或移除{% term 设备 %}时，该列表会自动更新，因此您的{% term 自动化 %}和{% term 模板 %}始终与实际配置保持同步。
 
 {% tip %}
-Automation actions can target an entire area through the visual editor, no template needed. Reach for `area_entities()` when you need to loop over or filter the entities inside a template expression.
+通过可视化编辑器，自动化动作可以以整个区域为目标，无需模板。当您需要在模板表达式中循环遍历或筛选实体时，可以使用 `area_entities()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -55,31 +55,31 @@ area_entities(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 area_name_or_id:
   description: >
-    The name or ID of the area. You can find area IDs in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+    区域的名称或 ID。您可以在{% my areas title="**Settings** > **Areas, labels & zones**" %}中找到区域 ID。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Returns an empty list when the area has no entities or when the name does not match. It does not raise an error.
-- Includes both entities assigned directly to the area and entities inherited from devices in that area.
-- Uppercase and lowercase letters and spaces in area names and aliases don't matter. `"Living Room"` and `"living room"` find the same area. Area IDs must match exactly.
+- 当区域没有实体或名称不匹配时，返回空列表。它不会引发错误。
+- 包括直接分配给该区域的实体，以及从该区域中的设备继承的实体。
+- 区域名称和别名中的大小写字母和空格无关紧要。`"Living Room"` 和 `"living room"` 会找到同一个区域。区域 ID 必须完全匹配。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count the lights that are on in an area
+### 统计区域中已开启的灯的数量
 
-Want to know how many lights are currently on in a room? This combines [`area_entities`](/template-functions/area_entities/) with filters to narrow down to lights and count the ones that are on.
+想知道一个房间里当前有多少盏灯是开着的？此示例将 [`area_entities`](/template-functions/area_entities/) 与过滤器结合使用，先筛选出灯，再统计其中已开启的数量。
 
 {% example %}
 template: |
@@ -94,9 +94,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### Check if any motion sensor is active in an area
+### 检查区域中是否有运动传感器处于活动状态
 
-This checks whether any motion sensor in the hallway is currently detecting motion. Useful as a {% term condition %} in automations.
+此示例检查走廊中是否有运动传感器当前正在检测到运动。可用作自动化中的{% term 条件 %}。
 
 {% example %}
 template: |

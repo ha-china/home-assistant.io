@@ -1,7 +1,7 @@
 ---
-title: "Format byte size as human-readable: filesizeformat"
+title: "将字节大小格式化为人类可读格式：filesizeformat"
 function_name: "filesizeformat"
-description: "Formats a byte count as a human-readable file size string like 1.2 MB."
+description: "将字节数格式化为人类可读的文件大小字符串，例如 1.2 MB。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - round
 ---
 
-The `filesizeformat` filter converts a number of bytes into a human-readable file size string, such as `13.2 kB` or `4.1 MB`. It automatically chooses the appropriate unit (bytes, kB, MB, GB, and larger). By default, it uses decimal (SI) units (1 kB = 1000 bytes), but you can switch to binary units (1 KiB = 1024 bytes) with the `binary` parameter.
-This is useful when displaying storage-related information from {% term sensors %}, such as disk usage, download sizes, or memory consumption. For example, a {% term sensor %} might report a value in bytes, and you can use this filter to display it in a more readable format on a dashboard card or in a notification.
+`filesizeformat` 过滤器可将字节数转换为人类可读的文件大小字符串，例如 `13.2 kB` 或 `4.1 MB`。它会自动选择合适的单位（字节、kB、MB、GB 以及更大单位）。默认使用十进制（SI）单位（1 kB = 1000 字节），但你可以通过 `binary` 参数切换为二进制单位（1 KiB = 1024 字节）。
+当你显示来自 {% term sensors %} 的存储相关信息时，这很有用，例如磁盘占用、下载大小或内存消耗。例如，某个 {% term sensor %} 可能以字节为单位报告数值，你可以使用此过滤器在仪表盘卡片或通知中以更易读的格式显示它。
 
 {% include template_functions/usage.md %}
 
@@ -33,47 +33,47 @@ filesizeformat(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The number of bytes to format as a human-readable file size.
+    要格式化为人类可读文件大小的字节数。
   required: true
   type: integer
 binary:
   description: >
-    If `true`, uses binary units (KiB, MiB, GiB) where 1 KiB = 1024 bytes. If `false` (the default), uses decimal units (kB, MB, GB) where 1 kB = 1000 bytes.
+    如果为 `true`，则使用二进制单位（KiB、MiB、GiB），其中 1 KiB = 1024 字节。如果为 `false`（默认值），则使用十进制单位（kB、MB、GB），其中 1 kB = 1000 字节。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Using binary units
+## 使用二进制单位
 
-Set `binary` to `true` to use binary (IEC) units instead of decimal (SI) units.
+将 `binary` 设置为 `true`，以使用二进制（IEC）单位而不是十进制（SI）单位。
 
 {% example %}
 template: '{{ 1048576 | filesizeformat(binary=true) }}'
-title: Display as binary file size
+title: 以二进制文件大小显示
 type: string
 output: "1.0 MiB"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- The default is decimal units (1 kB = 1000 bytes), not binary. Pass `binary=true` for KiB/MiB/GiB.
-- The input must be a number of bytes. Convert state strings with [`int`](/template-functions/int/) or [`float`](/template-functions/float/) first.
+- 默认使用十进制单位（1 kB = 1000 字节），而不是二进制单位。如需 KiB/MiB/GiB，请传入 `binary=true`。
+- 输入必须是字节数。请先用 [`int`](/template-functions/int/) 或 [`float`](/template-functions/float/) 转换状态字符串。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display disk usage from a sensor
+### 显示来自传感器的磁盘占用
 
-Format a disk usage sensor value that reports bytes into a readable size.
+将报告字节数的磁盘占用传感器值格式化为可读大小。
 
 {% example %}
 template: '{{ states("sensor.disk_used") | int | filesizeformat }}'
@@ -81,9 +81,9 @@ type: string
 output: "42.3 GB"
 {% endexample %}
 
-### Show download size in a notification
+### 在通知中显示下载大小
 
-Format a file size for display in a notification message.
+格式化文件大小，以便在通知消息中显示。
 
 {% example %}
 template: |

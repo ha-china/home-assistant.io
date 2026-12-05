@@ -2,63 +2,63 @@
 title: "Z-Wave JS value"
 condition: zwave_js.value
 domain: zwave_js
-description: "Tests if a Z-Wave value on one or more nodes equals the given value."
+description: "测试一个或多个节点上的 Z-Wave 值是否等于给定值。"
 related_conditions:
   - zwave_js.config_parameter
   - zwave_js.node_status
 ---
 
-The **Z-Wave JS value** condition passes when a Z-Wave value on the selected nodes equals the value you specify. Use it to check a Command Class value directly, including values that Home Assistant does not expose as an entity.
+当所选节点上的 Z-Wave 值等于您指定的值时，**Z-Wave JS value** 条件通过。使用它可以直接检查 Command Class 值，包括 Home Assistant 未作为实体（entity）公开的值。
 
-This condition is the counterpart of the [Z-Wave JS value updated](/triggers/zwave_js.value_updated/) trigger. Where that trigger fires on a change, this condition tests the current value.
+此条件是 [Z-Wave JS value updated](/triggers/zwave_js.value_updated/) 触发器（trigger）的对应物。该触发器在值发生变化时触发，而此条件测试的是当前值。
 
-This condition is useful when:
+此条件在以下情况下很有用：
 
-- You want to check a Z-Wave value that has no Home Assistant entity.
-- You want to test a specific Command Class, property, property key, or endpoint.
-- A device reports detail in a value that its entity state flattens away.
+- 您想检查一个没有 Home Assistant 实体的 Z-Wave 值。
+- 您想测试特定的 Command Class、属性（property）、属性键（property key）或端点（endpoint）。
+- 设备在某个值中报告的细节在其实体状态（state）中被扁平化掉了。
 
 {% include conditions/ui_header.md %}
 
-To use **Z-Wave JS value** in an automation:
+要在自动化（automation）中使用 **Z-Wave JS value**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Search for **Z-Wave JS value** and select it.
-5. Under **Devices** (see [Selecting nodes](#selecting-nodes)), pick the Z-Wave devices whose nodes you want to check.
-6. Under **Command class**, pick the Command Class of the value.
-7. Under **Property**, enter the property of the value, and under **Value**, enter the value to compare with.
-8. Optionally set **Property key** and **Endpoint**.
-9. Under **Condition passes if** (see [Behavior with multiple nodes](#behavior-with-multiple-nodes)), choose how multiple nodes should combine. The default is **Any**.
-10. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 搜索 **Z-Wave JS value** 并选择它。
+5. 在 **Devices** 下（参见[选择节点](#selecting-nodes)），选择您要检查其节点的 Z-Wave 设备。
+6. 在 **Command class** 下，选择该值的 Command Class。
+7. 在 **Property** 下，输入该值的属性，在 **Value** 下，输入要比较的值。
+8. 可选地设置 **Property key** 和 **Endpoint**。
+9. 在 **Condition passes if** 下（参见[多节点时的行为](#behavior-with-multiple-nodes)），选择多个节点应如何组合。默认为 **Any**。
+10. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Devices:
-  description: The Z-Wave devices whose nodes to test. Select one or more.
+  description: 要测试其节点的 Z-Wave 设备。选择一个或多个。
 Command class:
-  description: The Command Class of the Z-Wave value.
+  description: Z-Wave 值的 Command Class。
 Property:
-  description: The property of the Z-Wave value.
+  description: Z-Wave 值的属性。
 Value:
-  description: The value to compare with, either the raw value or its state label.
+  description: 要比较的值，可以是原始值或其状态标签。
 Property key:
-  description: The property key of the Z-Wave value, for values that have one.
+  description: Z-Wave 值的属性键（如果该值有属性键）。
 Endpoint:
-  description: The endpoint of the Z-Wave value.
+  description: Z-Wave 值的端点。
 Condition passes if:
   description: |
-    When several nodes are selected, controls how results combine:
+    当选择了多个节点时，控制结果如何组合：
 
-    - **Any**: passes if at least one node matches (default).
-    - **All**: passes only when every node matches.
+    - **Any**：至少有一个节点匹配即通过（默认）。
+    - **All**：只有当所有节点都匹配时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `zwave_js.value`. A basic example looks like this:
+在 YAML 中，此条件写作 `zwave_js.value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -70,9 +70,9 @@ condition: |
     value: "Unsecured"
 {% endexample %}
 
-This passes when the Door Lock Command Class reports the lock as unsecured.
+当 Door Lock Command Class 报告锁处于未锁定状态时，此条件通过。
 
-To require every listed node to match, and to select a value that has a property key and an endpoint:
+要要求列出的每个节点都匹配，并选择一个具有属性键和端点的值：
 
 {% example %}
 condition: |
@@ -89,77 +89,77 @@ condition: |
     behavior: all
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: One or more device IDs of the Z-Wave devices whose nodes to test.
+  description: 要测试其节点的 Z-Wave 设备的一个或多个设备 ID。
   required: true
   type: [string, list]
 command_class:
-  description: The numeric ID of the Command Class of the Z-Wave value.
+  description: Z-Wave 值的 Command Class 的数字 ID。
   required: true
   type: integer
 property:
-  description: The property of the Z-Wave value.
+  description: Z-Wave 值的属性。
   required: true
   type: [string, integer]
 value:
-  description: The value to compare with, either the raw value or its state label.
+  description: 要比较的值，可以是原始值或其状态标签。
   required: true
   type: [string, integer, boolean, float]
 property_key:
-  description: The property key of the Z-Wave value.
+  description: Z-Wave 值的属性键。
   required: false
   type: [string, integer]
 endpoint:
-  description: The endpoint of the Z-Wave value.
+  description: Z-Wave 值的端点。
   required: false
   type: integer
 behavior:
   description: |
-    When several nodes are selected, controls how results combine:
+    当选择了多个节点时，控制结果如何组合：
 
-    - `any` (**Any** in the UI, default): passes if at least one node matches.
-    - `all` (**All** in the UI): passes only when every node matches.
+    - `any`（UI 中的 **Any**，默认）：至少有一个节点匹配即通过。
+    - `all`（UI 中的 **All**）：只有当所有节点都匹配时才通过。
   required: false
   type: string
   default: any
 {% endoptions_yaml %}
 
-## Selecting nodes
+## 选择节点
 
-A Z-Wave node is represented in Home Assistant as a device, so this condition selects nodes with a device picker rather than a target. Pick one or more Z-Wave devices, and the condition tests the node behind each one.
+Z-Wave 节点在 Home Assistant 中表示为一个设备（device），因此此条件使用设备选择器而不是目标（target）来选择节点。选择一个或多个 Z-Wave 设备，条件将测试每个设备背后的节点。
 
-## Behavior with multiple nodes
+## 多节点时的行为
 
-When you select more than one device, the **Condition passes if** option controls how the results combine:
+当您选择多个设备时，**Condition passes if** 选项控制结果如何组合：
 
-- **Any** (default): the condition passes if at least one node's value matches.
-- **All**: the condition passes only when every node's value matches.
+- **Any**（默认）：只要至少有一个节点的值匹配，条件即通过。
+- **All**：只有当所有节点的值都匹配时，条件才通过。
 
-## Good to know
+## 须知
 
-- Property names, property keys, and Command Class IDs come from Z-Wave JS. Refer to the [Z-Wave JS documentation](https://zwave-js.github.io/node-zwave-js/#/api/valueid) for the available values.
-- A value with named states can be compared either by its raw value or by its state label, for example `0` or `"Unsecured"`. The raw value written as a string, such as `"0"`, also matches.
-- A property key of `0` is a real key, for example a Color Switch component, and is not the same as leaving the property key out.
-- The condition is rejected when it is saved if none of the selected nodes has the value at all, so a typo in the Command Class or property surfaces immediately rather than silently never passing.
-- A node that does have the value but with a different reading simply does not match.
-- The condition does not pass when none of the selected devices resolve to a Z-Wave node. A device that no longer resolves counts as unresolved and makes **All** fail.
+- 属性名称、属性键和 Command Class ID 来自 Z-Wave JS。有关可用值，请参阅 [Z-Wave JS 文档](https://zwave-js.github.io/node-zwave-js/#/api/valueid)。
+- 具有命名状态的值可以通过其原始值或其状态标签进行比较，例如 `0` 或 `"Unsecured"`。以字符串形式书写的原始值（如 `"0"`）也能匹配。
+- 属性键 `0` 是一个真实的键，例如 Color Switch 组件，与省略属性键不同。
+- 如果所选节点中没有任何节点拥有该值，条件在保存时会被拒绝，因此 Command Class 或属性中的拼写错误会立即显现，而不是默默地永远不通过。
+- 拥有该值但读数不同的节点只是不匹配。
+- 当所选设备中没有任何设备解析为 Z-Wave 节点时，条件不会通过。不再能解析的设备被视为未解析，并导致 **All** 失败。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only close the garage if the latch reports closed
+### 自动化：仅在门闩报告已关闭时关闭车库
 
-- **Trigger**: Time: 23:00
-- **Condition**: Z-Wave JS value
-  - **Devices**: Garage door lock
-  - **Command class**: 98 (Door Lock)
-  - **Property**: latchStatus
-  - **Value**: closed
-- **Action**: Send a notification message
+- **触发器**：时间：23:00
+- **条件**：Z-Wave JS value
+  - **Devices**：Garage door lock
+  - **Command class**：98 (Door Lock)
+  - **Property**：latchStatus
+  - **Value**：closed
+- **动作**：发送通知消息
 
 {% details "YAML example for checking a Z-Wave value" %}
 

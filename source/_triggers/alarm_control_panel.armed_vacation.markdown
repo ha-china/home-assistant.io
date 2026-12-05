@@ -1,42 +1,42 @@
 ---
-title: "Alarm armed vacation"
+title: "警报布防度假模式"
 trigger: alarm_control_panel.armed_vacation
 domain: alarm_control_panel
-description: "Triggers when one or more alarms become armed in vacation mode."
+description: "当一个或多个警报切换到度假模式布防状态时触发。"
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.disarmed
 ---
 
-The **Alarm armed vacation** trigger fires after an alarm control panel {% term entity %} switches to the armed vacation state. Vacation mode is for extended absences when you want maximum protection and the appearance that someone is still home. Use this trigger to start routines that simulate occupancy, like cycling lights on and off on a random schedule, pausing mail delivery notifications, or lowering the thermostat to save energy while you are away for days or weeks.
+**警报布防度假模式**触发器在警报控制面板{% term 实体 %}切换到度假模式布防状态后触发。度假模式适用于长期外出，此时您希望获得最大程度的保护，并让家中看起来仍有人居住。使用此触发器可以启动模拟在家的常规操作，例如按随机时间表开关灯光、暂停邮件投递通知，或在您外出数天或数周时调低恒温器以节省能源。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Alarm armed vacation**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must stay armed vacation before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或入口处）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**警报布防度假模式**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制多个警报面板作为目标时触发器的行为。
+7. 在**至少持续**下，设置警报必须保持度假模式布防状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple alarm panels are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted panel arms vacation, **First** to fire only when the first panel in a group arms vacation, or **All** to fire only after every targeted panel is armed vacation.
+  description: 当多个警报面板作为目标时，控制触发器何时触发。选择**每个**表示任何目标面板布防度假模式时都触发，**首个**表示仅当组中第一个面板布防度假模式时触发，或**全部**表示仅在所有目标面板都布防度假模式后触发。
   required: false
   default: Each
 For at least:
-  description: How long the alarm must stay armed vacation before the trigger fires. Set to zero to fire immediately.
+  description: 警报必须保持度假模式布防状态多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `alarm_control_panel.armed_vacation`. A basic example looks like this:
+在 YAML 中，此触发器写作 `alarm_control_panel.armed_vacation`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -45,20 +45,20 @@ trigger: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This fires every time `alarm_control_panel.home_alarm` transitions to the armed vacation state.
+每当 `alarm_control_panel.home_alarm` 切换到度假模式布防状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个警报面板作为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,28 +68,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when an alarm panel transitions from a known, valid state. If an alarm panel comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Vacation mode is designed for extended absences. For day-to-day departures, [Alarm armed away](/triggers/alarm_control_panel.armed_away/) is usually the right choice.
-- Pair this with automations that simulate occupancy to deter break-ins while you are traveling.
+- 触发器仅在警报面板从已知的有效状态切换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 度假模式专为长期外出设计。对于日常外出，[警报离家布防](/triggers/alarm_control_panel.armed_away/)通常是更合适的选择。
+- 将此触发器与模拟在家的自动化配合使用，在您旅行期间威慑入室盗窃。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: simulate occupancy when vacation mode is armed
+### 自动化：度假模式布防时模拟在家
 
-When you arm the alarm in vacation mode, turn on a helper that your other automations use for vacation-mode behavior. The house looks lived in even when you are hundreds of miles away.
+当您以度假模式布防警报时，打开一个其他自动化用于度假模式行为的辅助元素。即使您远在数百英里之外，房子看起来也像有人居住。
 
-- **Trigger**: Alarm armed vacation
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Turn on input boolean
-  - **Target**: Vacation mode helper
+- **触发器**：警报布防度假模式
+  - **目标**：家庭警报面板
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：打开输入布尔值
+  - **目标**：度假模式辅助元素
 
-{% details "YAML example for occupancy simulation" %}
+{% details "用于模拟在家的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -109,20 +109,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lower the thermostat and notify the household when leaving for vacation
+### 自动化：外出度假时调低恒温器并通知家人
 
-When vacation mode activates, drop the thermostat to save energy and send a message to every family member confirming that the house is in vacation lockdown.
+当度假模式激活时，调低恒温器以节省能源，并向每位家庭成员发送消息，确认房屋已进入度假戒备状态。
 
-- **Trigger**: Alarm armed vacation
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Set thermostat target temperature
-  - **Target temperature**: `15` degrees
-- **Action**: Send a notification message
-  - **Target**: All household members
+- **触发器**：警报布防度假模式
+  - **目标**：家庭警报面板
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：设置恒温器目标温度
+  - **目标温度**：`15` 度
+- **动作**：发送通知消息
+  - **目标**：所有家庭成员
 
-{% details "YAML example for vacation energy saving" %}
+{% details "用于度假节能的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,8 +1,8 @@
 ---
-title: "Set water heater target temperature"
+title: "设置热水器目标温度"
 action: water_heater.set_temperature
 domain: water_heater
-description: "Sets the target temperature of a water heater."
+description: "设置热水器的目标温度。"
 related_actions:
   - water_heater.set_operation_mode
   - water_heater.set_away_mode
@@ -10,34 +10,34 @@ related_actions:
   - water_heater.turn_off
 ---
 
-Use this action to set the target temperature of a water heater, for example to keep stored water at a safe and comfortable temperature.
+使用此动作设置热水器的目标温度，例如将储存的水保持在安全舒适的温度。
 
 {% include actions/ui_header.md %}
 
-To set the target temperature from an automation or a script:
+要从自动化或脚本中设置目标温度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to set.
-6. From the actions shown for that target, select **Set water heater target temperature**.
-7. Set the **Temperature** you want to apply. Optionally, set an **Operation mode** to use at the same time.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要设置的热水器。
+6. 在该目标显示的动作中，选择 **Set water heater target temperature**。
+7. 设置您要应用的 **Temperature**。可选地，同时设置要使用的 **Operation mode**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Temperature:
-  description: The target temperature to set, in your configured unit of measurement.
+  description: 要设置的目标温度，使用您配置的测量单位。
 Operation mode:
-  description: The operation mode to use while setting the target temperature. For a list of possible modes, refer to the documentation of the integration that provides the water heater.
+  description: 设置目标温度时使用的运行模式。有关可能的模式列表，请参阅提供该热水器的集成的文档。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `water_heater.set_temperature`. A basic example looks like this:
+在 YAML 中，此动作引用为 `water_heater.set_temperature`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,36 +48,36 @@ action: |
     temperature: 60
 {% endexample %}
 
-This sets the target temperature of `water_heater.demo` to 60 degrees.
+这会将 `water_heater.demo` 的目标温度设置为 60 度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 temperature:
-  description: The target temperature to set, in your configured unit of measurement.
+  description: 要设置的目标温度，使用您配置的测量单位。
   required: true
   type: float
 operation_mode:
-  description: The operation mode to use while setting the target temperature. For a list of possible modes, refer to the documentation of the integration that provides the water heater.
+  description: 设置目标温度时使用的运行模式。有关可能的模式列表，请参阅提供该热水器的集成的文档。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- This action only works with water heater entities.
-- To reduce the risk of Legionella bacteria growth, keep stored water at 60°C (140°F) or higher. Temperatures between 25°C and 45°C (77°F and 113°F) allow the bacteria to grow.
-- The accepted temperature range depends on your water heater. The action fails if the value is outside the range your device supports.
+- 此动作仅适用于热水器实体（entity）。
+- 为降低军团菌滋生的风险，请将储存的水保持在 60°C (140°F) 或更高。25°C 至 45°C (77°F 至 113°F) 之间的温度会让细菌滋生。
+- 可接受的温度范围取决于您的热水器。如果数值超出设备支持的范围，动作将失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set the water heater temperature in the morning
+### 自动化：在早晨设置热水器温度
 
-Set a water heater to a specific temperature and mode at a set time.
+在设定的时间将热水器设置为特定的温度和模式。
 
 - **Trigger**: Time: 07:15
 - **Action**: Set water heater target temperature

@@ -1,7 +1,7 @@
 ---
-title: "Sort a list: sort"
+title: "排序列表：sort"
 function_name: "sort"
-description: "Sorts the items in a list, with optional attribute-based and reverse sorting."
+description: "对列表中的项目进行排序，支持基于属性的排序和反向排序。"
 available_as:
   - filter
 category: collection
@@ -16,9 +16,9 @@ related_functions:
   - unique
 ---
 
-The `sort` filter sorts the items of a list in ascending order by default. You can reverse the order, control case sensitivity, and sort by a specific attribute of each item.
+`sort` 过滤器默认按升序对列表中的项目进行排序。你可以反转顺序、控制大小写敏感性，以及按每个项目的特定属性进行排序。
 
-This is one of the most frequently used filters when working with {% term entity %} collections. It allows you to sort {% term sensors %} by their state value to find the highest or lowest reading, sort lights by brightness, or sort {% term entities %} alphabetically by name. Combined with [`first`](/template-functions/first/) or [`last`](/template-functions/last/), you can quickly find the minimum or maximum value from any group of entities.
+这是处理 {% term entity %} 集合时最常用的过滤器之一。它允许你按状态值对 {% term sensors %} 进行排序以找出最高或最低的读数、按亮度对灯具排序，或按名称对 {% term entities %} 进行字母顺序排序。结合 [`first`](/template-functions/first/) 或 [`last`](/template-functions/last/)，你可以快速找到任意一组实体中的最小值或最大值。
 
 {% include template_functions/usage.md %}
 
@@ -39,38 +39,38 @@ sort(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The list to sort.
+    要排序的列表。
   required: true
   type: list
 reverse:
   description: >
-    If `true`, sorts in descending order. Defaults to `false`.
+    如果为 `true`，则按降序排序。默认为 `false`。
   required: false
   default: "false"
   type: boolean
 case_sensitive:
   description: >
-    If `true`, uppercase letters sort before lowercase. Defaults to `false`, which treats uppercase and lowercase as equal.
+    如果为 `true`，大写字母排在 小写字母之前。默认为 `false`，即大写和小写被视为相同。
   required: false
   default: "false"
   type: boolean
 attribute:
   description: >
-    Sort by this attribute of each item instead of the item itself. Useful for sorting lists of objects by a specific property.
+    按每个项目的该属性而不是项目本身进行排序。对于按特定属性对对象列表排序非常有用。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Sort in descending order
+## 按降序排序
 
-Use `reverse=true` to sort from highest to lowest.
+使用 `reverse=true` 可以从高到低排序。
 
 {% example %}
 template: '{{ [3, 1, 4, 1, 5, 9] | sort(reverse=true) | list }}'
@@ -78,9 +78,9 @@ type: list
 output: "[9, 5, 4, 3, 1, 1]"
 {% endexample %}
 
-## Sort by attribute
+## 按属性排序
 
-Sort a list of objects by a specific attribute. This is particularly powerful with entity state objects.
+按特定属性对对象列表进行排序。这在处理实体状态对象时尤其强大。
 
 {% example %}
 template: |
@@ -90,26 +90,26 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Sort sensors by state value
+title: 按状态值对传感器排序
 type: list
 output: |
   ["sensor.bedroom_temp", "sensor.living_room_temp",
    "sensor.kitchen_temp"]
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- The default sort is case-insensitive. Pass `case_sensitive=true` for exact-case ordering.
-- Sorting a list of entity states sorts strings alphabetically, so `"9"` comes after `"10"`. Convert values to numbers first if you need numeric ordering.
-- Mixing types (strings and numbers together) raises an error.
+- 默认排序不区分大小写。如需精确按大小写排序，请传入 `case_sensitive=true`。
+- 对实体状态列表排序时按字符串的字母顺序进行，因此 `"9"` 会排在 `"10"` 之后。如果需要按数值排序，请先将值转换为数字。
+- 混合类型（字符串和数字混在一起）会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find the brightest light
+### 找到最亮的灯
 
-Sort lights by brightness in descending order and get the first one.
+按亮度降序对灯具排序并获取第一个。
 
 {% example %}
 template: |
@@ -124,9 +124,9 @@ type: string
 output: "light.living_room"
 {% endexample %}
 
-### Sort entities alphabetically by friendly name
+### 按友好名称对实体进行字母顺序排序
 
-Sort a group of entities by their friendly name attribute for display.
+按友好名称属性对一组实体进行排序以便显示。
 
 {% example %}
 template: |
@@ -141,9 +141,9 @@ output: |
   Living room light: on
 {% endexample %}
 
-### Get the coldest and warmest temperatures
+### 获取最冷和最热的温度
 
-Use `sort` with [`first`](/template-functions/first/) and [`last`](/template-functions/last/) to find both extremes.
+将 `sort` 与 [`first`](/template-functions/first/) 和 [`last`](/template-functions/last/) 结合使用，可以找到两个极端值。
 
 {% example %}
 template: |

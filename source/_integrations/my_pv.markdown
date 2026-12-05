@@ -1,139 +1,139 @@
 ---
-description: Instructions on how to integrate my-PV devices into Home Assistant.
+description: 将 my-PV 设备集成到 Home Assistant 的说明。
 ha_release: '2026.10'
 ha_domain: my_pv
 ---
 
-The **my-PV** {% term integration %} lets you control and monitor devices made by [my-PV](https://www.my-pv.com/) from Home Assistant. my-PV builds power electronics that turn surplus solar electricity into heat, for example by driving a heating element in a hot water tank.
+**my-PV** {% term integration 集成 %} 让您可以从 Home Assistant 控制和监控 [my-PV](https://www.my-pv.com/) 生产的设备。my-PV 制造的电力电子设备可将多余的太阳能电力转化为热能，例如驱动热水箱中的加热元件。
 
-The integration communicates directly with the device over your local network. No cloud account is required.
+该集成通过您的本地网络直接与设备通信。无需云账户。
 
-## Use cases
+## 使用场景
 
-- Monitor tank temperatures, heating power, and PV power on your dashboard or in the energy-related cards.
-- Change the hot water target temperature from Home Assistant, for example to store more heat on sunny days.
-- Turn hot water heating on or off, or enable or disable boost mode, from an {% term automation %}, for example when you go on holiday.
+- 在仪表盘或能源相关卡片上监控水箱温度、加热功率和光伏（PV）功率。
+- 从 Home Assistant 更改热水目标温度，例如在晴天储存更多热量。
+- 通过 {% term automation 自动化 %} 开启或关闭热水加热，或启用或禁用增压模式，例如在您外出度假时。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported by this integration:
+以下设备受此集成支持：
 
 - AC ELWA 2
-- AC•THOR range
+- AC•THOR 系列
 - HEA•THOR IoT
 - SOL•THOR
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by this integration:
+以下设备不受此集成支持：
 
 - AC ELWA-E
-- ELWA immersion heater
+- ELWA 浸入式加热器
 - WiFi Meter
 
-If you try to add an unsupported device, setup stops with the message that the device is not supported.
+如果您尝试添加不受支持的设备，设置将停止，并显示设备不受支持的消息。
 
-## Prerequisites
+## 前提条件
 
-- The my-PV device must be connected to the same network as Home Assistant, and you need to know its IP address or hostname if it is not discovered automatically.
-- Depending on the firmware version, your device may require a password. If you have not set a custom password, use the **device key** instead. You can find the device key in the {% icon "mdi:information-outline" %} **Info** menu of your my-PV device. For the HEA•THOR IoT, the device key is printed on the device label.
+- my-PV 设备必须与 Home Assistant 连接到同一网络，如果设备未被自动发现，您需要知道其 IP 地址或主机名。
+- 根据固件版本，您的设备可能需要密码。如果您未设置自定义密码，请改用**设备密钥**。您可以在 my-PV 设备的 {% icon "mdi:information-outline" %} **Info** 菜单中找到设备密钥。对于 HEA•THOR IoT，设备密钥印在设备标签上。
 
-You can change the password through the web interface of your my-PV device.
+您可以通过 my-PV 设备的网页界面更改密码。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant can discover my-PV devices on your network automatically using DHCP and zeroconf. A discovered device shows up under **Settings** > **Devices & services**, where you can select **Add** to set it up. If your device is not discovered, you can add it manually.
+Home Assistant 可以使用 DHCP 和 zeroconf 自动发现网络上的 my-PV 设备。被发现的设备会显示在 **设置** > **设备与服务** 下，您可以在其中选择 **添加** 来进行设置。如果您的设备未被发现，您可以手动添加。
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your my-PV device. You can find it in your router or in the device's web interface."
+  description: "my-PV 设备的 IP 地址或主机名。您可以在路由器或设备的网页界面中找到它。"
 Password:
-  description: "The password or device key of your my-PV device. You are only asked for this if your device requires authentication."
+  description: "my-PV 设备的密码或设备密钥。仅当您的设备需要身份验证时才会要求输入。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration adds one device per my-PV unit. The device information includes the model, serial number, firmware and hardware version, and a link to the device's web interface.
+该集成为每台 my-PV 设备添加一个设备。设备信息包括型号、序列号、固件和硬件版本，以及指向设备网页界面的链接。
 
-Which entities are created depends on your device model, its firmware, and how it is configured. The integration only creates entities for values your device reports.
+创建哪些实体取决于您的设备型号、其固件以及配置方式。该集成仅为设备报告的值创建实体。
 
-### Water heater
+### 热水器
 
-When the device is configured for hot water heating and has a temperature sensor connected, a [water heater](/integrations/water_heater/) entity is created. It provides:
+当设备配置为热水加热并连接了温度传感器时，会创建一个[热水器](/integrations/water_heater/)实体。它提供：
 
-- **Current temperature**: The temperature measured by the temperature sensor.
-- **Target temperature**: The hot water target temperature.
-- **Operation mode**: `Off` or `Electric`. You can also use the turn on and turn off actions.
+- **当前温度**：温度传感器测量的温度。
+- **目标温度**：热水目标温度。
+- **运行模式**：`Off` 或 `Electric`。您还可以使用开启和关闭动作。
 
-### Climate
+### 空调（Climate）
 
-When the device is configured for space heating and has a temperature sensor connected, a [climate](/integrations/climate/) entity is created. It provides:
+当设备配置为空间加热并连接了温度传感器时，会创建一个[空调（climate）](/integrations/climate/)实体。它提供：
 
-- **Current temperature**: The temperature measured by the temperature sensor.
-- **Target temperature**: The space target temperature.
-- **HVAC mode**: `Off` or `Heat`. You can also use the turn on and turn off actions.
+- **当前温度**：温度传感器测量的温度。
+- **目标温度**：空间目标温度。
+- **HVAC 模式**：`Off` 或 `Heat`。您还可以使用开启和关闭动作。
 
-### Switches
+### 开关
 
-- **Hot water heating**: When the device is configured for hot water heating but has no temperature sensor connected, a switch named after the device is created instead of the water heater entity. Use it to turn heating on or off.
-- **Boost mode**: Enables or disables boost mode on devices that offer it as a simple on/off setting. This does not start or stop boost heating itself; it sets whether the device is allowed to boost.
+- **热水加热**：当设备配置为热水加热但未连接温度传感器时，会创建一个以设备命名的开关，而不是热水器实体。用它来开启或关闭加热。
+- **增压模式**：在提供简单开/关设置的设备上启用或禁用增压模式。这不会启动或停止增压加热本身；它只是设置设备是否允许增压。
 
-### Selects
+### 选择
 
-- **Boost mode**: On devices that can boost through different outputs, selects the boost target: `Off` (boost mode disabled), `On` (the main load, usually the heating element), `Relay`, `SELV relay`, or `AUX relay`. The available options depend on your device. Like the switch, this configures boost mode and does not start or stop boost heating itself.
+- **增压模式**：在可以通过不同输出进行增压的设备上，选择增压目标：`Off`（禁用增压模式）、`On`（主负载，通常是加热元件）、`Relay`、`SELV relay` 或 `AUX relay`。可用选项取决于您的设备。与开关一样，这是配置增压模式，不会启动或停止增压加热本身。
 
-### Numbers
+### 数字
 
-- **Boost target temperature**: The temperature the hot water is heated to during boost.
-- **Minimum hysteresis**: How far the temperature has to drop below the target temperature before heating starts again. Disabled by default.
-- **Maximum hysteresis**: How far the temperature has to rise above the target temperature before heating stops. Disabled by default.
+- **增压目标温度**：增压期间热水被加热到的温度。
+- **最小迟滞**：温度必须低于目标温度多少才会重新开始加热。默认禁用。
+- **最大迟滞**：温度必须高于目标温度多少才会停止加热。默认禁用。
 
-### Sensors
+### 传感器
 
-- **Device status**: What the device is doing: `Standby`, `Heat`, `Boost`, `Heating finished`, `No connection / Disabled`, `Failure`, or `Block active`.
-- **Power**: The power the device is currently using for heating.
-- **Temperature 1** to **Temperature 4**: The temperatures measured by the connected sensors. If only one sensor is available, the entity is called **Temperature**.
-- **Current phase L1** to **Current phase L3**: The current per phase. On single-phase devices, the entity is called **Current**.
-- **Voltage phase L1** to **Voltage phase L3**: The voltage per phase. On single-phase devices, the entity is called **Voltage**.
-- **PV power** and **PV voltage**: The power and voltage of the solar panels connected directly to the device, for devices that support this.
+- **设备状态**：设备正在做什么：`Standby`、`Heat`、`Boost`、`Heating finished`、`No connection / Disabled`、`Failure` 或 `Block active`。
+- **功率**：设备当前用于加热的功率。
+- **温度 1** 到 **温度 4**：连接的传感器测量的温度。如果只有一个传感器可用，实体名称为 **Temperature**。
+- **L1 相电流** 到 **L3 相电流**：每相的电流。在单相设备上，实体名称为 **Current**。
+- **L1 相电压** 到 **L3 相电压**：每相的电压。在单相设备上，实体名称为 **Voltage**。
+- **PV 功率** 和 **PV 电压**：直接连接到设备的太阳能电池板的功率和电压，适用于支持此功能的设备。
 
-The following diagnostic sensors are disabled by default:
+以下诊断传感器默认禁用：
 
-- **Device temperature**: The internal temperature of the device's power stage.
-- **Mains frequency**
-- **Network mode**: `LAN`, `WLAN`, or `AP`.
-- **Uptime**
-- **Wi-Fi signal strength**
+- **设备温度**：设备功率级的内部温度。
+- **市电频率**
+- **网络模式**：`LAN`、`WLAN` 或 `AP`。
+- **运行时间**
+- **Wi-Fi 信号强度**
 
-### Buttons
+### 按钮
 
-- **Restart**: Restarts the my-PV device.
+- **重启**：重启 my-PV 设备。
 
-### Updates
+### 更新
 
-- **Firmware**: Shows the firmware version installed on the device and the latest version available for it. When a newer version is available, you can install it from Home Assistant. While the update is being installed, the entity shows its progress. The device checks for new firmware about once a day. This entity is only created when the device reports both its installed and its latest firmware version.
+- **固件**：显示设备上安装的固件版本以及可用的最新版本。当有较新版本可用时，您可以从 Home Assistant 安装它。在安装更新期间，实体会显示其进度。设备大约每天检查一次新固件。仅当设备同时报告其已安装和最新固件版本时才会创建此实体。
 
-## Examples
+## 示例
 
-Here are a few ideas to get you started. Replace the entity IDs with those of your own devices.
+以下是一些帮助您入门的想法。请将实体 ID 替换为您自己设备的实体 ID。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Raise the hot water temperature on sunny afternoons
+### 自动化：在晴朗的下午提高热水温度
 
-On sunny days, there is often more solar power than you need. By raising the target temperature around noon, your hot water tank stores more of that energy as heat. This example uses a weather entity, so you need a weather integration set up in Home Assistant.
+在晴天，太阳能电力通常多于您的需求。通过在中午左右提高目标温度，您的热水箱可以将更多能量以热量的形式储存起来。此示例使用天气实体，因此您需要在 Home Assistant 中设置一个天气集成。
 
-- **Trigger**: Time: at 12:00
-- **Condition**: Entity state: your weather entity is `Sunny`
-- **Action**: Water heater: Set target temperature
-  - **Target**: your my-PV water heater
-  - **Temperature**: 65
+- **触发器**：时间：在 12:00
+- **条件**：实体状态：您的天气实体为 `Sunny`
+- **动作**：热水器：设置目标温度
+  - **目标**：您的 my-PV 热水器
+  - **温度**：65
 
-The temperature is in the unit your Home Assistant uses. This example assumes Celsius. If your Home Assistant uses Fahrenheit, use 149 instead. Make sure the value is within your device's temperature range.
+温度单位为您的 Home Assistant 所使用的单位。此示例假设为摄氏度。如果您的 Home Assistant 使用华氏度，请改用 149。请确保该值在您设备的温度范围内。
 
-The target temperature stays at the new value until you change it. To go back to your usual temperature, create a second automation that sets it back, for example at 18:00.
+目标温度将保持在新值，直到您更改它。要恢复到您常用的温度，请创建第二个自动化将其设置回去，例如在 18:00。
 
-{% details "YAML example for raising the hot water temperature on sunny afternoons" %}
+{% details "在晴朗的下午提高热水温度的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -155,17 +155,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn hot water heating off while you are away
+### 自动化：外出时关闭热水加热
 
-When you go on holiday, there is no need to keep your hot water tank warm. This example uses a toggle {% term helper %} to tell Home Assistant you are away. To create one, go to **Settings** > **Devices & services** > **Helpers**, select **Create helper** > **Toggle**, and name it, for example, `Vacation mode`. Turn the toggle on when you leave.
+当您外出度假时，无需保持热水箱温暖。此示例使用一个开关型 {% term helper 辅助元素 %} 来告诉 Home Assistant 您已外出。要创建一个，请前往 **设置** > **设备与服务** > **辅助元素**，选择 **创建辅助元素** > **开关（Toggle）**，并将其命名为例如 `Vacation mode`。离开时打开该开关。
 
-- **Trigger**: Entity state: `Vacation mode` changes to `On`
-- **Action**: Water heater: Turn off
-  - **Target**: your my-PV water heater
+- **触发器**：实体状态：`Vacation mode` 变为 `On`
+- **动作**：热水器：关闭
+  - **目标**：您的 my-PV 热水器
 
-To turn heating back on when you return, create a second automation that triggers when `Vacation mode` changes to `Off` and uses the **Water heater: Turn on** action on your my-PV water heater.
+要在您返回时重新开启加热，请创建第二个自动化，在 `Vacation mode` 变为 `Off` 时触发，并对您的 my-PV 热水器使用 **热水器：开启** 动作。
 
-{% details "YAML example for turning off hot water heating while you are away" %}
+{% details "外出时关闭热水加热的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -182,57 +182,57 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **my-PV** integration {% term polling polls %} the device every 5 seconds. If the device reports that it is receiving too many requests, the integration keeps the last known values and slows down polling to every 10 seconds.
+**my-PV** 集成每 5 秒{% term polling 轮询 %}一次设备。如果设备报告收到的请求过多，该集成会保留最后已知的值，并将轮询间隔放慢至每 10 秒。
 
-## Reconfiguration
+## 重新配置
 
-If the IP address or hostname of your device changes, you can update it without removing the integration. If the device is discovered on a new IP address, Home Assistant updates it automatically.
+如果您设备的 IP 地址或主机名发生更改，您可以在不移除集成的情况下更新它。如果设备在新 IP 地址上被发现，Home Assistant 会自动更新它。
 
-To change it manually:
+要手动更改：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **my-PV** integration.
-2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu and then select **Reconfigure**.
-3. Enter the new IP address or hostname. If the device asks for a password that Home Assistant does not have yet, you are asked to enter it.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **my-PV** 集成。
+2. 在条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **重新配置**。
+3. 输入新的 IP 地址或主机名。如果设备要求输入 Home Assistant 尚未拥有的密码，系统会要求您输入。
 
-The new address must belong to the same device. If you enter the address of another my-PV device, reconfiguration stops with a message that the serial number does not match.
+新地址必须属于同一设备。如果您输入了另一台 my-PV 设备的地址，重新配置将停止，并显示序列号不匹配的消息。
 
-## Known limitations
+## 已知限制
 
-- Entities are created when the integration is set up. If you change the configuration of the device, for example by connecting an extra temperature sensor or switching between hot water and space heating, reload the integration to update the entities.
+- 实体在集成设置时创建。如果您更改了设备的配置，例如连接额外的温度传感器或在热水和空间加热之间切换，请重新加载集成以更新实体。
 
-## Troubleshooting
+## 故障排除
 
-### The device cannot be found or connected to
+### 无法找到或连接到设备
 
-- Check that the device is powered on and connected to your network, and that you can open its web interface from a browser.
-- Make sure Home Assistant and the device are on the same network. Discovery does not work across VLANs or subnets unless your network forwards mDNS.
-- Give the device a fixed IP address in your router, so its address does not change.
+- 检查设备是否已通电并连接到您的网络，以及您是否可以通过浏览器打开其网页界面。
+- 确保 Home Assistant 和设备在同一网络上。除非您的网络转发 mDNS，否则发现功能无法跨 VLAN 或子网工作。
+- 在路由器中为设备分配固定的 IP 地址，这样其地址就不会更改。
 
-### Authentication fails
+### 身份验证失败
 
-- Check that you entered the custom password you set on the device. If no custom password is set, use the device key from the {% icon "mdi:information-outline" %} **Info** menu or, for the HEA•THOR IoT, from the device label.
-- If you change the password on the device after setup, Home Assistant notifies you that reauthentication is required. Follow the notification under **Settings** > **Devices & services** and enter the new password. All entities and settings are kept.
+- 检查您输入的是否为在设备上设置的自定义密码。如果未设置自定义密码，请使用 {% icon "mdi:information-outline" %} **Info** 菜单中的设备密钥，对于 HEA•THOR IoT，则使用设备标签上的设备密钥。
+- 如果您在设置后更改了设备上的密码，Home Assistant 会通知您需要重新进行身份验证。按照 **设置** > **设备与服务** 下的通知操作，并输入新密码。所有实体和设置都会保留。
 
-### "Too many requests" when changing a setting
+### 更改设置时出现“请求过多”
 
-The device limits how often it accepts requests. Wait a few seconds and try again.
+设备限制了接受请求的频率。请等待几秒钟后重试。
 
-### An entity is missing
+### 缺少实体
 
-Entities are only created for values your device reports. Check the configuration in the web interface of your my-PV device, then reload the integration. Some diagnostic entities are disabled by default and need to be enabled first.
+实体仅为设备报告的值创建。请在 my-PV 设备的网页界面中检查配置，然后重新加载集成。某些诊断实体默认禁用，需要先启用。
 
-### The device is unavailable
+### 设备不可用
 
-If Home Assistant loses the connection to the device, its entities become unavailable. They become available again as soon as the device responds. Check that the device is powered on and still has the same IP address. If the address has changed, update it as described under [Reconfiguration](#reconfiguration).
+如果 Home Assistant 与设备失去连接，其实体将变为不可用。一旦设备响应，它们就会再次变为可用。检查设备是否已通电并且仍具有相同的 IP 地址。如果地址已更改，请按照[重新配置](#reconfiguration)中的说明进行更新。
 
-### Reporting an issue
+### 报告问题
 
-When you report an issue, include the diagnostics of the integration. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **my-PV** integration, select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and then select **Download diagnostics**. The password, IP address, MAC address, and serial number are removed from the diagnostics file.
+报告问题时，请包含该集成的诊断信息。前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **my-PV** 集成，选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **下载诊断数据**。密码、IP 地址、MAC 地址和序列号将从诊断文件中移除。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

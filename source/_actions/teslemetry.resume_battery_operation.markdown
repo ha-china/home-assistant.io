@@ -1,38 +1,38 @@
 ---
-title: "Resume battery operation"
+title: "恢复电池运行"
 action: teslemetry.resume_battery_operation
 domain: teslemetry
-description: "Ends a battery power dispatch early and returns the Powerwall to its normal operation."
+description: "提前结束电池电力调度，并让 Powerwall 恢复正常运行。"
 related_actions:
   - teslemetry.dispatch_battery_power
 ---
 
-The **Teslemetry: Resume battery operation** action ends a [battery power dispatch](/actions/teslemetry.dispatch_battery_power/) before its duration ends, and returns the Powerwall to its normal operation. If the energy site is [paired for local control](/integrations/teslemetry/#local-powerwall-control), it is sent directly to your Powerwall over your local network first, and through Teslemetry whenever your Powerwall can't be reached. Otherwise, it is sent through Teslemetry.
+**Teslemetry: Resume battery operation**（恢复电池运行）动作会在[电池电力调度](/actions/teslemetry.dispatch_battery_power/)的持续时间结束之前将其结束，并让 Powerwall 恢复正常运行。如果能源站点已[配对用于本地控制](/integrations/teslemetry/#local-powerwall-control)，则会首先通过本地网络直接发送到您的 Powerwall，当无法连接到您的 Powerwall 时再通过 Teslemetry 发送。否则，将通过 Teslemetry 发送。
 
-Use it to hand control back to your Powerwall as soon as the reason for a dispatch is gone, for example when a demand response event ends early.
+当调度的原因消失时（例如需求响应事件提前结束），可以使用它立即将控制权交还给您的 Powerwall。
 
 {% include actions/ui_header.md %}
 
-To resume battery operation from an automation or a script:
+要从自动化或脚本中恢复电池运行：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Resume battery operation**.
-6. Select the **Energy site** to control.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Teslemetry: Resume battery operation**。
+6. 选择要控制的 **Energy site**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Energy site:
-  description: The energy site to control.
+  description: 要控制的能源站点。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.resume_battery_operation`. A basic example looks like this:
+在 YAML 中，此动作引用为 `teslemetry.resume_battery_operation`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,20 +41,20 @@ action: |
     device_id: 0d462c0c4c0b064b1a91cdbd1ffcbd31
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the energy site to control.
+    要控制的能源站点的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- You don't need this action for a dispatch to end. When its duration ends, the Powerwall returns to its normal operation by itself.
-- Calling it when no dispatch is active does nothing.
+- 调度结束并不需要此动作。当持续时间结束时，Powerwall 会自行恢复正常运行。
+- 在没有活动调度时调用它不会有任何效果。
 
 {% include actions/try_it.md %}
 

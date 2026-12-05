@@ -1,7 +1,7 @@
 ---
-title: "Get a device name: device_name"
+title: "获取设备名称：device_name"
 function_name: "device_name"
-description: "Returns the name of a device from a device ID or entity ID."
+description: "根据设备 ID 或实体 ID 返回设备名称。"
 available_as:
   - function
   - filter
@@ -16,21 +16,21 @@ related_functions:
   - is_device_attr
 ---
 
-The `device_name` template function returns the human-readable name of a {% term device %}. You can pass it either a device ID or an {% term entity %} ID. If a user-set name exists for the device, that name is returned; otherwise, the default device name is used. It returns `None` if no matching device is found.
+`device_name` 模板函数返回 {% term device %} 的可读名称。你可以向它传递设备 ID 或 {% term entity %} ID。如果设备存在用户设置的名称，则返回该名称；否则使用默认设备名称。如果找不到匹配的设备，则返回 `None`。
 
-This is useful whenever you want to display or include a device's name in a {% term notification %}, dashboard card, or log message. For example, you could loop through all devices in an {% term area %} and list their names, or include the device name in an alert so you know exactly which device reported a problem. Since it accepts both device IDs and entity IDs, you can use whichever you happen to have available.
+当你想要在 {% term notification %}、仪表盘卡片或日志消息中显示或包含设备名称时，这很有用。例如，你可以遍历 {% term area %} 中的所有设备并列出它们的名称，或者在警报中包含设备名称，以便确切知道是哪个设备报告了问题。由于它同时接受设备 ID 和实体 ID，你可以使用手头可用的任意一种。
 
 {% include template_functions/usage.md %}
 
 {% template_function_usage %}
 function: '{{ device_name("a1b2c3d4e5f6a1b2c3d4e5f6") }}'
 type: string
-output: "Living Room Thermostat"
+output: "客厅恒温器"
 
 ---
 filter: '{{ "a1b2c3d4e5f6a1b2c3d4e5f6" | device_name }}'
 type: string
-output: "Living Room Thermostat"
+output: "客厅恒温器"
 {% endtemplate_function_usage %}
 
 {% include template_functions/signatures.md %}
@@ -41,41 +41,41 @@ device_name(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 device_id_or_entity_id:
   description: >
-    The device ID or entity ID to look up. When using an entity ID, the function finds the device the entity belongs to and returns that device's name.
+    要查找的设备 ID 或实体 ID。使用实体 ID 时，函数会找到该实体所属的设备，并返回该设备的名称。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Returns `None` when no device matches the lookup value.
-- Uses the custom name if you set one, otherwise returns the default name the integration provided.
-- Renaming a device updates the output immediately, so the result can change over time.
+- 当没有设备与查找值匹配时返回 `None`。
+- 如果设置了自定义名称，则使用自定义名称；否则返回集成提供的默认名称。
+- 重命名设备会立即更新输出，因此结果可能会随时间变化。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get a device name from an entity ID
+### 从实体 ID 获取设备名称
 
-Pass an entity ID to find out the name of the device it belongs to.
+传入实体 ID，以查明它所属设备的名称。
 
 {% example %}
 template: '{{ device_name("sensor.living_room_temperature") }}'
 type: string
-output: "Living Room Thermostat"
+output: "客厅恒温器"
 {% endexample %}
 
-### Include device name in a notification
+### 在通知中包含设备名称
 
-Send a {% term notification %} that includes the name of the device reporting low battery.
+发送一条包含报告电量低的设备名称的 {% term notification %}。
 
 {% example %}
 action: |
@@ -84,12 +84,12 @@ action: |
       data:
         message: >
           {{ device_name("binary_sensor.front_door_battery") }}
-          has a low battery!
+          电量低！
 {% endexample %}
 
-### List all device names in an area
+### 列出区域中的所有设备名称
 
-Combine with [`area_devices`](/template-functions/area_devices/) to display the names of all devices in an area.
+与 [`area_devices`](/template-functions/area_devices/) 结合使用，以显示区域中所有设备的名称。
 
 {% example %}
 template: |

@@ -1,7 +1,7 @@
 ---
-title: "Get areas with a label: label_areas"
+title: "获取带有标签的区域：label_areas"
 function_name: "label_areas"
-description: "Returns a list of area IDs that have a specific label assigned."
+description: "返回已分配特定标签的区域 ID 列表。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - label_name
 ---
 
-The `label_areas` template function returns a list of {% term area %} IDs that have a specific {% term label %} assigned. You can specify the label by its name or by its internal ID. This gives you all areas tagged with that label.
+`label_areas` 模板函数返回已分配特定{% term label %}的{% term area %} ID 列表。你可以通过标签名称或其内部 ID 来指定标签。这将为你提供所有带有该标签的区域。
 
-This is useful when you organize your areas using labels and want to act on groups of rooms. For example, if you label certain areas as _"Outdoor"_, you could use `label_areas` to find all outdoor areas and then turn off their lights at night, or check the temperature in all rooms labeled _"Heated"_. As you add or remove labels from areas, the list automatically updates, so your {% term automations %} and {% term templates %} always stay in sync.
+当你使用标签来组织区域并希望对一组房间执行操作时，这非常有用。例如，如果你将某些区域标记为 _"Outdoor"_（室外），你可以使用 `label_areas` 找到所有室外区域，然后在夜间关闭它们的灯光，或者检查所有标记为 _"Heated"_（供暖）的房间的温度。当你为区域添加或移除标签时，该列表会自动更新，因此你的{% term automations %}和{% term templates %}始终保持同步。
 
 {% include template_functions/usage.md %}
 
@@ -52,30 +52,30 @@ label_areas(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 label_id_or_name:
   description: >
-    The label name or ID to look up. Returns the area IDs that have this label assigned. You can find labels in {% my labels title="**Settings** > **Areas, labels & zones**" %}.
+    要查找的标签名称或 ID。返回已分配该标签的区域 ID。你可以在 {% my labels title="**Settings** > **Areas, labels & zones**" %} 中找到标签。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Returns an empty list when the label does not exist or no areas carry it.
-- Accepts either the label name or the label ID, matching by name first.
+- 当标签不存在或没有区域带有该标签时，返回空列表。
+- 接受标签名称或标签 ID，优先按名称匹配。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many areas have a label
+### 统计有多少区域带有某个标签
 
-Find out how many areas are tagged with a specific label.
+了解有多少区域带有特定标签。
 
 {% example %}
 template: '{{ label_areas("Outdoor") | count }}'
@@ -83,9 +83,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### List area names with a specific label
+### 列出带有特定标签的区域名称
 
-Get the friendly names of all areas that have a given label by combining `label_areas` with [`area_name`](/template-functions/area_name/).
+通过将 `label_areas` 与 [`area_name`](/template-functions/area_name/) 结合使用，获取所有带有指定标签的区域的友好名称。
 
 {% example %}
 template: |
@@ -98,9 +98,9 @@ type: string
 output: "Patio, Garden, Driveway"
 {% endexample %}
 
-### Turn off lights in all areas with a label
+### 关闭所有带有某标签的区域中的灯光
 
-Use in an automation to find all areas tagged with a label and act on their entities. This example collects all light entities from areas labeled _"Outdoor"_.
+在自动化中使用它来查找所有带有某标签的区域并对其实体（entity）执行操作。此示例收集所有标记为 _"Outdoor"_ 的区域中的灯光实体。
 
 {% example %}
 template: |

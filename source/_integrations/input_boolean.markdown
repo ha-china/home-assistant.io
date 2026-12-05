@@ -1,46 +1,46 @@
 ---
-description: Instructions on how to use the input boolean helper with Home Assistant.
+description: 关于如何在 Home Assistant 中使用开关（input boolean）辅助元素的说明。
 ha_release: 0.11
 ha_domain: input_boolean
 ---
 
-The **Input boolean** {% term integration %} lets you create a toggle {% term helper %}: an entity that stores an on or off {% term state %} you can set yourself. Because the value is not tied to a physical device, you can use it as an adjustable switch for your automations, scripts, and dashboards. For example, you can create a toggle helper to enable or disable a set of automations, mark guest mode as active, or track whether you are on vacation.
+**开关（Input boolean）**{% term integration %} 集成允许您创建一个开关型 {% term helper %}：一个存储您可以自行设置的开或关 {% term state %} 的实体。由于该值不与物理设备绑定，您可以将其用作自动化、脚本和仪表盘的可调节开关。例如，您可以创建一个开关辅助元素来启用或禁用一组自动化，标记访客模式为激活状态，或者跟踪您是否正在度假。
 
-On a dashboard, a toggle helper appears as a switch you can turn on or off. Each time the value changes, Home Assistant records a new state, which you can use as a trigger or a {% term condition %} in your automations. Your automations and scripts can also change the value, which makes a toggle helper a convenient way to share a setting between the user interface and your automations.
+在仪表盘上，开关辅助元素显示为一个可以打开或关闭的开关。每次值发生变化时，Home Assistant 都会记录一个新状态，您可以将其用作自动化中的触发器或 {% term condition %}。您的自动化和脚本也可以更改该值，这使得开关辅助元素成为在用户界面和自动化之间共享设置的一种便捷方式。
 
-## Configuration
+## 配置
 
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, and select **Create helper**.
-2. Select **{% my config_flow_start domain="input_boolean" title="Toggle" %}**.
-3. Enter a **Name**, and select an **Icon** if you like.
-4. Optional: To choose the state of the toggle when Home Assistant starts, expand **More options**. Under **Each time Home Assistant starts**, select one of the options:
-   - **Restore previous state**: the toggle keeps the state it had before Home Assistant stopped. This is the default.
-   - **Turn on**: the toggle is always on after Home Assistant starts.
-   - **Turn off**: the toggle is always off after Home Assistant starts.
+1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}，然后选择 **Create helper**。
+2. 选择 **{% my config_flow_start domain="input_boolean" title="Toggle" %}**。
+3. 输入 **Name**，并根据需要选择一个 **Icon**。
+4. 可选：要选择 Home Assistant 启动时开关的状态，请展开 **More options**。在 **Each time Home Assistant starts** 下，选择以下选项之一：
+   - **Restore previous state**：开关保持 Home Assistant 停止前的状态。这是默认选项。
+   - **Turn on**：Home Assistant 启动后开关始终为开。
+   - **Turn off**：Home Assistant 启动后开关始终为关。
 
-   Changing this option does not change the current state of the toggle. It only applies the next time Home Assistant starts.
-5. Select **Create**.
+   更改此选项不会更改开关的当前状态。它仅在下次 Home Assistant 启动时生效。
+5. 选择 **Create**。
 
-Input booleans can also be configured via {% term "`configuration.yaml`" %} file:
+开关（input boolean）也可以通过 {% term "`configuration.yaml`" %} 文件进行配置：
 
 {% configuration %}
   input_boolean:
-    description: Alias for the input. Multiple entries are allowed.
+    description: 输入项的别名。允许多个条目。
     required: true
     type: map
     keys:
       name:
-        description: Friendly name of the input.
+        description: 输入项的友好名称。
         required: false
         type: string
       initial:
-        description: Initial value when Home Assistant starts.
+        description: Home Assistant 启动时的初始值。
         required: false
         type: boolean
-        default: a previous value is restored if available
+        default: 如果可用，则恢复之前的值
       icon:
-        description: Icon to display in front of the input element in the frontend.
+        description: 在前端中显示在输入元素前面的图标。
         required: false
         type: icon
 {% endconfiguration %}
@@ -55,16 +55,15 @@ input_boolean:
 
 {% include integrations/actions.md %}
 
-## Restore state
+## 恢复状态
 
-By default, a toggle helper restores the state it had before Home Assistant stopped. If there is no state to restore, the toggle starts as off.
+默认情况下，开关辅助元素会恢复 Home Assistant 停止前的状态。如果没有可恢复的状态，开关将以关闭状态启动。
 
-To always start with the same state, set **Each time Home Assistant starts** to **Turn on** or **Turn off**, as described in [Configuration](#configuration). To change this for an existing toggle helper, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select the toggle helper. Select **Settings** {% icon "mdi:cog-outline" %}, then expand **More options**. In YAML, use the `initial` option.
+要始终以相同状态启动，请将 **Each time Home Assistant starts** 设置为 **Turn on** 或 **Turn off**，如[配置](#configuration)中所述。要为现有的开关辅助元素更改此设置，请前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 并选择该开关辅助元素。选择 **Settings** {% icon "mdi:cog-outline" %}，然后展开 **More options**。在 YAML 中，使用 `initial` 选项。
 
-## Automation examples
+## 自动化示例
 
-Here's an example of an automation using the above `input_boolean`. This action
-will only occur if the `input_boolean` is on.
+下面是一个使用上述 `input_boolean` 的自动化示例。只有当 `input_boolean` 处于开启状态时，才会执行此动作。
 
 ```yaml
 automation:
@@ -84,9 +83,7 @@ automation:
         message: "Honey, I'm home!"
 ```
 
-You can also set or change the status of an `input_boolean` by using
-`input_boolean.turn_on`, `input_boolean.turn_off` or `input_boolean.toggle` in
-your automation action.
+您还可以在自动化动作中使用 `input_boolean.turn_on`、`input_boolean.turn_off` 或 `input_boolean.toggle` 来设置或更改 `input_boolean` 的状态。
 
 ```yaml
 action: input_boolean.turn_on
@@ -94,20 +91,20 @@ target:
   entity_id: input_boolean.notify_home
 ```
 
-## Troubleshooting
+## 故障排除
 
-### The toggle helper option is missing from the user interface
+### 用户界面中缺少开关辅助元素选项
 
-#### Symptom
+#### 症状
 
-When you go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} to add a helper, the **Toggle** option is not listed.
+当您前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 添加辅助元素时，列表中没有 **Toggle** 选项。
 
-#### Description
+#### 说明
 
-Toggle helpers are available when [`default_config:`](/integrations/default_config/) is enabled (this is the default), or when you configure `input_boolean:` manually in your {% term "`configuration.yaml`" %}. If you removed `default_config:` and have not configured `input_boolean:`, the option is no longer available.
+当启用了 [`default_config:`](/integrations/default_config/)（这是默认设置），或者您在 {% term "`configuration.yaml`" %} 中手动配置了 `input_boolean:` 时，开关辅助元素才可用。如果您移除了 `default_config:` 且尚未配置 `input_boolean:`，则该选项将不再可用。
 
-#### Resolution
+#### 解决方法
 
-1. Add `input_boolean:` to your {% term "`configuration.yaml`" %}.
-2. Restart Home Assistant.
-3. After the restart, create your toggle helpers from the user interface.
+1. 将 `input_boolean:` 添加到您的 {% term "`configuration.yaml`" %} 中。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建您的开关辅助元素。

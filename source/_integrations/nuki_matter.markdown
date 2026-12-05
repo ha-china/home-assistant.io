@@ -1,6 +1,6 @@
 ---
 title: Nuki Matter
-description: Control your Nuki Matter devices using the Matter integration.
+description: 通过 Matter 集成控制您的 Nuki Matter 设备。
 ha_categories:
   - security_safety.locks_access
 ha_domain: nuki_matter
@@ -20,12 +20,12 @@ works_with:
 
 {% include integrations/wwha.md url="https://nuki.io" name="Nuki" %}
 
-## Setting up your Nuki via Matter integrations requires Thread
+## 通过 Matter 集成设置您的 Nuki 需要 Thread
 
-To use this integration, you need a Thread border router that supports Matter. For more information, refer to the [Thread documentation](/integrations/thread/). You can turn your Home Assistant installation into a Thread border router, for example, by using the [Home Assistant Connect ZBT-2](/connect/zbt-2/). For more information on setting this up, go to the [Turning Home Assistant into a Thread border router section](/integrations/thread/#turning-home-assistant-into-a-thread-border-router).
+要使用此集成，您需要一个支持 Matter 的 Thread 边界路由器。更多信息请参阅 [Thread 文档](/integrations/thread/)。您可以将您的 Home Assistant 安装转变为 Thread 边界路由器，例如使用 [Home Assistant Connect ZBT-2](/connect/zbt-2/)。有关设置的更多信息，请前往[将 Home Assistant 转变为 Thread 边界路由器部分](/integrations/thread/#turning-home-assistant-into-a-thread-border-router)。
 
-For more information on setting up Matter with Nuki devices, refer to the [Nuki Matter setup guide](https://help.nuki.io/hc/en-001/articles/14596875392017-Setting-up-your-Matter-integration).
+有关使用 Nuki 设备设置 Matter 的更多信息，请参阅 [Nuki Matter 设置指南](https://help.nuki.io/hc/en-001/articles/14596875392017-Setting-up-your-Matter-integration)。
 
-## Works with Home Assistant certified devices
+## 经 Works with Home Assistant 认证的设备
 
 {% include integrations/device_list.html brand="nuki" %}

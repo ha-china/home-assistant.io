@@ -1,25 +1,25 @@
 ---
-description: How to integrate the Reddit sensor into Home Assistant.
+description: 如何将 Reddit 传感器集成到 Home Assistant。
 ha_release: 0.89
 ha_domain: reddit
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Reddit** {% term integration %} integrates data from [Reddit](https://reddit.com/) to monitor your favorite subreddits.
+**Reddit** {% term integration %} 集成来自 [Reddit](https://reddit.com/) 的数据，用于监控您喜爱的 subreddit。
 
-## Setup
+## 设置
 
-To set up this sensor, you will need to generate a `client_id` and `client_secret` for the user account you will use to connect. Follow the first steps in [this Wiki page](https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example).
+要设置此传感器，您需要为您将用于连接的用户账户生成 `client_id` 和 `client_secret`。请按照[此 Wiki 页面](https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example)中的第一步操作。
 
 {% important %}
-This integration does not support Reddit's two-factor authentication. If you use two-factor authentication for your Reddit account, create a separate Reddit account without two-factor authentication for use with Home Assistant.
+此集成不支持 Reddit 的双因素认证。如果您为 Reddit 账户启用了双因素认证，请创建一个不带双因素认证的单独 Reddit 账户，以供 Home Assistant 使用。
 {% endimportant %}
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, add the following to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -37,27 +37,27 @@ sensor:
 
 {% configuration %}
 username:
-  description: Your Reddit account username.
+  description: 您的 Reddit 账户用户名。
   required: true
   type: string
 password:
-  description: Your Reddit account password.
+  description: 您的 Reddit 账户密码。
   required: true
   type: string
 client_id:
-  description: Your Reddit account client ID.
+  description: 您的 Reddit 账户客户端 ID。
   required: true
   type: string
 client_secret:
-  description: Your Reddit account client secret
+  description: 您的 Reddit 账户客户端密钥
   required: true
   type: string
 subreddits:
-  description: List of subreddits you want to get data on.
+  description: 您想要获取数据的 subreddit 列表。
   required: true
   type: list
 sort_by:
-  description: "Sort reddit posts by `new`, `top`, `controversial` and `hot`."
+  description: "按 `new`、`top`、`controversial` 和 `hot` 对 Reddit 帖子进行排序。"
   required: false
   type: string
   default: hot

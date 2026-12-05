@@ -1,30 +1,30 @@
 ---
-description: Instructions on how to integrate Rabbit Air air purifier within Home Assistant.
+description: 如何在 Home Assistant 中集成 Rabbit Air 空气净化器的说明。
 ha_release: 2024.2
 ha_domain: rabbitair
 ---
 
-The **Rabbit Air** {% term integration %} lets you control your air purifier over the local network.
+**Rabbit Air** {% term integration %}（集成）让您可以通过本地网络控制您的空气净化器。
 
-## Supported devices
+## 支持的设备
 
-The following device models are currently supported:
+目前支持以下设备型号：
 
-- MinusA2 (second generation)
+- MinusA2（第二代）
 - A3
 
-## Prerequisites
+## 前提条件
 
-To set up the integration, you need the **Thing ID** and **User key** from the **Rabbit Air 2** app. In Home Assistant, use the **Thing ID** as part of the `host` and the **User key** for `access_token`.
+要设置该集成，您需要从 **Rabbit Air 2** 应用中获取 **Thing ID** 和 **User key**。在 Home Assistant 中，将 **Thing ID** 用作 `host` 的一部分，将 **User key** 用作 `access_token`。
 
-1. Open the **Rabbit Air 2** app. You will see a list of devices connected to your account.
-2. Tap your Rabbit Air device to open the device control page.
-3. In the top right corner, tap the three-dot menu and select **Rename**.
-4. On the **Rename device** screen, tap your device name (for example, **MinusA2**) to expand the section and reveal the **Thing ID** and **User key**.
+1. 打开 **Rabbit Air 2** 应用。您将看到连接到您账户的设备列表。
+2. 点击您的 Rabbit Air 设备，打开设备控制页面。
+3. 在右上角，点击三点菜单并选择 **Rename**（重命名）。
+4. 在 **Rename device**（重命名设备）屏幕上，点击您的设备名称（例如 **MinusA2**）以展开该部分，显示 **Thing ID** 和 **User key**。
 
-The **Thing ID** is the device's mDNS hostname. You can use the **Thing ID** for `host` by adding the suffix `.local` at the end. Use the **User key** for `access_token`.
+**Thing ID** 是设备的 mDNS 主机名。您可以在 **Thing ID** 末尾添加后缀 `.local`，将其用作 `host`。将 **User key** 用作 `access_token`。
 
-For example, the app shows:
+例如，应用中显示：
 
 <p class='img'>
   <a href='/images/integrations/rabbitair/rename_device_menu.jpg' target='_blank'>
@@ -35,27 +35,27 @@ For example, the app shows:
   </a>
 </p>
 
-Then use the **Thing ID** for `host` and the **User key** for `access_token`.
+然后将 **Thing ID** 用作 `host`，将 **User key** 用作 `access_token`。
 
-If the app says "your device is not supported", it probably means that you are trying to connect to a first-generation MinusA2 model (an older hardware revision). It is not yet supported by this integration.
+如果应用提示“您的设备不受支持”，则可能表示您尝试连接的是第一代 MinusA2 型号（较旧的硬件版本）。该集成尚不支持此型号。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-  description: Hostname or IP address of the device.
+  description: 设备的主机名或 IP 地址。
 access_token:
-  description: Access Token that can be obtained in the Rabbit Air app.
+  description: 可在 Rabbit Air 应用中获取的访问令牌（Access Token）。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Rabbit Air** integration provides the following entities.
+**Rabbit Air** 集成提供以下实体。
 
-### Fans
+### 风扇
 
-- **Rabbit Air**: Turn the air purifier on or off, select the preset mode, or set the speed manually.
+- **Rabbit Air**：打开或关闭空气净化器、选择预设模式，或手动设置风速。
 
-### Sensors
+### 传感器
 
-- **Air quality**: Shows the current air quality reported by the device. The sensor can report `lowest`, `low`, `medium`, `high`, or `highest`.
+- **空气质量**：显示设备报告的当前空气质量。该传感器可以报告 `lowest`、`low`、`medium`、`high` 或 `highest`。

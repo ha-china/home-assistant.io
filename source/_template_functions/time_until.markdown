@@ -1,7 +1,7 @@
 ---
-title: "Human-readable time remaining: time_until"
+title: "人类可读的剩余时间：time_until"
 function_name: "time_until"
-description: "Returns a human-readable string describing how much time remains until a datetime."
+description: "返回一个人类可读的字符串，描述距离某个日期时间还剩多少时间。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - today_at
 ---
 
-The `time_until` template function returns a human-readable string describing how much time remains until a given {% term datetime %} in the future. Give it a future datetime, and it returns something like "3 hours" or "2 days 6 hours" instead of a raw number of seconds.
+`time_until` 模板函数返回一个人类可读的字符串，描述距离未来某个 {% term datetime %}（日期时间）还剩多少时间。给它一个未来的日期时间，它会返回类似"3 hours"或"2 days 6 hours"的结果，而不是原始的秒数。
 
-This is useful whenever you want to display a countdown or remaining time in a natural format. For example, showing how long until the next alarm goes off, displaying "arrives in 45 minutes" for a delivery, or reporting how much time is left on a timer. The function only works with datetimes in the future. For past datetimes, use [`time_since`](/template-functions/time_since/) instead. You can control the level of detail with the optional precision parameter, which determines how many time components (years, months, days, hours, minutes, seconds) to include.
+当你想以自然的格式显示倒计时或剩余时间时，这非常有用。例如，显示距离下一个闹钟响起还有多久、为快递显示"45 分钟后送达"，或报告计时器上还剩多少时间。该函数只适用于未来的日期时间。对于过去的日期时间，请改用 [`time_since`](/template-functions/time_since/)。你可以使用可选的 precision 参数来控制详细程度，该参数决定包含多少个时间组成部分（年、月、日、小时、分钟、秒）。
 
 {% include template_functions/usage.md %}
 
@@ -43,27 +43,27 @@ time_until(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    A datetime object representing a point in the future. The function calculates the time remaining between now and this datetime.
+    一个表示未来某个时间点的日期时间对象。该函数计算现在与此日期时间之间的剩余时间。
   required: true
   type: datetime
 precision:
   description: >
-    The number of time components to include in the output. A precision of 1 might return "6 hours", while a precision of 2 might return "6 hours 15 minutes". Higher precision gives more detail. Use 0 to include every time component that isn't zero.
+    输出中包含的时间组成部分的数量。precision 为 1 时可能返回"6 hours"，而 precision 为 2 时可能返回"6 hours 15 minutes"。precision 越高，细节越多。使用 0 可包含所有非零的时间组成部分。
   required: false
   default: "1"
   type: integer
 {% endfunction_parameters %}
 
-## Controlling precision
+## 控制精度
 
-By default, `time_until` returns only the largest time component. Increase the precision to include more detail.
+默认情况下，`time_until` 只返回最大的时间组成部分。提高 precision 可以包含更多细节。
 
 {% example %}
 template: '{{ time_until(as_datetime(states("sensor.next_alarm")), 1) }}'
@@ -77,23 +77,23 @@ type: string
 output: "6 hours 15 minutes 30 seconds"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- Only works with datetimes in the future. A datetime in the past is returned unchanged, without an error. For past datetimes, use [`time_since`](/template-functions/time_since/) instead.
-- The last unit shown is rounded to the nearest whole number. All other units are cut off. For example, 2 hours 45 minutes gives `"3 hours"` with a precision of 1.
-- Because of this rounding, the result doesn't carry over to the next unit. For example, 59 minutes 40 seconds gives `"60 minutes"`, not `"1 hour"`.
-- Units that are zero are skipped and don't count toward the precision. For example, 2 hours and 15 seconds gives `"2 hours 15 seconds"` with a precision of 2.
-- Durations shorter than half a second return `"0 seconds"`.
-- If the input isn't a datetime, it's returned unchanged. This includes `none`, which [`as_datetime`](/template-functions/as_datetime/) returns for states like `unknown`.
-- Datetimes without a time zone are accepted. They're treated as your local time.
+- 只适用于未来的日期时间。过去的日期时间会原样返回，不会报错。对于过去的日期时间，请改用 [`time_since`](/template-functions/time_since/)。
+- 显示的最后一个单位会四舍五入到最接近的整数。所有其他单位都会被截断。例如，2 小时 45 分钟在 precision 为 1 时会得到 `"3 hours"`。
+- 由于这种舍入，结果不会进位到下一个单位。例如，59 分 40 秒会得到 `"60 minutes"`，而不是 `"1 hour"`。
+- 为零的单位会被跳过，不计入 precision。例如，2 小时 15 秒在 precision 为 2 时会得到 `"2 hours 15 seconds"`。
+- 短于半秒的时长会返回 `"0 seconds"`。
+- 如果输入不是日期时间，则会原样返回。这包括 `none`，即 [`as_datetime`](/template-functions/as_datetime/) 对 `unknown` 等状态返回的值。
+- 接受没有时区的日期时间。它们会被视为你的本地时间。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Show time until next alarm
+### 显示距离下一个闹钟的时间
 
-Display a countdown to the next alarm on your dashboard.
+在仪表盘上显示距离下一个闹钟的倒计时。
 
 {% example %}
 template: |
@@ -102,9 +102,9 @@ type: string
 output: "Alarm in 6 hours"
 {% endexample %}
 
-### Countdown to a scheduled event
+### 距离计划事件的倒计时
 
-Show how long until a calendar event starts, with more detail.
+以更多细节显示距离日历事件开始还有多久。
 
 {% example %}
 template: |
@@ -114,9 +114,9 @@ type: string
 output: "Starts in 2 hours 30 minutes"
 {% endexample %}
 
-### Time remaining in an automation condition
+### 在自动化条件中使用剩余时间
 
-Only run the rest of an {% term automation %} if a scheduled event is less than 1 hour away. `time_until` returns text, so you can't compare its result with a duration. Instead, subtract [`now`](/template-functions/now/) from the event time and compare the result with a [`timedelta`](/template-functions/timedelta/).
+仅当计划事件距离现在不到 1 小时时，才运行 {% term automation %}（自动化）的其余部分。`time_until` 返回文本，因此无法将其结果与时长进行比较。相反，应从事件时间中减去 [`now`](/template-functions/now/)，并将结果与 [`timedelta`](/template-functions/timedelta/) 进行比较。
 
 {% example %}
 automation: |

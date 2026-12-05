@@ -1,11 +1,11 @@
 ---
-description: Instructions on how to integrate exchange rates from https://openexchangerates.org within Home Assistant.
+description: 关于如何在 Home Assistant 中集成来自 https://openexchangerates.org 的汇率的说明。
 ha_release: 0.23
 ha_domain: openexchangerates
 ---
 
-The **Open Exchange Rates** {% term integration %} will show you the current exchange rate from [Open Exchange Rates](https://openexchangerates.org) that provides real-time exchange rates for [170 currencies](https://openexchangerates.org/currencies). The free account is limited to only USD as a base currency, allows 1000 requests per month, and updates every hour.
+**Open Exchange Rates** {% term integration %} 将向您显示来自 [Open Exchange Rates](https://openexchangerates.org) 的当前汇率，该服务为 [170 种货币](https://openexchangerates.org/currencies) 提供实时汇率。免费账户仅支持以 USD 作为基准货币，每月允许 1000 次请求，并且每小时更新一次。
 
-Obtain your API key [here](https://openexchangerates.org/signup)
+请[在此](https://openexchangerates.org/signup)获取您的 API 密钥。
 
 {% include integrations/config_flow.md %}

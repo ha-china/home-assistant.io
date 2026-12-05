@@ -1,66 +1,66 @@
 ---
-title: "Set a value on multiple devices via multicast"
+title: "通过多播在多个设备上设置值"
 action: zwave_js.multicast_set_value
 domain: zwave_js
-description: "Changes a value on multiple Z-Wave devices at once using multicast."
+description: "使用多播同时更改多个 Z-Wave 设备上的值。"
 related_actions:
   - zwave_js.set_value
 ---
 
-Use this action to change the same value on several Z-Wave devices at once using multicast, so all targeted devices receive the message simultaneously. This is handy for keeping a group of devices in sync, for example setting the same level on multiple dimmers at the exact same moment.
+使用此动作通过多播同时更改多个 Z-Wave 设备上的相同值，所有目标设备会同时收到消息。这对于让一组设备保持同步非常方便，例如在完全相同的时刻为多个调光器设置相同的亮度级别。
 
-Correctly using this action requires specific knowledge of Z-Wave, such as the value addressing model of a Z-Wave device and the Z-Wave multicast mechanism. The action performs minimal validation and passes your input straight to the Z-Wave JS API. For a single device, use the [Set a value](/actions/zwave_js.set_value/) action instead.
+正确使用此动作需要具备特定的 Z-Wave 知识，例如 Z-Wave 设备的值寻址模型以及 Z-Wave 多播机制。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API。对于单个设备，请改用[设置值](/actions/zwave_js.set_value/)动作。
 
 {% include actions/ui_header.md %}
 
-To set a value via multicast from an automation or a script:
+要在自动化或脚本中通过多播设置值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Set a value on multiple devices via multicast**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Command class**, **Property**, and **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中搜索并选择 **Z-Wave: Set a value on multiple devices via multicast**。
+6. 选择要作为目标的 Z-Wave 实体、设备或区域，然后设置 **Command class**、**Property** 和 **Value**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要作为目标的区域。该区域内的所有 Z-Wave 设备和实体都会成为目标。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要作为目标的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要作为目标的实体。
   required: false
 Broadcast:
-  description: When on, the command is broadcast to all nodes on the network. Defaults to off.
+  description: 开启时，命令将广播到网络上的所有节点。默认为关闭。
   required: false
 Command class:
-  description: The ID of the command class for the value.
+  description: 该值的命令类（command class）ID。
   required: true
 Endpoint:
-  description: The endpoint for the value.
+  description: 该值的端点。
   required: false
 Property:
-  description: The ID of the property for the value.
+  description: 该值的属性（property）ID。
   required: true
 Property key:
-  description: The ID of the property key for the value.
+  description: 该值的属性键（property key）ID。
   required: false
 Value:
-  description: The new value to set.
+  description: 要设置的新值。
   required: true
 Options:
-  description: A map of set value options. Refer to the Z-Wave JS documentation for the available options.
+  description: 设置值选项的映射。可用选项请参阅 Z-Wave JS 文档。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.multicast_set_value`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zwave_js.multicast_set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -75,56 +75,56 @@ action: |
     value: 50
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要作为目标的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会成为目标。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least two entities or devices must resolve when not broadcasting.
+  description: 要作为目标的设备 ID 或设备 ID 列表。非广播时必须至少解析出两个实体或设备。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least two entities or devices must resolve when not broadcasting.
+  description: 要作为目标的实体 ID 或实体 ID 列表。非广播时必须至少解析出两个实体或设备。
   required: false
   type: [string, list]
 broadcast:
-  description: Whether the command is broadcast to all nodes on the network. When you have only one Z-Wave network, you do not need to provide a device or entity when this is true. With multiple networks, provide at least one device or entity so the action knows which network to target.
+  description: 是否将命令广播到网络上的所有节点。当您只有一个 Z-Wave 网络时，此项为 true 时无需提供设备或实体。有多个网络时，请至少提供一个设备或实体，以便动作知道要针对哪个网络。
   required: false
   type: boolean
   default: false
 command_class:
-  description: The ID of the command class for the value.
+  description: 该值的命令类（command class）ID。
   required: true
   type: integer
 property:
-  description: The ID of the property for the value.
+  description: 该值的属性（property）ID。
   required: true
   type: [string, integer]
 property_key:
-  description: The ID of the property key for the value.
+  description: 该值的属性键（property key）ID。
   required: false
   type: [string, integer]
 endpoint:
-  description: The endpoint for the value.
+  description: 该值的端点。
   required: false
   type: integer
 value:
-  description: The new value to set.
+  description: 要设置的新值。
   required: true
   type: any
 options:
-  description: A map of set value options. Refer to the Z-Wave JS documentation for the available options.
+  description: 设置值选项的映射。可用选项请参阅 Z-Wave JS 文档。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When not broadcasting, target at least two entities or devices on the same Z-Wave network.
-- Multicast only works for devices on the same Z-Wave network.
+- 非广播时，请至少以同一 Z-Wave 网络上的两个实体或设备为目标。
+- 多播仅适用于同一 Z-Wave 网络上的设备。
 
 {% include actions/stuck.md %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Test if boolean: boolean"
+title: "测试是否为布尔值：boolean"
 function_name: "boolean"
-description: "Tests whether a value is a boolean type."
+description: "测试某个值是否为布尔类型。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `boolean` test checks whether a value is a boolean (`true` or `false`). It returns `true` if the value is of boolean type and `false` for any other type, including strings like `true` or integers like `1`.
+`boolean` 测试用于检查某个值是否为布尔值（`true` 或 `false`）。如果该值是布尔类型，则返回 `true`；对于任何其他类型（包括像 `true` 这样的字符串或像 `1` 这样的整数），则返回 `false`。
 
-This is useful when you need to verify the type of a value before processing it. In Home Assistant, {% term entity %} states are always strings, but attributes can be actual booleans. If you need to distinguish between a real boolean and a string that looks like one, this test lets you check the actual type.
+当你需要在处理某个值之前验证其类型时，这很有用。在 Home Assistant 中，{% term entity %} 状态始终是字符串，但属性可以是真正的布尔值。如果你需要区分真正的布尔值和看起来像布尔值的字符串，此测试可以让你检查实际类型。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ boolean(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+可以向此测试提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is of boolean type (`true` or `false`).
+    要测试的值。如果该值是布尔类型（`true` 或 `false`），则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Only the actual boolean values `true` and `false` pass this test. Strings like `"true"` and integers like `1` do not.
-- Entity states are always strings, so this test will never succeed on a raw `states(...)` result.
+- 只有真正的布尔值 `true` 和 `false` 才能通过此测试。像 `"true"` 这样的字符串和像 `1` 这样的整数不能通过。
+- 实体状态始终是字符串，因此此测试永远不会在原始的 `states(...)` 结果上成功。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish boolean from string
+### 区分布尔值与字符串
 
-Check whether a value is actually a boolean and not a string representation.
+检查某个值是否实际上是布尔值，而不是字符串表示形式。
 
 {% example %}
 template: |
@@ -73,9 +73,9 @@ output: |
   false
 {% endexample %}
 
-### Validate an attribute type
+### 验证属性类型
 
-Verify that an {% term entity %} attribute is a real boolean before using it directly.
+在直接使用某个 {% term entity %} 属性之前，验证它是真正的布尔值。
 
 {% example %}
 template: |

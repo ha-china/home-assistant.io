@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to set up NYT Games in Home Assistant.
+description: 在 Home Assistant 中设置 NYT Games 的说明。
 ha_release: '2024.10'
 ha_domain: nyt_games
 ---
 
-The [NYT Games](https://www.nytimes.com/crosswords) {% term integration %} fetches data about your progress on their daily puzzles.
+[NYT Games](https://www.nytimes.com/crosswords) {% term integration %} 集成会获取你在其每日谜题中的进度数据。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, you need to fetch the token from the dev tools of your browser.
+在设置该集成之前，你需要从浏览器的开发者工具中获取令牌。
 
-1. On your computer, go to [NYT Games](https://www.nytimes.com/crosswords).
-2. Log in with your account.
-3. Open the developer tools via right-click or by pressing F12.
-4. Open the network tab and refresh the page.
-5. Select a request with `.json` in the name and go to the cookie tab.
-6. The token can be found in the `NYT-S` cookie.
+1. 在你的电脑上，访问 [NYT Games](https://www.nytimes.com/crosswords)。
+2. 使用你的账户登录。
+3. 通过右键点击或按 F12 打开开发者工具。
+4. 打开网络（network）标签页并刷新页面。
+5. 选择一个名称中包含 `.json` 的请求，然后转到 cookie 标签页。
+6. 令牌可以在 `NYT-S` cookie 中找到。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Token:
-  description: "The value of the `NYT-S` cookie. To find it, follow the steps under [Prerequisites](#prerequisites)."
+  description: "`NYT-S` cookie 的值。要找到它，请按照[前提条件](#prerequisites)下的步骤操作。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} The New York Times every 15 minutes.
+该集成每 15 分钟对 The New York Times 进行一次 {% term polling polls %} 轮询。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

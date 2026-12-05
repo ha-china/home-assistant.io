@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to use Lutron Caseta devices with Home Assistant.
+description: 在 Home Assistant 中使用 Lutron Caseta 设备的说明。
 featured: true
 ha_release: 0.41
 ha_domain: lutron_caseta
 ---
 
-[Lutron](https://www.lutron.com/) is an American lighting control company. They have several lines of home automation devices that manage light switches, dimmers, occupancy sensors, and HVAC controls. The `lutron_caseta` integration in Home Assistant is responsible for communicating with the Lutron Caseta Smart Bridge for the [Caseta](https://www.casetawireless.com/) product line of dimmers, switches, shades, and sensors. It will also communicate with the Lutron Radio RA2 Main Repeater for the [RA2 Select](https://www.lutron.com/controls/systems/ra2select) product line of dimmers, switches, shades, and sensors.
+[Lutron](https://www.lutron.com/) 是一家美国的照明控制公司。他们拥有多条家居自动化产品线，用于管理灯光开关、调光器、占用传感器和 HVAC 控制。Home Assistant 中的 `lutron_caseta` 集成负责与 Lutron Caseta Smart Bridge 通信，以支持 [Caseta](https://www.casetawireless.com/) 产品线中的调光器、开关、窗帘和传感器。它还可以与 Lutron Radio RA2 Main Repeater 通信，以支持 [RA2 Select](https://www.lutron.com/controls/systems/ra2select) 产品线中的调光器、开关、窗帘和传感器。
 
-This integration supports the [Caséta](https://www.casetawireless.com/), [RA2 Select](https://www.lutron.com/controls/systems/ra2select), [RadioRA 3](https://radiora3.lutron.com/), [Homeworks QSX](https://residential.lutron.com/homeworks) **(not QS)**, and [Athena](https://www.lutron.com/athena) lines of products.
+此集成支持 [Caséta](https://www.casetawireless.com/)、[RA2 Select](https://www.lutron.com/controls/systems/ra2select)、[RadioRA 3](https://radiora3.lutron.com/)、[Homeworks QSX](https://residential.lutron.com/homeworks) **（不支持 QS）** 以及 [Athena](https://www.lutron.com/athena) 产品线。
 
-Supports Bridges:
+支持的网桥（Bridge）：
 
 - Lutron Caséta Smart Hub (L-BDG2-WH)
 - Lutron Caséta Smart Bridge PRO (L-BDGPRO2-WH)
@@ -18,31 +18,31 @@ Supports Bridges:
 - RadioRA 3 All-in-One Processor (RR-PROC3)
 - Athena Processor (REP-QP-2L)
 
-For the RadioRA 2 and HomeWorks QS product lines, see the [Lutron integration](/integrations/lutron/).
+对于 RadioRA 2 和 HomeWorks QS 产品线，请参阅 [Lutron 集成](/integrations/lutron/)。
 
-The currently supported devices are:
+目前支持的设备包括：
 
-- Wall and plug-in dimmers as [lights](#light)
-- Wall switches as [switches](#switch)
-- Scenes as [scenes](#scene)
-- Lutron shades as [covers](#cover)
-- Lutron smart [fan](#fan) speed control
-- Lutron Occupancy/Vacancy [sensors](#sensor)
-- Pico remote and keypad buttons as [events](#event)
-- Pico Remotes as [device triggers](/integrations/device_automation/)
-- Shade Remotes as [device triggers](/integrations/device_automation/)
+- 墙面和插电式调光器，作为[灯](#light)
+- 墙面开关，作为[开关](#switch)
+- 场景，作为[场景](#scene)
+- Lutron 窗帘，作为[窗帘](#cover)
+- Lutron 智能[风扇](#fan)速度控制
+- Lutron 占用/空闲[传感器](#sensor)
+- Pico 遥控器和键盘按钮，作为[事件](#event)
+- Pico 遥控器，作为[设备触发器](/integrations/device_automation/)
+- 窗帘遥控器，作为[设备触发器](/integrations/device_automation/)
 
-When configured, the Lutron Caséta integration will automatically discover the currently supported devices as set up in the Lutron Smart Bridge. The name assigned in the Lutron mobile app will be used to form the `entity_id` used in Home Assistant. e.g., a dimmer called 'Lamp' in a room called 'Bedroom' becomes `light.bedroom_lamp` in Home Assistant.
+配置完成后，Lutron Caséta 集成会自动发现在 Lutron Smart Bridge 中设置的当前受支持设备。在 Lutron 移动应用中分配的名称将用于构成 Home Assistant 中使用的 `entity_id`。例如，在名为 'Bedroom' 的房间中名为 'Lamp' 的调光器，在 Home Assistant 中将变为 `light.bedroom_lamp`。
 
 {% include integrations/config_flow.md %}
 
-## Manual hub configuration
+## 手动配置网桥
 
-To use Lutron Caseta devices in your installation, you must first log in to your Lutron account and generate a certificate that allows Home Assistant to connect to your bridge. This can be accomplished by following the [steps here](https://github.com/gurumitts/pylutron-caseta/tree/master#getting-started), which will generate three files: caseta.key, caseta.crt, caseta-bridge.crt when you run it.
+要在您的安装中使用 Lutron Caséta 设备，您必须先登录您的 Lutron 账户并生成一个证书，使 Home Assistant 能够连接到您的网桥。这可以通过遵循[此处的步骤](https://github.com/gurumitts/pylutron-caseta/tree/master#getting-started)来完成，运行后会生成三个文件：caseta.key、caseta.crt、caseta-bridge.crt。
 
-If you already have `caseta.key`, `caseta.crt`, `caseta-bridge.crt`, and cannot physically access the bridge to press the button, pairing can be done by utilizing these existing files.
+如果您已经拥有 `caseta.key`、`caseta.crt`、`caseta-bridge.crt`，并且无法物理接触网桥来按下按钮，则可以利用这些现有文件完成配对。
 
-Once you have the three necessary files, place them in your configuration directory and add the following to your {% term "`configuration.yaml`" %}:
+获得这三个必需的文件后，请将它们放入您的配置目录，并在 {% term "`configuration.yaml`" %} 中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -54,126 +54,126 @@ lutron_caseta:
 ```
 
 {% note %}
-Note that multiple hubs can be specified by using multiple configuration blocks, but each of them requires its own `keyfile`, `certfile`, and `ca_certs` to be generated and specified.
+请注意，可以通过使用多个配置块来指定多个网桥，但每个网桥都需要生成并指定各自的 `keyfile`、`certfile` 和 `ca_certs`。
 {% endnote %}
 
 {% configuration %}
   host:
     required: true
-    description: The IP address of the Lutron Smart Bridge.
+    description: Lutron Smart Bridge 的 IP 地址。
     type: string
   keyfile:
     required: true
-    description: The private key that Home Assistant will use to authenticate to the bridge.
+    description: Home Assistant 用于向网桥进行身份验证的私钥。
     type: string
   certfile:
     required: true
-    description: The certificate chain that Home Assistant will use to authenticate to the bridge.
+    description: Home Assistant 用于向网桥进行身份验证的证书链。
     type: string
   ca_certs:
     required: true
-    description: The list of certificate authorities (usually only one) that Home Assistant will expect when connecting to the bridge.
+    description: Home Assistant 连接网桥时所期望的证书颁发机构列表（通常只有一个）。
     type: string
 {% endconfiguration %}
 
 {% tip %}
-It is recommended to assign a static IP address to your Lutron Smart Bridge. This ensures that it won't change IP address, so you won't have to change the `host` if it reboots and comes up with a different IP address.
+建议为您的 Lutron Smart Bridge 分配一个静态 IP 地址。这可以确保其 IP 地址不会改变，因此即使它重启后获得了不同的 IP 地址，您也无需更改 `host`。
 <br>
-Use a DHCP reservation on your router to reserve the address or in the PRO model of the Smart Bridge, set the IP address under Network Settings in the Advanced / Integration menu in the mobile app.
+在路由器上使用 DHCP 保留来保留该地址；对于 Smart Bridge 的 PRO 型号，可以在移动应用的“高级/集成”菜单中的“网络设置”下设置 IP 地址。
 {% endtip %}
 
-To get Lutron Caseta roller, honeycomb shades, wood blinds, lights, scene and switch working with Home Assistant, first follow the instructions for the general Lutron Caseta integration above.
+要让 Lutron Caséta 卷帘、蜂窝帘、木质百叶窗、灯、场景和开关在 Home Assistant 中正常工作，请先按照上述通用 Lutron Caséta 集成的说明进行操作。
 
-## Cover
+## 窗帘（Cover）
 
-After setup, shades will appear in Home Assistant using an `entity_id` based on the name used in the Lutron mobile app. For example, a shade called 'Living Room Window' will appear in Home Assistant as `cover.living_room_window`.
+设置完成后，窗帘将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Living Room Window' 的窗帘将在 Home Assistant 中显示为 `cover.living_room_window`。
 
-For more information on working with shades in Home Assistant, see the [Covers integration](/integrations/cover/).
+有关在 Home Assistant 中使用窗帘的更多信息，请参阅[窗帘集成](/integrations/cover/)。
 
-Available actions: `cover.open_cover`, `cover.close_cover`, `cover.stop_cover` and `cover.set_cover_position`. Cover `position` ranges from `0` for fully closed to `100` for fully open.
+可用动作：`cover.open_cover`、`cover.close_cover`、`cover.stop_cover` 和 `cover.set_cover_position`。窗帘的 `position` 范围从 `0`（完全关闭）到 `100`（完全打开）。
 
-Available actions for tilt-only wood blinds: `cover.open_cover_tilt`, `cover.close_cover_tilt`, `cover.set_cover_tilt_position`, and `cover.toggle_cover_tilt`. The tilt position is `0` or `100` for fully closed and `50` for fully open. `cover.toggle_cover_tilt` opens the slats from both closed positions. `cover.close_cover_tilt` moves the slats to `0`.
+仅支持倾斜调节的木质百叶窗的可用动作：`cover.open_cover_tilt`、`cover.close_cover_tilt`、`cover.set_cover_tilt_position` 和 `cover.toggle_cover_tilt`。倾斜位置为 `0` 或 `100` 表示完全关闭，`50` 表示完全打开。`cover.toggle_cover_tilt` 会从两个关闭位置打开百叶叶片。`cover.close_cover_tilt` 会将百叶叶片移动到 `0`。
 
-## Light
+## 灯（Light）
 
-After setup, dimmable lights including wall and plug-in dimmers will appear in Home Assistant using an `entity_id` based on the name used in the Lutron mobile app. For example, a light called 'Bedroom Lamp' will appear in Home Assistant as `light.bedroom_lamp`.
+设置完成后，包括墙面和插电式调光器在内的可调光灯将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Bedroom Lamp' 的灯将在 Home Assistant 中显示为 `light.bedroom_lamp`。
 
-For non-dimmable lights or switched loads, see the switch section on this page.
+对于不可调光的灯或开关负载，请参阅本页的开关部分。
 
-For more information on working with lights in Home Assistant, see the [Lights integration](/integrations/light/).
+有关在 Home Assistant 中使用灯的更多信息，请参阅[灯集成](/integrations/light/)。
 
-## Scene
+## 场景（Scene）
 
-The Lutron Caseta scene platform allows you to control your Smart Bridge Scenes that are created in the Lutron mobile app.
+Lutron Caséta 场景平台允许您控制在 Lutron 移动应用中创建的 Smart Bridge 场景。
 
-After setup, scenes will appear in Home Assistant using an `entity_id` based on the name used in the Lutron mobile app. For example, a scene called 'Entertain' will appear in Home Assistant as `scene.entertain`.
+设置完成后，场景将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Entertain' 的场景将在 Home Assistant 中显示为 `scene.entertain`。
 
-For more information on working with scenes in Home Assistant, see the [Scenes integration](/integrations/scene/).
+有关在 Home Assistant 中使用场景的更多信息，请参阅[场景集成](/integrations/scene/)。
 
-Scenes are not directly supported on RA3, QSX, and Athena models, however the button platform (see below) can be used to activate scenes for these systems.
+RA3、QSX 和 Athena 型号不直接支持场景，但可以使用按钮平台（见下文）来激活这些系统中的场景。
 
-## Switch
+## 开关（Switch）
 
-After setup, switches will appear in Home Assistant using an `entity_id` based on the name used in the Lutron mobile app. For example, a light switch called 'Master Bathroom Vanity' will appear in Home Assistant as `switch.master_bathroom_vanity`.
+设置完成后，开关将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Master Bathroom Vanity' 的灯开关将在 Home Assistant 中显示为 `switch.master_bathroom_vanity`。
 
-For dimmable lights including wall and plug-in dimmers, see the light section on this page.
+对于包括墙面和插电式调光器在内的可调光灯，请参阅本页的灯部分。
 
-For more information on working with switches in Home Assistant, see the [Switches integration](/integrations/switch/).
+有关在 Home Assistant 中使用开关的更多信息，请参阅[开关集成](/integrations/switch/)。
 
-## Fan
+## 风扇（Fan）
 
-After setup, fans will appear in Home Assistant using an `entity_id` based on the name used in the Lutron mobile app. For example, a light switch called 'Master Bedroom Ceiling Fan' will appear in Home Assistant as `fan.master_bedroom_ceiling_fan`.
+设置完成后，风扇将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Master Bedroom Ceiling Fan' 的灯开关将在 Home Assistant 中显示为 `fan.master_bedroom_ceiling_fan`。
 
-For more information on working with fans in Home Assistant, see the [Fans integration](/integrations/fan/).
+有关在 Home Assistant 中使用风扇的更多信息，请参阅[风扇集成](/integrations/fan/)。
 
-For supported bridges, a switch entity will be created under the smart bridge called Smart Away. This switch toggles Smart Away on/off.
+对于受支持的网桥，将在智能网桥下创建一个名为 Smart Away 的开关实体。此开关用于开启/关闭 Smart Away 功能。
 
-## Sensor
+## 传感器（Sensor）
 
-Occupancy sensors can be added to a Lutron Caseta system to trigger events when an area becomes vacant and, optionally, occupied. However, Lutron systems report occupancy and vacancy statuses only in *occupancy groups* -- that is, groups of one or more sensors.
+占用传感器可以添加到 Lutron Caséta 系统中，以便在区域变为空闲以及（可选）被占用时触发事件。但是，Lutron 系统仅在*占用组*中报告占用和空闲状态——即由一个或多个传感器组成的组。
 
-Occupancy groups will appear in Home Assistant using an `entity_id` based on the area name in which the first sensor of the group is located. For example, one or more sensors in the Master Bathroom will appear in Home Assistant as `binary_sensor.master_bathroom_occupancy`.
+占用组将使用基于该组第一个传感器所在区域名称的 `entity_id` 出现在 Home Assistant 中。例如，主浴室中的一个或多个传感器将在 Home Assistant 中显示为 `binary_sensor.master_bathroom_occupancy`。
 
-An occupancy group is considered occupied if any of the sensors in the group are currently in an "occupied" state. Specifically, this means that motion has been detected more recently than that sensor's particular timeout setting. Only after all sensors in an occupancy group report being vacant does the occupancy group itself report being vacant.
+如果组中的任何传感器当前处于“占用”状态，则该占用组被视为已占用。具体来说，这意味着检测到运动的时间比该传感器特定的超时设置更近。只有当占用组中的所有传感器都报告为空闲时，占用组本身才会报告为空闲。
 
-Lutron Caseta occupancy sensors support 4 different timeouts and 3 different sensitivity levels, but those are only controllable from the devices themselves and cannot be set from either Home Assistant or even the Caseta mobile app.
+Lutron Caséta 占用传感器支持 4 种不同的超时设置和 3 种不同的灵敏度级别，但这些只能在设备本身上进行控制，无法从 Home Assistant 甚至 Caséta 移动应用中设置。
 
-Because Lutron Caseta devices automatically report state to Home Assistant (rather than relying on polling), occupancy status updates occur almost instantaneously.
+由于 Lutron Caséta 设备会自动向 Home Assistant 报告状态（而不是依赖轮询），因此占用状态的更新几乎是即时发生的。
 
-For more information on working with binary sensors in Home Assistant, see the [Binary Sensors integration](/integrations/binary_sensor/)
+有关在 Home Assistant 中使用二进制传感器（binary sensor）的更多信息，请参阅[二进制传感器集成](/integrations/binary_sensor/)
 
-## Button
+## 按钮（Button）
 
-Button Entities are created for each Keypad button and Pico Remote button present within the system.
-Radio RA3, HomeWorks QSX, and Athena systems can use these button entities to activate scenes that are defined within the Lutron system.
+系统中的每个键盘按钮和 Pico 遥控器按钮都会创建一个按钮实体。
+Radio RA3、HomeWorks QSX 和 Athena 系统可以使用这些按钮实体来激活 Lutron 系统中定义的场景。
 
-These button entities let Home Assistant press a Lutron button. They do not change when someone presses the physical button, so they can't be used to trigger an automation from a button press. Use the event entities below for that.
+这些按钮实体让 Home Assistant 能够按下 Lutron 按钮。当有人按下物理按钮时它们不会发生变化，因此无法用于通过按钮按下触发自动化。为此请使用下方的事件实体。
 
-For more information on working with buttons in Home Assistant, see the [Buttons integration](/integrations/button/).
+有关在 Home Assistant 中使用按钮的更多信息，请参阅[按钮集成](/integrations/button/)。
 
-## Event
+## 事件（Event）
 
-An event entity is created for each keypad button and Pico remote button in the system. It fires when someone presses the physical button, so you can use it to trigger an automation, for example with the **Event received** trigger.
+系统中的每个键盘按钮和 Pico 遥控器按钮都会创建一个事件实体。当有人按下物理按钮时它会触发，因此您可以使用它来触发自动化，例如使用 **Event received** 触发器。
 
-The event types depend on the device:
+事件类型取决于设备：
 
-- **Pico remotes**: `press_start` when the button is pressed down and `press_end` when it is released.
-- **Keypads** (Palladiom, SeeTouch, Sunnata, and others): `press_start` when the button is pressed. Keypads do not reliably report when a button is released, so there is no `press_end` event.
+- **Pico 遥控器**：按钮按下时为 `press_start`，释放时为 `press_end`。
+- **键盘**（Palladiom、SeeTouch、Sunnata 等）：按钮按下时为 `press_start`。键盘无法可靠地报告按钮何时被释放，因此没有 `press_end` 事件。
 
-Multi-tap and long-press actions are not available as event types. Use the device triggers described in the next section for those.
+多次点按和长按操作不作为事件类型提供。对于这些操作，请使用下一节中描述的设备触发器。
 
-For more information on working with events in Home Assistant, see the [Event integration](/integrations/event/).
+有关在 Home Assistant 中使用事件的更多信息，请参阅[事件集成](/integrations/event/)。
 
-## Keypads and remotes
+## 键盘和遥控器
 
-Device triggers are available for every button on Pico remotes, Shade remotes, and keypads (Palladiom, SeeTouch, Sunnata, HomeOwner, etc.). Automations can be triggered on the following actions:
+Pico 遥控器、窗帘遥控器和键盘（Palladiom、SeeTouch、Sunnata、HomeOwner 等）上的每个按钮都有可用的设备触发器。自动化可以在以下操作上触发：
 
-- `press`: Button pressed. Supported on all hardware.
-- `release`: Button released. Supported on all hardware.
-- `multi_tap`: Button tapped multiple times in quick succession. Supported on all hardware.
-- `long_press`: Button held for an extended duration. Supported on HomeWorks QSX and Athena processors only.
+- `press`：按钮被按下。所有硬件均支持。
+- `release`：按钮被释放。所有硬件均支持。
+- `multi_tap`：按钮被快速连续点按多次。所有硬件均支持。
+- `long_press`：按钮被长时间按住。仅支持 HomeWorks QSX 和 Athena 处理器。
 
-These are exposed as device triggers in the automation editor, and also fire `lutron_caseta_button_event` events in the format:
+这些在自动化编辑器中作为设备触发器公开，并且还会以以下格式触发 `lutron_caseta_button_event` 事件：
 
 {% raw %}
 
@@ -191,5 +191,5 @@ These are exposed as device triggers in the automation editor, and also fire `lu
 {% endraw %}
 
 {% note %}
-The `long_press` action relies on a native `LongHold` event sent by the Lutron LEAP protocol. It is currently only confirmed to work on _HomeWorks QSX_ processors (for example, HQP7) and _Athena_ processors (for example, REP-QP-2L). Caséta and RadioRA 3 bridges do not emit this event, so the `long_press` trigger will not appear in the automation editor for those systems.
+`long_press` 操作依赖于 Lutron LEAP 协议发送的原生 `LongHold` 事件。目前仅确认在 _HomeWorks QSX_ 处理器（例如 HQP7）和 _Athena_ 处理器（例如 REP-QP-2L）上有效。Caséta 和 RadioRA 3 网桥不会发出此事件，因此对于这些系统，`long_press` 触发器不会出现在自动化编辑器中。
 {% endnote %}

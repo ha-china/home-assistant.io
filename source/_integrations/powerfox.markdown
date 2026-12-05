@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to integrate Powerfox Cloud within Home Assistant.
+description: 在 Home Assistant 中集成 Powerfox Cloud 的说明。
 ha_release: 2025.1
 ha_domain: powerfox
 ---
 
-The **Powerfox Cloud** {% term integration %} allows you to gather data from your [Poweropti](https://shop.powerfox.energy/collections/frontpage) devices, by using their cloud API and fetching the data in Home Assistant.
+**Powerfox Cloud** {% term integration %} 集成允许您通过其云 API 获取数据，从而在 Home Assistant 中收集 [Poweropti](https://shop.powerfox.energy/collections/frontpage) 设备的数据。
 
-[Powerfox](https://www.powerfox.energy/) is a German company that provides smart meters (Poweropti) for reading electricity, water, gas, and heat. They have their own cloud platform where you can monitor the usage of your devices and get insights into your energy consumption.
+[Powerfox](https://www.powerfox.energy/) 是一家德国公司，提供用于读取电、水、燃气和热量的智能电表（Poweropti）。他们拥有自己的云平台，您可以在该平台上监控设备的使用情况，并深入了解您的能源消耗。
 
-The Powerfox FLOW device delivers its measurements via a daily/hourly report endpoint, while other devices provide real-time data.
+Powerfox FLOW 设备通过每日/每小时报告端点提供其测量数据，而其他设备则提供实时数据。
 
 {% note %}
-If you have a **PA 201901**, **PA 201902**, or **PB 202001** (poweropti+) and prefer to poll your device locally without relying on the cloud, see the [Powerfox Local](/integrations/powerfox_local) integration.
+如果您拥有 **PA 201901**、**PA 201902** 或 **PB 202001**（poweropti+），并且希望在不依赖云端的情况下本地轮询您的设备，请参阅 [Powerfox Local](/integrations/powerfox_local) 集成。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 Email:
-  description: The email address of your Powerfox account.
+  description: 您的 Powerfox 账户的电子邮箱地址。
 Password:
-  description: The password of your Powerfox account.
+  description: 您的 Powerfox 账户的密码。
 {% endconfiguration_basic %}
 
-## Poweropti devices
+## Poweropti 设备
 
-Not all Poweropti devices are supported currently. Check the list below to see if your device is working with this integration. Create a [feature request](/help/) if your device is not supported yet.
+目前并非所有 Poweropti 设备都受支持。请查看下面的列表，确认您的设备是否适用于此集成。如果您的设备尚不受支持，请创建[功能请求](/help/)。
 
-| Device                | Type        | Supported  |
+| 设备                  | 类型        | 是否支持   |
 | --------------------- | ----------- | ---------- |
-| PA 201901 / PA 201902 | Power meter | Yes        |
-| PB 202001             | Power meter | Yes        |
-| WA 201902             | Water meter | Yes        |
-| Powerfox FLOW         | Gas meter   | Yes (report) |
-| HA 201902             | Heat meter  | Yes        |
+| PA 201901 / PA 201902 | 电表        | 是         |
+| PB 202001             | 电表        | 是         |
+| WA 201902             | 水表        | 是         |
+| Powerfox FLOW         | 燃气表      | 是（报告） |
+| HA 201902             | 热量表      | 是         |
 
-## Data updates
+## 数据更新
 
-The integration polls the Powerfox cloud every 10 seconds. Power, heat, and water meters return real-time snapshots. The Powerfox FLOW relies on the hourly/daily report endpoint. The coordinator still polls every 10 seconds, but the values refresh whenever Powerfox publishes a new block in the report.
+该集成每 10 秒轮询一次 Powerfox 云端。电表、热量表和水表返回实时快照。Powerfox FLOW 依赖于每小时/每日报告端点。协调器仍然每 10 秒轮询一次，但数值会在 Powerfox 发布新的报告数据块时刷新。
 
-## Actions
+## 动作
 
-This integration does not provide additional actions.
+此集成不提供额外的动作。
 
-## Examples
+## 示例
 
-### Get alerted when power usage spikes
+### 在用电量激增时收到提醒
 
-Use this automation to keep an eye on sudden peaks in your electricity usage. When the Powerfox sensor reports more than 4 kW for two minutes, Home Assistant sends a notification so you can react quickly (for example by switching off large loads).
+使用此自动化来关注您的用电量突然出现的峰值。当 Powerfox 传感器报告的功率超过 4 kW 并持续两分钟时，Home Assistant 会发送通知，以便您快速做出反应（例如关闭大功率负载）。
 
 {% details "Example YAML automation" %}
 ```yaml
@@ -71,70 +71,70 @@ actions:
 ```
 {% enddetails %}
 
-Replace the threshold value, and the `notify` target with the entities that exist in your installation.
+请替换阈值数值，并将 `notify` 目标替换为您安装中实际存在的实体。
 
-## Supported functionality
+## 支持的功能
 
-The Powerfox platform mainly provides sensors that you can use in your [energy dashboard](/energy).
+Powerfox 平台主要提供传感器，您可以在[能源仪表盘](/energy)中使用它们。
 
-### Power meter
+### 电表
 
-It will create the following sensors:
+它将创建以下传感器：
 
-- **Power (W)**: Active power that is measured.
-- **Energy usage (kWh)**: How much energy is used since the installation.
-- **Energy usage - low tariff (kWh)**: Energy usage on the low tariff.
-- **Energy usage - high tariff (kWh)**: Energy usage on the high tariff.
-- **Energy returned (kWh)**: Energy returned to the grid.
+- **Power (W)**：测得的有功功率。
+- **Energy usage (kWh)**：自安装以来使用的能量。
+- **Energy usage - low tariff (kWh)**：低费率下的能量使用量。
+- **Energy usage - high tariff (kWh)**：高费率下的能量使用量。
+- **Energy returned (kWh)**：回馈到电网的能量。
 
 {% note %}
-The energy tariff sensors are only available if your Poweropti device supports it.
+只有当您的 Poweropti 设备支持时，能量费率传感器才可用。
 {% endnote %}
 
-### Water meter
+### 水表
 
-It will create the following sensors:
+它将创建以下传感器：
 
-- **Cold water (m³)**: How much cold water is used.
-- **Warm water (m³)**: How much warm water is used.
+- **Cold water (m³)**：冷水使用量。
+- **Warm water (m³)**：热水使用量。
 
-### Heat meter
+### 热量表
 
-It will create the following sensors:
+它将创建以下传感器：
 
-- **Total energy (kWh)**: How much energy is used.
-- **Delta energy (kWh)**: How much energy is used since the last update.
-- **Total volume (m³)**: How much water is used.
-- **Delta volume (m³)**: How much water is used since the last update.
+- **Total energy (kWh)**：已使用的能量。
+- **Delta energy (kWh)**：自上次更新以来使用的能量。
+- **Total volume (m³)**：已使用的水量。
+- **Delta volume (m³)**：自上次更新以来使用的水量。
 
-### Powerfox FLOW gas meter
+### Powerfox FLOW 燃气表
 
-FLOW data is exposed via the Powerfox report endpoint and provides daily/hourly aggregates. The integration creates:
+FLOW 数据通过 Powerfox 报告端点公开，并提供每日/每小时汇总数据。该集成会创建：
 
-- **Gas consumption today (m³)**: How much gas is consumed today.
-- **Gas consumption energy today (kWh)**: How much gas energy is consumed today.
-- **Current gas consumption (m³)**: Current gas consumption rate.
-- **Current gas consumption energy (kWh)**: Current gas consumption energy rate.
-- **Gas cost today (€)**: Total gas cost today (requires tariff in the Powerfox app).
-- **Minimum consumption today (m³)**: Lowest hourly consumption observed so far today.
-- **Maximum consumption today (m³)**: Highest hourly consumption observed so far today.
-- **Average consumption today (m³)**: Average hourly consumption observed so far today.
-- **Minimum consumption energy today (kWh)**: Lowest hourly energy consumption observed so far today.
-- **Maximum consumption energy today (kWh)**: Highest hourly energy consumption observed so far today.
-- **Average consumption energy today (kWh)**: Average hourly energy consumption observed so far today.
-- **Maximum gas cost today (€)**: Highest hourly gas cost observed so far today.
+- **Gas consumption today (m³)**：今日消耗的燃气量。
+- **Gas consumption energy today (kWh)**：今日消耗的燃气能量。
+- **Current gas consumption (m³)**：当前燃气消耗速率。
+- **Current gas consumption energy (kWh)**：当前燃气能量消耗速率。
+- **Gas cost today (€)**：今日燃气总费用（需要在 Powerfox 应用中设置费率）。
+- **Minimum consumption today (m³)**：截至今日观察到的最低每小时消耗量。
+- **Maximum consumption today (m³)**：截至今日观察到的最高每小时消耗量。
+- **Average consumption today (m³)**：截至今日观察到的平均每小时消耗量。
+- **Minimum consumption energy today (kWh)**：截至今日观察到的最低每小时能量消耗量。
+- **Maximum consumption energy today (kWh)**：截至今日观察到的最高每小时能量消耗量。
+- **Average consumption energy today (kWh)**：截至今日观察到的平均每小时能量消耗量。
+- **Maximum gas cost today (€)**：截至今日观察到的最高每小时燃气费用。
 
-The energy-based variants are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in the entity registry. Enable them if you have a gas-to-kWh conversion configured in Powerfox.
+基于能量的变体在实体注册表中[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您在 Powerfox 中配置了燃气到 kWh 的转换，请启用它们。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Cost sensors stay at zero" %}
 
-Powerfox only publishes currency fields when a tariffs are configured in their app. Set the tariff inside the Powerfox app, then wait for the next report; the Home Assistant sensors will populate once the API exposes those fields.
+只有在 Powerfox 应用中配置了费率时，Powerfox 才会发布货币字段。请在 Powerfox 应用中设置费率，然后等待下一次报告；一旦 API 公开这些字段，Home Assistant 传感器就会填充数据。
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

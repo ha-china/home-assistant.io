@@ -1,66 +1,66 @@
 ---
-title: "Power crossed threshold"
+title: "功率越过阈值"
 trigger: power.crossed_threshold
 domain: power
-description: "Triggers when one or more power values cross a threshold."
+description: "当一个或多个功率值越过阈值时触发。"
 related_triggers:
   - power.changed
 ---
 
-The **Power crossed threshold** trigger fires when a power reading crosses into or out of a threshold zone that you define. You can detect when a reading moves above a level, drops below a level, enters a range, or leaves a range.
+**功率越过阈值**（Power crossed threshold）触发器会在功率读数越过您定义的阈值区域（进入或离开）时触发。您可以检测读数何时高于某个数值、低于某个数值、进入某个范围或离开某个范围。
 
-Use **Power crossed threshold** when the crossing moment matters, such as when an appliance starts drawing noticeable power, when a washing machine finishes, or when a circuit load moves into a range that needs attention.
+当越过的那一刻很重要时，请使用**功率越过阈值**，例如当电器开始消耗明显功率时、当洗衣机完成洗涤时，或当电路负载进入需要关注的范围时。
 
-When you target more than one entity, the trigger's **Trigger when** option controls when it fires.
+当您针对多个实体时，触发器的**触发时机**（Trigger when）选项控制其何时触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Power crossed threshold** in an automation:
+要在自动化中使用**功率越过阈值**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your power sensor is in. You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Power crossed threshold**.
-6. Under **Threshold type**, configure the zone the reading must cross for the trigger to fire:
-   - Select **Above** or **Below** and enter a value to fire when the reading crosses that level.
-   - Select **In range** and enter a lower and upper bound to fire when the reading enters the range from outside.
-   - Select **Outside range** and enter a lower and upper bound to fire when the reading leaves the range.
-   - For each option, you can enter a fixed power value, pick a sensor or number entity, or pick a user-created [number helper](/integrations/input_number/) as the threshold.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted sensors should behave. The default is **Each**.
-8. Under **For at least**, set how long the reading must stay past the threshold before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当…时**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**（By target）下（参见[目标](#targets)），选择您的功率传感器所在的区域。您也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**功率越过阈值**。
+6. 在**阈值类型**下，配置读数必须越过的区域才能触发触发器：
+   - 选择**高于**或**低于**并输入一个数值，当读数越过该数值时触发。
+   - 选择**在范围内**并输入下限和上限，当读数从外部进入该范围时触发。
+   - 选择**在范围外**并输入下限和上限，当读数离开该范围时触发。
+   - 对于每个选项，您可以输入固定的功率值、选择传感器或数字实体，或选择用户创建的[数字辅助元素](/integrations/input_number/)作为阈值。
+7. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标传感器的行为方式。默认为**每个**。
+8. 在**至少持续**下，设置读数必须超过阈值多长时间后触发器才触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which threshold crossings fire the trigger:
+    控制哪些阈值越过会触发触发器：
 
-    - **Above** (exclusive): fires when the reading crosses to strictly above the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **Below** (exclusive): fires when the reading crosses to strictly below the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **In range** (inclusive): fires when the reading crosses into the range. A reading equal to either bound is considered inside the range.
-    - **Outside range** (exclusive): fires when the reading crosses out of the range. A reading equal to either bound is still considered inside the range.
+    - **高于**（不含边界）：当读数越过并严格高于阈值时触发。读数等于阈值时不视为越过。
+    - **低于**（不含边界）：当读数越过并严格低于阈值时触发。读数等于阈值时不视为越过。
+    - **在范围内**（含边界）：当读数越过进入该范围时触发。读数等于任一边界时视为在范围内。
+    - **在范围外**（不含边界）：当读数越过离开该范围时触发。读数等于任一边界时仍视为在范围内。
 
-    For each mode you can enter a fixed power value or reference a sensor entity, a number entity, or a user-created [number helper](/integrations/input_number/).
+    对于每种模式，您可以输入固定的功率值，或引用传感器实体、数字实体，或用户创建的[数字辅助元素](/integrations/input_number/)。
 Trigger when:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当针对多个实体时，控制触发器何时触发：
 
-    - **Each**: fires every time any targeted entity crosses the threshold.
-    - **First**: fires only on the first crossing.
-    - **All**: fires only after every targeted entity crosses the threshold.
+    - **每个**：每当任何目标实体越过阈值时触发。
+    - **第一个**：仅在第一次越过时触发。
+    - **全部**：仅在所有目标实体都越过阈值后触发。
 
-    This corresponds to the `behavior` field in YAML. Default is **Each**.
+    这对应于 YAML 中的 `behavior` 字段。默认为**每个**。
   required: false
 For at least:
-  description: How long the reading must remain past the threshold before the trigger fires. For example, set it to `0:05:00` to wait 5 minutes before running the automation. Default is `0` (fires immediately).
+  description: 读数必须超过阈值多长时间后触发器才触发。例如，设置为 `0:05:00` 表示等待 5 分钟后再运行自动化。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Power crossed threshold** is referred to as `power.crossed_threshold`. A basic example looks like this:
+在 YAML 中，**功率越过阈值**称为 `power.crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -75,9 +75,9 @@ trigger: |
         unit_of_measurement: "W"
 {% endexample %}
 
-This fires whenever the washing machine power reading crosses below 3 W.
+只要洗衣机功率读数越过并低于 3 W，就会触发。
 
-To fire when a reading leaves a normal operating range:
+要在读数离开正常工作范围时触发：
 
 {% example %}
 trigger: |
@@ -95,9 +95,9 @@ trigger: |
         unit_of_measurement: "W"
 {% endexample %}
 
-This fires whenever the main power reading crosses outside the 500 W to 3500 W range.
+只要主功率读数越过并离开 500 W 到 3500 W 的范围，就会触发。
 
-To use a user-created {% term helper %} as a dynamic threshold that you can adjust without editing the automation:
+要使用用户创建的 {% term helper %} 作为动态阈值（无需编辑自动化即可调整）：
 
 {% example %}
 trigger: |
@@ -112,36 +112,36 @@ trigger: |
     behavior: first
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines the threshold crossing that fires the trigger:
+    定义触发触发器的阈值越过的映射：
 
-    - `type: above` (exclusive): Sets a minimum. Fires when the reading crosses to strictly above `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: below` (exclusive): Sets a maximum. Fires when the reading crosses to strictly below `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): Defines a range. Fires when the reading crosses into the range. A reading equal to either bound is inside the range. Provide `value_min` and `value_max`, each with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: outside` (exclusive): Defines an outside-range. Fires when the reading crosses out of the range. A reading equal to either bound is still inside the range. Provide `value_min` and `value_max`, each with either a `number` and `unit_of_measurement` (for a literal power value) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
+    - `type: above`（不含边界）：设置一个最小值。当读数越过并严格高于 `value` 时触发。读数等于 `value` 时不视为越过。`value` 可以提供 `number` 和 `unit_of_measurement`（用于字面功率值），或 `entity` 键（用于 `input_number`、`number` 或 `sensor` 实体）。
+    - `type: below`（不含边界）：设置一个最大值。当读数越过并严格低于 `value` 时触发。读数等于 `value` 时不视为越过。`value` 可以提供 `number` 和 `unit_of_measurement`（用于字面功率值），或 `entity` 键（用于 `input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（含边界）：定义一个范围。当读数越过进入该范围时触发。读数等于任一边界时视为在范围内。提供 `value_min` 和 `value_max`，每个都可以提供 `number` 和 `unit_of_measurement`（用于字面功率值），或 `entity` 键（用于 `input_number`、`number` 或 `sensor` 实体）。
+    - `type: outside`（不含边界）：定义一个范围外区域。当读数越过离开该范围时触发。读数等于任一边界时仍视为在范围内。提供 `value_min` 和 `value_max`，每个都可以提供 `number` 和 `unit_of_measurement`（用于字面功率值），或 `entity` 键（用于 `input_number`、`number` 或 `sensor` 实体）。
 
-    When you use a literal number, add `unit_of_measurement` with one of the supported power units.
+    使用字面数字时，请添加 `unit_of_measurement`，并使用支持的功率单位之一。
 
-    Supported units are `mW`, `W`, `kW`, `MW`, `GW`, `TW`, and `BTU/h`.
+    支持的单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
   required: true
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当针对多个实体时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted entity crosses the threshold.
-    - `first`: fires only on the first threshold crossing.
-    - `all`: fires only after every targeted entity crosses the threshold.
+    - `each`（默认）：每当任何目标实体越过阈值时触发。
+    - `first`：仅在第一次越过阈值时触发。
+    - `all`：仅在所有目标实体都越过阈值后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the reading must remain past the threshold before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` waits 5 minutes before the trigger runs. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟后触发器才运行。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -151,28 +151,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- Use **Power crossed threshold** when you care about the moment a reading crosses a level or range boundary. If you want to react to every matching reading change instead, use [Power changed](/triggers/power.changed/).
-- Supported thresholds can use fixed values, a sensor with the power device class, a number entity with the power device class, or a user-created {% term helper %} from the [Input number integration](/integrations/input_number/).
-- Supported power units are `mW`, `W`, `kW`, `MW`, `GW`, `TW`, and `BTU/h`.
-- If a targeted entity is `unknown` or `unavailable`, it cannot contribute to the trigger until it reports a valid power value again.
-- This trigger works with sensors that have the power device class.
+- 当您关心读数越过某个数值或范围边界的那一刻时，请使用**功率越过阈值**。如果您想对每次匹配的读数变化做出反应，请使用[功率变化](/triggers/power.changed/)。
+- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/integrations/input_number/)的用户创建的 {% term helper %}。
+- 支持的功率单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
+- 如果目标实体处于 `unknown` 或 `unavailable` 状态，在它重新报告有效的功率值之前，无法参与触发。
+- 此触发器适用于具有功率设备类别的传感器。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the washing machine finishes
+### 自动化：洗衣机完成时发送通知
 
-When the washing machine power crosses below 3 W and stays there for 5 minutes, send a notification so you know the cycle is done.
+当洗衣机功率越过并低于 3 W 并保持 5 分钟时，发送通知，让您知道洗涤周期已完成。
 
-- **Trigger**: Power crossed threshold
-  - **Target**: Washing machine power sensor
-  - **Threshold type**: Below 3 W
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：功率越过阈值
+  - **目标**：洗衣机功率传感器
+  - **阈值类型**：低于 3 W
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a washing machine finished notification" %}
 
@@ -200,15 +200,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on a warning light when a heater starts drawing high power
+### 自动化：加热器开始消耗高功率时打开警示灯
 
-When a space heater power reading crosses above 1500 W, turn on a warning light so the load is easy to notice.
+当空间加热器功率读数越过并高于 1500 W 时，打开警示灯，以便轻松注意到负载。
 
-- **Trigger**: Power crossed threshold
-  - **Target**: Space heater power sensor
-  - **Threshold type**: Above 1500 W
-- **Action**: Turn on light
-  - **Target**: light.high_load_warning
+- **触发器**：功率越过阈值
+  - **目标**：空间加热器功率传感器
+  - **阈值类型**：高于 1500 W
+- **动作**：打开灯
+  - **目标**：light.high_load_warning
 
 {% details "YAML example for a high-load heater warning" %}
 

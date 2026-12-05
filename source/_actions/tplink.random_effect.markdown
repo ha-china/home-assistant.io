@@ -1,73 +1,73 @@
 ---
-title: Random effect
+title: 随机效果
 action: tplink.random_effect
 domain: tplink
-description: "Sets a random light effect on a TP-Link light strip."
+description: "在 TP-Link 灯带上设置随机灯光效果。"
 related_actions:
   - tplink.sequence_effect
 ---
 
-The **TP-Link Smart Home: Random effect** action plays a generated, ever-changing color effect on a TP-Link light strip. You set the colors, ranges, and timing, and the light keeps cycling through random combinations within those bounds.
+**TP-Link Smart Home: Random effect** 动作会在 TP-Link 灯带上播放一种不断变化的随机颜色效果。您设置颜色、范围和时间，灯光就会在这些范围内不断循环切换随机组合。
 
-This effect is available on devices that support light effects, such as bulbs and light strips, except for [Kasa bulbs](/integrations/tplink/#no-light-effects-on-kasa-bulbs). Colors are expressed as HSV sequences, where each value is hue, saturation, and brightness.
+此效果适用于支持灯光效果的设备，例如灯泡和灯带，但 [Kasa 灯泡](/integrations/tplink/#no-light-effects-on-kasa-bulbs)除外。颜色以 HSV 序列表示，每个值依次为色相、饱和度和亮度。
 
 {% include actions/ui_header.md %}
 
-To play a random effect from an automation or a script:
+要在自动化或脚本中播放随机效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the light strip you want to control.
-6. From the actions shown for that target, under **TP-Link Smart Home**, select **Random effect**.
-7. Set the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择您要控制的灯带。
+6. 在该目标显示的动作中，在 **TP-Link Smart Home** 下，选择 **Random effect**。
+7. 设置您要使用的选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Initial states:
-  description: The initial HSV sequence to start the effect from.
+  description: 效果起始的初始 HSV 序列。
   required: true
 Backgrounds:
-  description: A list of HSV sequences to use as background colors. Up to 16 entries.
+  description: 用作背景颜色的 HSV 序列列表。最多 16 项。
   required: false
 Segments:
-  description: The list of segments to apply the effect to. Use `0` for all segments.
+  description: 要应用效果的区段列表。使用 `0` 表示所有区段。
   required: false
 Brightness:
-  description: The initial brightness, from 1 to 100%.
+  description: 初始亮度，范围为 1 到 100%。
   required: false
 Duration:
-  description: How long the effect runs, in milliseconds. Use `0` to run continuously.
+  description: 效果运行的时长，单位为毫秒。使用 `0` 表示持续运行。
   required: false
 Transition:
-  description: The transition time between colors, in milliseconds.
+  description: 颜色之间的过渡时间，单位为毫秒。
   required: false
 Fade off:
-  description: The fade-off time when the effect ends, in milliseconds.
+  description: 效果结束时的淡出时间，单位为毫秒。
   required: false
 Hue range:
-  description: The range of hue values the effect can pick from.
+  description: 效果可选取的色相值范围。
   required: false
 Saturation range:
-  description: The range of saturation values the effect can pick from.
+  description: 效果可选取的饱和度值范围。
   required: false
 Brightness range:
-  description: The range of brightness values the effect can pick from.
+  description: 效果可选取的亮度值范围。
   required: false
 Transition range:
-  description: The range of transition times the effect can pick from, in milliseconds.
+  description: 效果可选取的过渡时间范围，单位为毫秒。
   required: false
 Random seed:
-  description: The seed used to generate the random effect.
+  description: 用于生成随机效果的种子。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tplink.random_effect`. A basic example looks like this:
+在 YAML 中，此动作写作 `tplink.random_effect`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -91,75 +91,74 @@ action: |
     random_seed: 80
 {% endexample %}
 
-This plays a random effect on `light.strip` within the given color and timing ranges.
+这会在给定的颜色和时间范围内，在 `light.strip` 上播放随机效果。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 init_states:
   description: >
-    The initial HSV sequence to start the effect from.
+    效果起始的初始 HSV 序列。
   required: true
   type: list
 backgrounds:
   description: >
-    A list of HSV sequences to use as background colors. Up to 16 entries.
+    用作背景颜色的 HSV 序列列表。最多 16 项。
   required: false
   type: list
 segments:
   description: >
-    The list of segments to apply the effect to. Use `0` for all segments.
+    要应用效果的区段列表。使用 `0` 表示所有区段。
   required: false
   default: 0
   type: list
 brightness:
   description: >
-    The initial brightness, from 1 to 100%.
+    初始亮度，范围为 1 到 100%。
   required: false
   default: 100
   type: integer
 duration:
   description: >
-    How long the effect runs, in milliseconds, from 0 to 5000. Use `0` to run
-    continuously.
+    效果运行的时长，单位为毫秒，范围为 0 到 5000。使用 `0` 表示持续运行。
   required: false
   default: 0
   type: integer
 transition:
   description: >
-    The transition time between colors, in milliseconds, from 0 to 6000.
+    颜色之间的过渡时间，单位为毫秒，范围为 0 到 6000。
   required: false
   default: 0
   type: integer
 fadeoff:
   description: >
-    The fade-off time when the effect ends, in milliseconds, from 0 to 3000.
+    效果结束时的淡出时间，单位为毫秒，范围为 0 到 3000。
   required: false
   default: 0
   type: integer
 hue_range:
   description: >
-    The range of hue values the effect can pick from.
+    效果可选取的色相值范围。
   required: false
   type: list
 saturation_range:
   description: >
-    The range of saturation values the effect can pick from.
+    效果可选取的饱和度值范围。
   required: false
   type: list
 brightness_range:
   description: >
-    The range of brightness values the effect can pick from.
+    效果可选取的亮度值范围。
   required: false
   type: list
 transition_range:
   description: >
-    The range of transition times the effect can pick from, in milliseconds.
+    效果可选取的过渡时间范围，单位为毫秒。
   required: false
   type: list
 random_seed:
   description: >
-    The seed used to generate the random effect, from 1 to 600.
+    用于生成随机效果的种子，范围为 1 到 600。
   required: false
   default: 100
   type: integer
@@ -167,10 +166,10 @@ random_seed:
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 了解更多
 
-- Light effects are only available on supported devices, such as bulbs and light strips. Kasa bulbs do not support them.
-- Colors use HSV sequences, where each value is hue, saturation, and brightness.
+- 灯光效果仅在受支持的设备上可用，例如灯泡和灯带。Kasa 灯泡不支持灯光效果。
+- 颜色使用 HSV 序列表示，每个值依次为色相、饱和度和亮度。
 
 {% include actions/try_it.md %}
 

@@ -1,53 +1,53 @@
 ---
-title: "Set Zigbee cluster attribute"
+title: "设置 Zigbee 集群属性"
 action: zha.set_zigbee_cluster_attribute
 domain: zha
-description: "Writes a value to a Zigbee cluster attribute on a device."
+description: "向设备上的 Zigbee 集群属性写入一个值。"
 related_actions:
   - zha.issue_zigbee_cluster_command
   - zha.issue_zigbee_group_command
 ---
 
-Use this action to write a value directly to a Zigbee cluster attribute on a device. This is a low-level tool for fine-tuning device behavior or working around device quirks that aren't exposed through the regular entities. You need to know the device's IEEE address, the endpoint, the cluster, and the attribute you want to change.
+使用此动作可以直接向设备上的 Zigbee 集群属性写入一个值。这是一个低级工具，用于微调设备行为或解决未通过常规实体（entity）暴露的设备怪癖。你需要知道设备的 IEEE 地址、端点（endpoint）、集群（cluster）以及要更改的属性（attribute）。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To set a cluster attribute from an automation or a script:
+要在自动化或脚本中设置集群属性：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Zigbee Home Automation: Set Zigbee cluster attribute**.
-6. Fill in the device, endpoint, cluster, attribute, and value.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Zigbee Home Automation: Set Zigbee cluster attribute**。
+6. 填写设备、端点、集群、属性和值。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 IEEE:
-  description: The IEEE address of the device.
+  description: 设备的 IEEE 地址。
 Endpoint ID:
-  description: The endpoint on the device that holds the cluster.
+  description: 设备上包含该集群的端点。
 Cluster ID:
-  description: The cluster that holds the attribute.
+  description: 包含该属性的集群。
 Cluster type:
-  description: Whether the cluster is an input (server) or output (client) cluster. Defaults to input.
+  description: 该集群是输入（服务器）集群还是输出（客户端）集群。默认为输入。
   required: false
 Attribute:
-  description: The ID of the attribute to write.
+  description: 要写入的属性的 ID。
 Value:
-  description: The value to write to the attribute.
+  description: 要写入该属性的值。
 Manufacturer:
-  description: The manufacturer code to use for the write. Use -1 to force no manufacturer code.
+  description: 用于写入操作的制造商代码。使用 -1 可强制不使用制造商代码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.set_zigbee_cluster_attribute`. A basic example looks like this:
+在 YAML 中，此动作写作 `zha.set_zigbee_cluster_attribute`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,43 +60,43 @@ action: |
     value: 50
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 ieee:
-  description: The IEEE address of the device.
+  description: 设备的 IEEE 地址。
   required: true
   type: string
 endpoint_id:
-  description: The endpoint on the device that holds the cluster.
+  description: 设备上包含该集群的端点。
   required: true
   type: integer
 cluster_id:
-  description: The cluster that holds the attribute.
+  description: 包含该属性的集群。
   required: true
   type: integer
 cluster_type:
-  description: Whether the cluster is an input (server) or output (client) cluster, set as `in` or `out`. Defaults to `in`.
+  description: 该集群是输入（服务器）集群还是输出（客户端）集群，设置为 `in` 或 `out`。默认为 `in`。
   required: false
   type: string
 attribute:
-  description: The ID of the attribute to write.
+  description: 要写入的属性的 ID。
   required: true
   type: integer
 value:
-  description: The value to write to the attribute.
+  description: 要写入该属性的值。
   required: true
   type: integer
 manufacturer:
-  description: The manufacturer code to use for the write. Use -1 to force no manufacturer code.
+  description: 用于写入操作的制造商代码。使用 -1 可强制不使用制造商代码。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 注意事项
 
-- Cluster, attribute, and endpoint IDs are specific to each device. You can look them up on the device's page under **Manage clusters**.
-- Writing the wrong value to an attribute can cause a device to behave unexpectedly. Double-check the values before you run the action.
+- 集群、属性和端点 ID 因设备而异。你可以在设备页面的 **管理集群** 下查找它们。
+- 向属性写入错误的值可能导致设备行为异常。运行动作前请仔细核对数值。
 
 {% include actions/stuck.md %}
 

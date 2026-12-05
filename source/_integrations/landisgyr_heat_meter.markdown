@@ -1,65 +1,65 @@
 ---
-description: Instructions on how to integrate your Landis+Gyr Heat Meter device into Home Assistant.
+description: 关于如何将 Landis+Gyr 热量表设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: landisgyr_heat_meter
 ---
 
-The **Landis+Gyr Heat Meter** {% term integration %} for Home Assistant allows you to read the meter values from Ultraheat devices by Landis & Gyr. These devices are commonly used for district heating. The integration has been tested with the Landis & Gyr Ultraheat 50, UH50 (type LUGCUH50) and T550 (type LGUHT550). Other models could work. The T330 is not yet supported.
+Home Assistant 的 **Landis+Gyr 热量表**{% term integration %}（集成，integration）允许您读取 Landis & Gyr Ultraheat 设备的表计数值。这些设备通常用于区域供热。该集成已在 Landis & Gyr Ultraheat 50、UH50（型号 LUGCUH50）和 T550（型号 LGUHT550）上测试通过。其他型号也可能可以使用。T330 尚不受支持。
 
-The device is read through the optical interface. You need an IR head connected to Home Assistant. You can use either a USB IR read/write head (IEC 62056-21) or a TTL IR read/write head connected to an ESPHome device.
+该设备通过光学接口读取。您需要一个连接到 Home Assistant 的红外（IR）读取头。您可以使用 USB 红外读写头（IEC 62056-21），也可以使用连接到 ESPHome 设备的 TTL 红外读写头。
 
-![USB IR reader](/images/integrations/landisgyr_heat_meter/usb_ir_reader.png)
+![USB 红外读取头](/images/integrations/landisgyr_heat_meter/usb_ir_reader.png)
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The integration will create the following sensors:
+该集成将创建以下传感器：
 
-- Heat usage (GJ or MWh)
-- Volume usage (m3)
+- 热量用量（GJ 或 MWh）
+- 体积用量（m3）
 
-Heat usage is reported in either GJ (UH50) or MWh (T550). (Note: 1 GJ = 0.277778 MWh.)
+热量用量以 GJ（UH50）或 MWh（T550）报告。（注意：1 GJ = 0.277778 MWh。）
 
-Further data that is read from the device is added as diagnostic entities:
+从设备读取的其他数据将作为诊断实体添加：
 
-- Ownership number
-- Volume previous year (m3)
-- Heat previous year (GJ or MWh)
-- Error number
-- Device number
-- Measurement period minutes
-- Power max (kW)
-- Power max previous year (kW)
-- Flow rate max (m3ph)
-- Flow rate max previous year (m3ph)
-- Flow temperature max (°C)
-- Return temperature max (°C)
-- Flow temperature max previous year (°C)
-- Return temperature max previous year (°C)
-- Operating hours
-- Fault hours
-- Fault hours previous year
-- Yearly set day
-- Monthly set day
-- Meter date time
-- Measuring range (m3ph)
-- Settings and firmware
-- Flow hours
+- 所有权编号
+- 去年体积（m3）
+- 去年热量（GJ 或 MWh）
+- 错误编号
+- 设备编号
+- 测量周期分钟数
+- 最大功率（kW）
+- 去年最大功率（kW）
+- 最大流量（m3ph）
+- 去年最大流量（m3ph）
+- 最高供水温度（°C）
+- 最高回水温度（°C）
+- 去年最高供水温度（°C）
+- 去年最高回水温度（°C）
+- 运行小时数
+- 故障小时数
+- 去年故障小时数
+- 年度设定日
+- 月度设定日
+- 表计日期时间
+- 量程（m3ph）
+- 设置与固件
+- 供水小时数
 
-## Energy dashboard
+## 能源仪表盘
 
-Either heat usage or volume usage can be used as "Gas" on the energy dashboard. If your device reports GJ, enter the price per GJ. If your device reports MWh, enter the price per MWh. In both cases, the energy dashboard converts usage to kWh.
+热量用量或体积用量均可在能源仪表盘上用作“燃气”。如果您的设备以 GJ 报告，请输入每 GJ 的价格。如果您的设备以 MWh 报告，请输入每 MWh 的价格。在这两种情况下，能源仪表盘都会将用量转换为 kWh。
 
-## Polling the device
+## 轮询设备
 
-Polling is by default done only once per day (and once right after adding the integration). Some sources claim that every time the Heat Meter values are read, battery life goes down by about 30 minutes, but this is not confirmed.
+默认情况下，轮询每天仅进行一次（以及在添加集成后立即进行一次）。一些资料声称，每次读取热量表数值会使电池寿命减少约 30 分钟，但这尚未得到证实。
 
-### Polling manually (optional)
+### 手动轮询（可选）
 
-For detailed control on when the device is polled, disable the default polling for this integration and create an automation that will update one of the entities (the other entities will be updated as well)
+如需详细控制设备轮询的时间，请禁用该集成的默认轮询，并创建一个自动化来更新其中一个实体（其他实体也会随之更新）。
 
-If you're comfortable with YAML, this code could be used:
+如果您熟悉 YAML，可以使用以下代码：
 
 ```yaml
 alias: Heat Meter update
@@ -73,24 +73,22 @@ actions:
 mode: single
 ```
 
-For more detailed steps on how to define a custom polling interval, follow the procedure below.
+有关如何定义自定义轮询间隔的更详细步骤，请按照以下流程操作。
 
-#### Defining a custom polling interval
+#### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Using a USB cable or ESPHome cable
+## 使用 USB 线缆或 ESPHome 线缆
 
-The heat meter is read through a small infrared (IR) read/write head that clips onto the meter's optical port. You can connect this head in two ways:
+热量表通过一个夹在表计光学端口上的小型红外（IR）读写头读取。您可以通过两种方式连接该读取头：
 
-- **USB IR head**: plugs directly into the machine running Home Assistant and
-  works without any extra setup.
-- **TTL IR head**: wires to an ESP device (such as an ESP32) and reaches Home
-  Assistant wirelessly over your network through ESPHome.
+- **USB 红外读取头**：直接插入运行 Home Assistant 的机器，无需任何额外设置即可工作。
+- **TTL 红外读取头**：连接到 ESP 设备（例如 ESP32），并通过 ESPHome 经由您的网络以无线方式连接到 Home Assistant。
 
-If you want a wireless setup, use a TTL IR head with an ESP device. A USB IR head cannot be used this way because ESPHome does not yet support USB IR heads.
+如果您想要无线设置，请将 TTL 红外读取头与 ESP 设备配合使用。USB 红外读取头无法以这种方式使用，因为 ESPHome 尚不支持 USB 红外读取头。
 
-Include this in your ESPHome config:
+将以下内容添加到您的 ESPHome 配置中：
 ```yaml
 uart:
   - id: meter_uart

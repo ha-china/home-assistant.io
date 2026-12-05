@@ -1,73 +1,73 @@
 ---
-description: Instructions on how to integrate a Sony PlayStation 4 into Home Assistant.
+description: 将 Sony PlayStation 4 集成到 Home Assistant 的说明。
 ha_release: 0.89
 ha_domain: ps4
 ---
 
-The **Sony PlayStation 4** {% term integration %} allows you to control a
-[Sony PlayStation 4 console](https://www.playstation.com/ps4/).
+**Sony PlayStation 4** {% term integration %} 集成允许您控制
+[Sony PlayStation 4 主机](https://www.playstation.com/ps4/)。
 
-## Requirements
+## 要求
 
-- Android or iOS device
-- PS4 Second Screen App for [Android](https://play.google.com/store/apps/details?id=com.playstation.mobile2ndscreen) or [iOS](https://apps.apple.com/app/id1201372796) installed on device.
+- Android 或 iOS 设备
+- 在设备上安装适用于 [Android](https://play.google.com/store/apps/details?id=com.playstation.mobile2ndscreen) 或 [iOS](https://apps.apple.com/app/id1201372796) 的 PS4 Second Screen 应用。
 
-## Set up
+## 设置
 
-1. Download the Second Screen App and make sure that you can find and control your PlayStation 4 normally.
+1. 下载 Second Screen 应用，并确保您能够正常找到并控制您的 PlayStation 4。
 
 {% important %}
-Read the section "Granting Port Access" below before continuing.
+在继续之前，请阅读下方的“授予端口访问权限”部分。
 {% endimportant %}
 
-1. Navigate to `Settings -> Integrations` and press the plus button in the bottom right corner. Select `PlayStation 4` from the list of integrations.
+1. 前往 `Settings -> Integrations`，并按下右下角的加号按钮。从集成列表中选择 `PlayStation 4`。
 
-2. Follow instructions displayed to generate user credentials. You will know this step is completed when a form with fields appears.
+2. 按照显示的说明生成用户凭据。当出现一个包含多个字段的表单时，即表示此步骤已完成。
 
-3. On the PS4, go to Settings / Mobile App Connection Settings / Add Device, a PIN will be displayed.
+3. 在 PS4 上，前往 Settings / Mobile App Connection Settings / Add Device，将会显示一个 PIN 码。
 
-4. Pair Home Assistant to your PlayStation 4 by filling in the fields using the PIN from the above step.
+4. 使用上一步中的 PIN 码填写字段，将 Home Assistant 与您的 PlayStation 4 配对。
 
-- **Note:** To find your correct region refer to the section [Regions](#regions)
+- **注意：** 要找到您所在的正确区域，请参阅[区域](#regions)部分
 
-## Granting Port Access
+## 授予端口访问权限
 
-The PlayStation 4 integration requires the use of privileged ports during configuration to work correctly, specifically UDP port 987 and TCP port 997. Depending on your OS of your Home Assistant instance, you may need to allow usage of privileged ports manually.
+PlayStation 4 集成在配置期间需要使用特权端口才能正常工作，具体为 UDP 端口 987 和 TCP 端口 997。根据您的 Home Assistant 实例所运行的操作系统，您可能需要手动允许使用特权端口。
 
 {% warning %}
-Do not run your <b>Home Assistant Core</b> instance itself as <b>root</b> or with <b>root/sudo privileges</b> to accomplish this. This would create a security risk for your host system.
+不要为了实现此目的而以 <b>root</b> 身份或使用 <b>root/sudo 权限</b>运行您的 <b>Home Assistant Core</b> 实例本身。这会给您的主机系统带来安全风险。
 {% endwarning %}
 
-There are varying methods to perform this, dependent on your OS that is running Home Assistant. Specifically, your *Python Interpreter*, which runs your Home Assistant instance, needs access to the mentioned ports.
+执行此操作的方法多种多样，取决于运行 Home Assistant 的操作系统。具体来说，运行 Home Assistant 实例的 *Python 解释器*需要能够访问上述端口。
 
 ### Docker
 
-When running Home Assistant using Docker, make sure that the Home Assistant container is discoverable by the PS4. This can be achieved by ensuring that the Home Assistant container uses the `host` network driver (by passing `--net=host` to the container when creating, or adding `network_mode: "host"` to your compose file when using `docker-compose`).
+使用 Docker 运行 Home Assistant 时，请确保 PS4 能够发现 Home Assistant 容器。这可以通过确保 Home Assistant 容器使用 `host` 网络驱动来实现（在创建容器时传入 `--net=host`，或者在使用 `docker-compose` 时在 compose 文件中添加 `network_mode: "host"`）。
 
-## Configuration
+## 配置
 
 {% note %}
-The PlayStation 4 integration does not use entries from `configuration.yaml`. You must configure this integration by using `Integrations`
+PlayStation 4 集成不使用 `configuration.yaml` 中的条目。您必须通过 `Integrations` 来配置此集成。
 {% endnote %}
 
-## Regions
+## 区域
 
-Some titles will have different SKUs in the PlayStation Store database, depending on your [region](https://www.playstation.com/country-selector/index.html). You must select your specific region in the setup to retrieve the cover art for such titles correctly. The integration will attempt to search other databases for the correct title if it cannot be found.
+在 PlayStation Store 数据库中，某些游戏会根据您所在的[区域](https://www.playstation.com/country-selector/index.html)拥有不同的 SKU。您必须在设置过程中选择您所在的特定区域，才能正确获取此类游戏的封面图片。如果找不到正确的游戏，该集成将尝试在其他数据库中搜索。
 
 {% important %}
-The following regions have no database and cannot be used by the integration:
-China, Philippines, Serbia, Vietnam.
+以下区域没有数据库，集成无法使用：
+中国、菲律宾、塞尔维亚、越南。
 {% endimportant %}
 
-## Media Data
+## 媒体数据
 
-The PlayStation 4 integration will fetch information about the game or app that is currently running from your region's [PlayStation Store](https://store.playstation.com) database.
+PlayStation 4 集成将从您所在区域的 [PlayStation Store](https://store.playstation.com) 数据库中获取当前正在运行的游戏或应用的相关信息。
   
-Occasionally, the integration may fail to get the data at all, or may get incorrect data. To correct this issue, the integration allows for manual editing via any text editor.
+有时，该集成可能完全无法获取数据，或者获取到错误的数据。为解决此问题，该集成允许通过任何文本编辑器进行手动编辑。
   
-### Formatting
+### 格式
 
-When the integration retrieves data from the PlayStation Store, it stores it in a JSON file named `.ps4-games.json` in the same directory as where your {% term "`configuration.yaml`" %} file is located. The first line in the file will be `{` and the last line will be `}`. Between these lines, there will be indented entries for each game or app the integration finds. See the following example and table:
+当集成从 PlayStation Store 获取数据时，它会将数据存储在一个名为 `.ps4-games.json` 的 JSON 文件中，该文件与您的 {% term "`configuration.yaml`" %} 文件位于同一目录。文件的第一行是 `{`，最后一行是 `}`。在这些行之间，会有针对集成找到的每个游戏或应用的缩进条目。请参阅以下示例和表格：
   
 ```json
 {
@@ -86,51 +86,51 @@ When the integration retrieves data from the PlayStation Store, it stores it in 
 }
 ```
 
-| Field                | Value   | Description                  |
+| 字段                 | 值      | 描述                         |
 | -------------------- | ------- | ---------------------------- |
-| `locked`             | boolean | Must be `true` or `false`    |
-| `media_content_type` | string  | Must be `game` or `app`      |
-| `media_image_url`    | string  | Any valid URL for an image   |
-| `media_title`        | string  | The title of the game or app |
+| `locked`             | boolean | 必须为 `true` 或 `false`     |
+| `media_content_type` | string  | 必须为 `game` 或 `app`       |
+| `media_image_url`    | string  | 任何有效的图片 URL           |
+| `media_title`        | string  | 游戏或应用的标题             |
 
-The data in the example shows 2 entries.
+示例中的数据显示了 2 个条目。
 
-Each entry will begin with the SKU ID of the title, e.g., `CUSA00000` and will have a field named `locked` with a value of `true` or `false` associated with it. The default value will be `false` for each entry. If `locked` is `true`, the integration will not overwrite the data pertaining to that game or app.
+每个条目都以该游戏的 SKU ID 开头，例如 `CUSA00000`，并且会有一个名为 `locked` 的字段，其关联值为 `true` 或 `false`。每个条目的默认值为 `false`。如果 `locked` 为 `true`，集成将不会覆盖与该游戏或应用相关的数据。
 
-The `media_image_url` value can be any valid URL. This includes the `local directory` of your Home Assistant instance. The first entry in the example directs to a file named `image.jpg` located in the `config/www/` directory.
+`media_image_url` 的值可以是任何有效的 URL。这包括您的 Home Assistant 实例的 `local directory`。示例中的第一个条目指向位于 `config/www/` 目录中名为 `image.jpg` 的文件。
   
-### Editing with Text Editor
+### 使用文本编辑器编辑
 
 {% warning %}
-Backup a copy of your `.ps4-games.json` file before continuing. If there are errors in the formatting, your file may be deleted.
+在继续之前，请备份您的 `.ps4-games.json` 文件副本。如果格式存在错误，您的文件可能会被删除。
 {% endwarning %}
 
-To edit, simply open the file in a text editor, find the game or app you would like to edit, and edit the value(s) you wish to change and then save the file. The changes will appear the next time you play the game or app on your console. 
+要进行编辑，只需在文本编辑器中打开该文件，找到您想要编辑的游戏或应用，编辑您希望更改的值，然后保存文件。更改将在您下次在主机上玩该游戏或应用时显示。
 
 {% include integrations/actions.md %}
 
-## Switching games and apps
+## 切换游戏和应用
 
-To open a different game or app and close the one currently running, use the `media_player.select_source` action. The game or app must be in the entity's source list. Games are added automatically when you open them normally on the console.
+要打开另一个游戏或应用并关闭当前正在运行的一个，请使用 `media_player.select_source` 动作。该游戏或应用必须位于实体的源列表中。当您在主机上正常打开游戏时，游戏会自动添加。
 
-You can select a source by its title or by its SKU ID, such as `CUSA00123`. Using the SKU ID is the most reliable.
+您可以按标题或 SKU ID（例如 `CUSA00123`）选择源。使用 SKU ID 是最可靠的方式。
 
-## Troubleshooting
+## 故障排除
 
-### Cover Art Issues
-If you are running a game/title on your PS4 that does not display a cover or displays the incorrect cover, post an issue [here](https://github.com/ktnrg45/pyps4-2ndscreen/issues).
+### 封面图片问题
+如果您在 PS4 上运行的游戏/标题没有显示封面或显示了错误的封面，请在[这里](https://github.com/ktnrg45/pyps4-2ndscreen/issues)提交 issue。
 
-Be sure to include the following information:
-- Your Country
+请务必包含以下信息：
+- 您所在的国家/地区
 
-As well as the exact values for the following attributes found in the state of your PS4 entity.
+以及您的 PS4 实体状态中以下属性的确切值：
 - media_title
 - media_content_id
 
-## Advanced Use
+## 高级用法
 
-### Ports
+### 端口
 
-This integration uses UDP port 1987 as the source port during runtime. During configuration, the source port will be UDP port 1988. These port assignments can be used to configure firewall rules.
+此集成在运行时使用 UDP 端口 1987 作为源端口。在配置期间，源端口为 UDP 端口 1988。这些端口分配可用于配置防火墙规则。
 
-In the event that these ports cannot be used, the ports will fallback to a random port.
+如果这些端口无法使用，端口将回退到随机端口。

@@ -1,53 +1,53 @@
 ---
-title: "Solar noon"
+title: "太阳正午"
 trigger: sun.solar_noon
 domain: sun
-description: "Triggers when the sun reaches its highest point."
+description: "当太阳到达最高点时触发。"
 related_triggers:
   - sun.solar_midnight
   - sun.sunrise
   - sun.elevation_changed
 ---
 
-The **Solar noon** trigger fires when the sun reaches its highest point in the sky for the day. This is the astronomical midpoint between sunrise and sunset, and it rarely lands exactly at 12:00 on the clock. Home Assistant calculates the exact time from your [home location](/docs/configuration/basic/).
+**太阳正午**（Solar noon）触发器在太阳到达当天天空中的最高点时触发。这是日出与日落之间的天文中点，很少恰好落在时钟上的 12:00。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算出确切时间。
 
-Use it to act when the sun is at its strongest: close blinds against the midday glare, run the most demanding loads while solar production peaks, or check in on a south-facing room.
+当太阳最强时，可以用它来执行操作：在正午强光下关闭百叶窗，在太阳能发电峰值时运行高负载设备，或查看朝南的房间。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Solar noon**.
-5. Optionally, set an offset to fire before or after solar noon:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from solar noon to fire, such as 30 minutes.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Solar noon**。
+5. 可选：设置偏移量，以便在太阳正午之前或之后触发：
+   - 在 **Offset** 下，选择 **Before** 或 **After**。
+   - 在 **Duration** 下，输入距离太阳正午多长时间触发，例如 30 分钟。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after solar noon:
+    是在太阳正午之前还是之后触发：
 
-    - **No offset**: fires exactly at solar noon. This is the default.
-    - **Before**: fires the duration you enter before solar noon.
-    - **After**: fires the duration you enter after solar noon.
+    - **No offset**：恰好在太阳正午时触发。这是默认值。
+    - **Before**：在太阳正午之前您输入的时长触发。
+    - **After**：在太阳正午之后您输入的时长触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.solar_noon`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.solar_noon`。一个基本示例如下：
 
 {% example %}
 trigger: |
   trigger: sun.solar_noon
 {% endexample %}
 
-This fires every day, the moment the sun reaches its highest point. To fire a fixed amount of time before or after solar noon, add the `offset` option. A negative offset fires before and a positive one after:
+这会在每天太阳到达最高点的那一刻触发。要在太阳正午之前或之后的固定时间触发，请添加 `offset` 选项。负偏移量在之前触发，正偏移量在之后触发：
 
 {% example %}
 trigger: |
@@ -57,38 +57,38 @@ trigger: |
       minutes: 30
 {% endexample %}
 
-This fires 30 minutes after solar noon every day.
+这会在每天太阳正午 30 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from solar noon when the trigger fires. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before solar noon. A positive value fires after.
+    距离太阳正午多长时间触发。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）在太阳正午之前触发。正值在之后触发。
   required: false
   type: time
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger does not use a target. It applies to the sun at your configured home location.
-- Solar noon is the moment the sun crosses the meridian, not 12:00 on the clock. The clock time drifts through the year and depends on your longitude within your time zone.
-- To act on the opposite moment, when the sun is at its lowest, use [Solar midnight](/triggers/sun.solar_midnight/).
+- 此触发器不使用目标。它适用于您所配置家庭位置的太阳。
+- 太阳正午是太阳穿过子午线的时刻，而不是时钟上的 12:00。时钟时间在一年中会有漂移，并取决于您在所在时区内的经度。
+- 要在相反的时刻（太阳最低时）执行操作，请使用 [Solar midnight](/triggers/sun.solar_midnight/)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the next solar noon, or temporarily switch to a trigger you can control while you build the rest of the automation.
+此触发器没有可更改的目标实体。要测试它，请等待下一个太阳正午，或者在构建自动化的其余部分时，暂时切换到您可以控制的触发器。
 
 {% include triggers/more_examples.md %}
 
-### Automation: close the blinds against the midday sun
+### 自动化：在正午阳光下关闭百叶窗
 
-When the sun reaches its highest point, close the south-facing blinds to keep the room cool.
+当太阳到达最高点时，关闭朝南的百叶窗以保持房间凉爽。
 
-- **Trigger**: Solar noon
-- **Action**: Close cover
-  - **Target**: Living room blinds
+- **触发器**：太阳正午
+- **动作**：关闭遮罩（cover）
+  - **目标**：客厅百叶窗
 
 {% details "YAML example for closing blinds at solar noon" %}
 

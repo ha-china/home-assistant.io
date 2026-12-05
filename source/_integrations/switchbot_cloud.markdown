@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to set up SwitchBot Devices.
+description: 设置 SwitchBot 设备的说明。
 ha_release: '2023.10'
 ha_domain: switchbot_cloud
 ---
 
-The **SwitchBot Cloud** {% term integration %} allows you to control SwitchBot [devices](https://www.switch-bot.com/) connected through the SwitchBot hub.
+**SwitchBot Cloud** {% term integration %} 集成允许您控制通过 SwitchBot Hub 连接的 SwitchBot [设备](https://www.switch-bot.com/)。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you will need at least a SwitchBot Hub and a SwitchBot account to get a token and secret key from the SwitchBot mobile app in **Profiles** > **Preferences** > **About** > **Developer Options**. If you don't see developer options, tap the version number 10 times. See also [SwitchBot's blog](https://blog.switch-bot.com/switchbot-x-home-assistant-the-official-setup-tips-guide-you-asked-for-3/#cloud-integration) for more information specific to the app.
+要使用此集成，您至少需要一个 SwitchBot Hub 和一个 SwitchBot 账户，以便从 SwitchBot 手机应用的 **Profiles** > **Preferences** > **About** > **Developer Options** 中获取 token 和 secret key。如果您没有看到开发者选项，请连续点击版本号 10 次。另请参阅 [SwitchBot 的博客](https://blog.switch-bot.com/switchbot-x-home-assistant-the-official-setup-tips-guide-you-asked-for-3/#cloud-integration)，了解更多与应用相关的信息。
 
-Device names configured in the SwitchBot app are transferred into Home Assistant.
+在 SwitchBot 应用中配置的设备名称会被同步到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
 
-## Supported devices
+## 支持的设备
 
-### Plugs and switches
+### 插头和开关
 
 - [Bot (WoHand)](https://switch-bot.com/pages/switchbot-bot)
 - [Relay Switch 2PM](https://www.switch-bot.com/products/switchbot-relay-switch-2pm)
@@ -26,18 +26,18 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Plug Mini (WoPlug)](https://www.switch-bot.com/products/switchbot-plug-mini)
 - [Plug Mini (HomeKit Enabled)](https://www.switch-bot.com/products/switchbot-plug-mini-homekit-enabled)
 - [Plug Mini (EU)](https://www.switch-bot.com/products/switchbot-plug-mini-eu)
-- Plug (Wi-Fi only, only available in Japan)
+- Plug（仅 Wi-Fi，仅在日本发售）
 
-### Cover
+### 窗帘
 
-- [Curtain (WoCurtain)](https://switch-bot.com/pages/switchbot-curtain) (version 1 & 2)
+- [Curtain (WoCurtain)](https://switch-bot.com/pages/switchbot-curtain)（版本 1 和 2）
 - [Curtain 3 (WoCtn3)](https://switch-bot.com/pages/switchbot-curtain-3)
 - Curtain 4
 - [Blind Tilt (WoBlindTilt)](https://switch-bot.com/pages/switchbot-blind-tilt)
 - [Roller Shade](https://www.switch-bot.com/products/switchbot-roller-shade)
 - [Garage Door Opener](https://www.switch-bot.com/products/switchbot-garage-door-opener)
 
-### Lights
+### 灯光
 
 - [LED Strip Light 3](https://www.switch-bot.com/products/switchbot-led-strip-light-3)
 - [Floor Lamp](https://www.switch-bot.com/products/switchbot-floor-lamp)
@@ -45,13 +45,13 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Light Strip (WoStrip)](https://www.switchbot.jp/products/switchbot-strip-light)
 - [RGBICWW Floor Lamp](https://www.switch-bot.com/products/switchbot-rgbicww-floor-lamp)
 - [RGBICWW Strip Light](https://www.switch-bot.com/products/switchbot-rgbicww-strip-light)
-- [Ceiling Light / Ceiling Light Pro](https://www.switchbot.jp/pages/switchbot-ceiling-light) (Japan only)
+- [Ceiling Light / Ceiling Light Pro](https://www.switchbot.jp/pages/switchbot-ceiling-light)（仅限日本）
 - [RGBIC Neon Rope Light](https://www.switch-bot.com/products/switchbot-rgbic-neon-rope-light)
 - [RGBIC Neon Wire Rope Light](https://www.switch-bot.com/products/switchbot-rgbic-neon-wire-rope-light)
 - [Candle Warmer Lamp](https://www.switch-bot.com/products/switchbot-candle-warmer-lamp)
 - Permanent Outdoor Lights
 
-### Locks
+### 门锁
 
 - [Lock (WoLock)](https://switch-bot.com/pages/switchbot-lock)
 - [Lock Pro (WoLockPro)](https://www.switch-bot.com/pages/switchbot-lock-pro)
@@ -62,7 +62,7 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Lock Vision](https://www.switch-bot.com/products/switchbot-lock-ultra-vision-combo)
 - [Lock Vision Pro](https://www.switch-bot.com/products/switchbot-lock-ultra-vision-pro-combo)
 
-### Sensors
+### 传感器
 
 - [Meter](https://switch-bot.com/pages/switchbot-meter)
 - [Meter Plus](https://switch-bot.com/pages/switchbot-meter-plus)
@@ -76,20 +76,20 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Presence Sensor](https://www.switch-bot.com/products/switchbot-presence-sensor)
 - Weather Station
 
-### Hubs
+### Hub
 
-- [Hub 2 (WoHub2)](https://switch-bot.com/pages/switchbot-hub-2) (currently only supports retrieving sensor data, does not yet support device control)
-- [Hub 3](https://www.switch-bot.com/products/switchbot-hub-3) (currently only supports retrieving sensor data, does not yet support device control)
-- IR appliances exposed through the different hubs:
-  - ON/OFF for all appliance types except for *Others*
-  - Change temperature and mode for *Air Conditioner*
+- [Hub 2 (WoHub2)](https://switch-bot.com/pages/switchbot-hub-2)（目前仅支持读取传感器数据，尚不支持设备控制）
+- [Hub 3](https://www.switch-bot.com/products/switchbot-hub-3)（目前仅支持读取传感器数据，尚不支持设备控制）
+- 通过不同 Hub 暴露的红外家电：
+  - 除 *Others* 外的所有家电类型均支持开/关
+  - *Air Conditioner* 支持更改温度和模式
   
-### Humidifiers
+### 加湿器
 
 - [Humidifier (WoHumi)](https://www.switchbot.jp/products/switchbot-smart-humidifier)
 - [Evaporative Humidifier](https://www.switch-bot.com/products/switchbot-evaporative-humidifier-auto-refill)
 
-### Vacuums
+### 吸尘器
 
 - [K10+](https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10)
 - [K10+ Pro](https://www.switch-bot.com/products/switchbot-mini-robot-vacuum-k10-pro)
@@ -101,7 +101,7 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [S1](https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner?&variant=41850919420079)
 - [S1 Plus](https://www.switchbot.jp/products/switchbot-robot-vacuum-cleaner)
 
-### Fans
+### 风扇
 
 - [Circulator Fan](https://www.switch-bot.com/products/switchbot-battery-circulator-fan)
 - Battery Circulator Fan
@@ -110,413 +110,413 @@ Device names configured in the SwitchBot app are transferred into Home Assistant
 - [Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
 - [Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
 
-### Water heater
+### 水暖设备
 
 - [Smart Radiator Thermostat](https://www.switch-bot.com/products/switchbot-smart-radiator-thermostat)
 
-### Image
+### 图像
 
 - [AI Art Frame](https://www.switch-bot.com/products/switchbot-ai-art-frame)
 
-## Supported functionality
+## 支持的功能
 
-### Plugs and switches
+### 插头和开关
 
 #### Bot
 
-Features:
-- acted as a Switch in `switchMode` and `customizeMode`, as a Button in `pressMode`
-- turn on or off
-- press
-- get battery level
+功能：
+- 在 `switchMode` 和 `customizeMode` 下作为开关（Switch），在 `pressMode` 下作为按钮（Button）
+- 打开或关闭
+- 按下
+- 获取电池电量
 
 #### Plug Mini
 
-Features:
-- turn on or off
-- get power consumption readings
+功能：
+- 打开或关闭
+- 获取功耗读数
 
 #### Relay Switch 2PM
 
-Features:
-displayed as two switches with the following properties or actions individually,
-- turn on or off
-- get power
-- get voltage
-- get current
-- get daily used electricity or power consumption
+功能：
+显示为两个开关，各自具有以下属性或动作：
+- 打开或关闭
+- 获取功率
+- 获取电压
+- 获取电流
+- 获取每日用电量或功耗
 
 #### Relay Switch 1
 
-Features:
-- turn on or off
+功能：
+- 打开或关闭
 
 #### Relay Switch 1PM
 
-Features:
-- turn on or off
-- get power
-- get voltage
-- get current
+功能：
+- 打开或关闭
+- 获取功率
+- 获取电压
+- 获取电流
 
 #### Plug
 
-Features:
-- turn on or off
+功能：
+- 打开或关闭
 
-### Cover
+### 窗帘
 
 #### Curtain
 
-Features:
-- open/close/pause
-- set position
-- get position
-- get battery level
-- get calibration state
+功能：
+- 打开/关闭/暂停
+- 设置位置
+- 获取位置
+- 获取电池电量
+- 获取校准状态
 
 #### Curtain 3
 
-Features:
-- open/close/pause
-- set position
-- get position
-- get battery level
-- get calibration state
+功能：
+- 打开/关闭/暂停
+- 设置位置
+- 获取位置
+- 获取电池电量
+- 获取校准状态
 
 #### Curtain 4
 
-Features:
-- open/close/pause
-- set position
-- get position
-- get battery level
-- get calibration state
+功能：
+- 打开/关闭/暂停
+- 设置位置
+- 获取位置
+- 获取电池电量
+- 获取校准状态
 
 #### Blind Tilt
 
-Features:
-- close up/close down
-- set position
-- get position
-- get battery level
-- get calibration state
+功能：
+- 向上关闭/向下关闭
+- 设置位置
+- 获取位置
+- 获取电池电量
+- 获取校准状态
 
 #### Roller Shade
 
-Features:
-- open/close
-- set position
-- get position
-- get battery level
-- get calibration state
+功能：
+- 打开/关闭
+- 设置位置
+- 获取位置
+- 获取电池电量
+- 获取校准状态
 
 #### Garage Door Opener
 
-Features:
-- open/close
-- set position
-- get position
-- get calibration state
+功能：
+- 打开/关闭
+- 设置位置
+- 获取位置
+- 获取校准状态
 
-### Sensors
+### 传感器
 
 #### Meter
 
-Features:
-- get temperature
-- get humidity
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
 
 #### Meter Plus
 
-Features:
-- get temperature
-- get humidity
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
 
 #### Indoor/Outdoor Meter
 
-Features:
-- get temperature
-- get humidity
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
 
 #### Meter Pro
 
-Features:
-- get temperature
-- get humidity
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
 
 #### Meter Pro CO2 Monitor
 
-Features:
-- get temperature
-- get humidity
-- get carbon dioxide
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取二氧化碳
+- 获取电池电量
 
 #### Contact Sensor
 
-Features:
-- get motion detection state
-- get light state
-- get open state
-- get battery level
+功能：
+- 获取移动侦测状态
+- 获取光照状态
+- 获取开合状态
+- 获取电池电量
 
 #### Motion Sensor
 
-Features:
-- get motion detection state
-- get battery level
+功能：
+- 获取移动侦测状态
+- 获取电池电量
 
 #### Presence Sensor
 
-Features:
-- get motion detection state
-- get light level
-- get battery level
+功能：
+- 获取移动侦测状态
+- 获取光照强度
+- 获取电池电量
 
 #### Water Leak Detector
 
-Features:
-- get leak state
-- get battery level
+功能：
+- 获取漏水状态
+- 获取电池电量
 
 #### Climate Panel
 
-Features:
-- get temperature
-- get humidity
-- get battery level
-- light detect
-- motion detect
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
+- 光照检测
+- 移动检测
 
 #### Weather Station
 
-Features:
-- get temperature
-- get humidity
-- get battery level
+功能：
+- 获取温度
+- 获取湿度
+- 获取电池电量
 
-### Lights
+### 灯光
 
 #### LED Strip Light 3
 
-Features:
-- turn on or off
-- change brightness
-- change color temperature
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节色温
+- 调节颜色
 
 
 #### Floor Lamp
 
-Features:
-- turn on or off
-- change brightness
-- change color temperature
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节色温
+- 调节颜色
 
 #### Color Bulb
 
-Features:
-- turn on or off
-- change brightness
-- change color temperature
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节色温
+- 调节颜色
 
 #### LED Strip Light
 
-Features:
-- turn on or off
-- change brightness
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节颜色
 
 #### Ceiling Light / Ceiling Light Pro
 
-Features:
-- turn on or off
-- change brightness
-- change color temperature
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节色温
 
 #### RGBICWW Floor Lamp / RGBICWW Strip Light
 
-Features:
-- turn on or off
-- change brightness
-- change color
-- change color temperature
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节颜色
+- 调节色温
 
 #### RGBIC Neon Rope Light / RGBIC Neon Wire Rope Light
 
-Features:
-- turn on or off
-- change brightness
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节颜色
 
 #### Candle Warmer Lamp
 
-Features:
-- turn on or off
-- change brightness
+功能：
+- 打开或关闭
+- 调节亮度
 
 #### Permanent Outdoor Lights
 
-Features:
-- turn on or off
-- change brightness
-- change color temperature
-- change color
+功能：
+- 打开或关闭
+- 调节亮度
+- 调节色温
+- 调节颜色
 
-### Locks
+### 门锁
 
 #### Lock
 
-Features:
-- Lock or unlock
-- open or closed state
-- calibration state
-- get battery level
+功能：
+- 上锁或解锁
+- 打开或关闭状态
+- 校准状态
+- 获取电池电量
 
 #### Lock Pro
 
-Features:
-- Lock or unlock
-- open or closed state
-- calibration state
-- get battery level
+功能：
+- 上锁或解锁
+- 打开或关闭状态
+- 校准状态
+- 获取电池电量
 
-### Hubs
+### Hub
 
-Some of the hubs can be served as a bridge while the sensor data can be retrieved. Hub 2 displays temperature and humidity through a sensor cable. Without a digital display, Hub Mini Matter Enabled can also read from a sensor cable.
+部分 Hub 可以在读取传感器数据的同时充当网桥。Hub 2 通过传感器线缆显示温度和湿度。即使没有数字显示屏，Hub Mini Matter Enabled 也可以从传感器线缆读取数据。
 
 #### Hub 2
 
-Features:
-- get temperature
-- get humidity
+功能：
+- 获取温度
+- 获取湿度
 
 #### Hub 3
 
-Features:
-- get motion detection state
-- get temperature
-- get humidity
-- get light level
+功能：
+- 获取移动侦测状态
+- 获取温度
+- 获取湿度
+- 获取光照强度
 
-### Humidifiers
+### 加湿器
 
-Humidifier entities are added for Humidifier and  Evaporative Humidifier.
+为 Humidifier 和 Evaporative Humidifier 添加了加湿器实体。
 
 #### Humidifier
 
-Features:
+功能：
 
-- turn on
-- turn off
-- set mode
-- set humidity
+- 打开
+- 关闭
+- 设置模式
+- 设置湿度
 
 #### Evaporative Humidifier
 
-Note: Not all modes support unless you bind the temperature and humidity sensor.
+注意：除非绑定了温湿度传感器，否则并非所有模式都受支持。
 
-Features:
+功能：
 
-- turn on
-- turn off
-- set mode
-- set humidity
+- 打开
+- 关闭
+- 设置模式
+- 设置湿度
 
-### Fans
+### 风扇
 
 #### Battery Circulator Fan / Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro
 
-Features:
-- turn on
-- turn off
-- set speed, only applicable for [direct mode]
-- set mode
-- get battery, only applicable for [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
-- set night light, only applicable for [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
+功能：
+- 打开
+- 关闭
+- 设置风速，仅适用于 [direct mode]
+- 设置模式
+- 获取电池电量，仅适用于 [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
+- 设置夜灯，仅适用于 [Battery Circulator Fan / Standing Fan / Battery Circulator Fan 2 Pro]
 
 
 #### Air Purifier
 
-Features:
-- get states
-- turn on
-- turn off
-- set mode
+功能：
+- 获取状态
+- 打开
+- 关闭
+- 设置模式
 
 #### Air Purifier Table
 
-Features:
-- get states
-- turn on
-- turn off
-- set mode
+功能：
+- 获取状态
+- 打开
+- 关闭
+- 设置模式
 
 
-### Vacuums
+### 吸尘器
 
-Vacuum entities are added for K10+, K10+ Pro, K10+ Pro Combo, K11+, K20+ Pro, S10, S20.
+为 K10+、K10+ Pro、K10+ Pro Combo、K11+、K20+ Pro、S10、S20 添加了吸尘器实体。
 
-Features:
-- get states
-- start/clean
-- pause
-- set cleaning mode
-- return to base
-- get battery
+功能：
+- 获取状态
+- 开始/清扫
+- 暂停
+- 设置清扫模式
+- 返回基站
+- 获取电池电量
 
 
-### Water Heater
+### 水暖设备
 
 #### Smart Radiator Thermostat
 
-Features:
-- turn on
-- turn off
-- set temperature
-- get temperature
-- set mode
-- get battery
+功能：
+- 打开
+- 关闭
+- 设置温度
+- 获取温度
+- 设置模式
+- 获取电池电量
 
 
-### Image
+### 图像
 
 #### AI Art Frame
 
-Features:
-- get battery
-- switch picture
-- display current picture
-- upload a new picture from a web address, using the [Upload AI Art Frame image](/actions/switchbot_cloud.upload_art_frame_image/) action
+功能：
+- 获取电池电量
+- 切换图片
+- 显示当前图片
+- 使用 [Upload AI Art Frame image](/actions/switchbot_cloud.upload_art_frame_image/) 动作从网络地址上传新图片
 
 {% include integrations/actions.md %}
 
-## Important considerations
+## 重要注意事项
 
 {% note %}
-Each sensor will request a status update from the SwitchBot Cloud API once every 10 minutes (600 seconds). The SwitchBot Cloud API limits users to 10,000 requests per day.
+每个传感器每 10 分钟（600 秒）会向 SwitchBot Cloud API 请求一次状态更新。SwitchBot Cloud API 将用户限制为每天 10,000 次请求。
 {% endnote %}
 
 {% warning %}
-For IR Appliances, the state is inferred from previous commands in Home Assistant and might not reflect reality if you use other ways to control the device.
+对于红外家电，状态是根据 Home Assistant 中之前的命令推断出来的，如果您使用其他方式控制设备，该状态可能与实际情况不符。
 {% endwarning %}
 
-## Webhook support
+## Webhook 支持
 
-SwitchBot's cloud pushes state updates to Home Assistant through a webhook. This is how vacuums, along with the water leak, contact, motion, and presence sensors, receive their state updates. For SwitchBot's cloud to deliver this webhook, your Home Assistant instance must be reachable from the internet, which requires one of the following:
+SwitchBot 的云服务通过 webhook 将状态更新推送到 Home Assistant。吸尘器以及漏水、门窗、移动和人体存在传感器就是通过这种方式接收状态更新的。为了让 SwitchBot 的云服务能够发送此 webhook，您的 Home Assistant 实例必须可以从互联网访问，这需要满足以下条件之一：
 
-- A publicly reachable [`external_url`](/integrations/homeassistant/), or
-- A [Home Assistant Link](/integrations/cloud/) subscription, in which case the webhook is delivered automatically through a cloudhook.
+- 一个可公开访问的 [`external_url`](/integrations/homeassistant/)，或者
+- [Home Assistant Link](/integrations/cloud/) 订阅，在这种情况下，webhook 会通过 cloudhook 自动发送。
 
-On a local-only installation with neither of these, SwitchBot's cloud cannot deliver the webhook, and these devices do not receive updates.
+如果本地安装两者都不具备，SwitchBot 的云服务将无法发送 webhook，这些设备也不会收到更新。
 
 {% warning %}
-Only ONE webhook URL seems to be accepted by the SwitchBot's cloud. So, if you want several applications notified,  you need to use a “proxy” to re-dispatch the message to the other applications.
+SwitchBot 的云服务似乎只接受一个 webhook URL。因此，如果您希望多个应用都收到通知，则需要使用“代理”将消息重新分发给其他应用。
 {% endwarning %}

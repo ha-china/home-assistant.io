@@ -1,7 +1,7 @@
 ---
-title: "Capitalize first character: capitalize"
+title: "首字母大写：capitalize"
 function_name: "capitalize"
-description: "Capitalizes the first character of a string and lowercases the rest."
+description: "将字符串的首字符转换为大写，并将其余字符转换为小写。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - title
 ---
 
-The `capitalize` filter converts the first character of a string to uppercase and makes all remaining characters lowercase.
-This is useful when you want to ensure a consistent sentence-case format for display purposes. For example, you might want to normalize a {% term sensor %} state like `OPEN` or `closed` to a cleaner `Open` or `Closed` format for use in notifications or dashboard cards.
+`capitalize` 过滤器将字符串的首个字符转换为大写，并将所有其余字符转换为小写。
+当你希望确保显示时使用一致的句首大写格式时，这会很有用。例如，你可能希望将 {% term sensor %} 状态如 `OPEN` 或 `closed` 规范化为更整洁的 `Open` 或 `Closed` 格式，以便在通知或仪表盘卡片中使用。
 
 {% include template_functions/usage.md %}
 
@@ -33,30 +33,30 @@ capitalize(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to capitalize. The first character is uppercased and the rest are lowercased.
+    要首字母大写的字符串。首个字符转换为大写，其余字符转换为小写。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Only the very first character is uppercased. The rest of the string is always lowercased, even if it contained capitals before.
-- Multi-word values become sentence case, not title case. Use [`title`](/template-functions/title/) when you want every word capitalized.
+- 只有最开头的第一个字符会转换为大写。字符串的其余部分始终转换为小写，即使之前包含大写字母。
+- 多词的值会变成句首大写，而不是标题大写。当你希望每个单词都大写时，请使用 [`title`](/template-functions/title/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Normalize a sensor state for display
+### 为显示而规范化传感器状态
 
-Clean up an entity state so it looks presentable in a notification.
+清理实体状态，使其在通知中看起来更美观。
 
 {% example %}
 template: |
@@ -65,9 +65,9 @@ type: string
 output: "The door is Off"
 {% endexample %}
 
-### Format a name from user input
+### 格式化来自用户输入的名称
 
-Normalize a name entered through a text helper to sentence case.
+将通过文本辅助元素输入的名称规范化为句首大写。
 
 {% example %}
 template: '{{ states("input_text.greeting") | capitalize }}'

@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to set up TCP within Home Assistant.
+description: 在 Home Assistant 中设置 TCP 的说明。
 ha_release: 0.14
 ha_domain: tcp
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **TCP** {% term integration %} allows the integration of some services for which a specific Home Assistant integration does not exist. If the service communicates over a TCP socket with a simple request/reply mechanism then the chances are that this integration will allow integration with it.
+**TCP** {% term integration %} 集成允许集成一些尚无特定 Home Assistant 集成的服务。如果该服务通过 TCP 套接字以简单的请求/回复机制进行通信，那么这个集成很可能可以与它集成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
 
-## Sensor
+## 传感器
 
-To enable the TCP {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 TCP {% term integration %}，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,65 +30,65 @@ sensor:
 
 {% configuration %}
 name:
-  description: The name you'd like to give the sensor in Home Assistant.
+  description: 您希望在 Home Assistant 中为该传感器指定的名称。
   required: false
   type: string
 host:
-  description: The hostname/IP address to connect to.
+  description: 要连接的主机名/IP 地址。
   required: true
   type: string
 port:
-  description: The port to connect to the host on.
+  description: 连接到主机所使用的端口。
   required: true
   type: integer
 payload:
-  description: What to send to the host to get the response we're interested in.
+  description: 发送给主机以获取我们感兴趣的响应的内容。
   required: true
   type: string
 timeout:
-  description: How long in seconds to wait for a response from the service before giving up and disconnecting.
+  description: 等待服务响应的秒数，超时后放弃并断开连接。
   required: false
   default: 10
   type: integer
 value_template:
-  description: Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract the value. By default it's assumed that the entire response is the value.
+  description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)来提取值。默认假定整个响应即为该值。
   required: false
   type: template
 unit_of_measurement:
-  description: The unit of measurement to use for the value.
+  description: 用于该值的测量单位。
   required: false
   type: string
 buffer_size:
-  description: The size of the receive buffer in bytes. Set this to a larger value if you expect to receive a response larger than the default.
+  description: 接收缓冲区的大小（以字节为单位）。如果您预计接收到的响应大于默认值，请将其设置为更大的值。
   required: false
   default: "`1024`"
   type: integer
 ssl:
-  description: If `true`, use SSL/TLS.
+  description: 如果为 `true`，则使用 SSL/TLS。
   required: false
   default: false
   type: boolean
 verify_ssl:
-  description: Set this to `false` if the server is using a self-signed certificate.
+  description: 如果服务器使用自签名证书，请将其设置为 `false`。
   required: false
   default: true
   type: boolean
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-In this section you find some real-life examples of how to use this sensor.
+在本节中，您可以找到一些使用该传感器的实际示例。
 
 #### EBUSd
 
-The [EBUSd](https://github.com/john30/ebusd/wiki) service enables connection to an EBUS serial bus on some home heating/cooling systems. Using this service it is possible to extract various metrics which may be useful to have within Home Assistant. To use EBUSd, you connect to it using a TCP socket and send it a command. The service will respond with the value it has received from EBUS. On the command line, this would look something like:
+[EBUSd](https://github.com/john30/ebusd/wiki) 服务可以连接到某些家用供暖/制冷系统上的 EBUS 串行总线。使用该服务可以提取各种指标，这些指标在 Home Assistant 中可能会很有用。要使用 EBUSd，您需要通过 TCP 套接字连接到它并向其发送命令。该服务将以它从 EBUS 接收到的值进行响应。在命令行上，这看起来类似于：
 
 ```bash
 $ echo "r WaterPressure" | nc 10.0.0.127 8888
 0.903;ok
 ```
 
-You will notice that the output from the service is not just a single value (it contains ";ok" as well). To grab the value we're interested in, we can use a Jinja2 template. The response received is injected into the template as the `value` variable. To use this value within Home Assistant, use the following configuration:
+您会注意到服务的输出不只是一个单一的值（它还包含“;ok”）。要获取我们感兴趣的值，我们可以使用 Jinja2 模板。接收到的响应会作为 `value` 变量注入到模板中。要在 Home Assistant 中使用此值，请使用以下配置：
 
 ```yaml
 sensor:
@@ -105,14 +105,14 @@ sensor:
 
 #### hddtemp
 
-The tool `hddtemp` collects the temperature of your hard disks.
+工具 `hddtemp` 用于收集硬盘的温度。
 
 ```bash
 $ hddtemp
 /dev/sda: SAMSUNG MZMTE256HMHP-000L1: 39°C
 ```
 
-With `hddtemp -d` you can run the tool in TCP/IP daemon mode on port 7634 which enables you to get the data across the network.
+使用 `hddtemp -d` 可以在端口 7634 上以 TCP/IP 守护进程模式运行该工具，这使您能够通过网络获取数据。
 
 ```bash
 $ telnet localhost 7634
@@ -122,7 +122,7 @@ Escape character is '^]'.
 |/dev/sda|SAMSUNG MZMTE256HMHP-000L1|38|C|Connection closed by foreign host.
 ```
 
-The entry for the `configuration.yaml` file for a `hddtemp` sensor could look like the example below.
+`hddtemp` 传感器的 `configuration.yaml` 文件条目可能如下例所示。
 
 ```yaml
 sensor:
@@ -137,11 +137,11 @@ sensor:
     unit_of_measurement: "°C"
 ```
 
-## Binary sensor
+## 二进制传感器
 
-The TCP Binary Sensor is a type of [TCP Sensor](#sensor) which is either "off" or "on". To use this sensor type, in addition to the configuration for the TCP Sensor, you must supply a `value_on` value to represent what is returned when the device is turned on.
+TCP 二进制传感器是 [TCP 传感器](#sensor)的一种类型，其状态为“关”或“开”。要使用这种传感器类型，除了 TCP 传感器的配置之外，您还必须提供一个 `value_on` 值，以表示设备打开时返回的内容。
 
-To enable this sensor, add the following lines to your `configuration.yaml`:
+要启用此传感器，请将以下行添加到您的 `configuration.yaml` 中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -155,48 +155,48 @@ binary_sensor:
 
 {% configuration %}
 name:
-  description: The name you'd like to give the sensor in Home Assistant.
+  description: 您希望在 Home Assistant 中为该传感器指定的名称。
   required: false
   type: string
   default: TCP Sensor
 host:
-  description: The hostname/IP address to connect to.
+  description: 要连接的主机名/IP 地址。
   required: true
   type: string
 port:
-  description: The port to connect to the host on.
+  description: 连接到主机所使用的端口。
   required: true
   type: integer
 payload:
-  description: What to send to the host to get the response we're interested in.
+  description: 发送给主机以获取我们感兴趣的响应的内容。
   required: true
   type: string
 value_on:
-  description: The value returned when the device is "on".
+  description: 设备处于“开”状态时返回的值。
   required: true
   type: string
 value_template:
-  description: Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract the value.
+  description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)来提取值。
   required: false
   type: template
   default: entire response is the value
 buffer_size:
-  description: The size of the receive buffer in bytes. Set this to a larger value if you expect to receive a response larger than the default.
+  description: 接收缓冲区的大小（以字节为单位）。如果您预计接收到的响应大于默认值，请将其设置为更大的值。
   required: false
   type: integer
   default: 1024
 timeout:
-  description: How long in seconds to wait for a response from the service before giving up and disconnecting.
+  description: 等待服务响应的秒数，超时后放弃并断开连接。
   required: false
   type: integer
   default: 10
 ssl:
-  description: If `true`, use SSL/TLS.
+  description: 如果为 `true`，则使用 SSL/TLS。
   required: false
   default: false
   type: boolean
 verify_ssl:
-  description: Set this to `false` if the server is using a self-signed certificate.
+  description: 如果服务器使用自签名证书，请将其设置为 `false`。
   required: false
   default: true
   type: boolean

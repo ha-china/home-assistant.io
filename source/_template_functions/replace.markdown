@@ -1,7 +1,7 @@
 ---
-title: "Replace occurrences in a string: replace"
+title: "替换字符串中的内容：replace"
 function_name: "replace"
-description: "Replaces all occurrences of a substring with another string."
+description: "将子字符串的所有出现替换为另一个字符串。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - striptags
 ---
 
-The `replace` filter replaces all occurrences of a substring within a string with a new value. You can optionally limit the number of replacements.
-This is useful when you need to clean up or transform text from {% term sensors %} and other sources. For example, you might want to remove units from a sensor value, replace underscores with spaces for a friendlier display name, or substitute specific words in a message before sending a notification.
+`replace` 过滤器将字符串中所有出现的子字符串替换为新值。你可以选择性地限制替换的次数。
+当你需要清理或转换来自 {% term sensors %} 和其他来源的文本时，这非常有用。例如，你可能想要从传感器数值中移除单位、将下划线替换为空格以获得更友好的显示名称，或者在发送通知之前替换消息中的特定词语。
 
 {% include template_functions/usage.md %}
 
@@ -36,57 +36,57 @@ replace(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string in which to perform the replacement.
+    要执行替换的字符串。
   required: true
   type: string
 old:
   description: >
-    The substring to search for.
+    要搜索的子字符串。
   required: true
   type: string
 new:
   description: >
-    The string to replace each occurrence with.
+    用于替换每次出现的字符串。
   required: true
   type: string
 count:
   description: >
-    The maximum number of replacements to make. If not provided, all occurrences are replaced.
+    替换的最大次数。如果未提供，则替换所有出现。
   required: false
   type: integer
 {% endfunction_parameters %}
 
-## Limiting the number of replacements
+## 限制替换次数
 
-Pass a `count` to only replace the first N occurrences.
+传入 `count` 可以只替换前 N 次出现。
 
 {% example %}
 template: '{{ "a-b-c-d" | replace("-", " ", 2) }}'
-title: Replace only the first two hyphens
+title: 只替换前两个连字符
 type: string
 output: "a b c-d"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Replaces every occurrence by default. Pass a `count` to limit the number of replacements.
-- Only matches literal text. For patterns, use [`regex_replace`](/template-functions/regex_replace/).
-- Case-sensitive. `"ON"` does not match `"on"`.
+- 默认替换每一次出现。传入 `count` 可以限制替换次数。
+- 只匹配字面文本。如需模式匹配，请使用 [`regex_replace`](/template-functions/regex_replace/)。
+- 区分大小写。`"ON"` 不会匹配 `"on"`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Make an entity ID more readable
+### 让实体（entity）ID 更易读
 
-Replace underscores with spaces to create a friendly name from an entity ID.
+将下划线替换为空格，从实体 ID 生成一个友好的名称。
 
 {% example %}
 template: '{{ "living_room_temperature" | replace("_", " ") | title }}'
@@ -94,9 +94,9 @@ type: string
 output: Living Room Temperature
 {% endexample %}
 
-### Remove unwanted text from a sensor value
+### 从传感器数值中移除不需要的文本
 
-Strip a unit suffix from a sensor state so it can be processed as a number.
+从传感器状态中剥离单位后缀，以便将其作为数字处理。
 
 {% example %}
 template: '{{ "23.5 °C" | replace(" °C", "") | float }}'
@@ -104,9 +104,9 @@ type: float
 output: "23.5"
 {% endexample %}
 
-### Clean up a notification message
+### 清理通知消息
 
-Replace placeholder text in a message template.
+替换消息模板中的占位文本。
 
 {% example %}
 template: '{{ "Welcome home, {name}!" | replace("{name}", "Alice") }}'

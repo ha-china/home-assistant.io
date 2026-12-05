@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up Pocket Casts sensors within Home Assistant.
+description: 有关如何在 Home Assistant 中设置 Pocket Casts 传感器的说明。
 ha_release: 0.39
 ha_domain: pocketcasts
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Pocket Casts** {% term integration %} lets you monitor how many unplayed episodes you have of your favorite podcasts at [Pocket Casts](https://play.pocketcasts.com/). This integration requires a [Pocket Casts + Plus](https://www.pocketcasts.com/plus/) subscription to work!
+**Pocket Casts** {% term integration %} 可让你在 [Pocket Casts](https://play.pocketcasts.com/) 上监控你最喜爱的播客中有多少集尚未播放。此集成需要 [Pocket Casts + Plus](https://www.pocketcasts.com/plus/) 订阅才能使用！
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此传感器，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,11 +24,11 @@ sensor:
 
 {% configuration %}
 username:
-  description: The username to access the PocketCasts service.
+  description: 用于访问 PocketCasts 服务的用户名。
   required: true
   type: string
 password:
-  description: The password for the given username.
+  description: 给定用户名对应的密码。
   required: true
   type: string
 {% endconfiguration %}

@@ -1,41 +1,41 @@
 ---
-title: "Switch set power mode"
+title: "开关设置电源模式"
 action: xiaomi_miio.switch_set_power_mode
 domain: xiaomi_miio
-description: "Sets the power mode of a Xiaomi power strip."
+description: "设置小米插线板的电源模式。"
 related_actions:
   - xiaomi_miio.switch_set_power_price
 ---
 
-The **Xiaomi Home: Switch set power mode** action sets the power mode of a Xiaomi power strip. This action only works with power strips that support a power mode.
+**Xiaomi Home: 开关设置电源模式** 动作用于设置小米插线板的电源模式。此动作仅适用于支持电源模式的插线板。
 
 {% include actions/ui_header.md %}
 
-To set the power mode from an automation or a script:
+要在自动化或脚本中设置电源模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Switch set power mode**.
-6. Select the **Mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Home: 开关设置电源模式**。
+6. 选择 **模式**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Xiaomi power strip to act on. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在用户界面中，请使用 **实体 ID** 字段来选择要操作的小米插线板。如果留空，该动作将应用于所有插线板。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Xiaomi power strip to act on. If you leave this empty, all of them are affected.
+  description: 要操作的小米插线板。如果留空，则会影响所有插线板。
 Mode:
-  description: "The power mode to set. Choose either green or normal."
+  description: "要设置的电源模式。可选择 green（绿色）或 normal（普通）。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.switch_set_power_mode`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.switch_set_power_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,17 +45,17 @@ action: |
     mode: green
 {% endexample %}
 
-This sets `switch.power_strip` to the green power mode.
+这会将 `switch.power_strip` 设置为绿色电源模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Xiaomi power strip to act on. If you leave this out, all of them are affected.
+  description: 要操作的小米插线板。如果省略此项，则会影响所有插线板。
   required: false
   type: [string, list]
 mode:
-  description: "The power mode to set. Choose either green or normal."
+  description: "要设置的电源模式。可选择 green（绿色）或 normal（普通）。"
   required: true
   type: string
 {% endoptions_yaml %}

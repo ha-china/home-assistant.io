@@ -1,57 +1,57 @@
 ---
-description: Keep your namecheap dynamic DNS up to date
+description: 让您的 Namecheap 动态 DNS 保持最新
 ha_release: 0.56
 ha_domain: namecheapdns
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-With the **Namecheap DynamicDNS** {% term integration %} you can automatically update your dynamic DNS entry hosted by Namecheap's [FreeDNS](https://www.namecheap.com/store/domains/freedns/) or [PremiumDNS](https://www.namecheap.com/security/premiumdns/) services.
+通过 **Namecheap DynamicDNS** {% term integration %}，您可以自动更新托管在 Namecheap 的 [FreeDNS](https://www.namecheap.com/store/domains/freedns/) 或 [PremiumDNS](https://www.namecheap.com/security/premiumdns/) 服务上的动态 DNS 记录。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, you need the following elements:
+在设置该集成之前，您需要准备以下要素：
 
- - Have a [Namecheap account](https://ap.www.namecheap.com/).
- - The **host** ( `@` to update the root domain) and the **domain** you want to update, as well as the **Dynamic DNS password** for the domain. You can find the Dynamic DNS password in your [Namecheap account](https://ap.www.namecheap.com/) under **Domain List** > **Manage** > **Advanced DNS** > **Dynamic DNS**.
+ - 拥有一个 [Namecheap 账户](https://ap.www.namecheap.com/)。
+ - 您要更新的 **主机**（`@` 表示更新根域名）和 **域名**，以及该域名的 **动态 DNS 密码**。您可以在 [Namecheap 账户](https://ap.www.namecheap.com/) 中的 **Domain List** > **Manage** > **Advanced DNS** > **Dynamic DNS** 下找到动态 DNS 密码。
 
-## About Namecheap
+## 关于 Namecheap
 
-[Namecheap](https://www.namecheap.com/) is a domain registrar and web hosting provider that offers free and paid DNS services, including a dynamic DNS update service, for domains registered both with Namecheap and with other registrars.
+[Namecheap](https://www.namecheap.com/) 是一家域名注册商和网站托管服务提供商，为在 Namecheap 及其他注册商注册的域名提供免费和付费的 DNS 服务，包括动态 DNS 更新服务。
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
   host:
-    description: The host to update ('home' for home.example.com). Use '@' to update the root domain
+    description: 要更新的主机（'home' 对应 home.example.com）。使用 '@' 更新根域名
   domain:
-    description: The domain to update ('example.com')
+    description: 要更新的域名（'example.com'）
   password:
-    description: Dynamic DNS password for the domain
+    description: 该域名的动态 DNS 密码
 {% endconfiguration_basic %}
 
-See Namecheap's [How do I set up a Host for Dynamic DNS?](https://www.namecheap.com/support/knowledgebase/article.aspx/43/11/how-do-i-set-up-a-host-for-dynamic-dns) guide for further instructions.
+更多操作说明，请参阅 Namecheap 的 [How do I set up a Host for Dynamic DNS?](https://www.namecheap.com/support/knowledgebase/article.aspx/43/11/how-do-i-set-up-a-host-for-dynamic-dns) 指南。
 
-## Data updates
+## 数据更新
 
-This integration syncs your public IP with your (sub)domain's DNS record every 5 minutes.
+该集成每 5 分钟将您的公网 IP 同步到您的（子）域名的 DNS 记录中。
 
-## Known limitations
+## 已知限制
 
-- Namecheap only supports updating IPv4 addresses.
-- The integration updates your (sub)domain's DNS record periodically rather than continuously monitoring your public IP.
+- Namecheap 仅支持更新 IPv4 地址。
+- 该集成会定期更新您的（子）域名的 DNS 记录，而不是持续监控您的公网 IP。
 
-## Troubleshooting
+## 故障排除
 
-The **Namecheap DynamicDNS** integration relies on an active internet connection to update the DNS record of your (sub)domain. If you encounter issues, verify that your network connection is stable and the Namecheap DynamicDNS service is reachable. Additionally, the Namecheap DynamicDNS service itself may experience downtime, whether unexpected or due to scheduled maintenance.
+**Namecheap DynamicDNS** 集成依赖有效的互联网连接来更新您的（子）域名的 DNS 记录。如果遇到问题，请确认您的网络连接稳定，并且 Namecheap DynamicDNS 服务可以访问。此外，Namecheap DynamicDNS 服务本身也可能出现停机，无论是意外故障还是计划内维护。
 
-In any case, before reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs, stop the debug logging again (*download of debug log file will start automatically*).
+无论如何，在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+按照以下步骤可以移除该集成：
 
 {% include integrations/remove_device_service.md %}

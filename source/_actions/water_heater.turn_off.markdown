@@ -1,8 +1,8 @@
 ---
-title: "Turn off water heater"
+title: "关闭热水器"
 action: water_heater.turn_off
 domain: water_heater
-description: "Turns off a water heater."
+description: "关闭热水器。"
 related_actions:
   - water_heater.turn_on
   - water_heater.set_temperature
@@ -10,27 +10,27 @@ related_actions:
   - water_heater.set_away_mode
 ---
 
-Use this action to turn off a water heater, for example to stop heating water while you are away.
+使用此动作关闭热水器，例如在您外出时停止加热水。
 
 {% include actions/ui_header.md %}
 
-To turn off a water heater from an automation or a script:
+要从自动化或脚本中关闭热水器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to turn off.
-6. From the actions shown for that target, select **Turn off water heater**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要关闭的热水器。
+6. 在该目标显示的动作中，选择 **关闭热水器**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `water_heater.turn_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `water_heater.turn_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,31 +39,31 @@ action: |
     entity_id: water_heater.demo
 {% endexample %}
 
-This turns off `water_heater.demo`.
+这将关闭 `water_heater.demo`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with water heater entities.
+- 此动作仅适用于热水器实体（entity）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn off a water heater overnight
+### 自动化：在夜间关闭热水器
 
-Turn off a water heater at a set time, for example to save energy while everyone is asleep.
+在设定的时间关闭热水器，例如在所有人睡觉时节省能源。
 
-- **Trigger**: Time: 23:30
-- **Action**: Turn off water heater
-  - **Target**: Utility room water heater
+- **触发器**：时间：23:30
+- **动作**：关闭热水器
+  - **目标**：设备间热水器
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

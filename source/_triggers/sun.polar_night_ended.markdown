@@ -1,53 +1,53 @@
 ---
-title: "Polar night ended"
+title: "极夜结束"
 trigger: sun.polar_night_ended
 domain: sun
-description: "Triggers when the polar night period ends and the sun rises again."
+description: "在极夜期结束、太阳重新升起时触发。"
 related_triggers:
   - sun.polar_night_started
   - sun.midnight_sun_ended
   - sun.sunrise
 ---
 
-The **Polar night ended** trigger fires when the polar night period is over and the sun climbs back above the horizon around midday. The polar night is the part of the year at high latitudes when the sun stays below the horizon for a full 24 hours. Home Assistant calculates this for your [home location](/docs/configuration/basic/).
+**极夜结束**（Polar night ended）触发器在极夜期结束、太阳在正午前后重新爬升到地平线之上时触发。极夜是高纬度地区一年中太阳连续 24 小时都位于地平线以下的时期。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
 
-Use it to switch back to your normal day-and-night setup. For example, re-enable automations that depend on sunrise, or send yourself a reminder that daylight is returning.
+您可以用它切换回正常的昼夜设置。例如，重新启用依赖日出的自动化，或者给自己发送一条提醒，告知白昼即将回归。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Polar night ended**.
-5. Optionally, set an offset to fire before or after the polar night ends:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from the end of the polar night to fire, such as 1 day.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个已有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Polar night ended**。
+5. 可选：设置偏移量，以便在极夜结束之前或之后触发：
+   - 在 **Offset** 下，选择 **Before** 或 **After**。
+   - 在 **Duration** 下，输入距离极夜结束多长时间触发，例如 1 天。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after the polar night ends:
+    是在极夜结束之前还是之后触发：
 
-    - **No offset**: fires exactly when the polar night ends. This is the default.
-    - **Before**: fires the duration you enter before the polar night ends.
-    - **After**: fires the duration you enter after the polar night ends.
+    - **No offset**：在极夜结束时精确触发。这是默认值。
+    - **Before**：在极夜结束前您输入的时长时触发。
+    - **After**：在极夜结束后您输入的时长时触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.polar_night_ended`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.polar_night_ended`。一个基本示例如下：
 
 {% example %}
 trigger: |
   trigger: sun.polar_night_ended
 {% endexample %}
 
-This fires when the polar night period ends. To fire a fixed amount of time before or after it ends, add the `offset` option. A negative offset fires before and a positive one after:
+这会在极夜期结束时触发。若要在结束前或结束后固定的时间触发，请添加 `offset` 选项。负值在结束前触发，正值在结束后触发：
 
 {% example %}
 trigger: |
@@ -57,39 +57,39 @@ trigger: |
       days: 1
 {% endexample %}
 
-This fires one day after the polar night ends.
+这会在极夜结束一天后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from the end of the polar night when the trigger fires. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before the polar night ends. A positive value fires after.
+    距离极夜结束多长时间时触发。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）在极夜结束前触发，正值在结束后触发。
   required: false
   type: time
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger does not use a target. It applies to the sun at your configured home location.
-- The polar night only happens at high latitudes, roughly above the polar circles. Elsewhere, this trigger never fires.
-- The polar night ends when the sun's daily high point, at solar noon, rises above the horizon again for the first time. From then on, [Sunrise](/triggers/sun.sunrise/) and [Sunset](/triggers/sun.sunset/) resume.
-- To react when the polar night period begins, use [Polar night started](/triggers/sun.polar_night_started/).
+- 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
+- 极夜只发生在高纬度地区，大致在极圈以上。在其他地方，此触发器永远不会触发。
+- 当太阳在正午（solar noon）的每日最高点首次重新升到地平线之上时，极夜即告结束。从那时起，[日出](/triggers/sun.sunrise/)和[日落](/triggers/sun.sunset/)将恢复。
+- 若要在极夜期开始时做出反应，请使用[极夜开始](/triggers/sun.polar_night_started/)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. Because the polar night happens at most once a year, test the automation by temporarily switching to a trigger you can control while you build the rest of it.
+此触发器没有可更改的目标实体。由于极夜一年最多发生一次，请在构建自动化的其余部分时，暂时切换到一个您可以控制的触发器来进行测试。
 
 {% include triggers/more_examples.md %}
 
-### Automation: announce the end of the polar night
+### 自动化：播报极夜结束
 
-When the polar night period ends and the sun climbs above the horizon again, send a notification so you know daylight is returning.
+当极夜期结束、太阳重新爬升到地平线之上时，发送一条通知，让您知道白昼即将回归。
 
-- **Trigger**: Polar night ended
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：极夜结束
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a polar night ended notification" %}
 

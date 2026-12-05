@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate the Jellyfin integration into Home Assistant.
+description: 关于如何将 Jellyfin 集成接入 Home Assistant 的说明。
 ha_release: '2021.12'
 ha_domain: jellyfin
 ---
 
-The **Jellyfin** {% term integration %} exposes a [Jellyfin](https://jellyfin.org/) server as a media source in Home Assistant. This integration has been tested with Jellyfin server version 10.6.4 and later.
+**Jellyfin** {% term integration %} 集成将 [Jellyfin](https://jellyfin.org/) 服务器作为媒体源暴露在 Home Assistant 中。该集成已在 Jellyfin 服务器 10.6.4 及更高版本上测试通过。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: The URL of the Jellyfin server. Please supply the full URL including the protocol and optional webroot. For example `https://media.example.com`, `http://10.1.1.100:8096` or `http://home.example.com/jellyfin`.
+  description: Jellyfin 服务器的 URL。请提供完整的 URL，包括协议和可选的 webroot。例如 `https://media.example.com`、`http://10.1.1.100:8096` 或 `http://home.example.com/jellyfin`。
 Username:
-  description: The Jellyfin user whose libraries you want to retrieve.
+  description: 您想要获取其媒体库的 Jellyfin 用户。
 Password:
-  description: The password of the supplied user.
+  description: 所提供用户的密码。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Audio Codec:
-  description: Sets the audio encoding codec to a Jellyfin API supported codec (aac, mp3, vorbis, wma)
+  description: 将音频编码编解码器设置为 Jellyfin API 支持的编解码器（aac、mp3、vorbis、wma）
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-### Media player entities
+### 媒体播放器实体
 
-This integration sets up every media session connected to the Jellyfin server as a [media player](/integrations/media_player/) in Home Assistant. These entities display media information, playback progress, and playback controls.
+此集成将连接到 Jellyfin 服务器的每个媒体会话设置为 Home Assistant 中的[媒体播放器](/integrations/media_player/)。这些实体显示媒体信息、播放进度和播放控制。
 
-### Remote entities
+### 遥控器实体
 
-This integration also creates a `remote` {% term entity %} for sending [Jellyfin remote commands](https://github.com/jellyfin/jellyfin/blob/master/MediaBrowser.Model/Session/GeneralCommandType.cs) to each client, if supported. For example, the following script can be used to tell the client to navigate right twice, down once, and select the focused item:
+此集成还会为每个客户端创建一个 `remote` {% term entity %} 实体，用于向其发送 [Jellyfin 遥控命令](https://github.com/jellyfin/jellyfin/blob/master/MediaBrowser.Model/Session/GeneralCommandType.cs)（如果客户端支持）。例如，可以使用以下脚本让客户端向右导航两次、向下导航一次，然后选中焦点项：
 
 {% example %}
 script: |
@@ -52,40 +52,40 @@ script: |
 
 {% include integrations/actions.md %}
 
-Jellyfin media player entities also support the following shared [media player actions](/integrations/media_player/#list-of-actions), depending on the capabilities of the Jellyfin client:
+Jellyfin 媒体播放器实体还支持以下共享的[媒体播放器动作](/integrations/media_player/#list-of-actions)，具体取决于 Jellyfin 客户端的功能：
 
-- [Browse media](/actions/media_player.browse_media/)
-- [Search media](/actions/media_player.search_media/)
-- [Play specified media](/actions/media_player.play_media/)
-- [Play media](/actions/media_player.media_play/)
-- [Pause media](/actions/media_player.media_pause/)
-- [Play/Pause media](/actions/media_player.media_play_pause/)
-- [Stop media](/actions/media_player.media_stop/)
-- [Seek media](/actions/media_player.media_seek/)
-- [Set media player volume](/actions/media_player.volume_set/), if the client supports setting the volume
-- [Turn up media player volume](/actions/media_player.volume_up/) and [Turn down media player volume](/actions/media_player.volume_down/), if the client supports setting the volume
-- [Mute/unmute media player](/actions/media_player.volume_mute/), if the client supports muting and unmuting
+- [浏览媒体](/actions/media_player.browse_media/)
+- [搜索媒体](/actions/media_player.search_media/)
+- [播放指定媒体](/actions/media_player.play_media/)
+- [播放媒体](/actions/media_player.media_play/)
+- [暂停媒体](/actions/media_player.media_pause/)
+- [播放/暂停媒体](/actions/media_player.media_play_pause/)
+- [停止媒体](/actions/media_player.media_stop/)
+- [跳转媒体](/actions/media_player.media_seek/)
+- [设置媒体播放器音量](/actions/media_player.volume_set/)，如果客户端支持设置音量
+- [调高媒体播放器音量](/actions/media_player.volume_up/)和[调低媒体播放器音量](/actions/media_player.volume_down/)，如果客户端支持设置音量
+- [静音/取消静音媒体播放器](/actions/media_player.volume_mute/)，如果客户端支持静音和取消静音
 
-Jellyfin supports the `next` and `add` enqueue options for the [Play specified media](/actions/media_player.play_media/) action. The `play` and `replace` options replace the current play queue, as if `enqueue` was not set. The selection of `media_content_type` is generally inconsequential to Jellyfin, and any string can be supplied here to pass validation.
+Jellyfin 支持[播放指定媒体](/actions/media_player.play_media/)动作的 `next` 和 `add` 排队选项。`play` 和 `replace` 选项会替换当前播放队列，就像未设置 `enqueue` 一样。`media_content_type` 的选择对 Jellyfin 通常无关紧要，可以在此处提供任何字符串以通过验证。
 
-To find the `media_content_id` of the content you want to play, browse or search your library with the [Browse media](/actions/media_player.browse_media/) and [Search media](/actions/media_player.search_media/) actions.
+要找到您想要播放的内容的 `media_content_id`，请使用[浏览媒体](/actions/media_player.browse_media/)和[搜索媒体](/actions/media_player.search_media/)动作浏览或搜索您的媒体库。
 
-## Jellyfin automation examples
+## Jellyfin 自动化示例
 
-The following examples show actions you can add to an automation or script to play Jellyfin media. Replace the `media_content_id` values with IDs from your own Jellyfin library.
+以下示例展示了您可以添加到自动化或脚本中以播放 Jellyfin 媒体的动作。请将 `media_content_id` 的值替换为您自己 Jellyfin 媒体库中的 ID。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Play a movie
+### 自动化：播放电影
 
-Play a movie on a Jellyfin client that supports playback.
+在支持播放的 Jellyfin 客户端上播放一部电影。
 
-- **Action**: Play specified media
-  - **Target**: Living room (`media_player.living_room`)
-  - **Media content ID**: `a982a31451450daeda02c89952e6d7cf`
-  - **Media content type**: `movie`
+- **动作**：播放指定媒体
+  - **目标**：客厅（`media_player.living_room`）
+  - **媒体内容 ID**：`a982a31451450daeda02c89952e6d7cf`
+  - **媒体内容类型**：`movie`
 
-{% details "YAML example for playing a movie" %}
+{% details "播放电影的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -99,17 +99,17 @@ action: |
 
 {% enddetails %}
 
-### Automation: Queue an episode
+### 自动化：将剧集加入队列
 
-Add a TV episode to play next on a Jellyfin client.
+将一集电视剧添加到 Jellyfin 客户端的下一个播放。
 
-- **Action**: Play specified media
-  - **Target**: Living room (`media_player.living_room`)
-  - **Media content ID**: `5ae55567cae75c26671a0a6b027bdd5b`
-  - **Media content type**: `episode`
-  - **Enqueue**: Play next
+- **动作**：播放指定媒体
+  - **目标**：客厅（`media_player.living_room`）
+  - **媒体内容 ID**：`5ae55567cae75c26671a0a6b027bdd5b`
+  - **媒体内容类型**：`episode`
+  - **排队**：下一个播放
 
-{% details "YAML example for queueing an episode" %}
+{% details "将剧集加入队列的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -124,6 +124,6 @@ action: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- Support is currently limited to music, movie, and TV show libraries only. Other libraries do not appear in the media browser.
+- 目前仅支持音乐、电影和电视剧媒体库。其他媒体库不会出现在媒体浏览器中。

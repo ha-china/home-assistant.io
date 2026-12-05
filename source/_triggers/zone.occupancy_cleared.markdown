@@ -1,41 +1,41 @@
 ---
-title: "Zone occupancy cleared"
+title: "地理位置区域无人占用"
 trigger: zone.occupancy_cleared
 domain: zone
-description: "Triggers when one or more zones transition from occupied to unoccupied."
+description: "当一个或多个地理位置区域（zone）从有人占用变为无人占用时触发。"
 related_triggers:
   - zone.occupancy_detected
   - zone.left
 ---
 
-The **Zone occupancy cleared** trigger fires when a selected zone changes from occupied to empty. Use it when an automation should run after everyone has left a place, without listing each person or device tracker in the trigger.
+**地理区域无人占用**触发器在所选地理区域从有人占用变为空置时触发。当自动化需要在所有人都离开某个地方之后运行时，可以使用它，而无需在触发器中逐一列出每个人或每个设备跟踪器。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Zone occupancy cleared**.
-5. Under **Zone**, select the zone to monitor.
-6. Under **For at least**, you can set how long the zone must stay empty before the trigger fires. Leave it at zero to fire immediately.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Zone occupancy cleared**。
+5. 在 **Zone** 下，选择要监控的地理区域。
+6. 在 **For at least** 下，可以设置该区域必须保持空置多长时间后触发器才触发。保持为零则立即触发。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
 For at least:
-  description: How long the zone must stay empty before the trigger fires. The default is zero, which fires immediately.
+  description: 该区域必须保持空置多长时间后触发器才触发。默认为零，即立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `zone.occupancy_cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `zone.occupancy_cleared`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,42 +44,42 @@ trigger: |
     zone: zone.home
 {% endexample %}
 
-This fires when `zone.home` changes from occupied to empty.
+当 `zone.home` 从有人占用变为空置时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
   type: string
 for:
-  description: How long the zone must stay empty before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 该区域必须保持空置多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟、秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A zone is empty when its state is `0`.
-- If the zone state is `unknown` or `unavailable`, Home Assistant does not treat the zone as empty.
-- This trigger fires when the zone changes from occupied to empty. It does not fire again while the zone stays empty.
-- To react when a zone becomes occupied, use [Zone occupancy detected](/triggers/zone.occupancy_detected/).
+- 当地理区域的状态为 `0` 时，该区域为空置。
+- 如果地理区域的状态为 `unknown` 或 `unavailable`，Home Assistant 不会将该区域视为空置。
+- 此触发器在地理区域从有人占用变为空置时触发。区域保持空置期间不会再次触发。
+- 若要在地理区域变为有人占用时做出反应，请使用[地理区域有人占用](/triggers/zone.occupancy_detected/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the office fan when home is empty
+### 自动化：家中无人时关闭办公室风扇
 
-When the home zone has been empty for 5 minutes, this automation turns off the office fan.
+当家庭地理区域空置 5 分钟后，此自动化会关闭办公室风扇。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-  - **For at least**: 5 minutes
-- **Action**: Turn off fan
-  - **Target**: Office fan (`fan.office`)
+- **触发器**：Zone occupancy cleared
+  - **Zone**：Home（`zone.home`）
+  - **For at least**：5 分钟
+- **动作**：关闭风扇
+  - **目标**：办公室风扇（`fan.office`）
 
 {% details "YAML example for turning off the office fan when home is empty" %}
 
@@ -99,15 +99,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the porch light after everyone leaves
+### 自动化：所有人离开后关闭门廊灯
 
-When the home zone becomes empty after sunrise, this automation turns off the porch light.
+当家庭地理区域在日出后变为空置时，此自动化会关闭门廊灯。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Condition**: Sun is above horizon
-- **Action**: Turn off light
-  - **Target**: Porch light (`light.porch`)
+- **触发器**：Zone occupancy cleared
+  - **Zone**：Home（`zone.home`）
+- **条件**：太阳位于地平线之上
+- **动作**：关闭灯
+  - **目标**：门廊灯（`light.porch`）
 
 {% details "YAML example for turning off the porch light after everyone leaves" %}
 

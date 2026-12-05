@@ -1,7 +1,7 @@
 ---
-title: "Strip HTML tags: striptags"
+title: "去除 HTML 标签：striptags"
 function_name: "striptags"
-description: "Removes all HTML/XML tags from a string, leaving only the text content."
+description: "从字符串中移除所有 HTML/XML 标签，仅保留文本内容。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - trim
 ---
 
-The `striptags` filter removes all HTML and XML tags from a string, leaving only the plain text content. It also normalizes whitespace by collapsing multiple spaces into one and trimming the result.
-This is useful when you receive HTML-formatted content from a {% term sensor %} or external source and need only the plain text. For example, some weather services or RSS feed {% term sensors %} provide descriptions with HTML markup, and you might want to strip the tags before displaying the content in a notification or on a dashboard card.
+`striptags` 过滤器会从字符串中移除所有 HTML 和 XML 标签，仅保留纯文本内容。它还会规范化空白字符，将多个空格合并为一个，并去除结果首尾的空白。
+当您从{% term sensor %}或外部来源收到 HTML 格式的内容，而只需要纯文本时，这非常有用。例如，某些天气服务或 RSS 订阅源的{% term sensors %}提供的描述中包含 HTML 标记，您可能希望在通知或仪表盘卡片中显示内容之前先去除这些标签。
 
 {% include template_functions/usage.md %}
 
@@ -33,30 +33,30 @@ striptags(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string from which to remove all HTML/XML tags. Whitespace is normalized in the result.
+    需要移除所有 HTML/XML 标签的字符串。结果中的空白字符会被规范化。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Whitespace is normalized: runs of spaces, tabs, and newlines are collapsed into single spaces, and the result is trimmed.
-- Only tags are removed. HTML entities like `&amp;` or `&nbsp;` remain as-is. Combine with [`replace`](/template-functions/replace/) if you need to decode them.
+- 空白字符会被规范化：连续的空格、制表符和换行符会被合并为单个空格，并去除结果首尾的空白。
+- 只移除标签。像 `&amp;` 或 `&nbsp;` 这样的 HTML 实体会保持原样。如果需要解码它们，请结合 [`replace`](/template-functions/replace/) 使用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Extract plain text from an HTML sensor
+### 从 HTML 传感器中提取纯文本
 
-Strip HTML from a sensor that provides formatted content.
+从提供格式化内容的传感器中去除 HTML。
 
 {% example %}
 template: '{{ states.sensor.news_headline.attributes.description | striptags }}'
@@ -64,9 +64,9 @@ type: string
 output: "Breaking news: severe weather warning issued for the area."
 {% endexample %}
 
-### Clean up HTML content for a notification
+### 清理用于通知的 HTML 内容
 
-Remove HTML tags from a message before sending it as a plain text notification.
+在将消息作为纯文本通知发送之前，移除其中的 HTML 标签。
 
 {% example %}
 template: |

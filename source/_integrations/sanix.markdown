@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate Sanix devices within Home Assistant.
+description: 如何在 Home Assistant 中集成 Sanix 设备的说明。
 ha_release: 2024.5
 ha_domain: sanix
 ---
 
-The **Sanix** {% term integration %} allows you to get water/sewage level sensor measurements from the Sanix devices made by [BIT Complex](https://bitcomplex.pl/).
+**Sanix** {% term integration %} 允许您从 [BIT Complex](https://bitcomplex.pl/) 生产的 Sanix 设备获取水/污水液位传感器的测量数据。
 
-## Pre-requisites
+## 前提条件
 
-To set up the {% term integration %}, go to the [Sanix dashboard](https://sanix.bitcomplex.pl) and sign in to your account.
+要设置该 {% term integration %}，请前往 [Sanix 仪表盘](https://sanix.bitcomplex.pl) 并登录您的账户。
 
-Not anyone can pull your data from the API. You need to authenticate by using an API token. To retrieve your API token, on the [Sanix dashboard](https://sanix.bitcomplex.pl), go to the **Help** page, and under **System version**, copy your API token. You will need this during setup in Home Assistant.
+并非任何人都可以从 API 拉取您的数据。您需要使用 API 令牌进行身份验证。要获取您的 API 令牌，请在 [Sanix 仪表盘](https://sanix.bitcomplex.pl) 上前往 **Help**（帮助）页面，在 **System version**（系统版本）下方复制您的 API 令牌。在 Home Assistant 中进行设置时您将需要它。
 
 {% include integrations/config_flow.md %}
 
-## Hardware support
+## 硬件支持
 
-- Sanix S M25 (<b>3.10</b> firmware version).
+- Sanix S M25（<b>3.10</b> 固件版本）。

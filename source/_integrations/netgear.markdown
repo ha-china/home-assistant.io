@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate NETGEAR routers into Home Assistant.
+description: 将 NETGEAR 路由器集成到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: netgear
 ---
 
-This {% term integration %} allows you to detect presence by looking at connected devices to a [NETGEAR](https://www.netgear.com/) device and control the NETGEAR device.
-Both routers and access points can be used with this integration. Some access points will not be automatically discovered and need to be set up manually.
-Attached devices are only tracked on NETGEAR devices set to the router mode, otherwise, duplicate entities will occur from access points that also report the same devices.
+此{% term integration %}允许您通过查看连接到 [NETGEAR](https://www.netgear.com/) 设备的设备来检测是否在家，并控制该 NETGEAR 设备。
+路由器和接入点都可以与此集成一起使用。某些接入点不会被自动发现，需要手动设置。
+只有设置为路由器模式的 NETGEAR 设备才会跟踪所连接的设备，否则，同样报告这些设备的接入点会导致出现重复的实体。
 
 {% include integrations/config_flow.md %}
 
@@ -14,86 +14,86 @@ Attached devices are only tracked on NETGEAR devices set to the router mode, oth
 
 {% configuration_basic %}
 Consider_home:
-  description: "The consider home time is the number of seconds to wait till marking someone as not home after not being seen. This parameter is most useful for households with Apple iOS devices that go into sleep mode while still at home to conserve battery life. iPhones will occasionally drop off the network and then re-appear. This option helps prevent false alarms in presence detection."
+  description: "consider home 时间是指在某设备不再被检测到后，等待多少秒才将其标记为不在家。此参数对于家中有 Apple iOS 设备的用户最为有用，因为这些设备在仍处于家中时会进入睡眠模式以节省电池电量。iPhone 偶尔会从网络中掉线然后重新出现。此选项有助于防止在检测是否在家时出现误报。"
 {% endconfiguration_basic %}
 
-## Router entities
+## 路由器实体
 
-The NETGEAR router will have the following entities.
+NETGEAR 路由器将具有以下实体。
 
-Note that not all routers support all features, if a router does not support a feature, the corresponding entity will have the unavailable status even when the entity is disabled.
+请注意，并非所有路由器都支持所有功能。如果路由器不支持某项功能，即使该实体已被禁用，对应的实体也会显示不可用状态。
 
-You might also see the following error in the log `404 service '...', method '...' not found`, to prevent these errors, keep the unsupported entities disabled.
+您可能还会在日志中看到以下错误 `404 service '...', method '...' not found`，为避免这些错误，请保持不支持的功能的实体处于禁用状态。
 
-All possibly unsupported entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+所有可能不受支持的实体默认均为[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Reboot button
+### 重启按钮
 
-Button entity to restart the router.
+用于重启路由器的按钮实体。
 
-### Update entity
+### 更新实体
 
-Update entity to view current and latest firmware version, and install the latest firmware of the router.
+用于查看当前和最新固件版本，并安装路由器最新固件的更新实体。
 
-### Traffic meter data
+### 流量统计数据
 
-The total and average amount of downloaded/uploaded data through the router can be tracked per day/week/month.
-In order for these entities to display the data (instead of 0), the "Traffic Meter" should be enabled in the router settings.
-Enable the `Traffic Meter` switch entity and turn it on.
+通过路由器下载/上传数据的总量和平均量可以按天/周/月进行跟踪。
+为了让这些实体显示数据（而不是 0），需要在路由器设置中启用“流量统计”（Traffic Meter）。
+启用 `Traffic Meter` 开关实体并将其打开。
 
-### Router feature switches
+### 路由器功能开关
 
-The following router features can be turned on/off, and the status can be read:
+以下路由器功能可以打开/关闭，并且可以读取其状态：
 
-- Access Control
-- Traffic Meter
-- Parental Control
-- Quality of Service
-- 2.4G Guest Wifi
-- 5G Guest Wifi
+- 访问控制（Access Control）
+- 流量统计（Traffic Meter）
+- 家长控制（Parental Control）
+- 服务质量（Quality of Service）
+- 2.4G 访客 WiFi
+- 5G 访客 WiFi
 - Smart Connect
 
-### Speed test data
+### 测速数据
 
-The "Average Ping", "Downlink Bandwidth," and "Uplink Bandwidth" can be tracked by performing a speed test every 2 hours.
-If these sensor entities are enabled, they will first show previous results on integration load. The first new speed tests happens 2 hours after the integration loads.
-The speed test interval is chosen to be 2 hours not to put unnecessary load on the network and reduce data usage.
-When one or more of the three sensors is enabled, the speed tests will be performed. Note that this can cause high data usage depending on your internet connection speed which might be relevant when using metered/limited networks.
+通过每 2 小时执行一次测速，可以跟踪“平均 Ping”、“下行带宽”和“上行带宽”。
+如果启用了这些传感器实体，它们在集成加载时会首先显示之前的结果。第一次新的测速会在集成加载 2 小时后进行。
+测速间隔选择为 2 小时，是为了不给网络带来不必要的负载并减少数据使用量。
+当三个传感器中的一个或多个被启用时，就会执行测速。请注意，根据您的互联网连接速度，这可能会导致较高的数据使用量，在使用按流量计费/受限网络时可能需要留意这一点。
 
-### Ethernet link status
+### 以太网链路状态
 
-The Ethernet link status sensor indicates if the router is currently able to connect to the internet.
+以太网链路状态传感器指示路由器当前是否能够连接到互联网。
 
-### Utilization sensors
+### 使用率传感器
 
-CPU and memory utilization sensors in percentage of available resources of the router.
+以路由器可用资源的百分比显示的 CPU 和内存使用率传感器。
 
-## Connected device entities
+## 已连接设备的实体
 
-For each device connected to the NETGEAR router the following entities will be available:
+对于连接到 NETGEAR 路由器的每台设备，将提供以下实体：
 
-### Device tracker
+### 设备跟踪器
 
-Displays if the device is currently connected to the router (Home) or not (Away).
+显示该设备当前是否连接到路由器（在家/Home）或未连接（离开/Away）。
 
-### Allowed on Network
+### 允许接入网络
 
-Switch that lets you Allow or Block a device on the Network.
-For this entity to actually Block the device, "Access Control" needs to be turned on in the Router settings.
-Enable the `Access Control` switch entity and turn it on.
+允许您在网络中允许或阻止某台设备的开关。
+要使此实体真正阻止该设备，需要在路由器设置中打开“访问控制”（Access Control）。
+启用 `Access Control` 开关实体并将其打开。
 
-### Signal strength
+### 信号强度
 
-Displays the wifi signal strength of the device.
+显示该设备的 WiFi 信号强度。
 
-### Link rate
+### 链路速率
 
-Displays the current link rate of the device indicating the maximum possible data speed with the current connection.
+显示该设备当前的链路速率，表示当前连接下的最大可能数据速度。
 
-### Link type
+### 链路类型
 
-Displays the current link type: wired, 2.4GHz or 5GHz.
+显示当前的链路类型：有线、2.4GHz 或 5GHz。
 
-## Troubleshooting
+## 故障排除
 
-- If you get a "Connection or login error" when trying to set up the NETGEAR integration, please try using the IP address of the router (often "192.168.1.1") as host instead of the default "routerlogin.net".
+- 如果在尝试设置 NETGEAR 集成时出现“连接或登录错误”，请尝试使用路由器的 IP 地址（通常为“192.168.1.1”）作为主机，而不是默认的“routerlogin.net”。

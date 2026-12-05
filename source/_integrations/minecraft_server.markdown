@@ -1,144 +1,144 @@
 ---
-description: Instructions on how to integrate a Minecraft server into Home Assistant.
+description: 有关如何将 Minecraft 服务器集成到 Home Assistant 的说明。
 ha_release: 0.106
 ha_domain: minecraft_server
 ---
 
-[Minecraft](https://www.minecraft.net/en-us) is a sandbox video game developed by Mojang Studios. Minecraft servers allow players to play the game online or via a local area network with other players. The **Minecraft Server** integration lets you retrieve information from a Minecraft server within Home Assistant. It supports **Legacy Java Edition**, **Java Edition** and **Bedrock Edition** servers.
+[Minecraft](https://www.minecraft.net/en-us) 是由 Mojang Studios 开发的一款沙盒视频游戏。Minecraft 服务器允许玩家通过互联网或局域网与其他玩家一起游戏。**Minecraft Server** 集成可让您在 Home Assistant 中从 Minecraft 服务器获取信息。它支持 **Legacy Java Edition**、**Java Edition** 和 **Bedrock Edition** 服务器。
 
-## Use cases
+## 使用场景
 
-- Monitor whether a Minecraft server is online and responding.
-- Track player counts and server capacity.
-- Check which version a server is running.
-- Trigger automations when a server goes offline or when a player joins or leaves.
+- 监控 Minecraft 服务器是否在线并正常响应。
+- 跟踪玩家数量和服务器容量。
+- 查看服务器运行的版本。
+- 当服务器离线或玩家加入、离开时触发自动化。
 
-## Prerequisites
+## 前提条件
 
-- Minecraft Java Edition servers must be beta version 1.8+ or release version 1.0+.
-- Minecraft Java Edition servers with release version 1.16+ must set the configuration parameter `enable-status` to `true` in the server configuration file (`server.properties`).
+- Minecraft Java Edition 服务器必须是 beta 版本 1.8+ 或正式版本 1.0+。
+- 正式版本 1.16+ 的 Minecraft Java Edition 服务器必须在服务器配置文件（`server.properties`）中将配置参数 `enable-status` 设置为 `true`。
 
 {% include integrations/config_flow.md %}
 
-During setup you will be prompted to select the **server edition** and to enter the **server address**.
+在设置过程中，系统会提示您选择**服务器版本类型**并输入**服务器地址**。
 
-### Server edition
+### 服务器版本类型
 
-The **server edition** decides which protocol has to be used to retrieve the status information from the server. Choose one of the following options:
+**服务器版本类型**决定了从服务器获取状态信息时使用哪种协议。请从以下选项中选择一个：
 
-- **Legacy Java Edition**: Java Edition version beta 1.8 through release version 1.6.4
-- **Java Edition**: Java Edition release version 1.7+
-- **Bedrock Edition**: All Bedrock Edition versions
-
-{% note %}
-Default is **Java Edition**.
-{% endnote %}
-
-### Server address
-
-The **server address** is a combination of the hostname and the port, where the port is optional. For SRV records, the port is automatically extracted. For all other cases the default port (25565 for Java Edition and 19132 for Bedrock Edition) is used, if the port is omitted. Here are some server address examples:
-
-- **SRV record**: `hypixel.net`
-- **Hostname**: `mc.hypixel.net:25565` or `mc.hypixel.net`
-- **IP address**: `192.168.0.123:19132` or `192.168.0.123`
+- **Legacy Java Edition**：Java Edition beta 1.8 至正式版本 1.6.4
+- **Java Edition**：Java Edition 正式版本 1.7+
+- **Bedrock Edition**：所有 Bedrock Edition 版本
 
 {% note %}
-Default is `localhost:25565`.
+默认为 **Java Edition**。
 {% endnote %}
 
-## Supported functionality
+### 服务器地址
 
-This integration provides the following entities.
+**服务器地址**由主机名和端口组成，其中端口是可选的。对于 SRV 记录，端口会自动提取。对于其他情况，如果省略端口，则使用默认端口（Java Edition 为 25565，Bedrock Edition 为 19132）。以下是一些服务器地址示例：
 
-### Binary sensors
+- **SRV 记录**：`hypixel.net`
+- **主机名**：`mc.hypixel.net:25565` 或 `mc.hypixel.net`
+- **IP 地址**：`192.168.0.123:19132` 或 `192.168.0.123`
 
-- **Connection status**
+{% note %}
+默认为 `localhost:25565`。
+{% endnote %}
 
-### Sensors
+## 支持的功能
 
-- **Latency**
-- **Version**
-- **Protocol version**
-- **Number of online players**
-  - Includes the player names list in the state attributes, if available. See [Known limitations](#known-limitations).
-- **Number of maximum players**
-- **World Message / Message of the Day (MOTD)**
+此集成提供以下实体。
 
-For Bedrock Edition servers, the following sensors are also provided:
+### 二进制传感器
 
-- **Edition**
-  - Minecraft Pocket Edition (MCPE) or Minecraft Education Edition (MCEE)
-- **Game mode**
-- **Map name**
+- **连接状态**
 
-## Automation examples
+### 传感器
 
-The easiest way to create automations is to import a ready-made blueprint and adjust it in the UI. The following examples cover common alerts and status updates for your Minecraft server.
+- **延迟**
+- **版本**
+- **协议版本**
+- **在线玩家数量**
+  - 如果可用，会在状态属性中包含玩家名称列表。请参阅[已知限制](#known-limitations)。
+- **最大玩家数量**
+- **世界消息 / 每日消息（MOTD）**
 
-If you want to build a custom automation instead:
+对于 Bedrock Edition 服务器，还提供以下传感器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Select **Create automation**.
-3. Choose a trigger such as **State** or **Numeric state**.
-4. Choose the relevant Minecraft server **entity**.
-5. Add any **conditions** and the **actions** you want to run.
+- **版本类型**
+  - Minecraft Pocket Edition（MCPE）或 Minecraft Education Edition（MCEE）
+- **游戏模式**
+- **地图名称**
 
-You can also start from a blueprint and customize it after importing it.
+## 自动化示例
 
-### Offline alert
+创建自动化的最简单方法是导入现成的蓝图，然后在 UI 中进行调整。以下示例涵盖了 Minecraft 服务器的常见警报和状态更新。
 
-Performs an action when your Minecraft server stays offline for a chosen duration.
-Includes an editable default action that can be customized or deleted in the UI.
+如果您想构建自定义自动化：
+
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 选择**创建自动化**。
+3. 选择一个触发器，例如**状态**或**数值状态**。
+4. 选择相关的 Minecraft 服务器**实体**。
+5. 添加您想要运行的任何**条件**和**动作**。
+
+您也可以从蓝图开始，在导入后对其进行自定义。
+
+### 离线警报
+
+当您的 Minecraft 服务器在所选时长内保持离线时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
 
 {% blueprint_example blueprint="minecraft_server/minecraft_server_offline_alert.yaml" %}
 
-### Latency alert
+### 延迟警报
 
-Performs an action when the Minecraft server latency exceeds a chosen threshold for a selected duration.
-Includes an editable default action that can be customized or deleted in the UI.
+当 Minecraft 服务器的延迟在所选时长内超过所选阈值时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
 
 {% blueprint_example blueprint="minecraft_server/minecraft_server_latency_alert.yaml" %}
 
-### Player count changed
+### 玩家数量变化
 
-Performs an action when the number of players online changes on your Minecraft server.
-Includes an editable default action that can be customized or deleted in the UI.
+当您的 Minecraft 服务器上在线玩家数量发生变化时执行动作。
+包含一个可编辑的默认动作，可以在 UI 中自定义或删除。
 
 {% blueprint_example blueprint="minecraft_server/minecraft_server_player_count_changed.yaml" %}
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} the configured Minecraft servers every 60 seconds to refresh their status information. If the servers cannot be reached, the relevant entities become unavailable and the connection status sensor goes off.
+此集成每 60 秒{% term polling 轮询 %}一次已配置的 Minecraft 服务器，以刷新其状态信息。如果无法访问服务器，相关实体将变为不可用，连接状态传感器将关闭。
 
-## Known limitations
+## 已知限制
 
-- Player names are only available on Java Edition servers with release version 1.7.2+.
+- 玩家名称仅在正式版本 1.7.2+ 的 Java Edition 服务器上可用。
 
-- Depending on the server, the player names list may not be shown completely. Some servers and plugins limit or completely hide this list or even replace the player names with fake ones to show some custom messages there.
+- 视服务器而定，玩家名称列表可能无法完整显示。某些服务器和插件会限制或完全隐藏此列表，甚至用虚假的玩家名称替换，以便在其中显示一些自定义消息。
 
-- Bedrock Edition servers do not support SRV record lookups.
+- Bedrock Edition 服务器不支持 SRV 记录查询。
 
-## Troubleshooting
+## 故障排除
 
-### The server is unreachable
+### 服务器无法访问
 
-#### Symptom: “Failed to connect to server” or the connection sensor stays off
+#### 症状：“无法连接到服务器”或连接传感器保持关闭
 
-When you set up the integration, the connection check fails or the connection sensor remains off.
+在设置集成时，连接检查失败，或连接传感器保持关闭。
 
-#### Description
+#### 描述
 
-This usually means the Minecraft server is not responding to status requests at all or not as expected.
+这通常意味着 Minecraft 服务器完全没有响应状态请求，或未按预期响应。
 
-#### Resolution
+#### 解决方法
 
-1. Verify the configured hostname or IP address and port are correct.
-2. If you use a hostname or SRV record, confirm that DNS resolves correctly.
-3. Check firewall and port-forwarding rules if the server is on another network.
-4. For Java Edition servers with release version 1.16+, confirm that the configuration parameter `enable-status` is set to `true` in the server configuration file (`server.properties`).
+1. 确认所配置的主机名或 IP 地址以及端口是否正确。
+2. 如果您使用主机名或 SRV 记录，请确认 DNS 解析正确。
+3. 如果服务器位于另一个网络中，请检查防火墙和端口转发规则。
+4. 对于正式版本 1.16+ 的 Java Edition 服务器，请确认在服务器配置文件（`server.properties`）中配置参数 `enable-status` 已设置为 `true`。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

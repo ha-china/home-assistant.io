@@ -1,13 +1,13 @@
 ---
-title: "RESTful Notifications"
-description: "Instructions on how to add RESTful notifications to Home Assistant."
+title: "RESTful 通知"
+description: "有关如何向 Home Assistant 添加 RESTful 通知的说明。"
 ha_release: 0.13
 ha_domain: rest
 ---
 
-The **RESTful Notifications** {% term integration %} allows you to deliver [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) notifications from Home Assistant to another party.
+**RESTful 通知**{% term integration %}集成允许您将 [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer) 通知从 Home Assistant 发送给另一方。
 
-To enable the REST notification in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用 REST 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -19,64 +19,64 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 resource:
-  description: The resource or endpoint that will receive the value.
+  description: 接收该值的资源或端点。
   required: true
   type: string
 method:
-  description: The method of the request. Valid options are `GET`, `POST` or `POST_JSON`.
+  description: 请求的方法。有效选项为 `GET`、`POST` 或 `POST_JSON`。
   required: false
   default: GET
   type: string
 verify_ssl:
-  description: Verify the SSL certificate of the endpoint.
+  description: 验证端点的 SSL 证书。
   required: false
   type: boolean
   default: true
 authentication:
-  description:  Type of the HTTP authentication. `basic` or `digest`.
+  description:  HTTP 身份验证的类型。`basic` 或 `digest`。
   required: false
   default: basic
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 headers:
-  description: The headers for the request.
+  description: 请求的标头。
   required: false
   type: string
 message_param_name:
-  description: Parameter name for the message.
+  description: 消息的参数名称。
   required: false
   default: message
   type: string
 title_param_name:
-  description: Parameter name for the title.
+  description: 标题的参数名称。
   required: false
   type: string
 target_param_name:
-  description: Parameter name for the target.
+  description: 目标的参数名称。
   required: false
   type: string
 data:
-  description: Dictionary of extra parameters to send to the resource.
+  description: 要发送到资源的额外参数字典。
   required: false
   type: string
 data:
-  description: Template dictionary of extra parameters to send to the resource.
+  description: 要发送到资源的额外参数模板字典。
   required: false
   type: template
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
 {% include integrations/using_templates.md %}

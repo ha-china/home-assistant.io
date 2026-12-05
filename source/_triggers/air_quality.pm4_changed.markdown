@@ -1,15 +1,15 @@
 ---
-title: "PM4 level changed"
+title: "PM4 水平变化"
 trigger: air_quality.pm4_changed
 domain: air_quality
-description: "Triggers when one or more PM4 levels change."
+description: "当一个或多个 PM4 水平发生变化时触发。"
 related_triggers:
   - air_quality.pm4_crossed_threshold
 ---
 
-The **PM4 level changed** trigger fires after the PM4 (particulate matter 4 micrometers or smaller) reading on one or more air quality sensors changes. PM4 particles come from sources like pollen, mold spores, dust, and certain industrial processes. They sit between the finer PM2.5 and the coarser PM10 range, giving you an additional view of the particles floating in your air. If you deal with seasonal allergies or live near a dusty road, tracking PM4 helps you spot irritants before your nose does.
+**PM4 水平变化**触发器在一个或多个空气质量传感器的 PM4（直径 4 微米或更小的颗粒物）读数发生变化后触发。PM4 颗粒来源于花粉、霉菌孢子、灰尘以及某些工业过程。它介于较细的 PM2.5 和较粗的 PM10 之间，为您提供了观察空气中悬浮颗粒的另一个视角。如果您受季节性过敏困扰，或住在多尘的道路附近，跟踪 PM4 能帮助您在鼻子察觉之前发现刺激物。
 
-Imagine your home office air purifier starting as soon as pollen counts rise on a spring afternoon, so you stay focused instead of reaching for tissues. Use this trigger to start filtration, log changes, or notify household members when PM4 readings change. Use the threshold type to filter which changes matter to your automation.
+想象一下，春日午后花粉浓度上升时，您家庭办公室的空气净化器立即启动，让您保持专注，而不是伸手去拿纸巾。使用此触发器来启动过滤、记录变化，或在 PM4 读数变化时通知家庭成员。使用阈值类型来筛选哪些变化对您的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Imagine your home office air purifier starting as soon as pollen counts rise on 
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm4_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm4_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,35 +40,35 @@ trigger: |
         number: 10
 {% endexample %}
 
-This fires whenever the office PM4 sensor reading changes to a value above 10 μg/m³. To fire on any change, use `type: any` and leave out `value`.
+只要办公室 PM4 传感器的读数变化为高于 10 μg/m³ 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³" %}
 
 {% include triggers/targets.md entity_type="PM4 sensor" example="sensor.living_room_pm4" %}
 
-## Good to know
+## 了解更多
 
-- PM4 fills the gap between PM2.5 and PM10 measurements, which is useful if your sensor reports this size range separately.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when PM4 crosses a specific concentration in one direction, use [PM4 level crossed threshold](/triggers/air_quality.pm4_crossed_threshold/) instead.
-- The threshold is in μg/m³. A sensor that reports PM4 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- PM4 填补了 PM2.5 与 PM10 测量之间的空白，如果您的传感器单独报告这一尺寸范围，这将非常有用。
+- 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 若只想在 PM4 沿某个方向越过特定浓度时做出反应，请改用 [PM4 水平越过阈值](/triggers/air_quality.pm4_crossed_threshold/)。
+- 阈值单位为 μg/m³。以其他单位报告 PM4 的传感器永远不会匹配。如果您使用实体作为阈值，该实体也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when office PM4 shifts
+### 自动化：办公室 PM4 变化时通知
 
-Allergy season and dusty days make it hard to focus when you work from home. This automation sends a notification when PM4 levels in your home office change to a value above 10 μg/m³, so you know exactly when to turn on the air purifier or crack a window.
+过敏季节和多尘的日子会让居家办公难以专注。此自动化会在家庭办公室的 PM4 水平变化为高于 10 μg/m³ 的值时发送通知，让您确切知道何时该打开空气净化器或开窗通风。
 
-- **Trigger**: PM4 level changed
-  - **Target**: Office PM4 sensor
-  - **Threshold type**: Above 10 μg/m³
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：PM4 水平变化
+  - **目标**：办公室 PM4 传感器
+  - **阈值类型**：高于 10 μg/m³
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for PM4 office notification" %}
 

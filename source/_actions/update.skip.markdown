@@ -1,34 +1,34 @@
 ---
-title: "Skip update"
+title: "跳过更新"
 action: update.skip
 domain: update
-description: "Marks a currently available update as skipped."
+description: "将当前可用的更新标记为已跳过。"
 related_actions:
   - update.install
   - update.clear_skipped
 ---
 
-Use this action to mark a currently available update as skipped, for example to hide an update you do not want to install yet.
+使用此动作将当前可用的更新标记为已跳过，例如隐藏一个你还不想安装的更新。
 
 {% include actions/ui_header.md %}
 
-To skip an update from an automation or a script:
+要从自动化或脚本中跳过更新：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the update you want to skip.
-6. From the actions shown for that target, select **Skip update**.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要跳过的更新。
+6. 在该目标显示的动作中，选择 **跳过更新**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `update.skip`. A basic example looks like this:
+在 YAML 中，此动作写作 `update.skip`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,33 +37,33 @@ action: |
     entity_id: update.my_light_bulb
 {% endexample %}
 
-This skips the currently available update for `update.my_light_bulb`.
+这将跳过 `update.my_light_bulb` 当前可用的更新。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除目标外没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- After you skip an update, the entity returns to the `off` state, which means there is no update available.
-- Skipping does not block installation. You can still install the latest version with the [Install update](/actions/update.install/) action.
-- When a newer version becomes available, the entity returns to the `on` state again.
+- 跳过更新后，实体会恢复为 `off` 状态，表示没有可用更新。
+- 跳过并不会阻止安装。你仍然可以使用[安装更新](/actions/update.install/)动作安装最新版本。
+- 当有更新的版本可用时，实体会再次恢复为 `on` 状态。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: skip an update automatically when it appears
+### 自动化：更新出现时自动跳过
 
-Skip updates for a specific device as soon as they appear, for example for a device you update manually.
+一旦某个特定设备的更新出现，就自动跳过它，例如你手动更新的设备。
 
-- **Trigger**: State changed: Update becomes available
-- **Action**: Skip update
-  - **Target**: Office router update
+- **触发器**：状态改变：更新变为可用
+- **动作**：跳过更新
+  - **目标**：办公室路由器更新
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

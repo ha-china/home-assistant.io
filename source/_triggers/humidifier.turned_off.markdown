@@ -1,49 +1,49 @@
 ---
-title: "Humidifier turned off"
+title: "加湿器已关闭"
 trigger: humidifier.turned_off
 domain: humidifier
-description: "Triggers when one or more humidifiers turn off."
+description: "在一个或多个加湿器关闭时触发。"
 related_triggers:
   - humidifier.turned_on
   - humidifier.started_humidifying
   - humidifier.started_drying
 ---
 
-The **Humidifier turned off** trigger fires after a humidifier {% term entity %} turns off. Use it to react the moment the device shuts down, whether it was switched off manually, by a schedule, or because the target humidity was met and the device powered down automatically.
+**加湿器已关闭**触发器在加湿器{% term entity %}关闭后触发。使用它可以在设备关机的瞬间做出反应，无论是手动关闭、按计划关闭，还是因为达到目标湿度后设备自动断电。
 
-When you target more than one humidifier, the **Trigger when** option controls when it fires. You can have it fire the first time any targeted humidifier turns off, only after all targeted humidifiers have turned off, or every single time any of them turn off.
+当你针对多个加湿器时，**触发时机**选项控制触发器何时触发。你可以让它在任意一个目标加湿器首次关闭时触发，仅在所有目标加湿器都已关闭后触发，或者在它们中任意一个关闭的每次都触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Humidifier turned off** in an automation:
+要在自动化中使用**加湿器已关闭**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Humidifier turned off**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple humidifiers are targeted.
-7. Under **For at least**, set how long the humidifier must stay off before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你要监控的对象。在**按目标**下（参见[目标](#targets)），选择加湿器所在的区域（比如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**加湿器已关闭**。
+6. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制针对多个加湿器时触发器的行为。
+7. 在**至少持续**下，设置加湿器必须保持关闭多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted humidifier turns off.
-    - **First**: fires only when the first of a group turns off.
-    - **All**: fires only after every targeted humidifier is off.
+    - **每个**（默认）：任意一个目标加湿器关闭时都会触发。
+    - **首个**：仅当一组中的第一个关闭时触发。
+    - **全部**：仅在所有目标加湿器都关闭后触发。
   required: false
 For at least:
-  description: How long the humidifier must stay off before the trigger fires. Default is `0` (fires immediately).
+  description: 加湿器必须保持关闭多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Humidifier turned off** is referred to as `humidifier.turned_off`. A basic example looks like this:
+在 YAML 中，**加湿器已关闭**写作 `humidifier.turned_off`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -52,24 +52,24 @@ trigger: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This fires every time `humidifier.bedroom` transitions from on to off.
+每当 `humidifier.bedroom` 从开启状态转换为关闭状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted humidifier turns off.
-    - `first`: fires only when the first of a group turns off.
-    - `all`: fires only after every targeted humidifier is off.
+    - `each`（默认）：任意一个目标加湿器关闭时都会触发。
+    - `first`：仅当一组中的第一个关闭时触发。
+    - `all`：仅在所有目标加湿器都关闭后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the humidifier must stay off before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the humidifier has stayed off for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持关闭 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,29 +79,29 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when a humidifier transitions from a known, valid state. Transitions from the **Unavailable** or **Unknown** state to off do not count.
-- To react to the opposite transition, use [Humidifier turned on](/triggers/humidifier.turned_on/).
-- Pair **Humidifier turned off** with the `all` behavior to do something only after every humidifier in an area has stopped. For example, send a single notification when all humidifiers in the house are off.
+- 触发器仅在加湿器从已知的有效状态转换时触发。从**不可用**或**未知**状态转换为关闭不计入。
+- 要对相反的转换做出反应，请使用[加湿器已开启](/triggers/humidifier.turned_on/)。
+- 将**加湿器已关闭**与 `all` 行为结合使用，可以仅在某个区域中的所有加湿器都停止后才执行操作。例如，当家中所有加湿器都关闭时发送一条通知。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send an alert when the bedroom humidifier turns off unexpectedly
+### 自动化：卧室加湿器意外关闭时发送提醒
 
-If the bedroom humidifier turns off during the night, send a notification so you can check whether it ran out of water or was switched off by accident.
+如果卧室加湿器在夜间关闭，发送通知以便你检查是水用完了还是被误关了。
 
-- **Trigger**: Humidifier turned off
-  - **Target**: Bedroom humidifier
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Condition**: Time is between 22:00 and 07:00
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：加湿器已关闭
+  - **目标**：卧室加湿器
+  - **触发时机**：每个
+  - **至少持续**：00:00:00
+- **条件**：时间在 22:00 到 07:00 之间
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an overnight humidifier-off alert" %}
+{% details "夜间加湿器关闭提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -127,18 +127,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the fan when the last humidifier stops
+### 自动化：最后一个加湿器停止时关闭风扇
 
-When all humidifiers in the house turn off, turn off the ventilation fan as well, since there is nothing left to support.
+当家中所有加湿器都关闭时，同时关闭通风风扇，因为已经没有需要支持的对象了。
 
-- **Trigger**: Humidifier turned off
-  - **Target**: All humidifiers (by label)
-  - **Trigger when**: All
-  - **For at least**: 00:00:00
-- **Action**: Turn off fan
-  - **Target**: Ventilation
+- **触发器**：加湿器已关闭
+  - **目标**：所有加湿器（按标签）
+  - **触发时机**：全部
+  - **至少持续**：00:00:00
+- **动作**：关闭风扇
+  - **目标**：通风
 
-{% details "YAML example for turning off the fan when all humidifiers stop" %}
+{% details "所有加湿器停止时关闭风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

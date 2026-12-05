@@ -1,62 +1,62 @@
 ---
-title: "Remove clients from the UniFi Network"
+title: "从 UniFi Network 中移除客户端"
 action: unifi.remove_clients
 domain: unifi
-description: "Cleans up short-lived clients from the UniFi Network application."
+description: "清理 UniFi Network 应用程序中短暂存在的客户端。"
 related_actions:
   - unifi.reconnect_client
 ---
 
-Use this action to clean up clients that briefly connected to your UniFi Network application, for example to keep your client list tidy after visitors or passing devices show up. It removes clients that only appeared for a short time and that you have not given a name or fixed address.
+使用此动作清理短暂连接到您的 UniFi Network 应用程序的客户端，例如在访客或路过设备出现后保持客户端列表整洁。它会移除仅出现很短时间、且您未为其设置名称或固定地址的客户端。
 
-A client is removed only when both of the following are true:
+只有同时满足以下两个条件时，客户端才会被移除：
 
-- The time between when it was first seen and last seen is less than 15 minutes.
-- It has no fixed IP address, hostname, or name configured.
+- 首次被发现与最后一次被发现之间的时间少于 15 分钟。
+- 未配置固定 IP 地址、主机名或名称。
 
 {% include actions/ui_header.md %}
 
-To remove short-lived clients from an automation or a script:
+要在自动化或脚本中移除短暂存在的客户端：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **UniFi Network: Remove clients from the UniFi Network**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中搜索并选择 **UniFi Network: Remove clients from the UniFi Network**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifi.remove_clients`. A basic example looks like this:
+在 YAML 中，此动作引用为 `unifi.remove_clients`。一个基本示例如下：
 
 {% example %}
 action: |
   action: unifi.remove_clients
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
-## Good to know
+## 了解更多
 
-- Clients you have named or given a fixed IP address or hostname are never removed.
-- The action runs across every loaded UniFi Network application you have set up in Home Assistant.
+- 您已命名或已设置固定 IP 地址或主机名的客户端永远不会被移除。
+- 此动作会在您在 Home Assistant 中设置的所有已加载的 UniFi Network 应用程序上运行。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tidy up short-lived clients every week
+### 自动化：每周清理短暂存在的客户端
 
-Run the cleanup on a schedule so your client list stays manageable over time.
+按计划运行清理，使您的客户端列表长期保持易于管理。
 
-- **Trigger**: Time: Sunday at 03:00
-- **Action**: UniFi Network: Remove clients from the UniFi Network
+- **触发器**：时间：周日 03:00
+- **动作**：UniFi Network: Remove clients from the UniFi Network
 
 {% details "Show example YAML" %}
 

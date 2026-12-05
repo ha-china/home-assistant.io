@@ -1,39 +1,39 @@
 ---
-title: "Navigate to destination"
+title: "导航到目的地"
 action: tesla_fleet.navigate_to_destination
 domain: tesla_fleet
-description: "Sets the vehicle's navigation to an address, place name, or map link."
+description: "将车辆的导航设置为一个地址、地点名称或地图链接。"
 related_actions:
   - tesla_fleet.navigate_to_coordinates
 ---
 
-The **Navigate to destination** action sends an address, place name, or map link to your Tesla vehicle's navigation, the same as sharing a location to the car from your phone.
+**导航到目的地**动作会向您的 Tesla 车辆的导航发送一个地址、地点名称或地图链接，效果与从手机向汽车分享位置相同。
 
 {% include actions/ui_header.md %}
 
-To send a destination from an automation or a script:
+要从自动化或脚本发送目的地：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tesla Fleet: Navigate to destination**.
-6. Select the **Vehicle** to send the destination to.
-7. Enter the **Destination**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Tesla Fleet: Navigate to destination**。
+6. 选择要发送目的地的 **Vehicle**。
+7. 输入 **Destination**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to send the destination to.
+  description: 要发送目的地的车辆。
 Destination:
-  description: The address, place name, or map link to navigate to.
+  description: 要导航到的地址、地点名称或地图链接。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tesla_fleet.navigate_to_destination`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tesla_fleet.navigate_to_destination`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,38 +43,38 @@ action: |
     destination: "1600 Amphitheatre Parkway, Mountain View, CA"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to send the destination to.
+    要发送目的地的车辆的 ID。
   required: true
   type: string
 destination:
   description: >
-    The address, place name, or map link to navigate to.
+    要导航到的地址、地点名称或地图链接。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The vehicle is woken up if needed, and the **Vehicle Commands** scope is required.
+- 如有需要，车辆会被唤醒，并且需要 **Vehicle Commands** 权限范围。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: navigate to your next appointment
+### 自动化：导航到您的下一个日程
 
-Half an hour before a calendar event starts, send the event's location to the car.
+在日历事件开始前半小时，将事件的位置发送到汽车。
 
-- **Trigger**: Calendar: 30 minutes before an event starts
-- **Condition**: The event has a location
-- **Action**: Navigate to destination, with the event's location
+- **触发器**：Calendar: 事件开始前 30 分钟
+- **条件**：事件有位置信息
+- **动作**：导航到目的地，使用事件的位置
 
-{% details "YAML example for navigating to your next appointment" %}
+{% details "导航到下一个日程的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -96,14 +96,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a destination from your dashboard
+### 自动化：从仪表盘发送目的地
 
-Type a destination into a text field on your dashboard and send it to the car. The text field is an [input text](/integrations/input_text/) {% term helper %} that you create separately.
+在仪表盘的文本输入框中输入目的地并发送到汽车。该文本输入框是您单独创建的 [input text](/integrations/input_text/) {% term helper %}（辅助元素）。
 
-- **Trigger**: Input text: the value changes
-- **Action**: Navigate to destination, with the new value
+- **触发器**：Input text: 值发生变化
+- **动作**：导航到目的地，使用新值
 
-{% details "YAML example for sending a destination from your dashboard" %}
+{% details "从仪表盘发送目的地的 YAML 示例" %}
 
 {% example %}
 automation: |

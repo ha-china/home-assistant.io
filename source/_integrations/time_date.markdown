@@ -1,70 +1,70 @@
 ---
-description: Instructions on how to create time and the date sensors within Home Assistant.
+description: 在 Home Assistant 中创建时间和日期传感器的说明。
 ha_release: pre 0.7
 ha_domain: time_date
 ---
 
-The **Time & Date** {% term integration %} provides sensors for the current date or time in different formats. All values are based on the time zone configured under {% my general title="**Settings** > **System** > **General**" %}.
+**Time & Date** {% term integration %} 集成提供以不同格式显示当前日期或时间的传感器。所有数值均基于在 {% my general title="**Settings** > **System** > **General**" %} 中配置的时区。
 
 {% include integrations/config_flow.md %}
 
-## Configuration options
+## 配置选项
 
-During setup, select the sensor type. The integration creates one sensor in the selected format.
+在设置过程中，选择传感器类型。该集成会以所选格式创建一个传感器。
 
 {% configuration_basic %}
 Sensor type:
-  description: "The date, time, or date and time sensor with data in a given format."
+  description: "以给定格式提供数据的日期、时间或日期时间传感器。"
 {% endconfiguration_basic %}
 
-The available options are:
+可用选项包括：
 
-- **Time**: The current local time, for example, `14:30`.
-- **Date**: The current date, for example, `2026-04-12`.
-- **Date & Time**: The current date and time, for example, `2026-04-12, 14:30`.
-- **Date & Time (UTC)**: The current date and time in UTC, for example, `2026-04-12, 12:30`.
-- **Date & Time (ISO)**: The current date and time in ISO 8601 format, for example, `2026-04-12T14:30:00`.
-- **Time & Date**: The current time and date (reversed order), for example, `14:30, 2026-04-12`.
-- **Time (UTC)**: The current time in UTC, for example, `12:30`.
+- **Time**：当前本地时间，例如 `14:30`。
+- **Date**：当前日期，例如 `2026-04-12`。
+- **Date & Time**：当前日期和时间，例如 `2026-04-12, 14:30`。
+- **Date & Time (UTC)**：UTC 格式的当前日期和时间，例如 `2026-04-12, 12:30`。
+- **Date & Time (ISO)**：ISO 8601 格式的当前日期和时间，例如 `2026-04-12T14:30:00`。
+- **Time & Date**：当前时间和日期（顺序相反），例如 `14:30, 2026-04-12`。
+- **Time (UTC)**：UTC 格式的当前时间，例如 `12:30`。
 
-## Supported functionality
+## 支持的功能
 
-The **Time & Date** integration provides the following entity.
+**Time & Date** 集成提供以下实体。
 
-### Sensor
+### 传感器
 
-Depending on the sensor type selected during configuration, one of the following sensors is available.
+根据配置期间选择的传感器类型，可以使用以下传感器之一。
 
 - **Time**
-  - **Description**: The current local time, in the format `HH:MM`.
+  - **描述**：当前本地时间，格式为 `HH:MM`。
 - **Date**
-  - **Description**: The current date, in the format `YYYY-MM-DD`.
+  - **描述**：当前日期，格式为 `YYYY-MM-DD`。
 - **Date & Time**
-  - **Description**: The current date and time, in the format `YYYY-MM-DD, HH:MM`.
+  - **描述**：当前日期和时间，格式为 `YYYY-MM-DD, HH:MM`。
 - **Date & Time (UTC)**
-  - **Description**: The current date and time in UTC, in the format `YYYY-MM-DD, HH:MM`.
+  - **描述**：UTC 格式的当前日期和时间，格式为 `YYYY-MM-DD, HH:MM`。
 - **Date & Time (ISO)**
-  - **Description**: The current date and time, in the ISO 8601 format `YYYY-MM-DDTHH:MM:SS`.
+  - **描述**：ISO 8601 格式 `YYYY-MM-DDTHH:MM:SS` 的当前日期和时间。
 - **Time & Date**
-  - **Description**: The current time and date (reversed order), in the format `HH:MM, YYYY-MM-DD`.
+  - **描述**：当前时间和日期（顺序相反），格式为 `HH:MM, YYYY-MM-DD`。
 - **Time (UTC)**
-  - **Description**: The current time in UTC, in the format `HH:MM`.
+  - **描述**：UTC 格式的当前时间，格式为 `HH:MM`。
 
-You can display the data of the sensor entity in a dashboard view by following the [instructions on how to add a card from a view](/dashboards/cards/#to-add-a-card-from-a-view).
+您可以按照[从视图添加卡片的说明](/dashboards/cards/#to-add-a-card-from-a-view)，在仪表盘视图中显示传感器实体的数据。
 
-## Data updates
+## 数据更新
 
-Sensors that include the time update every minute. The date-only sensor updates each day at midnight.
+包含时间的传感器每分钟更新一次。仅日期的传感器每天午夜更新一次。
 
 <p class='img'>
   <img src='/images/screenshots/time_date.png' />
 </p>
 
-## Creating a custom time and date sensor
+## 创建自定义时间和日期传感器
 
-If you want a sensor with a custom date or time format, you can create a [template sensor](/integrations/template/) in your {% term "`configuration.yaml`" %} file. The example below uses the sensor created using the **Date & Time (ISO)** sensor type as the source and reformats it with [`timestamp_custom()`](/template-functions/timestamp_custom/) using standard [Python datetime formatting](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-behavior).
+如果您想要一个具有自定义日期或时间格式的传感器，可以在 {% term "`configuration.yaml`" %} 文件中创建一个[模板传感器](/integrations/template/)。下面的示例使用通过 **Date & Time (ISO)** 传感器类型创建的传感器作为数据源，并使用 [`timestamp_custom()`](/template-functions/timestamp_custom/) 以标准 [Python datetime 格式化](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-behavior)对其进行重新格式化。
 
-Add the following to your {% term "`configuration.yaml`" %}:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 中：
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -79,8 +79,8 @@ template:
         icon: "mdi:calendar-clock"
 ```
 
-This requires the **Date & Time (ISO)** sensor type to be set up in this integration.
+这需要在此集成中设置 **Date & Time (ISO)** 传感器类型。
 
-## More time-related resources
+## 更多与时间相关的资源
 
-For more information about using time related variables and sensors in templates, see the template function reference for [`today_at`](/template-functions/today_at/), [`now`](/template-functions/now/), and [`as_timestamp`](/template-functions/as_timestamp/).
+有关在模板中使用与时间相关的变量和传感器的更多信息，请参阅 [`today_at`](/template-functions/today_at/)、[`now`](/template-functions/now/) 和 [`as_timestamp`](/template-functions/as_timestamp/) 的模板函数参考。

@@ -1,38 +1,38 @@
 ---
-title: "Button"
+title: "按钮"
 action: webostv.button
 domain: webostv
-description: "Simulates a button press on the remote of an LG webOS TV."
+description: "模拟按下 LG webOS 电视遥控器上的按钮。"
 related_actions:
   - webostv.command
   - webostv.select_sound_output
 ---
 
-Use this action to simulate a press of a button on the remote of your LG webOS TV. This is handy when you want to navigate the on-screen menus from an automation or script, for example to open the home menu or move the selection with the arrow keys.
+使用此动作可以模拟按下 LG webOS 电视遥控器上的按钮。当您想通过自动化或脚本操作屏幕上的菜单时，这非常方便，例如打开主菜单或使用方向键移动选择。
 
 {% include actions/ui_header.md %}
 
-To press a button from an automation or a script:
+在自动化或脚本中按下按钮：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LG webOS TV: Button**.
-6. In **Entity**, select the TV you want to control.
-7. Set the **Button** you want to press.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LG webOS TV: Button**。
+6. 在 **Entity** 中，选择您要控制的电视。
+7. 设置您要按下的 **Button**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Button:
-  description: "The name of the button to press. Known values are: LEFT, RIGHT, DOWN, UP, HOME, MENU, BACK, ENTER, DASH, INFO, ASTERISK, CC, EXIT, MUTE, RED, GREEN, BLUE, YELLOW, VOLUMEUP, VOLUMEDOWN, CHANNELUP, CHANNELDOWN, PLAY, PAUSE, NETFLIX, GUIDE, AMAZON, and 0 to 9. Other buttons supported by your TV may also work."
+  description: "要按下的按钮名称。已知值包括：LEFT、RIGHT、DOWN、UP、HOME、MENU、BACK、ENTER、DASH、INFO、ASTERISK、CC、EXIT、MUTE、RED、GREEN、BLUE、YELLOW、VOLUMEUP、VOLUMEDOWN、CHANNELUP、CHANNELDOWN、PLAY、PAUSE、NETFLIX、GUIDE、AMAZON 以及 0 到 9。您的电视支持的其他按钮也可能有效。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `webostv.button`. A basic example looks like this:
+在 YAML 中，此动作引用为 `webostv.button`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,23 +43,23 @@ action: |
     button: "HOME"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 button:
-  description: "The name of the button to press. Known values are: LEFT, RIGHT, DOWN, UP, HOME, MENU, BACK, ENTER, DASH, INFO, ASTERISK, CC, EXIT, MUTE, RED, GREEN, BLUE, YELLOW, VOLUMEUP, VOLUMEDOWN, CHANNELUP, CHANNELDOWN, PLAY, PAUSE, NETFLIX, GUIDE, AMAZON, and 0 to 9. Other buttons supported by your TV may also work."
+  description: "要按下的按钮名称。已知值包括：LEFT、RIGHT、DOWN、UP、HOME、MENU、BACK、ENTER、DASH、INFO、ASTERISK、CC、EXIT、MUTE、RED、GREEN、BLUE、YELLOW、VOLUMEUP、VOLUMEDOWN、CHANNELUP、CHANNELDOWN、PLAY、PAUSE、NETFLIX、GUIDE、AMAZON 以及 0 到 9。您的电视支持的其他按钮也可能有效。"
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" entity_type="LG webOS TV" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one TV. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在用户界面中，此动作使用 **Entity** 字段而不是目标。在那里，您可以选择一台电视。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Edit in YAML**。
 
-## Good to know
+## 了解更多
 
-- The button names match the keys on the TV remote. The list above covers the commonly known buttons, but your TV may accept other button names as well.
-- To send a generic command to the TV instead of a button press, use the [Command](/actions/webostv.command/) action.
+- 按钮名称与电视遥控器上的按键相对应。上面的列表涵盖了常见的按钮，但您的电视可能也接受其他按钮名称。
+- 要向电视发送通用命令而不是按下按钮，请使用 [Command](/actions/webostv.command/) 动作。
 
 {% include actions/stuck.md %}
 

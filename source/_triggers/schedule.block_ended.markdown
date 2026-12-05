@@ -1,43 +1,43 @@
 ---
-title: "Schedule block ended"
+title: "日程块结束"
 trigger: schedule.block_ended
 domain: schedule
-description: "Triggers when a schedule block ends."
+description: "在日程块结束时触发。"
 related_triggers:
   - schedule.block_started
 ---
 
-The **Schedule block ended** trigger is useful when you want something to happen as soon as a scheduled time block finishes. Use it to turn something off at the end of a routine, or to wait until a schedule has been inactive for a while before continuing.
+当你希望在计划时间段一结束就执行某些操作时，**日程块结束**触发器非常有用。可以用它在例程结束时关闭某个设备，或者等待日程一段时间不活动后再继续执行。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the schedule you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Schedule block ended**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the schedule must stay inactive before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 选择要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择要监控的日程。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择 **日程块结束**。
+6. 在 **触发条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**、**第一个** 或 **全部**。
+7. 在 **至少持续** 下，设置日程必须保持不活动多长时间后触发器才会触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple schedules are targeted, controls whether the trigger fires for **Each** schedule, only the **First** schedule, or after **All** targeted schedules end a block.
+  description: 当目标为多个日程时，控制触发器是为**每个**日程触发、仅为**第一个**日程触发，还是在**全部**目标日程都结束一个块后触发。
   required: false
   default: Each
 For at least:
-  description: How long the schedule must stay inactive before the trigger fires.
+  description: 日程必须保持不活动多长时间后触发器才会触发。
   required: false
   default: 00:00:00
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `schedule.block_ended`. A basic example looks like this:
+在 YAML 中，此触发器写作 `schedule.block_ended`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -48,18 +48,18 @@ trigger: |
     for: "00:30:00"
 {% endexample %}
 
-This fires when `schedule.focus_time` has been inactive for 30 minutes.
+当 `schedule.focus_time` 已保持不活动 30 分钟时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple schedules are targeted, controls whether the trigger fires for `each`, `first`, or `all`.
+  description: 当目标为多个日程时，控制触发器是为 `each`、`first` 还是 `all` 触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the schedule must stay inactive before the trigger fires. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 日程必须保持不活动多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,26 +69,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- A schedule in the `unknown` or `unavailable` state does not trigger this automation.
-- If another schedule block starts before the **For at least** time finishes, the timer resets.
-- To react when a schedule block starts instead, use [Schedule block started](/triggers/schedule.block_started/).
+- 处于 `unknown` 或 `unavailable` 状态的日程不会触发此自动化。
+- 如果在 **至少持续** 时间结束前另一个日程块开始，计时器将重置。
+- 若要在日程块开始时做出反应，请使用[日程块开始](/triggers/schedule.block_started/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the heater when the office schedule ends
+### 自动化：办公室日程结束时关闭加热器
 
-If you use a schedule to define office hours, you can turn off a space heater as soon as that schedule block finishes.
+如果你使用日程来定义办公时间，可以在该日程块一结束就关闭取暖器。
 
-- **Trigger**: Schedule block ended
-  - **Target**: Office heating schedule
-- **Action**: Turn off switch
-  - **Target**: Office heater
+- **触发器**：日程块结束
+  - **目标**：办公室供暖日程
+- **动作**：关闭开关
+  - **目标**：办公室加热器
 
-{% details "YAML example for turning off the heater when the office schedule ends" %}
+{% details "办公室日程结束时关闭加热器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,17 +105,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder if the quiet-time schedule has been off for 15 minutes
+### 自动化：安静时段结束 15 分钟后发送提醒
 
-If a quiet period has ended and stayed inactive for a while, you can send yourself a reminder that the room is ready to use again.
+如果安静时段已结束并保持不活动一段时间，你可以给自己发送一条提醒，告知房间可以重新使用了。
 
-- **Trigger**: Schedule block ended
-  - **Target**: Quiet-time schedule
-  - **For at least**: 00:15:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：日程块结束
+  - **目标**：安静时段日程
+  - **至少持续**：00:15:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for sending a reminder after quiet time has ended" %}
+{% details "安静时段结束后发送提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

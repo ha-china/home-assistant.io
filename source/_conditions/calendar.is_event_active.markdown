@@ -1,37 +1,37 @@
 ---
-title: "Calendar event is active"
+title: "日历事件进行中"
 condition: calendar.is_event_active
 domain: calendar
-description: "Tests if one or more calendars have an active event."
+description: "测试一个或多个日历是否有正在进行的事件。"
 ---
 
-The **Calendar event is active** condition passes when a calendar {% term entity %} has an active event. Use it to gate an automation so it only runs when a specific calendar event has started and not yet ended.
+当某个日历{% term entity %}有正在进行的事件时，**日历事件进行中**（Calendar event is active）条件通过。使用它可以限制自动化，使其仅在特定日历事件已开始且尚未结束时运行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Calendar event is active**.
-5. Under **Targets**, select a calendar entity, an area, a floor, or a label.
-6. If you selected more than one target, under **Condition passes if**, pick **Any** or **All**.
-7. Under **For at least**, set how long the event must be active before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **日历事件进行中**。
+5. 在 **目标** 下，选择一个日历实体、区域、楼层或标签。
+6. 如果选择了多个目标，在 **条件通过条件** 下选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置事件必须处于活动状态多长时间后条件才通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple calendars are targeted, controls how results combine. Pick **Any** to pass if at least one targeted calendar has an active event, or **All** to pass only when every calendar has an active event.
+  description: 当目标为多个日历时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标日历有正在进行的事件即通过，选择 **全部** 表示只有所有日历都有正在进行的事件才通过。
 For at least:
-  description: How long the event must be active before the condition passes. The default is `0` hours, `00` minutes and `00` seconds.
+  description: 事件必须处于活动状态多长时间后条件才通过。默认为 `0` 小时、`00` 分钟和 `00` 秒。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `calendar.is_event_active`. A basic example looks like this:
+在 YAML 中，此条件写作 `calendar.is_event_active`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -40,20 +40,20 @@ condition: |
     entity_id: calendar.my_calendar
 {% endexample %}
 
-This passes when an event of `calendar.my_calendar` is active.
+当 `calendar.my_calendar` 的事件正在进行时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple calendars are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个日历时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the event must be active before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    事件必须处于活动状态多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,17 +65,17 @@ for:
 
 {% include conditions/more_examples.md %}
 
-### Automation: send reminder for a sunset run if no calendar event is active
+### 自动化：当没有日历事件进行时，发送日落跑步提醒
 
-Half an hour before sunset, if there is not an active event in the calendar, this automation sends a notification to the mobile phone with a reminder to go for a sunset run.
+在日落前半小时，如果日历中没有正在进行的事件，此自动化会向手机发送通知，提醒去进行日落跑步。
 
-- **Trigger**: Sunset
-  - **Offset**: Before
-  - **Duration**: `00:30:00`
-- **Condition**: Calendar event is active
-  - **Blocks**: Not
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：日落
+  - **偏移**：之前
+  - **时长**：`00:30:00`
+- **条件**：日历事件进行中
+  - **块**：非
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for sending reminder for sunset run if no calendar event is active" %}
 

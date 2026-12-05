@@ -1,56 +1,56 @@
 ---
-title: "Set circulation schedule"
+title: "设置生活热水循环计划"
 action: vicare.set_circulation_schedule
 domain: vicare
-description: "Sets the domestic hot water circulation pump schedule."
+description: "设置生活热水循环泵的计划。"
 related_actions:
   - vicare.get_circulation_schedule
 ---
 
-Use this action to configure the weekly schedule of the domestic hot water (<abbr title="domestic hot water">DHW</abbr>) circulation pump on your Viessmann device. The circulation pump keeps hot water moving through your pipes so it reaches the tap faster, at the cost of extra energy use, so most people only run it during the hours they actually need instant hot water.
+使用此动作配置 Viessmann 设备上生活热水（<abbr title="domestic hot water">DHW</abbr>）循环泵的每周计划。循环泵让热水在管道中保持流动，从而更快地到达水龙头，但会增加能耗，因此大多数人只在实际需要即热式热水的时段运行它。
 
 {% include actions/ui_header.md %}
 
-To set the circulation schedule from an automation or a script:
+要从自动化或脚本中设置循环计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater entity of your Viessmann device.
-6. From the actions shown for that target, select **Set circulation schedule**.
-7. For each day you want to change, add the time slots for that day. Days you leave out keep their current schedule.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择您的 Viessmann 设备的热水器实体（entity）。
+6. 在该目标显示的动作中，选择 **设置循环计划**。
+7. 对于您要更改的每一天，添加该天的时间段。未填写的日期将保留其当前计划。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Monday:
-  description: The circulation slots for Monday. Each slot has a **from** time, a **to** time, and a **mode**. See [Good to know](#good-to-know) for details. If left out, Monday keeps its current schedule.
+  description: 周一的循环时间段。每个时间段包含一个 **from**（开始）时间、一个 **to**（结束）时间和一个 **mode**（模式）。详情参见[须知](#good-to-know)。如果省略，周一将保留其当前计划。
   required: false
 Tuesday:
-  description: The circulation slots for Tuesday. If left out, Tuesday keeps its current schedule.
+  description: 周二的循环时间段。如果省略，周二将保留其当前计划。
   required: false
 Wednesday:
-  description: The circulation slots for Wednesday. If left out, Wednesday keeps its current schedule.
+  description: 周三的循环时间段。如果省略，周三将保留其当前计划。
   required: false
 Thursday:
-  description: The circulation slots for Thursday. If left out, Thursday keeps its current schedule.
+  description: 周四的循环时间段。如果省略，周四将保留其当前计划。
   required: false
 Friday:
-  description: The circulation slots for Friday. If left out, Friday keeps its current schedule.
+  description: 周五的循环时间段。如果省略，周五将保留其当前计划。
   required: false
 Saturday:
-  description: The circulation slots for Saturday. If left out, Saturday keeps its current schedule.
+  description: 周六的循环时间段。如果省略，周六将保留其当前计划。
   required: false
 Sunday:
-  description: The circulation slots for Sunday. If left out, Sunday keeps its current schedule.
+  description: 周日的循环时间段。如果省略，周日将保留其当前计划。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vicare.set_circulation_schedule`. Each weekday field is a list of time slots for that day. A basic example looks like this:
+在 YAML 中，此动作引用为 `vicare.set_circulation_schedule`。每个星期字段都是该天的时间段列表。一个基本示例如下：
 
 {% example %}
 action: |
@@ -65,90 +65,83 @@ action: |
     sunday: []
 {% endexample %}
 
-This runs the circulation pump on Monday from 6:00 AM to 10:00 PM and turns it off on Sunday. All other days keep their current schedule.
+这会在周一从早上 6:00 到晚上 10:00 运行循环泵，并在周日将其关闭。其他所有日期保留其当前计划。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 monday:
   description: >
-    The circulation slots for Monday. See [Good to know](#good-to-know)
-    for the fields each slot needs. If left out, Monday keeps its current
-    schedule.
+    周一的循环时间段。每个时间段所需的字段参见[须知](#good-to-know)。
+    如果省略，周一将保留其当前计划。
   required: false
   type: list
 tuesday:
   description: >
-    The circulation slots for Tuesday. If left out, Tuesday keeps its
-    current schedule.
+    周二的循环时间段。如果省略，周二将保留其当前计划。
   required: false
   type: list
 wednesday:
   description: >
-    The circulation slots for Wednesday. If left out, Wednesday keeps its
-    current schedule.
+    周三的循环时间段。如果省略，周三将保留其当前计划。
   required: false
   type: list
 thursday:
   description: >
-    The circulation slots for Thursday. If left out, Thursday keeps its
-    current schedule.
+    周四的循环时间段。如果省略，周四将保留其当前计划。
   required: false
   type: list
 friday:
   description: >
-    The circulation slots for Friday. If left out, Friday keeps its
-    current schedule.
+    周五的循环时间段。如果省略，周五将保留其当前计划。
   required: false
   type: list
 saturday:
   description: >
-    The circulation slots for Saturday. If left out, Saturday keeps its
-    current schedule.
+    周六的循环时间段。如果省略，周六将保留其当前计划。
   required: false
   type: list
 sunday:
   description: >
-    The circulation slots for Sunday. If left out, Sunday keeps its
-    current schedule.
+    周日的循环时间段。如果省略，周日将保留其当前计划。
   required: false
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="water_heater" %}
 
-## Good to know
+## 须知
 
-Each time slot in a day's list has the following fields:
+每天列表中的每个时间段包含以下字段：
 
-- `from`: Required. The time the pump turns on, such as `06:00` or `06:10`. Times must be on a 10-minute grid.
-- `to`: Required. The time the pump turns off, on a 10-minute grid. Use `00:00` or `24:00` for the end of the day. It must be later than `from`.
-- `mode`: Required. The circulation mode for this slot: `on` (the pump runs continuously), `cycles_5_25` (5 minutes on, 25 minutes off), or `cycles_5_10` (5 minutes on, 10 minutes off). In the UI, these are shown as **On**, **5/25 cycles**, and **5/10 cycles**. Which modes your device supports varies by model. If you use a mode your device doesn't support, the action fails and the error message lists the modes it does support.
+- `from`：必填。泵开启的时间，例如 `06:00` 或 `06:10`。时间必须以 10 分钟为间隔。
+- `to`：必填。泵关闭的时间，以 10 分钟为间隔。一天结束时使用 `00:00` 或 `24:00`。它必须晚于 `from`。
+- `mode`：必填。此时间段的循环模式：`on`（泵持续运行）、`cycles_5_25`（运行 5 分钟，停止 25 分钟）或 `cycles_5_10`（运行 5 分钟，停止 10 分钟）。在 UI 中，它们显示为 **On**、**5/25 cycles** 和 **5/10 cycles**。您的设备支持哪些模式因型号而异。如果您使用了设备不支持的模式，该动作将失败，错误消息会列出它支持的模式。
 
-To turn off circulation for a day, pass an empty list for that day, for example `sunday: []`.
+要关闭某一天的循环，请为该天传入一个空列表，例如 `sunday: []`。
 
-The maximum number of slots per day depends on your device. If you exceed it, the action fails and the error message comes from your device.
+每天的最大时间段数量取决于您的设备。如果超出限制，该动作将失败，错误消息来自您的设备。
 
-To see the current schedule, use the [Get circulation schedule](/actions/vicare.get_circulation_schedule/) action. Its response is keyed by entity ID, and the value for each water heater uses the same format as this action. To restore a saved schedule, pass only that value as `data`, for example {% raw %}`data: "{{ saved['water_heater.main_water_heater'] }}"`{% endraw %}, not the whole response.
+要查看当前计划，请使用[获取循环计划](/actions/vicare.get_circulation_schedule/)动作。其响应以实体 ID 为键，每个热水器的值使用与此动作相同的格式。要恢复已保存的计划，请仅将该值作为 `data` 传入，例如 {% raw %}`data: "{{ saved['water_heater.main_water_heater'] }}"`{% endraw %}，而不是整个响应。
 
-Not all devices have a circulation pump. If yours doesn't, the action fails with an error saying the device does not support a domestic hot water circulation schedule.
+并非所有设备都有循环泵。如果您的设备没有，该动作将失败，并显示设备不支持生活热水循环计划的错误。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Turn off circulation on weekends
+### 自动化：周末关闭循环
 
-This automation turns off the circulation pump on Saturday and Sunday every Friday evening, for example if you're usually away on weekends. The weekday schedule stays as it is.
+此自动化在每周五晚上关闭周六和周日的循环泵，例如当您周末通常不在家时。工作日的计划保持不变。
 
-- **Trigger**: Time
-  - **At time**: `20:00:00`
-  - **Weekdays**: Friday
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Saturday** and **Sunday**: selected, with no slots
+- **触发器**：时间
+  - **时间**：`20:00:00`
+  - **星期**：周五
+- **动作**：Viessmann ViCare：设置循环计划
+  - **目标**：主热水器
+  - **周六** 和 **周日**：已选中，无时间段
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |
@@ -168,18 +161,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Restore the weekend schedule
+### 自动化：恢复周末计划
 
-This automation puts the weekend circulation schedule back every Monday morning, so the pump runs again next weekend. Adjust the times to match the hours you want the pump to run.
+此自动化在每周一早上恢复周末的循环计划，以便泵在下一个周末再次运行。请调整时间以匹配您希望泵运行的时段。
 
-- **Trigger**: Time
-  - **At time**: `06:00:00`
-  - **Weekdays**: Monday
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Saturday** and **Sunday**: one slot from 8:00 AM to 10:00 PM in mode `on`
+- **触发器**：时间
+  - **时间**：`06:00:00`
+  - **星期**：周一
+- **动作**：Viessmann ViCare：设置循环计划
+  - **目标**：主热水器
+  - **周六** 和 **周日**：一个时间段，从早上 8:00 到晚上 10:00，模式为 `on`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

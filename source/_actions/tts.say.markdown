@@ -1,50 +1,50 @@
 ---
-title: "Say a TTS message"
+title: "播放 TTS 消息"
 action: tts.say
 domain: tts
-description: "Says a message on a media player using a legacy text-to-speech platform."
+description: "使用旧版文本转语音平台在媒体播放器上播放一条消息。"
 related_actions:
   - tts.speak
   - tts.clear_cache
 ---
 
-Use this action to turn text into speech and play it on a media player using a legacy text-to-speech platform set up through YAML. If you set up text-to-speech through the UI, use [Speak](/actions/tts.speak/) instead.
+使用此动作将文本转换为语音，并通过通过 YAML 设置的旧版文本转语音（text-to-speech）平台在媒体播放器上播放。如果您是通过 UI 设置文本转语音的，请改用 [Speak](/actions/tts.speak/)。
 
-Each legacy platform registers its own version of this action, named after the platform. For example, the Google Translate platform registers it as `tts.google_translate_say`. Replace the platform part with the platform you use.
+每个旧版平台都会注册自己的此动作版本，以平台命名。例如，Google Translate 平台将其注册为 `tts.google_translate_say`。请将平台部分替换为您使用的平台。
 
 {% include actions/ui_header.md %}
 
-To say a message from an automation or a script:
+要在自动化或脚本中播放一条消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Say a TTS message** for the platform you use.
-6. Select the **Entity** to play the message on, set the **Message**, and any other options.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择您所用平台的 **Say a TTS message**。
+6. 选择要在其上播放消息的 **Entity**，设置 **Message** 以及其他选项。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: The media player to play the message on.
+  description: 用于播放消息的媒体播放器。
 Message:
-  description: The text you want to convert into speech.
+  description: 您想要转换为语音的文本。
 Cache:
-  description: Store this message locally so that when the same text is requested again, the output can be produced more quickly.
+  description: 将此消息存储在本地，这样当再次请求相同文本时，可以更快地生成输出。
   required: false
 Language:
-  description: The language to speak the message in, using the format required by the platform.
+  description: 播放消息所用的语言，使用平台要求的格式。
   required: false
 Options:
-  description: Additional settings specific to the platform, such as voice or audio format.
+  description: 平台特有的其他设置，例如语音或音频格式。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action by its platform-specific name, such as `tts.google_translate_say`. Pass the media player as `entity_id`:
+在 YAML 中，通过其平台特定的名称引用此动作，例如 `tts.google_translate_say`。将媒体播放器作为 `entity_id` 传入：
 
 {% example %}
 action: |
@@ -54,41 +54,41 @@ action: |
     message: "May the force be with you."
 {% endexample %}
 
-This speaks a message on `media_player.living_room` using the Google Translate platform. To play on every media player, set `entity_id` to `all`.
+这会使用 Google Translate 平台在 `media_player.living_room` 上播放一条消息。要在所有媒体播放器上播放，请将 `entity_id` 设置为 `all`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The media player to play the message on.
+  description: 用于播放消息的媒体播放器。
   required: true
   type: string
 message:
-  description: The text you want to convert into speech.
+  description: 您想要转换为语音的文本。
   required: true
   type: string
 cache:
-  description: Store this message locally so that when the same text is requested again, the output can be produced more quickly.
+  description: 将此消息存储在本地，这样当再次请求相同文本时，可以更快地生成输出。
   required: false
   type: boolean
   default: false
 language:
-  description: The language to speak the message in, using the format required by the platform.
+  description: 播放消息所用的语言，使用平台要求的格式。
   required: false
   type: string
 options:
-  description: Additional settings specific to the platform, such as voice or audio format.
+  description: 平台特有的其他设置，例如语音或音频格式。
   required: false
   type: map
 {% endoptions_yaml %}
 
-The `options` setting can include [preferred audio settings](/integrations/tts/#preferred-audio-settings), along with any other settings the platform supports, such as voice or speed. Check the documentation of your text-to-speech platform for the settings it accepts.
+`options` 设置可以包含[首选音频设置](/integrations/tts/#preferred-audio-settings)，以及平台支持的其他任何设置，例如语音或语速。请查阅您的文本转语音平台的文档，了解其接受的设置。
 
-## Good to know
+## 了解更多
 
-- This action takes the media player as an `entity_id` value rather than a target.
-- Caching stores the spoken result so the same message plays faster next time. For more details, see the [cache section](/integrations/tts/#cache).
-- If a media player cannot play the audio format a platform produces, set [preferred audio settings](/integrations/tts/#preferred-audio-settings) in `options` to convert it.
+- 此动作将媒体播放器作为 `entity_id` 值传入，而不是作为目标（target）。
+- 缓存会存储已合成的语音结果，这样下次播放相同消息时速度更快。更多详情，请参阅[缓存部分](/integrations/tts/#cache)。
+- 如果媒体播放器无法播放平台生成的音频格式，请在 `options` 中设置[首选音频设置](/integrations/tts/#preferred-audio-settings)来进行转换。
 
 {% include actions/try_it.md %}
 

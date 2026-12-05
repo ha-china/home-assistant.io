@@ -1,42 +1,42 @@
 ---
-title: "Enable output"
+title: "启用输出"
 action: yamaha.enable_output
 domain: yamaha
-description: "Enables or disables an output port on a Yamaha receiver."
+description: "启用或禁用 Yamaha 功放上的输出端口。"
 related_actions:
   - yamaha.menu_cursor
   - yamaha.select_scene
 ---
 
-Use this action to enable or disable an output port, such as an HDMI port, on a Yamaha receiver.
+使用此动作可以启用或禁用 Yamaha 功放上的输出端口，例如 HDMI 端口。
 
 {% include actions/ui_header.md %}
 
-To enable or disable an output from an automation or a script:
+要在自动化或脚本中启用或禁用输出：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the receiver you want to control.
-6. From the actions shown for that target, under **Yamaha Network Receivers**, select **Enable output**.
-7. Set the **Port** and turn **Enabled** on or off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要控制的功放。
+6. 在该目标显示的动作中，在 **Yamaha Network Receivers** 下，选择 **启用输出**。
+7. 设置 **端口**，并打开或关闭 **已启用**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Port:
-  description: The output port to enable or disable, for example `hdmi1`.
+  description: 要启用或禁用的输出端口，例如 `hdmi1`。
   required: true
 Enabled:
-  description: Turn on to enable the port, turn off to disable it.
+  description: 打开以启用该端口，关闭以禁用它。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `yamaha.enable_output`. A basic example looks like this:
+在 YAML 中，此动作写作 `yamaha.enable_output`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,17 +48,17 @@ action: |
     enabled: true
 {% endexample %}
 
-This enables the `hdmi1` output on `media_player.living_room_stereo`.
+这将在 `media_player.living_room_stereo` 上启用 `hdmi1` 输出。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 port:
-  description: The output port to enable or disable, for example `hdmi1`.
+  description: 要启用或禁用的输出端口，例如 `hdmi1`。
   required: true
   type: string
 enabled:
-  description: Set to `true` to enable the port, or `false` to disable it.
+  description: 设置为 `true` 以启用该端口，或设置为 `false` 以禁用它。
   required: true
   type: boolean
   default: false

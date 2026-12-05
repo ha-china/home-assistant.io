@@ -1,8 +1,8 @@
 ---
-title: "Thermostat is cooling"
+title: "恒温器正在制冷"
 condition: climate.is_cooling
 domain: climate
-description: "Tests if one or more thermostats are cooling."
+description: "测试一个或多个恒温器是否正在制冷。"
 related_conditions:
   - climate.is_on
   - climate.is_heating
@@ -10,33 +10,33 @@ related_conditions:
   - climate.is_hvac_mode
 ---
 
-The **Thermostat is cooling** condition passes when a thermostat {% term entity %} is actively cooling. A thermostat set to cool mode does not necessarily run continuously. It cycles on and off to maintain the target temperature. Use **Thermostat is cooling** to confirm the system is in an active cooling cycle, rather than just set to cool mode and idle.
+当恒温器 {% term entity %} 正在主动制冷时，**恒温器正在制冷** 条件通过。设置为制冷模式的恒温器不一定持续运行。它会循环开启和关闭，以维持目标温度。使用 **恒温器正在制冷** 可以确认系统正处于主动制冷循环，而不仅仅是设置为制冷模式并处于空闲状态。
 
 {% include conditions/ui_header.md %}
 
-To use **Thermostat is cooling** in an automation:
+要在自动化中使用 **恒温器正在制冷**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your living room or bedroom). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Thermostat is cooling**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple thermostats are targeted.
-7. Under **For at least**, set how long the thermostat must have been actively cooling before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分中，选择 **添加条件**。
+4. 选择你要检查的内容。在 **按目标**（参见[目标](#targets)）下，选择你的恒温器所在的区域（例如客厅或卧室）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **恒温器正在制冷**。
+6. 在 **条件满足时**（参见[行为](#behavior-with-multiple-targets)）下，选择 **任意** 或 **全部**，以控制当以多个恒温器为目标时该检查的行为方式。
+7. 在 **至少持续** 下，设置恒温器必须持续制冷多长时间后条件才通过。将其保留为零即可立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple thermostats are targeted, controls how results combine. Pick **Any** to pass if at least one targeted thermostat is actively cooling, or **All** to pass only when every targeted thermostat is actively cooling. Default is **Any**.
+  description: 当以多个恒温器为目标时，控制结果如何组合。选择 **任意** 可在至少一个目标恒温器正在主动制冷时通过，或选择 **全部** 仅在每个目标恒温器都正在主动制冷时通过。默认值为 **任意**。
 For at least:
-  description: How long the thermostat must have been continuously cooling before the condition passes. Default is zero (passes immediately).
+  description: 恒温器必须持续制冷多长时间后条件才通过。默认值为零（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Thermostat is cooling** is referred to as `climate.is_cooling`. A basic example looks like this:
+在 YAML 中，**恒温器正在制冷** 被称为 `climate.is_cooling`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -45,20 +45,20 @@ condition: |
     entity_id: climate.living_room
 {% endexample %}
 
-This passes when the living room thermostat is actively running the air conditioner to cool the space.
+当客厅恒温器正在主动运行空调为该空间制冷时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple thermostats are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个恒温器为目标时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the thermostat must have been continuously cooling before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器必须持续制冷多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,26 +68,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 注意事项
 
-- A thermostat can be set to cool mode but not actively cooling if it has already reached its target temperature and is idling. Use [Thermostat HVAC mode](/conditions/climate.is_hvac_mode/) if you only care about the mode setting.
+- 如果恒温器已达到目标温度并处于空闲状态，则它可能已设置为制冷模式，但并未主动制冷。如果你只关心模式设置，请使用[恒温器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- This condition checks the current action of the thermostat, not its mode. To check if a thermostat is simply on (any active mode) or off, use [Thermostat is on](/conditions/climate.is_on/) or [Thermostat is off](/conditions/climate.is_off/).
+- 此条件检查恒温器的当前动作，而不是其模式。要检查恒温器是否只是开启（任何活动模式）或关闭，请使用[恒温器已开启](/conditions/climate.is_on/)或[恒温器已关闭](/conditions/climate.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: close blinds when air conditioning is running
+### 自动化：空调运行时关闭百叶窗
 
-When the living room thermostat is actively cooling and the sun is high in the sky, close the blinds to reduce heat gain. This helps the air conditioner work more efficiently without having to guess whether it's actually running.
+当客厅恒温器正在主动制冷且太阳高悬于天空时，关闭百叶窗以减少热量进入。这有助于空调更高效地工作，而无需猜测它是否真的在运行。
 
-- **Trigger**: State changed: Living room thermostat started cooling
-- **Condition**: Sun elevation
-  - **Threshold type**: Above `30`°
-- **Condition**: Thermostat is cooling
-  - **Target**: Living room thermostat
-- **Action**:  Close cover
+- **触发器**：状态变化：客厅恒温器开始制冷
+- **条件**：太阳高度角
+  - **阈值类型**：高于 `30`°
+- **条件**：恒温器正在制冷
+  - **目标**：客厅恒温器
+- **动作**：关闭窗帘
 
 {% details "YAML example for closing blinds during cooling" %}
 

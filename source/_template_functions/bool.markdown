@@ -1,7 +1,7 @@
 ---
-title: "Convert to boolean: bool"
+title: "转换为布尔值：bool"
 function_name: "bool"
-description: "Converts a value to a boolean (true/false), with an optional default if conversion fails."
+description: "将值转换为布尔值（true/false），并可在转换失败时提供可选的默认值。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - float
 ---
 
-The `bool` template function converts a value to a boolean (`true` or `false`). It recognizes common truthy values like `true`, `yes`, `on`, `enable`, and `1`, as well as falsy values like `false`, `no`, `off`, `disable`, and `0`. If the value cannot be recognized as either, `bool` raises an error. If you provide a default, it returns the default instead.
+`bool` 模板函数将值转换为布尔值（`true` 或 `false`）。它能识别常见的真值，例如 `true`、`yes`、`on`、`enable` 和 `1`，以及假值，例如 `false`、`no`、`off`、`disable` 和 `0`。如果该值无法被识别为其中任何一种，`bool` 会引发错误。如果你提供了默认值，它会返回该默认值。
 
-This is useful when working with {% term entity %} states or attributes that represent on/off or yes/no values as strings. For example, some {% term sensors %} report `on` or `off` as their state, and you might need to convert that to a proper boolean for use in a condition or calculation. The `bool` function understands all the common representations of true and false that appear throughout Home Assistant.
+当你处理以字符串形式表示开/关或是/否值的 {% term entity %} 状态或属性时，这很有用。例如，某些 {% term sensors %} 将其状态报告为 `on` 或 `off`，你可能需要将其转换为真正的布尔值，以便在条件或计算中使用。`bool` 函数能理解 Home Assistant 中出现的所有常见 true 和 false 表示形式。
 
 {% include template_functions/usage.md %}
 
@@ -42,57 +42,57 @@ bool(
 ) -> bool | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a boolean. Recognizes `true`/`false`, `yes`/`no`, `on`/`off`, `enable`/`disable`, `1`/`0`. Numbers and booleans also work. Other values raise an error unless a default is provided.
+    要转换为布尔值的值。可识别 `true`/`false`、`yes`/`no`、`on`/`off`、`enable`/`disable`、`1`/`0`。数字和布尔值也可以使用。其他值会引发错误，除非提供了默认值。
   required: true
   type: any
 default:
   description: >
-    The value to return if the conversion fails, such as `false`. If you leave out `default` and the conversion fails, `bool` raises an error and the template fails.
+    转换失败时要返回的值，例如 `false`。如果你省略 `default` 且转换失败，`bool` 会引发错误，模板也会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Recognized values
+## 可识别的值
 
-The function and the filter convert the following values to `true`: `true`, `yes`, `on`, `enable`, `1`.
+该函数和过滤器会将以下值转换为 `true`：`true`、`yes`、`on`、`enable`、`1`。
 
-It converts the following values to `false`: `false`, `no`, `off`, `disable`, `0`.
+它会将以下值转换为 `false`：`false`、`no`、`off`、`disable`、`0`。
 
-All text comparisons are case-insensitive, so `True`, `TRUE`, and `true` all work. Spaces at the start or end of the text are ignored.
+所有文本比较都不区分大小写，因此 `True`、`TRUE` 和 `true` 都可以使用。文本开头或结尾的空格会被忽略。
 
-## Using a default value
+## 使用默认值
 
-If the input might be an unexpected value, provide a default to prevent errors.
+如果输入可能是意外的值，请提供默认值以防止错误。
 
 {% example %}
 template: '{{ bool("maybe", default=false) }}'
-title: Unrecognized value with default
+title: 使用默认值的未识别值
 type: boolean
 output: "false"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Only specific words are recognized as boolean. `"unavailable"` or `"unknown"` are not, so pass a default when reading sensor states.
-- Comparisons are case-insensitive, so `"YES"`, `"Yes"`, and `"yes"` all convert to `true`.
-- Any number other than `0` converts to `true`, including decimals like `0.5`. The number `0` converts to `false`.
-- The booleans `true` and `false` are returned unchanged.
-- Other values, such as `none`, raise an error unless you pass a default.
+- 只有特定的词会被识别为布尔值。`"unavailable"` 或 `"unknown"` 不会被识别，因此在读取传感器状态时请传入默认值。
+- 比较不区分大小写，因此 `"YES"`、`"Yes"` 和 `"yes"` 都会转换为 `true`。
+- 除 `0` 以外的任何数字都会转换为 `true`，包括像 `0.5` 这样的小数。数字 `0` 会转换为 `false`。
+- 布尔值 `true` 和 `false` 会原样返回。
+- 其他值（例如 `none`）会引发错误，除非你传入默认值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Convert a state for use in a condition
+### 转换状态以便在条件中使用
 
-Check whether a switch-like sensor reports a truthy value.
+检查类似开关的传感器是否报告真值。
 
 {% example %}
 template: |
@@ -105,9 +105,9 @@ type: string
 output: "Night mode is active"
 {% endexample %}
 
-### Use with iif for display text
+### 与 iif 一起用于显示文本
 
-Combine `bool` with [`iif`](/template-functions/iif/) to convert a state into a human-readable label.
+将 `bool` 与 [`iif`](/template-functions/iif/) 结合使用，将状态转换为便于阅读的标签。
 
 {% example %}
 template: |

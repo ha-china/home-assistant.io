@@ -1,7 +1,7 @@
 ---
-title: "Call a function dynamically: apply"
+title: "动态调用函数：apply"
 function_name: "apply"
-description: "Calls a function with a value, letting you pass any function into places where a filter is expected."
+description: "以某个值作为参数调用函数，让你可以把任意函数传入需要过滤器（filter）的地方。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - iif
 ---
 
-The `apply` template function calls another function with a value as its first argument, plus any extra arguments you give it. It lets you hand a function to places that normally expect a filter or test, like [`map`](/template-functions/map/), [`select`](/template-functions/select/), or [`reject`](/template-functions/reject/).
+`apply` 模板函数以某个值作为第一个参数调用另一个函数，并可以传入你提供的额外参数。它让你可以把函数交给通常需要过滤器（filter）或测试（test）的地方，例如 [`map`](/template-functions/map/)、[`select`](/template-functions/select/) 或 [`reject`](/template-functions/reject/)。
 
-You reach for `apply` when you want to run a custom function (one you built with [`as_function`](/template-functions/as_function/)) or a built-in function across every item of a list. Most templates don't need it. It comes in handy when you have reusable logic you want to apply to many values without writing a full `for` loop.
+当你想对列表中的每一项运行自定义函数（用 [`as_function`](/template-functions/as_function/) 构建的函数）或内置函数时，就可以使用 `apply`。大多数模板并不需要它。当你有一些可复用的逻辑，想应用到多个值上而不必编写完整的 `for` 循环时，它就派上用场了。
 
 {% include template_functions/usage.md %}
 
@@ -51,67 +51,67 @@ apply(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to pass as the first argument to the function (for example, a number from a sensor, or an item from a list).
+    作为第一个参数传递给函数的值（例如，来自传感器的数字，或列表中的一项）。
   required: true
   type: any
 fn:
   description: >
-    The function to call. Can be any built-in template function, filter, or a macro wrapped with [`as_function`](/template-functions/as_function/).
+    要调用的函数。可以是任意内置模板函数、过滤器，或用 [`as_function`](/template-functions/as_function/) 包装的宏（macro）。
   required: true
   type: any
 args:
   description: >
-    Additional positional arguments to pass to the function after the value. For example, `apply(5, float, 0)` calls `float(5, 0)`.
+    在值之后传递给函数的额外位置参数。例如，`apply(5, float, 0)` 会调用 `float(5, 0)`。
   required: false
   type: any
 kwargs:
   description: >
-    Additional keyword arguments to pass to the function, written as `name=value` pairs.
+    传递给函数的额外关键字参数，以 `name=value` 对的形式书写。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using apply with map
+## 将 apply 与 map 结合使用
 
-`apply` is most useful when combined with [`map`](/template-functions/map/) to transform lists of values. You pass any function to `map("apply", fn)` and it runs on each item in the list.
+`apply` 与 [`map`](/template-functions/map/) 结合使用时最为有用，可用于转换值列表。你可以把任意函数传给 `map("apply", fn)`，它会对列表中的每一项运行该函数。
 
 {% example %}
 template: '{{ [1, 2, 3] | map("apply", float) | list }}'
-title: Convert list items to floats
+title: 将列表项转换为浮点数
 type: list
 output: "[1.0, 2.0, 3.0]"
 {% endexample %}
 
-## Using apply as a test with select
+## 将 apply 作为测试与 select 结合使用
 
-When used as a test, `apply` lets you filter items using any function as a predicate.
+当作为测试（test）使用时，`apply` 让你可以用任意函数作为谓词来筛选条目。
 
 {% example %}
 template: '{{ ["3", "abc", "7"] | select("apply", is_number) | list }}'
-title: Select values that are numbers
+title: 筛选出是数字的值
 type: list
 output: '["3", "7"]'
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- Extra arguments are passed after the value, so `apply(5, float, 0)` calls `float(5, 0)` and uses `0` as the default.
-- Works with built-in template functions, filters, and macros wrapped with [`as_function`](/template-functions/as_function/), but not arbitrary Python callables.
+- 额外参数会跟在值之后传递，因此 `apply(5, float, 0)` 会调用 `float(5, 0)`，并将 `0` 用作默认值。
+- 适用于内置模板函数、过滤器，以及用 [`as_function`](/template-functions/as_function/) 包装的宏，但不适用于任意的 Python 可调用对象。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Apply a custom function across sensor values
+### 对传感器值应用自定义函数
 
-Use `apply` with [`as_function`](/template-functions/as_function/) to run a custom macro over a list of values.
+将 `apply` 与 [`as_function`](/template-functions/as_function/) 结合使用，可以对值列表运行自定义宏。
 
 {% example %}
 template: |

@@ -1,58 +1,58 @@
 ---
-title: "Sun"
+title: "太阳"
 condition: sun
 domain: sun
-description: "Older condition that tests if the current time is before or after sunrise or sunset."
+description: "较早的条件，用于测试当前时间是在日出或日落之前还是之后。"
 related_conditions:
   - sun.is_up
   - sun.is_set
   - sun.elevation
 ---
 
-The **Sun** condition checks whether the current time is before or after sunrise or sunset. You can move these times earlier or later with an offset. For example, the condition can pass from one hour before sunset.
+**太阳**条件检查当前时间是在日出或日落之前还是之后。您可以通过偏移量将这些时间提前或延后。例如，该条件可以在日落前一小时开始通过。
 
-This is an older condition. When you select **Add condition**, it isn't in the list anymore, but automations that use it keep working. For new automations, use the conditions in the **Sun** group, such as [Sun is up](/conditions/sun.is_up/) or [Sun elevation](/conditions/sun.elevation/). This page helps you read and change automations that already use the **Sun** condition.
+这是一个较早的条件。当您选择**添加条件**时，它已不在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用**太阳**组中的条件，例如[太阳已升起](/conditions/sun.is_up/)或[太阳高度角](/conditions/sun.elevation/)。本页面帮助您阅读和修改已经使用**太阳**条件的自动化。
 
-## Choosing a sun condition for new automations
+## 为新自动化选择太阳条件
 
-For new automations, use these conditions instead:
+对于新的自动化，请改用以下条件：
 
-- During the day, from sunrise until sunset: [Sun is up](/conditions/sun.is_up/)
-- During the night, from sunset until sunrise: [Sun is set](/conditions/sun.is_set/)
-- Around sunrise or sunset, instead of an offset: [Sun elevation](/conditions/sun.elevation/)
-  - An angle follows the light outside through the seasons better than a fixed offset in time.
-- From sunset until midnight: [Sun is set](/conditions/sun.is_set/), together with a [Time](/conditions/time/) condition with **After** set to 12:00
-  - This works wherever the sun rises before 12:00 and sets after 12:00.
-- From midnight until sunrise: [Sun is set](/conditions/sun.is_set/), together with a [Time](/conditions/time/) condition with **Before** set to 12:00
-  - This works wherever the sun rises before 12:00 and sets after 12:00.
+- 白天，从日出到日落：[太阳已升起](/conditions/sun.is_up/)
+- 夜间，从日落到日出：[太阳已落下](/conditions/sun.is_set/)
+- 日出或日落前后，代替偏移量：[太阳高度角](/conditions/sun.elevation/)
+  - 角度比固定的时间偏移量更能随季节跟随室外的光线变化。
+- 从日落到午夜：[太阳已落下](/conditions/sun.is_set/)，配合一个将**晚于**设置为 12:00 的[时间](/conditions/time/)条件
+  - 这适用于太阳在 12:00 之前升起并在 12:00 之后落下的任何地方。
+- 从午夜到日出：[太阳已落下](/conditions/sun.is_set/)，配合一个将**早于**设置为 12:00 的[时间](/conditions/time/)条件
+  - 这适用于太阳在 12:00 之前升起并在 12:00 之后落下的任何地方。
 
-## Editing this condition in the UI
+## 在 UI 中编辑此条件
 
-When you open an automation that uses the **Sun** condition, the editor shows its options:
+当您打开一个使用**太阳**条件的自动化时，编辑器会显示其选项：
 
 {% options_ui %}
 Condition type:
-  description: Whether the condition checks the time before an event, after an event, or between two events.
+  description: 条件是检查事件之前的时间、事件之后的时间，还是两个事件之间的时间。
   required: true
 After:
-  description: For **After** and **Between**. The condition passes from this event on. Select **Sunrise** or **Sunset**.
+  description: 用于**晚于**和**介于之间**。条件从此事件开始通过。选择**日出**或**日落**。
   required: false
 After offset:
-  description: Moves the **After** time. By default, there is no offset. A positive duration makes the time later, and a negative duration makes it earlier.
+  description: 调整**晚于**的时间。默认情况下没有偏移量。正的时长会使时间延后，负的时长会使时间提前。
   required: false
 Before:
-  description: For **Before** and **Between**. The condition passes until this event. Select **Sunrise** or **Sunset**.
+  description: 用于**早于**和**介于之间**。条件在此事件之前通过。选择**日出**或**日落**。
   required: false
 Before offset:
-  description: Moves the **Before** time. By default, there is no offset. A positive duration makes the time later, and a negative duration makes it earlier.
+  description: 调整**早于**的时间。默认情况下没有偏移量。正的时长会使时间延后，负的时长会使时间提前。
   required: false
 {% endoptions_ui %}
 
-To switch to a newer condition, delete the **Sun** condition, then add one from the **Sun** group.
+要切换到较新的条件，请删除**太阳**条件，然后从**太阳**组中添加一个。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, the condition uses `condition: sun`. A basic example looks like this:
+在 YAML 中，该条件使用 `condition: sun`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -61,67 +61,67 @@ condition: |
   after_offset: "-01:00:00"
 {% endexample %}
 
-This passes from one hour before sunset until midnight.
+这会在日落前一小时到午夜之间通过。
 
-### Options in YAML
+### YAML 中的选项
 
-The options in YAML are the same as in the UI. Instead of **Condition type**, you set `before`, `after`, or both.
+YAML 中的选项与 UI 中相同。您无需设置**条件类型**，而是设置 `before`、`after` 或两者。
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `sun`.
+  description: 条件类型。对于此条件，请使用 `sun`。
   required: true
   type: string
 after:
-  description: The event from which the condition passes. Use `sunrise` or `sunset`. You must set `after`, `before`, or both.
+  description: 条件开始通过的事件。使用 `sunrise` 或 `sunset`。您必须设置 `after`、`before` 或两者。
   required: false
   type: string
 after_offset:
-  description: Moves the `after` time. Use `HH:MM:SS`, a number of seconds, or a duration with `days`, `hours`, `minutes`, and `seconds`. A negative value makes the time earlier, for example, `"-01:00:00"`.
+  description: 调整 `after` 的时间。使用 `HH:MM:SS`、秒数，或包含 `days`、`hours`、`minutes` 和 `seconds` 的时长。负值会使时间提前，例如 `"-01:00:00"`。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 before:
-  description: The event until which the condition passes. Use `sunrise` or `sunset`. You must set `after`, `before`, or both.
+  description: 条件通过到的事件。使用 `sunrise` 或 `sunset`。您必须设置 `after`、`before` 或两者。
   required: false
   type: string
 before_offset:
-  description: Moves the `before` time. Use the same formats as for `after_offset`.
+  description: 调整 `before` 的时间。使用与 `after_offset` 相同的格式。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The condition uses the sunrise and sunset of the current day. The day starts and ends at midnight.
-  - If only **Before** is set, the condition passes from midnight until that time.
-  - If only **After** is set, the condition passes from that time until midnight.
-- With **After** set to sunrise and **Before** set to sunset, the condition passes during the day.
-- With **After** set to sunset and **Before** set to sunrise, the condition passes during the night. In this combination, it passes from sunset until midnight, and from midnight until sunrise.
-- The following chart shows when each combination passes. In this example, sunrise is at 06:00, and sunset is at 18:00. The green areas show when the condition passes.
-  ![Chart that shows when the sun conditions pass, with sunrise at 06:00 and sunset at 18:00](/images/docs/scripts/sun-conditions.svg)
-- Near the poles, there are days without a sunrise or a sunset. On those days, a condition that uses the missing event doesn't pass. [Sun is up](/conditions/sun.is_up/) and [Sun elevation](/conditions/sun.elevation/) work on those days too.
+- 该条件使用当天的日出和日落时间。一天从午夜开始，到午夜结束。
+  - 如果只设置了**早于**，条件从午夜到该时间之间通过。
+  - 如果只设置了**晚于**，条件从该时间到午夜之间通过。
+- 将**晚于**设置为日出、**早于**设置为日落时，条件在白天通过。
+- 将**晚于**设置为日落、**早于**设置为日出时，条件在夜间通过。在这种组合下，条件从日落到午夜，以及从午夜到日出之间通过。
+- 下图显示了每种组合何时通过。在此示例中，日出时间为 06:00，日落时间为 18:00。绿色区域显示条件通过的时间。
+  ![图表显示太阳条件何时通过，日出时间为 06:00，日落时间为 18:00](/images/docs/scripts/sun-conditions.svg)
+- 在极地附近，有些日子没有日出或日落。在这些日子里，使用缺失事件的条件不会通过。[太阳已升起](/conditions/sun.is_up/)和[太阳高度角](/conditions/sun.elevation/)在这些日子里也能正常工作。
 
-## Examples
+## 示例
 
-These examples show automations that use the **Sun** condition, and what to use instead in a new automation.
+这些示例展示了使用**太阳**条件的自动化，以及在新自动化中应改用什么。
 
-### Automation: turn on the porch light at night when there is motion
+### 自动化：夜间有移动时打开门廊灯
 
-When the porch motion sensor detects motion, this automation turns on the porch light, but only between sunset and sunrise.
+当门廊移动传感器检测到移动时，此自动化会打开门廊灯，但仅在日落和日出之间。
 
-- **Trigger**: State changed
-  - **Entity**: Porch motion (`binary_sensor.porch_motion`)
-  - **To**: Detected
-- **Condition**: Sun
-  - **Condition type**: Between
-  - **After**: Sunset
-  - **Before**: Sunrise
-- **Action**: Turn on light
-  - **Target**: Porch light (`light.porch`)
+- **触发器**：状态改变
+  - **实体**：门廊移动（`binary_sensor.porch_motion`）
+  - **到**：已检测到
+- **条件**：太阳
+  - **条件类型**：介于之间
+  - **晚于**：日落
+  - **早于**：日出
+- **动作**：打开灯
+  - **目标**：门廊灯（`light.porch`）
 
-In a new automation, use [Sun is set](/conditions/sun.is_set/) instead.
+在新的自动化中，请改用[太阳已落下](/conditions/sun.is_set/)。
 
 {% details "YAML example for a porch light at night" %}
 
@@ -144,20 +144,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: open the blinds at 07:00, but only after sunrise
+### 自动化：07:00 打开百叶窗，但仅在日出之后
 
-At 07:00, this automation opens the bedroom blinds, but only if the sun rose at least 30 minutes ago. In winter, when the sun rises later, the automation doesn't open the blinds.
+在 07:00，此自动化会打开卧室百叶窗，但仅在太阳升起至少 30 分钟后。在冬季，当太阳升起较晚时，自动化不会打开百叶窗。
 
-- **Trigger**: Time
-  - **At time**: 07:00:00
-- **Condition**: Sun
-  - **Condition type**: After
-  - **After**: Sunrise
-  - **After offset**: 00:30:00
-- **Action**: Open cover
-  - **Target**: Bedroom blinds (`cover.bedroom_blinds`)
+- **触发器**：时间
+  - **在时间**：07:00:00
+- **条件**：太阳
+  - **条件类型**：晚于
+  - **晚于**：日出
+  - **晚于偏移量**：00:30:00
+- **动作**：打开窗帘罩
+  - **目标**：卧室百叶窗（`cover.bedroom_blinds`）
 
-In a new automation, use [Sun elevation](/conditions/sun.elevation/) instead. Pick an angle that matches the light you want, for example, above 5°. The time when the sun reaches that angle changes with the seasons. If you need exactly 30 minutes after sunrise, keep the **Sun** condition in YAML.
+在新的自动化中，请改用[太阳高度角](/conditions/sun.elevation/)。选择一个与您想要的光线相匹配的角度，例如高于 5°。太阳到达该角度的时间会随季节变化。如果您需要精确的日出后 30 分钟，请在 YAML 中保留**太阳**条件。
 
 {% details "YAML example for opening the blinds after sunrise" %}
 

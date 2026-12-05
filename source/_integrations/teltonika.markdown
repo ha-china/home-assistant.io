@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Teltonika routers with Home Assistant.
+description: 将 Teltonika 路由器与 Home Assistant 集成的说明。
 ha_release: 2026.3
 ha_domain: teltonika
 related:
@@ -9,61 +9,61 @@ related:
     title: Teltonika Networks Wiki
 ---
 
-The **Teltonika** {% term integration %} integrates [Teltonika Networks](https://teltonika-networks.com/) routers with Home Assistant, allowing you to monitor cellular signal quality, modem temperature, and network connectivity.
+**Teltonika** {% term integration %} 集成（integration）将 [Teltonika Networks](https://teltonika-networks.com/) 路由器与 Home Assistant 集成，让您可以监控蜂窝信号质量、调制解调器温度和网络连接状态。
 
-## Supported devices
+## 支持的设备
 
-Most Teltonika routers running RutOS are supported, including:
+大多数运行 RutOS 的 Teltonika 路由器均受支持，包括：
 
-- RUT series (such as RUT240, RUT950, and RUT955)
-- RUTX series (such as RUTX08, RUTX09, RUTX11, and RUTX50)
-- TRB series (such as TRB140, TRB245, and TRB500)
+- RUT 系列（如 RUT240、RUT950 和 RUT955）
+- RUTX 系列（如 RUTX08、RUTX09、RUTX11 和 RUTX50）
+- TRB 系列（如 TRB140、TRB245 和 TRB500）
 
-## Prerequisites
+## 前提条件
 
-- The IP address of your router.
-- Login credentials for your router's web interface.
+- 路由器的 IP 地址。
+- 路由器网页界面的登录凭据。
 
-To improve security, create a dedicated user and user group in RutOS for Home Assistant instead of using an account with broad access. The group needs read permissions for device, system, and modem information. If some sensors are missing, check the group's read permissions in RutOS.
+为了提高安全性，建议在 RutOS 中为 Home Assistant 创建专用的用户和用户组，而不是使用权限过大的账户。该用户组需要对设备、系统和调制解调器信息的读取权限。如果某些传感器缺失，请在 RutOS 中检查该用户组的读取权限。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your router. The integration will try both HTTPS and HTTP."
+  description: "路由器的 IP 地址或主机名。集成将同时尝试 HTTPS 和 HTTP。"
 Username:
-  description: "Username for the router's web interface."
+  description: "路由器网页界面的用户名。"
 Password:
-  description: "Password for the router's web interface."
+  description: "路由器网页界面的密码。"
 Validate SSL certificate:
-  description: "Enable SSL certificate validation. Leave disabled for self-signed certificates."
+  description: "启用 SSL 证书验证。使用自签名证书时请保持禁用。"
 {% endconfiguration_basic %}
 
-## Automatic discovery
+## 自动发现
 
-Teltonika routers are automatically discovered via DHCP.
+Teltonika 路由器会通过 DHCP 自动发现。
 
-## Sensors
+## 传感器
 
-The integration creates the following sensors for each cellular modem:
+集成会为每个蜂窝调制解调器创建以下传感器：
 
-- **RSSI** - Signal strength in dBm
-- **RSRP** - Reference signal power in dBm (LTE/5G)
-- **RSRQ** - Reference signal quality in dB (LTE/5G)
-- **SINR** - Signal to interference ratio in dB
-- **Temperature** - Modem temperature in °C
-- **Operator** - Mobile network operator name
-- **Connection type** - Network technology (2G/3G/4G/5G)
+- **RSSI** - 信号强度（dBm）
+- **RSRP** - 参考信号功率（dBm）（LTE/5G）
+- **RSRQ** - 参考信号质量（dB）（LTE/5G）
+- **SINR** - 信号干扰比（dB）
+- **Temperature** - 调制解调器温度（°C）
+- **Operator** - 移动网络运营商名称
+- **Connection type** - 网络技术（2G/3G/4G/5G）
 
-Signal sensors include additional attributes like frequency band and modem state.
+信号传感器包含其他属性，例如频段和调制解调器状态。
 
-## Data updates
+## 数据更新
 
-Data is polled from the router every 30 seconds.
+数据每 30 秒从路由器轮询一次。
 
-## Examples
+## 示例
 
-### Signal monitoring card
+### 信号监控卡片
 
 ```yaml
 type: entities
@@ -85,22 +85,22 @@ entities:
     name: Connection Type
 ```
 
-## Known limitations
+## 已知限制
 
-- Only cellular modem monitoring is supported
-- No SMS sending or router configuration
-- Data usage statistics are not available
+- 仅支持蜂窝调制解调器监控
+- 不支持发送短信或路由器配置
+- 无法获取流量使用统计
 
-## Troubleshooting
+## 故障排除
 
-### Connection issues
+### 连接问题
 
-Verify the router is reachable on your network and the web interface is accessible. Check that you're using the correct IP address and credentials.
+请确认路由器在您的网络中可达，且网页界面可以访问。检查您使用的 IP 地址和凭据是否正确。
 
-### Sensors unavailable
+### 传感器不可用
 
-Ensure a SIM card is inserted and the modem has an active cellular connection. Check the modem status in the router's web interface under **Network > Mobile**.
+请确保已插入 SIM 卡，且调制解调器具有活动的蜂窝连接。在路由器网页界面的 **Network > Mobile** 下检查调制解调器状态。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

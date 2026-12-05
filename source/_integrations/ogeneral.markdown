@@ -1,5 +1,5 @@
 ---
-description: Connect and control your O General devices using the FGLair integration
+description: 使用 FGLair 集成连接并控制您的 O General 设备
 ha_release: 2024.9
 ha_domain: ogeneral
 ---

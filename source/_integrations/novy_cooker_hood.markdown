@@ -1,65 +1,65 @@
 ---
-description: Instructions on how to integrate Novy cooker hoods into Home Assistant.
+description: 关于如何将 Novy 抽油烟机集成到 Home Assistant 的说明。
 ha_release: 2026.5
 ha_domain: novy_cooker_hood
 ---
 
-The **Novy Cooker Hood** {% term integration %} lets you control the light and extractor of a [Novy](https://www.novy.com/) cooker hood over 433.92&nbsp;MHz radio, through a compatible RF transmitter. You can automatically run the extractor when the hob is in use, for example at 50%, as soon as a smart plug reports power draw, and switch the light by voice through Assist, which is handy when your hands are full in the kitchen.
+**Novy Cooker Hood** {% term integration %} 集成让您可以通过兼容的 RF 发射器，经由 433.92&nbsp;MHz 无线电控制 [Novy](https://www.novy.com/) 抽油烟机的灯光和排风。例如，当智能插座报告有功率消耗时，您可以自动以 50% 的速度运行排风扇，还可以通过 Assist 用语音控制灯光，这在厨房里双手忙碌时非常方便。
 
-## Supported devices
+## 支持的设备
 
-The integration controls Novy cooker hoods that ship with the white RF remote, model 840029.
+该集成控制随附白色 RF 遥控器（型号 840029）的 Novy 抽油烟机。
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- Higher-end Novy cooker hoods that ship with a remote other than the 840029.
-- Newer Novy hoods that use the Novy Connect app (different protocol).
-- Novy hoods without an RF remote, such as touch-only or wired-only models.
+- 随附 840029 以外遥控器的高端 Novy 抽油烟机。
+- 使用 Novy Connect 应用（不同协议）的较新型 Novy 抽油烟机。
+- 没有 RF 遥控器的 Novy 抽油烟机，例如仅支持触摸或仅支持有线的型号。
 
-## Supported functionality
+## 支持的功能
 
 
-The **Novy Cooker Hood** integration provides the following entities. State is assumed and restored across restarts. See [Known limitations](#known-limitations).
+**Novy Cooker Hood** 集成提供以下实体。状态为假定状态，并会在重启后恢复。请参阅[已知限制](#known-limitations)。
 
-### Fans
+### 风扇
 
-- **Fan**
-  - **Description**: Controls the extractor with four speeds (25%, 50%, 75%, 100%).
+- **风扇**
+  - **描述**：以四档速度（25%、50%、75%、100%）控制排风扇。
 
-### Lights
+### 灯光
 
-- **Light**
-  - **Description**: Toggles the cooker hood light on or off.
+- **灯**
+  - **描述**：开关抽油烟机的灯光。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/radio_frequency_controlled.md %}
 
-The transmitter must support 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> transmissions. For example, you can use an [ESPHome](/integrations/esphome/) or [Broadlink](/integrations/broadlink/) device.
+发射器必须支持 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> 传输。例如，您可以使用 [ESPHome](/integrations/esphome/) 或 [Broadlink](/integrations/broadlink/) 设备。
 
-You also need the pairing code of your hood. New hoods are paired with code 1; if yours was changed, follow the button combination in your Novy manual to read it back. The remote's green LED flashes once for code 1, twice for code 2, and so on up to 10.
+您还需要抽油烟机的配对码。新抽油烟机的配对码为 1；如果您的配对码已被更改，请按照 Novy 手册中的按键组合读取它。遥控器的绿色 LED 闪烁一次表示配对码 1，闪烁两次表示配对码 2，依此类推，最多到 10。
 
 {% include integrations/config_flow.md %}
 
-## Configuration
+## 配置
 
 {% configuration_basic %}
 Radio frequency transmitter:
-  description: "The RF transmitter Home Assistant uses to send commands. Only transmitters that support 433.92&nbsp;MHz OOK transmissions are shown."
+  description: "Home Assistant 用于发送命令的 RF 发射器。仅显示支持 433.92&nbsp;MHz OOK 传输的发射器。"
 Code:
-  description: "The pairing code (1 to 10) the hood is paired with. Use code 1 if you have not changed the factory default. The 10 codes let two hoods or other 433&nbsp;MHz devices coexist without interfering."
+  description: "抽油烟机配对的配对码（1 到 10）。如果您未更改出厂默认设置，请使用配对码 1。这 10 个配对码可以让两台抽油烟机或其他 433&nbsp;MHz 设备共存而互不干扰。"
 {% endconfiguration_basic %}
 
-Home Assistant then toggles the light on and off so you can confirm the code. Select **Finish** if the light reacted, or **Retry** to try another code.
+随后 Home Assistant 会开关灯光，以便您确认配对码。如果灯光有反应，请选择**完成**，否则选择**重试**以尝试其他配对码。
 
 
-## Examples
+## 示例
 
-### Set the extractor speed to 50% when the hob is in use
+### 灶具使用时将排风扇速度设为 50%
 
-Use a hob smart plug to turn the extractor on at 50% when cooking starts and off a few minutes after it ends.
+使用灶具智能插座，在开始烹饪时以 50% 的速度打开排风扇，并在烹饪结束几分钟后将其关闭。
 
 ```yaml
 - alias: "Hood follows the hob"
@@ -94,43 +94,43 @@ Use a hob smart plug to turn the extractor on at 50% when cooking starts and off
                 entity_id: fan.novy_cooker_hood
 ```
 
-Replace `sensor.hob_power` with your hob's activity entity, and adjust the thresholds for your appliance.
+将 `sensor.hob_power` 替换为您灶具的活动实体，并根据您的电器调整阈值。
 
-## Data updates
+## 数据更新
 
-The hood uses a one-way 433.92&nbsp;MHz protocol: Home Assistant only sends commands and does not receive any data back. The state shown in Home Assistant is the last command sent, and is restored across restarts.
+抽油烟机使用单向 433.92&nbsp;MHz 协议：Home Assistant 只发送命令，不接收任何数据。Home Assistant 中显示的状态是最后发送的命令，并会在重启后恢复。
 
-## Known limitations
+## 已知限制
 
-### Home Assistant does not know what the hood is doing
+### Home Assistant 不知道抽油烟机正在做什么
 
-The hood does not report its state back. If you change the light or fan speed from the physical remote, the values in Home Assistant will be wrong until you control the hood from Home Assistant again.
-### Two Novy hoods need different codes
+抽油烟机不会回报其状态。如果您通过物理遥控器更改灯光或风扇速度，Home Assistant 中的值将保持错误，直到您再次从 Home Assistant 控制抽油烟机。
+### 两台 Novy 抽油烟机需要不同的配对码
 
-If two hoods share the same transmitter, set each to a different pairing code so they don't react to each other's commands.
-### Other 433&nbsp;MHz devices can interfere
+如果两台抽油烟机共用同一个发射器，请将它们设置为不同的配对码，以免它们对彼此的命令作出反应。
+### 其他 433&nbsp;MHz 设备可能会造成干扰
 
-Weather stations, doorbells, and garage door openers share the same frequency. Distance and walls between the transmitter and the hood can also reduce reliability.
+气象站、门铃和车库门开启器使用相同的频率。发射器与抽油烟机之间的距离和墙壁也会降低可靠性。
 
-## Troubleshooting
+## 故障排除
 
-### The hood does not react when you control it from Home Assistant
+### 从 Home Assistant 控制时抽油烟机没有反应
 
-1. Check the configured code matches the hood's. Read the current code from the remote with the button combination in your Novy manual (the green LED flashes once per code). If unsure, re-add the integration trying each code (1-10) until verification succeeds.
-2. Check the RF transmitter entity is available from {% my integrations title="**Settings** > **Devices & services**" %}.
-3. Move the transmitter closer to the hood, or remove obstacles between them. Metal kitchen appliances and dense walls can attenuate 433&nbsp;MHz signals.
-4. Check whether another 433&nbsp;MHz device, or a neighbor's hood on the same code, is generating interference.
+1. 检查配置的配对码是否与抽油烟机的配对码一致。按照 Novy 手册中的按键组合从遥控器读取当前配对码（绿色 LED 每个配对码闪烁一次）。如果不确定，请重新添加集成并逐一尝试每个配对码（1-10），直到验证成功。
+2. 检查 RF 发射器实体在 {% my integrations title="**Settings** > **Devices & services**" %} 中是否可用。
+3. 将发射器移近抽油烟机，或移除两者之间的障碍物。金属厨房电器和厚实的墙壁会削弱 433&nbsp;MHz 信号。
+4. 检查是否有其他 433&nbsp;MHz 设备，或使用相同配对码的邻居的抽油烟机，正在产生干扰。
 
-### The setup verification fails with "Could not send the test command"
+### 设置验证失败，提示“无法发送测试命令”
 
-The RF transmitter could not send the command. Check it is online and reachable, restart it if needed, then select **Retry**.
+RF 发射器无法发送命令。检查它是否在线且可访问，必要时重启它，然后选择**重试**。
 
-### The light or fan state in Home Assistant does not match the hood
+### Home Assistant 中的灯光或风扇状态与抽油烟机不一致
 
-Home Assistant has no way to read the hood's real state. To resync, control the entity from Home Assistant so the assumed state matches reality. To avoid future desync, prefer using Home Assistant or the remote consistently.
+Home Assistant 无法读取抽油烟机的真实状态。要重新同步，请从 Home Assistant 控制该实体，使假定状态与实际情况一致。为避免将来出现不同步，请始终如一地使用 Home Assistant 或遥控器。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

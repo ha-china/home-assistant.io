@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up MaryTTS with Home Assistant.
+description: 如何在 Home Assistant 中设置 MaryTTS 的说明。
 ha_release: 0.43
 ha_domain: marytts
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **MaryTTS** {% term integration %} uses [MaryTTS](https://marytts.github.io/) text-to-speech engine to read a text with natural sounding voices.
+**MaryTTS** {% term integration %} 集成使用 [MaryTTS](https://marytts.github.io/) 文本转语音引擎，以自然的声音朗读文本。
 
-## Configuration
+## 配置
 
-To enable text-to-speech with MaryTTS, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 MaryTTS 的文本转语音功能，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,47 +22,47 @@ tts:
 
 {% configuration %}
 host:
-  description: The MaryTTS server hostname or IP address.
+  description: MaryTTS 服务器的主机名或 IP 地址。
   required: false
   type: string
   default: localhost
 port:
-  description: The MaryTTS server port.
+  description: MaryTTS 服务器的端口。
   required: false
   type: integer
   default: 59125
 codec:
-  description: "The audio codec. Supported codecs are `AIFF_FILE`, `AU_FILE` and `WAVE_FILE`."
+  description: "音频编解码器。支持的编解码器有 `AIFF_FILE`、`AU_FILE` 和 `WAVE_FILE`。"
   required: false
   type: string
   default: "`WAVE_FILE`"
 voice:
-  description: The speaker voice.
+  description: 说话人的声音。
   required: false
   type: string
   default: "`cmu-slt-hsmm`"
 language:
-  description: "The language to use. Supported languages are `de`, `en_GB`, `en_US`, `fr`, `it`, `lb`, `ru`, `sv`, `te` and `tr`."
+  description: "要使用的语言。支持的语言有 `de`、`en_GB`、`en_US`、`fr`、`it`、`lb`、`ru`、`sv`、`te` 和 `tr`。"
   required: false
   type: string
   default: "`en_US`"
 effect:
-  description: "A dictionary of effects which should be applied to the speech output."
+  description: "应应用于语音输出的效果字典。"
   required: false
   type: map
 {% endconfiguration %}
 
-See [documentation](https://marytts.github.io/documentation/index.html) for details.
+详情请参阅[文档](https://marytts.github.io/documentation/index.html)。
 
-## Speech effects
+## 语音效果
 
-For more information about the different effects take a look at the demo page of your MaryTTS installation (`http://localhost:59125/`).
+有关不同效果的更多信息，请查看您的 MaryTTS 安装的演示页面（`http://localhost:59125/`）。
 
-There you can read about each effect and also test them on the fly.
+在那里您可以了解每种效果，并可以即时进行测试。
 
-## Full configuration example
+## 完整配置示例
 
-A full configuration sample including optional variables:
+包含可选变量的完整配置示例：
 
 ```yaml
 # Example configuration.yaml entry

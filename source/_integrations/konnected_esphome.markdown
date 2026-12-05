@@ -1,17 +1,17 @@
 ---
-description: Connect and control your Konnected devices using the ESPHome integration
+description: 使用 ESPHome 集成连接并控制您的 Konnected 设备
 ha_release: 0.85
 ha_domain: konnected_esphome
 works_with:
   - local
 ---
 
-[Konnected](https://konnected.io/) is a member of the Made for ESPHome program.
+[Konnected](https://konnected.io/) 是 Made for ESPHome 计划的成员。
 
-Konnected devices work locally and integrate seamlessly with the [ESPHome](/integrations/esphome/) {% term integration %} in Home Assistant. As all connectivity is done locally, status updates and device control from Home Assistant happen instantly.
+Konnected 设备可在本地运行，并与 Home Assistant 中的 [ESPHome](/integrations/esphome/) {% term integration %} 无缝集成。由于所有连接均在本地完成，因此来自 Home Assistant 的状态更新和设备控制都能即时完成。
 
 {% include integrations/supported_brand.md %}
 
-## Works with Home Assistant certified devices
+## 兼容 Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="konnected" %}

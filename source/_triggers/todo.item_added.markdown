@@ -1,33 +1,33 @@
 ---
-title: "To-do item added"
+title: "待办事项已添加"
 trigger: todo.item_added
 domain: todo
-description: "Triggers when one or more to-do items are added to a list."
+description: "当一个或多个待办事项被添加到列表时触发。"
 related_triggers:
   - todo.item_completed
   - todo.item_removed
 ---
 
-The **To-do item added** trigger is useful when you want Home Assistant to react as soon as a new task appears on a list. You can use it to send a reminder, start a follow-up script, or highlight that a shared list has changed.
+当你希望 Home Assistant 在新任务出现在列表上时立即做出反应，**待办事项已添加**触发器（trigger）就非常有用。你可以用它发送提醒、启动后续脚本，或突出显示共享列表已发生更改。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the to-do list you want to watch. You can also select an area, floor, device, entity, or label if that target resolves to one or more to-do lists.
-5. From the triggers shown for that target, select **To-do item added**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择要监视的待办列表。如果该目标解析为一个或多个待办列表，你也可以选择区域、楼层、设备、实体（entity）或标签。
+5. 从该目标显示的触发器中，选择**待办事项已添加**。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `todo.item_added`. A basic example looks like this:
+在 YAML 中，此触发器写作 `todo.item_added`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -36,44 +36,44 @@ trigger: |
     entity_id: todo.shopping_list
 {% endexample %}
 
-This fires every time a new item is added to `todo.shopping_list`.
+每当有新项目添加到 `todo.shopping_list` 时，它都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器做出反应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the to-do list.
-- `trigger.item_ids`: List of the unique IDs (`uid`) of the to-do items that were added.
+- `trigger.entity_id`：待办列表的实体 ID。
+- `trigger.item_ids`：被添加的待办事项的唯一 ID（`uid`）列表。
 
-This trigger doesn't include the previous or new state of the to-do list. To get the details of the items, such as their summary, use the [Get to-do list items](/actions/todo.get_items/) action and match the items by `uid`.
+此触发器不包含待办列表的先前状态或新状态。要获取项目的详细信息（例如其摘要），请使用[获取待办列表项目](/actions/todo.get_items/)动作（action），并通过 `uid` 匹配项目。
 
-For the data that all triggers include, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 良好实践
 
-- This trigger fires after Home Assistant adds a new item to the targeted to-do list.
-- Changes to `unavailable` or `unknown` do not count as items being added.
+- 此触发器在 Home Assistant 将新项目添加到目标待办列表后触发。
+- `unavailable` 或 `unknown` 的更改不计为项目添加。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a phone notification when a grocery item is added
+### 自动化：添加食品杂货项目时发送手机通知
 
-If you share a grocery list with someone else, this automation lets you know when the list changes so you can check it before your next trip to the store.
+如果你与他人共享一份食品杂货清单，此自动化会在列表发生更改时通知你，以便你在下次去商店前查看它。
 
-- **Trigger**: To-do item added
-- **Target**: Grocery list
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：待办事项已添加
+- **目标**：食品杂货清单
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a grocery list notification" %}
+{% details "食品杂货清单通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -93,15 +93,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start a packing review script when a travel item is added
+### 自动化：添加旅行项目时启动打包检查脚本
 
-If you keep a travel checklist in Home Assistant, this automation can start a script that reviews the list whenever someone adds a new item before a trip.
+如果你在 Home Assistant 中保存了一份旅行清单，此自动化可以在有人于出行前添加新项目时，启动一个检查该列表的脚本。
 
-- **Trigger**: To-do item added
-- **Target**: Travel checklist
-- **Action**: Turn on script
+- **触发器**：待办事项已添加
+- **目标**：旅行清单
+- **动作**：打开脚本
 
-{% details "YAML example for starting a packing review script" %}
+{% details "启动打包检查脚本的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate Quantum Gateways into Home Assistant.
+description: 将 Quantum Gateway 集成到 Home Assistant 的说明。
 ha_release: 0.81
 ha_domain: quantum_gateway
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Quantum Gateway** {% term integration %} offers presence detection by looking at devices connected to a Verizon Fios gateway.
+**Quantum Gateway** {% term integration %} 集成通过查看连接到 Verizon Fios 网关的设备来提供设备存在检测。
 
-It was tested with a Verizon Fios-G1100 and G3100 Quantum Gateway.
+它已在 Verizon Fios-G1100 和 G3100 Quantum Gateway 上测试过。
 
-## Configuration
+## 配置
 
-To use a Verizon Fios Quantum Gateway in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用 Verizon Fios Quantum Gateway，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,19 +26,19 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of your router, e.g., `192.168.1.1`.
+  description: 路由器的 IP 地址，例如 `192.168.1.1`。
   required: false
   type: string
   default: myfiosgateway.com
 password:
-  description: The password for the `admin` user. The default password may be printed on the gateway itself.
+  description: `admin` 用户的密码。默认密码可能印在网关本身上。
   required: true
   type: string
 ssl:
-  description: Use HTTPS when connecting to gateway. New firmware may require HTTPS while older may require this to be False.
+  description: 连接网关时使用 HTTPS。新固件可能要求使用 HTTPS，而旧固件可能要求将其设为 False。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。

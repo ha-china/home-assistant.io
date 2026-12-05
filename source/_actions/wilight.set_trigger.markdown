@@ -1,39 +1,39 @@
 ---
-title: "Set trigger"
+title: "设置触发器"
 action: wilight.set_trigger
 domain: wilight
-description: "Sets a WiLight irrigation trigger schedule."
+description: "设置 WiLight 灌溉触发器计划。"
 ---
 
-Use this action to set one of the WiLight irrigation trigger schedules.
+使用此动作设置 WiLight 灌溉触发器计划之一。
 
 {% include actions/ui_header.md %}
 
-To set a WiLight trigger from an automation or a script:
+要从自动化或脚本中设置 WiLight 触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the WiLight watering switch.
-6. From the actions shown for that target, under **WiLight**, select **Set trigger**.
-7. Enter the trigger index and trigger rules.
-8. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 WiLight 浇水开关。
+6. 在该目标显示的动作中，在 **WiLight** 下，选择 **设置触发器**。
+7. 输入触发器索引和触发器规则。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger index:
-  description: The trigger slot to set, from 1 through 4.
+  description: 要设置的触发器槽位，从 1 到 4。
   required: true
 Trigger rules:
-  description: The 8-character trigger rule string.
+  description: 8 字符的触发器规则字符串。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wilight.set_trigger`. A basic example looks like this:
+在 YAML 中，此动作引用为 `wilight.set_trigger`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,35 +45,35 @@ action: |
     trigger: "12707001"
 {% endexample %}
 
-This sets trigger slot 1 for `switch.irrigation_watering`.
+这将为 `switch.irrigation_watering` 设置触发器槽位 1。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger_index:
-  description: The trigger slot to set, from 1 through 4.
+  description: 要设置的触发器槽位，从 1 到 4。
   required: true
   type: integer
 trigger:
-  description: The 8-character trigger rule string.
+  description: 8 字符的触发器规则字符串。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="switch" %}
 
-## Trigger rules
+## 触发器规则
 
-The trigger rule is an 8-character string made of decimal characters from `0` through `9`:
+触发器规则是一个由 `0` 到 `9` 的十进制字符组成的 8 字符字符串：
 
-- Characters 1 through 3 represent a number from 0 through 127. This number is a bitfield for the days of the week: 1 for Sunday, 2 for Monday, 4 for Tuesday, 8 for Wednesday, 16 for Thursday, 32 for Friday, and 64 for Saturday. Use 0 to make the trigger valid only for today.
-- Characters 4 and 5 represent the trigger hour, from 0 through 23.
-- Characters 6 and 7 represent the trigger minute, from 0 through 59.
-- Character 8 represents whether the trigger is enabled. Use 0 for disabled and 1 for enabled.
+- 第 1 到第 3 个字符表示一个 0 到 127 之间的数字。该数字是表示星期几的位字段：1 表示星期日，2 表示星期一，4 表示星期二，8 表示星期三，16 表示星期四，32 表示星期五，64 表示星期六。使用 0 可使触发器仅在当天有效。
+- 第 4 和第 5 个字符表示触发器的小时，从 0 到 23。
+- 第 6 和第 7 个字符表示触发器的分钟，从 0 到 59。
+- 第 8 个字符表示触发器是否启用。0 表示禁用，1 表示启用。
 
-## Good to know
+## 了解更多
 
-This action works with WiLight watering switch entities.
+此动作适用于 WiLight 浇水开关实体。
 
 {% include actions/stuck.md %}
 

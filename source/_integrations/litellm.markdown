@@ -1,116 +1,116 @@
 ---
-description: Instructions on how to integrate a LiteLLM proxy as a conversation agent, speech-to-text, text-to-speech, and AI task evaluation service in Home Assistant
+description: 关于如何在 Home Assistant 中将 LiteLLM 代理集成为对话代理、语音转文本、文本转语音以及 AI 任务评估服务的说明
 ha_release: 2026.8
 ha_domain: litellm
 ---
 
-The [LiteLLM](https://www.litellm.ai/) {% term integration %} allows you to use a LiteLLM proxy as a conversation agent, [speech-to-text](/integrations/stt/) service, [text-to-speech](/integrations/tts/) service, or [AI task](/integrations/ai_task/) evaluation service in Home Assistant.
+[LiteLLM](https://www.litellm.ai/) {% term integration %} 允许您在 Home Assistant 中将 LiteLLM 代理用作对话代理、[语音转文本](/integrations/stt/)服务、[文本转语音](/integrations/tts/)服务或 [AI 任务](/integrations/ai_task/)评估服务。
 
-LiteLLM exposes a single OpenAI-compatible API in front of a wide range of model providers, so you can use almost any model through one endpoint. This is similar to a service like OpenRouter, with the added benefit that you can run LiteLLM yourself if you prefer to keep everything under your own control. This integration lets you point Home Assistant at any LiteLLM proxy, whether it is a hosted instance or one you self-host.
+LiteLLM 在众多模型提供商之前提供一个统一的 OpenAI 兼容 API，因此您可以通过一个端点使用几乎任何模型。这类似于 OpenRouter 这样的服务，额外的好处是如果您希望一切都在自己的掌控之下，可以自行运行 LiteLLM。此集成让您可以将 Home Assistant 指向任何 LiteLLM 代理，无论是托管实例还是您自托管的实例。
 
-Home Assistant lists all models returned by LiteLLM filtered by the mode of each model when defined. Choose a model that supports chat completions for a conversation agent, audio transcription for a speech-to-text service, speech generation for a text-to-speech service, or the `decisions` or `evaluation` mode for an AI task evaluation. The proxy's settings may not match what a model's backend can do, so LiteLLM or the model's backend may reject an incompatible request.
+Home Assistant 会列出 LiteLLM 返回的所有模型，并根据每个模型定义的模式（mode）进行筛选。为对话代理选择支持聊天补全（chat completions）的模型，为语音转文本服务选择支持音频转录的模型，为文本转语音服务选择支持语音生成的模型，或为 AI 任务评估选择 `decisions` 或 `evaluation` 模式。代理的设置可能与模型后端实际具备的能力不匹配，因此 LiteLLM 或模型后端可能会拒绝不兼容的请求。
 
-## Prerequisites
+## 前提条件
 
-Before you add this integration, you need the following:
+在添加此集成之前，您需要满足以下条件：
 
-- **A LiteLLM proxy that Home Assistant can reach.** This is the endpoint the integration connects to. You can use a hosted LiteLLM proxy or [run one yourself](https://docs.litellm.ai/docs/simple_proxy).
-- **At least one model configured on the proxy.** The integration discovers the available models when you add a conversation agent, speech-to-text service, text-to-speech service, or AI task evaluation.
-- **An API key, if your proxy requires authentication.** This is used to authorize Home Assistant's requests to the proxy. You can leave it empty if your proxy does not require one.
+- **一个 Home Assistant 可以访问的 LiteLLM 代理。** 这是集成连接的端点。您可以使用托管的 LiteLLM 代理，也可以[自行运行一个](https://docs.litellm.ai/docs/simple_proxy)。
+- **代理上至少配置了一个模型。** 当您添加对话代理、语音转文本服务、文本转语音服务或 AI 任务评估时，集成会发现可用的模型。
+- **一个 API 密钥（如果您的代理需要身份验证）。** 它用于授权 Home Assistant 向代理发出的请求。如果您的代理不需要身份验证，可以将其留空。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: The base URL of your LiteLLM proxy, including the host and port. The integration automatically appends the OpenAI `/v1` path if it is missing.
+  description: 您的 LiteLLM 代理的基础 URL，包括主机和端口。如果缺少 OpenAI 的 `/v1` 路径，集成会自动附加。
 API key:
-  description: An optional LiteLLM API key or virtual key. Leave it empty if your proxy does not require authentication.
+  description: 可选的 LiteLLM API 密钥或虚拟密钥。如果您的代理不需要身份验证，请将其留空。
 {% endconfiguration_basic %}
 
-### Adding a conversation agent
+### 添加对话代理
 
-After the integration is set up, add a conversation agent for the model you want to use:
+集成设置完成后，为您想使用的模型添加一个对话代理：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select your LiteLLM entry.
-2. Select **Add conversation agent**.
-3. Fill in the fields:
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择您的 LiteLLM 条目。
+2. 选择 **Add conversation agent**。
+3. 填写以下字段：
 
 {% configuration_basic %}
 Model:
-   description: "The model to use for the conversation agent. The list is discovered from your LiteLLM proxy."
+   description: "用于对话代理的模型。该列表是从您的 LiteLLM 代理中发现的。"
 Instructions:
-   description: "Instruct how the LLM should respond. This field supports [templates](/docs/configuration/templating/)."
+   description: "指示 LLM 应如何响应。此字段支持[模板](/docs/configuration/templating/)。"
 AI tools:
-   description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Leave it empty if you do not want the agent to control Home Assistant."
+   description: "**Device control** 仅访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。如果您不希望代理控制 Home Assistant，请将其留空。"
 {% endconfiguration_basic %}
 
-To change the model, instructions, or tools later, select the conversation agent and choose **Reconfigure conversation agent**.
+之后若要更改模型、指令或工具，请选择该对话代理并选择 **Reconfigure conversation agent**。
 
-### Adding a speech-to-text service
+### 添加语音转文本服务
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select your LiteLLM entry.
-2. Select **Add speech-to-text service**.
-3. Fill in the fields. If you turn on **Custom prompt/keywords**, select **Submit** to show the **Prompt** and **Keywords** fields.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择您的 LiteLLM 条目。
+2. 选择 **Add speech-to-text service**。
+3. 填写以下字段。如果您开启 **Custom prompt/keywords**，请选择 **Submit** 以显示 **Prompt** 和 **Keywords** 字段。
 
 {% configuration_basic %}
 Model:
-  description: "The model used to transcribe speech. The list is discovered from your LiteLLM proxy."
+  description: "用于转录语音的模型。该列表是从您的 LiteLLM 代理中发现的。"
 Custom prompt/keywords:
-  description: "Turn on to send optional prompt and keyword hints. Not every backend supports them. If the backend doesn't support a parameter, it rejects the request and Assist can't transcribe your speech. To fix this, clear the field or turn this off. Turning this off also removes any saved prompt and keywords."
+  description: "开启后可发送可选的提示和关键词提示。并非每个后端都支持它们。如果后端不支持某个参数，它会拒绝请求，Assist 将无法转录您的语音。要解决此问题，请清空该字段或关闭此选项。关闭此选项也会移除已保存的提示和关键词。"
 Prompt:
-  description: "Optional context or instructions for the transcription, in the same language as the audio. Supports [templates](/docs/templating/)."
+  description: "可选的转录上下文或指令，需与音频使用相同的语言。支持[模板](/docs/templating/)。"
 Keywords:
-  description: "Comma-separated words or phrases, such as names, to help the model recognize them. Supports [templates](/docs/templating/)."
+  description: "以逗号分隔的单词或短语（例如名称），以帮助模型识别它们。支持[模板](/docs/templating/)。"
 {% endconfiguration_basic %}
 
-The service appears as a speech-to-text entity named after the model. Select it in an [Assist pipeline](/integrations/assist_pipeline/). Home Assistant sends the pipeline language without its region. For example, `en-US` is sent as `en`.
+该服务会显示为一个以模型命名的语音转文本实体。在 [Assist 管道](/integrations/assist_pipeline/)中选择它。Home Assistant 发送管道语言时不带地区信息。例如，`en-US` 会作为 `en` 发送。
 
-To change these settings later, select the speech-to-text service and choose **Reconfigure speech-to-text service**.
+之后若要更改这些设置，请选择该语音转文本服务并选择 **Reconfigure speech-to-text service**。
 
-### Adding a text-to-speech service
+### 添加文本转语音服务
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select your LiteLLM entry.
-2. Select **Add text-to-speech service**.
-3. Fill in the fields:
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择您的 LiteLLM 条目。
+2. 选择 **Add text-to-speech service**。
+3. 填写以下字段：
 
 {% configuration_basic %}
 Model:
-  description: "The model used to generate speech. The list is discovered from your LiteLLM proxy."
+  description: "用于生成语音的模型。该列表是从您的 LiteLLM 代理中发现的。"
 Voice:
-  description: "The voice to speak with. The list shows the OpenAI voices. For another backend, enter the voice name of that backend, for example `af_bella` for Kokoro."
+  description: "用于朗读的语音。列表中显示的是 OpenAI 的语音。对于其他后端，请输入该后端的语音名称，例如 Kokoro 的 `af_bella`。"
 {% endconfiguration_basic %}
 
-The service appears as a text-to-speech entity named after the model. Select it in an [Assist pipeline](/integrations/assist_pipeline/), or use it with the `tts.speak` action. To use a different voice for one message, set `voice` in the `options` of the action.
+该服务会显示为一个以模型命名的文本转语音实体。在 [Assist 管道](/integrations/assist_pipeline/)中选择它，或将其与 `tts.speak` 动作一起使用。要为单条消息使用不同的语音，请在该动作的 `options` 中设置 `voice`。
 
-To change these settings later, select the text-to-speech service and choose **Reconfigure text-to-speech service**.
+之后若要更改这些设置，请选择该文本转语音服务并选择 **Reconfigure text-to-speech service**。
 
-### Adding an AI task evaluation
+### 添加 AI 任务评估
 
-An AI task evaluation answers questions with a decision model, for example with the [Evaluate](/actions/ai_task.evaluate/) action. LiteLLM sends the questions to the decision model through its `/v1/decisions` endpoint.
+AI 任务评估使用决策模型回答问题，例如通过 [Evaluate](/actions/ai_task.evaluate/) 动作。LiteLLM 通过其 `/v1/decisions` 端点将问题发送给决策模型。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select your LiteLLM entry.
-2. Select **Add AI task evaluation**.
-3. Select the model:
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择您的 LiteLLM 条目。
+2. 选择 **Add AI task evaluation**。
+3. 选择模型：
 
 {% configuration_basic %}
 Model:
-  description: "The decision model that answers the questions. The list is discovered from your LiteLLM proxy."
+  description: "用于回答问题的决策模型。该列表是从您的 LiteLLM 代理中发现的。"
 {% endconfiguration_basic %}
 
-The service appears as an AI task entity named after the model. To use it when an action does not set an entity, select it under **Decisions** in the [AI task](/integrations/ai_task/) settings. You can attach JPEG, PNG, WebP, and GIF images to the evaluation task. Other attachment types are rejected.
+该服务会显示为一个以模型命名的 AI 任务实体。要在动作未指定实体时使用它，请在 [AI 任务](/integrations/ai_task/)设置的 **Decisions** 下选择它。您可以为评估任务附加 JPEG、PNG、WebP 和 GIF 图像。其他附件类型会被拒绝。
 
-To change the model later, select the AI task evaluation and choose **Reconfigure AI task evaluation**.
+之后若要更改模型，请选择该 AI 任务评估并选择 **Reconfigure AI task evaluation**。
 
-## Model lists
+## 模型列表
 
-When you add or reconfigure a service, Home Assistant reads the mode of each model from LiteLLM and lists only the models with a matching mode:
+当您添加或重新配置服务时，Home Assistant 会从 LiteLLM 读取每个模型的模式，并仅列出模式匹配的模型：
 
-- **Conversation agent**: `chat` or `responses`
-- **Speech-to-text service**: `audio_transcription`
-- **Text-to-speech service**: `audio_speech`
-- **AI task evaluation**: `decisions` or `evaluation`
+- **对话代理**：`chat` 或 `responses`
+- **语音转文本服务**：`audio_transcription`
+- **文本转语音服务**：`audio_speech`
+- **AI 任务评估**：`decisions` 或 `evaluation`
 
-LiteLLM knows the mode of most hosted models. A custom model, such as a speech model on your own server, often has no mode. A model without a mode appears in every list. To show it only in the correct list, set `mode` under `model_info` in your LiteLLM proxy configuration:
+LiteLLM 知道大多数托管模型的模式。自定义模型（例如您自己服务器上的语音模型）通常没有模式。没有模式的模型会出现在每个列表中。若要使其仅显示在正确的列表中，请在您的 LiteLLM 代理配置中的 `model_info` 下设置 `mode`：
 
 ```yaml
 model_list:
@@ -122,16 +122,16 @@ model_list:
       mode: audio_transcription
 ```
 
-If Home Assistant cannot read the modes from the proxy, every list shows all models. This can happen when your API key does not have access to the `/model/info` endpoint.
+如果 Home Assistant 无法从代理读取模式，每个列表都会显示所有模型。当您的 API 密钥无权访问 `/model/info` 端点时，可能会发生这种情况。
 
-## Supported functionality
+## 支持的功能
 
-For each conversation agent you add, you can use it in [Assist](/voice_control/) like any other conversation agent. You can select speech-to-text and text-to-speech entities in an [Assist pipeline](/integrations/assist_pipeline/). AI task evaluation entities can only be used by the [Evaluate](/actions/ai_task.evaluate/) action. They can't be used to generate data or images.
+对于您添加的每个对话代理，您可以像使用其他任何对话代理一样在 [Assist](/voice_control/) 中使用它。您可以在 [Assist 管道](/integrations/assist_pipeline/)中选择语音转文本和文本转语音实体。AI 任务评估实体只能由 [Evaluate](/actions/ai_task.evaluate/) 动作使用。它们不能用于生成数据或图像。
 
-When you select tools in **AI tools**, the agent can call them to interact with your devices and entities. To choose which devices and entities **Device control** can access, see [exposing entities to Assist](/voice_control/voice_remote_expose_devices/).
+当您在 **AI tools** 中选择工具时，代理可以调用它们来与您的设备和实体交互。要选择 **Device control** 可以访问哪些设备和实体，请参阅[向 Assist 公开实体](/voice_control/voice_remote_expose_devices/)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

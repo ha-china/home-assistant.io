@@ -1,41 +1,36 @@
 ---
-description: Instructions on how to use to-do lists within Home Assistant.
+description: 在 Home Assistant 中使用待办列表的说明。
 ha_domain: todo
 ha_release: 2023.11
 related:
   - docs: /integrations/local_todo
-    title: Local to-do list integration documentation
+    title: 本地待办列表集成文档
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办列表卡片
 ---
 
-The **To-do list** {% term integration %} provides to-do list {% term entities %}, allowing other integrations
-to integrate to-do lists into Home Assistant. To-do lists are shown on the **To-do lists**
-dashboard for tracking items and whether they have been completed.
+**待办列表**（To-do list）{% term integration %} 提供待办列表 {% term entities %}，允许其他集成将待办列表集成到 Home Assistant 中。待办列表显示在**待办列表**仪表盘上，用于跟踪条目及其是否已完成。
 
 {% include integrations/building_block_integration.md %}
 
-For example, [Local to-do](/integrations/local_todo/) is a fully local integration to create to-do lists and tasks within your Home Assistant instance, [Shopping list](/integrations/shopping_list) specifically for shopping that can be added to with Assist, or other integrations work with online services providing to-do list data.
+例如，[本地待办](/integrations/local_todo/) 是一个完全本地的集成，可在您的 Home Assistant 实例中创建待办列表和任务；[购物清单](/integrations/shopping_list) 专门用于购物，可以通过 Assist 添加条目；或者其他集成则与提供待办列表数据的在线服务协同工作。
 
-## Viewing and managing to-do lists
+## 查看和管理待办列表
 
-Each to-do list is represented as its own entity in Home Assistant and can be
-viewed and managed on a to-do list dashboard. You can find the to-do list dashboard
-in the main sidebar of your Home Assistant instance.
+每个待办列表在 Home Assistant 中都表示为它自己的实体，可以在待办列表仪表盘上查看和管理。您可以在 Home Assistant 实例的主侧边栏中找到待办列表仪表盘。
 
-## To-do list states
+## 待办列表状态
 
-The {% term state %} of a to-do list entity is the number of incomplete items in the list, for example, `3`.
+待办列表实体的 {% term state %} 是列表中未完成条目的数量，例如 `3`。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可以具有以下状态。每个条目显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不可知。
 
-## Blueprint to add an item to a dedicated list
+## 向指定列表添加条目的蓝图
 
-This blueprint allows you to create a script to add an
-item to a pre-configured to-do list.
+此蓝图允许您创建一个脚本，将条目添加到预先配置的待办列表中。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/add-to-do-item/699193" %}
 
@@ -45,20 +40,20 @@ item to a pre-configured to-do list.
 
 {% include integrations/actions.md %}
 
-## To-do list automation examples
+## 待办列表自动化示例
 
-To-do list triggers and conditions make it easier to react to changes in a list or check whether a list still needs attention.
+待办列表触发器和条件使您更容易对列表中的变化做出反应，或检查列表是否仍需要关注。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a notification when someone adds a shopping item
+### 自动化：当有人添加购物条目时发送通知
 
-If you share a shopping list with your household, this automation lets you know right away when someone adds a new item.
+如果您与家人共享购物清单，此自动化可以在有人添加新条目时立即通知您。
 
-- **Trigger**: To-do item added
-  - **Target**: Shopping list
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：待办条目已添加
+  - **目标**：购物清单
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a shopping list notification" %}
 
@@ -80,14 +75,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lock the front door when the evening checklist is finished
+### 自动化：当晚间清单完成时锁上前门
 
-If you keep an evening checklist in Home Assistant, this automation locks the front door after the last task is marked complete.
+如果您在 Home Assistant 中维护一份晚间清单，此自动化会在最后一项任务标记为完成后锁上前门。
 
-- **Trigger**: To-do item completed
-- **Condition**: All to-do items completed
-  - **Target**: Evening checklist
-- **Action**: Lock lock
+- **触发器**：待办条目已完成
+- **条件**：所有待办条目已完成
+  - **目标**：晚间清单
+- **动作**：锁定门锁
 
 {% details "YAML example for locking up after the evening checklist is done" %}
 

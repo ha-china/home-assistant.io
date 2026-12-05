@@ -1,7 +1,7 @@
 ---
-title: "Average (arithmetic mean): average"
+title: "平均值（算术平均）：average"
 function_name: "average"
-description: "Calculates the arithmetic mean of a list of values."
+description: "计算一组数值的算术平均值。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - expand
 ---
 
-The `average` template function calculates the arithmetic mean of a collection of values. Give it a list of numbers and it returns their average. This is the same as adding all the values together and dividing by how many there are, but without having to do that math yourself.
+`average` 模板函数用于计算一组数值的算术平均值。给它一个数字列表，它就会返回这些数字的平均值。这与将所有数值相加再除以数值个数所得的结果相同，只是你无需自己进行这项计算。
 
-This is useful whenever you have multiple {% term sensors %} measuring the same thing and want a single combined value. For example, you might have temperature sensors in the living room, bedroom, and kitchen, and want to know the average temperature across your home. Or you might want to average humidity readings from several rooms to decide whether to turn on a dehumidifier. You can also use it to smooth out fluctuating sensor readings or calculate average energy usage over a set of {% term devices %}.
+当你拥有多个测量同一指标的 {% term sensors %}，并希望得到一个单一的合并值时，这个函数就很有用。例如，你的客厅、卧室和厨房里可能都有温度传感器，而你想知道整个住宅的平均温度。或者，你可能想对多个房间的湿度读数求平均值，以决定是否开启除湿机。你也可以用它来平滑波动的传感器读数，或计算一组 {% term devices %} 的平均能耗。
 
 {% include template_functions/usage.md %}
 
@@ -43,26 +43,26 @@ average(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 values:
   description: >
-    The values to average. Can be a list or multiple separate arguments. All values must be numeric.
+    要求平均值的数值。可以是列表，也可以是多个单独的参数。所有数值都必须是数字。
   required: true
   type: list
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the list is empty or contains non-numeric values. If you leave out `default` and the calculation fails, `average` raises an error and the template fails.
+    当计算失败时返回的值，例如 `0`。例如，当列表为空或包含非数字值时，计算就会失败。如果你省略 `default` 且计算失败，`average` 会抛出错误，模板也会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the list might be empty or contain invalid values, provide a default to avoid errors. This prevents your {% term template %} from breaking when a sensor is temporarily unavailable.
+如果列表可能为空或包含无效值，请提供一个默认值以避免出错。这可以防止在传感器暂时不可用时你的 {% term template %} 中断。
 
 {% example %}
 template: |
@@ -76,19 +76,19 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- An empty list raises an error unless you supply a default.
-- All items must be numeric. Convert state strings with [`float`](/template-functions/float/) before averaging.
-- This calculates the arithmetic mean. For the middle value, use [`median`](/template-functions/median/); for the most common value, use [`statistical_mode`](/template-functions/statistical_mode/).
+- 空列表会引发错误，除非你提供一个默认值。
+- 所有项目都必须是数字。在求平均值之前，请使用 [`float`](/template-functions/float/) 转换状态字符串。
+- 此函数计算的是算术平均值。若要求中间值，请使用 [`median`](/template-functions/median/)；若要求出现次数最多的值，请使用 [`statistical_mode`](/template-functions/statistical_mode/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Average of sensor values
+### 传感器值的平均值
 
-Calculate the average temperature across multiple rooms by passing each sensor value as a separate argument.
+将每个传感器的值作为单独的参数传入，即可计算多个房间的平均温度。
 
 {% example %}
 template: |
@@ -103,9 +103,9 @@ type: float
 output: "21.4"
 {% endexample %}
 
-### Average across a group of entities
+### 一组实体的平均值
 
-If you have a {% term group %} of temperature sensors, you can expand the group and average all their values in one expression.
+如果你有一个温度传感器的 {% term group %}，可以展开该组并在一个表达式中对其所有值求平均值。
 
 {% example %}
 template: |

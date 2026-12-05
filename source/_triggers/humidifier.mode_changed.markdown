@@ -1,52 +1,52 @@
 ---
-title: "Humidifier mode changed"
+title: "加湿器模式已更改"
 trigger: humidifier.mode_changed
 domain: humidifier
-description: "Triggers when the mode of one or more humidifiers changes."
+description: "当一个或多个加湿器的模式发生更改时触发。"
 related_triggers:
   - humidifier.turned_on
   - humidifier.turned_off
 ---
 
-The **Humidifier mode changed** trigger fires after the operating mode of a humidifier {% term entity %} changes. Modes are device-specific and typically include options like **Normal**, **Eco**, **Sleep**, **Auto**, or **Baby**, though the exact modes available depend on your device. Use **Humidifier mode changed** to react when the mode changes, for example to automatically lower the target humidity on all your humidifiers when one of them switches to **Eco** mode, keeping your whole home in sync with a single mode change.
+**加湿器模式已更改**触发器在加湿器{% term entity %}的运行模式发生更改后触发。模式因设备而异，通常包括**Normal**（正常）、**Eco**（节能）、**Sleep**（睡眠）、**Auto**（自动）或**Baby**（婴儿）等选项，但具体可用的模式取决于您的设备。使用**加湿器模式已更改**可以在模式更改时做出响应，例如当其中一个加湿器切换到**Eco**模式时，自动降低所有加湿器的目标湿度，让整个家通过一次模式更改保持同步。
 
-You choose one or more modes, and the trigger reacts when the humidifier switches to one of them.
+您可以选择一个或多个模式，当加湿器切换到其中之一时，触发器就会响应。
 
 {% include triggers/ui_header.md %}
 
-To use **Humidifier mode changed** in an automation, follow these steps:
+要在自动化中使用**加湿器模式已更改**，请按照以下步骤操作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Humidifier mode changed**.
-6. Under **Mode**, select one or more modes you want to monitor.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple humidifiers are targeted.
-8. Under **For at least**, set how long the humidifier must remain in the new mode before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的加湿器所在的区域（例如卧室或客厅）。您也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**加湿器模式已更改**。
+6. 在**模式**下，选择您要监控的一个或多个模式。
+7. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制当目标为多个加湿器时触发器的行为。
+8. 在**至少持续**下，设置加湿器必须在新模式下保持多长时间后触发器才会触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mode:
-  description: The mode or modes the humidifier must switch to for the trigger to fire. Typical modes include **Normal**, **Eco**, **Away**, **Boost**, **Comfort**, **Home**, **Sleep**, **Auto**, and **Baby**, though the exact modes available depend on your device.
+  description: 加湿器必须切换到的模式，触发器才会触发。典型模式包括**Normal**（正常）、**Eco**（节能）、**Away**（离家）、**Boost**（强力）、**Comfort**（舒适）、**Home**（在家）、**Sleep**（睡眠）、**Auto**（自动）和**Baby**（婴儿），但具体可用的模式取决于您的设备。
   required: true
 Trigger when:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当目标为多个加湿器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted humidifier changes mode.
-    - **First**: fires only on the first mode change.
-    - **All**: fires only after every targeted humidifier changes mode.
+    - **每个**（默认）：任何目标加湿器更改模式时都会触发。
+    - **第一个**：仅在第一次模式更改时触发。
+    - **全部**：仅在所有目标加湿器都更改模式后触发。
   required: false
 For at least:
-  description: How long the humidifier must remain in the new mode before the trigger fires. Useful to ignore brief transitional modes some devices cycle through during startup. If you set a short delay of a few seconds, it prevents your automation from firing on that momentary blip. Default is `0` (fires immediately).
+  description: 加湿器必须在新模式下保持多长时间后触发器才会触发。可用于忽略某些设备在启动期间循环经历的短暂过渡模式。如果您设置几秒钟的短延迟，可以防止自动化因那一瞬间的波动而触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Humidifier mode changed** is referred to as `humidifier.mode_changed`. A basic example looks like this:
+在 YAML 中，**加湿器模式已更改**表示为 `humidifier.mode_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -57,29 +57,29 @@ trigger: |
     mode: "sleep"
 {% endexample %}
 
-This reacts when the bedroom humidifier switches to the **Sleep** mode.
+当卧室加湿器切换到**Sleep**（睡眠）模式时，此配置会做出响应。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
   description: >
-    The mode or modes the humidifier must switch to for the trigger to fire. Accepts a single mode string or a list of modes. Typical modes include `normal`, `eco`, `away`, `boost`, `comfort`, `home`, `sleep`, `auto`, and `baby`, though the exact modes available depend on your device.
+    加湿器必须切换到的模式，触发器才会触发。接受单个模式字符串或模式列表。典型模式包括 `normal`、`eco`、`away`、`boost`、`comfort`、`home`、`sleep`、`auto` 和 `baby`，但具体可用的模式取决于您的设备。
   required: true
   type: string
 behavior:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当目标为多个加湿器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted humidifier changes mode.
-    - `first`: fires only on the first mode change.
-    - `all`: fires only after every targeted humidifier changes mode.
+    - `each`（默认）：任何目标加湿器更改模式时都会触发。
+    - `first`：仅在第一次模式更改时触发。
+    - `all`：仅在所有目标加湿器都更改模式后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the humidifier must remain in the new mode before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the humidifier has stayed in the new mode for 10 seconds, which is useful to ignore brief transitional modes some devices cycle through during startup. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须在新模式下保持多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在加湿器在新模式下保持 10 秒后才触发，这有助于忽略某些设备在启动期间循环经历的短暂过渡模式。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,29 +89,29 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 值得了解
 
-- The target humidifier entity must support the mode you want to use.
-- The available modes depend entirely on the device. Check your humidifier's documentation or the Home Assistant entity's attributes to see which modes are supported.
-- The trigger only reacts when the humidifier changes to one of the selected modes, not when it changes from a selected mode to a mode that isn't selected. It also doesn't react when the humidifier switches between two selected modes.
-- To check whether the humidifier is currently in a specific mode during a condition step, use the **Humidifier is in mode** condition.
+- 目标加湿器实体必须支持您要使用的模式。
+- 可用的模式完全取决于设备。请查看您的加湿器文档或 Home Assistant 实体的属性，以了解支持哪些模式。
+- 触发器仅在加湿器更改为所选模式之一时响应，而不是在它从所选模式更改为未选模式时响应。当加湿器在两个所选模式之间切换时，它也不会响应。
+- 要在条件步骤中检查加湿器当前是否处于特定模式，请使用**加湿器处于模式**条件。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: set the scene when the humidifier enters sleep mode
+### 自动化：当加湿器进入睡眠模式时设置场景
 
-When the bedroom humidifier switches to sleep mode, dim the lights and activate the night scene so the room feels ready for rest.
+当卧室加湿器切换到睡眠模式时，调暗灯光并激活夜间场景，让房间营造出适合休息的氛围。
 
-- **Trigger**: Humidifier mode changed
-  - **Target**: Bedroom humidifier
-  - **Mode**: sleep
-  - **Trigger when**: Each
-- **Action**: Activate scene
-  - **Target**: Bedroom night scene
+- **触发器**：加湿器模式已更改
+  - **目标**：卧室加湿器
+  - **模式**：sleep
+  - **触发条件**：每个
+- **动作**：激活场景
+  - **目标**：卧室夜间场景
 
-{% details "YAML example for a sleep-mode scene" %}
+{% details "睡眠模式场景的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -131,18 +131,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify when any humidifier switches to Eco mode
+### 自动化：当任何加湿器切换到 Eco 模式时发送通知
 
-When a humidifier in the house switches to Eco mode, send a notification confirming that energy-saving operation has started.
+当家中的加湿器切换到 Eco 模式时，发送一条通知，确认节能运行已开始。
 
-- **Trigger**: Humidifier mode changed
-  - **Target**: All humidifiers (by label)
-  - **Mode**: Eco
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：加湿器模式已更改
+  - **目标**：所有加湿器（按标签）
+  - **模式**：Eco
+  - **触发条件**：每个
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an Eco mode notification" %}
+{% details "Eco 模式通知的 YAML 示例" %}
 
 {% example %}
 automation: |

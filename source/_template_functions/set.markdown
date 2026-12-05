@@ -1,7 +1,7 @@
 ---
-title: "Convert to set: set"
+title: "转换为集合：set"
 function_name: "set"
-description: "Converts an iterable to a set, removing duplicate values."
+description: "将可迭代对象转换为集合，去除重复值。"
 available_as:
   - function
 category: collection
@@ -16,9 +16,9 @@ related_functions:
   - difference
 ---
 
-The `set` template function converts a collection (like a list) into a set. A set is an unordered collection of unique values, so any duplicate items in the input are automatically removed. This gives you a quick way to deduplicate a list.
+`set` 模板函数将一个集合（collection，例如列表）转换为集合（set）。集合（set）是一种无序的、由唯一值组成的集合（collection），因此输入中的任何重复项都会被自动移除。这为您提供了一种快速去重列表的方法。
 
-This is useful when you need to work with unique values only. For example, if you collect entity states from multiple sources and some appear more than once, converting to a set removes the duplicates. You can also use it to count the number of distinct values, or to prepare data for set operations like [`intersect`](/template-functions/intersect/), [`union`](/template-functions/union/), and [`difference`](/template-functions/difference/). Note that sets are unordered, so the items may not be in the same order as the original list.
+当您只需要处理唯一值时，这非常有用。例如，如果您从多个来源收集实体（entity）状态，而其中一些出现了多次，转换为集合即可去除重复项。您还可以用它来统计不同值的数量，或者为集合运算（例如 [`intersect`](/template-functions/intersect/)、[`union`](/template-functions/union/) 和 [`difference`](/template-functions/difference/)）准备数据。请注意，集合是无序的，因此其中的项可能与原始列表的顺序不同。
 
 {% include template_functions/usage.md %}
 
@@ -36,31 +36,31 @@ set(
 ) -> set
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The collection to convert to a set. Duplicate values are removed.
+    要转换为集合的集合（collection）。重复值将被移除。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Sets are unordered, so add [`| list | sort`](/template-functions/sort/) when you need a stable ordering. To remove duplicates and keep the original order, use the [`unique`](/template-functions/unique/) filter instead.
-- All items must be hashable. Lists and dicts inside the input raise an error.
-- A quick way to count distinct values is `set(values) | count`. `set` is a function, not a filter, so `values | set` doesn't work.
+- 集合是无序的，因此当您需要稳定的顺序时，请添加 [`| list | sort`](/template-functions/sort/)。如果要在去除重复项的同时保持原始顺序，请改用 [`unique`](/template-functions/unique/) 过滤器。
+- 所有项都必须是可哈希的。输入中包含列表或字典会引发错误。
+- 统计不同值数量的一个快捷方法是 `set(values) | count`。`set` 是一个函数而不是过滤器，因此 `values | set` 无法工作。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count unique values
+### 统计唯一值的数量
 
-Find out how many distinct states exist among a group of {% term entities %}.
+了解一组{% term 实体 %}中存在多少种不同的状态。
 
 {% example %}
 template: |
@@ -72,9 +72,9 @@ type: integer
 output: "2"
 {% endexample %}
 
-### Deduplicate a list
+### 列表去重
 
-Remove duplicates from a list of detected objects. A set has no order, so sort the result to get the same order every time.
+从检测到的对象列表中移除重复项。集合没有顺序，因此请对结果进行排序，以便每次都获得相同的顺序。
 
 {% example %}
 template: '{{ set(["person", "car", "person", "dog", "car"]) | list | sort }}'

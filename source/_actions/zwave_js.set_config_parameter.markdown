@@ -1,65 +1,65 @@
 ---
-title: "Set device configuration parameter"
+title: "设置设备配置参数"
 action: zwave_js.set_config_parameter
 domain: zwave_js
-description: "Changes a configuration parameter on a Z-Wave device."
+description: "更改 Z-Wave 设备上的配置参数。"
 related_actions:
   - zwave_js.bulk_set_partial_config_parameters
 ---
 
-Use this action to change a configuration parameter on a Z-Wave device, for example to set the LED behavior, motion sensitivity, or the brightness ramp rate of a switch. To change several partial parameters that share one parameter number in a single call, use the [Bulk set partial configuration parameters](/actions/zwave_js.bulk_set_partial_config_parameters/) action instead.
+使用此动作更改 Z-Wave 设备上的配置参数，例如设置 LED 行为、移动灵敏度或开关的亮度渐变速率。若要在一次调用中更改共享同一参数编号的多个部分参数，请改用[批量设置部分配置参数](/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
 
-You can target the action at one or more entities, devices, or areas. At least one of those must be provided.
+您可以将此动作指向一个或多个实体（entity）、设备（device）或区域（area）。至少必须提供其中一项。
 
 {% include actions/ui_header.md %}
 
-To set a configuration parameter from an automation or a script:
+要从自动化（automation）或脚本（script）中设置配置参数：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Set device configuration parameter**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Parameter** and **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当…时**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 从动作列表中搜索并选择 **Z-Wave: 设置设备配置参数**。
+6. 选择要指向的 Z-Wave 实体、设备或区域，然后设置**参数**和**值**。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要指向的区域。该区域内的所有 Z-Wave 设备和实体都会被指向。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要指向的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要指向的实体。
   required: false
 Endpoint:
-  description: The configuration parameter's endpoint. Defaults to 0.
+  description: 配置参数的端点。默认为 0。
   required: false
 Parameter:
-  description: The name or ID of the configuration parameter to change. The name is case sensitive.
+  description: 要更改的配置参数的名称或 ID。名称区分大小写。
   required: true
 Bitmask:
-  description: Target a specific bitmask for a partial parameter, in hex (0xff) or decimal (255) format. Not needed when you provide the parameter name. Cannot be combined with value size or value format.
+  description: 为部分参数指定特定的位掩码，格式为十六进制（0xff）或十进制（255）。提供参数名称时无需此项。不能与值大小或值格式同时使用。
   required: false
 Value:
-  description: The new value for the parameter, as an integer or the state label. The state label is case sensitive.
+  description: 参数的新值，可以是整数或状态标签。状态标签区分大小写。
   required: true
 Value size:
-  description: The size of the value, either 1, 2, or 4. Used with value format when the parameter is not defined in your device's configuration file. Cannot be combined with bitmask.
+  description: 值的大小，为 1、2 或 4。当参数未在设备的配置文件中定义时，与值格式一起使用。不能与位掩码同时使用。
   required: false
 Value format:
-  description: The format of the value, 0 for signed integer, 1 for unsigned integer, 2 for enumerated, 3 for bitfield. Used with value size when the parameter is not defined in your device's configuration file. Cannot be combined with bitmask.
+  description: 值的格式，0 为有符号整数，1 为无符号整数，2 为枚举，3 为位域。当参数未在设备的配置文件中定义时，与值大小一起使用。不能与位掩码同时使用。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.set_config_parameter`.
+在 YAML 中，此动作写作 `zwave_js.set_config_parameter`。
 
-The following examples use parameter 31 of [this device](https://devices.zwave-js.io/?jumpTo=0x000c:0x0203:0x0001:0.0) to set the `LED 1 Blink Status (bottom)` partial parameter in different ways. The values are interchangeable: you can use `1` or `Blink` for the value in any of them.
+以下示例使用[此设备](https://devices.zwave-js.io/?jumpTo=0x000c:0x0203:0x0001:0.0)的参数 31，以不同方式设置 `LED 1 Blink Status (bottom)` 部分参数。这些值可以互换使用：您可以在其中任何一个中使用 `1` 或 `Blink` 作为值。
 
 {% example %}
 action: |
@@ -93,52 +93,52 @@ action: |
     value: "Blink"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会被指向。entity_id、device_id 或 area_id 中至少需要一项。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的设备 ID 或设备 ID 列表。entity_id、device_id 或 area_id 中至少需要一项。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的实体 ID 或实体 ID 列表。entity_id、device_id 或 area_id 中至少需要一项。
   required: false
   type: [string, list]
 endpoint:
-  description: The configuration parameter's endpoint.
+  description: 配置参数的端点。
   required: false
   type: integer
   default: 0
 parameter:
-  description: The name or ID of the configuration parameter to change. The name is case sensitive.
+  description: 要更改的配置参数的名称或 ID。名称区分大小写。
   required: true
   type: [string, integer]
 bitmask:
-  description: Target a specific bitmask for a partial parameter, in hex (0xff) or decimal (255) format. Not needed when you provide the parameter name. Cannot be combined with value_size or value_format.
+  description: 为部分参数指定特定的位掩码，格式为十六进制（0xff）或十进制（255）。提供参数名称时无需此项。不能与 value_size 或 value_format 同时使用。
   required: false
   type: [string, integer]
 value:
-  description: The new value for the parameter, as an integer or the state label. The state label is case sensitive.
+  description: 参数的新值，可以是整数或状态标签。状态标签区分大小写。
   required: true
   type: [string, integer]
 value_size:
-  description: The size of the value, either 1, 2, or 4. Used with value_format when the parameter is not defined in your device's configuration file. Cannot be combined with bitmask.
+  description: 值的大小，为 1、2 或 4。当参数未在设备的配置文件中定义时，与 value_format 一起使用。不能与位掩码同时使用。
   required: false
   type: integer
 value_format:
-  description: The format of the value, 0 for signed integer, 1 for unsigned integer, 2 for enumerated, 3 for bitfield. Used with value_size when the parameter is not defined in your device's configuration file. Cannot be combined with bitmask.
+  description: 值的格式，0 为有符号整数，1 为无符号整数，2 为枚举，3 为位域。当参数未在设备的配置文件中定义时，与 value_size 一起使用。不能与位掩码同时使用。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- You must target at least one entity, device, or area.
-- To find the available parameters and values for your device, look it up in the [Z-Wave JS device database](https://devices.zwave-js.io/).
+- 您必须至少指向一个实体、设备或区域。
+- 要查找您的设备可用的参数和值，请在 [Z-Wave JS 设备数据库](https://devices.zwave-js.io/)中查询。
 
 {% include actions/stuck.md %}
 

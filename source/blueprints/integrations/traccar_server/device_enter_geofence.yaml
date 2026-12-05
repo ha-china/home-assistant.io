@@ -1,18 +1,18 @@
 blueprint:
-  name: Do something when a device enters a geofence
+  name: 当设备进入地理围栏时执行操作
   description: |
-    Requirements:
-      - The Traccar Server integration
-      - At least one device in Traccar that is tracked by that integration
-      - Configured geofences in Traccar
+    要求：
+      - Traccar Server 集成
+      - Traccar 中至少有一台由该集成追踪的设备
+      - 在 Traccar 中已配置地理围栏
   domain: automation
   author: ludeeus
   homeassistant:
     min_version: 2024.5.0
   input:
     devices:
-      name: Device geofences
-      description: The Traccar sensor that holds the geofence you want to act upon
+      name: 设备地理围栏
+      description: 保存你想要响应的地理围栏的 Traccar 传感器
       selector:
         entity:
           multiple: true
@@ -20,25 +20,25 @@ blueprint:
             integration: "traccar_server"
             domain: "sensor"
     geofence:
-      name: Geofence
-      description: The name of the geofence
+      name: 地理围栏
+      description: 地理围栏的名称
       selector:
         text:
 
     conditions:
-      name: Conditions
+      name: 条件
       description: |
-        Extra conditions you may want to add to this automation
-        (Example: Home occupied, TV on, etc)
+        你可能想添加到此自动化的额外条件
+        （例如：家中有人、电视已开启等）
       default: []
       selector:
         condition:
 
     actions:
-      name: Actions
+      name: 动作
       description: |
-        What you want to do when a device enters the defined geofence
-        (Example: Notification, turn on lights etc.)
+        当设备进入定义的地理围栏时你想要执行的操作
+        （例如：发送通知、打开灯光等）
       default: []
       selector:
         action:

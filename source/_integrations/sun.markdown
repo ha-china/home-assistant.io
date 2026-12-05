@@ -1,40 +1,30 @@
 ---
-description: Instructions on how to track the sun within Home Assistant.
+description: 在 Home Assistant 中跟踪太阳的说明。
 ha_release: pre 0.7
 ha_domain: sun
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Sun** {% term integration %} calculates sun-related times such as sunrise, sunset, dawn, and dusk based on your configured home location. This means that all time-based calculations and triggers will be accurate for your specific location, as defined in your [basic configuration](/docs/configuration/basic/).
+**太阳（Sun）**{% term integration %} 会根据您配置的家庭位置计算与太阳相关的时间，例如日出、日落、黎明和黄昏。这意味着所有基于时间的计算和触发器都将针对您在[基本配置](/docs/configuration/basic/)中定义的特定位置而准确无误。
 
-The sun {% term integration %} will use the location as
-{% my general title="configured in your Home Assistant configuration" %} to
-track if the sun is above or below the horizon. The sun can be used within
-automations as
-[a trigger with an optional offset to simulate dawn/dusk][sun_trigger] or as
-[a condition with an optional offset to test if the sun has already set or risen][sun_condition].
+太阳{% term integration %}将使用{% my general title="在 Home Assistant 配置中设置的位置" %}来跟踪太阳是在地平线之上还是之下。太阳可以在自动化中用作[带有可选偏移量的触发器来模拟黎明/黄昏][sun_trigger]，或用作[带有可选偏移量的条件来测试太阳是否已经落下或升起][sun_condition]。
 
 [sun_trigger]: /docs/automation/trigger/#sun-trigger
 [sun_condition]: /conditions/sun/
 
-## Configured by default
+## 默认已配置
 
-This {% term integration %} is configured and installed by default, so you don't need
-to set it up yourself, unless you've disabled or removed the
-[`default_config:`](/integrations/default_config/) line from your
-YAML configuration.
+此{% term integration %}默认已配置并安装，因此您无需自行设置，除非您已从 YAML 配置中禁用或删除了 [`default_config:`](/integrations/default_config/) 行。
 
-If that is the case, follow the steps below to set it up.
+如果是这种情况，请按照以下步骤进行设置。
 
 {% include integrations/config_flow.md %}
 
-## YAML configuration
+## YAML 配置
 
-Alternatively, you can configure and set up this integration manually via YAML.
-To enable the sun integration in your installation, add the
-following to your {% term "`configuration.yaml`" %} file.
+或者，您可以通过 YAML 手动配置和设置此集成。要在您的安装中启用太阳集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -46,24 +36,24 @@ sun:
 <img src='/images/screenshots/more-info-dialog-sun.png' />
 </p>
 
-## Automation trigger
+## 自动化触发器
 
-Home Assistant provides a set of dedicated sun triggers for sunrise, sunset, dawn, dusk, solar noon, solar midnight, golden hour, blue hour, midnight sun, polar night, and the sun's elevation. See the [list of triggers](#list-of-triggers) below for the full set.
+Home Assistant 提供了一组专用的太阳触发器，用于日出、日落、黎明、黄昏、太阳正午、太阳子夜、黄金时刻、蓝色时刻、极昼、极夜以及太阳的高度角。完整列表请参见下方的[触发器列表](#list-of-triggers)。
 
-For example, to run an automation at sunrise, use the [Sunrise](/triggers/sun.sunrise/) trigger. In the automation editor, add a trigger and search for **Sunrise**. To run it before or after sunrise, under **Offset**, select **Before** or **After**, and then set the **Duration**.
+例如，要在日出时运行自动化，请使用 [Sunrise](/triggers/sun.sunrise/) 触发器。在自动化编辑器中，添加一个触发器并搜索 **Sunrise**。要在日出之前或之后运行，请在 **Offset** 下选择 **Before** 或 **After**，然后设置 **Duration**。
 
-In YAML, the Sunrise trigger looks like this:
+在 YAML 中，Sunrise 触发器如下所示：
 
 ```yaml
 triggers:
   - trigger: sun.sunrise
 ```
 
-### Classic sun trigger
+### 经典太阳触发器
 
-The classic `sun` trigger is still supported. It reacts when the sun rises or sets, with an optional offset. The dedicated triggers offer more sun events, such as dawn, dusk, and golden hour, and let you set the offset as **Before** or **After** in the UI.
+经典的 `sun` 触发器仍然受支持。它会在太阳升起或落下时做出反应，并带有可选的偏移量。专用触发器提供了更多太阳事件，例如黎明、黄昏和黄金时刻，并允许您在 UI 中将偏移量设置为 **Before** 或 **After**。
 
-The classic sun trigger needs the trigger type `sun` and an event (`sunset` or `sunrise`):
+经典太阳触发器需要触发器类型 `sun` 和一个事件（`sunset` 或 `sunrise`）：
 
 ```yaml
 triggers:
@@ -71,24 +61,24 @@ triggers:
     event: sunrise
 ```
 
-The following keys are available:
+以下键可用：
 
-- **`event`**: Required. Either `sunrise` or `sunset`.
-- **`offset`**: Optional. A time offset relative to the sun event, specified as a number of seconds or in `HH:MM:SS` format. A negative value makes the trigger react _before_ the sun event, a positive value makes it react _after_.
+- **`event`**：必填。`sunrise` 或 `sunset`。
+- **`offset`**：可选。相对于太阳事件的时间偏移量，以秒数或 `HH:MM:SS` 格式指定。负值使触发器在太阳事件_之前_做出反应，正值使其在_之后_做出反应。
 
-For example, if sunrise is at 06:00 and you set `offset: "-01:00:00"`, the automation runs at 05:00. With `offset: "01:00:00"`, it runs at 07:00. The same rule applies to sunset.
+例如，如果日出时间是 06:00，而您设置了 `offset: "-01:00:00"`，则自动化将在 05:00 运行。使用 `offset: "01:00:00"` 时，它将在 07:00 运行。同样的规则也适用于日落。
 
 {% tip %}
 
-Because the duration of twilight varies throughout the year, a fixed offset is not always the best way to trigger automations around dawn or dusk. For more precise dawn or dusk automations, use the [Dawn](/triggers/sun.dawn/) or [Dusk](/triggers/sun.dusk/) trigger, where you can choose the **Twilight type**. To react at a specific angle of the sun, use the [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) trigger.
+由于晨昏蒙影的持续时间全年都在变化，固定的偏移量并不总是在黎明或黄昏前后触发自动化的最佳方式。要获得更精确的黎明或黄昏自动化，请使用 [Dawn](/triggers/sun.dawn/) 或 [Dusk](/triggers/sun.dusk/) 触发器，您可以在其中选择 **Twilight type**。要在太阳达到特定角度时做出反应，请使用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) 触发器。
 
 {% endtip %}
 
-### Sun elevation triggers
+### 太阳高度角触发器
 
-The sun elevation is the angle between the sun and the horizon. To run an automation when the sun reaches a specific angle, use the [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) trigger. To react to every elevation update, use the [Sun elevation changed](/triggers/sun.elevation_changed/) trigger instead.
+太阳高度角是太阳与地平线之间的角度。要在太阳达到特定角度时运行自动化，请使用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) 触发器。要对每次高度角更新做出反应，请改用 [Sun elevation changed](/triggers/sun.elevation_changed/) 触发器。
 
-This is useful for automations around dawn or dusk because the length of twilight changes during the year. A value between `0` degrees and `-6` degrees is often used for twilight. For example, `-4` degrees can be a practical point for turning on outdoor lights.
+这对于黎明或黄昏前后的自动化非常有用，因为晨昏蒙影的长度在一年中会发生变化。`0` 度到 `-6` 度之间的值常用于晨昏蒙影。例如，`-4` 度可以作为打开室外照明的实用参考点。
 
 {% example %}
 trigger: |
@@ -100,36 +90,36 @@ trigger: |
         number: -4
 {% endexample %}
 
-### Maintains entity `sun.sun`
+### 维护实体 `sun.sun`
 
-| Possible state  | Description                        |
+| 可能的状态      | 描述                       |
 | --------------- | ---------------------------------- |
-| `above_horizon` | When the sun is above the horizon. |
-| `below_horizon` | When the sun is below the horizon. |
+| `above_horizon` | 当太阳位于地平线之上时。 |
+| `below_horizon` | 当太阳位于地平线之下时。 |
 
 {% include integrations/triggers.md %}
 
 {% include integrations/conditions.md %}
 
-## Sensors
+## 传感器
 
-The sensors are also available as attributes on the `sun.sun` entity for backward compatibility.
+为了向后兼容，这些传感器也可以作为 `sun.sun` 实体的属性使用。
 
-| Sensors       | Description                                                                                                            |
+| 传感器        | 描述                                                                                                            |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Next rising   | Date and time of the next sun rising (in UTC).                                                                         |
-| Next setting  | Date and time of the next sun setting (in UTC).                                                                        |
-| Next dawn     | Date and time of the next dawn (in UTC).                                                                               |
-| Next dusk     | Date and time of the next dusk (in UTC).                                                                               |
-| Next noon     | Date and time of the next solar noon (in UTC).                                                                         |
-| Next midnight | Date and time of the next solar midnight (in UTC).                                                                     |
-| Elevation     | Solar elevation. This is the angle between the sun and the horizon. Negative values mean the sun is below the horizon. |
-| Azimuth       | Solar azimuth. The angle is shown clockwise from north.                                                                |
+| Next rising   | 下一次太阳升起的日期和时间（UTC）。                                                                         |
+| Next setting  | 下一次太阳落下的日期和时间（UTC）。                                                                        |
+| Next dawn     | 下一次黎明的日期和时间（UTC）。                                                                               |
+| Next dusk     | 下一次黄昏的日期和时间（UTC）。                                                                               |
+| Next noon     | 下一次太阳正午的日期和时间（UTC）。                                                                         |
+| Next midnight | 下一次太阳子夜的日期和时间（UTC）。                                                                     |
+| Elevation     | 太阳高度角。这是太阳与地平线之间的角度。负值表示太阳位于地平线之下。 |
+| Azimuth       | 太阳方位角。该角度从正北方向顺时针显示。                                                                |
 
-## Binary sensors
+## 二进制传感器
 
-The binary sensors are also available as attributes on the `sun.sun` entity for backward compatibility.
+为了向后兼容，这些二进制传感器也可以作为 `sun.sun` 实体的属性使用。
 
-| Sensors       | Description                                                                                                            |
+| 传感器        | 描述                                                                                                            |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Solar rising  | `on` when the sun is currently rising (after solar midnight and before solar noon).                                    |
+| Solar rising  | 当太阳正在升起时（在太阳子夜之后、太阳正午之前）为 `on`。                                    |

@@ -1,148 +1,148 @@
 ---
-description: Instructions on how to integrate a Lektrico Chargering Station with Home Assistant.
+description: 将 Lektrico 充电站与 Home Assistant 集成的说明。
 ha_release: '2024.10'
 ha_domain: lektrico
 ---
 
-The **Lektrico Charging Station** {% term integration %} integrates your [Lektrico Charging Station](https://lektri.co) into your Home Assistant and allows you to monitor it.
+**Lektrico 充电站** {% term integration %} 集成（integration）可将您的 [Lektrico 充电站](https://lektri.co) 接入 Home Assistant，并允许您对其进行监控。
 
-The Lektrico Charging Station device will be added as a sensor in Home Assistant.
+Lektrico 充电站设备将作为传感器添加到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-## Binary sensors
+## 二进制传感器
 
-Binary sensors available in the library:
+库中可用的二进制传感器：
 
-### Chargers
+### 充电桩
 
-| Condition         | Description                          |
+| 条件              | 描述                                   |
 | :---------------- | :----------------------------------- |
-| state_e_activated | Electric vehicle error               |
-| overtemp          | Overtemperature                      |
-| critical_temp     | Critical temperature                 |
-| overcurrent       | Overcurrent                          |
-| meter_fault       | Meter fault                          |
-| undervoltage      | Undervoltage                         |
-| overvoltage       | Overvoltage                          |
-| rcd_error         | <abbr title="residual current device">RCD</abbr> error                            |
-| cp_diode_failure  | Electric vehicle communication error |
-| contactor_failure | Contactor failure                    |
+| state_e_activated | 电动车错误                           |
+| overtemp          | 过温                                 |
+| critical_temp     | 临界温度                             |
+| overcurrent       | 过流                                 |
+| meter_fault       | 电表故障                             |
+| undervoltage      | 欠压                                 |
+| overvoltage       | 过压                                 |
+| rcd_error         | <abbr title="residual current device">RCD</abbr>（剩余电流装置）错误 |
+| cp_diode_failure  | 电动车通信错误                       |
+| contactor_failure | 接触器故障                           |
 
-## Sensors
+## 传感器
 
-Sensors available in the library:
+库中可用的传感器：
 
-### Single-phase charger
+### 单相充电桩
 
-| Condition           | Unit | Description                                               |
+| 条件                | 单位 | 描述                                                      |
 | :------------------ | :--- | :-------------------------------------------------------- |
-| state               |      | State of the charger.                                     |
-| charging_time       | s    | Indicates the current session charging time.              |
-| power               | kW   | Current instant power.                                    |
-| energy              | kWh  | Total charged energy for the current charging session.    |
-| temperature         | °C   | Board temperature.                                        |
-| lifetime_energy     | kWh  | Total charged energy since installation.                  |
-| installation_current| A    | Current value [A] to be limited by software.              |
-| limit_reason        |      | Current limit reason.                                     |
-| voltage             | V    | Measured voltage.                                         |
-| current             | A    | Measured current.                                         |
+| state               |      | 充电桩的状态。                                            |
+| charging_time       | s    | 指示当前会话的充电时间。                                  |
+| power               | kW   | 当前瞬时功率。                                            |
+| energy              | kWh  | 当前充电会话的总充电能量。                                |
+| temperature         | °C   | 电路板温度。                                              |
+| lifetime_energy     | kWh  | 自安装以来的总充电能量。                                  |
+| installation_current| A    | 由软件限制的当前电流值 [A]。                              |
+| limit_reason        |      | 当前限制原因。                                            |
+| voltage             | V    | 测量电压。                                                |
+| current             | A    | 测量电流。                                                |
 
-### Three-phase charger
+### 三相充电桩
 
-| Condition           | Unit | Description                                               |
+| 条件                | 单位 | 描述                                                      |
 | :------------------ | :--- | :-------------------------------------------------------- |
-| state               |      | State of the charger.                                     |
-| charging_time       | s    | Indicates the current session charging time.              |
-| power               | kW   | Current instant power.                                    |
-| energy              | kWh  | Total charged energy for the current charging session.    |
-| temperature         | °C   | Board temperature.                                        |
-| lifetime_energy     | kWh  | Total charged energy since installation.                  |
-| installation_current| A    | Current value [A] to be limited by software.              |
-| limit_reason        |      | Current limit reason.                                     |
-| voltage_l1          | V    | Measured voltage on L1.                                   |
-| voltage_l2          | V    | Measured voltage on L2.                                   |
-| voltage_l3          | V    | Measured voltage on L3.                                   |
-| current_l1          | A    | Measured current on L1.                                   |
-| current_l2          | A    | Measured current on L2.                                   |
-| current_l3          | A    | Measured current on L3.                                   |
+| state               |      | 充电桩的状态。                                            |
+| charging_time       | s    | 指示当前会话的充电时间。                                  |
+| power               | kW   | 当前瞬时功率。                                            |
+| energy              | kWh  | 当前充电会话的总充电能量。                                |
+| temperature         | °C   | 电路板温度。                                              |
+| lifetime_energy     | kWh  | 自安装以来的总充电能量。                                  |
+| installation_current| A    | 由软件限制的当前电流值 [A]。                              |
+| limit_reason        |      | 当前限制原因。                                            |
+| voltage_l1          | V    | L1 上的测量电压。                                         |
+| voltage_l2          | V    | L2 上的测量电压。                                         |
+| voltage_l3          | V    | L3 上的测量电压。                                         |
+| current_l1          | A    | L1 上的测量电流。                                         |
+| current_l2          | A    | L2 上的测量电流。                                         |
+| current_l3          | A    | L3 上的测量电流。                                         |
 
-### Single-phase energy meter
+### 单相电能表
 
-| Condition           | Unit | Description                                               |
+| 条件                | 单位 | 描述                                                      |
 | :------------------ | :--- | :-------------------------------------------------------- |
-| breaker_current     | A    | Main breaker current.                                     |
-| power               | kW   | Measured active power.                                    |
-| pf                  |      | Power factor.                                             |
+| breaker_current     | A    | 主断路器电流。                                            |
+| power               | kW   | 测量的有功功率。                                          |
+| pf                  |      | 功率因数。                                                |
 
-### Three-phase energy meter
+### 三相电能表
 
-| Condition           | Unit | Description                                               |
+| 条件                | 单位 | 描述                                                      |
 | :------------------ | :--- | :-------------------------------------------------------- |
-| breaker_current     | A    | Main breaker current.                                     |
-| power_l1            | kW   | Measured active power on L1.                              |
-| power_l2            | kW   | Measured active power on L2.                              |
-| power_l3            | kW   | Measured active power on L3.                              |
-| pf_l1               |      | Power factor on L1.                                       |
-| pf_l2               |      | Power factor on L2.                                       |
-| pf_l3               |      | Power factor on L3.                                       |
+| breaker_current     | A    | 主断路器电流。                                            |
+| power_l1            | kW   | L1 上测量的有功功率。                                     |
+| power_l2            | kW   | L2 上测量的有功功率。                                     |
+| power_l3            | kW   | L3 上测量的有功功率。                                     |
+| pf_l1               |      | L1 上的功率因数。                                         |
+| pf_l2               |      | L2 上的功率因数。                                         |
+| pf_l3               |      | L3 上的功率因数。                                         |
 
-## Buttons
+## 按钮
 
-Buttons available in the library:
+库中可用的按钮：
 
-### Chargers
+### 充电桩
 
-| Button                     | Description                        |
+| 按钮                       | 描述                               |
 | :------------------------- | :--------------------------------- |
-| charge_start               | Command charger to start charging. |
-| charge_stop                | Command charger to stop charging.  |
-| charging_schedule_override | Command charger to override the charging schedule for the next charging session. |
-| reboot                     | Reboot charger.                    |
+| charge_start               | 命令充电桩开始充电。               |
+| charge_stop                | 命令充电桩停止充电。               |
+| charging_schedule_override | 命令充电桩在下一个充电会话中覆盖充电计划。 |
+| reboot                     | 重启充电桩。                       |
 
-### Energy meters
+### 电能表
 
-| Button              | Description                        |
+| 按钮                | 描述                               |
 | :------------------ | :--------------------------------- |
-| reboot              | Reboot energy meter.               |
+| reboot              | 重启电能表。                       |
 
-## Numbers
+## 数字
 
-Numbers available in the library:
+库中可用的数字：
 
-### Chargers
+### 充电桩
 
-| Number             | Unit | Range   | Description                               |
+| 数字               | 单位 | 范围    | 描述                                      |
 | :----------------- | :--- | :------ | :---------------------------------------- |
-| led_max_brightness | %    | 0 - 100 | Set the LED brightness of the charger.    |
-| dynamic_limit      | A    | 0 - 32  | Set the maximum allowed charging current. |
+| led_max_brightness | %    | 0 - 100 | 设置充电桩的 LED 亮度。                   |
+| dynamic_limit      | A    | 0 - 32  | 设置允许的最大充电电流。                  |
 
-## Selects
+## 选择
 
-Selects available in the library:
+库中可用的选择：
 
-### Energy meters
+### 电能表
 
-| Select              | Description                             |
+| 选择                | 描述                                    |
 | :------------------ | :-------------------------------------- |
-| lb_mode             | Select the load balancing mode of the energy meter. The options are **Disabled**, **Power**, **Hybrid**, and **Green**. |
+| lb_mode             | 选择电能表的负载均衡模式。选项包括 **Disabled**（禁用）、**Power**（功率）、**Hybrid**（混合）和 **Green**（绿色）。 |
 
-## Switches
+## 开关
 
-Switches available in the library:
+库中可用的开关：
 
-### Single-phase charger
+### 单相充电桩
 
-| Switch              | Description                             |
+| 开关                | 描述                                    |
 | :------------------ | :-------------------------------------- |
-| authentication      | Allows you to select if the charger will automatically start to charge or if it needs authentication. |
-| lock                | Allows you to select if the charger is locked or not. When the charger is locked, no charging is possible.|
-| compatibility_mode  | Enable this if the charging current fluctuates during charging sessions. |
+| authentication      | 允许您选择充电桩是自动开始充电还是需要身份验证。 |
+| lock                | 允许您选择充电桩是否锁定。当充电桩被锁定时，无法进行充电。|
+| compatibility_mode  | 如果充电电流在充电会话期间波动，请启用此选项。 |
 
-### Three-phase charger
+### 三相充电桩
 
-| Switch              | Description                             |
+| 开关                | 描述                                    |
 | :------------------ | :-------------------------------------- |
-| authentication      | Allows you to select if the charger will automatically start to charge or if it needs authentication. |
-| lock                | Allows you to select if the charger is locked or not. When the charger is locked, no charging is possible.|
-| force_single_phase  | Allows you to put the three-phase charger in single-phase mode or three-phase mode. |
+| authentication      | 允许您选择充电桩是自动开始充电还是需要身份验证。 |
+| lock                | 允许您选择充电桩是否锁定。当充电桩被锁定时，无法进行充电。|
+| force_single_phase  | 允许您将三相充电桩置于单相模式或三相模式。 |

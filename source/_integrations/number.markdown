@@ -1,103 +1,103 @@
 ---
-description: Instructions on how to manage your Number entities with Home Assistant.
+description: 关于如何使用 Home Assistant 管理 Number（数字）实体的说明。
 ha_release: 2020.12
 ha_domain: number
 related:
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing devices
+    title: 自定义设备
   - docs: /dashboards/
-    title: Dashboard
+    title: 仪表盘
 ---
 
-Keeps track on `number` entities in your environment, their state, and allows you to control them. This integration allows other integrations to get a value input from user within a range.
+跟踪您环境中的 `number`（数字）实体及其状态，并允许您控制它们。此集成允许其他集成获取用户在某个范围内输入的值。
 
 {% include integrations/building_block_integration.md %}
 
-If you are looking for a way to create a number entity, please take a look at the [Number helper](/integrations/input_number).
+如果您正在寻找创建数字实体的方法，请查看 [Number 辅助元素](/integrations/input_number)。
 
-## Number states
+## Number 状态
 
-The state of a number entity is a number, stored without its unit, for example, `21.5`. The Home Assistant interface shows the number in your local number format, with its unit if it has one, for example, **21.5 °C**.
+数字实体的状态是一个数字，存储时不带单位，例如 `21.5`。Home Assistant 界面会以您本地的数字格式显示该数字，如果它有单位，还会显示单位，例如 **21.5 °C**。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可以具有以下状态。每一项显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：该实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## Device class
+## 设备类别
 
-The device class tells Home Assistant what a number stands for, such as a temperature or a duration. Home Assistant uses the device class to choose the icon, the default name, the units you can select, and how the value is shown. The device class also decides whether you can use the number as a threshold in triggers and conditions for that measurement.
+设备类别告诉 Home Assistant 一个数字代表什么，例如温度或时长。Home Assistant 使用设备类别来选择图标、默认名称、可供选择的单位，以及数值的显示方式。设备类别还决定您是否可以将该数字用作该测量的触发器和条件中的阈值。
 
-The integration that provides the number sets the device class. When you create a number yourself with a [template helper](/integrations/template/), you choose the device class.
+提供该数字的集成会设置设备类别。当您使用[模板辅助元素](/integrations/template/)自行创建数字时，由您选择设备类别。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类别
 
-- Automations: Triggers and conditions for a specific measurement, such as [Temperature crossed threshold](/triggers/temperature.crossed_threshold/), only accept a number with the matching device class as the threshold.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `temperature`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：针对特定测量（例如[温度越过阈值](/triggers/temperature.crossed_threshold/)）的触发器和条件，只接受具有匹配设备类别的数字作为阈值。
+- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `temperature`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类别列表
 
-A number without a device class is a generic number.
+没有设备类别的数字是一个通用数字。
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. The description lists the units the device class supports.
+每一项显示您在 Home Assistant 界面中看到的名称，后跟 Home Assistant 存储的设备类别。描述中列出了该设备类别支持的单位。
 
-- **Absolute humidity** (`absolute_humidity`): Amount of water vapor in the air, in `g/m³` or `mg/m³`.
-- **Apparent power** (`apparent_power`): Apparent power, in `mVA`, `VA`, or `kVA`.
-- **Air quality index** (`aqi`): Air quality index, without a unit.
-- **Area** (`area`): Area, in `m²`, `cm²`, `km²`, `mm²`, `in²`, `ft²`, `yd²`, `mi²`, `ac`, or `ha`.
-- **Atmospheric pressure** (`atmospheric_pressure`): Atmospheric pressure, in `mPa`, `Pa`, `hPa`, `kPa`, `bar`, `cbar`, `mbar`, `mmHg`, `inHg`, `inH₂O`, `psi`, or `atm`.
-- **Battery** (`battery`): Battery level, in `%`.
-- **Blood glucose concentration** (`blood_glucose_concentration`): Blood glucose concentration, in `mg/dL` or `mmol/L`.
-- **Carbon dioxide** (`carbon_dioxide`): Carbon dioxide (CO₂) concentration, in `ppm`.
-- **Carbon monoxide** (`carbon_monoxide`): Carbon monoxide (CO) concentration, in `ppb`, `ppm`, `μg/m³`, or `mg/m³`.
-- **Conductivity** (`conductivity`): Electrical conductivity, in `S/cm`, `mS/cm`, or `μS/cm`.
-- **Current** (`current`): Electric current, in `A`, `mA`, or `μA`.
-- **Data rate** (`data_rate`): Data rate, in `bit/s`, `kbit/s`, `Mbit/s`, `Gbit/s`, `B/s`, `kB/s`, `MB/s`, `GB/s`, `KiB/s`, `MiB/s`, or `GiB/s`.
-- **Data size** (`data_size`): Data size, in `bit`, `kbit`, `Mbit`, `Gbit`, `B`, `kB`, `MB`, `GB`, `TB`, `PB`, `EB`, `ZB`, `YB`, `KiB`, `MiB`, `GiB`, `TiB`, `PiB`, `EiB`, `ZiB`, or `YiB`.
-- **Distance** (`distance`): Distance, in `km`, `m`, `cm`, `mm`, `mi`, `nmi`, `yd`, `ft`, or `in`.
-- **Duration** (`duration`): Duration, in `d`, `h`, `min`, `s`, `ms`, or `μs`.
-- **Energy** (`energy`): Energy, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
-- **Energy per distance** (`energy_distance`): Energy used per distance, in `kWh/100km`, `Wh/km`, `mi/kWh`, or `km/kWh`.
-- **Stored energy** (`energy_storage`): Stored energy, such as in a battery, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
-- **Frequency** (`frequency`): Frequency, in `mHz`, `Hz`, `kHz`, `MHz`, or `GHz`.
-- **Gas** (`gas`): Gas volume, in `L`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Humidity** (`humidity`): Relative humidity of the air, in `%`.
-- **Illuminance** (`illuminance`): Light level, in `lx`.
-- **Irradiance** (`irradiance`): Irradiance, such as the power of sunlight on a surface, in `W/m²` or `BTU/(h⋅ft²)`.
-- **Moisture** (`moisture`): Water content of a substance, such as soil, in `%`.
-- **Monetary balance** (`monetary`): An amount of money. The unit is a three-letter currency code from [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes), such as `EUR` or `USD`, not a currency symbol.
-- **Nitrogen dioxide** (`nitrogen_dioxide`): Nitrogen dioxide concentration, in `ppb`, `ppm`, or `μg/m³`.
-- **Nitrogen monoxide** (`nitrogen_monoxide`): Nitrogen monoxide concentration, in `ppb` or `μg/m³`.
-- **Nitrous oxide** (`nitrous_oxide`): Nitrous oxide concentration, in `μg/m³`.
-- **Ozone** (`ozone`): Ozone concentration, in `ppb`, `ppm`, or `μg/m³`.
-- **pH** (`ph`): pH value of a water solution, without a unit.
-- **PM1** (`pm1`): Concentration of particulate matter smaller than 1 micrometer, in `μg/m³`.
-- **PM2.5** (`pm25`): Concentration of particulate matter smaller than 2.5 micrometers, in `μg/m³`.
-- **PM4** (`pm4`): Concentration of particulate matter smaller than 4 micrometers, in `μg/m³`.
-- **PM10** (`pm10`): Concentration of particulate matter smaller than 10 micrometers, in `μg/m³`.
-- **Power factor** (`power_factor`): Power factor, without a unit or in `%`.
-- **Power** (`power`): Power, in `mW`, `W`, `kW`, `MW`, `GW`, or `TW`.
-- **Precipitation** (`precipitation`): Accumulated precipitation, in `cm`, `in`, or `mm`.
-- **Precipitation intensity** (`precipitation_intensity`): Precipitation intensity, in `in/d`, `in/h`, `mm/d`, or `mm/h`.
-- **Pressure** (`pressure`): Pressure, in `mPa`, `Pa`, `hPa`, `kPa`, `bar`, `cbar`, `mbar`, `mmHg`, `inHg`, `inH₂O`, `psi`, or `atm`.
-- **Radon** (`radon`): Radon concentration, in `Bq/m³` or `pCi/L`.
-- **Reactive energy** (`reactive_energy`): Reactive energy, in `varh` or `kvarh`.
-- **Reactive power** (`reactive_power`): Reactive power, in `mvar`, `var`, or `kvar`.
-- **Signal strength** (`signal_strength`): Signal strength, in `dB` or `dBm`.
-- **Sound pressure** (`sound_pressure`): Sound pressure, in `dB` or `dBA`.
-- **Speed** (`speed`): Speed, in `Beaufort`, `ft/s`, `in/d`, `in/h`, `in/s`, `km/h`, `kn`, `m/min`, `m/s`, `mph`, `mm/d`, `mm/h`, or `mm/s`.
-- **Sulphur dioxide** (`sulphur_dioxide`): Sulfur dioxide concentration, in `ppb` or `μg/m³`.
-- **Temperature** (`temperature`): Temperature, in `°C`, `°F`, or `K`.
-- **Temperature delta** (`temperature_delta`): Difference between two temperatures, in `°C`, `°F`, or `K`.
-- **Volatile organic compounds** (`volatile_organic_compounds`): Concentration of volatile organic compounds, in `μg/m³` or `mg/m³`.
-- **Volatile organic compounds parts** (`volatile_organic_compounds_parts`): Ratio of volatile organic compounds, in `ppm` or `ppb`.
-- **Voltage** (`voltage`): Voltage, in `V`, `mV`, `μV`, `kV`, or `MV`.
-- **Volume** (`volume`): Volume, in `L`, `mL`, `gal`, `fl. oz.`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Volume flow rate** (`volume_flow_rate`): Volume flow rate, in `m³/h`, `m³/min`, `m³/s`, `ft³/min`, `L/h`, `L/min`, `L/s`, `gal/d`, `gal/h`, `gal/min`, or `mL/s`.
-- **Stored volume** (`volume_storage`): Stored volume, such as in a tank, in `L`, `mL`, `gal`, `fl. oz.`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Water** (`water`): Water consumption, in `L`, `gal`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Weight** (`weight`): Weight, in `kg`, `g`, `mg`, `μg`, `oz`, `lb`, or `st`.
-- **Wind direction** (`wind_direction`): Wind direction, in `°`.
-- **Wind speed** (`wind_speed`): Wind speed, in `Beaufort`, `ft/s`, `in/s`, `km/h`, `kn`, `m/min`, `m/s`, `mm/s`, or `mph`.
+- **绝对湿度**（`absolute_humidity`）：空气中的水蒸气含量，单位为 `g/m³` 或 `mg/m³`。
+- **视在功率**（`apparent_power`）：视在功率，单位为 `mVA`、`VA` 或 `kVA`。
+- **空气质量指数**（`aqi`）：空气质量指数，无单位。
+- **面积**（`area`）：面积，单位为 `m²`、`cm²`、`km²`、`mm²`、`in²`、`ft²`、`yd²`、`mi²`、`ac` 或 `ha`。
+- **大气压**（`atmospheric_pressure`）：大气压力，单位为 `mPa`、`Pa`、`hPa`、`kPa`、`bar`、`cbar`、`mbar`、`mmHg`、`inHg`、`inH₂O`、`psi` 或 `atm`。
+- **电池**（`battery`）：电池电量，单位为 `%`。
+- **血糖浓度**（`blood_glucose_concentration`）：血糖浓度，单位为 `mg/dL` 或 `mmol/L`。
+- **二氧化碳**（`carbon_dioxide`）：二氧化碳（CO₂）浓度，单位为 `ppm`。
+- **一氧化碳**（`carbon_monoxide`）：一氧化碳（CO）浓度，单位为 `ppb`、`ppm`、`μg/m³` 或 `mg/m³`。
+- **电导率**（`conductivity`）：电导率，单位为 `S/cm`、`mS/cm` 或 `μS/cm`。
+- **电流**（`current`）：电流，单位为 `A`、`mA` 或 `μA`。
+- **数据速率**（`data_rate`）：数据速率，单位为 `bit/s`、`kbit/s`、`Mbit/s`、`Gbit/s`、`B/s`、`kB/s`、`MB/s`、`GB/s`、`KiB/s`、`MiB/s` 或 `GiB/s`。
+- **数据大小**（`data_size`）：数据大小，单位为 `bit`、`kbit`、`Mbit`、`Gbit`、`B`、`kB`、`MB`、`GB`、`TB`、`PB`、`EB`、`ZB`、`YB`、`KiB`、`MiB`、`GiB`、`TiB`、`PiB`、`EiB`、`ZiB` 或 `YiB`。
+- **距离**（`distance`）：距离，单位为 `km`、`m`、`cm`、`mm`、`mi`、`nmi`、`yd`、`ft` 或 `in`。
+- **时长**（`duration`）：持续时间，单位为 `d`、`h`、`min`、`s`、`ms` 或 `μs`。
+- **能量**（`energy`）：能量，单位为 `J`、`kJ`、`MJ`、`GJ`、`mWh`、`Wh`、`kWh`、`MWh`、`GWh`、`TWh`、`cal`、`kcal`、`Mcal`、`Gcal` 或 `thm`。
+- **单位距离能耗**（`energy_distance`）：每单位距离消耗的能量，单位为 `kWh/100km`、`Wh/km`、`mi/kWh` 或 `km/kWh`。
+- **储能**（`energy_storage`）：储存的能量，例如电池中的能量，单位为 `J`、`kJ`、`MJ`、`GJ`、`mWh`、`Wh`、`kWh`、`MWh`、`GWh`、`TWh`、`cal`、`kcal`、`Mcal`、`Gcal` 或 `thm`。
+- **频率**（`frequency`）：频率，单位为 `mHz`、`Hz`、`kHz`、`MHz` 或 `GHz`。
+- **燃气**（`gas`）：燃气体积，单位为 `L`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **湿度**（`humidity`）：空气的相对湿度，单位为 `%`。
+- **照度**（`illuminance`）：光照强度，单位为 `lx`。
+- **辐照度**（`irradiance`）：辐照度，例如阳光照射在表面上的功率，单位为 `W/m²` 或 `BTU/(h⋅ft²)`。
+- **水分**（`moisture`）：物质（如土壤）的含水量，单位为 `%`。
+- **货币余额**（`monetary`）：金额。单位是来自 [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) 的三字母货币代码，例如 `EUR` 或 `USD`，而不是货币符号。
+- **二氧化氮**（`nitrogen_dioxide`）：二氧化氮浓度，单位为 `ppb`、`ppm` 或 `μg/m³`。
+- **一氧化氮**（`nitrogen_monoxide`）：一氧化氮浓度，单位为 `ppb` 或 `μg/m³`。
+- **一氧化二氮**（`nitrous_oxide`）：一氧化二氮浓度，单位为 `μg/m³`。
+- **臭氧**（`ozone`）：臭氧浓度，单位为 `ppb`、`ppm` 或 `μg/m³`。
+- **pH**（`ph`）：水溶液的 pH 值，无单位。
+- **PM1**（`pm1`）：直径小于 1 微米的颗粒物浓度，单位为 `μg/m³`。
+- **PM2.5**（`pm25`）：直径小于 2.5 微米的颗粒物浓度，单位为 `μg/m³`。
+- **PM4**（`pm4`）：直径小于 4 微米的颗粒物浓度，单位为 `μg/m³`。
+- **PM10**（`pm10`）：直径小于 10 微米的颗粒物浓度，单位为 `μg/m³`。
+- **功率因数**（`power_factor`）：功率因数，无单位或单位为 `%`。
+- **功率**（`power`）：功率，单位为 `mW`、`W`、`kW`、`MW`、`GW` 或 `TW`。
+- **降水量**（`precipitation`）：累积降水量，单位为 `cm`、`in` 或 `mm`。
+- **降水强度**（`precipitation_intensity`）：降水强度，单位为 `in/d`、`in/h`、`mm/d` 或 `mm/h`。
+- **压强**（`pressure`）：压力，单位为 `mPa`、`Pa`、`hPa`、`kPa`、`bar`、`cbar`、`mbar`、`mmHg`、`inHg`、`inH₂O`、`psi` 或 `atm`。
+- **氡**（`radon`）：氡浓度，单位为 `Bq/m³` 或 `pCi/L`。
+- **无功电能**（`reactive_energy`）：无功电能，单位为 `varh` 或 `kvarh`。
+- **无功功率**（`reactive_power`）：无功功率，单位为 `mvar`、`var` 或 `kvar`。
+- **信号强度**（`signal_strength`）：信号强度，单位为 `dB` 或 `dBm`。
+- **声压**（`sound_pressure`）：声压，单位为 `dB` 或 `dBA`。
+- **速度**（`speed`）：速度，单位为 `Beaufort`、`ft/s`、`in/d`、`in/h`、`in/s`、`km/h`、`kn`、`m/min`、`m/s`、`mph`、`mm/d`、`mm/h` 或 `mm/s`。
+- **二氧化硫**（`sulphur_dioxide`）：二氧化硫浓度，单位为 `ppb` 或 `μg/m³`。
+- **温度**（`temperature`）：温度，单位为 `°C`、`°F` 或 `K`。
+- **温差**（`temperature_delta`）：两个温度之间的差值，单位为 `°C`、`°F` 或 `K`。
+- **挥发性有机化合物**（`volatile_organic_compounds`）：挥发性有机化合物浓度，单位为 `μg/m³` 或 `mg/m³`。
+- **挥发性有机化合物比例**（`volatile_organic_compounds_parts`）：挥发性有机化合物的比例，单位为 `ppm` 或 `ppb`。
+- **电压**（`voltage`）：电压，单位为 `V`、`mV`、`μV`、`kV` 或 `MV`。
+- **体积**（`volume`）：体积，单位为 `L`、`mL`、`gal`、`fl. oz.`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **体积流量**（`volume_flow_rate`）：体积流量，单位为 `m³/h`、`m³/min`、`m³/s`、`ft³/min`、`L/h`、`L/min`、`L/s`、`gal/d`、`gal/h`、`gal/min` 或 `mL/s`。
+- **储存体积**（`volume_storage`）：储存的体积，例如水箱中的体积，单位为 `L`、`mL`、`gal`、`fl. oz.`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **水**（`water`）：用水量，单位为 `L`、`gal`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **重量**（`weight`）：重量，单位为 `kg`、`g`、`mg`、`μg`、`oz`、`lb` 或 `st`。
+- **风向**（`wind_direction`）：风向，单位为 `°`。
+- **风速**（`wind_speed`）：风速，单位为 `Beaufort`、`ft/s`、`in/s`、`km/h`、`kn`、`m/min`、`m/s`、`mm/s` 或 `mph`。
 
 {% include integrations/actions.md %}

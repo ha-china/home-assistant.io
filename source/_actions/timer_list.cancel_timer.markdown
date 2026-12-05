@@ -1,38 +1,38 @@
 ---
-title: "Cancel timer"
+title: "取消计时器"
 action: timer_list.cancel_timer
 domain: timer_list
-description: "Cancels a timer without finishing it."
+description: "取消一个计时器，但不将其结束。"
 ---
 
-Use this action to end a timer without firing the Timer finished trigger. The canceled timer stays in the list as an archived item.
+使用此动作可以在不触发“计时器已结束”触发器的情况下结束一个计时器。被取消的计时器会作为已归档项目保留在列表中。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Cancel timer**.
-7. Enter the **Timer ID**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 对于新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在自动化的 **Then do** 部分或脚本的 **Sequence** 部分，选择 **Add action**。
+5. 选择要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择该计时器列表。
+6. 在该目标显示的动作中，选择 **Cancel timer**。
+7. 输入 **Timer ID**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Timer ID:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中该计时器的 ID。可从 Create timer、Get timers 或计时器触发器中获取。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.cancel_timer` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.cancel_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration. Replace `REPLACE_WITH_TIMER_ID` with an ID returned by [Get timers](/actions/timer_list.get_timers/).
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器（Get timers）](/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -43,40 +43,40 @@ action: |
     timer_id: "REPLACE_WITH_TIMER_ID"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_id:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中该计时器的 ID。可从 Create timer、Get timers 或计时器触发器中获取。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Good to know
+## 了解更多
 
-- Canceling fires [the cancellation trigger](/triggers/timer_list.timer_cancelled/), not Timer finished. To delete the item, use [Remove timer](/actions/timer_list.remove_timer/).
-- Available actions depend on the integration that provides the timer list.
-- The timer ID must exist in each targeted list. An unknown ID causes an error. Finished or canceled timers are unchanged.
+- 取消操作会触发[取消触发器](/triggers/timer_list.timer_cancelled/)，而不是“计时器已结束”。要删除该项目，请使用[移除计时器（Remove timer）](/actions/timer_list.remove_timer/)。
+- 可用的动作取决于提供计时器列表的集成。
+- 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已结束或已取消的计时器不会发生变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own. A timer name must match exactly; if no timer matches, the item action is skipped.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。计时器名称必须完全匹配；如果没有匹配的计时器，则跳过该项目动作。
 
-### Automation: cancel kitchen timers when you leave home
+### 自动化：离开家时取消厨房计时器
 
-Cancel all active and paused kitchen timers when you leave home. Replace `person.me` with your person entity. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+当你离开家时，取消所有处于活动状态和暂停状态的厨房计时器。将 `person.me` 替换为你的人员实体。YAML 会从响应中选取当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Zone left
-  - **Target**: Me (`person.me`)
-  - **Zone**: Home (`zone.home`)
-- **Action**: Get timers
-  - **Target**: `timer_list.kitchen`
-  - **Status**: Active, Paused
-- For each returned timer, use **Cancel timer** with that item's timer ID.
+- **触发器**：离开地理区域（Zone left）
+  - **目标**：我（`person.me`）
+  - **地理区域（Zone）**：家（`zone.home`）
+- **动作**：获取计时器（Get timers）
+  - **目标**：`timer_list.kitchen`
+  - **状态**：活动（Active）、暂停（Paused）
+- 对于返回的每个计时器，使用该项目的计时器 ID 执行 **Cancel timer**。
 
 {% details "YAML for this automation" %}
 
@@ -110,15 +110,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: cancel cooking timers when the oven turns off
+### 自动化：烤箱关闭时取消烹饪计时器
 
-Cancel active and paused timers named Cooking when the oven switches off. This requires an oven integration that exposes a switch. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+当烤箱关闭时，取消名为 Cooking 的活动状态和暂停状态的计时器。这需要一个暴露开关的烤箱集成。YAML 会从响应中选取当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Oven changes from `on` to `off`
-- **Action**: Get timers
-  - **Target**: `timer_list.kitchen`
-  - **Status**: Active, Paused
-- For each returned timer named `Cooking`, use **Cancel timer** with that item's timer ID.
+- **触发器**：烤箱从 `on` 变为 `off`
+- **动作**：获取计时器（Get timers）
+  - **目标**：`timer_list.kitchen`
+  - **状态**：活动（Active）、暂停（Paused）
+- 对于返回的每个名为 `Cooking` 的计时器，使用该项目的计时器 ID 执行 **Cancel timer**。
 
 {% details "YAML for this automation" %}
 

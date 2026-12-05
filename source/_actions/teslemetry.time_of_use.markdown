@@ -1,53 +1,53 @@
 ---
-title: "Time of use settings"
+title: "分时设置"
 action: teslemetry.time_of_use
 domain: teslemetry
-description: "Updates the time of use settings for a Tesla energy site."
+description: "更新 Tesla 能源站点的分时设置。"
 related_actions:
   - teslemetry.set_scheduled_charging
 ---
 
-The **Teslemetry: Time of use settings** action updates the time of use tariff for a Tesla energy site, such as a [Powerwall](/integrations/powerwall/). The tariff tells the energy site when electricity is cheap or expensive, so it can decide when to charge from the grid and when to draw from the battery.
+**Teslemetry: 分时设置** 动作会更新 Tesla 能源站点（例如 [Powerwall](/integrations/powerwall/)）的分时电价。电价会告诉能源站点何时电价便宜、何时电价昂贵，从而决定何时从电网充电、何时从电池取电。
 
-Use it to keep your Powerwall in sync with your utility's pricing, for example switching to a seasonal tariff when your rates change.
+您可以用它让 Powerwall 与电力公司的定价保持同步，例如在费率变化时切换到季节性电价。
 
 {% include actions/ui_header.md %}
 
-To update the time of use settings from an automation or a script:
+要在自动化或脚本中更新分时设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Time of use settings**.
-6. Select the **Energy site** to configure.
-7. Enter the tariff **Settings**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Teslemetry: Time of use settings**。
+6. 选择要配置的 **Energy site**。
+7. 输入电价 **Settings**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Energy site:
-  description: The energy site to configure.
+  description: 要配置的能源站点。
 Settings:
-  description: The time of use tariff settings. See the [Tesla Fleet API documentation](https://developer.tesla.com/docs/fleet-api#time_of_use_settings) for the structure.
+  description: 分时电价设置。结构请参阅 [Tesla Fleet API 文档](https://developer.tesla.com/docs/fleet-api#time_of_use_settings)。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.time_of_use`. The `tou_settings` value is a mapping that follows the structure in the [Tesla Fleet API documentation](https://developer.tesla.com/docs/fleet-api#time_of_use_settings).
+在 YAML 中，此动作写作 `teslemetry.time_of_use`。`tou_settings` 值是一个映射，其结构遵循 [Tesla Fleet API 文档](https://developer.tesla.com/docs/fleet-api#time_of_use_settings)。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the energy site to configure.
+    要配置的能源站点的 ID。
   required: true
   type: string
 tou_settings:
   description: >
-    The time of use tariff settings. See the [Tesla Fleet API documentation](https://developer.tesla.com/docs/fleet-api#time_of_use_settings) for the structure.
+    分时电价设置。结构请参阅 [Tesla Fleet API 文档](https://developer.tesla.com/docs/fleet-api#time_of_use_settings)。
   required: true
   type: map
 {% endoptions_yaml %}

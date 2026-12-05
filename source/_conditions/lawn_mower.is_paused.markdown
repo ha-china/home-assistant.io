@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower is paused"
+title: "割草机已暂停"
 condition: lawn_mower.is_paused
 domain: lawn_mower
-description: "Tests if one or more lawn mowers are paused."
+description: "测试一台或多台割草机是否已暂停。"
 ---
 
-The **Lawn mower is paused** condition passes when one or more targeted mowers are paused.
-Use it when an automation should continue only while the mower is stopped in the yard, like sending reminders, waiting before a restart, or holding back another task until you decide what to do next.
+当一台或多台目标割草机处于暂停状态时，**割草机已暂停**条件通过。
+当自动化应仅在割草机停在院子里时才继续执行时，可以使用此条件，例如发送提醒、在重新启动前等待，或暂缓另一项任务直到你决定下一步怎么做。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Lawn mower is paused**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the mower must stay paused before the condition passes. Leave it at zero to check the current state only.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**割草机已暂停**。
+5. 选择要检查的对象。在**按目标**下（参见[目标](#targets)），选择你的割草机所在的区域。你也可以选择楼层、设备、特定实体（entity）或标签。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+7. 在**至少持续**下，设置割草机必须保持暂停多长时间条件才通过。保持为零则仅检查当前状态。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lawn mowers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted mower is paused, or **All** to pass only when every targeted mower is paused.
+  description: 当目标为多台割草机时，控制结果的组合方式。选择**任意**表示只要有一台目标割草机暂停即通过，或选择**全部**表示只有所有目标割草机都暂停才通过。
 For at least:
-  description: How long the mower must stay paused before the condition passes. Leave it at zero to check the current state only.
+  description: 割草机必须保持暂停多长时间条件才通过。保持为零则仅检查当前状态。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lawn_mower.is_paused`. A basic example looks like this:
+在 YAML 中，此条件写作 `lawn_mower.is_paused`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -41,22 +41,21 @@ condition: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This passes when `lawn_mower.backyard` is currently paused.
+当 `lawn_mower.backyard` 当前处于暂停状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多台割草机时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the mower must stay paused before the condition passes. Accepts a
-    duration like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须保持暂停多长时间条件才通过。接受时长值，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,27 +65,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- Use **For at least** if you want the condition to pass only after a longer pause.
+- 如果你希望条件仅在暂停较长时间后才通过，请使用**至少持续**。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: Send a reminder if the mower is still paused
+### 自动化：割草机仍处于暂停时发送提醒
 
-If you paused the mower for a short interruption, this automation can remind you to resume or dock it later.
+如果你因短暂中断而暂停了割草机，此自动化可以提醒你稍后恢复或让割草机返回充电座。
 
-- **Trigger**: Time pattern: Every 30 minutes
-- **Condition**: Lawn mower is paused
-  - **Target**: Backyard mower
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 30 分钟
+- **条件**：割草机已暂停
+  - **目标**：后院割草机
+  - **至少持续**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a paused-mower reminder" %}
+{% details "割草机暂停提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,17 +109,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Keep the gate automation off while the mower is paused
+### 自动化：割草机暂停期间保持大门自动化关闭
 
-If the mower is paused in the yard, you might want to keep another outdoor automation from running until the path is clear again.
+如果割草机暂停在院子里，你可能希望阻止另一项户外自动化运行，直到路径再次畅通。
 
-- **Trigger**: Time pattern: Every 10 minutes
-- **Condition**: Lawn mower is paused
-  - **Target**: Backyard mower
-  - **For at least**: 00:05:00
-- **Action**: Turn off automation
+- **触发器**：时间模式：每 10 分钟
+- **条件**：割草机已暂停
+  - **目标**：后院割草机
+  - **至少持续**：00:05:00
+- **动作**：关闭自动化
 
-{% details "YAML example for pausing another outdoor automation" %}
+{% details "暂停另一项户外自动化的 YAML 示例" %}
 
 {% example %}
 automation: |

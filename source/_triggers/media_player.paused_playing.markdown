@@ -1,48 +1,48 @@
 ---
-title: "Media player paused playing"
+title: "媒体播放器暂停播放"
 trigger: media_player.paused_playing
 domain: media_player
-description: "Triggers when one or more media players pause playing."
+description: "当一个或多个媒体播放器暂停播放时触发。"
 related_triggers:
   - media_player.started_playing
   - media_player.stopped_playing
 ---
 
-The **Media player paused playing** trigger fires when playback pauses on a media player. Use it when you want Home Assistant to react during a break without waiting for playback to stop completely.
+**媒体播放器暂停播放**触发器（trigger）在媒体播放器暂停播放时触发。当你希望 Home Assistant 在播放暂停期间做出反应，而不必等到播放完全停止时，可以使用它。
 
-Use **Media player paused playing** to raise the lights, lower background noise, or send a reminder when something has been left paused for a while.
+使用**媒体播放器暂停播放**可以在某些内容被暂停一段时间后调亮灯光、降低背景噪音，或发送提醒。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player paused playing** in an automation:
+要在自动化（automation）中使用**媒体播放器暂停播放**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player paused playing**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long playback must stay paused before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择要关注的媒体播放器。你也可以选择一个区域（area）、楼层、设备（device）或标签。
+5. 在该目标显示的触发器中，选择**媒体播放器暂停播放**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器的触发方式。默认为**每个**。
+7. 在**至少持续**下，输入播放必须保持暂停多长时间后触发器才触发。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器的触发方式：
 
-    - **Each**: Fires every time any targeted media player pauses (default).
-    - **First**: Fires when the first targeted media player pauses.
-    - **All**: Fires when every targeted media player pauses.
+    - **每个**：任何一个目标媒体播放器暂停时都会触发（默认）。
+    - **第一个**：第一个目标媒体播放器暂停时触发。
+    - **全部**：所有目标媒体播放器都暂停时触发。
   required: false
 For at least:
-  description: How long playback must stay paused before the trigger fires. The default is `0` (fires immediately).
+  description: 播放必须保持暂停多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.paused_playing`. A basic example looks like this:
+在 YAML 中，此触发器写作 `media_player.paused_playing`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.living_room_tv
 {% endexample %}
 
-This fires when playback pauses on the living room TV.
+当客厅电视上的播放暂停时，此触发器会触发。
 
-To wait until playback has stayed paused for 15 minutes:
+要等待播放保持暂停 15 分钟后才触发：
 
 {% example %}
 trigger: |
@@ -64,21 +64,21 @@ trigger: |
     for: "00:15:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器的触发方式：
 
-    - `each` (default): fires every time any targeted media player pauses.
-    - `first`: fires when the first targeted media player pauses.
-    - `all`: fires when every targeted media player pauses.
+    - `each`（默认）：任何一个目标媒体播放器暂停时都会触发。
+    - `first`：第一个目标媒体播放器暂停时触发。
+    - `all`：所有目标媒体播放器都暂停时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long playback must stay paused before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 播放必须保持暂停多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -88,26 +88,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger fires for a paused state. If playback stops completely, use [Media player stopped playing](/triggers/media_player.stopped_playing/) instead.
-- Media players that are `unavailable` or `unknown` do not count as paused until they report a supported playback state again.
-- If you want to react when playback starts again, use [Media player started playing](/triggers/media_player.started_playing/).
+- 此触发器针对暂停状态触发。如果播放完全停止，请改用[媒体播放器停止播放](/triggers/media_player.stopped_playing/)。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器，在重新报告受支持的播放状态之前，不会被视为已暂停。
+- 如果你希望在播放重新开始时做出反应，请使用[媒体播放器开始播放](/triggers/media_player.started_playing/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: raise the lights when the TV is paused
+### 自动化：电视暂停时调亮灯光
 
-When the living room TV is paused, brighten the room so it is easier to move around.
+当客厅电视暂停时，调亮房间灯光，方便走动。
 
-- **Trigger**: Media player paused playing
-  - **Target**: Living room TV
-- **Action**: Turn on light
-  - **Target**: Living room lights
+- **触发器**：媒体播放器暂停播放
+  - **目标**：客厅电视
+- **动作**：打开灯
+  - **目标**：客厅灯
 
-{% details "YAML example for brightening the room when playback pauses" %}
+{% details "播放暂停时调亮房间灯光的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -126,17 +126,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: remind you about paused audio after 15 minutes
+### 自动化：15 分钟后提醒你暂停的音频
 
-If the kitchen speaker stays paused for 15 minutes, send a reminder so you can decide whether to resume it.
+如果厨房音箱保持暂停 15 分钟，则发送提醒，以便你决定是否继续播放。
 
-- **Trigger**: Media player paused playing
-  - **Target**: Kitchen speaker
-  - **For at least**: 00:15:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：媒体播放器暂停播放
+  - **目标**：厨房音箱
+  - **至少持续**：00:15:00
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a paused audio reminder" %}
+{% details "暂停音频提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

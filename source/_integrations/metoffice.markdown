@@ -1,111 +1,111 @@
 ---
-description: Instructions on how to integrate Met Office weather conditions into Home Assistant.
+description: 有关如何将 Met Office 天气状况集成到 Home Assistant 的说明。
 ha_release: 0.42
 ha_domain: metoffice
 ---
 
-The Met Office is the United Kingdom's national meteorological service.
+Met Office 是英国的国家气象服务机构。
 
-The **Met Office** weather {% term integration %} uses the Met Office's [DataHub API](https://www.metoffice.gov.uk/services/data/met-office-weather-datahub) to retrieve forecast data for the location you select. It provides a weather entity with hourly, twice-daily, and daily forecasts.
+**Met Office** 天气{% term integration %}使用 Met Office 的 [DataHub API](https://www.metoffice.gov.uk/services/data/met-office-weather-datahub) 来获取您所选位置的预报数据。它提供一个天气实体，包含每小时、每天两次和每日的预报。
 
-## Prerequisites
+## 前提条件
 
-1. Register for a [Met Office DataHub](https://datahub.metoffice.gov.uk/) account.
-2. After registration, [subscribe](https://datahub.metoffice.gov.uk/profile/subscriptions) to [Site Specific Global Spot](https://datahub.metoffice.gov.uk/pricing/site-specific) dataset to obtain your API key. Free tier subscription gives 360 calls per day, which is enough for using this integration
+1. 注册一个 [Met Office DataHub](https://datahub.metoffice.gov.uk/) 账户。
+2. 注册后，[订阅](https://datahub.metoffice.gov.uk/profile/subscriptions) [Site Specific Global Spot](https://datahub.metoffice.gov.uk/pricing/site-specific) 数据集以获取您的 API 密钥。免费层订阅每天提供 360 次调用，足以使用此集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API Key:
-  description: The API key provided by the Met Office when subscribing to the Site Specific Global Spot dataset.
+  description: 订阅 Site Specific Global Spot 数据集时由 Met Office 提供的 API 密钥。
 Location:
-  description: The weather forecast location. It defaults to your home location. To use a different location, drag the marker on the map.
+  description: 天气预报位置。默认为您的家庭位置。要使用其他位置，请在地图上拖动标记。
 {% endconfiguration_basic %}
 
-Details about the <abbr title="Application Programming Interface">API</abbr> are available in the [DataHub API documentation](https://datahub.metoffice.gov.uk/docs/f/category/site-specific/overview). The [datapoint-python](https://github.com/EJEP/datapoint-python) library is used to retrieve data.
+有关<abbr title="Application Programming Interface">API</abbr>的详细信息，请参阅 [DataHub API 文档](https://datahub.metoffice.gov.uk/docs/f/category/site-specific/overview)。数据获取使用 [datapoint-python](https://github.com/EJEP/datapoint-python) 库。
 
-### Multiple forecast locations
+### 多个预报位置
 
-If adding multiple forecasts, it is important to note that there are restrictions of the number of API queries allowed on the free tier. Currently that restricts this integration to a single location. Multiple locations require a paid plan.
+如果添加多个预报，请注意免费层对允许的 API 查询次数有限制。目前这限制了此集成只能使用单个位置。多个位置需要付费方案。
 
-The Latitude and Longitude of the forecast location are used to generate the unique ID for a given forecast. Therefore if adding multiple forecasts, each must have a unique location.
+预报位置的纬度和经度用于生成给定预报的唯一 ID。因此，如果添加多个预报，每个预报必须具有唯一的位置。
 
-## Supported functionality
+## 支持的功能
 
-The **Met Office** integration provides the following entities.
+**Met Office** 集成提供以下实体。
 
-This integration creates several weather entities for each entry created in the configuration by location: one weather entity with a summary and a forecast (daily, hourly, and twice-daily), and sensor entities for individual reporting on each of the individual measurements
+此集成会为配置中按位置创建的每个条目创建多个天气实体：一个包含摘要和预报（每日、每小时和每天两次）的天气实体，以及用于单独报告每项测量数据的传感器实体。
 
-### Weather
+### 天气
 
-The weather platform provides current conditions and forecasts that can be used with the weather dashboard card.
+天气平台提供当前状况和预报，可与天气仪表盘卡片配合使用。
 
-The integration supports three types of forecasts:
+此集成支持三种类型的预报：
 
-- **Hourly forecast**
-  - **Description**: Detailed conditions including temperature, precipitation, wind, and cloud coverage.
-  - **Remarks**: Provides information for next 3 days
-- **Twice daily forecast**
-  - **Description**: Shows expected conditions for day and night.
-  - **Remarks**: Provides information for next 7 days
-- **Daily forecast**
-  - **Description**: Shows daily high/low temperatures and midday conditions.
-  - **Remarks**: Provides information for next 7 days
+- **每小时预报**
+  - **描述**：详细状况，包括温度、降水、风和云量。
+  - **备注**：提供未来 3 天的信息
+- **每天两次预报**
+  - **描述**：显示白天和夜间的预期状况。
+  - **备注**：提供未来 7 天的信息
+- **每日预报**
+  - **描述**：显示每日最高/最低温度和中午状况。
+  - **备注**：提供未来 7 天的信息
 
-### Sensors
+### 传感器
 
-The following current weather data is provided:
+提供以下当前天气数据：
 
-- **Weather**
-  - **Description**: One word summary of current weather conditions
-- **Temperature**
-  - **Description**: Current air temperature
-  - **Unit**: °C
-- **Wind speed**
-  - **Description**: Current wind speed
-  - **Unit**: m/s
-- **Probability of precipitation**
-  - **Description**: Chance of rain for the next hour
-  - **Unit**: %
-- **UV index**
-  - **Description**: UV index on standard international scale
+- **天气**
+  - **描述**：当前天气状况的单字摘要
+- **温度**
+  - **描述**：当前气温
+  - **单位**：°C
+- **风速**
+  - **描述**：当前风速
+  - **单位**：m/s
+- **降水概率**
+  - **描述**：未来一小时的降雨概率
+  - **单位**：%
+- **紫外线指数**
+  - **描述**：标准国际尺度上的紫外线指数
   
-The following sensors are also provided however are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity):
+以下传感器也已提供，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
-- **Feels like temperature**
-  - **Description**: Subjective temperature accounting for wind and humidity
-  - **Unit**: °C
-- **Humidity**
-  - **Description**: Relative humidity
-  - **Unit**: %
-- **Pressure**
-  - **Description**: Atmospheric pressure
-  - **Unit**: Pa
-- **Wind direction**
-  - **Description**: Wind direction in degrees
-  - **Unit**: ° (degrees)
-- **Wind gust**
-  - **Description**: Maximum wind gust speed
-  - **Unit**: m/s
-- **Visibility distance**
-  - **Description**: Distance of visibility
-  - **Unit**: m
+- **体感温度**
+  - **描述**：考虑风和湿度的主观温度
+  - **单位**：°C
+- **湿度**
+  - **描述**：相对湿度
+  - **单位**：%
+- **气压**
+  - **描述**：大气压力
+  - **单位**：Pa
+- **风向**
+  - **描述**：以度数表示的风向
+  - **单位**：°（度）
+- **阵风**
+  - **描述**：最大阵风速度
+  - **单位**：m/s
+- **能见度距离**
+  - **描述**：能见度距离
+  - **单位**：m
 
-#### Diagnostic sensors
+#### 诊断传感器
 
-The following diagnostic sensors are disabled by default.
+以下诊断传感器默认处于禁用状态。
 
-- **Station Name**
-  - **Description**: Closest weather station for the configured location
+- **站点名称**
+  - **描述**：距离所配置位置最近的气象站
 
-## Data updates
+## 数据更新
 
-Weather data is automatically updated every 15 minutes from the Met Office DataHub.
+天气数据每 15 分钟从 Met Office DataHub 自动更新一次。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, you can unsubscribe from the Site Specific Global Spot dataset in your Met Office DataHub account.
+删除集成后，您可以在 Met Office DataHub 账户中取消订阅 Site Specific Global Spot 数据集。

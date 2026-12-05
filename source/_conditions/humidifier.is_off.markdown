@@ -1,43 +1,43 @@
 ---
-title: "Humidifier is off"
+title: "加湿器已关闭"
 condition: humidifier.is_off
 domain: humidifier
-description: "Tests if one or more humidifiers are off."
+description: "测试一个或多个加湿器是否已关闭。"
 related_conditions:
   - humidifier.is_on
   - humidifier.is_humidifying
   - humidifier.is_drying
 ---
 
-The **Humidifier is off** condition passes when a humidifier {% term entity %} is currently switched off. Use it to prevent automations from running actions that only make sense on a powered-on device, or to send a reminder when a humidifier that should be running has been left off.
+**加湿器已关闭**条件在某个加湿器{% term entity %}当前处于关闭状态时通过。你可以用它来防止自动化执行只有在设备已开启时才有意义的动作，也可以在应当运行的加湿器被遗忘关闭时发送提醒。
 
-When you target more than one humidifier, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted humidifier to be off, or demand that all of them are.
+当你将多个加湿器设为目标时，条件的**条件通过如果**选项控制检查如何组合结果。你可以要求任意一个目标加湿器处于关闭状态，或要求全部加湿器都处于关闭状态。
 
 {% include conditions/ui_header.md %}
 
-To use **Humidifier is off** in an automation:
+要在自动化中使用**加湿器已关闭**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Humidifier is off**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple humidifiers are targeted.
-7. Under **For at least**, set how long the humidifier must have been off before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个已有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择你要检查的内容。在**按目标**下（参见[目标](#targets)），选择你的加湿器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**加湿器已关闭**。
+6. 在**条件通过如果**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制当目标为多个加湿器时检查的行为方式。
+7. 在**至少持续**下，设置加湿器在条件通过前必须已关闭多长时间。将其保留为零即可立即通过。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple humidifiers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted humidifier is off, or **All** to pass only when every targeted humidifier is off. Default is **Any**.
+  description: 当目标为多个加湿器时，控制结果如何组合。选择**任意**，只要至少有一个目标加湿器处于关闭状态即可通过；选择**全部**，只有所有目标加湿器都处于关闭状态时才通过。默认值为**任意**。
 For at least:
-  description: How long the humidifier must have been continuously off before the condition passes. Default is `0` (passes immediately).
+  description: 加湿器在条件通过前必须连续关闭多长时间。默认值为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Humidifier is off** is referred to as `humidifier.is_off`. A basic example looks like this:
+在 YAML 中，**加湿器已关闭**称为 `humidifier.is_off`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,20 +46,20 @@ condition: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This passes when the bedroom humidifier is currently off.
+当卧室加湿器当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple humidifiers are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个加湿器时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the humidifier must have been continuously off before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器在条件通过前必须连续关闭多长时间。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受的格式列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,29 +69,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- To gate an automation on the humidifier being on instead, use [Humidifier is on](/conditions/humidifier.is_on/).
+- 若要以加湿器处于开启状态作为自动化门槛，请改用[加湿器已开启](/conditions/humidifier.is_on/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a bedtime reminder if the humidifier is still off
+### 自动化：如果加湿器仍然关闭，发送就寝提醒
 
-At 22:30 on weeknights, check whether the bedroom humidifier has been left off. If so, send a reminder so you can switch it on before you sleep.
+在工作日的 22:30，检查卧室加湿器是否被遗忘关闭。如果是，则发送提醒，以便你在睡前将其开启。
 
-- **Trigger**: Time: 22:30
-- **Condition**: Time
-  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
-- **Condition**: Humidifier is off
-  - **Target**: Bedroom humidifier
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：时间：22:30
+- **条件**：时间
+  - **星期几**：星期一、星期二、星期三、星期四、星期五
+- **条件**：加湿器已关闭
+  - **目标**：卧室加湿器
+  - **条件通过如果**：任意
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a bedtime humidifier reminder" %}
+{% details "就寝加湿器提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

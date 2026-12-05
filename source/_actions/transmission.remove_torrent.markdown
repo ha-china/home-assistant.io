@@ -1,46 +1,46 @@
 ---
-title: "Remove torrent"
+title: "移除种子"
 action: transmission.remove_torrent
 domain: transmission
-description: "Removes a torrent from Transmission."
+description: "从 Transmission 中移除一个种子。"
 related_actions:
   - transmission.add_torrent
   - transmission.get_torrents
 ---
 
-Use this action to remove a torrent from Transmission. You can optionally delete the downloaded data along with the torrent.
+使用此动作从 Transmission 中移除一个种子。您可以选择在移除种子的同时删除已下载的数据。
 
 {% include actions/ui_header.md %}
 
-To remove a torrent from an automation or a script:
+要在自动化或脚本中移除种子：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Transmission: Remove torrent**.
-6. Select your **Transmission entry** and enter the **ID** of the torrent.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当（When）** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行（Then do）** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Transmission: Remove torrent**。
+6. 选择您的 **Transmission 条目**，并输入种子的 **ID**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the Transmission integration through the **Transmission entry** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您通过 **Transmission 条目** 字段选择 Transmission 集成，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Transmission entry:
-  description: The Transmission integration entry the torrent belongs to.
+  description: 该种子所属的 Transmission 集成条目。
   required: true
 ID:
-  description: The ID of the torrent. You can find it with the [Get torrents](/actions/transmission.get_torrents/) action or in the `torrent_info` attribute of the `*_torrents` sensors.
+  description: 种子的 ID。您可以通过 [Get torrents](/actions/transmission.get_torrents/) 动作或 `*_torrents` 传感器的 `torrent_info` 属性找到它。
   required: true
 Delete data:
-  description: Whether to also delete the downloaded data. When off, only the torrent is removed and the data stays on disk.
+  description: 是否同时删除已下载的数据。关闭时，仅移除种子，数据仍保留在磁盘上。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `transmission.remove_torrent`. A basic example looks like this:
+在 YAML 中，此动作引用为 `transmission.remove_torrent`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,25 +50,25 @@ action: |
     id: 123
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
   description: >
-    The Transmission integration entry the torrent belongs to.
+    该种子所属的 Transmission 集成条目。
   required: true
   type: string
 id:
   description: >
-    The ID of the torrent. You can find it with the
-    [Get torrents](/actions/transmission.get_torrents/) action or in the
-    `torrent_info` attribute of the `*_torrents` sensors.
+    种子的 ID。您可以通过
+    [Get torrents](/actions/transmission.get_torrents/) 动作或
+    `*_torrents` 传感器的 `torrent_info` 属性找到它。
   required: true
   type: integer
 delete_data:
   description: >
-    Whether to also delete the downloaded data. When off, only the torrent is
-    removed and the data stays on disk.
+    是否同时删除已下载的数据。关闭时，仅移除种子，
+    数据仍保留在磁盘上。
   required: false
   type: boolean
   default: false
@@ -78,13 +78,13 @@ delete_data:
 
 {% include actions/more_examples.md %}
 
-### Automation: remove finished torrents that are labeled for removal
+### 自动化：移除带有待移除标签的已完成种子
 
-This automation listens for the Transmission download-complete event and removes the torrent, but keeps the downloaded data, when it carries the `Remove` label.
+此自动化监听 Transmission 下载完成事件，当种子带有 `Remove` 标签时移除该种子，但保留已下载的数据。
 
-- **Trigger**: Manual event received
-  - **Event type**: `transmission_downloaded_torrent`
-- **Action**: Transmission: Remove torrent
+- **触发器**：收到手动事件
+  - **事件类型**：`transmission_downloaded_torrent`
+- **动作**：Transmission: Remove torrent
 
 {% details "YAML example for removing labeled torrents on completion" %}
 

@@ -1,29 +1,29 @@
 ---
-description: Instructions how to integrate Nanoleaf Panels into Home Assistant.
+description: 将 Nanoleaf Panels 集成到 Home Assistant 的说明。
 ha_release: 0.67
 ha_domain: nanoleaf
 ---
 
-The **Nanoleaf** {% term integration %} allows you to control and monitor Nanoleaf Light Panels, Canvas, Shapes, Elements, Lines, and Essentials lights. The Nanoleaf Remote is not supported.
+**Nanoleaf** {% term integration %} 集成允许您控制和监测 Nanoleaf Light Panels、Canvas、Shapes、Elements、Lines 和 Essentials 灯具。不支持 Nanoleaf Remote。
 
-Nanoleaf Essentials lights do not send state changes to Home Assistant, so changes made outside of Home Assistant (for example in the Nanoleaf app) can take up to a minute to show up. Controlling Nanoleaf Essentials lights over Thread and Bluetooth is also possible using the [HomeKit Controller](/integrations/homekit_controller/) integration.
+Nanoleaf Essentials 灯具不会向 Home Assistant 发送状态变化，因此在 Home Assistant 之外（例如在 Nanoleaf 应用中）所做的更改可能需要长达一分钟才能显示出来。也可以通过 [HomeKit Controller](/integrations/homekit_controller/) 集成，使用 Thread 和蓝牙控制 Nanoleaf Essentials 灯具。
 
 {% include integrations/config_flow.md %}
 
-## Transition and brightness
+## 过渡和亮度
 
-When using a transition in an action (such as `light.turn_on`), the transition is only applied to brightness and does not apply to color. When an action has a transition set, but no brightness is included, the light will automatically transition to 100% brightness.
+在动作（action）中使用过渡效果时（例如 `light.turn_on`），过渡仅应用于亮度，不适用于颜色。当动作设置了过渡但未包含亮度时，灯具将自动过渡到 100% 亮度。
 
-## Screen mirroring modes
+## 屏幕镜像模式
 
-For the Nanoleaf 4D, the Screen Mirroring modes (1D, 2D, 3D, and 4D) are available as effects of the light entity. Selecting one of them activates the mode, and the active mode is shown as the current effect.
+对于 Nanoleaf 4D，屏幕镜像模式（1D、2D、3D 和 4D）可作为灯实体的效果使用。选择其中之一即可激活该模式，当前激活的模式会显示为当前效果。
 
-## Touch gestures
+## 触摸手势
 
-Devices with touch support expose a **Touch gesture** event entity. You can use it in automations to respond to a single tap, double tap, swipe up, swipe down, swipe left, or swipe right.
+支持触摸的设备会提供一个**触摸手势**（Touch gesture）事件实体。您可以在自动化中使用它来响应单击、双击、上滑、下滑、左滑或右滑。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

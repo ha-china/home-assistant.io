@@ -1,7 +1,7 @@
 ---
-title: "Test equality: eq"
+title: "测试相等：eq"
 function_name: "eq"
-description: "Tests if two values are equal. Also known as equalto or ==."
+description: "测试两个值是否相等。也称为 equalto 或 ==。"
 available_as:
   - test
 aliases:
@@ -19,9 +19,9 @@ related_functions:
   - le
 ---
 
-The `eq` test checks whether two values are equal. It is also available under the aliases `equalto` and `==`. When used with `is`, it reads naturally: `value is eq(other)`.
+`eq` 测试用于检查两个值是否相等。它也可以通过别名 `equalto` 和 `==` 使用。与 `is` 一起使用时，读起来很自然：`value is eq(other)`。
 
-While you can always use `==` directly in {% jinja %}{% if %}{% endjinja %} conditions, the `eq` test becomes essential when working with [`selectattr`](/template-functions/selectattr/), [`rejectattr`](/template-functions/rejectattr/), [`select`](/template-functions/select/), and [`reject`](/template-functions/reject/). These filters require a test name as a string, and `eq` lets you filter collections based on equality without writing a loop.
+虽然你始终可以在 {% jinja %}{% if %}{% endjinja %} 条件中直接使用 `==`，但在配合 [`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/)、[`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 使用时，`eq` 测试就变得必不可少。这些过滤器要求以字符串形式提供测试名称，而 `eq` 让你无需编写循环即可根据相等性过滤集合。
 
 {% include template_functions/usage.md %}
 
@@ -43,32 +43,32 @@ eq(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. This is the left-hand side of the comparison.
+    要测试的值。这是比较的左侧。
   required: true
   type: any
 other:
   description: >
-    The value to compare against.
+    用于比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Aliases
+## 别名
 
-This test can also be used as:
+此测试也可以用作：
 - `equalto` - `value is equalto(other)`
-- `==` - Only as the name of the test in [`select`](/template-functions/select/) or [`selectattr`](/template-functions/selectattr/), such as `selectattr("state", "==", "on")`. `value is ==(other)` doesn't work.
+- `==` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中的测试名称，例如 `selectattr("state", "==", "on")`。`value is ==(other)` 不可行。
 
-## Using with selectattr
+## 与 selectattr 配合使用
 
-The most common use of `eq` is filtering lists of objects by an attribute value.
+`eq` 最常见的用法是按属性值过滤对象列表。
 
 {% example %}
 template: |
@@ -77,23 +77,23 @@ template: |
     | selectattr("state", "eq", "on")
     | map(attribute="name") | list
   }}
-title: Find all lights that are on
+title: 查找所有处于开启状态的灯
 type: list
 output: "['Living Room', 'Kitchen']"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Numbers and strings compare as unequal even when they look the same. `"5" is eq(5)` is `false`.
-- Entity states are always strings. To compare a state, use a string, such as `selectattr("state", "eq", "5")`. The number `5` doesn't match a state of `"5"`.
+- 数字和字符串即使看起来相同，也会被比较为不相等。`"5" is eq(5)` 为 `false`。
+- 实体状态始终是字符串。要比较状态，请使用字符串，例如 `selectattr("state", "eq", "5")`。数字 `5` 不匹配状态 `"5"`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Filter entities by state
+### 按状态过滤实体
 
-Find all binary sensors that are currently off.
+查找所有当前处于关闭状态的二进制传感器。
 
 {% example %}
 template: |
@@ -106,9 +106,9 @@ type: list
 output: "['binary_sensor.front_door', 'binary_sensor.garage']"
 {% endexample %}
 
-### Compare values in a list
+### 比较列表中的值
 
-Use [`select`](/template-functions/select/) to find items matching a specific value.
+使用 [`select`](/template-functions/select/) 查找匹配特定值的项目。
 
 {% example %}
 template: '{{ [1, 2, 3, 2, 1] | select("eq", 2) | list }}'

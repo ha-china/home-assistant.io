@@ -1,50 +1,50 @@
 ---
-title: "Humidifier started drying"
+title: "加湿器开始除湿"
 trigger: humidifier.started_drying
 domain: humidifier
-description: "Triggers when one or more humidifiers start drying."
+description: "当一个或多个加湿器开始除湿时触发。"
 related_triggers:
   - humidifier.turned_on
   - humidifier.started_humidifying
 ---
 
-The **Humidifier started drying** trigger fires when a humidifier {% term entity %} begins actively removing moisture from the air. This typically applies to dehumidifiers and devices with a dehumidification device class that pause once the target humidity is reached and then resume when the air becomes too humid again.
+**加湿器开始除湿**触发器会在加湿器{% term entity %}开始主动从空气中去除水分时触发。这通常适用于除湿机以及具有除湿设备类别的设备，这类设备在达到目标湿度后会暂停，并在空气再次变得过于潮湿时恢复工作。
 
-Use this trigger to track dehumidification cycles, send alerts when the air becomes too humid, or coordinate other actions that should happen while the device is actively removing moisture.
+使用此触发器可以跟踪除湿周期、在空气变得过于潮湿时发送提醒，或协调设备正在主动除湿时应执行的其他动作。
 
-When you target more than one humidifier, the **Trigger when** option controls when it fires.
+当您针对多个加湿器时，**触发时机**选项控制触发器的触发方式。
 
 {% include triggers/ui_header.md %}
 
-To use **Humidifier started drying** in an automation:
+要在自动化中使用**加湿器开始除湿**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your dehumidifier is in (like your basement or bathroom). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Humidifier started drying**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple devices are targeted.
-7. Under **For at least**, set how long the device must be actively drying before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的除湿机所在的区域（例如地下室或浴室）。您也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**加湿器开始除湿**。
+6. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制针对多个设备时触发器的行为。
+7. 在**至少持续**下，设置设备必须主动除湿多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple devices are targeted, controls when the trigger fires:
+    当针对多个设备时，控制触发器的触发方式：
 
-    - **Each** (default): fires every time any targeted device starts drying.
-    - **First**: fires only on the first device that starts drying.
-    - **All**: fires only after every targeted device starts drying.
+    - **每个**（默认）：任何目标设备开始除湿时都会触发。
+    - **第一个**：仅在第一台开始除湿的设备上触发。
+    - **全部**：仅在所有目标设备都开始除湿后触发。
   required: false
 For at least:
-  description: How long the device must be actively drying before the trigger fires. Default is `0` (fires immediately).
+  description: 设备必须主动除湿多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Humidifier started drying** is referred to as `humidifier.started_drying`. A basic example looks like this:
+在 YAML 中，**加湿器开始除湿**表示为 `humidifier.started_drying`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,24 +53,24 @@ trigger: |
     entity_id: humidifier.basement_dehumidifier
 {% endexample %}
 
-This fires every time `humidifier.basement_dehumidifier` starts actively removing moisture from the air.
+每当 `humidifier.basement_dehumidifier` 开始主动从空气中去除水分时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple devices are targeted, controls when the trigger fires:
+    当针对多个设备时，控制触发器的触发方式：
 
-    - `each` (default): fires every time any targeted device starts drying.
-    - `first`: fires only on the first device that starts drying.
-    - `all`: fires only after every targeted device starts drying.
+    - `each`（默认）：任何目标设备开始除湿时都会触发。
+    - `first`：仅在第一台开始除湿的设备上触发。
+    - `all`：仅在所有目标设备都开始除湿后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the device must be actively drying before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the device has been actively drying for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    设备必须主动除湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在设备已主动除湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,26 +80,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use a humidifier entity that represents a dehumidifier or a multi-mode device that can report drying.
-- **Humidifier started drying** fires independently of [Humidifier turned on](/triggers/humidifier.turned_on/). A dehumidifier can be on but idle (the air is already dry enough), and **Humidifier started drying** fires only when active drying begins.
+- 使用代表除湿机或能够报告除湿状态的多模式设备的加湿器实体。
+- **加湿器开始除湿**独立于[加湿器已开启](/triggers/humidifier.turned_on/)触发。除湿机可以处于开启状态但处于空闲状态（空气已经足够干燥），**加湿器开始除湿**仅在开始主动除湿时触发。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: alert when the basement gets too humid
+### 自动化：地下室过于潮湿时发出提醒
 
-When the basement dehumidifier starts running again, it means the air has become too humid. Send a notification so you can check whether there is a moisture problem that needs attention.
+当地下室除湿机重新开始运行时，说明空气已变得过于潮湿。发送通知，以便您检查是否存在需要处理的潮湿问题。
 
-- **Trigger**: Humidifier started drying
-  - **Target**: Basement dehumidifier
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：加湿器开始除湿
+  - **目标**：地下室除湿机
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a basement humidity alert" %}
+{% details "地下室湿度提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -120,16 +120,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close the windows when the dehumidifier kicks in
+### 自动化：除湿机启动时关闭窗户
 
-When the dehumidifier starts drying, close any open motorized windows automatically to prevent more humid air from coming in and making the device work harder. Motorized windows are supported in Home Assistant through integrations like [Velux](/integrations/velux/), [Somfy](/integrations/somfy/), and [KNX](/integrations/knx/).
+当除湿机开始除湿时，自动关闭所有打开的电动窗户，以防止更多潮湿空气进入并增加设备的工作负担。Home Assistant 通过 [Velux](/integrations/velux/)、[Somfy](/integrations/somfy/) 和 [KNX](/integrations/knx/) 等集成支持电动窗户。
 
-- **Trigger**: Humidifier started drying
-  - **Target**: Basement dehumidifier
-- **Action**: Close cover
-  - **Target**: Basement area
+- **触发器**：加湿器开始除湿
+  - **目标**：地下室除湿机
+- **动作**：关闭窗帘罩（cover）
+  - **目标**：地下室区域
 
-{% details "YAML example for closing windows on dehumidification start" %}
+{% details "除湿开始时关闭窗户的 YAML 示例" %}
 
 {% example %}
 automation: |

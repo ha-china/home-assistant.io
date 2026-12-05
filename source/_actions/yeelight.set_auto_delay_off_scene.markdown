@@ -1,45 +1,45 @@
 ---
-title: "Set auto delay off scene"
+title: "设置自动延时关闭场景"
 action: yeelight.set_auto_delay_off_scene
 domain: yeelight
-description: "Turns a Yeelight light on at a set brightness and schedules it to turn off after a delay."
+description: "以设定的亮度打开 Yeelight 灯，并安排其在延时后关闭。"
 related_actions:
   - yeelight.set_color_temp_scene
   - yeelight.set_color_scene
   - yeelight.set_color_flow_scene
 ---
 
-The **Yeelight: Set auto delay off scene** action turns a Yeelight light on at a set brightness and schedules it to turn off again after a given number of minutes. If the light is off, it turns on.
+**Yeelight: 设置自动延时关闭场景**动作会以设定的亮度打开 Yeelight 灯，并安排其在指定的分钟数后再次关闭。如果灯处于关闭状态，则会将其打开。
 
-This is useful for a built-in sleep timer, for example turning the light on at a low brightness and having it switch off on its own after you fall asleep.
+这可以用作内置的睡眠定时器，例如以较低的亮度打开灯，并在您入睡后自动关闭。
 
 {% include actions/ui_header.md %}
 
-To set an auto delay off scene from an automation or a script:
+要在自动化或脚本中设置自动延时关闭场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Yeelight light you want to control.
-6. From the actions shown for that target, under **Yeelight**, select **Set auto delay off scene**.
-7. Enter the **Minutes** and the **Brightness**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择您想要控制的 Yeelight 灯。
+6. 在该目标显示的动作中，在 **Yeelight** 下，选择**设置自动延时关闭场景**。
+7. 输入**分钟数**和**亮度**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Minutes:
-  description: The time to wait before automatically turning the light off, from 1 to 60.
+  description: 自动关闭灯之前等待的时间，范围为 1 到 60。
   required: true
 Brightness:
-  description: The brightness to set, from 1 to 100.
+  description: 要设置的亮度，范围为 1 到 100。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `yeelight.set_auto_delay_off_scene`. A basic example looks like this:
+在 YAML 中，此动作引用为 `yeelight.set_auto_delay_off_scene`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,15 +51,15 @@ action: |
     brightness: 20
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 minutes:
-  description: The time to wait before automatically turning the light off, from 1 to 60.
+  description: 自动关闭灯之前等待的时间，范围为 1 到 60。
   required: true
   type: integer
 brightness:
-  description: The brightness to set, from 1 to 100.
+  description: 要设置的亮度，范围为 1 到 100。
   required: true
   type: integer
 {% endoptions_yaml %}

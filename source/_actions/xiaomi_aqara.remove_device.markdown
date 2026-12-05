@@ -1,46 +1,46 @@
 ---
-title: "Remove device"
+title: "移除设备"
 action: xiaomi_aqara.remove_device
 domain: xiaomi_aqara
-description: "Removes a paired device from a Xiaomi Aqara Gateway."
+description: "从 Xiaomi Aqara 网关中移除已配对的设备。"
 related_actions:
   - xiaomi_aqara.add_device
   - xiaomi_aqara.play_ringtone
   - xiaomi_aqara.stop_ringtone
 ---
 
-The **Xiaomi Gateway (Aqara): Remove device** action removes a specific device from a Xiaomi Aqara Gateway.
+**Xiaomi Gateway (Aqara)：移除设备** 动作会从 Xiaomi Aqara 网关中移除特定设备。
 
-This is useful when you want to pair a device with another gateway, which first requires removing it from the current one.
+当您想将设备与其他网关配对时，此操作非常有用，因为首先需要将其从当前网关中移除。
 
 {% include actions/ui_header.md %}
 
-To remove a device from an automation or a script:
+要从自动化或脚本中移除设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Gateway (Aqara): Remove device**.
-6. Enter the **Gateway MAC** and the **Device ID**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Gateway (Aqara)：移除设备**。
+6. 输入 **网关 MAC** 和 **设备 ID**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway MAC:
-  description: The MAC address of the gateway. When you have a single gateway, it is selected automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动选中它。
   required: true
 Device ID:
-  description: The hardware address of the device to remove.
+  description: 要移除的设备的硬件地址。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_aqara.remove_device`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_aqara.remove_device`。基本示例如下：
 
 {% example %}
 action: |
@@ -50,15 +50,15 @@ action: |
     device_id: 158d000xxxxxc2
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gw_mac:
-  description: The MAC address of the gateway. When you have a single gateway, it is used automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动使用它。
   required: true
   type: string
 device_id:
-  description: The hardware address of the device to remove.
+  description: 要移除的设备的硬件地址。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to add One-Time Password (OTP) sensors into Home Assistant.
+description: 关于如何将一次性密码（OTP）传感器添加到 Home Assistant 的说明。
 ha_release: 0.49
 ha_domain: otp
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **One-Time Password (OTP)** {% term integration %} generates One-Time Passwords according to [RFC6238](https://tools.ietf.org/html/rfc6238) that is compatible with most OTP generators available, including Google Authenticator. You can use this when building custom security solutions and want to use "rolling codes", that change every 30 seconds.
+**一次性密码（One-Time Password, OTP）**{% term integration %}集成根据 [RFC6238](https://tools.ietf.org/html/rfc6238) 生成一次性密码，与大多数现有的 OTP 生成器兼容，包括 Google Authenticator。在构建自定义安全方案并希望使用每 30 秒变化一次的“滚动码”时，可以使用此集成。
 
 {% include integrations/config_flow.md %}
 
-## Generating a token
+## 生成令牌
 
-A simple way to generate a `token` for a new sensor is to run this snippet of Python code in your Home Assistant virtual environment:
+为新传感器生成 `token` 的一种简单方法是在 Home Assistant 虚拟环境中运行以下 Python 代码片段：
 
 ```shell
 $ pip3 install pyotp
@@ -21,15 +21,15 @@ $ python3 -c 'import pyotp; print("Token:", pyotp.random_base32())'
 Token: IHEDPEBEVA2WVHB7
 ```
 
-To run in a Docker container:
+在 Docker 容器中运行：
 
 ```shell
 $ docker exec -it home-assistant python -c 'import pyotp; print("Token:", pyotp.random_base32())'
 Token: IHEDPEBEVA2WVHB7
 ```
 
-Copy and paste the token into your Home Assistant configuration and add it to your OTP generator. Verify that they generate the same code.
+将令牌复制并粘贴到你的 Home Assistant 配置中，并将其添加到你的 OTP 生成器中。确认两者生成相同的代码。
 
 {% important %}
-It is vital that your system clock is correct both on your Home Assistant instance and on your OTP generator device (e.g., your phone). If not, the generated codes will not match! Make sure NTP is running and syncing your time correctly before creating an issue.
+Home Assistant 实例和 OTP 生成器设备（例如你的手机）上的系统时钟都必须准确，这一点至关重要。否则，生成的代码将无法匹配！在提交问题之前，请确保 NTP 正在运行并正确同步时间。
 {% endimportant %}

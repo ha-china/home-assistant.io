@@ -1,43 +1,43 @@
 ---
-title: "Door closed"
+title: "门已关闭"
 trigger: door.closed
 domain: door
-description: "Triggers when one or more doors close."
+description: "在一扇或多扇门关闭时触发。"
 related_triggers:
   - door.opened
 ---
 
-The **Door closed** trigger fires when a targeted door changes to closed. Use it when you want an automation to run only after a door is shut, like locking up, turning lights off, or resuming another routine.
+**门已关闭**（Door closed）触发器在目标门变为关闭状态时触发。当你希望自动化仅在某扇门关上之后才运行时可以使用它，例如上锁、关灯或恢复其他例程。
 
-This trigger is especially useful for routines that should wait for a clear end state, such as a motorized door finishing its close cycle or a back door being fully shut before you lock it.
+此触发器对于需要等待明确结束状态的例程特别有用，例如电动门完成关闭过程，或后门完全关好后再上锁。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Door closed**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your door is in, like your entryway or hallway. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the door must stay closed before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Door closed**。
+5. 选择要监控的对象。在 **By target** 下（参见[目标](#targets)），选择门所在的区域，例如入口或走廊。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，输入门必须保持关闭多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple doors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted door closes, **First** to fire only when the first targeted door closes, or **All** to fire only after every targeted door is closed. Default is **Each**.
+  description: 当目标为多扇门时，控制触发器何时触发。选择 **Each** 表示任意一扇目标门关闭时都触发，**First** 表示仅在第一扇目标门关闭时触发，**All** 表示仅在所有目标门都关闭后触发。默认为 **Each**。
   required: false
 For at least:
-  description: How long the door must stay closed before the trigger fires. Set it to zero to fire immediately.
+  description: 门必须保持关闭多长时间后触发器才触发。设为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `door.closed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `door.closed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,21 +46,21 @@ trigger: |
     entity_id: binary_sensor.back_door
 {% endexample %}
 
-This fires when `binary_sensor.back_door` closes.
+当 `binary_sensor.back_door` 关闭时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple doors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多扇门时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the door must stay closed before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    门必须保持关闭多长时间后触发器才触发。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,25 +70,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a door contact sensor or door cover that uses the door device class.
-- Garage doors have their own trigger. To react when a garage door closes, use [Garage door closed](/triggers/garage_door.closed/).
-- If an entity comes back from **Unavailable** or **Unknown**, that recovery does not count as the door closing.
-- The **For at least** option only fires the automation if the door stays closed for the entire time you set.
+- 使用门磁传感器或设备类为门（door）的 cover 实体。
+- 车库门有自己的触发器。要在车库门关闭时做出反应，请使用[车库门已关闭](/triggers/garage_door.closed/)。
+- 如果实体从**不可用**（Unavailable）或**未知**（Unknown）状态恢复，该恢复不算作门关闭。
+- **For at least** 选项仅在门在你设置的整个时间段内保持关闭时才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: lock the back door after it has been closed for 30 seconds
+### 自动化：后门关闭 30 秒后上锁
 
-This automation waits until the back door has stayed closed for 30 seconds, then locks it. That short delay gives you time to come inside without the lock engaging immediately.
+此自动化会等待后门保持关闭 30 秒，然后将其上锁。这段短暂的延迟让你有时间进入屋内，而不会立即触发锁。
 
-- **Trigger**: Door closed
-- **Target**: Back door sensor
-- **For at least**: 00:00:30
-- **Action**: Lock lock
+- **触发器**：门已关闭
+- **目标**：后门传感器
+- **For at least**：00:00:30
+- **动作**：Lock lock
 
 {% details "YAML example for locking the back door after it closes" %}
 
@@ -109,14 +109,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the hallway light after the front door closes
+### 自动化：前门关闭后关闭走廊灯
 
-If you turn on a nearby hallway light while bringing things in through the front door, there is no reason to leave it on once the door is shut again. This automation turns the light off after the front door has stayed closed for a minute.
+如果你从前门搬东西进来时打开了附近的走廊灯，那么门再次关上后就没有理由让它一直亮着。此自动化会在前门保持关闭一分钟后关闭该灯。
 
-- **Trigger**: Door closed
-- **Target**: Front door
-- **For at least**: 00:01:00
-- **Action**: Turn off light
+- **触发器**：门已关闭
+- **目标**：前门
+- **For at least**：00:01:00
+- **动作**：关闭灯
 
 {% details "YAML example for turning off the hallway light" %}
 

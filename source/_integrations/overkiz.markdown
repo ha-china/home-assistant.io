@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate gateways that use the Overkiz IoT platform with Home Assistant.
+description: 关于如何将使用 Overkiz IoT 平台的网关与 Home Assistant 集成的说明。
 ha_release: 2022.2
 ha_domain: overkiz
 ---
 
-The Overkiz (by Somfy) IoT platform is used by many different vendors, like Somfy, Hitachi, and Atlantic. This integration will allow users to integrate their devices into Home Assistant using the Overkiz API.
+Overkiz（由 Somfy 提供）IoT 平台被许多不同的厂商使用，例如 Somfy、Hitachi 和 Atlantic。本集成允许用户通过 Overkiz API 将其设备集成到 Home Assistant 中。
 
-## Supported vendors
+## 支持的厂商
 
 - Atlantic Cozytouch
 - Bouygues Flexom
@@ -20,11 +20,11 @@ The Overkiz (by Somfy) IoT platform is used by many different vendors, like Somf
 - Thermor Cozytouch
 - Ubiwizz
 
-Over 6000 devices from 60 brands are compatible with the Overkiz platform. This integration will retrieve your devices and map them to the relevant Home Assistant platforms.
+来自 60 个品牌的 6000 多种设备与 Overkiz 平台兼容。本集成将获取您的设备，并将它们映射到相应的 Home Assistant 平台。
 
-### Local API support
+### 本地 API 支持
 
-Local API availability depends on your specific gateway. The following gateways support the local API:
+本地 API 的可用性取决于您的具体网关。以下网关支持本地 API：
 
 - Somfy Connexoon IO
 - Somfy Connexoon RTS
@@ -38,108 +38,108 @@ Local API availability depends on your specific gateway. The following gateways 
 
 {% include integrations/config_flow.md %}
 
-The Overkiz integration supports both the Overkiz cloud API and the local API (only supported by some gateways). With a compatible gateway, you can connect locally, allowing device control without an internet connection. Start by selecting the server or app that you use to control your devices.
+Overkiz 集成同时支持 Overkiz 云端 API 和本地 API（仅部分网关支持）。使用兼容的网关，您可以进行本地连接，从而在没有互联网连接的情况下控制设备。首先选择您用来控制设备的服务器或应用。
 
-### Log in to Overkiz (Cloud API)
+### 登录 Overkiz（云端 API）
 
 {% configuration_basic %}
 "Username":
-  description: "Username for your Overkiz cloud account (account you use in your IoT app)."
+  description: "您的 Overkiz 云端账户的用户名（即您在 IoT 应用中使用的账户）。"
 Password:
-  description: "Password for your Overkiz cloud account (account you use in your IoT app)."
+  description: "您的 Overkiz 云端账户的密码（即您在 IoT 应用中使用的账户）。"
 {% endconfiguration_basic %}
 
-### Log in to Rexel Energeasy Connect (Cloud API)
+### 登录 Rexel Energeasy Connect（云端 API）
 
-If you select Rexel Energeasy Connect as your server, you sign in through your browser instead of entering a username and password in Home Assistant.
+如果您选择 Rexel Energeasy Connect 作为服务器，则需要通过浏览器登录，而不是在 Home Assistant 中输入用户名和密码。
 
-1. After selecting Rexel Energeasy Connect, you are taken to the Rexel sign-in page.
-2. Sign in with the account you use in the Energeasy Connect app, and authorize Home Assistant.
-3. If your account has more than one gateway, select the gateway you want to add.
+1. 选择 Rexel Energeasy Connect 后，您将被带到 Rexel 登录页面。
+2. 使用您在 Energeasy Connect 应用中使用的账户登录，并授权 Home Assistant。
+3. 如果您的账户拥有多个网关，请选择要添加的网关。
 
-### Log in to Overkiz (Local API)
+### 登录 Overkiz（本地 API）
 
-To connect Home Assistant to your gateway using the local API, you need a [compatible gateway](#local-api-support) and a token. How you generate this token depends on your gateway.
+要通过本地 API 将 Home Assistant 连接到您的网关，您需要一个[兼容的网关](#local-api-support)和一个令牌（token）。生成此令牌的方式取决于您的网关。
 
-Scenarios and climate entities are **not** supported via the local API.
+场景和气候实体（climate entity）**不**支持通过本地 API 使用。
 
 {% tabbed_block %}
 - title: Somfy TaHoma
   content: |
 
-    On a Somfy gateway, you generate the token by enabling [Somfy TaHoma Developer Mode](https://github.com/Somfy-Developer/Somfy-TaHoma-Developer-Mode?tab=readme-ov-file#getting-started) in the TaHoma by Somfy app:
+    在 Somfy 网关上，您可以通过在 TaHoma by Somfy 应用中启用 [Somfy TaHoma 开发者模式](https://github.com/Somfy-Developer/Somfy-TaHoma-Developer-Mode?tab=readme-ov-file#getting-started)来生成令牌：
 
-    1. Open the TaHoma by Somfy app on your device.
-    2. Go to **Account** > **Configure the installation** > **Access the parameters of your TaHoma box**.
-    3. Activate Developer Mode by tapping seven times on the PIN of your gateway (for example, `2001-1234-5678`).
-    4. Generate a token to authenticate your requests.
+    1. 在您的设备上打开 TaHoma by Somfy 应用。
+    2. 前往 **Account**（账户）> **Configure the installation**（配置安装）> **Access the parameters of your TaHoma box**（访问您的 TaHoma 盒子的参数）。
+    3. 通过连续点击七次网关的 PIN 码（例如 `2001-1234-5678`）来激活开发者模式。
+    4. 生成一个令牌以验证您的请求。
 
-    For more details, follow the [official instructions](https://github.com/Somfy-Developer/Somfy-TaHoma-Developer-Mode?tab=readme-ov-file#getting-started).
+    更多详情，请遵循[官方说明](https://github.com/Somfy-Developer/Somfy-TaHoma-Developer-Mode?tab=readme-ov-file#getting-started)。
 
 - title: Rexel Energeasy Connect
   content: |
 
-    On a Rexel Energeasy Connect gateway, you generate the token in the Energeasy Connect app:
+    在 Rexel Energeasy Connect 网关上，您可以在 Energeasy Connect 应用中生成令牌：
 
-    1. Open the Energeasy Connect app and go to **Settings** > **My home** > **Maintenance**.
-    2. Select your gateway, then select **Local API**.
-    3. Generate a token to authenticate your requests.
+    1. 打开 Energeasy Connect 应用，前往 **Settings**（设置）> **My home**（我的家）> **Maintenance**（维护）。
+    2. 选择您的网关，然后选择 **Local API**（本地 API）。
+    3. 生成一个令牌以验证您的请求。
 
-    For more details, see [Rexel's instructions on activating the local API](https://assistance.energeasyconnect.com/hc/fr/articles/21853189930652-Activation-de-l-API-Locale-HTTP) (FR).
+    更多详情，请参阅 [Rexel 关于激活本地 API 的说明](https://assistance.energeasyconnect.com/hc/fr/articles/21853189930652-Activation-de-l-API-Locale-HTTP)（法语）。
 {% endtabbed_block %}
 
 {% configuration_basic %}
 "Host":
-  description: "The hostname or IP address of your Overkiz gateway. The hostname is your Gateway PIN + .local:8443 (e.g. 1234-4567-8912.local)."
+  description: "您的 Overkiz 网关的主机名或 IP 地址。主机名是您的网关 PIN 码 + .local:8443（例如 1234-4567-8912.local）。"
 "Token":
-  description: "Token generated by the app used to control your device."
+  description: "由用于控制您设备的应用生成的令牌。"
 Verify SSL:
-  description: "Verify the SSL certificate of your gateway. This option is available only when connecting via the hostname."
+  description: "验证您网关的 SSL 证书。此选项仅在使用主机名连接时可用。"
 {% endconfiguration_basic %}
 
-To adjust these settings later, or to switch between the cloud API and the local API, [reconfigure the integration](#reconfiguring-the-integration).
+要稍后调整这些设置，或在云端 API 和本地 API 之间切换，请[重新配置集成](#reconfiguring-the-integration)。
 
-### Reconfiguring the integration
+### 重新配置集成
 
-Once the integration is set up, you can change how Home Assistant connects to your gateway without removing and re-adding it. For example, you can:
+集成设置完成后，您可以在不移除并重新添加的情况下更改 Home Assistant 连接网关的方式。例如，您可以：
 
-- Switch between the cloud API and the local API.
-- Change the host of your gateway.
+- 在云端 API 和本地 API 之间切换。
+- 更改网关的主机。
 
-To reconfigure the integration:
+要重新配置集成：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Overkiz** integration card.
-3. From the list of gateways, find the one you want to reconfigure.
-4. Next to that gateway, select the three dots menu ({% icon "mdi:dots-vertical" %}), then select **Reconfigure**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Overkiz** 集成卡片。
+3. 在网关列表中，找到您要重新配置的网关。
+4. 在该网关旁边，选择三点菜单（{% icon "mdi:dots-vertical" %}），然后选择 **Reconfigure**（重新配置）。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-How often this integration retrieves data depends on how you connect:
+本集成获取数据的频率取决于您的连接方式：
 
-- When connected through the local API, it polls every 5 seconds.
-- When connected through the cloud API, it polls every 30 seconds.
-- When connected through the cloud API and you only have stateless devices (such as RTS), it polls every hour to reduce unnecessary load on the Overkiz API.
+- 通过本地 API 连接时，每 5 秒轮询一次。
+- 通过云端 API 连接时，每 30 秒轮询一次。
+- 通过云端 API 连接且您只有无状态设备（例如 RTS）时，每小时轮询一次，以减少对 Overkiz API 的不必要负载。
 
-## Known limitations
+## 已知限制
 
-### Unsupported hardware
+### 不支持的硬件
 
-Some devices that appear in your vendor app may not use the Overkiz platform and are not accessible through the Overkiz API. For example, Somfy Protect devices and some Atlantic Cozytouch devices are not supported by this integration.
+某些出现在您厂商应用中的设备可能不使用 Overkiz 平台，因此无法通过 Overkiz API 访问。例如，Somfy Protect 设备和部分 Atlantic Cozytouch 设备不受本集成支持。
 
-If you have a Cozytouch device that is not supported by the Overkiz integration, you can explore [custom components](https://github.com/gduteil/cozytouch) created by the community. These may provide support for additional Cozytouch devices.
+如果您有不受 Overkiz 集成支持的 Cozytouch 设备，您可以探索由社区创建的[自定义组件](https://github.com/gduteil/cozytouch)。这些组件可能为其他 Cozytouch 设备提供支持。
 
-### Zigbee, Z-Wave, Hue, and Sonos devices are not supported
+### 不支持 Zigbee、Z-Wave、Hue 和 Sonos 设备
 
-Even though most Overkiz gateways support adding Zigbee, Z-Wave, Hue, and Sonos devices, this isn't supported in the Overkiz integration. All these platforms have native integrations in Home Assistant, which provide more frequent state updates and are more feature-rich.
+尽管大多数 Overkiz 网关支持添加 Zigbee、Z-Wave、Hue 和 Sonos 设备，但 Overkiz 集成不支持这些设备。所有这些平台在 Home Assistant 中都有原生集成，它们提供更频繁的状态更新，并且功能更丰富。
 
-### Stateless RTS covers
+### 无状态 RTS 窗帘
 
-RTS covers do not report their state back to the gateway, so Home Assistant cannot track their state after they are controlled. If you only control your RTS cover from Home Assistant, you can use the [template cover](/integrations/template/#cover) to create a stateful cover entity. This will help you track the current state (open or closed) and use the cover in automations and scenes.
+RTS 窗帘不会将其状态报告回网关，因此 Home Assistant 在控制它们之后无法跟踪其状态。如果您只从 Home Assistant 控制 RTS 窗帘，可以使用[模板窗帘（template cover）](/integrations/template/#cover)创建一个有状态的窗帘实体。这将帮助您跟踪当前状态（打开或关闭），并在自动化和场景中使用该窗帘。
 
-In this example, replace `cover.rts_test_shutter` with the entity ID of your RTS cover.
+在此示例中，将 `cover.rts_test_shutter` 替换为您 RTS 窗帘的实体 ID。
 
 ```yaml
 # Example configuration.yaml entry
@@ -163,61 +163,61 @@ template:
               entity_id: cover.rts_test_shutter
 ```
 
-### Scenes and automations that set both position and tilt
+### 同时设置位置和倾斜角度的场景和自动化
 
-If a scene or automation sets both the position and the tilt of a cover, Home Assistant sends these as two separate actions: [Set cover position](/actions/cover.set_cover_position/) followed by [Set cover tilt position](/actions/cover.set_cover_tilt_position/). On Somfy venetian blinds and similar io-homecontrol motors, the second command interrupts the first while it's still moving, so the cover only makes a short stuttering move instead of reaching the target position and tilt.
+如果场景或自动化同时设置窗帘的位置和倾斜角度，Home Assistant 会将其作为两个单独的动作发送：先[设置窗帘位置](/actions/cover.set_cover_position/)，然后[设置窗帘倾斜位置](/actions/cover.set_cover_tilt_position/)。在 Somfy 百叶帘和类似的 io-homecontrol 电机上，第二个命令会在第一个命令仍在执行时将其中断，因此窗帘只会短暂地抖动一下，而无法到达目标位置和倾斜角度。
 
-To move a cover to a target position and tilt in one smooth motion, use the [Set cover position and tilt](/actions/overkiz.set_cover_position_and_tilt/) action instead.
+要以一个平滑的动作将窗帘移动到目标位置和倾斜角度，请改用[设置窗帘位置和倾斜角度](/actions/overkiz.set_cover_position_and_tilt/)动作。
 
-### Atlantic towel dryers driven by heating levels
+### 由加热级别驱动的 Atlantic 毛巾烘干机
 
-The gateway doesn't report a boost or when it ends, so Home Assistant tracks the boosts it starts.
-It also doesn't report changes made on the towel dryer itself.
+网关不会报告加热增强（boost）及其结束时间，因此 Home Assistant 会跟踪它自己启动的加热增强。
+它也不会报告在毛巾烘干机本身上所做的更改。
 
-- A boost started on the towel dryer or from the vendor's app isn't shown in Home Assistant.
-- While a boost that Home Assistant doesn't know about is running, changing the preset from Home Assistant can fail.
-- If you select another preset during a boost that Home Assistant started, the boost ends and the new preset is applied after a few seconds.
+- 在毛巾烘干机上或从厂商应用中启动的加热增强不会显示在 Home Assistant 中。
+- 当一个 Home Assistant 不知道的加热增强正在运行时，从 Home Assistant 更改预设可能会失败。
+- 如果您在 Home Assistant 启动的加热增强期间选择了另一个预设，该加热增强会结束，新预设将在几秒钟后生效。
 
-### Troubleshooting connection issues with the local API
+### 排查本地 API 的连接问题
 
-If your entities frequently become unavailable for short periods, this usually indicates connection problems between Home Assistant and your gateway. To improve reliability, try connecting to your gateway using its IP address instead of the `gateway-xxxx-xxxx-xxx.local` hostname.
+如果您的实体频繁短暂地变为不可用，这通常表明 Home Assistant 与您的网关之间存在连接问题。为提高可靠性，请尝试使用网关的 IP 地址而不是 `gateway-xxxx-xxxx-xxx.local` 主机名进行连接。
 
-To change the host without removing and re-adding the integration, [reconfigure the integration](#reconfiguring-the-integration).
+要在不移除并重新添加集成的情况下更改主机，请[重新配置集成](#reconfiguring-the-integration)。
 
-### Overkiz API limits
+### Overkiz API 限制
 
-**Device state changes are not broadcasted for all devices**
+**并非所有设备都会广播设备状态变化**
 
-Some Overkiz devices do not broadcast status changes. To update their status, the vendor's app (for example, Somfy TaHoma) requests a status update when opened. The app then broadcasts the states via events that the Overkiz integration also listens to. The Overkiz integration cannot replicate this behavior, as it does not know when you access the Home Assistant dashboard or run automations.
+某些 Overkiz 设备不会广播状态变化。为了更新它们的状态，厂商应用（例如 Somfy TaHoma）会在打开时请求状态更新。然后，该应用通过 Overkiz 集成同样监听的事件广播这些状态。Overkiz 集成无法复制这种行为，因为它不知道您何时访问 Home Assistant 仪表盘或运行自动化。
 
-As a result, the state of some Overkiz devices in Home Assistant may not always be up-to-date.
+因此，Home Assistant 中某些 Overkiz 设备的状态可能并不总是最新的。
 
-**Server busy, please try again later. (Too many executions)**
+**服务器繁忙，请稍后再试。（执行次数过多）**
 
-During peak hours, it could happen that the Overkiz platform is unable to execute your command. The integration will try to retry this command, however, this is not guaranteed to succeed.
+在高峰时段，Overkiz 平台可能无法执行您的命令。集成会尝试重试此命令，但不保证一定成功。
 
-**Execution queue is full on gateway**
+**网关上的执行队列已满**
 
-The gateway keeps a limited execution queue (around 10 requests). If you command many devices at the same time, for example with a group, you can hit this limit and see an `EXEC_QUEUE_FULL` error.
+网关维护一个有限的执行队列（大约 10 个请求）。如果您同时命令许多设备（例如通过分组），可能会达到此限制并看到 `EXEC_QUEUE_FULL` 错误。
 
-To help avoid this, the integration automatically batches commands that are sent close together into a single request, so most everyday automations and groups stay within the limit. If you still run into the error, create a scenario in the corresponding application, sync it with the integration, and call that scenario instead.
+为帮助避免这种情况，集成会自动将紧密发送的命令批量合并为单个请求，因此大多数日常自动化和分组都保持在限制范围内。如果您仍然遇到此错误，请在相应的应用中创建一个场景，将其与集成同步，然后改为调用该场景。
 
-### Device support via the local API
+### 通过本地 API 的设备支持
 
-Various sensors, scenarios, and climate entities are **not** supported via the Somfy TaHoma Developer Mode due to limitations of the local API. If your device functions with the Cloud API but not with the Local API, this is an inherent limitation of the Local API and cannot be resolved.
+由于本地 API 的限制，各种传感器、场景和气候实体**不**支持通过 Somfy TaHoma 开发者模式使用。如果您的设备在云端 API 下可以工作但在本地 API 下不行，这是本地 API 的固有限制，无法解决。
 
-### Device support via HomeKit
+### 通过 HomeKit 的设备支持
 
-If your gateway (e.g. Somfy Connectivity Kit) supports HomeKit, a sensor named **HomeKit Setup Code** will be added to Home Assistant. To configure the [HomeKit Controller](/integrations/homekit_controller/) integration for local control, follow these steps:
+如果您的网关（例如 Somfy Connectivity Kit）支持 HomeKit，则会在 Home Assistant 中添加一个名为 **HomeKit Setup Code** 的传感器。要配置 [HomeKit Controller](/integrations/homekit_controller/) 集成以进行本地控制，请按照以下步骤操作：
 
-1. Locate the **HomeKit Setup Code** sensor in Home Assistant.
-2. Retrieve the setup code value from the sensor.
-3. Use this setup code to configure the [HomeKit Controller](/integrations/homekit_controller/) integration in Home Assistant.
+1. 在 Home Assistant 中找到 **HomeKit Setup Code** 传感器。
+2. 从该传感器中获取设置码的值。
+3. 使用此设置码在 Home Assistant 中配置 [HomeKit Controller](/integrations/homekit_controller/) 集成。
 
-Only a [limited set of devices is supported via HomeKit](https://service.somfy.com/downloads/nl_v5/tahoma-homekitcompatibilitylist_eng.pdf).
+仅[有限的设备集通过 HomeKit 受支持](https://service.somfy.com/downloads/nl_v5/tahoma-homekitcompatibilitylist_eng.pdf)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

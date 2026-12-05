@@ -1,75 +1,75 @@
 ---
-description: Instructions on how to integrate Tankerkoenig sensors within Home Assistant.
+description: 在 Home Assistant 中集成 Tankerkoenig 传感器的说明。
 ha_release: 0.107
 ha_domain: tankerkoenig
 related:
   - docs: /common-tasks/general/#defining-a-custom-polling-interval
-    title: Defining a custom polling interval
+    title: 定义自定义轮询间隔
 ---
 
-The **Tankerkoenig** {% term integration %} allows you to monitor the fuel prices with [tankerkoenig.de](https://www.tankerkoenig.de/) from within Home Assistant and setup automations based on the information.
+**Tankerkoenig** {% term integration %} 集成允许您在 Home Assistant 中通过 [tankerkoenig.de](https://www.tankerkoenig.de/) 监控燃油价格，并根据这些信息设置自动化。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need an API key from tankerkoenig. 
-1. Go to [tankerkoenig API](https://creativecommons.tankerkoenig.de) and in the top right, select **API-KEY**.
-2. Fill out the form and request a free API key.
+要使用此集成，您需要一个来自 tankerkoenig 的 API 密钥。
+1. 前往 [tankerkoenig API](https://creativecommons.tankerkoenig.de)，在右上角选择 **API-KEY**。
+2. 填写表单并申请一个免费的 API 密钥。
 
 {% important %}
-The Terms & Conditions of tankerkoenig.de specify that the API is not meant for massive data fetching, but it does not explicitly mention a limit. Having a maximum of 10 monitored fuel stations is recommended, and a warning will be issued otherwise.
-If you consider to [define a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval), then please keep in mind that requests should be limited to less than once every 5 minutes.
+tankerkoenig.de 的条款与条件规定该 API 不适用于大规模数据抓取，但并未明确提及数量限制。建议最多监控 10 个加油站，否则将发出警告。
+如果您考虑[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)，请记住请求频率应限制为每 5 分钟少于一次。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Region name:
-    description: "The name of the particular region to be added."
+    description: "要添加的特定区域的名称。"
 API Key:
-    description: "The tankerkoenig API-KEY to be used (_see [Prerequisites](#prerequisites)_)."
+    description: "要使用的 tankerkoenig API-KEY（_参见[前提条件](#prerequisites)_）。"
 Location:
-    description: "Pick the location where to search for gas stations (_defaults to the location of your Home which was et during [onboarding](/getting-started/onboarding)_)"
+    description: "选择搜索加油站的位置（_默认为在[入门设置](/getting-started/onboarding)期间设置的家庭位置_）"
 Search radius:
-    description: "The radius in kilometers to search for gas stations around the selected location (_default: 2km_)"
+    description: "在所选位置周围搜索加油站的半径，单位为公里（_默认：2 公里_）"
 Stations:
-    description: "Select the gas stations you want to add to Home Assistant."
+    description: "选择要添加到 Home Assistant 的加油站。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Stations:
-    description: "Select the gas stations you want to add to Home Assistant."
+    description: "选择要添加到 Home Assistant 的加油站。"
 Show stations on map:
-    description: "Weather to show the station sensors on the map or not."
+    description: "是否在地图上显示加油站传感器。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-This integration fetches the data every 30 minutes from the [tankerkoenig API](https://creativecommons.tankerkoenig.de).
+此集成每 30 分钟从 [tankerkoenig API](https://creativecommons.tankerkoenig.de) 获取一次数据。
 
-## Provides entities
+## 提供的实体
 
-This integrations provides a set of {% term "Binary sensor" %} and {% term Sensor %} entities for each selected gas station.
+此集成为每个选定的加油站提供一组 {% term "Binary sensor" %}（二进制传感器）和 {% term Sensor %}（传感器）实体。
 
-| Sensors | Description |
+| 传感器 | 描述 |
 | --- | --- |
-| Status | Indicates if the gas station is opened or closed at the moment. |
-| Diesel | The current price of Diesel fuel. |
-| Super | The current price of Super fuel. |
-| Super E10 | The current price of Super E10 fuel. |
+| Status | 指示加油站当前是营业中还是已关闭。 |
+| Diesel | 柴油的当前价格。 |
+| Super | Super 汽油的当前价格。 |
+| Super E10 | Super E10 汽油的当前价格。 |
 
 {% note %}
-As the data of [tankerkoenig.de](https://www.tankerkoenig.de/) is based on data from the German market transparency office for fuels (_[Markttransparenzstelle für Kraftstoffe](https://www.bundeskartellamt.de/DE/Aufgaben/MarkttransparenzstelleFuerKraftstoffe/MTS-K_Infotext/mts-k_node.html) MTS-K_), only the three base fuel types `Diesel`, `Super`, and `Super E10` are available.
+由于 [tankerkoenig.de](https://www.tankerkoenig.de/) 的数据基于德国燃料市场透明办公室（_[Markttransparenzstelle für Kraftstoffe](https://www.bundeskartellamt.de/DE/Aufgaben/MarkttransparenzstelleFuerKraftstoffe/MTS-K_Infotext/mts-k_node.html) MTS-K_）的数据，因此仅提供 `Diesel`、`Super` 和 `Super E10` 这三种基础燃料类型。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Usage examples
+## 使用示例
 
-### Show current fuel price only when station is opened
+### 仅在加油站营业时显示当前燃油价格
 
-The example below uses the common [sensor card](/dashboards/sensor/) in the {% term frontend %} and adds a visibility condition.
+下面的示例在 {% term frontend %} 中使用常见的[传感器卡片](/dashboards/sensor/)，并添加了一个可见性条件。
 
 ```yaml
 graph: line
@@ -83,10 +83,10 @@ visibility:
     state: "on"
 ```
 
-## Troubleshooting
+## 故障排除
 
-Before reporting an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) and restart the integration. As soon as the issue re-occurs, stop the debug logging again (_download of debug log file will start automatically_). Further, _if still possible_, download the {% term diagnostics %} data. If you have collected the debug log and the diagnostics data, include them in the issue report.
+在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。一旦问题再次出现，请停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 {% term diagnostics %} 数据。如果您已收集了调试日志和诊断数据，请将它们包含在问题报告中。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

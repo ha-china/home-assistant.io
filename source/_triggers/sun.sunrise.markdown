@@ -1,53 +1,53 @@
 ---
-title: "Sunrise"
+title: "日出"
 trigger: sun.sunrise
 domain: sun
-description: "Triggers when the sun rises."
+description: "在太阳升起时触发。"
 related_triggers:
   - sun.sunset
   - sun.dawn
   - sun.elevation_crossed_threshold
 ---
 
-The **Sunrise** trigger fires the moment the sun rises above the horizon at your location. Home Assistant calculates the exact time for every day of the year from your [home location](/docs/configuration/basic/), so the trigger stays accurate as sunrise shifts through the seasons.
+**日出**（Sunrise）触发器在太阳于您所在位置升出地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算一年中每一天的精确时间，因此即使日出时间随季节变化，触发器也能保持准确。
 
-Use it to open blinds, turn off outdoor or night lighting, or start your morning routine the moment the day begins.
+您可以用它在一天开始的那一刻打开百叶窗、关闭室外或夜间照明，或启动您的晨间例程。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Sunrise**.
-5. Optionally, set an offset to fire before or after sunrise:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from sunrise to fire, such as 30 minutes.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Sunrise**。
+5. 可选：设置偏移量，以便在日出之前或之后触发：
+   - 在 **Offset** 下，选择 **Before** 或 **After**。
+   - 在 **Duration** 下，输入距离日出多长时间触发，例如 30 分钟。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after sunrise:
+    是在日出之前还是之后触发：
 
-    - **No offset**: fires exactly at sunrise. This is the default.
-    - **Before**: fires the duration you enter before sunrise.
-    - **After**: fires the duration you enter after sunrise.
+    - **No offset**：恰好在日出时触发。这是默认值。
+    - **Before**：在日出前您输入的时长触发。
+    - **After**：在日出后您输入的时长触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.sunrise`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.sunrise`。一个基本示例如下：
 
 {% example %}
 trigger: |
   trigger: sun.sunrise
 {% endexample %}
 
-This fires every day, the moment the sun rises above the horizon. To fire a fixed amount of time before or after sunrise, add the `offset` option. A negative offset fires before and a positive one after:
+这会在每天太阳升出地平线的那一刻触发。要在日出前或日出后固定的时间触发，请添加 `offset` 选项。负值在日出前触发，正值在日出后触发：
 
 {% example %}
 trigger: |
@@ -57,39 +57,39 @@ trigger: |
       minutes: 30
 {% endexample %}
 
-This fires 30 minutes after sunrise every day.
+这会在每天日出后 30 分钟触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from sunrise when the trigger fires. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before sunrise. A positive value fires after.
+    距离日出多长时间触发。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）在日出前触发，正值在日出后触发。
   required: false
   type: time
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger does not use a target. It applies to the sun at your configured home location.
-- To fire a fixed amount of time before or after sunrise, set the **Offset** option. For light-based timing that adapts to the seasons, use [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) instead.
-- To react to the first light before sunrise, use [Dawn](/triggers/sun.dawn/). To react when the sun goes down, use [Sunset](/triggers/sun.sunset/).
-- The **Sun** entity can change to **Above horizon** a few minutes after this trigger fires. To check whether the sun has risen, use the [Sun is up](/conditions/sun.is_up/) condition instead. Without an offset, it changes at the same moment as this trigger.
+- 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
+- 要在日出前或日出后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/)。
+- 要在日出前的第一缕晨光时作出反应，请使用 [Dawn](/triggers/sun.dawn/)。要在太阳落下时作出反应，请使用 [Sunset](/triggers/sun.sunset/)。
+- **太阳**实体可能会在此触发器触发几分钟后才变为 **Above horizon**。要检查太阳是否已升起，请改用 [Sun is up](/conditions/sun.is_up/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the next sunrise, or temporarily switch to a trigger you can control while you build the rest of the automation.
+此触发器没有可更改的目标实体。要测试它，请等待下一次日出，或者在构建自动化其余部分时，暂时切换到您可以控制的触发器。
 
 {% include triggers/more_examples.md %}
 
-### Automation: open the living room blinds at sunrise
+### 自动化：日出时打开客厅百叶窗
 
-When the sun rises, open the living room blinds so the room fills with daylight.
+太阳升起时，打开客厅百叶窗，让房间充满日光。
 
-- **Trigger**: Sunrise
-- **Action**: Open cover
-  - **Target**: Living room blinds
+- **触发器**：日出
+- **动作**：打开窗帘（cover）
+  - **目标**：客厅百叶窗
 
 {% details "YAML example for opening blinds at sunrise" %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Convert dictionary to HTML attributes: xmlattr"
+title: "将字典转换为 HTML 属性：xmlattr"
 function_name: "xmlattr"
-description: "Converts a dictionary into an XML/HTML attribute string."
+description: "将字典转换为 XML/HTML 属性字符串。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - safe
 ---
 
-The `xmlattr` filter converts a dictionary into a string of XML/HTML attributes. Each key-value pair becomes an attribute in `key="value"` format, with values automatically escaped. Keys with `None` or `undefined` values are omitted.
-This is useful when dynamically building HTML elements with variable attributes. For example, you might want to generate an HTML tag with attributes that come from {% term sensor %} data or template variables. By default, a leading space is added before the attributes so you can place the result directly after a tag name.
+`xmlattr` 过滤器将字典转换为 XML/HTML 属性字符串。每个键值对都会变成 `key="value"` 格式的一个属性，值会自动转义。值为 `None` 或 undefined 的键会被省略。
+这在动态构建带有可变属性的 HTML 元素时非常有用。例如，你可能希望生成一个 HTML 标签，其属性来自 {% term sensor %} 数据或模板变量。默认情况下，会在属性前添加一个前导空格，因此你可以将结果直接放在标签名之后。
 
 {% include template_functions/usage.md %}
 
@@ -34,36 +34,36 @@ xmlattr(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    A dictionary of attribute names and values to convert into an HTML/XML attribute string. Keys with `None` values are omitted.
+    一个包含属性名和值的字典，用于转换为 HTML/XML 属性字符串。值为 `None` 的键会被省略。
   required: true
   type: map
 autospace:
   description: >
-    If `true`, a leading space is added before the first attribute. This lets you append the result directly after a tag name without worrying about spacing. Defaults to `true`.
+    如果为 `true`，则在第一个属性前添加一个前导空格。这样你就可以将结果直接附加在标签名之后，而无需担心空格问题。默认为 `true`。
   required: false
   default: "true"
   type: boolean
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Keys whose value is `None` or undefined are skipped, so you can build attribute dictionaries conditionally without extra template logic.
-- Values are HTML-escaped automatically, making the result safe to drop directly into a tag.
+- 值为 `None` 或 undefined 的键会被跳过，因此你可以有条件地构建属性字典，而无需额外的模板逻辑。
+- 值会自动进行 HTML 转义，使结果可以安全地直接放入标签中。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Build an HTML element with dynamic attributes
+### 构建带有动态属性的 HTML 元素
 
-Generate an HTML tag with attributes set from template variables.
+生成一个 HTML 标签，其属性由模板变量设置。
 
 {% example %}
 template: |
@@ -73,9 +73,9 @@ type: string
 output: '<span style="color: red" title="Warning">Alert</span>'
 {% endexample %}
 
-### Create a link with dynamic attributes
+### 创建带有动态属性的链接
 
-Build an anchor tag with attributes from a dictionary.
+使用字典中的属性构建一个锚点标签。
 
 {% example %}
 template: |

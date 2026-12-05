@@ -2,77 +2,77 @@
 title: "Webhook"
 trigger: webhook
 domain: homeassistant
-description: "Triggers when Home Assistant receives a web request to a webhook address."
+description: "当 Home Assistant 收到发送到 webhook 地址的网络请求时触发。"
 related_triggers:
   - event
   - template
 ---
 
-The **Webhook** trigger is useful when another app or service needs to start an automation in Home Assistant. Each webhook has its own secret address. When an app or service sends a web request to that address, the trigger reacts. For example, a build server can let you know that a build failed, or a phone shortcut can start a scene.
+当其他应用或服务需要在 Home Assistant 中启动自动化时，**Webhook** 触发器非常有用。每个 webhook 都有自己的保密地址。当应用或服务向该地址发送网络请求时，触发器就会做出反应。例如，构建服务器可以通知你构建失败，或者手机快捷方式可以启动一个场景。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for and select the **Webhook** trigger.
-   - Result: Home Assistant fills in a **Webhook ID** that's hard to guess.
-5. To copy the address of the webhook, select **Copy URL to clipboard** {% icon "mdi:content-copy" %}.
-   - Use this address in the app or service that should start the automation.
-6. Optional: To change which requests the webhook accepts, select **Webhook settings** {% icon "mdi:cog" %}.
-   - Select the request methods to allow: **GET**, **HEAD**, **POST**, or **PUT**.
-   - To accept requests from outside your local network, turn off **Only accessible from the local network**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当…时** 部分，选择 **添加触发器**。
+4. 搜索并选择 **Webhook** 触发器。
+   - 结果：Home Assistant 会填入一个难以猜测的 **Webhook ID**。
+5. 要复制 webhook 的地址，请选择 **复制 URL 到剪贴板** {% icon "mdi:content-copy" %}。
+   - 在应该启动该自动化的应用或服务中使用此地址。
+6. 可选：要更改 webhook 接受哪些请求，请选择 **Webhook 设置** {% icon "mdi:cog" %}。
+   - 选择要允许的请求方法：**GET**、**HEAD**、**POST** 或 **PUT**。
+   - 要接受来自本地网络之外的请求，请关闭 **仅可从本地网络访问**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Webhook ID:
-  description: The ID of the webhook. The address of the webhook is `/api/webhook/` followed by this ID. Treat the ID like a password, and keep it secret.
+  description: webhook 的 ID。webhook 的地址是 `/api/webhook/` 加上此 ID。请像对待密码一样对待此 ID，并保密。
   required: true
 Webhook settings:
   description: |
-    - The request methods that the webhook accepts: **GET**, **HEAD**, **POST**, and **PUT**. Default is **POST** and **PUT**.
-    - **Only accessible from the local network**: When turned on, the webhook only accepts requests from your local network. Default is on.
+    - webhook 接受的请求方法：**GET**、**HEAD**、**POST** 和 **PUT**。默认为 **POST** 和 **PUT**。
+    - **仅可从本地网络访问**：开启后，webhook 仅接受来自本地网络的请求。默认开启。
   required: false
 {% endoptions_ui %}
 
-## Using a webhook with Home Assistant Link
+## 在 Home Assistant Link 中使用 webhook
 
-With [Home Assistant Link](/link/), a webhook gets a public address. Apps and services can then reach it from anywhere, without opening your Home Assistant to the internet.
+使用 [Home Assistant Link](/link/)，webhook 会获得一个公开地址。应用和服务随后可以从任何地方访问它，而无需将你的 Home Assistant 暴露在互联网上。
 
-1. In the automation, select **Webhook settings** {% icon "mdi:cog" %} on the trigger, and turn off **Only accessible from the local network**. Then, select **Save**.
-   - Requests through Home Assistant Link don't count as local, so the webhook must accept requests from outside your local network. Webhooks that only accept local requests don't appear in the list of Home Assistant Link webhooks.
-2. Go to {% my link title="**Settings** > **Home Assistant Link**" %}, and select **Webhooks**.
-3. Next to your automation, turn on the switch.
-   - Result: A dialog shows the **Public address** of the webhook.
-4. Use the public address in the app or service. To see the address again later, select **Manage** next to the automation.
+1. 在自动化中，选择触发器上的 **Webhook 设置** {% icon "mdi:cog" %}，并关闭 **仅可从本地网络访问**。然后选择 **保存**。
+   - 通过 Home Assistant Link 的请求不算作本地请求，因此 webhook 必须接受来自本地网络之外的请求。仅接受本地请求的 webhook 不会出现在 Home Assistant Link webhook 列表中。
+2. 前往 {% my link title="**设置** > **Home Assistant Link**" %}，并选择 **Webhooks**。
+3. 在你的自动化旁边，打开开关。
+   - 结果：对话框会显示 webhook 的 **公开地址**。
+4. 在应用或服务中使用该公开地址。以后要再次查看该地址，请选择自动化旁边的 **管理**。
 
-## Sending a request to a webhook
+## 向 webhook 发送请求
 
-To start the automation, send a web request to the address of the webhook, for example, with the **curl** command line program. In the examples, replace the address with the one you copied with **Copy URL to clipboard**. This example sends form data with a POST request:
+要启动自动化，请向 webhook 的地址发送网络请求，例如使用 **curl** 命令行程序。在示例中，请将地址替换为你通过 **复制 URL 到剪贴板** 复制的地址。此示例通过 POST 请求发送表单数据：
 
 ```shell
 curl -X POST -d 'key=value&key2=value2' \
   http://YOUR_HOME_ASSISTANT_ADDRESS/api/webhook/YOUR_WEBHOOK_ID
 ```
 
-To send JSON data, set the `Content-Type` header to `application/json`:
+要发送 JSON 数据，请将 `Content-Type` 标头设置为 `application/json`：
 
 ```shell
 curl -X POST -H "Content-Type: application/json" -d '{ "key": "value" }' \
   http://YOUR_HOME_ASSISTANT_ADDRESS/api/webhook/YOUR_WEBHOOK_ID
 ```
 
-Use an HTTPS address if you've secured your Home Assistant with SSL/TLS.
+如果你已使用 SSL/TLS 保护了 Home Assistant，请使用 HTTPS 地址。
 
-The automation can use the data of the request in templates. Form data is in `trigger.data`, JSON data is in `trigger.json`, and URL query parameters are in `trigger.query`. For all properties, refer to [Webhook triggers](/docs/automation/trigger-data/#webhook-triggers).
+自动化可以在模板中使用请求的数据。表单数据位于 `trigger.data` 中，JSON 数据位于 `trigger.json` 中，URL 查询参数位于 `trigger.query` 中。有关所有属性，请参阅 [Webhook 触发器](/docs/automation/trigger-data/#webhook-triggers)。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: webhook`. A basic example looks like this:
+在 YAML 中，使用 `trigger: webhook`。一个基本示例如下所示：
 
 {% example %}
 trigger: |
@@ -80,32 +80,32 @@ trigger: |
   webhook_id: "YOUR_WEBHOOK_ID"
 {% endexample %}
 
-This runs when Home Assistant receives a request to `/api/webhook/YOUR_WEBHOOK_ID`. By default, the webhook only accepts POST and PUT requests from your local network. To change this, use `allowed_methods` and `local_only`.
+当 Home Assistant 收到对 `/api/webhook/YOUR_WEBHOOK_ID` 的请求时，此配置会运行。默认情况下，webhook 仅接受来自本地网络的 POST 和 PUT 请求。要更改此设置，请使用 `allowed_methods` 和 `local_only`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `webhook`.
+  description: 触发器类型。对于此触发器，使用 `webhook`。
   required: true
   type: string
 webhook_id:
-  description: The ID of the webhook. The address of the webhook is `/api/webhook/` followed by this ID. You can also use a [template](/docs/templating/).
+  description: webhook 的 ID。webhook 的地址是 `/api/webhook/` 加上此 ID。你也可以使用[模板](/docs/templating/)。
   required: true
   type: [string, template]
 allowed_methods:
-  description: The request methods that the webhook accepts. You can use `GET`, `HEAD`, `POST`, and `PUT`.
+  description: webhook 接受的请求方法。可以使用 `GET`、`HEAD`、`POST` 和 `PUT`。
   required: false
   type: list
   default: "[POST, PUT]"
 local_only:
-  description: Set to `true` to only accept requests from your local network. Set to `false` to also accept requests from the internet, including through Home Assistant Link.
+  description: 设置为 `true` 表示仅接受来自本地网络的请求。设置为 `false` 表示也接受来自互联网的请求，包括通过 Home Assistant Link 的请求。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-This example uses a template for the webhook ID, based on a trigger variable:
+此示例基于触发器变量，为 webhook ID 使用了模板：
 
 {% example %}
 automation: |
@@ -118,40 +118,40 @@ automation: |
         - POST
 {% endexample %}
 
-## Webhook security
+## Webhook 安全性
 
-A webhook doesn't need a password or a token. Anyone who knows the webhook ID can send a request to it. To keep your webhooks secure:
+webhook 不需要密码或令牌。任何知道 webhook ID 的人都可以向它发送请求。为确保 webhook 的安全：
 
-- Don't use webhooks for automations that are destructive, or that can create safety issues. For example, don't use a webhook to unlock a lock or open a garage door.
-- Treat a webhook ID like a password: use a unique value that's hard to guess, and keep it secret.
-- Don't copy webhook IDs from public sources, including blueprints. Always create your own.
-- Keep **Only accessible from the local network** (`local_only`) turned on if you don't need access from the internet.
+- 不要将 webhook 用于具有破坏性或可能造成安全问题的自动化。例如，不要使用 webhook 来解锁门锁或打开车库门。
+- 像对待密码一样对待 webhook ID：使用难以猜测的唯一值，并保密。
+- 不要从公共来源（包括蓝图）复制 webhook ID。始终自己创建。
+- 如果不需要从互联网访问，请保持 **仅可从本地网络访问**（`local_only`）开启。
 
-## Good to know
+## 值得了解的信息
 
-- Home Assistant renders the `webhook_id` template once, when it sets up the trigger: when the automation loads, is reloaded, or is turned on. It doesn't render the template again when a webhook call comes in, or when a state the template uses changes. In a **Wait for a trigger** step, Home Assistant renders the template each time the wait starts, and the template can use the variables of the run.
-- Several triggers can use the same webhook ID, also in different automations. They all react to each request. Give them the same webhook settings, because Home Assistant uses the settings of the trigger that it sets up first.
-- Requests through Home Assistant Link don't count as local. This includes the Home Assistant Link webhook addresses and the remote access address of Home Assistant Link.
-- Home Assistant almost always answers a webhook request with `200 OK`, so that nobody can find out whether a webhook ID exists. It also answers `200 OK` when the webhook ID doesn't exist, or when a request from outside your local network reaches a webhook that only accepts local requests. Only a request method that isn't allowed gets `405 Method Not Allowed`. If a webhook doesn't react, check the logs at {% my logs title="**Settings** > **System** > **Logs**" %}.
-- A **HEAD** request always gets `200 OK`, so that apps and services can check that the address exists. If **HEAD** isn't one of the allowed methods, the trigger doesn't react to it.
+- Home Assistant 在设置触发器时（即自动化加载、重新加载或开启时）只渲染一次 `webhook_id` 模板。当 webhook 调用到来时，或模板所使用的状态发生变化时，它不会再次渲染该模板。在 **等待触发器** 步骤中，Home Assistant 会在每次等待开始时渲染模板，并且模板可以使用本次运行的变量。
+- 多个触发器可以使用相同的 webhook ID，包括在不同自动化中的触发器。它们都会对每个请求做出反应。请为它们设置相同的 webhook 设置，因为 Home Assistant 使用它最先设置的触发器的设置。
+- 通过 Home Assistant Link 的请求不算作本地请求。这包括 Home Assistant Link 的 webhook 地址和 Home Assistant Link 的远程访问地址。
+- Home Assistant 几乎总是以 `200 OK` 回应 webhook 请求，这样任何人都无法得知某个 webhook ID 是否存在。当 webhook ID 不存在时，或当来自本地网络之外的请求到达仅接受本地请求的 webhook 时，它也会回应 `200 OK`。只有不被允许的请求方法才会得到 `405 Method Not Allowed`。如果 webhook 没有反应，请查看 {% my logs title="**设置** > **系统** > **日志**" %} 中的日志。
+- **HEAD** 请求总是得到 `200 OK`，以便应用和服务可以检查该地址是否存在。如果 **HEAD** 不在允许的方法之列，触发器不会对其做出反应。
 
 {% include triggers/try_it.md %}
 
-For this trigger, send a request to the address of the webhook, as described in [Sending a request to a webhook](#sending-a-request-to-a-webhook).
+对于此触发器，请按照[向 webhook 发送请求](#sending-a-request-to-a-webhook)中所述，向 webhook 的地址发送请求。
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a notification when a build fails
+### 自动化：构建失败时发送通知
 
-When your build server reports a failed build, send a notification to your phone. Set up the build server to send a POST request to the address of the webhook when a build fails.
+当你的构建服务器报告构建失败时，向你的手机发送通知。设置构建服务器在构建失败时向 webhook 的地址发送 POST 请求。
 
-- **Trigger**: Webhook
-  - **Webhook ID**: The ID that Home Assistant generated
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: The build failed.
+- **触发器**：Webhook
+  - **Webhook ID**：Home Assistant 生成的 ID
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：构建失败。
 
-{% details "YAML example for sending a notification when a build fails" %}
+{% details "构建失败时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -169,17 +169,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: forward a message from the request
+### 自动化：转发请求中的消息
 
-When the backup software on your NAS finishes a job, it can send a JSON request with a message, such as `{ "message": "Backup finished" }`. This automation sends that message to your phone. Set up the backup software to send a POST request with a JSON body to the address of the webhook.
+当 NAS 上的备份软件完成一个任务时，它可以发送一条带有消息的 JSON 请求，例如 `{ "message": "Backup finished" }`。此自动化会将该消息发送到你的手机。设置备份软件向 webhook 的地址发送带有 JSON 主体的 POST 请求。
 
-- **Trigger**: Webhook
-  - **Webhook ID**: The ID that Home Assistant generated
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: The message from the request (`{{ trigger.json.message }}`)
+- **触发器**：Webhook
+  - **Webhook ID**：Home Assistant 生成的 ID
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：来自请求的消息（`{{ trigger.json.message }}`）
 
-{% details "YAML example for forwarding a message from the request" %}
+{% details "转发请求中消息的 YAML 示例" %}
 
 {% example %}
 automation: |

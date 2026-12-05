@@ -1,47 +1,47 @@
 ---
-title: "Navigate to coordinates"
+title: "导航到坐标"
 action: teslemetry.navigation_gps_request
 domain: teslemetry
-description: "Sets the vehicle's navigation to a specific latitude and longitude."
+description: "将车辆的导航设置为指定的纬度和经度。"
 related_actions:
   - teslemetry.set_scheduled_charging
   - teslemetry.set_scheduled_departure
   - teslemetry.valet_mode
 ---
 
-The **Teslemetry: Navigate to coordinates** action sends a destination to your Tesla vehicle's navigation system using latitude and longitude coordinates. The vehicle starts routing to that location, just as if you had searched for it on the in-car screen.
+**Teslemetry: Navigate to coordinates** 动作会使用纬度和经度坐标向您的 Tesla 车辆导航系统发送目的地。车辆将开始规划前往该位置的路线，就像您在车载屏幕上搜索该地点一样。
 
-Use it to push a destination to the car from an automation, for example sending the address of an upcoming calendar appointment to the vehicle before you leave, or starting navigation home when you tap a button.
+您可以通过自动化将目的地推送到车辆，例如在出发前将即将到来的日历预约地址发送到车辆，或者在点击按钮时开始导航回家。
 
 {% include actions/ui_header.md %}
 
-To send a destination from an automation or a script:
+要从自动化或脚本发送目的地：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Navigate to coordinates**.
-6. Select the **Vehicle** to send the destination to.
-7. Set the **Location** to the coordinates you want to navigate to.
-8. _Optional_: set the **Order** if you are sending more than one destination.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Teslemetry: Navigate to coordinates**。
+6. 选择要发送目的地的 **Vehicle**。
+7. 将 **Location** 设置为您要导航到的坐标。
+8. _可选_：如果您要发送多个目的地，请设置 **Order**。
+9. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to send the destination to.
+  description: 要发送目的地的车辆。
 Location:
-  description: The location to navigate to, as a latitude and longitude.
+  description: 要导航到的位置，以纬度和经度表示。
 Order:
-  description: The order for this destination when you send multiple destinations.
+  description: 发送多个目的地时，此目的地的顺序。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.navigation_gps_request`. A basic example looks like this:
+在 YAML 中，此动作引用为 `teslemetry.navigation_gps_request`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,32 +53,32 @@ action: |
       longitude: 153.4081865
 {% endexample %}
 
-This sets the vehicle's navigation to the given coordinates.
+这会将车辆的导航设置为给定的坐标。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to send the destination to.
+    要发送目的地的车辆 ID。
   required: true
   type: string
 gps:
   description: >
-    The location to navigate to, as a mapping with `latitude` and `longitude` in degrees.
+    要导航到的位置，以包含 `latitude` 和 `longitude`（单位为度）的映射表示。
   required: true
   type: map
 order:
   description: >
-    The order for this destination when you send multiple destinations.
+    发送多个目的地时，此目的地的顺序。
   required: false
   type: integer
   default: 1
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The vehicle must be awake and online to receive the destination.
+- 车辆必须处于唤醒且在线状态才能接收目的地。
 
 {% include actions/try_it.md %}
 

@@ -1,46 +1,46 @@
 ---
-title: "Water heater operation mode"
+title: "热水器运行模式"
 condition: water_heater.is_operation_mode
 domain: water_heater
-description: "Tests if one or more water heaters are set to a specific operation mode."
+description: "测试一个或多个热水器是否被设置为特定运行模式。"
 related_conditions:
   - water_heater.is_on
   - water_heater.is_off
   - water_heater.is_target_temperature
 ---
 
-The **Water heater operation mode** condition passes when a water heater {% term entity %} is set to one of the operation modes you select. Use it when you want an automation to run only while a water heater is in a specific mode, like **Eco** or **Performance**.
+当热水器（water heater）{% term entity %} 被设置为你选择的某个运行模式时，**热水器运行模式**条件通过。当你希望自动化仅在水热水器处于特定模式（如 **Eco** 或 **Performance**）时运行，可以使用它。
 
-When you target more than one water heater, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted water heater to match the selected mode, or demand that all of them do.
+当你针对多个热水器时，条件的 **Condition passes if** 选项控制检查结果的组合方式。你可以要求任意一个目标热水器匹配所选模式，也可以要求所有热水器都匹配。
 
 {% include conditions/ui_header.md %}
 
-To use **Water heater operation mode** in an automation:
+要在自动化中使用 **热水器运行模式**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your water heater is in, or select a device, a specific entity, a floor, or a label.
-5. From the conditions shown for that target, select **Water heater operation mode**.
-6. Under **Operation mode**, select one or more modes to check for. Only modes supported by the targeted water heater are shown.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-8. Under **For at least**, enter how long the water heater must stay in the selected mode before the condition passes.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 选择要检查的内容。在 **By target** 下（参见 [Targets](#targets)），选择热水器所在的区域，或选择设备、特定实体、楼层或标签。
+5. 在该目标显示的条件中，选择 **热水器运行模式**。
+6. 在 **Operation mode** 下，选择一个或多个要检查的模式。仅显示目标热水器支持的模式。
+7. 在 **Condition passes if** 下（参见 [Behavior](#behavior-with-multiple-targets)），选择 **Any** 或 **All**。
+8. 在 **For at least** 下，输入热水器必须保持所选模式多长时间条件才通过。
+9. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Operation mode:
-  description: The operation mode or modes to check for. Only modes supported by the targeted water heater are shown.
+  description: 要检查的运行模式。仅显示目标热水器支持的模式。
 Condition passes if:
-  description: When multiple water heaters are targeted, controls how results combine. Pick **Any** to pass if at least one targeted water heater matches the selected mode, or **All** to pass only when every targeted water heater matches it. Default is **Any**.
+  description: 当针对多个热水器时，控制结果的组合方式。选择 **Any** 表示至少有一个目标热水器匹配所选模式即通过，选择 **All** 表示只有所有目标热水器都匹配才通过。默认为 **Any**。
 For at least:
-  description: How long the water heater must stay in the selected mode before the condition passes. Default is `0` (passes immediately).
+  description: 热水器必须保持所选模式多长时间条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Water heater operation mode** is referred to as `water_heater.is_operation_mode`. A basic example looks like this:
+在 YAML 中，**热水器运行模式** 表示为 `water_heater.is_operation_mode`。基本示例如下：
 
 {% example %}
 condition: |
@@ -51,9 +51,9 @@ condition: |
     operation_mode: eco
 {% endexample %}
 
-This passes when `water_heater.utility_room` is currently in `eco` mode.
+当 `water_heater.utility_room` 当前处于 `eco` 模式时通过。
 
-To check for more than one mode:
+要检查多个模式：
 
 {% example %}
 condition: |
@@ -66,23 +66,23 @@ condition: |
       - heat_pump
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 operation_mode:
   description: >
-    The operation mode or modes to check for. Accepts a single mode string or a list of mode strings. Only modes supported by the targeted water heater are valid.
+    要检查的运行模式。接受单个模式字符串或模式字符串列表。仅目标热水器支持的模式有效。
   required: true
   type: [string, list]
 behavior:
   description: >
-    When multiple water heaters are targeted, controls how results combine. Accepts `all` or `any`.
+    当针对多个热水器时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the water heater must stay in the selected mode before the condition passes. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` waits 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    热水器必须保持所选模式多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -92,26 +92,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 良好须知
 
-- The available operation modes depend on the device. Home Assistant only shows modes that the targeted water heater supports.
-- `unavailable` and `unknown` are not offered as selectable modes.
+- 可用的运行模式取决于设备。Home Assistant 仅显示目标热水器支持的模式。
+- `unavailable` 和 `unknown` 不作为可选模式提供。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- To react when the mode changes instead of checking the current mode, use [Water heater operation mode changed](/triggers/water_heater.operation_mode_changed/).
+- 若要在模式变化时做出反应而不是检查当前模式，请使用 [热水器运行模式已更改](/triggers/water_heater.operation_mode_changed/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: run recirculation only in performance mode
+### 自动化：仅在 Performance 模式下运行循环
 
-When the kitchen motion sensor detects activity, run the hot water recirculation pump only if the utility room water heater is already in **Performance** mode.
+当厨房运动传感器检测到活动时，仅当杂物间热水器已处于 **Performance** 模式时才运行热水循环泵。
 
-- **Trigger**: State changed: Kitchen motion changes to on
-- **Condition**: Water heater operation mode
-  - **Target**: Utility room water heater
-  - **Operation mode**: Performance
-- **Action**: Turn on switch
+- **触发器**：状态已更改：厨房运动变为 on
+- **条件**：热水器运行模式
+  - **目标**：杂物间热水器
+  - **运行模式**：Performance
+- **动作**：打开开关
 
 {% details "YAML example for recirculation in performance mode" %}
 
@@ -136,18 +136,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder when all targeted water heaters stay in Eco mode
+### 自动化：当所有目标热水器保持 Eco 模式时发送提醒
 
-Every evening, check whether all targeted water heaters have stayed in **Eco** mode for 5 minutes. If they have, send a confirmation message.
+每天晚上，检查所有目标热水器是否已保持 **Eco** 模式 5 分钟。如果是，则发送确认消息。
 
-- **Trigger**: Time: 21:00:00
-- **Condition**: Water heater operation mode
-  - **Target**: Water heaters with the energy label
-  - **Operation mode**: Eco
-  - **Condition passes if**: All
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：21:00:00
+- **条件**：热水器运行模式
+  - **目标**：带有 energy 标签的热水器
+  - **运行模式**：Eco
+  - **Condition passes if**：All
+  - **For at least**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for an Eco mode check" %}
 

@@ -1,44 +1,44 @@
 ---
-title: "Start light fade"
+title: "开始灯光渐变"
 action: upb.light_fade_start
 domain: upb
-description: "Starts fading a UPB light up or down to a target brightness."
+description: "开始将 UPB 灯光向上或向下渐变至目标亮度。"
 related_actions:
   - upb.light_fade_stop
   - upb.light_blink
 ---
 
-Use this action to start fading a UPB light up or down from its current brightness to a target level. Lights that are not dimmable ignore the fade.
+使用此动作可以让 UPB 灯光从当前亮度开始向上或向下渐变至目标亮度。不支持调光的灯光会忽略渐变。
 
 {% include actions/ui_header.md %}
 
-To start a light fade from an automation or a script:
+要在自动化或脚本中启动灯光渐变：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your UPB light.
-6. From the actions shown for that target, under **Universal Powerline Bus (UPB)**, select **Start light fade**.
-7. Enter the target brightness and the rate, then select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您的 UPB 灯光。
+6. 在该目标显示的动作中，在 **Universal Powerline Bus (UPB)** 下，选择 **Start light fade**。
+7. 输入目标亮度和速率，然后选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Brightness:
-  description: The target brightness, where 0 turns the light off, 1 is the minimum brightness, and 255 is the maximum brightness. Set either Brightness or Brightness percentage, but not both.
+  description: 目标亮度，其中 0 表示关闭灯光，1 为最低亮度，255 为最高亮度。请设置 Brightness 或 Brightness percentage 之一，不要同时设置两者。
   required: false
 Brightness percentage:
-  description: The target brightness as a percentage, where 0 turns the light off, 1 is the minimum brightness, and 100 is the maximum brightness. Set either Brightness or Brightness percentage, but not both.
+  description: 以百分比表示的目标亮度，其中 0 表示关闭灯光，1 为最低亮度，100 为最高亮度。请设置 Brightness 或 Brightness percentage 之一，不要同时设置两者。
   required: false
 Rate:
-  description: The time in seconds for the light to transition to the new brightness. The UPB system rounds this to the nearest supported time. See [Rate transition time](/integrations/upb/#rate-transition-time) for how this value is interpreted. A value of -1 uses the device default rate.
+  description: 灯光过渡到新亮度所需的时间（以秒为单位）。UPB 系统会将其四舍五入到最接近的受支持时间。有关如何解释此值，请参见[速率过渡时间](/integrations/upb/#rate-transition-time)。值为 -1 时使用设备默认速率。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `upb.light_fade_start`. A basic example looks like this:
+在 YAML 中，此动作引用为 `upb.light_fade_start`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,29 +50,28 @@ action: |
     rate: 10
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 brightness:
   description: >
-    The target brightness, where 0 turns the light off, 1 is the minimum
-    brightness, and 255 is the maximum brightness. Set either `brightness` or
-    `brightness_pct`, but not both.
+    目标亮度，其中 0 表示关闭灯光，1 为最低亮度，255 为最高亮度。
+    请设置 `brightness` 或 `brightness_pct` 之一，不要同时设置两者。
   required: false
   type: integer
 brightness_pct:
   description: >
-    The target brightness as a percentage, where 0 turns the light off, 1 is
-    the minimum brightness, and 100 is the maximum brightness. Set either
-    `brightness` or `brightness_pct`, but not both.
+    以百分比表示的目标亮度，其中 0 表示关闭灯光，1 为最低亮度，
+    100 为最高亮度。请设置 `brightness` 或 `brightness_pct` 之一，
+    不要同时设置两者。
   required: false
   type: float
 rate:
   description: >
-    The time in seconds for the light to transition to the new brightness. The
-    UPB system rounds this to the nearest supported time. See
-    [Rate transition time](/integrations/upb/#rate-transition-time) for how
-    this value is interpreted. A value of -1 uses the device default rate.
+    灯光过渡到新亮度所需的时间（以秒为单位）。UPB 系统会将其四舍五入到
+    最接近的受支持时间。有关如何解释此值，请参见
+    [速率过渡时间](/integrations/upb/#rate-transition-time)。
+    值为 -1 时使用设备默认速率。
   required: false
   type: float
   default: -1

@@ -1,75 +1,75 @@
 ---
-title: "Send video"
+title: "发送视频"
 action: telegram_bot.send_video
 domain: telegram_bot
 response: optional
-description: "Sends a video through a Telegram bot to one or more chats."
+description: "通过 Telegram 机器人向一个或多个聊天发送视频。"
 ---
 
-Use this action to send a video from your Telegram bot to one or more chats. You can point at a remote URL or a local file, and add a caption.
+使用此动作从您的 Telegram 机器人向一个或多个聊天发送视频。您可以指定远程 URL 或本地文件，并添加说明文字。
 
 {% include actions/ui_header.md %}
 
-To send a video from an automation or a script:
+要从自动化或脚本发送视频：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Send video**.
-6. Enter the **URL** or **File** of the video and, optionally, a **Caption** and other options.
-7. Choose where to send it.
-8. In the **Response variable** field, enter a name to store the data in, such as `video_message`.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Telegram bot: Send video**。
+6. 输入视频的 **URL** 或 **File**，以及可选的 **Caption** 和其他选项。
+7. 选择发送到哪里。
+8. 在 **Response variable** 字段中，输入一个名称来存储数据，例如 `video_message`。
+9. 选择 **Save**。
 
-This action does not use a standard target. Instead, you choose where it sends in one of these ways:
+此动作不使用标准目标。相反，您可以通过以下方式之一选择发送位置：
 
-- Select one or more **Notify target** entities. Each one already points at a specific Telegram bot and chat.
-- Provide a **Config entry ID** together with one or more **Chat IDs**.
-- If you have a single bot and provide neither, the bot's first chat is used by default.
+- 选择一个或多个 **Notify target** 实体。每个实体已经指向特定的 Telegram 机器人和聊天。
+- 提供 **Config entry ID** 以及一个或多个 **Chat IDs**。
+- 如果您只有一个机器人且两者都未提供，则默认使用机器人的第一个聊天。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Notify target:
-  description: "One or more Telegram notify entities to send the video to. Each entity points at a specific bot and chat."
+  description: "用于发送视频的一个或多个 Telegram notify 实体。每个实体指向特定的机器人和聊天。"
 URL:
-  description: "Remote path to a video."
+  description: "视频的远程路径。"
 File:
-  description: "Local path to a video."
+  description: "视频的本地路径。"
 Caption:
-  description: "The caption shown with the video."
+  description: "随视频显示的说明文字。"
 Verify SSL:
-  description: "Check the server's SSL certificate when downloading from an HTTPS URL. Enabled by default."
+  description: "从 HTTPS URL 下载时检查服务器的 SSL 证书。默认启用。"
 Authentication method:
-  description: "Authentication method for the URL. One of basic, digest, or bearer_token."
+  description: "URL 的身份验证方法。可以是 basic、digest 或 bearer_token 之一。"
 Username:
-  description: "Username for a URL that requires basic or digest authentication."
+  description: "需要 basic 或 digest 身份验证的 URL 的用户名。"
 Password:
-  description: "Password or bearer token for a URL that requires authentication."
+  description: "需要身份验证的 URL 的密码或 bearer 令牌。"
 Parse mode:
-  description: "How to interpret formatting in the caption. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解释说明文字中的格式。可以是 html、markdown、markdownv2 或 plain_text 之一。"
 Disable notification:
-  description: "Send the message silently. The recipient receives a notification with no sound."
+  description: "静默发送消息。接收者会收到一条没有声音的通知。"
 Keyboard:
-  description: "Rows of commands to show as a custom keyboard. Use an empty list to clear a previously set keyboard."
+  description: "显示为自定义键盘的命令行。使用空列表可清除之前设置的键盘。"
 Inline keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
+  description: "显示在消息下方的按钮行，每个按钮链接到回调数据或外部 URL。"
 Message tag:
-  description: "A tag added to the telegram_sent event when the message is sent, so you can identify it later."
+  description: "消息发送时添加到 telegram_sent 事件的标签，以便您以后识别它。"
 Reply to message ID:
-  description: "Mark the message as a reply to an earlier message, given its ID."
+  description: "将消息标记为对某条较早消息的回复，需提供其 ID。"
 Message thread ID:
-  description: "Send the message to a specific topic or thread in a forum supergroup."
+  description: "将消息发送到论坛超级群组中的特定话题或线程。"
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果您有多个机器人，则此项为必填。"
 Chat ID:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为机器人的第一个允许的聊天。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.send_video`:
+在 YAML 中，此动作写作 `telegram_bot.send_video`：
 
 {% example %}
 action: |
@@ -80,92 +80,92 @@ action: |
   response_variable: video_message
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: "One or more Telegram notify entities to send the video to. Each entity points at a specific bot and chat."
+  description: "用于发送视频的一个或多个 Telegram notify 实体。每个实体指向特定的机器人和聊天。"
   required: false
   type: [string, list]
 url:
-  description: "Remote path to a video."
+  description: "视频的远程路径。"
   required: false
   type: string
 file:
-  description: "Local path to a video."
+  description: "视频的本地路径。"
   required: false
   type: string
 caption:
-  description: "The caption shown with the video."
+  description: "随视频显示的说明文字。"
   required: false
   type: string
 verify_ssl:
-  description: "Check the server's SSL certificate when downloading from an HTTPS URL."
+  description: "从 HTTPS URL 下载时检查服务器的 SSL 证书。"
   required: false
   type: boolean
   default: true
 authentication:
-  description: "Authentication method for the URL. One of basic, digest, or bearer_token."
+  description: "URL 的身份验证方法。可以是 basic、digest 或 bearer_token 之一。"
   required: false
   type: string
 username:
-  description: "Username for a URL that requires basic or digest authentication."
+  description: "需要 basic 或 digest 身份验证的 URL 的用户名。"
   required: false
   type: string
 password:
-  description: "Password or bearer token for a URL that requires authentication."
+  description: "需要身份验证的 URL 的密码或 bearer 令牌。"
   required: false
   type: string
 parse_mode:
-  description: "How to interpret formatting in the caption. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解释说明文字中的格式。可以是 html、markdown、markdownv2 或 plain_text 之一。"
   required: false
   type: string
 disable_notification:
-  description: "Send the message silently. The recipient receives a notification with no sound."
+  description: "静默发送消息。接收者会收到一条没有声音的通知。"
   required: false
   type: boolean
   default: false
 keyboard:
-  description: "Rows of commands to show as a custom keyboard. Use an empty list to clear a previously set keyboard."
+  description: "显示为自定义键盘的命令行。使用空列表可清除之前设置的键盘。"
   required: false
   type: list
 inline_keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
+  description: "显示在消息下方的按钮行，每个按钮链接到回调数据或外部 URL。"
   required: false
   type: list
 message_tag:
-  description: "A tag added to the telegram_sent event when the message is sent, so you can identify it later."
+  description: "消息发送时添加到 telegram_sent 事件的标签，以便您以后识别它。"
   required: false
   type: string
 reply_to_message_id:
-  description: "Mark the message as a reply to an earlier message, given its ID."
+  description: "将消息标记为对某条较早消息的回复，需提供其 ID。"
   required: false
   type: integer
 message_thread_id:
-  description: "Send the message to a specific topic or thread in a forum supergroup."
+  description: "将消息发送到论坛超级群组中的特定话题或线程。"
   required: false
   type: integer
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果您有多个机器人，则此项为必填。"
   required: false
   type: string
 chat_id:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为机器人的第一个允许的聊天。"
   required: false
   type: [integer, list]
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When the video is sent, the action returns a `chats` list. Each item describes one delivered message:
+视频发送后，该动作会返回一个 `chats` 列表。每一项描述一条已发送的消息：
 
-- `chat_id`: The chat the message was sent to.
-- `message_id`: The ID of the sent message. Use it later to edit or delete the message.
-- `entity_id`: The notify entity that sent the message.
+- `chat_id`：消息发送到的聊天。
+- `message_id`：已发送消息的 ID。以后可用它来编辑或删除该消息。
+- `entity_id`：发送该消息的 notify 实体。
 
-An example response looks like this:
+响应示例如下：
 
 ```yaml
 chats:

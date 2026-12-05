@@ -1,24 +1,24 @@
 ---
-title: "Clean area with vacuum cleaner"
+title: "用吸尘器清扫区域"
 action: vacuum.clean_area
 domain: vacuum
-description: "Cleans specific mapped areas using vacuum segments."
+description: "使用吸尘器分区清扫指定的已映射区域。"
 ---
 
-The **Clean area with vacuum cleaner** action sends your vacuum to clean one or more mapped Home Assistant areas.
+**用吸尘器清扫区域**动作会让你的吸尘器清扫一个或多个已映射的 Home Assistant 区域。
 
-Use it when only part of the home needs attention, like the kitchen after dinner or the hallway after muddy shoes, without sending the robot through every room.
+当家里只有部分区域需要打扫时可以使用它，比如晚饭后的厨房，或踩过泥泞鞋子后的走廊，而无需让机器人跑遍每个房间。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. Add an action and search for **Clean area with vacuum cleaner**.
-4. Select your vacuum entity.
-5. In **Areas**, choose one or more mapped Home Assistant areas.
-6. Save the automation.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开或创建一个自动化。
+3. 添加一个动作并搜索 **用吸尘器清扫区域**。
+4. 选择你的吸尘器实体（entity）。
+5. 在 **区域** 中，选择一个或多个已映射的 Home Assistant 区域。
+6. 保存自动化。
 
 {% include actions/yaml_header.md %}
 
@@ -33,46 +33,46 @@ action: |
       - kitchen
 {% endexample %}
 
-This sends `vacuum.cleaner` to clean the `living_room` and `kitchen` areas.
+这会让 `vacuum.cleaner` 前往清扫 `living_room` 和 `kitchen` 区域。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
-  description: The vacuum to send to specific areas.
+  description: 要派往指定区域的吸尘器。
   required: true
   type: map
 cleaning_area_id:
   description: |
-    The areas to clean. Use Home Assistant area IDs.
+    要清扫的区域。使用 Home Assistant 的区域 ID。
 
-    To find an area's ID, go to **Settings** > **Areas, labels & zones**. On the area card, select the edit {% icon "mdi:edit" %} button, and check **Area ID**. Areas created in older versions of Home Assistant can have an ID like `566619861ba442c19d31f5d20af2314c` instead of their name.
+    要查找区域的 ID，请前往 **设置** > **区域、标签与地理位置区域**。在区域卡片上，选择编辑 {% icon "mdi:edit" %} 按钮，然后查看 **区域 ID**。在旧版本 Home Assistant 中创建的区域，其 ID 可能是类似 `566619861ba442c19d31f5d20af2314c` 的形式，而不是区域名称。
   required: true
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 注意事项
 
-- You must first map vacuum segments to Home Assistant areas in the entity settings.
-- If mapping or area selection does not appear, your vacuum does not support this feature.
+- 你必须先在实体设置中将吸尘器的分区映射到 Home Assistant 区域。
+- 如果没有出现映射或区域选择选项，说明你的吸尘器不支持此功能。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clean the kitchen and dining room after dinner
+### 自动化：晚饭后清扫厨房和餐厅
 
-After dinner, this automation checks whether anyone is still in the kitchen. If the room is empty, it sends the vacuum only to the areas that usually need attention.
+晚饭后，此自动化会检查是否还有人在厨房。如果房间无人，它只会让吸尘器清扫通常需要打扫的区域。
 
-- **Trigger**: Time: 20:30
-- **Condition**: State
-  - **Entity**: Kitchen occupancy sensor
-  - **State**: Clear
-- **Action**: Clean area with vacuum cleaner
-  - **Target**: Main vacuum
-  - **Area**: Kitchen, dining room
+- **触发器**：时间：20:30
+- **条件**：状态
+  - **实体**：厨房占用传感器
+  - **状态**：无人
+- **动作**：用吸尘器清扫区域
+  - **目标**：主吸尘器
+  - **区域**：厨房、餐厅
 
 {% details "YAML example for a targeted after-dinner cleanup" %}
 

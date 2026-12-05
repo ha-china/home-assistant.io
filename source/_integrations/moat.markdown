@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Moat devices into Home Assistant.
+description: 关于如何将 Moat 设备集成到 Home Assistant 的说明。
 ha_release: 2022.8
 ha_domain: moat
 ---
 
-Integrates [Moat](https://moat-tech.com/) devices into Home Assistant.
+将 [Moat](https://moat-tech.com/) 设备集成到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-The Moat integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Moat 集成将自动发现设备。
 
-## Supported devices
+## 支持的设备
 
-- [S2 Smart Temperature & Humidity Sensor](https://www.moat-tech.com/product/smart-climate-sensor/)
+- [S2 智能温湿度传感器](https://www.moat-tech.com/product/smart-climate-sensor/)

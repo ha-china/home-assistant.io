@@ -1,35 +1,35 @@
 ---
-title: Get user keyring info
+title: 获取用户钥匙串信息
 action: unifiprotect.get_user_keyring_info
 domain: unifiprotect
 response: required
-description: "Returns the UniFi Protect users along with their NFC and fingerprint keys."
+description: "返回 UniFi Protect 用户及其 NFC 和指纹密钥信息。"
 ---
 
-With this action, you can fetch the list of users known to a UniFi Protect instance, together with their NFC and fingerprint associations. It returns the information as [response data](/docs/automation/action/#action-response-data) so you can use it in automations, for example to react when a specific person unlocks a door with their fingerprint.
+通过此动作（action），您可以获取 UniFi Protect 实例已知的用户列表，以及他们的 NFC 和指纹关联信息。它以[响应数据](/docs/automation/action/#action-response-data)的形式返回信息，因此您可以在自动化中使用它，例如在特定人员使用指纹解锁门时做出反应。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Protect: Get user keyring info**.
-6. Select a device from the UniFi Protect instance you want to read.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **UniFi Protect: Get user keyring info**。
+6. 从您想要读取的 UniFi Protect 实例中选择一个设备。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 UniFi Protect NVR:
-  description: Any device from the UniFi Protect instance you want to read keyring information from. This matters when you have more than one Protect instance.
+  description: 来自您想要读取钥匙串信息的 UniFi Protect 实例中的任意设备。当您有多个 Protect 实例时，这一点很重要。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.get_user_keyring_info`. A basic example looks like this:
+在 YAML 中，此动作引用为 `unifiprotect.get_user_keyring_info`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,27 +39,27 @@ action: |
   response_variable: keyring
 {% endexample %}
 
-The `response_variable` holds the returned keyring information for later use in your script or automation.
+`response_variable` 保存返回的钥匙串信息，以便稍后在您的脚本或自动化中使用。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of any device from the UniFi Protect instance you want to read keyring information from.
+  description: 来自您想要读取钥匙串信息的 UniFi Protect 实例中任意设备的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `users` list. Each user contains:
+此动作返回一个 `users` 列表。每个用户包含：
 
-- `full_name`: The full name of the user.
-- `user_status`: The status of the user, for example `ACTIVE`.
-- `ulp_id`: The unique UniFi user ID.
-- `keys`: A list of keys associated with the user. Each key has a `key_type` of `nfc` or `fingerprint`, along with an `nfc_id` or `fingerprint_id`.
+- `full_name`：用户的全名。
+- `user_status`：用户的状态，例如 `ACTIVE`。
+- `ulp_id`：唯一的 UniFi 用户 ID。
+- `keys`：与该用户关联的密钥列表。每个密钥的 `key_type` 为 `nfc` 或 `fingerprint`，并带有 `nfc_id` 或 `fingerprint_id`。
 
 ```yaml
 users:
@@ -77,10 +77,10 @@ users:
         fingerprint_id: "1"
 ```
 
-## Good to know
+## 其他须知
 
-- Users without any registered NFC or fingerprint keys return an empty `keys` list.
-- You can match the `fingerprint_id` or `nfc_id` against the value reported when someone unlocks a door, so your automation knows who it was.
+- 没有注册任何 NFC 或指纹密钥的用户将返回空的 `keys` 列表。
+- 您可以将 `fingerprint_id` 或 `nfc_id` 与有人解锁门时报告的值进行匹配，这样您的自动化就能知道是谁解锁的。
 
 {% include actions/try_it.md %}
 

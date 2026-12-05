@@ -1,38 +1,38 @@
 ---
-title: "Blink link"
+title: "闪烁链接"
 action: upb.link_blink
 domain: upb
-description: "Starts a UPB scene blinking at a set rate."
+description: "让 UPB 场景以设定的频率闪烁。"
 related_actions:
   - upb.link_deactivate
   - upb.link_goto
 ---
 
-Use this action to start a UPB scene blinking. The blink rate sets how long the lights stay on during each blink.
+使用此动作让 UPB 场景开始闪烁。闪烁频率决定了每次闪烁时灯光保持点亮的时间。
 
 {% include actions/ui_header.md %}
 
-To blink a scene from an automation or a script:
+要在自动化或脚本中让场景闪烁：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your UPB scene.
-6. From the actions shown for that target, under **Universal Powerline Bus (UPB)**, select **Blink link**.
-7. Enter the blink rate, then select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您的 UPB 场景。
+6. 在该目标显示的动作中，在 **Universal Powerline Bus (UPB)** 下，选择 **Blink link**。
+7. 输入闪烁频率，然后选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Blink rate:
-  description: The time in seconds that the lights stay on during each blink. Allowed values are between 0 and 4.25 seconds. The UPB system limits the blink rate to no faster than a third of a second.
+  description: 每次闪烁时灯光保持点亮的秒数。允许的值介于 0 到 4.25 秒之间。UPB 系统将闪烁频率限制为最快不低于三分之一秒。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `upb.link_blink`. A basic example looks like this:
+在 YAML 中，此动作写作 `upb.link_blink`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,14 +43,13 @@ action: |
     blink_rate: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 blink_rate:
   description: >
-    The time in seconds that the lights stay on during each blink. Allowed
-    values are between 0 and 4.25 seconds. The UPB system limits the blink rate
-    to no faster than a third of a second.
+    每次闪烁时灯光保持点亮的秒数。允许的值介于 0 到 4.25 秒之间。
+    UPB 系统将闪烁频率限制为最快不低于三分之一秒。
   required: false
   type: float
   default: 0.5

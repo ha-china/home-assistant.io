@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate the input number integration into Home Assistant.
+description: 关于如何将输入数字集成集成到 Home Assistant 的说明。
 ha_release: 0.55
 ha_domain: input_number
 ---
 
-The **Input number** {% term integration %} lets you create a number {% term helper %}: an entity that stores a numeric value you can set yourself. Because the value is not tied to a physical device, you can use it as an adjustable setting for your automations, scripts, and dashboards. For example, you can create a number helper for a target temperature, a brightness level, or a delay in minutes, then read or change that value from anywhere in Home Assistant.
+**输入数字** {% term integration %} 允许你创建一个数字 {% term helper %}：一个存储你可自行设置的数值的实体。由于该数值不与任何物理设备绑定，你可以将其用作自动化、脚本和仪表盘的可调设置。例如，你可以为目标温度、亮度级别或分钟级延迟创建一个数字辅助元素，然后在 Home Assistant 中的任何位置读取或更改该值。
 
-On a dashboard, a number helper appears as a slider or a numeric input box, so you can adjust the value directly. Each time the value changes, Home Assistant records a new {% term state %}, which you can use as a trigger or a condition in your automations. Your automations and scripts can also change the value, which makes a number helper a convenient way to share a setting between the UI and your automations.
+在仪表盘上，数字辅助元素显示为滑块或数字输入框，因此你可以直接调整该值。每次数值变化时，Home Assistant 都会记录一个新的 {% term state %}，你可以在自动化中将其用作触发器或条件。你的自动化和脚本也可以更改该值，这使得数字辅助元素成为在 UI 与自动化之间共享设置的便捷方式。
 
-## Creating a number helper
+## 创建数字辅助元素
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, and select **Create helper**.
-2. Select **{% my config_flow_start domain="input_number" title="Number" %}**.
+1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}，然后选择 **创建辅助元素**。
+2. 选择 **{% my config_flow_start domain="input_number" title="Number" %}**。
 
-## YAML configuration
+## YAML 配置
 
-Input numbers can also be configured via {% term "`configuration.yaml`" %}:
+输入数字也可以通过 {% term "`configuration.yaml`" %} 进行配置：
 
 ```yaml
 # Example configuration.yaml entry
@@ -37,69 +37,69 @@ input_number:
 
 {% configuration %}
   input_number:
-    description: Alias for the input. Multiple entries are allowed.
+    description: 输入的别名。允许有多个条目。
     required: true
     type: map
     keys:
       min:
-        description: Minimum value.
+        description: 最小值。
         required: true
         type: float
       max:
-        description: Maximum value.
+        description: 最大值。
         required: true
         type: float
       name:
-        description: Friendly name of the input.
+        description: 输入的友好名称。
         required: false
         type: string
       initial:
-        description: Initial value when Home Assistant starts.
+        description: Home Assistant 启动时的初始值。
         required: false
         type: float
-        default: The value at shutdown
+        default: 关闭时的值
       step:
-        description: Step value. Smallest value `0.001`.
+        description: 步长值。最小值为 `0.001`。
         required: false
         type: float
         default: 1
       mode:
-        description: Can specify `box` or `slider`.
+        description: 可以指定 `box` 或 `slider`。
         required: false
         type: string
         default: slider
       device_class:
-        description: The [type/class](/integrations/number/#device-class) of the number, used to pick the number's wording and icon in the frontend.
+        description: 数字的[类型/类别](/integrations/number/#device-class)，用于在前端选择该数字的措辞和图标。
         required: false
         type: device_class
       unit_of_measurement:
-        description: Unit of measurement in which the value of the slider is expressed. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/number/#list-of-available-device-classes). Otherwise, a warning is logged, and starting with Home Assistant 2027.5 the configuration is invalid.
+        description: 滑块数值所表示的单位。当设置了 `device_class` 时，单位必须是[该设备类别所列出的单位](/integrations/number/#list-of-available-device-classes)之一。否则会记录一条警告，并且从 Home Assistant 2027.5 开始该配置将无效。
         required: false
         type: string
       icon:
-        description: Icon to display in front of the input element in the frontend.
+        description: 在前端输入元素前显示的图标。
         required: false
         type: icon
 {% endconfiguration %}
 
 {% include integrations/actions.md %}
 
-## Unit conversion
+## 单位换算
 
-When a `device_class` is set, Home Assistant can show the state in another unit, based on your unit system or the unit selected in the entity settings. The configured `unit_of_measurement` stays the helper's own unit:
+当设置了 `device_class` 时，Home Assistant 可以基于你的单位系统或实体设置中选择的单位，以另一单位显示状态。配置的 `unit_of_measurement` 仍是该辅助元素自身的单位：
 
-- `min`, `max`, `step`, and `initial` are always in the helper's own unit.
-- The `min` and `max` attributes are converted to the shown unit. The `step` attribute is not.
-- The `input_number.set_value` action takes the value in the shown unit.
-- The `input_number.increment` and `input_number.decrement` actions change the value by `step` in the helper's own unit.
+- `min`、`max`、`step` 和 `initial` 始终以辅助元素自身的单位表示。
+- `min` 和 `max` 属性会转换为所显示的单位。`step` 属性不会。
+- `input_number.set_value` 动作接受以所显示单位表示的值。
+- `input_number.increment` 和 `input_number.decrement` 动作按辅助元素自身单位中的 `step` 更改数值。
 
-## Restore state
+## 恢复状态
 
-If you set a valid value for `initial` this integration will start with the state set to that value. Otherwise, it will restore the state it had before Home Assistant stopping. `initial` is only available in a YAML configuration and not via the Home Assistant user interface.
+如果你为 `initial` 设置了有效值，此集成启动时状态将被设置为该值。否则，它将恢复 Home Assistant 停止之前的状态。`initial` 仅在 YAML 配置中可用，无法通过 Home Assistant 用户界面设置。
 
-## Scenes
+## 场景
 
-To set the value of an input_number in a [Scene](/integrations/scene/):
+要在[场景](/integrations/scene/)中设置 input_number 的值：
 
 ```yaml
 # Example configuration.yaml entry
@@ -109,9 +109,9 @@ scene:
       input_number.example_number: 13
 ```
 
-## Automation examples
+## 自动化示例
 
-Here's an example of `input_number` being used as a trigger in an automation.
+以下是 `input_number` 在自动化中用作触发器的示例。
 
 ```yaml
 # Example configuration.yaml entry using 'input_number' as a trigger in an automation
@@ -136,7 +136,7 @@ automation:
           brightness: "{{ trigger.to_state.state | int }}"
 ```
 
-Another code example using `input_number`, this time being used in an action in an automation.
+另一个使用 `input_number` 的代码示例，这次它被用于自动化中的动作。
 
 ```yaml
 # Example configuration.yaml entry using 'input_number' in an action in an automation
@@ -174,7 +174,7 @@ automation:
           brightness: "{{ states('input_number.bedroom_brightness') | int }}"
 ```
 
-Example of `input_number` being used in a bidirectional manner, both being set by and controlled by an MQTT action in an automation.
+`input_number` 双向使用的示例：既由自动化中的 MQTT 动作设置，也受其控制。
 
 ```yaml
 # Example configuration.yaml entry using 'input_number' in an action in an automation
@@ -215,7 +215,7 @@ automation:
           payload: "{{ states('input_number.target_temp') | int }}"
 ```
 
-Here's an example of `input_number` being used as a delay in an automation.
+以下是 `input_number` 在自动化中用作延迟的示例。
 
 ```yaml
 # Example configuration.yaml entry using 'input_number' as a delay in an automation
@@ -249,20 +249,20 @@ automation:
           entity_id: switch.something
 ```
 
-## Troubleshooting
+## 故障排查
 
-### The Number helper option is missing from the user interface
+### 用户界面中缺少数字辅助元素选项
 
-#### Symptom
+#### 症状
 
-When you go to **{% my helpers title="Settings > Devices & services > Helpers" %}** to add a helper, the **Number** option is not listed.
+当你前往 **{% my helpers title="Settings > Devices & services > Helpers" %}** 添加辅助元素时，**数字** 选项未列出。
 
-#### Description
+#### 描述
 
-Number helpers are provided through [`default_config:`](/integrations/default_config/), which is part of your {% term "`configuration.yaml`" %} by default. If you removed `default_config:`, the option is no longer available.
+数字辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，默认情况下它包含在你的 {% term "`configuration.yaml`" %} 中。如果你移除了 `default_config:`，该选项将不再可用。
 
-#### Resolution
+#### 解决方法
 
-1. Add `input_number:` to your {% term "`configuration.yaml`" %}.
-2. Restart Home Assistant.
-3. After the restart, create your number helpers from the user interface.
+1. 将 `input_number:` 添加到你的 {% term "`configuration.yaml`" %} 中。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建你的数字辅助元素。

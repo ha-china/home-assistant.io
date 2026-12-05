@@ -1,14 +1,14 @@
 ---
-title: "MQTT Sensor"
-description: "Instructions on how to integrate MQTT sensors within Home Assistant."
+title: "MQTT 传感器"
+description: "有关如何在 Home Assistant 中集成 MQTT 传感器的说明。"
 ha_release: 0.7
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT Sensor** {% term integration %} uses the MQTT message payload as the sensor value. If messages in this `state_topic` are published with *RETAIN* flag, the sensor will receive an instant update with last known value. Otherwise, the initial state will be undefined.
+**MQTT 传感器**{% term integration %}使用 MQTT 消息负载作为传感器的值。如果此 `state_topic` 中的消息以 *RETAIN* 标志发布，传感器将立即收到最后一次已知值的更新。否则，初始状态将未定义。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="sensor" platform="sensor" subentry=true %}
 
@@ -23,168 +23,168 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题列表。不能与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题。
   required: false
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `sensor.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`sensor.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果该实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，此项将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: The [type/class](/integrations/sensor/#device-class) of the sensor to set the icon in the frontend. The `device_class` can be `null`.
+  description: 传感器的[类型/类别](/integrations/sensor/#device-class)，用于设置前端的图标。`device_class` 可以为 `null`。
   required: false
   type: device_class
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，您无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received. Set to `""` to disable decoding of incoming payload.
+  description: 接收负载的编码。设置为 `""` 可禁用对传入负载的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity. When set, the entity category must be `diagnostic` for sensors.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。设置后，传感器的实体类别必须为 `diagnostic`。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 expire_after:
-  description: If set, it defines the number of seconds after the sensor's state expires if it's not updated. After expiry, the sensor's state becomes `unavailable`. Default the sensors state never expires. By default, the sensor's state never expires. Note that when a sensor's value was sent retained to the MQTT broker, the last value sent will be replayed by the MQTT broker when Home Assistant restarts or is reloaded. As this could cause the sensor to become available with an expired state, it is not recommended to retain the sensor's state payload at the MQTT broker. Home Assistant will store and restore the sensor's state for you and calculate the remaining time to retain the sensor's state before it becomes unavailable.
+  description: 如果设置，则定义传感器状态在未更新的情况下经过多少秒后过期。过期后，传感器的状态将变为 `unavailable`。默认情况下，传感器的状态永不过期。请注意，当传感器的值以保留（retained）方式发送到 MQTT 代理时，Home Assistant 重启或重新加载时，MQTT 代理会重放最后发送的值。由于这可能导致传感器以已过期的状态变为可用，因此不建议在 MQTT 代理上保留传感器的状态负载。Home Assistant 会为您存储和恢复传感器的状态，并计算在状态变为不可用之前的剩余保留时间。
   required: false
   type: integer
   default: 0
 force_update:
-  description: Sends update events even if the value hasn't changed. Useful if you want to have meaningful value graphs in history.
+  description: 即使值未改变也发送更新事件。如果您希望在历史记录中有有意义的值图表，这会很有用。
   required: false
   type: boolean
   default: false
 group:
-  description: A list of unique IDs of the member sensor entities. Set this if the sensor entity represents a sensor group.
+  description: 成员传感器实体的唯一 ID 列表。如果该传感器实体表示一个传感器组，则设置此项。
   required: false
   type: list 
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: "实体的[图标](/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Implies `force_update` of the current sensor state when a message is received on this topic.
+  description: 用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。当在此主题上收到消息时，隐含对当前传感器状态的 `force_update`。
   required: false
   type: string
 last_reset_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the last_reset. When `last_reset_value_template` is set, the `state_class` option must be `total`. Available variables: `entity_id`. The `entity_id` can be used to reference the entity's attributes."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 last_reset。设置 `last_reset_value_template` 时，`state_class` 选项必须为 `total`。可用变量：`entity_id`。`entity_id` 可用于引用实体的属性。"
   required: false
   type: template
 name:
-  description: The name of the MQTT sensor. Can be set to `null` if only the device name is relevant.
+  description: MQTT 传感器的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT Sensor
 options:
-  description: List of allowed sensor state value. An empty list is not allowed. The sensor's `device_class` must be set to `enum`. The `options` option cannot be used together with `state_class` or `unit_of_measurement`.
+  description: 允许的传感器状态值列表。不允许为空列表。传感器的 `device_class` 必须设置为 `enum`。`options` 选项不能与 `state_class` 或 `unit_of_measurement` 一起使用。
   required: false
   type: list
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的负载。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的负载。
   required: false
   type: string
   default: offline
 platform:
-  description: Must be `sensor`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `sensor`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 suggested_display_precision:
-  description: The number of decimals which should be used in the sensor's state after rounding.
+  description: 传感器状态在四舍五入后应使用的小数位数。
   required: false
   type: integer
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 state_class:
-  description: The [state_class](/integrations/sensor/#state-class) of the sensor.
+  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
   required: false
   type: string
 state_topic:
-  description: The MQTT topic subscribed to receive sensor values. If `device_class`, `state_class`, `unit_of_measurement` or `suggested_display_precision` is set, and a numeric value is expected, an empty value `''` will be ignored and will not update the state, a `'None'` value will set the sensor to an `unknown` state. If a `value_template` is used to parse a JSON payload, a `null` value in the JSON [will be rendered as](/docs/templating/where-to-use/#mqtt) `'None'`. Note that the `device_class` can be `null`.
+  description: 用于接收传感器值的 MQTT 主题。如果设置了 `device_class`、`state_class`、`unit_of_measurement` 或 `suggested_display_precision`，且期望数值，则空值 `''` 将被忽略且不会更新状态，`'None'` 值会将传感器设置为 `unknown` 状态。如果使用 `value_template` 解析 JSON 负载，则 JSON 中的 `null` 值[将被渲染为](/docs/templating/where-to-use/#mqtt) `'None'`。请注意，`device_class` 可以为 `null`。
   required: true
   type: string
 unique_id:
-  description: "An ID that uniquely identifies this sensor. If two sensors have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery."
+  description: "唯一标识此传感器的 ID。如果两个传感器具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时必需。"
   required: false
   type: string
 unit_of_measurement:
-  description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes). The `unit_of_measurement` can be `null`.
+  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。`unit_of_measurement` 可以为 `null`。
   required: false
   type: string
 value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the value. If the template throws an error, the current state will be used instead."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取值。如果模板抛出错误，将使用当前状态代替。"
   required: false
   type: template
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-In this section, you find some real-life examples showing how to use this sensor.
+在本节中，您将找到一些展示如何使用此传感器的实际示例。
 
-### Processing Unix EPOCH timestamps
+### 处理 Unix EPOCH 时间戳
 
-The example below shows how an MQTT sensor can process a Unix EPOCH payload.
+下面的示例展示了 MQTT 传感器如何处理 Unix EPOCH 负载。
 
 {% raw %}
 
-Set up via YAML:
+通过 YAML 设置：
 
 ```yaml
 # Example configuration.yaml entry
@@ -203,9 +203,9 @@ mqtt:
 
 {% endraw %}
 
-Or set up via MQTT discovery:
+或通过 MQTT 发现设置：
 
-Discovery topic: `homeassistant/sensor/hp_1231232/config`
+发现主题：`homeassistant/sensor/hp_1231232/config`
 
 {% raw %}
 
@@ -227,26 +227,26 @@ Discovery topic: `homeassistant/sensor/hp_1231232/config`
 
 {% endraw %}
 
-To test, you can use the command line tool `mosquitto_pub` shipped with `mosquitto` or the `mosquitto-clients` package to send MQTT messages.
+要进行测试，您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包附带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。
 
-Payload topic: `pump/timestamp_on`
-Payload: `1707294116`
+负载主题：`pump/timestamp_on`
+负载：`1707294116`
 
-To set the state of the sensor manually:
+要手动设置传感器的状态：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -p 1883 -u username -P some_password -t pump/timestamp_on -m '1707294116'
 ```
 
-Make sure the IP address of your MQTT broker is used and that user credentials have been set up correctly.
+请确保使用您的 MQTT 代理的 IP 地址，并且用户凭据已正确设置。
 
-The `value_template` will render the Unix EPOCH timestamp to correct format: `2024-02-07 08:21:56+00:00`.
+`value_template` 会将 Unix EPOCH 时间戳渲染为正确的格式：`2024-02-07 08:21:56+00:00`。
 
-### JSON attributes topic configuration
+### JSON 属性主题配置
 
-The example sensor below shows a configuration example which uses the following separate topic and JSON structure to add extra attributes.
+下面的示例传感器展示了一个配置示例，它使用以下单独的主题和 JSON 结构来添加额外的属性。
 
-Topic: `home/sensor1/attributes`
+主题：`home/sensor1/attributes`
  ```json
  {
     "ClientName": <string>,
@@ -257,9 +257,9 @@ Topic: `home/sensor1/attributes`
     "ConnectedSSID": <string>
 }
  ```
- It also uses the `availability` topic.
+ 它还使用了 `availability` 主题。
 
-Extra attributes will be displayed in the frontend and can also be extracted in [Templates](/docs/templating/states/). For example, to extract the `ClientName` attribute from the sensor below, use a template similar to: {% raw %}`{{ state_attr('sensor.bs_rssi', 'ClientName') }}`{% endraw %}.
+额外属性将显示在前端，也可以在[模板](/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `ClientName` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.bs_rssi', 'ClientName') }}`{% endraw %}。
 
 ```yaml
 # Example configuration.yaml entry
@@ -276,11 +276,11 @@ mqtt:
       json_attributes_topic: "home/sensor1/attributes"
 ```
 
-### JSON attributes template configuration
+### JSON 属性模板配置
 
-The example sensor below shows a configuration example which uses the following topic and JSON structure with a template to add `Timer1.Arm` and `Timer1.Time` as extra attributes.
+下面的示例传感器展示了一个配置示例，它使用以下主题和带有模板的 JSON 结构来添加 `Timer1.Arm` 和 `Timer1.Time` 作为额外属性。
 
-Topic: `tele/sonoff/sensor`
+主题：`tele/sonoff/sensor`
 ```json
 {
     "Timer1": {
@@ -293,9 +293,9 @@ Topic: `tele/sonoff/sensor`
     }
 }
 ```
-To instead only add `Timer1.Arm`as an extra attribute, change `json_attributes_template` to: {% raw %}`"{{ {'Arm': value_json.Timer1} | tojson }}"`{% endraw %}.
+要改为仅添加 `Timer1.Arm` 作为额外属性，请将 `json_attributes_template` 更改为：{% raw %}`"{{ {'Arm': value_json.Timer1} | tojson }}"`{% endraw %}。
 
-Extra attributes will be displayed in the frontend and can also be extracted in [Templates](/docs/templating/states/). For example, to extract the `Arm` attribute from the sensor below, use a template similar to: {% raw %}`{{ state_attr('sensor.timer1', 'Arm') }}`{% endraw %}.
+额外属性将显示在前端，也可以在[模板](/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `Arm` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.timer1', 'Arm') }}`{% endraw %}。
 
 ```yaml
 # Example configuration.yaml entry
@@ -315,14 +315,14 @@ mqtt:
 ```
 
 {% warning %}
-If `json_attributes_topic` and `state_topic` share the same topic, a state update will happen only once, unless the state update did not change the state or `force_update` was set to `true`.
+如果 `json_attributes_topic` 和 `state_topic` 共享同一个主题，则状态更新只会发生一次，除非状态更新没有改变状态，或者 `force_update` 设置为 `true`。
 
-Setting up MQTT sensor's with extra state attributes that contain values that change at every update, like timestamps, or enabling the `force_update` option, is discouraged, as this will trigger state writes for every update. This can have a serious impact on the total system performance. A better option is creating separate sensors instead.
+不建议设置带有包含每次更新都会变化的值（如时间戳）的额外状态属性的 MQTT 传感器，也不建议启用 `force_update` 选项，因为这会触发每次更新的状态写入。这可能会对系统整体性能产生严重影响。更好的选择是创建单独的传感器。
 {% endwarning %}
 
-### Usage of `entity_id` in the template
+### 在模板中使用 `entity_id`
 
-The example below shows how a simple filter, that calculates the value by adding 90% of the new value and 10% of the previous value, can be implemented in a template.
+下面的示例展示了如何在模板中实现一个简单的滤波器，它通过将新值的 90% 与前一个值的 10% 相加来计算数值。
 
 ```yaml
 # Example configuration.yaml entry
@@ -338,11 +338,11 @@ mqtt:
         {% endif %}
 ```
 
-### Owntracks battery level sensor
+### Owntracks 电池电量传感器
 
-If you are using the [OwnTracks](/integrations/owntracks) and enable the reporting of the battery level then you can use an MQTT sensor to keep track of your battery. A regular MQTT message from OwnTracks looks like this:
+如果您正在使用 [OwnTracks](/integrations/owntracks) 并启用了电池电量报告，那么您可以使用 MQTT 传感器来跟踪您的电池。来自 OwnTracks 的常规 MQTT 消息如下所示：
 
-Topic: `owntracks/tablet/tablet`
+主题：`owntracks/tablet/tablet`
 ```json
 {
     "_type": "location",
@@ -356,7 +356,7 @@ Topic: `owntracks/tablet/tablet`
 } 
 ```
 
-Thus the trick is extracting the battery level from the payload.
+因此，诀窍在于从负载中提取电池电量。
 
 ```yaml
 # Example configuration.yaml entry
@@ -368,11 +368,11 @@ mqtt:
       value_template: "{{ value_json.batt }}"
 ```
 
-### Temperature and humidity sensors
+### 温度和湿度传感器
 
-If you are using a DHT sensor and a NodeMCU board (esp8266), you can retrieve temperature and humidity with an MQTT sensor. A code example can be found [here](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_sensor_dht22). A regular MQTT message from this example looks like this:
+如果您正在使用 DHT 传感器和 NodeMCU 开发板（esp8266），您可以使用 MQTT 传感器获取温度和湿度。代码示例可以在[这里](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_sensor_dht22)找到。来自此示例的常规 MQTT 消息如下所示：
 
-Topic: `office/sensor1`
+主题：`office/sensor1`
 ```json
   {
     "temperature": 23.20,
@@ -380,7 +380,7 @@ Topic: `office/sensor1`
   }
 ```
 
-Then use this configuration example to extract the data from the payload:
+然后使用此配置示例从负载中提取数据：
 
 ```yaml
 # Example configuration.yaml entry
@@ -397,16 +397,16 @@ mqtt:
       value_template: "{{ value_json.humidity }}"
 ```
 
-### Get sensor value from a device with ESPEasy
+### 从带有 ESPEasy 的设备获取传感器值
 
-Assuming that you have flashed your ESP8266 unit with [ESPEasy](https://github.com/letscontrolit/ESPEasy). Under "Config" set a name ("Unit Name:") for your device (here it's "bathroom"). A "Controller" for MQTT with the protocol "OpenHAB MQTT" is present and the entries ("Controller Subscribe:" and "Controller Publish:") are adjusted to match your needs. In this example the topics are prefixed with "home". Please keep in mind that the ESPEasy default topics start with a `/` and only contain the name when writing your entry for the {% term "`configuration.yaml`" %} file.
+假设您已使用 [ESPEasy](https://github.com/letscontrolit/ESPEasy) 刷写了您的 ESP8266 设备。在"Config"下为您的设备设置一个名称（"Unit Name:"）（此处为"bathroom"）。存在一个使用"OpenHAB MQTT"协议的 MQTT"Controller"，并且条目（"Controller Subscribe:"和"Controller Publish:"）已根据您的需求进行了调整。在此示例中，主题以"home"为前缀。在为 {% term "`configuration.yaml`" %} 文件编写条目时，请记住 ESPEasy 的默认主题以 `/` 开头且仅包含名称。
 
-- **Controller Subscribe**: `home/%sysname%/#` (instead of `/%sysname%/#`)
-- **Controller Publish**: `home/%sysname%/%tskname%/%valname%` (instead of `/%sysname%/%tskname%/%valname%`)
+- **Controller Subscribe**：`home/%sysname%/#`（而不是 `/%sysname%/#`）
+- **Controller Publish**：`home/%sysname%/%tskname%/%valname%`（而不是 `/%sysname%/%tskname%/%valname%`）
 
-Also, add a sensor in the "Devices" tap with the name "analog" and "brightness" as value.
+此外，在"Devices"选项卡中添加一个名为"analog"且值为"brightness"的传感器。
 
-As soon as the unit is online, you will get the state of the sensor.
+一旦设备上线，您将获得传感器的状态。
 
 ```bash
 home/bathroom/status Connected
@@ -414,7 +414,7 @@ home/bathroom/status Connected
 home/bathroom/analog/brightness 290.00
 ```
 
-The configuration will look like the example below:
+配置将如下例所示：
 
 ```yaml
 # Example configuration.yaml entry

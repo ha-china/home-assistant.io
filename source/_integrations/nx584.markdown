@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to integrate NX584 into Home Assistant.
+description: 将 NX584 集成到 Home Assistant 的说明。
 ha_release: 0.13
 ha_domain: nx584
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **NX584** {% term integration %} provides integration with GE, Caddx, Interlogix (and other brands) alarm panels that support the NX584 interface module (or have it built in). Supported panels include NX4/6/8/8E. Actual integration is done through [pynx584](https://github.com/kk7ds/pynx584) which is required for this to work.
+**NX584** {% term integration %} 提供与支持 NX584 接口模块（或内置该模块）的 GE、Caddx、Interlogix（及其他品牌）报警面板的集成。支持的面板包括 NX4/6/8/8E。实际集成通过 [pynx584](https://github.com/kk7ds/pynx584) 完成，这是运行所必需的。
 
-There is currently support for the following device types within Home Assistant:
+目前在 Home Assistant 中支持以下设备类型：
 
-- Alarm control panel
-- [Binary sensor](#binary-sensor)
+- 报警控制面板
+- [二进制传感器](#binary-sensor)
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "Hostname or IP address of the system running the NX584 server. Use `localhost` if the server runs on the same system as Home Assistant."
+  description: "运行 NX584 服务器的系统的主机名或 IP 地址。如果服务器与 Home Assistant 运行在同一系统上，请使用 `localhost`。"
 Port:
-  description: "TCP port of the NX584 server. The default is `5007`."
+  description: "NX584 服务器的 TCP 端口。默认值为 `5007`。"
 {% endconfiguration_basic %}
 
-If you configured this integration in your {% term "`configuration.yaml`" %} file, that configuration is imported automatically when Home Assistant starts.
+如果您在 {% term "`configuration.yaml`" %} 文件中配置了此集成，Home Assistant 启动时会自动导入该配置。
 
-## Binary sensor
+## 二进制传感器
 
-The binary sensor platform exposes all of your zones as binary sensors, which provides visibility through the UI as well as the ability to trigger automation actions instantly when something happens like a door opening, or a motion sensor trigger.
+二进制传感器平台将您的所有防区（zone）暴露为二进制传感器，这不仅可以通过用户界面查看，还能在发生事件（如门被打开或移动传感器触发）时立即触发自动化动作。
 
 {% include integrations/actions.md %}

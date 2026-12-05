@@ -1,7 +1,7 @@
 ---
-title: "Test if iterable: iterable"
+title: "测试是否可迭代：iterable"
 function_name: "iterable"
-description: "Tests whether a value is iterable."
+description: "测试一个值是否可迭代。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `iterable` test checks whether a value can be iterated over. It returns `true` for lists, tuples, strings, dictionaries, generators, and other iterable types. It returns `false` for non-iterable types like numbers, booleans, and `None`.
+`iterable` 测试用于检查某个值是否可以迭代。对于列表、元组、字符串、字典、生成器以及其他可迭代类型，它返回 `true`。对于数字、布尔值和 `None` 等不可迭代类型，它返回 `false`。
 
-This is useful when you need to verify that a value can be looped over with {% jinja %}{% for %}{% endjinja %} before attempting to do so. Some {% term entity %} attributes might be a list in some cases and a single value in others. Testing with `iterable` prevents errors when the value turns out not to be something you can loop over.
+当你需要在使用 {% jinja %}{% for %}{% endjinja %} 循环遍历某个值之前，先确认它是否可以循环时，这个测试非常有用。某些 {% term entity %} 属性有时可能是列表，有时则是单个值。使用 `iterable` 进行测试可以避免在值实际上无法循环时出现错误。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ iterable(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+可以为此测试提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value can be iterated over.
+    要测试的值。如果该值可以迭代，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Strings pass this test because they are iterable character by character.
-- Use [`sequence`](/template-functions/sequence/) if you want to exclude dictionaries or use [`mapping`](/template-functions/mapping/) to match only dictionaries.
+- 字符串可以通过此测试，因为它们可以逐个字符地迭代。
+- 如果你想排除字典，请使用 [`sequence`](/template-functions/sequence/)；如果只想匹配字典，请使用 [`mapping`](/template-functions/mapping/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various types
+### 检查各种类型
 
-Lists, strings, and dictionaries are iterable. Numbers and booleans are not.
+列表、字符串和字典是可迭代的。数字和布尔值则不是。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Guard a loop
+### 为循环添加保护
 
-Only attempt to iterate over an attribute if it is actually iterable.
+仅当属性确实可迭代时，才尝试遍历它。
 
 {% example %}
 template: |

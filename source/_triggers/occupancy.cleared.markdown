@@ -1,48 +1,48 @@
 ---
-title: "Occupancy cleared"
+title: "占用检测已清除"
 trigger: occupancy.cleared
 domain: occupancy
-description: "Triggers when one or more occupancy sensors stop detecting occupancy."
+description: "当一个或多个占用传感器停止检测到占用时触发。"
 related_triggers:
   - occupancy.detected
 ---
 
-The **Occupancy cleared** trigger fires when one or more occupancy sensors report that a space is no longer occupied.
+当**占用检测已清除**触发器在一个或多个占用传感器报告某个空间不再被占用时触发。
 
-Use it to automate actions, such as turning off lights, lowering the heating, or running a clean-up routine, when a room or area becomes empty. Use a single sensor for a specific room and a group of sensors for larger spaces.
+使用它来自动执行操作，例如在房间或区域变空时关闭灯光、调低供暖或运行清理例程。对于特定房间可以使用单个传感器，对于较大的空间可以使用一组传感器。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Occupancy cleared**.
-5. Select **Add target** (see [Targets](#targets)) and pick the occupancy sensor that you want to watch. You can also select an area, a floor, a device, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, you can set how long the sensor must keep reporting the space as empty before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**占用检测已清除**。
+5. 选择**添加目标**（参见[目标](#targets)），并选择要监视的占用传感器。你也可以选择区域、楼层、设备或标签。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个传感器作为目标时触发器的行为。
+7. 在**至少持续**下，你可以设置传感器必须持续报告空间为空多久后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple occupancy sensors are targeted, controls when the trigger fires:
+    当多个占用传感器作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor stops reporting the space as occupied.
-    - **First**: fires only when the first sensor stops reporting the space as occupied.
-    - **All**: fires only after every targeted sensor reports the space as no longer occupied.
+    - **每个**（默认）：每当任何目标传感器停止报告空间被占用时触发。
+    - **第一个**：仅在第一个传感器停止报告空间被占用时触发。
+    - **全部**：仅在所有目标传感器都报告空间不再被占用后触发。
   required: false
 For at least:
-  description: How long the sensor or sensors must keep reporting the space as no longer occupied before the trigger fires. The default is zero (fires immediately).
+  description: 传感器必须持续报告空间不再被占用多久后触发器才会触发。默认为零（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `occupancy.cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `occupancy.cleared`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -54,24 +54,24 @@ trigger: |
       minutes: 15
 {% endexample %}
 
-This fires 15 minutes after the sensor entity `binary_sensor.occupancy_office` reports the office as no longer occupied.
+这将在传感器实体 `binary_sensor.occupancy_office` 报告办公室不再被占用 15 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple occupancy sensors are targeted, controls when the trigger fires:
+    当多个占用传感器作为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted sensor stops reporting the space as occupied.
-    - `first`: fires only when the first sensor stops reporting the space as occupied.
-    - `all`: fires only after every targeted sensor reports the space as no longer occupied.
+    - `each`：每当任何目标传感器停止报告空间被占用时触发。
+    - `first`：仅在第一个传感器停止报告空间被占用时触发。
+    - `all`：仅在所有目标传感器都报告空间不再被占用后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the sensor or sensors must keep reporting the space as no longer occupied before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    传感器必须持续报告空间不再被占用多久后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -81,26 +81,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use the **For at least** option to avoid turning devices off too quickly when the room briefly registers as empty, like during a short break.
-- For larger spaces, combine multiple occupancy sensors and pick **All** so the trigger only fires once the entire space is empty.
-- Pair this trigger with conditions, such as time of day, to keep automations from running while someone is asleep or otherwise expected to be in the room.
+- 使用**至少持续**选项可以避免在房间短暂显示为空时（例如短暂休息期间）过快关闭设备。
+- 对于较大的空间，可以组合多个占用传感器并选择**全部**，这样触发器只会在整个空间都变空后才触发。
+- 将此触发器与条件（例如一天中的时间）配合使用，以避免在有人睡觉或预计仍在房间内时运行自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the office lights and HVAC when the office is empty
+### 自动化：办公室无人时关闭办公室灯光和 HVAC
 
-When the office occupancy sensor reports the room as empty for 15 minutes, this automation turns off the office lights and HVAC.
+当办公室占用传感器报告房间已空 15 分钟时，此自动化会关闭办公室灯光和 HVAC。
 
-- **Trigger**: Occupancy cleared
-  - **Target**: Office occupancy sensor
-  - **For at least**: 00:15:00
-- **Action**: Turn off light (in the office)
-- **Action**: Set thermostat HVAC mode
-  - **HVAC mode**: Off
+- **触发器**：占用检测已清除
+  - **目标**：办公室占用传感器
+  - **至少持续**：00:15:00
+- **动作**：关闭灯光（办公室内）
+- **动作**：设置恒温器 HVAC 模式
+  - **HVAC 模式**：关闭
 
 {% details "YAML example for turning off the office when empty" %}
 

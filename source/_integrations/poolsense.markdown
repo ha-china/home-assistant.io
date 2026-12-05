@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to integrate your PoolSense device within Home Assistant.
+description: 如何将您的 PoolSense 设备集成到 Home Assistant 中的说明。
 ha_release: 0.113
 ha_domain: poolsense
 ---
 
-[PoolSense](https://www.proautomation.co/) is a smart pool monitor that publishes data to the cloud via SigFox. PoolSense eliminates the time and effort spent fixing what’s wrong with your pool water. Accurate sensors, in the PoolSense smart pool monitor, send data to a cloud server in timed intervals. 
+[PoolSense](https://www.proautomation.co/) 是一款智能泳池监测器，通过 SigFox 将数据发布到云端。PoolSense 免去了您修复泳池水质问题所花费的时间和精力。PoolSense 智能泳池监测器中的精准传感器会按固定时间间隔将数据发送到云服务器。
 
-There is currently support for the following information within Home Assistant:
+Home Assistant 目前支持以下信息：
 
-- Chlorine Level
-- pH
-- Water Temperature
-- Battery
-- pH Status Indicator
-- Chlorine Status Indicator
+- 氯含量
+- pH 值
+- 水温
+- 电池
+- pH 状态指示器
+- 氯状态指示器
 
-## Prerequisites
+## 前提条件
 
-You will need to use the associated standalone app for this device to register a username and password.
+您需要使用该设备配套的独立应用程序注册用户名和密码。
 
 - [Google](https://play.google.com/store/apps/details?id=co.proautomation.app.poolSense)
 - [Apple](https://apps.apple.com/app/id1288535609)
 
 {% include integrations/config_flow.md %}
 
-## Tips
+## 提示
 
-It is recommended that you create your own card with the following sensors:
+建议您使用以下传感器创建自己的卡片：
 
 - `sensor.poolsense_chlorine`
 - `sensor.poolsense_ph`
@@ -34,4 +34,4 @@ It is recommended that you create your own card with the following sensors:
 - `sensor.poolsense_temperature`
 - `sensor.poolsense_last_seen`
 
-Leave `sensor.poolsense_ph_status` and `sensor.poolsense_chlorine_status` as badges.
+将 `sensor.poolsense_ph_status` 和 `sensor.poolsense_chlorine_status` 保留为徽章（badge）。

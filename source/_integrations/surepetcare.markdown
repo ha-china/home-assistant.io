@@ -1,84 +1,84 @@
 ---
-description: Instructions on how to integrate the Sure Petcare cat and pet flaps into Home Assistant.
+description: 将 Sure Petcare 猫门和宠物门集成到 Home Assistant 的说明。
 ha_release: 0.104
 ha_domain: surepetcare
 ---
 
-The **Sure Petcare** {% term integration %} allows you to get information on your Sure Petcare Connect Pet or Cat Flap.
+**Sure Petcare** {% term integration %} 集成（integration）可让您获取 Sure Petcare Connect 宠物门或猫门的相关信息。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-These are the entities available in the Sure Petcare integration.
+以下是 Sure Petcare 集成中可用的实体（entity）。
 
-### Pets
+### 宠物
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Presence**: Whether the pet is inside (presence).
+- **Presence**：宠物是否在室内（在场状态）。
 
-#### Sensors
+#### 传感器
 
-- **Last seen flap device ID**: Last flap device ID used by the pet (useful for the [pet select location blueprint](#pet-select-location-template-entity)). `unknown` if the last status is not from a flap update. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Last seen user ID**: Last user ID that manually changed the pet location (useful for the [pet select location blueprint](#pet-select-location-template-entity)). `unknown` if the last status is not from a manual update. This sensor is disabled by default.
+- **Last seen flap device ID**：宠物最后使用的门设备 ID（对[宠物选择位置蓝图](#pet-select-location-template-entity)很有用）。如果最后的状态不是来自门更新，则为 `unknown`。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Last seen user ID**：最后手动更改宠物位置的用户 ID（对[宠物选择位置蓝图](#pet-select-location-template-entity)很有用）。如果最后的状态不是来自手动更新，则为 `unknown`。此传感器默认禁用。
 
-### Pet and cat flaps
+### 宠物门和猫门
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Connectivity**: Device connectivity (online); shows device RSSI when available.
+- **Connectivity**：设备连接状态（在线）；在可用时显示设备 RSSI。
 
-#### Locks
+#### 锁
 
-- **Locked in**: Lock state: flap locked to allow entry only.
-- **Locked out**: Lock state: flap locked to allow exit only.
-- **Locked all**: Lock state: flap locked both ways.
+- **Locked in**：锁定状态：门已锁定，仅允许进入。
+- **Locked out**：锁定状态：门已锁定，仅允许外出。
+- **Locked all**：锁定状态：门已双向锁定。
 
-#### Sensors
+#### 传感器
 
-- **Battery level**: Battery level percentage (derived from battery voltage).
+- **Battery level**：电池电量百分比（由电池电压计算得出）。
 
-### Feeders
+### 喂食器
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Connectivity**: Feeder connectivity (online); shows device RSSI when available.
+- **Connectivity**：喂食器连接状态（在线）；在可用时显示设备 RSSI。
 
-#### Sensors
+#### 传感器
 
-- **Battery level**: Battery level percentage (derived from battery voltage).
+- **Battery level**：电池电量百分比（由电池电压计算得出）。
 
 ### Felaqua
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Connectivity**: Felaqua connectivity (online); shows device RSSI when available.
+- **Connectivity**：Felaqua 连接状态（在线）；在可用时显示设备 RSSI。
 
-#### Sensors
+#### 传感器
 
-- **Felaqua**: Water remaining in the bowl.
-- **Battery level**: Battery level percentage (derived from battery voltage).
+- **Felaqua**：碗中剩余的水量。
+- **Battery level**：电池电量百分比（由电池电压计算得出）。
 
 ### Hub
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Connectivity**: Hub connectivity (online); attributes include `led_mode` and `pairing_mode`.
+- **Connectivity**：Hub 连接状态（在线）；属性包括 `led_mode` 和 `pairing_mode`。
 
 {% include integrations/actions.md %}
 
-## Blueprints
+## 蓝图
 
-### Pet select location (template entity)
+### 宠物选择位置（模板实体）
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://gist.github.com/Zhephyr54/846f369dce673a989e141e9c2555e4d2" %}
 <!-- markdownlint-enable MD034 -->
 
-Create a select entity for a pet representing its current location.
-This is especially useful if you have multiple flaps that do not directly lead outside and the existing binary sensors can't accurately reflect your pets' locations.
+为宠物创建一个表示其当前位置的选择实体。
+如果您有多个不直接通向室外的门，而现有的二进制传感器无法准确反映宠物的位置，这尤其有用。
 
-Supports up to 10 flaps.
+最多支持 10 个门。
 
-The sync is one-way only. While the pet select location is synced from the pet binary sensor, manually changing the select entity state won't impact the pet binary sensor (thus no impact in Sure Petcare).
+同步仅为单向。虽然宠物选择位置是从宠物二进制传感器同步的，但手动更改选择实体的状态不会影响宠物二进制传感器（因此也不会影响 Sure Petcare）。

@@ -1,7 +1,7 @@
 ---
-title: "Convert to string: string"
+title: "转换为字符串：string"
 function_name: "string"
-description: "Converts a value to its string representation."
+description: "将一个值转换为其字符串表示形式。"
 available_as:
   - filter
 category: type
@@ -15,8 +15,8 @@ related_functions:
   - typeof
 ---
 
-The `string` filter converts a value to its string representation. Numbers, booleans, lists, and other types are all converted to their textual form.
-While most values in Home Assistant templates are already strings (especially {% term entity %} states), you may encounter numbers or booleans from calculations or attributes that need to be explicitly converted to strings before concatenation or comparison. The `string` filter makes this conversion explicit and clear.
+`string` 过滤器将一个值转换为其字符串表示形式。数字、布尔值、列表以及其他类型都会被转换为它们的文本形式。
+虽然 Home Assistant 模板中的大多数值已经是字符串（尤其是 {% term entity %} 状态），但你在计算或属性中可能会遇到数字或布尔值，需要在拼接或比较之前显式地转换为字符串。`string` 过滤器使这种转换明确而清晰。
 
 {% include template_functions/usage.md %}
 
@@ -32,30 +32,30 @@ output: "42"
 value | string() -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a string. Any type is accepted.
+    要转换为字符串的值。接受任何类型。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好须知
 
-- Booleans become `"True"` and `"False"` with a capital letter, matching Python's output.
-- Lists and dictionaries are rendered using Python's `repr` format, so a list shows up as `"[1, 2, 3]"` with single quotes around strings.
+- 布尔值会变成首字母大写的 `"True"` 和 `"False"`，与 Python 的输出一致。
+- 列表和字典使用 Python 的 `repr` 格式渲染，因此列表会显示为 `"[1, 2, 3]"`，字符串周围带有单引号。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Convert a number for display
+### 转换数字用于显示
 
-Ensure a numeric result is treated as a string when building a message.
+在构建消息时，确保数值结果被当作字符串处理。
 
 {% example %}
 template: '{{ "Battery level: " ~ (87 | string) ~ "%" }}'
@@ -63,9 +63,9 @@ type: string
 output: "Battery level: 87%"
 {% endexample %}
 
-### Convert a boolean to string
+### 将布尔值转换为字符串
 
-Convert a boolean value to its string form for use in a notification or label.
+将布尔值转换为其字符串形式，用于通知或标签。
 
 {% example %}
 template: '{{ true | string }}'

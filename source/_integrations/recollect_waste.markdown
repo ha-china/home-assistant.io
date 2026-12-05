@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to set up ReCollect Waste sensor within Home Assistant.
+description: 在 Home Assistant 中设置 ReCollect Waste 传感器的说明。
 ha_release: 0.87
 ha_domain: recollect_waste
 ---
 
-The **ReCollect Waste** {% term integration %} allows you to track the next scheduled waste pickup and what type of waste from [ReCollect Waste](https://recollect.net/waste-haulers/).
+**ReCollect Waste** {% term integration %} 集成允许您从 [ReCollect Waste](https://recollect.net/waste-haulers/) 跟踪下一次预定的垃圾收集时间以及垃圾类型。
 
-To use this integration, you must know both your ReCollect Place and Service IDs. In general, cities/municipalities that use ReCollect will give you a way to subscribe to a calendar with pickup dates. If you examine the iCal URL for this calendar, the Place and Service IDs are embedded in it:
+要使用此集成，您必须知道您的 ReCollect Place ID 和 Service ID。通常，使用 ReCollect 的城市/市政当局会提供一种订阅包含收集日期的日历的方式。如果您查看该日历的 iCal URL，Place ID 和 Service ID 就嵌入在其中：
 
 ```text
 webcal://recollect.a.ssl.fastly.net/api/places/PLACE_ID/services/SERVICE_ID/events.en-US.ics
 ```
 
-The default frequency for pulling data from ReCollect Waste is once a day (86400 seconds).
+从 ReCollect Waste 拉取数据的默认频率是每天一次（86400 秒）。
 
 {% warning %}
-The ReCollect Waste sensor uses the ReCollect API <strong>URL</strong> to obtain data and not an official API from ReCollect. Use at your own risk.
+ReCollect Waste 传感器使用 ReCollect API <strong>URL</strong> 来获取数据，而不是 ReCollect 的官方 API。请自行承担使用风险。
 {% endwarning %}
 
 {% include integrations/config_flow.md %}

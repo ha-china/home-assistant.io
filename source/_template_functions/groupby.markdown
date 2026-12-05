@@ -1,7 +1,7 @@
 ---
-title: "Group items by attribute: groupby"
+title: "按属性对项目分组：groupby"
 function_name: "groupby"
-description: "Groups a list of items by a common attribute, producing a list of (grouper, list) pairs."
+description: "按共同属性对项目列表进行分组，生成 (grouper, list) 对的列表。"
 available_as:
   - filter
 category: collection
@@ -15,9 +15,9 @@ related_functions:
   - unique
 ---
 
-The `groupby` filter groups items in a list by a common attribute, producing a list of `(grouper, list)` pairs where `grouper` is the attribute value and `list` contains all items that share that value.
+`groupby` 过滤器按共同属性对列表中的项目进行分组，生成 `(grouper, list)` 对的列表，其中 `grouper` 是属性值，`list` 包含所有共享该值的项目。
 
-This is extremely useful when you want to organize {% term entities %} by a shared property. For example, you can group lights by their area, sensors by their state, or devices by their manufacturer. The result lets you iterate over each group and display or process the items together. It works especially well with [`expand`](/template-functions/expand/) to organize large collections of entities into meaningful categories.
+当你想按共享属性组织 {% term entities %} 时，这非常有用。例如，你可以按区域对灯进行分组、按状态对传感器进行分组，或按制造商对设备进行分组。其结果让你可以遍历每个组，并将组内的项目一起显示或处理。它与 [`expand`](/template-functions/expand/) 配合使用效果尤佳，可以将大量实体组织成有意义的类别。
 
 {% include template_functions/usage.md %}
 
@@ -43,37 +43,37 @@ groupby(
 ) -> list[tuple]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list of items to group.
+    要分组的项目列表。
   required: true
   type: list
 attribute:
   description: >
-    The attribute to group by. Supports dotted notation for nested attributes (for example, `attributes.device_class`).
+    用于分组的属性。支持使用点号表示法访问嵌套属性（例如 `attributes.device_class`）。
   required: true
   type: string
 default:
   description: >
-    The value to group by for items that don't have the attribute. If not provided, an item without the attribute causes an error.
+    对于没有该属性的项目所使用的分组值。如果未提供，没有该属性的项目会导致错误。
   required: false
   type: any
 case_sensitive:
   description: >
-    Whether values that only differ in uppercase and lowercase, such as `On` and `on`, go in separate groups. By default, they go in the same group.
+    仅大小写不同的值（例如 `On` 和 `on`）是否分到不同的组。默认情况下，它们分到同一个组。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Grouping with dotted attributes
+## 使用点号属性进行分组
 
-Use dotted notation to group by nested attributes.
+使用点号表示法按嵌套属性进行分组。
 
 {% example %}
 template: |
@@ -81,16 +81,16 @@ template: |
     | groupby("attributes.device_class") %}
     {{ device_class }}: {{ entities | length }} sensors
   {% endfor %}
-title: Group sensors by device class
+title: 按设备类型对传感器进行分组
 type: string
 output: |
   humidity: 3 sensors
   temperature: 5 sensors
 {% endexample %}
 
-## Default value for missing attributes
+## 缺失属性的默认值
 
-Use the `default` parameter to include items that lack the grouping attribute. Sensors without a device class don't have the `device_class` attribute, so they go in the `none` group.
+使用 `default` 参数来包含缺少分组属性的项目。没有设备类型的传感器没有 `device_class` 属性，因此它们会进入 `none` 组。
 
 {% example %}
 template: |
@@ -105,20 +105,20 @@ output: |
   temperature: sensor.kitchen_temperature, sensor.living_room_temperature
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- You don't need to sort the items first. The filter sorts them by the grouping attribute, so the groups come out in that order.
-- If an item doesn't have the attribute and you don't set a `default`, the template fails with an error.
-- By default, grouping ignores uppercase and lowercase. `On` and `on` end up in the same group, and the group is named after the value of its first item. To keep them apart, set `case_sensitive=true`.
-- Returns a list of `(grouper, items)` tuples, which you unpack in a `for` loop.
+- 你不需要先对项目进行排序。该过滤器会按分组属性对它们进行排序，因此各组会按该顺序输出。
+- 如果某个项目没有该属性，而你没有设置 `default`，模板将因错误而失败。
+- 默认情况下，分组不区分大小写。`On` 和 `on` 会进入同一个组，并且该组以其中第一个项目的值命名。若要将它们分开，请设置 `case_sensitive=true`。
+- 返回一个 `(grouper, items)` 元组的列表，你可以在 `for` 循环中解包它。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Group entities by state
+### 按状态对实体进行分组
 
-Group all entities in a group by their current state value.
+按当前状态值对组中的所有实体进行分组。
 
 {% example %}
 template: |
@@ -131,9 +131,9 @@ output: |
   ON: Kitchen light, Living room light
 {% endexample %}
 
-### Count entities per group
+### 统计每个组中的实体数量
 
-Show a summary of how many entities are in each group.
+显示每个组中有多少实体的摘要。
 
 {% example %}
 template: |
@@ -146,9 +146,9 @@ output: |
   2 light(s) are on
 {% endexample %}
 
-### Group sensors by unit and find averages
+### 按单位对传感器进行分组并计算平均值
 
-Group temperature sensors by their unit of measurement and calculate the average for each unit. This is useful if some of your sensors report in °C and others in °F.
+按测量单位对温度传感器进行分组，并计算每个单位的平均值。如果你的部分传感器以 °C 报告而其他传感器以 °F 报告，这会非常有用。
 
 {% example %}
 template: |

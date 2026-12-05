@@ -1,39 +1,39 @@
 ---
-title: "Remove to-do list item"
+title: "移除待办列表项"
 action: todo.remove_item
 domain: todo
-description: "Removes an item from a to-do list."
+description: "从待办列表中移除一个项目。"
 related_actions:
   - todo.get_items
   - todo.remove_completed_items
   - todo.update_item
 ---
 
-Use this action to remove an item from a to-do list by its name or UID.
+使用此操作可以通过名称或 UID 从待办列表中移除一个项目。
 
 {% include actions/ui_header.md %}
 
-To remove a to-do list item from an automation or a script:
+要从自动化或脚本中移除待办列表项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the to-do list with the item you want to remove.
-6. From the actions shown for that target, select **Remove to-do list item**.
-7. Set the **Item name or UID** of the item you want to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择包含您要移除项目的待办列表。
+6. 在该目标显示的动作中，选择 **移除待办列表项**。
+7. 设置您要移除项目的 **项目名称或 UID**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Item name or UID:
-  description: The name of the item to remove. If you have items with the same name, use the item's UID instead. You can find the UID with the [Get to-do list items](/actions/todo.get_items/) action.
+  description: 要移除项目的名称。如果存在同名项目，请改用该项目的 UID。您可以通过[获取待办列表项目](/actions/todo.get_items/)操作找到 UID。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `todo.remove_item`. A basic example looks like this:
+在 YAML 中，此操作引用为 `todo.remove_item`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     item: "Submit income tax return"
 {% endexample %}
 
-This removes the item named Submit income tax return from `todo.personal_tasks`.
+这将从 `todo.personal_tasks` 中移除名为 Submit income tax return 的项目。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 item:
-  description: The name of the item to remove. If you have items with the same name, use the item's UID instead. You can find the UID with the `todo.get_items` action.
+  description: 要移除项目的名称。如果存在同名项目，请改用该项目的 UID。您可以通过 `todo.get_items` 操作找到 UID。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- To remove all completed items at once, use [Remove completed to-do list items](/actions/todo.remove_completed_items/) instead.
+- 要一次性移除所有已完成的项目，请改用[移除已完成的待办列表项目](/actions/todo.remove_completed_items/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clean up a temporary task when guests leave
+### 自动化：客人离开时清理临时任务
 
-When your guests leave, remove a temporary task from the household list.
+当您的客人离开时，从家庭列表中移除一个临时任务。
 
-- **Trigger**: State changed
-  - **Entity**: Guest mode helper
-  - **To**: Off
-- **Action**: Remove to-do list item
-  - **Target**: Household list
-  - **Item name or UID**: Prepare guest room
+- **触发器**：状态改变
+  - **实体**：访客模式辅助元素
+  - **到**：关闭
+- **动作**：移除待办列表项
+  - **目标**：家庭列表
+  - **项目名称或 UID**：准备客房
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

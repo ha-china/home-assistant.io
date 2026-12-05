@@ -1,15 +1,15 @@
 ---
-title: "Nitrogen dioxide level crossed threshold"
+title: "二氧化氮水平越过阈值"
 trigger: air_quality.no2_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more nitrogen dioxide levels cross a threshold."
+description: "当一个或多个二氧化氮水平越过阈值时触发。"
 related_triggers:
   - air_quality.no2_changed
 ---
 
-The **Nitrogen dioxide level crossed threshold** trigger fires when the nitrogen dioxide (NO2) reading on one or more air quality sensors crosses a specific level. Nitrogen dioxide is a reddish-brown gas with a sharp odor, produced primarily by vehicle traffic and gas appliances. Elevated NO2 irritates the airways and worsens respiratory conditions like asthma, so the WHO recommends keeping short-term exposure below 25 micrograms per cubic meter.
+**二氧化氮水平越过阈值**触发器（trigger）在一个或多个空气质量传感器的二氧化氮（NO2）读数越过特定水平时触发。二氧化氮是一种带有刺激性气味的红棕色气体，主要来源于车辆交通和燃气设备。高浓度的 NO2 会刺激呼吸道并加重哮喘等呼吸系统疾病，因此世界卫生组织（WHO）建议将短期暴露量保持在每立方米 25 微克以下。
 
-If you live near a busy road, this trigger is a game-changer. Have your ventilation system close its fresh-air intake automatically when street-side NO2 rises past your limit, keeping traffic pollution out of the house. Or get an alert on your phone during rush hour so you know to keep the kids inside until levels drop. Your home watches the air for you and reacts the instant conditions change.
+如果你住在繁忙的道路附近，这个触发器会带来很大改变。当路边的 NO2 超过你设定的限值时，让通风系统自动关闭新风进气口，把交通污染挡在屋外。或者在高峰时段在手机上收到提醒，让你知道在水平下降之前让孩子待在室内。你的家会替你监测空气，并在条件变化的瞬间做出反应。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ If you live near a busy road, this trigger is a game-changer. Have your ventilat
    unit_label="concentration unit"
    unit_options="ppb, ppm, or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ If you live near a busy road, this trigger is a game-changer. Have your ventilat
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.no2_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.no2_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "μg/m³"
 {% endexample %}
 
-This fires when the street-side NO2 sensor reading rises above 40 μg/m³.
+当路边 NO2 传感器读数升至 40 μg/m³ 以上时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -64,25 +64,25 @@ This fires when the street-side NO2 sensor reading rises above 40 μg/m³.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 须知
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- The WHO guideline for short-term NO2 exposure is 25 μg/m³. If you live near a busy road, a threshold in that range helps protect indoor air quality.
-- Pair this trigger with [Nitrogen dioxide level changed](/triggers/air_quality.no2_changed/) if you want to react to every change of the level instead.
+- 阈值类型决定了方向。选择**高于**时，当水平升至阈值以上时触发。选择**低于**时，当水平降至阈值以下时触发。
+- WHO 关于短期 NO2 暴露的指导值为 25 μg/m³。如果你住在繁忙的道路附近，将阈值设在该范围内有助于保护室内空气质量。
+- 如果你想对水平的每一次变化都做出反应，可以将此触发器与[二氧化氮水平变化](/triggers/air_quality.no2_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: block traffic pollution during rush hour
+### 自动化：高峰时段阻挡交通污染
 
-Living near a busy road means NO2 spikes every rush hour. This automation closes the fresh-air intake on your ventilation system the moment your street-side sensor rises above 40 μg/m³, keeping traffic fumes out of the house while you go about your evening.
+住在繁忙道路附近意味着每个高峰时段 NO2 都会飙升。这条自动化会在你的路边传感器升至 40 μg/m³ 以上的那一刻关闭通风系统的新风进气口，在你享受晚间时光的同时把汽车尾气挡在屋外。
 
-- **Trigger**: Nitrogen dioxide level crossed threshold
-  - **Target**: Street-side NO2 sensor
-  - **Threshold type**: Above 40 μg/m³
-  - **Trigger when**: Each
-- **Action**: Close cover (fresh-air intake)
+- **触发器**：二氧化氮水平越过阈值
+  - **目标**：路边 NO2 传感器
+  - **阈值类型**：高于 40 μg/m³
+  - **触发时机**：每次
+- **动作**：关闭卷帘（新风进气口）
 
 {% details "YAML example for closing intake on high NO2" %}
 

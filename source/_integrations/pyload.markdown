@@ -1,83 +1,83 @@
 ---
-description: Instructions on how to integrate pyLoad download manager with Home Assistant.
+description: 将 pyLoad 下载管理器与 Home Assistant 集成的说明。
 ha_release: 0.58
 ha_domain: pyload
 ---
 
-The [**pyLoad**](https://pyload.net/) {% term integration %} enables monitoring your downloads directly in Home Assistant. This integration provides various sensors to keep track of your download activities and allows creating automations based on the sensor information, alongside button and switch controls for performing specific tasks such as aborting downloads and managing file restarts.
+[**pyLoad**](https://pyload.net/) {% term integration %} 集成让您可以直接在 Home Assistant 中监控下载。此集成提供多种传感器来跟踪您的下载活动，并允许基于传感器信息创建自动化，同时还提供按钮和开关控件，用于执行中止下载和管理文件重启等特定任务。
 
-## About pyLoad
+## 关于 pyLoad
 
-**pyLoad** is an open-source download manager designed for always-on devices like home servers, NAS systems, and routers. It supports various file hosts, container formats, and web standards, enabling fully automated, unattended downloads. With its web interface, pyLoad allows for easy remote management from any device.
+**pyLoad** 是一款开源下载管理器，专为家庭服务器、NAS 系统和路由器等常开设备设计。它支持多种文件托管服务、容器格式和 Web 标准，可实现完全自动化的无人值守下载。凭借其 Web 界面，pyLoad 允许从任何设备轻松进行远程管理。
 
-## How you can use this integration
+## 如何使用此集成
 
-The **pyLoad** integration allows you to monitor and control your downloads directly from Home Assistant. Here are some ways you can use it:
+**pyLoad** 集成允许您直接从 Home Assistant 监控和控制下载。以下是一些使用方式：
 
-- **Track active downloads** – Send a notification when all downloads are complete or if the queue is empty.
-- **Free space alerts** – Set up an automation to alert you when disk space is low, ensuring downloads don’t fail due to storage issues.
-- **Pause downloads** – Automatically pause downloads when streaming or gaming to avoid bandwidth congestion, then resume them later.
+- **跟踪活动下载** – 当所有下载完成或队列为空时发送通知。
+- **剩余空间警报** – 设置自动化，在磁盘空间不足时提醒您，确保下载不会因存储问题而失败。
+- **暂停下载** – 在流媒体播放或游戏时自动暂停下载以避免带宽拥塞，稍后再恢复。
 
-## Prerequisites
+## 前提条件
 
-To set up the pyLoad integration, you must have a running pyLoad instance on your home server, NAS, or any other device. An always-on device is recommended. Ensure that pyLoad's web interface is accessible for Home Assistant.
+要设置 pyLoad 集成，您必须在家庭服务器、NAS 或其他设备上运行一个 pyLoad 实例。建议使用常开设备。请确保 pyLoad 的 Web 界面可供 Home Assistant 访问。
 
-If you haven't set up pyLoad yet, an easy way to get it up and running is by installing the [pyLoad-ng app for Home Assistant](https://github.com/tr4nt0r/pyload-ng).
+如果您尚未设置 pyLoad，一个简单的启动方法是安装 [pyLoad-ng app for Home Assistant](https://github.com/tr4nt0r/pyload-ng)。
 
-- During the setup process in Home Assistant, you will need:
-  - pyLoad account credentials – A valid *username* and *password* to authenticate with pyLoad.
-  - The full URL of your pyLoad web interface, including the protocol (HTTP or HTTPS), hostname or IP address, port (pyLoad uses 8000 by default), and any path prefix if applicable.
+- 在 Home Assistant 的设置过程中，您将需要：
+  - pyLoad 账户凭据 – 用于向 pyLoad 进行身份验证的有效*用户名*和*密码*。
+  - pyLoad Web 界面的完整 URL，包括协议（HTTP 或 HTTPS）、主机名或 IP 地址、端口（pyLoad 默认使用 8000），以及适用的路径前缀。
 
 {% note %}
 
-The account used for integration must either be an admin account or one with at least the following permissions: `DELETE`, `STATUS`, `LIST`, and `MODIFY`. You can set up and manage users and permissions under **Settings -> Users** in the pyLoad web interface.
+用于集成的账户必须是管理员账户，或至少具有以下权限：`DELETE`、`STATUS`、`LIST` 和 `MODIFY`。您可以在 pyLoad Web 界面的 **Settings -> Users** 下设置和管理用户及权限。
 
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 URL:
-  description: "The full URL of the pyLoad web interface, including the protocol (HTTP or HTTPS), hostname or IP address, port, and any path prefix if applicable. Example: `https://example.com:8000/path`"
+  description: "pyLoad Web 界面的完整 URL，包括协议（HTTP 或 HTTPS）、主机名或 IP 地址、端口，以及适用的路径前缀。示例：`https://example.com:8000/path`"
 Verify SSL certificate:
-  description: "If checked, the SSL certificate will be validated to ensure a secure connection."
+  description: "如果勾选，将验证 SSL 证书以确保连接安全。"
 API key:
-  description: "The API key to authenticato with the pyLoad API."
+  description: "用于向 pyLoad API 进行身份验证的 API 密钥。"
 Username [Deprecated]:
-  description: "The username used to access the pyLoad instance. No longer supported with pyLoad 0.5.0b3.dev97 or later."
+  description: "用于访问 pyLoad 实例的用户名。pyLoad 0.5.0b3.dev97 或更高版本不再支持。"
 Password [Deprecated]:
-  description: "The password associated with the pyLoad account. No longer supported with pyLoad 0.5.0b3.dev97 or later."
+  description: "与 pyLoad 账户关联的密码。pyLoad 0.5.0b3.dev97 或更高版本不再支持。"
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-- **Speed**: Monitors the current download speed.
-- **Active downloads**: Indicates the number of files pyLoad is actively downloading
-- **Downloads in queue**: Shows the number of downloads currently in the queue.
-- **Finished downloads**: Indicates the number of completed downloads.
-- **Free space**: Shows the available disk space in the download directory.
+- **Speed**：监控当前下载速度。
+- **Active downloads**：指示 pyLoad 正在主动下载的文件数量
+- **Downloads in queue**：显示当前队列中的下载数量。
+- **Finished downloads**：指示已完成的下载数量。
+- **Free space**：显示下载目录中的可用磁盘空间。
 
-## Buttons
+## 按钮
 
-- **Abort all running downloads**: Aborts all currently running downloads.
-- **Delete finished files/packages**: Deletes all finished files and packages.
-- **Restart all failed files/packages**: Restarts all failed downloads.
-- **Restart pyLoad core**: Restarts the pyLoad core.
+- **Abort all running downloads**：中止所有当前正在运行的下载。
+- **Delete finished files/packages**：删除所有已完成的文件和包。
+- **Restart all failed files/packages**：重启所有失败的下载。
+- **Restart pyLoad core**：重启 pyLoad 核心。
 
-## Switches
+## 开关
 
-- **Pause/Resume Queue**: Pauses or resumes the download queue. When paused, active downloads will continue, but new downloads in the queue will not start.
-- **Auto-reconnect**: If configured, enables pyLoad to automatically reconnect the internet connection.
+- **Pause/Resume Queue**：暂停或恢复下载队列。暂停时，活动下载将继续，但队列中的新下载不会开始。
+- **Auto-reconnect**：如果已配置，则使 pyLoad 能够自动重新连接互联网。
 
-## Automations
+## 自动化
 
-Get started with these example {% term automations %}.
+通过这些示例 {% term automations %} 开始使用。
 
-### Pause downloads when disk space is low
+### 磁盘空间不足时暂停下载
 
-This automation will pause new downloads when your available disk space falls below 5 GB.
+当您的可用磁盘空间低于 5 GB 时，此自动化将暂停新下载。
 
 {% details "Example YAML configuration" %}
 
@@ -100,9 +100,9 @@ mode: single
 
 {% enddetails %}
 
-### Halt pyLoad downloads when watching Netflix
+### 观看 Netflix 时暂停 pyLoad 下载
 
-This automation halts all active pyLoad downloads when watching Netflix on your media player.
+当您在媒体播放器上观看 Netflix 时，此自动化会暂停所有活动的 pyLoad 下载。
 
 {% details "Example YAML configuration" %}
 
@@ -130,21 +130,21 @@ mode: single
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} your **pyLoad** instance every 20 seconds. If you prefer a different update frequency, you can define a **custom polling interval** — see [Defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) for details.
+此集成每 20 秒 {% term polling polls %} 一次您的 **pyLoad** 实例。如果您希望使用不同的更新频率，可以定义**自定义轮询间隔** — 详情请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
 
-## Known limitations
+## 已知限制
 
-- **Paused downloads**: When the download queue is paused, active downloads will continue, but new downloads in the queue will not start until the queue is resumed.
-- **Halt all downloads**: To completely halt downloading, use the `Abort all running downloads` action. The `Restart failed files/packages` action will also resume any aborted downloads.
+- **已暂停的下载**：当下载队列暂停时，活动下载将继续，但队列中的新下载在队列恢复之前不会开始。
+- **停止所有下载**：要完全停止下载，请使用 `Abort all running downloads` 动作。`Restart failed files/packages` 动作也会恢复任何已中止的下载。
 
-## Troubleshooting
+## 故障排除
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs, stop the debug logging again (*download of debug log file will start automatically*). Further, if still possible, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+此集成可以通过以下步骤移除：
 
 {% include integrations/remove_device_service.md %}

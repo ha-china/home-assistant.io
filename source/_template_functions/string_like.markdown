@@ -1,7 +1,7 @@
 ---
-title: "Test if string-like: string_like"
+title: "测试类字符串：string_like"
 function_name: "string_like"
-description: "Tests whether a value is a string, bytes, or bytearray."
+description: "测试一个值是否为字符串、bytes 或 bytearray。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `string_like` test checks whether a value is a string or a string-like object. It returns `true` for strings, bytes, and bytearrays, and `false` for everything else, including lists, numbers, and dictionaries.
+`string_like` 测试用于检查一个值是否为字符串或类字符串对象。对于字符串、bytes 和 bytearray，它返回 `true`；对于其他所有内容（包括列表、数字和字典），它返回 `false`。
 
-The built-in [`string`](/template-functions/string_test/) test only matches text strings. Strings, bytes, and bytearrays are all iterable, so the [`iterable`](/template-functions/iterable/) test returns `true` for them as well. Use `string_like` when you want to tell these text-like values apart from collections, such as lists and tuples.
+内置的 [`string`](/template-functions/string_test/) 测试只匹配文本字符串。字符串、bytes 和 bytearray 都是可迭代的，因此 [`iterable`](/template-functions/iterable/) 测试对它们同样返回 `true`。当您想将这些类文本的值与列表、元组等集合区分开时，请使用 `string_like`。
 
 {% include template_functions/usage.md %}
 
@@ -38,31 +38,31 @@ string_like(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a string, bytes, or bytearray.
+    要测试的值。如果该值是字符串、bytes 或 bytearray，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Strings, bytes, and bytearrays pass. The built-in [`string`](https://www.home-assistant.io/template-functions/string_test/) test only passes for strings.
-- Numbers, lists, tuples, sets, and dictionaries do not pass.
-- To find collections only, combine this test with `iterable`: `value is iterable and value is not string_like`.
+- 字符串、bytes 和 bytearray 会通过测试。内置的 [`string`](https://www.home-assistant.io/template-functions/string_test/) 测试仅对字符串通过。
+- 数字、列表、元组、集合和字典不会通过测试。
+- 若要仅查找集合，可将此测试与 `iterable` 结合使用：`value is iterable and value is not string_like`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish text-like values from other values
+### 区分类文本的值与其他值
 
-Check whether a value is a string or bytes rather than a list or number.
+检查一个值是字符串或 bytes，而不是列表或数字。
 
 {% example %}
 template: |
@@ -78,9 +78,9 @@ output: |
   false
 {% endexample %}
 
-### Find collections but not text
+### 查找集合但排除文本
 
-Strings are iterable, so `iterable` alone also matches them. Exclude them with `is not string_like`.
+字符串是可迭代的，因此仅使用 `iterable` 也会匹配它们。请使用 `is not string_like` 将它们排除。
 
 {% example %}
 template: |

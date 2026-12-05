@@ -1,33 +1,33 @@
 ---
-title: "To-do item removed"
+title: "待办事项已移除"
 trigger: todo.item_removed
 domain: todo
-description: "Triggers when one or more to-do items are removed from a list."
+description: "当一个或多个待办事项从列表中移除时触发。"
 related_triggers:
   - todo.item_added
   - todo.item_completed
 ---
 
-The **To-do item removed** trigger is useful when you want Home Assistant to react after an item disappears from a list. You can use it to notify someone, refresh a related routine, or keep another system in sync with your to-do list.
+当你希望 Home Assistant 在某个事项从列表中消失后做出反应时，**待办事项已移除**触发器（trigger）非常有用。你可以用它来通知某人、刷新相关的例行任务，或让另一个系统与你的待办事项列表保持同步。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the to-do list you want to watch. You can also select an area, floor, device, entity, or label if that target resolves to one or more to-do lists.
-5. From the triggers shown for that target, select **To-do item removed**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 选择你想要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要关注的待办事项列表。如果该目标解析为一个或多个待办事项列表，你也可以选择区域、楼层、设备、实体（entity）或标签。
+5. 从该目标显示的触发器中，选择 **待办事项已移除**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `todo.item_removed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `todo.item_removed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -36,44 +36,44 @@ trigger: |
     entity_id: todo.shopping_list
 {% endexample %}
 
-This fires every time an item is removed from `todo.shopping_list`.
+每当有事项从 `todo.shopping_list` 中移除时，它都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器做出反应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the to-do list.
-- `trigger.item_ids`: List of the unique IDs (`uid`) of the to-do items that were removed.
+- `trigger.entity_id`：待办事项列表的实体 ID。
+- `trigger.item_ids`：被移除的待办事项的唯一 ID（`uid`）列表。
 
-This trigger doesn't include the previous or new state of the to-do list. The removed items are no longer on the list, so only their IDs are available.
+此触发器不包含待办事项列表的先前状态或新状态。被移除的事项已不在列表中，因此只有它们的 ID 可用。
 
-For the data that all triggers include, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 背景知识
 
-- This trigger fires after Home Assistant removes one or more items from the targeted to-do list.
-- Changes to `unavailable` or `unknown` do not count as items being removed.
+- 此触发器在 Home Assistant 从目标待办事项列表中移除一个或多个事项之后触发。
+- 状态变为 `unavailable` 或 `unknown` 不算作事项被移除。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify the household when a shopping item is removed
+### 自动化：当购物事项被移除时通知全家人
 
-If you use a shared shopping list, this automation can let everyone know that an item was removed, which often means it has already been bought.
+如果你使用共享购物清单，此自动化可以让每个人知道某个事项已被移除，这通常意味着它已经被买好了。
 
-- **Trigger**: To-do item removed
-- **Target**: Shopping list
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：待办事项已移除
+- **目标**：购物清单
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a shopping item removal notification" %}
+{% details "购物事项移除通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -93,15 +93,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off a reminder light when an item is removed from the errands list
+### 自动化：当事项从差事列表中移除时关闭提醒灯
 
-If you use a light as a reminder that errands are still pending, this automation turns it off after an item is removed from the list.
+如果你用一盏灯来提醒还有差事未完成，此自动化会在某个事项从列表中移除后将其关闭。
 
-- **Trigger**: To-do item removed
-- **Target**: Errands list
-- **Action**: Turn off light
+- **触发器**：待办事项已移除
+- **目标**：差事列表
+- **动作**：关闭灯
 
-{% details "YAML example for turning off a reminder light" %}
+{% details "关闭提醒灯的 YAML 示例" %}
 
 {% example %}
 automation: |

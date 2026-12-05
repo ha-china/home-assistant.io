@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to enable the activity integration for Home Assistant.
+description: 有关如何为 Home Assistant 启用 Activity 集成的说明。
 ha_release: 0.7
 ha_domain: logbook
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Activity** {% term integration %} provides a different perspective on the history of your house by showing all the changes that happened to your house in reverse chronological order. It depends on the [Recorder](/integrations/recorder/) integration for storing the data. This means that if the Recorder integration is set up to use a database such as MySQL or PostgreSQL, the Activity integration uses that database instead of the default SQLite database.
+**Activity**（活动）{% term integration %} 通过按时间倒序显示家中发生的所有变化，为您提供了了解房屋历史的另一种视角。它依赖于 [Recorder](/integrations/recorder/) 集成来存储数据。这意味着如果 Recorder 集成被配置为使用 MySQL 或 PostgreSQL 等数据库，Activity 集成将使用该数据库而不是默认的 SQLite 数据库。
 
-The **Activity** integration also provides the [**Action history**](/docs/tools/dev-tools/#action-history-tab) tab under {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %}, which lists the actions that were performed and what performed them.
+**Activity** 集成还在 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %} 下提供了 [**动作历史**](/docs/tools/dev-tools/#action-history-tab) 标签页，其中列出了已执行的动作以及执行这些动作的对象。
 
-## Viewing activity in the Activity panel
+## 在 Activity 面板中查看活动
 
-The **Activity** panel shows recorded changes and events in your home, with the most recent events first. You can narrow it down to the areas, devices, or entities you are interested in.
+**Activity** 面板显示您家中记录的变化和事件，最新的事件排在最前面。您可以将其缩小到您感兴趣的特定区域、设备或实体。
 
-1. In the sidebar, select **Activity**.
-   - On a wide screen, the **Sources** pane opens on the left.
-   - On a narrow screen, such as a phone, select **Sources** {% icon "mdi:tune-variant" %} in the toolbar to open it.
-2. Optional: To see only part of your activity, in the **Sources** pane, select **Add target**, then select the floors, areas, devices, entities, or labels you want to see.
-3. Optional: To narrow down the activity further, use the filters below the targets. The filters also work without a target.
-   - **Type**: shows only activity of entities of the selected types. For example, select the **Motion** type under **Binary sensor** to see only motion activity.
-   - **Integrations**: shows only activity of entities that are provided by the selected integrations.
-   - **Triggered by**: shows only activity with the selected cause, such as a person, **Automations**, **Scripts**, or **Integrations**, like HomeKit or Google Home. If a change was made through a user account that is not linked to a person, it is listed under **Integrations**. Activity without a known cause is listed under **Other**.
-   - Home Assistant remembers your targets and filters the next time you open the panel. To remove all of them, select **Clear filter** {% icon "mdi:filter-variant-remove" %} at the top of the pane.
-4. To change the time period, select the date range in the toolbar.
-   - To move to the previous or next period, select the arrows next to the date range.
-5. Optional: In the top right corner, select **Menu** {% icon "mdi:dots-vertical" %} for more options:
-   - **Download data**: exports the activity that is currently shown in CSV format.
-   - **Reset**: removes your targets and filters and goes back to the default time period.
+1. 在侧边栏中，选择 **Activity**。
+   - 在宽屏幕上，**来源** 面板会在左侧打开。
+   - 在窄屏幕（如手机）上，选择工具栏中的 **来源** {% icon "mdi:tune-variant" %} 以打开它。
+2. 可选：要仅查看部分活动，请在 **来源** 面板中选择 **添加目标**，然后选择您想要查看的楼层、区域、设备、实体或标签。
+3. 可选：要进一步缩小活动范围，请使用目标下方的筛选器。即使没有目标，筛选器也能正常工作。
+   - **类型**：仅显示所选类型实体的活动。例如，在 **二进制传感器** 下选择 **运动** 类型，以仅查看运动活动。
+   - **集成**：仅显示由所选集成提供的实体的活动。
+   - **触发来源**：仅显示具有所选原因的活动，例如某个人、**自动化**、**脚本** 或 **集成**（如 HomeKit 或 Google Home）。如果某个更改是通过未与人员关联的用户账户进行的，它将被列在 **集成** 下。没有已知原因的活动会被列在 **其他** 下。
+   - Home Assistant 会记住您的目标和筛选器，以便下次打开面板时使用。要移除所有这些内容，请选择面板顶部的 **清除筛选** {% icon "mdi:filter-variant-remove" %}。
+4. 要更改时间段，请选择工具栏中的日期范围。
+   - 要移动到上一个或下一个时间段，请选择日期范围旁边的箭头。
+5. 可选：在右上角，选择 **菜单** {% icon "mdi:dots-vertical" %} 以获取更多选项：
+   - **下载数据**：以 CSV 格式导出当前显示的活动。
+   - **重置**：移除您的目标和筛选器，并返回默认时间段。
 
-## Configuration
+## 配置
 
-This integration is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your {% term "`configuration.yaml`" %} file. If that is the case, the following example shows you how to enable this integration manually, by adding it to your {% term "`configuration.yaml`" %} file:
+此集成默认处于启用状态，除非您已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何通过将其添加到您的 {% term "`configuration.yaml`" %} 文件中来手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,46 +41,46 @@ logbook:
 
 {% configuration %}
 exclude:
-  description: "Entities and domains to hide from the **Activity** panel. ([Configure filter](#configure-filter))"
+  description: "要从 **Activity** 面板中隐藏的实体和域。([配置筛选器](#configure-filter))"
   required: false
   type: map
   keys:
     entities:
-      description: The list of entity IDs to hide from the **Activity** panel.
+      description: 要从 **Activity** 面板中隐藏的实体 ID 列表。
       required: false
       type: list
     entity_globs:
-      description: The entities that match a listed pattern to hide from the **Activity** panel (for example, `sensor.weather_*`).
+      description: 匹配所列模式以从 **Activity** 面板中隐藏的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     domains:
-      description: The list of domains to hide from the **Activity** panel.
+      description: 要从 **Activity** 面板中隐藏的域列表。
       required: false
       type: list
 include:
-  description: "Entities and domains to show in the **Activity** panel. ([Configure filter](#configure-filter))"
+  description: "要在 **Activity** 面板中显示的实体和域。([配置筛选器](#configure-filter))"
   required: false
   type: map
   keys:
     entities:
-      description: The list of entity IDs to show in the **Activity** panel.
+      description: 要在 **Activity** 面板中显示的实体 ID 列表。
       required: false
       type: list
     entity_globs:
-      description: The entities that match a listed pattern to show in the **Activity** panel (for example, `sensor.weather_*`).
+      description: 匹配所列模式以在 **Activity** 面板中显示的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     domains:
-      description: The list of domains to show in the **Activity** panel.
+      description: 要在 **Activity** 面板中显示的域列表。
       required: false
       type: list
 {% endconfiguration %}
 
-## Configure filter
+## 配置筛选器
 
-To narrow down what you see in the **Activity** panel, use the **Sources** pane, as described in [Viewing activity in the Activity panel](#viewing-activity-in-the-activity-panel). If you want to hide some entities from the activity for all the users, all the time, you can set up a filter in your {% term "`configuration.yaml`" %} file.
+要缩小 **Activity** 面板中显示的内容范围，请使用 **来源** 面板，如 [在 Activity 面板中查看活动](#viewing-activity-in-the-activity-panel) 中所述。如果您想对所有用户、在所有时间都隐藏某些实体的活动，您可以在 {% term "`configuration.yaml`" %} 文件中设置筛选器。
 
-By default, the **Activity** panel uses the same filter as the [Recorder](/integrations/recorder/) integration. To limit which entities are shown in the **Activity** panel, use the `include` and `exclude` parameters.
+默认情况下，**Activity** 面板使用与 [Recorder](/integrations/recorder/) 集成相同的筛选器。要限制 **Activity** 面板中显示哪些实体，请使用 `include` 和 `exclude` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -98,9 +98,9 @@ logbook:
 
 {% include common-tasks/filters.md %}
 
-### Common filtering examples
+### 常见筛选示例
 
-To hide the activity of some entities or domains, add the `exclude` parameter:
+要隐藏某些实体或域的活动，请添加 `exclude` 参数：
 
 ```yaml
 # Example of excluding domains and entities from activity tracking (formerly called logbook)
@@ -115,7 +115,7 @@ logbook:
       - sun
 ```
 
-To see only the activity of specific entities or domains, use the `include` parameter:
+要仅查看特定实体或域的活动，请使用 `include` 参数：
 
 ```yaml
 # Example to show how to only track the activity of the listed domains and entities
@@ -127,9 +127,7 @@ logbook:
       - media_player
 ```
 
-You can also use the `include` list and filter out some entities or domains with
-an `exclude` list. Usually, this makes sense if you define domains on the include
-side and filter out some specific entities.
+您还可以使用 `include` 列表，并通过 `exclude` 列表过滤掉某些实体或域。通常，如果您在 include 一侧定义了域，并希望过滤掉其中一些特定实体，这种方式才有意义。
 
 ```yaml
 # Example of combining include and exclude configurations for activity tracking
@@ -147,27 +145,27 @@ logbook:
       - sensor.weather_*
 ```
 
-### Hiding entities and domains
+### 隐藏实体和域
 
-If you have `sensor.date` to show the current date in the UI, but you do not want to see its change every day in the **Activity** panel, you can hide it. To hide entities, add them to the `exclude` > `entities` list.
+如果您使用 `sensor.date` 在 UI 中显示当前日期，但不希望每天在 **Activity** 面板中看到它的变化，您可以将其隐藏。要隐藏实体，请将它们添加到 `exclude` > `entities` 列表中。
 
-To hide all activity of a whole domain, add it to the `exclude` > `domains` list. For example, if you use the `sun` domain only in automations, you might not want to see every sunrise and sunset in the **Activity** panel.
+要隐藏整个域的所有活动，请将其添加到 `exclude` > `domains` 列表中。例如，如果您仅在自动化中使用 `sun` 域，您可能不希望在 **Activity** 面板中看到每次日出和日落。
 
-Hidden entities still take up space in the database. To save space, exclude them in the [Recorder](/integrations/recorder/) integration instead.
+被隐藏的实体仍会占用数据库空间。为了节省空间，请在 [Recorder](/integrations/recorder/) 集成中将它们排除。
 
-### Custom entries
+### 自定义条目
 
-To add your own entries to the **Activity** panel, use the [**Log activity**](/actions/logbook.log/) action in an automation or a script.
+要在 **Activity** 面板中添加您自己的条目，请在自动化或脚本中使用 [**记录活动**](/actions/logbook.log/) 动作。
 
 {% important %}
-When calling the `logbook.log` action without a `domain` or `entity_id`, entries will be added with the `logbook` domain. Ensure that the `logbook` domain is not filtered away if you want these entries to appear in your **Activity** panel.
+在不带 `domain` 或 `entity_id` 的情况下调用 `logbook.log` 动作时，条目将以 `logbook` 域添加。如果您希望这些条目显示在您的 **Activity** 面板中，请确保 `logbook` 域未被筛选掉。
 {% endimportant %}
 
 {% note %}
-Some entities change so often that they would fill the **Activity** panel. Home Assistant does not show the activity of these entities:
+有些实体的变化非常频繁，以至于会填满 **Activity** 面板。Home Assistant 不会显示这些实体的活动：
 
-- Sensors that have a unit of measurement, a state class, or a numeric device class, such as temperature or power.
-- Counter, image, and proximity entities.
+- 具有测量单位、状态类（state class）或数值型设备类（device class）的传感器，例如温度或功率。
+- 计数器（counter）、图像（image）和接近（proximity）实体。
 
 {% endnote %}
 

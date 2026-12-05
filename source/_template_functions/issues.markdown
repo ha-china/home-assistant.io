@@ -1,7 +1,7 @@
 ---
-title: "Get all repair issues: issues"
+title: "获取所有修复问题：issues"
 function_name: "issues"
-description: "Returns all current repair issues in Home Assistant, including ignored ones."
+description: "返回 Home Assistant 中所有当前的修复问题，包括已忽略的问题。"
 available_as:
   - function
 category: repairs
@@ -13,9 +13,9 @@ related_functions:
   - issue
 ---
 
-The `issues` template function returns all current repair issues in Home Assistant. Repair issues are problems that Home Assistant has detected and flagged for your attention, such as deprecated integrations, configuration errors, or devices that need manual intervention. The result is a dictionary where each key is a `(domain, issue_id)` tuple and each value is a dictionary with the details of that issue.
+`issues` 模板函数返回 Home Assistant 中所有当前的修复问题。修复问题是 Home Assistant 检测到并标记为需要你注意的问题，例如已弃用的集成、配置错误或需要手动干预的设备。结果是一个字典，其中每个键都是一个 `(domain, issue_id)` 元组，每个值都是包含该问题详细信息的字典。
 
-This is useful for building dashboard cards or {% term automations %} that monitor the health of your Home Assistant installation. For example, you might want to display a count of repair issues on your dashboard, send a {% term notification %} when new issues appear, or create a template sensor that tracks whether any repairs are waiting for you.
+这对于构建用于监控 Home Assistant 安装健康状况的仪表盘卡片或 {% term automations %} 很有用。例如，你可能想在仪表盘上显示修复问题的数量，在新问题出现时发送 {% term notification %}，或创建一个模板传感器来跟踪是否有任何修复问题在等待你处理。
 
 {% include template_functions/usage.md %}
 
@@ -31,49 +31,49 @@ output: "3"
 issues() -> dict[tuple[str, str], dict[str, Any]]
 ```
 
-### Function parameters
+### 函数参数
 
-This function takes no parameters. It returns all current repair issues.
+此函数不接受任何参数。它会返回所有当前的修复问题。
 
-## Understanding repair issues
+## 了解修复问题
 
-Repair issues are created by {% term integrations %} when they detect a problem that needs your attention. This function returns the same issues you see in {% my repairs title="**Settings** > **System** > **Repairs**" %}, including the ones you ignored. Every issue contains these keys:
+修复问题由 {% term integrations %} 在检测到需要你注意的问题时创建。此函数返回你在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中看到的相同问题，包括你已忽略的问题。每个问题都包含以下键：
 
-- `domain`: The integration that created the issue.
-- `issue_id`: The unique identifier for the issue within the domain.
-- `created`: When the issue was first raised, as an ISO 8601 timestamp string.
-- `dismissed_version`: The Home Assistant version in which you ignored the issue, or `None` if you haven't ignored it.
-- `config_entry_id`: The ID of the integration entry that raised the issue, or `None` if the issue isn't tied to an entry.
-- `is_persistent`: Whether Home Assistant keeps the issue across restarts.
+- `domain`：创建该问题的集成。
+- `issue_id`：该问题在所属域内的唯一标识符。
+- `created`：问题首次出现的时间，为 ISO 8601 时间戳字符串。
+- `dismissed_version`：你忽略该问题时所处的 Home Assistant 版本；如果你尚未忽略它，则为 `None`。
+- `config_entry_id`：提出该问题的集成条目的 ID；如果该问题未关联到条目，则为 `None`。
+- `is_persistent`：Home Assistant 是否会在重启后保留该问题。
 
-Most issues are not persistent. Only persistent issues (where `is_persistent` is `true`) also include details like `severity`, `translation_key`, `translation_placeholders`, `learn_more_url`, and `breaks_in_ha_version`. When `severity` is present, it is `critical`, `error`, or `warning`. The Repairs page shows a severity for every issue, but templates only get `severity` for persistent issues.
+大多数问题不是持久性的。只有持久性问题（其中 `is_persistent` 为 `true`）还包含诸如 `severity`、`translation_key`、`translation_placeholders`、`learn_more_url` 和 `breaks_in_ha_version` 之类的详细信息。当 `severity` 存在时，其值为 `critical`、`error` 或 `warning`。Repairs 页面会为每个问题显示严重级别，但模板只能获取持久性问题的 `severity`。
 
 {% example %}
 template: |
   {% for issue in issues().values() %}
     {{ issue.domain }}: {{ issue.issue_id }}
   {% endfor %}
-title: List all issues
+title: 列出所有问题
 type: string
 output: |
   backup: automatic_backup_failed
   zwave_js: invalid_server_version
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Returns a dictionary keyed by a `(domain, issue_id)` tuple, not a plain list.
-- Issues you ignored are included. An ignored issue has a `dismissed_version`, so filter on that key if you only care about issues you haven't ignored.
-- Issues from integration entries you disabled are not included.
-- Details like `severity` are only available for persistent issues, so filtering on `severity` skips most issues.
+- 返回一个以 `(domain, issue_id)` 元组为键的字典，而不是普通列表。
+- 你已忽略的问题也会包含在内。已忽略的问题具有 `dismissed_version`，因此如果你只关心尚未忽略的问题，请按该键进行过滤。
+- 来自你已禁用的集成条目的问题不会包含在内。
+- 诸如 `severity` 之类的详细信息仅适用于持久性问题，因此按 `severity` 过滤会跳过大多数问题。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count all issues
+### 统计所有问题
 
-Display the total number of repair issues on a dashboard, including the ones you ignored.
+在仪表盘上显示修复问题的总数，包括你已忽略的问题。
 
 {% example %}
 template: |
@@ -83,9 +83,9 @@ type: string
 output: "3 repair issues"
 {% endexample %}
 
-### Skip ignored issues
+### 跳过已忽略的问题
 
-Count only the issues you haven't ignored.
+仅统计你尚未忽略的问题。
 
 {% example %}
 template: |
@@ -96,6 +96,7 @@ template: |
   {% else %}
     All clear
   {% endif %}
+title: 跳过已忽略的问题
 type: string
 output: "2 open issues"
 {% endexample %}

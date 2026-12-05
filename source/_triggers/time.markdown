@@ -1,40 +1,40 @@
 ---
-title: "Time"
+title: "时间"
 trigger: time
 domain: homeassistant
-description: "Triggers at a specific time, or from a date/time helper or timestamp-style sensor."
+description: "在特定时间，或根据日期/时间辅助元素或时间戳样式的传感器触发。"
 related_triggers:
   - time_pattern
   - state
 ---
 
-The **Time** trigger is useful when you want an automation to run at a specific time. Use it for daily routines, date-based reminders, or automations that follow a helper or a timestamp sensor.
+当您希望自动化在特定时间运行时，**时间**触发器非常有用。它适用于日常例程、基于日期的提醒，或跟随辅助元素（helper）或时间戳传感器的自动化。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the type of trigger to add.
-5. Select **Time**.
-6. Choose a fixed time, or select a date/time helper or timestamp sensor.
-7. Optional: Under **Days of the Week**, limit the trigger to specific days.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要添加的触发器类型。
+5. 选择**时间**。
+6. 选择一个固定时间，或选择一个日期/时间辅助元素或时间戳传感器。
+7. 可选：在**星期几**下，将触发器限制为特定的几天。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 At time:
-  description: The time or time-based entity that Home Assistant should use.
+  description: Home Assistant 应使用的时间或基于时间的实体。
 Days of the Week:
-  description: Optional weekday filter.
+  description: 可选的星期几过滤条件。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: time`. A basic example looks like this:
+在 YAML 中，使用 `trigger: time`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -42,66 +42,66 @@ trigger: |
   at: "07:00:00"
 {% endexample %}
 
-This runs every day at 7:00 AM.
+这会在每天早上 7:00 运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `time`.
+  description: 触发器类型。对于此触发器，使用 `time`。
   required: true
   type: string
 at:
-  description: The time to trigger at. You can use a time string, an `input_datetime` entity, a timestamp sensor, a mapping with `entity_id` and `offset`, a limited template, or a list.
+  description: 触发的时间。您可以使用时间字符串、`input_datetime` 实体、时间戳传感器、包含 `entity_id` 和 `offset` 的映射、受限模板，或一个列表。
   required: true
   type: string
 weekday:
-  description: Optional weekday filter, using `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, or `sun`.
+  description: 可选的星期几过滤条件，使用 `mon`、`tue`、`wed`、`thu`、`fri`、`sat` 或 `sun`。
   required: false
   type: string
 {% endoptions_yaml %}
 
-In YAML, `at` supports a fixed time string, an [`input_datetime`](/integrations/input_datetime/), a timestamp sensor, a mapping with `entity_id` and `offset`, a limited template, or a list that mixes those formats.
+在 YAML 中，`at` 支持固定时间字符串、[`input_datetime`](/integrations/input_datetime/)、时间戳传感器、包含 `entity_id` 和 `offset` 的映射、受限模板，或混合这些格式的列表。
 
-For a fixed time string, use `HH:MM` or `HH:MM:SS`. If you omit seconds, Home Assistant uses `:00`.
+对于固定时间字符串，请使用 `HH:MM` 或 `HH:MM:SS`。如果省略秒，Home Assistant 会使用 `:00`。
 
-When you use an [`input_datetime`](/integrations/input_datetime/), the trigger behavior depends on how that helper is configured:
+当您使用 [`input_datetime`](/integrations/input_datetime/) 时，触发器的行为取决于该辅助元素的配置方式：
 
-- A time-only helper fires every day at that time.
-- A date-only helper fires once at midnight on that date.
-- A helper with both date and time fires once at that date and time.
+- 仅时间的辅助元素会在每天的该时间触发。
+- 仅日期的辅助元素会在该日期的午夜触发一次。
+- 同时包含日期和时间的辅助元素会在该日期和时间触发一次。
 
-When you use a timestamp sensor with `entity_id` and `offset`, Home Assistant adds the offset to that sensor time. Use a negative offset to run before the sensor time.
+当您使用带有 `entity_id` 和 `offset` 的时间戳传感器时，Home Assistant 会将偏移量加到该传感器的时间上。使用负偏移量可以在传感器时间之前运行。
 
-You can also provide more than one value in `at`. A YAML list can combine fixed times, helpers, timestamp sensors, and entity-plus-offset mappings.
+您还可以在 `at` 中提供多个值。YAML 列表可以组合固定时间、辅助元素、时间戳传感器以及实体加偏移量的映射。
 
-[Limited templates](/docs/templating/limited-templates/) are also supported in `at`. Home Assistant evaluates them when the trigger is set up.
+`at` 中也支持[受限模板](/docs/templating/limited-templates/)。Home Assistant 会在触发器设置时对它们进行求值。
 
-The `weekday` option accepts one weekday such as `mon` or a list of weekdays. It works with all supported `at` formats, including `input_datetime` entities.
+`weekday` 选项接受单个星期几（如 `mon`）或星期几的列表。它适用于所有受支持的 `at` 格式，包括 `input_datetime` 实体。
 
-## Good to know
+## 背景知识
 
-- You can use a fixed time, a date/time helper, or a timestamp-style sensor.
-- If the source entity is `unknown` or `unavailable`, the trigger waits until it has a valid value again.
-- YAML also supports multiple `at` values in one trigger.
-- With entity-based times, a positive offset may never fire if the source entity updates before the offset is reached.
+- 您可以使用固定时间、日期/时间辅助元素或时间戳样式的传感器。
+- 如果源实体的状态为 `unknown` 或 `unavailable`，触发器会等待直到它再次具有有效值。
+- YAML 还支持在一个触发器中使用多个 `at` 值。
+- 对于基于实体的时间，如果源实体在偏移量到达之前更新，则正偏移量可能永远不会触发。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, set the trigger a few minutes into the future or use a helper you can adjust from the UI.
+对于此触发器，没有可更改的目标实体。要测试它，请将触发器设置为未来几分钟，或使用一个可以从 UI 中调整的辅助元素。
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a light at 7:00 AM on weekdays
+### 自动化：在工作日早上 7:00 打开灯
 
-If you want a simple weekday routine, this automation turns on a light every weekday morning.
+如果您想要一个简单的工作日例程，此自动化会在每个工作日的早晨打开一盏灯。
 
-- **Trigger**: Time
-  - **At time**: `07:00:00`
-  - **Days of the Week**: Monday through Friday
-- **Action**: Turn on light
+- **触发器**：时间
+  - **时间**：`07:00:00`
+  - **星期几**：周一至周五
+- **动作**：打开灯
 
-{% details "YAML example for a weekday light schedule" %}
+{% details "工作日灯光计划的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -123,16 +123,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder when a helper time is reached
+### 自动化：当辅助元素的时间到达时发送提醒
 
-If you store a reminder time in a {% term helper %}, this automation can notify you when that time is reached. The helper must be created separately.
+如果您在 {% term helper %} 中存储了提醒时间，此自动化可以在该时间到达时通知您。该辅助元素必须单独创建。
 
-- **Trigger**: Time
-  - **At time**: Reminder helper
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **时间**：提醒辅助元素
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a reminder based on a helper" %}
+{% details "基于辅助元素的提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

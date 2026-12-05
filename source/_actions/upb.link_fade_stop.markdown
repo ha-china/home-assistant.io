@@ -1,35 +1,35 @@
 ---
-title: "Stop link fade"
+title: "停止链接淡入淡出"
 action: upb.link_fade_stop
 domain: upb
-description: "Stops a running fade or transition on a UPB scene."
+description: "停止 UPB 场景上正在运行的淡入淡出或过渡。"
 related_actions:
   - upb.link_fade_start
   - upb.link_goto
   - upb.link_deactivate
 ---
 
-Use this action to stop a UPB scene while it transitions from one brightness to another. It stops either a fade or a transition.
+使用此动作在 UPB 场景从一个亮度过渡到另一个亮度时将其停止。它可以停止淡入淡出（fade）或过渡（transition）。
 
 {% include actions/ui_header.md %}
 
-To stop a scene fade from an automation or a script:
+要在自动化或脚本中停止场景淡入淡出：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your UPB scene.
-6. From the actions shown for that target, under **Universal Powerline Bus (UPB)**, select **Stop link fade**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您的 UPB 场景。
+6. 在该目标显示的动作中，在 **Universal Powerline Bus (UPB)** 下，选择 **Stop link fade**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `upb.link_fade_stop`. A basic example looks like this:
+在 YAML 中，此动作写作 `upb.link_fade_stop`。一个基本示例如下：
 
 {% example %}
 action: |

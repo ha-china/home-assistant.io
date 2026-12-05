@@ -1,7 +1,7 @@
 ---
-title: "Remove duplicate values: unique"
+title: "移除重复值：unique"
 function_name: "unique"
-description: "Removes duplicate values from a list, keeping only unique items."
+description: "从列表中移除重复值，仅保留唯一项。"
 available_as:
   - filter
 category: collection
@@ -15,9 +15,9 @@ related_functions:
   - groupby
 ---
 
-The `unique` filter removes duplicate values from a list, keeping only the first occurrence of each value. Unlike converting to a [`set`](/template-functions/set/), the `unique` filter preserves the original order of items. You can also deduplicate based on a specific attribute of each item.
+`unique` 过滤器从列表中移除重复值，仅保留每个值的第一次出现。与转换为 [`set`](/template-functions/set/) 不同，`unique` 过滤器会保留条目的原始顺序。你还可以基于每个条目的特定属性进行去重。
 
-This is useful when you have a list that may contain duplicates and you want to remove them while keeping the order intact. For example, you might collect states from multiple {% term entities %} and want to know the distinct states that exist, or you might merge multiple lists of {% term devices %} and need to eliminate duplicates. The `attribute` parameter is especially helpful when working with lists of objects, letting you deduplicate by a specific property.
+当你有一个可能包含重复项的列表，并希望在保持顺序不变的情况下移除重复项时，这非常有用。例如，你可能从多个 {% term entities %} 收集状态，想知道存在哪些不同的状态；或者你可能合并多个 {% term devices %} 列表，需要消除重复项。`attribute` 参数在处理对象列表时尤其有用，可以让你按特定属性去重。
 
 {% include template_functions/usage.md %}
 
@@ -37,32 +37,32 @@ unique(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list to remove duplicates from.
+    要移除重复项的列表。
   required: true
   type: list
 case_sensitive:
   description: >
-    If `true`, "On" and "on" are treated as different values. Defaults to `false`.
+    如果为 `true`，"On" 和 "on" 将被视为不同的值。默认为 `false`。
   required: false
   default: "false"
   type: boolean
 attribute:
   description: >
-    Deduplicate based on this attribute of each item. Only the first item with each unique attribute value is kept.
+    基于每个条目的此属性进行去重。仅保留每个唯一属性值的第一个条目。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Unique by attribute
+## 按属性去重
 
-Deduplicate a list of objects based on a specific attribute, keeping only the first object with each unique attribute value.
+基于特定属性对对象列表进行去重，仅保留每个唯一属性值的第一个对象。
 
 {% example %}
 template: |
@@ -72,24 +72,24 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: One sensor per unique state value
+title: 每个唯一状态值对应一个传感器
 type: list
 output: '["sensor.kitchen_temp", "sensor.bedroom_temp"]'
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Unlike Python's standard behavior, this filter is case-insensitive by default. Pass `case_sensitive=true` if you want `"On"` and `"on"` treated as different values.
-- Returns a generator, so pipe the result through [`list`](/template-functions/list/) if you need to loop over it more than once or display it directly.
-- The first occurrence of each value wins, preserving the original list order.
+- 与 Python 的标准行为不同，此过滤器默认不区分大小写。如果你希望 `"On"` 和 `"on"` 被视为不同的值，请传入 `case_sensitive=true`。
+- 返回一个生成器，因此如果你需要多次遍历结果或直接显示它，请将结果通过 [`list`](/template-functions/list/) 进行管道处理。
+- 每个值的第一次出现优先，保留列表的原始顺序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find distinct states across entities
+### 查找实体间的不同状态
 
-Get the unique state values from a group of entities.
+从一组实体中获取唯一的状态值。
 
 {% example %}
 template: |
@@ -103,9 +103,9 @@ type: list
 output: '["on", "off"]'
 {% endexample %}
 
-### Deduplicate a merged list
+### 对合并后的列表去重
 
-When combining entities from multiple sources, remove any that appear more than once.
+合并来自多个来源的实体时，移除出现多次的实体。
 
 {% example %}
 template: |
@@ -116,9 +116,9 @@ type: list
 output: '["light.kitchen", "light.bedroom", "light.hall", "light.porch"]'
 {% endexample %}
 
-### Case-sensitive deduplication
+### 区分大小写的去重
 
-By default, `unique` is case-insensitive. Use `case_sensitive=true` to treat different cases as distinct values.
+默认情况下，`unique` 不区分大小写。使用 `case_sensitive=true` 将不同的大小写视为不同的值。
 
 {% example %}
 template: |

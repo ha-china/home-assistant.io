@@ -1,43 +1,43 @@
 ---
-title: "Battery is not low"
+title: "电池电量不低"
 condition: battery.is_not_low
 domain: battery
-description: "Tests if one or more batteries are not reporting a low charge."
+description: "测试一个或多个电池是否未报告电量过低。"
 related_conditions:
   - battery.is_low
   - battery.is_level
   - battery.is_charging
 ---
 
-The **Battery is not low** condition passes when a battery-powered device is not reporting a low battery. Many devices, like door sensors, smoke detectors, and remote controls, expose a dedicated low-battery indicator that flips on once the charge drops past the manufacturer's threshold. Use **Battery is not low** to confirm a device still has enough power before running an automation, for example to only start a scheduled test when every sensor is in good shape.
+当电池供电设备未报告电池电量过低时，**电池电量不低**条件通过。许多设备（例如门传感器、烟雾探测器和遥控器）会提供一个专用的低电量指示器，一旦电量低于制造商设定的阈值，该指示器就会打开。在运行自动化之前，可以使用**电池电量不低**确认设备仍有足够的电量，例如仅当所有传感器状态良好时才启动按计划进行的测试。
 
-For a visual overview of all battery statuses, open the {% my maintenance title="**Maintenance** dashboard" %}.
+要查看所有电池状态的可视化概览，请打开 {% my maintenance title="**维护**仪表盘" %}。
 
 {% include conditions/ui_header.md %}
 
-To use **Battery is not low** in an automation:
+要在自动化中使用**电池电量不低**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your battery-powered device is in (like your hallway or garden). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Battery is not low**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple devices are targeted.
-7. Under **For at least**, set how long the device must have been reporting a normal battery before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择电池供电设备所在的区域（例如走廊或花园）。你也可以选择设备、特定实体或标签。
+5. 在该目标显示的条件中，选择**电池电量不低**。
+6. 在**条件通过如果**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制当目标包含多个设备时该检查的行为方式。
+7. 在**至少持续**下，设置设备必须持续报告正常电池状态多长时间后条件才通过。将其保留为零即可立即通过。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple devices are targeted, controls how results combine. Pick **Any** to pass if at least one targeted device is not reporting a low battery, or **All** to pass only when every targeted device is not reporting a low battery. Default is **Any**.
+  description: 当目标包含多个设备时，控制结果的合并方式。选择**任意**，只要至少一个目标设备未报告电池电量过低即通过；选择**全部**，仅当所有目标设备都未报告电池电量过低时才通过。默认值为**任意**。
 For at least:
-  description: How long the device must have been continuously reporting a normal battery before the condition passes. Default is `0` (passes immediately).
+  description: 设备必须持续报告正常电池状态多长时间后条件才通过。默认值为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Battery is not low** is referred to as `battery.is_not_low`. A basic example looks like this:
+在 YAML 中，**电池电量不低**称为 `battery.is_not_low`。基本示例如下：
 
 {% example %}
 condition: |
@@ -46,20 +46,20 @@ condition: |
     entity_id: binary_sensor.front_door_sensor_battery_low
 {% endexample %}
 
-This passes when the front door sensor is not reporting a low battery.
+当前门传感器未报告电池电量过低时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple devices are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标包含多个设备时，控制结果的合并方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the device must have been continuously reporting a normal battery before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    设备必须持续报告正常电池状态多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,31 +69,31 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a binary sensor with the `battery` device class.
-- The device must expose a low-battery indicator.
-- Low-battery binary sensors are typically separate entities from the battery percentage sensor and only report `on` (low) or `off` (normal).
-- If your device reports only a battery percentage, use [Battery level](/conditions/battery.is_level/) with a percentage threshold instead.
+- 目标必须是设备类别为 `battery` 的二进制传感器。
+- 设备必须提供低电量指示器。
+- 低电量二进制传感器通常是与电池百分比传感器分开的实体，并且仅报告 `on`（电量低）或 `off`（正常）。
+- 如果你的设备仅报告电池百分比，请改用[电池电量水平](/conditions/battery.is_level/)并设置百分比阈值。
 {% include conditions/unavailable_targets.md entities="devices" %}
-- To check the opposite state, use [Battery is low](/conditions/battery.is_low/).
-- For an overview of the status of your battery {% term entities %}, open the [**Maintenance** dashboard](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default). This dashboard allows you to quickly see which batteries need replacing.
+- 要检查相反状态，请使用[电池电量低](/conditions/battery.is_low/)。
+- 要概览电池{% term entities %}的状态，请打开[**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only run a smoke detector test when every battery is healthy
+### 自动化：仅当所有电池状态正常时运行烟雾探测器测试
 
-This automation runs a monthly smoke detector test, but only when all detectors report a normal battery. If any is low, the test is skipped so you can replace the battery first.
+此自动化每月运行一次烟雾探测器测试，但仅当所有探测器都报告电池状态正常时才运行。如果任一探测器电量过低，则跳过测试，以便你先更换电池。
 
-- **Trigger**: Time: First day of the month at 10:00
-- **Condition**: Battery is not low
-  - **Target**: Smoke detector batteries
-  - **Condition passes if**: All
-- **Action**: Run smoke detector test script
+- **触发器**：时间：每月第一天 10:00
+- **条件**：电池电量不低
+  - **目标**：烟雾探测器电池
+  - **条件通过如果**：全部
+- **动作**：运行烟雾探测器测试脚本
 
-{% details "YAML example for a battery-aware monthly test" %}
+{% details "感知电池状态的每月测试的 YAML 示例" %}
 
 {% example %}
 automation: |

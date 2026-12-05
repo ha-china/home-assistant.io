@@ -1,13 +1,13 @@
 ---
-description: Instructions on how to set up text entities within Home Assistant.
+description: 有关如何在 Home Assistant 中设置文本实体的说明。
 ha_release: '2022.12'
 ha_domain: text
 ---
 
-The **Text** {% term integration %} is built for the controlling and monitoring of text values on devices.
+**Text** {% term integration %}（集成）用于控制和监控设备上的文本值。
 
 {% include integrations/building_block_integration.md %}
 
-If you are looking for a way to create a text entity, please take a look at the [Text helper](/integrations/input_text).
+如果您正在寻找创建文本实体的方法，请查看 [Text 辅助元素](/integrations/input_text)。
 
 {% include integrations/triggers_conditions_actions.md %}

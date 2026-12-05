@@ -1,33 +1,33 @@
 ---
-title: "Reset filter lifetime"
+title: "重置滤芯寿命"
 action: wemo.reset_filter_life
 domain: wemo
-description: "Resets the filter life of a WeMo humidifier to 100%."
+description: "将 WeMo 加湿器的滤芯寿命重置为 100%。"
 related_actions:
   - wemo.set_humidity
 ---
 
-Use this action to reset the filter lifetime of a Belkin WeMo (Holmes) Smart Humidifier back to 100%. Run it after you replace the filter on your humidifier.
+使用此操作将 Belkin WeMo（Holmes）智能加湿器的滤芯寿命重置回 100%。在更换加湿器滤芯后运行此操作。
 
 {% include actions/ui_header.md %}
 
-To reset the filter life from an automation or a script:
+要在自动化（automation）或脚本（script）中重置滤芯寿命：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to control.
-6. From the actions shown for that target, under **Belkin WeMo**, select **Reset filter lifetime**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的设备。在 **By target** 下（参见 [Targets](#targets)），选择您想要控制的加湿器。
+6. 在该目标显示的动作中，在 **Belkin WeMo** 下，选择 **Reset filter lifetime**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此操作除目标外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wemo.reset_filter_life`. A basic example looks like this:
+在 YAML 中，此操作写作 `wemo.reset_filter_life`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -36,17 +36,17 @@ action: |
     entity_id: fan.bedroom_humidifier
 {% endexample %}
 
-This resets the filter life of `fan.bedroom_humidifier` to 100%.
+这会将 `fan.bedroom_humidifier` 的滤芯寿命重置为 100%。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此操作除目标外没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="fan" %}
 
-## Good to know
+## 了解更多
 
-- Run this action only after you physically replace the filter, so the reported filter life stays accurate.
+- 仅在您实际更换滤芯之后才运行此操作，以确保显示的滤芯寿命保持准确。
 
 {% include actions/try_it.md %}
 

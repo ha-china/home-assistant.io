@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate your Sensoterra probes with Home Assistant.
+description: 关于如何将您的 Sensoterra 探针与 Home Assistant 集成的说明。
 ha_release: '2024.10'
 ha_domain: sensoterra
 ---
 
-This {% term integration %} communicates with your [Sensoterra](https://sensoterra.com) soil moisture probes using the public [Sensoterra Customer API](https://monitor.sensoterra.com/api/v3/) via HTTPS.
+此{% term integration %}通过 HTTPS 使用公开的 [Sensoterra Customer API](https://monitor.sensoterra.com/api/v3/) 与您的 [Sensoterra](https://sensoterra.com) 土壤湿度探针通信。
 
-## Prerequisites
+## 前提条件
 
-Soil moisture probes can be purchased at Sensoterra.com. Create a free account in the Sensoterra app and register your probes. The Sensoterra Home Assistant integration needs your credentials to obtain a token to access your probe data.
+土壤湿度探针可在 Sensoterra.com 购买。在 Sensoterra 应用中创建一个免费账户并注册您的探针。Sensoterra Home Assistant 集成需要您的凭据来获取访问令牌（token），以访问您的探针数据。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The integration provides the following sensors for each probe:
+该集成为每个探针提供以下传感器：
 
-- Soil moisture (either in volumetric-% or in SI)
-- Temperature (in degrees Celsius)
-- LoRaWAN signal strength (RSSI level)
-- Battery level (100, 50 or 10% approximations)
-- Last seen timestamp
+- 土壤湿度（以体积百分比或 SI 单位表示）
+- 温度（摄氏度）
+- LoRaWAN 信号强度（RSSI 电平）
+- 电池电量（100%、50% 或 10% 的近似值）
+- 最后在线时间戳
 
-Typically, soil moisture probes measure once an hour. The Home Assistant integration polls this data every 15 minutes.
+通常，土壤湿度探针每小时测量一次。Home Assistant 集成每 15 分钟轮询一次此数据。

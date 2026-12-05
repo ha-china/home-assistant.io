@@ -1,201 +1,201 @@
 ---
-description: Integrate Imou smart devices into Home Assistant.
+description: 将 Imou 智能设备集成到 Home Assistant。
 ha_release: 2026.7
 ha_domain: imou
 ---
 
-The **Imou** {% term integration %} connects to the [Imou Open Platform](https://open.imoulife.com) using your App ID and App secret. Devices linked to your platform account are discovered automatically.
+**Imou** {% term integration %} 集成使用您的 App ID 和 App secret 连接到 [Imou 开放平台](https://open.imoulife.com)。与您的平台账户关联的设备会被自动发现。
 
-Channel devices expose **Live view SD** and **Live view HD** camera entities. Depending on what the cloud API reports for each device, the integration also creates alarm control panel, button, switch, siren, select, binary sensor, and sensor entities. See [Supported functionality](#supported-functionality) for the full list.
+通道设备会提供 **Live view SD** 和 **Live view HD** 摄像头实体。根据云 API 对每个设备的报告，该集成还会创建警报控制面板、按钮、开关、警报器、选择、二进制传感器和传感器实体。完整列表请参见[支持的功能](#supported-functionality)。
 
-## Use cases
+## 使用场景
 
-- Watch a live stream or a still image from a camera that is online.
-- See whether a camera, gateway, or plug is online, sleeping, or upgrading.
-- Arm or disarm a supported gateway.
-- Turn a supported plug on or off, and read its power use.
-- Get a notification when a supported door or window contact opens.
+- 观看在线摄像头的实时视频流或静态图像。
+- 查看摄像头、网关或插座是在线、休眠还是升级中。
+- 布防或撤防受支持的网关。
+- 打开或关闭受支持的插座，并读取其用电量。
+- 当受支持的门窗传感器打开时收到通知。
 
-## Supported devices
+## 支持的设备
 
-The integration supports Imou cameras, gateways, plugs, and sensors that are already on your Imou Open Platform account and reported by the cloud API. It does not add a device that Home Assistant only saw on the local network.
+该集成支持已添加到您的 Imou 开放平台账户并被云 API 报告的 Imou 摄像头、网关、插座和传感器。它不会添加 Home Assistant 仅在本地网络上看到的设备。
 
-Which entities appear depends on the device. For example, pan and tilt buttons are created only when the device supports them, and a battery sensor appears only when the device reports a battery level.
+出现哪些实体取决于设备。例如，只有当设备支持云台控制时才会创建上下左右按钮，只有当设备报告电池电量时才会出现电池传感器。
 
-Add or remove devices in the Imou Open Platform or the Imou app. Home Assistant picks up the change on the next refresh. See [Data updates](#data-updates).
+您可以在 Imou 开放平台或 Imou 应用中添加或移除设备。Home Assistant 会在下次刷新时获取更改。请参见[数据更新](#data-updates)。
 
-## Prerequisites
+## 前提条件
 
-Before using the Imou integration, create an Imou Open Platform application:
+在使用 Imou 集成之前，请先创建一个 Imou 开放平台应用：
 
-1. Visit [Imou Open Platform](https://open.imoulife.com).
-2. Register or log in to your Imou account, then open the **Control board**.
-3. Go to **App Information** to obtain an **App ID** and **App secret**.
-4. Add your Imou devices in the Imou Open Platform or Imou mobile app so they appear on your account.
+1. 访问 [Imou 开放平台](https://open.imoulife.com)。
+2. 注册或登录您的 Imou 账户，然后打开**控制台**。
+3. 前往**应用信息**以获取 **App ID** 和 **App secret**。
+4. 在 Imou 开放平台或 Imou 手机应用中添加您的 Imou 设备，使其显示在您的账户中。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant can discover Imou and Lechange devices on the local network from their MAC address. Opening a discovered Imou integration shows the same setup form as adding it manually: enter your Imou Open Platform App ID, App secret, and server region. The discovered device is not added to your account automatically.
+Home Assistant 可以通过 MAC 地址在本地网络上发现 Imou 和 Lechange 设备。打开已发现的 Imou 集成会显示与手动添加相同的设置表单：输入您的 Imou 开放平台 App ID、App secret 和服务器区域。已发现的设备不会自动添加到您的账户中。
 
 {% configuration_basic %}
 App ID:
-  description: The App ID from your Imou Open Platform application.
+  description: 您的 Imou 开放平台应用中的 App ID。
 App secret:
-  description: The App secret from your Imou Open Platform application.
+  description: 您的 Imou 开放平台应用中的 App secret。
 Server region:
-  description: The API region for your account. Choose the region closest to where your account was registered.
+  description: 您账户的 API 区域。请选择距离您账户注册地最近的区域。
 {% endconfiguration_basic %}
 
-When adding the integration, select **Server region** to match your Open Platform account:
+添加集成时，请选择与您的开放平台账户匹配的**服务器区域**：
 
-- **Singapore (Asia-Pacific)** (`sg`)
-- **Europe** (`eu`)
-- **North America** (`na`)
-- **China** (`cn`)
+- **新加坡（亚太）**（`sg`）
+- **欧洲**（`eu`）
+- **北美**（`na`）
+- **中国**（`cn`）
 
-These regions correspond to the API endpoints used by the integration.
+这些区域对应集成所使用的 API 端点。
 
-An existing entry keeps the server it was already using. If it was saved as **Europe** or **North America**, Home Assistant changes the saved **Server region** to the name of that server. If the name does not match your account, update **Server region** as described below.
+现有条目会保留其已使用的服务器。如果它之前保存为**欧洲**或**北美**，Home Assistant 会将保存的**服务器区域**更改为该服务器的名称。如果名称与您的账户不匹配，请按照下文说明更新**服务器区域**。
 
-### Updating credentials and server region
+### 更新凭据和服务器区域
 
-After setup, you can change the **App secret** and **Server region** without removing the integration:
+设置完成后，您可以在不移除集成的情况下更改 **App secret** 和**服务器区域**：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Imou** integration, then **Configure**.
-3. Enter the updated **App secret** and choose the correct **Server region**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}。
+2. 选择 **Imou** 集成，然后选择**配置**。
+3. 输入更新后的 **App secret** 并选择正确的**服务器区域**。
 
-Home Assistant validates the credentials against the Imou Open Platform before saving the changes.
+Home Assistant 在保存更改之前会向 Imou 开放平台验证凭据。
 
-If the platform rejects your App ID or App secret during normal operation, Home Assistant prompts you to **Reauthenticate** instead. Use that flow when only the App secret changed and you are fixing an authentication error.
+如果在正常运行期间平台拒绝了您的 App ID 或 App secret，Home Assistant 会提示您**重新认证**。当只有 App secret 发生变化且您正在修复认证错误时，请使用该流程。
 
-## API usage
+## API 使用
 
-Imou Open Platform API usage limits apply to your App ID:
+Imou 开放平台的 API 使用限制适用于您的 App ID：
 
-1. Each App ID includes 30,000 free API requests per month. Requests after that are rejected until you add quota, billed at the [published unit price](https://open.imoulife.com/price), or until the month resets.
-2. API endpoints are split by region. Select the matching **Server region** during setup. For details, see the [development specification](https://open.imoulife.com/book/http/develop.html).
-3. For additional API documentation, see the HTTP interface section in the [development documentation](https://open.imoulife.com/book/en).
+1. 每个 App ID 每月包含 30,000 次免费 API 请求。超出后的请求将被拒绝，直到您添加配额（按[公布的单价](https://open.imoulife.com/price)计费）或当月重置。
+2. API 端点按区域划分。请在设置期间选择匹配的**服务器区域**。详情请参见[开发规范](https://open.imoulife.com/book/http/develop.html)。
+3. 更多 API 文档，请参见[开发文档](https://open.imoulife.com/book/en)中的 HTTP 接口部分。
 
-## Supported functionality
+## 支持的功能
 
-### Camera
+### 摄像头
 
-Each device channel with a camera feed exposes two camera entities:
+每个带有摄像头画面的设备通道会提供两个摄像头实体：
 
-- **Live view SD**: Standard-definition cloud live stream (enabled by default).
-- **Live view HD**: High-definition cloud live stream (disabled by default; enable it in the entity settings if you need HD).
+- **Live view SD**：标清云端实时视频流（默认启用）。
+- **Live view HD**：高清云端实时视频流（默认禁用；如需高清，请在实体设置中启用）。
 
-You can view a still image or start a live stream when the device is online.
+当设备在线时，您可以查看静态图像或启动实时视频流。
 
-### Buttons
+### 按钮
 
-The integration exposes button entities when the cloud API reports that the action is supported for a device:
+当云 API 报告设备支持某项操作时，集成会提供按钮实体：
 
 
-- **PTZ up**, **PTZ down**, **PTZ left**, **PTZ right**: Move the camera lens in the corresponding direction. Each press moves the lens for a short interval. The device must support PTZ.
-- **Mute**: Silence alarm audio on supported gateway devices.
-- **Restart**: Remotely restart the device (shown with the restart device class when supported).
+- **PTZ up**、**PTZ down**、**PTZ left**、**PTZ right**：将摄像头镜头朝相应方向移动。每次按下会使镜头移动一小段时间。设备必须支持 PTZ。
+- **Mute**：使受支持的网关设备静音警报音频。
+- **Restart**：远程重启设备（受支持时显示重启设备类别）。
 
-### Switches
+### 开关
 
-When the cloud API reports that the toggle is supported for a device, the integration exposes switch entities.
+当云 API 报告设备支持某项切换功能时，集成会提供开关实体。
 
-Primary controls:
+主要控制：
 
-- **Abnormal sound alarm**: Toggle abnormal sound detection alarms.
-- **Audio recording**: Toggle audio recording on supported cameras.
-- **Human detection**: Toggle human detection on supported cameras.
-- **Indicator light**: Toggle the device status indicator LED on supported models.
-- **Motion detection**: Toggle motion detection on supported cameras.
-- **Plug switch**: Control the main power relay on supported IoT socket devices.
-- **Privacy mode**: Enable privacy mode that closes or disables the camera lens on supported models.
-- **White light**: Manually toggle the camera white LED illuminator on supported models.
+- **Abnormal sound alarm**：切换异常声音检测警报。
+- **Audio recording**：在受支持的摄像头上切换录音功能。
+- **Human detection**：在受支持的摄像头上切换人形检测。
+- **Indicator light**：在受支持的型号上切换设备状态指示灯 LED。
+- **Motion detection**：在受支持的摄像头上切换移动侦测。
+- **Plug switch**：控制受支持的 IoT 插座设备的主电源继电器。
+- **Privacy mode**：在受支持的型号上启用隐私模式，关闭或禁用摄像头镜头。
+- **White light**：在受支持的型号上手动切换摄像头白光 LED 补光灯。
 
-Device settings (**Configuration** category):
+设备设置（**Configuration** 类别）：
 
-- **Alarm-linked siren**: Link the device siren to alarm events on supported models.
-- **Alarm-linked white light**: Link the white light to alarm events on supported models.
-- **Flip image**: Flip the camera image vertically on supported models.
-- **Pet detection**: Toggle pet detection on supported cameras.
-- **Prompt sound**: Toggle prompt sounds on supported models.
-- **Smart tracking**: Toggle smart tracking on supported cameras.
-- **Wide dynamic range**: Toggle wide dynamic range on supported cameras.
+- **Alarm-linked siren**：在受支持的型号上将设备警报器与警报事件关联。
+- **Alarm-linked white light**：在受支持的型号上将白光与警报事件关联。
+- **Flip image**：在受支持的型号上将摄像头图像垂直翻转。
+- **Pet detection**：在受支持的摄像头上切换宠物检测。
+- **Prompt sound**：在受支持的型号上切换提示音。
+- **Smart tracking**：在受支持的摄像头上切换智能追踪。
+- **Wide dynamic range**：在受支持的摄像头上切换宽动态范围。
 
-### Siren
+### 警报器
 
-On supported cameras and gateways, the integration exposes a **Siren** entity when the cloud API reports that the siren can be started or stopped.
+在受支持的摄像头和网关上，当云 API 报告警报器可以启动或停止时，集成会提供一个**警报器**实体。
 
-- **Turn on** sounds the siren.
-- **Turn off** stops the siren.
+- **打开**会鸣响警报器。
+- **关闭**会停止警报器。
 
-The cloud API doesn't report whether the siren is sounding. The state is **Unknown** until you turn the siren on or off. If the device supports both commands, the state then shows the last command you sent. This might not match the device, for example, when the siren stops by itself. Because Home Assistant can't read the real state, the dashboard shows separate on and off buttons instead of a toggle.
+云 API 不会报告警报器是否正在鸣响。在您打开或关闭警报器之前，状态为**未知**。如果设备支持这两种命令，状态随后会显示您发送的最后一条命令。这可能与设备实际状态不符，例如警报器自行停止时。由于 Home Assistant 无法读取真实状态，仪表盘会显示单独的打开和关闭按钮，而不是切换开关。
 
-**Alarm-linked siren** is a separate switch. It only links the siren to alarm events.
+**Alarm-linked siren** 是一个独立的开关。它仅将警报器与警报事件关联。
 
-### Alarm control panel
+### 警报控制面板
 
-On supported gateways and hubs, the integration exposes an alarm control panel entity named after the device. In the UI, use **Arm home**, **Arm away**, and **Disarm** when the cloud API reports those actions for the device. The entity state shows armed home, armed away, or disarmed accordingly.
+在受支持的网关和集线器上，集成会提供一个以设备命名的警报控制面板实体。在用户界面中，当云 API 报告设备支持这些操作时，可以使用**在家布防**、**外出布防**和**撤防**。实体状态会相应显示在家布防、外出布防或已撤防。
 
-### Selects
+### 选择
 
-When the cloud API reports that the option is supported for a device, the integration exposes the following select entities:
+当云 API 报告设备支持某项选项时，集成会提供以下选择实体：
 
-Device settings (**Configuration** category):
+设备设置（**Configuration** 类别）：
 
-- **Night vision mode**: Choose the night vision mode on supported cameras.
-- **Volume**: Choose mute, low, medium, or high volume on supported devices.
+- **Night vision mode**：在受支持的摄像头上选择夜视模式。
+- **Volume**：在受支持的设备上选择静音、低、中或高音量。
 
-On supported PTZ cameras with saved presets:
+在带有已保存预置位的受支持 PTZ 摄像头上：
 
-- **Go to collection point**: Choose a preset to move the camera to that position. After the move, the select returns to its prompt option so you can pick another preset.
+- **Go to collection point**：选择一个预置位以将摄像头移动到该位置。移动完成后，选择会返回其提示选项，以便您选择另一个预置位。
 
-### Binary sensors
+### 二进制传感器
 
-When the cloud API reports that a contact state is supported for a device, the integration exposes the following binary sensor entity:
+当云 API 报告设备支持接触状态时，集成会提供以下二进制传感器实体：
 
-- **Door**: Open or closed state of a door or window contact on supported devices.
+- **Door**：受支持设备上门或窗接触传感器的打开或关闭状态。
 
-### Sensors
+### 传感器
 
-When the cloud API reports that a measurement is supported for a device, the integration exposes sensor entities. Only supported sensor types are created for each device.
+当云 API 报告设备支持某项测量时，集成会提供传感器实体。每个设备只会创建受支持的传感器类型。
 
-- **Battery**: Battery level as a percentage on supported battery-powered devices.
-- **Temperature**: Current ambient temperature in degrees Celsius on supported models.
-- **Humidity**: Current relative humidity as a percentage on supported models.
-- **Power**, **Voltage**, **Current**: Real-time electrical measurements on supported IoT socket and power-monitoring devices.
-- **Energy consumption**: Total energy used in kilowatt-hours on supported socket devices.
-- **Usage duration**: Total operating time in minutes on supported socket devices.
-- **Cycles today**: Number of switch cycles for the current day on supported socket devices.
-- **Storage used**: Storage usage as a percentage. When the storage medium is unavailable or reports an abnormal condition, the entity state is `unknown`.
-- **Status**: Device connectivity state (`online`, `offline`, `sleep`, or `upgrading`). This sensor remains available when the device is offline so you can still see its last reported state.
+- **Battery**：受支持的电池供电设备上的电池电量百分比。
+- **Temperature**：受支持的型号上的当前环境温度（摄氏度）。
+- **Humidity**：受支持的型号上的当前相对湿度（百分比）。
+- **Power**、**Voltage**、**Current**：受支持的 IoT 插座和用电监测设备上的实时电气测量值。
+- **Energy consumption**：受支持的插座设备上消耗的总电能（千瓦时）。
+- **Usage duration**：受支持的插座设备上的总运行时间（分钟）。
+- **Cycles today**：受支持的插座设备当天的开关循环次数。
+- **Storage used**：存储使用率（百分比）。当存储介质不可用或报告异常情况时，实体状态为 `unknown`。
+- **Status**：设备连接状态（`online`、`offline`、`sleep` 或 `upgrading`）。当设备离线时，该传感器仍然可用，因此您仍可以看到其最后报告的状态。
 
-Battery, storage used, and status sensors are shown under **Diagnostic** on the device page. Other sensors appear under **Sensors**.
+电池、存储使用和状态传感器显示在设备页面的**诊断**下。其他传感器显示在**传感器**下。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Imou cloud every 2 minutes. Each poll refreshes the device list and the status of devices already on the account.
+该集成每 2 分钟{% term polling 轮询 %}一次 Imou 云端。每次轮询都会刷新设备列表以及账户中已有设备的状态。
 
-- A device you add in the Imou app or Open Platform is added on the next poll, including its entities.
-- A device you remove from the account is removed from Home Assistant, including its entities.
-- A command, such as a switch, button, select, siren, or alarm control panel action, is sent immediately. Measurements such as battery, power, and online status update on the next poll.
+- 您在 Imou 应用或开放平台中添加的设备会在下次轮询时被添加，包括其实体。
+- 您从账户中移除的设备会从 Home Assistant 中移除，包括其实体。
+- 命令（例如开关、按钮、选择、警报器或警报控制面板操作）会立即发送。电池、电量、在线状态等测量值会在下次轮询时更新。
 
-## Examples
+## 示例
 
 {% include docs/paste_yaml_tip.md %}
 
-Replace `notify.my_device` with your own notification entity, such as your phone.
+将 `notify.my_device` 替换为您自己的通知实体，例如您的手机。
 
-### Automation: Notify when a camera goes offline
+### 自动化：摄像头离线时通知
 
-- **Trigger**: State
-  - **Entity**: Living room Status
-  - **To**: Disconnected
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
-  - **Message**: The living room camera is offline.
+- **触发器**：状态
+  - **实体**：客厅 Status
+  - **到**：Disconnected
+- **动作**：发送通知消息
+  - **目标**：My device（`notify.my_device`）
+  - **消息**：客厅摄像头已离线。
 
-{% details "YAML example for an offline camera" %}
+{% details "摄像头离线的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -214,16 +214,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when a door opens
+### 自动化：门打开时通知
 
-- **Trigger**: State
-  - **Entity**: Front door
-  - **To**: Open
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
-  - **Message**: The front door opened.
+- **触发器**：状态
+  - **实体**：前门
+  - **到**：Open
+- **动作**：发送通知消息
+  - **目标**：My device（`notify.my_device`）
+  - **消息**：前门已打开。
 
-{% details "YAML example for an open door" %}
+{% details "门打开的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -242,73 +242,73 @@ automation: |
 
 {% enddetails %}
 
-## Security and privacy considerations
+## 安全与隐私注意事项
 
-This integration communicates with Imou cloud services. Device control commands are sent through Imou servers. Review Imou's [privacy policy](https://open.imoulife.com/book/http/privacy.html) and terms of service before proceeding.
+该集成与 Imou 云服务通信。设备控制命令通过 Imou 服务器发送。在继续之前，请查阅 Imou 的[隐私政策](https://open.imoulife.com/book/http/privacy.html)和服务条款。
 
-## Troubleshooting
+## 故障排除
 
-### Invalid App ID or App secret
+### App ID 或 App secret 无效
 
-Verify that **App ID**, **App secret**, and **Server region** match your Imou Open Platform application and account region.
+请验证 **App ID**、**App secret** 和**服务器区域**是否与您的 Imou 开放平台应用和账户区域匹配。
 
-If you changed the **App secret**, Home Assistant may ask you to reauthenticate the Imou integration. Enter the new **App secret**; you do not need to remove the integration. You can also update the **App secret** and **Server region** at any time from **Configure** (see [Updating credentials and server region](#updating-credentials-and-server-region)).
+如果您更改了 **App secret**，Home Assistant 可能会要求您重新认证 Imou 集成。输入新的 **App secret** 即可；您无需移除集成。您也可以随时通过**配置**更新 **App secret** 和**服务器区域**（请参见[更新凭据和服务器区域](#updating-credentials-and-server-region)）。
 
-### API quota is used quickly
+### API 配额消耗过快
 
-The integration polls the platform every 2 minutes. For one device, each poll sends at least two requests: the device list and the device status. Over 30 days that is about 43,000 requests, which is more than the 30,000 free requests. More devices, and extra readings such as sensors, use more. When the quota is used up, the device list, live view, and controls cannot reach the cloud until you add quota or the month resets.
+该集成每 2 分钟轮询一次平台。对于一台设备，每次轮询至少发送两个请求：设备列表和设备状态。30 天内约为 43,000 个请求，超过了 30,000 个免费请求。设备越多，以及传感器等额外读数，消耗越多。当配额用尽时，在您添加配额或当月重置之前，设备列表、实时画面和控制都无法连接云端。
 
-Open **My Resources** in the Open Platform console to check or add quota, then reload the Imou integration.
+在开放平台控制台中打开**我的资源**以查看或添加配额，然后重新加载 Imou 集成。
 
-### A device does not appear
+### 设备未出现
 
-Confirm the device is on the same Open Platform account as the App ID, and that **Server region** matches that account. A device found only by MAC address on your network is not added automatically. After you add it in the Imou app, wait for the next poll (up to 2 minutes) or reload the integration.
+请确认设备与 App ID 位于同一个开放平台账户中，并且**服务器区域**与该账户匹配。仅通过网络上的 MAC 地址发现的设备不会被自动添加。在 Imou 应用中添加设备后，请等待下次轮询（最多 2 分钟）或重新加载集成。
 
-### Live view does not start
+### 实时画面无法启动
 
-Live view needs the device to be online and Home Assistant to reach the Imou cloud. **Live view HD** is disabled by default. Enable that entity if you expect the HD stream. If standard definition also fails, check the device in the Imou app and your monthly quota.
+实时画面需要设备在线，并且 Home Assistant 能够访问 Imou 云端。**Live view HD** 默认是禁用的。如果您需要高清视频流，请启用该实体。如果标清也失败，请在 Imou 应用中检查设备以及您的月度配额。
 
-### A button is unavailable
+### 按钮不可用
 
-Buttons are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+当设备离线或不再位于您的账户中时，按钮不可用。请确保设备有电源和网络连接，并在 Imou 应用中显示为在线。
 
-### A switch is unavailable
+### 开关不可用
 
-Switches are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+当设备离线或不再位于您的账户中时，开关不可用。请确保设备有电源和网络连接，并在 Imou 应用中显示为在线。
 
-### A select is unavailable
+### 选择不可用
 
-Selects are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+当设备离线或不再位于您的账户中时，选择不可用。请确保设备有电源和网络连接，并在 Imou 应用中显示为在线。
 
-### A binary sensor is unavailable
+### 二进制传感器不可用
 
-Binary sensors are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+当设备离线或不再位于您的账户中时，二进制传感器不可用。请确保设备有电源和网络连接，并在 Imou 应用中显示为在线。
 
-### A sensor is unavailable
+### 传感器不可用
 
-Most sensors are unavailable when a device is offline or no longer on your account. Ensure the device has power and network connectivity and appears online in the Imou app.
+当设备离线或不再位于您的账户中时，大多数传感器不可用。请确保设备有电源和网络连接，并在 Imou 应用中显示为在线。
 
-The **Status** sensor is an exception: it stays available when the device is offline and reports `offline` instead of becoming unavailable.
+**Status** 传感器是个例外：当设备离线时它仍然可用，并报告 `offline`，而不是变为不可用。
 
-### A siren is unavailable
+### 警报器不可用
 
-The siren is unavailable when the device is offline or no longer on your account. Ensure the device appears online in the Imou app.
+当设备离线或不再位于您的账户中时，警报器不可用。请确保设备在 Imou 应用中显示为在线。
 
-### An alarm control panel is unavailable
+### 警报控制面板不可用
 
-The alarm control panel is unavailable when the device is offline or no longer on your account. Ensure the gateway or hub appears online in the Imou app.
+当设备离线或不再位于您的账户中时，警报控制面板不可用。请确保网关或集线器在 Imou 应用中显示为在线。
 
-## Known limitations
+## 已知限制
 
-- The integration only talks to the Imou cloud. Live view and controls stop when Home Assistant cannot reach the cloud, even if the device is on your local network.
-- Each App ID includes 30,000 free API requests per month. The 2-minute poll uses more than that for one device. After the quota is used up, cloud calls fail until you add quota or the month resets. See [API usage](#api-usage).
-- Status such as online, battery, power, and door contact state can be up to 2 minutes old. The system does not detect a door that opens and closes again between polls.
-- An entity is created only when the cloud API reports that the device supports it.
-- **Live view HD** is disabled by default.
-- The cloud API doesn't report whether the siren is sounding. Until you turn it on or off, the state is **Unknown**. If the device supports both commands, the state then shows the last command you sent, which might not match the device if the siren stops by itself. See [Siren](#siren).
+- 该集成仅与 Imou 云端通信。当 Home Assistant 无法访问云端时，实时画面和控制将停止，即使设备在您的本地网络上。
+- 每个 App ID 每月包含 30,000 次免费 API 请求。仅一台设备的 2 分钟轮询就会超过该数量。配额用尽后，在您添加配额或当月重置之前，云端调用将失败。请参见 [API 使用](#api-usage)。
+- 在线状态、电池、电量和门窗接触状态等信息可能延迟最多 2 分钟。系统无法检测到在两次轮询之间打开又关闭的门。
+- 只有当云 API 报告设备支持某项功能时，才会创建相应实体。
+- **Live view HD** 默认是禁用的。
+- 云 API 不会报告警报器是否正在鸣响。在您打开或关闭它之前，状态为**未知**。如果设备支持这两种命令，状态随后会显示您发送的最后一条命令，如果警报器自行停止，这可能与设备实际状态不符。请参见[警报器](#siren)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+该集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,52 +1,52 @@
 ---
-description: Instructions on how to integrate SNOOZ devices into Home Assistant.
+description: 关于如何将 SNOOZ 设备集成到 Home Assistant 的说明。
 ha_release: '2022.11'
 ha_domain: snooz
 ---
 
-Integrates [SNOOZ](https://getsnooz.com/) devices into Home Assistant.
+将 [SNOOZ](https://getsnooz.com/) 设备集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-The SNOOZ integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+启用 [蓝牙](/integrations/bluetooth) 集成并正常工作后，SNOOZ 集成会自动发现设备。
 
-## Supported devices
+## 支持的设备
 
 - [SNOOZ White Noise Machine](https://getsnooz.com/products/snooz-white-noise-machine)
 - [SNOOZ Pro](https://getsnooz.com/products/snooz-pro-white-noise-machine)
 - [SNOOZ Breez](https://getsnooz.com/products/snooz-breez-smart-bedroom-fan-sound-machine)
 
 
-## Setup
+## 设置
 
-Once a device is discovered, it needs to be put into pairing mode to complete setup.
+设备被发现后，需要将其置于配对模式才能完成设置。
 
-### Entering pairing mode
+### 进入配对模式
 
-1. Ensure the device is not connected to a mobile app or any other Bluetooth controller.
-2. Hold your finger on the power button until all buttons begin pulsing on and off (~ 5 seconds).
+1. 确保设备未连接到移动应用或任何其他蓝牙控制器。
+2. 按住电源按钮，直到所有按钮开始闪烁（约 5 秒）。
 
 <p class='img'>
-  <img src='/images/integrations/snooz/pairing_mode.jpg' alt='Top down view of a SNOOZ White Noise Machine, highlighting the power button.'>
+  <img src='/images/integrations/snooz/pairing_mode.jpg' alt='SNOOZ White Noise Machine 的俯视图，突出显示了电源按钮。'>
 </p>
 
-## Supported functionality
+## 支持的功能
 
-The **Snooz** integration provides the following entities.
+**Snooz** 集成提供以下实体（entity）。
 
-### Fan
+### 风扇
 
-Devices are exposed as Fan entities with a persistent connection to the device.
+设备以风扇（fan）实体的形式呈现，并与设备保持持久连接。
 
-Fan speed percentage is mapped to the device volume level.
+风扇速度百分比映射到设备的音量级别。
 
 {% note %}
-Speed percentages less than 10 have no effect - they all map to a value of 1 on the device.
+低于 10 的速度百分比没有效果——它们在设备上都映射为值 1。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Known limitations
+## 已知限制
 
-- On all models, the integration controls only the sound (on/off and volume). The sound is exposed as a fan entity, where the fan speed sets the volume.
-- On the SNOOZ Breez, the cooling fan and the night light are not supported yet.
+- 在所有型号上，该集成仅控制声音（开/关和音量）。声音以风扇实体的形式呈现，其中风扇速度用于设置音量。
+- 在 SNOOZ Breez 上，目前尚不支持制冷风扇和夜灯。

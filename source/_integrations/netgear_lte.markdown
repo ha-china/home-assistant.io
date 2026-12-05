@@ -1,47 +1,47 @@
 ---
-description: Instructions on how to integrate your NETGEAR LTE modem within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 NETGEAR LTE 调制解调器的说明。
 ha_release: 0.72
 ha_domain: netgear_lte
 ---
 
-The **NETGEAR LTE** {% term integration %} for Home Assistant allows you to observe and control [NETGEAR LTE modems](https://www.netgear.com/home/mobile-wifi/lte-modems/).
+Home Assistant 的 **NETGEAR LTE** {% term integration %}（集成）允许您观察和控制 [NETGEAR LTE 调制解调器](https://www.netgear.com/home/mobile-wifi/lte-modems/)。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Notifications
-- Sensors
-- Binary sensors
+- 通知
+- 传感器
+- 二进制传感器
 
-The integration supports sending notifications with SMS, reporting incoming SMS with events and reporting the modem and connection state in several sensors and binary sensors.
+该集成支持通过 SMS 发送通知、以事件形式报告收到的 SMS，并通过多个传感器和二进制传感器报告调制解调器及连接状态。
 
 {% note %}
-Splitting of long SMS messages is not supported so notifications can contain a maximum of 70 characters. Simple messages using the reduced GSM-7 alphabet can contain up to 160 characters. Most emojis are not supported.
+不支持拆分长 SMS 消息，因此通知最多只能包含 70 个字符。使用精简 GSM-7 字符集的简单消息最多可包含 160 个字符。大多数表情符号不受支持。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-## Notification Actions
+## 通知动作
 
-The integration will create a `notify` actions matching the name of the integration entry. This is the model name of the device by default.
+该集成会创建一个与集成条目名称匹配的 `notify` 动作。默认情况下，这是设备的型号名称。
 
-## Events
+## 事件
 
-### Event `netgear_lte_sms`
+### 事件 `netgear_lte_sms`
 
-Messages arriving in the modem inbox are sent as events of type `netgear_lte_sms` with the following content.
+到达调制解调器收件箱的消息会以 `netgear_lte_sms` 类型的事件发送，包含以下内容。
 
-| Event data attribute | Description                              |
+| 事件数据属性 | 描述                                     |
 | -------------------- | ---------------------------------------- |
-| `host`               | The modem that received the message.
-| `sms_id`             | The inbox ID of the received message.
-| `from`               | The sender of the message.
-| `message`            | The SMS message content.
+| `host`               | 接收该消息的调制解调器。
+| `sms_id`             | 所收到消息的收件箱 ID。
+| `from`               | 消息的发送者。
+| `message`            | SMS 消息内容。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-The following automation example processes incoming SMS messages with the [Conversation](/integrations/conversation/) integration and then deletes the message from the inbox.
+以下自动化示例使用 [Conversation](/integrations/conversation/) 集成处理收到的 SMS 消息，然后将该消息从收件箱中删除。
 
 ```yaml
 automation:

@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Proliphix thermostats within Home Assistant.
+description: 如何在 Home Assistant 中集成 Proliphix 温控器的说明。
 ha_release: 0.11
 ha_domain: proliphix
 ---
 
-The **Proliphix** {% term integration %} let you control Proliphix thermostats from Home Assistant.
+**Proliphix** {% term integration %} 集成让您可以从 Home Assistant 控制 Proliphix 温控器。
 
-Currently supported and tested thermostats:
+目前支持并经过测试的温控器：
 
 - NT10e
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 climate:
@@ -22,18 +22,17 @@ climate:
 
 {% configuration %}
 host:
-  description: Address of your thermostat, e.g., 192.168.1.32.
+  description: 温控器的地址，例如 192.168.1.32。
   required: true
   type: string
 username:
-  description: Username for the thermostat.
+  description: 温控器的用户名。
   required: true
   type: string
 password:
-  description: Password for the thermostat.
+  description: 温控器的密码。
   required: true
   type: string
 {% endconfiguration %}
 
-The Proliphix NT Thermostat series are Ethernet connected thermostats. They have a local HTTP interface that is based on get/set
-of OID values. A complete collection of the API is available in this [API documentation](https://github.com/sdague/thermostat.rb/blob/master/docs/PDP_API_R1_11.pdf).
+Proliphix NT 温控器系列是通过以太网连接的温控器。它们具有基于 OID 值的 get/set 操作的本地 HTTP 接口。完整的 API 集合可在此 [API 文档](https://github.com/sdague/thermostat.rb/blob/master/docs/PDP_API_R1_11.pdf) 中获取。

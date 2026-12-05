@@ -1,17 +1,17 @@
 ---
-description: Integration for interacting with Minio object storage.
+description: 用于与 Minio 对象存储交互的集成。
 ha_release: 0.98
 ha_domain: minio
 ---
 
-This {% term integration %} adds interaction with [Minio](https://min.io).
-It also enables listening for bucket notifications: [see documentation](https://docs.min.io/docs/minio-client-complete-guide.html#watch)
+此{% term integration %}添加了与 [Minio](https://min.io) 的交互。
+它还支持监听存储桶（bucket）通知：[参见文档](https://docs.min.io/docs/minio-client-complete-guide.html#watch)
 
-To download or upload files, folders must be added to [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs).
+要下载或上传文件，必须将文件夹添加到 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)。
 
-## Configuration
+## 配置
 
-To enable the Minio integration in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用 Minio 集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 minio:
@@ -24,56 +24,56 @@ minio:
 
 {% configuration %}
 host:
-  description: Minio server host
+  description: Minio 服务器主机
   required: true
   type: string
 port:
-  description: Minio server port
+  description: Minio 服务器端口
   required: true
   type: integer
 access_key:
-  description: Minio server access key
+  description: Minio 服务器访问密钥
   required: true
   type: string
 secret_key:
-  description: Minio server secret key
+  description: Minio 服务器私密密钥
   required: true
   type: string
 secure:
-  description: Whether to use HTTP or HTTPS connection
+  description: 是否使用 HTTP 或 HTTPS 连接
   required: true
   type: boolean
   default: false
 listen:
-  description: List of configurations to listen for events to
+  description: 用于监听事件的配置列表
   required: false
   default: []
   type: list
   keys:
     bucket:
-      description: Bucket to use
+      description: 要使用的存储桶
       required: true
       type: string
     prefix:
-      description: What prefix to use to filter file events
+      description: 用于过滤文件事件的前缀
       required: false
       type: string
       default: ""
     suffix:
-      description: What file suffix to use to filter file events
+      description: 用于过滤文件事件的文件后缀
       required: false
       type: string
       default: ".*"
     events:
-      description: What file
+      description: 什么文件
       required: false
       type: string
       default: "s3:ObjectCreated:*"
 {% endconfiguration %}
 
-## Automations
+## 自动化
 
-Automations can be triggered on new files created on the Minio server using the `data_template`.
+可以使用 `data_template` 在 Minio 服务器上创建新文件时触发自动化。
 
 ```yaml
 #Automatically upload new local files

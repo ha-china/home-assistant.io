@@ -1,51 +1,51 @@
 ---
-title: "Thermostat started cooling"
+title: "恒温器开始制冷"
 trigger: climate.started_cooling
 domain: climate
-description: "Triggers when one or more thermostats start cooling."
+description: "当一个或多个恒温器开始制冷时触发。"
 related_triggers:
   - climate.started_heating
   - climate.started_drying
   - climate.hvac_mode_changed
 ---
 
-The **Thermostat started cooling** trigger fires after a thermostat {% term entity %} begins actively cooling. This trigger monitors the `hvac_action` attribute rather than the HVAC mode. A thermostat can be set to **Cool** mode but still be idle if the current temperature already meets the target. The trigger only fires when the thermostat actually starts producing cool air.
+**恒温器开始制冷**触发器在恒温器{% term entity %}开始主动制冷后触发。此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。恒温器可以被设置为**制冷**模式，但如果当前温度已达到目标温度，它可能仍处于空闲状态。只有当恒温器真正开始输出冷气时，触发器才会触发。
 
-Use this trigger to react to the start of active cooling, for example to turn on a fan to distribute cool air or to close window coverings to block out heat.
+使用此触发器来响应主动制冷的开始，例如打开风扇来循环冷空气，或关闭窗帘遮挡热量。
 
-When you target more than one thermostat, the **Trigger when** option controls when it fires. You can have it fire the first time any targeted thermostat starts cooling, only after all targeted thermostats have started cooling, or every single time any of them start cooling.
+当你针对多个恒温器时，**触发时机**选项控制触发器的触发方式。你可以让它在任意一个目标恒温器首次开始制冷时触发，也可以只在所有目标恒温器都已开始制冷后触发，或者在其中任意一个开始制冷时每次都触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Thermostat started cooling** in an automation:
+要在自动化中使用**恒温器开始制冷**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Thermostat started cooling**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple thermostats are targeted.
-7. Under **For at least**, set how long the thermostat must stay in the cooling state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个已有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你要监测的对象。在**按目标**下（参见[目标](#targets)），选择恒温器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**恒温器开始制冷**。
+6. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制针对多个恒温器时触发器的行为。
+7. 在**至少持续**下，设置恒温器必须保持制冷状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当针对多个恒温器时，控制触发器的触发时机：
 
-    - **Each** (default): fires every time any targeted thermostat starts cooling.
-    - **First**: fires only when the first of a group starts cooling.
-    - **All**: fires only after every targeted thermostat is cooling.
+    - **每个**（默认）：任意一个目标恒温器开始制冷时都会触发。
+    - **首个**：仅当组中第一个恒温器开始制冷时触发。
+    - **全部**：仅在所有目标恒温器都开始制冷后触发。
   required: false
 For at least:
-  description: How long the thermostat must stay in the cooling state before the trigger fires. Default is zero (fires immediately).
+  description: 恒温器必须保持制冷状态多长时间后触发器才触发。默认为零（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Thermostat started cooling** is referred to as `climate.started_cooling`. A basic example looks like this:
+在 YAML 中，**恒温器开始制冷**写作 `climate.started_cooling`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -54,24 +54,24 @@ trigger: |
     entity_id: climate.living_room
 {% endexample %}
 
-This fires every time `climate.living_room` begins actively cooling.
+每当 `climate.living_room` 开始主动制冷时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当针对多个恒温器时，控制触发器的触发时机：
 
-    - `each` (default): fires every time any targeted thermostat starts cooling.
-    - `first`: fires only when the first thermostat starts cooling.
-    - `all`: fires only after every targeted thermostat is cooling.
+    - `each`（默认）：任意一个目标恒温器开始制冷时都会触发。
+    - `first`：仅当第一个恒温器开始制冷时触发。
+    - `all`：仅在所有目标恒温器都开始制冷后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the thermostat must stay in the cooling state before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the thermostat has been cooling for 10 seconds, which helps avoid false triggers from brief cooling cycles. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器必须保持制冷状态多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在恒温器已制冷 10 秒后才触发，这有助于避免短暂制冷周期导致的误触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -81,27 +81,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger monitors the `hvac_action` attribute, not the HVAC mode. The climate entity must be actively producing cool air, not just set to a cooling mode.
-- This trigger fires when `hvac_action` changes to **Cooling**.
-- Use this trigger to react to actual cooling activity rather than just the device being set to a cooling mode.
+- 此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。气候实体必须正在主动输出冷气，而不仅仅是被设置为制冷模式。
+- 当 `hvac_action` 变为**制冷中**时，此触发器会触发。
+- 使用此触发器来响应实际的制冷活动，而不仅仅是设备被设置为制冷模式。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: close blinds when first thermostat starts cooling
+### 自动化：当第一个恒温器开始制冷时关闭百叶窗
 
-When the first thermostat in the living room area starts cooling and continues cooling for at least 1 minute, close all blinds to block out sunlight and help the air conditioning work more efficiently. The delay avoids closing blinds during brief cooling cycles, and firing on the first thermostat prevents redundant blind closures.
+当客厅区域的第一个恒温器开始制冷并持续制冷至少 1 分钟时，关闭所有百叶窗以遮挡阳光，帮助空调更高效地工作。延迟可避免在短暂制冷周期期间关闭百叶窗，而在第一个恒温器上触发则可避免重复关闭百叶窗。
 
-- **Trigger**: Thermostat started cooling
-  - **Target**: Living room area
-  - **Trigger when**: First
-  - **For at least**: 1 minute
-- **Action**: Close cover
+- **触发器**：恒温器开始制冷
+  - **目标**：客厅区域
+  - **触发时机**：首个
+  - **至少持续**：1 分钟
+- **动作**：关闭遮盖物
 
-{% details "YAML example for closing blinds when cooling starts" %}
+{% details "开始制冷时关闭百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -121,16 +121,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on fans when all thermostats are cooling
+### 自动化：当所有恒温器都在制冷时打开风扇
 
-When all thermostats labeled as main climate controls start cooling, turn on ceiling fans to help distribute the cool air throughout the house. This waits until every targeted thermostat is cooling before activating the fans.
+当所有标记为主气候控制的恒温器都开始制冷时，打开吊扇以帮助将冷空气分布到整个房屋。这会等到每个目标恒温器都开始制冷后才启动风扇。
 
-- **Trigger**: Thermostat started cooling
-  - **Target**: Main thermostats (by label)
-  - **Trigger when**: All
-- **Action**: Turn on fan
+- **触发器**：恒温器开始制冷
+  - **目标**：主恒温器（按标签）
+  - **触发时机**：全部
+- **动作**：打开风扇
 
-{% details "YAML example for running fans when all thermostats cool" %}
+{% details "所有恒温器制冷时运行风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

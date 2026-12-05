@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to enable the logger integration for Home Assistant.
+description: 关于如何在 Home Assistant 中启用 logger 集成的说明。
 ha_release: 0.8
 ha_domain: logger
 ---
 
-The **Logger** {% term integration %} lets you define logging levels and filters in Home Assistant.
+**Logger** {% term integration %} 集成允许您在 Home Assistant 中定义日志级别和过滤器。
 
-Each logging entry is in this form:
+每条日志记录的格式如下：
 
 ```txt
 [timestamp] [level] [thread] [namespace] [message]
 ```
 
-## YAML configuration
+## YAML 配置
 
-To enable the `logger` integration in your installation,
-add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用 `logger` 集成，
+请在 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
 logger:
 ```
 
-### Configuration reference
+### 配置参考
 
 {% configuration %}
   default:
-    description: Default log level. See [log_level](#log-levels).
+    description: 默认日志级别。参见 [log_level](#log-levels)。
     required: false
     type: string
   logs:
-    description: List of integrations and their log level. See [logs](#logs).
+    description: 集成及其日志级别的列表。参见 [logs](#logs)。
     required: false
     type: map
     keys:
       '&lt;component_namespace&gt;':
-        description: Logger namespace of the integration. See [log_level](#log-levels).
+        description: 集成的日志命名空间。参见 [log_level](#log-levels)。
         type: string
   filters:
-    description: Regular Expression logging filters.
+    description: 正则表达式日志过滤器。
     required: false
     type: map
     keys:
       '&lt;component_namespace&gt;':
-        description: Logger namespace of the integration and a list of Regular Expressions. See [Log Filters](#log-filters).
+        description: 集成的日志命名空间及正则表达式列表。参见 [Log Filters](#log-filters)。
         type: list
 {% endconfiguration %}
 
-### Log levels
+### 日志级别
 
-Possible log severity levels, listed in order from most severe to least severe, are:
+可能的日志严重级别，按从最严重到最不严重的顺序列出如下：
 
 - critical
 - fatal
@@ -60,14 +60,14 @@ Possible log severity levels, listed in order from most severe to least severe, 
 - debug
 - notset
 
-The standard log severity level is `warning` if the logger integration is not enabled in {% term "`configuration.yaml`" %}.
-All messages lower than the specified level will be ignored in the logs.
+如果未在 {% term "`configuration.yaml`" %} 中启用 logger 集成，则标准日志严重级别为 `warning`。
+所有低于指定级别的消息都将在日志中被忽略。
 
-### Logs
+### 日志（Logs）
 
-You can change logging severity for a specific component or integration.
+您可以为特定组件或集成更改日志严重级别。
 
-Example `configuration.yaml` entry:
+`configuration.yaml` 配置示例：
 
 ```yaml
 logger:
@@ -99,19 +99,19 @@ logger:
     glances_api: fatal
 ```
 
-In the example, do note the difference between 'glances_api' and 'homeassistant.components.glances' namespaces,
-both of which are at root. They are logged by different APIs.
+在此示例中，请注意 'glances_api' 和 'homeassistant.components.glances' 命名空间之间的区别，
+两者都位于根级别。它们由不同的 API 记录。
 
-If you want to know the namespaces in your own environment then check your log files on startup.
-You will see INFO log messages from homeassistant.loader stating `loaded <component> from <namespace>`.
-Those are the namespaces available for you to set a `log level` against.
+如果您想知道自己环境中的命名空间，请在启动时检查您的日志文件。
+您会看到来自 homeassistant.loader 的 INFO 日志消息，内容为 `loaded <component> from <namespace>`。
+这些就是您可以用来设置 `log level` 的可用命名空间。
 
 
-### Log filters
+### 日志过滤器
 
-Service-specific Regular Expression filters for logs. A message is omitted if it matches the Regular Expression.
+针对特定服务的正则表达式日志过滤器。如果消息匹配正则表达式，则该消息将被忽略。
 
-An example configuration might look like this:
+配置示例如下：
 
 ```yaml
 # Example configuration.yaml entry
@@ -128,38 +128,38 @@ logger:
 ```
 
 {% note %}
-To learn more about Regular Expression, see the [Python documentation](https://docs.python.org/3/library/re.html)
+要了解更多关于正则表达式的信息，请参阅 [Python 文档](https://docs.python.org/3/library/re.html)
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Viewing logs
+## 查看日志
 
-The primary way to view logs is through the Home Assistant UI. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. To see the full unformatted log output, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**. You can also download the log file from this page.
+查看日志的主要方式是通过 Home Assistant 用户界面。前往 {% my logs title="**Settings** > **System** > **Logs**" %} 并选择 **Home Assistant Core**。要查看完整的未格式化日志输出，请选择 **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**。您也可以从此页面下载日志文件。
 
-To find messages, use **Search logs**. To see only the messages of some integrations or levels, select **Filters**. These filters only change what the page shows, not what Home Assistant writes to the log. To change that, use the [logging configuration](#yaml-configuration). For the steps, and for how the page remembers your search and filters, refer to [Viewing the logs](/common-tasks/general/logs/#viewing-the-logs).
+要查找消息，请使用 **Search logs**。要仅查看某些集成或级别的消息，请选择 **Filters**。这些过滤器只会改变页面的显示内容，而不会改变 Home Assistant 写入日志的内容。要更改后者，请使用[日志配置](#yaml-configuration)。有关具体步骤，以及页面如何记住您的搜索和过滤器，请参阅[查看日志](/common-tasks/general/logs/#viewing-the-logs)。
 
-### Viewing logs on Home Assistant OS
+### 在 Home Assistant OS 上查看日志
 
-On {% term "Home Assistant Operating System" %} installations, logs are not written to a file in the configuration directory. Use the UI as described above, or run the following command from the [SSH app for Home Assistant](/common-tasks/os/#installing-and-using-the-ssh-app):
+在 {% term "Home Assistant Operating System" %} 安装中，日志不会写入配置目录中的文件。请按上述说明使用用户界面，或通过 [Home Assistant 的 SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app)运行以下命令：
 
 ```bash
 ha core logs --follow
 ```
 
-### Viewing logs on Container installations
+### 在 Container 安装上查看日志
 
-For {% term "Home Assistant Container" %} installations, the log information is also written to a file called `home-assistant.log` in the [configuration directory](/docs/configuration/). You can follow it dynamically with the following command:
+对于 {% term "Home Assistant Container" %} 安装，日志信息还会写入[配置目录](/docs/configuration/)中名为 `home-assistant.log` 的文件。您可以使用以下命令动态跟踪它：
 
 ```bash
 # Follow the log dynamically
 docker logs --follow MY_CONTAINER_ID
 ```
 
-Or read the file directly:
+或者直接读取该文件：
 
 ```bash
 tail -f /config/home-assistant.log
 ```
 
-To rely only on the container runtime logs and prevent Home Assistant from writing `home-assistant.log`, set the `HA_DISABLE_LOG_FILE` environment variable to `1` (or `true`). When the log file is disabled, `/config/home-assistant.log` is not available, and you cannot enable **Show raw logs** or download the log file in the Home Assistant UI.
+如果只想依赖容器运行时的日志，并阻止 Home Assistant 写入 `home-assistant.log`，请将 `HA_DISABLE_LOG_FILE` 环境变量设置为 `1`（或 `true`）。禁用日志文件后，`/config/home-assistant.log` 将不可用，并且您无法在 Home Assistant 用户界面中启用 **Show raw logs** 或下载日志文件。

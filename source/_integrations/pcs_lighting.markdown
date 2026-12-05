@@ -1,5 +1,5 @@
 ---
-description: Connect and control your PCS Lighting devices using the Universal Powerline Bus (UPB) integration
+description: 通过通用电力线总线（UPB）集成连接并控制您的 PCS Lighting 设备
 ha_domain: pcs_lighting
 ha_release: '0.110'
 ---

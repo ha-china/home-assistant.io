@@ -1,106 +1,106 @@
 ---
-description: Try new preview features before they become standard in Home Assistant.
+description: 在新功能成为 Home Assistant 标准功能之前抢先体验。
 ha_release: 2025.12
 ha_domain: labs
 related:
   - docs: /docs/configuration/basic/
-    title: Configuration basics
+    title: 配置基础
 ---
 
-The **Labs** {% term integration %} provides a dedicated panel where you can play with new Home Assistant features while they are still being shaped. Labs is Home Assistant's way of building in the open with its community: instead of waiting until a feature is finished and polished, you get to try it early, use it in your own setup, and help steer its direction.
+**Labs** {% term integration %} 提供了一个专属面板，让你可以在 Home Assistant 新功能仍在打磨阶段时就进行体验。Labs 是 Home Assistant 与社区共同开放构建的方式：无需等到功能完成并完善之后，你就可以提前试用、在自己的环境中使用，并帮助决定其发展方向。
 
-Preview features in Labs are fully functional and tested for stability before they land there. They are not half-broken experiments. If a feature looks interesting to you, we encourage you to enable it and play with it. Your real-world use is exactly what helps decide where a feature goes next.
+Labs 中的预览功能在上线之前都经过完整的功能实现和稳定性测试。它们并非半成品的实验。如果某个功能让你感兴趣，我们鼓励你启用并试用它。你的真实使用体验正是决定该功能未来走向的关键。
 
-Labs is different from beta testing:
+Labs 与 Beta 测试有所不同：
 
-- **Beta testing** focuses on the stability of an upcoming Home Assistant release.
-- **Labs** invites you to try, test, and influence new ideas while they are still being forged. Preview features are already tested and usable, but their direction and behavior may still be refined based on what you and other users experience.
+- **Beta 测试** 侧重于即将发布的 Home Assistant 版本的稳定性。
+- **Labs** 邀请你在新想法仍在孕育阶段就进行尝试、测试并施加影响。预览功能已经过测试且可以使用，但其方向和行为仍可能根据你和其他用户的使用体验进行调整。
 
-## About Labs
+## 关于 Labs
 
-Labs allows you to:
+Labs 允许你：
 
-- Preview new functionality before it becomes standard.
-- Experience upcoming features in your own setup, with your own devices.
-- Provide real-world feedback that directly shapes the final direction of a feature.
+- 在新功能成为标准功能之前进行预览。
+- 在自己的环境中、使用自己的设备体验即将推出的功能。
+- 提供真实使用反馈，直接影响功能的最终方向。
 
-All preview features in Labs share a few common properties:
+Labs 中的所有预览功能都具有以下共同特性：
 
-- Optional: They are disabled by default. You choose which ones to turn on.
-- Functional: They are already usable in real setups. You are not signing up for broken software.
-- Subject to change: Their feature set, behavior, and direction may evolve based on community feedback.
-- Reversible: You can disable them at any time.
+- 可选：默认处于禁用状态。由你决定启用哪些功能。
+- 可用：已经可以在真实环境中使用。你不会接触到无法运行的软件。
+- 可能变化：其功能集、行为和方向可能会根据社区反馈而演变。
+- 可逆：你可以随时禁用它们。
 
-## About preview features
+## 关于预览功能
 
-Each preview feature section in Labs includes:
+Labs 中每个预览功能部分包括：
 
-- **Name** and **Description**: What the feature does.
-- **Enable/Disable** button: Turn the feature on or off.
+- **名称** 和 **描述**：该功能的作用。
+- **启用/禁用** 按钮：开启或关闭该功能。
 
-Optionally they include:
+此外还可能包括：
 
-- **Feedback** link: Share your experience with the community.
-- **Documentation** link: Learn more about the feature.
-- **Report issue** link: Report bugs or problems.
+- **反馈** 链接：与社区分享你的使用体验。
+- **文档** 链接：了解更多关于该功能的信息。
+- **报告问题** 链接：报告错误或问题。
 
-## Enabling a preview feature
+## 启用预览功能
 
-### Prerequisites
+### 前提条件
 
-- You need administrator rights to access this panel.
-- Some preview features require specific integrations to be installed and configured.
-  - If a feature is unavailable with a message indicating a required integration, set up that integration and try again.
+- 你需要管理员权限才能访问此面板。
+- 某些预览功能需要安装并配置特定的集成（integration）。
+  - 如果某个功能不可用，并显示需要某个集成的提示信息，请先设置该集成，然后重试。
 
-### To enable a preview feature
+### 启用预览功能
 
-1. Go to {% my labs title="**Settings** > **System** > **Labs**" %}.
-2. Find the feature you want to try.
-3. Select **Enable**.
-4. When prompted, you can create a [backup](/integrations/backup/) as a quick safety net before enabling the feature.
-   - This gives you an easy one-click way to return to exactly how things were, so you can freely experiment and play with the new feature knowing you can roll back at any time.
-   - Creating a backup is optional, but it makes trying out preview features even more relaxed. You get all the fun of exploring something new, without thinking about having to manually undo anything later.
+1. 前往 {% my labs title="**Settings** > **System** > **Labs**" %}。
+2. 找到你想要试用的功能。
+3. 选择 **Enable**。
+4. 出现提示时，你可以创建[备份](/integrations/backup/)，作为启用功能前的快速安全保障。
+   - 这让你可以通过一键操作轻松恢复到之前的状态，从而可以放心地试验和体验新功能，因为你知道随时可以回滚。
+   - 创建备份是可选的，但它能让试用预览功能更加轻松。你可以尽情探索新事物，而无需考虑之后要手动撤销任何操作。
 
-You can also use My Home Assistant links to directly go to a specific feature in Labs. For example:
+你还可以使用 My Home Assistant 链接直接前往 Labs 中的特定功能。例如：
 
 ```text
 https://my.home-assistant.io/redirect/labs/?domain=kitchen_sink&preview_feature=special_repair
 ```
 
-These links are useful in release notes, documentation, or when sharing specific features with others.
+这些链接在发布说明、文档中，或者与他人分享特定功能时非常有用。
 
-## Disabling a preview feature
+## 禁用预览功能
 
-### Prerequisites
+### 前提条件
 
-- You need administrator rights to access this panel.
-- You have enabled a preview feature.
+- 你需要管理员权限才能访问此面板。
+- 你已启用某个预览功能。
 
-### To disable a preview feature
+### 禁用预览功能
 
-1. Go to {% my labs title="**Settings** > **System** > **Labs**" %}.
-2. Find the enabled feature.
-3. Select **Disable**.
+1. 前往 {% my labs title="**Settings** > **System** > **Labs**" %}。
+2. 找到已启用的功能。
+3. 选择 **Disable**。
 
-## Providing feedback
+## 提供反馈
 
-Feedback is what makes Labs work. Preview features evolve based on what real users run into, so a few minutes describing your experience directly influences the final design of the feature.
+反馈是 Labs 得以运作的关键。预览功能会根据真实用户遇到的问题不断演进，因此花几分钟描述你的使用体验，就能直接影响该功能的最终设计。
 
-When you enable a preview feature:
+当你启用预览功能后：
 
-1. Use the **Give feedback** link to share your experience on the community forum.
-2. Use the **Report issue** link to report bugs on GitHub.
-3. Be specific about what works well and what could be improved.
-4. Include relevant details such as your Home Assistant version and your setup.
+1. 使用 **Give feedback** 链接在社区论坛上分享你的体验。
+2. 使用 **Report issue** 链接在 GitHub 上报告错误。
+3. 具体说明哪些方面运行良好，哪些方面可以改进。
+4. 提供相关细节，例如你的 Home Assistant 版本和你的环境配置。
 
-Honest feedback is the most useful kind. Even a short note saying "this worked for me" or "this did not fit my setup because X" helps the developers decide how a feature should evolve.
+坦诚的反馈是最有价值的反馈。即使只是一句简短的“这对我有效”或“这不适合我的环境，因为 X”，也能帮助开发者决定功能应如何演进。
 
-## Known limitations
+## 已知限制
 
-- Preview features may change between releases based on user feedback.
-- Feature design and behavior can be refined without prior notice.
-- Some features may require specific integrations to be installed.
+- 预览功能可能会根据用户反馈在版本之间发生变化。
+- 功能设计和行为可能会在不另行通知的情况下进行调整。
+- 某些功能可能需要安装特定的集成。
 
-## Removing the integration
+## 移除集成
 
-This integration is a core part of Home Assistant and cannot be removed.
+此集成是 Home Assistant 的核心组成部分，无法移除。

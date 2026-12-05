@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to set up an Insteon Modem (PLM or Hub) locally within Home Assistant.
+description: 有关如何在 Home Assistant 中本地设置 Insteon 调制解调器（PLM 或 Hub）的说明。
 ha_release: 0.39
 ha_domain: insteon
 ---
 
 {% important %}
-The Insteon apps (Director or Insteon for Hub) are a paid service using the Insteon cloud to control an Insteon Hub. Home Assistant does not require the use of the Insteon app but can operate in conjunction with the app if desired.
+Insteon 应用程序（Director 或 Insteon for Hub）是一项付费服务，使用 Insteon 云来控制 Insteon Hub。Home Assistant 不需要使用 Insteon 应用程序，但如果需要，也可以与该应用程序协同运行。
 {% endimportant %}
 
-This {% term integration %} adds support for integrating your Insteon network with Home Assistant. It has been tested with all USB and serial PowerLinc Modems (PLM) including [2413U], [2448A7], [2413S] and [2412S] models. It has also been tested to work with the [2242] and [2245] Hubs.
+此{% term integration %}为将您的 Insteon 网络与 Home Assistant 集成提供支持。它已经过所有 USB 和串口 PowerLinc 调制解调器（PLM）的测试，包括 [2413U]、[2448A7]、[2413S] 和 [2412S] 型号。它也经过测试，可与 [2242] 和 [2245] Hub 配合使用。
 
-_If you have factory reset your device, please see the instructions [Recovering After Factory Resetting The Hub](#recovering-after-factory-resetting-the-hub) for how to proceed._
+_如果您已将设备恢复出厂设置，请参阅[恢复出厂设置后的 Hub](#recovering-after-factory-resetting-the-hub) 中的说明以了解后续操作。_
 
-## Prerequisites
+## 前提条件
 
-- **PLM (2413U, 2412U, or serial 2413S/2412S)**: the modem must be plugged into the Home Assistant host. Note the serial port path (for example `/dev/ttyUSB0` on Linux; check {% my hardware title="Settings > System > Hardware" %} > **System hardware**).
-- **Hub version 1 (2242, pre-2014) or Hub version 2 (2245)**: the Hub must be reachable on your network. Reserve a fixed IP address for it on your router. Hub version 1 uses port 9761; Hub version 2 uses port 25105.
-- **Hub version 2 credentials**: the username and password are printed on the label on the bottom of the Hub.
-- Insteon devices must be linked to the modem before they show up in Home Assistant, either from a previous controller setup or by linking them after setup with the **Add device** function in the Insteon panel.
+- **PLM（2413U、2412U 或串口 2413S/2412S）**：调制解调器必须插入 Home Assistant 主机。请记下串口路径（例如 Linux 上的 `/dev/ttyUSB0`；请查看 {% my hardware title="Settings > System > Hardware" %} > **系统硬件**）。
+- **Hub 版本 1（2242，2014 年之前）或 Hub 版本 2（2245）**：Hub 必须在您的网络中可访问。请在路由器上为其保留一个固定 IP 地址。Hub 版本 1 使用端口 9761；Hub 版本 2 使用端口 25105。
+- **Hub 版本 2 凭据**：用户名和密码印在 Hub 底部的标签上。
+- Insteon 设备必须先与调制解调器配对，才能显示在 Home Assistant 中，可以通过之前的控制器设置完成，也可以在设置完成后使用 Insteon 面板中的**添加设备**功能进行配对。
 
 {% include integrations/config_flow.md %}
 
 <p class='img'>
 <img src='/images/integrations/insteon/insteon-products.jpg' alt='Overview of supported Insteon modems & hubs'>
-Overview of supported Insteon modems & hubs
+支持的 Insteon 调制解调器和 Hub 概览
 </p>
 
 [2413U]: https://www.insteon.com/powerlinc-modem-usb
@@ -33,107 +33,107 @@ Overview of supported Insteon modems & hubs
 [2245]: https://www.insteon.com/insteon-hub/
 [2242]: https://www.insteon.com/support-knowledgebase/2014/9/26/insteon-hub-owners-manual
 
-## Autodiscovery
+## 自动发现
 
-The first time autodiscovery runs, **any device that is already linked to the modem** will be identified. This process may require up to 60 seconds per device. Subsequent startups will occur much quicker using cached device information. If a device is not recognized during autodiscovery, trigger the device&mdash;for example, by toggling a button&mdash;to force the device to send a message to the modem. The device will then be discovered. You may need to trigger the device a few times. If the device is still not identified, relink the device to the modem following the linking instructions using the [Insteon configuration panel](#insteon-configuration-panel).
+自动发现首次运行时，**任何已与调制解调器配对的设备**都会被识别。此过程每个设备可能需要长达 60 秒。后续启动将使用缓存的设备信息，速度会快得多。如果某个设备在自动发现过程中未被识别，请触发该设备——例如按一下按钮——以强制该设备向调制解调器发送消息。之后该设备就会被发现。您可能需要触发该设备几次。如果设备仍未被识别，请按照[Insteon 配置面板](#insteon-configuration-panel)中的配对说明将设备重新与调制解调器配对。
 
-## Insteon configuration panel
+## Insteon 配置面板
 
 <p class='img'>
 <img src='/images/integrations/insteon/insteon-panel.png' alt='Insteon configuration panel'>
-The Insteon configuration panel allows for product specific configuration of Insteon devices and Insteon scenes.
+Insteon 配置面板允许对 Insteon 设备和 Insteon 场景进行针对特定产品的配置。
 </p>
 
-To open the Insteon configuration panel:
+要打开 Insteon 配置面板：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Insteon** {% term integration %}. Then, select **Configure** to open the Insteon configuration panel.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Insteon** {% term integration %}。然后选择**配置**以打开 Insteon 配置面板。
 
-The following capabilities are available in the Insteon configuration panel:
+Insteon 配置面板中提供以下功能：
 
-### Add device
+### 添加设备
 
-In order for any two Insteon devices to talk with one another, they must be linked. For an overview of device linking, please read the Insteon page on [understanding linking]. To add an Insteon device:
+要让任意两个 Insteon 设备相互通信，它们必须先配对。有关设备配对的概述，请阅读 Insteon 网站上关于[理解配对]的页面。要添加 Insteon 设备：
 
-1. Open the [Insteon configuration panel](#insteon-configuration-panel).
-2. Press the **Add device** button on the bottom right corner of the screen.
-3. Fill in the **Add device** dialog using the following options:
+1. 打开 [Insteon 配置面板](#insteon-configuration-panel)。
+2. 按屏幕右下角的**添加设备**按钮。
+3. 使用以下选项填写**添加设备**对话框：
 
-- **Device address**: Enter the Insteon address of the device, such as `1A.2B.3C`, to link a specific device remotely. Not all devices support remote linking. If a device does not support remote linking, press the `Set` button on the device to put the device in linking mode.
-- **Link multiple**: To add multiple devices in a single session, select the **Add multiple** checkbox.
+- **设备地址**：输入设备的 Insteon 地址，例如 `1A.2B.3C`，以远程配对特定设备。并非所有设备都支持远程配对。如果设备不支持远程配对，请按设备上的 `Set` 按钮使设备进入配对模式。
+- **配对多个设备**：要在一次会话中添加多个设备，请勾选**添加多个**复选框。
 
-### Managing Insteon scenes
+### 管理 Insteon 场景
 
-Insteon scenes can be created, changed, or deleted using the **Scenes** tab of the [Insteon configuration panel](#insteon-configuration-panel). To control an Insteon scene, see [Controlling Insteon scenes](#controlling-insteon-scenes) below.
+可以使用 [Insteon 配置面板](#insteon-configuration-panel)的**场景**选项卡创建、更改或删除 Insteon 场景。要控制 Insteon 场景，请参阅下方的[控制 Insteon 场景](#controlling-insteon-scenes)。
 
-### Device overview
+### 设备概览
 
-Selecting a device from the list of devices in the [Insteon configuration panel](#insteon-configuration-panel) opens the **Overview** tab for that device.
+在 [Insteon 配置面板](#insteon-configuration-panel)的设备列表中选择一个设备，即可打开该设备的**概览**选项卡。
 
-The tab shows the device's buttons arranged as they are on the device itself. Select a button to see the links stored on the device for that button, listed under **Controls** and **Controlled by**. Records that are not tied to a button are grouped under **Other links**. The **All-Link Database** tab lists every record.
+该选项卡按设备本身的布局显示设备的按钮。选择一个按钮可以查看存储在设备上与该按钮相关的链接，分别列在**控制**和**被控制**之下。未与按钮关联的记录归入**其他链接**之下。**All-Link 数据库**选项卡列出所有记录。
 
-Two warnings can appear for the selected button. Each offers an **Add default links** action, which writes the missing links to the device and to the modem:
+所选按钮可能会出现两种警告。每种警告都提供**添加默认链接**操作，可将缺失的链接写入设备和调制解调器：
 
-- **Home Assistant has no control link to this device**: the device does not store a responder record pointing at the modem, so Home Assistant cannot control it.
-- **Home Assistant is not notified when this button is used**: the device does not store a controller record for this button pointing at the modem, so the modem is not told when the button is used.
+- **Home Assistant 没有指向此设备的控制链接**：设备未存储指向调制解调器的响应者记录，因此 Home Assistant 无法控制它。
+- **使用此按钮时 Home Assistant 不会收到通知**：设备未存储指向调制解调器的此按钮控制器记录，因此调制解调器不会在按钮被使用时收到通知。
 
-For the modem itself, the tab lists the Insteon scenes it holds and the number of devices Home Assistant can control.
+对于调制解调器本身，该选项卡列出其保存的 Insteon 场景以及 Home Assistant 可以控制的设备数量。
 
-### Device properties
+### 设备属性
 
-Insteon device properties, such as the LED brightness, can be managed using the Insteon configuration panel. To see the available properties of a device, select the device from the list of devices in the Insteon configuration panel, then select the **Properties** tab. Each device type will have a different set of properties and not all devices have properties.
+Insteon 设备属性（例如 LED 亮度）可以使用 Insteon 配置面板进行管理。要查看设备的可用属性，请在 Insteon 配置面板的设备列表中选择该设备，然后选择**属性**选项卡。每种设备类型都有不同的属性集，并非所有设备都有属性。
 
-- **Read device properties**:  Reads the properties from the device.
-- **Change device properties**: Allows you to select a specific property from a list of properties and edit the property values. This does not write the change to the device.
-- **Write property changes**: Use the **Write to device** menu option to save the property changes to the device.
-- **Undo changes**: Undoes property changes before they are written to the device.
-- **Delete device**: Deletes the Insteon device from Home Assistant and removes all references to the device in the modem. Optionally, it can remove any references to the device in other Insteon devices.
+- **读取设备属性**：从设备读取属性。
+- **更改设备属性**：允许您从属性列表中选择特定属性并编辑属性值。这不会将更改写入设备。
+- **写入属性更改**：使用**写入设备**菜单选项将属性更改保存到设备。
+- **撤销更改**：在属性更改写入设备之前将其撤销。
+- **删除设备**：从 Home Assistant 中删除 Insteon 设备，并移除调制解调器中对该设备的所有引用。可选地，它还可以移除其他 Insteon 设备中对该设备的所有引用。
 
-### Device All-Link Database
+### 设备 All-Link 数据库
 
-The Insteon All-Link Database (ALDB) contains the list of links to other devices in the Insteon network. The All-Link Database can be managed using the Insteon configuration panel. To see the All-Link Database of a device, select the device from the list of devices in the Insteon configuration panel and select the **All-Link Database** tab.
+Insteon All-Link 数据库（ALDB）包含 Insteon 网络中指向其他设备的链接列表。All-Link 数据库可以使用 Insteon 配置面板进行管理。要查看设备的 All-Link 数据库，请在 Insteon 配置面板的设备列表中选择该设备，然后选择 **All-Link 数据库**选项卡。
 
-- **Read the All-Link Database**: Use the **Load from device** menu option to read the current ALDB records from the device.
-- **Add a record**: Use the **Create ALDB record** menu option to add a record to the All-Link Database. This does not write to the device.
-- **Modify a record**: To modify an existing record, select the record and use the dialog box to change the record as needed. This does not write to the device.
-- **Add default links**: There are a set of default records that need to exist in the ALDB in order for a device to communicate correctly to the modem. Use the **Add default links** menu option to add these links to the device. This **does** write to the device.
-- **Write changes to the device**: Writes added or changed records to the device.
-- **Undo changes**: Undoes ALDB record changes before they are written to the device.
-- **Delete device**: Deletes the Insteon device from Home Assistant and removes all references to the device in the modem. Optionally, it can remove any references to the device in other Insteon devices.
+- **读取 All-Link 数据库**：使用**从设备加载**菜单选项从设备读取当前 ALDB 记录。
+- **添加记录**：使用**创建 ALDB 记录**菜单选项向 All-Link 数据库添加记录。这不会写入设备。
+- **修改记录**：要修改现有记录，请选择该记录并使用对话框根据需要更改记录。这不会写入设备。
+- **添加默认链接**：ALDB 中需要存在一组默认记录，设备才能与调制解调器正确通信。使用**添加默认链接**菜单选项将这些链接添加到设备。这**会**写入设备。
+- **将更改写入设备**：将添加或更改的记录写入设备。
+- **撤销更改**：在 ALDB 记录更改写入设备之前将其撤销。
+- **删除设备**：从 Home Assistant 中删除 Insteon 设备，并移除调制解调器中对该设备的所有引用。可选地，它还可以移除其他 Insteon 设备中对该设备的所有引用。
 
 {% tip %}
-If you choose to use the Insteon app, it is recommended to add devices and scenes using the Insteon app. Home Assistant will see the devices and scenes as well. Devices and scenes added in Home Assistant will not be available in the Insteon app.
+如果您选择使用 Insteon 应用程序，建议使用该应用程序添加设备和场景。Home Assistant 也会看到这些设备和场景。但在 Home Assistant 中添加的设备和场景不会出现在 Insteon 应用程序中。
 {% endtip %}
 
 {% warning %}
-Editing a device's All-Link Database can cause the device to become unresponsive. If this occurs, simply relink the device to the modem using the <a href="#add-device">Add device</a> directions above.
+编辑设备的 All-Link 数据库可能导致设备失去响应。如果发生这种情况，只需使用上方<a href="#add-device">添加设备</a>的说明将设备重新与调制解调器配对即可。
 {% endwarning %}
 
 [understanding linking]: https://www.insteon.com/support-knowledgebase/2015/1/28/understanding-linking
 
-### Utilities
+### 实用工具
 
-- **Change the modem connection**: Reconfigure the modem connection information such as USB port or Hub IP address.
-- **Configure device overrides**: Add or remove device overrides. See [Device overrides](#device-overrides) below.
-- **Delete device**: Delete an Insteon device from the network using the device's Insteon address.
-- **Missing modem links**: Read every device's link database and list the devices Home Assistant cannot control, and the buttons whose use is not reported to Home Assistant.
+- **更改调制解调器连接**：重新配置调制解调器连接信息，例如 USB 端口或 Hub IP 地址。
+- **配置设备覆盖**：添加或移除设备覆盖。请参阅下方的[设备覆盖](#device-overrides)。
+- **删除设备**：使用设备的 Insteon 地址从网络中删除 Insteon 设备。
+- **缺失的调制解调器链接**：读取每个设备的链接数据库，列出 Home Assistant 无法控制的设备，以及使用情况未上报给 Home Assistant 的按钮。
 
-## Controlling Insteon scenes
+## 控制 Insteon 场景
 
-Insteon scenes are controlled through automations and scripts. Use the [Scene on](/actions/insteon.scene_on/) action to turn a scene on and the [Scene off](/actions/insteon.scene_off/) action to turn it off. Both take the Insteon group or scene number.
+Insteon 场景通过自动化和脚本进行控制。使用 [Scene on](/actions/insteon.scene_on/) 动作打开场景，使用 [Scene off](/actions/insteon.scene_off/) 动作关闭场景。两者都需要 Insteon 组号或场景号。
 
-## Events and Mini-Remotes
+## 事件和 Mini-Remote
 
-Mini-Remote devices do not appear as Home Assistant entities, they generate events. The following events are available:
+Mini-Remote 设备不会作为 Home Assistant 实体出现，它们会生成事件。以下事件可用：
 
 - **insteon.button_on**
-  - **address**: (required) The Insteon device address in lower case without dots (e.g., 1a2b3c)
-  - **button**: (Optional) The button id in lower case. For a 4-button remote the values are `a` to `d`. For an 8 button remote the values are `a` to `h`. For a one-button remote this field is not used.
+  - **address**：（必需）小写且不带点的 Insteon 设备地址（例如 1a2b3c）
+  - **button**：（可选）小写的按钮 ID。对于 4 按钮遥控器，取值为 `a` 到 `d`。对于 8 按钮遥控器，取值为 `a` 到 `h`。对于单按钮遥控器，此字段不使用。
 - **insteon.button_off**
-  - **address**: (required) The Insteon device address in lower case without dots (e.g., 1a2b3c)
-  - **button**: (Optional) The button id in lower case. For a 4-button remote the values are a to d. For an 8 button remote the values are `a` to `h`. For a one-button remote this field is not used.
+  - **address**：（必需）小写且不带点的 Insteon 设备地址（例如 1a2b3c）
+  - **button**：（可选）小写的按钮 ID。对于 4 按钮遥控器，取值为 a 到 d。对于 8 按钮遥控器，取值为 `a` 到 `h`。对于单按钮遥控器，此字段不使用。
 
-This allows the mini-remotes to be configured as triggers for automations. Here is an example of how to use these events for automations:
+这使得 mini-remote 可以被配置为自动化的触发器。以下是如何在自动化中使用这些事件的示例：
 
 ```yaml
 automation:
@@ -173,39 +173,39 @@ automation:
 
 {% include integrations/actions.md %}
 
-## Device overrides
+## 设备覆盖
 
 {% warning %}
-Device overrides are not used to add a device to the Insteon integration. They are only used if a device that was linked correctly to the Insteon Modem but is not appearing in Home Assistant.
+设备覆盖不用于向 Insteon 集成添加设备。它们仅用于已正确与 Insteon 调制解调器配对但未出现在 Home Assistant 中的设备。
 {% endwarning %}
 
-There are two primary uses for the **device override** feature:
+**设备覆盖**功能有两个主要用途：
 
-- Devices that do not respond during autodiscovery. This is common for battery operated devices. Before using a device override, please trigger the device a few times and it will likely be discovered by Home Assistant.
-- Devices that have not been fully developed. This allows an unknown device to be mapped to a device that operates similarly to another device.
+- 在自动发现过程中没有响应的设备。这在电池供电的设备中很常见。在使用设备覆盖之前，请先触发该设备几次，它很可能会被 Home Assistant 发现。
+- 尚未完全开发的设备。这允许将未知设备映射到与另一设备运行方式类似的设备。
 
-Device overrides can be set up using the [Insteon configuration panel](#insteon-configuration-panel).
+可以使用 [Insteon 配置面板](#insteon-configuration-panel)设置设备覆盖。
 
-## Recovering after factory resetting the hub
+## 恢复出厂设置后的 Hub
 
-Many users tried to factory reset their Insteon Hub when the Insteon app stopped working in April 2022. If you are one of those users, you can perform the following steps to connect it to Home Assistant and get all of your devices up and working again.
+2022 年 4 月 Insteon 应用程序停止工作时，许多用户尝试将其 Insteon Hub 恢复出厂设置。如果您是其中之一，可以执行以下步骤将其连接到 Home Assistant，并让所有设备重新正常工作。
 
-1. Log into Home Assistant and add the Insteon integration. Select Insteon Hub v2 if you have a 2245-xxx or Hub V1 if you have a 2242-xxx.
+1. 登录 Home Assistant 并添加 Insteon 集成。如果您使用的是 2245-xxx，请选择 Insteon Hub v2；如果您使用的是 2242-xxx，请选择 Hub V1。
 
-2. Follow the instructions on screen to add the integration.
+2. 按照屏幕上的说明添加集成。
 
-    - You will need the IP address of the Hub which you should be able to find on your network router. See the documentation for your specific router for instructions.
+    - 您需要 Hub 的 IP 地址，应该可以在网络路由器上找到。具体操作请参阅您的路由器的文档。
 
-    - If you have a Hub v2 you will need the default username and password which are printed on the bottom of the Hub
+    - 如果您使用的是 Hub v2，您需要默认用户名和密码，它们印在 Hub 底部。
 
-3. Add devices to the Hub using the instructions for adding devices to the Insteon integration using the [Insteon configuration panel](#insteon-configuration-panel)
+3. 使用通过 [Insteon 配置面板](#insteon-configuration-panel)向 Insteon 集成添加设备的说明，将设备添加到 Hub。
 
-Once your devices are linked to the Hub again they will appear in Home Assistant automatically.
+一旦您的设备重新与 Hub 配对，它们将自动出现在 Home Assistant 中。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration does not change the Insteon network itself. Devices stay linked to the modem and keep working with their existing links. If you are retiring the modem, use the **Delete device** function in the Insteon panel for each device first. This removes the links to the modem stored in each device and needs the modem still connected. Factory resetting the modem is not enough: it only clears the modem's own link database, and the records stored in your devices keep pointing at it.
+移除集成不会改变 Insteon 网络本身。设备仍与调制解调器保持配对，并继续通过其现有链接工作。如果您要淘汰调制解调器，请先对每个设备使用 Insteon 面板中的**删除设备**功能。这会移除每个设备中存储的指向调制解调器的链接，并且需要调制解调器仍处于连接状态。将调制解调器恢复出厂设置是不够的：它只会清除调制解调器自身的链接数据库，而存储在您设备中的记录仍会指向它。

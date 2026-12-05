@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate a OpenERZ API for Zurich city waste disposal with Home Assistant
+description: 如何将苏黎世市垃圾处理的 OpenERZ API 与 Home Assistant 集成的说明
 ha_release: 0.109
 ha_domain: openerz
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Open ERZ** {% term integration %} uses [OpenERZ](http://openerz.metaodi.ch/) API to access data from Entsorgung und Recycling Zürich (ERZ). It reports the next pickup date for the specified zip and waste type.
+**Open ERZ** {% term integration %} 集成使用 [OpenERZ](http://openerz.metaodi.ch/) API 访问苏黎世垃圾处理与回收局（Entsorgung und Recycling Zürich，ERZ）的数据。它会报告指定邮政编码和垃圾类型的下一次收取日期。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用此 {% term integration %} 集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,19 +22,19 @@ sensor:
     waste_type: cardboard
 ```
 
-Available (and tested) waste types are: `paper`, `cardboard`, `waste`, `cargotram`, `etram`, `organic` and `textile`.
+可用（且经过测试）的垃圾类型有：`paper`、`cardboard`、`waste`、`cargotram`、`etram`、`organic` 和 `textile`。
 
 {% configuration %}
 name:
-  description: The name to be used when displaying this sensor.
+  description: 显示此传感器时使用的名称。
   required: false
   type: string
 zip:
-  description: Postcode of the pickup location.
+  description: 收取地点的邮政编码。
   required: true
   type: string
 waste_type:
-  description: Type of waste to be collected.
+  description: 要收取的垃圾类型。
   required: true
   type: string
   default: waste

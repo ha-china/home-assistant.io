@@ -1,28 +1,28 @@
 ---
-title: "Dropdown selection changed"
+title: "下拉选择已更改"
 trigger: select.selection_changed
 domain: select
-description: "Triggers when the selected option of one or more dropdowns changes."
+description: "当一个或多个下拉菜单的所选选项发生更改时触发。"
 ---
 
-The **Dropdown selection changed** trigger fires when the selected option of a dropdown {% term entity %} changes. Use it to react when someone switches modes, scenes, presets, or any other choice you have set up as a dropdown. This trigger works with both **Select** entities provided by integrations and the **Dropdown helper** ("input_select") you create yourself.
+当下拉菜单（dropdown）{% term entity %} 的所选选项发生更改时，**下拉选择已更改**触发器就会触发。当有人切换模式、场景、预设或任何其他您设置为下拉菜单的选项时，可以使用它来做出响应。此触发器既适用于集成提供的 **Select** 实体，也适用于您自己创建的 **下拉辅助元素**（"input_select"）。
 
-This trigger fires when the selected option changes from one valid option to another. To run only when the dropdown is set to a specific option, combine it with the [Dropdown option is selected](/conditions/select.is_option_selected/) condition.
+此触发器在所选选项从一个有效选项更改为另一个有效选项时触发。若要仅在下拉菜单被设置为特定选项时运行，请将其与 [下拉选项被选中](/conditions/select.is_option_selected/) 条件结合使用。
 
 {% include triggers/ui_header.md %}
 
-To use **Dropdown selection changed** in an automation:
+要在自动化中使用 **下拉选择已更改**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the dropdown entity you want to watch. You can also select an area, a device, or a label.
-5. From the triggers shown for that target, select **Dropdown selection changed**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择您要监控的对象。在 **By target** 下（参见 [Targets](#targets)），选择您要关注的下拉菜单实体。您也可以选择区域、设备或标签。
+5. 从该目标显示的触发器中，选择 **Dropdown selection changed**。
+6. 选择 **Save**。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `select.selection_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `select.selection_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -31,23 +31,23 @@ trigger: |
     entity_id: select.washing_machine_program
 {% endexample %}
 
-This fires every time the selected option of the washing machine program dropdown changes.
+每当洗衣机程序下拉菜单的所选选项发生更改时，此触发器都会触发。
 
 {% include triggers/targets.md entity_type="dropdown entity or dropdown helper" example="select.washing_machine_program" %}
 
-## Good to know
+## 良好实践
 
-- Have at least one dropdown entity to monitor, either a select entity provided by an integration or a dropdown helper (`input_select`).
-- The trigger does not filter by which option was selected. To run only on a specific option, add a [Dropdown option is selected](/conditions/select.is_option_selected/) condition, or use a [State changed trigger](/docs/automation/trigger/#state-trigger) with the `to` option.
-- The trigger only fires when switching between two valid options. It does not fire when the dropdown becomes `unknown` or `unavailable`, or when it changes from `unknown` or `unavailable` to a valid option. To react to those cases, use a [State changed trigger](/docs/automation/trigger/#state-trigger).
+- 至少拥有一个要监控的下拉菜单实体，可以是集成提供的 select 实体，也可以是下拉辅助元素（`input_select`）。
+- 此触发器不会根据所选的选项进行过滤。若要仅在特定选项上运行，请添加 [下拉选项被选中](/conditions/select.is_option_selected/) 条件，或使用带有 `to` 选项的 [状态更改触发器](/docs/automation/trigger/#state-trigger)。
+- 此触发器仅在两个有效选项之间切换时触发。当下拉菜单变为 `unknown` 或 `unavailable` 时，或从 `unknown` 或 `unavailable` 变为有效选项时，它不会触发。若要对这些情况做出响应，请使用 [状态更改触发器](/docs/automation/trigger/#state-trigger)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: announce the soundbar's sound mode
+### 自动化：播报回音壁的音效模式
 
-Some media players expose their sound mode as a select entity, for example `select.living_room_soundbar_sound_mode` with options like **Music**, **Movie**, and **Night**. When the sound mode changes, announce the new mode on the living room speaker so everyone knows what the soundbar is set to.
+一些媒体播放器将其音效模式公开为 select 实体，例如 `select.living_room_soundbar_sound_mode`，其选项包括 **Music**、**Movie** 和 **Night**。当音效模式发生更改时，在客厅扬声器上播报新模式，让每个人都知道回音壁的设置。
 
 - **Trigger**: Dropdown selection changed
   - **Target**: Living room soundbar sound mode

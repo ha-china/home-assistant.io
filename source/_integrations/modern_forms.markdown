@@ -1,76 +1,76 @@
 ---
-description: Instructions on how to integrate a Modern Forms Smart Fan with Home Assistant.
+description: 将 Modern Forms 智能风扇与 Home Assistant 集成的说明。
 ha_release: 2021.7
 ha_domain: modern_forms
 ---
 
-[Modern Forms](https://modernforms.com/) has a line of smart Wi-Fi-connected fans that allow for cloud or local control of the fan and light. On fan models that support sleep timers, individual timers for the fan and light can be set and cleared independently.
+[Modern Forms](https://modernforms.com/) 提供一系列智能 Wi-Fi 连接风扇，支持通过云端或本地控制风扇和灯光。在支持睡眠定时器的风扇型号上，风扇和灯光的定时器可以独立设置和清除。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-If the Modern Forms fan does not have a light unit installed, then the Light entities and actions will not show up.
+如果 Modern Forms 风扇未安装灯具，则灯光实体（entity）和相关操作将不会显示。
 {% endnote %}
 
-## Fans
+## 风扇
 
-The Modern Forms integration has support for the Modern Forms fans. This includes directional support, and sleep timer actions for the fan.
+Modern Forms 集成支持 Modern Forms 风扇，包括方向控制和风扇的睡眠定时器操作。
 
-Fan models with breeze hardware also support the **Breeze** preset mode, which varies the fan speed for a more natural airflow. Select **Normal** to return to a steady fan speed. Turning the fan off does not clear the preset mode. If **Breeze** was active, it resumes the next time you turn the fan on. This preset mode is not available on fan models without breeze hardware.
+配备微风（breeze）硬件的风扇型号还支持 **Breeze** 预设模式，该模式会改变风扇转速以产生更自然的气流。选择 **Normal** 可恢复恒定的风扇转速。关闭风扇不会清除预设模式。如果 **Breeze** 处于激活状态，下次打开风扇时会恢复该模式。没有微风硬件的风扇型号不支持此预设模式。
 
-## Lights
+## 灯光
 
-The Modern Forms integration supports the fan's light, including brightness and sleep timer actions.
+Modern Forms 集成支持风扇的灯光，包括亮度和睡眠定时器操作。
 
-Some fan models have more than one light fixture, such as a separate uplight and downlight. Each fixture gets its own light entity that you can control independently, using the name you gave it in the Modern Forms app.
+某些风扇型号有多个灯具，例如独立的向上灯和向下灯。每个灯具都有自己独立的灯光实体，您可以使用在 Modern Forms 应用中为其指定的名称来独立控制。
 
-Light fixtures that support a range of color temperatures let you adjust the color temperature from the light entity, alongside the brightness.
+支持色温范围的灯具允许您在灯光实体中调节色温以及亮度。
 
-## Binary sensors
+## 二进制传感器
 
-On fan models that support sleep timers, the Modern Forms integration provides binary sensors for the following information:
+在支持睡眠定时器的风扇型号上，Modern Forms 集成为以下信息提供二进制传感器：
 
-- Fan sleep timer active status
-- Light sleep timer active status
+- 风扇睡眠定时器激活状态
+- 灯光睡眠定时器激活状态
 
-These entities are not available on fan models without sleep timer support.
+不支持睡眠定时器的风扇型号上没有这些实体。
 
-## Buttons
+## 按钮
 
-The Modern Forms integration provides a **Restart** button to reboot the fan.
+Modern Forms 集成提供一个 **Restart** 按钮用于重启风扇。
 
-## Numbers
+## 数字（number）
 
-On fan models with breeze hardware, the Modern Forms integration provides a number entity to configure the following setting:
+在配备微风硬件的风扇型号上，Modern Forms 集成提供一个数字实体来配置以下设置：
 
-- Breeze intensity - how much the fan speed fluctuates while the breeze preset is active. Range: 1-3.
+- 微风强度 - 微风预设激活时风扇转速的波动幅度。范围：1-3。
 
-This entity is not available on fan models without breeze hardware.
+没有微风硬件的风扇型号上没有此实体。
 
-## Sensors
+## 传感器
 
-On fan models that support sleep timers, the Modern Forms integration provides sensors for the following information:
+在支持睡眠定时器的风扇型号上，Modern Forms 集成为以下信息提供传感器：
 
-- Fan sleep timer time expiring
-- Light sleep timer time expiring
+- 风扇睡眠定时器到期时间
+- 灯光睡眠定时器到期时间
 
-These entities are not available on fan models without sleep timer support.
+不支持睡眠定时器的风扇型号上没有这些实体。
   
-## Switches
+## 开关
 
-The Modern Forms integration provides support for the following toggleable attributes of a fan:
+Modern Forms 集成支持风扇的以下可切换属性：
 
-- Away mode - to allow the fan simulate someone being home.
-- Adaptive learning - for allow learning for away mode.
+- 离家模式（Away mode）- 让风扇模拟有人在家。
+- 自适应学习 - 用于离家模式的学习。
 
-The adaptive learning switch is not available on fan models without adaptive learning support.
+不支持自适应学习的风扇型号上没有自适应学习开关。
 
 {% include integrations/actions.md %}
 
 {% note %}
-Modern Forms fans use NTP (via `pool.ntp.org`) to set their internal clock and check whether sleep timers have expired. Sleep timers only work if your fan can reach an NTP server on the internet. You can block cloud access for the fan and allow only outbound NTP (UDP port 123) so sleep timers keep working.
+Modern Forms 风扇使用 NTP（通过 `pool.ntp.org`）设置其内部时钟并检查睡眠定时器是否到期。只有当风扇能够访问互联网上的 NTP 服务器时，睡眠定时器才能工作。您可以阻止风扇的云端访问，仅允许出站 NTP（UDP 端口 123），以保持睡眠定时器正常工作。
 {% endnote %}
 
-## Troubleshooting
+## 故障排除
 
-On rare occasions, a fan can report a status that doesn't match reality, such as showing as off while still running. If a fan seems unresponsive or its state doesn't match what you see, select the **Restart** button and give the fan a minute or two to reconnect rather than assuming it's back right away. If that doesn't help, power-cycling the fan at the breaker or switch usually does.
+在极少数情况下，风扇可能会报告与实际不符的状态，例如仍在运行却显示为关闭。如果风扇似乎没有响应，或者其状态与您看到的不符，请选择 **Restart** 按钮，并给风扇一两分钟时间重新连接，而不是立即认为它已恢复。如果这样没有帮助，通常可以通过断路器或开关对风扇断电重启来解决。

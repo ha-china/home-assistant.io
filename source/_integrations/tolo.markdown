@@ -1,109 +1,109 @@
 ---
-description: Control your TOLO Sauna and Steam Bath with Home Assistant.
+description: 使用 Home Assistant 控制您的 TOLO 桑拿房和蒸汽浴室。
 ha_release: '2021.12'
 ha_domain: tolo
 ---
 
-The **TOLO Sauna** {% term integration %} allows you to control [Steamtec TOLO](https://www.tolosauna.com/) devices with Home Assistant.
+**TOLO Sauna** {% term integration %} 集成允许您通过 Home Assistant 控制 [Steamtec TOLO](https://www.tolosauna.com/) 设备。
 
 
-## Prerequisites
+## 前提条件
 
-To be able to connect to your TOLO system via Home Assistant, you need to have the TOLO App Control Box, which is also required to be able to control your TOLO system using your mobile phone.
-Connect the TOLO App Control Box to your network.
-For auto detection, your Home Assistant instance needs to be connected to the same network broadcast domain as your TOLO App Control Box (which is usually true for normal home networks).
-However, you can also manually define the IP to which the Home Assistant TOLO integration should connect to.
-Please use your router to find out the IP address of your TOLO App Control Box.
-
-
-## Features
-
-**General notice:**
-A TOLO system can be equipped with many optional accessoires, such as [lights](#light-control), [fans](#fan-control), [aroma oil injectors](#aroma-therapy), [sole nebulizer](#salt-bath) and [descaling pump](#sweeping-and-descaling).
-The TOLO system does not report back which optional accessories are attached. Therefore, the TOLO integration always provides all possible entities even if the features are not available due to missing optional accessories.
+要通过 Home Assistant 连接到您的 TOLO 系统，您需要拥有 TOLO App Control Box，这也是使用手机控制 TOLO 系统所必需的。
+请将 TOLO App Control Box 连接到您的网络。
+若要自动检测，您的 Home Assistant 实例需要与 TOLO App Control Box 处于同一网络广播域中（对于普通家庭网络通常都是如此）。
+不过，您也可以手动定义 Home Assistant TOLO 集成应连接的 IP 地址。
+请使用您的路由器查找 TOLO App Control Box 的 IP 地址。
 
 
-### Sauna operating mode
+## 功能
 
-The TOLO integration offers a climate entity to control the general operating mode of your TOLO system.
-This can either be *Off*, *Heat*, or *Dry*.
-
-  - *Off*: Energy is shut down, the water boiler is empty (or will be emptied soon, see [Sweeping and Descaling](#sweeping-and-descaling)).
-  - *Heat*: This is the normal operating mode for enjoying your sauna or steam bath.
-    If *Power timer* is set to a value greater than zero, the TOLO system will automatically turn off after the amount of minutes configured in the *Power timer* setting.
-    If *Power timer* is set to zero, the TOLO system will run indefinitely, until it is turned off manually.
-  - *Dry*: In this mode, everything is turned off except the fan.
-    This mode can be used when shutting down the TOLO system to reduce humidity in the room.
-    After the time configured in *Fan timer* (see [Fan Control](#fan-control)) has passed, the fan and the TOLO system will automatically turn to *Off*.
+**总体说明：**
+TOLO 系统可以配备许多可选配件，例如[灯](#light-control)、[风扇](#fan-control)、[香薰油注入器](#aroma-therapy)、[盐雾雾化器](#salt-bath)和[除垢泵](#sweeping-and-descaling)。
+TOLO 系统不会反馈连接了哪些可选配件。因此，TOLO 集成始终会提供所有可能的实体（entity），即使由于缺少可选配件而导致某些功能不可用。
 
 
-### Temperature and humidity
+### 桑拿运行模式
 
-The TOLO system allows setting a target temperature between 35°C and 60°C.
-The TOLO system will heat and continue to produce steam until the room temperature sensor reaches the configured target temperature.
+TOLO 集成提供了一个气候（climate）实体，用于控制 TOLO 系统的总体运行模式。
+该模式可以是 *Off*（关闭）、*Heat*（加热）或 *Dry*（干燥）。
 
-Target humidity can be set between 60% and 99%.
-Once the configured humidity is reached, the steam generator will stop producing steam.
-If then the humidity is below 6% (this value is hardcoded by TOLO systems and cannot be changed by the TOLO integration), the TOLO system will start to produce steam again.
-This setting is only recognized if the TOLO system is equipped with a humidity sensor (not part of the default configuration).
-If no humidity sensor is present, steam production will only depend on the temperature.
-
-
-### Light control
-
-The TOLO system allows you to connect RGB LEDs, which can be controlled by the TOLO integration.
-The TOLO system provides two modes for LED operation, *manual* and *automatic*.
-
-  - *Manual*: When turned on, the RGB LEDs will stick to the same color until it is manually changed by pressing the *Next color* button.
-  - *Automatic*: When turned on, the RGB LEDs will slowly fade from one color to another.
+  - *Off*：能源被切断，水锅炉为空（或即将排空，参见[清扫与除垢](#sweeping-and-descaling)）。
+  - *Heat*：这是享受桑拿或蒸汽浴的正常运行模式。
+    如果 *Power timer* 设置为大于零的值，TOLO 系统将在 *Power timer* 设置中配置的分钟数后自动关闭。
+    如果 *Power timer* 设置为零，TOLO 系统将无限期运行，直到手动关闭。
+  - *Dry*：在此模式下，除风扇外所有设备均关闭。
+    此模式可在关闭 TOLO 系统时使用，以降低房间湿度。
+    在 *Fan timer*（参见[风扇控制](#fan-control)）中配置的时间过后，风扇和 TOLO 系统将自动转为 *Off*。
 
 
-### Fan control
+### 温度与湿度
 
-The TOLO system allows you to connect a fan, which can be used to reduce the humidity after the steam generation has been turned off.
-Once activated, the fan will automatically turn off between 1 and 60 minutes, depending on the *Fan timer* setting.
+TOLO 系统允许设置 35°C 至 60°C 之间的目标温度。
+TOLO 系统将持续加热并产生蒸汽，直到室温传感器达到配置的目标温度。
 
-
-### Aroma therapy
-
-The TOLO system allows you to connect an aroma oil injector with slots for either one or two aroma flavors.
-When enabled, the aroma pump will work every 5 minutes for 5 seconds each.
-Unfortunately, the TOLO system does not allow you to change these intervals.
-For shorter intervals between pump activations, the TOLO manual suggests to manually disable and enable *Aroma therapy*.
+目标湿度可设置在 60% 至 99% 之间。
+一旦达到配置的湿度，蒸汽发生器将停止产生蒸汽。
+如果之后湿度低于 6%（该值由 TOLO 系统硬编码，无法通过 TOLO 集成更改），TOLO 系统将再次开始产生蒸汽。
+仅当 TOLO 系统配备湿度传感器（不属于默认配置）时，此设置才会生效。
+如果没有湿度传感器，蒸汽的产生将仅取决于温度。
 
 
-### Salt bath
+### 灯光控制
 
-The TOLO system allows you to connect a sole nebulizer, which can be used to inject salt spray in your sauna or steam bath room to allow for a salt bath.
-Using the *Salt bath timer*, the salt bath feature can be configured to run indefinitely (set *Salt bath timer* to 0) or for a pre-defined time between 1 and 60 minutes.
+TOLO 系统允许您连接 RGB LED，并可通过 TOLO 集成进行控制。
+TOLO 系统提供两种 LED 工作模式：*manual*（手动）和 *automatic*（自动）。
 
-
-### Sweeping and descaling
-
-The TOLO system has a built-in system for sweeping and descaling.
-This feature is currently not supported by the TOLO integration and will be added in an upcoming release.
+  - *Manual*：开启后，RGB LED 将保持同一颜色，直到通过按下 *Next color* 按钮手动更改。
+  - *Automatic*：开启后，RGB LED 将缓慢地从一种颜色渐变到另一种颜色。
 
 
-### Diagnostic information
+### 风扇控制
 
-Beside the controls described above, the TOLO integration provides following diagnostic information:
-  - *Power timer*:
-    The remaining time the TOLO system will produce steam after it has been turned on.
-  - *Fan timer*:
-    The remaining time the fan will be on after it has been turned on.
-  - *Salt bath timer*:
-    The remaining time the salt bath will be active after it has been turned on.
-  - *Tank temperature*:
-    Current temperature of the water in the water tank.
-    Should be close to 100°C when in *Heat* mode.
-  - *Water level*:
-    The current water level in the water tank.
-    This should be 0% when off and 100% when in *Heat* mode.
-  - *Water in/out valves*:
-    Indicates if the TOLO system currently lets water run in or out.
-    When starting up, *Water in valve* should be open while *Water out valve* should be closed.
-    During *Heat* operation, both valves should be normally closed except short moments where consumed water needs to be refilled.
-    When off, the *Water out valve* should remain open.
+TOLO 系统允许您连接一个风扇，用于在蒸汽产生关闭后降低湿度。
+一旦激活，风扇将在 1 到 60 分钟之间自动关闭，具体取决于 *Fan timer* 设置。
+
+
+### 香薰疗法
+
+TOLO 系统允许您连接一个香薰油注入器，其插槽可容纳一种或两种香薰香料。
+启用后，香薰泵将每 5 分钟工作一次，每次 5 秒。
+遗憾的是，TOLO 系统不允许更改这些间隔。
+如需更短的泵激活间隔，TOLO 手册建议手动禁用并重新启用 *Aroma therapy*。
+
+
+### 盐浴
+
+TOLO 系统允许您连接一个盐雾雾化器，用于向桑拿房或蒸汽浴室中喷入盐雾，以进行盐浴。
+使用 *Salt bath timer*，可以将盐浴功能配置为无限期运行（将 *Salt bath timer* 设置为 0）或在 1 到 60 分钟之间的预定义时间内运行。
+
+
+### 清扫与除垢
+
+TOLO 系统内置了清扫和除垢功能。
+TOLO 集成目前不支持此功能，将在即将发布的版本中添加。
+
+
+### 诊断信息
+
+除上述控制功能外，TOLO 集成还提供以下诊断信息：
+  - *Power timer*：
+    TOLO 系统开启后将继续产生蒸汽的剩余时间。
+  - *Fan timer*：
+    风扇开启后将继续运行的剩余时间。
+  - *Salt bath timer*：
+    盐浴开启后将继续保持激活的剩余时间。
+  - *Tank temperature*：
+    水箱中水的当前温度。
+    在 *Heat* 模式下应接近 100°C。
+  - *Water level*：
+    水箱中的当前水位。
+    关闭时应为 0%，在 *Heat* 模式下应为 100%。
+  - *Water in/out valves*：
+    指示 TOLO 系统当前是否正在进水或排水。
+    启动时，*Water in valve* 应为打开状态，而 *Water out valve* 应为关闭状态。
+    在 *Heat* 运行期间，两个阀门通常都应处于关闭状态，只有在需要补充已消耗的水时才会短暂打开。
+    关闭时，*Water out valve* 应保持打开状态。
 
 
 {% include integrations/config_flow.md %}

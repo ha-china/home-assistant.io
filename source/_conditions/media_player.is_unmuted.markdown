@@ -1,46 +1,46 @@
 ---
-title: "Media player is not muted"
+title: "媒体播放器未静音"
 condition: media_player.is_unmuted
 domain: media_player
-description: "Tests if one or more media players are not muted."
+description: "测试一个或多个媒体播放器是否未静音。"
 related_conditions:
   - media_player.is_muted
   - media_player.is_playing
 ---
 
-The **Media player is not muted** condition passes when the selected media player is not muted. Use it when an automation should continue only if audio is available.
+当所选媒体播放器未静音时，**媒体播放器未静音**条件通过。当自动化（automation）只应在音频可用时继续运行，可以使用此条件。
 
-Use **Media player is not muted** to send spoken announcements, start audio-related routines, or avoid relying on a speaker that is currently muted.
+使用**媒体播放器未静音**来发送语音播报、启动与音频相关的例程，或避免依赖当前已静音的扬声器。
 
 {% include conditions/ui_header.md %}
 
-To use **Media player is not muted** in an automation:
+要在自动化中使用**媒体播放器未静音**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the media player you want to evaluate. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Media player is not muted**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Any**.
-7. Under **For at least**, enter how long the media player must stay unmuted before the condition passes. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择要评估的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择**媒体播放器未静音**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认为**任意**。
+7. 在**至少持续**下，输入媒体播放器必须保持未静音多长时间条件才通过。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - **Any**: Passes if at least one targeted media player is not muted (default).
-    - **All**: Passes only when every targeted media player is not muted.
+    - **任意**：如果至少一个目标媒体播放器未静音则通过（默认）。
+    - **全部**：仅当所有目标媒体播放器都未静音时才通过。
 For at least:
-  description: How long the media player must stay unmuted before the condition passes. The default is `0` (passes immediately).
+  description: 媒体播放器必须保持未静音多长时间条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `media_player.is_unmuted`. A basic example looks like this:
+在 YAML 中，此条件写作 `media_player.is_unmuted`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -49,9 +49,9 @@ condition: |
     entity_id: media_player.kitchen_speaker
 {% endexample %}
 
-This passes when the kitchen speaker is not muted.
+当厨房扬声器未静音时，此条件通过。
 
-To require all targeted media players to stay unmuted for 1 minute:
+若要求所有目标媒体播放器保持未静音 1 分钟：
 
 {% example %}
 condition: |
@@ -63,20 +63,20 @@ condition: |
     for: "00:01:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - `any` (**Any** in the UI, default): passes if at least one targeted media player is not muted.
-    - `all` (**All** in the UI): passes only when every targeted media player is not muted.
+    - `any`（界面中的**任意**，默认）：如果至少一个目标媒体播放器未静音则通过。
+    - `all`（界面中的**全部**）：仅当所有目标媒体播放器都未静音时才通过。
   required: false
   type: string
   default: any
 for:
-  description: How long the media player must stay unmuted before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 媒体播放器必须保持未静音多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -86,29 +86,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This condition depends on the media player reporting that it is not muted.
+- 此条件依赖于媒体播放器报告其未静音。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- If you need the opposite test, use [Media player is muted](/conditions/media_player.is_muted/).
+- 如果需要相反的测试，请使用[媒体播放器已静音](/conditions/media_player.is_muted/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: announce the washer only when the kitchen speaker is not muted
+### 自动化：仅当厨房扬声器未静音时播报洗衣机状态
 
-When the washer finishes, send a spoken message only if the kitchen speaker is not muted.
+当洗衣机完成时，仅当厨房扬声器未静音时才发送语音消息。
 
-- **Trigger**: State changed
-  - **Entity**: Washer finished sensor
-  - **To**: On
-- **Condition**: Media player is not muted
-  - **Target**: Kitchen speaker
-- **Action**: Play media
-  - **Target**: Kitchen speaker
+- **触发器**：状态改变
+  - **实体**：洗衣机完成传感器
+  - **到**：开启
+- **条件**：媒体播放器未静音
+  - **目标**：厨房扬声器
+- **动作**：播放媒体
+  - **目标**：厨房扬声器
 
-{% details "YAML example for a spoken washer announcement" %}
+{% details "洗衣机语音播报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -132,18 +132,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start a morning playlist only when every room speaker is not muted
+### 自动化：仅当所有房间扬声器未静音时启动晨间播放列表
 
-At 07:00, start a script only if every targeted speaker downstairs is not muted.
+在 07:00，仅当楼下所有目标扬声器未静音时才启动脚本。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Media player is not muted
-  - **Target**: Downstairs
-  - **Condition passes if**: All
-- **Action**: Turn on script
-  - **Target**: Morning playlist
+- **触发器**：时间：07:00
+- **条件**：媒体播放器未静音
+  - **目标**：楼下
+  - **条件通过条件**：全部
+- **动作**：开启脚本
+  - **目标**：晨间播放列表
 
-{% details "YAML example for starting a playlist only when speakers are ready" %}
+{% details "仅在扬声器就绪时启动播放列表的 YAML 示例" %}
 
 {% example %}
 automation: |

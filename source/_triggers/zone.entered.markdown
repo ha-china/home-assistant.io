@@ -1,48 +1,48 @@
 ---
-title: "Zone entered"
+title: "进入地理位置区域"
 trigger: zone.entered
 domain: zone
-description: "Triggers when one or more people or device trackers enter a zone."
+description: "当一个或多个人员或设备追踪器进入某个地理位置区域（zone）时触发。"
 related_triggers:
   - zone.left
   - zone.occupancy_detected
 ---
 
-The **Zone entered** trigger fires when a person or device tracker enters a selected zone. Use it to start an automation when someone arrives home, reaches work, or enters another place that you track with a zone.
+**进入地理位置区域**（Zone entered）触发器在人员或设备追踪器进入所选地理位置区域时触发。当有人到家、到达工作地点，或进入您用地理位置区域追踪的其他地点时，可用它来启动自动化。
 
-When you target more than one person or device tracker, the **Trigger when** option controls whether the automation runs for each arrival, only the first arrival, or only after all selected targets are in the zone.
+当您指定多个人员或设备追踪器时，**触发时机**选项可控制自动化是针对每次到达都运行、仅在第一次到达时运行，还是仅在所有所选目标都进入该区域后运行。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Zone entered**.
-5. Select what you want to monitor. Under **By target**, choose one or more people or device trackers.
-6. Under **Zone**, select the zone to monitor.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-8. Under **For at least**, you can set how long the target must stay in the zone before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**进入地理位置区域**。
+5. 选择要监控的对象。在**按目标**下，选择一个或多个人员或设备追踪器。
+6. 在**地理位置区域**下，选择要监控的地理位置区域。
+7. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+8. 在**至少持续**下，您可以设置目标必须在区域内停留多长时间后触发器才触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The zone to trigger on.
+  description: 要触发所在的地理位置区域。
   required: true
 Trigger when:
-  description: Pick **Each** to fire every time any selected target enters the zone, **First** to fire only when the first selected target enters the zone, or **All** to fire only after every selected target is in the zone. The default is **Each**.
+  description: 选择**每个**表示任何所选目标每次进入该区域时都触发，**第一个**表示仅在第一个所选目标进入该区域时触发，或**全部**表示仅在所有所选目标都进入该区域后触发。默认为**每个**。
   required: false
 For at least:
-  description: How long the target must stay in the zone before the trigger fires. The default is zero, which fires immediately.
+  description: 目标必须在区域内停留多长时间后触发器才触发。默认为零，即立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `zone.entered`. A basic example looks like this:
+在 YAML 中，此触发器写作 `zone.entered`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,22 +53,22 @@ trigger: |
     zone: zone.work
 {% endexample %}
 
-This fires when `person.nina` enters `zone.work`.
+当 `person.nina` 进入 `zone.work` 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The zone to trigger on.
+  description: 要触发所在的地理位置区域。
   required: true
   type: string
 behavior:
-  description: When multiple people or device trackers are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+  description: 当指定了多个人员或设备追踪器时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
-  description: How long the target must stay in the zone before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 目标必须在区域内停留多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟、秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -77,39 +77,39 @@ for:
 <a id="targets"></a>
 <a id="targets-of-the-trigger"></a>
 
-## Targets of the trigger
+## 触发器的目标
 
-This trigger requires a target. The target is the person or device tracker that Home Assistant will watch.
+此触发器需要一个目标。目标是 Home Assistant 将要监控的人员或设备追踪器。
 
-- **Entity**: one specific person or device tracker entity, such as `person.nina` or `device_tracker.phone`.
-- **Device**: every matching person or device tracker entity that belongs to a device.
-- **Area**: every matching person or device tracker entity in a room or area.
-- **Floor**: every matching person or device tracker entity on a floor.
-- **Label**: every matching person or device tracker entity that shares a label.
+- **实体**：某个特定的人员或设备追踪器实体，例如 `person.nina` 或 `device_tracker.phone`。
+- **设备**：属于某个设备的所有匹配的人员或设备追踪器实体。
+- **区域**：某个房间或区域中的所有匹配的人员或设备追踪器实体。
+- **楼层**：某个楼层上的所有匹配的人员或设备追踪器实体。
+- **标签**：共享某个标签的所有匹配的人员或设备追踪器实体。
 
-You can also select different target types in one trigger.
+您也可以在一个触发器中选择不同的目标类型。
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 温馨提示
 
-- This trigger uses the `in_zones` attribute reported by person and device tracker entities.
-- If the selected person or device tracker is `unknown` or `unavailable`, Home Assistant does not treat that state as entering the zone.
-- To react when a target leaves the same zone, use [Zone left](/triggers/zone.left/).
+- 此触发器使用人员和设备追踪器实体报告的 `in_zones` 属性。
+- 如果所选人员或设备追踪器的状态为 `unknown` 或 `unavailable`，Home Assistant 不会将该状态视为进入地理位置区域。
+- 若要在目标离开同一地理位置区域时做出反应，请使用[离开地理位置区域](/triggers/zone.left/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when Nina arrives at work
+### 自动化：Nina 到达工作地点时通知
 
-When Nina enters the work zone, this automation sends a notification to your phone.
+当 Nina 进入工作地理位置区域时，此自动化会向您的手机发送通知。
 
-- **Trigger**: Zone entered
-  - **Target**: Nina (`person.nina`)
-  - **Zone**: Work (`zone.work`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：进入地理位置区域
+  - **目标**：Nina（`person.nina`）
+  - **地理位置区域**：Work（`zone.work`）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a work arrival notification" %}
 
@@ -132,17 +132,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the hallway light when anyone gets home
+### 自动化：任何人到家时打开走廊灯
 
-When the first selected person enters the home zone after sunset, this automation turns on the hallway light.
+当日落后第一个所选人员进入家庭地理位置区域时，此自动化会打开走廊灯。
 
-- **Trigger**: Zone entered
-  - **Target**: Nina and Alex
-  - **Zone**: Home (`zone.home`)
-  - **Trigger when**: First
-- **Condition**: Sun is below horizon
-- **Action**: Turn on light
-  - **Target**: Hallway light (`light.hallway`)
+- **触发器**：进入地理位置区域
+  - **目标**：Nina 和 Alex
+  - **地理位置区域**：Home（`zone.home`）
+  - **触发时机**：第一个
+- **条件**：太阳位于地平线以下
+- **动作**：打开灯
+  - **目标**：走廊灯（`light.hallway`）
 
 {% details "YAML example for turning on the hallway light when someone gets home" %}
 

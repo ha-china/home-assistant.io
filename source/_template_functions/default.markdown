@@ -1,7 +1,7 @@
 ---
-title: "Set a default value: default"
+title: "设置默认值：default"
 function_name: "default"
-description: "Provides a fallback value if a variable is undefined. Optionally also replaces none, empty, and false values."
+description: "如果变量未定义，则提供回退值。可选地还会替换 none、空值和 false 值。"
 available_as:
   - filter
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - iif
 ---
 
-The `default` filter returns a fallback value when the variable it is applied to is undefined. If the optional `boolean` parameter is set to `true`, it also replaces values that are falsy (empty strings, `0`, `false`, `none`, and empty collections). This is one of the most commonly used template filters.
+当应用 `default` 过滤器的变量未定义时，`default` 过滤器会返回回退值。如果可选的 `boolean` 参数设置为 `true`，它还会替换假值（空字符串、`0`、`false`、`none` 和空集合）。这是最常用的模板过滤器之一。
 
-In Home Assistant templates, you frequently work with variables that may or may not exist depending on the context. For instance, {% term trigger %} variables are only available when the {% term automation %} actually runs, and custom variables from {% jinja %}{% set %}{% endjinja %} blocks may be conditionally defined. The `default` filter lets you write robust templates that always produce a usable value, even when some inputs are missing or empty.
+在 Home Assistant 模板中，你经常需要处理可能因上下文而存在或不存在的变量。例如，{% term trigger %} 变量仅在 {% term automation %} 实际运行时才可用，而来自 {% jinja %}{% set %}{% endjinja %} 块的自定义变量可能有条件地定义。`default` 过滤器让你能够编写稳健的模板，即使某些输入缺失或为空，也始终能生成可用的值。
 
 {% include template_functions/usage.md %}
 
@@ -36,82 +36,82 @@ value | default(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可传递给此过滤器。
 
 {% function_parameters %}
 default_value:
   description: >
-    The value to return if the input is undefined (or falsy, when `boolean` is `true`). Defaults to an empty string.
+    当输入未定义（或当 `boolean` 为 `true` 时为假值）时要返回的值。默认为空字符串。
   required: false
   default: '""'
   type: any
 boolean:
   description: >
-    If `true`, the filter also replaces falsy values (`false`, `0`, `none`, empty strings, and empty collections) with the default. If `false` (the default), only undefined variables are replaced.
+    如果为 `true`，过滤器还会将假值（`false`、`0`、`none`、空字符串和空集合）替换为默认值。如果为 `false`（默认值），则只替换未定义的变量。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Handling undefined variables
+## 处理未定义变量
 
-When a variable has not been defined, the `default` filter returns the fallback value instead of raising an error.
+当变量尚未定义时，`default` 过滤器会返回回退值，而不是引发错误。
 
 {% example %}
 template: '{{ undefined_var | default("no value") }}'
-title: Undefined variable gets fallback
+title: 未定义变量获得回退值
 type: string
 output: "no value"
 {% endexample %}
 
-## Replacing falsy values with boolean mode
+## 使用布尔模式替换假值
 
-When `boolean` is set to `true`, the filter also replaces empty strings, `0`, `false`, `none`, and empty lists.
+当 `boolean` 设置为 `true` 时，过滤器还会替换空字符串、`0`、`false`、`none` 和空列表。
 
 {% example %}
 template: '{{ "" | default("empty!", true) }}'
-title: Empty string replaced in boolean mode
+title: 布尔模式下空字符串被替换
 type: string
 output: "empty!"
 {% endexample %}
 
 {% example %}
 template: '{{ 0 | default(42, true) }}'
-title: Zero replaced in boolean mode
+title: 布尔模式下零被替换
 type: integer
 output: "42"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Without `boolean=true`, the default only kicks in for undefined variables. `None`, empty strings, and `0` pass through unchanged.
-- The default value for `default_value` is an empty string, not `None`.
-- `default` can't protect a chain of attributes on an undefined value. For example, if `trigger` is undefined, `{{ trigger.to_state.state | default("unknown") }}` raises an error before `default` runs.
-- This does not catch `unavailable` or `unknown` entity states, since those are defined strings. Combine with [`has_value`](/template-functions/has_value/) or [`float`](/template-functions/float/) for those cases.
+- 如果不使用 `boolean=true`，默认值只对未定义变量生效。`None`、空字符串和 `0` 会原样通过。
+- `default_value` 的默认值是空字符串，而不是 `None`。
+- `default` 无法保护未定义值上的属性链。例如，如果 `trigger` 未定义，`{{ trigger.to_state.state | default("unknown") }}` 会在 `default` 运行前引发错误。
+- 这不会捕获 `unavailable` 或 `unknown` 实体状态，因为它们是已定义的字符串。对于这些情况，请结合使用 [`has_value`](/template-functions/has_value/) 或 [`float`](/template-functions/float/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Safe access to trigger data
+### 安全访问触发器数据
 
-{% term Trigger %} variables are only available when the {% term automation %} runs. When you test a template outside an automation, `trigger` is undefined. Reading `trigger.to_state` then raises an error before `default` runs. Some triggers also have no `to_state`, for example, when you select **Run actions**. And when an entity is removed, `to_state` is `none`. This example covers all three cases. `default(none)` turns a missing `to_state` into `none`, so you don't get a warning in the log.
+{% term Trigger %} 变量仅在 {% term automation %} 运行时才可用。在自动化之外测试模板时，`trigger` 未定义。此时读取 `trigger.to_state` 会在 `default` 运行前引发错误。某些触发器也没有 `to_state`，例如当你选择 **运行动作** 时。而当实体被移除时，`to_state` 为 `none`。此示例涵盖所有三种情况。`default(none)` 会将缺失的 `to_state` 转换为 `none`，因此日志中不会出现警告。
 
 {% example %}
 template: |
   {% set to_state = trigger.to_state | default(none)
        if trigger is defined else none %}
   {{ to_state.state if to_state else "unknown" }}
-title: Safely access trigger state
+title: 安全访问触发器状态
 type: string
 output: "unknown"
 {% endexample %}
 
-### Provide a default sensor value
+### 提供默认传感器值
 
-When an entity might not have a specific attribute, provide a sensible default. `state_attr` returns `none` for a missing attribute. Pass `true` as the second argument so `default` also replaces `none`.
+当实体可能没有特定属性时，提供合理的默认值。`state_attr` 对缺失的属性返回 `none`。将 `true` 作为第二个参数传入，以便 `default` 也替换 `none`。
 
 {% example %}
 template: |
@@ -123,9 +123,9 @@ type: string
 output: "comfort"
 {% endexample %}
 
-### Fallbacks for numeric states
+### 数值状态的回退值
 
-`states` always returns text, even for a missing entity. It returns `unknown` in that case, so `default` has nothing to replace. To make sure calculations don't fail, use the default argument of [`float`](/template-functions/float/) or [`int`](/template-functions/int/) instead.
+`states` 始终返回文本，即使实体缺失也是如此。在这种情况下它返回 `unknown`，因此 `default` 没有可替换的内容。为确保计算不会失败，请改用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 的默认参数。
 
 {% example %}
 template: |
@@ -134,9 +134,9 @@ type: float
 output: "26.5"
 {% endexample %}
 
-### Use in an automation action
+### 在自动化动作中使用
 
-Set a notification message with a fallback greeting when the name is not set. An empty text helper has an empty string as its state. Pass `true` as the second argument so `default` also replaces the empty string.
+当名称未设置时，设置一条带有回退问候语的通知消息。空的文本辅助元素的状态为空字符串。将 `true` 作为第二个参数传入，以便 `default` 也替换空字符串。
 
 {% example %}
 action: |

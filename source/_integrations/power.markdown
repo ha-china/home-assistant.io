@@ -1,38 +1,38 @@
 ---
-description: This integration provides power automation triggers and conditions.
+description: 该集成提供功率自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: power
 ---
 
-This {% term integration %} provides automation triggers and conditions for entities with the power device class, like sensors and number entities. Use it when you want to react to how much power a device or circuit is using right now. There are no configuration options for this integration.
+此 {% term integration %} 为具有功率设备类（device class）的实体（如传感器和数字实体）提供自动化触发器和条件。当您想要对设备或电路当前的功率使用情况做出反应时，可以使用它。该集成没有配置选项。
 
-## Power and energy
+## 功率与电能
 
-- **Power** is the rate of energy use at a specific moment. It is usually shown in units like W or kW. Use the triggers and conditions in this integration when you want to react to a live load change, such as a washing machine finishing or a heater starting.
-- **Energy** is the total amount used over time. It is usually shown in kWh. If you want to track accumulated usage, use an energy sensor or the [Energy dashboard](/docs/energy/).
+- **功率**是某一特定时刻的能量使用速率，通常以 W 或 kW 等单位显示。当您想要对实时负载变化做出反应时，例如洗衣机完成洗涤或加热器启动，请使用此集成中的触发器和条件。
+- **电能**是一段时间内使用的总量，通常以 kWh 显示。如果您想跟踪累计用量，请使用电能传感器或[能源仪表盘](/docs/energy/)。
 
 {% include integrations/triggers.md %}
 
 {% include integrations/conditions.md %}
 
-## Power automation examples
+## 功率自动化示例
 
-Here are a few ways you can use power automations in Home Assistant.
+以下是在 Home Assistant 中使用功率自动化的几种方式。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: notify when the washing machine finishes
+### 自动化：洗衣机完成时发送通知
 
-When the washing machine power drops below 3 W for 5 minutes, send a notification so you know the cycle is done.
+当洗衣机功率低于 3 W 并持续 5 分钟时，发送通知，让您知道洗涤周期已结束。
 
-- **Trigger**: Power crossed threshold
-  - **Target**: Washing machine power sensor
-  - **Threshold type**: Below 3 W
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：功率越过阈值
+  - **目标**：洗衣机功率传感器
+  - **阈值类型**：低于 3 W
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a washing machine finished notification" %}
+{% details "洗衣机完成通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -58,17 +58,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: only turn on the water heater boost when power use is low enough
+### 自动化：仅在功率使用足够低时开启热水器增压
 
-At 02:00, turn on the water heater boost switch only if the current household power use is below 2500 W.
+在 02:00，仅当当前家庭功率使用低于 2500 W 时，才开启热水器增压开关。
 
-- **Trigger**: Time: 02:00
-- **Condition**: Power value (below 2500 W)
-  - **Target**: Main power sensor
-- **Action**: Turn on switch
-  - **Target**: switch.water_heater_boost
+- **触发器**：时间：02:00
+- **条件**：功率值（低于 2500 W）
+  - **目标**：主功率传感器
+- **动作**：开启开关
+  - **目标**：switch.water_heater_boost
 
-{% details "YAML example for checking power before turning on a water heater boost" %}
+{% details "开启热水器增压前检查功率的 YAML 示例" %}
 
 {% example %}
 automation: |

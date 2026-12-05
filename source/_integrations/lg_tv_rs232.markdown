@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to integrate LG TVs via their RS-232 serial port into Home Assistant.
+description: 有关如何通过 RS-232 串口将 LG 电视集成到 Home Assistant 的说明。
 ha_release: 2026.6
 ha_domain: lg_tv_rs232
 ---
 
-The **LG TV via Serial** {% term integration %} lets you control LG TVs by connecting to their RS-232 serial port. Because Home Assistant talks straight to the TV, control is local, fast, and works on TVs without smart features or a network connection.
+**LG TV via Serial** {% term integration %}（集成）让您可以通过连接 LG 电视的 RS-232 串口来控制它。由于 Home Assistant 直接与电视通信，控制是本地化且快速的，即使电视没有智能功能或网络连接也能正常工作。
 
-Controlling a TV via RS-232 is more reliable and responsive than using the TV's network or IR interfaces, and it works even when the TV is in standby. It also allows you to control TVs that do not have smart features or network connectivity.
+通过 RS-232 控制电视比使用电视的网络或红外接口更可靠、响应更迅速，而且即使电视处于待机状态也能工作。它还允许您控制没有智能功能或网络连接的电视。
 
-## Supported devices
+## 支持的设备
 
-The following devices have been tested with the integration:
+以下设备已通过该集成测试：
 
 - LG OLED55B7A
 
-In general, LG TVs and commercial displays that expose an RS-232C control port (DE-9 connector or, on some sets, a 3.5&nbsp;mm service jack) are supported.
+一般来说，带有 RS-232C 控制端口（DE-9 接口，或某些机型上的 3.5&nbsp;mm 维修接口）的 LG 电视和商用显示器均受支持。
 
-Most LG TVs sold starting roughly 2008, as well as LG commercial signage displays, include this port. Both the modern (`xb`) and legacy (`kb`) input-selection commands are supported, so older sets work too.
+大约从 2008 年起销售的大多数 LG 电视，以及 LG 商用标牌显示器，都带有此端口。系统同时支持现代（`xb`）和旧版（`kb`）输入选择命令，因此较旧的机型也能使用。
 
-## Unsupported devices
+## 不支持的设备
 
-- LG TVs without a physical RS-232C port. Many entry-level TVs from 2018 onwards dropped the serial port. For those, use the [LG webOS Smart TV](/integrations/webostv/) integration instead.
+- 没有物理 RS-232C 端口的 LG 电视。2018 年起，许多入门级电视取消了串口。对于这些电视，请改用 [LG webOS Smart TV](/integrations/webostv/) 集成。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/serial_connected.md %}
 
-- LG TVs use a null-modem (cross-over) cable: the TX and RX lines must be swapped.
-- **RS-232C Control** must be enabled on the TV. On many LG models this option lives in a hidden service (`InStart`) menu. Consult your TV's documentation.
+- LG 电视需要使用零调制解调器（交叉）电缆：TX 和 RX 线必须互换。
+- 电视上必须启用 **RS-232C Control**。在许多 LG 机型上，此选项位于隐藏的服务（`InStart`）菜单中。请查阅您电视的文档。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Port:
-    description: "The serial port the TV is connected to. Select it from the list of ports that Home Assistant found, which includes the ports shared by your serial proxies. For a port on another system, select **Enter manually** and enter its URL, such as `socket://192.168.1.100:2000`."
+    description: "电视连接的串口。从 Home Assistant 发现的端口列表中选择，其中包括您的串口代理共享的端口。对于其他系统上的端口，请选择 **Enter manually** 并输入其 URL，例如 `socket://192.168.1.100:2000`。"
 Set ID:
-    description: "The set ID configured on the TV (1-99). Leave this at the default of `1` for a single TV. When multiple TVs are daisy-chained on the same RS-232 bus, give each set a unique ID and add a separate entry for each."
+    description: "电视上配置的设置 ID（1-99）。对于单台电视，保持默认值 `1` 即可。当多台电视以菊花链方式连接在同一 RS-232 总线上时，请为每台电视分配唯一的 ID，并为每台电视添加单独的条目。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration adds a single media player {% term entity %} for the TV.
+该集成为电视添加一个媒体播放器 {% term entity %}（实体）。
 
-### Media player
+### 媒体播放器
 
-For supported TVs, you can use Home Assistant to:
+对于支持的电视，您可以使用 Home Assistant：
 
-- Turn the TV on and off.
-- Change the volume and step it up or down.
-- Mute and unmute the TV.
-- Select the input source.
+- 打开和关闭电视。
+- 更改音量，以及增大或减小音量。
+- 静音和取消静音。
+- 选择输入源。
 
-## Data updates
+## 数据更新
 
-LG TVs do not report changes on their own over RS-232, so Home Assistant {% term polling polls %} the TV every 5 seconds for its power state, input source, volume, and mute state. Changes made with the TV's own remote are picked up at the next poll.
+LG 电视不会通过 RS-232 主动报告变化，因此 Home Assistant 每 5 秒 {% term polling polls %}（轮询）一次电视的电源状态、输入源、音量和静音状态。使用电视自带遥控器所做的更改会在下一次轮询时被获取。
 
-While the TV is in standby it only answers the power query. Other attributes, such as volume and input source, are populated once the TV is on.
+当电视处于待机状态时，它只响应电源查询。其他属性（如音量和输入源）会在电视开机后填充。
 
-## Automation examples
+## 自动化示例
 
-The real power of this integration is tying the TV into the rest of your home.
+该集成的真正强大之处在于将电视与您家中的其他设备联动起来。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Turn the TV off when everyone leaves home
+### 当所有人离开家时关闭电视
 
 ```yaml
 automation:
@@ -78,7 +78,7 @@ automation:
           entity_id: media_player.lg_tv
 ```
 
-### Switch to the HDMI input when starting movie night
+### 在电影之夜开始时切换到 HDMI 输入
 
 ```yaml
 automation:
@@ -98,40 +98,40 @@ automation:
           source: "HDMI 1"
 ```
 
-## Known limitations
+## 已知限制
 
-- Many LG TVs ignore the power-on command over RS-232 while the set is in standby. If turning the TV on does not work, you might have to disable a power saving mode.
-- Different LG models support different subsets of the RS-232 command set, so some input sources may not be selectable on every TV.
-- If the TV is configured to route audio to an external output (such as optical or HDMI ARC) instead of the TV speakers, the volume controls are not shown for the media player.
+- 许多 LG 电视在待机状态下会忽略通过 RS-232 发送的开机命令。如果无法打开电视，您可能需要禁用某种节能模式。
+- 不同 LG 机型支持 RS-232 命令集的不同子集，因此某些输入源可能无法在每台电视上选择。
+- 如果电视配置为将音频输出到外部设备（如光纤或 HDMI ARC）而不是电视扬声器，则媒体播放器不会显示音量控制。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the device
+### 无法设置设备
 
-#### Symptom: "Failed to connect"
+#### 症状："Failed to connect"
 
-When trying to set up the integration, the form shows the message "Failed to connect".
+在尝试设置集成时，表单显示"Failed to connect"消息。
 
-#### Description
+#### 描述
 
-Home Assistant could not communicate with the TV over the serial port.
+Home Assistant 无法通过串口与电视通信。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure the TV is powered on. The TV must be on for the initial connection.
-2. Make sure **RS-232C Control** is enabled in the TV's service menu.
-3. Verify the cable is a null-modem (cross-over) cable and is fully seated. LG's RS-232 jack is recessed, so push the plug in until it clicks.
-4. Confirm the correct serial port was selected, and that no other software is using it.
-5. If you use multiple daisy-chained TVs, confirm the set ID matches the one configured on the TV.
+1. 确保电视已通电。首次连接时电视必须处于开机状态。
+2. 确保在电视的服务菜单中启用了 **RS-232C Control**。
+3. 确认电缆是零调制解调器（交叉）电缆，并且已完全插紧。LG 的 RS-232 接口是内凹的，因此要将插头推入直到发出咔哒声。
+4. 确认选择了正确的串口，并且没有其他软件正在使用它。
+5. 如果您使用多台菊花链连接的电视，请确认设置 ID 与电视上配置的 ID 一致。
 
-### The TV becomes unavailable
+### 电视变为不可用
 
-If the serial connection is lost, the entity becomes unavailable and Home Assistant automatically reconnects. Check the cable and, for network serial proxies, the network connection between Home Assistant and the proxy.
+如果串口连接丢失，实体会变为不可用，Home Assistant 会自动重新连接。请检查电缆，对于网络串口代理，请检查 Home Assistant 与代理之间的网络连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,14 +1,14 @@
 ---
-title: "Sulphur dioxide value"
+title: "二氧化硫数值"
 condition: air_quality.is_so2_value
 domain: air_quality
-description: "Tests the sulphur dioxide level of one or more entities."
+description: "测试一个或多个实体的二氧化硫水平。"
 related_conditions:
   - air_quality.is_no2_value
   - air_quality.is_ozone_value
 ---
 
-The **Sulphur dioxide value** condition passes when a sulphur dioxide (SO2) sensor's reading meets a specific level. SO2 is a sharp-smelling gas released by burning fossil fuels and volcanic activity. Elevated levels irritate the respiratory system and make outdoor air uncomfortable. This condition lets your automation respond to real readings, closing the windows and notifying you to stay indoors when SO2 is too high, and letting fresh air back in once the reading drops.
+当二氧化硫（SO2）传感器的读数达到特定水平时，**二氧化硫数值**条件即通过。SO2 是一种有刺激性气味的气体，由燃烧化石燃料和火山活动释放。水平升高会刺激呼吸系统，使室外空气令人不适。此条件让你的自动化能够响应真实读数：当 SO2 过高时关闭窗户并通知你留在室内，并在读数下降后让新鲜空气重新进入。
 
 {% include conditions/ui_header.md %}
 
@@ -21,7 +21,7 @@ The **Sulphur dioxide value** condition passes when a sulphur dioxide (SO2) sens
    unit_label="concentration unit"
    unit_options="ppb or μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
    value_short="a fixed level"
@@ -31,7 +31,7 @@ The **Sulphur dioxide value** condition passes when a sulphur dioxide (SO2) sens
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_so2_value`. A basic example looks like this:
+在 YAML 中，将此条件称为 `air_quality.is_so2_value`。基本示例如下：
 
 {% example %}
 condition: |
@@ -47,9 +47,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the outdoor SO2 sensor reads above 40 μg/m³.
+当室外 SO2 传感器读数高于 40 μg/m³ 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -62,26 +62,26 @@ This passes when the outdoor SO2 sensor reads above 40 μg/m³.
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- For related pollutant conditions, see [Nitrogen dioxide value](/conditions/air_quality.is_no2_value/) and [Ozone value](/conditions/air_quality.is_ozone_value/).
+- 有关其他污染物条件，请参阅[二氧化氮数值](/conditions/air_quality.is_no2_value/)和[臭氧数值](/conditions/air_quality.is_ozone_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: warn you before heading outside in the morning
+### 自动化：在早上出门前提醒你
 
-If you live near an industrial area, SO2 readings sometimes spike overnight. This automation triggers at 7:00 AM and checks the outdoor SO2 level. If the reading is above 40 μg/m³, you get a notification recommending you stay indoors. On mornings with clean air, you can leave without interruption.
+如果你住在工业区附近，SO2 读数有时会在夜间骤升。此自动化会在早上 7:00 触发，并检查室外 SO2 水平。如果读数高于 40 μg/m³，你会收到一条建议你留在室内的通知。在空气清新的早晨，你可以不受打扰地出门。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Sulphur dioxide value
-  - **Target**: Outdoor SO2 sensor
-  - **Threshold type**: Above 40 μg/m³
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：07:00
+- **条件**：二氧化硫数值
+  - **目标**：室外 SO2 传感器
+  - **阈值类型**：高于 40 μg/m³
+  - **条件通过时**：任意
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a morning SO2 warning" %}
 

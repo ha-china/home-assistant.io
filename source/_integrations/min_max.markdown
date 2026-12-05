@@ -1,33 +1,31 @@
 ---
-description: Instructions on how to integrate min/max sensors into Home Assistant.
+description: 将最小/最大值（min/max）传感器集成到 Home Assistant 的说明。
 ha_release: 0.31
 ha_domain: min_max
 ---
 
-The **Min/Max** {% term integration %} consumes the state from other sensors to determine the minimum, maximum, latest (last), mean, median, range and sum of the collected states.
+**Min/Max** {% term integration %} 集成会读取其他传感器的状态，以确定所收集状态的最小值、最大值、最新值（last）、平均值、中位数、范围和总和。
 
-The sensor provided by this integration will always show you the lowest/highest/latest value which was received from all monitored sensors. If you have spikes in your values, it's recommended to filter/equalize your values with a [statistics sensor](/integrations/statistics) first.
+此集成提供的传感器将始终显示从所有受监控传感器接收到的最低/最高/最新值。如果您的数值中存在尖峰，建议先使用[统计传感器](/integrations/statistics)对数值进行过滤/均衡。
 
-If the source sensor provides an unknown state, it will be ignored in the calculation except for sum where it will set the state to unknown. If the unit of measurement of the sensors differs, the Min/Max sensor will go to an error state where the value is `UNKNOWN` and unit of measurement is `ERR`.
+如果源传感器提供未知状态，则在计算中将被忽略，但求和（sum）除外，此时传感器状态将被设置为未知。如果各传感器的测量单位不同，Min/Max 传感器将进入错误状态，其值为 `UNKNOWN`，测量单位为 `ERR`。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have. You can change it again later.
+  description: 传感器应使用的名称。您以后可以再次更改。
 Input entities:
-  description: At least two entities to monitor. All entities must use the same unit of measurement.
+  description: 至少两个要监控的实体。所有实体必须使用相同的测量单位。
 Type:
-  description: The type of the sensor, this can be either "min", "max", "last", "mean", "median", "range" or "sum".
+  description: 传感器的类型，可以是 "min"、"max"、"last"、"mean"、"median"、"range" 或 "sum"。
 Precision:
-  description: Round the calculated mean, median or sum value to at most N decimal places.
+  description: 将计算出的平均值、中位数或总和值四舍五入到最多 N 位小数。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-Alternatively, this integration can be configured and set up manually via YAML
-instead. To enable the Integration sensor in your installation, add the
-following to your {% term "`configuration.yaml`" %} file:
+或者，也可以通过 YAML 手动配置和设置此集成。要在您的安装中启用该集成传感器，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,25 +39,25 @@ sensor:
 
 {% configuration %}
 entity_ids:
-  description: At least two entities to monitor. The unit of measurement of the first entry will be the one that's used. All entities must use the same unit of measurement.
+  description: 至少两个要监控的实体。将使用第一个条目的测量单位。所有实体必须使用相同的测量单位。
   required: true
   type: [list, string]
 type:
-  description: "The type of sensor: `min`, `max`, `last`, `mean`, `median`, `range` or `sum`."
+  description: "传感器的类型：`min`、`max`、`last`、`mean`、`median`、`range` 或 `sum`。"
   required: false
   default: max
   type: string
 name:
-  description: Name of the sensor to use in the frontend.
+  description: 在前端使用的传感器名称。
   required: false
   type: string
 round_digits:
-  description: Round mean or median value to specified number of digits.
+  description: 将平均值或中位数值四舍五入到指定的小数位数。
   required: false
   type: integer
   default: 2
 unique_id:
-  description: Unique id to be able to configure the entity in the UI.
+  description: 用于在 UI 中配置实体的唯一 ID。
   required: false
   type: string
 {% endconfiguration %}

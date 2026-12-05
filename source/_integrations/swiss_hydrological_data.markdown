@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate hydrological data of Swiss waters within Home Assistant.
+description: 在 Home Assistant 中集成瑞士水域水文数据的说明。
 ha_release: 0.22
 ha_domain: swiss_hydrological_data
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Swiss Hydrological Data** {% term integration %} will show you details (temperature, level, and discharge) of rivers and lakes in Switzerland.
+**Swiss Hydrological Data** {% term integration %} 集成将向您显示瑞士河流和湖泊的详细信息（温度、水位和流量）。
 
-## Setup
+## 设置
 
-The [station overview](https://www.hydrodaten.admin.ch/en/stations-and-data.html) contains a list of all available measuring points and will help to determine the ID of station which is needed for the configuration.
+[站点概览](https://www.hydrodaten.admin.ch/en/stations-and-data.html) 包含所有可用测量点的列表，可帮助您确定配置所需的站点 ID。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %} 集成，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,25 +31,25 @@ sensor:
 
 {% configuration %}
 station:
-  description: The ID of the measurement point.
+  description: 测量点的 ID。
   required: true
   type: string
 monitored_conditions:
-  description: The list of measurements you want to use. Available is `temperature`, `level` or `discharge`.
+  description: 您要使用的测量列表。可用值为 `temperature`、`level` 或 `discharge`。
   required: false
   type: list
   default: temperature
 {% endconfiguration %}
 
-Sensors are exposing additional values through their attributes for all available conditions:
+传感器会通过其属性为所有可用条件公开额外的值：
 
-- `max-24h`: The maximum measurement for the last 24 hours.
-- `mean-24h`: The mean measurement for the last 24 hours.
-- `min-24h`: The minimum measurement for the last 24 hours.
-- `station_update`: There is a time span between the sensor update in Home Assistant and the updates from the stations. Include those information if you are building automations based on the discharge of a water body.
+- `max-24h`：过去 24 小时内的最大测量值。
+- `mean-24h`：过去 24 小时内的平均测量值。
+- `min-24h`：过去 24 小时内的最小测量值。
+- `station_update`：Home Assistant 中的传感器更新与来自站点的更新之间存在时间间隔。如果您要基于水体的流量构建自动化，请包含这些信息。
 
 {% note %}
-The sensors don't show the latest measurement, but those from the last hour due to the source of data. Some stations also don't provide data for certain measurements.
+由于数据来源的原因，传感器显示的不是最新测量值，而是上一小时的测量值。某些站点也不提供某些测量的数据。
 {% endnote %}
 
-The hydrological measurements are coming from the [Swiss Federal Office for the Environment (Bundesamt für Umwelt - Abt. Hydrologie)](https://www.hydrodaten.admin.ch/) and are updated every 10 minutes.
+水文测量数据来自[瑞士联邦环境办公室（Bundesamt für Umwelt - Abt. Hydrologie）](https://www.hydrodaten.admin.ch/)，每 10 分钟更新一次。

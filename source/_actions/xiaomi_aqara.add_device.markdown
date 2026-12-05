@@ -1,43 +1,43 @@
 ---
-title: "Add device"
+title: "添加设备"
 action: xiaomi_aqara.add_device
 domain: xiaomi_aqara
-description: "Opens the Xiaomi Aqara Gateway for pairing a new device."
+description: "打开 Xiaomi Aqara 网关以配对新设备。"
 related_actions:
   - xiaomi_aqara.remove_device
   - xiaomi_aqara.play_ringtone
   - xiaomi_aqara.stop_ringtone
 ---
 
-The **Xiaomi Gateway (Aqara): Add device** action enables the join permission of a Xiaomi Aqara Gateway for 30 seconds. During that time, you can add a new device by pressing its pairing button once.
+**Xiaomi Gateway (Aqara): 添加设备**动作会启用 Xiaomi Aqara 网关的入网权限，持续 30 秒。在此期间，您可以通过按一次设备的配对按钮来添加新设备。
 
-This is useful for pairing a new sensor or switch without opening the Mi Home app.
+这对于在不打开 Mi Home 应用的情况下配对新传感器或开关非常有用。
 
 {% include actions/ui_header.md %}
 
-To open the gateway for pairing from an automation or a script:
+要从自动化或脚本中打开网关进行配对：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Gateway (Aqara): Add device**.
-6. Enter the **Gateway MAC**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Gateway (Aqara): 添加设备**。
+6. 输入 **网关 MAC**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway MAC:
-  description: The MAC address of the gateway. When you have a single gateway, it is selected automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动选中它。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_aqara.add_device`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_aqara.add_device`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,11 +46,11 @@ action: |
     gw_mac: aa:bb:cc:dd:ee:ff
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gw_mac:
-  description: The MAC address of the gateway. When you have a single gateway, it is used automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动使用它。
   required: true
   type: string
 {% endoptions_yaml %}

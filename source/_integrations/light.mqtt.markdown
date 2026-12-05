@@ -1,45 +1,45 @@
 ---
-title: "MQTT Light"
-description: "Instructions on how to set up MQTT lights using default schema within Home Assistant."
+title: "MQTT 灯"
+description: "在 Home Assistant 中使用默认 schema 设置 MQTT 灯的说明。"
 ha_iot_class: Configurable
 ha_release: 0.8
 ha_domain: mqtt
 ---
 
-The **MQTT Light** {% term integration %} lets you control your MQTT enabled lights through one of the supported message schemas, `default`, `json` or `template`.
+**MQTT 灯**（MQTT Light）{% term integration %} 允许您通过支持的消息 schema（`default`、`json` 或 `template`）之一来控制支持 MQTT 的灯。
 
-## Comparison of light MQTT schemas
+## 灯的 MQTT schema 比较
 
-| Function          | [`default`](#default-schema) | [`json`](#json-schema) | [`template`](#template-schema) |
+| 功能              | [`default`](#default-schema) | [`json`](#json-schema) | [`template`](#template-schema) |
 | ----------------- | ---------------------------- | ---------------------- | ------------------------------ |
-| Brightness        | ✔                            | ✔                      | ✔                              |
-| Color mode        | ✔                            | ✔                      | ✘                              |
-| Color temperature | ✔                            | ✔                      | ✔                              |
-| Effects           | ✔                            | ✔                      | ✔                              |
-| Flashing          | ✘                            | ✔                      | ✔                              |
-| HS Color          | ✔                            | ✔                      | ✔                              |
-| Light group       | ✘                            | ✔                      | ✘                              |
-| RGB Color         | ✔                            | ✔                      | ✔                              |
-| RGBW Color        | ✔                            | ✔                      | ✘                              |
-| RGBWW Color       | ✔                            | ✔                      | ✘                              |
-| Transitions       | ✘                            | ✔                      | ✔                              |
-| White             | ✔                            | ✔                      | ✘                              |
-| XY Color          | ✔                            | ✔                      | ✘                              |
+| 亮度              | ✔                            | ✔                      | ✔                              |
+| 颜色模式          | ✔                            | ✔                      | ✘                              |
+| 色温              | ✔                            | ✔                      | ✔                              |
+| 效果              | ✔                            | ✔                      | ✔                              |
+| 闪烁              | ✘                            | ✔                      | ✔                              |
+| HS 颜色           | ✔                            | ✔                      | ✔                              |
+| 灯组              | ✘                            | ✔                      | ✘                              |
+| RGB 颜色          | ✔                            | ✔                      | ✔                              |
+| RGBW 颜色         | ✔                            | ✔                      | ✘                              |
+| RGBWW 颜色        | ✔                            | ✔                      | ✘                              |
+| 过渡              | ✘                            | ✔                      | ✔                              |
+| 白色              | ✔                            | ✔                      | ✘                              |
+| XY 颜色           | ✔                            | ✔                      | ✘                              |
 
-## Default schema
+## 默认 schema
 
-The `mqtt` light platform with default schema lets you control your MQTT enabled lights. It supports setting brightness, color temperature, effects, on/off, RGB colors, XY colors and white.
+使用默认 schema 的 `mqtt` 灯平台允许您控制支持 MQTT 的灯。它支持设置亮度、色温、效果、开/关、RGB 颜色、XY 颜色和白色。
 
-## Default schema - Configuration
+## 默认 schema - 配置
 
-In an ideal scenario, the MQTT device will have a state topic to publish state changes. If these messages are published with a `RETAIN` flag, the MQTT light will receive an instant state update after subscription and will start with the correct state. Otherwise, the initial state of the switch will be `unknown`. An MQTT device can reset the current state to `unknown` using a `None` payload.
+在理想情况下，MQTT 设备会有一个状态主题（state topic）用于发布状态变化。如果这些消息以 `RETAIN` 标志发布，MQTT 灯将在订阅后立即收到状态更新，并以正确的状态启动。否则，开关的初始状态将为 `unknown`。MQTT 设备可以使用 `None` 负载将当前状态重置为 `unknown`。
 
-When a state topic is not available, the light will work in optimistic mode. In this mode, the light will immediately change state after every command. Otherwise, the light will wait for state confirmation from the device (message from `state_topic`). The initial state is set to `False` / `off` in optimistic mode.
+当状态主题不可用时，灯将以乐观模式（optimistic mode）工作。在此模式下，灯会在每条命令后立即改变状态。否则，灯将等待来自设备的状态确认（来自 `state_topic` 的消息）。在乐观模式下，初始状态被设置为 `False` / `off`。
 
-Optimistic mode can be forced, even if the `state_topic` is available. Try to enable it, if experiencing incorrect light operation.
+即使 `state_topic` 可用，也可以强制启用乐观模式。如果灯的运行不正确，可以尝试启用它。
 
-Home Assistant internally assumes that a light's state corresponds to a defined `color_mode`.
-The state of MQTT lights with default schema and support for both color and color temperature will set the `color_mode` according to the last received valid color or color temperature. Optionally, a `color_mode_state_topic` can be configured for explicit control of the `color_mode`.
+Home Assistant 内部假定灯的状态对应于一个已定义的 `color_mode`。
+使用默认 schema 且同时支持颜色和色温的 MQTT 灯，其状态将根据最后收到的有效颜色或色温来设置 `color_mode`。可选地，可以配置 `color_mode_state_topic` 来显式控制 `color_mode`。
 
 {% include integrations/mqtt_config_methods.md item="basic light" platform="light" subentry=true %}
 
@@ -52,372 +52,371 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上都收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题。不得与 `availability` 一起使用。
   required: false
   type: string
 brightness_command_topic:
-  description: The MQTT topic to publish commands to change the light’s brightness.
+  description: 用于发布更改灯亮度命令的 MQTT 主题。
   required: false
   type: string
 brightness_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `brightness_command_topic`. Available variables: `value`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `brightness_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 brightness_scale:
-  description: "Defines the maximum brightness value (that is, 100%) of the MQTT device."
+  description: "定义 MQTT 设备的最大亮度值（即 100%）。"
   required: false
   type: integer
   default: 255
 brightness_state_topic:
-  description: The MQTT topic subscribed to receive brightness state updates.
+  description: 用于接收亮度状态更新的 MQTT 主题。
   required: false
   type: string
 brightness_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the brightness value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取亮度值。"
   required: false
   type: template
 color_mode_state_topic:
-  description: "The MQTT topic subscribed to receive color mode updates. If this is not configured, `color_mode` will be automatically set according to the last received valid color or color temperature. The unit used is mireds, or if `color_temp_kelvin` is set to `true`, in Kelvin."
+  description: "用于接收颜色模式更新的 MQTT 主题。如果未配置此项，`color_mode` 将根据最后收到的有效颜色或色温自动设置。使用的单位是 mireds，或者如果 `color_temp_kelvin` 设置为 `true`，则为开尔文（Kelvin）。"
   required: false
   type: string
 color_mode_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the color mode."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取颜色模式。"
   required: false
   type: template
 color_temp_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `color_temp_command_topic`. Available variables: `value`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `color_temp_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 color_temp_command_topic:
-  description: The MQTT topic to publish commands to change the light’s color temperature state. By default the color temperature command slider has a range of 153 to 500 mireds (micro reciprocal degrees) or a range of 2000 to 6535 Kelvin if `color_temp_kelvin` is set to `true`.
+  description: 用于发布更改灯色温状态命令的 MQTT 主题。默认情况下，色温命令滑块的范围为 153 到 500 mireds（微倒度），或者如果 `color_temp_kelvin` 设置为 `true`，则范围为 2000 到 6535 开尔文。
   required: false
   type: string
 color_temp_kelvin:
-  description: "When set to `true`, `color_temp_command_topic` will publish color mode updates in Kelvin and process `color_temp_state_topic` will process state updates in Kelvin. When not set the `color_temp` values are converted to mireds."
+  description: "当设置为 `true` 时，`color_temp_command_topic` 将以开尔文发布颜色模式更新，并且 `color_temp_state_topic` 将以开尔文处理状态更新。未设置时，`color_temp` 值会被转换为 mireds。"
   required: false
   type: boolean
   default: false
 color_temp_state_topic:
-  description: "The MQTT topic subscribed to receive color temperature state updates."
+  description: "用于接收色温状态更新的 MQTT 主题。"
   required: false
   type: string
 color_temp_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the color temperature value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取色温值。"
   required: false
   type: template
 command_topic:
-  description: The MQTT topic to publish commands to change the switch state.
+  description: 用于发布更改开关状态命令的 MQTT 主题。
   required: true
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `light.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`light.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，此项将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的负载的编码。设置为 `""` 可禁用对传入负载的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 effect_command_topic:
-  description: "The MQTT topic to publish commands to change the light's effect state."
+  description: "用于发布更改灯效果状态命令的 MQTT 主题。"
   required: false
   type: string
 effect_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `effect_command_topic`. Available variables: `value`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `effect_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 effect_list:
-  description: The list of effects the light supports.
+  description: 灯支持的效果列表。
   required: false
   type: [string, list]
 effect_state_topic:
-  description: The MQTT topic subscribed to receive effect state updates.
+  description: 用于接收效果状态更新的 MQTT 主题。
   required: false
   type: string
 effect_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the effect value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取效果值。"
   required: false
   type: template
 group:
-  description: A list of unique IDs of the member light entities. Set this if the light entity represents a light group.
+  description: 成员灯实体的唯一 ID 列表。如果灯实体表示一个灯组，则设置此项。
   required: false
   type: list
 hs_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `hs_command_topic`. Available variables: `hue` and `sat`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `hs_command_topic` 的消息。可用变量：`hue` 和 `sat`。"
   required: false
   type: template
 hs_command_topic:
-  description: "The MQTT topic to publish commands to change the light's color state in HS format (Hue Saturation).
-  Range for Hue: 0° .. 360°, Range of Saturation: 0..100.
-  Note: Brightness is sent separately in the `brightness_command_topic`."
+  description: "用于发布以 HS 格式（色相、饱和度）更改灯颜色状态命令的 MQTT 主题。
+  色相范围：0° .. 360°，饱和度范围：0..100。
+  注意：亮度通过 `brightness_command_topic` 单独发送。"
   required: false
   type: string
 hs_state_topic:
-  description: "The MQTT topic subscribed to receive color state updates in HS format. The expected payload is the hue and saturation values separated by commas, for example, `359.5,100.0`.
-  Note: Brightness is received separately in the `brightness_state_topic`."
+  description: "用于接收以 HS 格式表示的颜色状态更新的 MQTT 主题。预期的负载是以逗号分隔的色相和饱和度值，例如 `359.5,100.0`。
+  注意：亮度通过 `brightness_state_topic` 单独接收。"
   required: false
   type: string
 hs_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the HS value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 HS 值。"
   required: false
   type: template
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: "实体的[图标](/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。
   required: false
   type: string
 max_kelvin:
-  description: The maximum color temperature in Kelvin.
+  description: 以开尔文表示的最大色温。
   required: false
   type: integer
   default: 6535
 max_mireds:
-  description: The maximum color temperature in mireds.
+  description: 以 mireds 表示的最大色温。
   required: false
   type: integer
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制 Home Assistant 发送的排队或保留消息在代理（broker）上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的预期值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 min_kelvin:
-  description: The minimum color temperature in Kelvin.
+  description: 以开尔文表示的最小色温。
   required: false
   type: integer
   default: 2000
 min_mireds:
-  description: The minimum color temperature in mireds.
+  description: 以 mireds 表示的最小色温。
   required: false
   type: integer
 name:
-  description: The name of the light. Can be set to `null` if only the device name is relevant.
+  description: 灯的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT Light
 on_command_type:
-  description: "Defines when on the payload_on is sent. Using `last` (the default) will send any style (brightness, color, etc) topics first and then a `payload_on` to the `command_topic`. Using `first` will send the `payload_on` and then any style topics. Using `brightness` will only send brightness commands instead of the `payload_on` to turn the light on."
+  description: "定义何时发送 payload_on。使用 `last`（默认值）会先发送任何样式（亮度、颜色等）主题，然后向 `command_topic` 发送 `payload_on`。使用 `first` 会先发送 `payload_on`，然后发送任何样式主题。使用 `brightness` 将只发送亮度命令，而不是发送 `payload_on` 来打开灯。"
   required: false
   type: string
 optimistic:
-  description: Flag that defines if switch works in optimistic mode.
+  description: 定义开关是否在乐观模式下工作的标志。
   required: false
   type: boolean
   default: "`true` if no state topic defined, else `false`."
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的负载。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的负载。
   required: false
   type: string
   default: offline
 payload_off:
-  description: The payload that represents the off state.
+  description: 表示关闭状态的负载。
   required: false
   type: string
   default: "OFF"
 payload_on:
-  description: The payload that represents the on state.
+  description: 表示打开状态的负载。
   required: false
   type: string
   default: "ON"
 platform:
-  description: Must be `light`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应带有保留标志。
   required: false
   type: boolean
   default: false
 rgb_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `rgb_command_topic`. Available variables: `red`, `green` and `blue`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgb_command_topic` 的消息。可用变量：`red`、`green` 和 `blue`。"
   required: false
   type: template
 rgb_command_topic:
-  description: "The MQTT topic to publish commands to change the light's RGB state."
+  description: "用于发布更改灯 RGB 状态命令的 MQTT 主题。"
   required: false
   type: string
 rgb_state_topic:
-  description: "The MQTT topic subscribed to receive RGB state updates. The expected payload is the RGB values separated by commas, for example, `255,0,127`."
+  description: "用于接收 RGB 状态更新的 MQTT 主题。预期的负载是以逗号分隔的 RGB 值，例如 `255,0,127`。"
   required: false
   type: string
 rgb_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the RGB value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGB 值。"
   required: false
   type: template
 rgbw_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `rgbw_command_topic`. Available variables: `red`, `green`, `blue` and `white`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbw_command_topic` 的消息。可用变量：`red`、`green`、`blue` 和 `white`。"
   required: false
   type: template
 rgbw_command_topic:
-  description: "The MQTT topic to publish commands to change the light's RGBW state."
+  description: "用于发布更改灯 RGBW 状态命令的 MQTT 主题。"
   required: false
   type: string
 rgbw_state_topic:
-  description: "The MQTT topic subscribed to receive RGBW state updates. The expected payload is the RGBW values separated by commas, for example, `255,0,127,64`."
+  description: "用于接收 RGBW 状态更新的 MQTT 主题。预期的负载是以逗号分隔的 RGBW 值，例如 `255,0,127,64`。"
   required: false
   type: string
 rgbw_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the RGBW value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGBW 值。"
   required: false
   type: template
 rgbww_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `rgbww_command_topic`. Available variables: `red`, `green`, `blue`, `cold_white` and `warm_white`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbww_command_topic` 的消息。可用变量：`red`、`green`、`blue`、`cold_white` 和 `warm_white`。"
   required: false
   type: template
 rgbww_command_topic:
-  description: "The MQTT topic to publish commands to change the light's RGBWW state."
+  description: "用于发布更改灯 RGBWW 状态命令的 MQTT 主题。"
   required: false
   type: string
 rgbww_state_topic:
-  description: "The MQTT topic subscribed to receive RGBWW state updates. The expected payload is the RGBWW values separated by commas, for example, `255,0,127,64,32`."
+  description: "用于接收 RGBWW 状态更新的 MQTT 主题。预期的负载是以逗号分隔的 RGBWW 值，例如 `255,0,127,64,32`。"
   required: false
   type: string
 rgbww_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the RGBWW value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGBWW 值。"
   required: false
   type: template
 schema:
-  description: The schema to use. Must be `basic` or omitted to select the default schema.
+  description: 要使用的 schema。必须是 `basic` 或省略以选择默认 schema。
   required: false
   type: string
   default: basic
 state_topic:
-  description: "The MQTT topic subscribed to receive state updates. A \"None\" payload resets to an `unknown` state. An empty payload is ignored. By default, valid state payloads are `OFF` and `ON`. The accepted payloads can be overridden with the `payload_off` and `payload_on` config options."
+  description: "用于接收状态更新的 MQTT 主题。\"None\" 负载会将状态重置为 `unknown`。空负载会被忽略。默认情况下，有效的状态负载为 `OFF` 和 `ON`。接受的负载可以通过 `payload_off` 和 `payload_on` 配置选项覆盖。"
   required: false
   type: string
 state_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the state value. The template should return the values defined by `payload_on` (defaults to \"ON\") and `payload_off` (defaults to \"OFF\") settings, or \"None\"."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取状态值。模板应返回由 `payload_on`（默认为 \"ON\"）和 `payload_off`（默认为 \"OFF\"）设置定义的值，或 \"None\"。"
   required: false
   type: template
 unique_id:
-  description: An ID that uniquely identifies this light. If two lights have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此灯的 ID。如果两个灯具有相同的唯一 ID，Home Assistant 将引发异常。基于设备的发现时必需。
   required: false
   type: string
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 white_command_topic:
-  description: "The MQTT topic to publish commands to change the light to white mode with a given brightness."
+  description: "用于发布将灯切换到具有给定亮度的白色模式命令的 MQTT 主题。"
   required: false
   type: string
 white_scale:
-  description: "Defines the maximum white level (that is, 100%) of the MQTT device."
+  description: "定义 MQTT 设备的最大白色级别（即 100%）。"
   required: false
   type: integer
   default: 255
 xy_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to compose message which will be sent to `xy_command_topic`. Available variables: `x` and `y`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `xy_command_topic` 的消息。可用变量：`x` 和 `y`。"
   required: false
   type: template
 xy_command_topic:
-  description: "The MQTT topic to publish commands to change the light's XY state."
+  description: "用于发布更改灯 XY 状态命令的 MQTT 主题。"
   required: false
   type: string
 xy_state_topic:
-  description: The MQTT topic subscribed to receive XY state updates. The expected payload is the X and Y color values separated by commas, for example, `0.675,0.322`.
+  description: 用于接收 XY 状态更新的 MQTT 主题。预期的负载是以逗号分隔的 X 和 Y 颜色值，例如 `0.675,0.322`。
   required: false
   type: string
 xy_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the XY value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 XY 值。"
   required: false
   type: template
 {% endconfiguration %}
-
 {% important %}
-Make sure that your topics match exactly. `some-topic/` and `some-topic` are different topics.
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
 {% endimportant %}
 
 {% note %}
-XY and RGB cannot be used at the same time. If both are provided, XY overrides RGB.
+XY 和 RGB 不能同时使用。如果两者都提供，XY 将覆盖 RGB。
 {% endnote %}
 
-## Default schema - Examples
+## 默认模式（Default schema）- 示例
 
-In this section you will find some real-life examples of how to use this sensor.
+在本节中，您将找到一些关于如何使用此传感器的实际示例。
 
-### Brightness and RGB support
+### 支持亮度和 RGB
 
-To enable a light with brightness and RGB support in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用支持亮度和 RGB 的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -439,9 +438,9 @@ mqtt:
       optimistic: false
 ```
 
-### Brightness and no RGB support
+### 支持亮度但不支持 RGB
 
-To enable a light with brightness (no RGB version) in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用支持亮度（不支持 RGB 的版本）的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -458,9 +457,9 @@ mqtt:
       optimistic: false
 ```
 
-### Brightness without on commands
+### 支持亮度但无开启命令
 
-To enable a light that sends only brightness topics to turn it on, add the following to your {% term "`configuration.yaml`" %} file. The `command_topic` is only used to send an off command in this case:
+要启用一盏仅发送亮度主题来开启的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。在这种情况下，`command_topic` 仅用于发送关闭命令：
 
 ```yaml
 # Example configuration.yaml entry
@@ -475,17 +474,17 @@ mqtt:
       on_command_type: 'brightness'
 ```
 
-## Default schema - Implementations
+## 默认模式（Default schema）- 实现方案
 
-- A [basic example](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_light) using a NodeMCU board (ESP8266) to control its built-in LED (on/off).
-- Another [example](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_rgb_light) to control a RGB LED (on/off, brightness, and colors).
-- [Integration guide](https://github.com/xoseperez/espurna/wiki/HomeAssistant) for the ESPUrna firmware (ESP8285/ESP8266).
+- 一个[基础示例](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_light)，使用 NodeMCU 开发板（ESP8266）控制其内置 LED（开/关）。
+- 另一个[示例](https://github.com/mertenats/open-home-automation/tree/master/ha_mqtt_rgb_light)，用于控制 RGB LED（开/关、亮度和颜色）。
+- ESPUrna 固件（ESP8285/ESP8266）的[集成指南](https://github.com/xoseperez/espurna/wiki/HomeAssistant)。
 
-## JSON schema
+## JSON 模式（JSON schema）
 
-The `mqtt` light platform with JSON schema lets you control an MQTT-enabled light that can receive [JSON](https://en.wikipedia.org/wiki/JSON) messages.
+带有 JSON 模式的 `mqtt` 灯平台允许您控制能够接收 [JSON](https://en.wikipedia.org/wiki/JSON) 消息的支持 MQTT 的灯。
 
-This schema supports on/off, brightness, RGB colors, XY colors, color temperature, transitions and short/long flashing. The messages sent to/from the lights look similar to this, omitting fields when they aren't needed. The `color_mode` will not be present in messages sent to the light. It is optional in messages received from the light, but can be used to disambiguate the current mode in the light. In the example below, `color_mode` is set to `rgb` and `color_temp`, `color.c`, `color.w`, `color.x`, `color.y`, `color.h`, `color.s` will all be ignored by Home Assistant:
+此模式支持开/关、亮度、RGB 颜色、XY 颜色、色温、过渡以及短/长闪烁。发送到灯或从灯发出的消息类似于以下内容，不需要的字段会被省略。`color_mode` 不会出现在发送给灯的消息中。它在从灯接收的消息中是可选的，但可用于消除灯当前模式的歧义。在下面的示例中，`color_mode` 被设置为 `rgb`，而 `color_temp`、`color.c`、`color.w`、`color.x`、`color.y`、`color.h`、`color.s` 都将被 Home Assistant 忽略：
 
 ```json
 {
@@ -509,13 +508,13 @@ This schema supports on/off, brightness, RGB colors, XY colors, color temperatur
 }
 ```
 
-## JSON schema - Configuration
+## JSON 模式（JSON schema）- 配置
 
-In an ideal scenario, the MQTT device will have a state topic to publish state changes. If these messages are published with the RETAIN flag, the MQTT light will receive an instant state update after subscription and will start with the correct state. Otherwise, the initial state of the light will be off.
+在理想情况下，MQTT 设备会有一个状态主题来发布状态变化。如果这些消息以 RETAIN 标志发布，MQTT 灯将在订阅后立即收到状态更新，并以正确的状态启动。否则，灯的初始状态将为关闭。
 
-When a state topic is not available, the light will work in optimistic mode. In this mode, the light will immediately change state after every command. Otherwise, the light will wait for state confirmation from the device (message from `state_topic`).
+当状态主题不可用时，灯将以乐观（optimistic）模式工作。在此模式下，灯会在每条命令之后立即改变状态。否则，灯将等待来自设备的状态确认（来自 `state_topic` 的消息）。
 
-Optimistic mode can be forced, even if state topic is available. Try enabling it if the light is operating incorrectly.
+即使状态主题可用，也可以强制使用乐观模式。如果灯运行不正常，可以尝试启用它。
 
 {% include integrations/mqtt_config_methods.md item="JSON light" platform="light" subentry=true %}
 
@@ -529,267 +528,266 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的载荷（payload）。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的载荷（payload）。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上都收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。不得与 `availability` 一起使用。
   required: false
   type: string
 brightness:
-  description: Flag that defines if light supports brightness when the `rgb`, `rgbw`, or `rgbww` color mode is supported.
+  description: 定义当支持 `rgb`、`rgbw` 或 `rgbww` 颜色模式时，灯是否支持亮度的标志。
   required: false
   type: boolean
   default: false
 brightness_scale:
-  description: "Defines the maximum brightness value (that is, 100%) of the MQTT device."
+  description: "定义 MQTT 设备的最大亮度值（即 100%）。"
   required: false
   type: integer
   default: 255
 color_temp_kelvin:
-  description: "When set to `true`, `command_topic` will publish color mode updates in Kelvin, and process `state_topic` will process state updates in Kelvin. By default, the `color_temp` values are converted to and from mireds."
+  description: "当设置为 `true` 时，`command_topic` 将以开尔文（Kelvin）为单位发布颜色模式更新，并且 `state_topic` 将以开尔文为单位处理状态更新。默认情况下，`color_temp` 值会在 mired 和开尔文之间相互转换。"
   required: false
   type: boolean
   default: false
 command_topic:
-  description: The MQTT topic to publish commands to change the light’s state.
+  description: 用于发布更改灯状态命令的 MQTT 主题。
   required: true
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `light.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称来自动生成实体 ID。例如，`light.foobar`。在不使用 `unique_id` 的情况下，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果该实体 ID 已存在，则会在末尾加上数字创建实体 ID。在与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。当设置为 `true` 时，实体立即启用并可用。当设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的载荷的编码。设置为 `""` 可禁用对传入载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 effect:
-  description: Flag that defines if the light supports effects.
+  description: 定义灯是否支持效果的标志。
   required: false
   type: boolean
   default: false
 effect_list:
-  description: The list of effects the light supports.
+  description: 灯支持的效果列表。
   required: false
   type: [string, list]
 flash:
-  description: Flag that defines if light supports the flash feature.
+  description: 定义灯是否支持闪烁功能的标志。
   required: false
   type: boolean
   default: true
 flash_time_long:
-  description: The duration, in seconds, of a “long” flash.
+  description: “长”闪烁的持续时间（以秒为单位）。
   required: false
   type: integer
   default: 10
 flash_time_short:
-  description: The duration, in seconds, of a “short” flash.
+  description: “短”闪烁的持续时间（以秒为单位）。
   required: false
   type: integer
   default: 2
 group:
-  description: A list of unique IDs of the member light entities. Set this if the light entity represents a light group.
+  description: 成员灯实体的唯一 ID 列表。如果灯实体代表一个灯组，请设置此项。
   required: false
   type: list
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: "实体的[图标](/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_kelvin:
-  description: The maximum color temperature in Kelvin.
+  description: 以开尔文（Kelvin）为单位的最大色温。
   required: false
   type: integer
   default: 6535
 max_mireds:
-  description: The maximum color temperature in mireds.
+  description: 以 mired 为单位的最大色温。
   required: false
   type: integer
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制从 Home Assistant 发送的排队或保留消息在代理（broker）上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的秒数。"
       required: false
       type: integer
 min_kelvin:
-  description: The minimum color temperature in Kelvin.
+  description: 以开尔文（Kelvin）为单位的最小色温。
   required: false
   type: integer
   default: 2000
 min_mireds:
-  description: The minimum color temperature in mireds.
+  description: 以 mired 为单位的最小色温。
   required: false
   type: integer
 name:
-  description: The name of the light.
+  description: 灯的名称。
   required: false
   type: string
   default: MQTT JSON Light
 optimistic:
-  description: Flag that defines if the light works in optimistic mode.
+  description: 定义灯是否以乐观（optimistic）模式工作的标志。
   required: false
   type: boolean
   default: "`true` if no state topic defined, else `false`."
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的载荷（payload）。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的载荷（payload）。
   required: false
   type: string
   default: offline
 platform:
-  description: Must be `light`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应带有 retain 标志。
   required: false
   type: boolean
   default: false
 schema:
-  description: The schema to use. Must be `json` to select the JSON schema.
+  description: 要使用的模式。必须为 `json` 以选择 JSON 模式。
   required: false
   type: string
   default: basic
 state_topic:
-  description: 'The MQTT topic subscribed to receive state updates in a JSON-format. The JSON payload may contain the elements: `"state"`: `"ON"` the light is on, `"OFF"` the light is off, `null` the state is `unknown`; `"color_mode"`: one of the `supported_color_modes`; `"color"`: A dict with the color attributes*; `"brightness"`: The brightness; `"color_temp"`: The color temperature; `"effect"`: The effect of the light.'
+  description: '用于接收 JSON 格式状态更新的 MQTT 订阅主题。JSON 载荷可能包含以下元素：`"state"`：`"ON"` 表示灯已开启，`"OFF"` 表示灯已关闭，`null` 表示状态为 `unknown`；`"color_mode"`：`supported_color_modes` 之一；`"color"`：包含颜色属性的字典*；`"brightness"`：亮度；`"color_temp"`：色温；`"effect"`：灯的效果。'
   required: false
   type: string
 supported_color_modes:
-  description: A list of color modes supported by the light. Possible color modes are `onoff`, `brightness`, `color_temp`, `hs`, `xy`, `rgb`, `rgbw`, `rgbww`, `white`. Note that if `onoff` **or** `brightness` are used, that must be the _only_ value in the list.
+  description: 灯支持的颜色模式列表。可能的颜色模式有 `onoff`、`brightness`、`color_temp`、`hs`、`xy`、`rgb`、`rgbw`、`rgbww`、`white`。请注意，如果使用 `onoff` **或** `brightness`，它们必须是列表中_唯一_的值。
   required: false
   type: list
 transition:
-  description: Flag that defines if light supports the transition feature.
+  description: 定义灯是否支持过渡（transition）功能的标志。
   required: false
   type: boolean
   default: true
 unique_id:
-   description: An ID that uniquely identifies this light. If two lights have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+   description: 唯一标识此灯的 ID。如果两个灯具有相同的唯一 ID，Home Assistant 将引发异常。在与基于设备的发现一起使用时必需。
    required: false
    type: string
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。当设置为 false 时，该实体将被隐藏，并且不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 white_scale:
-  description: "Defines the maximum white level (that is, 100%) of the MQTT device. This is used when setting the light to white mode."
+  description: "定义 MQTT 设备的最大白色级别（即 100%）。在将灯设置为白色模式时使用。"
   required: false
   type: integer
   default: 255
 {% endconfiguration %}
 
-*The `color` attribute dict in the JSON state payload should contain the following keys based on the `color_mode`:
+*JSON 状态载荷中的 `color` 属性字典应根据 `color_mode` 包含以下键：
 
-- `hs`:
-  - `h`: The hue value
-  - `s`: The saturation value
-- `xy`:
-  - `x`: X color value
-  - `y`: Y color value
-- `rgb`:
-  - `r`: Red color value
-  - `g`: Green color value
-  - `b`: Blue color value
-- `rgbw`:
-  - `r`: Red color value
-  - `g`: Green color value
-  - `b`: Blue color value
-  - `w`: White value
-- `rgbww`:
-  - `r`: Red color value
-  - `g`: Green color value
-  - `b`: Blue color value
-  - `c`: Cool white value
-  - `w`: Warm white value
+- `hs`：
+  - `h`：色调（hue）值
+  - `s`：饱和度（saturation）值
+- `xy`：
+  - `x`：X 颜色值
+  - `y`：Y 颜色值
+- `rgb`：
+  - `r`：红色值
+  - `g`：绿色值
+  - `b`：蓝色值
+- `rgbw`：
+  - `r`：红色值
+  - `g`：绿色值
+  - `b`：蓝色值
+  - `w`：白色值
+- `rgbww`：
+  - `r`：红色值
+  - `g`：绿色值
+  - `b`：蓝色值
+  - `c`：冷白色值
+  - `w`：暖白色值
 
-More details about the different colors, color modes and range values [can be found here](/integrations/light/).
+有关不同颜色、颜色模式和取值范围的更多详细信息，[可在此处找到](/integrations/light/)。
 
 {% important %}
-Make sure that your topics match exact. `some-topic/` and `some-topic` are different topics.
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
 {% endimportant %}
 
 {% note %}
-RGB, XY and HSV cannot be used at the same time in `state_topic` messages. Make sure that only one of the color models is in the "color" section of the state MQTT payload.
+在 `state_topic` 消息中，RGB、XY 和 HSV 不能同时使用。请确保状态 MQTT 载荷的 "color" 部分中只包含一种颜色模型。
 {% endnote %}
 
-## JSON schema - Examples
+## JSON 模式（JSON schema）- 示例
+在本节中，您可以找到一些使用此传感器的实际示例。
 
-In this section you find some real-life examples of how to use this sensor.
+### 亮度与 RGB 支持
 
-### Brightness and RGB support
-
-To enable a light with brightness and RGB support in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用具有亮度和 RGB 支持的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -803,9 +801,9 @@ mqtt:
       supported_color_modes: ["rgb"]
 ```
 
-### Brightness and no RGB support
+### 亮度但无 RGB 支持
 
-To enable a light with brightness (but no color support) in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用具有亮度（但不支持颜色）的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -819,9 +817,9 @@ mqtt:
       supported_color_modes: ["brightness"]
 ```
 
-### Brightness scaled
+### 亮度缩放
 
-To enable a light using a brightness scale other than 8bit the `brightness_scale` option may be added to denote the "fully on" value:
+要启用使用非 8 位亮度刻度的灯，可以添加 `brightness_scale` 选项来表示“完全开启”的值：
 
 ```yaml
 # Example configuration.yaml entry
@@ -836,7 +834,7 @@ mqtt:
       supported_color_modes: ["brightness"]
 ```
 
-Home Assistant will then convert its 8bit value in the message to and from the device:
+然后，Home Assistant 会在与设备之间收发消息时转换其 8 位数值：
 
 ```json
 {
@@ -845,9 +843,9 @@ Home Assistant will then convert its 8bit value in the message to and from the d
 }
 ```
 
-### HS color
+### HS 颜色
 
-To use a light with hue+saturation as the color model, set `supported_color_modes` to `["hs"]` in the platform configuration:
+要使用以色相+饱和度作为颜色模型的灯，请在平台配置中将 `supported_color_modes` 设置为 `["hs"]`：
 
 ```yaml
 mqtt:
@@ -859,7 +857,7 @@ mqtt:
       supported_color_modes: ["hs"]
 ```
 
-Home Assistant expects the hue values to be in the range 0 to 360 and the saturation values to be scaled from 0 to 100. For example, the following is a blue color shade:
+Home Assistant 期望色相值在 0 到 360 的范围内，饱和度值按 0 到 100 缩放。例如，以下是一种蓝色色调：
 
 ```json
 {
@@ -872,9 +870,9 @@ Home Assistant expects the hue values to be in the range 0 to 360 and the satura
 }
 ```
 
-### Brightness and RGBW support
+### 亮度与 RGBW 支持
 
-To enable a light with brightness, RGB support and a separate white channel (RGBW) in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用具有亮度、RGB 支持以及独立白色通道（RGBW）的灯，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -888,36 +886,36 @@ mqtt:
       supported_color_modes: ["rgbw"]
 ```
 
-## Implementations
+## 实现方案
 
-- A full example of custom lighting using this platform and an ESP8266 microcontroller can be found [here](https://github.com/corbanmailloux/esp-mqtt-rgb-led). It supports on/off, brightness, transitions, RGB colors, and flashing.
+- 使用此平台和 ESP8266 微控制器实现自定义灯光的完整示例可以在[这里](https://github.com/corbanmailloux/esp-mqtt-rgb-led)找到。它支持开/关、亮度、过渡、RGB 颜色和闪烁。
 
-- There is also another implementation forked from the above repository, it supports all the same features but is made for addressable LED strips using FastLED on a NodeMCU V3 it can be found [here](https://github.com/JammyDodger231/nodemcu-mqtt-rgb-led).
+- 还有一个从上述仓库分叉出来的实现，它支持所有相同的功能，但专为在 NodeMCU V3 上使用 FastLED 的可寻址 LED 灯带而设计，可以在[这里](https://github.com/JammyDodger231/nodemcu-mqtt-rgb-led)找到。
 
-- [McLighting](https://github.com/toblum/McLighting) is another ESP8266 firmware for WS2812 addressable LEDs.
+- [McLighting](https://github.com/toblum/McLighting) 是另一个用于 WS2812 可寻址 LED 的 ESP8266 固件。
 
-- [MQTT JSON Light](https://github.com/mertenats/Open-Home-Automation/tree/master/ha_mqtt_rgbw_light_with_discovery) is another implementation for ESP8266 including [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
+- [MQTT JSON Light](https://github.com/mertenats/Open-Home-Automation/tree/master/ha_mqtt_rgbw_light_with_discovery) 是另一个用于 ESP8266 的实现，包含 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)。
 
-- [ESPHome](https://esphome.io) implements the JSON schema for MQTT based installs and supports [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
+- [ESPHome](https://esphome.io) 为基于 MQTT 的安装实现了 JSON 模式，并支持 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)。
 
-- [AiLight](https://github.com/stelgenhof/AiLight) is a custom firmware for the Ai-Thinker (and equivalent) RGBW WiFi light bulbs that has an ESP8266 onboard and controlled by the MY9291 LED driver. It implements the [MQTT JSON light](/integrations/light.mqtt) platform and supports ON/OFF, RGBW colours, brightness, color temperature, flashing and transitions. Also it includes [MQTT Auto Discovery](/integrations/mqtt/#mqtt-discovery)) and the MQTT Last Will and Testament is enabled as well.
+- [AiLight](https://github.com/stelgenhof/AiLight) 是一款适用于 Ai-Thinker（及同等产品）RGBW WiFi 灯泡的自定义固件，该灯泡板载 ESP8266 并由 MY9291 LED 驱动器控制。它实现了 [MQTT JSON 灯](/integrations/light.mqtt)平台，支持开/关、RGBW 颜色、亮度、色温、闪烁和过渡。它还包含 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)），并且启用了 MQTT 遗嘱消息（Last Will and Testament）。
 
-- [h801-mqtt-json](https://github.com/starkillerOG/h801-mqtt-json) is a custom firmware for the H801 LED dimmer, a 5 channel (RGBWWCW)  WiFi LED strip controller for 12V LED strips. The firmware is meant to control the 5 channels of the H801 to simultaneously control an RGB and a Warm-white/Cold-white LED strip such as a 5050 RGB LED strip and a 5025 Dual White strip. It implements the [MQTT JSON light](/integrations/light.mqtt) platform and supports ON/OFF, RGBW colours (RGB strip), brightness, color temperature (CW/WW strip) and transitions.
+- [h801-mqtt-json](https://github.com/starkillerOG/h801-mqtt-json) 是一款适用于 H801 LED 调光器的自定义固件，H801 是一款用于 12V LED 灯带的 5 通道（RGBWWCW）WiFi LED 灯带控制器。该固件旨在控制 H801 的 5 个通道，以同时控制一条 RGB 灯带和一条暖白/冷白灯带，例如 5050 RGB LED 灯带和 5025 双白光灯带。它实现了 [MQTT JSON 灯](/integrations/light.mqtt)平台，支持开/关、RGBW 颜色（RGB 灯带）、亮度、色温（冷白/暖白灯带）和过渡。
 
-## Template schema
+## 模板模式
 
-The `mqtt` light platform with template schema lets you control an MQTT-enabled light that receive commands on a command topic and optionally sends status update on a state topic.
-It is format-agnostic so you can use any data format you want (such as string or JSON), just configure it with templating.
+使用模板模式（template schema）的 `mqtt` 灯平台让您可以控制支持 MQTT 的灯，该灯在命令主题上接收命令，并可选择在状态主题上发送状态更新。
+它与格式无关，因此您可以使用任何想要的数据格式（例如字符串或 JSON），只需通过模板进行配置即可。
 
-This schema supports on/off, brightness, RGB colors, XY colors, HS Color, color temperature, transitions, short/long flashing and effects.
+此模式支持开/关、亮度、RGB 颜色、XY 颜色、HS 颜色、色温、过渡、短/长闪烁和效果。
 
-## Template schema - Configuration
+## 模板模式 - 配置
 
-In an ideal scenario, the MQTT device will have a state topic to publish state changes. If these messages are published with the RETAIN flag, the MQTT light will receive an instant state update after subscription and will start with the correct state. Otherwise, the initial state of the light will be off.
+在理想情况下，MQTT 设备会有一个状态主题来发布状态变化。如果这些消息以 RETAIN 标志发布，MQTT 灯将在订阅后立即收到状态更新，并以正确的状态启动。否则，灯的初始状态将为关闭。
 
-When a state topic is not available, the light will work in optimistic mode. In this mode, the light will immediately change state after every command. Otherwise, the light will wait for state confirmation from the device (message from `state_topic`).
+当状态主题不可用时，灯将以乐观模式（optimistic mode）工作。在此模式下，灯会在每条命令之后立即改变状态。否则，灯将等待来自设备的状态确认（来自 `state_topic` 的消息）。
 
-Optimistic mode can be forced, even if state topic is available. Try enabling it if the light is operating incorrectly.
+即使状态主题可用，也可以强制使用乐观模式。如果灯运行不正常，可以尝试启用它。
 
 {% include integrations/mqtt_config_methods.md item="template light" platform="light" subentry=true %}
 
@@ -933,224 +931,223 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题。不得与 `availability` 一起使用。
   required: false
   type: string
 blue_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract blue color from the state payload value. Expected result of the template is an integer from 0-255 range."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取蓝色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 brightness_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract brightness from the state payload value. Expected result of the template is an integer from 0-255 range."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取亮度。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 color_temp_kelvin:
-  description: "When set to `true`, `command_topic` will publish color mode updates in Kelvin and process `state_topic` will process state updates in Kelvin. When not set the `color_temp` values are converted to mireds."
+  description: "当设置为 `true` 时，`command_topic` 将以开尔文为单位发布颜色模式更新，并且 `state_topic` 将以开尔文为单位处理状态更新。未设置时，`color_temp` 值将转换为 mired。"
   required: false
   type: boolean
   default: false
 color_temp_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract color temperature from the state payload value. Expected result of the template is an integer. If `color_temp_kelvin` is `true` the expected value is in Kelvin else mireds are expected."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取色温。模板的预期结果是一个整数。如果 `color_temp_kelvin` 为 `true`，则预期值为开尔文，否则预期为 mired。"
   required: false
   type: template
 command_off_template:
-  description: "The [template](/docs/templating/where-to-use/#mqtt) for *off* state changes. Available variables: `state` and `transition`."
+  description: 用于*关闭*状态变化的[模板](/docs/templating/where-to-use/#mqtt)。可用变量：`state` 和 `transition`。
   required: true
   type: template
 command_on_template:
-  description: "The [template](/docs/templating/where-to-use/#mqtt) for *on* state changes. Available variables: `state`, `brightness`, `color_temp`, `red`, `green`, `blue`, `hue`, `sat`, `flash`, `transition` and `effect`. Values `red`, `green`, `blue`, `brightness` are provided as integers from range 0-255. Value of `hue` is provided as float from range 0-360. Value of `sat` is provided as float from range 0-100. Value of `color_temp` is provided as integer representing mired or Kelvin units if `color_temp_kelvin` is `true`."
+  description: 用于*开启*状态变化的[模板](/docs/templating/where-to-use/#mqtt)。可用变量：`state`、`brightness`、`color_temp`、`red`、`green`、`blue`、`hue`、`sat`、`flash`、`transition` 和 `effect`。值 `red`、`green`、`blue`、`brightness` 以 0-255 范围内的整数提供。`hue` 的值以 0-360 范围内的浮点数提供。`sat` 的值以 0-100 范围内的浮点数提供。`color_temp` 的值以表示 mired 的整数提供，如果 `color_temp_kelvin` 为 `true`，则以开尔文为单位。
   required: true
   type: template
 command_topic:
-  description: The MQTT topic to publish commands to change the light’s state.
+  description: 用于发布更改灯状态命令的 MQTT 主题。
   required: true
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `light.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称来自动生成实体 ID。例如，`light.foobar`。在不使用 `unique_id` 的情况下，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。在与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的载荷的编码。设置为 `""` 可禁用对传入载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 effect_list:
-  description: List of possible effects.
+  description: 可能的效果列表。
   required: false
   type: [string, list]
 effect_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract effect from the state payload value."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取效果。"
   required: false
   type: template
 green_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract green color from the state payload value. Expected result of the template is an integer from 0-255 range."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取绿色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 group:
-  description: A list of unique IDs of the member light entities. Set this if the light entity represents a light group.
+  description: 成员灯实体的唯一 ID 列表。如果灯实体代表一个灯组，请设置此项。
   required: false
   type: list
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: 实体的[图标](/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可以在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 主题。使用示例可以在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_kelvin:
-  description: The maximum color temperature in Kelvin.
+  description: 以开尔文为单位的最大色温。
   required: false
   type: integer
   default: 6535
 max_mireds:
-  description: The maximum color temperature in mireds.
+  description: 以 mired 为单位的最大色温。
   required: false
   type: integer
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制 Home Assistant 发送的排队或保留消息在代理上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的预期值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "为离线订阅者排队或保留已发布消息的秒数。"
       required: false
       type: integer
 min_kelvin:
-  description: The minimum color temperature in Kelvin.
+  description: 以开尔文为单位的最小色温。
   required: false
   type: integer
   default: 2000
 min_mireds:
-  description: The minimum color temperature in mireds.
+  description: 以 mired 为单位的最小色温。
   required: false
   type: integer
 name:
-  description: The name of the light.
+  description: 灯的名称。
   required: false
   type: string
   default: MQTT Template Light
 optimistic:
-  description: Flag that defines if the light works in optimistic mode.
+  description: 定义灯是否以乐观模式工作的标志。
   required: false
   type: boolean
   default: "`true` if no state topic or state template is defined, else `false`."
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的载荷。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的载荷。
   required: false
   type: string
   default: offline
 platform:
-  description: Must be `light`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 red_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract red color from the state payload value. Expected result of the template is an integer from 0-255 range."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取红色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 schema:
-  description: The schema to use. Must be `template` to select the template schema.
+  description: 要使用的模式。必须为 `template` 以选择模板模式。
   required: false
   type: string
   default: basic
 state_template:
-  description: "[Template](/docs/templating/where-to-use/#mqtt) to extract state from the state payload value."
+  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取状态。"
   required: false
   type: template
 state_topic:
-  description: The MQTT topic subscribed to receive state updates. A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: 用于接收状态更新的 MQTT 主题。"None" 载荷会将状态重置为 `unknown`。空载荷将被忽略。
   required: false
   type: string
 unique_id:
-   description: An ID that uniquely identifies this light. If two lights have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+   description: 唯一标识此灯的 ID。如果两个灯具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时必需。
    required: false
    type: string
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
 {% important %}
-Make sure that your topics match exact. `some-topic/` and `some-topic` are different topics.
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
 {% endimportant %}
 
-## Template schema - Examples
+## 模板模式 - 示例
+在本节中，您可以找到一些使用此灯的实际示例。
 
-In this section you find some real-life examples of how to use this light.
+### 简单字符串负载
 
-### Simple string payload
-
-For a simple string payload with the format `state,brightness,r-g-b,h-s` (e.g., `on,255,255-255-255,360-100`), add the following to your {% term "`configuration.yaml`" %} file:
+对于格式为 `state,brightness,r-g-b,h-s`（例如 `on,255,255-255-255,360-100`）的简单字符串负载，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1168,9 +1165,9 @@ mqtt:
       blue_template: "{{ value.split(',')[2].split('-')[2] }}"
 ```
 
-### JSON payload
+### JSON 负载
 
-For a JSON payload with the format `{"state": "on", "brightness": 255, "color": [255, 255, 255], "effect": "rainbow"}`, add the following to your {% term "`configuration.yaml`" %} file:
+对于格式为 `{"state": "on", "brightness": 255, "color": [255, 255, 255], "effect": "rainbow"}` 的 JSON 负载，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1206,12 +1203,12 @@ mqtt:
       effect_template: '{{ value_json.effect }}'
 ```
 
-### CCT light (brightness and temperature)
+### CCT 灯（亮度和色温）
 
-This example comes from a configuration of Shelly RGBW Bulb working in White mode.
-`max_mireds` and `min_mireds` set color temperature boundaries to 3000K - 6500K. Notice the same limits are applied in `command_on_template`, but in kelvin units this time. It's due to conversion from mired to kelvin which causes exceeding boundary values accepted by the device.
-The code also ensures bi-directional conversion of brightness scale between 0-100 (required by the device) and 0-255 (required by Home Assistant).
-Add the following to your {% term "`configuration.yaml`" %} file:
+此示例来自工作在白光模式下的 Shelly RGBW 灯泡的配置。
+`max_mireds` 和 `min_mireds` 将色温边界设置为 3000K - 6500K。请注意，`command_on_template` 中应用了相同的限制，但这次单位是开尔文。这是由于从 mired 转换为开尔文时，会导致超出设备接受的边界值。
+该代码还确保亮度刻度在 0-100（设备要求）和 0-255（Home Assistant 要求）之间进行双向转换。
+请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1244,6 +1241,6 @@ mqtt:
       optimistic: false  
 ```
 
-### Template schema - No brightness or color support
+### 模板模式 - 不支持亮度或颜色
 
-If you don't want brightness, color or effect support, just omit the corresponding configuration sections.
+如果您不需要亮度、颜色或效果支持，只需省略相应的配置部分即可。

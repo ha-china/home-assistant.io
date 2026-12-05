@@ -1,41 +1,41 @@
 ---
-description: Create scripts in Home Assistant, ask for input with fields, choose a mode, and start scripts from dashboards, Assist, and automations.
+description: 在 Home Assistant 中创建脚本，通过字段请求输入，选择模式，并从仪表盘、Assist 和自动化中启动脚本。
 ha_release: 0.7
 ha_domain: script
 ---
 
-The **Scripts** {% term integration %} lets you use {% term scripts %} in Home Assistant. A script is a saved list of steps that Home Assistant runs when you start it, for example, from a dashboard, with Assist, or from an automation.
+**脚本**（Scripts）{% term integration %} 让您可以在 Home Assistant 中使用{% term scripts %}。脚本是一组已保存的步骤，当您启动它时 Home Assistant 会运行这些步骤，例如从仪表盘、通过 Assist 或从自动化中启动。
 
-Each script is an {% term entity %}, for example, `script.wake_up`, and is also available as an action. The integration also provides actions that control scripts as a whole, for example, to start or stop them. They are listed under [List of actions](#list-of-actions).
+每个脚本都是一个{% term entity %}，例如 `script.wake_up`，同时也可作为一个动作使用。该集成还提供了一些用于整体控制脚本的动作，例如启动或停止脚本。这些动作列在[动作列表](#list-of-actions)中。
 
-To create and run scripts, and to learn when to use them, refer to [Scripts](/docs/script/).
+要创建和运行脚本，并了解何时使用它们，请参阅[脚本](/docs/script/)。
 
 {% my scripts badge %}
 
-## The script entity
+## 脚本实体
 
-Each script has an entity, for example, `script.wake_up`. Its state is `on` while the script is running, and `off` otherwise. You can use it like other entities:
+每个脚本都有一个实体，例如 `script.wake_up`。脚本运行时其状态为 `on`，否则为 `off`。您可以像使用其他实体一样使用它：
 
-- To react when a script starts or finishes, use a [**State changed**](/triggers/state/) trigger on the script entity.
-- To check whether a script is running, use a **State** condition.
+- 要在脚本开始或结束时做出反应，请在该脚本实体上使用[**状态改变**](/triggers/state/)触发器。
+- 要检查脚本是否正在运行，请使用**状态**条件。
 
-The entity has these attributes:
+该实体具有以下属性：
 
-- `last_triggered`: When the script was last started.
-- `mode`: The [mode](/docs/script/#script-modes) of the script.
-- `current`: How many runs there are right now. In the **Queued** mode, this includes the runs that are waiting in the queue.
-- `max`: How many runs there can be at the same time, including runs that are waiting. Only for the **Queued** and **Parallel** modes.
-- `last_action`: The name of the step that started most recently. It's only there while the script runs.
+- `last_triggered`：脚本上次启动的时间。
+- `mode`：脚本的[模式](/docs/script/#script-modes)。
+- `current`：当前有多少次运行。在**排队**（Queued）模式下，这包括在队列中等待的运行。
+- `max`：可以同时进行的最大运行次数，包括等待中的运行。仅适用于**排队**和**并行**（Parallel）模式。
+- `last_action`：最近开始的步骤的名称。仅在脚本运行时存在。
 
 <a id="configuration"></a>
 <a id="fields"></a>
 <a id="script-modes"></a>
 
-## Scripts in YAML
+## YAML 中的脚本
 
-Scripts that you create in the editor are stored in the `scripts.yaml` file. You can also write scripts in YAML yourself. Only the scripts in `scripts.yaml` can be edited in the editor. You can view scripts from other files, for example, directly in your {% term "configuration.yaml" %} file, in the editor, but you can't change them there.
+在编辑器中创建的脚本存储在 `scripts.yaml` 文件中。您也可以自己用 YAML 编写脚本。只有 `scripts.yaml` 中的脚本才能在编辑器中编辑。您可以查看来自其他文件的脚本，例如直接在您的 {% term "configuration.yaml" %} 文件中定义的脚本，它们会显示在编辑器中，但无法在那里修改。
 
-In YAML, each script has a key, such as `message_temperature` in the example below. The key is also the name of the script's action, for example, `script.message_temperature`.
+在 YAML 中，每个脚本都有一个键，例如下面示例中的 `message_temperature`。该键也是脚本动作的名称，例如 `script.message_temperature`。
 
 {% example %}
 script: |
@@ -47,85 +47,85 @@ script: |
 {% endexample %}
 
 {% important %}
-Script keys can only contain lowercase letters, numbers, and underscores (`_`). They can't be `reload`, `turn_on`, `turn_off`, or `toggle`, because those are the names of the script actions.
+脚本键只能包含小写字母、数字和下划线（`_`）。不能是 `reload`、`turn_on`、`turn_off` 或 `toggle`，因为这些是脚本动作的名称。
 {% endimportant %}
 
 {% configuration %}
 alias:
-  description: The name of the script.
+  description: 脚本的名称。
   required: false
   type: string
 icon:
-  description: The icon of the script.
+  description: 脚本的图标。
   required: false
   type: icon
 description:
-  description: A description of the script. It is shown in the editor, and when you select the script as an action.
+  description: 脚本的描述。它显示在编辑器中，以及当您将该脚本选为动作时显示。
   required: false
   default: ''
   type: string
 variables:
-  description: Variables that are available in the templates of the script.
+  description: 在脚本的模板中可用的变量。
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: The value of the variable. Any YAML is valid. Templates can also be used to pass a value to the variable.
+      description: 变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。
       type: any
 fields:
-  description: "The input fields of the script. For details, refer to [About fields in scripts](/docs/script/#fields)."
+  description: "脚本的输入字段。详情请参阅[关于脚本中的字段](/docs/script/#fields)。"
   required: false
   default: {}
   type: map
   keys:
     FIELD_NAME:
-      description: A field of the script. The key is the name of the variable in templates. The options are used by the editor and other parts of the UI.
+      description: 脚本的一个字段。该键是模板中变量的名称。这些选项由编辑器和 UI 的其他部分使用。
       type: map
       keys:
         name:
-          description: The name of the field.
+          description: 字段的名称。
           type: string
         description:
-          description: A description of the field.
+          description: 字段的描述。
           type: string
         required:
-          description: Marks the field as required in the UI. Home Assistant doesn't check it when the script runs.
+          description: 在 UI 中将该字段标记为必填。Home Assistant 在脚本运行时不会检查它。
           type: boolean
           default: false
         advanced:
-          description: Shows the field only when **Advanced mode** is turned on in your user profile. Can only be set in YAML.
+          description: 仅当您的用户配置文件中开启了**高级模式**时才显示该字段。只能在 YAML 中设置。
           type: boolean
           default: false
         example:
-          description: An example value, shown in the developer tools. Can only be set in YAML.
+          description: 一个示例值，显示在开发者工具中。只能在 YAML 中设置。
           type: string
         default:
-          description: The default value of the field in the UI. Home Assistant doesn't use it when the script runs.
+          description: 该字段在 UI 中的默认值。Home Assistant 在脚本运行时不会使用它。
           type: any
         selector:
           description: >
-            The [selector](/docs/blueprint/selectors/) to use for this field.
-            A selector defines how the input is shown in the UI.
+            用于此字段的[选择器](/docs/blueprint/selectors/)。
+            选择器定义了输入在 UI 中的显示方式。
           type: selector
           required: false
 mode:
-  description: "What happens when the script is started while it's still running: `single`, `restart`, `queued`, or `parallel`. For details, refer to [About script modes](/docs/script/#script-modes)."
+  description: "当脚本仍在运行时再次启动会发生什么：`single`、`restart`、`queued` 或 `parallel`。详情请参阅[关于脚本模式](/docs/script/#script-modes)。"
   required: false
   type: string
   default: single
 max:
-  description: "The maximum number of runs that can run or wait at the same time. Only for the `queued` and `parallel` modes. The minimum is `2`."
+  description: "可以同时运行或等待的最大运行次数。仅适用于 `queued` 和 `parallel` 模式。最小值为 `2`。"
   required: false
   type: integer
   default: 10
 max_exceeded:
-  description: "When `max` is exceeded (which is effectively 1 for `single` mode), Home Assistant logs a message. This option sets the level of that message. For the valid levels, refer to [log levels](/integrations/logger/#log-levels). To turn off the message, use `silent`."
+  description: "当超过 `max` 时（对于 `single` 模式实际上为 1），Home Assistant 会记录一条消息。此选项设置该消息的级别。有效级别请参阅[日志级别](/integrations/logger/#log-levels)。要关闭该消息，请使用 `silent`。"
   required: false
   type: string
   default: warning
 sequence:
-  description: The steps of the script.
+  description: 脚本的步骤。
   required: true
   type: list
 {% endconfiguration %}
@@ -133,25 +133,25 @@ sequence:
 <a id="full-configuration"></a>
 <a id="example-with-all-options"></a>
 
-### Example with fields, variables, and a mode
+### 包含字段、变量和模式的示例
 
-This script turns on the bedroom lights, waits for the number of minutes that the `minutes` field asks for, and then turns on the living room lights. If it's started again while it's waiting, it starts over.
+此脚本打开卧室的灯，等待 `minutes` 字段要求的分钟数，然后打开客厅的灯。如果在等待期间再次启动，它会重新开始。
 
-- **Script**: Wake up
-  - **Field**: Minutes, a number from 0 to 60, with the **Default** 5
-  - **Mode**: Restart
-- **Action**: Activity: Log activity
-  - **Name**: `Wake up`
-  - **Message**: `started`
-  - **Entity ID**: Wake up script
-- **Action**: Turn on light
-  - **Target**: Bedroom light (`light.bedroom`)
-- **Action**: Wait for time to pass (delay)
-  - **Duration**: The value of the **Minutes** field
-- **Action**: Turn on light
-  - **Target**: The light in the `turn_on_entity` variable, here the living room light (`light.living_room`)
+- **脚本**：Wake up
+  - **字段**：Minutes，一个 0 到 60 的数字，**默认值**为 5
+  - **模式**：Restart
+- **动作**：Activity: Log activity
+  - **名称**：`Wake up`
+  - **消息**：`started`
+  - **实体 ID**：Wake up script
+- **动作**：Turn on light
+  - **目标**：Bedroom light (`light.bedroom`)
+- **动作**：Wait for time to pass (delay)
+  - **时长**：**Minutes** 字段的值
+- **动作**：Turn on light
+  - **目标**：`turn_on_entity` 变量中的灯，此处为客厅的灯（`light.living_room`）
 
-The duration and the target come from templates, and the `turn_on_entity` variable is set for the whole script. You can only set these parts in YAML.
+时长和目标来自模板，而 `turn_on_entity` 变量是为整个脚本设置的。这些部分只能在 YAML 中设置。
 
 {% example %}
 script: |
@@ -197,9 +197,9 @@ script: |
           entity_id: "{{ turn_on_entity }}"
 {% endexample %}
 
-### Passing values to a script in YAML
+### 在 YAML 中向脚本传递值
 
-In YAML, when you run the script itself, every value in the `data` of the action becomes a variable in the script, even if the script has no field for it:
+在 YAML 中，当您运行脚本本身时，动作 `data` 中的每个值都会成为脚本中的一个变量，即使脚本没有为它定义字段：
 
 {% example %}
 automation: |
@@ -214,7 +214,7 @@ automation: |
         message: "The light is on!"
 {% endexample %}
 
-With [**Turn on script**](/actions/script.turn_on/), put the values under `variables`:
+使用[**Turn on script**](/actions/script.turn_on/)时，请将值放在 `variables` 下：
 
 {% example %}
 automation: |
@@ -234,9 +234,9 @@ automation: |
 
 <a id="waiting-for-a-script-to-complete"></a>
 
-### Waiting for a script to finish in YAML
+### 在 YAML 中等待脚本完成
 
-To do other steps while a script runs, and still wait for it later, start it with [**Turn on script**](/actions/script.turn_on/), and wait until its entity is off again. This way, the first script also isn't stopped if the second one fails:
+要在脚本运行时执行其他步骤，同时稍后仍等待它完成，请使用[**Turn on script**](/actions/script.turn_on/)启动它，并等待其实体再次变为 off。这样，如果第二个脚本失败，第一个脚本也不会被停止：
 
 {% example %}
 script: |
@@ -257,19 +257,19 @@ script: |
 
 {% include integrations/actions.md %}
 
-## Examples of starting and stopping scripts
+## 启动和停止脚本的示例
 
-Scripts work well together with automations. An automation can start a script when something happens, give the script's fields a value, or stop a script that is still running. These examples are automations that use the Wake up script from the [example with fields, variables, and a mode](#example-with-fields-variables-and-a-mode).
+脚本与自动化配合得很好。自动化可以在发生某些事情时启动脚本、为脚本的字段赋值，或停止仍在运行的脚本。这些示例是使用[包含字段、变量和模式的示例](#example-with-fields-variables-and-a-mode)中 Wake up 脚本的自动化。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: run the wake-up script every morning
+### 自动化：每天早上运行唤醒脚本
 
-Every morning at 7:00, this automation runs the Wake up script, and fills in its **Minutes** field. Because the automation runs the script itself, the field appears as an input in the action.
+每天早上 7:00，此自动化运行 Wake up 脚本，并填写其 **Minutes** 字段。因为自动化运行的是脚本本身，所以该字段在动作中显示为输入项。
 
-- **Trigger**: Time, at 07:00
-- **Action**: Wake up (the script)
-  - **Minutes**: 10
+- **触发器**：Time，在 07:00
+- **动作**：Wake up（脚本）
+  - **Minutes**：10
 
 {% details "YAML example" %}
 
@@ -287,17 +287,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop the wake-up script when you turn off the bedroom light
+### 自动化：当您关闭卧室灯时停止唤醒脚本
 
-If you turn off the bedroom light while the Wake up script is still waiting, this automation stops the script, so the living room lights don't turn on.
+如果在 Wake up 脚本仍在等待时关闭卧室灯，此自动化会停止该脚本，这样客厅的灯就不会打开。
 
-- **Trigger**: Light turned off
-  - **Target**: Bedroom light (`light.bedroom`)
-- **Condition**: State
-  - **Entity**: Wake up (`script.wake_up`)
-  - **State**: On
-- **Action**: Script: Turn off script
-  - **Target**: Wake up (`script.wake_up`)
+- **触发器**：Light turned off
+  - **目标**：Bedroom light (`light.bedroom`)
+- **条件**：State
+  - **实体**：Wake up (`script.wake_up`)
+  - **状态**：On
+- **动作**：Script: Turn off script
+  - **目标**：Wake up (`script.wake_up`)
 
 {% details "YAML example" %}
 
@@ -320,27 +320,27 @@ automation: |
 
 {% enddetails %}
 
-## Troubleshooting
+## 故障排除
 
 <a id="script-cant-be-edited-in-the-editor"></a>
 
 {% details "Script can't be edited in the editor" %}
 
-### Symptom
+### 症状
 
-When you open the script, the editor shows "This script cannot be edited from the UI, because it is not stored in the 'scripts.yaml' file."
+当您打开脚本时，编辑器显示“此脚本无法从 UI 编辑，因为它未存储在 'scripts.yaml' 文件中。”
 
-#### Description
+#### 描述
 
-The script is not in the `scripts.yaml` file, for example, because it's written directly in your `configuration.yaml` file. The editor can only change scripts in `scripts.yaml`.
+该脚本不在 `scripts.yaml` 文件中，例如因为它直接写在您的 `configuration.yaml` 文件中。编辑器只能修改 `scripts.yaml` 中的脚本。
 
-#### Resolution
+#### 解决方法
 
-1. Open the script, and select **Menu** {% icon "mdi:dots-vertical" %} > **Migrate**.
-2. Select **Save**.
-   - The script is now stored in `scripts.yaml`.
-3. Delete the old script from the YAML file it was in.
-4. To load the changes, run the [**Reload scripts**](/actions/script.reload/) action, or restart Home Assistant.
+1. 打开脚本，选择**菜单** {% icon "mdi:dots-vertical" %} > **迁移**。
+2. 选择**保存**。
+   - 该脚本现在已存储在 `scripts.yaml` 中。
+3. 从原来所在的 YAML 文件中删除旧脚本。
+4. 要加载更改，请运行[**Reload scripts**](/actions/script.reload/)动作，或重启 Home Assistant。
 
 {% enddetails %}
 
@@ -348,17 +348,17 @@ The script is not in the `scripts.yaml` file, for example, because it's written 
 
 {% details "Script is unavailable" %}
 
-### Symptom
+### 症状
 
-The script entity shows as **Unavailable**, and the script doesn't run.
+脚本实体显示为**不可用**，并且脚本不运行。
 
-#### Description
+#### 描述
 
-The configuration of the script is not valid, for example, because of a typo in YAML. Home Assistant creates a repair for it.
+脚本的配置无效，例如由于 YAML 中的拼写错误。Home Assistant 会为此创建一个修复项。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}, and open the repair for the script.
-2. Fix the configuration of the script, and save it.
+1. 前往 {% my repairs title="**Settings** > **System** > **Repairs**" %}，打开该脚本的修复项。
+2. 修复脚本的配置并保存。
 
 {% enddetails %}

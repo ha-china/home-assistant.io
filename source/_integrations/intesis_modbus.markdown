@@ -1,6 +1,6 @@
 ---
 title: Intesis Modbus
-description: Instructions on how to integrate air conditioners connected to an Intesis Modbus gateway into Home Assistant.
+description: 有关如何将连接到 Intesis Modbus 网关的空调集成到 Home Assistant 的说明。
 ha_release: 2026.12
 ha_domain: intesis_modbus
 ha_categories:
@@ -17,81 +17,81 @@ related:
   - url: https://www.intesis.com
     title: Intesis
   - docs: /integrations/serial/#setting-up-a-serial-connection-in-home-assistant
-    title: Setting up a serial connection in Home Assistant
+    title: 在 Home Assistant 中设置串行连接
   - docs: /integrations/climate/
-    title: Climate
+    title: 气候
 ---
 
-The **Intesis Modbus** {% term integration %} lets you control an air conditioner that is connected to an [Intesis](https://www.intesis.com) Modbus gateway. The gateway is wired to the air conditioner's own control bus and makes the unit available over Modbus RTU. Home Assistant talks to the gateway locally over a serial connection, without a cloud service.
+**Intesis Modbus** {% term integration %} 可让你控制连接到 [Intesis](https://www.intesis.com) Modbus 网关的空调。该网关连接到空调自身的控制总线，并通过 Modbus RTU 提供该设备。Home Assistant 通过串行连接在本地与网关通信，无需云服务。
 
-Use case: Turn the air conditioner on and off, and change its mode, target temperature, and fan speed from Home Assistant, for example to lower the temperature at night or when nobody is home.
+使用场景：在 Home Assistant 中打开和关闭空调，并更改其模式、目标温度和风速，例如在夜间或没人在家时调低温度。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知受该集成支持：
 
-- Intesis INMBSMHI001R000, the Modbus RTU gateway for a single Mitsubishi Heavy Industries indoor unit
+- Intesis INMBSMHI001R000，用于单个三菱重工室内机的 Modbus RTU 网关
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受该集成支持：
 
-- Intesis Modbus gateways for other air conditioner brands (INMBSDAI001R000, INMBSPAN001R000, INMBSTOS001R000, INMBSLGE001R000, INMBSHIT001R000, and INMBSSAM001R000). The integration recognizes them during setup and stops with a message naming the brand.
-- Intesis Modbus gateways for multiple indoor units, such as INMBSMHI048O000 and INMBSMHI128O000
-- Intesis gateways that use the IntesisHome cloud. Use the [IntesisHome](/integrations/intesishome/) integration for those.
+- 用于其他空调品牌的 Intesis Modbus 网关（INMBSDAI001R000、INMBSPAN001R000、INMBSTOS001R000、INMBSLGE001R000、INMBSHIT001R000 和 INMBSSAM001R000）。该集成会在设置期间识别它们，并停止运行，同时显示一条指明该品牌的消息。
+- 用于多个室内机的 Intesis Modbus 网关，例如 INMBSMHI048O000 和 INMBSMHI128O000
+- 使用 IntesisHome 云的 Intesis 网关。对于这些网关，请使用 [IntesisHome](/integrations/intesishome/) 集成。
 
-## Prerequisites
+## 先决条件
 
 {% include integrations/serial_connected.md %}
 
-- The gateway's EIA-485 port is wired to an RS-485 adapter.
-- You know how the DIP switches on the gateway are set. The gateway only reads them when it powers up, so power it off and on again after changing one.
-  - **Modbus slave address** (SW3): a number from 1 to 63. The factory default is 1.
-  - **Baud rate** (SW3 and SW4): the factory default is 9600. The gateway always uses 8 data bits, no parity, and 2 stop bits.
-  - **Temperature format** (SW4): degrees Celsius, tenths of a degree Celsius, or degrees Fahrenheit. The integration detects this setting.
-  - **Termination resistor** (SW4): turn it on when the gateway is at the end of the RS-485 line.
+- 网关的 EIA-485 端口已连接到 RS-485 适配器。
+- 你了解网关上的 DIP 开关是如何设置的。网关只在上电时读取这些开关，因此更改后请将其断电再重新上电。
+  - **Modbus 从站地址**（SW3）：1 到 63 之间的数字。出厂默认为 1。
+  - **波特率**（SW3 和 SW4）：出厂默认为 9600。网关始终使用 8 个数据位、无奇偶校验和 2 个停止位。
+  - **温度格式**（SW4）：摄氏度、十分之一摄氏度或华氏度。该集成会检测此设置。
+  - **终端电阻**（SW4）：当网关位于 RS-485 线路末端时，请将其开启。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Serial port:
-    description: "The serial port of the RS-485 adapter that the gateway is wired to."
+    description: "网关所连接的 RS-485 适配器的串口。"
 Baud rate:
-    description: "The speed set on the DIP switches of the gateway. The factory default is `9600`."
+    description: "网关 DIP 开关上设置的速度。出厂默认为 `9600`。"
 Modbus unit ID:
-    description: "The Modbus slave address set on the DIP switches of the gateway. The factory default is `1`."
+    description: "网关 DIP 开关上设置的 Modbus 从站地址。出厂默认为 `1`。"
 Unit has a swing vane:
-    description: "Whether the indoor unit has a motorized vane. The gateway can't report this, so the option is prefilled based on the vane position the gateway last reported. Turn it off for a unit without a vane, and the climate entity won't offer swing modes."
+    description: "室内机是否有电动导风板。网关无法报告此信息，因此该选项会根据网关上次报告的导风板位置预填。对于没有导风板的设备，请将其关闭，温控实体将不提供摆风模式。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Intesis Modbus** integration provides the following entities.
+**Intesis Modbus** 集成提供以下实体。
 
-### Climate
+### 气候
 
-- **Air conditioner**
-  - **Description**: Controls the indoor unit connected to the gateway. You can turn it on and off and set the mode, the target temperature, the fan speed, and the swing mode. It also shows the current temperature measured by the unit.
-  - **Modes**: Heat/cool, heat, dry, fan only, and cool. Heat/cool is the automatic mode of the unit, which heats or cools as needed to reach the target temperature.
-  - **Fan speeds**: Auto, low, medium, and high. Units with four fan speeds also offer powerful.
-  - **Swing modes**: Swing and positions 1 to 4. Only available if you selected **Unit has a swing vane** during setup.
-  - **Remarks**: The target temperature is limited to the range the unit reports, typically 16&nbsp;°C to 30&nbsp;°C. Home Assistant always works in degrees Celsius with the gateway, whatever temperature format the gateway uses, and shows temperatures in the unit of your Home Assistant settings.
+- **空调**
+  - **描述**：控制连接到网关的室内机。你可以打开和关闭它，并设置模式、目标温度、风速和摆风模式。它还会显示设备测得的当前温度。
+  - **模式**：制热/制冷、制热、除湿、仅送风和制冷。制热/制冷是设备的自动模式，会根据需要制热或制冷以达到目标温度。
+  - **风速**：自动、低、中和高。具有四档风速的设备还提供强劲。
+  - **摆风模式**：摆风和位置 1 到 4。仅当你在设置期间选择了 **设备有摆风导风板** 时可用。
+  - **备注**：目标温度限制在设备报告的温度范围内，通常为 16&nbsp;°C 到 30&nbsp;°C。无论网关使用何种温度格式，Home Assistant 始终以摄氏度与网关配合工作，并以你 Home Assistant 设置中的单位显示温度。
 
-## Intesis Modbus automation examples
+## Intesis Modbus 自动化示例
 
-Because the air conditioner is a regular climate entity, you can use it in any automation that works with thermostats.
-Here is an idea to get you started.
+由于空调是一个普通的温控实体，你可以在任何适用于恒温器的自动化中使用它。
+这里有一个入门想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Lowering the temperature at night
+### 自动化：夜间调低温度
 
-Heating a room less at night saves energy. This automation lowers the target temperature of the air conditioner every evening.
+夜间减少房间供暖可以节省能源。此自动化每天傍晚调低空调的目标温度。
 
-- **Trigger**: Time: at 22:00
-- **Action**: Set thermostat target temperature
-  - **Target**: Living room air conditioner (`climate.living_room_air_conditioner`)
-  - **Target temperature**: 18
+- **触发器**：时间：22:00
+- **动作**：设置恒温器目标温度
+  - **目标**：客厅空调（`climate.living_room_air_conditioner`）
+  - **目标温度**：18
 
 {% details "YAML example for lowering the temperature at night" %}
 
@@ -111,122 +111,122 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Intesis Modbus** integration {% term polling polls %} the gateway every 15 seconds. After you change a setting from Home Assistant, the integration reads the gateway again right away.
+**Intesis Modbus** 集成每 15 秒 {% term polling polls %} 一次网关。在 Home Assistant 中更改设置后，该集成会立即再次读取网关。
 
-Changes made with the remote controller of the air conditioner show up in Home Assistant after the next poll.
+使用空调遥控器所做的更改会在下一次轮询后显示在 Home Assistant 中。
 
-## Known limitations
+## 已知限制
 
-- The gateway doesn't report whether the unit is currently heating or cooling. The climate entity shows the selected mode, but not the current activity.
-- The integration doesn't discover gateways. You need to add each gateway manually.
-- The integration doesn't support gateways reached through Modbus TCP.
-- The integration never changes the Modbus slave address or the baud rate of the gateway. Change them with the DIP switches.
+- 网关不会报告设备当前是在制热还是制冷。温控实体显示所选模式，但不显示当前活动。
+- 该集成不会发现网关。你需要手动添加每个网关。
+- 该集成不支持通过 Modbus TCP 访问的网关。
+- 该集成绝不会更改网关的 Modbus 从站地址或波特率。请使用 DIP 开关更改它们。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Can't set up the gateway" %}
 
-### Symptom: "Failed to connect"
+### 症状：“Failed to connect”
 
-When trying to set up the integration, the form shows the message "Failed to connect".
+尝试设置该集成时，表单会显示消息 “Failed to connect”。
 
-#### Description
+#### 描述
 
-Home Assistant didn't receive an answer from the gateway on the selected serial port.
+Home Assistant 未在所选串口上收到网关的应答。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the gateway is powered on.
-2. Check the RS-485 wiring. If the A and B wires are swapped, the gateway doesn't answer.
-3. Make sure the **Baud rate** and **Modbus unit ID** match the DIP switches of the gateway.
-4. Make sure the termination resistor is on if the gateway is at the end of the RS-485 line.
+1. 确保网关已通电。
+2. 检查 RS-485 接线。如果 A 线和 B 线接反，网关将不会应答。
+3. 确保 **波特率** 和 **Modbus 单元 ID** 与网关的 DIP 开关一致。
+4. 如果网关位于 RS-485 线路末端，请确保终端电阻已开启。
 
-### Symptom: "The serial port is already in use with other settings"
+### 症状：“The serial port is already in use with other settings”
 
-When trying to set up the integration, the form shows this message.
+尝试设置该集成时，表单会显示此消息。
 
-#### Description
+#### 描述
 
-Another integration already uses the same serial port with incompatible connection settings. All devices on one RS-485 line must use compatible Modbus framing and serial settings.
+另一个集成已使用同一串口，但连接设置不兼容。同一条 RS-485 线路上的所有设备都必须使用兼容的 Modbus 帧格式和串行设置。
 
-#### Resolution
+#### 解决方法
 
-Match the **Baud rate** to the other devices on the line and set the gateway's DIP switches accordingly. Configure the other integration to use Modbus RTU with 8 data bits, no parity, and 2 stop bits. If the devices can't share these settings, use a separate RS-485 adapter for the gateway.
+将 **波特率** 与线路上其他设备匹配，并相应设置网关的 DIP 开关。将另一个集成配置为使用 Modbus RTU，采用 8 个数据位、无奇偶校验和 2 个停止位。如果这些设备无法共享这些设置，请为网关使用单独的 RS-485 适配器。
 
-### Symptom: "The gateway is still starting up"
+### 症状：“The gateway is still starting up”
 
-When trying to set up the integration, the form shows a message that the gateway is still starting up.
+尝试设置该集成时，表单会显示网关仍在启动的消息。
 
-#### Description
+#### 描述
 
-After it powers up, the gateway needs about two minutes before it reports any values. Until then, the integration can't detect the temperature format the gateway uses.
+网关在上电后大约需要两分钟才能报告任何值。在此之前，该集成无法检测网关使用的温度格式。
 
-#### Resolution
+#### 解决方法
 
-Wait a few minutes, then submit the form again.
+等待几分钟，然后再次提交表单。
 
-### Symptom: "This is a ... gateway"
+### 症状：“This is a ... gateway”
 
-Setup stops with a message that names another air conditioner brand.
+设置会停止，并显示一条指明另一空调品牌的消息。
 
-#### Description
+#### 描述
 
-The gateway identified itself as a model for a brand that the integration doesn't support yet.
+网关自报为某个该集成尚不支持的品牌的型号。
 
-#### Resolution
+#### 解决方法
 
-There is no workaround. Refer to the list of [supported devices](#supported-devices).
+没有变通方法。请参阅[支持的设备](#supported-devices)列表。
 
-### Symptom: "The device at this unit ID did not identify itself as a supported Intesis gateway"
+### 症状：“The device at this unit ID did not identify itself as a supported Intesis gateway”
 
-When trying to set up the integration, the form shows this message.
+尝试设置该集成时，表单会显示此消息。
 
-#### Description
+#### 描述
 
-A device answered at this unit ID, but it isn't a supported gateway. This happens with gateways for multiple indoor units, or when the **Modbus unit ID** belongs to another device on the same line.
+此单元 ID 上有一个设备应答，但它不是受支持的网关。这会在用于多个室内机的网关中发生，或者当 **Modbus 单元 ID** 属于同一线路上的另一个设备时发生。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the **Modbus unit ID** is the address of the gateway, then submit the form again.
-2. Check that your gateway is in the list of [supported devices](#supported-devices).
+1. 确保 **Modbus 单元 ID** 是网关的地址，然后再次提交表单。
+2. 检查你的网关是否在[支持的设备](#supported-devices)列表中。
 
 {% enddetails %}
 
 {% details "The air conditioner shows as unavailable" %}
 
-### Symptom: The air conditioner is unavailable after the gateway powers up
+### 症状：网关上电后空调显示为不可用
 
-After a power cut or after power cycling the gateway, the entities of the air conditioner are unavailable.
+在停电后或网关重新上电后，空调的实体会不可用。
 
-#### Description
+#### 描述
 
-The gateway needs about two minutes to start up. During that time, it doesn't report the air conditioner yet. The **Error** sensor stays available and shows *Initialising*.
+网关大约需要两分钟启动。在此期间，它尚不会报告空调。**错误** 传感器会保持可用并显示 *正在初始化*。
 
-#### Resolution
+#### 解决方法
 
-Wait a few minutes. The entities become available on their own.
+等待几分钟。实体将自行变为可用。
 
-### Symptom: The climate entity is unavailable
+### 症状：温控实体不可用
 
-The climate entity is unavailable, either all the time or from time to time.
+温控实体不可用，可能是始终不可用，也可能是偶尔不可用。
 
-#### Description
+#### 描述
 
-The gateway stopped answering, or it answers but can't reach the air conditioner. Home Assistant keeps trying, and the entity becomes available again as soon as the gateway reports the air conditioner again.
+网关停止应答，或者有应答但无法连接到空调。Home Assistant 会继续尝试，一旦网关再次报告空调，该实体就会再次变为可用。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the gateway is powered on.
-2. Check the RS-485 wiring and the termination resistor.
-3. Make sure the RS-485 adapter is still connected to the system that runs Home Assistant.
-4. Check the wiring between the gateway and the indoor unit, and make sure the indoor unit is powered on.
+1. 确保网关已通电。
+2. 检查 RS-485 接线和终端电阻。
+3. 确保 RS-485 适配器仍连接到运行 Home Assistant 的系统。
+4. 检查网关与室内机之间的接线，并确保室内机已通电。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

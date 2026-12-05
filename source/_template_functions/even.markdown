@@ -1,7 +1,7 @@
 ---
-title: "Test if even: even"
+title: "测试是否为偶数：even"
 function_name: "even"
-description: "Tests whether a number is even."
+description: "测试一个数字是否为偶数。"
 available_as:
   - test
 category: math
@@ -14,9 +14,9 @@ related_functions:
   - int
 ---
 
-The `even` test checks whether an integer is even (divisible by 2 with no remainder). It returns `true` for even numbers and `false` for odd numbers.
+`even` 测试用于检查一个整数是否为偶数（能被 2 整除且无余数）。对于偶数它返回 `true`，对于奇数返回 `false`。
 
-This is commonly used in loops to apply alternating styles or logic to every other item. For example, you might use it to alternate row colors in a Markdown table or to apply different formatting to even-numbered items in a list displayed on a dashboard.
+它常用于循环中，为每隔一项应用交替的样式或逻辑。例如，你可以用它来交替 Markdown 表格中行的颜色，或者对仪表盘上显示的列表中偶数序号的项应用不同的格式。
 
 {% include template_functions/usage.md %}
 
@@ -37,28 +37,28 @@ even(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The integer to test. Returns `true` if the value is divisible by 2.
+    要测试的整数。如果该值能被 2 整除，则返回 `true`。
   required: true
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Zero is considered even.
-- The input must be an integer. Passing a float or string raises an error.
+- 零被视为偶数。
+- 输入必须是整数。传入浮点数或字符串会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various numbers
+### 检查各种数字
 
 {% example %}
 template: |
@@ -72,9 +72,9 @@ output: |
   true
 {% endexample %}
 
-### Filter even numbers from a list
+### 从列表中筛选偶数
 
-Use [`select`](/template-functions/select/) to extract only even numbers from a range.
+使用 [`select`](/template-functions/select/) 从一个范围中仅提取偶数。
 
 {% example %}
 template: '{{ range(1, 11) | select("even") | list }}'
@@ -82,9 +82,9 @@ type: list
 output: "[2, 4, 6, 8, 10]"
 {% endexample %}
 
-### Alternating logic in a loop
+### 循环中的交替逻辑
 
-Apply different formatting to even and odd iterations.
+对偶数和奇数迭代应用不同的格式。
 
 {% example %}
 template: |

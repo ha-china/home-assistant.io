@@ -1,41 +1,41 @@
 ---
-title: "Smoke cleared"
+title: "烟雾已消散"
 trigger: air_quality.smoke_cleared
 domain: air_quality
-description: "Triggers when one or more smoke sensors stop detecting smoke."
+description: "当一个或多个烟雾传感器停止检测到烟雾时触发。"
 related_triggers:
   - air_quality.smoke_detected
 ---
 
-The **Smoke cleared** trigger fires after a smoke sensor {% term entity %} stops detecting smoke, letting your home confirm that the danger has passed and it is safe to breathe easy again. After the chaos of a smoke alarm, an automatic all-clear brings real relief. Use this trigger to re-lock doors that were unlocked during evacuation, send a reassuring notification to your family, or restore your home to its normal routine.
+**烟雾已消散**（Smoke cleared）触发器在烟雾传感器{% term entity %}停止检测到烟雾后触发，让您的家确认危险已经过去，可以放心呼吸了。在烟雾报警的混乱之后，自动解除警报能带来真正的安心。使用此触发器可以重新锁上疏散期间解锁的门，向家人发送令人安心的通知，或者让您的家恢复正常作息。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your smoke sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Smoke cleared**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, set how long the sensor must stay in the cleared state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择您要监控的对象。在 **By target** 下（参见[目标](#targets)），选择您的烟雾传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择 **Smoke cleared**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制多个传感器作为目标时触发器的行为。
+7. 在 **For at least** 下，设置传感器必须保持已消散状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple sensors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted sensor clears, **First** to fire only when the first sensor in a group clears, or **All** to fire only after every targeted sensor has cleared.
+  description: 当多个传感器作为目标时，控制触发器何时触发。选择 **Each** 表示任何目标传感器消散时都触发，**First** 表示仅当组中第一个传感器消散时触发，或 **All** 表示仅在所有目标传感器都已消散后触发。
   required: false
   default: Each
 For at least:
-  description: How long the sensor must stay in the cleared state before the trigger fires. Set to zero to fire immediately.
+  description: 传感器必须保持已消散状态多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.smoke_cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.smoke_cleared`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,20 +44,20 @@ trigger: |
     entity_id: binary_sensor.living_room_smoke
 {% endexample %}
 
-This fires every time `binary_sensor.living_room_smoke` transitions to the cleared state.
+每当 `binary_sensor.living_room_smoke` 转换为已消散状态时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个传感器作为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,27 +67,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- The trigger only fires when a sensor transitions from a known, valid state. If a sensor comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Use the **For at least** option to confirm the smoke has truly cleared. A delay of ten or fifteen minutes helps avoid premature all-clear actions.
-- To react to the opposite transition, use [Smoke detected](/triggers/air_quality.smoke_detected/).
+- 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 使用 **For at least** 选项来确认烟雾确实已经消散。十到十五分钟的延迟有助于避免过早解除警报。
+- 要对相反的转换做出反应，请使用[烟雾已检测到](/triggers/air_quality.smoke_detected/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: secure your home again once the smoke clears
+### 自动化：烟雾消散后重新保护您的家
 
-After a smoke event, your front door was unlocked to help everyone evacuate safely. Once every smoke sensor has been clear for fifteen minutes, this automation locks the door again and sends a reassuring notification to your phone. Your home goes back to being secure, and you know the situation is truly resolved without having to check every sensor yourself.
+在烟雾事件发生后，您的前门被解锁以帮助所有人安全疏散。一旦所有烟雾传感器保持消散状态十五分钟，此自动化会重新锁上门，并向您的手机发送令人安心的通知。您的家恢复安全状态，而您无需亲自检查每个传感器就能知道情况已真正解决。
 
-- **Trigger**: Smoke cleared
-  - **Target**: All smoke sensors (by label)
-  - **Trigger when**: All
-  - **For at least**: 00:15:00
-- **Action**: Lock lock
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：烟雾已消散
+  - **目标**：所有烟雾传感器（按标签）
+  - **触发条件**：All
+  - **至少持续**：00:15:00
+- **动作**：Lock lock
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for re-locking after smoke clears" %}
 

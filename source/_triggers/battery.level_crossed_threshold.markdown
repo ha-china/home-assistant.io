@@ -1,66 +1,66 @@
 ---
-title: "Battery level crossed threshold"
+title: "电池电量越过阈值"
 trigger: battery.level_crossed_threshold
 domain: battery
-description: "Triggers after one or more battery level readings cross a threshold."
+description: "在一个或多个电池电量读数越过阈值后触发。"
 related_triggers:
   - battery.level_changed
 ---
 
-The **Battery level crossed threshold** trigger fires when a battery level crosses into a zone you define. A smoke detector crossing below 15% after weeks of use, a robot vacuum crossing above 80% after returning to its dock, a reading entering a healthy charge range, or a reading escaping a safe zone are all supported.
+**电池电量越过阈值**（Battery level crossed threshold）触发器在电池电量越过您定义的区域时触发。烟雾探测器在使用数周后电量跌破 15%、扫地机器人返回充电座后电量升到 80% 以上、读数进入健康的电量范围，或读数脱离安全区域，这些情况都支持。
 
-Use **Battery level crossed threshold** to automate alerts when critical devices lose power, confirm when devices finish charging, or pause automations until battery-powered sensors have enough charge to be reliable.
+使用**电池电量越过阈值**可以在关键设备电量不足时自动发出警报、在设备充电完成时进行确认，或在电池供电的传感器电量足以可靠工作之前暂停自动化。
 
-When you target more than one entity, the trigger's **Trigger when** option controls when it fires.
+当您以多个实体为目标时，触发器的**触发时机**（Trigger when）选项控制其何时触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Battery level crossed threshold** in an automation:
+要在自动化中使用**电池电量越过阈值**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your battery-powered device is in (like your living room or garden). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Battery level crossed threshold**.
-6. Under **Threshold type**, configure the zone the reading must enter for the trigger to fire:
-   - Select **Above** or **Below** and enter a value to fire when the reading crosses that level.
-   - Select **In range** and enter a lower and upper bound to fire when the reading enters the range from outside.
-   - Select **Outside range** and enter a lower and upper bound to fire when the reading leaves the range (crosses past either bound).
-   - For each option, you can enter a fixed percentage (0–100%), pick a sensor entity, or a [number helper](/integrations/input_number/) entity as the threshold. If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple entities are targeted.
-8. Under **For at least**, set how long the reading must stay past the threshold before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**（When）部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**（By target）下（参见[目标](#targets)），选择您的电池供电设备所在的区域（例如客厅或花园）。您也可以选择设备、特定实体或标签。
+5. 在该目标显示的触发器中，选择**电池电量越过阈值**。
+6. 在**阈值类型**（Threshold type）下，配置读数必须进入才能触发触发器的区域：
+   - 选择**高于**（Above）或**低于**（Below）并输入一个值，在读数越过该水平时触发。
+   - 选择**在范围内**（In range）并输入下限和上限，在读数从外部进入该范围时触发。
+   - 选择**在范围外**（Outside range）并输入下限和上限，在读数离开该范围（越过任一边界）时触发。
+   - 对于每个选项，您可以输入固定百分比（0–100%）、选择一个传感器实体，或选择一个[数字辅助元素](/integrations/input_number/)实体作为阈值。如果您还没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
+7. 在**触发时机**（Trigger when）下（参见[行为](#behavior-with-multiple-targets)），选择**每个**（Each）、**第一个**（First）或**全部**（All），以控制以多个实体为目标时触发器的行为。
+8. 在**至少持续**（For at least）下，设置读数必须超过阈值多长时间后触发器才触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls the zone the reading must enter for the trigger to fire:
+    控制读数必须进入才能触发触发器的区域：
 
-    - **Above** or **Below**: enter a value to fire when the reading crosses that level.
-    - **In range**: enter a lower and upper bound to fire when the reading enters the range from outside.
-    - **Outside range**: enter a lower and upper bound to fire when the reading leaves the range (crosses past either bound).
+    - **高于**（Above）或**低于**（Below）：输入一个值，在读数越过该水平时触发。
+    - **在范围内**（In range）：输入下限和上限，在读数从外部进入该范围时触发。
+    - **在范围外**（Outside range）：输入下限和上限，在读数离开该范围（越过任一边界）时触发。
 
-    For each mode you can enter a fixed percentage (0–100%), reference a sensor entity, or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，您可以输入固定百分比（0–100%）、引用一个传感器实体，或一个[数字辅助元素](/integrations/input_number/)实体。
 Trigger when:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当以多个实体为目标时，控制触发器何时触发：
 
-    - **Each**: fires every time any targeted entity crosses the threshold.
-    - **First**: fires only on the first crossing.
-    - **All**: fires only after every targeted entity crosses the threshold.
+    - **每个**（Each）：任何目标实体每次越过阈值时都触发。
+    - **第一个**（First）：仅在第一次越过时触发。
+    - **全部**（All）：仅在所有目标实体都越过阈值后触发。
 
-    This corresponds to the `behavior` field in YAML. Default is **Each**.
+    这对应于 YAML 中的 `behavior` 字段。默认为**每个**（Each）。
   required: false
   default: Each
 For at least:
-  description: How long the reading must remain past the threshold before the trigger fires. Useful to avoid triggering on brief fluctuations. For example, set it to `0:30:00` to fire only after the reading has stayed past the threshold for 30 minutes. Default is `0` (fires immediately).
+  description: 读数必须超过阈值多长时间后触发器才触发。有助于避免因短暂波动而触发。例如，设置为 `0:30:00` 表示仅在读数超过阈值持续 30 分钟后才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Battery level crossed threshold** is referred to as `battery.level_crossed_threshold`. A basic example looks like this:
+在 YAML 中，**电池电量越过阈值**写作 `battery.level_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -74,9 +74,9 @@ trigger: |
         number: 15
 {% endexample %}
 
-This fires whenever the hallway motion sensor battery crosses below 15%.
+只要走廊运动传感器电池跌破 15%，就会触发。
 
-To fire when a device charges back into a safe range:
+要在设备充电回到安全范围时触发：
 
 {% example %}
 trigger: |
@@ -95,9 +95,9 @@ trigger: |
     behavior: all
 {% endexample %}
 
-This fires once both sensors have charged back into the 20% to 100% range. The range includes both bounds.
+当两个传感器都充电回到 20% 到 100% 的范围后触发一次。该范围包含两个边界。
 
-To use a number helper as a dynamic threshold you can adjust without editing the automation:
+要使用数字辅助元素作为可动态调整的阈值而无需编辑自动化：
 
 {% example %}
 trigger: |
@@ -112,19 +112,19 @@ trigger: |
     behavior: first
 {% endexample %}
 
-This fires when the first sensor with the `critical_sensors` label crosses above the number helper's threshold value.
+当第一个带有 `critical_sensors` 标签的传感器越过数字辅助元素的阈值时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines the zone the reading must enter for the trigger to fire. Set `type` to one of:
+    一个映射，定义读数必须进入才能触发触发器的区域。将 `type` 设置为以下之一：
 
-    - `above` or `below`: provide `value` with a `number` key or an `entity` key.
-    - `between` or `outside`: provide `value_min` and `value_max`, each with a `number` key or an `entity` key.
+    - `above` 或 `below`：提供 `value`，其中包含 `number` 键或 `entity` 键。
+    - `between` 或 `outside`：提供 `value_min` 和 `value_max`，每个都包含 `number` 键或 `entity` 键。
 
-    For example:
+    例如：
 
     ```yaml
     threshold:
@@ -136,17 +136,17 @@ threshold:
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls when the trigger fires. Accepts:
+    当以多个实体为目标时，控制触发器何时触发。接受：
 
-    - `each`: fires every time any targeted entity crosses the threshold.
-    - `first`: fires only on the first crossing.
-    - `all`: fires only after every targeted entity crosses the threshold.
+    - `each`：任何目标实体每次越过阈值时都触发。
+    - `first`：仅在第一次越过时触发。
+    - `all`：仅在所有目标实体都越过阈值后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the reading must remain past the threshold before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:30:00` fires only after the reading has stayed past the threshold for 30 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:30:00` 表示仅在读数超过阈值持续 30 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -156,31 +156,31 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- Use a sensor with the battery device class.
-- If you use an entity as the threshold, it must use `%` as its unit. If it has a different unit, or no unit, the trigger doesn't react.
-- **Above** and **Below** fire on the crossing moment only. Once the reading is above the threshold, the trigger does not fire again until the reading dips back below it and then crosses above again.
-- **In range** (`between`) fires when the reading moves from outside the bounds into the bounds. **Outside range** (`outside`) fires when the reading moves from inside the bounds past either bound.
-- Pair this trigger with the [Battery level changed](/triggers/battery.level_changed/) trigger if you also want to react to smaller fluctuations between crossings.
-- Pair this trigger with the Battery level condition to double-check the final state.
+- 使用带有电池设备类别的传感器。
+- 如果您使用实体作为阈值，其实体单位必须是 `%`。如果单位不同或没有单位，触发器不会响应。
+- **高于**（Above）和**低于**（Below）仅在越过的那一刻触发。一旦读数高于阈值，触发器不会再次触发，直到读数回落到阈值以下并再次向上越过。
+- **在范围内**（`between`）在读数从边界外移动到边界内时触发。**在范围外**（`outside`）在读数从边界内移动越过任一边界时触发。
+- 如果您还想对两次越过之间的较小波动做出反应，可以将此触发器与[电池电量变化](/triggers/battery.level_changed/)触发器配合使用。
+- 将此触发器与电池电量条件配合使用，以再次确认最终状态。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a critical alert when a smoke detector battery runs low
+### 自动化：烟雾探测器电池电量不足时发送紧急警报
 
-Smoke detector batteries failing silently is a safety risk. This automation sends a notification the moment any smoke detector in the house crosses below 15%, giving you time to replace it before it matters most.
+烟雾探测器电池悄然失效是一种安全风险。此自动化会在家中任何烟雾探测器电量跌破 15% 的那一刻发送通知，让您在最关键的时刻到来之前有时间更换电池。
 
-- **Trigger**: Battery level crossed threshold
-  - **Target**: All smoke detector entities (by label)
-  - **Threshold type**: Below 15%
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：电池电量越过阈值
+  - **目标**：所有烟雾探测器实体（按标签）
+  - **阈值类型**：低于 15%
+  - **触发时机**：每个
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a smoke detector battery alert" %}
+{% details "烟雾探测器电池警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -204,19 +204,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: confirm when the robot vacuum is fully charged
+### 自动化：扫地机器人充满电时进行确认
 
-The robot vacuum takes a while to charge. This automation sends a notification after the vacuum has stayed above 95% for at least 10 minutes, so you know it's truly ready and not just briefly peaking.
+扫地机器人充电需要一段时间。此自动化会在扫地机器人电量保持在 95% 以上至少 10 分钟后发送通知，这样您就知道它真正准备好了，而不只是短暂达到峰值。
 
-- **Trigger**: Battery level crossed threshold
-  - **Target**: Robot vacuum battery entity
-  - **Threshold type**: Above 95%
-  - **Trigger when**: Each
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：电池电量越过阈值
+  - **目标**：扫地机器人电池实体
+  - **阈值类型**：高于 95%
+  - **触发时机**：每个
+  - **至少持续**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a robot vacuum fully charged notification" %}
+{% details "扫地机器人充满电通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -241,17 +241,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert when adjustable threshold is crossed
+### 自动化：越过可调阈值时发出警报
 
-Use a number helper so you can change the alert threshold from the UI without editing the automation.
+使用数字辅助元素，这样您就可以从用户界面更改警报阈值，而无需编辑自动化。
 
-- **Trigger**: Battery level crossed threshold
-  - **Target**: Garden camera battery entity
-  - **Threshold type**: Below (entity: low battery threshold helper)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：电池电量越过阈值
+  - **目标**：花园摄像头电池实体
+  - **阈值类型**：低于（实体：低电量阈值辅助元素）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for using a number helper as threshold" %}
+{% details "使用数字辅助元素作为阈值的 YAML 示例" %}
 
 {% example %}
 automation: |

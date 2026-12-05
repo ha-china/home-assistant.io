@@ -1,41 +1,41 @@
 ---
-title: "Scan"
+title: "扫描"
 action: velbus.scan
 domain: velbus
-description: "Scans the Velbus modules on the bus."
+description: "扫描总线上的 Velbus 模块。"
 related_actions:
   - velbus.sync_clock
   - velbus.set_memo_text
   - velbus.clear_cache
 ---
 
-Use the **Velbus: Scan** action to scan the Velbus modules on the bus. Run it when you see unknown module warnings in the logs or after you add new modules. This is the same as the **Scan** button in the VelbusLink software.
+使用 **Velbus: Scan** 动作扫描总线上的 Velbus 模块。当您在日志中看到未知模块警告，或添加了新模块之后，请运行此动作。这与 VelbusLink 软件中的 **Scan** 按钮功能相同。
 
 {% include actions/ui_header.md %}
 
-To scan the bus from an automation or a script:
+要从自动化（automation）或脚本（script）中扫描总线：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Velbus: Scan**.
-6. Select the **Config entry** for the Velbus connection you want to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Velbus: Scan**。
+6. 选择您要使用的 Velbus 连接的 **Config entry**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签（label）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Velbus connection to send the command to.
+  description: 要发送命令的 Velbus 连接。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `velbus.scan`:
+在 YAML 中，此动作写作 `velbus.scan`：
 
 {% example %}
 action: |
@@ -44,13 +44,13 @@ action: |
     config_entry: "01JGE8XB3MNPZFA836TTZ3KZ46"
 {% endexample %}
 
-This scans the Velbus modules on the selected connection.
+这将扫描所选连接上的 Velbus 模块。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Velbus connection to send the command to.
+  description: 要发送命令的 Velbus 连接。
   required: true
   type: string
 {% endoptions_yaml %}

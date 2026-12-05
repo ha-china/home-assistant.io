@@ -1,16 +1,16 @@
 ---
-title: "RESTful Switch"
-description: "Instructions on how to integrate REST switches into Home Assistant."
+title: "RESTful 开关"
+description: "如何将 REST 开关集成到 Home Assistant 的说明。"
 ha_release: 0.7.6
 ha_iot_class: Local Polling
 ha_domain: rest
 ---
 
-The **RESTful Switch** {% term integration %} allows you to control a given endpoint that supports a [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer). The switch can get the state via GET and set the state via POST on a given REST resource.
+**RESTful 开关**（RESTful Switch）{% term integration %}允许您控制支持 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 的指定端点。该开关可以通过 GET 获取状态，并通过 POST 在指定的 REST 资源上设置状态。
 
-## Configuration
+## 配置
 
-To enable this switch, add the following lines to your {% term "`configuration.yaml`" %} file:
+要启用此开关，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -21,92 +21,92 @@ switch:
 
 {% configuration %}
 resource:
-  description: The resource or endpoint used to control the REST switch.
+  description: 用于控制 REST 开关的资源或端点。
   required: true
   type: string
 state_resource:
-  description: "The resource or endpoint that reports the state if different from `resource`. Used by `is_on_template`. Defaults to `resource`."
+  description: "报告状态的资源或端点（如果与 `resource` 不同）。由 `is_on_template` 使用。默认为 `resource`。"
   required: false
   type: string
 method:
-  description: "The method of the request. Supported `post`, `put` or `patch`."
+  description: "请求的方法。支持 `post`、`put` 或 `patch`。"
   required: false
   type: string
   default: post
 name:
-  description: Name of the REST Switch.
+  description: REST 开关的名称。
   required: false
   type: template
   default: REST Switch
 icon:
-  description: Defines a template for the icon of the entity.
+  description: 为实体的图标定义一个模板。
   required: false
   type: template
 picture:
-  description: Defines a template for the entity picture of the entity.
+  description: 为实体的实体图片定义一个模板。
   required: false
   type: template
 availability:
-  description: Defines a template if the entity state is available or not.
+  description: 定义实体状态是否可用的模板。
   required: false
   type: template
 device_class:
-  description: Sets the [class of the device](/integrations/switch/#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备类别](/integrations/switch/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 timeout:
-  description: Timeout for the request.
+  description: 请求的超时时间。
   required: false
   type: integer
   default: 10
 body_on:
-  description: "The body of the POST request that commands the switch to become enabled. This value can be a [template](/docs/templating/)."
+  description: "命令开关开启的 POST 请求主体。此值可以是[模板](/docs/templating/)。"
   required: false
   type: string
   default: "ON"
 body_off:
-  description: "The body of the POST request that commands the switch to become disabled. This value can also be a [template](/docs/templating/)."
+  description: "命令开关关闭的 POST 请求主体。此值也可以是[模板](/docs/templating/)。"
   required: false
   type: string
   default: "OFF"
 is_on_template:
-  description: "A [template](/docs/templating/where-to-use/#processing-incoming-data) that determines the state of the switch from the value returned by the GET request on the resource URL. This template should compute to a boolean (True or False). If the value is valid JSON, it will be available in the template as the variable `value_json`. Default is equivalent to `'{% raw %}{{ value_json == body_on }}{% endraw %}'`. This means that by default, the state of the switch is on if and only if the response to the GET request matches."
+  description: "一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于根据对资源 URL 的 GET 请求返回的值确定开关的状态。此模板的计算结果应为布尔值（True 或 False）。如果该值是有效的 JSON，它将在模板中作为变量 `value_json` 提供。默认值等同于 `'{% raw %}{{ value_json == body_on }}{% endraw %}'`。这意味着默认情况下，当且仅当 GET 请求的响应匹配时，开关的状态才为开启。"
   required: false
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 headers:
-  description: The headers for the request.
+  description: 请求的标头。
   required: false
   type: [list, template]
 params:
-  description: The query params for the requests.
+  description: 请求的查询参数。
   required: false
   type: [list, template]
 verify_ssl:
-  description: Verify the SSL certificate of the endpoint.
+  description: 验证端点的 SSL 证书。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
 {% important %}
-Make sure that the URL matches exactly your endpoint or resource.
+请确保 URL 与您的端点或资源完全匹配。
 {% endimportant %}
 
 {% include integrations/using_templates.md %}
 
-## Example
+## 示例
 
-### Switch with templated value
+### 使用模板值的开关
 
-This example shows a switch that uses a [template](/docs/templating/) to allow Home Assistant to determine its state. In this example, the REST endpoint returns this JSON response with true indicating the switch is on.
+此示例展示了一个使用[模板](/docs/templating/)让 Home Assistant 确定其状态的开关。在此示例中，REST 端点返回此 JSON 响应，其中 true 表示开关已开启。
 
 ```json
 {"is_active": "true"}
@@ -125,4 +125,4 @@ switch:
     verify_ssl: true
 ```
 
-`body_on` and `body_off` can also depend on the state of the system. For example, to enable a remote temperature sensor tracking on a radio thermostat, one has to send the current value of the remote temperature sensor. This can be achieved by using the template `{% raw %}'{"rem_temp":{{states('sensor.bedroom_temp')}}}'{% endraw %}`.
+`body_on` 和 `body_off` 也可以依赖于系统的状态。例如，要在无线温控器上启用远程温度传感器跟踪，必须发送远程温度传感器的当前值。这可以通过使用模板 `{% raw %}'{"rem_temp":{{states('sensor.bedroom_temp')}}}'{% endraw %}` 来实现。

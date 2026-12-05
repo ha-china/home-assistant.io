@@ -1,44 +1,44 @@
 ---
-title: "Get image URL"
+title: "获取图片 URL"
 action: volvo.get_image_url
 domain: volvo
 response: required
-description: "Retrieves the URL for one or more vehicle-specific images."
+description: "获取一个或多个车辆专属图片的 URL。"
 ---
 
-The **Volvo: Get image URL** action retrieves the URLs of images of your vehicle from a specific angle. You can request all available images at once, or pick one or more specific angles.
+**Volvo: Get image URL**（获取图片 URL）动作可从特定角度获取您车辆图片的 URL。您可以一次性请求所有可用图片，也可以选择一个或多个特定角度。
 
-This action returns [response data](#response-data) and does not change anything on your vehicle.
+此动作会返回[响应数据](#response-data)，并且不会对您的车辆进行任何更改。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。
 
 {% include actions/ui_header.md %}
 
-To get image URLs from an automation or a script:
+要在自动化或脚本中获取图片 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Volvo: Get image URL**.
-6. Select the **Entry** for the vehicle you want the images for.
-7. Optionally, select one or more image angles in **Images**. Leave this empty to get all images.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create**（创建）以新建一个。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加触发器。脚本不需要触发器。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **Volvo: Get image URL**。
+6. 选择您想要获取图片的车辆对应的 **Entry**（条目）。
+7. 可选：在 **Images**（图片）中选择一个或多个图片角度。留空则获取所有图片。
+8. 选择 **Save**（保存）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entry:
-  description: The vehicle to retrieve the images for.
+  description: 要获取图片的车辆。
   required: true
 Images:
-  description: The image angles to retrieve. Leave empty to get all images.
+  description: 要获取的图片角度。留空则获取所有图片。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `volvo.get_image_url`:
+在 YAML 中，此动作写作 `volvo.get_image_url`：
 
 {% example %}
 action: |
@@ -51,35 +51,35 @@ action: |
   response_variable: vehicle_images
 {% endexample %}
 
-This retrieves the front exterior and interior image URLs and stores the response in the `vehicle_images` variable.
+这会获取车头外部和车内图片的 URL，并将响应存储在 `vehicle_images` 变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry:
-  description: The vehicle to retrieve the images for.
+  description: 要获取图片的车辆。
   required: true
   type: string
 images:
   description: >
-    The image angles to retrieve. Leave empty to get all images. One or more of
-    `exterior_back`, `exterior_back_left`, `exterior_back_right`,
-    `exterior_front`, `exterior_front_left`, `exterior_front_right`,
-    `exterior_side_left`, `exterior_side_right`, or `interior`.
+    要获取的图片角度。留空则获取所有图片。可从以下选项中选择一个或多个：
+    `exterior_back`、`exterior_back_left`、`exterior_back_right`、
+    `exterior_front`、`exterior_front_left`、`exterior_front_right`、
+    `exterior_side_left`、`exterior_side_right` 或 `interior`。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a response containing an `images` list. Each item describes one image that is available for your vehicle:
+此动作返回一个包含 `images` 列表的响应。每个条目描述一张您的车辆可用的图片：
 
-- `type`: The angle of the image, for example `exterior_front`.
-- `url`: The URL where the image can be retrieved.
+- `type`：图片的角度，例如 `exterior_front`。
+- `url`：可获取该图片的 URL。
 
-Only images that actually exist for your vehicle are returned, so the list may be shorter than the angles you requested.
+仅返回您的车辆实际存在的图片，因此列表可能比您请求的角度数量要短。
 
 ```yaml
 images:

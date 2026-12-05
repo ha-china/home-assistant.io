@@ -1,17 +1,17 @@
 ---
-title: "Relative humidity changed"
+title: "相对湿度变化"
 trigger: humidity.changed
 domain: humidity
-description: "Triggers when one or more relative humidity values change."
+description: "当一个或多个相对湿度值发生变化时触发。"
 related_triggers:
   - humidity.crossed_threshold
 ---
 
-The **Relative humidity changed** trigger fires after a humidity reading changes. Humidity creeps up slowly in a bathroom after a shower, climbs in a greenhouse overnight, or drops when the sun beats down on a dry afternoon. Use the threshold type to filter which changes matter to your automation.
+**相对湿度变化**触发器在湿度读数发生变化后触发。淋浴后浴室的湿度会缓慢上升，温室中的湿度会在夜间攀升，而在干燥的午后阳光暴晒时湿度会下降。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
-The threshold type controls where the new reading must land for the trigger to fire. You can require the new value to be above a level, below a level, within a range, or outside a range. You can also select **Any change** to fire on any change at all.
+阈值类型控制新读数必须落在什么范围内触发器才会触发。你可以要求新值高于某个水平、低于某个水平、在某个范围内，或在某个范围之外。你也可以选择**任意变化**，在任何变化时都触发。
 
-Use **Relative humidity changed** to log humidity trends, trigger a fan when the air in a room becomes noticeably more humid, or alert you when a sensor reading shifts in a way that might signal a problem.
+使用**相对湿度变化**来记录湿度趋势、当房间空气明显变得更潮湿时触发风扇，或在传感器读数出现可能预示问题的变化时提醒你。
 
 {% include triggers/ui_header.md %}
 
@@ -21,14 +21,14 @@ Use **Relative humidity changed** to log humidity trends, trigger a fan when the
    areas="bathroom or bedroom"
    unit_phrase_ui="a fixed percentage (0–100%)" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed percentage (0–100%)" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Relative humidity changed** is referred to as `humidity.changed`. A basic example looks like this:
+在 YAML 中，**相对湿度变化**表示为 `humidity.changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -42,9 +42,9 @@ trigger: |
         number: 5
 {% endexample %}
 
-This fires whenever the bedroom humidity sensor reading moves to a value above 5%. To fire on any change regardless of direction or value, use `type: any` and omit `value`.
+只要卧室湿度传感器的读数变为高于 5% 的值，就会触发。若要在任何变化时触发（无论方向或数值如何），请使用 `type: any` 并省略 `value`。
 
-To fire only when the new reading is within a comfort range:
+若只在新读数处于舒适范围内时触发：
 
 {% example %}
 trigger: |
@@ -62,9 +62,9 @@ trigger: |
         number: 60
 {% endexample %}
 
-This fires whenever any of the humidity sensors changes to a value within the comfort range (40-60%).
+只要任一湿度传感器变为舒适范围（40-60%）内的值，就会触发。
 
-To fire only when the new reading is outside a comfort range:
+若只在新读数超出舒适范围时触发：
 
 {% example %}
 trigger: |
@@ -80,7 +80,7 @@ trigger: |
         number: 60
 {% endexample %}
 
-To use a number helper as a dynamic threshold that you can adjust without editing the automation:
+若要使用数字辅助元素（number helper）作为动态阈值，无需编辑自动化即可调整：
 
 {% example %}
 trigger: |
@@ -94,7 +94,7 @@ trigger: |
         entity: input_number.humidity_alert_threshold
 {% endexample %}
 
-To monitor all humidity sensors in an area and trigger when any changes outside the comfort range:
+若要监控某个区域内的所有湿度传感器，并在任一传感器变化到舒适范围之外时触发：
 
 {% example %}
 trigger: |
@@ -110,37 +110,37 @@ trigger: |
         number: 60
 {% endexample %}
 
-This fires whenever any humidity sensor in the basement area changes to a value outside the 40-60% range.
+只要地下室区域内的任一湿度传感器变为 40-60% 范围之外的值，就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal percentage 0–100" %}
 
 {% include triggers/targets.md entity_type="humidity sensor, thermostat, humidifier, or weather entity" example="sensor.bathroom_humidity" %}
 
-## Good to know
+## 背景知识
 
-- Use a climate entity, humidifier entity, weather entity, or sensor with the humidity device class.
-- Climate, humidifier, and weather entities must expose a current humidity attribute.
-- The threshold type checks only the new value, not the direction of the change. With **Above**, the trigger reacts to every change where the new value is above the threshold, whether the value went up or down. For example, with **Above** 60%, a change from 75% to 65% makes the trigger react. **Below**, **In range**, and **Outside range** work the same way.
-- Use **Any change** to fire on every change regardless of direction or where the new value lands.
-- To react only when humidity first crosses a specific level, use [Relative humidity crossed threshold](/triggers/humidity.crossed_threshold/) instead.
-- Pair this trigger with [Relative humidity](/conditions/humidity.is_value/) in follow-up conditions to verify the reading meets a threshold before continuing the automation.
+- 使用气候（climate）实体、加湿器实体、天气实体，或带有湿度设备类别的传感器。
+- 气候、加湿器和天气实体必须公开当前湿度属性。
+- 阈值类型只检查新值，而不检查变化的方向。使用**高于**时，只要新值高于阈值，无论数值是上升还是下降，触发器都会响应。例如，使用**高于** 60% 时，从 75% 变为 65% 也会使触发器响应。**低于**、**在范围内**和**在范围外**的工作方式相同。
+- 使用**任意变化**可在每次变化时触发，无论方向或新值落在何处。
+- 若只在湿度首次越过特定水平时响应，请改用[相对湿度越过阈值](/triggers/humidity.crossed_threshold/)。
+- 将此触发器与后续条件中的[相对湿度](/conditions/humidity.is_value/)配合使用，以在继续自动化之前验证读数是否满足阈值。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: run the bathroom fan after a shower
+### 自动化：淋浴后运行浴室风扇
 
-After a shower, humidity in a bathroom can spike quickly. This automation turns on the bathroom fan whenever either bathroom humidity sensor rises above 70%, keeping the room from getting damp.
+淋浴后，浴室的湿度会迅速飙升。此自动化在任一浴室湿度传感器升至 70% 以上时打开浴室风扇，防止房间变得潮湿。
 
-- **Trigger**: Relative humidity changed
-  - **Target**: Bathroom and shower humidity sensors
-  - **Threshold type**: Above 70%
-- **Action**: Turn on fan
-  - **Target**: fan.bathroom
+- **触发器**：相对湿度变化
+  - **目标**：浴室和淋浴间湿度传感器
+  - **阈值类型**：高于 70%
+- **动作**：打开风扇
+  - **目标**：fan.bathroom
 
 {% details "YAML example for a post-shower bathroom fan" %}
 
@@ -166,15 +166,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: log humidity changes in the greenhouse
+### 自动化：记录温室中的湿度变化
 
-Track how much the humidity in your greenhouse shifts throughout the day by sending a notification whenever the reading changes.
+通过在读数变化时发送通知，跟踪温室中的湿度在一天中的变化幅度。
 
-- **Trigger**: Relative humidity changed
-  - **Target**: Greenhouse humidity sensor
-  - **Threshold type**: Any change
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：相对湿度变化
+  - **目标**：温室湿度传感器
+  - **阈值类型**：任意变化
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for greenhouse humidity logging" %}
 
@@ -198,15 +198,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert when humidity changes above comfort level
+### 自动化：湿度变化超过舒适水平时提醒
 
-Send a notification whenever the bedroom humidity changes to a level above your personal comfort threshold. Use a number helper as the threshold so you can easily adjust your preferred level through the UI.
+每当卧室湿度变化到超过你个人舒适阈值时发送通知。使用数字辅助元素作为阈值，以便你可以通过用户界面轻松调整你偏好的水平。
 
-- **Trigger**: Relative humidity changed
-  - **Target**: Bedroom humidity sensor
-  - **Threshold type**: Above (entity: comfort humidity threshold)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：相对湿度变化
+  - **目标**：卧室湿度传感器
+  - **阈值类型**：高于（实体：舒适湿度阈值）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for using a number helper as threshold" %}
 

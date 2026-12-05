@@ -1,44 +1,44 @@
 ---
-title: "Clear cache"
+title: "清除缓存"
 action: velbus.clear_cache
 domain: velbus
-description: "Clears the Velbus cache and starts a new scan."
+description: "清除 Velbus 缓存并开始新的扫描。"
 related_actions:
   - velbus.sync_clock
   - velbus.scan
   - velbus.set_memo_text
 ---
 
-Use this action to clear the Velbus cache and start a new scan. Run it when you make changes to your configuration with the VelbusLink software. You can clear the cache for a single module or for all modules.
+使用此动作清除 Velbus 缓存并开始新的扫描。当你使用 VelbusLink 软件对配置进行更改后，请运行此动作。你可以清除单个模块或所有模块的缓存。
 
 {% include actions/ui_header.md %}
 
-To clear the cache from an automation or a script:
+要在自动化或脚本中清除缓存：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Velbus: Clear cache**.
-6. Select the **Config entry**. Optionally, enter a module **Address** to clear only that module.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Velbus: 清除缓存**。
+6. 选择 **配置条目**。可选地，输入模块的 **地址** 以仅清除该模块。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Velbus connection to send the command to.
+  description: 要向其发送命令的 Velbus 连接。
   required: true
 Address:
-  description: The module address in decimal format. When provided, only this module is cleared. When left empty, the whole cache is cleared. The decimal addresses are shown in front of the modules listed on the integration page.
+  description: 十进制格式的模块地址。提供时，仅清除该模块。留空时，清除整个缓存。十进制地址显示在集成页面上所列模块的前方。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `velbus.clear_cache`:
+在 YAML 中，此动作引用为 `velbus.clear_cache`：
 
 {% example %}
 action: |
@@ -48,17 +48,17 @@ action: |
     address: 65
 {% endexample %}
 
-This clears the cache for the module with address 65 and then starts a new scan.
+这将清除地址为 65 的模块的缓存，然后开始新的扫描。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Velbus connection to send the command to.
+  description: 要向其发送命令的 Velbus 连接。
   required: true
   type: string
 address:
-  description: The module address in decimal format. When provided, only this module is cleared. When left empty, the whole cache is cleared. The decimal addresses are shown in front of the modules listed on the integration page.
+  description: 十进制格式的模块地址。提供时，仅清除该模块。留空时，清除整个缓存。十进制地址显示在集成页面上所列模块的前方。
   required: false
   type: integer
 {% endoptions_yaml %}

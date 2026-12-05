@@ -1,14 +1,14 @@
 ---
-title: "MQTT lawn mower"
-description: "Instructions on how to integrate MQTT lawn mowers into Home Assistant."
+title: "MQTT 割草机"
+description: "如何将 MQTT 割草机集成到 Home Assistant 的说明。"
 ha_release: 2023.9
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT lawn mower** {% term integration %} allows controlling a lawn mower over MQTT.
+**MQTT 割草机** {% term integration %} 允许通过 MQTT 控制割草机。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="lawn mower" platform="lawn_mower" subentry=false %}
 
@@ -22,178 +22,178 @@ mqtt:
 
 {% configuration %}
 activity_state_topic:
-  description: The MQTT topic subscribed to receive an update of the activity. Valid activities are `mowing`, `paused`, `idle`, `docked`, `returning`, and `error`. Use `value_template` to extract the activity state from a custom payload. When the payload `none` is received, the activity state will be reset to `unknown`.
+  description: 用于接收活动更新的 MQTT 订阅主题。有效活动包括 `mowing`、`paused`、`idle`、`docked`、`returning` 和 `error`。使用 `value_template` 从自定义载荷中提取活动状态。当收到载荷 `none` 时，活动状态将被重置为 `unknown`。
   required: false
   type: string
 activity_value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)来提取该值。"
   required: false
   type: template
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the device's availability from the `topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)从 `topic` 中提取设备的可用性。为确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。不得与 `availability` 一起使用。
   required: false
   type: string
 availability_mode:
-   description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+   description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上都收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
    required: false
    type: string
    default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `lawn_mower.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`lawn_mower.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果该实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除后重新添加，此项将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 dock_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `dock_command_topic`. The `value` parameter in the template will be set to `dock`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)来生成发送到 `dock_command_topic` 的载荷。模板中的 `value` 参数将被设置为 `dock`。
   required: false
   type: template
 dock_command_topic:
-  description: The MQTT topic that publishes commands when the `lawn_mower.dock` action is performed. The value `dock` is published when the action is used. Use a `dock_command_template` to publish a custom format.
+  description: 执行 `lawn_mower.dock` 动作时发布命令的 MQTT 主题。使用该动作时会发布值 `dock`。使用 `dock_command_template` 可发布自定义格式。
   required: false
   type: string
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制该实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，您无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of the incoming payload.
+  description: 接收和发布消息的载荷编码。设置为 `""` 可禁用对传入载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: 实体的[图标](/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as entity attributes. Implies `force_update` of the current activity state when a message is received on this topic.
+  description: 用于接收 JSON 字典载荷并将其设置为实体属性的 MQTT 订阅主题。当在此主题上收到消息时，隐含对当前活动状态进行 `force_update`。
   required: false
   type: string
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制 Home Assistant 发送的排队或保留消息在代理（broker）中为离线订阅者保留的时长。此选项可防止代理保留过期消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 name:
-  description: The name of the lawn mower. Can be set to `null` if only the device name is relevant.
+  description: 割草机的名称。如果只有设备名称相关，可设置为 `null`。
   required: false
   type: string
 optimistic:
-  description: Flag that defines if the lawn mower works in optimistic mode.
+  description: 定义割草机是否以乐观模式工作的标志。
   required: false
   type: boolean
-  default: "`true` if no `activity_state_topic` defined, else `false`."
+  default: "如果未定义 `activity_state_topic` 则为 `true`，否则为 `false`。"
 pause_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `pause_command_topic`. The `value` parameter in the template will be set to `pause`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)来生成发送到 `pause_command_topic` 的载荷。模板中的 `value` 参数将被设置为 `pause`。
   required: false
   type: template
 pause_command_topic:
-  description: The MQTT topic that publishes commands when the `lawn_mower.pause` action is performed. The value `pause` is published when the action is used. Use a `pause_command_template` to publish a custom format.
+  description: 执行 `lawn_mower.pause` 动作时发布命令的 MQTT 主题。使用该动作时会发布值 `pause`。使用 `pause_command_template` 可发布自定义格式。
   required: false
   type: string
 platform:
-  description: Must be `lawn_mower`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `lawn_mower`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 start_mowing_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `start_mowing_command_topic`. The `value` parameter in the template will be set to `start_mowing`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)来生成发送到 `start_mowing_command_topic` 的载荷。模板中的 `value` 参数将被设置为 `start_mowing`。
   required: false
   type: template
 start_mowing_command_topic:
-  description: The MQTT topic that publishes commands when the `lawn_mower.start_mowing` action is performed. The value `start_mowing` is published when the action is used. Use a `start_mowing_command_template` to publish a custom format.
+  description: 执行 `lawn_mower.start_mowing` 动作时发布命令的 MQTT 主题。使用该动作时会发布值 `start_mowing`。使用 `start_mowing_command_template` 可发布自定义格式。
   required: false
   type: string
 stop_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `stop_command_topic`. The `value` parameter in the template will be set to `stop`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)来生成发送到 `stop_command_topic` 的载荷。模板中的 `value` 参数将被设置为 `stop`。
   required: false
   type: template
 stop_command_topic:
-  description: The MQTT topic that publishes commands when the `lawn_mower.stop` action is performed. The value `stop` is published when the action is used. Use a `stop_command_template` to publish a custom format.
+  description: 执行 `lawn_mower.stop` 动作时发布命令的 MQTT 主题。使用该动作时会发布值 `stop`。使用 `stop_command_template` 可发布自定义格式。
   required: false
   type: string
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应带有保留（retain）标志。
   required: false
   type: boolean
   default: false
 unique_id:
-  description: An ID that uniquely identifies this lawn mower. If two lawn mowers have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此割草机的 ID。如果两个割草机具有相同的唯一 ID，Home Assistant 将引发异常。基于设备的发现时必需。
   required: false
   type: string
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制该实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
 {% important %}
-Make sure that your topic matches exactly. `some-topic/` and `some-topic` are different topics.
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
 {% endimportant %}
 
-## Example
+## 示例
 
-The example below shows how to use a single command topic with a command template.
+下面的示例展示了如何将单个命令主题与命令模板一起使用。
 
 ```yaml
 # Example configuration.yaml entry

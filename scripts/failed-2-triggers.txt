@@ -1,0 +1,5 @@
+source/_triggers/alarm_control_panel.triggered.markdown
+source/_triggers/assist_satellite.listening.markdown
+source/_triggers/assist_satellite.processing.markdown
+source/_triggers/assist_satellite.responding.markdown
+source/_triggers/assist_satellite.idle.markdown

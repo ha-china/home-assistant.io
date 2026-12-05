@@ -1,102 +1,102 @@
 ---
-description: Instructions on how to add email notifications to Home Assistant.
+description: 有关如何向 Home Assistant 添加电子邮件通知的说明。
 ha_release: pre 0.7
 ha_domain: smtp
 ---
 
-The **SMTP** {% term integration %} allows you to deliver notifications from Home Assistant to an email recipient.
+**SMTP** {% term integration %} 允许您将通知从 Home Assistant 发送到电子邮件收件人。
 
-## About SMTP
+## 关于 SMTP
 
-<abbr title="Simple Mail Transfer Protocol">SMTP</abbr> is a standard protocol used to send email messages between mail servers and email clients. An SMTP server is provided by your email service and handles the delivery of outgoing email messages.
+<abbr title="Simple Mail Transfer Protocol">SMTP</abbr> 是一种标准协议，用于在邮件服务器和电子邮件客户端之间发送电子邮件。SMTP 服务器由您的电子邮件服务提供，负责处理外发电子邮件的投递。
 
-## How you can use the integration
+## 集成的用途
 
-The SMTP integration allows Home Assistant to send email notifications through an SMTP server. You can use it in automations and scripts to send information, alerts, or other notifications by email.
+SMTP 集成允许 Home Assistant 通过 SMTP 服务器发送电子邮件通知。您可以在自动化和脚本中使用它，通过电子邮件发送信息、警报或其他通知。
 
-## Prerequisites
+## 前提条件
 
-You need an email account with SMTP access. Your email provider must allow you to connect to its SMTP server and authenticate with your account.
+您需要一个支持 SMTP 访问的电子邮件帐户。您的电子邮件提供商必须允许您连接到其 SMTP 服务器并使用您的帐户进行身份验证。
 
-Before setting up the SMTP integration, make sure you have the SMTP settings provided by your email provider. Most email providers list these settings on their help or support pages.
+在设置 SMTP 集成之前，请确保您已掌握电子邮件提供商提供的 SMTP 设置。大多数电子邮件提供商会在其帮助或支持页面上列出这些设置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Sender email:
-    description: "Email address that will appear in the From field."
-Sender name:
-    description: "Display name shown as the email sender."
-Host:
-    description: "Hostname or IP address of your SMTP server. For example, `smtp.example.com`."
-Port:
-    description: "Port number used by your SMTP server. Common values are `587` (STARTTLS) and `465` (TLS)."
-Connection security:
-    description: "Encryption method used for the SMTP connection. `starttls` upgrades a plain connection to encrypted (recommended). `tls` uses encryption from the start. `none` sends without encryption."
-Username:
-    description: "Username used to authenticate with the SMTP server."
-Password:
-    description: "Password or app-specific password for the SMTP account."
-Verify SSL certificate:
-    description: "Enable certificate verification for secure SSL/TLS connections."
+发件人邮箱:
+    description: "将显示在发件人（From）字段中的电子邮件地址。"
+发件人名称:
+    description: "显示为电子邮件发件人的名称。"
+主机:
+    description: "您的 SMTP 服务器的主机名或 IP 地址。例如，`smtp.example.com`。"
+端口:
+    description: "您的 SMTP 服务器使用的端口号。常见值为 `587`（STARTTLS）和 `465`（TLS）。"
+连接安全性:
+    description: "SMTP 连接使用的加密方式。`starttls` 将普通连接升级为加密连接（推荐）。`tls` 从一开始就使用加密。`none` 不加密发送。"
+用户名:
+    description: "用于向 SMTP 服务器进行身份验证的用户名。"
+密码:
+    description: "SMTP 帐户的密码或应用专用密码。"
+验证 SSL 证书:
+    description: "为安全的 SSL/TLS 连接启用证书验证。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
-Connection timeout:
-    description: "Maximum time in seconds to wait for a response from the SMTP server before the connection attempt is aborted. Defaults to 60 seconds. Must be between 1 and 1800 seconds (30 minutes)."
-Reply-To email address:
-    description: "Email address to use for recipient replies. If not specified, the sender's email address is used."
-Reply-To name:
-    description: "Display name shown as the Reply-To name."
+连接超时:
+    description: "在中止连接尝试之前，等待 SMTP 服务器响应的最长时间（以秒为单位）。默认为 60 秒。必须在 1 到 1800 秒（30 分钟）之间。"
+回复邮箱地址:
+    description: "用于收件人回复的电子邮件地址。如果未指定，则使用发件人的电子邮件地址。"
+回复名称:
+    description: "显示为回复（Reply-To）名称的名称。"
 {% endconfiguration_basic %}
 
-## Adding recipients
+## 添加收件人
 
-You need to add at least one recipient email address. During the integration setup, you will be asked to add your first recipient email address. Additional recipients can be added later. Recipients are managed separately and can be added, edited, or removed at any time.
+您需要至少添加一个收件人电子邮件地址。在集成设置过程中，系统会要求您添加第一个收件人电子邮件地址。之后可以添加更多收件人。收件人可以单独管理，可以随时添加、编辑或删除。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **SMTP** integration.
-2. Select **Add recipient**.
-3. Enter the email address you want to send notifications to.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **SMTP** 集成。
+2. 选择 **添加收件人**。
+3. 输入您要向其发送通知的电子邮件地址。
+4. 选择 **提交**。
 
-Repeat these steps to add more recipients. Every email address you add can be selected as target for the corresponding integration.
+重复这些步骤以添加更多收件人。您添加的每个电子邮件地址都可以被选为相应集成的目标。
 
-## Specific email provider configuration
+## 特定电子邮件提供商的配置
 
-Check below some configurations examples for specific email providers.
-If you are in doubt about the SMTP settings required, check your email provider configuration or help pages for more information about its specific SMTP configuration.
+以下是一些特定电子邮件提供商的配置示例。
+如果您对所需的 SMTP 设置有疑问，请查看您的电子邮件提供商的配置或帮助页面，以了解其特定 SMTP 配置的更多信息。
 
 ### Google Mail
 
-Example configuration for Google Mail.
+Google Mail 的配置示例。
 
-| **Parameter** | Value |
+| **参数** | 值 |
 | -------- | ------------- |
-| **Host** | `smtp.gmail.com` |
-| **Port** | `587` |
-| **Sender email** | `example@gmail.com` |
-| **Sender name** | _sender name_ |
-| **Connection security** | `STARTTLS` |
-| **Username** | `example@gmail.com` |
-| **Password** | _your app password_ |
+| **主机** | `smtp.gmail.com` |
+| **端口** | `587` |
+| **发件人邮箱** | `example@gmail.com` |
+| **发件人名称** | _发件人名称_ |
+| **连接安全性** | `STARTTLS` |
+| **用户名** | `example@gmail.com` |
+| **密码** | _您的应用密码_ |
 
-Google has some extra layers of protection that need special attention. You must use [an application-specific password](https://support.google.com/mail/answer/185833) in your notification configuration.
+Google 有一些需要特别注意的额外保护层。您必须在通知配置中使用[应用专用密码](https://support.google.com/mail/answer/185833)。
 
-To be able to create an app password:
+要能够创建应用密码：
 
-- You must have 2-step verification enabled on your account with another authentication mechanism than security key.
-- Your Google account must not be enrolled in Google's [Advanced Protection Program](https://landing.google.com/advancedprotection/).
-- Your Google account must not belong to a Google Workspace that has disabled this feature. Accounts owned by a school, business, or other organization are examples of Google Workspace accounts.
+- 您的帐户必须已启用两步验证，且使用的是安全密钥以外的其他身份验证机制。
+- 您的 Google 帐户不得注册加入 Google 的[高级保护计划](https://landing.google.com/advancedprotection/)。
+- 您的 Google 帐户不得属于已禁用此功能的 Google Workspace。由学校、企业或其他组织拥有的帐户就是 Google Workspace 帐户的例子。
 
-## Supported functionality
+## 支持的功能
 
-### Notifiers
+### 通知器
 
-The **SMTP** {% term integration %} will add a notify {% term entity %} for each configured recipient. To send a notification, you can use the **Send a notification message** (`notify.send_message`) {% term action %}. For more customizable notifications, use the [**Send message**](/actions/smtp.send_message/) (`smtp.send_message`) instead.
+**SMTP** {% term integration %} 会为每个已配置的收件人添加一个 notify {% term entity %}。要发送通知，您可以使用 **发送通知消息**（`notify.send_message`）{% term action %}。如需更可自定义的通知，请改用 [**发送消息**](/actions/smtp.send_message/)（`smtp.send_message`）。
 
 {% example %}
 action: |
@@ -110,21 +110,21 @@ action: |
 
 {% include integrations/actions.md %}
 
-## SMTP automation examples
+## SMTP 自动化示例
 
-You can use this integration to create automations that send a notification to your email address when something happens.
+您可以使用此集成创建自动化，在发生某些事情时向您的电子邮件地址发送通知。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send an email message when front door opens
+### 自动化：前门打开时发送电子邮件
 
-This automation sends a notification message to an email address when the front door opens.
+此自动化在前门打开时向电子邮件地址发送通知消息。
 
-- **Trigger**: Door opened
-  - **Entity**: Front door binary sensor
-  - **To**: On
-- **Action**: Send a notification message
-  - **Target**: My email address (`notify.my_email`)
+- **触发器**：门已打开
+  - **实体**：前门二进制传感器
+  - **到**：开
+- **动作**：发送通知消息
+  - **目标**：我的电子邮件地址（`notify.my_email`）
 
 {% details "YAML example for email notification when door opens" %}
 
@@ -147,18 +147,18 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- The **SMTP** integration does not currently support OAuth 2.0 authentication.
+- **SMTP** 集成目前不支持 OAuth 2.0 身份验证。
 
-## Troubleshooting
+## 故障排除
 
- The **SMTP** integration requires network connectivity to the configured SMTP server. If you use a mail server on the internet, verify that your internet connection is stable. Your email service provider may also experience downtime, including scheduled maintenance.
+ **SMTP** 集成需要与已配置的 SMTP 服务器建立网络连接。如果您使用互联网上的邮件服务器，请验证您的互联网连接是否稳定。您的电子邮件服务提供商也可能出现停机，包括计划内的维护。
 
-When reporting an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics). Reload the integration. As soon as the issue reoccurs, stop debug logging again. The debug log file will be downloaded automatically.
+在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。一旦问题再次出现，请再次停止调试日志记录。调试日志文件将自动下载。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

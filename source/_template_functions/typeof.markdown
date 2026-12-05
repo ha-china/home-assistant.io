@@ -1,7 +1,7 @@
 ---
-title: "Get the type of a value: typeof"
+title: "获取值的类型：typeof"
 function_name: "typeof"
-description: "Returns the type name of a value as a string."
+description: "以字符串形式返回值的类型名称。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - bool
 ---
 
-The `typeof` template function returns the type name of a value as a string. It tells you what kind of data you are working with, such as `str`, `int`, `float`, `list`, `dict`, or `bool`. This is the Python class name of the value.
+`typeof` 模板函数以字符串形式返回值的类型名称。它会告诉你正在处理的数据类型，例如 `str`、`int`、`float`、`list`、`dict` 或 `bool`。这是该值的 Python 类名。
 
-This is primarily useful for debugging {% term templates %}. When a template does not behave as expected, it is often because a value is a different type than you assumed. For example, you might think a sensor value is a number, but it is actually a string. Or an attribute you expected to be a list is actually `None`. Using `typeof` lets you inspect the actual types at runtime so you can figure out what is going on and write the correct conversion or comparison.
+这主要用于调试 {% term templates %}。当模板的行为不符合预期时，通常是因为值的类型与你假设的不同。例如，你可能认为传感器值是数字，但实际上它是字符串。或者你期望是列表的属性实际上是 `None`。使用 `typeof` 可以让你在运行时检查实际的类型，从而弄清楚发生了什么，并编写正确的转换或比较。
 
 {% include template_functions/usage.md %}
 
@@ -41,43 +41,43 @@ typeof(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value whose type name to return. Returns the Python class name as a string.
+    要返回其类型名称的值。以字符串形式返回 Python 类名。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Common type names
+## 常见类型名称
 
-Here are the type names you will encounter most often:
+以下是你最常遇到的类型名称：
 
-- `str` for text (for example, `hello` or the result of `states("...")`)
-- `int` for whole numbers (for example, `42` or `states("...") | int`)
-- `float` for decimal numbers (for example, `21.5` or `states("...") | float`)
-- `bool` for `true` or `false`
-- `list` for a list of values (for example, `[1, 2, 3]`)
-- `dict` for a mapping (for example, `{"a": 1}`)
-- `NoneType` for `None`
+- `str` 表示文本（例如，`hello` 或 `states("...")` 的结果）
+- `int` 表示整数（例如，`42` 或 `states("...") | int`）
+- `float` 表示小数（例如，`21.5` 或 `states("...") | float`）
+- `bool` 表示 `true` 或 `false`
+- `list` 表示值列表（例如，`[1, 2, 3]`）
+- `dict` 表示映射（例如，`{"a": 1}`）
+- `NoneType` 表示 `None`
 
-## Good to know
+## 注意事项
 
-- Results are Python class names like `str`, `int`, or `NoneType`. They are not Jinja or YAML type names.
-- All entity states are `str`, regardless of what they look like. A temperature sensor returning `21.5` still reports as `str` until you convert it.
-- Intended mainly for debugging. In production templates, prefer type tests like `is number` or conversion functions like [`float`](/template-functions/float/).
+- 结果是 Python 类名，例如 `str`、`int` 或 `NoneType`。它们不是 Jinja 或 YAML 的类型名称。
+- 所有实体（entity）状态都是 `str`，无论它们看起来像什么。返回 `21.5` 的温度传感器在转换之前仍然报告为 `str`。
+- 主要用于调试。在生产模板中，建议使用类型测试（如 `is number`）或转换函数（如 [`float`](/template-functions/float/)）。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Debug a sensor state type
+### 调试传感器状态类型
 
-Check what type a state value is. Since all entity states are strings, this confirms the need for type conversion before math.
+检查状态值的类型。由于所有实体状态都是字符串，这确认了在进行数学运算之前需要进行类型转换。
 
 {% example %}
 template: |
@@ -89,9 +89,9 @@ output: |
   After float: float
 {% endexample %}
 
-### Check the type of an attribute
+### 检查属性的类型
 
-{% term Entity %} attributes can be various types. Use `typeof` to inspect what you are working with.
+{% term Entity %} 属性可以是各种类型。使用 `typeof` 来检查你正在处理的内容。
 
 {% example %}
 template: '{{ state_attr("climate.living_room", "hvac_modes") | typeof }}'
@@ -99,9 +99,9 @@ type: string
 output: "list"
 {% endexample %}
 
-### Conditional logic based on type
+### 基于类型的条件逻辑
 
-Handle different types differently in a {% term template %}.
+在 {% term template %} 中以不同方式处理不同的类型。
 
 {% example %}
 template: |

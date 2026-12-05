@@ -1,39 +1,39 @@
 ---
-title: "Enable lock user"
+title: "启用门锁用户"
 action: zha.enable_lock_user_code
 domain: zha
-description: "Enables a user code in a slot on a Zigbee lock."
+description: "启用 Zigbee 门锁上某个槽位中的用户码。"
 related_actions:
   - zha.disable_lock_user_code
   - zha.set_lock_user_code
   - zha.clear_lock_user_code
 ---
 
-Use this action to enable a user code that is stored in a slot on a Zigbee lock. This lets you turn a code back on after it was disabled, for example to re-activate a guest code for a returning visitor without setting it again.
+使用此操作可以启用存储在 Zigbee 门锁某个槽位中的用户码。这样，您可以在用户码被禁用后重新启用它，例如为再次到访的客人重新激活访客码，而无需重新设置。
 
 {% include actions/ui_header.md %}
 
-To enable a lock user code from an automation or a script:
+要从自动化或脚本中启用门锁用户码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock with the code you want to enable.
-6. From the actions shown for that target, under **Zigbee Home Automation**, select **Enable lock user**.
-7. Set the code slot.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择包含您要启用的用户码的门锁。
+6. 在该目标显示的动作中，在 **Zigbee Home Automation** 下，选择 **Enable lock user**。
+7. 设置用户码槽位。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Code slot:
-  description: The slot of the code to enable.
+  description: 要启用的用户码所在的槽位。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.enable_lock_user_code`. A basic example looks like this:
+在 YAML 中，此操作写作 `zha.enable_lock_user_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,20 +44,20 @@ action: |
     code_slot: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code_slot:
-  description: The slot of the code to enable.
+  description: 要启用的用户码所在的槽位。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 了解更多
 
-- The slot must already hold a code. To store a new code, use the [Set lock user code](/actions/zha.set_lock_user_code/) action.
+- 该槽位必须已经存有用户码。要存储新的用户码，请使用 [Set lock user code](/actions/zha.set_lock_user_code/) 操作。
 
 {% include actions/stuck.md %}
 

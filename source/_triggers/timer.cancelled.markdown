@@ -1,41 +1,41 @@
 ---
-title: "Timer cancelled"
+title: "计时器已取消"
 trigger: timer.cancelled
 domain: timer
-description: "Triggers when one or more timers are cancelled."
+description: "在一个或多个计时器被取消时触发。"
 related_triggers:
   - timer.finished
   - timer.started
 ---
 
-The **Timer cancelled** trigger fires when a timer is cancelled before it reaches zero. Use it when you want to react differently to a manual cancel than to a finished countdown.
+**Timer cancelled**（计时器已取消）触发器在计时器在倒计时归零之前被取消时触发。当你希望对手动取消与倒计时结束做出不同反应时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the timer you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Timer cancelled**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long ago the timer must have been cancelled before the trigger fires. Leave the default to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要监控的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择要关注的计时器。你也可以选择一个区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择 **Timer cancelled**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，设置计时器被取消后需经过多长时间才触发。保持默认值即可立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple timers are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted timer is cancelled, **First** to fire only for the first cancelled timer, or **All** to fire only after all targeted timers are cancelled.
+  description: 当目标为多个计时器时，控制触发器何时触发。选择 **Each** 表示每次任一目标计时器被取消时都触发，**First** 表示仅在第一个被取消的计时器上触发，**All** 表示仅在所有目标计时器都被取消后触发。
   required: false
 For at least:
-  description: How long ago the timer must have been cancelled before the trigger fires. Defaults to firing immediately.
+  description: 计时器被取消后需经过多长时间才触发。默认为立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `timer.cancelled`. A basic example looks like this:
+在 YAML 中，此触发器写作 `timer.cancelled`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,18 +44,18 @@ trigger: |
     entity_id: timer.laundry
 {% endexample %}
 
-This fires when `timer.laundry` is cancelled.
+当 `timer.laundry` 被取消时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple timers are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+  description: 当目标为多个计时器时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
-  description: How long ago the timer must have been cancelled before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 计时器被取消后需经过多长时间才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,25 +65,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Canceling a timer resets it to its configured starting duration.
-- A cancelled timer does not fire the **Timer finished** trigger.
-- The **For at least** option here adds extra delay after the timer is cancelled. It does not replace the timer's own countdown.
+- 取消计时器会将其重置为配置的起始时长。
+- 被取消的计时器不会触发 **Timer finished** 触发器。
+- 这里的 **For at least** 选项会在计时器被取消后增加额外延迟。它不会替代计时器自身的倒计时。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the tea timer is cancelled
+### 自动化：茶水计时器被取消时发送通知
 
-If you cancel a kitchen timer because plans change, you can send a quick reminder so nobody waits for an alert that will never come.
+如果因为计划有变而取消了厨房计时器，你可以发送一条快速提醒，以免有人还在等待一个永远不会到来的提示。
 
-- **Trigger**: Timer cancelled
-  - **Target**: Tea timer
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Timer cancelled
+  - **目标**：茶水计时器
+  - **Trigger when**：Each
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a cancelled tea timer notification" %}
 
@@ -104,14 +104,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the bathroom fan when the shower timer is cancelled
+### 自动化：淋浴计时器被取消时关闭浴室风扇
 
-If you stop a shower timer early, you may also want the fan to stop instead of running for the full original time.
+如果你提前停止了淋浴计时器，可能也希望风扇停止运行，而不是继续运行完原本的完整时长。
 
-- **Trigger**: Timer cancelled
-  - **Target**: Shower timer
-  - **Trigger when**: Each
-- **Action**: Turn off fan
+- **触发器**：Timer cancelled
+  - **目标**：淋浴计时器
+  - **Trigger when**：Each
+- **动作**：关闭风扇
 
 {% details "YAML example for stopping the bathroom fan after a cancelled timer" %}
 

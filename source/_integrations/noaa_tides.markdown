@@ -1,18 +1,18 @@
 ---
-description: Instructions to add NOAA Tide information to Home Assistant.
+description: 将 NOAA 潮汐信息添加到 Home Assistant 的说明。
 ha_release: 0.75
 ha_domain: noaa_tides
 ---
 
-The **NOAA Tides** {% term integration %} uses details from [NOAA Tides and Currents](https://tidesandcurrents.noaa.gov/api/) to provide information about the prediction for the tides for any location in the United States.
+**NOAA Tides** {% term integration %} 集成使用来自 [NOAA Tides and Currents](https://tidesandcurrents.noaa.gov/api/) 的详细信息，提供美国任何地点的潮汐预测信息。
 
-## Setup
+## 设置
 
-This {% term integration %} requires the use of a NOAA station ID. Search [NOAA Tide Predictions](https://tidesandcurrents.noaa.gov/tide_predictions.html) to find a location. Use the ID from the search results in your configuration. Alternatively, you can determine a station ID from a URL. For example, `8721164` in the following URL: `https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8721164`
+此 {% term integration %} 集成需要使用 NOAA 站点 ID。请在 [NOAA Tide Predictions](https://tidesandcurrents.noaa.gov/tide_predictions.html) 中搜索以查找地点，并在配置中使用搜索结果中的 ID。或者，您也可以从 URL 中确定站点 ID。例如，以下 URL 中的 `8721164`：`https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8721164`
 
-## Configuration
+## 配置
 
-To use this {% term integration %}, add the following to your {% term "`configuration.yaml`" %} file.
+要使用此 {% term integration %} 集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,29 +24,29 @@ sensor:
 
 {% configuration %}
 station_id:
-  description: ID of the station you'd like to track from <https://tidesandcurrents.noaa.gov/tide_predictions.html>.
+  description: 您想要跟踪的站点 ID，来自 <https://tidesandcurrents.noaa.gov/tide_predictions.html>。
   required: true
   type: string
 name:
-  description: User-supplied sensor name.
+  description: 用户提供的传感器名称。
   required: false
   default: NOAA Tides.
   type: string
 time_zone:
-  description: User-selected timezone.
+  description: 用户选择的时区。
   required: false
   default: Local Standard Time/Local Daylight Time.
   type: list
   keys:
     gmt:
-      description: Greenwich Mean Time.
+      description: 格林尼治标准时间。
     lst:
-      description: Local Standard Time. The time local to the requested station.
+      description: 当地标准时间。即所请求站点所在地的当地时间。
     lst_ldt:
-      description: Local Standard/Local Daylight Time. The time local to the requested station.
+      description: 当地标准时间/当地夏令时间。即所请求站点所在地的当地时间。
 unit_system:
-  description: Specify the unit system. Use `metric` (Celsius, meters, cm/s) or `english` (fahrenheit, feet, knots) units.
+  description: 指定单位系统。使用 `metric`（摄氏度、米、厘米/秒）或 `english`（华氏度、英尺、节）单位。
   required: false
-  default: Defaults to `metric` or `imperial` based on the Home Assistant configuration.
+  default: 默认根据 Home Assistant 配置使用 `metric` 或 `imperial`。
   type: string
 {% endconfiguration %}

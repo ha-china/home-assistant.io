@@ -1,5 +1,5 @@
 ---
-description: Connect and control your O General air conditioners using the Fujitsu Infrared integration
+description: 使用 Fujitsu 红外集成连接并控制您的 O General 空调
 ha_release: '2026.12'
 ha_domain: ogeneral_infrared
 ---
@@ -7,5 +7,5 @@ ha_domain: ogeneral_infrared
 {% include integrations/supported_brand.md %}
 
 {% note %}
-This page covers O General air conditioners that use the Fujitsu infrared protocol. To control O General air conditioners through the FGLair cloud, use the [O General](/integrations/ogeneral/) integration instead.
+本页面介绍使用 Fujitsu 红外协议的 O General 空调。要通过 FGLair 云控制 O General 空调，请改用 [O General](/integrations/ogeneral/) 集成。
 {% endnote %}

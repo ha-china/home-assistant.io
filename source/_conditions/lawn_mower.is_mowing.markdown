@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower is mowing"
+title: "割草机正在割草"
 condition: lawn_mower.is_mowing
 domain: lawn_mower
-description: "Tests if one or more lawn mowers are mowing."
+description: "测试一台或多台割草机是否正在割草。"
 ---
 
-The **Lawn mower is mowing** condition passes when one or more targeted mowers are actively mowing.
-Use it when an automation should continue only while the mower is out in the yard, like before delaying sprinklers or sending the mower back because of rain.
+当一台或多台目标割草机正在主动割草时，**割草机正在割草** 条件通过。
+当你希望自动化只在割草机在院子里作业期间继续执行时使用它，例如在延迟启动洒水器之前，或因下雨而让割草机返回之前。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Lawn mower is mowing**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the mower must stay in the mowing state before the condition passes. Leave it at zero to check the current state only.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分中，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **割草机正在割草**。
+5. 选择你想要检查的内容。在 **按目标** 下（参见 [目标](#targets)），选择你的割草机所在的区域。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过如果** 下（参见 [多目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **持续至少** 下，设置割草机必须在割草状态下保持多长时间后条件才通过。将其保留为零则仅检查当前状态。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lawn mowers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted mower is mowing, or **All** to pass only when every targeted mower is mowing.
+  description: 当指定多台割草机为目标时，控制结果如何合并。选择 **任意** 表示只要至少有一台目标割草机正在割草即通过，选择 **全部** 表示只有当所有目标割草机都在割草时才通过。
 For at least:
-  description: How long the mower must stay in the mowing state before the condition passes. Leave it at zero to check the current state only.
+  description: 割草机必须在割草状态下保持多长时间后条件才通过。将其保留为零则仅检查当前状态。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lawn_mower.is_mowing`. A basic example looks like this:
+在 YAML 中，将此条件称为 `lawn_mower.is_mowing`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -41,22 +41,22 @@ condition: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This passes when `lawn_mower.backyard` is currently mowing.
+当 `lawn_mower.backyard` 当前正在割草时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当指定多台割草机为目标时，控制结果如何合并。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the mower must stay in the mowing state before the condition
-    passes. Accepts a duration like `00:02:00` for two minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须在割草状态下保持多长时间后条件
+    通过。接受像 `00:02:00` 这样的时长表示两分钟。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,25 +66,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- Use **For at least** if you want to make sure the mowing run is really under way before the condition passes.
+- 如果你想确保割草作业确实正在进行后再让条件通过，请使用 **持续至少**。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: Return the mower to dock when rain starts
+### 自动化：开始下雨时让割草机返回充电座
 
-If rain starts while the mower is active, check that it is really mowing before sending it back to the dock.
+如果割草机作业期间开始下雨，在将其送回充电座之前，先确认它确实正在割草。
 
-- **Trigger**: State changed: Rain sensor turned on
-- **Condition**: Lawn mower is mowing
-  - **Target**: Backyard mower
-- **Action**: Return lawn mower to dock
+- **触发器**：状态变化：雨量传感器开启
+- **条件**：割草机正在割草
+  - **目标**：后院割草机
+- **动作**：让割草机返回充电座
 
-{% details "YAML example for docking the mower in rain" %}
+{% details "下雨时让割草机返回充电座的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,17 +105,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pause the mower before guests enter the yard
+### 自动化：客人进入院子前暂停割草机
 
-If guests are about to arrive in the backyard, only pause the mower if it is actually mowing at that moment.
+如果客人即将抵达后院，只在割草机当时确实正在割草时才暂停它。
 
-- **Trigger**: State changed: Gate opened
-- **Condition**: Lawn mower is mowing
-  - **Target**: Backyard mower
-  - **For at least**: 00:02:00
-- **Action**: Pause lawn mower
+- **触发器**：状态变化：大门打开
+- **条件**：割草机正在割草
+  - **目标**：后院割草机
+  - **持续至少**：00:02:00
+- **动作**：暂停割草机
 
-{% details "YAML example for pausing the mower for guests" %}
+{% details "为客人暂停割草机的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,8 +1,8 @@
 ---
-title: "Thermostat target humidity"
+title: "恒温器目标湿度"
 condition: climate.is_target_humidity
 domain: climate
-description: "Tests the target humidity of one or more thermostats."
+description: "测试一个或多个恒温器的目标湿度。"
 related_conditions:
   - climate.is_on
   - climate.is_cooling
@@ -12,38 +12,38 @@ related_conditions:
   - climate.is_target_temperature
 ---
 
-The **Thermostat target humidity** condition passes when a thermostat {% term entity %}'s target humidity setting meets a threshold you define. The target humidity is the setpoint you configure on the device, not the actual current humidity reading. For example, you can use this condition in an automation to turn on a dehumidifier only if the thermostat's humidity setpoint is above 60%.
+当恒温器 {% term entity %} 的目标湿度设置满足你定义的阈值时，**恒温器目标湿度**条件将通过。目标湿度是你在设备上配置的设定值，而不是当前实际湿度读数。例如，你可以在自动化中使用此条件，仅当恒温器的湿度设定值高于 60% 时才打开除湿机。
 
 {% include conditions/ui_header.md %}
 
-To use **Thermostat target humidity** in an automation:
+要在自动化中使用**恒温器目标湿度**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Thermostat target humidity**.
-6. Under **Threshold type**, set the comparison direction (**Above**, **Below**, **In range**, or **Outside range**) and the threshold value.
-   - Choose **Number** to enter a fixed humidity percentage between 0 and 100, or **Entity** to use a humidity sensor or input number as the threshold.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple thermostats are targeted.
-8. Under **For at least**, set how long the thermostat must have been at the threshold before the condition passes. Leave it at zero to pass immediately.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择你要检查的内容。在**按目标**下（参见[目标](#targets)），选择恒温器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**恒温器目标湿度**。
+6. 在**阈值类型**下，设置比较方向（**高于**、**低于**、**在范围内**或**在范围外**）以及阈值。
+   - 选择**数字**以输入 0 到 100 之间的固定湿度百分比，或选择**实体**以使用湿度传感器或输入数字作为阈值。
+7. 在**条件通过如果**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制当目标为多个恒温器时检查的行为方式。
+8. 在**至少持续**下，设置恒温器在条件通过前必须保持在阈值的时间。将其保留为零可立即通过。
+9. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Threshold type:
+阈值类型:
   description: |
-    Controls how the target humidity is compared and where the threshold value comes from. **Above** and **Below** are exclusive: a setpoint equal to the threshold does not pass. **In range** includes both bounds: a setpoint equal to either bound passes. **Outside range** excludes both bounds: a setpoint equal to either bound does not pass. Choose **Number** to enter a fixed percentage between 0 and 100, or **Entity** to use a humidity sensor or input number as the threshold value.
-Condition passes if:
-  description: When multiple thermostats are targeted, controls how results combine. Pick **Any** to pass if at least one targeted thermostat meets the threshold, or **All** to pass only when every targeted thermostat does. Default is **Any**.
-For at least:
-  description: How long the thermostat must have continuously met the threshold before the condition passes. Default is zero (passes immediately).
+    控制目标湿度如何比较以及阈值来自何处。**高于**和**低于**为排他性：设定值等于阈值时不会通过。**在范围内**包含两个边界：设定值等于任一边界时通过。**在范围外**排除两个边界：设定值等于任一边界时不会通过。选择**数字**以输入 0 到 100 之间的固定百分比，或选择**实体**以使用湿度传感器或输入数字作为阈值。
+条件通过如果:
+  description: 当目标为多个恒温器时，控制结果如何组合。选择**任意**以在至少一个目标恒温器满足阈值时通过，或选择**全部**以仅在所有目标恒温器都满足时通过。默认值为**任意**。
+至少持续:
+  description: 恒温器在条件通过前必须连续满足阈值多长时间。默认值为零（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Thermostat target humidity** is referred to as `climate.is_target_humidity`. A basic example looks like this:
+在 YAML 中，**恒温器目标湿度**称为 `climate.is_target_humidity`。一个基本示例如下：
 
 {% example %}
 automation: |
@@ -67,32 +67,32 @@ automation: |
         entity_id: switch.dehumidifier
 {% endexample %}
 
-This passes when the bedroom thermostat's target humidity is set above 55%.
+当卧室恒温器的目标湿度设置为高于 55% 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The threshold to check the target humidity against. Use `type` to set the comparison direction:
+    要用于检查目标湿度的阈值。使用 `type` 设置比较方向：
 
-    - `type: above` (exclusive): Sets a minimum. The setpoint must be strictly above the threshold to pass. Provide `value` with a `number` key (0–100) or an `entity` key.
-    - `type: below` (exclusive): Sets a maximum. The setpoint must be strictly below the threshold to pass. Provide `value` with a `number` key (0–100) or an `entity` key.
-    - `type: between` (inclusive): Defines a range. The setpoint must be between the two bounds, or equal to one of them, to pass. Provide `value_min` and `value_max`, each with a `number` key or an `entity` key.
-    - `type: outside` (exclusive): Defines an outside-range. The setpoint must be beyond either bound to pass. Provide `value_min` and `value_max`, each with a `number` key or an `entity` key.
+    - `type: above`（排他）：设置最小值。设定值必须严格高于阈值才能通过。提供一个带有 `number` 键（0–100）或 `entity` 键的 `value`。
+    - `type: below`（排他）：设置最大值。设定值必须严格低于阈值才能通过。提供一个带有 `number` 键（0–100）或 `entity` 键的 `value`。
+    - `type: between`（包含）：定义一个范围。设定值必须位于两个边界之间，或等于其中一个边界，才能通过。提供 `value_min` 和 `value_max`，每个都带有 `number` 键或 `entity` 键。
+    - `type: outside`（排他）：定义范围外。设定值必须超出任一边界才能通过。提供 `value_min` 和 `value_max`，每个都带有 `number` 键或 `entity` 键。
 
-    For the `number` key, use a percentage value (0–100). For the `entity` key, use an `input_number`, `number`, or `sensor` entity. The entity must use `%` as its unit. If it has a different unit, or no unit, the condition doesn't pass.
+    对于 `number` 键，使用百分比值（0–100）。对于 `entity` 键，使用 `input_number`、`number` 或 `sensor` 实体。该实体必须使用 `%` 作为其单位。如果使用不同单位或没有单位，条件不会通过。
   required: true
   type: map
 behavior:
   description: >
-    When multiple thermostats are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个恒温器时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the thermostat must have continuously met the threshold before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器在条件通过前必须连续满足阈值多长时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -102,27 +102,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target thermostat must support target humidity and expose a target humidity attribute to Home Assistant.
-- This condition checks the thermostat's _target humidity_ setpoint, not the actual measured humidity in the room. To react to the measured humidity, use the [Relative humidity](/conditions/humidity.is_value/) condition instead.
+- 目标恒温器必须支持目标湿度，并向 Home Assistant 公开目标湿度属性。
+- 此条件检查恒温器的_目标湿度_设定值，而不是房间内实际测量的湿度。要对测量湿度做出反应，请改用[相对湿度](/conditions/humidity.is_value/)条件。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- Target humidity is expressed as a percentage. The valid range depends on the device, but is typically between 30% and 70%.
+- 目标湿度以百分比表示。有效范围取决于设备，但通常在 30% 到 70% 之间。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the dehumidifier when humidity setpoint is high
+### 自动化：当湿度设定值较高时打开除湿机
 
-When the bedroom thermostat's target humidity is set above 60%, turn on a standalone dehumidifier to help reach the target. This automation triggers when the thermostat's humidity setpoint changes.
+当卧室恒温器的目标湿度设置为高于 60% 时，打开独立的除湿机以帮助达到目标。此自动化会在恒温器的湿度设定值发生变化时触发。
 
-- **Trigger**: State changed, for the `humidity` attribute of the bedroom thermostat
-- **Condition**: Thermostat target humidity
-  - **Target**: Bedroom thermostat
-  - **Threshold type**: Above `60` %
-- **Action**: Turn on switch
-  - **Target**: Dehumidifier
+- **触发器**：状态变化，针对卧室恒温器的 `humidity` 属性
+- **条件**：恒温器目标湿度
+  - **目标**：卧室恒温器
+  - **阈值类型**：高于 `60` %
+- **动作**：打开开关
+  - **目标**：除湿机
 
 {% example %}
 automation: |

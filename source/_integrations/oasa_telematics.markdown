@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate bus and trolley arrival data for Greek OASA Telematics within Home Assistant.
+description: 关于如何在 Home Assistant 中集成希腊 OASA Telematics 的公交和无轨电车到站数据的说明。
 ha_release: 0.92
 ha_domain: oasa_telematics
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **OASA Telematics** {% term integration %} will provide you with bus and trolley arrival times for Greek public transport for Athens, using real-time data from [OASA Telematics](https://telematics.oasa.gr/en/).
+**OASA Telematics** {% term integration %} 集成将使用来自 [OASA Telematics](https://telematics.oasa.gr/en/) 的实时数据，为您提供雅典希腊公共交通的公交和无轨电车到站时间。
 
-## Configuration
+## 配置
 
-Add the {% term integration %} to your {% term "`configuration.yaml`" %} file.
+将该 {% term integration %} 集成添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,37 +22,37 @@ sensor:
     stop_id: "YOUR_STOP_ID"
 ```
 
-The `route_id` can be obtained by looking up the "LineCode" of the route you want at this link: 
+`route_id` 可以通过在此链接中查找您想要的线路的"LineCode"来获取：
 
 <https://telematics.oasa.gr/api/?act=webGetLines>
 
-Then getting the "RouteCode" from this link:
+然后从此链接获取"RouteCode"：
 
-`https://telematics.oasa.gr/api/?act=webGetRoutes&p1=LINE_CODE` (Replace "LINE_CODE" with the "LineCode" you copied from the first link) find the route you need and copy the `RouteCode` field.
+`https://telematics.oasa.gr/api/?act=webGetRoutes&p1=LINE_CODE`（将"LINE_CODE"替换为您从第一个链接复制的"LineCode"）找到您需要的线路并复制 `RouteCode` 字段。
 
-Next, get the `stop_id` from this link: 
+接下来，从此链接获取 `stop_id`：
 
-`https://telematics.oasa.gr/api/?act=webGetStops&p1=ROUTE_CODE` (Replace "ROUTE_CODE" with the "RouteCode" you got from the previous link) find the stop you need and copy the `StopID` field. The route must pass from this stop in order for the sensor to work.
+`https://telematics.oasa.gr/api/?act=webGetStops&p1=ROUTE_CODE`（将"ROUTE_CODE"替换为您从上一个链接获取的"RouteCode"）找到您需要的站点并复制 `StopID` 字段。线路必须经过该站点，传感器才能正常工作。
 
 {% configuration %}
 route_id:
-  description: The id of the public transport route.
+  description: 公共交通线路的 id。
   required: true
   type: integer
 stop_id:
-  description: The id of the public transport stop.
+  description: 公共交通站点的 id。
   required: true
   type: string
 name:
-  description: A friendly name for this sensor.
+  description: 此传感器的友好名称。
   required: false
   default: OASA Telematics
   type: string
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-A more extensive example on how to use this sensor:
+关于如何使用此传感器的更详细的示例：
 
 ```yaml
 # Example configuration.yaml entry

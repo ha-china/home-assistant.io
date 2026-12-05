@@ -1,82 +1,82 @@
 ---
-description: Instructions on how to integrate OVHcloud AI Endpoints as a conversation agent in Home Assistant.
+description: 有关如何在 Home Assistant 中将 OVHcloud AI Endpoints 集成为对话代理的说明。
 ha_release: 2026.6
 ha_domain: ovhcloud_ai_endpoints
 related:
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 向语音助手公开实体
   - docs: /voice_control/assist_create_open_ai_personality/
-    title: Create an AI personality
+    title: 创建 AI 个性
 ---
 
-The **OVHcloud AI Endpoints** {% term integration %} adds a conversation agent powered by [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) to Home Assistant. OVHcloud AI Endpoints is a serverless inference platform that gives you access to a curated catalog of open-weight large language models hosted in Europe.
+**OVHcloud AI Endpoints** {% term integration %} 为 Home Assistant 添加了一个由 [OVHcloud AI Endpoints](https://endpoints.ai.cloud.ovh.net/) 提供支持的对话代理。OVHcloud AI Endpoints 是一个无服务器推理平台，为您提供托管在欧洲的精选开放权重大型语言模型目录。
 
-Controlling Home Assistant is done by providing the AI access to the **Device control** set of tools. You can control what devices and entities it can access from the {% my voice_assistants title="exposed entities page" %}. The AI can provide you with information about your devices and control them.
+控制 Home Assistant 是通过为 AI 提供**设备控制**工具集来实现的。您可以在 {% my voice_assistants title="公开实体页面" %} 中控制它可以访问哪些设备和实体。AI 可以为您提供有关设备的信息并控制它们。
 
-When you talk to an OVHcloud AI Endpoints conversation agent through an {% term assistant %}, Home Assistant first checks your [sentence triggers](/triggers/conversation/). If one of them matches, the sentence trigger answers, and the conversation agent doesn't get the sentence. Sentence triggers don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
+当您通过 {% term assistant %} 与 OVHcloud AI Endpoints 对话代理交谈时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器进行回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，句子触发器也不会运行。
 
-This integration is useful if you want to keep your conversation data within a European cloud provider, or if you want to use a specific open-weight model from the OVHcloud AI Endpoints catalog.
+如果您希望将对话数据保留在欧洲云服务提供商内，或者想使用 OVHcloud AI Endpoints 目录中的特定开放权重模型，此集成会非常有用。
 
-## Prerequisites
+## 前提条件
 
-- You need an [OVHcloud account](https://www.ovhcloud.com/) with access to the AI Endpoints product.
-- This is a paid service. Monitor your usage and costs in the [OVHcloud Control Panel](https://manager.eu.ovhcloud.com/) to avoid unwanted charges.
+- 您需要一个可以访问 AI Endpoints 产品的 [OVHcloud 账户](https://www.ovhcloud.com/)。
+- 这是一项付费服务。请在 [OVHcloud 控制面板](https://manager.eu.ovhcloud.com/)中监控您的使用量和费用，以避免产生意外费用。
 
-### Generating an API key
+### 生成 API 密钥
 
-The API key is used to authenticate requests to OVHcloud AI Endpoints. To generate an API key, follow the [official guide](https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started).
+API 密钥用于对发送到 OVHcloud AI Endpoints 的请求进行身份验证。要生成 API 密钥，请遵循[官方指南](https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started)。
 
-The guide includes the following steps:
+该指南包含以下步骤：
 
-1. Log in to the [OVHcloud Control Panel](https://manager.eu.ovhcloud.com/#/hub/).
-2. Go to the **Public Cloud** section and select your project or create a new one.
-3. In the left menu, under **AI & Machine Learning**, select **AI Endpoints**.
-4. Open the **API keys** tab and create a new API key.
-5. Copy the generated key. You'll use it to configure the integration.
+1. 登录 [OVHcloud 控制面板](https://manager.eu.ovhcloud.com/#/hub/)。
+2. 进入 **Public Cloud** 部分，选择您的项目或创建一个新项目。
+3. 在左侧菜单的 **AI & Machine Learning** 下，选择 **AI Endpoints**。
+4. 打开 **API keys** 标签页并创建一个新的 API 密钥。
+5. 复制生成的密钥。您将使用它来配置集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "API key from OVHcloud AI Endpoints used to authenticate requests."
+  description: "来自 OVHcloud AI Endpoints 的 API 密钥，用于对请求进行身份验证。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
-The integration supports adding one or more conversation agents as subentries. Each conversation agent is bound to a model from the OVHcloud AI Endpoints catalog. To add a conversation agent, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **OVHcloud AI Endpoints** integration, and select **Add conversation agent**.
+该集成支持添加一个或多个对话代理作为子条目。每个对话代理都绑定到 OVHcloud AI Endpoints 目录中的一个模型。要添加对话代理，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开 **OVHcloud AI Endpoints** 集成，然后选择 **Add conversation agent**。
 
-A conversation agent has the following configuration options:
+对话代理具有以下配置选项：
 
 {% configuration_basic %}
 Model:
-  description: "The model used for the conversation agent. The list of available models is fetched directly from the OVHcloud AI Endpoints catalog. Refer to the [OVHcloud AI Endpoints documentation](https://endpoints.ai.cloud.ovh.net/) for details about each model."
+  description: "对话代理使用的模型。可用模型列表直接从 OVHcloud AI Endpoints 目录获取。有关每个模型的详细信息，请参阅 [OVHcloud AI Endpoints 文档](https://endpoints.ai.cloud.ovh.net/)。"
 Instructions:
-  description: "Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/)."
+  description: "给 AI 的关于如何响应您请求的指令。使用 [Home Assistant Templating](/docs/templating/) 编写。"
 AI tools:
-  description: "**Device control** only accesses the entities you [expose](/voice_control/voice_remote_expose_devices/) to voice assistants. **Home Assistant** accesses everything and only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools)."
+  description: "**Device control** 仅访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可以访问所有内容，但仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration provides a [conversation](/integrations/conversation/) entity for each configured conversation agent. You can use this entity to:
+该集成为每个已配置的对话代理提供一个[对话](/integrations/conversation/)实体。您可以使用此实体：
 
-- Chat with the model through the Home Assistant interface.
-- Use the model as a conversation agent in an [Assist pipeline](/integrations/assist_pipeline/).
-- Trigger the model from automations and scripts with the `conversation.process` action.
+- 通过 Home Assistant 界面与模型聊天。
+- 在 [Assist pipeline](/integrations/assist_pipeline/) 中将模型用作对话代理。
+- 通过 `conversation.process` 动作在自动化和脚本中触发模型。
 
 ### Assist pipeline
 
-You can set up your OVHcloud AI Endpoints conversation agent in an [Assist pipeline](/integrations/assist_pipeline/), as described in the [voice guide](/voice_control/assist_create_open_ai_personality/). You can then chat through the Home Assistant web interface, or on [Android](/voice_control/android/) or [Apple](/voice_control/apple/) devices using the [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/), or by voice using an [Assist satellite](/integrations/assist_satellite/).
+您可以按照[语音指南](/voice_control/assist_create_open_ai_personality/)中的说明，在 [Assist pipeline](/integrations/assist_pipeline/) 中设置您的 OVHcloud AI Endpoints 对话代理。然后，您可以通过 Home Assistant 网页界面聊天，也可以在 [Android](/voice_control/android/) 或 [Apple](/voice_control/apple/) 设备上使用 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/) 聊天，或者通过 [Assist 卫星设备](/integrations/assist_satellite/)进行语音对话。
 
-[Expose entities](/voice_control/voice_remote_expose_devices/) and configure aliases for the entities you want the model to control.
+[公开实体](/voice_control/voice_remote_expose_devices/)并为希望模型控制的实体配置别名。
 
-## Known limitations
+## 已知限制
 
-- Only models that support the OpenAI-compatible chat completions API of OVHcloud AI Endpoints can be used.
-- Tool calling is required for the **AI tools** setting to work. If the selected model does not support tool calling, the agent will still answer questions but won't be able to control your devices.
+- 只能使用支持 OVHcloud AI Endpoints 的 OpenAI 兼容聊天补全 API 的模型。
+- **AI tools** 设置需要支持工具调用（tool calling）才能工作。如果所选模型不支持工具调用，代理仍会回答问题，但无法控制您的设备。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

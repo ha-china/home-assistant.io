@@ -1,64 +1,64 @@
 ---
-description: Instructions on how to integrate Tailscale within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Tailscale 的说明。
 ha_release: 2021.12
 ha_domain: tailscale
 ---
 
-The **Tailscale** {% term integration %} monitors the devices in your [Tailscale](https://www.tailscale.com) network (Tailnet) from Home Assistant. Tailscale is a VPN service that creates secure connections between your devices using WireGuard.
+**Tailscale** {% term integration %} 集成可从 Home Assistant 监控您的 [Tailscale](https://www.tailscale.com) 网络（Tailnet）中的设备。Tailscale 是一项 VPN 服务，它使用 WireGuard 在您的设备之间创建安全连接。
 
-For each device in your Tailnet, the integration shows details such as when the device was last seen, its Tailscale IP address, when its key expires, and whether a client update is available. You can use this to keep an eye on your network, or to get notified when a device needs attention, such as an update or an expiring key.
+对于 Tailnet 中的每台设备，该集成会显示诸如设备最后在线时间、其 Tailscale IP 地址、密钥到期时间以及是否有客户端更新可用等详细信息。您可以用它来关注您的网络状况，或在设备需要关注时（例如需要更新或密钥即将到期）收到通知。
 
 {% important %}
-This integration monitors your Tailscale network. It does not make Home Assistant itself reachable over Tailscale.
+此集成仅监控您的 Tailscale 网络。它不会使 Home Assistant 本身可以通过 Tailscale 访问。
 
-To reach Home Assistant remotely through Tailscale, install Tailscale on your Home Assistant device by following the [Tailscale installation guide](https://tailscale.com/blog/remotely-access-home-assistant).
+要通过 Tailscale 远程访问 Home Assistant，请按照 [Tailscale 安装指南](https://tailscale.com/blog/remotely-access-home-assistant) 在您的 Home Assistant 设备上安装 Tailscale。
 {% endimportant %}
 
-## Prerequisites
+## 前提条件
 
-To set up the integration, you need your Tailnet name and an OAuth client from the [Tailscale admin console](https://login.tailscale.com/admin):
+要设置此集成，您需要 Tailnet 名称以及来自 [Tailscale 管理控制台](https://login.tailscale.com/admin) 的 OAuth 客户端：
 
-- **Tailnet name**: The name of your Tailscale network. You can find it in the top-left corner of the admin console, next to the Tailscale logo. It is usually an email address or an organization name.
-- **OAuth client**: Open the [**Trust credentials** page](https://console.tailscale.com/admin/settings/trust-credentials) in the admin console, then select **Credential** > **OAuth**. Grant it the **Devices** > **Core** > **Read** scope, select **Generate credential**, then copy the client ID and client secret. The client secret is only shown once. OAuth clients do not expire, so you do not need to replace them periodically.
+- **Tailnet 名称**：您的 Tailscale 网络的名称。您可以在管理控制台的左上角、Tailscale 标志旁边找到它。它通常是一个电子邮件地址或组织名称。
+- **OAuth 客户端**：在管理控制台中打开 [**Trust credentials** 页面](https://console.tailscale.com/admin/settings/trust-credentials)，然后选择 **Credential** > **OAuth**。为其授予 **Devices** > **Core** > **Read** 权限范围，选择 **Generate credential**，然后复制客户端 ID 和客户端密钥。客户端密钥只显示一次。OAuth 客户端不会过期，因此您无需定期更换它们。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Tailnet:
-  description: "The name of your Tailnet, such as an email address or organization name."
+  description: "您的 Tailnet 的名称，例如电子邮件地址或组织名称。"
 OAuth client ID:
-  description: "The client ID of your Tailscale OAuth client."
+  description: "您的 Tailscale OAuth 客户端的客户端 ID。"
 OAuth client secret:
-  description: "The client secret of your Tailscale OAuth client."
+  description: "您的 Tailscale OAuth 客户端的客户端密钥。"
 {% endconfiguration_basic %}
 
 
-## Supported functionality
+## 支持的功能
 
-The integration creates a device in Home Assistant for each device in your Tailnet, with the following entities.
+该集成会为 Tailnet 中的每台设备在 Home Assistant 中创建一个设备，并带有以下实体。
 
-### Sensors
+### 传感器
 
-- **Last seen**: The date and time the device was last seen on your Tailnet.
-- **IP address**: The Tailscale IP address of the device.
-- **Expires**: The date and time the device's key expires.
+- **Last seen**：设备最后在您的 Tailnet 上在线的日期和时间。
+- **IP address**：设备的 Tailscale IP 地址。
+- **Expires**：设备密钥到期的日期和时间。
 
-### Binary sensors
+### 二进制传感器
 
-- **Client**: Whether a Tailscale client update is available for the device.
-- **Connected to control**: Whether the device has recently connected to Tailscale's coordination server (the control plane).
-- **Key expiry disabled**: Whether key expiry is turned off for the device, meaning its key does not expire.
-- **Supports IPv6**: Whether the device's client supports IPv6.
-- **Supports UDP**: Whether the device's client supports UDP.
-- **Supports UPnP**: Whether the device's client supports UPnP.
-- **Supports NAT-PMP**: Whether the device's client supports NAT-PMP.
-- **Supports PCP**: Whether the device's client supports PCP.
+- **Client**：该设备是否有 Tailscale 客户端更新可用。
+- **Connected to control**：设备最近是否连接到 Tailscale 的协调服务器（控制平面）。
+- **Key expiry disabled**：该设备是否已关闭密钥到期功能，即其密钥不会过期。
+- **Supports IPv6**：设备的客户端是否支持 IPv6。
+- **Supports UDP**：设备的客户端是否支持 UDP。
+- **Supports UPnP**：设备的客户端是否支持 UPnP。
+- **Supports NAT-PMP**：设备的客户端是否支持 NAT-PMP。
+- **Supports PCP**：设备的客户端是否支持 PCP。
 
-## Examples
+## 示例
 
-### Notify when a Tailscale client update is available
+### 当 Tailscale 客户端更新可用时发送通知
 
-Send a notification when an update becomes available for one of your devices, so you can keep your Tailscale clients up to date:
+当您的某台设备有更新可用时发送通知，以便您保持 Tailscale 客户端为最新版本：
 
 ```yaml
 alias: "Tailscale update available"
@@ -75,36 +75,36 @@ actions:
       message: "A Tailscale client update is available for the work laptop."
 ```
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Tailscale API every minute for the latest device and network information.
+该集成每分钟通过 {% term polling 轮询 %} Tailscale API 获取最新的设备和网络信息。
 
-## Known limitations
+## 已知限制
 
-- The integration is read-only. You cannot change devices or your Tailnet from Home Assistant.
-- The **Connected to control** binary sensor indicates recent control-plane connectivity, while the **Last seen** sensor indicates recency. Neither guarantees peer-to-peer reachability or traffic.
+- 该集成是只读的。您无法从 Home Assistant 更改设备或您的 Tailnet。
+- **Connected to control** 二进制传感器表示最近的控制平面连接情况，而 **Last seen** 传感器表示最近在线情况。两者都不能保证点对点的可达性或流量。
 
-## Troubleshooting
+## 故障排除
 
-### Integration fails to connect
+### 集成连接失败
 
-If setup fails with a connection or authentication error:
+如果设置因连接或身份验证错误而失败：
 
-1. Make sure the OAuth client ID and secret are copied correctly, without extra spaces.
-2. Check that the OAuth client has the **Devices** > **Core** > **Read** scope. Without it, Tailscale rejects the request.
-3. Confirm that the Tailnet name matches the one shown in the top-left corner of the admin console.
-4. Make sure your Home Assistant instance can reach the internet.
+1. 确保正确复制了 OAuth 客户端 ID 和密钥，没有多余的空格。
+2. 检查 OAuth 客户端是否具有 **Devices** > **Core** > **Read** 权限范围。没有它，Tailscale 会拒绝该请求。
+3. 确认 Tailnet 名称与管理控制台左上角显示的名称一致。
+4. 确保您的 Home Assistant 实例可以访问互联网。
 
-### Home Assistant asks you to re-authenticate after an update
+### 更新后 Home Assistant 要求您重新进行身份验证
 
-The integration uses an OAuth client to connect to Tailscale. If you set it up with a Tailscale API access token, Home Assistant asks you to re-authenticate. 
+该集成使用 OAuth 客户端连接到 Tailscale。如果您是使用 Tailscale API 访问令牌设置的，Home Assistant 会要求您重新进行身份验证。
 
-Create an OAuth client as described under [Prerequisites](#prerequisites), and enter its client ID and client secret. You only need to do this once, because OAuth clients do not expire.
+按照[前提条件](#prerequisites)中的说明创建一个 OAuth 客户端，并输入其客户端 ID 和客户端密钥。您只需执行一次此操作，因为 OAuth 客户端不会过期。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration does not revoke your Tailscale credentials. If you no longer need the OAuth client, open the [**Trust credentials** page](https://console.tailscale.com/admin/settings/trust-credentials) in the Tailscale admin console and select **Revoke** next to it. If you previously used an API access token with this integration, revoke that token in the **API access tokens** section of the [**Keys** page](https://console.tailscale.com/admin/settings/keys) if you no longer need it. Migrating to OAuth does not revoke the legacy API access token.
+移除集成不会撤销您的 Tailscale 凭据。如果您不再需要该 OAuth 客户端，请在 Tailscale 管理控制台中打开 [**Trust credentials** 页面](https://console.tailscale.com/admin/settings/trust-credentials)，并在其旁边选择 **Revoke**。如果您之前在此集成中使用了 API 访问令牌，并且不再需要它，请在 [**Keys** 页面](https://console.tailscale.com/admin/settings/keys) 的 **API access tokens** 部分中撤销该令牌。迁移到 OAuth 不会撤销旧版 API 访问令牌。

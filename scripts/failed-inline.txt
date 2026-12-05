@@ -1,0 +1,3 @@
+source/blueprints/blog/2023-08/cast_dall_e.yaml
+source/_data/glossary.yml
+source/_data/glossary.yml

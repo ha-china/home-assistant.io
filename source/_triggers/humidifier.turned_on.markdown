@@ -1,49 +1,49 @@
 ---
-title: "Humidifier turned on"
+title: "加湿器已开启"
 trigger: humidifier.turned_on
 domain: humidifier
-description: "Triggers when one or more humidifiers turn on."
+description: "当一个或多个加湿器开启时触发。"
 related_triggers:
   - humidifier.turned_off
   - humidifier.started_humidifying
   - humidifier.started_drying
 ---
 
-The **Humidifier turned on** trigger fires after a humidifier {% term entity %} turns on. Use it to start an automation the moment the device powers up, whether you turned it on manually, through the app, or via another automation.
+**加湿器已开启**触发器在加湿器{% term entity %}开启后触发。您可以用它在设备通电的那一刻启动自动化，无论是您手动开启、通过应用开启，还是通过其他自动化开启。
 
-When you target more than one humidifier, the **Trigger when** option controls when it fires. You can have it fire the first time any targeted humidifier turns on, only after all targeted humidifiers have turned on, or every single time any of them turn on.
+当您针对多个加湿器时，**触发时机**选项控制触发器何时触发。您可以设置它在任意一个目标加湿器首次开启时触发，仅在所有目标加湿器都已开启后触发，或者在其中任意一个每次开启时都触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Humidifier turned on** in an automation:
+要在自动化中使用**加湿器已开启**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Humidifier turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple humidifiers are targeted.
-7. Under **For at least**, set how long the humidifier must stay on before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的加湿器所在的区域（如卧室或客厅）。您也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**加湿器已开启**。
+6. 在**触发时机**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制针对多个加湿器时触发器的行为。
+7. 在**至少持续**下，设置加湿器必须保持开启多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted humidifier turns on.
-    - **First**: fires only when the first of a group turns on.
-    - **All**: fires only after every targeted humidifier is on.
+    - **每个**（默认）：任意一个目标加湿器每次开启时都触发。
+    - **首个**：仅当一组中的第一个开启时触发。
+    - **全部**：仅在所有目标加湿器都已开启后触发。
   required: false
 For at least:
-  description: How long the humidifier must stay on before the trigger fires. Default is `0` (fires immediately).
+  description: 加湿器必须保持开启多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Humidifier turned on** is referred to as `humidifier.turned_on`. A basic example looks like this:
+在 YAML 中，**加湿器已开启**写作 `humidifier.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -52,24 +52,24 @@ trigger: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This fires every time `humidifier.bedroom` transitions from off to on.
+每当 `humidifier.bedroom` 从关闭状态转换为开启状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted humidifier turns on.
-    - `first`: fires only when the first of a group turns on.
-    - `all`: fires only after every targeted humidifier is on.
+    - `each`（默认）：任意一个目标加湿器每次开启时都触发。
+    - `first`：仅当一组中的第一个开启时触发。
+    - `all`：仅在所有目标加湿器都已开启后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the humidifier must stay on before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the humidifier has stayed on for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须保持开启多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持开启 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,27 +79,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The trigger only fires when a humidifier transitions from a known, valid state. If a humidifier comes back from the **Unavailable** or **Unknown** state, the trigger does not fire for that recovery.
-- Turning on a humidifier does not necessarily mean it starts actively humidifying immediately. To react when humidification actually begins, use [Humidifier started humidifying](/triggers/humidifier.started_humidifying/) instead.
-- To react to the opposite transition, use [Humidifier turned off](/triggers/humidifier.turned_off/).
+- 该触发器仅在加湿器从已知的有效状态转换时触发。如果加湿器从**不可用**或**未知**状态恢复，触发器不会因该恢复而触发。
+- 开启加湿器并不一定意味着它立即开始主动加湿。若要在加湿实际开始时做出反应，请改用[加湿器开始加湿](/triggers/humidifier.started_humidifying/)。
+- 若要对相反的转换做出反应，请使用[加湿器已关闭](/triggers/humidifier.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a fan when the bedroom humidifier powers on
+### 自动化：卧室加湿器通电时开启风扇
 
-When the bedroom humidifier turns on, start a low-speed fan to help distribute the moisture more evenly throughout the room.
+当卧室加湿器开启时，启动低速风扇，以帮助将湿气更均匀地分布到整个房间。
 
-- **Trigger**: Humidifier turned on
-  - **Target**: Bedroom humidifier
-- **Action**: Turn on fan
-  - **Target**: Bedroom fan
-  - **Percentage**: `30`%
+- **触发器**：加湿器已开启
+  - **目标**：卧室加湿器
+- **动作**：开启风扇
+  - **目标**：卧室风扇
+  - **百分比**：`30`%
 
-{% details "YAML example for running a fan when the humidifier turns on" %}
+{% details "加湿器开启时运行风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -118,18 +118,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify when the nursery humidifier turns on overnight
+### 自动化：夜间婴儿房加湿器开启时发送通知
 
-If the nursery humidifier turns on during the night, send a quiet notification to your phone so you know air quality is being maintained without having to check the app.
+如果婴儿房加湿器在夜间开启，则向您的手机发送一条静默通知，让您无需查看应用即可知道空气质量正在得到维护。
 
-- **Trigger**: Humidifier turned on
-  - **Target**: Nursery humidifier
-  - **Trigger when**: Each
-- **Condition**: Time is between 22:00 and 07:00
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：加湿器已开启
+  - **目标**：婴儿房加湿器
+  - **触发时机**：每个
+- **条件**：时间在 22:00 到 07:00 之间
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a nighttime nursery humidifier notification" %}
+{% details "夜间婴儿房加湿器通知的 YAML 示例" %}
 
 {% example %}
 automation: |

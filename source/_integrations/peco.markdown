@@ -1,36 +1,36 @@
 ---
-description: Get how many outages are in your county
+description: 获取您所在县的停电数量
 ha_release: 2022.4
 ha_domain: peco
 ---
 
-PECO is a public utility company that provides electricity to the Philadelphia metro.
+PECO 是一家为费城都会区提供电力的公共事业公司。
 
-To learn more about PECO, visit [**their about page**](https://www.peco.com/AboutUs/Pages/Default.aspx).
+要了解更多关于 PECO 的信息，请访问[**他们的关于页面**](https://www.peco.com/AboutUs/Pages/Default.aspx)。
 
 {% note %}
-This integration is only for PECO customers. To see if your county is supported, take a look at [**their outage map**](https://www.peco.com/Outages/CheckOutageStatus/Pages/OutageMap.aspx).
+此集成仅适用于 PECO 客户。要查看您所在的县是否受支持，请查看[**他们的停电地图**](https://www.peco.com/Outages/CheckOutageStatus/Pages/OutageMap.aspx)。
 
-PECO Is a registered trademark of Exelon Business Services Co., LLC
+PECO 是 Exelon Business Services Co., LLC 的注册商标
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 
-## Available entities
+## 可用实体
 
-The PECO Outage Counter integration allows you to get the current count of power outages for any county, and the total for the operating region too.
+PECO Outage Counter 集成允许您获取任意县当前的停电数量，以及整个运营区域的总数。
 
-- **Outage Count**: This will return the current number of outages of a county or the entire operating region.
-- **Smart Meter**: This can use the smart meter functionality of select meters to verify that power is being delivered to your home.
+- **Outage Count（停电数量）**：这将返回某个县或整个运营区域当前的停电数量。
+- **Smart Meter（智能电表）**：这可以使用部分电表的智能电表功能来验证电力是否正在输送到您的家中。
 
-This integration will create the following 6 entities:
+此集成将创建以下 6 个实体：
 
-- A sensor that shows how many outages are in your county.
-- A sensor that shows the total amount of customers with no power.
-- A sensor that shows the total amount of customers served in the county.
-- A sensor that shows the percentage of customers with no power.
-- A sensor that shows the alert that appears when you open the online outage map.
-- A binary sensor that returns the state of your meter.
+- 一个显示您所在县有多少停电的传感器。
+- 一个显示断电客户总数的传感器。
+- 一个显示该县服务客户总数的传感器。
+- 一个显示断电客户百分比的传感器。
+- 一个显示当您打开在线停电地图时出现的警报的传感器。
+- 一个返回您电表状态的二进制传感器（binary sensor）。
 
 {% include integrations/config_flow.md %}

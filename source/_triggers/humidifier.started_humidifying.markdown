@@ -1,48 +1,48 @@
 ---
-title: "Humidifier started humidifying"
+title: "加湿器开始加湿"
 trigger: humidifier.started_humidifying
 domain: humidifier
-description: "Triggers when one or more humidifiers start humidifying."
+description: "当一个或多个加湿器开始加湿时触发。"
 related_triggers:
   - humidifier.turned_on
   - humidifier.started_drying
 ---
 
-The **Humidifier started humidifying** trigger fires when a humidifier {% term entity %} begins actively adding moisture to the air. A humidifier that is turned on does not necessarily humidify continuously. It pauses once the target humidity is reached and then resumes when the air dries out again. **Humidifier started humidifying** fires whenever it moved from idle back to active humidification.
+**加湿器开始加湿**触发器会在加湿器{% term entity %}开始主动向空气中增加水分时触发。已开启的加湿器并不一定持续加湿。当达到目标湿度时它会暂停，待空气再次变干后恢复加湿。**加湿器开始加湿**会在其从空闲状态恢复到主动加湿状态时触发。
 
-Use **Humidifier started humidifying** to track active humidification cycles, send notifications when the air is dry enough that the device kicks back in, or coordinate other devices that should run alongside it.
+使用**加湿器开始加湿**来跟踪主动加湿周期，在空气干燥到设备重新启动时发送通知，或协调其他应与其同时运行的设备。
 
 {% include triggers/ui_header.md %}
 
-To use **Humidifier started humidifying** in an automation:
+要在自动化中使用**加湿器开始加湿**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Humidifier started humidifying**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple humidifiers are targeted.
-7. Under **For at least**, set how long the humidifier must be actively humidifying before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择加湿器所在的区域（如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**加湿器开始加湿**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制针对多个加湿器时触发器的行为。
+7. 在**至少持续**下，设置加湿器必须主动加湿多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted humidifier starts humidifying.
-    - **First**: fires only on the first humidifier that starts humidifying.
-    - **All**: fires only after every targeted humidifier starts humidifying.
+    - **每个**（默认）：任何目标加湿器开始加湿时都会触发。
+    - **第一个**：仅在第一个开始加湿的加湿器上触发。
+    - **全部**：仅在所有目标加湿器都开始加湿后触发。
   required: false
 For at least:
-  description: How long the humidifier must be actively humidifying before the trigger fires. Default is `0` (fires immediately).
+  description: 加湿器必须主动加湿多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Humidifier started humidifying** is referred to as `humidifier.started_humidifying`. A basic example looks like this:
+在 YAML 中，**加湿器开始加湿**表示为 `humidifier.started_humidifying`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,24 +51,24 @@ trigger: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This fires every time `humidifier.bedroom` starts actively adding moisture to the air.
+每当 `humidifier.bedroom` 开始主动向空气中增加水分时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple humidifiers are targeted, controls when the trigger fires:
+    当针对多个加湿器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted humidifier starts humidifying.
-    - `first`: fires only on the first humidifier that starts humidifying.
-    - `all`: fires only after every targeted humidifier starts humidifying.
+    - `each`（默认）：任何目标加湿器开始加湿时都会触发。
+    - `first`：仅在第一个开始加湿的加湿器上触发。
+    - `all`：仅在所有目标加湿器都开始加湿后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the humidifier must be actively humidifying before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the humidifier has been actively humidifying for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须主动加湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器已主动加湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -78,26 +78,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- **Humidifier started humidifying** fires independently of [Humidifier turned on](/triggers/humidifier.turned_on/). A humidifier can be on but idle, and **Humidifier started humidifying** fires only when it moves from idle to active.
-- To react to the opposite transition on a dehumidifier, use [Humidifier started drying](/triggers/humidifier.started_drying/).
-- If your device is a dehumidifier, it removes moisture rather than adds it. Use [Humidifier started drying](/triggers/humidifier.started_drying/) instead.
+- **加湿器开始加湿**独立于[加湿器已开启](/triggers/humidifier.turned_on/)触发。加湿器可以处于开启但空闲的状态，**加湿器开始加湿**仅在其从空闲转为主动加湿时触发。
+- 若要对除湿机上的相反转换做出反应，请使用[加湿器开始除湿](/triggers/humidifier.started_drying/)。
+- 如果你的设备是除湿机，它移除水分而非增加水分。请改用[加湿器开始除湿](/triggers/humidifier.started_drying/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the nursery needs more moisture
+### 自动化：婴儿房需要更多湿度时通知
 
-When the nursery humidifier starts humidifying again after a pause, it means the air has dried out. Send a gentle notification so you're aware the cycle has restarted overnight.
+当婴儿房加湿器在暂停后重新开始加湿时，说明空气已经变干。发送一条温和的通知，让你知道加湿周期在夜间已重新开始。
 
-- **Trigger**: Humidifier started humidifying
-  - **Target**: Nursery humidifier
-  - **Trigger when**: Each
-- **Condition**: Time is between 22:00 and 07:00
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：加湿器开始加湿
+  - **目标**：婴儿房加湿器
+  - **触发条件**：每个
+- **条件**：时间在 22:00 到 07:00 之间
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a nursery humidity cycle alert" %}
 
@@ -125,15 +125,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on a fan to help distribute moisture
+### 自动化：打开风扇帮助分散水分
 
-When the bedroom humidifier starts humidifying, turn on a low-speed fan to distribute the moisture more evenly throughout the room.
+当卧室加湿器开始加湿时，打开低速风扇，使水分更均匀地分布到整个房间。
 
-- **Trigger**: Humidifier started humidifying
-  - **Target**: Bedroom humidifier
-- **Action**: Turn on fan
-  - **Target**: Bedroom fan
-  - **Percentage**: `30`%
+- **触发器**：加湿器开始加湿
+  - **目标**：卧室加湿器
+- **动作**：打开风扇
+  - **目标**：卧室风扇
+  - **百分比**：`30`%
 
 {% details "YAML example for running a fan when humidifying starts" %}
 

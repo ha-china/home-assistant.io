@@ -1,15 +1,15 @@
 ---
-title: "Nitrogen monoxide level changed"
+title: "一氧化氮水平变化"
 trigger: air_quality.no_changed
 domain: air_quality
-description: "Triggers when one or more nitrogen monoxide levels change."
+description: "当一个或多个一氧化氮水平发生变化时触发。"
 related_triggers:
   - air_quality.no_crossed_threshold
 ---
 
-The **Nitrogen monoxide level changed** trigger fires after the nitrogen monoxide (NO) reading on one or more air quality sensors changes. Nitrogen monoxide is a reactive gas produced mainly by vehicle engines and combustion processes. It quickly converts to nitrogen dioxide in the atmosphere and plays a key role in smog formation. If you live near a busy road or intersection, rush-hour traffic sends NO levels climbing, and that pollution easily seeps indoors through open windows.
+**一氧化氮水平变化**触发器（trigger）在一个或多个空气质量传感器上的一氧化氮（NO）读数发生变化后触发。一氧化氮是一种活性气体，主要由车辆发动机和燃烧过程产生。它在大气中会迅速转化为二氧化氮，并在烟雾形成中起关键作用。如果你住在繁忙的道路或十字路口附近，高峰时段的车流会使 NO 水平攀升，而这些污染物很容易通过打开的窗户渗入室内。
 
-Imagine your home automatically logging pollution patterns near the driveway so you know which hours to keep the windows shut. Use this trigger to track pollution data, activate ventilation, or send alerts. Use the threshold type to filter which changes matter to your automation.
+想象一下，你的家自动记录车道附近的污染模式，这样你就知道哪些时段应该关上窗户。使用此触发器来跟踪污染数据、启动通风或发送警报。使用阈值类型来筛选哪些变化对你的自动化（automation）有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine your home automatically logging pollution patterns near the driveway so 
    unit_label="concentration unit"
    unit_options="ppb or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine your home automatically logging pollution patterns near the driveway so 
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.no_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.no_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppb"
 {% endexample %}
 
-This fires whenever the driveway NO sensor reading changes to a value above 10 ppb. To fire on any change, use `type: any` and leave out `value`.
+只要车道 NO 传感器的读数变化为高于 10 ppb 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -62,24 +62,24 @@ This fires whenever the driveway NO sensor reading changes to a value above 10 p
 
 {% include triggers/targets.md entity_type="nitrogen monoxide sensor" example="sensor.living_room_nitrogen_monoxide" %}
 
-## Good to know
+## 须知
 
-- Nitrogen monoxide levels spike near busy roads and during rush hour. Monitoring helps you time ventilation to avoid peak traffic pollution.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when NO crosses a specific concentration in one direction, use [Nitrogen monoxide level crossed threshold](/triggers/air_quality.no_crossed_threshold/) instead.
+- 一氧化氮水平在繁忙道路附近和高峰时段会飙升。监测有助于你安排通风时间，避开交通污染高峰。
+- 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其处于某个范围内时触发，使用 **Outside range**（在范围外）仅在其超出某个范围时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 若只想在 NO 朝某个方向越过特定浓度时作出反应，请改用[一氧化氮水平越过阈值](/triggers/air_quality.no_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: log roadside pollution changes
+### 自动化：记录路边污染变化
 
-Rush-hour traffic sends NO levels spiking near the road, and knowing the pattern helps you decide when to open or close the windows. This automation records a log entry whenever the nitrogen monoxide level near the driveway changes to a value above 10 ppb, helping you spot pollution trends over time.
+高峰时段的车流会使道路附近的 NO 水平飙升，了解其模式有助于你决定何时开窗或关窗。此自动化会在车道附近的一氧化氮水平变化为高于 10 ppb 的值时记录一条日志，帮助你发现长期的污染趋势。
 
-- **Trigger**: Nitrogen monoxide level changed
-  - **Target**: Driveway NO sensor
-  - **Threshold type**: Above 10 ppb
-- **Action**: Activity: Log activity
+- **触发器**：一氧化氮水平变化
+  - **目标**：车道 NO 传感器
+  - **阈值类型**：高于 10 ppb
+- **动作**：Activity: Log activity
 
 {% details "YAML example for NO pollution logging" %}
 

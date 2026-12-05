@@ -1,23 +1,17 @@
 ---
-description: Instructions for how to integrate the Join by Joaoapps service within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Joaoapps Join 服务的说明。
 ha_release: 0.24
 ha_domain: joaoapps_join
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Joaoapps Join** {% term integration %} exposes actions from
-[Join](https://joaoapps.com/join). In Home Assistant, the Joaoapps Join features are
-divided up in two locations, the Join integration, and the Joaoapps Join notify platform.
-The notify platform allows us to send messages to Joaoapps Join devices, the integration
-allows us to access the other special features that Joaoapps Join offers. When in doubt, you can reference the [API documentation](https://joaoapps.com/join/api/) this is based on.
+**Joaoapps Join** {% term integration %} 集成提供了 [Join](https://joaoapps.com/join) 的动作。在 Home Assistant 中，Joaoapps Join 的功能分为两个部分：Join 集成和 Joaoapps Join 通知平台。通知平台用于向 Joaoapps Join 设备发送消息，而集成则用于访问 Joaoapps Join 提供的其他特殊功能。如有疑问，可以参考其基于的 [API 文档](https://joaoapps.com/join/api/)。
 
-In the {% term "`configuration.yaml`" %} file you need to provide the API key and device id
-or name of the target device. You can find your device id and API key
-[here](https://joinjoaomgcd.appspot.com/).
+在 {% term "`configuration.yaml`" %} 文件中，您需要提供目标设备的 API 密钥和设备 ID 或名称。您可以在[这里](https://joinjoaomgcd.appspot.com/)找到您的设备 ID 和 API 密钥。
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file.
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -37,28 +31,28 @@ joaoapps_join:
 
 {% configuration %}
 api_key:
-  description: The API key for Join.
+  description: Join 的 API 密钥。
   required: true
   type: string
 device_id:
-  description: The id of your device or group
+  description: 您的设备或分组的 ID。
   required: false
   type: string
 device_ids:
-  description: Comma separated list of device ids or groups.
+  description: 以逗号分隔的设备 ID 或分组列表。
   required: false
   type: string
 device_names:
-  description: Comma separated list of device names.
+  description: 以逗号分隔的设备名称列表。
   required: false
   type: string
 name:
-  description: The name parameter is optional but needed if you want to use multiple notification platforms. The platform will be exposed as `notify.<name>` action. The name will default to `notify` if not supplied. See the [Notifications integration](/integrations/notify) for more details.
+  description: name 参数是可选的，但如果您想使用多个通知平台，则需要提供它。该平台将作为 `notify.<name>` 动作呈现。如果未提供，名称将默认为 `notify`。详情请参阅[通知集成](/integrations/notify)。
   required: false
   type: string
 {% endconfiguration %}
 
-Use only one of `device_id`, `device_ids`, or `device_names`, this will determine the notification recipient(s).
+只能使用 `device_id`、`device_ids` 或 `device_names` 中的一个，这将决定通知的接收者。
 
 ```yaml
 # Example configuration.yaml entry
@@ -73,8 +67,8 @@ notify:
     name: NAME2
 ```
 
-The notify action has several optional parameters: `icon`, `smallicon`, `image`, `sound`, `url`, `notification_id`, `category`, `tts`, `tts_language` and `vibration`.
-You can use them like so:
+通知动作有多个可选参数：`icon`、`smallicon`、`image`、`sound`、`url`、`notification_id`、`category`、`tts`、`tts_language` 和 `vibration`。
+您可以像这样使用它们：
 
 ```yaml
 message: Hello from Home Assistant!
@@ -97,10 +91,9 @@ data:
     Sleep:
 ```
 
-The actions exposed in the `joaoapps_join` integration can be used with the
-action data described below:
+`joaoapps_join` 集成中提供的动作可以与下述动作数据一起使用：
 
-| Action                       | Data                                                               |
+| 动作                         | 数据                                                               |
 | ---------------------------- | ------------------------------------------------------------------ |
 | joaoapps_join/ring           |                                                                    |
 | joaoapps_join/send_sms       | `{"number":"5553334444", "message":"Hello!"}`                      |

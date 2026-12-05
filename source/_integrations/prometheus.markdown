@@ -1,17 +1,17 @@
 ---
-description: Record events in Prometheus.
+description: 在 Prometheus 中记录事件。
 ha_release: 0.49
 ha_domain: prometheus
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Prometheus** {% term integration %} exposes metrics in a format which [Prometheus](https://prometheus.io/) can read.
+**Prometheus** {% term integration %} 以 [Prometheus](https://prometheus.io/) 可以读取的格式公开指标。
 
-## Configuration
+## 配置
 
-To use the `prometheus` {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 `prometheus` {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,84 +21,84 @@ prometheus:
 
 {% configuration %}
 namespace:
-  description: The "namespace" that will be assigned to all the Prometheus metrics. This is the prefix of the metric name. E.g., having `myhass` as the namespace will cause the device tracker metrics to be `myhass_device_tracker_state`, the switch metrics to be `myhass_switch_state` and so on. The default is to not add any prefix to the metrics name. (available in version 0.73.0 and later)
+  description: 将分配给所有 Prometheus 指标的“命名空间”。这是指标名称的前缀。例如，将 `myhass` 作为命名空间会使设备追踪器指标变为 `myhass_device_tracker_state`，开关指标变为 `myhass_switch_state`，依此类推。默认情况下不为指标名称添加任何前缀。（在 0.73.0 及更高版本中可用）
   required: false
   type: string
 filter:
-  description: Filtering directives for the integrations which should be included or excluded from recording. ([Configure Filter](#configure-filter))
+  description: 用于筛选应包含在记录中或从记录中排除的集成的过滤指令。（[配置过滤器](#configure-filter)）
   required: false
   type: list
   keys:
     exclude_entities:
-      description: The list of entity ids to be excluded from recording.
+      description: 要从记录中排除的实体 ID 列表。
       required: false
       type: list
     exclude_entity_globs:
-      description: Exclude all entities matching a listed pattern (e.g., `sensor.weather_*`).
+      description: 排除所有匹配所列模式的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     exclude_domains:
-      description: The list of domains to be excluded from recording.
+      description: 要从记录中排除的域列表。
       required: false
       type: list
     include_entities:
-      description: The list of entity ids to be included from recordings. If set, all other entities will not be recorded. Values set by the **exclude_*** option will prevail.
+      description: 要包含在记录中的实体 ID 列表。如果设置，所有其他实体将不会被记录。由 **exclude_*** 选项设置的值将优先。
       required: false
       type: list
     include_entity_globs:
-      description: Include all entities matching a listed pattern (e.g., `sensor.weather_*`). If set, all other entities will not be recorded. Values set by the **exclude_*** option will prevail.
+      description: 包含所有匹配所列模式的实体（例如，`sensor.weather_*`）。如果设置，所有其他实体将不会被记录。由 **exclude_*** 选项设置的值将优先。
       required: false
       type: list
     include_domains:
-      description: The list of domains to be included from recordings. If set, all other entities will not be recorded. Values set by the **exclude_*** option will prevail.
+      description: 要包含在记录中的域列表。如果设置，所有其他实体将不会被记录。由 **exclude_*** 选项设置的值将优先。
       required: false
       type: list
 default_metric:
   type: string
-  description: Metric name to use when an entity doesn't have a unit.
+  description: 当实体没有单位时使用的指标名称。
   required: false
-  default: uses the entity id of the entity
+  default: 使用实体的实体 ID
 override_metric:
   type: string
-  description: Metric name to use instead of unit or default metric. This will store all data points in a single metric.
+  description: 代替单位或默认指标使用的指标名称。这会将所有数据点存储在单个指标中。
   required: false
 component_config:
   type: string
   required: false
-  description: This attribute contains integration-specific override values. See [Editing entity settings in YAML](/integrations/homeassistant/#editing-entity-settings-in-yaml) for format.
+  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string
-      description: Metric name to use instead of unit or default metric. This will store all data points in a single metric.
+      description: 代替单位或默认指标使用的指标名称。这会将所有数据点存储在单个指标中。
       required: false
 component_config_domain:
   type: string
   required: false
-  description: This attribute contains domain-specific integration override values. See [Editing entity settings in YAML](/integrations/homeassistant/#editing-entity-settings-in-yaml) for format.
+  description: 此属性包含特定于域的集成覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string
-      description: Metric name to use instead of unit or default metric. This will store all data points in a single metric.
+      description: 代替单位或默认指标使用的指标名称。这会将所有数据点存储在单个指标中。
       required: false
 component_config_glob:
   type: string
   required: false
-  description: This attribute contains integration-specific override values. See [Editing entity settings in YAML](/integrations/homeassistant/#editing-entity-settings-in-yaml) for format.
+  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string
-      description: Metric name to use instead of unit or default metric. This will store all data points in a single metric.
+      description: 代替单位或默认指标使用的指标名称。这会将所有数据点存储在单个指标中。
       required: false
 requires_auth:
   type: boolean
-  description: "This makes authentication optional for the `/api/prometheus` endpoint."
+  description: "这使得 `/api/prometheus` 端点的身份验证变为可选。"
   required: false
   default: true
 {% endconfiguration %}
 
-### Configure Filter
+### 配置过滤器
 
-By default, no entity will be excluded. To limit which entities are being exposed to `Prometheus`, you can use the `filter` parameter.
+默认情况下，不会排除任何实体。要限制哪些实体被公开给 `Prometheus`，您可以使用 `filter` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -115,9 +115,9 @@ prometheus:
 
 {% include common-tasks/filters.md %}
 
-## Full Example
+## 完整示例
 
-Advanced configuration example:
+高级配置示例：
 
 ```yaml
 # Advanced configuration.yaml entry
@@ -139,7 +139,7 @@ prometheus:
       - sensor.weather_*
 ```
 
-You can then configure Prometheus to fetch metrics from Home Assistant by adding to its `scrape_configs` configuration.
+然后，您可以通过在其 `scrape_configs` 配置中添加内容，来配置 Prometheus 从 Home Assistant 获取指标。
 
 ```yaml
 # Example Prometheus scrape_configs entry
@@ -159,9 +159,9 @@ You can then configure Prometheus to fetch metrics from Home Assistant by adding
       - targets: ['HOSTNAME:8123']
 ```
 
-Replace `your.longlived.token` with a Home Assistant [generated token](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens).
+将 `your.longlived.token` 替换为 Home Assistant [生成的令牌](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens)。
 
-The format to configure the bearer token has changed in Prometheus 2.26, so if you have a newer version, you can use this configuration sample:
+在 Prometheus 2.26 中，配置 bearer 令牌的格式发生了变化，因此如果您使用的是更新的版本，可以使用以下配置示例：
 
 ```yaml
 # Example Prometheus scrape_configs entry (For version 2.26+)
@@ -178,40 +178,40 @@ The format to configure the bearer token has changed in Prometheus 2.26, so if y
       - targets: ['HOSTNAME:8123']
 ```
 
-When looking into the metrics on the Prometheus side, there will be:
+在 Prometheus 端查看指标时，将会看到：
 
-- All Home Assistant domains, which can be easily found through the common **namespace** prefix, if defined.
-- The [client library](https://github.com/prometheus/client_python) provided metrics, which are a bunch of **process_\*** and also a single pseudo-metric **python_info** which contains (not as value but as labels) information about the Python version of the client, that is, the Home Assistant Python interpreter.
+- 所有 Home Assistant 域，如果定义了公共 **namespace** 前缀，可以通过该前缀轻松找到。
+- [客户端库](https://github.com/prometheus/client_python)提供的指标，即一堆 **process_\*** 指标，以及一个包含（不是作为值而是作为标签）客户端 Python 版本信息（即 Home Assistant Python 解释器）的伪指标 **python_info**。
 
-Typically, you will only be interested in the first set of metrics.
+通常，您只会对第一组指标感兴趣。
 
-## Metrics in unavailable or unknown states
+## 不可用或未知状态下的指标
 
-When the Prometheus exporter starts (typically when Home Assistant starts), all non-excluded entities in an unavailable or unknown state are not exported until they are available and known.
+当 Prometheus 导出器启动时（通常是在 Home Assistant 启动时），所有处于不可用或未知状态且未被排除的实体在变为可用且已知之前不会被导出。
 
-If an available entity goes into state unavailable or unknown, then it will automatically be unexported and return again automatically when available and known.
+如果一个可用的实体进入不可用或未知状态，它将自动被取消导出，并在变为可用且已知时自动重新导出。
 
 {% note %}
 
-To filter out these stale values, `entity_available` could be used in a query or recording rule. For example:
+要过滤掉这些过时的值，可以在查询或记录规则中使用 `entity_available`。例如：
 
 ```yaml
 - record: "known_temperature_c"
   expr: "temperature_c unless entity_available == 0"
 ```
 
-This use of `unless` (which can be slow to compute) is no longer necessary, but will continue to work.
+这种 `unless` 的用法（计算可能较慢）已不再必要，但仍将继续有效。
 {% endnote %}
 
-## Supported metrics
+## 支持的指标
 
-Metrics are exported only for the following domains:
+仅针对以下域导出指标：
 
 `alarm_control_panel`, `automation`, `binary_sensor`, `climate`, `cover`, `counter`, `device_tracker`, `fan`, `geo_location`, `humidifier`, `input_boolean`, `input_number`, `light`, `lock`, `number`, `person`, `sensor`, `switch`, `update`, `water_heater`
 
-## Info metrics
+## 信息指标
 
-The Prometheus exporter additionally exports several info metrics: `area_info`, `entity_info` and `floor_info` (prefixed by the namespace if configured) for each area, entity and floor configured in your system. You can do a join across metrics to then get the labels from these onto the individual sensors if you want to use a metric of that hierarchy in a query. For example, to show temperature sensors averaged per area you might do:
+Prometheus 导出器还会为系统中配置的每个区域、实体和楼层导出几个信息指标：`area_info`、`entity_info` 和 `floor_info`（如果配置了命名空间，则带有命名空间前缀）。如果您想在查询中使用该层级的指标，可以跨指标进行连接（join），从而将这些标签获取到各个传感器上。例如，要显示每个区域平均的温度传感器，您可以这样做：
 
 ```promql
 avg by (area) (

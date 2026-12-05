@@ -1,7 +1,7 @@
 ---
-title: "Logarithm: log"
+title: "对数：log"
 function_name: "log"
-description: "Returns the logarithm of a value with an optional base (default is natural logarithm)."
+description: "返回一个值的对数，可指定底数（默认为自然对数）。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - sqrt
 ---
 
-The `log` template function returns the logarithm of a value. By default it computes the natural logarithm (base e). You can specify a different base, such as 10 for common logarithm or 2 for binary logarithm.
+`log` 模板函数返回一个值的对数。默认情况下它计算自然对数（以 e 为底）。你可以指定其他底数，例如 10 表示常用对数，或 2 表示二进制对数。
 
-This is useful for scaling {% term sensor %} data that spans a wide range into something more manageable. For example, sound level sensors often benefit from logarithmic scaling, or you might use a log scale to visualize energy consumption data that varies by orders of magnitude.
+这对于将跨越很大范围的{% term sensor %}数据缩放到更易于管理的范围非常有用。例如，声级传感器通常受益于对数缩放，或者你可能希望使用对数刻度来可视化数量级差异很大的能耗数据。
 
 {% include template_functions/usage.md %}
 
@@ -41,31 +41,31 @@ log(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to calculate the logarithm of. Must be a positive number.
+    要计算对数的值。必须是正数。
   required: true
   type: float
 base:
   description: >
-    The base of the logarithm. Defaults to [`e`](/template-functions/e/) (Euler's number, ~2.718) for the natural logarithm. Use 10 for common logarithm or 2 for binary logarithm.
+    对数的底数。默认为 [`e`](/template-functions/e/)（欧拉数，约 2.718），即自然对数。使用 10 表示常用对数，或 2 表示二进制对数。
   required: false
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is not a positive number. If you leave out `default` and the calculation fails, `log` raises an error and the template fails.
+    计算失败时返回的值，例如 `0`。例如，当输入不是正数时计算会失败。如果省略 `default` 且计算失败，`log` 将抛出错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input value might not be a positive number, provide a default to avoid errors. This keeps your {% term template %} from breaking when a sensor is temporarily unavailable.
+如果输入值可能不是正数，请提供默认值以避免错误。这样可以在传感器暂时不可用时防止你的{% term template %}出错。
 
 {% example %}
 template: |
@@ -74,18 +74,18 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- The default base is [`e`](/template-functions/e/), which gives the natural logarithm. Pass `10` for common log or `2` for binary log.
-- Zero or negative inputs raise an error unless you supply a default.
+- 默认底数为 [`e`](/template-functions/e/)，即自然对数。传入 `10` 表示常用对数，或 `2` 表示二进制对数。
+- 零或负数输入会抛出错误，除非你提供了默认值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Natural logarithm
+### 自然对数
 
-When no base is specified, the natural logarithm (base [`e`](/template-functions/e/)) is used.
+当未指定底数时，将使用自然对数（以 [`e`](/template-functions/e/) 为底）。
 
 {% example %}
 template: |
@@ -94,9 +94,9 @@ type: float
 output: "1.0"
 {% endexample %}
 
-### Binary logarithm
+### 二进制对数
 
-Use base 2 for binary logarithm calculations.
+使用底数 2 进行二进制对数计算。
 
 {% example %}
 template: |

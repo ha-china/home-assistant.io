@@ -1,15 +1,15 @@
 ---
-title: "Temperature changed"
+title: "温度变化"
 trigger: temperature.changed
 domain: temperature
-description: "Triggers when one or more temperature readings change."
+description: "当一个或多个温度读数发生变化时触发。"
 related_triggers:
   - temperature.crossed_threshold
 ---
 
-The **Temperature changed** trigger fires after a temperature reading changes. Temperature shifts gradually as heating or cooling systems cycle, rises when the sun heats a room in the afternoon, or drops overnight. Use the threshold type to filter which changes matter to your automation.
+**温度变化**触发器在温度读数发生变化后触发。温度会随着供暖或制冷系统的启停而逐渐变化，在午后阳光照射房间时升高，或在夜间下降。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
-Use **Temperature changed** to log temperature trends, trigger heating or cooling when the temperature in a room changes noticeably, or alert you when a sensor reading shifts in a way that might signal a problem.
+使用**温度变化**来记录温度趋势，在房间温度发生明显变化时触发供暖或制冷，或在传感器读数出现可能预示问题的变化时向你发出提醒。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Use **Temperature changed** to log temperature trends, trigger heating or coolin
    unit_label="temperature unit"
    unit_options="°C or °F" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed temperature"
@@ -33,7 +33,7 @@ Use **Temperature changed** to log temperature trends, trigger heating or coolin
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Temperature changed** is referred to as `temperature.changed`. A basic example looks like this:
+在 YAML 中，**温度变化**表示为 `temperature.changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -48,9 +48,9 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-This fires whenever the living room temperature sensor reading moves to a value above 20°C. To fire on any change regardless of direction or value, use `type: any` and omit `value`.
+只要客厅温度传感器的读数变为高于 20°C 的值，就会触发。若要在任何变化时触发（无论方向或数值如何），请使用 `type: any` 并省略 `value`。
 
-To fire only when the new reading is within a comfort range:
+若只在新读数处于舒适范围内时触发：
 
 {% example %}
 trigger: |
@@ -68,7 +68,7 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-To fire only when the new reading is outside a comfort range:
+若只在新读数超出舒适范围时触发：
 
 {% example %}
 trigger: |
@@ -86,7 +86,7 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -99,27 +99,27 @@ trigger: |
 
 {% include triggers/targets.md entity_type="temperature sensor, thermostat, water heater, or weather entity" example="sensor.living_room_temperature" %}
 
-## Good to know
+## 良好实践
 
-- Use a target that provides a current temperature. Climate, water heater, and weather entities must expose a current temperature attribute. Entities without a valid temperature value are excluded automatically.
-- You can also use a sensor with the temperature device class.
-- The threshold type checks only the new value, not the direction of the change. With **Above**, the trigger reacts to every change where the new value is above the threshold, whether the value went up or down. For example, with **Above** 20°C, a change from 25°C to 22°C makes the trigger react. **Below**, **In range**, and **Outside range** work the same way.
-- Use **Any change** to fire on every change regardless of direction or where the new value lands.
-- To react only when temperature first crosses a specific level, use [Temperature crossed threshold](/triggers/temperature.crossed_threshold/) instead.
-- All temperature values are automatically converted to the unit you specify. For example, if your sensor reports in Fahrenheit but you configure the trigger in Celsius, the conversion happens automatically.
+- 使用提供当前温度的目标。气候（climate）、热水器（water heater）和天气（weather）实体必须公开当前温度属性。没有有效温度值的实体会被自动排除。
+- 你也可以使用温度设备类（device class）的传感器。
+- 阈值类型只检查新值，而不检查变化的方向。使用**高于**时，只要新值高于阈值，触发器就会对每次变化做出反应，无论数值是上升还是下降。例如，使用**高于** 20°C 时，从 25°C 变为 22°C 也会使触发器做出反应。**低于**、**在范围内**和**在范围外**的工作方式相同。
+- 使用**任何变化**可在每次变化时触发，无论方向或新值落在何处。
+- 若只在温度首次越过特定水平时做出反应，请改用[温度越过阈值](/triggers/temperature.crossed_threshold/)。
+- 所有温度值都会自动转换为你指定的单位。例如，如果你的传感器以华氏度报告，但你以摄氏度配置触发器，转换会自动进行。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on heating or cooling when temperature leaves comfort range
+### 自动化：当温度离开舒适范围时开启供暖或制冷
 
-When the living room temperature changes to a value outside the comfort range (20 to 22°C), this automation turns on heating or cooling to restore comfortable conditions.
+当客厅温度变化到舒适范围（20 至 22°C）之外的值时，此自动化会开启供暖或制冷以恢复舒适的环境。
 
-- **Trigger**: Temperature changed
-  - **Target**: Living room temperature sensor
-  - **Threshold type**: Outside range (20-22°C)
-- **Action**: Set thermostat HVAC mode (state: cool)
+- **触发器**：温度变化
+  - **目标**：客厅温度传感器
+  - **阈值类型**：在范围外（20-22°C）
+- **动作**：设置恒温器的 HVAC 模式（状态：cool）
 
 {% details "YAML example for climate control when outside comfort range" %}
 
@@ -159,15 +159,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert when temperature leaves comfort range
+### 自动化：当温度离开舒适范围时发出提醒
 
-This automation sends a notification when any room temperature drifts outside the comfort range of 20 to 22°C, helping you maintain consistent conditions throughout your home.
+当任何房间的温度偏离 20 至 22°C 的舒适范围时，此自动化会发送通知，帮助你在家中保持一致的环境条件。
 
-- **Trigger**: Temperature changed
-  - **Target**: All temperature sensors (label)
-  - **Threshold type**: Outside range (20-22°C)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：温度变化
+  - **目标**：所有温度传感器（标签）
+  - **阈值类型**：在范围外（20-22°C）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for comfort range alert" %}
 
@@ -199,15 +199,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert when temperature enters comfort range
+### 自动化：当温度进入舒适范围时发出提醒
 
-Send a notification whenever the bedroom temperature changes to a level within your personal comfort range. Use number helpers for the range bounds so you can easily adjust your preferred temperatures through the UI.
+每当卧室温度变化到你个人舒适范围内的水平时，发送通知。使用数字辅助元素（number helper）作为范围边界，这样你就可以通过界面轻松调整你偏好的温度。
 
-- **Trigger**: Temperature changed
-  - **Target**: Bedroom temperature sensor
-  - **Threshold type**: In range (entity: comfort temperature min and max)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：温度变化
+  - **目标**：卧室温度传感器
+  - **阈值类型**：在范围内（实体：舒适温度最小值和最大值）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for using number helpers as threshold" %}
 

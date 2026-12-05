@@ -1,7 +1,7 @@
 ---
-title: "Wrap a value cyclically: wrap"
+title: "循环折返数值：wrap"
 function_name: "wrap"
-description: "Wraps a value cyclically within a range."
+description: "在给定范围内对数值进行循环折返。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - remap
 ---
 
-The `wrap` template function wraps a value cyclically within a given range. When the value goes past the maximum, it wraps back around to the minimum, and vice versa. The minimum is inclusive and the maximum is exclusive, so the result is always in the range [min, max).
+`wrap` 模板函数会在给定范围内对数值进行循环折返。当数值超过最大值时，会绕回到最小值，反之亦然。最小值是包含的，最大值是不包含的，因此结果始终位于 [min, max) 范围内。
 
-This is useful for working with cyclic quantities like angles, hours of the day, or any value that should loop around rather than be clamped. For example, you could wrap a calculated heading to stay within 0-360 degrees, or keep an hour-of-day offset within a 24-hour cycle.
+这对于处理角度、一天中的小时数等循环量，或任何应该循环而不是被钳制的数值非常有用。例如，您可以将计算出的航向折返到 0-360 度范围内，或将一天中的小时偏移量保持在 24 小时周期内。
 
 {% include template_functions/usage.md %}
 
@@ -41,41 +41,41 @@ wrap(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to wrap. Must be numeric.
+    要折返的数值。必须为数字。
   required: true
   type: float
 min_value:
   description: >
-    The minimum of the range (inclusive). Must be numeric.
+    范围的最小值（包含）。必须为数字。
   required: true
   type: float
 max_value:
   description: >
-    The maximum of the range (exclusive). Must be numeric and greater than min_value.
+    范围的最大值（不包含）。必须为数字且大于 min_value。
   required: true
   type: float
 {% endfunction_parameters %}
 
-## Good to know
+## 需要了解的信息
 
-- The result is always a float, even when all inputs are integers.
-- The range is half-open: `min_value` is included, `max_value` is not. Wrapping a value equal to `max_value` returns `min_value`.
-- Unlike [`clamp`](/template-functions/clamp/), out-of-range values cycle around instead of being pinned to the nearest edge.
+- 即使所有输入都是整数，结果也始终是浮点数（float）。
+- 范围是半开区间：包含 `min_value`，不包含 `max_value`。折返一个等于 `max_value` 的值会返回 `min_value`。
+- 与 [`clamp`](/template-functions/clamp/) 不同，超出范围的值会循环折返，而不是被固定在最近的边界上。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Wrapping a compass heading
+### 折返罗盘航向
 
-Keep a calculated compass heading within the standard 0-360 degree range.
+将计算出的罗盘航向保持在标准的 0-360 度范围内。
 
 {% example %}
 template: |
@@ -85,9 +85,9 @@ type: float
 output: "35.0"
 {% endexample %}
 
-### Wrapping negative values
+### 折返负值
 
-Values below the minimum wrap back from the maximum end.
+低于最小值的数值会从最大值一端绕回。
 
 {% example %}
 template: |

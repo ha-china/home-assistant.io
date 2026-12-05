@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate a ThinkingCleaner within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 ThinkingCleaner 的说明。
 ha_release: 0.18
 ha_domain: thinkingcleaner
 ---
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [传感器](#sensor)
+- [开关](#switch)
 
-## Sensor
+## 传感器
 
-The `thinkingcleaner` sensor platform simple displays information about your [Thinking Cleaner (archived website)](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) add-on.
+`thinkingcleaner` 传感器平台仅显示有关您的 [Thinking Cleaner（存档网站）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件（add-on）的信息。
 
-To enable this sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用此传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 sensor:
@@ -22,19 +22,19 @@ sensor:
 
 {% configuration %}
 host:
-  description: IP address of Thinking Cleaner device
+  description: Thinking Cleaner 设备的 IP 地址
   required: false
   type: string
 {% endconfiguration %}
 
 
-This will automatically add sensors for each Thinking Cleaner in your network.
+这将自动为网络中的每台 Thinking Cleaner 添加传感器。
 
-## Switch
+## 开关
 
-The `thinkingcleaner` switch platform allows you to control your [Thinking Cleaner (archived website)](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) add-on.
+`thinkingcleaner` 开关平台允许您控制您的 [Thinking Cleaner（存档网站）](https://web.archive.org/web/20220802042114/https://www.thinkingcleaner.com/) 附加组件（add-on）。
 
-To enable this switch in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用此开关，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 switch:
@@ -43,17 +43,17 @@ switch:
 
 {% configuration %}
 host:
-  description: IP address of Thinking Cleaner device
+  description: Thinking Cleaner 设备的 IP 地址
   required: false
   type: string
 {% endconfiguration %}
 
 
-This will automatically add switches for each Thinking Cleaner in your network.
+这将自动为网络中的每台 Thinking Cleaner 添加开关。
 
-## Example configuration using a Roomba with a static IP
+## 使用静态 IP 的 Roomba 配置示例
 
-If your `thinkingcleaner` device has a static IP address, you can also supply this to the sensor and switch using the host parameter. This is optional and will disable the automatic lookup.
+如果您的 `thinkingcleaner` 设备具有静态 IP 地址，您也可以通过 host 参数将其提供给传感器和开关。这是可选的，并且会禁用自动查找功能。
 
 ```yaml
 sensor:

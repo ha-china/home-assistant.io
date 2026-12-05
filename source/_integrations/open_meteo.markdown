@@ -1,58 +1,58 @@
 ---
-description: Instructions on how to integrate Open-Meteo within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Open-Meteo 的说明。
 ha_release: 2022.2
 ha_domain: open_meteo
 ---
 
-The **Open-Meteo** {% term integration %} adds free weather forecasts to Home Assistant for any location you choose, with no account or API key to set up.
+**Open-Meteo** {% term integration %} 集成为 Home Assistant 添加免费的天气预报，适用于您选择的任何位置，无需注册账户或设置 API 密钥。
 
-[Open-Meteo](https://open-meteo.com) is a weather service that is free for open-source and non-commercial use. It works together with national weather services and picks the best available forecast model for your location, at a resolution of 1 to 11 km. Point it at your home, a holiday address, or any other place you have set up as a zone, and Home Assistant gets the current conditions and a forecast you can show on a dashboard or use to drive automations, such as a reminder to bring in the laundry before the rain arrives.
+[Open-Meteo](https://open-meteo.com) 是一项对开源和非商业用途免费的天气服务。它与各国气象部门合作，为您所在位置挑选最佳可用的预报模型，分辨率在 1 到 11 公里之间。将它指向您的家、度假地址，或您设置为地理位置区域（zone）的任何其他地点，Home Assistant 就能获取当前天气状况和预报，您可以在仪表盘上展示，或用于驱动自动化，例如在下雨前提醒您收衣服。
 
-## Prerequisites
+## 前提条件
 
-You need a {% term zone %} to forecast for. Home Assistant already has a Home zone set to your installation's location, so in most cases there is nothing to prepare. To forecast for another place, add a zone first under {% my zones title="**Settings** > **Areas, labels & zones**" %}.
+您需要一个用于预报的 {% term zone %}。Home Assistant 已经有一个设置为安装位置的“Home”区域，因此在大多数情况下无需任何准备。要为其他地点进行预报，请先在 {% my zones title="**Settings** > **Areas, labels & zones**" %} 下添加一个区域。
 
-No account or API key is required.
+无需账户或 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Zone:
-  description: "The zone whose location is used for the weather forecast. Choose the Home zone, or any other zone you have created."
+  description: "用于天气预报位置的区域。选择 Home 区域，或您创建的任何其他区域。"
 {% endconfiguration_basic %}
 
-Each zone you add gives you one weather entity, named after that zone. To forecast for more than one location, add the integration again and choose a different zone.
+您添加的每个区域都会为您提供一个以该区域命名的天气实体。要为多个位置进行预报，请再次添加该集成并选择不同的区域。
 
-## Supported functionality
+## 支持的功能
 
-### Weather
+### 天气
 
-The integration provides a single weather entity for the selected zone. It reports the current conditions along with a daily and an hourly forecast.
+该集成为所选区域提供一个天气实体。它报告当前天气状况以及每日和每小时预报。
 
-The current conditions include:
+当前天气状况包括：
 
-- The weather condition, such as sunny, cloudy, or rainy
-- Temperature
-- Wind speed and direction
+- 天气状况，例如晴天、多云或雨天
+- 温度
+- 风速和风向
 
-The daily forecast covers, for each day, the condition, the high and low temperature, the apparent temperature, the expected precipitation, and the wind speed, gusts, and direction. The hourly forecast covers, for each hour ahead, the condition, the temperature and apparent temperature, the precipitation, the humidity, the dew point, the cloud cover, the air pressure, and the wind speed, gusts, and direction.
+每日预报涵盖每天的状况、最高和最低温度、体感温度、预计降水量以及风速、阵风和风向。每小时预报涵盖未来每小时的状况、温度和体感温度、降水量、湿度、露点、云量、气压以及风速、阵风和风向。
 
-You can show the forecast on a dashboard with the weather card, or read it in an automation or script with the [`weather.get_forecasts`](/integrations/weather/) action. Temperature, wind speed, and precipitation are shown in the units from your Home Assistant settings.
+您可以使用天气卡片在仪表盘上显示预报，或通过 [`weather.get_forecasts`](/integrations/weather/) 动作在自动化或脚本中读取它。温度、风速和降水量以您的 Home Assistant 设置中的单位显示。
 
-## Use cases
+## 使用场景
 
-- Show the weather for home on a dashboard with the weather card, and add a second zone to see the weather at a holiday home or your parents' place next to it.
-- Get a reminder to bring in the laundry, or to skip watering the garden, when rain is expected.
-- Get a warning the evening before a frosty night, to cover your plants or put a cover on the car's windshield.
-- Close the awning or sunscreens ahead of a windy day.
+- 使用天气卡片在仪表盘上显示家里的天气，并添加第二个区域，以便在旁边查看度假屋或父母家的天气。
+- 在预计有雨时，收到收衣服或暂停浇花的提醒。
+- 在霜冻夜晚的前一晚收到警告，以便为植物覆盖保护或给汽车挡风玻璃盖上罩。
+- 在大风天气来临前收起遮阳篷或遮阳帘。
 
-## Examples
+## 示例
 
-The examples below use the daily forecast of the Home zone, `weather.home`, read with the [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) action. The first day in the forecast is today, the second one is tomorrow.
+以下示例使用 Home 区域的每日预报 `weather.home`，通过 [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) 动作读取。预报中的第一天是今天，第二天是明天。
 
-### Notify when rain is expected tomorrow
+### 明天预计有雨时通知
 
-Every evening at 20:00, this automation checks the forecast for tomorrow, and sends a notification when rain is expected.
+每天晚上 20:00，此自动化会检查明天的预报，并在预计有雨时发送通知。
 
 {% raw %}
 
@@ -82,9 +82,9 @@ automation:
 
 {% endraw %}
 
-### Warn about frost tomorrow
+### 明天有霜冻时警告
 
-Every evening at 18:00, this automation sends a notification when the low for tomorrow is below freezing, so you have time to cover your plants. It compares the low with 0, for temperatures in °C; use 32 instead when your Home Assistant uses °F.
+每天晚上 18:00，此自动化会在明天最低温度低于冰点时发送通知，让您有时间保护植物。它将最低温度与 0 比较，适用于摄氏度（°C）；如果您的 Home Assistant 使用华氏度（°F），请改用 32。
 
 {% raw %}
 
@@ -114,24 +114,24 @@ automation:
 
 {% endraw %}
 
-## Data updates
+## 数据更新
 
-Home Assistant {% term polling polls %} Open-Meteo for new data every 30 minutes.
+Home Assistant 每 30 分钟向 Open-Meteo {% term polling 轮询 %} 一次新数据。
 
-## Known limitations
+## 已知限制
 
-- Open-Meteo is free for open-source and non-commercial use. For commercial use, see the [Open-Meteo website](https://open-meteo.com).
-- A forecast is only as precise as the weather model available for the chosen location, so accuracy varies from place to place.
-- New data arrives every 30 minutes, so the current conditions are not real-time.
+- Open-Meteo 对开源和非商业用途免费。商业用途请参阅 [Open-Meteo 网站](https://open-meteo.com)。
+- 预报的精度取决于所选位置可用的天气模型，因此准确度因地点而异。
+- 新数据每 30 分钟到达一次，因此当前天气状况并非实时。
 
-## Troubleshooting
+## 故障排除
 
-### The weather entity shows as unavailable
+### 天气实体显示为不可用
 
-Open-Meteo is an online service. If the weather entity becomes unavailable, check that your Home Assistant instance can reach the internet. The entity recovers on its own once Open-Meteo is reachable again and the next update succeeds.
+Open-Meteo 是一项在线服务。如果天气实体变为不可用，请检查您的 Home Assistant 实例是否可以访问互联网。一旦 Open-Meteo 重新可访问且下一次更新成功，实体会自行恢复。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

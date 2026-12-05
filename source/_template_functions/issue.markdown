@@ -1,7 +1,7 @@
 ---
-title: "Get a specific repair issue: issue"
+title: "获取特定的修复问题：issue"
 function_name: "issue"
-description: "Returns a specific repair issue by domain and issue ID, or None if it does not exist."
+description: "按集成域和问题 ID 返回特定修复问题；如果不存在，则返回 None。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - issues
 ---
 
-The `issue` template function looks up a specific repair issue by its domain and issue ID. Repair issues are problems that Home Assistant has detected and flagged for your attention. This function returns the issue as a dictionary if it exists, or `None` if no such issue is found.
+`issue` 模板函数按集成域和问题 ID 查找特定修复问题。修复问题是 Home Assistant 检测到并标记出来供你注意的问题。如果该问题存在，此函数会以字典形式返回该问题；如果未找到此类问题，则返回 `None`。
 
-This is useful when you want to check whether a specific known issue is currently present. For example, you might want to monitor whether a particular integration has a configuration problem, display the status of a specific repair on your dashboard, or trigger an {% term automation %} only when a specific issue is present.
+当你想要检查某个特定的已知问题当前是否存在时，这会很有用。例如，你可能想监控某个特定集成是否存在配置问题、在仪表盘上显示某个特定修复的状态，或仅当某个特定问题存在时才触发 {% term automation %}。
 
 {% include template_functions/usage.md %}
 
@@ -40,39 +40,39 @@ issue(
 ) -> dict[str, Any] | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 domain:
   description: >
-    The integration domain that created the issue (for example, `hue`, `zwave_js`, or `mqtt`).
+    创建该问题的集成域（例如 `hue`、`zwave_js` 或 `mqtt`）。
   required: true
   type: string
 issue_id:
   description: >
-    The unique identifier for the specific issue within the domain.
+    该域中特定问题的唯一标识符。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Issue details
+## 问题详情
 
-Every returned issue contains these keys:
+每个返回的问题都包含以下键：
 
-- `domain`: The integration that created the issue.
-- `issue_id`: The unique identifier for the issue within the domain.
-- `created`: When the issue was first raised, as an ISO 8601 timestamp string.
-- `dismissed_version`: The Home Assistant version in which you ignored the issue, or `None` if you haven't ignored it.
-- `config_entry_id`: The ID of the integration entry that raised the issue, or `None` if the issue isn't tied to an entry.
-- `is_persistent`: Whether Home Assistant keeps the issue across restarts.
+- `domain`：创建该问题的集成。
+- `issue_id`：该问题在其域中的唯一标识符。
+- `created`：问题首次出现的时间，采用 ISO 8601 时间戳字符串。
+- `dismissed_version`：你忽略该问题时所处的 Home Assistant 版本；如果尚未忽略，则为 `None`。
+- `config_entry_id`：提出该问题的集成条目 ID；如果该问题未关联条目，则为 `None`。
+- `is_persistent`：Home Assistant 是否在重启后保留该问题。
 
-Most issues are not persistent. Only persistent issues (where `is_persistent` is `true`) also include details like `severity`, `translation_key`, `translation_placeholders`, `learn_more_url`, and `breaks_in_ha_version`. When `severity` is present, it is `critical`, `error`, or `warning`. {% my repairs title="**Settings** > **System** > **Repairs**" %} shows a severity for every issue, but templates only get `severity` for persistent issues.
+大多数问题不是持久性的。只有持久性问题（`is_persistent` 为 `true`）才会额外包含 `severity`、`translation_key`、`translation_placeholders`、`learn_more_url` 和 `breaks_in_ha_version` 等详细信息。当存在 `severity` 时，其值为 `critical`、`error` 或 `warning`。{% my repairs title="**Settings** > **System** > **Repairs**" %} 会为每个问题显示严重性，但模板仅对持久性问题提供 `severity`。
 
-## Checking if an issue exists
+## 检查问题是否存在
 
-Since the function returns `None` when the issue is not found, you can use it directly in conditions.
+由于未找到问题时该函数返回 `None`，因此可以直接在条件中使用它。
 
 {% example %}
 template: |
@@ -81,26 +81,26 @@ template: |
   {% else %}
     No backup issue
   {% endif %}
-title: Check for a specific issue
+title: 检查特定问题
 type: string
 output: "Backup issue found"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Returns `None` when the issue does not exist, so checks like `if issue(...)` work directly.
-- Issues you ignored are returned too. An ignored issue has a `dismissed_version`, so check that key if you only care about issues you haven't ignored.
-- Issues from integration entries you disabled are returned too, even though [`issues`](/template-functions/issues/) leaves them out.
-- After a restart, this function can return an issue from before the restart that the integration hasn't reported again yet.
-- Details like `severity` are only available for persistent issues. Check that a key exists before you use it.
+- 当问题不存在时返回 `None`，因此像 `if issue(...)` 这样的检查可直接生效。
+- 你忽略的问题也会返回。被忽略的问题会有 `dismissed_version`，因此如果你只关心尚未忽略的问题，请检查该键。
+- 你已禁用的集成条目中的问题也会返回，即使 [`issues`](/template-functions/issues/) 会将它们排除在外。
+- 重启后，该函数可能返回重启前存在、但集成尚未再次上报的问题。
+- 诸如 `severity` 之类的详细信息仅适用于持久性问题。使用某个键之前，请先检查它是否存在。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Show whether an issue is ignored
+### 显示问题是否被忽略
 
-Look up a specific issue and show whether you ignored it.
+查找特定问题并显示你是否忽略了它。
 
 {% example %}
 template: |
@@ -116,9 +116,9 @@ type: string
 output: "Backup issue is open"
 {% endexample %}
 
-### Conditional notification based on issue
+### 基于问题发送条件通知
 
-Send a notification only when a specific repair issue exists and you haven't ignored it.
+仅当特定修复问题存在且你尚未忽略它时，才发送通知。
 
 {% example %}
 action: |

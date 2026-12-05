@@ -1,10 +1,9 @@
 ---
-description: How to integrate Notion kits within Home Assistant.
+description: 如何在 Home Assistant 中集成 Notion 套件。
 ha_release: 0.96
 ha_domain: notion
 ---
 
-The **Notion** {% term integration %} retrieves data from [Notion](https://getnotion.com) wireless
-home monitoring sensor kits.
+**Notion** {% term integration %} 集成可从 [Notion](https://getnotion.com) 无线家庭监控传感器套件中获取数据。
 
 {% include integrations/config_flow.md %}

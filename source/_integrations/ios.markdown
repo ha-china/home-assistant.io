@@ -1,9 +1,9 @@
 ---
-description: Instructions on how to use the iOS companion app with Home Assistant.
+description: 关于如何在 Home Assistant 中使用 iOS 伴侣应用的说明。
 ha_release: 0.31
 ha_domain: ios
 ---
 
-The **Home Assistant iOS** {% term integration %} is used by the Home Assistant Companion App for iOS to store and provide settings for [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications) and [actions](https://companion.home-assistant.io/docs/core/actions). Both of these can also be configured for a single device within the app, in which case the `ios` integration is not required.
+**Home Assistant iOS** {% term integration %} 由适用于 iOS 的 Home Assistant 伴侣应用（Companion App）使用，用于存储和提供[可操作通知](https://companion.home-assistant.io/docs/notifications/actionable-notifications)和[动作](https://companion.home-assistant.io/docs/core/actions)的设置。这两项功能也可以在应用内针对单个设备进行配置，此时则不需要 `ios` 集成。
 
-For further details please check the [Companion App Documentation Site](https://companion.home-assistant.io).
+更多详细信息，请查阅[伴侣应用文档站点](https://companion.home-assistant.io)。

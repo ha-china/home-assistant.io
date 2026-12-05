@@ -1,94 +1,94 @@
 ---
-description: Support for Rehlko devices (formerly Oncue and Kohler Energy)
+description: 支持Rehlko设备（前身为Oncue和Kohler Energy）
 ha_release: 2025.5
 ha_domain: rehlko
 ---
 
-The **Rehlko** (formerly Kohler Energy Management) {% term integration %} allows you to monitor the status of your [enabled Kohler generator](https://www.kohlerhomeenergy.rehlko.com/kohler-energy-management-app) through Home Assistant. This integration replaces the legacy Oncue integration.
+**Rehlko**（前身为Kohler Energy Management）{% term integration %}允许您通过Home Assistant监控[已启用的Kohler发电机](https://www.kohlerhomeenergy.rehlko.com/kohler-energy-management-app)的状态。此集成取代了旧版Oncue集成。
 
 {% include integrations/config_flow.md %}
 
-## Required manual input
+## 必需的手动输入
 
-To configure a Rehlko (Kohler Energy Management) account, enter the following information:
+要配置Rehlko（Kohler Energy Management）账户，请输入以下信息：
 
 {% configuration_basic %}
 
 email:
-  description: "The email used to log in to the Rehlko (Kohler Energy Management) application."
+  description: "用于登录Rehlko（Kohler Energy Management）应用程序的电子邮箱。"
 password:
-  description: "The password used to log in to the Rehlko (Kohler Energy Management) application."
+  description: "用于登录Rehlko（Kohler Energy Management）应用程序的密码。"
 
 {% endconfiguration_basic %}
 
-The integration uses your generator's name as the device name and within your entity names. To change this name, it is recommended to do so in the Kohler app before configuring the integration.
+该集成使用您的发电机名称作为设备名称，并将其用于实体名称中。若要更改此名称，建议在配置集成之前先在Kohler应用程序中进行更改。
 
-## Binary sensors
+## 二进制传感器
 
-This integration provides the following binary sensors to help you keep track of your generator's key states:
+此集成提供以下二进制传感器，帮助您跟踪发电机的关键状态：
 
-- **Auto run**  
-  Lets you know if your generator will automatically start when there is a power outage.
+- **Auto run（自动运行）**  
+  让您了解停电时发电机是否会自动启动。
 
-- **Connectivity**  
-  Shows whether your generator is currently connected to the Rehlko cloud.
+- **Connectivity（连接状态）**  
+  显示您的发电机当前是否已连接到Rehlko云。
 
-- **Oil pressure**  
-  Monitors the oil pressure sensor. If this sensor is *on*, it means there is a problem with the oil pressure.
+- **Oil pressure（机油压力）**  
+  监控机油压力传感器。如果此传感器为*开启*状态，则表示机油压力存在问题。
 
-- **Load shed**  
-  Monitors load shedding status for managed loads. If this sensor is *on*, it means the load is being shed. Generators can manage up to 6 loads. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Load shed（负载削减）**  
+  监控受管负载的削减状态。如果此传感器为*开启*状态，则表示负载正在被削减。发电机最多可管理6个负载。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## Sensors
+## 传感器
 
-The sensors exposed by this integration depend on the specific instrumentation installed on your generator and transfer switch. Sensor availability can vary significantly—even between units of the same model.
+此集成提供的传感器取决于您的发电机和转换开关上安装的具体仪表设备。传感器的可用性可能差异很大——即使是同一型号的设备之间也是如此。
 
-### Status sensors
+### 状态传感器
 
-Status sensors provide information about the overall state of the generator.
+状态传感器提供发电机整体状态的信息。
 
-> **Note:** This list of values is not complete. If you observe new values, please report them by opening an issue.
+> **注意：** 此值列表并不完整。如果您观察到新的值，请通过提交issue进行报告。
 
-#### Generator status
+#### 发电机状态
 
-Provides the overall status of the generator.
+提供发电机的整体状态。
 
-|  Value                              | Description                     |
+|  值                              | 描述                     |
 |--------------------------------------|---------------------------------|
-| `ReadyToRun` | Generator is ready to run in case of a power outage. |
-| `Running` | Generator is running. |
-| `RunningExercise` | Generator is currently running its exercise program. |
-| `Shutdown` | Generator is shut down due to a failure and **will not** run in case of a power outage. |
-| `SwitchStateOff` | Generator is turned off and **will not** run in case of a power outage. |
+| `ReadyToRun` | 发电机已就绪，可在停电时运行。 |
+| `Running` | 发电机正在运行。 |
+| `RunningExercise` | 发电机当前正在运行其锻炼程序。 |
+| `Shutdown` | 发电机因故障已停机，停电时**不会**运行。 |
+| `SwitchStateOff` | 发电机已关闭，停电时**不会**运行。 |
 
-#### Engine state
+#### 发动机状态
 
-Provides the detailed engine state.
+提供详细的发动机状态。
 
-|  Value                            | Description                     |
+|  值                            | 描述                     |
 |--------------------------------------|---------------------------------|
-| `CrankOn` | Generator is currently cranking and trying to start up. |
-| `Off` | Generator is turned off and **will not** run in case of a power outage. |
-| `Running` | Generator is running. |
-| `Standby` | Generator is ready to run in case of a power outage. |
-| `Stopping` | Generator is stopping. |
-| `PerformingFullSpeedDiagnostics` | Generator is running full speed diagnostics. |
-| `PerformingUnloadedFullSpeedExercise` | Generator is running full speed exercise. |
-| `PerformingVariableSpeedExercise` | Generator is running variable speed exercise. |
+| `CrankOn` | 发电机当前正在启动并尝试启动。 |
+| `Off` | 发电机已关闭，停电时**不会**运行。 |
+| `Running` | 发电机正在运行。 |
+| `Standby` | 发电机已就绪，可在停电时运行。 |
+| `Stopping` | 发电机正在停止。 |
+| `PerformingFullSpeedDiagnostics` | 发电机正在运行全速诊断。 |
+| `PerformingUnloadedFullSpeedExercise` | 发电机正在运行无负载全速锻炼。 |
+| `PerformingVariableSpeedExercise` | 发电机正在运行变速锻炼。 |
 
-#### Power source
+#### 电源来源
 
-Provides an indication of power source for the home.
+提供家庭电源来源的指示。
 
-|  Value                            | Description                     |
+|  值                            | 描述                     |
 |--------------------------------------|---------------------------------|
-| `Generator` | Generator is providing power to the home. |
-| `Utility` | Utility power is providing power to the home. |
+| `Generator` | 发电机正在为家庭供电。 |
+| `Utility` | 公用电网正在为家庭供电。 |
 
 
-## Tested generators
+## 已测试的发电机
 
-These are the generator models that have been tested:
+以下是已测试的发电机型号：
 
 - [38RCLB](https://resources.kohler.com/power/kohler/residential/pdf/tp6908.pdf)
 - [26RCA](https://www.kohlerhomeenergy.rehlko.com/products/home+generators/26rca)
@@ -97,12 +97,12 @@ These are the generator models that have been tested:
 - [14RESA](https://www.kohler.com/content/dam/kohler-com-NA/Lifestyle/PDF/PDF-tp6803.pdf)
 - [30RCL](https://www.kohlerhomeenergy.rehlko.com/products/home+generators/30rcla)
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Rehlko cloud every 10 minutes.
+该集成每10分钟{% term polling 轮询 %}一次Rehlko云。
 
-## Removing the integration
+## 移除集成
 
-This integration follows the standard integration removal process; no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

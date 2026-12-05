@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to set up the LiteJet hub, Centralite Elegance or Centralite Jetstream within Home Assistant.
+description: 在 Home Assistant 中设置 LiteJet 主机、Centralite Elegance 或 Centralite Jetstream 的说明。
 ha_release: 0.32
 ha_domain: litejet
 ---
 
-LiteJet is a centralized lighting system that predates most home automation technology. All lights and wall switches are wired to a central panel. This central panel has a serial port interface that allows a computer to control the system via LiteJet's third party protocol. Home Assistant integrates the LiteJet 3rd party protocol and allows you to get the status and control the connected lights. This integration also supports the Centralite Elegance and Centralite Jetstream.
+LiteJet 是一种集中式照明系统，其诞生早于大多数家庭自动化技术。所有灯具和墙壁开关都连接到一个中央面板。该中央面板具有串口接口，允许计算机通过 LiteJet 的第三方协议控制系统。Home Assistant 集成了 LiteJet 第三方协议，让您能够获取已连接灯具的状态并对其进行控制。此集成还支持 Centralite Elegance 和 Centralite Jetstream。
 
-## Prerequisites
+## 前提条件
 
-Your LiteJet MCP should be configured for 19.2 K baud, 8 data bits, 1 stop bit, no parity, and to transmit a 'CR' after each response. These settings can be configured using the LiteJet programming software from the [Dragon Technologies](https://www.dragontechinc.com/) Programming page. Connect the LiteJet's RS232-2 port to your computer.
+您的 LiteJet MCP 应配置为 19.2 K 波特率、8 个数据位、1 个停止位、无奇偶校验，并在每次响应后发送一个 'CR'。这些设置可以使用 [Dragon Technologies](https://www.dragontechinc.com/) 编程页面上的 LiteJet 编程软件进行配置。将 LiteJet 的 RS232-2 端口连接到您的计算机。
 
 {% include integrations/config_flow.md %}
 
-By default only light entities will be enabled. Scene and switch entities can be individually enabled on the integration's entity list page.
+默认情况下仅启用灯光实体。场景和开关实体可以在集成的实体列表页面中单独启用。
 
-### Trigger
+### 触发器
 
-LiteJet switches can be used as triggers to allow those buttons to behave differently based on hold time. For example, automation can distinguish quick tap versus long hold.
+LiteJet 开关可以用作触发器，让这些按钮根据按住的时间表现出不同的行为。例如，自动化可以区分快速点按和长按。
 
-- **platform** (*Required*): Must be 'litejet'.
-- **number** (*Required*): The switch number to be monitored.
-- **held_more_than** (*Optional*): The minimum time the switch must be held before the trigger can activate.
-- **held_less_than** (*Optional*): The maximum time the switch can be held for the trigger to activate.
+- **platform**（*必填*）：必须为 'litejet'。
+- **number**（*必填*）：要监控的开关编号。
+- **held_more_than**（*可选*）：触发器激活前开关必须被按住的最短时间。
+- **held_less_than**（*可选*）：触发器激活时开关最多可被按住的时间。
 
-The trigger will activate at the earliest moment both `held_more_than` and `held_less_than` are known to be satisfied. If neither are specified, the trigger activates the moment the switch is pressed. If only `held_more_than` is specified, the trigger will activate the moment the switch has been held down at least that time. If `held_less_than` specified, the trigger can only activate when the switch is released.
+触发器将在已知 `held_more_than` 和 `held_less_than` 两个条件都满足的最早时刻激活。如果两者都未指定，触发器会在开关被按下的那一刻激活。如果只指定了 `held_more_than`，触发器会在开关被按住至少该时间的那一刻激活。如果指定了 `held_less_than`，则触发器只能在开关被释放时激活。
 
 ```yaml
 automation:

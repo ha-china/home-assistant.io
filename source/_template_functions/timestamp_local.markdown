@@ -1,7 +1,7 @@
 ---
-title: "Format timestamp as local time: timestamp_local"
+title: "将时间戳格式化为本地时间：timestamp_local"
 function_name: "timestamp_local"
-description: "Formats a UNIX timestamp as a local datetime string."
+description: "将 UNIX 时间戳格式化为本地日期时间字符串。"
 available_as:
   - filter
 category: datetime
@@ -15,13 +15,13 @@ related_functions:
   - as_local
 ---
 
-The `timestamp_local` filter formats a UNIX timestamp as a datetime string in your local time zone. It returns the date and time in the standard ISO-like format, automatically converting from UTC to the time zone configured in Home Assistant.
+`timestamp_local` 过滤器将 UNIX 时间戳格式化为本地时区的日期时间字符串。它以标准的类 ISO 格式返回日期和时间，并自动从 UTC 转换为 Home Assistant 中配置的时区。
 
-This is a quick way to turn a UNIX timestamp into a readable local date and time without needing to specify a format string. If you need a custom format, use [`timestamp_custom`](/template-functions/timestamp_custom/) instead. If you want the UTC representation, use [`timestamp_utc`](/template-functions/timestamp_utc/). This filter is particularly useful for displaying sensor attributes or API responses that provide times as UNIX timestamps.
+这是一种无需指定格式字符串即可将 UNIX 时间戳转换为可读的本地日期和时间的快捷方式。如果需要自定义格式，请改用 [`timestamp_custom`](/template-functions/timestamp_custom/)。如果需要 UTC 表示形式，请使用 [`timestamp_utc`](/template-functions/timestamp_utc/)。此过滤器对于显示以 UNIX 时间戳形式提供时间的传感器属性或 API 响应特别有用。
 
 {% include template_functions/usage.md %}
 
-The examples use a time zone of UTC+1.
+示例使用的时区为 UTC+1。
 
 {% template_function_usage %}
 filter: '{{ 1710510600 | timestamp_local }}'
@@ -37,21 +37,21 @@ value | timestamp_local(
 ) -> str | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 default:
   description: >
-    The value to return if the formatting fails, such as `"unknown"`. If you leave out `default` and the formatting fails, `timestamp_local` raises an error and the template fails.
+    格式化失败时返回的值，例如 `"unknown"`。如果省略 `default` 且格式化失败，`timestamp_local` 将引发错误，模板也会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input might not be a valid timestamp, provide a default to avoid errors. `float(none)` turns invalid text into `none`, so the default is used.
+如果输入可能不是有效的时间戳，请提供默认值以避免错误。`float(none)` 会将无效文本转换为 `none`，因此会使用默认值。
 
 {% example %}
 template: '{{ "invalid" | float(none) | timestamp_local(default="unknown") }}'
@@ -59,20 +59,20 @@ type: string
 output: "unknown"
 {% endexample %}
 
-## Good to know
+## 需要了解的内容
 
-- The input must be a UNIX timestamp (a number of seconds). Pass a datetime object through [`as_timestamp`](/template-functions/as_timestamp/) first.
-- The result is a string, not a datetime object. To do datetime math, use [`as_local`](/template-functions/as_local/) instead.
-- The input must be a number, not text. A numeric string such as `"1700000000"` fails too. Convert states with [`float`](/template-functions/float/) or [`int`](/template-functions/int/) first.
-- Without a `default`, the filter raises an error if the input isn't a number.
+- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换。
+- 结果是字符串，而不是日期时间对象。要进行日期时间运算，请改用 [`as_local`](/template-functions/as_local/)。
+- 输入必须是数字，而不是文本。诸如 `"1700000000"` 之类的数字字符串也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 如果没有 `default`，当输入不是数字时，过滤器会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display a sensor's last changed time
+### 显示传感器的最后变更时间
 
-Convert the last changed timestamp of an entity to a readable local time string.
+将实体的最后变更时间戳转换为可读的本地时间字符串。
 
 {% example %}
 template: |
@@ -81,9 +81,9 @@ type: string
 output: "2024-03-15T14:30:00+01:00"
 {% endexample %}
 
-### Show the current time as a formatted string
+### 将当前时间显示为格式化字符串
 
-Convert the current UNIX timestamp to a local datetime string.
+将当前 UNIX 时间戳转换为本地日期时间字符串。
 
 {% example %}
 template: '{{ as_timestamp(now()) | timestamp_local }}'
@@ -91,9 +91,9 @@ type: string
 output: "2024-03-15T14:30:00+01:00"
 {% endexample %}
 
-### Use in a notification
+### 在通知中使用
 
-Include a formatted local timestamp in a {% term notification %} message.
+在 {% term notification %} 消息中包含格式化的本地时间戳。
 
 {% example %}
 action: |

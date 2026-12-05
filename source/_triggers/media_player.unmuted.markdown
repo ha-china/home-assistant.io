@@ -1,48 +1,48 @@
 ---
-title: "Media player unmuted"
+title: "媒体播放器取消静音"
 trigger: media_player.unmuted
 domain: media_player
-description: "Triggers when one or more media players are unmuted."
+description: "当一个或多个媒体播放器取消静音时触发。"
 related_triggers:
   - media_player.muted
   - media_player.started_playing
 ---
 
-The **Media player unmuted** trigger fires when a media player stops being muted. Use it when you want Home Assistant to react as soon as sound is available again.
+当媒体播放器停止静音时，**媒体播放器取消静音**（Media player unmuted）触发器会被触发。当你希望 Home Assistant 在声音恢复可用时立即做出反应，可以使用它。
 
-Use **Media player unmuted** to restore lighting, resume a routine that depends on audio, or send a notification when a shared media player is ready to play sound again.
+使用**媒体播放器取消静音**来恢复灯光、继续依赖音频的日常流程，或在共享媒体播放器准备好再次播放声音时发送通知。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player unmuted** in an automation:
+要在自动化中使用**媒体播放器取消静音**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player unmuted**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long the media player must stay unmuted before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择要关注的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择**媒体播放器取消静音**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认为**每个**。
+7. 在**至少持续**下，输入触发器触发前媒体播放器必须保持取消静音的时长。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - **Each**: Fires every time any targeted media player is unmuted (default).
-    - **First**: Fires when the first targeted media player is unmuted.
-    - **All**: Fires when every targeted media player is unmuted.
+    - **每个**：任意一个目标媒体播放器取消静音时都会触发（默认）。
+    - **第一个**：第一个目标媒体播放器取消静音时触发。
+    - **全部**：所有目标媒体播放器都取消静音时触发。
   required: false
 For at least:
-  description: How long the media player must stay unmuted before the trigger fires. The default is `0` (fires immediately).
+  description: 触发器触发前媒体播放器必须保持取消静音的时长。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.unmuted`. A basic example looks like this:
+在 YAML 中，此触发器写作 `media_player.unmuted`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.office_speaker
 {% endexample %}
 
-This fires when the office speaker becomes unmuted.
+当办公室音箱取消静音时触发。
 
-To wait until all targeted media players have stayed unmuted for 1 minute:
+要等待所有目标媒体播放器保持取消静音 1 分钟后才触发：
 
 {% example %}
 trigger: |
@@ -65,21 +65,21 @@ trigger: |
     for: "00:01:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - `each` (default): fires every time any targeted media player is unmuted.
-    - `first`: fires when the first targeted media player is unmuted.
-    - `all`: fires when every targeted media player is unmuted.
+    - `each`（默认）：任意一个目标媒体播放器取消静音时都会触发。
+    - `first`：第一个目标媒体播放器取消静音时触发。
+    - `all`：所有目标媒体播放器都取消静音时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the media player must stay unmuted before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 触发器触发前媒体播放器必须保持取消静音的时长。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,24 +89,24 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger works when the media player reports that it is no longer muted.
-- Media players that are `unavailable` or `unknown` do not count as unmuted until they report a supported state again.
-- If you want to react when sound is silenced, use [Media player muted](/triggers/media_player.muted/).
+- 此触发器在媒体播放器报告其不再静音时生效。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器，在重新报告受支持的状态之前，不会被视为已取消静音。
+- 如果你想在声音被静音时做出反应，请使用[媒体播放器静音](/triggers/media_player.muted/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off a status light when sound returns
+### 自动化：声音恢复时关闭状态灯
 
-When the office speaker is unmuted, turn off the desk light that shows a muted status.
+当办公室音箱取消静音时，关闭显示静音状态的桌面灯。
 
-- **Trigger**: Media player unmuted
-  - **Target**: Office speaker
-- **Action**: Turn off light
-  - **Target**: Desk light
+- **触发器**：媒体播放器取消静音
+  - **目标**：办公室音箱
+- **动作**：关闭灯
+  - **目标**：桌面灯
 
 {% details "YAML example for clearing a mute status light" %}
 
@@ -125,14 +125,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: resume a fan when the TV is no longer muted
+### 自动化：电视不再静音时恢复风扇
 
-When the living room TV is unmuted again, turn the fan plug back on.
+当客厅电视再次取消静音时，重新打开风扇插座。
 
-- **Trigger**: Media player unmuted
-  - **Target**: Living room TV
-- **Action**: Turn on switch
-  - **Target**: Fan plug
+- **触发器**：媒体播放器取消静音
+  - **目标**：客厅电视
+- **动作**：打开开关
+  - **目标**：风扇插座
 
 {% details "YAML example for restoring a fan when sound returns" %}
 

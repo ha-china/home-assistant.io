@@ -1,7 +1,7 @@
 ---
-title: "Test if integer: integer"
+title: "测试是否为整数：integer"
 function_name: "integer"
-description: "Tests whether a value is an integer type."
+description: "测试某个值是否为整数类型。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `integer` test checks whether a value is an integer. It returns `true` if the value is of integer type and `false` for any other type, including floats and strings that contain numeric characters.
+`integer` 测试用于检查某个值是否为整数。如果该值为整数类型则返回 `true`，对于任何其他类型则返回 `false`，包括浮点数以及包含数字字符的字符串。
 
-This test is useful when you need to verify that a value is specifically an integer rather than a float or string. For example, some {% term entity %} attributes return integers for discrete counts (like the number of connected devices) while others return floats for measurements. This test lets you confirm the type before proceeding with type-specific logic.
+当你需要确认某个值明确为整数而非浮点数或字符串时，此测试非常有用。例如，某些 {% term entity %} 属性对于离散计数（如已连接设备的数量）会返回整数，而其他属性对于测量值则返回浮点数。此测试可让你在继续进行类型特定逻辑之前确认类型。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ integer(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+可以向此测试提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is of integer type.
+    要测试的值。如果该值为整数类型则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Booleans do not pass this test. `true` and `false` return `false`.
-- Numeric strings like `"42"` do not pass. Convert with [`int`](/template-functions/int/) first. To check whether text contains a number, use the [`is_number`](/template-functions/is_number/) test.
+- 布尔值无法通过此测试。`true` 和 `false` 均返回 `false`。
+- 像 `"42"` 这样的数字字符串无法通过。请先使用 [`int`](/template-functions/int/) 进行转换。如需检查文本是否包含数字，请使用 [`is_number`](/template-functions/is_number/) 测试。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish integer from float
+### 区分整数与浮点数
 
-Check whether a numeric value is specifically an integer.
+检查某个数值是否明确为整数。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Validate before integer operations
+### 在整数运算前进行验证
 
-Ensure a value is an integer before using it in an operation that requires whole numbers.
+在使用某个值进行需要整数的运算之前，确保该值为整数。
 
 {% example %}
 template: |

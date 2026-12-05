@@ -1,7 +1,7 @@
 ---
-title: "Randomly shuffle a list: shuffle"
+title: "随机打乱列表：shuffle"
 function_name: "shuffle"
-description: "Randomly shuffles the items in a list."
+description: "随机打乱列表中的项目顺序。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - set
 ---
 
-The `shuffle` template function takes a list and returns a new list with the items in a random order. Every time it is evaluated, the order can be different, giving you a way to introduce randomness into your {% term templates %}.
+`shuffle` 模板函数接收一个列表，并返回一个项目顺序随机排列的新列表。每次求值时，顺序都可能不同，这为您在 {% term templates %} 中引入随机性提供了一种方式。
 
-This is useful when you want to pick a random item from a collection or display things in a random order. For example, you might shuffle a list of greetings to get a different welcome message each time, randomize the order of {% term automations %} to stagger their execution, or select a random playlist. You can also pass a `seed` value to get a reproducible shuffle, which can be helpful for testing or when you want the same random order for a given input.
+当您想从集合中随机选取一个项目，或以随机顺序显示内容时，这非常有用。例如，您可以打乱一组问候语列表，以便每次获得不同的欢迎消息；随机化 {% term automations %} 的顺序以错开它们的执行时间；或者随机选择一个播放列表。您还可以传入一个 `seed` 值来获得可复现的打乱结果，这在测试时或希望对给定输入获得相同随机顺序时很有帮助。
 
 {% include template_functions/usage.md %}
 
@@ -40,26 +40,26 @@ shuffle(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The list of items to shuffle. Can be provided as a list or as multiple separate arguments.
+    要打乱顺序的项目列表。可以作为列表提供，也可以作为多个独立的参数提供。
   required: true
   type: list
 seed:
   description: >
-    An optional seed value for reproducible shuffling. When the same seed is used, the same order is produced every time.
+    可选的种子值，用于可复现的打乱。使用相同的种子时，每次都会产生相同的顺序。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Reproducible shuffle with a seed
+## 使用种子实现可复现的打乱
 
-Pass a seed to get the same shuffled order each time. This is useful for testing or when you want consistent randomization based on a known value.
+传入一个种子以每次获得相同的打乱顺序。这在测试时，或者当您希望基于某个已知值获得一致的随机化结果时非常有用。
 
 {% example %}
 template: '{{ shuffle(["a", "b", "c", "d"], seed="fixed") }}'
@@ -67,18 +67,18 @@ type: list
 output: '["b", "d", "a", "c"]'
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- A new random order is returned each time the template renders. Template entities using `shuffle` re-evaluate and change often.
-- Pass a `seed` to get a reproducible order, which is useful for testing or stable randomness tied to a date.
+- 每次模板渲染时都会返回一个新的随机顺序。使用 `shuffle` 的模板实体（entity）会经常重新求值并发生变化。
+- 传入一个 `seed` 可以获得可复现的顺序，这对于测试或需要与日期绑定的稳定随机性非常有用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Pick a random greeting
+### 随机选择一条问候语
 
-Shuffle a list and take the first item to select a random value.
+打乱一个列表并取第一个项目，以随机选择一个值。
 
 {% example %}
 template: |
@@ -87,9 +87,9 @@ type: string
 output: "Welcome!"
 {% endexample %}
 
-### Shuffle individual arguments
+### 打乱独立的参数
 
-You can also pass items as separate arguments instead of a list.
+您也可以将项目作为独立的参数传入，而不是作为列表传入。
 
 {% example %}
 template: '{{ shuffle("red", "green", "blue") }}'

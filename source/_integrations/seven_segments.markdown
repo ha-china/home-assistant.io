@@ -1,18 +1,18 @@
 ---
-description: Instructions on how to use OCR for seven segments displays into Home Assistant.
+description: 如何在 Home Assistant 中使用 OCR 识别七段数码管显示的说明。
 ha_release: 0.45
 og_image: /images/screenshots/ssocr.png
 ha_domain: seven_segments
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Seven Segments OCR** {% term integration %} allows you to read physical seven segments displays through Home Assistant. [`ssocr`](https://www.unix-ag.uni-kl.de/~auerswal/ssocr/) is used to extract the value shown on the display which is observed by a [camera](/integrations/camera/).
+**七段数码管 OCR** {% term integration %} 允许你通过 Home Assistant 读取物理七段数码管显示屏。使用 [`ssocr`](https://www.unix-ag.uni-kl.de/~auerswal/ssocr/) 提取由[摄像头](/integrations/camera/)观察到的显示屏上显示的值。
 
-## Configuration
+## 配置
 
-To enable the OCR of a seven segment display in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中启用七段数码管显示屏的 OCR，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,73 +25,73 @@ image_processing:
 
 {% configuration %}
 ssocr_bin:
-  description: The command line tool `ssocr`. Set it if you use a different name for the executable.
+  description: 命令行工具 `ssocr`。如果你对可执行文件使用了不同的名称，请设置此项。
   required: false
   default: ssocr
   type: string
 x_position:
-  description: X coordinate of the upper left corner of the area to crop.
+  description: 要裁剪区域左上角的 X 坐标。
   required: false
   default: 0
   type: integer
 y_position:
-  description: Y coordinate of the upper left corner of the area to crop.
+  description: 要裁剪区域左上角的 Y 坐标。
   required: false
   default: 0
   type: integer
 height:
-  description: Height of the area to crop.
+  description: 要裁剪区域的高度。
   required: false
   default: 0
   type: integer
 width:
-  description: Width of the area to crop.
+  description: 要裁剪区域的宽度。
   required: false
   default: 0
   type: integer
 rotate:
-  description: Rotation of the image.
+  description: 图像的旋转角度。
   required: false
   default: 0
   type: integer
 threshold:
-  description: Threshold for the difference between the digits and the background.
+  description: 数字与背景之间差异的阈值。
   required: false
   default: 0
   type: integer
 digits:
-  description: Number of digits in the display.
+  description: 显示屏中的数字位数。
   required: false
   default: -1
   type: integer
 extra_arguments:
-  description: Other arguments to use. Like `-D`, `dilation`, `erosion`, `greyscale`, or `make_mono`.
+  description: 要使用的其他参数。例如 `-D`、`dilation`、`erosion`、`greyscale` 或 `make_mono`。
   required: false
   type: string
 source:
-  description: List of image sources.
+  description: 图像源列表。
   required: true
   type: list
   keys:
     entity_id:
-      description: A camera entity id to get picture from.
+      description: 用于获取图像的摄像头实体 ID。
       required: true
       type: string
     name:
-      description: This parameter allows you to override the name of your `image_processing` entity.
+      description: 此参数允许你覆盖 `image_processing` 实体的名称。
       required: false
       type: string
 {% endconfiguration %}
 
-### Setup process
+### 设置过程
 
-It's suggested that the first attempt to determine the needed parameters is using `ssocr` directly. This may require a couple of iterations to get the result
+建议首次确定所需参数时直接使用 `ssocr`。这可能需要经过几次迭代才能得到结果
 
 ```bash
 ssocr -D erosion crop 390 250 490 280 -t 20 -d 4 seven-seg.png
 ```
 
-This would lead to the following entry for the {% term "`configuration.yaml`" %} file:
+这将导致 {% term "`configuration.yaml`" %} 文件中出现以下条目：
 
 ```yaml
 camera:
@@ -114,7 +114,7 @@ image_processing:
   <img src='/images/screenshots/ssocr.png' />
 </p>
 
-With the help of a [template sensor](/integrations/template), the value can be shown as badge.
+借助[模板传感器](/integrations/template)，该值可以作为徽章显示。
 
 ```yaml
 # Example configuration.yaml entry

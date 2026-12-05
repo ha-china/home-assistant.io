@@ -1,8 +1,8 @@
 ---
-title: "Battery level"
+title: "电池电量"
 condition: battery.is_level
 domain: battery
-description: "Tests if a battery level is above a threshold, below a threshold, or in a range of values."
+description: "测试电池电量是否高于阈值、低于阈值或处于某个数值范围内。"
 related_conditions:
   - battery.is_charging
   - battery.is_not_charging
@@ -10,48 +10,48 @@ related_conditions:
   - battery.is_not_low
 ---
 
-The **Battery level** condition passes when a battery reading meets a threshold you define. You can check that a battery is above, below, or within a specific percentage range. Use it to run an automation only when a device still has enough charge, or only when its battery is getting low enough to need attention.
+当电池读数满足你定义的阈值时，**电池电量**条件会通过。你可以检查电池是否高于、低于或处于特定百分比范围内。用它来仅在设备仍有足够电量时运行自动化，或仅在电池电量低到需要关注时才运行自动化。
 
-For a visual overview of all battery statuses, open the {% my maintenance title="**Maintenance** dashboard" %}.
+要直观查看所有电池状态，请打开 {% my maintenance title="**Maintenance** dashboard" %}。
 
 {% include conditions/ui_header.md %}
 
-To use **Battery level** in an automation:
+要在自动化中使用**电池电量**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your battery-powered device is in (like your hallway or garden). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Battery level**.
-6. Under **Threshold type**, set the battery level the condition checks against:
-   1. Pick whether the reading must be **Above**, **Below**, **In range**, or **Outside range** of the threshold.
-   2. Select **Number** or **Entity**:
-      - **Number**: Enter a fixed percentage directly, for example `20` for 20%. For **In range** or **Outside range**, enter both a lower and upper bound.
-      - **Entity**: Use a sensor entity or a [number helper](/integrations/input_number/) entity as the threshold:
-        - Number helper: You can adjust the threshold value without editing the automation. The battery reading is compared against the number helper's current value.
-        - Sensor: Its current reading becomes the threshold and updates automatically as the sensor changes.
-        - For **In range** or **Outside range**, you need two entities: one for the lower bound and one for the upper bound (for example, two separate number helpers).
-        - If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择使用电池的设备所在区域（例如走廊或花园）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**电池电量**。
+6. 在**阈值类型**下，设置条件要检查的电池电量：
+   1. 选择读数必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
+   2. 选择**数字**或**实体**：
+      - **数字**：直接输入固定百分比，例如输入 `20` 表示 20%。对于**在范围内**或**在范围外**，需要同时输入下限和上限。
+      - **实体**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值：
+        - 数字辅助元素：无需编辑自动化即可调整阈值。电池读数会与数字辅助元素的当前值进行比较。
+        - 传感器：其当前读数会成为阈值，并随传感器变化自动更新。
+        - 对于**在范围内**或**在范围外**，需要两个实体：一个用于下限，一个用于上限（例如两个独立的数字辅助元素）。
+        - 如果没有数字辅助元素，可以选择**创建新的数字辅助元素**来创建一个。
+7. 在**满足条件时通过**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Threshold type:
+阈值类型:
   description: |
-    The battery level the entity has to meet for the condition to pass. **Above** and **Below** are exclusive: a reading equal to the threshold does not pass. **In range** includes both bounds: a reading equal to either bound passes. **Outside range** excludes both bounds: a reading equal to either bound does not pass. Choose **Number** to enter a fixed percentage (0–100), or **Entity** to use a sensor or number helper as a dynamic threshold.
-Condition passes if:
+    实体必须达到的电池电量，条件才会通过。**高于**和**低于**是排他的：读数等于阈值时不会通过。**在范围内**包含两个边界：读数等于任一边界时通过。**在范围外**排除两个边界：读数等于任一边界时不会通过。选择**数字**可输入固定百分比（0–100），或选择**实体**使用传感器或数字辅助元素作为动态阈值。
+满足条件时通过:
   description: |
-    When multiple entities are targeted, controls how results combine:
+    当以多个实体为目标时，控制结果如何组合：
 
-    - **Any**: The condition passes if at least one targeted entity meets the threshold (default).
-    - **All**: The condition passes only when every targeted entity meets the threshold.
+    - **任意**：至少有一个目标实体满足阈值时条件通过（默认）。
+    - **全部**：只有当所有目标实体都满足阈值时条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `battery.is_level`. A basic example looks like this:
+在 YAML 中，将此条件称为 `battery.is_level`。基本示例如下：
 
 {% example %}
 condition: |
@@ -65,9 +65,9 @@ condition: |
         number: 20
 {% endexample %}
 
-This passes when the front door sensor battery reads below 20%.
+当前门传感器电池读数低于 20% 时，此条件通过。
 
-To check that a battery still has plenty of charge:
+要检查电池仍有充足电量：
 
 {% example %}
 condition: |
@@ -82,9 +82,9 @@ condition: |
     behavior: all
 {% endexample %}
 
-This passes when every battery-powered device in the hallway area reads above 50%.
+当走廊区域中每个使用电池的设备读数都高于 50% 时，此条件通过。
 
-To check that a battery is in a healthy charge range:
+要检查电池处于健康的电量范围：
 
 {% example %}
 condition: |
@@ -102,9 +102,9 @@ condition: |
         number: 100
 {% endexample %}
 
-This passes when at least one of the batteries reads between 20% and 100%. The range includes both bounds.
+当至少有一个电池读数在 20% 到 100% 之间时，此条件通过。该范围包含两个边界。
 
-To use a number helper as a dynamic threshold that you can adjust without editing the automation:
+要将数字辅助元素用作无需编辑自动化即可调整的动态阈值：
 
 {% example %}
 condition: |
@@ -118,29 +118,29 @@ condition: |
         entity: input_number.low_battery_alert_threshold
 {% endexample %}
 
-This passes when the front door sensor battery reads below the number helper's value.
+当前门传感器电池读数低于数字辅助元素的值时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The battery level the entity has to meet for the condition to pass:
+    实体必须达到的电池电量，条件才会通过：
 
-    - `type: above` (exclusive): Sets a minimum. The reading must be strictly above the threshold to pass. Provide `value` with a `number` key (0–100) or an `entity` key.
-    - `type: below` (exclusive): Sets a maximum. The reading must be strictly below the threshold to pass. Provide `value` with a `number` key (0–100) or an `entity` key.
-    - `type: between` (inclusive): Defines a range. The reading must be between the two bounds, or equal to one of them, to pass. Provide `value_min` and `value_max`, each with a `number` key or an `entity` key.
-    - `type: outside` (exclusive): Defines an outside-range. The reading must be beyond either bound to pass. Provide `value_min` and `value_max`, each with a `number` key or an `entity` key.
+    - `type: above`（排他）：设置最小值。读数必须严格高于阈值才能通过。提供 `value`，其中包含 `number` 键（0–100）或 `entity` 键。
+    - `type: below`（排他）：设置最大值。读数必须严格低于阈值才能通过。提供 `value`，其中包含 `number` 键（0–100）或 `entity` 键。
+    - `type: between`（包含）：定义范围。读数必须处于两个边界之间，或等于其中一个边界，才能通过。提供 `value_min` 和 `value_max`，各自包含 `number` 键或 `entity` 键。
+    - `type: outside`（排他）：定义范围外。读数必须超出任一边界才能通过。提供 `value_min` 和 `value_max`，各自包含 `number` 键或 `entity` 键。
 
-    For the `number` key, use a percentage value (0–100). For the `entity` key, use an `input_number`, `number`, or `sensor` entity. The entity must use `%` as its unit. If it has a different unit, or no unit, the condition doesn't pass.
+    对于 `number` 键，请使用百分比值（0–100）。对于 `entity` 键，请使用 `input_number`、`number` 或 `sensor` 实体。该实体必须使用 `%` 作为单位。如果单位不同或没有单位，条件不会通过。
   required: true
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls how results combine:
+    当以多个实体为目标时，控制结果如何组合：
 
-    - `any`: The condition passes if at least one targeted entity meets the threshold.
-    - `all`: The condition passes only when every targeted entity meets the threshold.
+    - `any`：至少有一个目标实体满足阈值时条件通过。
+    - `all`：只有当所有目标实体都满足阈值时条件才通过。
   required: false
   type: string
   default: any
@@ -150,29 +150,29 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target sensor must have the battery device class.
+- 目标传感器必须具有电池设备类别。
 {% include conditions/unavailable_targets.md %}
-- Battery level is expressed as a percentage from 0 to 100.
-- This condition checks the entity's current battery reading. To react to changes in the reading, use the [Battery level changed](/triggers/battery.level_changed/) or [Battery level crossed threshold](/triggers/battery.level_crossed_threshold/) trigger instead.
-- When you use a sensor as a dynamic threshold, its value is read at the moment the condition runs. The threshold is not continuously tracked; it is re-evaluated each time the automation fires.
-- For an overview of the status of your battery {% term entities %}, open the [**Maintenance** dashboard](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default). This dashboard allows you to quickly see which batteries need replacing.
+- 电池电量以 0 到 100 的百分比表示。
+- 此条件检查实体的当前电池读数。要对读数变化做出反应，请改用[电池电量已变化](/triggers/battery.level_changed/)或[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)触发器。
+- 当使用传感器作为动态阈值时，会在条件运行时读取其值。该阈值不会被持续跟踪；每次自动化触发时都会重新评估。
+- 要概览电池{% term entities %}的状态，请打开 [**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: skip a weekly reminder when batteries are low
+### 自动化：电池电量低时跳过每周提醒
 
-This automation sends a weekly reminder to test your smoke detectors, but only when every detector still has more than 25% battery. If any battery is low, the reminder is skipped so you can replace the batteries first.
+此自动化每周发送提醒来测试烟雾探测器，但仅当每个探测器仍有超过 25% 的电量时才会发送。如果任一电池电量低，则跳过提醒，以便你先更换电池。
 
-- **Trigger**: Time: Every Sunday at 10:00
-- **Condition**: Battery level (above 25%)
-  - **Target**: Smoke detector batteries
-  - **Condition passes if**: All
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：时间：每周日 10:00
+- **条件**：电池电量（高于 25%）
+  - **目标**：烟雾探测器电池
+  - **满足条件时通过**：全部
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a battery-aware weekly reminder" %}
 

@@ -1,96 +1,96 @@
 ---
-description: Instructions on how to integrate Last.fm sensors into Home Assistant.
+description: 将 Last.fm 传感器集成到 Home Assistant 的说明。
 ha_release: '0.20'
 ha_domain: lastfm
 ---
 
-The **Last.fm** {% term integration %} lets you monitor the listening activity of [Last.fm](https://www.last.fm/) users. It creates a sensor for each user you add, showing whether they are currently scrobbling and what they are listening to.
+**Last.fm** {% term integration 集成 %} 让你可以监控 [Last.fm](https://www.last.fm/) 用户的收听活动。它会为你添加的每个用户创建一个传感器，显示他们当前是否正在 scrobbling 以及正在收听什么。
 
-## Prerequisites
+## 前提条件
 
-- A [Last.fm](https://www.last.fm/) account.
-- A Last.fm API key. You can create one by registering an [API account](https://www.last.fm/api/account/create) on the Last.fm website. The API secret shown on that page is only needed to read listening information hidden in the Last.fm privacy settings.
+- 一个 [Last.fm](https://www.last.fm/) 账户。
+- 一个 Last.fm API 密钥。你可以在 Last.fm 网站上注册一个 [API 账户](https://www.last.fm/api/account/create) 来创建。该页面上显示的 API secret 仅在需要读取 Last.fm 隐私设置中隐藏的收听信息时才需要。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The API key from your Last.fm API account."
+  description: "来自你的 Last.fm API 账户的 API 密钥。"
 API secret:
-  description: "Optional. The API secret of your Last.fm API account. Needed to read listening information that is hidden in the Last.fm privacy settings."
+  description: "可选。你的 Last.fm API 账户的 API secret。用于读取 Last.fm 隐私设置中隐藏的收听信息。"
 Last.fm username:
-  description: "Your Last.fm username. This is the main user for the integration and is used to look up your friends list in the next step."
+  description: "你的 Last.fm 用户名。这是该集成的主用户，并用于在下一步中查找你的好友列表。"
 {% endconfiguration_basic %}
 
-After entering your API key and Last.fm username, you are asked to select additional Last.fm users to track. Your friends list is shown for convenience, but you can also enter any Last.fm username manually.
+输入 API 密钥和 Last.fm 用户名后，系统会要求你选择要跟踪的其他 Last.fm 用户。为方便起见，会显示你的好友列表，但你也可以手动输入任何 Last.fm 用户名。
 
-If you provided an API secret, the next step asks you to authorize Home Assistant with your Last.fm account. Open the shown link, select **Authorize** on Last.fm, and the setup continues automatically once the authorization is detected.
+如果你提供了 API secret，下一步会要求你使用 Last.fm 账户授权 Home Assistant。打开显示的链接，在 Last.fm 上选择 **Authorize**，一旦检测到授权完成，设置将自动继续。
 
 {% note %}
-Last.fm only shares hidden listening data with the account that authorized the integration. If you have hidden your recent listening information in the [Last.fm privacy settings](https://www.last.fm/settings/privacy), authorize with the same account you want to track. Otherwise, the sensor state (currently playing track) and the `last_played` attribute are unavailable.
+Last.fm 只与授权该集成的账户共享隐藏的收听数据。如果你在 [Last.fm 隐私设置](https://www.last.fm/settings/privacy) 中隐藏了最近的收听信息，请使用你想跟踪的同一账户进行授权。否则，传感器状态（当前播放曲目）和 `last_played` 属性将不可用。
 {% endnote %}
 
-## Configuration options
+## 配置选项
 
-To add or remove tracked users after setup, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Last.fm** integration, and select **Configure**.
+要在设置完成后添加或移除被跟踪的用户，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Last.fm** 集成，然后选择 **Configure**。
 
 {% configuration_basic %}
 Last.fm usernames:
-  description: "The Last.fm users to track. You can select from your friends list or enter usernames manually."
+  description: "要跟踪的 Last.fm 用户。你可以从好友列表中选择，或手动输入用户名。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-To enable authentication for an existing Last.fm integration, or to change the API key or secret:
+要为现有的 Last.fm 集成启用身份验证，或更改 API 密钥或 secret：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Last.fm**.
-2. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, then select **Reconfigure**.
-3. Enter the **API key**, turn on **Enable authenticated access**, and enter the **API secret**. Leave the secret empty to keep the existing one. If you change the API key, you must enter the matching secret.
-4. Authorize Home Assistant on Last.fm when asked.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Last.fm**。
+2. 选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+3. 输入 **API key**，打开 **Enable authenticated access**，并输入 **API secret**。将 secret 留空以保留现有的 secret。如果你更改了 API 密钥，则必须输入匹配的 secret。
+4. 在收到提示时，在 Last.fm 上授权 Home Assistant。
 
-Turning off **Enable authenticated access** removes the saved credentials, and hidden listening information is no longer readable.
+关闭 **Enable authenticated access** 将删除已保存的凭据，隐藏的收听信息将不再可读。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The integration creates one sensor per tracked Last.fm user.
+该集成为每个被跟踪的 Last.fm 用户创建一个传感器。
 
-- **State**: The currently playing track, formatted as "Artist - Title". When the user is not listening, the state is "Not Scrobbling".
-- **Entity picture**: The user's Last.fm avatar.
+- **状态**：当前播放的曲目，格式为“Artist - Title”。当用户没有在收听时，状态为“Not Scrobbling”。
+- **实体图片**：用户的 Last.fm 头像。
 
-Each sensor also provides the following attributes:
+每个传感器还提供以下属性：
 
-- **`last_played`**: The last track the user scrobbled, formatted as "Artist - Title".
-- **`play_count`**: The total number of tracks the user has scrobbled on Last.fm.
-- **`top_played`**: The user's most played track, formatted as "Artist - Title".
+- **`last_played`**：用户最后一次 scrobble 的曲目，格式为“Artist - Title”。
+- **`play_count`**：用户在 Last.fm 上 scrobble 的曲目总数。
+- **`top_played`**：用户播放次数最多的曲目，格式为“Artist - Title”。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Last.fm every 30 seconds for updated listening data.
+该集成每 30 秒向 Last.fm {% term polling 轮询 %} 一次以获取更新的收听数据。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Home Assistant asks you to reauthorize Last.fm" %}
+{% details "Home Assistant 要求你重新授权 Last.fm" %}
 
-### Symptom: "Your Last.fm account needs to be authorized again"
+### 症状：“你的 Last.fm 账户需要重新授权”
 
-The Last.fm integration is listed under **Attention required**.
+Last.fm 集成显示在 **Attention required** 下方。
 
-#### Description
+#### 描述
 
-Last.fm rejected the saved authorization, for example, because access was revoked.
+Last.fm 拒绝了已保存的授权，例如，因为访问权限已被撤销。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Under **Attention required**, select **Reconfigure** on the **Last.fm** card.
-3. Select **Submit**, and authorize Home Assistant on Last.fm. Use the account you entered as **Last.fm username**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **Attention required** 下方，在 **Last.fm** 卡片上选择 **Reconfigure**。
+3. 选择 **Submit**，并在 Last.fm 上授权 Home Assistant。请使用你作为 **Last.fm username** 输入的账户。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

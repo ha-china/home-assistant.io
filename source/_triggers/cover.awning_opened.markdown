@@ -1,43 +1,43 @@
 ---
-title: "Awning opened"
+title: "遮阳篷已打开"
 trigger: cover.awning_opened
 domain: cover
-description: "Triggers when one or more awnings open."
+description: "当一个或多个遮阳篷打开时触发。"
 related_triggers:
   - cover.awning_closed
 ---
 
-The **Awning opened** trigger fires when a targeted awning changes to open. Use it when you want Home Assistant to react as soon as an awning opens.
+**遮阳篷已打开**触发器在目标遮阳篷变为打开状态时触发。当你希望 Home Assistant 在遮阳篷一打开就做出反应时，可以使用它。
 
-This trigger is useful for comfort, notifications, and routines that should run as soon as an awning opens.
+此触发器适用于舒适度控制、通知，以及需要在遮阳篷打开后立即运行的日常任务。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Awning opened**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your awning is in, like your patio or living room. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the awning must stay open before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**遮阳篷已打开**。
+5. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择遮阳篷所在的区域，例如露台或客厅。你也可以选择楼层、设备、特定实体或标签。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，输入遮阳篷必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple awnings are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted awning opens, **First** to fire only when the first targeted awning opens, or **All** to fire only after every targeted awning is open. The default is **Each**.
+  description: 当目标为多个遮阳篷时，控制触发器何时触发。选择**每个**表示任一目标遮阳篷打开时都触发，**第一个**表示仅在第一个目标遮阳篷打开时触发，**全部**表示仅在所有目标遮阳篷都打开后才触发。默认为**每个**。
   required: false
 For at least:
-  description: How long the awning must stay open before the trigger fires. The default is `0` (fires immediately).
+  description: 遮阳篷必须保持打开多长时间后触发器才会触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `cover.awning_opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `cover.awning_opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,22 +46,22 @@ trigger: |
     entity_id: cover.patio_awning
 {% endexample %}
 
-This fires when `cover.patio_awning` changes to open.
+当 `cover.patio_awning` 变为打开状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple awnings are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多个遮阳篷时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the awning must stay open before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    遮阳篷必须保持打开多长时间后触发器才会触发。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,26 +71,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a cover entity with the awning device class.
-- If an awning comes back from **Unavailable** or **Unknown**, that recovery does not count as the opening.
-- The **For at least** option fires the automation only if the awning stays open for the entire time you set.
+- 使用设备类别为遮阳篷的卷帘（cover）实体。
+- 如果遮阳篷从**不可用**或**未知**状态恢复，该恢复不算作打开。
+- **至少持续**选项仅在遮阳篷在你设置的整个时间段内保持打开时才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the patio fan when the awning opens
+### 自动化：遮阳篷打开时打开露台风扇
 
-When the awning opens, this automation starts the patio fan right away to make the space more comfortable.
+当遮阳篷打开时，此自动化会立即启动露台风扇，让空间更加舒适。
 
-- **Trigger**: Awning opened
-  - **Target**: Patio awning
-- **Action**: Turn on fan
-  - **Target**: Patio fan
+- **触发器**：遮阳篷已打开
+  - **目标**：露台遮阳篷
+- **动作**：打开风扇
+  - **目标**：露台风扇
 
-{% details "YAML example for turning on the patio fan when the awning opens" %}
+{% details "遮阳篷打开时打开露台风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -107,17 +107,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the awning opens while you are away
+### 自动化：你不在家时遮阳篷打开则通知你
 
-If the awning changes while nobody is home, this automation sends a notification so you can check whether it was expected.
+如果家中无人时遮阳篷状态发生变化，此自动化会发送通知，让你可以确认这是否在预期之内。
 
-- **Trigger**: Awning opened
-  - **Target**: Patio awning
-  - **For at least**: 00:00:10
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：遮阳篷已打开
+  - **目标**：露台遮阳篷
+  - **至少持续**：00:00:10
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a notification when the awning opens" %}
+{% details "遮阳篷打开时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

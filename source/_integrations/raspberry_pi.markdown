@@ -1,50 +1,50 @@
 ---
-description: Shows information about your Raspberry Pi in Home Assistant and keeps its firmware up to date.
+description: 在 Home Assistant 中显示您的 Raspberry Pi 的信息，并保持其固件为最新。
 ha_release: 2022.6
 ha_domain: raspberry_pi
 ---
 
-The **Raspberry Pi** {% term integration %} shows which Raspberry Pi board Home Assistant is running on. On a Raspberry Pi 4 or 5, it also lets you update the board's firmware from Home Assistant.
+**Raspberry Pi** {% term integration %} 会显示 Home Assistant 正在哪个 Raspberry Pi 板子上运行。在 Raspberry Pi 4 或 5 上，它还允许您从 Home Assistant 更新板子的固件。
 
-You don't need to set anything up. When you run {% term "Home Assistant Operating System" %} on a Raspberry Pi, Home Assistant detects the board and adds this integration by itself.
+您无需进行任何设置。当您在 Raspberry Pi 上运行 {% term "Home Assistant Operating System" %} 时，Home Assistant 会自动检测板子并自行添加此集成（integration）。
 
-If you want to install Home Assistant on a Raspberry Pi, see the [Raspberry Pi installation guide](/installation/raspberrypi/).
+如果您想在 Raspberry Pi 上安装 Home Assistant，请参阅 [Raspberry Pi 安装指南](/installation/raspberrypi/)。
 
-## Supported devices
+## 支持的设备
 
-The integration recognizes these boards when they run Home Assistant Operating System:
+当这些板子运行 Home Assistant Operating System 时，集成会识别它们：
 
 - Raspberry Pi 5
 - Raspberry Pi 4
 - Raspberry Pi 3
 - Raspberry Pi 2
 
-The [installation guide](/installation/raspberrypi/) lists the boards currently supported by Home Assistant Operating System. Older boards may still be recognized, even when they are no longer supported.
+[安装指南](/installation/raspberrypi/) 列出了 Home Assistant Operating System 当前支持的板子。较旧的板子可能仍会被识别，即使它们已不再受支持。
 
-## Configuration
+## 配置
 
-This integration is set up automatically. There is nothing to configure.
+此集成会自动设置，无需进行任何配置。
 
-## Supported functionality
+## 支持的功能
 
-### Hardware information
+### 硬件信息
 
-Go to {% my hardware title="**Settings** > **System** > **Hardware**" %} to see which Raspberry Pi board you are running.
+前往 {% my hardware title="**Settings** > **System** > **Hardware**" %} 查看您正在运行的 Raspberry Pi 板子。
 
-### Firmware updates
+### 固件更新
 
-On a Raspberry Pi 5, or a Raspberry Pi 4 booting from an SD card, the integration adds a **Firmware** update entity for the board's bootloader firmware. This requires Home Assistant Operating System 18 or newer. When a new version is available, it shows up under {% my updates title="**Settings** > **System** > **Updates**" %}, like any other update.
+在 Raspberry Pi 5 或从 SD 卡启动的 Raspberry Pi 4 上，集成会为板子的引导加载程序（bootloader）固件添加一个 **Firmware** 更新实体（entity）。这需要 Home Assistant Operating System 18 或更新版本。当有新版本可用时，它会像其他更新一样显示在 {% my updates title="**Settings** > **System** > **Updates**" %} 下。
 
-To install a firmware update:
+要安装固件更新：
 
-1. Go to {% my updates title="**Settings** > **System** > **Updates**" %} and select the Raspberry Pi firmware update.
-2. Read the release notes, then select **Update**.
-3. After the update is installed, reboot your system for the new firmware to take effect.
+1. 前往 {% my updates title="**Settings** > **System** > **Updates**" %} 并选择 Raspberry Pi 固件更新。
+2. 阅读发行说明，然后选择 **Update**。
+3. 更新安装完成后，请重启系统以使新固件生效。
 
 {% caution %}
-Don't unplug or power off your Raspberry Pi while the firmware is being installed. Losing power during a firmware update can leave the board unable to start.
+在固件安装过程中，请勿拔掉或关闭 Raspberry Pi 的电源。固件更新期间断电可能导致板子无法启动。
 {% endcaution %}
 
-## Removing the integration
+## 移除集成
 
-You don't need to remove this integration. If you do, Home Assistant adds it again the next time it starts on a Raspberry Pi.
+您无需移除此集成。如果您移除了它，Home Assistant 下次在 Raspberry Pi 上启动时会再次添加它。

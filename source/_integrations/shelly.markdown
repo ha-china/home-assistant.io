@@ -1,124 +1,124 @@
 ---
-description: Integrate Shelly devices
+description: 集成 Shelly 设备
 ha_release: 0.115
 ha_domain: shelly
 featured: true
 ---
 
-Integrate [Shelly devices](https://shelly.com) into Home Assistant.
+将 [Shelly 设备](https://shelly.com)集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The Hostname or IP address of your Shelly device. You can find it in your router."
+    description: "Shelly 设备的主机名或 IP 地址。您可以在路由器中找到它。"
 Port:
-    description: "Custom TCP port of the device. Change this only if the device is connected via Shelly Range Extender."
+    description: "设备的自定义 TCP 端口。仅当设备通过 Shelly Range Extender 连接时才需要更改。"
 Verify SSL:
-    description: "Verify SSL/TLS certificate when connecting on HTTPS (port 443, Gen2+). Enable this only if the device uses a certificate signed by a certificate authority your Home Assistant instance trusts."
+    description: "通过 HTTPS（端口 443，Gen2+）连接时验证 SSL/TLS 证书。仅当设备使用的证书由您的 Home Assistant 实例信任的证书颁发机构签名时才启用此选项。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Bluetooth scanner mode:
-  description: "Pick how the Shelly scans for Bluetooth devices. <br> **Auto** is recommended for most setups. The Shelly listens passively and only briefly switches to active scanning when needed, saving around 95% of the scan related battery drain on your Bluetooth devices while still discovering devices and updates quickly. <br> **Active** continuously asks devices for full information. Updates are the fastest, but it uses more battery on the devices around you. <br> **Passive** only listens; never asks devices for extra information. Uses the least battery on your devices, but some details may be missing because some integrations need active scanning to work. <br> **Disabled** turns the Shelly Bluetooth scanner off."
+  description: "选择 Shelly 扫描蓝牙设备的方式。<br> 大多数情况下推荐使用 **Auto**。Shelly 被动监听，仅在需要时短暂切换到主动扫描，可为您蓝牙设备节省约 95% 的扫描相关电量消耗，同时仍能快速发现设备和更新。<br> **Active** 持续向设备请求完整信息。更新最快，但会消耗您周围设备更多的电量。<br> **Passive** 仅监听，从不向设备请求额外信息。对您的设备电量消耗最少，但某些细节可能缺失，因为部分集成需要主动扫描才能工作。<br> **Disabled** 关闭 Shelly 蓝牙扫描器。"
 {% endconfiguration_basic %}
 
-## Shelly device generations
+## Shelly 设备世代
 
-There are four generations of devices and all generations are supported by this integration. There are some differences in how devices should be configured and in the naming of entities and devices between generations.
+共有四个世代的设备，本集成支持所有世代。不同世代之间在设备配置方式以及实体和设备的命名上存在一些差异。
 
-Shelly BLU series devices (for example, Shelly BLU H&T) are not supported; please use the BTHome integration to configure such devices with Home Assistant. The exception to this is Shelly BLU TRV, which is supported by this integration via Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4.
+Shelly BLU 系列设备（例如 Shelly BLU H&T）不受支持；请使用 BTHome 集成将此类设备配置到 Home Assistant。例外情况是 Shelly BLU TRV，它可通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 由本集成支持。
 
-## Shelly Enhanced Security
+## Shelly 增强安全性（Enhanced Security）
 
-Enhanced Security is a firmware 2.0.0 feature for Gen2+ devices that enables additional security measures required for compliance with the European Union's Radio Equipment Directive (RED). When enabled, the device uses HTTPS and enforces secure communication. Devices shipped from factory with firmware 2.0.0+ come with HTTPS already enabled using certificates issued by Shelly's internal PKI. Devices that were updated to firmware 2.0.0+ (but not originally shipped with it) do not have factory-provisioned certificates and serve only plain HTTP by default, so you must enable Enhanced Security manually and upload your own certificate to enable HTTPS. See [the official guide](https://shelly-api-docs.shelly.cloud/gen2/General/CustomHTTPSCertificates/) for instructions on creating and installing a certificate. Enhanced Security can also be enabled without uploading a HTTPS certificate, allowing you to preserve compatibility with 3rd-party HTTP-only integrations.
+增强安全性是 Gen2+ 设备的 2.0.0 版固件功能，可启用符合欧盟无线电设备指令（RED）合规要求所需的额外安全措施。启用后，设备将使用 HTTPS 并强制安全通信。出厂预装 2.0.0+ 固件的设备已默认启用 HTTPS，使用由 Shelly 内部 PKI 签发的证书。升级到 2.0.0+ 固件的设备（出厂时并非预装该固件）没有出厂预置的证书，默认仅提供纯 HTTP 服务，因此您必须手动启用增强安全性并上传自己的证书才能启用 HTTPS。有关创建和安装证书的说明，请参阅[官方指南](https://shelly-api-docs.shelly.cloud/gen2/General/CustomHTTPSCertificates/)。增强安全性也可以在不上传 HTTPS 证书的情况下启用，从而保持与仅支持 HTTP 的第三方集成的兼容性。
 
-The Shelly integration automatically detects whether HTTPS is configured on the device and always communicates with that device over HTTPS using port 443. If you uploaded a certificate signed by a certificate authority your Home Assistant instance trusts, enable **Verify SSL**; otherwise, leave it disabled.
+Shelly 集成会自动检测设备上是否配置了 HTTPS，并始终通过端口 443 使用 HTTPS 与该设备通信。如果您上传了由您的 Home Assistant 实例信任的证书颁发机构签名的证书，请启用 **Verify SSL**；否则请保持禁用。
 
-## Data updates
+## 数据更新
 
-Shelly devices push updates to Home Assistant upon changes for all main functions of the device. For push updates to work correctly, some devices need additional configuration:
+Shelly 设备会在设备所有主要功能发生变化时向 Home Assistant 推送更新。为了使推送更新正常工作，某些设备需要额外配置：
 
-### Shelly device configuration (generation 1)
+### Shelly 设备配置（第 1 代）
 
-Generation 1 devices use the `CoIoT` protocol to communicate with the integration. `CoIoT` must be enabled in the device settings. Navigate to the local IP address of your Shelly device, **Internet & Security** > **ADVANCED - DEVELOPER SETTINGS** and check the box **Enable CoIoT**.
+第 1 代设备使用 `CoIoT` 协议与集成通信。必须在设备设置中启用 `CoIoT`。导航到 Shelly 设备的本地 IP 地址，进入 **Internet & Security** > **ADVANCED - DEVELOPER SETTINGS**，并勾选 **Enable CoIoT**。
 
-We recommend using `unicast` for communication. To enable this, enter the local IP address of the Home Assistant server and port `5683` into the **CoIoT peer** field and push **SAVE** button. **This is mandatory for battery operated devices** (even if USB connected). After changing the **CoIoT peer**, the Shelly device needs to be manually restarted.
+我们建议使用 `unicast` 进行通信。要启用此功能，请在 **CoIoT peer** 字段中输入 Home Assistant 服务器的本地 IP 地址和端口 `5683`，然后点击 **SAVE** 按钮。**对于电池供电的设备这是必须的**（即使通过 USB 供电）。更改 **CoIoT peer** 后，需要手动重启 Shelly 设备。
 
-Home Assistant will display a repair issue for the Shelly device if push updates from this device do not reach the Home Assistant server.
+如果来自该设备的推送更新未到达 Home Assistant 服务器，Home Assistant 将为该 Shelly 设备显示修复问题。
 
-The list below will help you diagnose and fix the problem:
+以下列表可帮助您诊断和解决问题：
 
-- Check if your Shelly devices have a properly configured `CoIoT peer`.
-- If you can't find the `CoIoT peer` settings in the device's web panel, it's probably using an ancient firmware version, and you should update it to the current one.
-- If Shelly devices are in a different subnet than the Home Assistant server, you should ensure communication on `UDP` port `5683` between these subnets.
-- If Home Assistant is running as a virtual machine or service on an operating system other than Home Assistant OS, you should open `UDP` port `5683` on the device's firewall and/or ensure that communication from this port is redirected to the Home Assistant service.
-- The missing push updates may be related to the WiFi network range. If using a WiFi network with several access points, enable **Internet & Security** >> **WiFi Client AP Roaming** option. Consider moving Shelly device closer to the WiFi access point. Consider adding another WiFi access point, which will improve the connection quality with the device.
-- If you think your Shelly devices are working correctly and don't want to change your network/configuration, you can ignore the repair issue. Still, you must know you are giving up the best experience of using first-generation Shelly devices with Home Assistant.
+- 检查您的 Shelly 设备是否正确配置了 `CoIoT peer`。
+- 如果在设备的网页面板中找不到 `CoIoT peer` 设置，则设备可能使用的是非常旧的固件版本，您应将其更新到当前版本。
+- 如果 Shelly 设备与 Home Assistant 服务器位于不同的子网中，您应确保这些子网之间在 `UDP` 端口 `5683` 上可以通信。
+- 如果 Home Assistant 作为虚拟机或服务运行在 Home Assistant OS 以外的操作系统上，您应在设备的防火墙上打开 `UDP` 端口 `5683`，并/或确保来自该端口的通信被重定向到 Home Assistant 服务。
+- 推送更新缺失可能与 WiFi 网络覆盖范围有关。如果使用具有多个接入点的 WiFi 网络，请启用 **Internet & Security** >> **WiFi Client AP Roaming** 选项。考虑将 Shelly 设备移近 WiFi 接入点。考虑添加另一个 WiFi 接入点，以改善与设备的连接质量。
+- 如果您认为您的 Shelly 设备工作正常，且不想更改网络/配置，可以忽略该修复问题。但您必须知道，这意味着您放弃了在 Home Assistant 中使用第一代 Shelly 设备的最佳体验。
 
-### Shelly device configuration (generation 2+)
+### Shelly 设备配置（第 2 代及以后）
 
-Generation 2+ devices use the `RPC` protocol to communicate with Home Assistant. By default, no additional configuration is required.
+第 2 代及以后的设备使用 `RPC` 协议与 Home Assistant 通信。默认情况下无需额外配置。
 
-**Only battery-operated devices** (even if connected via USB) may need manual outbound WebSocket configuration if Home Assistant cannot correctly determine your instance's internal URL, or if the outbound WebSocket was previously configured for a different Home Assistant instance. In this case, navigate to the local IP address of your Shelly device, **Settings** > **Connectivity** > **Outbound WebSocket**, and select **Enable Outbound WebSocket**. Under **Server**, enter the following address:
+**仅电池供电的设备**（即使通过 USB 供电）可能需要手动配置出站 WebSocket，如果 Home Assistant 无法正确确定您实例的内部 URL，或者出站 WebSocket 之前是为另一个 Home Assistant 实例配置的。在这种情况下，导航到 Shelly 设备的本地 IP 地址，进入 **Settings** > **Connectivity** > **Outbound WebSocket**，并选择 **Enable Outbound WebSocket**。在 **Server** 下输入以下地址：
 
-`ws://` + `Home_Assistant_local_ip_address:Port` + `/api/shelly/ws` (for example: `ws://192.168.1.100:8123/api/shelly/ws`), click **Apply** to save the settings.
-In case your installation is set up to use SSL encryption (HTTP**S** with certificate), an additional `s` needs to be added to the WebSocket protocol, too, so that it reads `wss://` (for example: `wss://192.168.1.100:8123/api/shelly/ws`).
+`ws://` + `Home_Assistant_local_ip_address:Port` + `/api/shelly/ws`（例如：`ws://192.168.1.100:8123/api/shelly/ws`），点击 **Apply** 保存设置。
+如果您的安装配置为使用 SSL 加密（带证书的 HTTP**S**），则还需要在 WebSocket 协议中添加一个 `s`，使其变为 `wss://`（例如：`wss://192.168.1.100:8123/api/shelly/ws`）。
 
 {% note %}
-Integration is communicating directly with the device; cloud connection is not needed.
+集成直接与设备通信；无需云连接。
 {% endnote %}
 
-### Shelly entities that poll data from the device (generation 1)
+### 从设备轮询数据的 Shelly 实体（第 1 代）
 
-The following disabled by default entities {% term polling poll %} data from the device every 60 seconds:
+以下默认禁用的实体每 60 秒{% term polling poll %}一次设备数据：
 
-- Cloud connected sensor
-- RSSI sensor
-- Uptime sensor
-- Firmware update
+- 云连接传感器
+- RSSI 传感器
+- 运行时间传感器
+- 固件更新
 
-### Shelly entities that poll data from the device (generation 2+)
+### 从设备轮询数据的 Shelly 实体（第 2 代及以后）
 
-The following disabled by default entities {% term polling poll %} data from the device every 60 seconds:
+以下默认禁用的实体每 60 秒{% term polling poll %}一次设备数据：
 
-- Device temperature sensor
-- RSSI sensor
-- Uptime sensor
+- 设备温度传感器
+- RSSI 传感器
+- 运行时间传感器
 
-## Bluetooth Support
+## 蓝牙支持
 
-Shelly Gen 2 and newer devices (excluding battery-powered models) can act as Bluetooth proxies, forwarding advertisement data. You can enable either active or passive listening through the device’s options flow.
+Shelly Gen 2 及更新设备（电池供电型号除外）可以充当蓝牙代理，转发广播数据。您可以通过设备的选项流程启用主动或被动监听。
 
 {% tip %}
-Shelly devices do **not** support proxying active (GATT) connections.
+Shelly 设备**不**支持代理主动（GATT）连接。
 {% endtip %}
 
-For more details, see [Remote Adapters](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) in the [Bluetooth integration](/integrations/bluetooth).
+更多详情，请参阅[蓝牙集成](/integrations/bluetooth)中的[远程适配器](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 
-## Range Extender Support
+## Range Extender 支持
 
-Shelly generation 2+ devices that are not battery-powered can act as a Range Extender.
-Devices of the same generations can be configured via those Range Extenders specifying a custom TCP port during the configuration flow.
-Currently, only static IP or DHCP reserved IP are supported for the main device.
+非电池供电的 Shelly 第 2 代及以后设备可以充当 Range Extender。
+相同世代的设备可以通过这些 Range Extender 进行配置，在配置流程中指定自定义 TCP 端口。
+目前，主设备仅支持静态 IP 或 DHCP 保留 IP。
 
-## Entity naming (generation 1)
+## 实体命名（第 1 代）
 
-The integration uses the following strategy to name its devices and entities if the device has only one relay (channel) or no relays at all:
+如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：
 
-- If a `Device Name` is set in the device, the integration will use it to generate the device name and entity names.
-- If a `Device Name` is not set, the integration will use the `Device ID` to generate the device name and entity names.
+- 如果设备中设置了 `Device Name`，集成将使用它生成设备名称和实体名称。
+- 如果未设置 `Device Name`，集成将使用 `Device ID` 生成设备名称和实体名称。
 
-If the device has more than one relay, the integration creates a child device for every relay (channel). The same applies to multi-channel lights, such as Shelly RGBW2 in white mode, and to energy meter channels. A child device is a part of the parent device, such as one relay of a multi-relay switch. Child devices share the model and firmware of the parent device and follow its area unless you assign them their own. If the devices are not in an area, the entity IDs of child devices start with the parent device name. The integration uses the following strategy to name the devices and entities:
+如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。多通道灯具（如白色模式下的 Shelly RGBW2）以及电能表通道也是如此。子设备是父设备的一部分，例如多继电器开关中的一个继电器。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：
 
-- If a `Device Name` is set in the device, the integration will use it to generate the parent device name and entity names assigned to the parent device.
-- If a `Device Name` is not set, the integration will use the `Device ID` to generate the parent device name and entity names assigned to the parent device.
-- If a `Channel Name` is set in the device, the integration will use it to generate the child device name and entity names assigned to this child device (channel/relay).
-- If a `Channel Name` is not set in the device, the integration will use the channel/relay number, for example `Channel 1`, to generate the child device name and entity names assigned to this child device (channel/relay). On Shelly 3EM, the child devices are named after the phase, for example `Phase A`.
+- 如果设备中设置了 `Device Name`，集成将使用它生成父设备名称和分配给父设备的实体名称。
+- 如果未设置 `Device Name`，集成将使用 `Device ID` 生成父设备名称和分配给父设备的实体名称。
+- 如果设备中设置了 `Channel Name`，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。
+- 如果设备中未设置 `Channel Name`，集成将使用通道/继电器编号（例如 `Channel 1`）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。在 Shelly 3EM 上，子设备以相位命名，例如 `Phase A`。
 
-Examples:
+示例：
 
 | Device Name | Channel Name   | Parent Device Name    | Child Device Name | Entity Name    | Entity ID                                     |
 | ----------- | -------------- | --------------------- | ----------------- | -------------- | --------------------------------------------- |
@@ -127,21 +127,21 @@ Examples:
 | Kitchen     | `Not Set`      | Kitchen               | Channel 1         | Channel 1      | `switch.kitchen_channel_1`                    |
 | Bedroom     | Round Bulb     | Bedroom               | Round Bulb        | Round Bulb     | `switch.bedroom_round_bulb`                   |
 
-Names are set from the device web page:
+名称可在设备网页上设置：
 
-- Device name can be set in **Settings** >> **DEVICE NAME**
-- Channel name for single-channel devices can be set in **Settings** >> **CHANNEL NAME**
-- Channel name for multi-channel devices can be set in **Settings** >> **CHANNEL NAME** after selecting the channel, by clicking on the channel name.
+- 设备名称可在 **Settings** >> **DEVICE NAME** 中设置
+- 单通道设备的通道名称可在 **Settings** >> **CHANNEL NAME** 中设置
+- 多通道设备的通道名称可在选择通道后，点击通道名称，在 **Settings** >> **CHANNEL NAME** 中设置
 
-## Entity naming (generation 2+)
+## 实体命名（第 2 代及以后）
 
-The integration uses the following strategy to name its devices and entities if the device has only one relay (channel) or no relays at all:
+如果设备只有一个继电器（通道）或没有继电器，集成将使用以下策略为其设备和实体命名：
 
-- If a `Device Name` is set in the device, the integration will use it to generate the device name and entity names.
-- If a `Device Name` is not set, the integration will use the `Device ID` to generate the device name and entity names.
-- If a `Channel Name` is set in the device, the integration will add it as a suffix to the entity names.
+- 如果设备中设置了 `Device Name`，集成将使用它生成设备名称和实体名称。
+- 如果未设置 `Device Name`，集成将使用 `Device ID` 生成设备名称和实体名称。
+- 如果设备中设置了 `Channel Name`，集成会将其作为后缀添加到实体名称中。
 
-Examples:
+示例：
 
 | Device Name | Channel Name   | Integration Device Name | Entity Name                           |
 | ----------- | -------------- | ----------------------- | ------------------------------------- |
@@ -150,15 +150,15 @@ Examples:
 | Kitchen     | `Not Set`      | Kitchen                 | Kitchen                               |
 | Bedroom     | Round Bulb     | Bedroom                 | Bedroom Round Bulb                    |
 
-If the device has more than one relay, the integration creates a child device for every relay (channel). The same applies to other multi-channel components, such as covers, lights, energy meters, energy meter phases, and irrigation zones. A child device is a part of the parent device, such as one output of a power strip. Child devices share the model and firmware of the parent device and follow its area unless you assign them their own. If the devices are not in an area, the entity IDs of child devices start with the parent device name. The integration uses the following strategy to name the devices and entities:
+如果设备有多个继电器，集成会为每个继电器（通道）创建一个子设备。其他多通道组件也是如此，例如卷帘、灯具、电能表、电能表相位和灌溉区域。子设备是父设备的一部分，例如插线板上的一个输出。子设备共享父设备的型号和固件，并跟随其所在区域，除非您为它们分配自己的区域。如果设备不在区域中，子设备的实体 ID 将以父设备名称开头。集成使用以下策略为设备和实体命名：
 
-- If a `Device Name` is set in the device, the integration will use it to generate the parent device name and entity names assigned to the parent device.
-- If a `Device Name` is not set, the integration will use the `Device ID` to generate the parent device name and entity names assigned to the parent device.
-- If a `Channel Name` is set in the device, the integration will use it to generate the child device name and entity names assigned to this child device (channel/relay).
-- If a `Channel Name` is not set in the device, the integration will use the component type and channel number, for example `Output 0`, to generate the child device name and entity names assigned to this child device (channel/relay).
-- Energy meter phases are always named after the phase, for example `Phase A`, even if a name is set for the energy meter in the device.
+- 如果设备中设置了 `Device Name`，集成将使用它生成父设备名称和分配给父设备的实体名称。
+- 如果未设置 `Device Name`，集成将使用 `Device ID` 生成父设备名称和分配给父设备的实体名称。
+- 如果设备中设置了 `Channel Name`，集成将使用它生成子设备名称和分配给该子设备（通道/继电器）的实体名称。
+- 如果设备中未设置 `Channel Name`，集成将使用组件类型和通道编号（例如 `Output 0`）生成子设备名称和分配给该子设备（通道/继电器）的实体名称。
+- 电能表相位始终以相位命名，例如 `Phase A`，即使在设备中为电能表设置了名称。
 
-Examples:
+示例：
 
 | Device Name | Channel Name   | Parent Device Name       | Child Device Name | Entity Name    | Entity ID                                        |
 | ----------- | -------------- | ------------------------ | ----------------- | -------------- | ------------------------------------------------ |
@@ -167,90 +167,89 @@ Examples:
 | Kitchen     | `Not Set`      | Kitchen                  | Output 0          | Output 0       | `switch.kitchen_output_0`                        |
 | Bedroom     | Round Bulb     | Bedroom                  | Round Bulb        | Round Bulb     | `switch.bedroom_round_bulb`                      |
 
-The integration also creates a child device for every IR device, even if there is only one. The child device is named after the IR device, or `IR Device` followed by its ID if the IR device has no name.
+集成还会为每个 IR 设备创建一个子设备，即使只有一个。子设备以 IR 设备命名，如果 IR 设备没有名称，则命名为 `IR Device` 加上其 ID。
 
 {% note %}
-Shelly BLU TRV devices are not child devices. A BLU TRV is a separate physical device that Home Assistant reaches through a Shelly BLU Gateway Gen3 or Shelly IR Controller Gen4. The integration creates it as a sub-device connected through that Shelly device. Unlike a child device, a BLU TRV has its own model and firmware, and it does not inherit the area of the Shelly device it connects through.
+Shelly BLU TRV 设备不是子设备。BLU TRV 是一个独立的物理设备，Home Assistant 通过 Shelly BLU Gateway Gen3 或 Shelly IR Controller Gen4 访问它。集成将其创建为通过该 Shelly 设备连接的子设备。与子设备不同，BLU TRV 拥有自己的型号和固件，并且不会继承其所连接的 Shelly 设备的区域。
 {% endnote %}
 
-## Cover entities
+## 卷帘实体
+Shelly 2PM Gen3 支持 `cover` 实体的 `tilt`。要启用此功能，您需要配置设备：
 
-Shelly 2PM Gen3 supports `tilt` for `cover` entities. To enable this feature, you need to configure the device:
+- 将设备配置文件更改为 `Cover`（**Settings** > **Device profile**）
+- 校准卷帘（**Home** > **Cover** > **Calibration** > **Start**）
+- 启用并配置 **Slat control**（**Home** > **Cover** > **Slat control**）
 
-- Change the device profile to `Cover` (**Settings** > **Device profile**)
-- Calibrate the cover (**Home** > **Cover** > **Calibration** > **Start**)
-- Enable and configure **Slat control** (**Home** > **Cover** > **Slat control**)
+要通过单条命令将卷帘及其倾斜角度移动到目标位置，请使用 [**Set cover position and tilt**](/actions/shelly.set_cover_position_and_tilt/) 动作。
 
-To move a cover and its tilt to target positions with a single command, use the [**Set cover position and tilt**](/actions/shelly.set_cover_position_and_tilt/) action.
+## 风扇实体
 
-## Fan entities
+带有风扇组件的第二代及更新设备会创建一个 `fan` 实体。
 
-Generation 2+ devices that have a fan component create a `fan` entity.
+风扇实体允许您打开或关闭风扇，并以百分比设置其速度。它还有两种预设模式：
 
-The fan entity lets you turn the fan on or off and set its speed as a percentage. It also has two preset modes:
+- **Manual**：您自己控制风扇，通过打开或关闭风扇并设置速度。
+- **Auto**：设备自动控制风扇。
 
-- **Manual**: You control the fan yourself by turning it on or off and setting the speed.
-- **Auto**: The device controls the fan automatically.
+从 Home Assistant 打开或关闭风扇，或设置速度，会将其切换到 **Manual** 模式。要让设备重新控制风扇，请选择 **Auto** 预设模式。当您从 **Auto** 切换到 **Manual** 时，风扇会保持当前的开关状态和速度，直到您进行更改。
 
-Turning the fan on or off from Home Assistant, or setting a speed, switches it to **Manual** mode. To let the device control the fan again, select the **Auto** preset mode. When you switch from **Auto** to **Manual**, the fan keeps its current on or off state and speed until you change it.
+该集成还会为风扇创建以下实体：
 
-The integration also creates the following entities for the fan:
+- **Boost**：一个 `switch` 实体，用于打开或关闭设备的增强功能。仅在风扇处于 **Auto** 模式时可用。
+- **Illuminance level**：一个 `sensor` 实体，具有 **Dark**、**Twilight** 和 **Bright** 状态。
+- **Humidity level**：一个 `sensor` 实体，具有 **Low**、**Medium**、**High** 和 **Very high** 状态。
+- **Energy**：一个 `sensor` 实体，显示风扇消耗的总能量，默认单位为 kWh。
 
-- **Boost**: A `switch` entity that turns the boost function of the device on or off. It's only available while the fan is in **Auto** mode.
-- **Illuminance level**: A `sensor` entity with the states **Dark**, **Twilight**, and **Bright**.
-- **Humidity level**: A `sensor` entity with the states **Low**, **Medium**, **High**, and **Very high**.
-- **Energy**: A `sensor` entity that shows the total energy consumed by the fan, in kWh by default.
+## 二进制输入传感器
 
-## Binary input sensors
+### 二进制输入传感器（第一代）
 
-### Binary input sensors (generation 1)
+根据设备按钮类型的配置方式，集成会创建与这些输入对应的二进制传感器。当按钮类型为 `momentary` 或 `momentary_on_release` 时，不会创建二进制传感器；对于这些类型，您需要在自动化中使用事件。
 
-Depending on how a device's button type is configured, the integration will create binary sensors corresponding to those inputs. binary sensors are not created when the button type is `momentary` or `momentary_on_release`, for these types you need to use events for your automations.
+### 二进制输入传感器（第二代及更新）
 
-### Binary input sensors (generation 2+)
+对于第二代及更新的硬件，可以选择设备的输入连接的是按钮还是开关。仅当 **Input Mode** 设置为 `Switch` 时才会创建二进制传感器。当 **Input Mode** 设置为 `Button` 时，您需要在自动化中使用事件。
 
-For generation 2+ hardware, it's possible to select if a device's input is connected to a button or a switch. Binary sensors are created only if the **Input Mode** is set to `Switch`. When the **Input Mode** is set to `Button` you need to use events for your automations.
+## 输入锁定
 
-## Input lock
+带有物理输入的第二代及更新设备提供一个 **Input lock** 开关。当它开启时，设备会忽略对其物理输入的所有更改。输出仍然可以从 Home Assistant、Shelly 应用和自动化中进行控制。
 
-Generation 2+ devices with a physical input provide an **Input lock** switch. When it is on, the device ignores all changes to its physical inputs. The output can still be controlled from Home Assistant, the Shelly app, and automations.
+该开关会为每个支持此功能的开关或卷帘通道创建。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。在 Shelly 应用或网页界面中所做的更改也会反映到 Home Assistant 中。
 
-The switch is created for every switch or cover channel that supports it. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Changes made in the Shelly app or web interface are reflected in Home Assistant as well.
+## 开关使用计数器
 
-## Switch usage counters
+报告使用计数器的第二代及更新开关通道会获得以下诊断传感器：
 
-Generation 2+ switch channels that report usage counters get the following diagnostic sensors:
+- **Total runtime**：输出已开启的时长。
+- **Switching cycles**：输出被开启的次数。
+- **Runtime above power threshold**：输出在功率高于设备上设置的阈值时保持开启的时长。
 
-- **Total runtime**: How long the output has been on.
-- **Switching cycles**: How many times the output has been turned on.
-- **Runtime above power threshold**: How long the output has been on while its power was above the threshold set on the device.
+运行时长传感器默认以小时显示。集成只会创建设备固件报告的传感器。这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-The runtime sensors show hours by default. The integration only creates the sensors that the device firmware reports. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+## 插座和插排的 LED 模式
 
-## LED mode of plugs and power strips
+带有 LED 设置的第二代及更新插座和插排提供一个 **LED mode** 选择实体。使用它来选择 LED 显示的内容：
 
-Generation 2+ plugs and power strips with LED settings provide an **LED mode** select entity. Use it to choose what the LED shows:
+- **Power consumption**：LED 显示功耗。
+- **Switch state**：LED 显示输出是开启还是关闭。
+- **Off**：LED 关闭。
 
-- **Power consumption**: The LED shows the power consumption.
-- **Switch state**: The LED shows whether the output is on or off.
-- **Off**: The LED is off.
+在 Shelly 应用或网页界面中所做的更改会反映到 Home Assistant 中，无需重新加载设备。
 
-Changes made in the Shelly app or web interface are reflected in Home Assistant without reloading the device.
+## 媒体播放器实体
 
-## Media player entities
+固件版本为 2.2 或更新版本的 Wall Display 设备可以用作媒体播放器。集成会为它们创建媒体播放器实体。
 
-Wall Display devices with firmware 2.2 or newer can function as media players. The integration creates media player entities for them.
+Wall Display 媒体播放器可以播放以下音频格式：
 
-The Wall Display media player can play the following audio formats:
+- 上传到 Wall Display 媒体库的本地音频文件
+- 添加到您收藏夹的网络电台
 
-- Local audio files uploaded to the Wall Display media library
-- Internet radio stations added to your favorites
+这些音频文件和您收藏的电台在 Home Assistant 媒体浏览器中可见。
 
-These audio files and your favorite radio stations are visible in the Home Assistant media browser.
+### 使用 `media_player.play_media` 动作播放媒体
 
-### Play media using the `media_player.play_media` action
-
-This action will start playing your favorite radio station with ID `2`:
+此动作将开始播放 ID 为 `2` 的您收藏的电台：
 
 ```yaml
 action: media_player.play_media
@@ -262,7 +261,7 @@ target:
   entity_id: media_player.shelly_wall_display
 ```
 
-This action will start playing your audio file with ID `15`:
+此动作将开始播放 ID 为 `15` 的您的音频文件：
 
 ```yaml
 action: media_player.play_media
@@ -274,31 +273,31 @@ target:
   entity_id: media_player.shelly_wall_display
 ```
 
-## Wall Display brightness
+## Wall Display 亮度
 
-Wall Display devices with firmware 2.6.2 or newer provide entities to control the screen brightness:
+固件版本为 2.6.2 或更新版本的 Wall Display 设备提供用于控制屏幕亮度的实体：
 
-- **Auto display brightness** switch: When on, the device adjusts the brightness to the ambient light.
-- **Display brightness** (0–100%): The screen brightness when auto brightness is off. This entity is unavailable while auto brightness is on, because the device then sets the brightness itself.
-- **Minimum auto display brightness** (1–50%): The lowest brightness that auto brightness uses. This entity is only available when the device reports support for it.
+- **Auto display brightness** 开关：开启时，设备会根据环境光线自动调节亮度。
+- **Display brightness**（0–100%）：自动亮度关闭时的屏幕亮度。当自动亮度开启时，此实体不可用，因为设备会自行设置亮度。
+- **Minimum auto display brightness**（1–50%）：自动亮度使用的最低亮度。此实体仅在设备报告支持该功能时可用。
 
-## Event entities
+## 事件实体
 
-### Event entities (generation 1)
+### 事件实体（第一代）
 
-If the **BUTTON TYPE** of the switch connected to the device is set to `Momentary` or `Detached Switch`, the integration creates an event entity for this switch. You can use this entity in your automations.
+如果连接到设备的开关的 **BUTTON TYPE** 设置为 `Momentary` 或 `Detached Switch`，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。
 
-### Event entities (generation 2+)
+### 事件实体（第二代及更新）
 
-If the **Input Mode** of the switch connected to the device is set to `Button`, the integration creates an event entity for this switch. You can use this entity in your automations.
+如果连接到设备的开关的 **Input Mode** 设置为 `Button`，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。
 
-Each script which generates events using [Shelly.emitEvent()](https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent) also gets an corresponding event entity. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). After changing a script, it's required to manually reload the device before new event types show up.
+每个使用 [Shelly.emitEvent()](https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent) 生成事件的脚本也会获得一个对应的事件实体。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。更改脚本后，需要手动重新加载设备，新的事件类型才会显示。
 
 {% note %}
-To avoid increased startup time, only the first 5 KB of the script is downloaded and analyzed. If your script exceeds 5 KB, place the event emitting function at the beginning to ensure it is processed.
+为避免启动时间增加，脚本仅下载并分析前 5 KB。如果您的脚本超过 5 KB，请将事件发送函数放在开头，以确保它被处理。
 {% endnote %}
 
-For example, the following script will emit an event every time an input (button or switch) on the device is changed.
+例如，以下脚本会在设备上的输入（按钮或开关）每次发生变化时发送一个事件。
 
 ```javascript
 // Example shelly script
@@ -314,19 +313,19 @@ function eventHandler(event, userdata) {
 Shelly.addEventHandler(eventHandler);
 ```
 
-## Events
+## 事件
 
-The integration fires events under the type `shelly.click` when the switch is used if:
-- The **BUTTON TYPE** of the switch connected to the device is set to `Momentary` or `Detached Switch` – for generation 1 devices.
-- The **Input Mode** of the switch connected to the device is set to `Button` – for generation 2+ devices.
+当开关被使用时，如果满足以下条件，集成会以 `shelly.click` 类型触发事件：
+- 连接到设备的开关的 **BUTTON TYPE** 设置为 `Momentary` 或 `Detached Switch` —— 适用于第一代设备。
+- 连接到设备的开关的 **Input Mode** 设置为 `Button` —— 适用于第二代及更新设备。
 
-You can use these events in your automations.
+您可以在自动化中使用这些事件。
 
-Also, some devices do not add an entity for the button/switch. For example, the Shelly Button1 has only one entity for the battery level. It does not have an entity for the button itself. To trigger automations based on button presses, use the `shelly.click` event.
+此外，有些设备不会为按钮/开关添加实体。例如，Shelly Button1 只有一个电池电量实体，没有按钮本身的实体。要基于按钮按压触发自动化，请使用 `shelly.click` 事件。
 
-### Listening for events
+### 监听事件
 
-You can subscribe to the `shelly.click` event type in the **Events** tab of [Tools](/docs/tools/dev-tools/) to examine the event data JSON for the correct parameters to use in your automations. For example, `shelly.click` returns event data JSON similar to the following when you press the Shelly Button1.
+您可以在[工具](/docs/tools/dev-tools/)的 **Events** 标签页中订阅 `shelly.click` 事件类型，以查看事件数据 JSON，从而找到在自动化中使用的正确参数。例如，当您按下 Shelly Button1 时，`shelly.click` 返回的事件数据 JSON 类似于以下内容。
 
 ```json
 Event 0 fired 9:53 AM:
@@ -349,18 +348,18 @@ Event 0 fired 9:53 AM:
 }
 ```
 
-The `generation` value indicates the generation of the device that is the source of the event.
+`generation` 值表示作为事件来源的设备的代数。
 
-### Automations
+### 自动化
 
-The simplest way to create automations is to use the Home Assistant automation editor. For example, to set an automation triggered by a double press of a particular Shelly Button1:
+创建自动化最简单的方法是使用 Home Assistant 自动化编辑器。例如，要设置一个由特定 Shelly Button1 双击触发的自动化：
 
-1. In the Triggers section of the automation, set Trigger Type to `Device`.
-2. In the Device dropdown menu. find the Shelly Button1.
-3. In the Trigger dropdown menu, select `Button double clicked`.
-4. Set any conditions and actions to complete your automation.
+1. 在自动化的触发器部分，将触发器类型设置为 `Device`。
+2. 在设备下拉菜单中，找到 Shelly Button1。
+3. 在触发器下拉菜单中，选择 `Button double clicked`。
+4. 设置任意条件和动作以完成您的自动化。
 
-You can also create automations using YAML, for example:
+您也可以使用 YAML 创建自动化，例如：
 
 ```yaml
 - alias: "Toggle living room light"
@@ -390,9 +389,9 @@ You can also create automations using YAML, for example:
         entity_id: light.lamp_living_room
 ```
 
-### Possible values for `click_type`
+### `click_type` 的可能值
 
-| Shelly input event | Click Type    |
+| Shelly 输入事件 | Click Type    |
 | ------------------ | ------------- |
 | `S`                | `single`      |
 | `SS`               | `double`      |
@@ -401,23 +400,23 @@ You can also create automations using YAML, for example:
 | `SL`               | `single_long` |
 | `LS`               | `long_single` |
 
-Generation 2 and 3 devices use the values `btn_down`, `btn_up`, `single_push`, `double_push`, `triple_push` and `long_push` as `click_type`.
+第二代和第三代设备使用 `btn_down`、`btn_up`、`single_push`、`double_push`、`triple_push` 和 `long_push` 作为 `click_type`。
 
 {% note %}
-Not all devices support all input events. You can check on [Shelly API Reference](https://shelly-api-docs.shelly.cloud/) website what types of Shelly input events your device supports.
+并非所有设备都支持所有输入事件。您可以在 [Shelly API Reference](https://shelly-api-docs.shelly.cloud/) 网站上查看您的设备支持哪些类型的 Shelly 输入事件。
 {% endnote %}
 
-## Appliance type (generation 1)
+## 电器类型（第一代）
 
-Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **Settings** >> **APPLIANCE TYPE** value in the WebUI of the device is set to `light`.
+Shelly 设备继电器默认作为 `switch` 实体添加到 Home Assistant。如果设备 WebUI 中 **Settings** >> **APPLIANCE TYPE** 的值设置为 `light`，继电器可以作为 `light` 实体添加。
 
-## Consumption type (generation 2+)
+## 用电类型（第二代及更新）
 
-Shelly device relays are added to Home Assistant by default as `switch` entities. A relay can be added as a `light` entity if **EXTERNAL CONSUMPTION TYPE** value in the WebUI of the device is set to `light`.
+Shelly 设备继电器默认作为 `switch` 实体添加到 Home Assistant。如果设备 WebUI 中 **EXTERNAL CONSUMPTION TYPE** 的值设置为 `light`，继电器可以作为 `light` 实体添加。
 
-## Light transition
+## 灯光过渡
 
-Shelly lights supporting light transition:
+支持灯光过渡的 Shelly 灯具：
 
 - Shelly Bulb RGBW
 - Shelly DUO
@@ -427,111 +426,109 @@ Shelly lights supporting light transition:
 - Shelly Vintage
 
 {% note %}
-The firmware limits the transition time to 5 seconds.
+固件将过渡时间限制为 5 秒。
 {% endnote %}
 
-## Device actions
+## 设备动作
 
-The integration offers device actions which can be triggered by a configuration button.
+该集成提供可通过配置按钮触发的设备动作。
 
-### OTA firmware update
+### OTA 固件更新
 
-Trigger device OTA firmware update.
+触发设备 OTA 固件更新。
 
-#### Update entities
+#### 更新实体
 
-- Firmware update
-  - triggers the OTA firmware update process to the latest stable version
-- Beta firmware update (_disabled by default_)
-  - triggers the OTA firmware update process to the latest beta version
+- 固件更新
+  - 触发 OTA 固件更新过程，更新到最新稳定版本
+- Beta 固件更新（_默认禁用_）
+  - 触发 OTA 固件更新过程，更新到最新 beta 版本
 
-### Reboot
+### 重启
 
-Trigger reboot of device.
+触发设备重启。
 
-#### Buttons
+#### 按钮
 
 - Reboot
-  - triggers the reboot
+  - 触发重启
 
 {% include integrations/actions.md %}
 
-## Shelly Camera
+## Shelly 摄像头
 
-The integration creates one camera entity for each available stream. Stream 1 is disabled by default.
+该集成为每个可用的流创建一个摄像头实体。流 1 默认禁用。
 
-The integration uses <abbr title="real-time streaming protocol">RTSP</abbr> streams. To use them, enable **RTSP Streaming** in the device’s web panel under **Camera** > **Settings**.
+该集成使用 <abbr title="real-time streaming protocol">RTSP</abbr> 流。要使用它们，请在设备网页面板的 **Camera** > **Settings** 下启用 **RTSP Streaming**。
 
-### Browsing recordings and snapshots
+### 浏览录像和快照
 
-You can browse the recordings and snapshots saved on the camera's storage in the Home Assistant media browser, and play or view them from there.
+您可以在 Home Assistant 媒体浏览器中浏览保存在摄像头存储上的录像和快照，并从那里播放或查看它们。
 
-1. In the sidebar, go to {% my media_browser title="**Media**" %}.
-2. Select **Shelly**, and then select your camera.
-3. Select a video or an image to play or view it. To view it in your browser, select **Web browser** as the player. For more details, refer to [Browsing your media](/integrations/media_source/#browsing-your-media).
+1. 在侧边栏中，转到 {% my media_browser title="**Media**" %}。
+2. 选择 **Shelly**，然后选择您的摄像头。
+3. 选择一个视频或图像进行播放或查看。要在浏览器中查看，请选择 **Web browser** 作为播放器。更多详情，请参阅[浏览您的媒体](/integrations/media_source/#browsing-your-media)。
 
-Each camera appears as a folder named after the device. A camera is only listed while the device reports its storage (for example, a microSD card) as mounted and ready.
+每个摄像头显示为一个以设备命名的文件夹。只有当设备报告其存储（例如 microSD 卡）已挂载并就绪时，才会列出该摄像头。
 
-The folder lists videos (recordings) and images (snapshots), with the newest first. It shows up to the 500 most recent items, with a thumbnail when the device provides one.
+文件夹中列出视频（录像）和图像（快照），最新的排在最前面。它最多显示最近的 500 个项目，如果设备提供缩略图则会显示缩略图。
 
-Each item title shows the date and time in the Home Assistant time zone, the trigger event reported by the device, and the duration in seconds when the device reports one. For example, `2025-06-15 15:13:40 - motion_detected - 5s`. Items without a trigger show `manual`.
+每个项目的标题显示 Home Assistant 时区的日期和时间、设备报告的触发事件，以及设备报告时的持续时间（以秒为单位）。例如，`2025-06-15 15:13:40 - motion_detected - 5s`。没有触发事件的项目显示 `manual`。
 
-If Home Assistant cannot read the storage, the media browser shows the error "Storage unavailable for" followed by the device name.
+如果 Home Assistant 无法读取存储，媒体浏览器会显示错误 "Storage unavailable for"，后跟设备名称。
 
-## Shelly Circuit Breaker
+## Shelly 断路器
 
-The Shelly Circuit Breaker creates a `switch` entity that lets you control the breaker. This entity shows as `unavailable` when the device's safety switch is locked.
+Shelly 断路器会创建一个 `switch` 实体，让您可以控制断路器。当设备的安全开关被锁定时，此实体显示为 `unavailable`。
 
-The integration also creates two binary sensors:
+该集成还会创建两个二进制传感器：
 
-- Safety switch lock state. When locked, the device can't be controlled remotely.
-- Output state.
+- 安全开关锁定状态。锁定时，设备无法被远程控制。
+- 输出状态。
 
 ## Shelly IR Controller Gen4
 
-The [Shelly IR Controller Gen4](https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4) sends infrared (IR) signals to control appliances such as TVs, air conditioners, and audio systems.
-It can also learn IR codes from your existing handheld remotes.
+[Shelly IR Controller Gen4](https://kb.shelly.cloud/knowledge-base/shelly-ir-controller-gen4) 发送红外（IR）信号以控制电视、空调和音响系统等电器。
+它还可以从您现有的手持遥控器学习红外代码。
 
-### IR devices and IR codes
+### IR 设备和 IR 代码
 
-In the Shelly app or the web interface of the device, you can add IR devices, such as a TV, and store IR codes for each of them.
-The integration creates a child device for every IR device, and a `button` entity for every IR code stored for that IR device.
-Pressing the button sends the IR code to your appliance.
+在 Shelly 应用或设备的网页界面中，您可以添加 IR 设备（例如电视），并为每个设备存储 IR 代码。
+集成会为每个 IR 设备创建一个子设备，并为该 IR 设备存储的每个 IR 代码创建一个 `button` 实体。
+按下按钮会将 IR 代码发送到您的电器。
 
-When you add, rename, or remove IR devices or IR codes on the Shelly device, Home Assistant updates the child devices and buttons automatically.
+当您在 Shelly 设备上添加、重命名或删除 IR 设备或 IR 代码时，Home Assistant 会自动更新子设备和按钮。
 
-### Infrared entities
+### 红外实体
 
-The integration also creates infrared entities for the Shelly IR Controller Gen4:
+该集成还会为 Shelly IR Controller Gen4 创建红外实体：
 
-- **Infrared emitter**: Allows other integrations to send IR commands through the Shelly device.
-- **Infrared receiver**: Allows other integrations to receive IR signals picked up by the Shelly device, for example from a handheld remote.
+- **Infrared emitter**：允许其他集成通过 Shelly 设备发送 IR 命令。
+- **Infrared receiver**：允许其他集成接收 Shelly 设备拾取的 IR 信号，例如来自手持遥控器的信号。
 
-With these entities, you can use the Shelly IR Controller Gen4 as an [infrared remote adapter](/connectivity/infrared/#infrared-remote-adapters) for integrations that control infrared devices, such as [LG Infrared](/integrations/lg_infrared/) or [Samsung Infrared](/integrations/samsung_infrared/).
-For more details, refer to the [Infrared](/integrations/infrared/) integration.
+借助这些实体，您可以将 Shelly IR Controller Gen4 用作[红外遥控适配器](/connectivity/infrared/#infrared-remote-adapters)，供控制红外设备的集成使用，例如 [LG Infrared](/integrations/lg_infrared/) 或 [Samsung Infrared](/integrations/samsung_infrared/)。
+更多详情，请参阅 [Infrared](/integrations/infrared/) 集成。
 
-The **Infrared receiver** entity is only created when RAW receive is enabled on the Shelly device.
-If RAW receive is disabled and the device runs up-to-date firmware, Home Assistant shows a repair issue for the device.
-To enable RAW receive from Home Assistant, open the repair issue and select **Enable RAW receive**.
+**Infrared receiver** 实体仅在 Shelly 设备上启用 RAW 接收时才会创建。
+如果 RAW 接收被禁用且设备运行最新固件，Home Assistant 会为该设备显示一个修复问题。
+要从 Home Assistant 启用 RAW 接收，请打开修复问题并选择 **Enable RAW receive**。
 
-## Shelly Thermostatic Radiator Valve (TRV)
+## Shelly 温控阀（TRV）
 
-Shelly TRV generates 2 entities that can be used to control the device behavior: `climate` and `number`.
-The first will allow specifying a temperature, the second instead of a percentage of the valve position.
+Shelly TRV 生成 2 个可用于控制设备行为的实体：`climate` 和 `number`。
+前者允许指定温度，后者用于指定阀门位置的百分比。
 
-**Note**: that if you change the valve position then automatic temperature control
- will be disabled.
-As soon as you change the temperature, it gets enabled again.
+**注意**：如果您更改了阀门位置，自动温度控制将被禁用。
+一旦您更改温度，它将重新启用。
 
-## Shelly Gas with Valve add-on
+## 带阀门附加组件的 Shelly Gas
+如果您将阀门加载项连接到 Shelly Gas，该集成将为阀门创建两个实体。`valve` 实体允许您控制阀门，`sensor` 实体显示阀门的精确状态。
 
-If you have the Valve add-on connected to Shelly Gas, the integration will create two entities for the valve. The `valve` entity allows you to control the valve, the `sensor` entity shows exact states of the valve.
+## CoAP 端口（第 1 代）
 
-## CoAP port (generation 1)
+在某些情况下，可能需要自定义 Home Assistant 实例监听的 CoAP UDP 端口（默认：`5683`）。
 
-In some cases, it may be needed to customize the CoAP UDP port (default: `5683`) your Home Assistant instance is listening to.
-
-To change it, add the following key to your {% term "`configuration.yaml`" %}:
+要更改它，请将以下键添加到您的 {% term "`configuration.yaml`" %}：
 
 ```yaml
 # Example configuration.yaml entry
@@ -539,81 +536,81 @@ shelly:
   coap_port: 12345
 ```
 
-## Virtual components
+## 虚拟组件
 
-Shelly generation 2 devices (Pro models with firmware 1.4.0 or later) and generation 3 devices (with firmware 1.2.0 or later) allow the creation of virtual components. Virtual components are a special set of components that do not initially exist on the device and are dynamically created by the user to interact with Shelly scripts. You can add virtual components to the device configuration in the **Components** section in the device's web panel.
+Shelly 第 2 代设备（固件为 1.4.0 或更高版本的 Pro 型号）和第 3 代设备（固件为 1.2.0 或更高版本）允许创建虚拟组件。虚拟组件是一组特殊的组件，它们最初并不存在于设备上，而是由用户动态创建以与 Shelly 脚本交互。您可以在设备 Web 面板的 **Components** 部分将虚拟组件添加到设备配置中。
 
-The integration supports the following virtual components:
+该集成支持以下虚拟组件：
 
-- `boolean` in `toggle` mode, for which a `switch` platform entity is created
-- `boolean` in `label` mode, for which a `binary_sensor` platform entity is created
-- `button` in `button` mode, for which a `button` platform entity is created
-- `enum` in `dropdown` mode, for which a `select` platform entity is created
-- `enum` in `label` mode, for which a `sensor` platform entity is created
-- `number` in `field` mode, for which a `number` platform entity in `box` mode is created
-- `number` in `slider` mode, for which a `number` platform entity in `slider` mode is created
-- `number` in `label` mode, for which a `sensor` platform entity is created
-- `text` in `field` mode, for which a `text` platform entity is created
-- `text` in `label` mode, for which a `sensor` platform entity is created
+- `toggle` 模式的 `boolean`，会为其创建一个 `switch` 平台实体
+- `label` 模式的 `boolean`，会为其创建一个 `binary_sensor` 平台实体
+- `button` 模式的 `button`，会为其创建一个 `button` 平台实体
+- `dropdown` 模式的 `enum`，会为其创建一个 `select` 平台实体
+- `label` 模式的 `enum`，会为其创建一个 `sensor` 平台实体
+- `field` 模式的 `number`，会为其创建一个 `box` 模式的 `number` 平台实体
+- `slider` 模式的 `number`，会为其创建一个 `slider` 模式的 `number` 平台实体
+- `label` 模式的 `number`，会为其创建一个 `sensor` 平台实体
+- `field` 模式的 `text`，会为其创建一个 `text` 平台实体
+- `label` 模式的 `text`，会为其创建一个 `sensor` 平台实体
 
-## Scripts (generation 2+)
+## 脚本（第 2 代及更高版本）
 
-For each device script, the integration creates a `switch` entity that allows you to control the script. These entities are disabled by default.
+对于每个设备脚本，该集成都会创建一个 `switch` 实体，允许您控制该脚本。这些实体默认处于禁用状态。
 
-## Additional info
+## 附加信息
 
-Shelly devices rely on [SNTP](https://en.wikipedia.org/wiki/Network_Time_Protocol#SNTP) for features like power measurement.
-Please check from the device Web UI that the configured server is reachable.
+Shelly 设备依赖 [SNTP](https://en.wikipedia.org/wiki/Network_Time_Protocol#SNTP) 来实现功率测量等功能。
+请从设备 Web UI 检查所配置的服务器是否可访问。
 
-## Troubleshooting
+## 故障排除
 
-### Collecting debug logs
+### 收集调试日志
 
-1. [Enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging).
-2. Take necessary steps/actions to replicate the issue.
-3. [Disable debug logging and download logs](/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs).
+1. [启用调试日志记录](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+2. 采取必要的步骤/操作来重现该问题。
+3. [禁用调试日志记录并下载日志](/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs)。
 
 {% details "Unsupported firmware" %}
 
-### Symptom: "Unsupported firmware for device"
+### 症状："Unsupported firmware for device"
 
-Home Assistant shows a repair issue named **Unsupported firmware for device** followed by the device name. You can find it in {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+Home Assistant 显示一个名为 **Unsupported firmware for device** 的修复问题，后跟设备名称。您可以在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中找到它。
 
-#### Description
+#### 描述
 
-Each Shelly model needs a minimum firmware version to work with Home Assistant, and your device runs older firmware.
+每个 Shelly 型号都需要最低固件版本才能与 Home Assistant 配合使用，而您的设备运行的是较旧的固件。
 
-- For devices that are always online, the integration creates only the firmware update entity.
-- For battery-powered devices, the entities don't receive new data until the firmware is updated.
+- 对于始终在线的设备，该集成仅创建固件更新实体。
+- 对于电池供电的设备，在固件更新之前，实体不会接收新数据。
 
-#### Resolution
+#### 解决方法
 
-- For devices that are always online, open the repair issue and select **Submit**. The device updates to the latest stable firmware. If the device does not offer an update, check that it can reach the internet, including its gateway, DNS server, and time settings, and then restart the device.
-- Battery-powered devices sleep most of the time, so Home Assistant cannot start the update for them. Update the firmware from the Shelly app or the device's web interface.
+- 对于始终在线的设备，打开该修复问题并选择 **Submit**。设备将更新到最新的稳定固件。如果设备未提供更新，请检查它是否可以访问互联网，包括其网关、DNS 服务器和时间设置，然后重启设备。
+- 电池供电的设备大部分时间处于休眠状态，因此 Home Assistant 无法为它们启动更新。请从 Shelly 应用或设备的 Web 界面更新固件。
 
-After the device runs supported firmware, the integration finishes setting up the device automatically and creates all entities. You don't need to do anything else.
+在设备运行受支持的固件后，该集成会自动完成设备设置并创建所有实体。您无需执行任何其他操作。
 
 {% enddetails %}
 
-## Known issues and limitations
+## 已知问题和限制
 
-- Only supports firmware 1.9 and later for generation 1 devices
-- Only supports firmware 1.0 and later for generation 2 devices
-- The following generation 1 devices only support firmware 1.11 and later (due to incompatible API):
+- 第 1 代设备仅支持固件 1.9 及更高版本
+- 第 2 代设备仅支持固件 1.0 及更高版本
+- 以下第 1 代设备仅支持固件 1.11 及更高版本（由于 API 不兼容）：
   - Shelly DUO
   - Shelly Bulb RGBW
   - Shelly Dimmer
   - Shelly Dimmer 2
   - Shelly RGBW2
   - Shelly Vintage
-- Generation 1 Shelly 4Pro and Shelly Sense are not supported (devices based on old CoAP v1 protocol).
-- Shelly AZ H&T is not supported (the device does not support Outbound WebSocket, which is required for real-time communication with the integration).
-- Before set up, battery-powered devices must be woken up by pressing the button on the device.
-- For battery-powered devices, the `update` platform entities only inform about the availability of firmware updates but are not able to trigger the update process.
-- Using the `homeassistant.update_entity` action for an entity belonging to a battery-powered device is not possible because most of the time these devices are sleeping (are offline).
+- 不支持第 1 代的 Shelly 4Pro 和 Shelly Sense（基于旧 CoAP v1 协议的设备）。
+- 不支持 Shelly AZ H&T（该设备不支持 Outbound WebSocket，而这是与集成进行实时通信所必需的）。
+- 在设置之前，必须通过按下设备上的按钮来唤醒电池供电的设备。
+- 对于电池供电的设备，`update` 平台实体仅告知固件更新的可用性，但无法触发更新过程。
+- 无法对属于电池供电设备的实体使用 `homeassistant.update_entity` 动作，因为这些设备大部分时间处于休眠状态（离线）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

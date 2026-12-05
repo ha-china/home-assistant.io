@@ -1,47 +1,47 @@
 ---
-title: "Delete credential"
+title: "删除凭据"
 action: zwave_js.delete_credential
 domain: zwave_js
-description: "Removes a single credential from a user on a Z-Wave lock."
+description: "从 Z-Wave 锁的某个用户中删除单个凭据。"
 related_actions:
   - zwave_js.set_credential
   - zwave_js.delete_all_credentials
 ---
 
-Use this action to remove a single credential, such as a PIN code or password, from a user on a Z-Wave lock. The user itself is not deleted and can have new credentials added later.
+使用此动作从 Z-Wave 锁的某个用户中删除单个凭据，例如 PIN 码或密码。用户本身不会被删除，之后仍可为其添加新的凭据。
 
-The credential is identified by the combination of user index, credential type, and credential slot, all of which are required.
+凭据由用户索引、凭据类型和凭据槽位的组合来标识，这三项均为必填。
 
 {% include actions/ui_header.md %}
 
-To delete a credential from an automation or a script:
+要从自动化或脚本中删除凭据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the locks to delete the credential from.
-6. From the actions shown for that target, under **Z-Wave**, select **Delete credential**.
-7. Set the **User index**, **Credential type**, and **Credential slot**.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择要从中删除凭据的锁。
+6. 在该目标显示的动作中，在 **Z-Wave** 下，选择 **Delete credential**。
+7. 设置 **User index**、**Credential type** 和 **Credential slot**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 User index:
-  description: The user slot index that owns the credential.
+  description: 拥有该凭据的用户槽位索引。
   required: true
 Credential type:
-  description: The type of credential to remove, either pin_code or password.
+  description: 要删除的凭据类型，为 pin_code 或 password。
   required: true
 Credential slot:
-  description: The credential slot index to clear.
+  description: 要清除的凭据槽位索引。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.delete_credential`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zwave_js.delete_credential`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,29 +54,29 @@ action: |
     credential_slot: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 user_id:
-  description: The user slot index that owns the credential.
+  description: 拥有该凭据的用户槽位索引。
   required: true
   type: integer
 credential_type:
-  description: The type of credential to remove, either pin_code or password.
+  description: 要删除的凭据类型，为 pin_code 或 password。
   required: true
   type: string
 credential_slot:
-  description: The credential slot index to clear.
+  description: 要清除的凭据槽位索引。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 相关须知
 
-- Only `pin_code` and `password` credentials can be removed through this action. Other credential types must be managed directly on the device.
-- The user is kept. To remove the user as well, use the [Delete user](/actions/zwave_js.delete_user/) action.
+- 只有 `pin_code` 和 `password` 类型的凭据可以通过此动作删除。其他凭据类型必须直接在设备上进行管理。
+- 用户会被保留。如果也要删除用户，请使用 [Delete user](/actions/zwave_js.delete_user/) 动作。
 
 {% include actions/stuck.md %}
 

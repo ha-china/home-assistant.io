@@ -1,33 +1,33 @@
 ---
-title: "Arm home instant"
+title: "在家即时布防"
 action: totalconnect.arm_home_instant
 domain: totalconnect
-description: "Arms the alarm panel in home mode with zero entry delay."
+description: "以在家模式布防报警面板，且无进入延迟。"
 related_actions:
   - totalconnect.arm_away_instant
 ---
 
-Use this action to arm your Total Connect alarm panel in home mode with no entry delay. With zero entry delay, the alarm sounds instantly if an entry or exit zone is faulted, instead of giving you time to disarm. This is equivalent to "arm stay instant" on most alarm panels.
+使用此操作以在家模式布防您的 Total Connect 报警面板，且无进入延迟。在零进入延迟下，如果进入或外出区域被触发，警报会立即响起，而不会给您时间撤防。这相当于大多数报警面板上的“在家即时布防”（arm stay instant）。
 
 {% include actions/ui_header.md %}
 
-To arm home instant from an automation or a script:
+要在自动化或脚本中以在家即时模式布防：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to control.
-6. From the actions shown for that target, under **Total Connect**, select **Arm home instant**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的区域、楼层、设备、标签或实体（entity）。
+6. 在该目标显示的动作中，在 **Total Connect** 下，选择 **Arm home instant**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+此操作除目标外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `totalconnect.arm_home_instant`. A basic example looks like this:
+在 YAML 中，此操作写作 `totalconnect.arm_home_instant`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -36,30 +36,30 @@ action: |
     entity_id: alarm_control_panel.home
 {% endexample %}
 
-This arms `alarm_control_panel.home` in home mode with zero entry delay.
+这会以在家模式和零进入延迟布防 `alarm_control_panel.home`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此操作除目标外没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="alarm_control_panel" %}
 
-## Good to know
+## 注意事项
 
-- With zero entry delay, there is no grace period to disarm. The alarm triggers immediately if an entry or exit zone opens while armed.
-- For a normal entry delay, use [Arm alarm home](/actions/alarm_control_panel.alarm_arm_home/) instead.
+- 在零进入延迟下，没有撤防的宽限期。布防状态下，如果进入或外出区域被打开，警报会立即触发。
+- 如需正常的进入延迟，请改用 [Arm alarm home](/actions/alarm_control_panel.alarm_arm_home/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: arm home instant at sunset
+### 自动化：日落时在家即时布防
 
-Use this automation to arm the panel in home mode with no entry delay every evening at sunset.
+使用此自动化，每天傍晚日落时以在家模式布防面板，且无进入延迟。
 
-- **Trigger**: Sunset
-- **Action**: Total Connect: Arm home instant
-  - **Target**: Home alarm panel
+- **触发器**：日落
+- **动作**：Total Connect: Arm home instant
+  - **目标**：家庭报警面板
 
 {% details "YAML example for arming home instant at sunset" %}
 

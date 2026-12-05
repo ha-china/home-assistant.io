@@ -1,23 +1,23 @@
 ---
-title: "Clean spot with vacuum cleaner"
+title: "使用吸尘器进行定点清扫"
 action: vacuum.clean_spot
 domain: vacuum
-description: "Performs a spot cleaning at the vacuum's location."
+description: "在吸尘器所在位置执行定点清扫。"
 ---
 
-The **Clean spot with vacuum cleaner** action asks the vacuum to perform a concentrated cleaning cycle at its current position.
+**使用吸尘器进行定点清扫**（Clean spot with vacuum cleaner）动作会让吸尘器在其当前位置执行一次集中清扫。
 
-Use it when a small area needs extra attention, like around a chair, near pet bowls, or where crumbs have just landed.
+当某个小区域需要额外清洁时可以使用它，例如椅子周围、宠物食盆附近，或者刚刚掉落碎屑的地方。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. Add an action and search for **Clean spot with vacuum cleaner**.
-4. Select the target vacuum, area, or group.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开或创建一个自动化。
+3. 添加一个动作并搜索 **使用吸尘器进行定点清扫**。
+4. 选择目标吸尘器、区域或分组。
+5. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
@@ -28,11 +28,11 @@ action: |
     entity_id: vacuum.office
 {% endexample %}
 
-This starts a spot clean at `vacuum.office`'s current location.
+这将在 `vacuum.office` 的当前位置开始定点清扫。
 
-Omitting `entity_id` targets all supported vacuums.
+省略 `entity_id` 则会定位到所有受支持的吸尘器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
@@ -43,22 +43,22 @@ target:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Not all vacuum models support spot cleaning.
+- 并非所有吸尘器型号都支持定点清扫。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: run a quick spot clean from a dashboard button
+### 自动化：从仪表盘按钮运行快速定点清扫
 
-If you notice a small mess, you can trigger a dedicated spot clean without starting a full-house run. This example starts a spot clean when a helper button is pressed.
+如果发现小片脏污，你可以触发一次专门的定点清扫，而无需启动全屋清扫。此示例在按下辅助元素（helper）按钮时启动定点清扫。
 
-- **Trigger**: State changed
-  - **Entity**: Quick spot clean helper
-- **Action**: Clean spot with vacuum cleaner
-  - **Target**: Office vacuum
+- **触发器**：状态已更改
+  - **实体**：Quick spot clean helper
+- **动作**：使用吸尘器进行定点清扫
+  - **目标**：Office vacuum
 
 {% details "YAML example for starting a quick spot clean" %}
 

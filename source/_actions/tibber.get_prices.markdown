@@ -1,43 +1,43 @@
 ---
-title: "Get energy prices"
+title: "获取电价"
 action: tibber.get_prices
 domain: tibber
 response: required
-description: "Fetches hourly Tibber energy prices for a date range."
+description: "获取指定日期范围内的 Tibber 每小时电价。"
 ---
 
-Use this action to fetch the hourly energy prices for your Tibber homes. You can fetch the prices for today, or set a date range to get prices for a specific period.
+使用此动作获取您的 Tibber 住宅的每小时电价。您可以获取今天的电价，也可以设置日期范围来获取特定时段的电价。
 
-For example, you can use the result to find the cheapest time to run an appliance.
+例如，您可以使用结果来找到运行电器的最便宜时段。
 
 {% include actions/ui_header.md %}
 
-To get energy prices from an automation or a script:
+要从自动化或脚本中获取电价：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tibber: Get energy prices**.
-6. Optionally, set a **Start** and **End** to fetch prices for a specific period.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Tibber: Get energy prices**。
+6. 可选：设置 **Start** 和 **End** 以获取特定时段的电价。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Start:
-  description: The date and time from which to retrieve prices. Defaults to today if omitted.
+  description: 开始获取电价的日期和时间。如果省略，默认为今天。
   required: false
 End:
-  description: The date and time until which to retrieve prices. Defaults to the end of today if omitted.
+  description: 获取电价的截止日期和时间。如果省略，默认为今天结束。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tibber.get_prices`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `tibber.get_prices`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,34 +48,34 @@ action: |
   response_variable: energy_prices
 {% endexample %}
 
-This fetches the energy prices for the first of January 2024.
+这将获取 2024 年 1 月 1 日的电价。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 start:
   description: >
-    The date and time from which to retrieve prices, such as
-    2024-01-01 00:00:00. Defaults to today if omitted.
+    开始获取电价的日期和时间，例如
+    2024-01-01 00:00:00。如果省略，默认为今天。
   required: false
   type: string
 end:
   description: >
-    The date and time until which to retrieve prices, such as
-    2024-01-01 23:00:00. Defaults to the end of today if omitted.
+    获取电价的截止日期和时间，例如
+    2024-01-01 23:00:00。如果省略，默认为今天结束。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is a dictionary with a `prices` key, which holds an entry for each of your Tibber homes. Each home contains a list of price entries, and each entry includes the following fields:
+响应是一个包含 `prices` 键的字典，其中为您的每个 Tibber 住宅保存一个条目。每个住宅包含一个电价条目列表，每个条目包含以下字段：
 
-- `start_time`: The start time of the price, returned in local time.
-- `price`: The total energy price (energy and taxes) for that interval.
-A shortened example of the response looks like this:
+- `start_time`: 电价的开始时间，以本地时间返回。
+- `price`: 该时段的总电价（包含电费和税费）。
+响应的简化示例如下：
 
 ```yaml
 prices:

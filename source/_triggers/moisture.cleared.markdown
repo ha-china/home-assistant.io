@@ -1,48 +1,48 @@
 ---
-title: "Moisture cleared"
+title: "水浸解除"
 trigger: moisture.cleared
 domain: moisture
-description: "Triggers when one or more moisture sensors stop detecting moisture."
+description: "当一个或多个水浸传感器停止检测到水浸时触发。"
 related_triggers:
   - moisture.detected
   - moisture.changed
   - moisture.crossed_threshold
 ---
 
-The **Moisture cleared** trigger fires when one or more moisture binary sensors stop detecting water. Use it to know when a leak has dried up, when a freshly mopped floor is dry again, or to reset a warning after a wet area returns to normal.
+**水浸解除**触发器（trigger）在一个或多个水浸二进制传感器（binary sensor）停止检测到水时触发。可以用它来了解漏水何时已经干涸、刚拖过的地板何时重新变干，或在潮湿区域恢复正常后重置警告。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Moisture cleared**.
-5. Select **Add target** (see [Targets](#targets)) and pick the leak sensor you want to watch. You can also select an area, a floor, a device, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, you can set how long the sensor must stay dry before the trigger fires. Use this to avoid reacting on a brief recovery between drips.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Moisture cleared**。
+5. 选择 **Add target**（参见[目标（target）](#targets)），并选择要监视的漏水传感器。你也可以选择区域（area）、楼层、设备（device）或标签（label）。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制目标为多个传感器时触发器的行为。
+7. 在 **For at least** 下，你可以设置传感器必须保持干燥多长时间后触发器才会触发。使用此选项可避免对滴水之间的短暂恢复做出反应。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple moisture sensors are targeted, controls when the trigger fires:
+    当目标为多个水浸传感器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor stops detecting moisture.
-    - **First**: fires only when the first sensor stops detecting moisture.
-    - **All**: fires only after every targeted sensor stops detecting moisture.
+    - **Each**（默认）：每当任一目标传感器停止检测到水浸时触发。
+    - **First**：仅在第一个传感器停止检测到水浸时触发。
+    - **All**：仅在所有目标传感器都停止检测到水浸后触发。
   required: false
 For at least:
-  description: How long the sensor or sensors must stay dry before the trigger fires. The default is `0` (fires immediately).
+  description: 传感器必须保持干燥多长时间后触发器才会触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `moisture.cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `moisture.cleared`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,23 +53,23 @@ trigger: |
     for: "00:10:00"
 {% endexample %}
 
-This fires after the basement leak sensor has been dry for 10 minutes.
+这会在地下室漏水传感器已保持干燥 10 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple moisture sensors are targeted, controls when the trigger fires:
+    当目标为多个水浸传感器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted sensor stops detecting moisture.
-    - `first`: fires only when the first sensor stops detecting moisture.
-    - `all`: fires only after every targeted sensor stops detecting moisture.
+    - `each`（默认）：每当任一目标传感器停止检测到水浸时触发。
+    - `first`：仅在第一个传感器停止检测到水浸时触发。
+    - `all`：仅在所有目标传感器都停止检测到水浸后触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the sensor or sensors must stay dry before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 传感器必须保持干燥多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,27 +79,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger works with binary sensors that have the **moisture** device class, such as water leak sensors.
-- A sensor in the `unknown` or `unavailable` state does not count as dry.
-- Using **For at least** with a few minutes helps avoid reacting on a momentary recovery while the area is still wet.
-- To react when moisture is first detected, use [Moisture detected](/triggers/moisture.detected/).
+- 此触发器适用于具有 **moisture** 设备类别（device class）的二进制传感器，例如漏水传感器。
+- 处于 `unknown` 或 `unavailable` 状态的传感器不算作干燥。
+- 将 **For at least** 设置为几分钟，有助于避免在该区域仍然潮湿时对短暂的恢复做出反应。
+- 要在首次检测到水浸时做出反应，请使用[水浸检测](/triggers/moisture.detected/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: clear the leak warning once the area is dry
+### 自动化：区域干燥后清除漏水警告
 
-After a leak sensor has been dry for 15 minutes, send a notification so you know the situation has stabilized and the alert can be acknowledged.
+在漏水传感器保持干燥 15 分钟后，发送通知，让你知道情况已稳定，可以确认该警报。
 
-- **Trigger**: Moisture cleared
-  - **Target**: Basement leak sensor
-  - **Trigger when**: Each
-  - **For at least**: 00:15:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Moisture cleared
+  - **目标**：地下室漏水传感器
+  - **Trigger when**：Each
+  - **For at least**：00:15:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a leak-cleared notification" %}
 

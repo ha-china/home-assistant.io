@@ -1,41 +1,41 @@
 ---
-title: "Set feeder meal plan data"
+title: "设置喂食器喂食计划数据"
 action: tuya.set_feeder_meal_plan
 domain: tuya
-description: "Sets the feeding schedule on a Tuya pet feeder."
+description: "设置涂鸦（Tuya）宠物喂食器上的喂食计划。"
 related_actions:
   - tuya.get_feeder_meal_plan
 ---
 
-Use this action to set the feeding schedule on a Tuya pet feeder. You provide one or more scheduled feedings, each with the days, time, portion, and whether it is active. A common use is to adjust feeding times and portions from an automation, for example to feed a little earlier on weekends.
+使用此动作设置涂鸦（Tuya）宠物喂食器上的喂食计划。你需要提供一个或多个定时喂食，每个喂食包含星期几、时间、份量以及是否启用。一个常见用途是通过自动化调整喂食时间和份量，例如在周末稍微提前喂食。
 
-The meal plan you provide replaces the feeder's current schedule, so include every feeding you want to keep.
+你提供的喂食计划会替换喂食器当前的计划，因此请包含你想要保留的每一次喂食。
 
 {% include actions/ui_header.md %}
 
-To set a feeder meal plan from an automation or a script:
+要在自动化或脚本中设置喂食器喂食计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Tuya: Set feeder meal plan data**.
-6. Set **Device** to the Tuya feeder you want to manage.
-7. Under **Meal plan**, add one or more feedings, each with its days, time, portion, and whether it is enabled.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Tuya: Set feeder meal plan data**。
+6. 将 **设备** 设置为你想要管理的涂鸦喂食器。
+7. 在 **喂食计划** 下，添加一个或多个喂食，每个喂食包含其星期几、时间、份量以及是否启用。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Tuya feeder to set the meal plan on.
+  description: 要设置喂食计划的涂鸦喂食器。
 Meal plan:
-  description: One or more scheduled feedings. For each feeding, set the days of the week, the time, the portion, and whether it is enabled.
+  description: 一个或多个定时喂食。对于每个喂食，设置星期几、时间、份量以及是否启用。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tuya.set_feeder_meal_plan`. A basic example looks like this:
+在 YAML 中，此动作写作 `tuya.set_feeder_meal_plan`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,30 +60,30 @@ action: |
         enabled: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Tuya feeder to set the meal plan on.
+  description: 要设置喂食计划的涂鸦喂食器。
   required: true
   type: string
 meal_plan:
-  description: A list of scheduled feedings to apply to the feeder.
+  description: 要应用到喂食器的定时喂食列表。
   required: true
   type: list
 {% endoptions_yaml %}
 
-Each feeding in the `meal_plan` list accepts the following:
+`meal_plan` 列表中的每个喂食接受以下内容：
 
-- `days` (optional, list): The days of the week the feeding runs on, in lowercase, such as `monday`. Omit to run every day.
-- `time` (required, string): The time of day the feeding runs, in `HH:MM` format. Always quote this value so it is read as text.
-- `portion` (required, integer): The amount of food to dispense.
-- `enabled` (required, boolean): Whether the scheduled feeding is active.
+- `days`（可选，列表）：喂食运行的星期几，使用小写，例如 `monday`。省略则每天运行。
+- `time`（必填，字符串）：喂食运行的时间，格式为 `HH:MM`。请始终给此值加引号，以便将其读取为文本。
+- `portion`（必填，整数）：要出粮的份量。
+- `enabled`（必填，布尔值）：该定时喂食是否处于活动状态。
 
-## Good to know
+## 注意事项
 
-- The meal plan you set replaces the feeder's current schedule. Include every feeding you want to keep, not just the ones you are changing.
-- To read the current schedule first, use the [Get feeder meal plan data](/actions/tuya.get_feeder_meal_plan/) action.
+- 你设置的喂食计划会替换喂食器当前的计划。请包含你想要保留的每一次喂食，而不仅仅是你正在更改的那些。
+- 要先读取当前计划，请使用 [获取喂食器喂食计划数据](/actions/tuya.get_feeder_meal_plan/) 动作。
 
 {% include actions/stuck.md %}
 

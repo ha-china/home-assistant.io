@@ -1,17 +1,17 @@
 ---
-description: Record one entity in ThingSpeak
+description: 在 ThingSpeak 中记录一个实体
 ha_release: 0.32
 ha_domain: thingspeak
 ---
 
-The **ThingSpeak** {% term integration %} makes Home Assistant communicate with the [ThingSpeak API](https://thingspeak.mathworks.com/).
-For now, it records exactly one entity at once, which is great for testing purposes. For long-time storage you should rely on the [InfluxDB integration](/integrations/influxdb/).
+**ThingSpeak** {% term integration %} 让 Home Assistant 与 [ThingSpeak API](https://thingspeak.mathworks.com/) 进行通信。
+目前，它一次只能记录一个实体，非常适合测试用途。如需长期存储，你应该使用 [InfluxDB 集成](/integrations/influxdb/)。
 
-## Configuration
+## 配置
 
-You will have to create a [new channel](https://thingspeak.mathworks.com/channels/new) on ThingSpeak and grab your Write API Key from the "API Keys" tab of the channel you want to use.
+你需要在 ThingSpeak 上创建一个[新频道](https://thingspeak.mathworks.com/channels/new)，并从你想使用的频道的 "API Keys" 标签页中获取你的 Write API Key。
 
-To set up the ThingSpeak integration in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在你的安装中设置 ThingSpeak 集成，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -23,15 +23,15 @@ thingspeak:
 
 {% configuration %}
 api_key:
-  description: Your ThingSpeak Channel Write API key.
+  description: 你的 ThingSpeak 频道 Write API 密钥。
   required: true
   type: string
 id:
-  description: The ID of your desired ThingSpeak channel.
+  description: 你想要的 ThingSpeak 频道的 ID。
   required: true
   type: integer
 whitelist:
-  description: The name of the entity whose states should be sent to the channel.
+  description: 其状态应发送到该频道的实体名称。
   required: true
   type: string
 {% endconfiguration %}

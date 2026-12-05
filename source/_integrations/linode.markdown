@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to set up Linode within Home Assistant.
+description: 在 Home Assistant 中设置 Linode 的说明。
 ha_release: 0.57
 ha_domain: linode
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Linode** {% term integration %} allows you to access the information about your [Linode](https://linode.com) systems from Home Assistant.
+**Linode** {% term integration %} 集成允许您从 Home Assistant 访问您的 [Linode](https://linode.com) 系统的信息。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [开关](#switch)
 
-## Setup
+## 设置
 
-Obtain your oAuth2 Access Token from Linode account.
+从您的 Linode 账户获取 oAuth2 访问令牌（Access Token）。
 
 - <https://cloud.linode.com>
-- Log in
-- Select API Tokens
-- Create a Personal Access Token,
-- Assigned scope (Please choose the least possible access required.)
+- 登录
+- 选择 API Tokens
+- 创建个人访问令牌（Personal Access Token），
+- 分配范围（请选择所需的最小访问权限。）
 
-## Configuration
+## 配置
 
-To integrate Linode with Home Assistant, add the following section to your {% term "`configuration.yaml`" %} file.
+要将 Linode 集成到 Home Assistant，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下部分。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -37,16 +37,16 @@ linode:
 
 {% configuration %}
   access_token:
-    description: The Linode access token.
+    description: Linode 访问令牌。
     required: true
     type: string
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-The `linode` binary sensor platform allows you to monitor your Linode nodes.
+`linode` 二进制传感器平台允许您监控您的 Linode 节点。
 
-Add the following to your {% term "`configuration.yaml`" %} file:
+在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -58,16 +58,16 @@ binary_sensor:
 
 {% configuration %}
 nodes:
-  description:  List of VPSs you want to control.
+  description:  您想要控制的 VPS 列表。
   required: true
   type: string
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-The `linode` switch platform allows you to turn your Linode nodes on and off.
+`linode` 开关平台允许您开启和关闭您的 Linode 节点。
 
-Add the following to your {% term "`configuration.yaml`" %} file:
+在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -79,7 +79,7 @@ switch:
 
 {% configuration linode %}
   nodes:
-    description:  List of VPSs you want to control.
+    description:  您想要控制的 VPS 列表。
     required: true
     type: string
 {% endconfiguration %}

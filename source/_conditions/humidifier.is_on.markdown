@@ -1,43 +1,43 @@
 ---
-title: "Humidifier is on"
+title: "加湿器已开启"
 condition: humidifier.is_on
 domain: humidifier
-description: "Tests if one or more humidifiers are on."
+description: "测试一个或多个加湿器是否已开启。"
 related_conditions:
   - humidifier.is_off
   - humidifier.is_humidifying
   - humidifier.is_drying
 ---
 
-The **Humidifier is on** condition passes when a humidifier {% term entity %} is currently switched on. For example, you can adjust the target humidity only when the humidifier is ready to act on the change.
+当某个加湿器 {% term entity %} 当前处于开启状态时，**加湿器已开启** 条件通过。例如，你可以仅在加湿器已准备好响应更改时调整目标湿度。
 
-When you target more than one humidifier, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted humidifier to be on, or demand that all of them are.
+当你以多个加湿器为目标时，条件的 **条件通过如果** 选项控制检查如何合并结果。你可以要求任意一个目标加湿器已开启，或要求它们全部开启。
 
 {% include conditions/ui_header.md %}
 
-To use **Humidifier is on** in an automation:
+要在自动化中使用 **加湿器已开启**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Humidifier is on**.
-6. If you targeted more than one humidifier, an extra option appears: under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check combines results.
-7. Under **For at least**, set how long the humidifier must have been on before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择你想要检查的内容。在 **按目标** 下（参见 [目标](#targets)），选择加湿器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **加湿器已开启**。
+6. 如果你以多个加湿器为目标，会出现一个额外选项：在 **条件通过如果** 下（参见 [多个目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部** 来控制检查如何合并结果。
+7. 在 **至少持续** 下，设置加湿器必须已开启多长时间后条件才通过。将其保留为零即可立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: Only shown when multiple humidifiers are targeted. Controls how results combine. Pick **Any** to pass if at least one targeted humidifier is on, or **All** to pass only when every targeted humidifier is on. Default is **Any**.
+  description: 仅在以多个加湿器为目标时显示。控制结果如何合并。选择 **任意** 表示至少有一个目标加湿器已开启时通过，选择 **全部** 表示仅当所有目标加湿器都已开启时才通过。默认值为 **任意**。
 For at least:
-  description: How long the humidifier must have been continuously on before the condition passes. Useful to confirm the device has been running for a meaningful amount of time before taking action. Default is `0` (passes immediately).
+  description: 加湿器必须连续开启多长时间后条件才通过。可用于确认设备在采取动作前已运行了一段有意义的时间。默认值为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Humidifier is on** is referred to as `humidifier.is_on`. A basic example looks like this:
+在 YAML 中，**加湿器已开启** 被称为 `humidifier.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,20 +46,20 @@ condition: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This passes when the bedroom humidifier is currently on.
+当卧室加湿器当前已开启时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    Only relevant when multiple humidifiers are targeted. Controls how results combine. Use `any` to pass if at least one targeted humidifier is on, or `all` to pass only when every targeted humidifier is on.
+    仅当以多个加湿器为目标时相关。控制结果如何合并。使用 `any` 表示至少有一个目标加湿器已开启时通过，使用 `all` 表示仅当所有目标加湿器都已开启时才通过。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the humidifier must have been continuously on before the condition passes. Useful to confirm the device has been running for a meaningful amount of time before taking action. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须连续开启多长时间后条件才通过。可用于确认设备在采取动作前已运行了一段有意义的时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,29 +69,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- Being "on" does not mean the humidifier is actively running. A device that is on may idle once it reaches its target humidity and only resume when the air dries out. To check for an active humidification cycle, use [Humidifier is humidifying](/conditions/humidifier.is_humidifying/).
+- "开启"并不意味着加湿器正在主动运行。已开启的设备在达到目标湿度后可能会空闲，直到空气变干才恢复运行。要检查是否存在活跃的加湿循环，请使用 [加湿器正在加湿](/conditions/humidifier.is_humidifying/)。
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- To gate an automation on the humidifier being off instead, use [Humidifier is off](/conditions/humidifier.is_off/).
+- 若要改为以加湿器已关闭作为自动化条件，请使用 [加湿器已关闭](/conditions/humidifier.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: adjust target humidity only when the humidifier is on
+### 自动化：仅在加湿器已开启时调整目标湿度
 
-At 22:00, lower the bedroom humidity target for sleeping, but only if the humidifier is already on. Skip the action entirely if the device has been switched off.
+在 22:00，为睡眠降低卧室湿度目标，但仅在加湿器已开启时执行。如果设备已关闭，则完全跳过该动作。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Humidifier is on
-  - **Target**: Bedroom humidifier
-  - **Condition passes if**: Any
-- **Action**: Set humidifier target humidity
-  - **Target**: Bedroom humidifier
-  - **Humidity**: `45`%
+- **触发器**：时间：22:00
+- **条件**：加湿器已开启
+  - **目标**：卧室加湿器
+  - **条件通过如果**：任意
+- **动作**：设置加湿器目标湿度
+  - **目标**：卧室加湿器
+  - **湿度**：`45`%
 
-{% details "YAML example for a gated humidity adjustment" %}
+{% details "受条件限制的湿度调整的 YAML 示例" %}
 
 {% example %}
 automation: |

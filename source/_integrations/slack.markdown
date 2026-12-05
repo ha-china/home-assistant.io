@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to add Slack notifications to Home Assistant.
+description: 关于如何向 Home Assistant 添加 Slack 通知的说明。
 ha_release: pre 0.7
 ha_domain: slack
 ---
 
-The **Slack** {% term integration %} allows you to deliver notifications from Home Assistant to [Slack](https://slack.com/).
+**Slack** {% term integration %}（集成）允许你将 Home Assistant 的通知发送到 [Slack](https://slack.com/)。
 
 ![](/images/integrations/slack/slack-message.png)
 
 
-## Setup
+## 设置
 
-### Slack App
+### Slack 应用
 
-1. Create a [new app](https://api.slack.com/apps) under your Slack.com account.
-2. Click the `OAuth & Permissions` link in the sidebar, under the Features heading.
+1. 在你的 Slack.com 账户下[创建一个新应用](https://api.slack.com/apps)。
+2. 在侧边栏中 Features 标题下，点击 `OAuth & Permissions` 链接。
 
-Find `Features/OAuth and Permissions/Scopes/Bot Token Scopes`
+找到 `Features/OAuth and Permissions/Scopes/Bot Token Scopes`
 
-3. Add the following OAuth scopes:
+3. 添加以下 OAuth 范围（scopes）：
   - `chat:write`
   - `dnd:read`
   - `channels:manage`
@@ -29,27 +29,27 @@ Find `Features/OAuth and Permissions/Scopes/Bot Token Scopes`
   - `im:write`
   - `mpim:read`
   - `mpim:write`
-  - Optionally add `chat:write.customize` to modify your Slack bot's username and icon.
+  - 可选：添加 `chat:write.customize` 以修改你的 Slack 机器人的用户名和图标。
 
 ![](/images/integrations/slack/bot-token-scopes.png)
 
-4. Scroll up to `OAuth Tokens & Redirect URLs` and click `Install to Workspace`.
+4. 向上滚动到 `OAuth Tokens & Redirect URLs`，并点击 `Install to Workspace`。
 
-In `Features/OAuth and Permissions/OAuth Tokens for Your Workspace`:
+在 `Features/OAuth and Permissions/OAuth Tokens for Your Workspace` 中：
 
-5. Copy the Bot User OAuth Token. Use this as 'API Key' when setting up in Home Assistant
+5. 复制 Bot User OAuth Token。在 Home Assistant 中设置时，将其用作“API 密钥”（API Key）
 
 ![](/images/integrations/slack/oauth-tokens-for-workspace.png)
 
-6. Ensure that the bot user is added to the channel in which you want it to post. This can be completed in several ways:
+6. 确保机器人用户已被添加到你希望其发布消息的频道中。这可以通过以下几种方式完成：
 
-- Using `/invite @bot` from the channel
-- Tagging the bot user in a message, then adding it to the channel via the Slackbot prompt.
-- Channel settings -> `Integrations` -> `Add apps`
+- 在频道中使用 `/invite @bot`
+- 在消息中提及（@）该机器人用户，然后根据 Slackbot 的提示将其添加到频道。
+- 频道设置 -> `Integrations` -> `Add apps`
 
-#### Sample App Manifest
+#### 应用清单示例
 
-You can easily create a bot with all the permissions needed from an App Manifest.
+你可以通过应用清单（App Manifest）轻松创建一个具有所需全部权限的机器人。
 
 ```yaml
 display_information:
@@ -71,32 +71,32 @@ settings:
   token_rotation_enabled: false
 ```
 
-### Integration Setup
+### 集成设置
 
-When installing the integration, use these settings:
+安装该集成时，请使用以下设置：
 
-API Key: `xoxb-abc-def`
-- Bot User OAuth Token (from step 5 above)
+API 密钥：`xoxb-abc-def`
+- Bot User OAuth Token（来自上面的第 5 步）
 
-Default Channel: `#channel`
-- Channel name that bot will post to if a channel is not supplied when called
+默认频道：`#channel`
+- 当调用时未提供频道时，机器人将发布到的频道名称
 
-Icon/Username:
-- optional - if you want to have a custom name/icon for the bot user not already set in Slack
+图标/用户名：
+- 可选 - 如果你希望为机器人用户设置一个在 Slack 中尚未设置的自定义名称/图标
 
 ![](/images/integrations/slack/slack-integration-setup.png)
 
-## Usage
+## 使用
 
-### Sending Messages
+### 发送消息
 
-One of the easiest ways to send a message, is to create a script. You can paste in YAML and make changes in the GUI.
+发送消息最简单的方法之一是创建一个脚本。你可以在 GUI 中粘贴 YAML 并进行修改。
 
-You can call this script as an action.
+你可以将此脚本作为动作（action）调用。
 
-1. Go to Home Assistant Settings > Automations and Scenes > Scripts > Add Script
-2. Click the three dots in the top right, and pick 'Edit in YAML'. Paste in the contents below.
-3. Change `YOUR_SLACK_TEAM` to the team name `(*.slack.com)`
+1. 前往 Home Assistant 设置 > 自动化与场景 > 脚本 > 添加脚本
+2. 点击右上角的三个点，选择“以 YAML 编辑”。粘贴以下内容。
+3. 将 `YOUR_SLACK_TEAM` 更改为你的团队名称 `(*.slack.com)`
 
 ```yaml
 alias: "Notify: Slack Notification Template"
@@ -116,11 +116,11 @@ sequence:
                 crossed out~, and <https://google.com|this is a link>
 ```
 
-Update the blocks array with valid Slack blocks. The easiest way to create this is using [Slack Block Kit Builder](https://app.slack.com/block-kit-builder).  Up to 50 blocks may be included per message.
+使用有效的 Slack blocks 更新 blocks 数组。创建它的最简单方法是使用 [Slack Block Kit Builder](https://app.slack.com/block-kit-builder)。每条消息最多可包含 50 个 blocks。
 
-Create a duplicate of this script to use for different messages, and different channels (the door was opened in #security, the light was left on in #lights, etc).
+创建此脚本的副本以用于不同的消息和不同的频道（例如：门在 #security 中被打开，灯在 #lights 中未关闭等）。
 
-You can also send messages to multiple targets (channels and/or users) at once:
+你还可以一次向多个目标（频道和/或用户）发送消息：
 
 ```yaml
 alias: "Notify: Multiple Targets Message"
@@ -141,69 +141,69 @@ sequence:
               text: "Motion detected in the backyard camera"
 ```
 
-### Target Types
+### 目标类型
 
-The `target` field accepts either a single value or a list of values. Each target can be:
+`target` 字段接受单个值或值列表。每个目标可以是：
 
-- A channel name with a `#` prefix (e.g., `#general`)
-- A channel name without the `#` prefix (e.g., `general`)
-- A channel ID (e.g., `C01234ABCD`)
-- A user ID for direct messages (e.g., `U5678EFGH`)
+- 带有 `#` 前缀的频道名称（例如，`#general`）
+- 不带 `#` 前缀的频道名称（例如，`general`）
+- 频道 ID（例如，`C01234ABCD`）
+- 用于私信的用户 ID（例如，`U5678EFGH`）
 
-When sending files, make sure you have the proper permissions set up as described in the Setup section.
+发送文件时，请确保按照“设置”部分所述配置了正确的权限。
 
-### Icons
+### 图标
 
-Slack uses the standard emoji sets used [here](https://slack.com/intl/en-gb/help/articles/202931348-Use-emoji-and-reactions#add-emoji-to-your-messages). Alternatively a publicly accessible URL may be used.
+Slack 使用[此处](https://slack.com/intl/en-gb/help/articles/202931348-Use-emoji-and-reactions#add-emoji-to-your-messages)所示的标准表情符号集。或者，也可以使用公开可访问的 URL。
 
 {% include integrations/config_flow.md %}
 
-One sensor entity will be created:
+将创建一个传感器实体：
 
-- **Do Not Disturb Timer**: The amount of time left for Do Not Disturb status.
+- **勿扰计时器**（Do Not Disturb Timer）：勿扰（Do Not Disturb）状态的剩余时间。
 
-### Slack action data
+### Slack 动作数据
 
-The following attributes can be placed inside the `data` key of the action for extended functionality:
+以下属性可以放置在动作的 `data` 键中以实现扩展功能：
 
-| Attribute         | Optional | Description                                                                                                                                                                                                                                                                                                                                     |
+| 属性              | 可选 | 描述                                                                                                                                                                                                                                                                                                                                     |
 | ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `username`        | yes      | The username of the Slack bot.                                                                                                                                                                                                                                                                                                                  |
-| `icon`            | yes      | The icon of the Slack bot.                                                                                                                                                                                                                                                                                                                      |
-| `file`            | yes      | A file to include with the message; see below.                                                                                                                                                                                                                                                                                                  |
-| `blocks`          | yes      | Array of [Slack blocks](https://api.slack.com/messaging/composing/layouts). *NOTE*: if using `blocks`, they are shown **in place of** the `message` within Slack apps. The message field will be used as notification text and anywhere else Slack is unable to display blocks. `message` is required regardless of whether this field is used. |
-| `blocks_template` | yes      | The same as `blocks`, but able to support [templates](/docs/templating/).                                                                                                                                                                                                                             |
-| `thread_ts`       | yes      | Sends the message as a reply to a specified parent message.                                                                                                                                                                                                                                                                                     |
+| `username`        | 是       | Slack 机器人的用户名。                                                                                                                                                                                                                                                                                                                  |
+| `icon`            | 是       | Slack 机器人的图标。                                                                                                                                                                                                                                                                                                                      |
+| `file`            | 是       | 随消息一起包含的文件；见下文。                                                                                                                                                                                                                                                                                                  |
+| `blocks`          | 是       | [Slack blocks](https://api.slack.com/messaging/composing/layouts) 数组。*注意*：如果使用 `blocks`，它们将在 Slack 应用中**替代** `message` 显示。message 字段将用作通知文本，以及 Slack 无法显示 blocks 的其他任何地方。无论是否使用此字段，`message` 都是必需的。 |
+| `blocks_template` | 是       | 与 `blocks` 相同，但支持[模板](/docs/templating/)。                                                                                                                                                                                                                             |
+| `thread_ts`       | 是       | 将消息作为对指定父消息的回复发送。                                                                                                                                                                                                                                                                                     |
 
-Note that using `file` will ignore all usage of `blocks` and `blocks_template` (as Slack does not support those frameworks in messages that accompany uploaded files).
+请注意，使用 `file` 将忽略 `blocks` 和 `blocks_template` 的所有使用（因为 Slack 不支持在随上传文件一起发送的消息中使用这些框架）。
 
-To include a local file with the Slack message, use these attributes underneath the `file` key:
+要在 Slack 消息中包含本地文件，请在 `file` 键下使用以下属性：
 
-| Attribute | Optional | Description                                                                                         |
+| 属性      | 可选 | 描述                                                                                         |
 | --------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `path`    | no       | A local filepath that has been [whitelisted](/integrations/homeassistant/#allowlist_external_dirs). |
+| `path`    | 否       | 已被[列入白名单](/integrations/homeassistant/#allowlist_external_dirs)的本地文件路径。 |
 
-To include a remote file with the Slack message, use these attributes underneath the `file` key:
+要在 Slack 消息中包含远程文件，请在 `file` 键下使用以下属性：
 
-| Attribute  | Optional | Description                                                                              |
+| 属性       | 可选 | 描述                                                                              |
 | ---------- | -------- | ---------------------------------------------------------------------------------------- |
-| `url`      | no       | A URL that has been [whitelisted](/integrations/homeassistant/#allowlist_external_urls). |
-| `username` | yes      | An optional username if the URL is protected by HTTP Basic Auth.                         |
-| `password` | yes      | An optional password if the URL is protected by HTTP Basic Auth.                         |
+| `url`      | 否       | 已被[列入白名单](/integrations/homeassistant/#allowlist_external_urls)的 URL。 |
+| `username` | 是       | 如果 URL 受 HTTP Basic Auth 保护，则为可选的用户名。                         |
+| `password` | 是       | 如果 URL 受 HTTP Basic Auth 保护，则为可选的密码。                         |
 
-### Obtaining a member ID
+### 获取成员 ID
 
-Some of the examples below use a member ID. This is a unique string assigned by Slack to all users (members and guests) and not a username set by the user. To get a member ID:
+下面的一些示例使用了成员 ID。这是 Slack 分配给所有用户（成员和访客）的唯一字符串，而不是用户自己设置的用户名。要获取成员 ID：
 
-1. Select a Slack user (both name and profile image work) to bring up their profile side panel.
-2. Open the context menu by selecting the three dots.
-3. Select **Copy member ID**.
+1. 选择一个 Slack 用户（名称和个人资料图片均可）以打开其个人资料侧边栏。
+2. 通过选择三个点打开上下文菜单。
+3. 选择 **Copy member ID**（复制成员 ID）。
 
 ![](/images/integrations/slack/slack-member-id.png)
 
-### Examples
+### 示例
 
-To send a file from local path:
+从本地路径发送文件：
 
 ```yaml
 message: Message that will be added as a comment to the file.
@@ -213,7 +213,7 @@ data:
     path: /path/to/file.ext
 ```
 
-To send a file from remote path:
+从远程路径发送文件：
 
 ```yaml
 message: Message that will be added as a comment to the file.
@@ -223,7 +223,7 @@ data:
     url: "http://site.com/image.jpg"
 ```
 
-To send a file from remote path that is protected by HTTP Basic Auth:
+从受 HTTP Basic Auth 保护的远程路径发送文件：
 
 ```yaml
 message: Message that will be added as a comment to the file.
@@ -235,7 +235,7 @@ data:
     password: pass
 ```
 
-To use the block framework:
+使用 block 框架：
 
 ```yaml
 message: Fallback message for notifications or in case the blocks don't display anything.
@@ -267,7 +267,7 @@ data:
 ```
 
 
-Send a message directly to a user by setting the target to their member ID.
+通过将目标设置为用户的成员 ID，直接向该用户发送消息。
 
 
 ```yaml
@@ -278,7 +278,7 @@ data:
   blocks: []
 ```
 
-Send a message to a channel that mentions (@username, highlights a users name in yellow) a user.
+向频道发送一条提及（@username，会以黄色高亮显示用户名）某用户的消息。
 
 ```yaml
 message: "<@MEMBER_ID> your appointment starts soon"
@@ -288,7 +288,7 @@ data:
   blocks: []
 ```
 
-Send a message as reply to an existing message. `thread_ts` can be retrieved via a script utilising [Bolt](https://slack.dev/bolt-python/tutorial/getting-started), any other Slack library, or the Slack API directly.
+作为对现有消息的回复发送消息。`thread_ts` 可以通过使用 [Bolt](https://slack.dev/bolt-python/tutorial/getting-started)、任何其他 Slack 库或直接使用 Slack API 的脚本来获取。
 
 ```yaml
 message: "Here's some supplementary information that doesn't need to be present in the channel directly."

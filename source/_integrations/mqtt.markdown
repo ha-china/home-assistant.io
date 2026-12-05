@@ -1,174 +1,174 @@
 ---
-description: Instructions on how to set up MQTT within Home Assistant.
+description: 在 Home Assistant 中设置 MQTT 的说明。
 featured: true
 ha_release: pre 0.7
 ha_domain: mqtt
 ---
 
-MQTT (aka MQ Telemetry Transport) is a machine-to-machine or "Internet of Things" connectivity protocol on top of TCP/IP. It allows extremely lightweight publish/subscribe messaging transport.
+MQTT（即 MQ Telemetry Transport）是一种基于 TCP/IP 的机器对机器或“物联网”连接协议。它允许极其轻量级的发布/订阅消息传输。
 
 {% include integrations/config_flow.md %}
 
-MQTT devices and entities can be set up through [MQTT discovery](#mqtt-discovery) or [added manually](#manual-configured-mqtt-items) via YAML or [subentries](#adding-an-mqtt-device-via-a-subentry).
+MQTT 设备和实体可以通过 [MQTT 发现](#mqtt-discovery) 设置，或通过 YAML [手动添加](#manual-configured-mqtt-items)，也可以通过[子条目](#adding-an-mqtt-device-via-a-subentry)添加。
 
-<a name="configuration-via-mqtt-discovery"></a><a name="configuration-via-yaml"></a><a name="configuration-via-subentries"></a>The table below shows which configuration methods each MQTT platform supports. Select a platform to see its configuration options.
+<a name="configuration-via-mqtt-discovery"></a><a name="configuration-via-yaml"></a><a name="configuration-via-subentries"></a>下表显示了每个 MQTT 平台支持的配置方式。选择一个平台可查看其配置选项。
 
-| Platform | [YAML](#manual-configured-mqtt-items) | [Discovery](#mqtt-discovery) | [Subentry](#adding-an-mqtt-device-via-a-subentry) |
+| 平台 | [YAML](#manual-configured-mqtt-items) | [发现](#mqtt-discovery) | [子条目](#adding-an-mqtt-device-via-a-subentry) |
 | :--- | :---: | :---: | :---: |
-| [Alarm control panel](/integrations/alarm_control_panel.mqtt/) | ✅ | ✅ | ✅ |
-| [Binary sensor](/integrations/binary_sensor.mqtt/) | ✅ | ✅ | ✅ |
-| [Button](/integrations/button.mqtt/) | ✅ | ✅ | ✅ |
-| [Camera](/integrations/camera.mqtt/) | ✅ | ✅ | ❌ |
-| [Climate (HVAC)](/integrations/climate.mqtt/) | ✅ | ✅ | ✅ |
-| [Cover](/integrations/cover.mqtt/) | ✅ | ✅ | ✅ |
-| [Date](/integrations/date.mqtt/) | ✅ | ✅ | ✅ |
-| [Date/Time](/integrations/datetime.mqtt/) | ✅ | ✅ | ✅ |
-| [Device tracker](/integrations/device_tracker.mqtt/) | ✅ | ✅ | ❌ |
-| [Device trigger](/integrations/device_trigger.mqtt/) | ❌ | ✅ | ❌ |
-| [Event](/integrations/event.mqtt/) | ✅ | ✅ | ❌ |
-| [Fan](/integrations/fan.mqtt/) | ✅ | ✅ | ✅ |
-| [Humidifier](/integrations/humidifier.mqtt/) | ✅ | ✅ | ❌ |
-| [Image](/integrations/image.mqtt/) | ✅ | ✅ | ✅ |
-| [Infrared](/integrations/infrared.mqtt/) | ✅ | ✅ | ❌ |
-| [Lawn mower](/integrations/lawn_mower.mqtt/) | ✅ | ✅ | ❌ |
-| [Light](/integrations/light.mqtt/) | ✅ | ✅ | ✅ |
-| [Lock](/integrations/lock.mqtt/) | ✅ | ✅ | ✅ |
-| [Notify](/integrations/notify.mqtt/) | ✅ | ✅ | ✅ |
-| [Number](/integrations/number.mqtt/) | ✅ | ✅ | ✅ |
-| [Scene](/integrations/scene.mqtt/) | ✅ | ✅ | ❌ |
-| [Select](/integrations/select.mqtt/) | ✅ | ✅ | ✅ |
-| [Sensor](/integrations/sensor.mqtt/) | ✅ | ✅ | ✅ |
-| [Siren](/integrations/siren.mqtt/) | ✅ | ✅ | ✅ |
-| [Switch](/integrations/switch.mqtt/) | ✅ | ✅ | ✅ |
-| [Tag scanner](/integrations/tag.mqtt/) | ❌ | ✅ | ❌ |
-| [Text](/integrations/text.mqtt/) | ✅ | ✅ | ✅ |
-| [Time](/integrations/time.mqtt/) | ✅ | ✅ | ✅ |
-| [Update](/integrations/update.mqtt/) | ✅ | ✅ | ❌ |
-| [Vacuum](/integrations/vacuum.mqtt/) | ✅ | ✅ | ❌ |
-| [Valve](/integrations/valve.mqtt/) | ✅ | ✅ | ✅ |
-| [Water heater](/integrations/water_heater.mqtt/) | ✅ | ✅ | ✅ |
+| [警报控制面板](/integrations/alarm_control_panel.mqtt/) | ✅ | ✅ | ✅ |
+| [二进制传感器](/integrations/binary_sensor.mqtt/) | ✅ | ✅ | ✅ |
+| [按钮](/integrations/button.mqtt/) | ✅ | ✅ | ✅ |
+| [摄像头](/integrations/camera.mqtt/) | ✅ | ✅ | ❌ |
+| [温控（HVAC）](/integrations/climate.mqtt/) | ✅ | ✅ | ✅ |
+| [卷帘](/integrations/cover.mqtt/) | ✅ | ✅ | ✅ |
+| [日期](/integrations/date.mqtt/) | ✅ | ✅ | ✅ |
+| [日期/时间](/integrations/datetime.mqtt/) | ✅ | ✅ | ✅ |
+| [设备追踪器](/integrations/device_tracker.mqtt/) | ✅ | ✅ | ❌ |
+| [设备触发器](/integrations/device_trigger.mqtt/) | ❌ | ✅ | ❌ |
+| [事件](/integrations/event.mqtt/) | ✅ | ✅ | ❌ |
+| [风扇](/integrations/fan.mqtt/) | ✅ | ✅ | ✅ |
+| [加湿器](/integrations/humidifier.mqtt/) | ✅ | ✅ | ❌ |
+| [图像](/integrations/image.mqtt/) | ✅ | ✅ | ✅ |
+| [红外](/integrations/infrared.mqtt/) | ✅ | ✅ | ❌ |
+| [割草机](/integrations/lawn_mower.mqtt/) | ✅ | ✅ | ❌ |
+| [灯](/integrations/light.mqtt/) | ✅ | ✅ | ✅ |
+| [锁](/integrations/lock.mqtt/) | ✅ | ✅ | ✅ |
+| [通知](/integrations/notify.mqtt/) | ✅ | ✅ | ✅ |
+| [数字](/integrations/number.mqtt/) | ✅ | ✅ | ✅ |
+| [场景](/integrations/scene.mqtt/) | ✅ | ✅ | ❌ |
+| [选择](/integrations/select.mqtt/) | ✅ | ✅ | ✅ |
+| [传感器](/integrations/sensor.mqtt/) | ✅ | ✅ | ✅ |
+| [警报器](/integrations/siren.mqtt/) | ✅ | ✅ | ✅ |
+| [开关](/integrations/switch.mqtt/) | ✅ | ✅ | ✅ |
+| [标签扫描器](/integrations/tag.mqtt/) | ❌ | ✅ | ❌ |
+| [文本](/integrations/text.mqtt/) | ✅ | ✅ | ✅ |
+| [时间](/integrations/time.mqtt/) | ✅ | ✅ | ✅ |
+| [更新](/integrations/update.mqtt/) | ✅ | ✅ | ❌ |
+| [吸尘器](/integrations/vacuum.mqtt/) | ✅ | ✅ | ❌ |
+| [阀门](/integrations/valve.mqtt/) | ✅ | ✅ | ✅ |
+| [热水器](/integrations/water_heater.mqtt/) | ✅ | ✅ | ✅ |
 
-<a name="adding-an-mqtt-device-via-a-subentry"></a>To add an MQTT device via a subentry, follow these steps:
+<a name="adding-an-mqtt-device-via-a-subentry"></a>要通过子条目添加 MQTT 设备，请按照以下步骤操作：
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**.
-2. Select the MQTT integration.
-3. Add a subentry via {% my integrations title="**Settings** > **Devices & services**" %}, select {% icon "mdi:dots-vertical" %}, and select **Add MQTT device**.
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 选择 MQTT 集成。
+3. 通过 {% my integrations title="**Settings** > **Devices & services**" %} 添加子条目，选择 {% icon "mdi:dots-vertical" %}，然后选择 **添加 MQTT 设备**。
 
-A device context and one or more entities can be added to the subentry.
+可以为该子条目添加一个设备上下文和一个或多个实体。
 
-Your first step to get MQTT and Home Assistant working is to choose a broker.
+要让 MQTT 和 Home Assistant 正常工作，第一步是选择一个代理（broker）。
 
-The easiest option is to install the official Mosquitto Broker app for Home Assistant (formerly known as Mosquitto Broker add-on). You can choose to set up and configure this app automatically when you set up the MQTT integration. Home Assistant will automatically generate and assign a safe username and password, and no further attention is required. This also works if you have already set up this app yourself in advance.
-You can set up additional logins for your MQTT devices and services using the [Mosquitto app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto).
+最简单的方法是安装适用于 Home Assistant 的官方 Mosquitto Broker 应用（以前称为 Mosquitto Broker 附加组件）。你可以在设置 MQTT 集成时选择自动设置和配置此应用。Home Assistant 会自动生成并分配一个安全的用户名和密码，无需进一步操作。如果你已经提前自行设置了这个应用，这也同样有效。
+你可以使用 [Mosquitto 应用配置](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto) 为你的 MQTT 设备和服务设置额外的登录凭据。
 
 {% important %}
-When MQTT is set up with the official Mosquitto MQTT broker app, the broker's credentials are generated and kept secret. If the official Mosquitto MQTT broker needs to be re-installed, make sure you save a copy of the app user options, like the additional logins. After re-installing the app, the MQTT integration will automatically update the new password for the re-installed broker. It will then reconnect automatically.
+当 MQTT 使用官方 Mosquitto MQTT 代理应用设置时，代理的凭据会自动生成并保密。如果需要重新安装官方 Mosquitto MQTT 代理，请确保保存一份应用用户选项的副本，例如额外的登录凭据。重新安装应用后，MQTT 集成会自动更新重新安装的代理的新密码，然后自动重新连接。
 {% endimportant %}
 
- Alternatively, you can use a different MQTT broker that you configure yourself, ensuring it is compatible with Home Assistant.
+ 或者，你也可以使用自己配置的其他 MQTT 代理，并确保它与 Home Assistant 兼容。
 
-## Setting up a broker
+## 设置代理
 
-While public MQTT brokers are available, the easiest and most private option is running your own.
+虽然可以使用公共 MQTT 代理，但最简单且最私密的方式是运行自己的代理。
 
-The recommended setup method is to use the [Mosquitto MQTT broker app](https://github.com/home-assistant/hassio-addons/blob/master/mosquitto/DOCS.md).
+推荐的设置方法是使用 [Mosquitto MQTT 代理应用](https://github.com/home-assistant/hassio-addons/blob/master/mosquitto/DOCS.md)。
 
 {% warning %}
-Neither ActiveMQ MQTT broker nor the RabbitMQ MQTT Plugin are supported, use a known working broker like Mosquitto instead.
-There are [at least two](https://issues.apache.org/jira/browse/AMQ-6360) [issues](https://issues.apache.org/jira/browse/AMQ-6575) with the ActiveMQ MQTT broker which break MQTT message retention.
+不支持 ActiveMQ MQTT 代理和 RabbitMQ MQTT 插件，请改用像 Mosquitto 这样已知可正常工作的代理。
+ActiveMQ MQTT 代理存在[至少两个](https://issues.apache.org/jira/browse/AMQ-6360)[问题](https://issues.apache.org/jira/browse/AMQ-6575)，会破坏 MQTT 消息保留功能。
 {% endwarning %}
 
-## Broker configuration
+## 代理配置
 
-MQTT broker settings are configured when the MQTT integration is first set up and can be changed later if needed.
+MQTT 代理设置在首次设置 MQTT 集成时进行配置，之后如有需要可以更改。
 
-Add the MQTT integration, then provide your broker's hostname (or IP address) and port and (if required) the username and password that Home Assistant should use. To change the settings later, follow these steps:
+添加 MQTT 集成，然后提供代理的主机名（或 IP 地址）和端口，以及（如果需要）Home Assistant 应使用的用户名和密码。要稍后更改设置，请按照以下步骤操作：
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**.
-2. Select the MQTT integration.
-3. Reconfigure the MQTT broker settings via {% my integrations title="**Settings** > **Devices & services**" %}, select {% icon "mdi:dots-vertical" %}, and select **Reconfigure**.
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 选择 MQTT 集成。
+3. 通过 {% my integrations title="**Settings** > **Devices & services**" %} 重新配置 MQTT 代理设置，选择 {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
 
-MQTT subentries can also be reconfigured. Additional entities can be added, or an entity can be removed from the sub entry. Each MQTT subentry holds one MQTT device. The MQTT device must have at least one entity.
+MQTT 子条目也可以重新配置。可以添加更多实体，或从子条目中移除实体。每个 MQTT 子条目包含一个 MQTT 设备。MQTT 设备必须至少有一个实体。
 
 {% important %}
-If you experience an error message like `Failed to connect due to exception: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`, then check the collapse section `Other settings` and set [Broker certificate validation](/integrations/mqtt/#broker-certificate-validation) to `Auto`.
+如果你遇到类似 `Failed to connect due to exception: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` 的错误消息，请检查折叠部分 `Other settings`，并将 [代理证书验证](/integrations/mqtt/#broker-certificate-validation) 设置为 `Auto`。
 {% endimportant %}
 
-### Other broker configuration settings
+### 其他代理配置设置
 
-Additional broker configuration options include setting a custom client ID, configuring a client certificate and key for authentication, and enabling TLS validation of the broker's certificate to ensure a secure connection. To access these settings, open the MQTT broker settings, and expand **Other settings**.
+其他代理配置选项包括设置自定义客户端 ID、配置用于身份验证的客户端证书和密钥，以及启用对代理证书的 TLS 验证以确保连接安全。要访问这些设置，请打开 MQTT 代理设置，并展开 **Other settings**。
 
-#### Alternative client ID
+#### 替代客户端 ID
 
-You can set a custom MQTT client ID, this can help when debugging. Mind that the client ID must be unique. Leave this settings default if you want Home Assistant to generate a unique ID.
+你可以设置自定义的 MQTT 客户端 ID，这有助于调试。请注意，客户端 ID 必须是唯一的。如果希望 Home Assistant 生成唯一 ID，请保持此设置的默认值。
 
-#### Keep alive
+#### 保活（Keep alive）
 
-The time in seconds between sending keep alive messages for this client. The default is 60 seconds. The keep alive setting should be at least 15 seconds.
+此客户端发送保活消息之间的时间间隔（以秒为单位）。默认为 60 秒。保活设置应至少为 15 秒。
 
-#### Broker certificate validation
+#### 代理证书验证
 
-To enable a secure connection to the broker, the broker certificate should be validated. If your broker uses a trusted certificate, then choose **Auto**. This validates the broker certificate against the bundled certificate authority (CA) certificates. If a self-signed certificate is used, select **Custom**. A custom PEM- or DER-encoded CA certificate can be uploaded. Select **Next** to show the control to upload the CA certificate.
-Instead of uploading the CA certificate, you can enter the path to a PEM-encoded CA certificate file in **Custom CA certificate file path**, for example `/ssl/mqtt_ca.crt`. You cannot upload a CA certificate and enter a file path at the same time.
-If the server certificate does not match the hostname then validation will fail. To allow a connection without the verification of the hostname, turn the **Ignore broker certificate validation** switch on.
+要启用与代理的安全连接，应验证代理证书。如果你的代理使用受信任的证书，请选择 **Auto**。这会根据内置的证书颁发机构（CA）证书来验证代理证书。如果使用自签名证书，请选择 **Custom**。可以上传自定义的 PEM 或 DER 编码的 CA 证书。选择 **Next** 以显示上传 CA 证书的控件。
+你也可以不上传 CA 证书，而是在 **Custom CA certificate file path** 中输入 PEM 编码的 CA 证书文件的路径，例如 `/ssl/mqtt_ca.crt`。你不能同时上传 CA 证书和输入文件路径。
+如果服务器证书与主机名不匹配，验证将失败。要允许在不验证主机名的情况下建立连接，请打开 **Ignore broker certificate validation** 开关。
 
-#### MQTT Protocol
+#### MQTT 协议
 
-Home Assistant requires that your broker supports MQTT protocol version `5`. Most MQTT brokers, like the official "Mosquitto broker" App will support MQTT protocol version `5`.
+Home Assistant 要求你的代理支持 MQTT 协议版本 `5`。大多数 MQTT 代理（如官方的“Mosquitto broker”应用）都支持 MQTT 协议版本 `5`。
 
-#### Securing the connection
+#### 保护连接
 
-With a secure broker connection, it is possible to use a client certificate for authentication. To set the client certificate and private key, turn on the option **Use a client certificate** and select **Next** to reveal file upload controls. A client certificate and the corresponding private key must be uploaded together. Both client certificate and private key must be either PEM- or DER-encoded. If the private key is encrypted with a password, ensure you supply the correct password when uploading the client certificate and key files.
+使用安全的代理连接时，可以使用客户端证书进行身份验证。要设置客户端证书和私钥，请打开 **Use a client certificate** 选项，然后选择 **Next** 以显示文件上传控件。客户端证书和对应的私钥必须一起上传。客户端证书和私钥都必须是 PEM 或 DER 编码的。如果私钥使用密码加密，请确保在上传客户端证书和密钥文件时提供正确的密码。
 
-Instead of uploading the client certificate and private key, you can load them from files. Enter the paths in **Client certificate file path** and **Private key file path**, for example `/ssl/mqtt_client.crt` and `/ssl/mqtt_client.key`. Loading certificates from files makes it easier to renew them, as you only need to replace the files. Keep the following in mind:
+你也可以不上传客户端证书和私钥，而是从文件中加载它们。在 **Client certificate file path** 和 **Private key file path** 中输入路径，例如 `/ssl/mqtt_client.crt` 和 `/ssl/mqtt_client.key`。从文件中加载证书可以更方便地续期，因为你只需要替换文件。请注意以下几点：
 
-- The files must be PEM-encoded, and the private key file must not be encrypted with a password.
-- The file paths must be absolute, for example `/ssl/mqtt_client.crt`.
-- For each certificate or key, either upload a file or enter a file path, not both.
-- The client certificate and private key must both be uploaded, or both be loaded from files.
-- The client certificate and private key files are only used when **Use a client certificate** is turned on. The CA certificate file is only used when **Broker certificate validation** is set to **Custom**.
-- The files are loaded when MQTT is set up. A renewed certificate is used after MQTT is reloaded or Home Assistant is restarted. If the files cannot be loaded when MQTT is set up, for example while they are being renewed, Home Assistant retries setting up MQTT.
+- 文件必须是 PEM 编码的，并且私钥文件不得使用密码加密。
+- 文件路径必须是绝对路径，例如 `/ssl/mqtt_client.crt`。
+- 对于每个证书或密钥，要么上传文件，要么输入文件路径，不能两者都用。
+- 客户端证书和私钥必须一起上传，或者一起从文件中加载。
+- 客户端证书和私钥文件仅在 **Use a client certificate** 打开时使用。CA 证书文件仅在 **Broker certificate validation** 设置为 **Custom** 时使用。
+- 文件在设置 MQTT 时加载。续期后的证书会在 MQTT 重新加载或 Home Assistant 重启后使用。如果在设置 MQTT 时无法加载文件（例如文件正在续期中），Home Assistant 会重试设置 MQTT。
 
-To learn how to create client certificates and set up the Mosquitto broker to require them, see [Setting up client certificate authentication](#setting-up-client-certificate-authentication).
+要了解如何创建客户端证书并设置 Mosquitto 代理以要求使用客户端证书，请参阅[设置客户端证书身份验证](#setting-up-client-certificate-authentication)。
 
-#### Client certificate expiry
+#### 客户端证书过期
 
-Home Assistant checks when the loaded client certificate expires, when MQTT is set up and once a day after that. If the client certificate expires within 30 days, or within the last third of its validity for certificates that are valid for a shorter time, a [repair issue](/integrations/repairs/) is created:
+Home Assistant 会在设置 MQTT 时以及之后每天检查已加载的客户端证书的过期时间。如果客户端证书将在 30 天内过期，或者对于有效期较短的证书，在其有效期的最后三分之一内过期，则会创建一个[修复问题](/integrations/repairs/)：
 
-- If the client certificate was uploaded, upload a renewed client certificate and private key by reconfiguring the MQTT broker settings.
-- If the client certificate is loaded from a file, and a renewed certificate is installed in that file, the repair offers to reload MQTT, so the renewed certificate is used.
-- If the client certificate is loaded from a file, but no renewed certificate is installed yet, replace the client certificate and private key files with renewed ones.
-- If the installed client certificate, private key, or CA certificate file cannot be loaded, or the client certificate and private key do not match, the repair tells you which file has a problem. MQTT keeps using the certificate that was loaded, but might not start correctly after a restart until the files are fixed. The files are checked once a day. To check them right away after fixing them, reload the MQTT integration.
+- 如果客户端证书是上传的，请通过重新配置 MQTT 代理设置来上传续期后的客户端证书和私钥。
+- 如果客户端证书是从文件加载的，并且续期后的证书已安装在该文件中，修复方案会提供重新加载 MQTT 的选项，以便使用续期后的证书。
+- 如果客户端证书是从文件加载的，但尚未安装续期后的证书，请用续期后的文件替换客户端证书和私钥文件。
+- 如果已安装的客户端证书、私钥或 CA 证书文件无法加载，或者客户端证书和私钥不匹配，修复方案会告诉你哪个文件有问题。MQTT 会继续使用已加载的证书，但在文件修复之前，重启后可能无法正常启动。这些文件每天检查一次。要在修复后立即检查，请重新加载 MQTT 集成。
 
-Because the check runs once a day, certificates that are valid for less than 3 days can expire before a repair issue is created. If you use such short-lived certificates, reload the MQTT integration after each renewal, for example with an automation.
+由于检查每天运行一次，有效期少于 3 天的证书可能会在创建修复问题之前过期。如果你使用这种短有效期的证书，请在每次续期后重新加载 MQTT 集成，例如通过自动化来实现。
 
-#### Using WebSockets as transport
+#### 使用 WebSockets 作为传输方式
 
-You can select `websockets` as the transport method if your MQTT broker supports it. When you select `websockets` and select **Next**, you will be able to add a WebSockets path (default is `/`) and WebSockets headers (optional). The target WebSockets URI `ws://{broker}:{port}{ws_path}` is built with the `broker`, `port`, and `ws_path` (WebSocket path) settings.
-To configure the WebSocket's headers, supply a valid JSON dictionary string. For example, `{ "Authorization": "token" , "x-header": "some header"}`. The default transport method is `tcp`. The WebSockets transport can be secured using TLS and optionally using user credentials or a client certificate.
+如果你的 MQTT 代理支持，你可以选择 `websockets` 作为传输方式。当你选择 `websockets` 并选择 **Next** 后，你将能够添加 WebSockets 路径（默认为 `/`）和 WebSockets 标头（可选）。目标 WebSockets URI `ws://{broker}:{port}{ws_path}` 由 `broker`、`port` 和 `ws_path`（WebSocket 路径）设置构建。
+要配置 WebSocket 的标头，请提供一个有效的 JSON 字典字符串。例如，`{ "Authorization": "token" , "x-header": "some header"}`。默认传输方式为 `tcp`。WebSockets 传输可以使用 TLS 保护，并可选择使用用户凭据或客户端证书。
 
 {% note %}
-A configured client certificate will only be active if broker certificate validation is enabled.
+已配置的客户端证书只有在启用了代理证书验证时才会生效。
 {% endnote %}
 
-### Setting up client certificate authentication
+### 设置客户端证书身份验证
 
-With client certificate authentication, the MQTT broker only accepts clients that present a certificate signed by a certificate authority (CA) that the broker trusts. Public certificate authorities, like Let's Encrypt, do not issue client certificates. You create your own CA, and use it to sign a certificate for the broker and a certificate for Home Assistant.
+使用客户端证书身份验证时，MQTT 代理只接受出示由代理信任的证书颁发机构（CA）签名的证书的客户端。公共证书颁发机构（如 Let's Encrypt）不颁发客户端证书。你需要创建自己的 CA，并用它为代理签名一个证书，为 Home Assistant 签名一个证书。
 
-The steps below use [OpenSSL](https://www.openssl.org/). You can run the commands on your computer, or on your Home Assistant system using the [Terminal & SSH app](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_ssh).
+以下步骤使用 [OpenSSL](https://www.openssl.org/)。你可以在自己的电脑上运行这些命令，也可以使用[Terminal & SSH 应用](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_ssh)在 Home Assistant 系统上运行。
 
-#### Creating the certificates
+#### 创建证书
 
-1. Create the CA certificate and its private key. The CA certificate is valid for 10 years.
+1. 创建 CA 证书及其私钥。CA 证书有效期为 10 年。
 
    ```bash
    openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes \
      -keyout mqtt_ca.key -out mqtt_ca.crt -subj "/CN=MQTT CA"
    ```
 
-   Keep `mqtt_ca.key` in a safe place, and do not copy it to your MQTT broker or to Home Assistant. You need it to sign renewed certificates.
+   请将 `mqtt_ca.key` 保存在安全的地方，不要将其复制到你的 MQTT 代理或 Home Assistant。你需要用它来为续期的证书签名。
 
-2. Create the certificate for the MQTT broker. The certificate must include the hostname that Home Assistant uses to connect to the broker. When you use the Mosquitto broker app, Home Assistant connects to `core-mosquitto`. Add other hostnames or IP addresses of your broker to `subjectAltName` if other clients connect to the broker using TLS, for example `DNS:homeassistant.local,IP:192.168.1.10`.
+2. 创建 MQTT 代理的证书。该证书必须包含 Home Assistant 用于连接代理的主机名。当你使用 Mosquitto 代理应用时，Home Assistant 会连接到 `core-mosquitto`。如果其他客户端使用 TLS 连接到代理，请将代理的其他主机名或 IP 地址添加到 `subjectAltName` 中，例如 `DNS:homeassistant.local,IP:192.168.1.10`。
 
    ```bash
    openssl req -newkey rsa:2048 -nodes -keyout mqtt_server.key \
@@ -178,7 +178,7 @@ The steps below use [OpenSSL](https://www.openssl.org/). You can run the command
      -CAcreateserial -sha256 -days 365 -extfile mqtt_server.ext -out mqtt_server.crt
    ```
 
-3. Create the client certificate for Home Assistant. The private key is not encrypted, so Home Assistant can load it from a file.
+3. 为 Home Assistant 创建客户端证书。私钥未加密，因此 Home Assistant 可以从文件中加载它。
 
    ```bash
    openssl req -newkey rsa:2048 -nodes -keyout mqtt_client.key \
@@ -188,12 +188,12 @@ The steps below use [OpenSSL](https://www.openssl.org/). You can run the command
      -CAcreateserial -sha256 -days 365 -extfile mqtt_client.ext -out mqtt_client.crt
    ```
 
-4. Copy `mqtt_ca.crt`, `mqtt_server.crt`, `mqtt_server.key`, `mqtt_client.crt`, and `mqtt_client.key` to the `ssl` folder of your Home Assistant system, for example using the [Samba share app](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_samba).
+4. 将 `mqtt_ca.crt`、`mqtt_server.crt`、`mqtt_server.key`、`mqtt_client.crt` 和 `mqtt_client.key` 复制到 Home Assistant 系统的 `ssl` 文件夹中，例如使用 [Samba share 应用](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_samba)。
 
-#### Setting up the Mosquitto broker app
+#### 设置 Mosquitto 代理应用
 
-1. Open the [Mosquitto broker app configuration](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto) and go to the **Configuration** tab.
-2. Set the following options:
+1. 打开 [Mosquitto 代理应用配置](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto)，并前往 **Configuration** 选项卡。
+2. 设置以下选项：
 
    ```yaml
    certfile: mqtt_server.crt
@@ -202,13 +202,13 @@ The steps below use [OpenSSL](https://www.openssl.org/). You can run the command
    require_certificate: true
    ```
 
-3. Save the configuration and restart the app.
+3. 保存配置并重启应用。
 
-With `require_certificate` turned on, clients that connect on the encrypted ports (by default `8883`, and `8884` for WebSockets) must present a client certificate signed by your CA, and must also log in with a username and password. Unencrypted connections on ports `1883` and `1884` are not affected. To stop exposing the unencrypted ports on your network, remove these ports in the **Network** section of the app configuration. Home Assistant and other apps can still connect to the unencrypted ports internally.
+启用 `require_certificate` 后，在加密端口（默认为 `8883`，WebSockets 为 `8884`）上连接的客户端必须出示由你的 CA 签名的客户端证书，并且还必须使用用户名和密码登录。端口 `1883` 和 `1884` 上的未加密连接不受影响。要停止在网络上暴露这些未加密端口，请在应用配置的 **Network** 部分中移除这些端口。Home Assistant 和其他应用仍然可以在内部连接到未加密端口。
 
-#### Setting up a standalone Mosquitto broker
+#### 设置独立的 Mosquitto 代理
 
-If you run Mosquitto yourself, copy `mqtt_ca.crt`, `mqtt_server.crt`, and `mqtt_server.key` to your broker, for example to `/etc/mosquitto/certs/`, and add a TLS listener to your Mosquitto configuration:
+如果你自己运行 Mosquitto，请将 `mqtt_ca.crt`、`mqtt_server.crt` 和 `mqtt_server.key` 复制到你的代理，例如复制到 `/etc/mosquitto/certs/`，并在你的 Mosquitto 配置中添加一个 TLS 监听器：
 
 ```text
 listener 8883
@@ -219,89 +219,88 @@ require_certificate true
 use_identity_as_username true
 ```
 
-With `use_identity_as_username`, Mosquitto uses the common name (CN) of the client certificate, `homeassistant` in this example, as the username, and no password is needed. Make sure the certificate for the broker includes the hostname that Home Assistant uses to connect to the broker. Restart Mosquitto to apply the changes.
+使用 `use_identity_as_username` 时，Mosquitto 会使用客户端证书的通用名称（CN）（在本例中为 `homeassistant`）作为用户名，无需密码。请确保代理的证书包含 Home Assistant 用于连接代理的主机名。重启 Mosquitto 以应用更改。
 
-#### Setting up Home Assistant
+#### 设置 Home Assistant
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**.
-2. Select the MQTT integration.
-3. Select {% icon "mdi:dots-vertical" %} and select **Reconfigure**.
-4. Set **Port** to `8883`. When you use the Mosquitto broker app, keep `core-mosquitto` as **Broker**, and keep the username and password.
-5. Expand **Other settings**, and set the following:
-   - **Broker certificate validation**: **Custom**
-   - **Custom CA certificate file path**: `/ssl/mqtt_ca.crt`
-   - **Use a client certificate**: on
-   - **Client certificate file path**: `/ssl/mqtt_client.crt`
-   - **Private key file path**: `/ssl/mqtt_client.key`
-6. Select **Submit**.
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 选择 MQTT 集成。
+3. 选择 {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
+4. 将 **Port** 设置为 `8883`。当你使用 Mosquitto 代理应用时，保持 **Broker** 为 `core-mosquitto`，并保留用户名和密码。
+5. 展开 **Other settings**，并设置以下内容：
+   - **Broker certificate validation**：**Custom**
+   - **Custom CA certificate file path**：`/ssl/mqtt_ca.crt`
+   - **Use a client certificate**：开启
+   - **Client certificate file path**：`/ssl/mqtt_client.crt`
+   - **Private key file path**：`/ssl/mqtt_client.key`
+6. 选择 **Submit**。
 
-#### Renewing the client certificate
+#### 续期客户端证书
 
-The client certificate in this example is valid for one year. Before it expires, create a renewed client certificate by repeating step 3 of [Creating the certificates](#creating-the-certificates), using the same CA. Then replace `mqtt_client.crt` and `mqtt_client.key` in the `ssl` folder. When the loaded certificate expires within 30 days, Home Assistant detects the renewed certificate, and a [repair issue](#client-certificate-expiry) offers to reload MQTT. You can also reload the MQTT integration yourself to use the renewed certificate right away. The certificate for the broker must be renewed in the same way: repeat step 2, replace `mqtt_server.crt` and `mqtt_server.key` on your broker, and restart the broker.
+本例中的客户端证书有效期为一年。在它过期之前，通过重复[创建证书](#creating-the-certificates)的步骤 3，使用相同的 CA 创建续期后的客户端证书。然后替换 `ssl` 文件夹中的 `mqtt_client.crt` 和 `mqtt_client.key`。当已加载的证书在 30 天内过期时，Home Assistant 会检测到续期后的证书，并且[修复问题](#client-certificate-expiry)会提供重新加载 MQTT 的选项。你也可以自己重新加载 MQTT 集成，以便立即使用续期后的证书。代理的证书也必须以相同的方式续期：重复步骤 2，替换代理上的 `mqtt_server.crt` 和 `mqtt_server.key`，然后重启代理。
 
-## Configure MQTT options
+## 配置 MQTT 选项
+要更改选项，请按照以下步骤操作：
 
-To change the options, follow these steps:
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 选择 MQTT 集成。
+3. 选择 **配置**，然后选择 **重新配置 MQTT**。
+4. 要打开 MQTT 选项页面，请选择 **下一步**。
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**.
-2. Select the MQTT integration.
-3. Select **Configure**, then **Re-configure MQTT**.
-4. To open the MQTT options page, select **Next**.
+### 更改 MQTT 发现选项
 
-### Change MQTT discovery options
+可以通过以下步骤更改 MQTT 发现选项：
 
-The MQTT discovery options can be changed by following these steps:
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 找到 MQTT 集成并选择它。
+3. 要打开 MQTT 发现选项页面，请选择 **Configure MQTT Options** 按钮。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the MQTT integration and select it.
-3. To open the MQTT discovery options page, select the **Configure MQTT Options** button.
+### 发现选项
 
-### Discovery options
+MQTT 发现默认处于启用状态。发现功能可以关闭。发现主题的前缀（默认为 `homeassistant`）也可以在此处更改。
+另请参阅 [MQTT 发现部分](#mqtt-discovery)
 
-MQTT discovery is enabled by default. Discovery can be turned off. The prefix for the discovery topic (default `homeassistant`) can be changed here as well.
-See also [MQTT Discovery section](#mqtt-discovery)
+### 上线和遗嘱消息
 
-### Birth and last will messages
+Home Assistant 的 MQTT 集成支持所谓的上线（Birth）和遗嘱（Last Will and Testament，LWT）消息。前者用于在服务启动后发送一条消息，后者用于向其他客户端通知某个客户端已断开连接。请注意，无论是在正常断开连接（例如 Home Assistant 关闭）还是在异常断开连接（例如 Home Assistant 崩溃或失去网络连接）的情况下，都会发送 LWT 消息。
 
-Home Assistant's MQTT integration supports so-called Birth and Last Will and Testament (LWT) messages. The former is used to send a message after the service has started, and the latter is used to notify other clients about a disconnected client. Note that the LWT message will be sent both in case of a clean disconnect (for example, Home Assistant shutting down) and in case of an unclean disconnect (for example, Home Assistant crashing or losing its network connection).
+如果一个已禁用的实体在 30 秒后被启用并添加，MQTT 集成将会重新加载，并导致所有已发现的 MQTT 实体被卸载。
+当 MQTT 启动时，所有现有的 MQTT 设备、实体、标签和设备触发器都将不可用，直到发现消息被接收并处理。暴露 MQTT 发现的设备或服务应订阅上线消息，并将其作为发送[发现载荷](#discovery-payload)的触发器。为避免 MQTT 代理上的高 IO 负载，建议在发送发现载荷时添加一些随机延迟。
 
-If a disabled entity is enabled and added after 30 seconds, the MQTT integration will be reloaded and will cause all discovered MQTT entities to be unloaded.
-When MQTT starts up, all existing MQTT devices, entities, tags, and device triggers, will be unavailable until a discovery message is received and processed. A device or service that exposes the MQTT discovery should subscribe to the Birth message and use this as a trigger to send the [discovery payload](#discovery-payload). To avoid high IO loads on the MQTT broker, adding some random delay in sending the discovery payload is recommended.
+替代方法：
 
-Alternative approaches:
+- 保留（Retain）[发现载荷](#discovery-payload)：这会将发现载荷存储在 MQTT 代理上，并在 MQTT 集成订阅 MQTT 发现时立即提供给它。当实体数量很多时，这可能会导致高 IO 负载。
+- 定期重新发送发现载荷：这可能会导致一些延迟，或者在 MQTT 发现消息很多时产生大量 IO。
 
-- Retaining the [discovery payload](#discovery-payload): This will store the discovery payload at the MQTT broker, and offer it to the MQTT integration as soon as it subscribes for MQTT discovery. When there are a lot of entities, this can cause high IO loads.
-- Periodically resending the discovery payload: This can cause some delay, or a lot of IO if there are a lot of MQTT discovery messages.
+默认情况下，Home Assistant 会向 `homeassistant/status` 发送 `online` 和 `offline`。
 
-By default, Home Assistant sends `online` and `offline` to `homeassistant/status`.
+MQTT 上线和遗嘱消息可以在 UI 中自定义或禁用。为此，请在 UI 中的集成页面上选择 **配置**，然后选择 **重新配置 MQTT**，再选择 **下一步**。
 
-MQTT Birth and Last Will messages can be customized or disabled from the UI. To do this, select **Configure** on the integration page in the UI, then **Re-configure MQTT**, and then **Next**.
+## 测试你的配置
 
-## Testing your setup
-
-The `mosquitto` broker package ships command line tools (often as `*-clients` package) to send and receive MQTT messages. For sending test messages to a broker running on `localhost`, you can use [`mosquitto_pub`](https://mosquitto.org/man/mosquitto_pub-1.html), check the example below:
+`mosquitto` 代理软件包附带命令行工具（通常作为 `*-clients` 软件包），用于发送和接收 MQTT 消息。要向运行在 `localhost` 上的代理发送测试消息，可以使用 [`mosquitto_pub`](https://mosquitto.org/man/mosquitto_pub-1.html)，请查看以下示例：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t homeassistant/switch/1/on -m "Switch is ON"
 ```
 
-Another way to send MQTT messages manually is to use the **MQTT** integration in the frontend. Select **Settings** on the left menu, select **Devices & services**, and select **Configure** in the **Mosquitto broker** tile. Enter something similar to the example below into the **topic** field under **Publish a packet** and select **Publish**.
+另一种手动发送 MQTT 消息的方法是使用前端中的 **MQTT** 集成。选择左侧菜单中的 **设置**，选择 **设备与服务**，然后在 **Mosquitto broker** 卡片上选择 **配置**。在 **发布数据包** 下方的 **主题** 字段中输入类似以下示例的内容，然后选择 **发布**。
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**.
-2. Select the Mosquitto broker integration, then select **Configure**.
-3. Enter something similar to the example below into the **topic** field under **Publish a packet**. Select **Publish**.
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 选择 Mosquitto broker 集成，然后选择 **配置**。
+3. 在 **发布数据包** 下方的 **主题** 字段中输入类似以下示例的内容。选择 **发布**。
 
 ```bash
    homeassistant/switch/1/power
 ```
 
-and in the Payload field
+并在载荷（Payload）字段中输入
 
 ```bash
    ON
 ```
 
-In the **Listen to a topic** field, type `#` to see everything, or `homeassistant/switch/#` to just follow a published topic, then select **Start listening**. The messages should appear similar to the text below:
+在 **监听主题** 字段中，输入 `#` 可以查看所有内容，或输入 `homeassistant/switch/#` 以仅跟踪已发布的主题，然后选择 **开始监听**。消息应显示为类似下面的文本：
 
 ```bash
 Message 23 received on homeassistant/switch/1/power/stat/POWER at 12:16 PM:
@@ -314,57 +313,57 @@ Message 22 received on homeassistant/switch/1/power/stat/RESULT at 12:16 PM:
 QoS: 0 - Retain: false
 ```
 
-For reading all messages sent on the topic `homeassistant` to a broker running on localhost:
+要读取发送到运行在 localhost 上的代理的主题 `homeassistant` 上的所有消息：
 
 ```bash
 mosquitto_sub -h 127.0.0.1 -v -t "homeassistant/#"
 ```
 
-## Naming of MQTT Entities
+## MQTT 实体的命名
 
-For every configured MQTT entity Home Assistant automatically assigns a unique `entity_id`. If the `unique_id` option is configured, you can change the `entity_id` after creation, and the changes are stored in the Entity Registry. The `entity_id` is generated when an item is loaded the first time.
+对于每个已配置的 MQTT 实体，Home Assistant 会自动分配一个唯一的 `entity_id`。如果配置了 `unique_id` 选项，则可以在创建后更改 `entity_id`，并且更改会存储在实体注册表中。`entity_id` 是在条目首次加载时生成的。
 
-If the `default_entity_id` option is set, then this will be used to generate the `entity_id`.
-If, for example, we have configured a `sensor`, and we have set `default_entity_id` to `sensor.test`, then Home Assistant will try to assign `sensor.test` as `entity_id`. If `sensor.test` already exists, Home Assistant will append a suffix to make it unique, for example, `sensor.test_2`.
+如果设置了 `default_entity_id` 选项，则将使用它来生成 `entity_id`。
+例如，如果我们配置了一个 `sensor`，并将 `default_entity_id` 设置为 `sensor.test`，那么 Home Assistant 将尝试将 `sensor.test` 分配为 `entity_id`。如果 `sensor.test` 已经存在，Home Assistant 将附加一个后缀以使其唯一，例如 `sensor.test_2`。
 
-This means any MQTT entity which is part of a device will [automatically have its `friendly_name` attribute prefixed with the device name](https://contributors.home-assistant.io/core/entities/naming/#use-has_entity_name)
+这意味着属于某个设备的任何 MQTT 实体[其 `friendly_name` 属性会自动加上设备名称作为前缀](https://contributors.home-assistant.io/core/entities/naming/#use-has_entity_name)
 
-Unnamed `binary_sensor`, `button`, `number`, and `sensor` entities will now be named by their device class instead of being named "MQTT binary sensor" and similar.
-It's allowed to set an MQTT entity's name to `None` (use `null` in YAML) to mark it as the main feature of a device.
+未命名的 `binary_sensor`、`button`、`number` 和 `sensor` 实体现在将根据其设备类型命名，而不是被命名为“MQTT binary sensor”等类似名称。
+允许将 MQTT 实体的名称设置为 `None`（在 YAML 中使用 `null`），以将其标记为设备的主要功能。
 
-Note that on each MQTT entity, the `has_entity_name` attribute will be set to `True`. More details [can be found here](https://contributors.home-assistant.io/core/entities/naming/#use-has_entity_name).
+请注意，每个 MQTT 实体上的 `has_entity_name` 属性都将设置为 `True`。更多详情[可在此处找到](https://contributors.home-assistant.io/core/entities/naming/#use-has_entity_name)。
 
-## MQTT device configuration
+## MQTT 设备配置
 
-MQTT entities, device triggers, and tags can be linked to a device in the [device registry](https://contributors.home-assistant.io/core/integrations/device-registry/). With YAML and MQTT discovery, the device information is set with the `device` mapping, which can be abbreviated as `dev` in discovery messages. With subentries, the device information is set in the UI.
+MQTT 实体、设备触发器和标签可以链接到[设备注册表](https://contributors.home-assistant.io/core/integrations/device-registry/)中的设备。使用 YAML 和 MQTT 发现时，设备信息通过 `device` 映射设置，在发现消息中可以缩写为 `dev`。使用子条目时，设备信息在 UI 中设置。
 
-- At least one of `identifiers` or `connections` must be set to identify the device.
-- For entities, the device information is only used when the entity has a `unique_id`.
-- Entities, device triggers, and tags that use the same `identifiers` or `connections` are linked to the same device. When a device is shared, it is enough to set the shared `identifiers` or `connections` for the other items. It is recommended to always include the device `name`.
-- When the device information of an entity changes to another device, for example with a discovery update or a changed YAML configuration, the entity is moved to the new device. The previous device is removed when no other entities, device triggers, or tags use it. A child device can't be moved to another parent device, see [child devices](#child-devices).
+- 必须设置 `identifiers` 或 `connections` 中的至少一个来标识设备。
+- 对于实体，只有当实体具有 `unique_id` 时才会使用设备信息。
+- 使用相同 `identifiers` 或 `connections` 的实体、设备触发器和标签会链接到同一设备。当设备被共享时，只需为其他条目设置共享的 `identifiers` 或 `connections` 即可。建议始终包含设备 `name`。
+- 当实体的设备信息更改为另一个设备时，例如通过发现更新或更改的 YAML 配置，该实体会被移动到新设备。当没有其他实体、设备触发器或标签使用先前的设备时，该设备会被移除。子设备无法移动到另一个父设备，请参阅[子设备](#child-devices)。
 
-How the device information is set depends on the configuration method.
+设备信息的设置方式取决于配置方法。
 
-### Child devices
+### 子设备
 
-A physical device can be split into child devices, for example, the outlets of a power strip, or the channels of a multi-channel switch. A child device is a part of its parent device, and has its own name and entities. A child device uses the area of its parent device, unless another area is assigned to it, and is removed together with its parent device.
+一个物理设备可以拆分为多个子设备，例如插线板的各个插座，或多通道开关的各个通道。子设备是其父设备的一部分，并拥有自己的名称和实体。子设备使用其父设备的区域，除非为其分配了其他区域，并且会与其父设备一起被移除。
 
-With YAML and single component discovery, a child device is set with the `child_device` mapping, which can be abbreviated as `cdev` in discovery messages. The `device` mapping then describes the parent device. With device discovery, child devices are listed in `child_devices` (`cdevs`), together with their components, see [device configuration with device discovery](#device-configuration-with-device-discovery).
+使用 YAML 和单组件发现时，子设备通过 `child_device` 映射设置，在发现消息中可以缩写为 `cdev`。此时 `device` 映射描述的是父设备。使用设备发现时，子设备及其组件列在 `child_devices`（`cdevs`）中，请参阅[使用设备发现的设备配置](#device-configuration-with-device-discovery)。
 
-- Only `identifiers` and `name` can be set for a child device. The `identifiers` are required. Other device information, like the `manufacturer`, belongs to the parent device.
-- A child device requires the entity to have a `unique_id`.
-- Child devices are not supported for device triggers, tags, and subentries.
-- A child device can't be used as the `via_device` of another device.
+- 子设备只能设置 `identifiers` 和 `name`。`identifiers` 是必需的。其他设备信息（如 `manufacturer`）属于父设备。
+- 子设备要求实体具有 `unique_id`。
+- 设备触发器、标签和子条目不支持子设备。
+- 子设备不能用作另一个设备的 `via_device`。
 
-When the `child_device` of an entity is added, changed, or removed, the entity is moved to the new device in the same way, and a child device that is no longer used is removed. When discovered items are removed, a parent device is kept as long as it has child devices, and is removed after its last child device when no other items use it.
+当实体的 `child_device` 被添加、更改或移除时，实体会以相同的方式移动到新设备，并且不再使用的子设备会被移除。当已发现的条目被移除时，只要父设备还有子设备，它就会被保留，并在其最后一个子设备之后（当没有其他条目使用它时）被移除。
 
-When the `identifiers` of an existing MQTT device are used for a child device, the existing device is converted into a child device. It keeps its device ID, so automations that use the device keep working. If the existing device is still in use as a regular device, the conversion fails. An entity with that child device is then not added, and an error is logged. With a discovery update, the update is canceled, the entity keeps its current configuration and device, and a warning is logged. In that case, update the configuration of all items that use the device, and reload the MQTT integration.
+当现有 MQTT 设备的 `identifiers` 被用于子设备时，现有设备会被转换为子设备。它会保留其设备 ID，因此使用该设备的自动化仍能正常工作。如果现有设备仍作为常规设备使用，则转换会失败。此时具有该子设备的实体不会被添加，并会记录一条错误。在发现更新的情况下，更新会被取消，实体保留其当前配置和设备，并记录一条警告。在这种情况下，请更新使用该设备的所有条目的配置，并重新加载 MQTT 集成。
 
-A child device can't be moved to another parent device. When the parent device of a child device changes, the same happens as when a conversion fails. To move a child device to another parent device, remove the child device in Home Assistant, and reload the MQTT integration. The child device is then added again with its new parent device, and keeps its device ID. With single component discovery, removing the child device can also clear the discovery payloads of its entities. The publisher then has to send them again.
+子设备无法移动到另一个父设备。当子设备的父设备发生更改时，会发生与转换失败时相同的情况。要将子设备移动到另一个父设备，请在 Home Assistant 中移除该子设备，并重新加载 MQTT 集成。然后子设备会与其新的父设备一起再次添加，并保留其设备 ID。使用单组件发现时，移除子设备还可能清除其实体的发现载荷。发布者随后必须重新发送它们。
 
-### Device configuration in YAML
+### 在 YAML 中配置设备
 
-Add a `device` mapping to the configuration of each entity that is part of the device. In the example below, both sensors are linked to the same device:
+在属于该设备的每个实体的配置中添加一个 `device` 映射。在下面的示例中，两个传感器都链接到同一设备：
 
 ```yaml
 mqtt:
@@ -386,7 +385,7 @@ mqtt:
         name: "Bedroom"
 ```
 
-To link an entity to a [child device](#child-devices), add a `child_device` mapping to the `device` mapping. In the example below, the switch is linked to the child device `Outlet 1`, which is a part of the power strip. The power sensor is linked to the power strip itself:
+要将实体链接到[子设备](#child-devices)，请在 `device` 映射中添加一个 `child_device` 映射。在下面的示例中，开关链接到子设备 `Outlet 1`，它是插线板的一部分。功率传感器则链接到插线板本身：
 
 ```yaml
 mqtt:
@@ -412,18 +411,18 @@ mqtt:
         name: "Power strip"
 ```
 
-### Device configuration with device discovery
+### 使用设备发现的设备配置
 
-With [device discovery](#device-discovery-payload), the `device` (`dev`) mapping is required and is set once, at the root of the discovery payload. It applies to all components in the payload and can't be overridden per component. Entity components must have a `unique_id`.
+使用[设备发现](#device-discovery-payload)时，`device`（`dev`）映射是必需的，并且在发现载荷的根级别设置一次。它适用于载荷中的所有组件，并且不能按组件覆盖。实体组件必须具有 `unique_id`。
 
-[Child devices](#child-devices) are listed in `child_devices`, which can be abbreviated as `cdevs`. Each child device has `identifiers`, an optional `name`, and its own `components` (`cmps`), which link to the child device. The device's components are listed in `components` at the root of the discovery payload, which is optional when child devices are listed. A `child_device` mapping is not allowed in the `device` mapping at the root of the discovery payload.
+[子设备](#child-devices)列在 `child_devices` 中，可以缩写为 `cdevs`。每个子设备都有 `identifiers`、一个可选的 `name`，以及其自己的 `components`（`cmps`），这些组件链接到该子设备。设备的组件列在发现载荷根级别的 `components` 中，当列出了子设备时，该字段是可选的。在发现载荷根级别的 `device` 映射中不允许使用 `child_device` 映射。
 
-- Only entity components can be part of a child device, device triggers and tags can't.
-- The component IDs must be unique across the device and its child devices, as they identify each component.
-- The `identifiers` of a child device must be unique, and must differ from the `identifiers` of the device.
-- The shared options at the root of the discovery payload, like `origin` and the `availability` options, also apply to the components of the child devices.
+- 只有实体组件可以属于子设备，设备触发器和标签不可以。
+- 组件 ID 在设备及其子设备之间必须唯一，因为它们标识每个组件。
+- 子设备的 `identifiers` 必须唯一，并且必须与设备的 `identifiers` 不同。
+- 发现载荷根级别的共享选项（如 `origin` 和 `availability` 选项）也适用于子设备的组件。
 
-In the example below, each switch is linked to a child device of the power strip, and the power sensor is linked to the power strip itself:
+在下面的示例中，每个开关都链接到插线板的一个子设备，而功率传感器则链接到插线板本身：
 
 ```json
 {
@@ -474,15 +473,15 @@ In the example below, each switch is linked to a child device of the power strip
 }
 ```
 
-A component can be moved between the device and its child devices, or between child devices, by moving it to another `components` mapping with the same component ID. To remove a component of a child device, send the component with only its `platform` option, as for the other components.
+通过将组件移动到具有相同组件 ID 的另一个 `components` 映射，可以在设备与其子设备之间或在子设备之间移动组件。要移除子设备的组件，请仅发送带有其 `platform` 选项的组件，与其他组件的处理方式相同。
 
-### Device configuration with single component discovery
+### 使用单组件发现的设备配置
 
-With [single component discovery](#single-component-discovery-payload), the `device` (`dev`) mapping is added to the discovery payload of each component that is part of the device. For device triggers, the `device` mapping is required. Device triggers and tags don't need a `unique_id`.
+使用[单组件发现](#single-component-discovery-payload)时，`device`（`dev`）映射会添加到属于该设备的每个组件的发现载荷中。对于设备触发器，`device` 映射是必需的。设备触发器和标签不需要 `unique_id`。
 
-To link an entity to a [child device](#child-devices), add a `child_device` (`cdev`) mapping to the `device` mapping, the same way as in YAML. In the example below, the switch is linked to the child device `Outlet 1`, which is a part of the power strip.
+要将实体链接到[子设备](#child-devices)，请在 `device` 映射中添加一个 `child_device`（`cdev`）映射，方式与在 YAML 中相同。在下面的示例中，开关链接到子设备 `Outlet 1`，它是插线板的一部分。
 
-Discovery topic: `homeassistant/switch/power_strip_outlet_1/config`
+发现主题：`homeassistant/switch/power_strip_outlet_1/config`
 
 ```json
 {
@@ -504,9 +503,9 @@ Discovery topic: `homeassistant/switch/power_strip_outlet_1/config`
 }
 ```
 
-The power sensor is linked to the power strip itself, as its `device` mapping has no `child_device` mapping.
+功率传感器链接到插线板本身，因为其 `device` 映射没有 `child_device` 映射。
 
-Discovery topic: `homeassistant/sensor/power_strip_power/config`
+发现主题：`homeassistant/sensor/power_strip_power/config`
 
 ```json
 {
@@ -525,156 +524,155 @@ Discovery topic: `homeassistant/sensor/power_strip_power/config`
 }
 ```
 
-The options in the `device` mapping can be abbreviated, see [supported abbreviations for device registry configuration](#supported-abbreviations-in-mqtt-discovery-messages).
+`device` 映射中的选项可以缩写，请参阅[设备注册表配置支持的缩写](#supported-abbreviations-in-mqtt-discovery-messages)。
 
-### Device configuration with subentries
+### 使用子条目的设备配置
 
-Each [subentry](#configuration-via-subentries) holds one MQTT device. The device details are set in the UI when the subentry is added or reconfigured. Child devices are not supported for subentries.
+每个[子条目](#configuration-via-subentries)包含一个 MQTT 设备。设备详细信息在添加或重新配置子条目时在 UI 中设置。子条目不支持子设备。
 
-### Device configuration options
+### 设备配置选项
 
 {% configuration mqtt.device %}
 device:
-  description: Information about the device to tie an MQTT entity, device trigger, or tag into the [device registry](https://contributors.home-assistant.io/core/integrations/device-registry/). At least one of `identifiers` or `connections` must be set to identify the device.
+  description: 关于设备的信息，用于将 MQTT 实体、设备触发器或标签关联到[设备注册表](https://contributors.home-assistant.io/core/integrations/device-registry/)。必须设置 `identifiers` 或 `connections` 中的至少一个来标识设备。
   required: false
   type: map
   keys:
     configuration_url:
-      description: A link to the webpage that can manage the configuration of this device. Can be either an `http://`, `https://`, or an internal `homeassistant://` URL.
+      description: 用于管理此设备配置的网页链接。可以是 `http://`、`https://` 或内部 `homeassistant://` URL。
       required: false
       type: string
     connections:
-      description: 'A list of connections of the device to the outside world as a list of tuples `[connection_type, connection_identifier]`. For example, the MAC address of a network interface: `"connections": [["mac", "02:5b:26:a8:dc:12"]]`.'
+      description: '设备与外部世界的连接列表，以元组列表 `[connection_type, connection_identifier]` 的形式表示。例如，网络接口的 MAC 地址：`"connections": [["mac", "02:5b:26:a8:dc:12"]]`。'
       required: false
       type: list
     hw_version:
-      description: The hardware version of the device.
+      description: 设备的硬件版本。
       required: false
       type: string
     identifiers:
-      description: A list of IDs that uniquely identify the device. For example, a serial number.
+      description: 唯一标识设备的 ID 列表。例如，序列号。
       required: false
       type: [string, list]
     manufacturer:
-      description: The manufacturer of the device.
+      description: 设备的制造商。
       required: false
       type: string
     model:
-      description: The model of the device.
+      description: 设备的型号。
       required: false
       type: string
     model_id:
-      description: The model identifier of the device.
+      description: 设备的型号标识符。
       required: false
       type: string
     name:
-      description: The name of the device.
+      description: 设备的名称。
       required: false
       type: string
     serial_number:
-      description: The serial number of the device.
+      description: 设备的序列号。
       required: false
       type: string
     child_device:
-      description: The [child device](#child-devices) of the device the entity is linked to. Requires a `unique_id`. Not supported for device triggers and tags. With device discovery, child devices are listed in `child_devices` instead, see [device configuration with device discovery](#device-configuration-with-device-discovery).
+      description: 实体所链接设备的[子设备](#child-devices)。需要 `unique_id`。设备触发器和标签不支持。使用设备发现时，子设备改为列在 `child_devices` 中，请参阅[使用设备发现的设备配置](#device-configuration-with-device-discovery)。
       required: false
       type: map
       keys:
         identifiers:
-          description: A list of IDs that uniquely identify the child device.
+          description: 唯一标识子设备的 ID 列表。
           required: true
           type: [string, list]
         name:
-          description: The name of the child device.
+          description: 子设备的名称。
           required: false
           type: string
     suggested_area:
-      description: Suggest an area if the device isn't in one yet.
+      description: 如果设备尚未属于某个区域，则建议一个区域。
       required: false
       type: string
     sw_version:
-      description: The firmware version of the device.
+      description: 设备的固件版本。
       required: false
       type: string
     via_device:
-      description: Identifier of a device that routes messages between this device and Home Assistant, like a hub or a bridge. This is used to show the device topology in Home Assistant. Use a [child device](#child-devices) for a part of a physical device instead. A child device can't be used as `via_device`.
+      description: 在此设备与 Home Assistant 之间路由消息的设备的标识符，例如集线器或网桥。这用于在 Home Assistant 中显示设备拓扑。对于物理设备的一部分，请改用[子设备](#child-devices)。子设备不能用作 `via_device`。
       required: false
       type: string
 {% endconfiguration %}
 
-## Grouping entities
-
-If the MQTT entity represents a group of other entities, the member entities can be made visible in the UI by setting the list of unique IDs of the member entities in the `group` configuration option of the entity group:
+## 实体分组
+如果 MQTT 实体代表一组其他实体，可以通过在实体组的 `group` 配置选项中设置成员实体的唯一 ID 列表，使成员实体在 UI 中可见：
 
 {% configuration_basic %}
 group:
-  description: A list of unique IDs of the member entities. Set this if the entity represents a group entity. Note that the member entities must be already configured before the member entities will become visible in the UI at the moment a group entity is loaded.
+  description: 成员实体的唯一 ID 列表。如果该实体代表一个组实体，请设置此项。请注意，成员实体必须已经配置好，在组实体加载时它们才会在 UI 中可见。
 {% endconfiguration_basic %}
 
-## MQTT Discovery
+## MQTT 发现
 
-The discovery of MQTT devices will enable one to use MQTT devices with only minimal configuration effort on the side of Home Assistant. The configuration is done on the device itself and the topic used by the device. Similar to the [HTTP binary sensor](/integrations/http/#binary-sensor) and the [HTTP sensor](/integrations/http/#sensor). To prevent multiple identical entries if a device reconnects, a unique identifier is necessary. Two parts are required on the device side: The configuration topic, and the device configuration as payload.
+MQTT 设备的发现功能使您只需在 Home Assistant 端进行最少的配置即可使用 MQTT 设备。配置在设备本身以及设备使用的主题上完成。类似于 [HTTP 二进制传感器](/integrations/http/#binary-sensor) 和 [HTTP 传感器](/integrations/http/#sensor)。为防止设备重新连接时出现多个相同的条目，需要一个唯一标识符。设备端需要两个部分：配置主题和设备配置（作为有效载荷）。
 
-MQTT discovery is enabled by default and the subscriptions to perform the discovery are done at Quality of Service level 0 by default. The default prefix for the discovery topic is `homeassistant`.
-To disable discovery, or change the discovery QoS or prefix, see the [MQTT Options sections](#configure-mqtt-options).
+MQTT 发现默认启用，执行发现的订阅默认在服务质量（QoS）级别 0 上进行。发现主题的默认前缀为 `homeassistant`。
+要禁用发现，或更改发现的 QoS 或前缀，请参阅 [MQTT 选项部分](#configure-mqtt-options)。
 
 {% note %}
-Documentation on the MQTT components that support MQTT discovery [can be found here](/integrations/mqtt/#configuration-via-mqtt-discovery).
+支持 MQTT 发现的 MQTT 组件的文档[可在此处找到](/integrations/mqtt/#configuration-via-mqtt-discovery)。
 {% endnote %}
 
-### Discovery messages
+### 发现消息
 
-MQTT discovery supports two types of discovery messages:
+MQTT 发现支持两种类型的发现消息：
 
-- [Device discovery](/integrations/mqtt/#device-discovery-payload), which allows you to include several components in a single discovery message
-- [Single component discovery](/integrations/mqtt/#single-component-discovery-payload), where you publish a separate discovery message for each component
+- [设备发现](/integrations/mqtt/#device-discovery-payload)，允许您在单条发现消息中包含多个组件
+- [单组件发现](/integrations/mqtt/#single-component-discovery-payload)，即为每个组件发布单独的发现消息
 
-If you use a device with multiple components, it is recommended to use MQTT device discovery. It reduces the number of messages sent, and allows you to send the device information only once.
+如果您使用的设备包含多个组件，建议使用 MQTT 设备发现。它可以减少发送的消息数量，并且只需发送一次设备信息。
 
-#### Discovery topic
+#### 发现主题
 
-The discovery topic needs to follow a specific format:
+发现主题需要遵循特定的格式：
 
 ```text
 <discovery_prefix>/<component>/[<node_id>/]<object_id>/config
 ```
 
-- `<discovery_prefix>`: The Discovery Prefix defaults to `homeassistant` and this prefix can be [changed](#discovery-options).
-- `<component>`: One of the supported MQTT integrations, for example, `binary_sensor`, or `device` in case of device discovery.
-- `<node_id>`: (*Optional*):  ID of the node providing the topic, this is not used by Home Assistant but may be used to structure the MQTT topic. The ID of the node must only consist of characters from the character class `[a-zA-Z0-9_-]` (alphanumerics, underscore and hyphen).
-- `<object_id>`: The ID of the device. This allows for separate topics for each device. The ID of the device must only consist of characters from the character class `[a-zA-Z0-9_-]` (alphanumerics, underscore and hyphen).
+- `<discovery_prefix>`：发现前缀默认为 `homeassistant`，该前缀可以[更改](#discovery-options)。
+- `<component>`：受支持的 MQTT 集成之一，例如 `binary_sensor`，在设备发现的情况下则为 `device`。
+- `<node_id>`：（*可选*）：提供该主题的节点的 ID，Home Assistant 不使用它，但可用于组织 MQTT 主题结构。节点的 ID 只能由字符类 `[a-zA-Z0-9_-]`（字母数字、下划线和连字符）中的字符组成。
+- `<object_id>`：设备的 ID。这允许为每个设备使用单独的主题。设备的 ID 只能由字符类 `[a-zA-Z0-9_-]`（字母数字、下划线和连字符）中的字符组成。
 
-> **Note:** The `<object_id>` in the topic does not influence the resulting `entity_id`; use `default_entity_id` if you need to control the `entity_id`.
-The `<node_id>` is optional, and can be used by clients to subscribe to their own (command) topics by using one wildcard topic like `<discovery_prefix>/+/<node_id>/+/set`.
+> **注意：** 主题中的 `<object_id>` 不会影响生成的 `entity_id`；如果您需要控制 `entity_id`，请使用 `default_entity_id`。
+`<node_id>` 是可选的，客户端可以使用一个通配符主题（如 `<discovery_prefix>/+/<node_id>/+/set`）来订阅自己的（命令）主题。
 
-Best practice for entities with a `unique_id` is to set `<object_id>` to the `unique_id` and omit the `<node_id>`.
+对于具有 `unique_id` 的实体，最佳实践是将 `<object_id>` 设置为 `unique_id` 并省略 `<node_id>`。
 
-#### Device discovery payload
+#### 设备发现有效载荷
 
-A device can send a discovery payload to expose all components for a device.
-The `<component>` part in the discovery topic must be set to `device`.
+设备可以发送一个发现有效载荷来公开设备的所有组件。
+发现主题中的 `<component>` 部分必须设置为 `device`。
 
-As an alternative, it is also possible for a device [to send a discovery payload for each component](/integrations/mqtt/#single-component-discovery-payload) it wants to set up.
+作为替代方案，设备也可以[为每个要设置的组件发送单独的发现有效载荷](/integrations/mqtt/#single-component-discovery-payload)。
 
-The shared options at the root level of the JSON message must include:
+JSON 消息根级别的共享选项必须包括：
 
-- `device` mapping (abbreviated as `dev`), see [MQTT device configuration](#device-configuration-with-device-discovery)
-- `origin` mapping (abbreviated as `o`)
+- `device` 映射（缩写为 `dev`），请参阅 [MQTT 设备配置](#device-configuration-with-device-discovery)
+- `origin` 映射（缩写为 `o`）
 
-These mappings are mandatory and cannot be overridden at the entity/component level.
+这些映射是必需的，不能在实体/组件级别被覆盖。
 
-The components are listed in the `components` mapping (abbreviated as `cmps`). Components of [child devices](#child-devices) are listed in the `child_devices` list (abbreviated as `cdevs`), see [device configuration with device discovery](#device-configuration-with-device-discovery). At least one of them must be set.
+组件列在 `components` 映射中（缩写为 `cmps`）。[子设备](#child-devices)的组件列在 `child_devices` 列表中（缩写为 `cdevs`），请参阅[使用设备发现的设备配置](#device-configuration-with-device-discovery)。两者中至少必须设置一个。
 
-Supported shared options are:
+支持的共享选项包括：
 
-- The `availability` [options](/integrations/mqtt/#using-availability-topics).
-- The `origin` (required) [options](/integrations/mqtt/#adding-information-about-the-origin-of-a-discovery-message)
+- `availability` [选项](/integrations/mqtt/#using-availability-topics)。
+- `origin`（必需）[选项](/integrations/mqtt/#adding-information-about-the-origin-of-a-discovery-message)
 - `command_topic`
 - `state_topic`
 - `qos`
 - `encoding`
 
-The component specific options are placed as mappings under the `components` key (abbreviated as `cmps`) like:
+组件特定的选项作为映射放置在 `components` 键（缩写为 `cmps`）下，例如：
 
 ```json
 {
@@ -714,16 +712,16 @@ The component specific options are placed as mappings under the `components` key
 ```
 
 {% note %}
-To see what each abbreviation stands for, refer to the [list of supported abbreviations in MQTT discovery messages](/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages).
+要了解每个缩写的含义，请参阅 [MQTT 发现消息中支持的缩写列表](/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages)。
 {% endnote %}
 
-The component IDs under the `components` (`cmps`) key, including those of the child devices, are used as part of the discovery identification and must be unique within the payload. A `platform` (`p`) config option is required for each component config that is added to identify the component platform. Also required is a `unique_id` for entity-based components.
+`components`（`cmps`）键下的组件 ID（包括子设备的组件 ID）用作发现标识的一部分，并且在有效载荷内必须唯一。每个添加的组件配置都需要一个 `platform`（`p`）配置选项来标识组件平台。基于实体的组件还需要一个 `unique_id`。
 
-To remove the components, publish an empty (retained) string payload to the discovery topic. This will remove all components of the device, including disabled entities, and clear the published discovery payload. It will also remove the device entry if there are no further references to it. Removing the device in Home Assistant also clears the published device discovery payload.
+要移除组件，请向发现主题发布一个空的（保留的）字符串有效载荷。这将移除设备的所有组件（包括已禁用的实体），并清除已发布的发现有效载荷。如果没有其他引用，它还将移除设备条目。在 Home Assistant 中移除设备也会清除已发布的设备发现有效载荷。
 
-Removing a child device in Home Assistant only removes the child device and its entities, and the parent device when it has no other components or child devices left. The published device discovery payload is not cleared, so the child device and its components are added again when a new device discovery payload is received. To prevent this, remove the child device from the device discovery payload.
+在 Home Assistant 中移除子设备时，只会移除该子设备及其实体，如果父设备没有其他组件或子设备，则父设备也会被移除。已发布的设备发现有效载荷不会被清除，因此当收到新的设备发现有效载荷时，子设备及其组件会被再次添加。为防止这种情况，请从设备发现有效载荷中移除该子设备。
 
-An empty config can be published as an update to remove a single component from the device discovery. Note that adding the `platform` (`p`) option is still required.
+可以发布一个空配置作为更新，以从设备发现中移除单个组件。请注意，仍然需要添加 `platform`（`p`）选项。
 
 ```json
 {
@@ -758,9 +756,9 @@ An empty config can be published as an update to remove a single component from 
 }
 ```
 
-This will explicitly remove the humidity sensor and its entry.
+这将显式移除湿度传感器及其条目。
 
-After removing a component, you should send another update with the removed component omitted from the configuration. This ensures that Home Assistant has the most up-to-date device configuration. For example:
+移除组件后，您应该发送另一个更新，在配置中省略已移除的组件。这确保 Home Assistant 拥有最新的设备配置。例如：
 
 ```json
 {
@@ -792,41 +790,41 @@ After removing a component, you should send another update with the removed comp
 }
 ```
 
-To remove a single component that was discovered through device discovery, use its device discovery topic. An empty payload published to its old single component discovery topic, for example after a [migration to device discovery](#migration-from-single-component-to-device-discovery), does not remove it.
+要移除通过设备发现发现的单个组件，请使用其设备发现主题。向其旧的单组件发现主题发布空有效载荷（例如在[迁移到设备发现](#migration-from-single-component-to-device-discovery)之后）不会将其移除。
 
-When an entity that was discovered through device discovery is removed from Home Assistant, the device discovery payload is not cleared, as that would remove all components of the device. The entity will be added again when a device discovery payload is received that still contains the component. To prevent this, disable the entity instead, or remove the component from the device discovery payload as described above.
+当通过设备发现发现的实体从 Home Assistant 中移除时，设备发现有效载荷不会被清除，因为那会移除设备的所有组件。当收到仍包含该组件的设备发现有效载荷时，该实体会被再次添加。为防止这种情况，请改为禁用该实体，或如上所述从设备发现有效载荷中移除该组件。
 
 <div class='note warning'>
 
-A component config part in a device discovery payload must have the `platform` (`p`) option set with the name of the `component` and also must have at least one component specific config option. Entity components must have set the `unique_id` option and have a `device` context. The component IDs must be unique across the device and its child devices.
+设备发现有效载荷中的组件配置部分必须设置 `platform`（`p`）选项为 `component` 的名称，并且必须至少有一个组件特定的配置选项。实体组件必须设置 `unique_id` 选项并具有 `device` 上下文。组件 ID 在设备及其子设备之间必须唯一。
 
 </div>
 
-##### Migration from single component to device discovery
+##### 从单组件发现迁移到设备发现
 
-To allow a smooth migration from single component discovery to device discovery:
+为了实现从单组件发现到设备发现的平滑迁移：
 
-1. Ensure all entities have a `unique_id` and a `device` context.
-2. Move the `object_id` inside the discovery payload, if that is available, or use a unique ID or the component.
-3. Consider using the previous `node_id` as the new `object_id` of the device discovery topic.
-4. Ensure the `unique_id` matches and the `device` context has the correct identifiers.
-5. Send the following payload to all existing single component discovery topics: `{"migrate_discovery": true }`. This will unload the discovered item, but its settings will be retained.
-6. Switch the discovery topic to the device discovery topic and include all the component configurations.
-7. Clean up the single component discovery messages with an empty payload. This clears the retained messages at the broker, but does not remove the migrated components.
+1. 确保所有实体都有 `unique_id` 和 `device` 上下文。
+2. 将 `object_id` 移入发现有效载荷中（如果可用），或使用唯一 ID 或组件。
+3. 考虑将之前的 `node_id` 用作设备发现主题的新 `object_id`。
+4. 确保 `unique_id` 匹配，并且 `device` 上下文具有正确的标识符。
+5. 向所有现有的单组件发现主题发送以下有效载荷：`{"migrate_discovery": true }`。这将卸载已发现的项目，但其设置将被保留。
+6. 将发现主题切换为设备发现主题，并包含所有组件配置。
+7. 使用空有效载荷清理单组件发现消息。这会清除代理处的保留消息，但不会移除已迁移的组件。
 
-During the migration steps, INFO messages will be logged to inform you about the progress of the migration.
+在迁移步骤期间，将记录 INFO 消息以告知您迁移的进度。
 
 {% important %}
-Consider testing the migration process in a non-production environment before applying it to a live system.
+在应用到生产系统之前，请考虑在非生产环境中测试迁移过程。
 {% endimportant %}
 
-#### Discovery migration example with a device automation and a sensor
+#### 使用设备自动化和传感器的发现迁移示例
 
-**Step 1: Original single component discovery configurations:**
+**步骤 1：原始的单组件发现配置：**
 
-Discovery topic single: `homeassistant/device_automation/0AFFD2/bla1/config`
-Discovery id: `0AFFD2 bla1` *(both `0AFFD2` and `bla1` from the discovery topic)*
-Discovery payload single:
+单组件发现主题：`homeassistant/device_automation/0AFFD2/bla1/config`
+发现 ID：`0AFFD2 bla1` *（`0AFFD2` 和 `bla1` 均来自发现主题）*
+单组件发现有效载荷：
 
 ```json
 {
@@ -845,9 +843,9 @@ Discovery payload single:
 }
 ```
 
-Discovery topic single: `homeassistant/sensor/0AFFD2/bla2/config`
-Discovery id: `0AFFD2 bla2` *(both `0AFFD2` and `bla2` from the discovery topic)*
-Discovery payload single:
+单组件发现主题：`homeassistant/sensor/0AFFD2/bla2/config`
+发现 ID：`0AFFD2 bla2` *（`0AFFD2` 和 `bla2` 均来自发现主题）*
+单组件发现有效载荷：
 
 ```json
 {
@@ -863,28 +861,28 @@ Discovery payload single:
 }
 ```
 
-**Step 2: Initiate migration by publishing to both discovery topics:**
+**步骤 2：通过向两个发现主题发布消息来启动迁移：**
 
-When these single component discovery payloads are processed, and we want to initiate migration to device discovery, we need to publish ...
+当这些单组件发现有效载荷被处理后，我们想要启动向设备发现的迁移，我们需要发布 ...
 
 ```json
 {"migrate_discovery": true }
 ```
 
-... to both discovery topics ...
+... 到两个发现主题 ...
 
 - `homeassistant/device_automation/0AFFD2/bla1/config`
 - `homeassistant/sensor/0AFFD2/bla2/config`
 
 {% important %}
-Check the logs to ensure this step is executed correctly.
+检查日志以确保此步骤正确执行。
 {% endimportant %}
 
-**Step 3: Publish the new device discovery configuration:**
+**步骤 3：发布新的设备发现配置：**
 
-Discovery topic device: `homeassistant/device/0AFFD2/config`
-Discovery id: `0AFFD2 bla` *(`0AFFD2`from discovery topic, `bla`: The key under `cmps` in the discovery payload)*
-Discovery payload device:
+设备发现主题：`homeassistant/device/0AFFD2/config`
+发现 ID：`0AFFD2 bla` *（`0AFFD2` 来自发现主题，`bla`：发现有效载荷中 `cmps` 下的键）*
+设备发现有效载荷：
 
 ```json
 {
@@ -915,37 +913,37 @@ Discovery payload device:
 ```
 
 {% important %}
-Check the logs to ensure the migration was successful.
+检查日志以确保迁移成功。
 {% endimportant %}
 
-**Step 4: Clean up after successful migration:**
+**步骤 4：迁移成功后进行清理：**
 
-After the logs show a successful migration, the single component discovery topics can be cleaned up safely by publishing an empty payload to them. This does not remove the migrated components.
-The logs should indicate if the discovery migration was successful.
+在日志显示迁移成功后，可以通过向单组件发现主题发布空有效载荷来安全地清理它们。这不会移除已迁移的组件。
+日志应指示发现迁移是否成功。
 
-**Optional: Rolling back the migration:**
+**可选：回滚迁移：**
 
-To rollback publish ...
+要回滚，请发布 ...
 
 ```json
 {"migrate_discovery": true }
 ```
 
-To the device discovery topic(s).
-After that, re-publish the single component discovery payloads.
-At last, clean up the device discovery payloads by publishing an empty payload.
+到设备发现主题。
+之后，重新发布单组件发现有效载荷。
+最后，通过发布空有效载荷清理设备发现有效载荷。
 
-Check the logs for every step.
+每一步都请检查日志。
 
-#### Single component discovery payload
+#### 单组件发现有效载荷
 
-When using single component discovery messages, the `<component>` part in the discovery topic must be one of the supported MQTT platforms.
+使用单组件发现消息时，发现主题中的 `<component>` 部分必须是受支持的 MQTT 平台之一。
 
-The options in the payload are only used to set up one specific component. If a device contains multiple components, it is recommended to use [device discovery](/integrations/mqtt/#device-discovery-payload) instead.
+有效载荷中的选项仅用于设置一个特定的组件。如果设备包含多个组件，建议改用[设备发现](/integrations/mqtt/#device-discovery-payload)。
 
-MQTT entities can share device configuration, meaning one entity can include the full device configuration and other entities can link to that device by only setting the shared `identifiers` or `connections`. It is recommended to also include the device `name`. See [MQTT device configuration](#device-configuration-with-single-component-discovery).
+MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整的设备配置，而其他实体只需设置共享的 `identifiers` 或 `connections` 即可链接到该设备。建议还包含设备 `name`。请参阅 [MQTT 设备配置](#device-configuration-with-single-component-discovery)。
 
-Example discovery payload:
+发现有效载荷示例：
 
 ```json
 {
@@ -972,37 +970,37 @@ Example discovery payload:
 }
 ```
 
-To remove the component, publish an empty string to the discovery topic. This will remove the component and clear the published discovery payload. It will also remove the device entry if there are no further references to it.
+要移除组件，请向发现主题发布一个空字符串。这将移除该组件并清除已发布的发现有效载荷。如果没有其他引用，它还将移除设备条目。
 
-For more examples [see](/integrations/mqtt/#discovery-examples-with-component-discovery).
+更多示例请[参见](/integrations/mqtt/#discovery-examples-with-component-discovery)。
 
-#### Discovery payload
+#### 发现有效载荷
 
-The payload must be a serialized JSON dictionary and will be checked like an entry in your {% term "`configuration.yaml`" %} file if a new device is added, with the exception that unknown configuration keys are allowed but ignored. This means that missing variables will be filled with the integration's default values. All configuration variables which are *required* must be present in the payload. The reason for allowing unknown documentation keys is allow some backwards compatibility, software generating MQTT discovery messages can then be used with older Home Assistant versions which will simply ignore new features.
+有效载荷必须是序列化的 JSON 字典，并且在添加新设备时，将像检查 {% term "`configuration.yaml`" %} 文件中的条目一样进行检查，不同之处在于允许存在未知的配置键但会被忽略。这意味着缺失的变量将使用集成的默认值填充。所有*必需*的配置变量都必须存在于有效载荷中。允许未知文档键的原因是为了保持一定的向后兼容性，生成 MQTT 发现消息的软件因此可以与较旧的 Home Assistant 版本一起使用，旧版本只会忽略新功能。
 
-A discovery payload can be sent with a retain flag set. In that case, the discovery message will be stored at the MQTT broker and processed automatically when the MQTT integrations start. This method removes the need for it to be resent. A better approach, though, is for the software generating MQTT discovery messages to send discovery payload(s) when the MQTT integration sends the [Birth message](#birth-and-last-will-messages).
+发现有效载荷可以设置保留标志发送。在这种情况下，发现消息将存储在 MQTT 代理处，并在 MQTT 集成启动时自动处理。这种方法无需重新发送。不过，更好的方法是让生成 MQTT 发现消息的软件在 MQTT 集成发送[出生消息](#birth-and-last-will-messages)时发送发现有效载荷。
 
-Subsequent messages on a topic where a valid payload has been received will be handled as a configuration update, and a configuration update with an empty payload will cause a previously discovered device to be deleted.
+在已接收到有效有效载荷的主题上的后续消息将被视为配置更新，而带有空有效载荷的配置更新将导致之前发现的设备被删除。
 
-A base topic `~` may be defined in the payload to conserve memory when the same topic base is used multiple times.
-In the value of configuration variables ending with `_topic`, `~` will be replaced with the base topic, if the `~` occurs at the beginning or end of the value.
+可以在有效载荷中定义一个基础主题 `~`，以便在多次使用相同主题基础时节省内存。
+在以 `_topic` 结尾的配置变量的值中，如果 `~` 出现在值的开头或结尾，它将被替换为基础主题。
 
-Configuration variable names in the discovery payload may be abbreviated to conserve memory when sending a discovery message from memory constrained devices.
+当从内存受限的设备发送发现消息时，发现有效载荷中的配置变量名称可以缩写以节省内存。
 
-It is recommended to add information about the origin of MQTT entities by including the `origin` option (abbreviated as `o`) in the discovery payload. For device discovery, this information is required. The origin details will be logged in the core event log when an item is discovered or updated. Adding origin information helps with troubleshooting and provides valuable context about the source of MQTT messages in your Home Assistant setup.
+建议通过在发现有效载荷中包含 `origin` 选项（缩写为 `o`）来添加有关 MQTT 实体来源的信息。对于设备发现，此信息是必需的。当项目被发现或更新时，来源详细信息将记录在核心事件日志中。添加来源信息有助于故障排除，并提供有关 Home Assistant 设置中 MQTT 消息来源的宝贵上下文。
 
-Note: These options also support abbreviations, as shown in the table below.
+注意：这些选项也支持缩写，如下表所示。
 
 {% configuration_basic %}
 name:
-  description: The name of the application that is the origin of the discovered MQTT item. (Required)
+  description: 作为所发现的 MQTT 项目来源的应用程序的名称。（必需）
 sw_version:
-  description: Software version of the application that supplies the discovered MQTT item.
+  description: 提供所发现的 MQTT 项目的应用程序的软件版本。
 support_url:
-  description: Support URL of the application that supplies the discovered MQTT item.
+  description: 提供所发现的 MQTT 项目的应用程序的支持 URL。
 {% endconfiguration_basic %}
 
-#### Supported abbreviations in MQTT discovery messages
+#### MQTT 发现消息中支持的缩写
 
 {% details "Supported abbreviations" %}
 
@@ -1306,107 +1304,88 @@ support_url:
 
 {% enddetails %}
 
-### Discovery messages and availability
+### 发现消息和可用性
+当设置了 MQTT 发现，并且设备或服务发送了发现消息时，MQTT 实体、标签或设备自动化会在收到消息后立即被设置。当 Home Assistant 正在重启时，具有唯一 ID 的已发现 MQTT 条目在收到新的发现消息之前将不可用。没有唯一 ID 的 MQTT 条目在启动时不会被添加。因此，使用 MQTT 发现的设备或服务必须确保在 **MQTT** 集成（重新）启动后提供配置消息。有两种常用方法可以确保已发现的条目在启动时被设置：
 
-When MQTT discovery is set up, and a device or service sends a discovery message,
-an MQTT entity, tag, or device automation will be set up directly after receiving the message.
-When Home Assistant is restarting, discovered MQTT items with a unique ID will be unavailable until a new
-discovery message is received. MQTT items without a unique ID will not be added at startup.
-So a device or service using MQTT discovery must make sure a configuration message is offered
-after the **MQTT** integration has been (re)started. There are two common approaches to make sure the
-discovered items are set up at startup:
+1. 使用 Birth 和 Will 消息来触发设置
+2. 使用保留消息
 
-1. Using Birth and Will messages to trigger setup
-2. Using retained messages
+最后，发布您的设备或服务的可用性状态是一种最佳实践。
 
-Finally, it is a best practice to publish your device or service availability status.
+#### 使用 Birth 和 Will 消息来触发发现
 
-#### Use the Birth and Will messages to trigger discovery
+当 **MQTT** 集成启动时，默认会在 `homeassistant/status` 发布一条 birth 消息。连接到共享 `mqtt` 代理的设备或服务可以订阅此主题，并使用 `online` 消息来触发发现消息。另请参阅 [birth 和 last will 消息](/integrations/mqtt/#birth-and-last-will-messages) 部分。在配置发布之后，状态主题将需要更新，因此需要重新发布。
 
-When the **MQTT** integration starts, a birth message is published at `homeassistant/status` by default.
-A device or service connected to the shared `mqtt` broker can subscribe to this topic and use an `online` message
-to trigger discovery messages. See also the [birth and last will messages](/integrations/mqtt/#birth-and-last-will-messages)
-section. After the configs have been published, the state topics will need an update, so they need to be republished.
+#### 使用保留的配置消息
 
-#### Using retained config messages
+对于设备或服务，另一种方法是发布带有 `retain` 标志的发现消息。这将确保当 **MQTT** 集成连接到代理时，发现消息会被重放。在配置发布之后，状态主题将需要更新。
 
-An alternative method for a device or service is to publish discovery messages with a `retain` flag. This will make sure
-discovery messages are replayed when the **MQTT** integration connects to the broker.
-After the configs have been published, the state topics will need an update.
+#### 使用保留的状态消息
 
-#### Using retained state messages
-
-State updates also need to be re-published after a config as been processed.
-This can also be done by publishing "retained" messages. As soon as a config is received (or replayed from a retained message),
-the setup will subscribe any state topics. If a retained message is available at a state topic,
- this message will be replayed so that the state can be restored for this topic.
+在配置被处理之后，状态更新也需要重新发布。这也可以通过发布“保留”消息来完成。一旦收到配置（或从保留消息中重放），设置过程将订阅所有状态主题。如果某个状态主题上有保留消息可用，该消息将被重放，以便恢复该主题的状态。
 
 {% warning %}
-A disadvantage of using retained messages is that these messages retain at the broker,
-even when the device or service stops working. They are retained even after the system or broker has been restarted.
-Retained messages can create ghost entities that keep coming back.
+使用保留消息的一个缺点是这些消息会保留在代理上，即使设备或服务停止工作也是如此。即使系统或代理重启之后，它们仍会被保留。保留消息可能会产生不断重新出现的幽灵实体。
 <br><br>
-Especially when you have many entities, (unneeded) discovery messages can cause excessive system load. For this reason, use discovery messages with caution.
+尤其是当您有很多实体时，（不需要的）发现消息可能会导致过高的系统负载。因此，请谨慎使用发现消息。
 {% endwarning %}
 
-#### Using the Message Expiry Interval option
+#### 使用消息过期间隔（Message Expiry Interval）选项
 
-To prevent "retained" messages being kept forever, the publisher can set the Message Expiry Interval option. This will tell the broker to keep messages for a limited time. Home Assistant can set the Message Expiry Interval for an MQTT device via the `message_expiry_interval` configuration option. This will set the Message Expiry Interval for command payloads published to control the device.
+为防止“保留”消息被永久保存，发布者可以设置消息过期间隔选项。这将告诉代理在有限的时间内保留消息。Home Assistant 可以通过 `message_expiry_interval` 配置选项为 MQTT 设备设置消息过期间隔。这将为发布用于控制设备的命令负载设置消息过期间隔。
 
-### Using Availability topics
+### 使用可用性主题
 
-A device or service can announce its availability by publishing a Birth message and set a Will message at the broker.
-When the device or service loses connection to the broker, the broker will publish the Will message.
-This allows the **MQTT** integration to make an entity unavailable.
+设备或服务可以通过发布 Birth 消息并在代理上设置 Will 消息来宣告其可用性。当设备或服务与代理失去连接时，代理将发布 Will 消息。这使 **MQTT** 集成能够将实体标记为不可用。
 
-Platform specific availability settings are available for `mqtt` entity platforms only.
+平台特定的可用性设置仅适用于 `mqtt` 实体平台。
 
 {% details "Platform specific availability settings" %}
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 订阅用于接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 订阅用于接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract a device's availability from the `topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 订阅用于接收可用性（在线/离线）更新的 MQTT 主题。不得与 `availability` 一起使用。
   required: false
   type: string
 availability_mode:
-   description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+   description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
    required: false
    type: string
    default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的负载。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的负载。
   required: false
   type: string
   default: offline
@@ -1414,36 +1393,15 @@ payload_not_available:
 
 {% enddetails %}
 
-### Discovery examples with component discovery
+### 使用组件发现的发现示例
 
-#### Motion detection (binary sensor)
+#### 运动检测（二进制传感器）
 
-A motion detection device which can be represented by a [binary sensor](/integrations/binary_sensor.mqtt/) for your garden would send its configuration as JSON payload to the Configuration topic. After the first message to `config`, then the MQTT messages sent to the state topic will update the state in Home Assistant.
+一个可以用[二进制传感器](/integrations/binary_sensor.mqtt/)表示的花园运动检测设备，会将其配置作为 JSON 负载发送到配置主题。在向 `config` 发送第一条消息之后，发送到状态主题的 MQTT 消息将更新 Home Assistant 中的状态。
 
-- Configuration topic: `homeassistant/binary_sensor/garden/config`
-- State topic: `homeassistant/binary_sensor/garden/state`
-- Configuration payload with derived device name:
-
-```json
-{
-   "name":null,
-   "device_class":"motion",
-   "state_topic":"homeassistant/binary_sensor/garden/state",
-   "unique_id":"motion01ad",
-   "device":{
-      "identifiers":[
-         "01ad"
-      ],
-      "name":"Garden"
-   }
-}
-```
-
-- Retain: The -r switch is added to retain the configuration topic in the broker. Without this, the sensor will not be available after Home Assistant restarts.
-
-It is also a good idea to add a `unique_id` to allow changes to the entity and a `device` mapping so we can group all sensors of a device together. We can set "name" to `null` if we want to inherit the device name for the entity. If we set an entity name, the `friendly_name` will be a combination of the device and entity name. If `name` is left away and a `device_class` is set, the entity name part will be derived from the `device_class`.
-
-- Example configuration payload with no name set and derived `device_class` name:
+- 配置主题：`homeassistant/binary_sensor/garden/config`
+- 状态主题：`homeassistant/binary_sensor/garden/state`
+- 带有派生设备名称的配置负载：
 
 ```json
 {
@@ -1460,21 +1418,42 @@ It is also a good idea to add a `unique_id` to allow changes to the entity and a
 }
 ```
 
-If no name is set, a default name will be set by MQTT ([see the MQTT platform documentation](#mqtt-discovery)).
+- Retain：添加了 -r 开关以在代理中保留配置主题。如果没有这个，Home Assistant 重启后传感器将不可用。
 
-To create a new sensor manually and with the name set to `null` to derive the device name "Garden":
+添加一个 `unique_id` 以允许对实体进行更改，以及一个 `device` 映射以便将设备的所有传感器分组在一起，这也是一个好主意。如果我们想为实体继承设备名称，可以将 "name" 设置为 `null`。如果我们设置了实体名称，`friendly_name` 将是设备名称和实体名称的组合。如果省略 `name` 并且设置了 `device_class`，则实体名称部分将从 `device_class` 派生。
+
+- 未设置名称且使用派生的 `device_class` 名称的配置负载示例：
+
+```json
+{
+   "name":null,
+   "device_class":"motion",
+   "state_topic":"homeassistant/binary_sensor/garden/state",
+   "unique_id":"motion01ad",
+   "device":{
+      "identifiers":[
+         "01ad"
+      ],
+      "name":"Garden"
+   }
+}
+```
+
+如果未设置名称，MQTT 将设置一个默认名称（[请参阅 MQTT 平台文档](#mqtt-discovery)）。
+
+要手动创建一个新传感器并将名称设置为 `null` 以派生设备名称 "Garden"：
 
 ```bash
 mosquitto_pub -r -h 127.0.0.1 -p 1883 -t "homeassistant/binary_sensor/garden/config" -m '{"name": null, "device_class": "motion", "state_topic": "homeassistant/binary_sensor/garden/state", "unique_id": "motion01ad", "device": {"identifiers": ["01ad"], "name": "Garden" }}'
 ```
 
-Update the state:
+更新状态：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -p 1883 -t "homeassistant/binary_sensor/garden/state" -m ON
 ```
 
-Delete the sensor by sending an empty message.
+通过发送空消息删除传感器。
 
  ```bash
 mosquitto_pub -h 127.0.0.1 -p 1883 -t "homeassistant/binary_sensor/garden/config" -m ''
@@ -1816,18 +1795,18 @@ logger:
     homeassistant.components.mqtt: debug
 ```
 
-## Event `event_mqtt_reloaded`
+## 事件 `event_mqtt_reloaded`
 
-Event `event_mqtt_reloaded` is fired when Manually configured MQTT entities have been reloaded and entities thus might have changed.
+当手动配置的 MQTT 实体被重新加载、实体因此可能已发生更改时，将触发事件 `event_mqtt_reloaded`。
 
-This event has no additional data.
+此事件没有其他附加数据。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service_steps.md %}
 
-Note: This action does not remove the [MQTT broker](#setting-up-a-broker) or its data. If you want to completely remove MQTT:
+注意：此操作不会移除 [MQTT 代理](#setting-up-a-broker) 或其数据。如果您想完全移除 MQTT：
 
-1. Check your {% term "`configuration.yaml`" %} and other YAML files for MQTT-related configurations and remove them
-2. Review your automations and scripts for any MQTT dependencies
-3. Consider backing up your configuration before making these changes
+1. 检查您的 {% term "`configuration.yaml`" %} 和其他 YAML 文件中与 MQTT 相关的配置并将其移除
+2. 检查您的自动化和脚本中是否存在任何 MQTT 依赖项
+3. 在进行这些更改之前，请考虑备份您的配置

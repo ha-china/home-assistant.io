@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to integrate PEGELONLINE measurements into Home Assistant.
+description: 如何将 PEGELONLINE 测量数据集成到 Home Assistant 的说明。
 ha_release: 2023.8
 ha_domain: pegel_online
 ---
 
-This {% term integration %} uses the data from the German Federal Waterways and Shipping Administration (_Wasserstraßen- und Schifffahrtsverwaltung des Bundes_) [PEGELONLINE](https://www.pegelonline.wsv.de/) to provide different [sensors](#sensors), based on the available data of the selected measurement station.
+此{% term integration %}使用德国联邦水道与航运管理局（_Wasserstraßen- und Schifffahrtsverwaltung des Bundes_）的 [PEGELONLINE](https://www.pegelonline.wsv.de/) 数据，根据所选测量站的可用数据提供不同的[传感器](#sensors)。
 
-## Data fetching and limitations
+## 数据获取与限制
 
-The data are polled every 5 minutes. You can add as many measurement stations as want, there is no authentication needed nor any official usage limitation, but keep the "fair use" in mind.
+数据每 5 分钟轮询一次。您可以添加任意数量的测量站，无需身份验证，也没有官方的使用限制，但请牢记“合理使用”原则。
 
 {% include integrations/config_flow.md %}
 
-### Step 1 - Location selection
+### 步骤 1 - 位置选择
 
-Select the area, where you want to search for available water measuring stations
+选择您想要搜索可用水位测量站的区域
 
 {% configuration_basic %}
 Latitude:
-  description: "The latitude of the center of the search area (_automatically filled by the location picker_)."
+  description: "搜索区域中心的纬度（_由位置选择器自动填充_）。"
 Longitude:
-  description: "The longitude of the center of the search area (_automatically filled by the location picker_)."
+  description: "搜索区域中心的经度（_由位置选择器自动填充_）。"
 Radius:
-  description: "Search radius (_in km_)"
+  description: "搜索半径（_单位为 km_）"
 {% endconfiguration_basic %}
 
-### Step 2 - Station selection
+### 步骤 2 - 测量站选择
 
 {% configuration_basic %}
 Station:
-  description: "Select the measurement station you want to add."
+  description: "选择您想要添加的测量站。"
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The following {% term sensors %} are created, based on the capabilities of the selected measurement station:
+根据所选测量站的功能，将创建以下{% term sensors %}：
 
-| Sensor name | Common unit of measurement |
+| 传感器名称 | 常用计量单位 |
 | --- | --- |
 | Air temperature | °C |
-| Clearance height (_only for bridges_) | cm |
+| Clearance height（_仅适用于桥梁_） | cm |
 | Oxygen level | mg/l |
 | pH | `None` |
 | Water flow speed | m/s |
@@ -47,11 +47,11 @@ The following {% term sensors %} are created, based on the capabilities of the s
 | Water temperature | °C |
 | Water volume flow | m³/s |
 
-## Usage example
+## 使用示例
 
-### Flood alert level notification
+### 洪水警戒水位通知
 
-Create an automation to get notified, when your local river reaches a specific flood alert level.
+创建一个自动化，当您当地的河流达到特定的洪水警戒水位时收到通知。
 
 ```yaml
 mode: single
@@ -67,10 +67,10 @@ actions:
       message: Flood alert level 2 reached!
 ```
 
-## Troubleshooting
+## 故障排除
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs stop the debug logging again (_download of debug log file will start automatically_). Further _if still possible_, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，_如果仍然可行_，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

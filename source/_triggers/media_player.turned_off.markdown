@@ -1,48 +1,48 @@
 ---
-title: "Media player turned off"
+title: "媒体播放器已关闭"
 trigger: media_player.turned_off
 domain: media_player
-description: "Triggers when one or more media players turn off."
+description: "当一个或多个媒体播放器关闭时触发。"
 related_triggers:
   - media_player.turned_on
   - media_player.stopped_playing
 ---
 
-The **Media player turned off** trigger fires when a media player turns off. Use it when you want Home Assistant to react when the device itself powers down, not only when playback stops.
+**媒体播放器已关闭**触发器会在媒体播放器关闭时触发。当你希望 Home Assistant 在设备本身断电时做出反应，而不仅仅是在播放停止时做出反应时，可以使用它。
 
-Use **Media player turned off** to switch off related lights, lock up a room after a projector is shut down, or end routines that only make sense while a media player is on.
+使用**媒体播放器已关闭**来关闭相关灯光、在投影仪关闭后锁上房间，或结束那些只在媒体播放器开启时才有意义的日常流程。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player turned off** in an automation:
+要在自动化中使用**媒体播放器已关闭**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player turned off**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long the media player must stay off before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你想要监控的对象。在**按目标**下（参见[目标](#targets)），选择你想要关注的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在为该目标显示的触发器中，选择**媒体播放器已关闭**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认值为**每个**。
+7. 在**至少持续**下，输入媒体播放器必须保持关闭多长时间后触发器才会触发。默认值为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - **Each**: Fires every time any targeted media player turns off (default).
-    - **First**: Fires when the first targeted media player turns off.
-    - **All**: Fires when every targeted media player turns off.
+    - **每个**：任何目标媒体播放器关闭时都会触发（默认）。
+    - **第一个**：第一个目标媒体播放器关闭时触发。
+    - **全部**：所有目标媒体播放器都关闭时触发。
   required: false
 For at least:
-  description: How long the media player must stay off before the trigger fires. The default is `0` (fires immediately).
+  description: 媒体播放器必须保持关闭多长时间后触发器才会触发。默认值为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.turned_off`. A basic example looks like this:
+在 YAML 中，此触发器被称为 `media_player.turned_off`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.bedroom_tv
 {% endexample %}
 
-This fires when the bedroom TV turns off.
+当卧室电视关闭时会触发。
 
-To wait until all targeted media players have stayed off for 2 minutes:
+要等待所有目标媒体播放器保持关闭状态 2 分钟：
 
 {% example %}
 trigger: |
@@ -65,21 +65,21 @@ trigger: |
     for: "00:02:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - `each` (default): fires every time any targeted media player turns off.
-    - `first`: fires when the first targeted media player turns off.
-    - `all`: fires when every targeted media player turns off.
+    - `each`（默认）：任何目标媒体播放器关闭时都会触发。
+    - `first`：第一个目标媒体播放器关闭时触发。
+    - `all`：所有目标媒体播放器都关闭时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the media player must stay off before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 媒体播放器必须保持关闭多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,26 +89,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- This trigger reacts to the power state. If the device stays on but playback ends, use [Media player stopped playing](/triggers/media_player.stopped_playing/) instead.
-- Media players that are `unavailable` or `unknown` do not count as off until they report a supported power state again.
-- If you want to react when the device powers on, use [Media player turned on](/triggers/media_player.turned_on/).
+- 此触发器对电源状态做出反应。如果设备保持开启但播放结束，请改用[媒体播放器停止播放](/triggers/media_player.stopped_playing/)。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器在重新报告受支持的电源状态之前，不会被视为已关闭。
+- 如果你希望在设备开机时做出反应，请使用[媒体播放器已开启](/triggers/media_player.turned_on/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the bias light when the TV powers down
+### 自动化：电视断电时关闭背景灯
 
-When the bedroom TV turns off, also turn off the light behind it.
+当卧室电视关闭时，同时关闭其背后的灯光。
 
-- **Trigger**: Media player turned off
-  - **Target**: Bedroom TV
-- **Action**: Turn off light
-  - **Target**: TV bias light
+- **触发器**：媒体播放器已关闭
+  - **目标**：卧室电视
+- **动作**：关闭灯光
+  - **目标**：电视背景灯
 
-{% details "YAML example for turning off a bias light when the TV powers down" %}
+{% details "电视断电时关闭背景灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -125,16 +125,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lock the media room when the projector turns off
+### 自动化：投影仪关闭时锁定媒体室
 
-When the projector turns off at the end of the night, lock the door to the media room.
+当投影仪在深夜关闭时，锁定媒体室的门。
 
-- **Trigger**: Media player turned off
-  - **Target**: Projector
-- **Action**: Lock lock
-  - **Target**: Media room door
+- **触发器**：媒体播放器已关闭
+  - **目标**：投影仪
+- **动作**：上锁
+  - **目标**：媒体室门
 
-{% details "YAML example for locking a room after the projector turns off" %}
+{% details "投影仪关闭后锁定房间的 YAML 示例" %}
 
 {% example %}
 automation: |

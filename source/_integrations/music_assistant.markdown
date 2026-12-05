@@ -1,77 +1,77 @@
 ---
-description: Instructions on how to integrate Music Assistant into Home Assistant.
+description: 将 Music Assistant 集成到 Home Assistant 的说明。
 featured: true
 ha_release: 2024.12
 ha_domain: music_assistant
 ---
 
-The **Music Assistant** (MA) {% term integration %} allows you to connect Home Assistant to a [Music Assistant Server](https://www.music-assistant.io/). Once configured, all [MA Players](https://www.music-assistant.io/player-support/) show up as Home Assistant [media player entities](/integrations/media_player/).  Media players will allow you to control media playback and see the currently playing item.
+**Music Assistant**（MA）{% term integration %} 允许你将 Home Assistant 连接到 [Music Assistant Server](https://www.music-assistant.io/)。配置完成后，所有 [MA 播放器](https://www.music-assistant.io/player-support/) 都会显示为 Home Assistant 的[媒体播放器实体](/integrations/media_player/)。媒体播放器可以让你控制媒体播放并查看当前正在播放的项目。
 
-## Prerequisites
+## 前提条件
 
-This integration connects to a Music Assistant server.
+此集成会连接到 Music Assistant 服务器。
 
-- If you run {% term "Home Assistant Operating System" %}, you don't need to prepare anything. Home Assistant can install and start the official Music Assistant app for you during setup.
-- For other installation types, or if you want to run the Music Assistant server somewhere else, make sure you have a running Music Assistant server first. Instructions are available in the [Music Assistant documentation](https://www.music-assistant.io/installation/).
+- 如果你运行 {% term "Home Assistant Operating System" %}，则无需做任何准备。Home Assistant 可以在设置过程中为你安装并启动官方的 Music Assistant 应用。
+- 对于其他安装类型，或者如果你想在别处运行 Music Assistant 服务器，请确保你已有一个正在运行的 Music Assistant 服务器。相关说明请参阅 [Music Assistant 文档](https://www.music-assistant.io/installation/)。
 
 {% include integrations/config_flow.md %}
 
-### Setting up with the Music Assistant app
+### 使用 Music Assistant 应用进行设置
 
-If you run {% term "Home Assistant Operating System" %}, the setup asks whether you want to use the official Music Assistant app.
+如果你运行 {% term "Home Assistant Operating System" %}，设置过程会询问你是否要使用官方的 Music Assistant 应用。
 
-1. Keep **Use the official Music Assistant app** selected and select **Submit**.
-   - If the app is not installed yet, Home Assistant installs it. This can take several minutes.
-   - If the app is not running, Home Assistant starts it.
-2. If this is a new Music Assistant installation, Music Assistant opens in a new browser tab. Finish its initial setup there.
-   - Home Assistant continues automatically once the Music Assistant setup is done.
+1. 保持选中 **Use the official Music Assistant app**，然后选择 **Submit**。
+   - 如果该应用尚未安装，Home Assistant 会安装它。这可能需要几分钟时间。
+   - 如果该应用未在运行，Home Assistant 会启动它。
+2. 如果这是全新的 Music Assistant 安装，Music Assistant 将在新的浏览器标签页中打开。在那里完成其初始设置。
+   - Music Assistant 设置完成后，Home Assistant 会自动继续。
 
-If you already run Music Assistant in another way, for example in a different app, in your own container, or on another machine, clear the **Use the official Music Assistant app** checkbox. You can then enter the URL of your Music Assistant server manually.
+如果你已经以其他方式运行 Music Assistant，例如在另一个应用中、在你自己的容器中或在另一台机器上，请取消勾选 **Use the official Music Assistant app** 复选框。然后你可以手动输入 Music Assistant 服务器的 URL。
 
-### Manual configuration
+### 手动配置
 
-Under normal circumstances, Home Assistant automatically discovers your running Music Assistant server. If there is something special about the Home Assistant or Music Assistant setup (for example, the Music Assistant server is running as a remote Docker container) or discovery is not working, you can manually specify the URL to your Music Assistant server.
+在正常情况下，Home Assistant 会自动发现你正在运行的 Music Assistant 服务器。如果 Home Assistant 或 Music Assistant 的设置有特殊之处（例如，Music Assistant 服务器作为远程 Docker 容器运行），或者自动发现不起作用，你可以手动指定 Music Assistant 服务器的 URL。
 
-## Supported functionality
+## 支持的功能
 
-There is currently support for the following Home Assistant Platforms:
+目前支持以下 Home Assistant 平台：
 
-- [Media player](#media-player-entities)
-- [Dashboard displays](#dashboards)
-- [Button](#favorite-current-song-button)
-- [Switch](#queue-settings)
+- [媒体播放器](#media-player-entities)
+- [仪表盘显示](#dashboards)
+- [按钮](#favorite-current-song-button)
+- [开关](#queue-settings)
 
-Depending on the player provider, additional platforms are supported: [Number, Select, Sensor, Switch, Text](#player-options).
+根据播放器提供方的不同，还支持其他平台：[Number、Select、Sensor、Switch、Text](#player-options)。
 
 
-Music Assistant player entities support all of the Home Assistant [media player control actions](/integrations/media_player/#media-control-actions). Dashboard display entities support only media playback, media browsing, and turning off.
+Music Assistant 播放器实体支持所有 Home Assistant [媒体播放器控制动作](/integrations/media_player/#media-control-actions)。仪表盘显示实体仅支持媒体播放、媒体浏览和关闭。
 
-If using `media_player.play_media`, then note the `media_content_id` payload can be any of the following:
+如果使用 `media_player.play_media`，请注意 `media_content_id` 载荷可以是以下任意一种：
 
-- The name of a track, artist, or album. For example, `Queen`.
-- A track or album combined with the artist's name. For example, `Queen - Innuendo`.
-- A streaming provider URI. For example, `spotify://artist/12345`.
-- A streaming provider URL. For example, `https://open.spotify.com/track/31cWPvM99ZHxMl3mdgiw4I`.
+- 曲目、艺术家或专辑的名称。例如 `Queen`。
+- 曲目或专辑加上艺术家的名称。例如 `Queen - Innuendo`。
+- 流媒体提供方的 URI。例如 `spotify://artist/12345`。
+- 流媒体提供方的 URL。例如 `https://open.spotify.com/track/31cWPvM99ZHxMl3mdgiw4I`。
 
-The `media_player.play_media` action runs as the Home Assistant user who made the request if their username matches a Music Assistant user. This affects the playlog entry and any provider filtering configured for that user. The `media_player.play_media` action doesn't let you choose the user, so if you call it from a script or automation and want the request attributed to a specific user, use the Music Assistant [Play media](/actions/music_assistant.play_media/) action instead and set its **Username** field.
+`media_player.play_media` 动作会以发出请求的 Home Assistant 用户身份运行（如果其用户名与某个 Music Assistant 用户匹配）。这会影响播放日志条目以及为该用户配置的任何提供方过滤。`media_player.play_media` 动作不允许你选择用户，因此如果你从脚本或自动化中调用它并希望将请求归属于特定用户，请改用 Music Assistant 的 [Play media](/actions/music_assistant.play_media/) 动作并设置其 **Username** 字段。
 
-If using `media_player.browse_media`, then the `media_content_id` payload must be a URI of the form `library://artist/1`, `library://album/20`, or `spotify://album/5zj4Ej0FrlJQaSo0d6cttH`. The type of item that the URI refers to must be an album or artist.
+如果使用 `media_player.browse_media`，则 `media_content_id` 载荷必须是 `library://artist/1`、`library://album/20` 或 `spotify://album/5zj4Ej0FrlJQaSo0d6cttH` 形式的 URI。URI 所指的项目类型必须是专辑或艺术家。
 
-These URIs can, for example, be obtained from the output of the [Get library items](/actions/music_assistant.get_library/) or [Search Music Assistant](/actions/music_assistant.search/) actions, or the `media_player.browse_media` action from Home Assistant.
+例如，这些 URI 可以从 [Get library items](/actions/music_assistant.get_library/) 或 [Search Music Assistant](/actions/music_assistant.search/) 动作的输出中获取，也可以从 Home Assistant 的 `media_player.browse_media` 动作中获取。
 
-Streaming provider URLs can be obtained from the web interface of the provider.
+流媒体提供方的 URL 可以从该提供方的网页界面获取。
 
-### Media player entities
+### 媒体播放器实体
 
-The Music Assistant integration creates media player entities for all players and groups available in MA, including those imported from Home Assistant. This is needed to provide the full functionality Music Assistant has to offer. This full functionality includes transfer of the playing queue of music from one player to another, automatic pausing of playback during announcements, and richer options for selecting the media for playback. These entities will display media information, playback progress, and playback controls.
+Music Assistant 集成为 MA 中所有可用的播放器和分组创建媒体播放器实体，包括从 Home Assistant 导入的那些。这是提供 Music Assistant 全部功能所必需的。这些完整功能包括将正在播放的音乐队列从一个播放器转移到另一个播放器、在播报期间自动暂停播放，以及更丰富的媒体选择选项。这些实体会显示媒体信息、播放进度和播放控制。
 
-### Dashboards
+### 仪表盘
 
-Music Assistant can show dashboards, such as a party queue or a "Now playing" screen, on display devices like a Chromecast running the Music Assistant receiver, a Fully Kiosk browser, or an Apple TV. Each display becomes its own Home Assistant device (a "Dashboard display") with a single media player entity, using the `tv` device class. A display gets its entity while its provider is running, and the entity becomes `unavailable` whenever the display disconnects. A browser tab open on the Music Assistant web interface is not a display device.
+Music Assistant 可以在显示设备上显示仪表盘，例如派对队列或“正在播放”屏幕，这些设备可以是运行 Music Assistant receiver 的 Chromecast、Fully Kiosk 浏览器或 Apple TV。每个显示设备都会成为其自己的 Home Assistant 设备（“仪表盘显示”），并带有一个使用 `tv` 设备类别的媒体播放器实体。显示设备在其提供方运行期间会获得其实体，而当显示设备断开连接时，实体会变为 `unavailable`。在 Music Assistant 网页界面上打开的浏览器标签页不是显示设备。
 
-To show a dashboard from an automation or script, perform the `media_player.play_media` action on the display entity. The easiest way to set it up is to add the action in the editor and use **Pick media** to browse to the dashboard you want. Home Assistant then fills in the media content ID and type for you.
+要通过自动化或脚本显示仪表盘，请对该显示实体执行 `media_player.play_media` 动作。最简单的设置方法是在编辑器中添加该动作，并使用 **Pick media** 浏览到你想要的仪表盘。Home Assistant 会为你自动填入媒体内容 ID 和类型。
 
-The media content type is always `dashboard`. The media content ID is `party`, `music_quiz`, or `now_playing/<player id>` for the "Now playing" screen of a specific Music Assistant player. For example:
+媒体内容类型始终为 `dashboard`。媒体内容 ID 为 `party`、`music_quiz`，或特定 Music Assistant 播放器的“正在播放”屏幕对应的 `now_playing/<player id>`。例如：
 
 ```yaml
 action: media_player.play_media
@@ -82,75 +82,75 @@ data:
   media_content_id: now_playing/<player id>
 ```
 
-You can also pick a dashboard from the entity's media browser. It lists the dashboards the display supports, with a "Now playing" folder to pick which Music Assistant player to show.
+你也可以从实体的媒体浏览器中选择仪表盘。它会列出该显示设备支持的仪表盘，其中包含一个“正在播放”文件夹，用于选择要显示的 Music Assistant 播放器。
 
-To hide the dashboard again, call `media_player.turn_off`. This is safe to call even when nothing is shown, or when the display has disconnected.
+要再次隐藏仪表盘，请调用 `media_player.turn_off`。即使当前没有显示任何内容，或显示设备已断开连接，调用它也是安全的。
 
-While a dashboard is shown, the entity's state is `playing`, with the dashboard's name and artwork as the media title and image. It returns to `idle` when nothing is shown, and becomes `unavailable` if the display disconnects.
+显示仪表盘时，实体的状态为 `playing`，媒体标题和图像为该仪表盘的名称和封面图。当没有显示任何内容时，它会恢复为 `idle`；如果显示设备断开连接，则会变为 `unavailable`。
 
-Showing an unknown or unsupported dashboard, or using `now_playing` without a player, returns a clear error message.
+显示未知或不受支持的仪表盘，或在没有播放器的情况下使用 `now_playing`，会返回明确的错误消息。
 
-The Music Assistant actions, such as **Play media**, **Play announcement**, **Transfer queue**, and **Get queue**, only work with speaker entities. To show a dashboard, use the standard `media_player.play_media` action described above.
+Music Assistant 动作（例如 **Play media**、**Play announcement**、**Transfer queue** 和 **Get queue**）仅适用于扬声器实体。要显示仪表盘，请使用上文所述的标准 `media_player.play_media` 动作。
 
-This feature requires Music Assistant server version 2.10 or later.
+此功能需要 Music Assistant 服务器版本 2.10 或更高版本。
 
-### Favorite current song button
+### 收藏当前歌曲按钮
 
-The Music Assistant integration creates a button entity for each player to favorite the current song. Pressing this button (manually or by automation) adds the current song to your Music Assistant favorites. This works for songs stored locally as well as for tracks from streaming providers. It also works with remote content such as Spotify Connect, AirPlay, or a radio station, as long as the external source provides an artist and title combination (and optionally the album). 
+Music Assistant 集成为每个播放器创建一个按钮实体，用于收藏当前歌曲。按下此按钮（手动或通过自动化）会将当前歌曲添加到你的 Music Assistant 收藏夹中。这适用于本地存储的歌曲以及来自流媒体提供方的曲目。它也适用于远程内容，例如 Spotify Connect、AirPlay 或电台，只要外部来源提供艺术家和标题的组合（以及可选的专辑）即可。
 
-### Queue settings
+### 队列设置
 
-The Music Assistant integration creates two switch entities for the queue of each player:
+Music Assistant 集成为每个播放器的队列创建两个开关实体：
 
-- **Crossfade**: Fades the end of each track into the start of the next one.
-- **Autoplay**: Keeps playing similar music when the queue runs out. Autoplay can't be turned on while repeat is on.
+- **Crossfade**：将每首曲目的结尾淡入下一首的开头。
+- **Autoplay**：当队列播完后继续播放相似的音乐。在开启重复播放时无法开启自动播放。
 
-The switches belong to the player's own queue. While a player plays along with another player, change them on that other player.
+这些开关属于播放器自己的队列。当一个播放器与另一个播放器一起播放时，请在另一个播放器上更改它们。
 
-These entities require Music Assistant server version 2.11 or later.
+这些实体需要 Music Assistant 服务器版本 2.11 或更高版本。
 
-### Player options
+### 播放器选项
 
-If a player provider supports player options, the Music Assistant integration exposes additional entities. For example, you may have a number entity to adjust the media player's bass or treble value. Refer to the [Player documentation](https://www.music-assistant.io/player-support/) to see whether your player supports this.
+如果播放器提供方支持播放器选项，Music Assistant 集成会公开额外的实体。例如，你可能会有一个数字实体来调整媒体播放器的低音或高音值。请参阅[播放器文档](https://www.music-assistant.io/player-support/)以了解你的播放器是否支持此功能。
 
 {% include integrations/actions.md %}
 
-## Notes
+## 说明
 
-- Any Home Assistant players added to Music Assistant will appear duplicated as the MA version of the player is created. The original HA player can be hidden if desired.
+- 添加到 Music Assistant 的任何 Home Assistant 播放器都会出现重复，因为会创建该播放器的 MA 版本。如果需要，可以隐藏原始的 HA 播放器。
 
-## Supported devices
+## 支持的设备
 
-This integration requires Music Assistant server version 2.4 or later. The integration can connect to Music Assistant servers hosted as an app or in a separate Docker container.
+此集成需要 Music Assistant 服务器版本 2.4 或更高版本。该集成可以连接以应用形式托管或在单独 Docker 容器中托管的 Music Assistant 服务器。
 
-Music Assistant supports a [wide range of devices](https://www.music-assistant.io/player-support/) both natively and through the [Home Assistant provider](https://www.music-assistant.io/player-support/home-assistant/). The Home Assistant provider, when installed, allows any Home Assistant media player to appear as a player in Music Assistant and thereby benefit from the advanced playback functionality that Music Assistant provides. As a general note, if there is a native Music Assistant provider then devices should be added via that method instead of using the Home Assistant media player. Any limitations associated with the providers are described on the related Player Provider page in the [Music Assistant documentation](https://www.music-assistant.io/).
+Music Assistant 原生支持[广泛的设备](https://www.music-assistant.io/player-support/)，也可以通过 [Home Assistant 提供方](https://www.music-assistant.io/player-support/home-assistant/)支持。安装 Home Assistant 提供方后，任何 Home Assistant 媒体播放器都可以作为播放器出现在 Music Assistant 中，从而受益于 Music Assistant 提供的高级播放功能。一般而言，如果有原生的 Music Assistant 提供方，则应通过该方法添加设备，而不是使用 Home Assistant 媒体播放器。与各提供方相关的限制在 [Music Assistant 文档](https://www.music-assistant.io/)中相应的播放器提供方页面上有说明。
 
-## Known limitations
+## 已知限制
 
-The data returned by the `get_queue` action will be partially limited if the item is not in the library (For example, if an item was selected for playback directly from Spotify). Metadata such as favorite status, explicit status, last played, played count, and disc art URL are only available for items that are in the MA library.
+如果项目不在资料库中（例如，直接从 Spotify 选择的项目进行播放），`get_queue` 动作返回的数据将受到部分限制。诸如收藏状态、露骨内容状态、上次播放时间、播放次数和唱片封面 URL 等元数据仅适用于 MA 资料库中的项目。
 
-Radio mode is only available with certain music providers, and an error will be shown if attempting to enable radio mode on an item that isn't linked to one of those providers. Review the [Music Assistant documentation](https://www.music-assistant.io/music-providers/#summary) to identify which providers support this functionality.
+电台模式仅适用于某些音乐提供方，如果尝试在未链接到这些提供方之一的项目上启用电台模式，将会显示错误。请查阅 [Music Assistant 文档](https://www.music-assistant.io/music-providers/#summary)以确定哪些提供方支持此功能。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t find the MA actions
+### 找不到 MA 动作
 
-#### Symptom: No Music Assistant actions are shown in the editor
+#### 症状：编辑器中未显示 Music Assistant 动作
 
-When trying to set up a script or automation via the GUI, no MA actions can be found.
+在通过 GUI 设置脚本或自动化时，找不到任何 MA 动作。
 
-##### Description
+##### 描述
 
-This means the app may have been installed, but the integration has not.
+这表示应用可能已安装，但集成尚未安装。
 
-##### Resolution
+##### 解决方法
 
-Go to the [Configuration section](/integrations/music_assistant/#configuration) and install the integration.
+前往[配置部分](/integrations/music_assistant/#configuration)并安装该集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the {% my supervisor_addon title="**Settings** > **Apps**" addon="music_assistant" %} and remove the **Music Assistant** app from there as well (if installed).
+删除集成后，前往 {% my supervisor_addon title="**Settings** > **Apps**" addon="music_assistant" %} 并从那里也移除 **Music Assistant** 应用（如果已安装）。

@@ -1,42 +1,42 @@
 ---
-title: "Alarm disarmed"
+title: "警报已撤防"
 trigger: alarm_control_panel.disarmed
 domain: alarm_control_panel
-description: "Triggers when one or more alarms become disarmed."
+description: "当一个或多个警报被撤防时触发。"
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.triggered
 ---
 
-The **Alarm disarmed** trigger fires after an alarm control panel {% term entity %} switches to the disarmed state. Use it to start welcome-home routines the moment the alarm is turned off: turn on the entryway lights, set the thermostat to a comfortable temperature, unlock the front door, or play your favorite playlist. Whether you disarm from a keypad, the app, or an automation, this trigger responds instantly.
+**警报已撤防**触发器在警报控制面板{% term entity %}切换到已撤防状态后触发。您可以用它在警报关闭的那一刻启动"欢迎回家"例程：打开玄关灯、将恒温器设置为舒适的温度、解锁前门，或播放您最喜欢的播放列表。无论您是通过键盘、应用程序还是自动化进行撤防，此触发器都会立即响应。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Alarm disarmed**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must stay disarmed before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或玄关）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**警报已撤防**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制当目标为多个警报面板时触发器的行为。
+7. 在**至少持续**下，设置警报必须保持已撤防状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple alarm panels are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted panel disarms, **First** to fire only when the first panel in a group disarms, or **All** to fire only after every targeted panel is disarmed.
+  description: 当目标为多个警报面板时，控制触发器何时触发。选择**每个**表示任何目标面板撤防时都触发，**第一个**表示仅当组中第一个面板撤防时触发，或**全部**表示仅在所有目标面板都撤防后触发。
   required: false
   default: Each
 For at least:
-  description: How long the alarm must stay disarmed before the trigger fires. Set to zero to fire immediately.
+  description: 警报必须保持已撤防状态多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `alarm_control_panel.disarmed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `alarm_control_panel.disarmed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -45,20 +45,20 @@ trigger: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This fires every time `alarm_control_panel.home_alarm` transitions to the disarmed state.
+每当 `alarm_control_panel.home_alarm` 切换到已撤防状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个警报面板时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,28 +68,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when an alarm panel transitions from a known, valid state. If an alarm panel comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- This trigger fires regardless of which armed mode the alarm was previously in. It responds when the alarm changes to disarmed from another valid state, including armed away, armed custom bypass, armed home, armed night, armed vacation, and triggered.
-- To react when the alarm is armed instead of disarmed, use [Alarm armed](/triggers/alarm_control_panel.armed/).
+- 触发器仅在警报面板从已知的有效状态切换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 无论警报之前处于哪种布防模式，此触发器都会触发。当警报从其他有效状态切换到已撤防时它会响应，包括离家布防、自定义旁路布防、在家布防、夜间布防、度假布防和已触发状态。
+- 若要在警报布防（而非撤防）时做出响应，请使用[警报已布防](/triggers/alarm_control_panel.armed/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: welcome home with lights and comfortable temperature
+### 自动化：欢迎回家——灯光与舒适温度
 
-When the alarm is disarmed, someone just walked in. Turn on the entryway light and set the thermostat to a comfortable temperature so the house feels warm and inviting from the first step through the door.
+当警报被撤防时，说明有人刚进门。打开玄关灯并将恒温器设置为舒适的温度，让房子从进门第一步起就温暖宜人。
 
-- **Trigger**: Alarm disarmed
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Turn on light
-  - **Target**: Entryway lights
-- **Action**: Set thermostat target temperature
-  - **Target temperature**: `21` degrees
+- **触发器**：警报已撤防
+  - **目标**：家庭警报面板
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：打开灯
+  - **目标**：玄关灯
+- **动作**：设置恒温器目标温度
+  - **目标温度**：`21` 度
 
 {% details "YAML example for a welcome-home routine" %}
 
@@ -116,16 +116,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop occupancy simulation when disarming after vacation
+### 自动化：度假归来撤防时停止在家模拟
 
-When you arrive home from vacation and disarm the alarm, turn off the occupancy simulation helper so lights stop cycling randomly. Your house returns to normal operation.
+当您度假回家并撤防警报时，关闭在家模拟辅助元素，让灯光停止随机循环。您的房子恢复正常运行。
 
-- **Trigger**: Alarm disarmed
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Turn off input boolean
-  - **Target**: Vacation mode helper
+- **触发器**：警报已撤防
+  - **目标**：家庭警报面板
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：关闭输入布尔值
+  - **目标**：度假模式辅助元素
 
 {% details "YAML example for ending vacation simulation" %}
 

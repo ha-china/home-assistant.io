@@ -1,6 +1,6 @@
 ---
-title: SilverCrest Infrared
-description: Integration to control SilverCrest infrared devices using an infrared emitter, and to use their remote in automations with an infrared receiver.
+title: SilverCrest 红外
+description: 通过红外发射器控制 SilverCrest 红外设备的集成，并可在自动化中使用红外接收器接收其遥控器的信号。
 ha_release: 2026.11
 ha_iot_class: Assumed state
 ha_codeowners:
@@ -16,17 +16,17 @@ ha_platforms:
 ha_quality_scale: bronze
 ---
 
-The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations.
+**SilverCrest 红外**{% term integration %}集成（integration）允许你使用 Home Assistant 中已配置的任意红外发射器来控制 SilverCrest 红外设备。配合红外接收器，你还可以使用设备的遥控器来触发自动化。
 
-Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device, but there is no feedback channel to confirm its current state. The integration therefore uses assumed states.
+由于该集成通过红外通信，它以单向、“发送即忘”的方式工作：命令会发送到设备，但没有反馈通道来确认其当前状态。因此，该集成使用假定状态（assumed state）。
 
-## How you can use the integration
+## 集成的使用方式
 
-After setup, you can control your SilverCrest devices from Home Assistant using the created entities. Use them to turn the device on or off, or control other features. With an infrared receiver, you can also use the buttons on the fan's remote to start automations, like turning on a light when you turn on the fan.
+设置完成后，你可以使用创建的实体（entity）从 Home Assistant 控制 SilverCrest 设备。可以用它们打开或关闭设备，或控制其他功能。配合红外接收器，你还可以使用风扇遥控器上的按钮来启动自动化，例如在打开风扇时打开一盏灯。
 
-## Supported devices
+## 支持的设备
 
-The following SilverCrest infrared devices are supported:
+支持以下 SilverCrest 红外设备：
 
 - Portable air cooler SML 330 A1
 - Pedestal fan SSVF 45 A1
@@ -40,104 +40,96 @@ The following SilverCrest infrared devices are supported:
 - Pedestal fan SV 60 A1
 - Pedestal fan SV 60 A2
 
-## Unsupported devices
+## 不支持的设备
 
-This integration supports only devices controlled via infrared (IR). Bluetooth- and
-Wi-Fi-controlled devices are not supported.
+本集成仅支持通过红外（IR）控制的设备。不支持通过蓝牙和 Wi-Fi 控制的设备。
 
-Other IR-controlled devices may also work if they use compatible infrared
-commands. However, these devices have not been tested, and some functions or
-buttons may not be supported.
+其他红外控制的设备如果使用兼容的红外命令，也可能可以工作。但是，这些设备尚未经过测试，某些功能或按钮可能不受支持。
 
-### Contributing support for additional devices
+### 为更多设备贡献支持
 
-If you own an unsupported IR-controlled device, you can help extend the integration by capturing its infrared codes and opening a [feature request](https://github.com/orgs/home-assistant/discussions).
+如果你拥有一个不受支持的红外控制设备，你可以通过捕获其红外代码并提交[功能请求](https://github.com/orgs/home-assistant/discussions)来帮助扩展该集成。
 
-When submitting a request, include the device model and the captured infrared codes, along with any relevant details about its available functions.
+提交请求时，请附上设备型号和捕获的红外代码，以及有关其可用功能的任何相关细节。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-For example, you can use an ESPHome device with an IR LED pointed at your
-- For example, you can use an ESPHome device with an IR LED pointed at your SilverCrest device. 
-- To use the remote in automations, the device also needs an IR receiver.
+例如，你可以使用一个 ESPHome 设备，将其红外 LED 对准你的
+- 例如，你可以使用一个 ESPHome 设备，将其红外 LED 对准你的 SilverCrest 设备。
+- 要在自动化中使用遥控器，该设备还需要一个红外接收器。
 
 {% include integrations/config_flow.md %}
 
-Select the device type that matches your remote control, then select an infrared emitter, an infrared receiver, or both. You need at least one. To add or change the emitter or receiver later, reconfigure the integration.
+选择与你的遥控器匹配的设备类型，然后选择一个红外发射器、一个红外接收器，或两者都选。至少需要其中一个。以后要添加或更改发射器或接收器，请重新配置该集成。
 
 {% configuration_basic %}
 Device type:
-  description: The type of SilverCrest device to control.
+  description: 要控制的 SilverCrest 设备类型。
 Infrared emitter:
-  description: The infrared emitter entity used to send commands to your device. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter. Button entities are only created when you select an emitter.
+  description: 用于向设备发送命令的红外发射器实体。这必须是由硬件集成（如 ESPHome）提供的实体，且该集成已使用红外发射器完成设置。只有在你选择了发射器时才会创建按钮实体。
 Infrared receiver:
-  description: The infrared receiver entity used to receive commands from your remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver. The event entity is only created when you select a receiver.
+  description: 用于接收遥控器命令的红外接收器实体。这必须是由硬件集成（如 ESPHome）提供的实体，且该集成已使用红外接收器完成设置。只有在你选择了接收器时才会创建事件实体。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **SilverCrest** integration provides the following entities.
+**SilverCrest** 集成提供以下实体。
 
-### Buttons
+### 按钮
 
-- **Power**
-  - **Description**: Turns the fan on or off.
-  - **Available for**: All supported fans.
+- **Power（电源）**
+  - **描述**：打开或关闭风扇。
+  - **适用范围**：所有支持的风扇。
 
-- **Speed**
-  - **Description**: Cycles through the available speed settings.
-  - **Available for**: All supported fans.
+- **Speed（风速）**
+  - **描述**：循环切换可用的风速设置。
+  - **适用范围**：所有支持的风扇。
 
-- **Timer**
-  - **Description**: Cycles through the available timer settings and the off option.
-  - **Available for**: All supported fans.
+- **Timer（定时）**
+  - **描述**：循环切换可用的定时设置和关闭选项。
+  - **适用范围**：所有支持的风扇。
 
-- **Oscillation**
-  - **Description**: Toggles the fan's oscillation function.
-  - **Available for**: All supported fans.
+- **Oscillation（摆头）**
+  - **描述**：切换风扇的摆头功能。
+  - **适用范围**：所有支持的风扇。
 
-- **Mode**
-  - **Description**: Cycles through the available fan modes, such as Sleep and Nature, and the off option, where supported.
-  - **Available for**: Pedestal fans, tower fans, and air coolers.
+- **Mode（模式）**
+  - **描述**：循环切换可用的风扇模式，如 Sleep（睡眠）和 Nature（自然风），以及关闭选项（如果支持）。
+  - **适用范围**：落地扇、塔扇和空调扇。
 
-- **Mist**
-  - **Description**: Toggles the misting function.
-  - **Available for**: Misting pedestal fans.
+- **Mist（喷雾）**
+  - **描述**：切换喷雾功能。
+  - **适用范围**：喷雾落地扇。
 
-### Events
+### 事件
 
-An event entity is created when an infrared receiver is configured. It fires an event each time a remote command is received, so you can use the remote to trigger automations in Home Assistant.
+配置了红外接收器后会创建一个事件实体。每次接收到遥控器命令时它都会触发一个事件，因此你可以使用遥控器在 Home Assistant 中触发自动化。
 
-- **Received command**
-  - **Description**: Fires when a command from the remote is successfully decoded by the infrared receiver. The event type corresponds to the button pressed on the remote.
-  - **Event types**:
-    - Power (`power`)
-    - Speed (`speed`)
-    - Timer (`timer`)
-    - Oscillation (`osc`)
-    - Mode (`mode`)
-  - **Remarks**: For misting pedestal fans, the **Mode** event corresponds to the **Mist** button on the remote.
+- **Received command（接收到的命令）**
+  - **描述**：当红外接收器成功解码来自遥控器的命令时触发。事件类型对应遥控器上按下的按钮。
+  - **事件类型**：
+    - Power（电源）(`power`)
+    - Speed（风速）(`speed`)
+    - Timer（定时）(`timer`)
+    - Oscillation（摆头）(`osc`)
+    - Mode（模式）(`mode`)
+  - **备注**：对于喷雾落地扇，**Mode** 事件对应遥控器上的 **Mist** 按钮。
 
-## SilverCrest Infrared automation examples
+## SilverCrest 红外自动化示例
 
-Use the fan's button entities in automations to send commands when something
-happens in your home.
+在自动化中使用风扇的按钮实体，以便在家中发生某些事情时发送命令。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Toggle the fan when a room is occupied and too warm
+### 自动化：房间有人且过热时切换风扇
 
-The following example presses the fan's **Power** button when a room becomes
-occupied and the temperature is above 25 °C. Because this button toggles the
-fan, this example assumes the fan is off when the room becomes occupied.
-Replace the example entity IDs and temperature threshold with values for your
-Home Assistant instance.
+以下示例在房间变为有人且温度高于 25 °C 时按下风扇的 **Power** 按钮。由于该按钮会切换风扇状态，此示例假设房间变为有人时风扇处于关闭状态。请将示例实体 ID 和温度阈值替换为适合你的 Home Assistant 实例的值。
 
-- **Trigger**: Room occupancy detected
-- **Condition**: Room temperature is above 25 °C
-- **Action**: Press the fan's **Power** button
+- **触发器**：检测到房间有人
+- **条件**：房间温度高于 25 °C
+- **动作**：按下风扇的 **Power** 按钮
 
 {% example %}
 automation: |
@@ -156,58 +148,51 @@ automation: |
         entity_id: button.silvercrest_tower_fan_power
 {% endexample %}
 
-## Known limitations
+## 已知限制
 
-### Device state
+### 设备状态
 
-The integration uses assumed state, meaning Home Assistant cannot read the actual state of the device (for example, whether it is on or off, or what the current fan speed is).
+该集成使用假定状态，这意味着 Home Assistant 无法读取设备的实际状态（例如，它是开还是关，或者当前的风速是多少）。
 
-### Multiple fans
+### 多台风扇
 
-You can use only one SilverCrest fan with each infrared emitter. Different SilverCrest fan models use the same infrared codes, so one emitter cannot control multiple fans independently.
+每个红外发射器只能使用一台 SilverCrest 风扇。不同的 SilverCrest 风扇型号使用相同的红外代码，因此一个发射器无法独立控制多台风扇。
 
-## Troubleshooting
+## 故障排除
 
-{% details "The device does not respond to commands" %}
+{% details "设备不响应命令" %}
 
-### Symptom
+### 症状
 
-You press a button in Home Assistant, but the device does not respond.
+你在 Home Assistant 中按下一个按钮，但设备没有响应。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the infrared emitter selected for the integration is available in
-   Home Assistant.
-2. Make sure the emitter is pointed at the device's infrared receiver and has
-   a clear line of sight. For more details, see [About device placement and
-   coverage](/connectivity/infrared/#about-device-placement-and-coverage).
+1. 确保为该集成选择的红外发射器在 Home Assistant 中可用。
+2. 确保发射器对准设备的红外接收器，并且视线无遮挡。更多详情，请参阅[关于设备摆放与覆盖范围](/connectivity/infrared/#about-device-placement-and-coverage)。
 
 {% enddetails %}
 
-{% details "More than one fan responds to commands" %}
+{% details "多台风扇响应命令" %}
 
-### Symptom
+### 症状
 
-A command sent to one SilverCrest fan also affects another fan.
+发送给一台 SilverCrest 风扇的命令也影响了另一台风扇。
 
-#### Resolution
+#### 解决方法
 
-SilverCrest fan models use the same infrared codes. To control multiple fans,
-use a separate emitter for each fan and place the fans and emitters so each
-emitter has a clear line of sight to its fan, but not to the other fans. For
-example, place them in different rooms or out of sight of one another. For
-more information, see [Multiple fans](#multiple-fans).
+SilverCrest 风扇型号使用相同的红外代码。要控制多台风扇，请为每台风扇使用单独的发射器，并摆放风扇和发射器，使每个发射器对其对应的风扇有清晰的视线，但对其他风扇没有。例如，将它们放在不同的房间，或彼此视线之外。更多信息，请参阅[多台风扇](#multiple-fans)。
 
 {% enddetails %}
 
-For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
+有关更多故障排除步骤和指导，请参阅[红外故障排除](/connectivity/infrared/#troubleshooting)部分。
 
-If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, then disable debug logging. The debug log file will download automatically.
+如果你需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题，然后禁用调试日志。调试日志文件将自动下载。
 
-Further, if still possible, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

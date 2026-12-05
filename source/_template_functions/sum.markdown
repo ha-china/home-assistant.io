@@ -1,7 +1,7 @@
 ---
-title: "Sum values in a list: sum"
+title: "对列表中的值求和：sum"
 function_name: "sum"
-description: "Sums all values in a list, with optional attribute extraction and start value."
+description: "对列表中的所有值求和，支持可选的属性提取和起始值。"
 available_as:
   - filter
 category: collection
@@ -15,9 +15,9 @@ related_functions:
   - map
 ---
 
-The `sum` filter adds up all the values in a list and returns the total. You can optionally specify an `attribute` to sum a specific property from each item, and a `start` value to begin the summation from.
+`sum` 过滤器会对列表中的所有值求和并返回总和。你可以选择指定一个 `attribute` 来对每个条目的特定属性求和，还可以指定一个 `start` 值作为求和的起始值。
 
-This is useful whenever you need to total up numeric values from {% term sensors %} or {% term entities %}. For example, you might want to calculate total energy consumption across multiple meters, sum up the brightness values of all lights, or add up the number of items detected by multiple sensors. It works well at the end of a filter chain after extracting and converting values to numbers.
+每当你需要对来自{% term sensors %}或{% term entities %}的数值进行总计时，这都非常有用。例如，你可能想计算多个电表的总能耗、对所有灯光的亮度值求和，或者统计多个传感器检测到的物品总数。它非常适合在过滤链的末尾使用，即在提取数值并将其转换为数字之后。
 
 {% include template_functions/usage.md %}
 
@@ -37,37 +37,37 @@ sum(
 ) -> int | float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list of values to sum. Items should be numeric.
+    要求和的值列表。条目应为数字。
   required: true
   type: list
 attribute:
   description: >
-    If provided, this attribute is extracted from each item and summed. Useful for summing a property from a list of objects without needing a separate [`map`](/template-functions/map/) call.
+    如果提供，将从每个条目中提取此属性并求和。适用于对对象列表中的某个属性求和，而无需单独调用 [`map`](/template-functions/map/)。
   required: false
   type: string
 start:
   description: >
-    A starting value for the sum. Defaults to `0`.
+    求和的起始值。默认为 `0`。
   required: false
   default: "0"
   type: float
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- An empty list returns `0` (or the `start` value if you provided one) rather than raising an error.
-- Every item in the list needs to be numeric. If states or attributes might be strings, pipe them through `map("float")` or `map("int")` first.
+- 空列表会返回 `0`（如果你提供了 `start` 值，则返回该值），而不会引发错误。
+- 列表中的每个条目都必须是数字。如果状态或属性可能是字符串，请先通过 `map("float")` 或 `map("int")` 进行转换。
 
-## Sum with attribute
+## 使用 attribute 求和
 
-Instead of using `map(attribute=...)` followed by `sum`, you can pass the attribute name directly to `sum`.
+与其使用 `map(attribute=...)` 再 followed by `sum`，你可以直接将属性名称传递给 `sum`。
 
 {% example %}
 template: |
@@ -77,9 +77,9 @@ type: integer
 output: "30"
 {% endexample %}
 
-## Sum with a start value
+## 使用起始值求和
 
-Use the `start` parameter to add an offset to the total.
+使用 `start` 参数为总和添加一个偏移量。
 
 {% example %}
 template: '{{ [10, 20, 30] | sum(start=100) }}'
@@ -91,9 +91,9 @@ output: "160"
 
 {% include template_functions/more_examples.md %}
 
-### Total energy consumption across meters
+### 计算多个电表的总能耗
 
-Sum the state values from multiple energy sensors.
+对多个能量传感器的状态值求和。
 
 {% example %}
 template: |
@@ -108,9 +108,9 @@ type: float
 output: "47.83"
 {% endexample %}
 
-### Total brightness of all lights that are on
+### 计算所有已开启灯光的总亮度
 
-Sum the brightness attribute across active lights.
+对所有活动灯光的亮度属性求和。
 
 {% example %}
 template: |
@@ -124,9 +124,9 @@ type: integer
 output: "447"
 {% endexample %}
 
-### Calculate total daily cost
+### 计算每日总费用
 
-Multiply each sensor's consumption by a rate and sum the results.
+将每个传感器的消耗量乘以费率并对结果求和。
 
 {% example %}
 template: |

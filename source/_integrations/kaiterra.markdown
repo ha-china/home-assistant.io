@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate your Kaiterra device into Home Assistant.
+description: 将 Kaiterra 设备集成到 Home Assistant 的说明。
 ha_release: '0.100'
 ha_domain: kaiterra
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Kaiterra** {% term integration %} allows you to view the readings from your Laser Egg or Sensedge device using the [Kaiterra REST API](https://dev.kaiterra.com/).
+**Kaiterra** {% term integration %} 允许您通过 [Kaiterra REST API](https://dev.kaiterra.com/) 查看 Laser Egg 或 Sensedge 设备的读数。
 
-To use the {% term integration %}, you need to get the API key by signing up at [Kaiterra dashboard](https://dashboard.kaiterra.cn/), registering the device and create the key under `Settings -> Profile -> Developer`.
+要使用该 {% term integration %}，您需要在 [Kaiterra dashboard](https://dashboard.kaiterra.cn/) 注册以获取 API 密钥，注册设备，并在 `Settings -> Profile -> Developer` 下创建密钥。
 
-## Configuration
+## 配置
 
-To enable `kaiterra` in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 `kaiterra`，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -27,38 +27,38 @@ kaiterra:
 
 {% configuration %}
 api_key:
-  description: Your personal API key from Kaiterra Dashboard.
+  description: 您在 Kaiterra Dashboard 中的个人 API 密钥。
   required: true
   type: string
 aqi_standard:
-  description: The standard of Air Quality Index. Available values `us`, `in`, `cn`.
+  description: 空气质量指数的标准。可用值为 `us`、`in`、`cn`。
   required: false
   type: string
   default: us
 scan_interval:
-  description: The interval to scan for sensor state changes in seconds.
+  description: 扫描传感器状态变化的时间间隔（以秒为单位）。
   required: false
   type: integer
   default: 30
 preferred_units:
-  description: The list of preferred units. Available values in the list `x`, `%`, `C`, `F`, `mg/m³`, `µg/m³`, `ppm`, `ppb`.
+  description: 首选单位列表。列表中的可用值为 `x`、`%`、`C`、`F`、`mg/m³`、`µg/m³`、`ppm`、`ppb`。
   required: false
   type: list
 devices:
-  description: The devices you want to get reading from.
+  description: 您想要获取读数的设备。
   required: true
   type: list
   keys:
     device_id:
-      description: The UUID of the device you want to monitor. You can take it from Kaiterra Dashboard.
+      description: 您要监控的设备的 UUID。您可以从 Kaiterra Dashboard 获取。
       required: true
       type: string
     type:
-      description: The device type. Available values `laseregg` and `sensedge`.
+      description: 设备类型。可用值为 `laseregg` 和 `sensedge`。
       required: true
       type: string
     name:
-      description: The custom name of your device.
+      description: 您设备的自定义名称。
       required: false
       type: string
 {% endconfiguration %}

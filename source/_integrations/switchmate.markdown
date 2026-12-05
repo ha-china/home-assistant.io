@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to set up Switchmate switches.
+description: 设置 Switchmate 开关的说明。
 ha_release: 0.78
 ha_domain: switchmate
 ---
 
-The **Switchmate SimplySmart Home** {% term integration %} allows you to control Switchmate [devices](https://www.mysimplysmarthome.com/products/switchmate-switches/).
+**Switchmate SimplySmart Home** {% term integration %} 允许您控制 Switchmate [设备](https://www.mysimplysmarthome.com/products/switchmate-switches/)。
 
-## Configuration
+## 配置
 
-To enable it, add the following lines to your {% term "`configuration.yaml`" %}:
+要启用它，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 switch:
@@ -18,18 +18,18 @@ switch:
 
 {% configuration %}
 mac:
-  description: Device MAC address.
+  description: 设备 MAC 地址。
   required: true
   type: string
 name:
-  description: The name used to display the switch in the frontend.
+  description: 用于在前端显示该开关的名称。
   required: false
   type: string
 flip_on_off:
-  description: Option to flip the on/off state.
+  description: 用于翻转开/关状态的选项。
   required: false
   type: boolean
   default: false
 {% endconfiguration %}
 
-The integration is tested with SwitchMate Lighting Control Rocker and SwitchMate Lighting Control Toggle.
+该集成已通过 SwitchMate Lighting Control Rocker 和 SwitchMate Lighting Control Toggle 测试。

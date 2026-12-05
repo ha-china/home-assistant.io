@@ -1,7 +1,7 @@
 ---
-title: "Arc cosine (inverse cosine): acos"
+title: "反余弦：acos"
 function_name: "acos"
-description: "Returns the arc cosine (inverse cosine) of a value, in radians."
+description: "返回一个值的反余弦（arc cosine），单位为弧度。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - atan2
 ---
 
-The `acos` template function returns the arc cosine (inverse cosine) of a value. The result is in radians, in the range [0, pi]. The input must be between -1 and 1.
+`acos` 模板函数返回一个值的反余弦（arc cosine）。结果以弧度表示，范围为 [0, pi]。输入值必须介于 -1 和 1 之间。
 
-This is useful when you need to convert a ratio back into an angle. For example, you could determine the angle between two direction vectors derived from {% term sensor %} data.
+当你需要将比值转换回角度时，这个函数非常有用。例如，你可以根据 {% term sensor %} 数据得出的两个方向向量来确定它们之间的角度。
 
 {% include template_functions/usage.md %}
 
@@ -42,35 +42,35 @@ acos(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to calculate the arc cosine of. Must be numeric and between -1 and 1.
+    要计算反余弦的值。必须为数值，且介于 -1 和 1 之间。
   required: true
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is out of range or not numeric. If you leave out `default` and the calculation fails, `acos` raises an error and the template fails.
+    计算失败时返回的值，例如 `0`。例如，当输入超出范围或不是数值时，计算会失败。如果省略 `default` 且计算失败，`acos` 将抛出错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Inputs outside the range -1 to 1 raise an error unless you supply a default.
-- The result is in radians. Multiply by `180 / pi` to convert to degrees.
+- 输入超出 -1 到 1 的范围会抛出错误，除非你提供了默认值。
+- 结果以弧度表示。乘以 `180 / pi` 可转换为角度。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Using a default value
+### 使用默认值
 
-If the input might be out of range or non-numeric, provide a default to avoid errors. This keeps your {% term template %} from breaking when a {% term sensor %} is temporarily unavailable.
+如果输入可能超出范围或不是数值，请提供默认值以避免错误。这样即使 {% term sensor %} 暂时不可用，你的 {% term template %} 也不会出错。
 
 {% example %}
 template: '{{ acos(states("sensor.ratio"), default=0) }}'
@@ -78,9 +78,9 @@ type: float
 output: "0"
 {% endexample %}
 
-### Convert arc cosine to degrees
+### 将反余弦转换为角度
 
-Convert the result from radians to degrees to make it more readable.
+将结果从弧度转换为角度，使其更易于阅读。
 
 {% example %}
 template: '{{ (acos(0.5) * 180 / pi) | round(1) }}'

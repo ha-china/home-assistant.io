@@ -1,7 +1,7 @@
 ---
-title: "Clamp (constrain) a value: clamp"
+title: "将数值限制（钳制）在范围内：clamp"
 function_name: "clamp"
-description: "Constrains a value between a minimum and maximum bound."
+description: "将数值限制在最小值和最大值之间。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - max
 ---
 
-The `clamp` template function constrains a value to lie within a given range. If the value is below the minimum it returns the minimum; if it is above the maximum it returns the maximum; otherwise it returns the value unchanged. The range is inclusive on both ends.
+`clamp` 模板函数将数值限制在给定范围内。如果数值低于最小值，则返回最小值；如果高于最大值，则返回最大值；否则原样返回该数值。该范围在两端均为闭区间。
 
-This is useful whenever you need to ensure a {% term sensor %} value stays within safe bounds before using it in an {% term automation %}. For example, you could clamp a brightness percentage to a range your light supports, limit a thermostat setpoint to a safe temperature range, or ensure a volume level never exceeds a certain maximum.
+当您需要确保 {% term sensor %} 数值在用于 {% term automation %} 之前保持在安全范围内时，这非常有用。例如，您可以将亮度百分比限制在灯具支持的范围内，将恒温器设定点限制在安全的温度范围内，或者确保音量级别永远不会超过某个最大值。
 
 {% include template_functions/usage.md %}
 
@@ -43,41 +43,41 @@ clamp(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to constrain. Must be numeric.
+    要限制的数值。必须为数字。
   required: true
   type: float
 min_value:
   description: >
-    The minimum allowed value (inclusive lower bound). Must be numeric.
+    允许的最小值（闭区间下界）。必须为数字。
   required: true
   type: float
 max_value:
   description: >
-    The maximum allowed value (inclusive upper bound). Must be numeric.
+    允许的最大值（闭区间上界）。必须为数字。
   required: true
   type: float
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Both bounds are inclusive, so a value equal to the minimum or maximum is returned unchanged.
-- The result is always a float, even when all inputs are integers.
-- If `min_value` is greater than `max_value`, the result will always be `min_value`.
+- 两个边界均为闭区间，因此等于最小值或最大值的数值将原样返回。
+- 结果始终为浮点数（float），即使所有输入都是整数。
+- 如果 `min_value` 大于 `max_value`，结果将始终为 `min_value`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Limiting a thermostat setpoint
+### 限制恒温器设定点
 
-Ensure a calculated setpoint stays within a safe range.
+确保计算出的设定点保持在安全范围内。
 
 {% example %}
 template: |
@@ -87,9 +87,9 @@ type: float
 output: "22.0"
 {% endexample %}
 
-### Clamping brightness
+### 限制亮度
 
-Keep a brightness value within the 0-255 range that a light expects.
+将亮度数值保持在灯具所期望的 0-255 范围内。
 
 {% example %}
 template: |

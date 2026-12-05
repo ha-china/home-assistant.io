@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower became idle"
+title: "割草机进入空闲状态"
 trigger: lawn_mower.became_idle
 domain: lawn_mower
-description: "Triggers when one or more lawn mowers become idle."
+description: "当一台或多台割草机进入空闲状态时触发。"
 ---
 
-The **Lawn mower became idle** trigger fires when a mower stops and stays in the yard, neither docked nor paused.
-This is the state a mower enters after the stop action cancels its task, or when it is switched on away from the dock without a job. Use it when you want to react to a mower left standing, like sending a reminder or bringing it back to the dock after a while.
+**割草机进入空闲状态**触发器在割草机停止并停留在院子里时触发，此时它既没有归位到充电座，也没有处于暂停状态。
+这是割草机在停止动作取消其任务后进入的状态，或者是在远离充电座处被开启但没有任务时的状态。当你想对被搁置的割草机做出反应时可以使用它，例如发送提醒，或在一段时间后将其送回充电座。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Lawn mower became idle**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the mower must stay idle before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **割草机进入空闲状态**。
+5. 选择要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择你的割草机所在的区域。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **触发条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**、**第一个** 或 **全部**。
+7. 在 **至少持续** 下，设置割草机必须保持空闲多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple lawn mowers are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted mower becomes idle, **First** to fire only when the first targeted mower becomes idle, or **All** to fire only after every targeted mower is idle.
+  description: 当目标为多台割草机时，控制触发器何时触发。选择 **每个** 表示任何一台目标割草机进入空闲状态时都触发，**第一个** 表示仅当第一台目标割草机进入空闲状态时触发，**全部** 表示仅在所有目标割草机都进入空闲状态后触发。
 For at least:
-  description: How long the mower must stay idle before the trigger fires. Leave it at zero to fire immediately.
+  description: 割草机必须保持空闲多长时间后触发器才触发。保持为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lawn_mower.became_idle`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lawn_mower.became_idle`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -41,22 +41,22 @@ trigger: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This fires when `lawn_mower.backyard` changes to the idle state.
+当 `lawn_mower.backyard` 变为空闲状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多台割草机时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the mower must stay idle before the trigger fires. Accepts a
-    duration like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须保持空闲多长时间后触发器才触发。接受时长值，
+    例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,27 +66,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when a mower changes into the idle state from a known state. If a mower comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- A paused mower is not idle: it still has a task to resume. Use the [Lawn mower paused mowing](/triggers/lawn_mower.paused_mowing/) trigger for interrupted runs.
-- Not every mower reports an idle state. Check the states your integration supports.
+- 此触发器仅在割草机从已知状态变为空闲状态时触发。如果割草机从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 暂停的割草机不是空闲状态：它仍有待恢复的任务。对于中断的运行，请使用[割草机暂停割草](/triggers/lawn_mower.paused_mowing/)触发器。
+- 并非所有割草机都会报告空闲状态。请检查你的集成支持的状态。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: Send the mower back to the dock when it has been idle for a while
+### 自动化：割草机空闲一段时间后将其送回充电座
 
-After a stop, the mower stays where it is. This automation brings it home if nobody has started a new run within 30 minutes.
+停止后，割草机会停留在原地。如果 30 分钟内没有人开始新的运行，此自动化会将其送回充电座。
 
-- **Trigger**: Lawn mower became idle
-  - **Target**: Backyard mower
-  - **For at least**: 00:30:00
-- **Action**: Return lawn mower to dock
-  - **Target**: Backyard mower
+- **触发器**：割草机进入空闲状态
+  - **目标**：后院割草机
+  - **至少持续**：00:30:00
+- **动作**：割草机返回充电座
+  - **目标**：后院割草机
 
-{% details "YAML example for docking an idle mower" %}
+{% details "空闲割草机归位的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,16 +105,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when the mower stops in the yard
+### 自动化：割草机停在院子里时发送通知
 
-If the mower stops during a run, send a message so you can check whether something is in its way.
+如果割草机在运行中停止，发送一条消息，以便你检查是否有东西挡住了它。
 
-- **Trigger**: Lawn mower became idle
-  - **Target**: Backyard mower
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：割草机进入空闲状态
+  - **目标**：后院割草机
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an idle-mower notification" %}
+{% details "空闲割草机通知的 YAML 示例" %}
 
 {% example %}
 automation: |

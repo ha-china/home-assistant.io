@@ -1,7 +1,7 @@
 ---
-title: "Indent text: indent"
+title: "缩进文本：indent"
 function_name: "indent"
-description: "Indents text by a given number of spaces, with options for the first line and blank lines."
+description: "按给定的空格数缩进文本，并可为第一行和空行提供选项。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - wordwrap
 ---
 
-The `indent` filter adds a specified number of spaces, or text you choose, to the beginning of each line in a string. By default, the first line and blank lines are not indented, but you can change this behavior with the `first` and `blank` parameters.
-This is useful when building multi-line text output that needs proper formatting. For example, you might want to indent a block of YAML data in a notification, format a list of {% term entity %} states for readable display, or align text within a larger multi-line message.
+`indent` 过滤器会在字符串中每一行的开头添加指定数量的空格，或你选择的文本。默认情况下，第一行和空行不会被缩进，但你可以通过 `first` 和 `blank` 参数更改此行为。
+这在构建需要正确格式化的多行文本输出时非常有用。例如，你可能想在通知中缩进一段 YAML 数据、格式化一组 {% term entity %} 状态以便于阅读显示，或者在更大的多行消息中对齐文本。
 
 {% include template_functions/usage.md %}
 
@@ -35,60 +35,60 @@ indent(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to indent. Each line (except optionally the first and blank lines) will be prefixed with the specified number of spaces.
+    要缩进的字符串。每一行（可选择排除第一行和空行）都将以指定数量的空格作为前缀。
   required: true
   type: string
 width:
   description: >
-    The number of spaces to add to the beginning of each indented line. You can also pass text to use as the indent, such as `"\t"` for a tab or `"> "` for a quote. Defaults to `4`.
+    要在每个缩进行开头添加的空格数量。你也可以传入用作缩进的文本，例如 `"\t"` 表示制表符，或 `"> "` 表示引用符号。默认为 `4`。
   required: false
   default: "4"
   type: [integer, string]
 first:
   description: >
-    Whether to indent the first line as well. Defaults to `false`.
+    是否也缩进第一行。默认为 `false`。
   required: false
   default: "false"
   type: boolean
 blank:
   description: >
-    Whether to indent blank lines. Defaults to `false`.
+    是否缩进空行。默认为 `false`。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Indenting the first line too
+## 同时缩进第一行
 
-Set `first` to `true` to also indent the first line.
+将 `first` 设置为 `true`，即可同时缩进第一行。
 
 {% example %}
 template: '{{ "line 1\nline 2" | indent(2, first=true) }}'
-title: Indent all lines including the first
+title: 缩进包括第一行在内的所有行
 type: string
 output: "  line 1\n  line 2"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- The first line is not indented by default. Pass `first=true` to indent it along with the rest.
-- Blank lines are also skipped by default. Pass `blank=true` to pad them too.
-- A number as width means that many spaces. To indent with tabs or other characters, pass them as text, such as `indent("\t")`.
+- 默认情况下第一行不会被缩进。传入 `first=true` 可将其与其余行一起缩进。
+- 默认情况下空行也会被跳过。传入 `blank=true` 可同时填充它们。
+- 宽度为数字时表示相应数量的空格。若要使用制表符或其他字符缩进，请将它们作为文本传入，例如 `indent("\t")`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Format a multi-line notification body
+### 格式化多行通知正文
 
-Indent a block of status information within a notification message.
+在通知消息中缩进一段状态信息。
 
 {% example %}
 template: |

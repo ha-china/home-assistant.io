@@ -1,135 +1,135 @@
 ---
-description: Instructions on how to integrate LaMetric TIME and SKY with Home Assistant.
+description: 将 LaMetric TIME 和 SKY 集成到 Home Assistant 的说明。
 ha_release: 0.49
 ha_domain: lametric
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **LaMetric** {% term integration %} lets you integrate your [LaMetric TIME](https://lametric.com/) smart clock or LaMetric SKY smart light with Home Assistant, so you can display notifications, charts, and other visual updates on the device.
+**LaMetric** {% term integration %} 集成可让您将 [LaMetric TIME](https://lametric.com/) 智能时钟或 LaMetric SKY 智能灯与 Home Assistant 集成，以便在设备上显示通知、图表和其他可视化更新。
 
-Use cases for this integration include:
+此集成的用例包括：
 
-- Sending notifications to the clock when events happen in your home, such as a doorbell ring, a delivery arrival, or a washing machine finishing.
-- Displaying a chart of recent energy usage, temperature, or any other numeric value from your home.
-- Controlling the device's brightness, volume, and Bluetooth state from automations.
-- Cycling through the clock's apps or dismissing notifications without touching the device.
+- 当家中发生事件时向时钟发送通知，例如门铃响、快递到达或洗衣机完成。
+- 显示家中最近能耗、温度或任何其他数值的图表。
+- 通过自动化控制设备的亮度、音量和蓝牙状态。
+- 循环切换时钟的应用或关闭通知，而无需触碰设备。
 
-## Supported devices
+## 支持的设备
 
-The following LaMetric devices are known to be supported:
+以下 LaMetric 设备已知受支持：
 
 - [LaMetric TIME](https://lametric.com/)
 - [LaMetric SKY](https://lametric.com/)
 
-The screensaver time entities are not available on the LaMetric SKY. The volume and Bluetooth entities are only added when the device reports audio and Bluetooth support, which a LaMetric SKY on recent firmware does not.
+屏幕保护程序时间实体在 LaMetric SKY 上不可用。音量和蓝牙实体仅在设备报告支持音频和蓝牙时才会添加，而运行最新固件的 LaMetric SKY 不支持这些功能。
 
-## Prerequisites
+## 前提条件
 
-Your LaMetric device must be powered on and connected to the same local network as Home Assistant. In most cases, the device is discovered automatically.
+您的 LaMetric 设备必须已通电，并与 Home Assistant 连接到同一本地网络。在大多数情况下，设备会被自动发现。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your LaMetric device. Only required when adding the device manually, or with a press on its button."
+  description: "您的 LaMetric 设备的主机名或 IP 地址。仅在手动添加设备或通过按下设备按钮添加时才需要。"
 API key:
-  description: "The device API key, which you can find in the LaMetric developer portal. Only required when adding the device manually."
+  description: "设备 API 密钥，您可以在 LaMetric 开发者门户中找到。仅在手动添加设备时才需要。"
 {% endconfiguration_basic %}
 
-During setup, you can choose between three methods:
+在设置过程中，您可以在三种方法之间进行选择：
 
-- **Press the button**: Enter the device's hostname or IP address, then press the button on top of the device within a minute when it asks for it. The device hands out its API key itself. This method does not require a LaMetric account, and works on devices from 2022 onward.
-- **Automatic**: Sign in with your LaMetric account to let Home Assistant fetch your devices and their credentials for you.
-- **Manual**: Enter the device's hostname or IP address and API key. This method does not require a LaMetric account.
+- **按下按钮**：输入设备的主机名或 IP 地址，然后在设备要求时的一分钟内按下设备顶部的按钮。设备会自行提供其 API 密钥。此方法不需要 LaMetric 账户，适用于 2022 年及以后的设备。
+- **自动**：使用您的 LaMetric 账户登录，让 Home Assistant 为您获取您的设备及其凭据。
+- **手动**：输入设备的主机名或 IP 地址以及 API 密钥。此方法不需要 LaMetric 账户。
 
-When Home Assistant discovers your device, or asks you to re-authenticate it, it first checks whether the device supports the button press. If it does, setup goes straight to pressing the button. If it does not, like an older LaMetric TIME, only the other two methods are offered.
+当 Home Assistant 发现您的设备，或要求您重新进行身份验证时，它会首先检查设备是否支持按钮按下。如果支持，设置将直接进入按下按钮的步骤。如果不支持（例如较旧的 LaMetric TIME），则仅提供其他两种方法。
 
-## Supported functionality
+## 支持的功能
 
-### Buttons
+### 按钮
 
-- **Next app**
-  - **Description**: Switch to the next app displayed on the LaMetric device.
-  - **Entity category**: Configuration
-- **Previous app**
-  - **Description**: Switch to the previous app displayed on the LaMetric device.
-  - **Entity category**: Configuration
-- **Dismiss current notification**
-  - **Description**: Dismiss the currently shown notification.
-  - **Entity category**: Configuration
-- **Dismiss all notifications**
-  - **Description**: Dismiss all queued notifications.
-  - **Entity category**: Configuration
+- **下一个应用**
+  - **描述**：切换到 LaMetric 设备上显示的下一个应用。
+  - **实体类别**：配置
+- **上一个应用**
+  - **描述**：切换到 LaMetric 设备上显示的上一个应用。
+  - **实体类别**：配置
+- **关闭当前通知**
+  - **描述**：关闭当前显示的通知。
+  - **实体类别**：配置
+- **关闭所有通知**
+  - **描述**：关闭所有排队的通知。
+  - **实体类别**：配置
 
-### Numbers
+### 数字
 
-- **Brightness**
-  - **Description**: Control the brightness of the display in percent.
-  - **Entity category**: Configuration
-- **Volume**
-  - **Description**: Control the volume of the device in percent.
-  - **Entity category**: Configuration
+- **亮度**
+  - **描述**：以百分比控制显示屏的亮度。
+  - **实体类别**：配置
+- **音量**
+  - **描述**：以百分比控制设备的音量。
+  - **实体类别**：配置
 
-### Selects
+### 选择
 
-- **Brightness mode**
-  - **Description**: Choose whether the brightness is set manually or automatically based on ambient light.
-  - **Entity category**: Configuration
-- **Screensaver mode**
-  - **Description**: Choose when the screensaver turns on: when it gets dark, or on a schedule set with the screensaver time entities. Only the modes the device supports are offered. To switch to the schedule, set its start and end time first. Not available on the LaMetric SKY.
-  - **Entity category**: Configuration
+- **亮度模式**
+  - **描述**：选择亮度是手动设置还是根据环境光线自动设置。
+  - **实体类别**：配置
+- **屏幕保护程序模式**
+  - **描述**：选择屏幕保护程序何时开启：在天黑时，或按照使用屏幕保护程序时间实体设置的时间表。仅提供设备支持的模式。要切换到时间表，请先设置其开始和结束时间。在 LaMetric SKY 上不可用。
+  - **实体类别**：配置
 
-### Sensors
+### 传感器
 
-- **Wi-Fi signal**
-  - **Description**: The current Wi-Fi signal strength in percent.
-  - **Entity category**: Diagnostic
+- **Wi-Fi 信号**
+  - **描述**：当前的 Wi-Fi 信号强度（百分比）。
+  - **实体类别**：诊断
 
-### Switches
+### 开关
 
-- **Bluetooth**
-  - **Description**: Toggle the device's Bluetooth radio on or off.
-  - **Entity category**: Configuration
-- **Screensaver**
-  - **Description**: Turn the screensaver on or off. This leaves the screensaver mode and schedule as they are. Not available on the LaMetric SKY.
-  - **Entity category**: Configuration
+- **蓝牙**
+  - **描述**：打开或关闭设备的蓝牙无线电。
+  - **实体类别**：配置
+- **屏幕保护程序**
+  - **描述**：打开或关闭屏幕保护程序。这会保持屏幕保护程序模式和时间表不变。在 LaMetric SKY 上不可用。
+  - **实体类别**：配置
 
-### Times
+### 时间
 
-- **Screensaver start time**
-  - **Description**: The time the time-based screensaver starts, in your Home Assistant time zone.
-  - **Entity category**: Configuration
-- **Screensaver end time**
-  - **Description**: The time the time-based screensaver ends, in your Home Assistant time zone.
-  - **Entity category**: Configuration
+- **屏幕保护程序开始时间**
+  - **描述**：基于时间的屏幕保护程序开始的时间，使用您的 Home Assistant 时区。
+  - **实体类别**：配置
+- **屏幕保护程序结束时间**
+  - **描述**：基于时间的屏幕保护程序结束的时间，使用您的 Home Assistant 时区。
+  - **实体类别**：配置
 
-Changing a time only changes the schedule. If the screensaver is set to turn on when it gets dark, it stays that way.
+更改时间只会更改时间表。如果屏幕保护程序设置为在天黑时开启，它将保持该设置。
 
-The device accepts both times only when set together. If you never set a screensaver time on the device, setting one time sets both to that time until you set the other.
+设备只有在同时设置两个时间时才会接受。如果您从未在设备上设置过屏幕保护程序时间，设置其中一个时间会将两个时间都设置为该时间，直到您设置另一个时间。
 
-The device stores these times in UTC. After a daylight saving time change, the times shift by one hour, so set them again if needed.
+设备以 UTC 存储这些时间。夏令时更改后，时间会偏移一小时，因此如有需要请重新设置。
 
-These entities are not available on the LaMetric SKY.
+这些实体在 LaMetric SKY 上不可用。
 
-### Update
+### 更新
 
-The integration provides an update entity that shows whether a firmware update is available for your LaMetric device.
+该集成提供一个更新实体，用于显示您的 LaMetric 设备是否有固件更新可用。
 
 {% include integrations/actions.md %}
 
-## Notifications
+## 通知
 
-You can send notifications to your LaMetric device in two ways: using the notify entity (recommended) or the legacy notify action.
+您可以通过两种方式向 LaMetric 设备发送通知：使用通知实体（推荐）或旧版通知操作。
 
-### Notify entity
+### 通知实体
 
-Each LaMetric device provides a notify entity that you can use with the [`notify.send_message`](/actions/notify.send_message/) action. This is the recommended way to send notifications.
+每个 LaMetric 设备都提供一个通知实体，您可以将其与 [`notify.send_message`](/actions/notify.send_message/) 操作一起使用。这是发送通知的推荐方式。
 
-The entity is named after your device. For example, a device called "My LaMetric" provides the entity `notify.my_lametric`.
+该实体以您的设备命名。例如，名为“My LaMetric”的设备提供实体 `notify.my_lametric`。
 
-To send a message, target the entity and provide the message text:
+要发送消息，请指定该实体并提供消息文本：
 
 ```yaml
 action: notify.send_message
@@ -139,59 +139,59 @@ data:
   message: "Hello from Home Assistant!"
 ```
 
-The notify entity supports only the message text. To use the additional options described below, use the legacy notify action.
+通知实体仅支持消息文本。要使用下文描述的其他选项，请使用旧版通知操作。
 
-### Legacy notify action
+### 旧版通知操作
 
-Each LaMetric device added to Home Assistant also has its own `notify.` action. The action name matches the name of your device as shown in your LaMetric account. For example, if you have a device called "My LaMetric", the action becomes `notify.my_lametric`.
+添加到 Home Assistant 的每个 LaMetric 设备也有自己的 `notify.` 操作。操作名称与您在 LaMetric 账户中显示的设备名称相匹配。例如，如果您有一个名为“My LaMetric”的设备，则操作为 `notify.my_lametric`。
 
-The notification action against a LaMetric device accepts the following additional optional parameters:
+针对 LaMetric 设备的通知操作接受以下额外的可选参数：
 
 {% configuration "notification" %}
 icon:
-  description: "The ID of an icon or animation. The full list of icons and their IDs is in the [LaMetric icon gallery](https://developer.lametric.com/icons)."
+  description: "图标或动画的 ID。完整的图标列表及其 ID 可在 [LaMetric 图标库](https://developer.lametric.com/icons) 中找到。"
   required: false
   type: string
 cycles:
-  description: "How many times the notification is displayed. Set to `0` to keep it on screen until it is dismissed."
+  description: "通知显示的次数。设置为 `0` 可使其一直显示在屏幕上，直到被关闭。"
   required: false
   type: integer
   default: 1
 priority:
-  description: "Defines the priority of the notification. Allowed values are `info`, `warning`, and `critical`."
+  description: "定义通知的优先级。允许的值为 `info`、`warning` 和 `critical`。"
   required: false
   type: string
   default: info
 icon_type:
-  description: "Defines the nature of the notification. Allowed values are `none`, `info`, and `alert`."
+  description: "定义通知的性质。允许的值为 `none`、`info` 和 `alert`。"
   required: false
   type: string
   default: none
 sound:
-  description: "The sound to play with the notification. For the list of supported sounds, see [Notification sounds](#notification-sounds)."
+  description: "随通知播放的声音。有关支持的声音列表，请参阅[通知声音](#notification-sounds)。"
   required: false
   type: string
   default: none
 sound_url:
-  description: "An MP3 file to play with the notification, instead of a built-in sound: a media source ID of a file in Home Assistant, or the URL of the file. When `sound` is given as well, that sound plays when the file cannot be fetched."
+  description: "随通知播放的 MP3 文件，而不是内置声音：可以是 Home Assistant 中文件的媒体源 ID，或该文件的 URL。如果同时提供了 `sound`，则在无法获取该文件时播放该声音。"
   required: false
   type: string
 repeat:
-  description: "How many times the sound is played with the notification. Set to `0` to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL."
+  description: "随通知播放声音的次数。设置为 `0` 可持续播放，直到通知被关闭。不适用于从 URL 获取的声音。"
   required: false
   type: integer
   default: 1
 {% endconfiguration %}
 
-## Data updates
+## 数据更新
 
-The integration polls the LaMetric device every 30 seconds over the local network for the latest state.
+该集成每 30 秒通过本地网络轮询一次 LaMetric 设备以获取最新状态。
 
-## Examples
+## 示例
 
-### Notify on arrival
+### 到达时通知
 
-Send a notification to the LaMetric device when someone arrives at school, with a custom sound, icon, and priority:
+当有人到达学校时，向 LaMetric 设备发送通知，并带有自定义声音、图标和优先级：
 
 ```yaml
 alias: "Send notification on arrival at school"
@@ -212,9 +212,9 @@ actions:
         icon_type: "info"
 ```
 
-### Doorbell notification with sound
+### 带声音的门铃通知
 
-Play a sound and show a message on the LaMetric device when the doorbell is pressed:
+当门铃被按下时，在 LaMetric 设备上播放声音并显示消息：
 
 ```yaml
 alias: "Doorbell notification"
@@ -233,9 +233,9 @@ actions:
         icon_type: alert
 ```
 
-## Notification sounds
+## 通知声音
 
-The following notification sounds can be used with the `sound` parameter on the notify and action calls. To play your own sound instead, use the `sound_url` parameter: pick an MP3 file from your media in Home Assistant, or enter the URL of one. The device fetches and plays it, so it must be able to reach Home Assistant, or the URL, on the network.
+以下通知声音可在通知和操作调用中与 `sound` 参数一起使用。要播放您自己的声音，请使用 `sound_url` 参数：从 Home Assistant 的媒体中选择一个 MP3 文件，或输入其 URL。设备会获取并播放该文件，因此它必须能够在网络上访问 Home Assistant 或该 URL。
 
 - `alarm1`
 - `alarm2`
@@ -286,65 +286,65 @@ The following notification sounds can be used with the `sound` parameter on the 
 - `wind`
 - `wind_short`
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with the LaMetric device over the local network. If the device is not reachable, its entities become unavailable.
-- When the LaMetric device is powered through a USB port on a computer, the display brightness is limited. For full brightness, use a proper USB charger.
-- The list of built-in sounds is fixed by the device firmware. To play another sound, use `sound_url` with an MP3 file.
+- 该集成通过本地网络与 LaMetric 设备通信。如果设备无法访问，其实体将变为不可用。
+- 当 LaMetric 设备通过计算机的 USB 端口供电时，显示屏亮度会受到限制。要获得完整亮度，请使用合适的 USB 充电器。
+- 内置声音列表由设备固件固定。要播放其他声音，请使用带有 MP3 文件的 `sound_url`。
 
-## Troubleshooting
+## 故障排除
 
-### The brightness does not go to 100%
+### 亮度无法达到 100%
 
-When the LaMetric is powered through a USB port on a computer, the brightness is limited. To get the full brightness, use a proper USB charger.
+当 LaMetric 通过计算机的 USB 端口供电时，亮度会受到限制。要获得完整亮度，请使用合适的 USB 充电器。
 
-### Cannot connect during manual setup
+### 手动设置期间无法连接
 
-If you see a "Cannot connect" error when adding the device manually, verify that:
+如果您在手动添加设备时看到“无法连接”错误，请验证：
 
-1. The device is powered on and connected to your network.
-2. The hostname or IP address you entered is correct.
-3. The API key matches the one shown in the LaMetric developer portal.
+1. 设备已通电并连接到您的网络。
+2. 您输入的主机名或 IP 地址正确。
+3. API 密钥与 LaMetric 开发者门户中显示的密钥一致。
 
-### Notifications do not show in kiosk mode
+### 展台模式下通知不显示
 
-When the LaMetric device is in kiosk mode, it only accepts notifications with the `critical` priority, and refuses all others with the message "Only notifications with priority 'critical' are allowed in current mode".
+当 LaMetric 设备处于展台模式时，它只接受 `critical` 优先级的通知，并拒绝所有其他通知，并显示消息“当前模式仅允许优先级为 'critical' 的通知”。
 
-The notify entity always sends notifications with the `info` priority. To send a notification to a device in kiosk mode, use the `lametric.message` action or the [legacy notify action](#legacy-notify-action) with the priority set to `critical`.
+通知实体始终以 `info` 优先级发送通知。要向处于展台模式的设备发送通知，请使用 `lametric.message` 操作或[旧版通知操作](#legacy-notify-action)，并将优先级设置为 `critical`。
 
-## Use your own LaMetric application credentials
+## 使用您自己的 LaMetric 应用程序凭据
 
-If you prefer not to use the Home Assistant account linking service, you can set up the LaMetric application manually.
+如果您不想使用 Home Assistant 账户关联服务，可以手动设置 LaMetric 应用程序。
 
-However, at this point, it is easier to choose the **Enter manually** option during the integration setup. This avoids the use of the account linking service and does not require any of the steps below.
+不过，在当前阶段，在集成设置期间选择**手动输入**选项更为简单。这可以避免使用账户关联服务，并且不需要以下任何步骤。
 
-If you still want to set up your own LaMetric application for importing your LaMetric devices, use the following steps:
+如果您仍想设置自己的 LaMetric 应用程序以导入您的 LaMetric 设备，请按照以下步骤操作：
 
-1. Sign in with your LaMetric account at [developer.lametric.com](https://developer.lametric.com).
-2. Select **Create** and choose [Notification](https://developer.lametric.com/applications/createsource) app.
-3. Fill in the form. You can put almost anything in the fields, they just need to be populated:
-    - **App Name**: Home Assistant
-    - **Description**: Home Assistant
-    - **Redirect URI**: `https://my.home-assistant.io/redirect/oauth`
-    - **Privacy Policy**: `http://localhost/`
-    - Check the **basic** and **read_devices** permission boxes.
-    - Select **Save**.
-4. You will be directed to your [Notification Apps list](https://developer.lametric.com/applications/sources). Select **Home Assistant** and copy your Client ID and Client Secret.
+1. 在 [developer.lametric.com](https://developer.lametric.com) 上使用您的 LaMetric 账户登录。
+2. 选择 **Create** 并选择 [Notification](https://developer.lametric.com/applications/createsource) 应用。
+3. 填写表单。您几乎可以在字段中填写任何内容，只需填写即可：
+    - **App Name**：Home Assistant
+    - **Description**：Home Assistant
+    - **Redirect URI**：`https://my.home-assistant.io/redirect/oauth`
+    - **Privacy Policy**：`http://localhost/`
+    - 勾选 **basic** 和 **read_devices** 权限复选框。
+    - 选择 **Save**。
+4. 您将被引导至您的 [Notification Apps 列表](https://developer.lametric.com/applications/sources)。选择 **Home Assistant** 并复制您的 Client ID 和 Client Secret。
 
-You can then add the credentials to [Application Credentials](/integrations/application_credentials/) and set up the integration.
+然后，您可以将凭据添加到[应用程序凭据](/integrations/application_credentials/)并设置该集成。
 
 {% details "I have manually disabled My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation, you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI instead.
+如果您的安装中没有 [My Home Assistant](/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration and authentication process.
+`<HOME_ASSISTANT_URL>` 必须与配置和身份验证过程中使用的相同。
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`.
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

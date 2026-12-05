@@ -1,41 +1,41 @@
 ---
-title: "Get minute forecast"
+title: "获取分钟级预报"
 action: tomorrowio.get_minute_forecast
 domain: tomorrowio
 response: required
-description: "Retrieves the minute-level forecast (nowcast) for a location, in intervals of the length configured for that location. The data comes from the latest scheduled update, so this action does not use any API requests. Precipitation is the amount expected in each interval, in the weather entity's precipitation unit."
+description: "获取某个位置的分钟级预报（临近预报），间隔为该位置配置的时长。数据来自最近一次计划更新，因此此动作不会使用任何 API 请求。降水量是每个间隔内的预期降水量，使用天气实体的降水量单位。"
 related_actions:
   - weather.get_forecasts
 ---
 
-Use this action to get a short-term forecast, also called a nowcast, for one of your Tomorrow.io weather {% term entities %}. It splits the near future into short intervals, so you can tell whether rain is about to start and when it is expected to stop.
+使用此动作获取您的某个 Tomorrow.io 天气{% term entities %}的短期预报，也称为临近预报（nowcast）。它将近期未来划分为短时间间隔，因此您可以判断雨是否即将开始以及预计何时停止。
 
-This is more detailed than the hourly forecast from the `weather.get_forecasts` action. Use it when the timing matters, for example to send yourself a heads-up a few minutes before rain reaches your house.
+这比 `weather.get_forecasts` 动作的小时级预报更详细。当时间点很重要时可以使用它，例如在雨到达您家前几分钟给自己发送提醒。
 
-The length of each interval is the **Minutes between NowCast forecasts** setting of the location: 1, 5, 15, 30, or 60 minutes. The action returns up to 30 intervals, so a 1-minute setting covers the next half hour and a 60-minute setting covers the next 30 hours. Tomorrow.io provides forecasts in intervals shorter than 60 minutes for up to 6 hours ahead, so the 15-minute and 30-minute settings return fewer intervals. To change the setting, [reconfigure the location](/integrations/tomorrowio/#changing-a-location).
+每个间隔的长度是该位置的**Minutes between NowCast forecasts**（NowCast 预报间隔分钟数）设置：1、5、15、30 或 60 分钟。此动作最多返回 30 个间隔，因此 1 分钟设置覆盖接下来的半小时，60 分钟设置覆盖接下来的 30 小时。Tomorrow.io 提供的短于 60 分钟间隔的预报最多覆盖未来 6 小时，因此 15 分钟和 30 分钟设置返回的间隔较少。要更改此设置，请[重新配置该位置](/integrations/tomorrowio/#changing-a-location)。
 
-The action returns the data from the integration's latest scheduled update, so it does not use any of your Tomorrow.io API requests and you can call it as often as you like. The data is only as fresh as that update, and intervals that have already ended are left out.
+此动作返回集成最近一次计划更新的数据，因此不会使用您的任何 Tomorrow.io API 请求，您可以随意频繁调用。数据的新鲜度取决于该次更新，已经结束的间隔会被排除。
 
 {% include actions/ui_header.md %}
 
-To get a minute forecast from an automation or a script:
+要从自动化或脚本中获取分钟级预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what data you want to read. Under **By target** (see [Targets](#targets)), pick the Tomorrow.io weather entity you want the forecast for. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Tomorrow.io: Get minute forecast**.
-7. In the **Response variable** field, enter a name to store the data in, such as `nowcast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要读取的数据。在 **By target** 下（参见[目标](#targets)），选择您想要获取预报的 Tomorrow.io 天气实体。您也可以选择一个区域、设备或标签。
+6. 从该目标显示的动作中，选择 **Tomorrow.io: Get minute forecast**。
+7. 在 **Response variable** 字段中，输入一个名称来存储数据，例如 `nowcast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options beyond the target.
+此动作除了目标之外没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tomorrowio.get_minute_forecast`. Because it returns data, store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `tomorrowio.get_minute_forecast`。由于它返回数据，请将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -45,33 +45,33 @@ action: |
   response_variable: nowcast
 {% endexample %}
 
-This stores the nowcast for `weather.home_daily` in `nowcast`.
+这会将 `weather.home_daily` 的临近预报存储在 `nowcast` 中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除了目标之外没有任何选项。
 
 {% include actions/targets.md domain="weather" entity_type="Tomorrow.io weather entity" example="weather.home_daily" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response has the same shape as the response of `weather.get_forecasts`. It is keyed by the entity ID of each targeted weather entity, and for every entity it contains a `forecast` list with one entry per interval, in chronological order. Each entry can have these fields:
+响应的结构与 `weather.get_forecasts` 的响应相同。它以每个目标天气实体的实体 ID 为键，并且对于每个实体，它包含一个 `forecast` 列表，按时间顺序每个间隔对应一个条目。每个条目可以包含以下字段：
 
-- `datetime`: when the interval starts.
-- `condition`: the expected weather condition, such as `sunny` or `rainy`.
-- `precipitation`: the expected amount of precipitation during the interval.
-- `precipitation_probability`: how likely precipitation is, from 0 to 100.
-- `temperature`: the expected temperature.
-- `dew_point`: the expected dew point.
-- `humidity`: the expected relative humidity, in percent.
-- `wind_bearing`: the expected wind direction, in degrees.
-- `wind_speed`: the expected wind speed.
+- `datetime`：间隔开始的时间。
+- `condition`：预期的天气状况，例如 `sunny` 或 `rainy`。
+- `precipitation`：该间隔内的预期降水量。
+- `precipitation_probability`：降水的可能性，从 0 到 100。
+- `temperature`：预期温度。
+- `dew_point`：预期露点。
+- `humidity`：预期相对湿度，以百分比表示。
+- `wind_bearing`：预期风向，以度为单位。
+- `wind_speed`：预期风速。
 
-Values use the units of the weather entity, the same as `weather.get_forecasts`. The `precipitation` value is not rounded, because the amounts in short intervals can be very small. A field is left out when Tomorrow.io doesn't provide a value for it, and the list is empty when no nowcast data is available yet.
+数值使用天气实体的单位，与 `weather.get_forecasts` 相同。`precipitation` 值不会四舍五入，因为短间隔内的降水量可能非常小。当 Tomorrow.io 未提供某个字段的值时，该字段会被省略；当尚无临近预报数据时，列表为空。
 
-A shortened example response looks like this:
+一个简化的响应示例如下：
 
 ```yaml
 weather.home_daily:
@@ -92,27 +92,27 @@ weather.home_daily:
       wind_speed: 13.7
 ```
 
-## Good to know
+## 温馨提示
 
-- Each entry covers one interval of the configured length, starting at its `datetime`.
-- Precipitation amounts are per interval, not per hour. To get the total for a period, add up the amounts of its intervals.
-- Changing the interval length reloads the integration, which fetches new data.
+- 每个条目覆盖一个所配置长度的间隔，从其 `datetime` 开始。
+- 降水量是每个间隔的量，而不是每小时。要获取某个时间段的总降水量，请将该时间段内各间隔的降水量相加。
+- 更改间隔长度会重新加载集成，从而获取新数据。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Get a heads-up before rain starts
+### 自动化：在下雨前获得提醒
 
-Check the nowcast every 5 minutes, and send a notification when rain is expected to start within the next half hour. It stays quiet while it is already raining, so you only hear about it before it starts. Because the action doesn't use any API requests, checking this often costs nothing.
+每 5 分钟检查一次临近预报，当预计未来半小时内会下雨时发送通知。如果已经在下雨，则保持安静，因此您只会在雨开始前收到提醒。由于此动作不使用任何 API 请求，频繁检查不会产生任何费用。
 
-- **Trigger**: Time pattern, every 5 minutes
-- **Action**: Tomorrow.io: Get minute forecast
-  - **Target**: Home Daily (`weather.home_daily`)
-  - **Response variable**: `nowcast`
-- **Condition**: Template, no rain is falling now and rain is expected within 30 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式，每 5 分钟
+- **动作**：Tomorrow.io: Get minute forecast
+  - **目标**：Home Daily（`weather.home_daily`）
+  - **响应变量**：`nowcast`
+- **条件**：模板，当前没有下雨且预计 30 分钟内会下雨
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a heads-up before rain starts" %}
 

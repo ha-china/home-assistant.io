@@ -1,36 +1,36 @@
 ---
-title: "Set watering time"
+title: "设置浇水时间"
 action: wilight.set_watering_time
 domain: wilight
-description: "Sets how long a WiLight watering switch stays on."
+description: "设置 WiLight 浇水开关保持开启的时长。"
 ---
 
-Use this action to set how long a WiLight irrigation watering switch stays on.
+使用此动作设置 WiLight 灌溉浇水开关保持开启的时长。
 
 {% include actions/ui_header.md %}
 
-To set the watering time from an automation or a script:
+要在自动化或脚本中设置浇水时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the WiLight watering switch.
-6. From the actions shown for that target, under **WiLight**, select **Set watering time**.
-7. Enter the watering duration.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 WiLight 浇水开关。
+6. 在该目标显示的动作中，在 **WiLight** 下，选择 **设置浇水时间**。
+7. 输入浇水时长。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Duration:
-  description: The watering duration in seconds. The value must be from 1 through 1800.
+  description: 浇水时长（以秒为单位）。取值必须在 1 到 1800 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wilight.set_watering_time`. A basic example looks like this:
+在 YAML 中，此动作引用为 `wilight.set_watering_time`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,22 +41,22 @@ action: |
     watering_time: 30
 {% endexample %}
 
-This sets the watering time for `switch.irrigation_watering` to 30 seconds.
+这会将 `switch.irrigation_watering` 的浇水时间设置为 30 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 watering_time:
-  description: The watering duration in seconds. The value must be from 1 through 1800.
+  description: 浇水时长（以秒为单位）。取值必须在 1 到 1800 之间。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="switch" %}
 
-## Good to know
+## 了解更多
 
-This action works with WiLight watering switch entities. The watering switch also supports standard switch actions, such as turn on and turn off.
+此动作适用于 WiLight 浇水开关实体。浇水开关还支持标准开关动作，例如打开和关闭。
 
 {% include actions/stuck.md %}
 

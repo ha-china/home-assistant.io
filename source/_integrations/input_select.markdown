@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate the input select integration into Home Assistant.
+description: 关于如何将 input select 集成接入 Home Assistant 的说明。
 ha_release: 0.13
 ha_domain: input_select
 ---
 
-The **Input select** {% term integration %} lets you create a dropdown {% term helper %}: an entity that stores one value chosen from a list of options you define. Because the value is not tied to a physical device, you can use it as a selectable setting for your automations, scripts, and dashboards. For example, you can create a dropdown helper to pick who cooks today, choose a thermostat mode, or select a house scene.
+**Input select**（输入选择）{% term integration %} 集成可让你创建一个下拉列表 {% term helper %}：一个存储从你定义的选项列表中所选值的实体（entity）。由于该值不与物理设备绑定，你可以将它作为自动化、脚本和仪表盘的可选设置使用。例如，你可以创建一个下拉列表辅助元素来选择今天谁做饭、选择恒温器模式，或选择一个家居场景。
 
-On a dashboard, a dropdown helper appears as a dropdown menu you can select from. Each time you select a new option, Home Assistant records a new {% term state %}, which you can use as a trigger or a condition in your automations. Your automations and scripts can also change the selected option, which makes a dropdown helper a convenient way to share a setting between the UI and your automations.
+在仪表盘上，下拉列表辅助元素会显示为一个可供选择的下拉菜单。每次你选择一个新选项时，Home Assistant 都会记录一个新的 {% term state %}，你可以将其用作自动化中的触发器（trigger）或条件（condition）。你的自动化和脚本也可以更改所选选项，这使得下拉列表辅助元素成为在 UI 和自动化之间共享设置的一种便捷方式。
 
-## Creating a dropdown helper
+## 创建下拉列表辅助元素
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, and select **Create helper**.
-2. Select **{% my config_flow_start domain="input_select" title="Dropdown" %}**.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，然后选择 **创建辅助元素**。
+2. 选择 **{% my config_flow_start domain="input_select" title="下拉列表" %}**。
 
-Input selects can also be configured via {% term "`configuration.yaml`" %}:
+输入选择也可以通过 {% term "`configuration.yaml`" %} 进行配置：
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,40 +34,40 @@ input_select:
 
 {% configuration %}
   input_select:
-    description: Alias for the input. Multiple entries are allowed.
+    description: 输入的别名。允许多个条目。
     required: true
     type: map
     keys:
       options:
-        description: List of options to choose from.
+        description: 可供选择的选项列表。
         required: true
         type: list
       name:
-        description: Friendly name of the input.
+        description: 输入的友好名称。
         required: false
         type: string
       initial:
-        description: Initial value when Home Assistant starts.
+        description: Home Assistant 启动时的初始值。
         required: false
         type: map
-        default: First element of options
+        default: options 的第一个元素
       icon:
-        description: Icon to display in front of the input element in the frontend.
+        description: 在前端中显示在输入元素前面的图标。
         required: false
         type: icon
 {% endconfiguration %}
 
 {% note %}
-Because YAML defines [booleans](https://yaml.org/type/bool.html) as equivalent, any variations of 'On', 'Yes', 'Y', 'Off', 'No', or 'N'  (regardless of case) used as option names will be replaced by True and False unless they are defined in quotation marks.
+由于 YAML 将[布尔值](https://yaml.org/type/bool.html)定义为等价，任何用作选项名称的 'On'、'Yes'、'Y'、'Off'、'No' 或 'N' 的变体（不区分大小写）都将被替换为 True 和 False，除非它们用引号定义。
 {% endnote %}
 
-## Restore state
+## 恢复状态
 
-If you set a valid value for `initial` this integration will start with the state set to that value. Otherwise, it will restore the state it had before Home Assistant stopping.
+如果你为 `initial` 设置了一个有效值，此集成将以该值作为状态启动。否则，它将恢复 Home Assistant 停止前的状态。
 
-## Scenes
+## 场景
 
-Specifying a target option in a [Scene](/integrations/scene/) is simple:
+在[场景（Scene）](/integrations/scene/)中指定目标选项非常简单：
 
 ```yaml
 # Example configuration.yaml entry
@@ -77,7 +77,7 @@ scene:
       input_select.who_cooks: Paulus
 ```
 
-The list of options can also be set in a [Scene](/integrations/scene). In that case, you also need to specify what the new state will be.
+选项列表也可以在[场景（Scene）](/integrations/scene)中设置。在这种情况下，你还需要指定新的状态是什么。
 
 ```yaml
 # Example configuration.yaml entry
@@ -98,9 +98,9 @@ scene:
 
 {% include integrations/actions.md %}
 
-## Automation examples
+## 自动化示例
 
-The following example shows the usage of the `input_select.select_option` action in an automation:
+以下示例展示了在自动化中使用 `input_select.select_option` 动作：
 
 ```yaml
 # Example configuration.yaml entry
@@ -117,7 +117,7 @@ automation:
           option: "Paulus"
 ```
 
-To dynamically set the `input_select` options you can call `input_select.set_options` in an automation:
+要动态设置 `input_select` 的选项，你可以在自动化中调用 `input_select.set_options`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -134,7 +134,7 @@ automation:
           options: ["Item A", "Item B", "Item C"]
 ```
 
-Example of `input_select` being used in a bidirectional manner, both being set by and controlled by an MQTT action in an automation.
+以双向方式使用 `input_select` 的示例，即在自动化中既被 MQTT 动作设置，又控制 MQTT 动作。
 
 ```yaml
 # Example configuration.yaml entry using 'input_select' in an action in an automation
@@ -179,20 +179,20 @@ input_select:
         payload: "{{ states('input_select.thermostat_mode') }}"
 ```
 
-## Troubleshooting
+## 故障排除
 
-### The Dropdown helper option is missing from the user interface
+### 用户界面中缺少下拉列表辅助元素选项
 
-#### Symptom
+#### 症状
 
-When you go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} to add a helper, the **Dropdown** option is not listed.
+当你前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %} 添加辅助元素时，列表中没有 **下拉列表** 选项。
 
-#### Description
+#### 说明
 
-Dropdown helpers are provided through [`default_config:`](/integrations/default_config/), which is part of your {% term "`configuration.yaml`" %} by default. If you removed `default_config:`, the option is no longer available.
+下拉列表辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认是你的 {% term "`configuration.yaml`" %} 的一部分。如果你移除了 `default_config:`，该选项将不再可用。
 
-#### Resolution
+#### 解决方法
 
-1. Add `input_select:` to your {% term "`configuration.yaml`" %}.
-2. Restart Home Assistant.
-3. After the restart, create your dropdown helpers from the user interface.
+1. 将 `input_select:` 添加到你的 {% term "`configuration.yaml`" %} 中。
+2. 重启 Home Assistant。
+3. 重启后，从用户界面创建你的下拉列表辅助元素。

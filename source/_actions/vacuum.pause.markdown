@@ -1,23 +1,23 @@
 ---
-title: "Pause vacuum cleaner"
+title: "暂停吸尘器"
 action: vacuum.pause
 domain: vacuum
-description: "Pauses the current cleaning task on a vacuum."
+description: "暂停吸尘器上当前的清扫任务。"
 ---
 
-The **Pause vacuum cleaner** action instructs your vacuum to pause its current operation.
+**暂停吸尘器**（Pause vacuum cleaner）动作会让您的吸尘器暂停当前的操作。
 
-Use it when you need the robot to stop temporarily without ending the run, like during a phone call, while someone is sleeping, or when the doorbell rings.
+当您需要机器人临时停止而不结束本次清扫时可以使用它，例如在接电话时、有人睡觉时，或者门铃响起时。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. In **Add action**, search for **Pause vacuum cleaner**.
-4. Choose the vacuum, area, or device to pause.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开或创建一个自动化。
+3. 在 **Add action** 中搜索 **Pause vacuum cleaner**。
+4. 选择要暂停的吸尘器、区域或设备。
+5. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
@@ -28,11 +28,11 @@ action: |
     entity_id: vacuum.downstairs
 {% endexample %}
 
-This pauses `vacuum.downstairs`.
+这将暂停 `vacuum.downstairs`。
 
-The `entity_id` target is optional. If omitted, all connected vacuums will pause.
+`entity_id` 目标是可选的。如果省略，所有已连接的吸尘器都将暂停。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
@@ -43,23 +43,23 @@ target:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Some vacuums may not support pausing if they are not currently cleaning.
+- 某些吸尘器在当前未进行清扫时可能不支持暂停。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: pause cleaning when the doorbell rings
+### 自动化：门铃响起时暂停清扫
 
-If the vacuum is running near the front door, a visitor can be hard to hear. This automation pauses the robot when the doorbell is pressed.
+如果吸尘器正在前门附近运行，访客的声音可能很难听到。此自动化会在门铃被按下时暂停机器人。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: Pause vacuum cleaner
-  - **Target**: Hallway vacuum
+- **触发器**：状态改变
+  - **实体**：门铃传感器
+  - **To**：On
+- **动作**：暂停吸尘器
+  - **目标**：走廊吸尘器
 
 {% details "YAML example for pausing a vacuum on doorbell press" %}
 

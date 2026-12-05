@@ -1,55 +1,55 @@
 ---
-title: "Host reboot required"
+title: "需要重启主机"
 trigger: homeassistant.host_reboot_required
 domain: homeassistant
-description: "Triggers when the host needs a reboot to apply installed updates or changed settings."
+description: "当主机需要重启以应用已安装的更新或更改的设置时触发。"
 related_triggers:
   - homeassistant.restart_required
 ---
 
-The **Host reboot required** trigger fires when the system Home Assistant runs on needs a reboot, for example after an update of Home Assistant OS. This is only available on Home Assistant OS.
+当 Home Assistant 运行所在的系统需要重启时，**需要重启主机**（Host reboot required）触发器就会触发，例如在 Home Assistant OS 更新之后。此触发器仅在 Home Assistant OS 上可用。
 
-Use it to know about it without opening Home Assistant, for example to send a notification to your phone, so you can reboot at a moment that suits you.
+使用它可以在不打开 Home Assistant 的情况下了解这一情况，例如向手机发送通知，以便您在合适的时间重启。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Host reboot required**.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Host reboot required**。
+5. 选择 **Save**。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `homeassistant.host_reboot_required`. It has no options:
+在 YAML 中，此触发器写作 `homeassistant.host_reboot_required`。它没有任何选项：
 
 {% example %}
 trigger: |
   trigger: homeassistant.host_reboot_required
 {% endexample %}
 
-## Good to know
+## 背景知识
 
-- This trigger only fires on Home Assistant OS. On other installation types, Home Assistant does not manage the host, so it never needs a reboot.
-- The reboot stays pending until the host reboots, also when you restart Home Assistant in the meantime.
-- If a reboot was already pending when the automation was turned on, the trigger does not fire for it. To check for a pending reboot, use the [Host reboot required](/conditions/homeassistant.host_reboot_required/) condition.
-- A reboot restarts Home Assistant as well, so a pending reboot also takes care of a pending [restart](/triggers/homeassistant.restart_required/).
+- 此触发器仅在 Home Assistant OS 上触发。在其他安装类型上，Home Assistant 不管理主机，因此永远不需要重启。
+- 重启会一直保持待处理状态，直到主机重启为止，即使在此期间您重启了 Home Assistant 也是如此。
+- 如果在自动化开启时重启已经处于待处理状态，触发器不会为此触发。要检查是否有待处理的重启，请使用[需要重启主机](/conditions/homeassistant.host_reboot_required/)条件。
+- 重启也会重启 Home Assistant，因此待处理的重启也会处理待处理的[重启](/triggers/homeassistant.restart_required/)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the next update that needs a reboot, or temporarily switch to a trigger you can control while you build the rest of the automation.
+此触发器没有可以更改的目标实体。要测试它，请等待下一次需要重启的更新，或者在构建自动化的其余部分时，暂时切换到您可以控制的触发器。
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when a reboot is needed
+### 自动化：需要重启时通知
 
-When the host needs a reboot, send a notification.
+当主机需要重启时，发送一条通知。
 
-- **Trigger**: Host reboot required
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Host reboot required
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for a reboot notification" %}
 

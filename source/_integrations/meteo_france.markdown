@@ -1,67 +1,67 @@
 ---
-description: Instructions on how to integrate Météo-France within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Météo-France 的说明。
 ha_release: 0.89
 ha_domain: meteo_france
 ---
 
-The **Météo-France** {% term integration %} uses the meteorological data from [Météo-France](https://meteofrance.com/) to provide weather forecasts for any location in the world, with a focus on France. You can add one or more locations.
+**Météo-France** {% term integration %} 集成使用来自 [Météo-France](https://meteofrance.com/) 的气象数据，为世界上任何地点提供天气预报，重点关注法国。您可以添加一个或多个地点。
 
-For each location, it provides a weather entity with the current conditions and the forecasts, and sensors for the current weather, the rain expected within the next hour and the weather alerts of the department.
+对于每个地点，它会提供一个包含当前状况和预报的天气实体，以及用于当前天气、未来一小时内预计降雨和省份天气警报的传感器。
 
-## Use cases
+## 使用场景
 
-- Get notified when Météo-France raises an orange or red weather alert for your department.
-- Close the shutters or bring in the garden furniture before strong wind.
-- Skip watering the garden when rain is expected within the hour.
-- Show the forecast for your home or your holiday location on a dashboard.
+- 当 Météo-France 为您所在的省份发布橙色或红色天气警报时收到通知。
+- 在强风来临前关闭百叶窗或收起花园家具。
+- 当一小时内预计有雨时，跳过给花园浇水。
+- 在仪表盘上显示您家或度假地点的天气预报。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 City:
-  description: "Postal code or city name of the location you want weather forecasts for. Postal codes are only supported in France. If several cities match your search, choose the right one from the list."
+  description: "您想要天气预报的地点的邮政编码或城市名称。仅支持法国的邮政编码。如果多个城市与您的搜索匹配，请从列表中选择正确的一个。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Weather
+### 天气
 
-The weather entity shows the current conditions and provides daily and hourly forecasts. Use it with the [weather forecast card](/dashboards/weather-forecast/) or the [`weather.get_forecasts`](/actions/weather.get_forecasts/) action.
+天气实体显示当前状况，并提供每日和每小时的预报。可将其与[天气预报卡片](/dashboards/weather-forecast/)或 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作一起使用。
 
-### Sensors
+### 传感器
 
-The following sensors are created for each location:
+为每个地点创建以下传感器：
 
-|Entity|Description|Enabled by default|
+|实体|描述|默认启用|
 |------|-----------|------------------|
-|`cloud`|The current cloud cover in %|Yes|
-|`daily_original_condition`|The weather condition of the day, as described by Météo-France|No|
-|`freeze_chance`|Probability of temperature below 0°C in the following hours|Yes|
-|`humidity`|The current humidity in %|Yes|
-|`next_rain`|Date and time of the next rain if expected within the next hour|Yes|
-|`original_condition`|The current weather condition, as described by Météo-France|No|
-|`precipitation`|Precipitation expected for the day in mm|Yes|
-|`pressure`|The current pressure in hPa|No|
-|`rain_chance`|Probability of rain in the following hours|Yes|
-|`snow_chance`|Probability of snow in the following hours|Yes|
-|`temperature`|The current temperature in °C|No|
-|`uv`|The UV index of the day|Yes|
-|`weather_alert`|Weather alert level of the department ([see below](#about-the-weather_alert-sensor))|Yes|
-|`wind_gust`|The current wind gust speed in km/h|No|
-|`wind_speed`|The current wind speed in km/h|No|
+|`cloud`|当前云量（%）|是|
+|`daily_original_condition`|当天的天气状况，由 Météo-France 描述|否|
+|`freeze_chance`|未来几小时气温低于 0°C 的概率|是|
+|`humidity`|当前湿度（%）|是|
+|`next_rain`|如果预计在未来一小时内降雨，则为下次降雨的日期和时间|是|
+|`original_condition`|当前天气状况，由 Météo-France 描述|否|
+|`precipitation`|当天预计的降水量（毫米）|是|
+|`pressure`|当前气压（百帕）|否|
+|`rain_chance`|未来几小时降雨的概率|是|
+|`snow_chance`|未来几小时降雪的概率|是|
+|`temperature`|当前温度（°C）|否|
+|`uv`|当天的紫外线指数|是|
+|`weather_alert`|省份的天气警报级别（[见下文](#about-the-weather_alert-sensor)）|是|
+|`wind_gust`|当前阵风风速（公里/小时）|否|
+|`wind_speed`|当前风速（公里/小时）|否|
 
-The sensors disabled by default show values that the weather entity already provides. To use them, [enable them](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+默认禁用的传感器显示的值是天气实体已经提供的。要使用它们，请[启用它们](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-#### About the `next_rain` sensor
+#### 关于 `next_rain` 传感器
 
-The attributes give the type of rain expected for the next hour, by intervals of 5 to 10 minutes:
+属性给出了未来一小时内预计的降雨类型，以 5 到 10 分钟为间隔：
 
-- `forecast_time_ref`: the start of the forecast, as a UTC timestamp in ISO format.
-- `1_hour_forecast`: the type of rain for each interval.
+- `forecast_time_ref`：预报的开始时间，为 ISO 格式的 UTC 时间戳。
+- `1_hour_forecast`：每个时间间隔的降雨类型。
 
-The types of rain come from Météo-France and are in French. Values seen so far are `Temps sec`, `Pluie faible`, `Pluie modérée` and `Pluie forte`.
+降雨类型来自 Météo-France，为法语。迄今为止看到的值有 `Temps sec`、`Pluie faible`、`Pluie modérée` 和 `Pluie forte`。
 
-Example:
+示例：
 
 ```yaml
 forecast_time_ref: '2020-08-20T19:25:00+00:00'
@@ -77,35 +77,35 @@ forecast_time_ref: '2020-08-20T19:25:00+00:00'
   55 min: Pluie modérée
 ```
 
-#### About the `weather_alert` sensor
+#### 关于 `weather_alert` 传感器
 
-The state is the highest alert level for the department of the city: `green`, `yellow`, `orange` or `red`. Home Assistant shows it in your language. The attributes give the alert level for each type of weather event, such as wind, rain or thunderstorms. They come from Météo-France and are in French.
+状态是该城市所在省份的最高警报级别：`green`、`yellow`、`orange` 或 `red`。Home Assistant 会以您的语言显示它。属性给出了每种天气事件（如风、雨或雷暴）的警报级别。它们来自 Météo-France，为法语。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Météo-France for new data:
+该集成 {% term polling polls %} Météo-France 获取新数据：
 
-- Forecasts and current conditions: every 15 minutes.
-- Rain within the next hour: every 5 minutes.
-- Weather alerts: every 15 minutes.
+- 预报和当前状况：每 15 分钟一次。
+- 未来一小时内降雨：每 5 分钟一次。
+- 天气警报：每 15 分钟一次。
 
-## Météo-France automation examples
+## Météo-France 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-The examples below use the entities of a location named Paris. Replace them with your own.
+以下示例使用名为 Paris 的地点的实体。请将它们替换为您自己的实体。
 
-### Automation: Notify on orange or red weather alerts
+### 自动化：在橙色或红色天气警报时通知
 
-This automation sends a notification when your department's weather alert turns orange or red.
+当您所在省份的天气警报变为橙色或红色时，此自动化会发送通知。
 
-- **Trigger**: State changed
-  - **Entity**: Paris Weather alert
-  - **To**: Orange, Red
-- **Action**: Send a notification message
-  - **Message**: `Météo-France weather alert: {{ state_translated('sensor.paris_weather_alert') }}`
+- **触发器**：状态改变
+  - **实体**：Paris Weather alert
+  - **到**：Orange、Red
+- **动作**：发送通知消息
+  - **消息**：`Météo-France weather alert: {{ state_translated('sensor.paris_weather_alert') }}`
 
-{% details "YAML example for weather alert notifications" %}
+{% details "天气警报通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -124,9 +124,9 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when rain is expected within the hour
+### 自动化：当预计一小时内降雨时通知
 
-{% details "YAML example for rain notifications" %}
+{% details "降雨通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -144,30 +144,30 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- Weather alerts are only available for metropolitan France and Andorra.
-- Only one city per department provides the weather alert sensor. If you add several cities in the same department, only the first one gets it.
-- The rain forecast for the next hour is only available in the areas covered by Météo-France.
-- The probability sensors are only created when Météo-France provides this data for the location.
-- The weather descriptions, the types of rain and the alert levels of each weather event come from Météo-France and are always in French.
+- 天气警报仅适用于法国本土和安道尔。
+- 每个省份只有一个城市提供天气警报传感器。如果您在同一省份添加多个城市，只有第一个会获得该传感器。
+- 未来一小时的降雨预报仅在 Météo-France 覆盖的区域可用。
+- 概率传感器仅在 Météo-France 为该地点提供此数据时才会创建。
+- 天气描述、降雨类型和每种天气事件的警报级别来自 Météo-France，始终为法语。
 
-## Troubleshooting
+## 故障排除
 
-### The city search returns no result
+### 城市搜索无结果
 
-Try the postal code instead of the city name, or the name of a nearby city. Postal codes are only supported in France.
+请尝试使用邮政编码代替城市名称，或使用附近城市的名称。仅支持法国的邮政编码。
 
-### The weather alert sensor is missing
+### 缺少天气警报传感器
 
-The city is outside metropolitan France and Andorra, or another city in the same department already provides the weather alert sensor.
+该城市位于法国本土和安道尔之外，或者同一省份的另一个城市已经提供了天气警报传感器。
 
-### The rain sensor is missing
+### 缺少降雨传感器
 
-The location is outside the area covered by the rain forecast, or the rain forecast was not available when the integration started. Reload the integration to try again.
+该地点位于降雨预报覆盖区域之外，或者在集成启动时降雨预报不可用。重新加载集成以重试。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

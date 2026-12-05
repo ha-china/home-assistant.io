@@ -1,0 +1,7 @@
+source/_template_functions/config_entry_attr.markdown
+source/_template_functions/first.markdown
+source/_template_functions/items.markdown
+source/_template_functions/join.markdown
+source/_template_functions/label_description.markdown
+source/_template_functions/label_name.markdown
+source/_template_functions/map.markdown

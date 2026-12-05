@@ -1,58 +1,58 @@
 ---
-description: Instructions on how to integrate a Loqed Touch Smart Lock
+description: 有关如何集成 LOQED Touch 智能锁的说明
 ha_release: 2023.7
 ha_domain: loqed
 ---
 
-Integrate your [LOQED Touch Smart Lock](https://www.loqed.com) with Home Assistant. The lock instantly notifies Home Assistant of a lock state change and you can change the lock state yourself.
+将您的 [LOQED Touch 智能锁](https://www.loqed.com)与 Home Assistant 集成。锁具会立即将锁状态变化通知 Home Assistant，您也可以自行更改锁的状态。
 
-## Features
+## 功能
 
-This integration supports:
+此集成支持：
 
-- Send real-time status changes of the lock (open, unlock, lock)
-- Change the lock state (open, unlock, lock).
-  - Only if your lock has a fixed knob on the outside of your door, you can use the “open” lock state. If you do not have this (thus you have a handle on the outside of your door that you can push down), this command will behave as if the unlock command is sent.
+- 实时发送锁的状态变化（打开、解锁、上锁）
+- 更改锁的状态（打开、解锁、上锁）。
+  - 仅当您的锁在门外侧装有固定旋钮时，才能使用“打开”锁状态。如果没有（即门外侧是可以按下的把手），此命令将表现为发送了解锁命令。
 
-## Prerequisites
+## 前提条件
 
-On the [LOQED personal access token website](https://integrations.loqed.com/personal-access-tokens), please follow the following steps:
+在 [LOQED 个人访问令牌网站](https://integrations.loqed.com/personal-access-tokens)上，请按照以下步骤操作：
 
 {% details "Generate access token" %}
 
-1. Log in with your LOQED App email address (you need to be an admin).
-2. Select **Create**.
-3. Give your personal access token a name (this will not be used further on, but we recommend something like "Home Assistant" to recognize it as used by Home Assistant).
-4. Select **Save**.
-5. Store the access token somewhere you can easily copy/paste from, as you'll need them in the next steps (and it will only be shown once). Note: that you can use this token for setting up multiple locks.
+1. 使用您的 LOQED App 电子邮件地址登录（您需要是管理员）。
+2. 选择 **Create**。
+3. 为您的个人访问令牌命名（之后不会再用到，但建议使用类似“Home Assistant”的名称，以便识别它是被 Home Assistant 使用的）。
+4. 选择 **Save**。
+5. 将访问令牌保存在便于复制/粘贴的地方，因为您在后续步骤中会用到它（且它只会显示一次）。注意：您可以使用此令牌设置多把锁。
    {% enddetails %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API token:
-  description: "The LOQED personal access token you created in the previous step. You can use the same token for several locks."
+  description: "您在上一步中创建的 LOQED 个人访问令牌。您可以将同一令牌用于多把锁。"
 Lock:
-  description: "The lock to add. You are only asked for this during manual setup when your LOQED account contains more than one lock. With a single lock, it is selected automatically."
+  description: "要添加的锁。仅当您的 LOQED 账户中包含多把锁时，才会在手动设置时询问此项。只有一把锁时，会自动选择。"
 {% endconfiguration_basic %}
 
-Home Assistant should automatically detect your lock when your Home Assistant runs on the same network as your lock. In that case, you only need to provide the API token when configuring the integration.
+当您的 Home Assistant 与锁处于同一网络时，Home Assistant 应会自动检测到您的锁。在这种情况下，配置集成时只需提供 API 令牌。
 
-You can also set up a lock manually when for some reason, it is not automatically detected. In that case, you provide the API token from the previous step. If your LOQED account contains more than one lock, you then select the lock you want to add from a list.
+如果由于某些原因未自动检测到锁，您也可以手动设置。在这种情况下，您需要提供上一步中的 API 令牌。如果您的 LOQED 账户中包含多把锁，则需要从列表中选择要添加的锁。
 
-## Actions
+## 动作
 
-Please see the default [lock integration page](/integrations/lock/) for the actions available for the lock.
+有关锁可用的动作，请参阅默认的[锁集成页面](/integrations/lock/)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. Removing it also removes the webhook that Home Assistant registered on your lock.
+此集成遵循标准的集成移除流程。移除它也会移除 Home Assistant 在您的锁上注册的 webhook。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, you can also delete the personal access token you created for it. If you use the same token for other locks in Home Assistant, keep it until you have removed all of them.
+移除集成后，您还可以删除为其创建的个人访问令牌。如果您在 Home Assistant 中将同一令牌用于其他锁，请保留它，直到您已移除所有使用该令牌的锁。
 
-On the [LOQED personal access token website](https://integrations.loqed.com/personal-access-tokens), follow these steps:
+在 [LOQED 个人访问令牌网站](https://integrations.loqed.com/personal-access-tokens)上，按照以下步骤操作：
 
-1. Log in with your LOQED App email address (you need to be an admin).
-2. Select **delete** next to the personal access token you used when creating this integration.
+1. 使用您的 LOQED App 电子邮件地址登录（您需要是管理员）。
+2. 在创建此集成时使用的个人访问令牌旁边选择 **delete**。

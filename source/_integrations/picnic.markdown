@@ -1,42 +1,42 @@
 ---
-description: How to set up and use the Picnic integration in Home Assistant.
+description: 如何在 Home Assistant 中设置和使用 Picnic 集成。
 ha_release: 2021.5
 ha_domain: picnic
 ---
 
-The **Picnic** {% term integration %} allows one to get information from [Picnic](https://picnic.app) about orders, deliveries and cart content.
+**Picnic** {% term integration %} 允许用户从 [Picnic](https://picnic.app) 获取有关订单、配送和购物车内容的信息。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-This integration provides the following sensors. Some sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) when adding the integration.
+此集成提供以下传感器。添加集成时，部分传感器默认处于[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-| Name                           | Description                                                                                                                                         |
+| 名称                           | 描述                                                                                                                                         |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cart items count               | The amount of different products currently in the cart.                                                                                             |
-| Cart total price               | The total price for products currently in the cart.                                                                                                 |
-| Selected slot start            | Start of the selected delivery slot, `unknown` if none is selected.                                                                             |
-| Selected slot end              | End of the selected delivery slot, `unknown` if none is selected.                                                                               |
-| Selected slot max order time   | Maximum time it's still possible to place an order for the selected delivery slot, `unknown` if none is selected.                               |
-| Selected slot min order value  | The minimum order value needed to be able to place an order for the selected delivery window slot, `unknown` if none is selected.               |
-| Last order slot start          | Start of the last placed order's delivery slot                                                                                                      |
-| Last order slot end            | End of the last placed order's delivery slot                                                                                                        |
-| Last order status              | Status of the last order, either `CURRENT`, `CANCELLED` or `COMPLETED`. Will only transition to `COMPLETED` after the invoice email has been sent.  |
-| Last order max order time      | Maximum time it is/was still possible to add products to the last order. |
-| Last order delivery time       | The delivery time of the last order, `unavailable` if not yet delivered. |
-| Last order total price         | The total price of the last order. |
-| Next delivery ETA start        | Start of the ETA window of the next delivery, will get more precise if the driver is underway. |
-| Next delivery ETA end          | End of the ETA window of the next delivery. |
-| Estimated arrival of next delivery | Precise estimated arrival time of the next delivery, based on the live position of the delivery vehicle. Only available shortly before the delivery, `unknown` otherwise. |
-| Next delivery slot start       | Start of the next delivery's delivery slot. |
-| Next delivery slot end         | End of the next delivery's delivery slot. |
+| 购物车商品数量               | 当前购物车中不同产品的数量。                                                                                             |
+| 购物车总价               | 当前购物车中产品的总价。                                                                                                 |
+| 所选时段开始            | 所选配送时段的开始时间；如果未选择任何时段，则为 `unknown`。                                                                             |
+| 所选时段结束              | 所选配送时段的结束时间；如果未选择任何时段，则为 `unknown`。                                                                               |
+| 所选时段最晚下单时间   | 仍可为所选配送时段下单的最晚时间；如果未选择任何时段，则为 `unknown`。                               |
+| 所选时段最低订单金额  | 要为所选配送时段下单所需的最低订单金额；如果未选择任何时段，则为 `unknown`。               |
+| 上次订单时段开始          | 上次已下订单的配送时段开始时间                                                                                                      |
+| 上次订单时段结束            | 上次已下订单的配送时段结束时间                                                                                                        |
+| 上次订单状态              | 上次订单的状态，为 `CURRENT`、`CANCELLED` 或 `COMPLETED`。只有在发票邮件发送后才会变为 `COMPLETED`。  |
+| 上次订单最晚下单时间      | 仍可/曾可为上次订单添加产品的最晚时间。 |
+| 上次订单配送时间       | 上次订单的配送时间；如果尚未配送，则为 `unavailable`。 |
+| 上次订单总价         | 上次订单的总价。 |
+| 下次配送预计到达开始        | 下次配送预计到达时间窗口的开始；如果司机已在途中，会变得更精确。 |
+| 下次配送预计到达结束          | 下次配送预计到达时间窗口的结束。 |
+| 下次配送预计到达时间 | 根据配送车辆的实时位置得出的下次配送精确预计到达时间。仅在配送前不久可用，否则为 `unknown`。 |
+| 下次配送时段开始       | 下次配送的配送时段开始时间。 |
+| 下次配送时段结束         | 下次配送的配送时段结束时间。 |
 
 
- ## Shopping cart
+ ## 购物车
 
-This integration provides a list containing the content of your shopping cart. This list is provided as a [to-do list](/integrations/todo/) and can also be found in the to-do list dashboard in the main sidebar of your Home Assistant instance.
+此集成提供一个包含购物车内容的列表。该列表以[待办事项列表](/integrations/todo/)的形式提供，也可在 Home Assistant 实例主侧边栏的待办事项列表仪表盘中找到。
 
-You can add products to your shopping cart by entering a name in the **Add item** field. Just like with the [Add a product to the cart](/actions/picnic.add_product/) action, Picnic searches for the product and adds the first result to your cart.
+你可以通过在 **添加项目** 字段中输入名称来将产品添加到购物车。与[将产品添加到购物车](/actions/picnic.add_product/)动作一样，Picnic 会搜索该产品并将第一个结果添加到你的购物车。
 
 {% include integrations/actions.md %}

@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate QR Code Recognition into Home Assistant.
+description: 如何将 QR Code 识别集成到 Home Assistant 的说明。
 ha_release: 0.87
 ha_domain: qrcode
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **QR Code** {% term integration %} enables QR code recognition from cameras.
+**QR Code** {% term integration %} 集成支持从摄像头识别二维码。
 
-To get this running, please install `zbar-tools` (Ubuntu 18.04)
+要使其运行，请安装 `zbar-tools`（Ubuntu 18.04）
 
-## Configuration
+## 配置
 
-To enable this, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此功能，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,23 +26,23 @@ image_processing:
 
 {% configuration %}
 source:
-  description: List of image sources.
+  description: 图像来源列表。
   required: true
   type: list
   keys:
     entity_id:
-      description: A camera entity id to get picture from.
+      description: 用于获取图片的摄像头实体（entity）ID。
       required: true
       type: string
     name:
-      description: This parameter allows you to override the name of your `image_processing` entity.
+      description: 此参数允许您覆盖 `image_processing` 实体的名称。
       required: false
       type: string
 {% endconfiguration %}
 
-## Basic example
+## 基本示例
 
-An automation using this integration could look like this:
+使用此集成的自动化可能如下所示：
 
 ```yaml
 automation:

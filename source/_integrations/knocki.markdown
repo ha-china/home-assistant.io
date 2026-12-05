@@ -1,50 +1,50 @@
 ---
-description: Instructions on how to set up Knocki devices in Home Assistant.
+description: 在 Home Assistant 中设置 Knocki 设备的说明。
 ha_release: 2024.7
 ha_domain: knocki
 ---
 
-The **Knocki** {% term integration %} allows you to trigger your favorite automations simply by tapping custom patterns (such as triple taps) on ordinary surfaces.
+**Knocki** {% term integration %} 让您只需在普通表面上敲击自定义模式（例如三连击）即可触发您喜爱的自动化。
 
-## Prerequisites
+## 前提条件
 
-- You must have a [Knocki device](https://knocki.com/).
+- 您必须拥有一个 [Knocki 设备](https://knocki.com/)。
 
-- Completed the setup process in the **Knocki** mobile app, as described in steps 1-7 below.
+- 已在 **Knocki** 移动应用中完成设置流程，如下文步骤 1-7 所述。
 
-1. Open the Knocki Mobile App. It’s a free download on [iOS](https://apps.apple.com/app/id1238395440) and [Android](https://play.google.com/store/apps/details?id=com.knocki.mobileapp).
-2. Using the app, log-in or create a new Knocki account.
-3. From the app’s home screen, select a Knocki or [add a Knocki](https://support.knocki.com/hc/articles/12769368448659).
-4. On the app’s device screen, select a gesture or [add a gesture](https://support.knocki.com/hc/articles/360013333634).
-5. Next, select the [add a task](https://support.knocki.com/hc/articles/12920956118291) option.
-6. Scroll down the task menu and select Home Assistant.
-7. Follow the in-app instructions to add the Home Assistant task.
+1. 打开 Knocki 移动应用。可在 [iOS](https://apps.apple.com/app/id1238395440) 和 [Android](https://play.google.com/store/apps/details?id=com.knocki.mobileapp) 上免费下载。
+2. 在应用中登录或创建一个新的 Knocki 账户。
+3. 在应用的主屏幕上，选择一个 Knocki 或[添加一个 Knocki](https://support.knocki.com/hc/articles/12769368448659)。
+4. 在应用的设备屏幕上，选择一个手势或[添加一个手势](https://support.knocki.com/hc/articles/360013333634)。
+5. 接下来，选择[添加任务](https://support.knocki.com/hc/articles/12920956118291)选项。
+6. 向下滚动任务菜单并选择 Home Assistant。
+7. 按照应用内说明添加 Home Assistant 任务。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: "The email address of your Knocki account."
+  description: "您的 Knocki 账户的电子邮箱地址。"
 Password:
-  description: "The password of your Knocki account."
+  description: "您的 Knocki 账户的密码。"
 {% endconfiguration_basic %}
 
-## Automation example
+## 自动化示例
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and in the lower right corner, select  **Create Automation**.
-2. Select **Create new automation**.
-3. Select **Add Trigger**, select **Entity** as the trigger type.
-   - Search for the name of the task (as you named it in the Knocki app). Select the entity with that name appended to it.
-   - Select **State** as the type of entity change.
-4. Select **Add action** and choose whatever action(s) you’d like the automation to trigger.
-5. Finally, test the action by tapping the associated gesture pattern.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，在右下角选择 **Create Automation**。
+2. 选择 **Create new automation**。
+3. 选择 **Add Trigger**，选择 **Entity** 作为触发器类型。
+   - 搜索任务的名称（即您在 Knocki 应用中命名的名称）。选择带有该名称后缀的实体。
+   - 选择 **State** 作为实体变化的类型。
+4. 选择 **Add action** 并选择您希望自动化触发的任意动作。
+5. 最后，通过敲击关联的手势模式来测试该动作。
 
-## Data updates
+## 数据更新
 
-The integration keeps a WebSocket connection to the Knocki cloud, so knocks reach Home Assistant as they happen. It reads your triggers when it starts, and updates the list when you add or delete a trigger in the Knocki app.
+该集成会保持与 Knocki 云端的 WebSocket 连接，因此敲击会在发生时即时传达到 Home Assistant。它会在启动时读取您的触发器，并在您在 Knocki 应用中添加或删除触发器时更新列表。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

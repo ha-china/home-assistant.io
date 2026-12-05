@@ -1,59 +1,59 @@
 ---
-description: How Home Assistant starts in recovery mode when the configuration cannot be loaded.
+description: 当配置无法加载时，Home Assistant 如何以恢复模式启动。
 ha_release: 0.105
 ha_domain: recovery_mode
 related:
   - docs: /docs/troubleshooting_general/
-    title: General troubleshooting
+    title: 常规故障排除
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **Recovery mode** {% term integration %} is an internal integration that Home Assistant activates automatically when, in rare cases, something unexpected prevents it from starting normally. It is a safety net. Home Assistant is designed to handle updates, configuration changes, and day-to-day operation without needing recovery mode, and in practice, you are unlikely to ever see it.
+**恢复模式（Recovery mode）**{% term integration %}是一个内部集成，在极少数情况下，当某些意外情况导致 Home Assistant 无法正常启动时，它会自动激活。它是一道安全网。Home Assistant 的设计使其能够在无需恢复模式的情况下处理更新、配置更改和日常运行，因此在实际使用中，您几乎不太可能见到它。
 
-When it is needed, recovery mode gives you a minimal but working Home Assistant so you can investigate and fix the problem without having to edit files directly on disk.
+当需要时，恢复模式会为您提供一个精简但可正常工作的 Home Assistant，让您可以排查并修复问题，而无需直接编辑磁盘上的文件。
 
-You do not install or configure this integration. Home Assistant starts it for you when needed.
+您无需安装或配置此集成。Home Assistant 会在需要时自动为您启动它。
 
 {% important %}
-Recovery mode does not delete, reset, or modify your configuration, {% term entities %}, or history. Your data is safe. Recovery mode only starts with a minimal set of {% term integrations %} so you can reach the UI and fix whatever went wrong.
+恢复模式不会删除、重置或修改您的配置、{% term entities %}或历史记录。您的数据是安全的。恢复模式仅以最小的一组{% term integrations %}启动，以便您可以访问 UI 并修复出现的问题。
 {% endimportant %}
 
-## When Home Assistant starts in recovery mode
+## Home Assistant 何时以恢复模式启动
 
-Recovery mode is rarely needed. Home Assistant only falls back to it when something unexpected prevents a normal startup, for example:
+恢复模式很少被用到。只有当某些意外情况导致无法正常启动时，Home Assistant 才会回退到恢复模式，例如：
 
-- The {% term "`configuration.yaml`" %} file cannot be parsed because of a YAML syntax error.
-- A manually edited configuration file contains options that are no longer valid.
-- One or more core {% term integrations %}, such as the frontend, fail to load due to an unexpected environmental issue.
-- The configuration storage was corrupted, for example, after a sudden power loss.
+- {% term "`configuration.yaml`" %} 文件因 YAML 语法错误而无法解析。
+- 手动编辑的配置文件包含已失效的选项。
+- 一个或多个核心{% term integrations %}（如前端）由于意外的环境问题而无法加载。
+- 配置存储损坏，例如在突然断电之后。
 
-When recovery mode is active, Home Assistant loads only a minimal set of system {% term integrations %} (such as the frontend, backup, and cloud) and skips all your user-configured {% term integrations %}. You see a **Recovery Mode** notification on the dashboard when you sign in.
+当恢复模式处于活动状态时，Home Assistant 仅加载一组最小的系统{% term integrations %}（如前端、备份和云），并跳过所有用户配置的{% term integrations %}。当您登录时，会在仪表盘上看到一条 **Recovery Mode**（恢复模式）通知。
 
-## What to do when you are in recovery mode
+## 处于恢复模式时该怎么做
 
-1. Open {% my logs title="**Settings** > **System** > **Logs**" %} and look for the error that caused the problem. The log entry usually points at the exact line in {% term "`configuration.yaml`" %} or the {% term integration %} that failed.
-2. Fix the reported issue. This often means:
-   - Correcting a YAML syntax error in {% term "`configuration.yaml`" %}.
-   - Removing or updating a configuration option that was changed. Check the [backward-incompatible changes](/blog/categories/core/) of a recent release if the issue appeared after an update.
-   - Restoring a [backup](/integrations/backup/) from before the problem started.
-3. Restart Home Assistant from {% my general title="**Settings** > **System**" %} by selecting **Restart Home Assistant**, or by rebooting your host.
-4. If Home Assistant starts normally, the issue is resolved. If recovery mode reactivates, the underlying issue is still there. Check the logs again for the current error.
+1. 打开 {% my logs title="**Settings** > **System** > **Logs" %}，查找导致问题的错误。日志条目通常会指向 {% term "`configuration.yaml`" %} 中的确切行，或指出加载失败的{% term integration %}。
+2. 修复报告的问题。这通常意味着：
+   - 修正 {% term "`configuration.yaml`" %} 中的 YAML 语法错误。
+   - 删除或更新已更改的配置选项。如果问题是在更新后出现的，请查看最近版本的[不向后兼容的更改](/blog/categories/core/)。
+   - 恢复问题出现之前的[备份](/integrations/backup/)。
+3. 从 {% my general title="**Settings** > **System**" %} 中选择 **Restart Home Assistant** 重启 Home Assistant，或者重启您的主机。
+4. 如果 Home Assistant 正常启动，则问题已解决。如果恢复模式再次激活，则说明根本问题仍然存在。请再次查看日志以获取当前的错误。
 
 {% tip %}
-If you are unsure how to fix the error, copy the relevant log lines and search the [Home Assistant Community Forum](https://community.home-assistant.io/). Many recovery mode errors, especially after an update, have been reported and solved by other users.
+如果您不确定如何修复该错误，可以复制相关的日志行，并在 [Home Assistant 社区论坛](https://community.home-assistant.io/)中搜索。许多恢复模式错误，尤其是更新后出现的错误，已被其他用户报告并解决。
 {% endtip %}
 
-## Common causes
+## 常见原因
 
-When recovery mode does happen, these are the most common reasons:
+当恢复模式确实发生时，以下是最常见的原因：
 
-- **YAML syntax errors**: incorrect indentation, missing colons, or unmatched quotes in {% term "`configuration.yaml`" %} or any included YAML files.
-- **Missing include files**: an `!include` reference in {% term "`configuration.yaml`" %} points to a file that no longer exists.
-- **Backward-incompatible changes after an update**: a manually configured option was changed or removed in a release. Check the [backward-incompatible changes](/blog/categories/core/) section of the release notes for the version you upgraded to.
-- **Corrupted configuration storage**: it can happen after a sudden power loss during a write.
+- **YAML 语法错误**：{% term "`configuration.yaml`" %} 或任何被包含的 YAML 文件中存在错误的缩进、缺少冒号或引号不匹配。
+- **缺少被包含的文件**：{% term "`configuration.yaml`" %} 中的 `!include` 引用指向一个已不存在的文件。
+- **更新后的不向后兼容更改**：某个手动配置的选项在某个版本中被更改或移除。请查看您升级到版本的发行说明中的[不向后兼容的更改](/blog/categories/core/)部分。
+- **配置存储损坏**：可能在写入过程中突然断电后发生。
 
-## Known limitations
+## 已知的限制
 
-- In recovery mode, your {% term integrations %}, {% term devices %}, {% term automations %}, and {% term "scripts" %} are not active. Recovery mode is only meant for fixing the problem, not for continuing to run Home Assistant.
-- The recovery mode notification disappears as soon as Home Assistant starts normally again.
+- 在恢复模式下，您的{% term integrations %}、{% term devices %}、{% term automations %}和{% term "scripts" %}均未激活。恢复模式仅用于修复问题，而不是用于继续运行 Home Assistant。
+- 一旦 Home Assistant 再次正常启动，恢复模式通知就会消失。

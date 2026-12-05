@@ -1,109 +1,109 @@
 ---
-description: Instructions on how to use ICMP ping checks in Home Assistant.
+description: 有关如何在 Home Assistant 中使用 ICMP ping 检查的说明。
 ha_release: 0.43
 ha_domain: ping
 ---
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensors](#sensors)
-- [Presence detection](#presence-detection)
+- [二元传感器](#binary-sensor)
+- [传感器](#sensors)
+- [存在检测](#presence-detection)
 
 {% include integrations/config_flow.md %}
 
-The setup dialog asks for the following information:
+设置对话框会询问以下信息：
 
 {% configuration_basic %}
-Host:
-  description: The hostname or IP address of the device you want Home Assistant to ping.
+主机:
+  description: 你希望 Home Assistant 执行 ping 的设备的主机名或 IP 地址。
 {% endconfiguration_basic %}
 
-## Adding a device to the integration
+## 向集成添加设备
 
-Before you add a device, give it a stable network address. Use a static IP address or a DHCP reservation in your router for the device you want to ping. If the address changes, Home Assistant keeps checking the old address.
+添加设备之前，请为其分配稳定的网络地址。对于要 ping 的设备，请使用静态 IP 地址或路由器中的 DHCP 保留地址。如果地址发生变化，Home Assistant 会继续检查旧地址。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Add integration**.
-2. Search for and select **Ping**.
-3. Select **Add service**.
-4. In **Host**, enter the hostname or IP address of the device.
-5. Select **Submit**.
-6. Optional: Change the default device name or add the device to an area.
-7. Select **Finish**.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}，然后选择 **添加集成**。
+2. 搜索并选择 **Ping**。
+3. 选择 **添加服务**。
+4. 在 **主机** 中，输入设备的主机名或 IP 地址。
+5. 选择 **提交**。
+6. 可选：更改默认设备名称或将设备添加到区域。
+7. 选择 **完成**。
 
-## Polling interval
+## 轮询间隔
 
-By default, the integration will ping the device every 30 seconds.
-If you wish to do a ping at a different interval, you can disable the automatic refresh in the integration's system options (Enable polling for updates) and create your own automation with your desired frequency.
+默认情况下，该集成每 30 秒 ping 一次设备。
+如果希望以不同的间隔执行 ping，可以在集成的系统选项中禁用自动刷新（启用更新轮询），并创建具有所需频率的自定义自动化。
 
-For more detailed steps on how to define a custom interval, follow the procedure below.
+有关如何定义自定义间隔的详细步骤，请按照以下过程操作。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
-Host:
-  description: The hostname or IP address of the device you want Home Assistant to ping.
-Ping count:
-  description: The number of echo requests to send to the target. The default is 5.
-Consider home:
-  description: The number of seconds the device tracker continues to report the device as home after the last successful ping. The default is 180 seconds (3 minutes). The binary sensor reflects the latest ping check.
+主机:
+  description: 你希望 Home Assistant 执行 ping 的设备的主机名或 IP 地址。
+Ping 次数:
+  description: 要向目标发送的回显请求数量。默认值为 5。
+视为在家:
+  description: 设备追踪器在上次成功 ping 后继续将设备报告为 home 的秒数。默认值为 180 秒（3 分钟）。二元传感器反映最新的 ping 检查结果。
 {% endconfiguration_basic %}
 
-## Binary sensor
+## 二元传感器
 
-The binary sensor sends ICMP echo requests so you can check whether a device (or host at a specific IP address) is reachable and determine the round trip times from your Home Assistant instance to that host.
-This sensor is enabled by default. The default polling interval is 30 seconds.
+二元传感器会发送 ICMP 回显请求，因此你可以检查设备（或特定 IP 地址上的主机）是否可达，并确定从你的 Home Assistant 实例到该主机的往返时间。
+此传感器默认启用。默认轮询间隔为 30 秒。
 
-## Sensors
+## 传感器
 
-The integration exposes the different round trip times milliseconds as entities:
+该集成将不同的往返时间（以毫秒为单位）作为实体公开：
 
-- `Round Trip Time Mean Deviation` - the standard deviation
-- `Round Trip Time Average` - the average round trip time
-- `Round Trip Time Minimum` - the shortest round trip time
-- `Round Trip Time Maximum` - the longest round trip time
-- `Jitter` - the variation in round trip times
-- `Packet loss` - the percentage of missed ICMP replies
+- `Round Trip Time Mean Deviation` - 标准差
+- `Round Trip Time Average` - 平均往返时间
+- `Round Trip Time Minimum` - 最短往返时间
+- `Round Trip Time Maximum` - 最长往返时间
+- `Jitter` - 往返时间的变化量
+- `Packet loss` - 未收到 ICMP 回复的百分比
 
-When the host does not reply at all, `Packet loss` shows 100% and the round trip time and jitter entities become unavailable, since there is nothing to measure. When the host name can't be resolved, all of these entities become unavailable.
+当主机完全不回复时，`Packet loss` 显示 100%，并且往返时间和抖动实体会变为不可用，因为没有什么可测量的。当无法解析主机名时，所有这些实体都会变为不可用。
 
-**These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and can be enabled in the UI if needed.**
+**这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，如有需要，可以在 UI 中启用。**
 
-## Presence detection
+## 存在检测
 
-Use ping presence detection to check whether a device can be reached on your network and use that as a presence signal (for example, `home` or `not_home`). This can help when you want presence detection for a phone, tablet, or other device connected to your home network.
+使用 ping 存在检测来检查设备在你的网络中是否可达，并将其用作存在信号（例如 `home` 或 `not_home`）。当你希望检测连接到家庭网络的手机、平板电脑或其他设备的存在状态时，这会很有帮助。
 
-When you add a device or address to the integration, Home Assistant creates different entities for different uses:
+当你向集成添加设备或地址时，Home Assistant 会为不同用途创建不同的实体：
 
-- The binary sensor is enabled by default and shows whether the device or address is reachable.
-- The device tracker is disabled by default and provides the presence state, such as `home` or `not_home`.
+- 二元传感器默认启用，并显示设备或地址是否可达。
+- 设备追踪器默认禁用，并提供存在状态，例如 `home` 或 `not_home`。
 
-To use ping for presence detection, enable the device tracker entity:
+要将 ping 用于存在检测，请启用设备追踪器实体：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Ping** integration.
-2. Select the device or address you want to track.
-3. To see all entities, under **Diagnostic** select **N disabled entities**.
-4. Select the entity with the person icon {% icon "mdi:account" %}, select the cogwheel {% icon "mdi:cog-outline" %}, then turn on **Enable**.
-5. Select **Update**.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}，然后选择 **Ping** 集成。
+2. 选择要追踪的设备或地址。
+3. 要查看所有实体，请在 **诊断** 下选择 **N 个已禁用实体**。
+4. 选择带有人员图标 {% icon "mdi:account" %} 的实体，选择齿轮 {% icon "mdi:cog-outline" %}，然后开启 **启用**。
+5. 选择 **更新**。
 
-The device trackers are [connection trackers](/integrations/device_tracker/#connection-trackers). They have the `tracking_type` state attribute set to `connection` and report whether a device is connected to the associated zone, which is the home zone by default. They do not provide latitude or longitude attributes. For a simple home presence check in an automation, use a state condition that checks whether the tracker is `home`.
+这些设备追踪器是[连接追踪器](/integrations/device_tracker/#connection-trackers)。它们的 `tracking_type` 状态属性设置为 `connection`，并报告设备是否连接到关联的地理位置区域，默认情况下为家庭地理位置区域。它们不提供纬度或经度属性。在自动化中进行简单的家庭存在检查时，请使用检查追踪器是否为 `home` 的状态条件。
 
 {% note %}
-Phones may turn off Wi-Fi when they are idle. A single ping tracker may not be reliable on its own.
+手机在空闲时可能会关闭 Wi-Fi。单个 ping 追踪器本身可能并不可靠。
 {% endnote %}
 
-For person-based presence detection, add the ping device tracker to a [person](/integrations/person/) entity. You can combine it with other trackers for the same person, such as a tracker from the Home Assistant Companion app or a router integration. This lets Home Assistant use more than one signal to decide whether the person is home.
+对于基于人员的存在检测，请将 ping 设备追踪器添加到[人员](/integrations/person/)实体。你可以将其与同一人员的其他追踪器结合使用，例如来自 Home Assistant Companion 应用或路由器集成的追踪器。这样，Home Assistant 就可以使用多个信号来决定该人员是否在家。
 
-If you only need one on/off presence signal from multiple ping devices or addresses and do not use person entities, create a [binary sensor group](/integrations/group/#binary-sensor-light-and-switch-groups) {% term helper %} from the ping binary sensor entities. By default, the group is `on` when at least one grouped device is reachable.
+如果你只需要来自多个 ping 设备或地址的一个开/关存在信号，并且不使用人员实体，请使用 ping 二元传感器实体创建[二元传感器组](/integrations/group/#binary-sensor-light-and-switch-groups) {% term helper %}。默认情况下，当至少一个分组设备可达时，该组为 `on`。
 
-### How ping presence detection works
+### ping 存在检测的工作原理
 
-The integration checks presence by sending ICMP echo requests to the configured hostname or IP address. It can work for devices that block UDP or TCP packets but still answer ICMP requests, such as some Android phones.
+该集成通过向配置的主机名或 IP 地址发送 ICMP 回显请求来检查存在状态。对于阻止 UDP 或 TCP 数据包但仍会响应 ICMP 请求的设备（例如某些 Android 手机），它也可以工作。
 
-Because ping uses the configured address, it does not need the device MAC address. This can help with devices on another subnet, where methods that depend on ARP, such as some network scans, do not work.
+由于 ping 使用配置的地址，因此不需要设备的 MAC 地址。这对于位于另一个子网上的设备会很有帮助，在这些情况下，依赖 ARP 的方法（例如某些网络扫描）无法工作。

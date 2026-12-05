@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to add Simplepush notifications to Home Assistant.
+description: 将 Simplepush 通知添加到 Home Assistant 的说明。
 ha_release: 0.29
 ha_domain: simplepush
 ---
 
-The **Simplepush** {% term integration %} uses [Simplepush](https://simplepush.io/) to deliver notifications from Home Assistant to your Android and iOS device. Unlike similar apps the Simplepush app requires no registration and supports end-to-end encryption.
+**Simplepush** {% term integration %} 使用 [Simplepush](https://simplepush.io/) 将通知从 Home Assistant 发送到您的 Android 和 iOS 设备。与类似的应用不同，Simplepush 应用无需注册，并支持端到端加密。
 
 {% include integrations/config_flow.md %}
 
-To test if the service works, just send a message with `curl` from the command-line.
+要测试服务是否正常工作，只需在命令行中使用 `curl` 发送一条消息。
 
 ```bash
 curl 'https://simplepu.sh/YOUR_SIMPLEPUSH_KEY/message'
 ```
 
-If you enter your password and salt (as defined in the Simplepush app settings) during the configuration of this integration, all notifications sent from this integration will be end-to-end encrypted.
+如果您在配置此集成时输入了密码和 salt（在 Simplepush 应用设置中定义），则从此集成发送的所有通知都将进行端到端加密。
 
-## Notifications
+## 通知
 
-Simplepush can send a notification by calling the [`notify` action](/integrations/notify/).
+Simplepush 可以通过调用 [`notify` 动作](/integrations/notify/) 来发送通知。
 
-You can specify the `event` under the `data` key.
-Events can be used to customize the notification behavior.
+您可以在 `data` 键下指定 `event`。
+事件可用于自定义通知行为。
 
-It is also possible to specify `attachments` under the `data` key.
-Attachments can be images, GIFs or video files that are accessible by a URL.
+还可以在 `data` 键下指定 `attachments`。
+附件可以是可以通过 URL 访问的图片、GIF 或视频文件。
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-## Examples
+## 示例
 
-Send a notification with a title and event.
+发送带有标题和事件的通知。
 
 ```yml
 - action: notify.simplepush
@@ -41,8 +41,8 @@ Send a notification with a title and event.
         event: "event"
 ```
 
-Send a notification with four attachments defined by their URL.
-Attachments can be images, GIFs or video files.
+发送带有四个附件（由其 URL 定义）的通知。
+附件可以是图片、GIF 或视频文件。
 
 ```yml
 - action: notify.simplepush

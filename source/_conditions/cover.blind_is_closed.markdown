@@ -1,43 +1,43 @@
 ---
-title: "Blind is closed"
+title: "百叶窗已关闭"
 condition: cover.blind_is_closed
 domain: cover
-description: "Tests if one or more blinds are closed."
+description: "测试一个或多个百叶窗是否已关闭。"
 related_conditions:
   - cover.blind_is_open
 ---
 
-The **Blind is closed** condition passes when one or more targeted blinds are currently closed. Use it when an automation should continue only if a blind is still closed at the moment the automation runs.
+**百叶窗已关闭**条件在一个或多个目标百叶窗当前已关闭时通过。当自动化仅在运行那一刻某个百叶窗仍处于关闭状态才应继续时，请使用它。
 
-This condition is useful for reminders, lighting checks, and routines that depend on whether a blind is closed.
+此条件适用于提醒、照明检查以及取决于百叶窗是否关闭的例程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Blind is closed**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your blind is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the blind must have stayed closed before the condition passes.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **百叶窗已关闭**。
+5. 选择要检查的内容。在 **按目标**（参见[目标](#targets)）下，选择百叶窗所在的区域，例如客厅或卧室。您也可以选择楼层、设备、特定实体或标签。
+6. 在 **通过条件**（参见[行为](#behavior-with-multiple-targets)）下，选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入条件通过前百叶窗必须保持关闭的时长。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple blinds are targeted, controls how results combine. Pick **Any** to pass if at least one targeted blind is closed, or **All** to pass only when every targeted blind is closed. The default is **Any**.
+通过条件：
+  description: 当目标为多个百叶窗时，控制结果如何合并。选择 **任意** 可在至少一个目标百叶窗已关闭时通过，或选择 **全部** 仅在每个目标百叶窗都已关闭时通过。默认值为 **任意**。
   required: false
-For at least:
-  description: How long the blind must have stayed closed before the condition passes. The default is `0` (passes immediately).
+至少持续：
+  description: 条件通过前百叶窗必须保持关闭的时长。默认值为 `0`（立即通过）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `cover.blind_is_closed`. A basic example looks like this:
+在 YAML 中，将此条件称为 `cover.blind_is_closed`。基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,21 @@ condition: |
     entity_id: cover.office_blind
 {% endexample %}
 
-This passes when `cover.office_blind` is currently closed.
+当 `cover.office_blind` 当前已关闭时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple blinds are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当目标为多个百叶窗时，控制结果如何合并。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the blind must have stayed closed before the condition
-    passes. Accepts a duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前百叶窗必须保持关闭的时长。接受诸如 `00:05:00` 表示五分钟的持续时间。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,23 +70,23 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a cover entity with the blind device class.
+- 目标必须是具有 blind 设备类别的 cover 实体。
 {% include conditions/unavailable_targets.md entities="blinds" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: open the blind at sunrise if it is still closed
+### 自动化：如果日出时百叶窗仍关闭，则打开它
 
-At sunrise, this automation checks whether the blind is still closed. If it is, Home Assistant opens it to let in daylight.
+在日出时，此自动化检查百叶窗是否仍处于关闭状态。如果仍关闭，Home Assistant 会打开它，让日光进入。
 
-- **Trigger**: Sunrise
-- **Condition**: Blind is closed
-  - **Target**: Office blind
-- **Action**: Open cover
+- **触发器**：日出
+- **条件**：百叶窗已关闭
+  - **目标**：办公室百叶窗
+- **动作**：打开 cover
 
 {% details "YAML example for opening the blind at sunrise" %}
 
@@ -108,17 +107,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the nearby light if the blind is still closed when motion is detected
+### 自动化：如果检测到运动时百叶窗仍关闭，则打开附近的灯
 
-If the blind is still closed when motion is detected, this automation turns on a nearby light so the area is easier to see.
+如果检测到运动时百叶窗仍处于关闭状态，此自动化会打开附近的灯，以便更容易看清该区域。
 
-- **Trigger**: State changed
-  - **Entity**: Hallway motion sensor
-  - **To**: Detected
-- **Condition**: Blind is closed
-  - **Target**: Office blind
-- **Action**: Turn on light
-  - **Target**: Office lamp
+- **触发器**：状态变化
+  - **实体**：走廊运动传感器
+  - **到**：检测到
+- **条件**：百叶窗已关闭
+  - **目标**：办公室百叶窗
+- **动作**：打开灯
+  - **目标**：办公室台灯
 
 {% details "YAML example for turning on a nearby light when the blind stays closed" %}
 

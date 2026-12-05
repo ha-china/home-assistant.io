@@ -1,7 +1,7 @@
 ---
-title: "Parse JSON string: from_json"
+title: "解析 JSON 字符串：from_json"
 function_name: "from_json"
-description: "Parses a JSON string into a Python object."
+description: "将 JSON 字符串解析为 Python 对象。"
 available_as:
   - filter
 category: collection
@@ -13,9 +13,9 @@ related_functions:
   - combine
 ---
 
-The `from_json` filter takes a JSON-formatted string and parses it into a Python object (dictionary, list, string, number, or boolean). This is the opposite of [`to_json`](/template-functions/to_json/), which converts an object into a JSON string.
+`from_json` 过滤器接收一个 JSON 格式的字符串，并将其解析为 Python 对象（字典、列表、字符串、数字或布尔值）。它与 [`to_json`](/template-functions/to_json/) 相反，后者是将对象转换为 JSON 字符串。
 
-This is essential when working with data received from external services. Many integrations store JSON data as strings in {% term entity %} states or attributes. For example, MQTT messages, REST sensor responses, and webhook payloads often arrive as JSON strings that you need to parse before you can access individual values. Once parsed, you can use standard dictionary and list operations to extract the data you need. The optional [`default`](/template-functions/default/) parameter lets you provide a fallback value if the JSON is invalid, preventing errors in your {% term templates %}.
+在处理从外部服务接收的数据时，这至关重要。许多集成将 JSON 数据以字符串形式存储在{% term entity %}状态或属性中。例如，MQTT 消息、REST 传感器响应和 webhook 负载通常以 JSON 字符串的形式到达，你需要先解析它们才能访问其中的各个值。解析后，你可以使用标准的字典和列表操作来提取所需的数据。可选的 [`default`](/template-functions/default/) 参数让你可以在 JSON 无效时提供一个回退值，从而避免{% term templates %}中出现错误。
 
 {% include template_functions/usage.md %}
 
@@ -33,21 +33,21 @@ value | from_json(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 default:
   description: >
-    Value to return if the JSON string is invalid or cannot be parsed. If not provided, an error is raised on invalid input.
+    当 JSON 字符串无效或无法解析时返回的值。如果未提供，则在输入无效时会引发错误。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input might not be valid JSON, provide a default to avoid errors.
+如果输入可能不是有效的 JSON，请提供一个默认值以避免错误。
 
 {% example %}
 template: '{{ "not valid json" | from_json(default={}) }}'
@@ -55,19 +55,19 @@ type: dict
 output: "{}"
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- Without a default, invalid JSON raises an error that can break your template.
-- JSON uses double quotes only. Single-quoted strings like `'{"a": 1}'` need to wrap a string that itself uses double quotes inside.
-- Returns the matching Python type: an object becomes a dict, an array becomes a list, `null` becomes `None`.
+- 如果不提供默认值，无效的 JSON 会引发错误，这可能会破坏你的模板。
+- JSON 仅使用双引号。像 `'{"a": 1}'` 这样的单引号字符串需要包裹一个内部本身使用双引号的字符串。
+- 返回匹配的 Python 类型：对象变为 dict，数组变为 list，`null` 变为 `None`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Parse an MQTT message
+### 解析 MQTT 消息
 
-Extract a value from a JSON-formatted MQTT sensor payload.
+从 JSON 格式的 MQTT 传感器负载中提取一个值。
 
 {% example %}
 template: |
@@ -80,9 +80,9 @@ output: |
   Humidity: 45
 {% endexample %}
 
-### Parse a REST sensor response
+### 解析 REST 传感器响应
 
-Access nested data from a REST API response stored as a JSON string.
+访问以 JSON 字符串形式存储的 REST API 响应中的嵌套数据。
 
 {% example %}
 template: |
@@ -92,9 +92,9 @@ type: list
 output: '["Item A", "Item B", "Item C"]'
 {% endexample %}
 
-### Safe parsing with a default
+### 使用默认值进行安全解析
 
-When processing data that might not always be valid JSON, use a default to keep your {% term template %} working.
+在处理可能并非总是有效 JSON 的数据时，使用默认值可以让你的{% term template %}保持正常工作。
 
 {% example %}
 template: |

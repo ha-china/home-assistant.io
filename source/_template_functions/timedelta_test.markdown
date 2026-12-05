@@ -1,7 +1,7 @@
 ---
 title: "Test if timedelta: timedelta"
 function_name: "timedelta"
-description: "Tests whether a value is a timedelta."
+description: "测试某个值是否为 timedelta。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `timedelta` test checks whether a value is a timedelta object, a duration such as 1 hour 30 minutes. It returns `true` for timedelta objects and `false` for everything else, including ISO 8601 duration strings like `"PT10M"` and numbers of seconds.
+`timedelta` 测试用于检查某个值是否为 timedelta 对象，即一段持续时间，例如 1 小时 30 分钟。对于 timedelta 对象，它返回 `true`；对于其他所有内容，包括像 `"PT10M"` 这样的 ISO 8601 持续时间字符串以及秒数，它都返回 `false`。
 
-This is useful when a value might be a duration or might be something else, for example, the result of [`as_timedelta`](/template-functions/as_timedelta/), which returns `None` for invalid input. Checking the type first lets you avoid template errors when you do duration math or formatting.
+当某个值可能是一段持续时间，也可能是其他内容时，这个测试就很有用，例如 [`as_timedelta`](/template-functions/as_timedelta/) 的结果——它对无效输入会返回 `None`。先检查类型可以让你在进行持续时间运算或格式化时避免模板错误。
 
 {% include template_functions/usage.md %}
 
@@ -38,32 +38,32 @@ timedelta(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+此测试可以接受以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a timedelta.
+    要测试的值。如果该值是 timedelta，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Only real timedelta objects pass. Strings like `"PT10M"`, numbers, and datetimes do not.
-- To convert an ISO 8601 duration string, first use [`as_timedelta`](/template-functions/as_timedelta/).
-- Subtracting two datetimes gives a timedelta.
-- `timedelta()` without `is` is the function that creates a duration. See [`timedelta`](/template-functions/timedelta/).
+- 只有真正的 timedelta 对象才能通过测试。像 `"PT10M"` 这样的字符串、数字以及日期时间都不能。
+- 要转换 ISO 8601 持续时间字符串，请先使用 [`as_timedelta`](/template-functions/as_timedelta/)。
+- 两个日期时间相减会得到一个 timedelta。
+- 不带 `is` 的 `timedelta()` 是用于创建持续时间的函数。参见 [`timedelta`](/template-functions/timedelta/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish a duration from other values
+### 将持续时间与其他值区分开
 
-Check whether a value is a timedelta.
+检查某个值是否为 timedelta。
 
 {% example %}
 template: |
@@ -79,9 +79,9 @@ output: |
   false
 {% endexample %}
 
-### Guard a duration before formatting it
+### 在格式化持续时间之前进行防护
 
-`as_timedelta` returns `None` for invalid input, so check the type first.
+`as_timedelta` 对无效输入会返回 `None`，因此请先检查类型。
 
 {% example %}
 template: |
@@ -93,7 +93,7 @@ type: string
 output: "1 hour 30 minutes"
 {% endexample %}
 
-### Count durations in a mixed list
+### 统计混合列表中的持续时间数量
 
 {% example %}
 template: |

@@ -1,6 +1,6 @@
 ---
 title: Škoda
-description: Instructions on setting up Škoda within Home Assistant.
+description: 在 Home Assistant 中设置 Škoda 的说明。
 ha_release: '2026.11'
 ha_iot_class: Cloud Polling
 ha_codeowners:
@@ -22,137 +22,137 @@ ha_platforms:
 ha_quality_scale: bronze
 related:
   - url: https://public.api.connect.skoda-auto.cz/docs
-    title: Škoda public API documentation
+    title: Škoda 公共 API 文档
 ---
 
-The **Škoda** {% term integration %} lets you monitor your [Škoda](https://www.skoda-auto.com) vehicle and control some of its functions in Home Assistant. It retrieves vehicle information from Škoda Connect through the official Škoda B2C public API.
+**Škoda** {% term integration %} 集成可让您在 Home Assistant 中监控您的 [Škoda](https://www.skoda-auto.com) 车辆并控制其部分功能。它通过官方 Škoda B2C 公共 API 从 Škoda Connect 获取车辆信息。
 
-## Use cases
+## 使用场景
 
-### Monitor vehicle status
+### 监控车辆状态
 
-Keep an eye on the mileage, fuel or battery level, and estimated driving range. Use this information in dashboards and automations, or track how the car is used over time.
+随时了解里程、燃油或电池电量以及预计续航里程。在仪表盘和自动化中使用这些信息，或跟踪车辆随时间的使用情况。
 
-### Monitor and control charging
+### 监控和控制充电
 
-Track the battery's state of charge, electric range, charging power, charging state, and estimated time until fully charged. Get notified when charging starts, finishes, or is unexpectedly interrupted.
+跟踪电池的充电状态、电动续航里程、充电功率、充电状态以及预计充满所需时间。在充电开始、结束或意外中断时收到通知。
 
-Start or stop charging from Home Assistant, for example to charge only when electricity is cheap. You can also change the charge limit, for example to charge to 100 % only before a long trip. The integration cannot schedule charging.
+可以从 Home Assistant 启动或停止充电，例如只在电价便宜时充电。您还可以更改充电上限，例如仅在长途出行前充至 100%。该集成无法安排充电计划。
 
-### Control climate and monitor auxiliary heating
+### 控制空调和监控辅助加热
 
-See the target cabin temperature and, while climate control is active, the estimated time when the target temperature will be reached. For supported vehicles, you can also monitor the auxiliary heating mode and its estimated completion time.
+查看目标车内温度，以及在温控运行时预计达到目标温度的时间。对于支持的车辆，您还可以监控辅助加热模式及其预计完成时间。
 
-Start or stop the air conditioning and change the target temperature, for example to heat or cool the car before you leave. For supported vehicles, you can also start or stop active ventilation. The integration cannot start or stop auxiliary heating. The target temperature is not available for some combustion vehicles.
+启动或停止空调并更改目标温度，例如在出发前为车辆加热或制冷。对于支持的车辆，您还可以启动或停止主动通风。该集成无法启动或停止辅助加热。部分燃油车辆不提供目标温度功能。
 
-## Supported vehicles
+## 支持的车辆
 
-- Vehicles available through **Škoda Connect** and the [Škoda public API](https://public.api.connect.skoda-auto.cz/docs).
+- 可通过 **Škoda Connect** 和 [Škoda 公共 API](https://public.api.connect.skoda-auto.cz/docs) 使用的车辆。
 
 {% important %}
-The available entities depend on the vehicle's model, powertrain, equipment, and active Škoda Connect services. For example, fuel sensors are available only for combustion-engine and hybrid vehicles, while charging sensors are available only for vehicles that support charging.
+可用实体取决于车辆的车型、动力系统、配置以及有效的 Škoda Connect 服务。例如，燃油传感器仅适用于燃油发动机和混合动力车辆，而充电传感器仅适用于支持充电的车辆。
 
-Activate Škoda Connect in the [MyŠkoda app](https://go.skoda.eu/myskoda) before setting up the integration. When a Škoda Connect service expires, entities associated with that service are no longer available. You can renew services in the [Škoda Connect Shop](https://shop.skoda-connect.com/).
+在设置集成之前，请先在 [MyŠkoda 应用](https://go.skoda.eu/myskoda)中激活 Škoda Connect。当 Škoda Connect 服务到期后，与该服务关联的实体将不再可用。您可以在 [Škoda Connect Shop](https://shop.skoda-connect.com/) 中续订服务。
 {% endimportant %}
 
-## Prerequisites
+## 前提条件
 
-1. Make sure Škoda Connect is active and at least one vehicle is registered in your account.
-2. In the [MyŠkoda app](https://go.skoda.eu/api-keys), go to **Profile** > **Smart Home** and generate an API key for the vehicle you want to add. Copy the key when it is displayed because you cannot view it again later.
-3. Find the vehicle's 17-character **Vehicle Identification Number (VIN)**. It is available in the MyŠkoda app, in the vehicle registration documents, and on the vehicle itself.
+1. 确保 Škoda Connect 处于激活状态，并且您的账户中至少注册了一辆车。
+2. 在 [MyŠkoda 应用](https://go.skoda.eu/api-keys)中，前往 **Profile**（个人资料）> **Smart Home**（智能家居），为要添加的车辆生成一个 API 密钥。密钥显示时请立即复制，因为之后无法再次查看。
+3. 找到车辆的 17 位**车辆识别码（VIN）**。它可以在 MyŠkoda 应用、车辆登记文件以及车辆本身上找到。
 
 {% note %}
-API keys are issued per vehicle. If you want to add more than one vehicle, generate a separate API key for each one.
+API 密钥按车辆发放。如果您想添加多辆车，请为每辆车分别生成一个 API 密钥。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Vehicle VIN (17 characters):
-  description: "The 17-character Vehicle Identification Number (VIN) of your vehicle."
+  description: "您车辆的 17 位车辆识别码（VIN）。"
 API key:
-  description: "The API key generated in the MyŠkoda app under **Profile** > **Smart Home**."
+  description: "在 MyŠkoda 应用中 **Profile**（个人资料）> **Smart Home**（智能家居）下生成的 API 密钥。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Škoda** integration provides the following entities. The available entities depend on the vehicle's equipment and powertrain.
+**Škoda** 集成提供以下实体。可用实体取决于车辆的配置和动力系统。
 
-### Binary sensors
+### 二进制传感器
 
-- **Lock**: Whether the vehicle is unlocked.
-- **Doors**: Whether any door is open.
-- **Windows**: Whether any window is open.
-- **Sunroof**: Whether the sunroof is open, for vehicles with a sunroof.
-- **Trunk**: Whether the trunk is open.
-- **Hood**: Whether the hood is open.
-- **Lights**: Whether the lights are on.
-- **Charging cable**: Whether the charging cable is plugged in, for vehicles that support charging.
-- **Air conditioning**: Whether the air conditioning is running.
-- **Auxiliary heating**: Whether the auxiliary heating is running, for equipped vehicles.
+- **Lock（车锁）**：车辆是否未上锁。
+- **Doors（车门）**：是否有车门打开。
+- **Windows（车窗）**：是否有车窗打开。
+- **Sunroof（天窗）**：天窗是否打开，适用于带天窗的车辆。
+- **Trunk（后备箱）**：后备箱是否打开。
+- **Hood（引擎盖）**：引擎盖是否打开。
+- **Lights（车灯）**：车灯是否开启。
+- **Charging cable（充电线）**：充电线是否已插入，适用于支持充电的车辆。
+- **Air conditioning（空调）**：空调是否正在运行。
+- **Auxiliary heating（辅助加热）**：辅助加热是否正在运行，适用于配备该功能的车辆。
 
-### Climate
+### 空调（Climate）
 
-- **Air conditioning**: Starts or stops the air conditioning and sets the target cabin temperature, from 16 to 30 °C in steps of 0.5 °C, for vehicles that support remote climate control. Shows whether the vehicle is heating, cooling, or ventilating.
+- **Air conditioning（空调）**：启动或停止空调，并设置目标车内温度，范围为 16 至 30 °C，步长 0.5 °C，适用于支持远程温控的车辆。显示车辆是在加热、制冷还是通风。
 
-The air conditioning is allowed to run on the vehicle's battery when the vehicle is not plugged in. If you change the target temperature while the air conditioning is off, the new temperature is used the next time you start it. If no target temperature is known, the vehicle uses its own setting.
+当车辆未接入充电线时，允许空调使用车辆电池运行。如果在空调关闭时更改目标温度，新温度将在下次启动时使用。如果不知道目标温度，车辆将使用其自身设置。
 
-### Device tracker
+### 设备追踪器（Device tracker）
 
-- **Parking position**: Where the vehicle is parked. The device tracker is named after the vehicle and uses the render image of the vehicle as its picture. While the vehicle is driving, the location is unknown.
+- **Parking position（停车位置）**：车辆停放的位置。设备追踪器以车辆命名，并使用车辆的渲染图作为其图片。车辆行驶时，位置未知。
 
-### Numbers
+### 数字（Number）
 
-Numbers are only created for settings the vehicle supports changing remotely.
+数字实体仅为车辆支持远程更改的设置创建。
 
-- **Charge limit**: The battery level at which charging stops, from 50 to 100 % in steps of 10 %, for vehicles that support charging.
+- **Charge limit（充电上限）**：停止充电时的电池电量，范围为 50 至 100%，步长 10%，适用于支持充电的车辆。
 
-The vehicle applies a new value with a short delay. After you change it, the number shows the requested value until the next data update reports the actual value.
+车辆会在短暂延迟后应用新值。更改后，数字实体将显示请求的值，直到下一次数据更新报告实际值。
 
-### Sensors
+### 传感器（Sensor）
 
-- **Mileage**: Total distance driven, from the odometer.
-- **Fuel level**: Current fuel level in %, for vehicles with a combustion or hybrid engine.
-- **Battery state of charge**: Current battery charge level in %, for vehicles with a battery (BEV or PHEV).
-- **Total range**: Combined estimated range across all engines.
-- **Electric range**: Estimated electric-only range, for vehicles with a battery (BEV or PHEV).
-- **Air conditioning remaining time**: Estimated time when the target cabin temperature will be reached, while climate control is active.
-- **Charging power**: Current charging power, while the vehicle is actively charging.
-- **Charging state**: `charging`, `connect_cable`, `ready_for_charging`, `conserving`, `discharging`, or `charging_interrupted`.
-- **Time to full charge**: Estimated time when the battery will reach the charge limit, while charging.
-- **Charge type**: `ac`, `dc`, `off`, or `not_charging`.
-- **Auxiliary heating mode**: The mode the auxiliary heating starts in (heating or ventilation), for equipped vehicles. It doesn't show whether the auxiliary heating is running.
-- **Auxiliary heating remaining duration**: Estimated time when auxiliary heating will finish, while active.
-- **Target cabin temperature**: The cabin temperature configured on the vehicle/MyŠkoda app for Climate Control/Auxiliary Air Conditioning (where supported).
+- **Mileage（里程）**：总行驶距离，来自里程表。
+- **Fuel level（燃油液位）**：当前燃油液位（%），适用于燃油或混合动力车辆。
+- **Battery state of charge（电池充电状态）**：当前电池电量（%），适用于带电池的车辆（BEV 或 PHEV）。
+- **Total range（总续航）**：所有动力系统综合的预计续航里程。
+- **Electric range（电动续航）**：仅电动模式的预计续航里程，适用于带电池的车辆（BEV 或 PHEV）。
+- **Air conditioning remaining time（空调剩余时间）**：温控运行时，预计达到目标车内温度的时间。
+- **Charging power（充电功率）**：当前充电功率，在车辆正在充电时。
+- **Charging state（充电状态）**：`charging`、`connect_cable`、`ready_for_charging`、`conserving`、`discharging` 或 `charging_interrupted`。
+- **Time to full charge（充满所需时间）**：充电时，预计电池达到充电上限的时间。
+- **Charge type（充电类型）**：`ac`、`dc`、`off` 或 `not_charging`。
+- **Auxiliary heating mode（辅助加热模式）**：辅助加热启动时的模式（加热或通风），适用于配备该功能的车辆。它不显示辅助加热是否正在运行。
+- **Auxiliary heating remaining duration（辅助加热剩余时长）**：辅助加热运行时，预计完成的时间。
+- **Target cabin temperature（目标车内温度）**：在车辆/MyŠkoda 应用中为温控/辅助空调配置的车内温度（如支持）。
 
-### Diagnostic sensors
+### 诊断传感器
 
-- **Registration plate**: The vehicle's registration plate, if set in MyŠkoda.
+- **Registration plate（车牌）**：车辆的车牌号（如果在 MyŠkoda 中设置）。
 
-### Switches
+### 开关（Switch）
 
-Switches are only created for commands the vehicle supports remotely.
+开关仅为车辆支持远程执行的命令创建。
 
-- **Charging**: Starts or stops charging. On while the vehicle is charging. Charging can only start while the charging cable is connected.
-- **Active ventilation**: Starts or stops active ventilation, for supported vehicles. On while the vehicle reports ventilation or preheating.
+- **Charging（充电）**：启动或停止充电。车辆充电时为开启状态。只有在充电线连接时才能开始充电。
+- **Active ventilation（主动通风）**：启动或停止主动通风，适用于支持的车辆。当车辆报告通风或预热时为开启状态。
 
-The vehicle applies a command with a short delay. After you switch it, the switch shows the requested state until the next data update reports the actual state.
+车辆会在短暂延迟后应用命令。切换后，开关将显示请求的状态，直到下一次数据更新报告实际状态。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Showing the vehicle render on a dashboard
+### 在仪表盘上显示车辆渲染图
 
-The device tracker uses the render image of the vehicle as its picture, for example on the map. To show the full render image on a dashboard:
+设备追踪器使用车辆的渲染图作为其图片，例如在地图上。要在仪表盘上显示完整的渲染图：
 
-1. Add a [picture entity card](/dashboards/picture-entity/) to your dashboard.
-2. For **Entity**, select the device tracker of your vehicle.
-3. Turn on **Show entity picture**.
+1. 在仪表盘中添加[图片实体卡片](/dashboards/picture-entity/)。
+2. 在 **Entity**（实体）中，选择您车辆的设备追踪器。
+3. 打开 **Show entity picture**（显示实体图片）。
 
-### Getting notified when charging is interrupted
+### 充电中断时收到通知
 
-Send a notification if charging unexpectedly stops before the vehicle is fully charged.
+如果充电在车辆充满之前意外停止，则发送通知。
 
 ```yaml
 alias: Notify me if charging is interrupted
@@ -167,37 +167,37 @@ actions:
       message: "Charging was interrupted."
 ```
 
-## Data updates
+## 数据更新
 
-The **Škoda** integration {% term polling polls %} the current vehicle status every 5 minutes.
+**Škoda** 集成每 5 分钟{% term polling 轮询 %}一次当前车辆状态。
 
-The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If the limit is reached, the integration waits before attempting to retrieve data again.
+Škoda 公共 API 对每个车辆识别码（VIN）实施速率限制。如果达到限制，集成会在再次尝试获取数据之前进行等待。
 
-## Known limitations
+## 已知限制
 
-- The integration can start and stop charging, active ventilation, and the air conditioning, and change the charge limit and the target cabin temperature. It cannot control auxiliary heating, schedule charging, or lock or unlock the vehicle.
-- Available sensors depend on the vehicle's model, powertrain, equipment, and the validity of Škoda Connect licenses.
+- 该集成可以启动和停止充电、主动通风和空调，并可以更改充电上限和目标车内温度。它无法控制辅助加热、安排充电计划，也无法锁定或解锁车辆。
+- 可用传感器取决于车辆的车型、动力系统、配置以及 Škoda Connect 许可证的有效性。
 
-## Troubleshooting
+## 故障排除
 
-### Entities become unavailable, or setup fails with a rate-limit error
+### 实体变为不可用，或设置时出现速率限制错误
 
-The Škoda public API enforces a rate limit per Vehicle Identification Number (VIN). If you reach it, wait until the rate-limit window resets. An existing integration entry retries automatically. If the error occurs while adding the integration, submit the configuration form again after the limit resets.
+Škoda 公共 API 对每个车辆识别码（VIN）实施速率限制。如果达到限制，请等待速率限制窗口重置。现有的集成条目会自动重试。如果在添加集成时发生错误，请在限制重置后重新提交配置表单。
 
-### Re-authentication
+### 重新认证
 
-If the API key expires or is revoked, the integration can no longer retrieve data from the vehicle, and Home Assistant asks you to reauthenticate:
+如果 API 密钥过期或被撤销，集成将无法再从车辆获取数据，Home Assistant 会要求您重新认证：
 
-1. Generate a new API key in the MyŠkoda app under **Profile** > **Smart Home**, or through the [Škoda API key portal](https://go.skoda.eu/api-keys).
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %} and open the Škoda entry that asks you to reauthenticate.
-3. Enter the new API key.
+1. 在 MyŠkoda 应用的 **Profile**（个人资料）> **Smart Home**（智能家居）下，或通过 [Škoda API 密钥门户](https://go.skoda.eu/api-keys)生成新的 API 密钥。
+2. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并打开要求您重新认证的 Škoda 条目。
+3. 输入新的 API 密钥。
 
-Home Assistant checks the new key against the vehicle and reloads the integration. You do not need to remove and re-add the vehicle.
+Home Assistant 会针对车辆检查新密钥并重新加载集成。您无需移除并重新添加车辆。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, you can optionally revoke the associated API key in the MyŠkoda app or via the [web portal](https://go.skoda.eu/api-keys) if you no longer need it.
+移除集成后，如果您不再需要相关的 API 密钥，可以选择在 MyŠkoda 应用中或通过[网页门户](https://go.skoda.eu/api-keys)撤销它。

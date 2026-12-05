@@ -1,51 +1,51 @@
 ---
-title: "Permit"
+title: "允许入网"
 action: zha.permit
 domain: zha
-description: "Opens the ZHA Zigbee network so new devices can join."
+description: "打开 ZHA Zigbee 网络，以便新设备加入。"
 related_actions:
   - zha.remove
 ---
 
-Use this action to open your Zigbee network for a short time so new devices can join. Most of the time you add devices through the UI with the **Add device** flow, but this action is handy when you want to open the network from an automation or a script, for example with the press of a button.
+使用此动作在短时间内打开您的 Zigbee 网络，以便新设备加入。大多数情况下，您通过 UI 中的**添加设备**流程添加设备，但当您想通过自动化或脚本打开网络时（例如按下按钮时），此动作非常实用。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To open the network for joining from an automation or a script:
+要从自动化或脚本中打开网络以允许设备加入：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Zigbee Home Automation: Permit**.
-6. Optionally, set how long the network stays open and the joining details.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当…时**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 搜索并选择 **Zigbee Home Automation: Permit**。
+6. 可选：设置网络保持开放的时间以及入网详情。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long, in seconds, the network stays open for joining. Defaults to 60 seconds.
+  description: 网络保持开放以允许设备加入的时长（以秒为单位）。默认为 60 秒。
   required: false
 IEEE:
-  description: The IEEE address of an existing router device through which the new device should join. Useful when you want a device to join through a specific router.
+  description: 现有路由器设备的 IEEE 地址，新设备应通过该设备加入。当您希望设备通过特定路由器加入时非常有用。
   required: false
 Source IEEE:
-  description: The IEEE address of the joining device. Use together with the install code.
+  description: 加入设备的 IEEE 地址。需与安装码一起使用。
   required: false
 Install code:
-  description: The install code of the joining device. Use together with the source IEEE address.
+  description: 加入设备的安装码。需与源 IEEE 地址一起使用。
   required: false
 QR code:
-  description: A QR code that contains both the IEEE address and the install code of the joining device.
+  description: 同时包含加入设备的 IEEE 地址和安装码的二维码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.permit`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zha.permit`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,38 +54,38 @@ action: |
     duration: 120
 {% endexample %}
 
-This opens the network for new devices to join for 120 seconds.
+这将打开网络 120 秒，允许新设备加入。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
-  description: How long, in seconds, the network stays open for joining. Defaults to 60 seconds.
+  description: 网络保持开放以允许设备加入的时长（以秒为单位）。默认为 60 秒。
   required: false
   type: integer
 ieee:
-  description: The IEEE address of an existing router device through which the new device should join.
+  description: 现有路由器设备的 IEEE 地址，新设备应通过该设备加入。
   required: false
   type: string
 source_ieee:
-  description: The IEEE address of the joining device. Use together with the install code.
+  description: 加入设备的 IEEE 地址。需与安装码一起使用。
   required: false
   type: string
 install_code:
-  description: The install code of the joining device. Use together with the source IEEE address.
+  description: 加入设备的安装码。需与源 IEEE 地址一起使用。
   required: false
   type: string
 qr_code:
-  description: A QR code that contains both the IEEE address and the install code of the joining device.
+  description: 同时包含加入设备的 IEEE 地址和安装码的二维码。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- To join a device that uses an install code, provide either the QR code, or the source IEEE address and install code together.
-- QR install codes are supported from Aqara, Bosch, Consciot, and Embrighten.
-- For everyday device pairing, the **Add device** flow in the UI is the easier path.
+- 要加入使用安装码的设备，请提供二维码，或同时提供源 IEEE 地址和安装码。
+- Aqara、Bosch、Consciot 和 Embrighten 支持二维码安装码。
+- 对于日常设备配对，UI 中的**添加设备**流程是更简便的方式。
 
 {% include actions/stuck.md %}
 

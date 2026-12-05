@@ -1,7 +1,7 @@
 ---
-title: "Decode hex string to bytes: from_hex"
+title: "将十六进制字符串解码为字节：from_hex"
 function_name: "from_hex"
-description: "Decodes a hexadecimal string into bytes."
+description: "将十六进制字符串解码为字节。"
 available_as:
   - filter
 category: encoding
@@ -14,9 +14,9 @@ related_functions:
   - base64_decode
 ---
 
-The `from_hex` filter converts a hexadecimal string into a bytes object. Each pair of hex characters in the input string is converted to a single byte. For example, "48656c6c6f" decodes to the bytes representing "Hello".
+`from_hex` 过滤器将十六进制字符串转换为字节（bytes）对象。输入字符串中的每两个十六进制字符会被转换为一个字节。例如，"48656c6c6f" 会解码为表示 "Hello" 的字节。
 
-This is useful when working with IoT {% term devices %} and protocols that represent binary data as hex strings. Many BLE (Bluetooth Low Energy) {% term sensors %}, Zigbee devices, and serial protocols report their data as hexadecimal strings. The `from_hex` filter converts these hex strings into bytes that you can then process further with [`unpack`](/template-functions/unpack/) to extract numeric values, or decode to a text string.
+在处理以十六进制字符串表示二进制数据的物联网（IoT）{% term devices %}和协议时，这非常有用。许多 BLE（低功耗蓝牙）{% term sensors %}、Zigbee 设备和串口协议都以十六进制字符串的形式报告数据。`from_hex` 过滤器将这些十六进制字符串转换为字节，之后你可以使用 [`unpack`](/template-functions/unpack/) 进一步处理以提取数值，或将其解码为文本字符串。
 
 {% include template_functions/usage.md %}
 
@@ -32,31 +32,31 @@ output: "b'Hello'"
 value | from_hex() -> bytes
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The hexadecimal string to decode. Must contain an even number of hex characters (0-9, a-f, A-F).
+    要解码的十六进制字符串。必须包含偶数个十六进制字符（0-9、a-f、A-F）。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- The input must have an even number of hex characters. Odd-length strings raise an error.
-- The result is raw bytes. Pipe to [`string`](/template-functions/string/) for text, or [`unpack`](/template-functions/unpack/) for numeric values.
-- A `0x` prefix on the input raises an error; strip it first.
+- 输入必须包含偶数个十六进制字符。长度为奇数的字符串会引发错误。
+- 结果是原始字节。可以使用 [`string`](/template-functions/string/) 管道处理为文本，或使用 [`unpack`](/template-functions/unpack/) 处理为数值。
+- 输入带有 `0x` 前缀会引发错误；请先去掉前缀。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Decode a hex sensor value to an integer
+### 将十六进制传感器值解码为整数
 
-Convert a hex string from a sensor into an integer using [`unpack`](/template-functions/unpack/).
+使用 [`unpack`](/template-functions/unpack/) 将来自传感器的十六进制字符串转换为整数。
 
 {% example %}
 template: '{{ "04d2" | from_hex | unpack(">H") }}'
@@ -64,9 +64,9 @@ type: integer
 output: "1234"
 {% endexample %}
 
-### Decode hex to a text string
+### 将十六进制解码为文本字符串
 
-Convert a hex-encoded string to readable text by decoding the resulting bytes.
+通过解码得到的字节，将十六进制编码的字符串转换为可读文本。
 
 {% example %}
 template: '{{ "486f6d65" | from_hex | string }}'
@@ -74,9 +74,9 @@ type: string
 output: "Home"
 {% endexample %}
 
-### Process BLE advertisement data
+### 处理 BLE 广播数据
 
-Extract a temperature value from a BLE sensor that reports data as a hex string. The first two bytes (4 hex characters) contain the temperature as a big-endian signed short.
+从以十六进制字符串形式报告数据的 BLE 传感器中提取温度值。前两个字节（4 个十六进制字符）以大端有符号短整型（big-endian signed short）的形式包含温度值。
 
 {% example %}
 template: |

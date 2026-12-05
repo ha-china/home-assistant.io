@@ -1,20 +1,20 @@
 ---
-title: "MQTT Infrared"
-description: "Instructions on how to interact with a device exposing infrared capabilities through MQTT from within Home Assistant."
+title: "MQTT 红外"
+description: "有关如何在 Home Assistant 中通过 MQTT 与暴露红外功能的设备进行交互的说明。"
 ha_release: 2026.7
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT Infrared** {% term integration %} allows you to integrate infrared emitter or receiver devices via MQTT.
+**MQTT 红外** {% term integration %} 允许你通过 MQTT 接入红外发射器或接收器设备。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="infrared entity" platform="infrared" subentry=false %}
 
-The MQTT infrared platform supports a configuration schema for infrared emitter and receiver devices.
+MQTT 红外平台支持红外发射器和接收器设备的配置架构。
 
-### Infrared emitter schema
+### 红外发射器架构
 
 ```yaml
 # Example configuration.yaml entry
@@ -26,131 +26,131 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于订阅可用性（在线/离线）更新的 MQTT 主题列表。不能与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于订阅可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于订阅可用性（在线/离线）更新的 MQTT 主题。不能与 `availability` 一起使用。
   required: false
   type: string
 availability_mode:
-   description:  When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the most recent `payload_available` or `payload_not_available` received on any configured availability topic determines availability.
+   description:  配置 `availability` 后，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available`，实体才会被标记为在线。如果设置为 `any`，则必须至少在其中一个已配置的可用性主题上收到 `payload_available`，实体才会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最近收到的 `payload_available` 或 `payload_not_available` 将决定可用性。
    required: false
    type: string
    default: latest
 availability_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `availability_topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 command_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-command-templates-with-mqtt) to generate the payload to send to `command_topic`. Available variables for templating are `timings`, a list of integers that represent the microseconds a pulse is on (positive int) and off (negative int), `modulation`, the modulation frequency for the signal and `repeat_count`, the number of times the signal sequence is to be repeated. The signal data is derived from the commands that are provided via the [infrared protocols](https://github.com/home-assistant-libs/infrared-protocols) library."
+  description: "定义 [模板](/docs/configuration/templating/#using-command-templates-with-mqtt)，用于生成要发送到 `command_topic` 的负载。可用于模板化的变量包括 `timings`（一个整数列表，表示脉冲开启（正整数）和关闭（负整数）的微秒数）、`modulation`（信号的调制频率）以及 `repeat_count`（信号序列要重复的次数）。信号数据源自通过 [infrared protocols](https://github.com/home-assistant-libs/infrared-protocols) 库提供的命令。"
   required: false
   type: template
 command_topic:
-  description: "The MQTT topic to publish the MQTT signal payload. Without a `command_template` defined, a [JSON payload](#infrared-signal-schema) will be published when an infrared command is issued."
+  description: "用于发布 MQTT 信号负载的 MQTT 主题。在未定义 `command_template` 的情况下，发出红外命令时将发布 [JSON 负载](#infrared-signal-schema)。"
   required: true
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `infrared.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, it will be created with a number appended. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称来自动生成实体 ID。例如，`infrared.foobar`。当在没有 `unique_id` 的情况下使用时，如果实体 ID 可用，实体 ID 将在重启或重新加载期间更新。如果实体 ID 已存在，将追加数字创建。当与 `unique_id` 一起使用时，`default_entity_id` 仅在首次添加实体时使用。设置后，如果实体被删除并重新添加，将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体将立即启用并可用。设置为 `false` 时，Home Assistant 会将实体添加为已禁用。已禁用实体没有状态，并且在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，你无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding used for received payloads and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 用于接收负载和已发布消息的编码。设置为 `""` 可禁用对传入负载的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 json_attributes_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`."
+  description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to for receiving a JSON dictionary payload that sets the entity attributes. Implies `force_update` of the current state when a message is received on this topic.
+  description: 订阅用于接收设置实体属性的 JSON 字典负载的 MQTT 主题。接收此主题上的消息时，会隐含当前状态的 `force_update`。
   required: false
   type: string
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制从 Home Assistant 发送的排队消息或保留消息在代理中为离线订阅者保留的时长。此选项可防止代理保留过期消息。此选项的预期值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 name:
-  description: The name of the infrared entity. Can be set to `null` if only the device name is relevant.
+  description: 红外实体的名称。如果只与设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: "MQTT Infrared"
 platform:
-  description: Must be `infrared`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `infrared`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload) 中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时要使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应设置保留标志。
   required: false
   type: boolean
   default: false
 schema:
-  description: "The configuration schema, must be \"emitter\"."
+  description: "配置架构，必须为 \"emitter\"。"
   required: true
   type: string
 unique_id:
-  description: An ID that uniquely identifies this infrared entity. If two infrared entities have the same unique ID Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此红外实体的 ID。如果两个红外实体具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时为必需。
   required: false
   type: string
 {% endconfiguration %}
 
-### Infrared receiver schema
+### 红外接收器架构
 
 ```yaml
 # Example configuration.yaml entry
@@ -162,137 +162,137 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于订阅可用性（在线/离线）更新的 MQTT 主题列表。不能与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于订阅可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于订阅可用性（在线/离线）更新的 MQTT 主题。不能与 `availability` 一起使用。
   required: false
   type: string
 availability_mode:
-   description:  When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the most recent `payload_available` or `payload_not_available` received on any configured availability topic determines availability.
+   description:  配置 `availability` 后，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available`，实体才会被标记为在线。如果设置为 `any`，则必须至少在其中一个已配置的可用性主题上收到 `payload_available`，实体才会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最近收到的 `payload_available` 或 `payload_not_available` 将决定可用性。
    required: false
    type: string
    default: latest
 availability_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the device's availability from the `availability_topic`. To determine the device's availability, the result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `infrared.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available.  If the entity ID already exists, it will be created with a number appended. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称来自动生成实体 ID。例如，`infrared.foobar`。当在没有 `unique_id` 的情况下使用时，如果实体 ID 可用，实体 ID 将在重启或重新加载期间更新。如果实体 ID 已存在，将追加数字创建。当与 `unique_id` 一起使用时，`default_entity_id` 仅在首次添加实体时使用。设置后，如果实体被删除并重新添加，将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体将立即启用并可用。设置为 `false` 时，Home Assistant 会将实体添加为已禁用。已禁用实体没有状态，并且在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，你无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding used for received payloads and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 用于接收负载和已发布消息的编码。设置为 `""` 可禁用对传入负载的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 json_attributes_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`."
+  description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to for receiving a JSON dictionary payload that sets the entity attributes. Implies `force_update` of the current state when a message is received on this topic.
+  description: 订阅用于接收设置实体属性的 JSON 字典负载的 MQTT 主题。接收此主题上的消息时，会隐含当前状态的 `force_update`。
   required: false
   type: string
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制从 Home Assistant 发送的排队消息或保留消息在代理中为离线订阅者保留的时长。此选项可防止代理保留过期消息。此选项的预期值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 name:
-  description: The name of the infrared entity. Can be set to `null` if only the device name is relevant.
+  description: 红外实体的名称。如果只与设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: "MQTT Infrared"
 platform:
-  description: Must be `infrared`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `infrared`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload) 中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时要使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应设置保留标志。
   required: false
   type: boolean
   default: false
 schema:
-  description: "The configuration schema, must be \"receiver\"."
+  description: "配置架构，必须为 \"receiver\"。"
   required: true
   type: string
 state_topic:
-  description: "The MQTT topic subscribed to receive a [JSON payload](#infrared-signal-schema) with `timings` as required attribute and `modulation` as optional attribute. The `timings` attribute must hold a list of integers representing the on and off timings in microseconds the infrared emitter was on (positive) or off (negative). The `modulation` of the infrared signal in Hz, typical 38 kHz."
+  description: "订阅用于接收 [JSON 负载](#infrared-signal-schema) 的 MQTT 主题，其中 `timings` 为必需属性，`modulation` 为可选属性。`timings` 属性必须包含一个整数列表，表示红外发射器开启（正数）或关闭（负数）的微秒级时间。红外信号的 `modulation`，单位为 Hz，通常为 38 kHz。"
   required: true
   type: string
 unique_id:
-  description: An ID that uniquely identifies this infrared entity. If two infrared entities have the same unique ID Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此红外实体的 ID。如果两个红外实体具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时为必需。
   required: false
   type: string
 value_template:
-  description: "Defines a [template](/docs/configuration/templating/#using-value-templates-with-mqtt) to extract the infrared signal messages from the payload received on `state_topic`."
+  description: "定义 [模板](/docs/configuration/templating/#using-value-templates-with-mqtt)，用于从 `state_topic` 接收的负载中提取红外信号消息。"
   required: false
   type: template
 {% endconfiguration %}
 
-## Infrared signal schema
+## 红外信号架构
 
-The signal data schema is derived from the commands that are provided via the [infrared protocols](https://github.com/home-assistant-libs/infrared-protocols) library.
+信号数据架构源自通过 [infrared protocols](https://github.com/home-assistant-libs/infrared-protocols) 库提供的命令。
 
-By default, an infrared receiver entity expects a JSON payload that includes required `timings` and optional `modulation` attributes. The `timings` attribute must hold a list of integers representing the on and off timings in microseconds the infrared emitter was on (positive) or off (negative). The `modulation` of the infrared signal in Hz, typical 38 kHz.
+默认情况下，红外接收器实体期望一个 JSON 负载，其中包含必需的 `timings` 和可选的 `modulation` 属性。`timings` 属性必须包含一个整数列表，表示红外发射器开启（正数）或关闭（负数）的微秒级时间。红外信号的 `modulation`，单位为 Hz，通常为 38 kHz。
 
-An example message to receive:
+要接收的消息示例：
 
 ```json
 {
@@ -305,11 +305,11 @@ An example message to receive:
 }
 ```
 
-The message should contain the `timings` attribute and optional the `modulation` attribute, any other attributes in the JSON message will be ignored.
+消息应包含 `timings` 属性，并可包含 `modulation` 属性；JSON 消息中的任何其他属性都将被忽略。
 
-The message will silently be ignored if `null`, `None` or an empty string is received instead.
+如果接收到的是 `null`、`None` 或空字符串，则消息将被静默忽略。
 
-An example message that is sent when a command is issued:
+发出命令时发送的消息示例：
 
 ```json
 {
@@ -323,11 +323,11 @@ An example message that is sent when a command is issued:
 }
 ```
 
-## Examples
+## 示例
 
-### Manual configuration example
+### 手动配置示例
 
-This is an example of a manual configured MQTT `infrared` receiver item.
+这是手动配置的 MQTT `infrared` 接收器项的示例。
 
 {% raw %}
 
@@ -343,7 +343,7 @@ mqtt:
 
 {% endraw %}
 
-This is an example of a manual configured MQTT `infrared` emitter item.
+这是手动配置的 MQTT `infrared` 发射器项的示例。
 
 {% raw %}
 
@@ -359,11 +359,11 @@ mqtt:
 
 {% endraw %}
 
-### Discovery of Tuya based IR blaster
+### 发现基于 Tuya 的红外发射器
 
-Some Tuya based IR blasters will support MQTT discovery for an infrared emitter and receiver through Zigbee2MQTT. Note that the IR receiver will only when the device is in learning mode. Most times you can enable learning mode continuously by turning on learning mode every 15 seconds, of after an infrared signal was received.
+某些基于 Tuya 的红外发射器将通过 Zigbee2MQTT 支持红外发射器和接收器的 MQTT 发现。请注意，红外接收器仅在设备处于学习模式时才会工作。大多数情况下，你可以通过每 15 秒开启一次学习模式，或在接收到红外信号后开启学习模式，来持续启用学习模式。
 
-Example automation, to turn on learning mode for Tuya IR blasters via Zigbee2MQTT:
+示例自动化：通过 Zigbee2MQTT 为 Tuya 红外发射器开启学习模式：
 
 {% raw %}
 

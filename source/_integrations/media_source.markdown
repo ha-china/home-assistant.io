@@ -1,68 +1,68 @@
 ---
-description: Instructions on how to access your media with Home Assistant.
+description: 有关如何使用 Home Assistant 访问媒体的说明。
 ha_release: 0.115
 ha_domain: media_source
 ha_categories:
   - media_entertainment
 related:
   - docs: /more-info/local-media/setup-media/
-    title: Setting up local media sources
+    title: 设置本地媒体源
   - docs: /more-info/local-media/add-media/
-    title: Adding your media to Home Assistant
+    title: 将您的媒体添加到 Home Assistant
   - docs: /integrations/media_player/
-    title: Media player
+    title: 媒体播放器
   - docs: /actions/media_player.play_media/
-    title: Play specified media action
+    title: 播放指定媒体动作
   - docs: /integrations/radio_browser/
     title: Radio Browser
   - docs: /integrations/homeassistant/#media_dirs
-    title: Media directories configuration
+    title: 媒体目录配置
 ---
 
-The **Media source** {% term integration %} lets integrations share media with Home Assistant. You can browse this media in the media browser, and play it on supported media players, such as Google Cast devices.
+**媒体源**（Media source）{% term integration %} 让各个集成能够与 Home Assistant 共享媒体。您可以在媒体浏览器中浏览这些媒体，并在支持的媒体播放器（如 Google Cast 设备）上播放。
 
-## Configuration
+## 配置
 
-Home Assistant sets up this integration automatically. It's part of `default_config`, and integrations that provide media load it too.
+Home Assistant 会自动设置此集成。它是 `default_config` 的一部分，提供媒体的集成也会加载它。
 
-If your configuration doesn't use `default_config`, add the following to your {% term "configuration.yaml" %}:
+如果您的配置没有使用 `default_config`，请将以下内容添加到您的 {% term "configuration.yaml" %} 中：
 
 ```yaml
 media_source:
 ```
 
-## Local media
+## 本地媒体
 
-Your own media files are in your media folder. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, this folder is `/media` by default. In the media browser, it's listed as **My media**.
+您自己的媒体文件位于您的媒体文件夹中。在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %} 上，此文件夹默认为 `/media`。在媒体浏览器中，它显示为 **我的媒体**。
 
-- To set up the folder, refer to [Setting up local media sources](/more-info/local-media/setup-media/).
-- To add files, refer to [Adding your media to Home Assistant](/more-info/local-media/add-media/).
+- 要设置该文件夹，请参阅[设置本地媒体源](/more-info/local-media/setup-media/)。
+- 要添加文件，请参阅[将您的媒体添加到 Home Assistant](/more-info/local-media/add-media/)。
 
-Files in your media folder are only available to people who are logged in to Home Assistant. This is different from the [`www` folder](/integrations/http/#hosting-files), where files are available without a login.
+媒体文件夹中的文件仅对已登录 Home Assistant 的用户可用。这与 [`www` 文件夹](/integrations/http/#hosting-files)不同，后者的文件无需登录即可访问。
 
-To link to a file, for example, in a notification of the Companion app, use `/media/local/` followed by the path of the file. If you set up other media folders, use the name of that folder instead of `local`.
+要链接到某个文件（例如在伴侣应用的通知中），请使用 `/media/local/` 加上文件的路径。如果您设置了其他媒体文件夹，请使用该文件夹的名称代替 `local`。
 
-## Using custom or additional media folders
+## 使用自定义或额外的媒体文件夹
 
-You can add more media folders, for example, from a network storage. For the steps, refer to [Adding additional media directories](/more-info/local-media/setup-media/#adding-additional-media-directories).
+您可以添加更多媒体文件夹，例如来自网络存储的文件夹。具体步骤请参阅[添加额外的媒体目录](/more-info/local-media/setup-media/#adding-additional-media-directories)。
 
-## Browsing your media
+## 浏览您的媒体
 
-The media browser shows your own media, such as the files in your `/media` folder. It also shows media from other integrations, such as stations from [Radio Browser](/integrations/radio_browser/). To add your own files, refer to [Adding your media to Home Assistant](/more-info/local-media/add-media/).
+媒体浏览器会显示您自己的媒体，例如 `/media` 文件夹中的文件。它还会显示来自其他集成的媒体，例如来自 [Radio Browser](/integrations/radio_browser/) 的电台。要添加您自己的文件，请参阅[将您的媒体添加到 Home Assistant](/more-info/local-media/add-media/)。
 
-1. In the sidebar, go to {% my media_browser title="**Media**" %}.
-2. In the bottom-right corner, open the list of players, and select where you want to open your media. What the media browser lists depends on the player:
-   - To see all your media, and to view or play it in your browser, select **Web browser**.
-   - To play media on a media player, such as a Sonos speaker, select that player. The media browser then only lists what that player can play, such as audio files and the player's favorites.
-   - If a player is missing from the list or grayed out, refer to [Troubleshooting](#troubleshooting).
-3. Select a media source, such as **My media**, and open a folder to browse its files.
-4. Select an item to view or play it.
+1. 在侧边栏中，前往 {% my media_browser title="**媒体**" %}。
+2. 在右下角，打开播放器列表，并选择您想在哪里打开媒体。媒体浏览器列出的内容取决于播放器：
+   - 要查看所有媒体，并在浏览器中查看或播放，请选择 **Web 浏览器**。
+   - 要在媒体播放器（如 Sonos 音箱）上播放媒体，请选择该播放器。此时媒体浏览器只会列出该播放器可以播放的内容，例如音频文件和播放器的收藏。
+   - 如果某个播放器不在列表中或显示为灰色，请参阅[故障排除](#troubleshooting)。
+3. 选择一个媒体源，例如 **我的媒体**，然后打开一个文件夹浏览其中的文件。
+4. 选择一个项目即可查看或播放它。
 
-## Playing media from a media source
+## 从媒体源播放媒体
 
-In an automation or a script, use the [**Play specified media**](/actions/media_player.play_media/) action. Under **Media**, select **Pick media**, and then select the file in the media browser.
+在自动化或脚本中，使用[**播放指定媒体**](/actions/media_player.play_media/)动作。在 **媒体** 下，选择 **选择媒体**，然后在媒体浏览器中选择文件。
 
-In YAML, refer to a file with its media source ID: `media-source://media_source/<media_dir>/<path>`. The default `media_dir` is `local`. For example:
+在 YAML 中，使用其媒体源 ID 来引用文件：`media-source://media_source/<media_dir>/<path>`。默认的 `media_dir` 是 `local`。例如：
 
 ```yaml
 action: media_player.play_media
@@ -74,51 +74,51 @@ data:
 ```
 
 {% note %}
-Home Assistant doesn't convert media files. Your media player or web browser must support the format of the file. Web browsers and Google Cast media players support only a few video formats. If a video doesn't play, check the documentation of your media player or web browser for the formats it supports.
+Home Assistant 不会转换媒体文件。您的媒体播放器或 Web 浏览器必须支持该文件的格式。Web 浏览器和 Google Cast 媒体播放器仅支持少数几种视频格式。如果视频无法播放，请查看您的媒体播放器或 Web 浏览器的文档，了解其支持的格式。
 {% endnote %}
 
-### Identifying a media source from the media browser
+### 从媒体浏览器识别媒体源
 
-To use a file in YAML, you need its media source ID. The easiest way to find it is to pick the file in the UI, and then look at the YAML.
+要在 YAML 中使用某个文件，您需要它的媒体源 ID。最简单的查找方法是在 UI 中选择该文件，然后查看 YAML。
 
-1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
-2. In the **Action** dropdown list, select **Play specified media**.
-3. Select **Add target**, and select a media player that supports browsing media.
-4. Under **Media**, select **Pick media**, and then select the file in the media browser.
-5. Select **YAML mode**.
-   - Result: The YAML shows the media source ID of the file under `media_content_id`. For example, `media-source://media_source/local/NAS_Media/my-music.mp3`.
+1. 前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}。
+2. 在 **动作** 下拉列表中，选择 **播放指定媒体**。
+3. 选择 **添加目标**，并选择一个支持浏览媒体的媒体播放器。
+4. 在 **媒体** 下，选择 **选择媒体**，然后在媒体浏览器中选择该文件。
+5. 选择 **YAML 模式**。
+   - 结果：YAML 会在 `media_content_id` 下显示该文件的媒体源 ID。例如，`media-source://media_source/local/NAS_Media/my-music.mp3`。
 
-## Troubleshooting
+## 故障排除
 
-### Symptom: A player is missing from the list of players
+### 症状：某个播放器不在播放器列表中
 
-You want to open your media on a media player, such as a speaker, but the player isn't in the list of players in the bottom-right corner of the media browser.
+您想在媒体播放器（如音箱）上打开媒体，但该播放器没有出现在媒体浏览器右下角的播放器列表中。
 
-#### Description
+#### 描述
 
-The list of players shows **Web browser** first. After that, it only shows media players that let Home Assistant browse their media. Whether a player supports this depends on its integration. The list also leaves out players whose entity is hidden or disabled.
+播放器列表首先显示 **Web 浏览器**。之后，它只显示允许 Home Assistant 浏览其媒体的媒体播放器。播放器是否支持此功能取决于其集成。该列表还会省略实体被隐藏或已禁用的播放器。
 
-#### Resolution
+#### 解决方法
 
-Check which of the following situations applies to the player:
+检查该播放器属于以下哪种情况：
 
-- The entity of the player is hidden.
-  - To show it again, turn on **Visible** in its settings. For the steps, refer to [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity).
-- The entity of the player is disabled.
-  - To enable it, refer to [Disabling or enabling an entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- The player is visible and enabled, but still missing from the list.
-  - The player doesn't support browsing its media. You can still play media on it, for example, with the [**Play specified media**](/actions/media_player.play_media/) action.
+- 播放器的实体被隐藏了。
+  - 要重新显示它，请在其设置中打开 **可见**。具体步骤请参阅[隐藏实体](/docs/configuration/customizing-entities/#hiding-an-entity)。
+- 播放器的实体被禁用了。
+  - 要启用它，请参阅[禁用或启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 播放器可见且已启用，但仍然不在列表中。
+  - 该播放器不支持浏览其媒体。您仍然可以在其上播放媒体，例如使用[**播放指定媒体**](/actions/media_player.play_media/)动作。
 
-### Symptom: A player is grayed out in the list of players
+### 症状：某个播放器在播放器列表中显示为灰色
 
-The player is in the list of players, but it's grayed out, and you can't select it.
+播放器在播放器列表中，但显示为灰色，无法选择。
 
-#### Description
+#### 描述
 
-The player is unavailable. Home Assistant can't reach it right now. For example, the speaker is unplugged, or it lost its network connection.
+该播放器不可用。Home Assistant 目前无法连接到它。例如，音箱被拔掉了电源，或者失去了网络连接。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the player is turned on and connected to your network.
-   - Result: When the player is available again, you can select it in the list.
-2. If the player stays unavailable, check the troubleshooting section of the documentation of its integration.
+1. 检查播放器是否已开机并连接到您的网络。
+   - 结果：当播放器恢复可用后，您就可以在列表中选择它了。
+2. 如果播放器仍然不可用，请查看其集成文档中的故障排除部分。

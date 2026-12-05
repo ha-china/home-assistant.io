@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate myStrom WiFi Switches, Bulbs and Motion Sensors into Home Assistant.
+description: 有关如何将 myStrom WiFi 开关、灯泡和运动传感器集成到 Home Assistant 的说明。
 ha_release: 0.43
 ha_domain: mystrom
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Lights, switches and motion sensors](#lights-switches-and-motion-sensors)
-- [Binary sensor](#binary-sensor)
+- [灯、开关和运动传感器](#lights-switches-and-motion-sensors)
+- [二进制传感器（binary sensor）](#binary-sensor)
 
-## Lights, switches and motion sensors
+## 灯、开关和运动传感器
 
-The myStrom {% term integration %} allows you to control your [myStrom](https://mystrom.ch/) Wi-Fi Bulbs, Wi-Fi Switches and Wi-Fi Motion Sensors. Make sure that you have enabled the REST API under **Advanced** in the web frontend of the switch.
+myStrom {% term integration %} 集成允许您控制 [myStrom](https://mystrom.ch/) 的 Wi-Fi 灯泡、Wi-Fi 开关和 Wi-Fi 运动传感器。请确保您已在开关的 Web 前端中，于 **Advanced**（高级）下启用了 REST API。
 
-Supported devices are:
+支持的设备包括：
 
 - Switch CH v1 (101)
 - Bulb (102)
@@ -26,19 +26,19 @@ Supported devices are:
 - Motion Sensor (110)
 - Switch Zero (120)
 
-Two sensors are available for switches:
+开关提供两个传感器：
 
-- Temperature
-- Energy consumption
+- 温度
+- 能耗
 
-Two HA sensors are available for motion sensors:
+运动传感器提供两个 HA 传感器：
 
-- Temperature
-- Illuminance
+- 温度
+- 照度
 
 {%include integrations/config_flow.md %}
 
-Check if you can access the light located at `IP_ADRRESS`. The details about your light is provided as a JSON response.
+检查您是否可以访问位于 `IP_ADRRESS` 的灯。有关您灯的详细信息将以 JSON 响应的形式提供。
 
 ```bash
 $ curl http://[IP_ADDRESS]/api/v1/device/[MAC_ADDRESS]
@@ -59,23 +59,23 @@ $ curl http://[IP_ADDRESS]/api/v1/device/[MAC_ADDRESS]
 }
 ```
 
-## Binary sensor
+## 二进制传感器（binary sensor）
 
-The `mystrom` binary sensor platform allows you to use [myStrom Wifi Buttons](https://mystrom.ch/wifi-button/) with Home Assistant. The myStrom Wifi Buttons support three and the myStrom WiFi Button + four different push pattern:
+`mystrom` 二进制传感器平台允许您在 Home Assistant 中使用 [myStrom Wifi 按钮](https://mystrom.ch/wifi-button/)。myStrom Wifi 按钮支持三种、myStrom WiFi Button + 支持四种不同的按压模式：
 
-- `single`: Short push (approx. 1/2 seconds)
-- `double`: 2x sequential short pushes (within 2 seconds)
-- `long`: Long push (approx. 2 seconds)
-- `touch`: Touch of the button's surface (only affective for WiFi Button +)
+- `single`：短按（约 1/2 秒）
+- `double`：连续短按 2 次（2 秒内）
+- `long`：长按（约 2 秒）
+- `touch`：触摸按钮表面（仅对 WiFi Button + 有效）
 
-The first usage of the pattern will create the binary sensor for the pattern. If the WiFi Button is pushed one time then a binary sensor for the `single` pattern will be created. The same applies for the other patterns. With the second usage of the pattern the binary sensors become fully functional.
+首次使用某种模式时，将为该模式创建二进制传感器。如果 WiFi 按钮被按压一次，则会为 `single` 模式创建一个二进制传感器。其他模式同理。第二次使用该模式后，这些二进制传感器将完全可用。
 
-The buttons will give you feedback with its built-in LED:
+按钮会通过其内置 LED 提供反馈：
 
-- white then green: Pattern was submitted successfully
-- white then red: There is a problem with the communication
+- 白色然后绿色：模式已成功提交
+- 白色然后红色：通信存在问题
 
-To use your myStrom WiFi Button in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 myStrom WiFi 按钮，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -85,5 +85,5 @@ binary_sensor:
 ```
 
 {% important %}
-The firmware version 2.56 doesn't support TLS/SSL. This means that you are only able to use the WiFi Buttons if you are using plain-text communication between Home Assistant and the clients/entities.
+固件版本 2.56 不支持 TLS/SSL。这意味着只有当 Home Assistant 与客户端/实体之间使用明文通信时，您才能使用 WiFi 按钮。
 {% endimportant %}

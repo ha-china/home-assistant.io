@@ -1,19 +1,19 @@
 ---
-description: This integration provides temperature automation triggers and conditions.
+description: 该集成提供温度自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: temperature
 related:
   - docs: /integrations/climate/
-    title: Climate integration
+    title: 空调（Climate）集成
   - docs: /integrations/water_heater/
-    title: Water heater integration
+    title: 热水器（Water heater）集成
   - docs: /integrations/weather/
-    title: Weather integration
+    title: 天气（Weather）集成
   - docs: /integrations/sensor/
-    title: Sensor integration
+    title: 传感器（Sensor）集成
 ---
 
-This {% term integration %} provides automation triggers and conditions for [climate](/integrations/climate/), [water heater](/integrations/water_heater/), and [weather](/integrations/weather/) entities, as well as [sensors](/integrations/sensor/) with device class temperature. There are no configuration options for this integration.
+该{% term integration %}为[空调（climate）](/integrations/climate/)、[热水器（water heater）](/integrations/water_heater/)和[天气（weather）](/integrations/weather/)实体，以及设备类别为温度的[传感器（sensor）](/integrations/sensor/)提供自动化触发器和条件。该集成没有配置选项。
 
 {% include integrations/triggers.md %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Get devices with a label: label_devices"
+title: "获取带有标签的设备：label_devices"
 function_name: "label_devices"
-description: "Returns a list of device IDs that have a specific label assigned."
+description: "返回已分配特定标签的设备 ID 列表。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - label_name
 ---
 
-The `label_devices` template function returns a list of {% term device %} IDs that have a specific {% term label %} assigned. You can specify the label by its name or by its internal ID. This gives you all devices tagged with that label.
+`label_devices` 模板函数返回已分配特定{% term label %}的{% term device %} ID 列表。你可以通过标签名称或其内部 ID 来指定标签。这样你就能获取所有带有该标签的设备。
 
-This is useful when you organize your devices using labels and want to act on or inspect a specific group. For example, if you label battery-powered devices as _"Battery"_, you could use `label_devices` to find them all and check their battery levels, or if you label certain devices as _"Guest Room"_, you could quickly find and control all devices for your guests. As you add or remove labels from devices, the list automatically updates, so your {% term automations %} and {% term templates %} always reflect the current state.
+当你使用标签来组织设备，并希望对特定分组进行操作或检查时，这非常有用。例如，如果你将电池供电的设备标记为 _"Battery"_，你可以使用 `label_devices` 找到它们全部并检查其电池电量；或者如果你将某些设备标记为 _"Guest Room"_，你可以快速找到并控制供客人使用的所有设备。当你为设备添加或移除标签时，该列表会自动更新，因此你的{% term automations %}和{% term templates %}始终反映当前状态。
 
 {% include template_functions/usage.md %}
 
@@ -50,30 +50,30 @@ label_devices(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 label_id_or_name:
   description: >
-    The label name or ID to look up. Returns the device IDs that have this label assigned. You can find labels in {% my labels title="**Settings** > **Areas, labels & zones**" %}.
+    要查找的标签名称或 ID。返回已分配该标签的设备 ID。你可以在 {% my labels title="**Settings** > **Areas, labels & zones**" %} 中找到标签。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Only returns devices with the label assigned directly. Labels applied to entities or areas do not roll up to their devices.
-- Returns an empty list when the label does not match any devices.
+- 仅返回直接分配了该标签的设备。应用于实体或区域的标签不会向上汇总到其设备。
+- 当标签不匹配任何设备时，返回空列表。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count devices with a specific label
+### 统计带有特定标签的设备数量
 
-Find out how many devices are tagged with a given label.
+了解有多少设备带有给定标签。
 
 {% example %}
 template: '{{ label_devices("Battery") | count }}'
@@ -81,9 +81,9 @@ type: integer
 output: "2"
 {% endexample %}
 
-### Get device names for a label
+### 获取标签对应的设备名称
 
-List the friendly names of all devices that have a specific label by combining `label_devices` with [`device_name`](/template-functions/device_name/).
+通过将 `label_devices` 与 [`device_name`](/template-functions/device_name/) 结合使用，列出所有带有特定标签的设备的友好名称。
 
 {% example %}
 template: |
@@ -96,9 +96,9 @@ output: |
   Front Door Sensor
 {% endexample %}
 
-### Check battery levels of labeled devices
+### 检查带标签设备的电池电量
 
-Find all devices with a _"Battery"_ label and check their battery sensor entities. This collects the battery-level entities for all labeled devices.
+查找所有带有 _"Battery"_ 标签的设备并检查其电池传感器实体。这会收集所有带标签设备的电池电量实体。
 
 {% example %}
 template: |

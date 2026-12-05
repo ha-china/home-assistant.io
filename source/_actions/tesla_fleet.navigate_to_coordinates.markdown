@@ -1,39 +1,39 @@
 ---
-title: "Navigate to coordinates"
+title: "导航到坐标"
 action: tesla_fleet.navigate_to_coordinates
 domain: tesla_fleet
-description: "Sets the vehicle's navigation to a specific latitude and longitude."
+description: "将车辆的导航设置为指定的纬度和经度。"
 related_actions:
   - tesla_fleet.navigate_to_destination
 ---
 
-The **Navigate to coordinates** action sends a latitude and longitude to your Tesla vehicle's navigation. Use it when you need an exact location rather than an address.
+**导航到坐标**动作会将纬度和经度发送到您的 Tesla 车辆的导航系统。当您需要精确位置而非地址时，请使用此动作。
 
 {% include actions/ui_header.md %}
 
-To send a destination from an automation or a script:
+要从自动化或脚本发送目的地：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tesla Fleet: Navigate to coordinates**.
-6. Select the **Vehicle** to send the destination to.
-7. Set the **Location** by picking the place on the map.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Tesla Fleet: Navigate to coordinates**。
+6. 选择要发送目的地的 **车辆**。
+7. 通过在地图上选取位置来设置 **位置**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to send the destination to.
+  description: 要发送目的地的车辆。
 Location:
-  description: The location to navigate to, as a latitude and longitude. Pick it on the map.
+  description: 要导航到的位置，以纬度和经度表示。在地图上选取它。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tesla_fleet.navigate_to_coordinates`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tesla_fleet.navigate_to_coordinates`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,37 +45,37 @@ action: |
       longitude: 153.4081865
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to send the destination to.
+    要发送目的地的车辆的 ID。
   required: true
   type: string
 gps:
   description: >
-    The location to navigate to, as a mapping with `latitude` and `longitude` in degrees.
+    要导航到的位置，以包含 `latitude` 和 `longitude`（单位为度）的映射表示。
   required: true
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The vehicle is woken up if needed, and the **Vehicle Commands** scope is required.
+- 如有需要，车辆会被唤醒，并且需要 **Vehicle Commands** 权限范围。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: navigate home when leaving work
+### 自动化：离开公司时导航回家
 
-When you leave the work zone, send your home location to the car so navigation is ready when you get in.
+当您离开公司地理区域（zone）时，将您的家庭位置发送到汽车，以便您上车时导航已准备就绪。
 
-- **Trigger**: Zone: you leave the work zone
-- **Action**: Navigate to coordinates, with the location of your home zone
+- **触发器**：地理区域（zone）：您离开公司地理区域
+- **动作**：导航到坐标，使用您的家庭地理区域的位置
 
-{% details "YAML example for navigating home when leaving work" %}
+{% details "离开公司时导航回家的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -96,14 +96,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: navigate to a charger when the battery is low
+### 自动化：电量低时导航到充电站
 
-When the battery level drops below 20%, send the location of your preferred charger to the car. The charger location is a [zone](/integrations/zone/) that you create separately.
+当电池电量低于 20% 时，将您首选充电站的位置发送到汽车。充电站位置是您单独创建的[地理区域（zone）](/integrations/zone/)。
 
-- **Trigger**: Numeric state: the battery level sensor goes below 20
-- **Action**: Navigate to coordinates, with the location of your charger zone
+- **触发器**：数值状态：电池电量传感器低于 20
+- **动作**：导航到坐标，使用您的充电站地理区域的位置
 
-{% details "YAML example for navigating to a charger when the battery is low" %}
+{% details "电量低时导航到充电站的 YAML 示例" %}
 
 {% example %}
 automation: |

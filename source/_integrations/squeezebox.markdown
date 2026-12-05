@@ -1,47 +1,47 @@
 ---
-description: Instructions on how to integrate Squeezebox players and a Lyrion Music Server (LMS) into Home Assistant.
+description: 将 Squeezebox 播放器和 Lyrion Music Server（LMS）集成到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: squeezebox
 ---
 
-The **Squeezebox** {% term integration %} allows you to control music players from the [Lyrion Music Server](https://lyrion.org/) (LMS) ecosystem. Lyrion Music Server was formerly known as [Logitech Media Server](https://en.wikipedia.org/wiki/Squeezebox_%28network_music_player%29).
+**Squeezebox** {% term integration %} 允许您控制来自 [Lyrion Music Server](https://lyrion.org/)（LMS）生态系统的音乐播放器。Lyrion Music Server 之前名为 [Logitech Media Server](https://en.wikipedia.org/wiki/Squeezebox_%28network_music_player%29)。
 
-This integration connects to an existing <abbr title="Lyrion Music Server">LMS</abbr> server and provides both media players and sensors for monitoring server status.
+此集成连接到现有的 <abbr title="Lyrion Music Server">LMS</abbr> 服务器，并提供媒体播放器和用于监控服务器状态的传感器。
 
-The Squeezebox music player ecosystem, which can be controlled through this integration, includes [hardware audio players](https://lms-community.github.io/players-and-controllers/hardware-comparison/) from Logitech, including [Squeezebox 3rd Generation](https://lyrion.org/players-and-controllers/squeezebox-classic/), [Squeezebox Boom](https://lyrion.org/players-and-controllers/squeezebox-boom/), [Squeezebox Receiver](https://lyrion.org/players-and-controllers/squeezebox-receiver/), [Transporter](https://lyrion.org/players-and-controllers/transporter/), [Squeezebox2](https://lyrion.org/players-and-controllers/squeezebox2/), [Squeezebox](https://lyrion.org/players-and-controllers/squeezebox1/) and [SLIMP3](https://lyrion.org/players-and-controllers/SLIMP3/), and many software emulators like [Squeezelite](https://sourceforge.net/projects/lmsclients/files/squeezelite/), [SqueezeSlave](https://sourceforge.net/projects/lmsclients/files/squeezeslave/), [SoftSqueeze](https://sourceforge.net/projects/lmsclients/files/softsqueeze/) and [SqueezePlay](https://sourceforge.net/projects/lmsclients/files/squeezeplay/).
+可以通过此集成控制的 Squeezebox 音乐播放器生态系统包括来自 Logitech 的[硬件音频播放器](https://lms-community.github.io/players-and-controllers/hardware-comparison/)，例如 [Squeezebox 3rd Generation](https://lyrion.org/players-and-controllers/squeezebox-classic/)、[Squeezebox Boom](https://lyrion.org/players-and-controllers/squeezebox-boom/)、[Squeezebox Receiver](https://lyrion.org/players-and-controllers/squeezebox-receiver/)、[Transporter](https://lyrion.org/players-and-controllers/transporter/)、[Squeezebox2](https://lyrion.org/players-and-controllers/squeezebox2/)、[Squeezebox](https://lyrion.org/players-and-controllers/squeezebox1/) 和 [SLIMP3](https://lyrion.org/players-and-controllers/SLIMP3/)，以及许多软件模拟器，如 [Squeezelite](https://sourceforge.net/projects/lmsclients/files/squeezelite/)、[SqueezeSlave](https://sourceforge.net/projects/lmsclients/files/squeezeslave/)、[SoftSqueeze](https://sourceforge.net/projects/lmsclients/files/softsqueeze/) 和 [SqueezePlay](https://sourceforge.net/projects/lmsclients/files/squeezeplay/)。
 
-## Supported devices
+## 支持的设备
 
-The integration supports any Squeezebox compatible [hardware or software players](https://lyrion.org/players-and-controllers/) and both Lyrion Music Servers and Logitech Media Servers.
+此集成支持任何兼容 Squeezebox 的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)，同时支持 Lyrion Music Server 和 Logitech Media Server。
 
-## Prerequisites
+## 前提条件
 
-1. One or more Squeezebox compatible [hardware or software players](https://lyrion.org/players-and-controllers/).
-2. One or more [Lyrion Music Servers or Logitech Media Servers (LMS)](https://lyrion.org/getting-started) with the Squeezebox players connected to these servers.
+1. 一个或多个兼容 Squeezebox 的[硬件或软件播放器](https://lyrion.org/players-and-controllers/)。
+2. 一个或多个 [Lyrion Music Server 或 Logitech Media Server（LMS）](https://lyrion.org/getting-started)，并且 Squeezebox 播放器已连接到这些服务器。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-A single configuration entry for the integration adds all Squeezebox devices connected to one LMS to Home Assistant.
+集成的一个配置条目会将连接到一台 LMS 的所有 Squeezebox 设备添加到 Home Assistant。
 {% endnote %}
 
-When the LMS cannot be discovered, it can be manually configured.
+当无法发现 LMS 时，可以手动配置。
 
 {% configuration_basic %}
 Host:
-  description: "The host name or IP address (e.g., \"192.168.1.2\") of your LMS."
+  description: "您的 LMS 的主机名或 IP 地址（例如 \"192.168.1.2\"）。"
 Port:
-  description: "The integration uses the web interface of the Lyrion Music Server (LMS) to send commands. The default port of the web interface is 9000. It is the same port that you use to access the LMS through your web browser."
+  description: "此集成使用 Lyrion Music Server（LMS）的 Web 界面来发送命令。Web 界面的默认端口是 9000。它与您通过 Web 浏览器访问 LMS 时使用的端口相同。"
 Username:
-  description: "If you have selected \"Password Protection\" in your LMS Advanced Security, enter your Username here."
+  description: "如果您在 LMS 的高级安全设置中选择了 \"Password Protection\"，请在此处输入您的用户名。"
 Password:
-  description: "If you have selected \"Password Protection\" in your LMS Advanced Security, enter your Password here."
+  description: "如果您在 LMS 的高级安全设置中选择了 \"Password Protection\"，请在此处输入您的密码。"
 Connect over HTTPS:
-  description: "The integration now supports Lyrion Music Servers behind an HTTPS reverse proxy. Please note that Lyrion Music Server natively only supports HTTP traffic. Unless you have configured a reverse proxy, do not select the \"Connect over HTTPS\" option. If you have configured a reverse proxy, remember to update the port number."
+  description: "此集成现在支持位于 HTTPS 反向代理后面的 Lyrion Music Server。请注意，Lyrion Music Server 原生仅支持 HTTP 流量。除非您已配置反向代理，否则请不要选择 \"Connect over HTTPS\" 选项。如果您已配置反向代理，请记得更新端口号。"
 {% endconfiguration_basic %}
 
 
-The Logitech Transporter which have two digital inputs can be activated using a script. The following example turns on the Transporter and activates the toslink input interface:
+具有两个数字输入的 Logitech Transporter 可以通过脚本激活。以下示例将打开 Transporter 并激活 toslink 输入接口：
 
 ```yaml
 # Turn on Transporter and activate toslink interface
@@ -62,29 +62,29 @@ transporter_toslink:
 
 {% configuration_basic %}  
 Browse limit:  
- description: Maximum number of items to include when browsing media or in a playlist.
+ description: 浏览媒体或播放列表时要包含的最大条目数。
 Volume step:  
- description: Amount to adjust the volume when turning volume up or down.  
+ description: 调高或调低音量时的音量调整幅度。  
 {% endconfiguration_basic %}
 
 ## Announce
 
-The Squeezebox media player entity supports the "announce" parameter in the `media_player.play_media` action. When media is played with announce:true, the current state of the media player is saved, the media is then played, and when playing is finished, the original state is restored. For example, if the media player is on and playing a track, once the announcement is finished, the track will resume playing at the same point it was paused by the announcement. If the media player was off, it will be turned off again after playing the announcement.
+Squeezebox 媒体播放器实体支持 `media_player.play_media` 动作中的 "announce" 参数。当以 announce:true 播放媒体时，媒体播放器的当前状态会被保存，然后播放该媒体，播放完成后恢复原始状态。例如，如果媒体播放器正在播放曲目，播报结束后，曲目将从被播报暂停的位置继续播放。如果媒体播放器原本处于关闭状态，播报播放完毕后会再次关闭。
 
-### Extra Keys
+### 额外键
 
-The following extra keys are available to modify the announcement
+以下额外键可用于修改播报行为：
 
-| Data attribute     | Optional | Description                                                                                                                                                              |
+| 数据属性           | 可选 | 描述                                                                                                                                                              |
 | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `announce_volume`  | yes      | Specifies the volume at which the announcement should play. The value must be between 0 and 1, where 0.1 represents 10% of the player's volume, 0.2 represents 20%, and so on |
-| `announce_timeout` | yes      | Specify the maximum length of the announcement in seconds after which the original media will be resumed.                                                                |
+| `announce_volume`  | 是      | 指定播报播放时的音量。该值必须介于 0 和 1 之间，其中 0.1 表示播放器音量的 10%，0.2 表示 20%，依此类推。 |
+| `announce_timeout` | 是      | 指定播报的最大时长（秒），超过该时长后将恢复原始媒体。                                                                |
 
-These extra keys are optional. If announce_volume is unspecified, the announcement will play at the current volume of the player. If announce_timeout is unspecified, the announcement will play until completion.
+这些额外键是可选的。如果未指定 announce_volume，播报将以播放器当前音量播放。如果未指定 announce_timeout，播报将播放至结束。
 
-### Examples
+### 示例
 
-Playing a local file as an announcement:
+播放本地文件作为播报：
 
 ```yaml
 action: media_player.play_media
@@ -96,7 +96,7 @@ data:
   announce: true
 ```
 
-Playing a local file as an announcement with volume of 20 and timeout of 60 seconds:
+播放本地文件作为播报，音量为 20，超时为 60 秒：
 
 ```yaml
 action: media_player.play_media
@@ -111,15 +111,15 @@ data:
     announce_timeout: 60
 ```
 
-### Announcements and Text to Speech (TTS)
+### 播报与文本转语音（TTS）
 
-When using the "Text-to-speech (TTS): Speak" action, Home Assistant automatically sets the announce parameter as true, and the announcement features, such as pausing current playback, will be used.
+使用 "Text-to-speech (TTS): Speak" 动作时，Home Assistant 会自动将 announce 参数设置为 true，并使用播报功能，例如暂停当前播放。
 
-However, the "Text-to-speech (TTS): Speak" action doesn't support the extra keys described above. If you wish to use announce_volume and/or announce_timeout with TTS, you need to use media-source://tts/(tts_provider) to construct media_content_id as shown below.
+但是，"Text-to-speech (TTS): Speak" 动作不支持上述额外键。如果您希望在 TTS 中使用 announce_volume 和/或 announce_timeout，需要使用 media-source://tts/(tts_provider) 来构造 media_content_id，如下所示。
 
-#### Example
+#### 示例
 
-Play announcement using Text-to-speech (TTS) action
+使用文本转语音（TTS）动作播放播报
 
 ```yaml
 action: tts.speak
@@ -131,7 +131,7 @@ target:
   entity_id: tts.google_translate_en_co_uk
 ```
 
-Play announcement using TTS media-source with announce_volume and announce_timeout
+使用 TTS media-source 播放播报，并带有 announce_volume 和 announce_timeout
 
 ```yaml
 action: media_player.play_media
@@ -146,97 +146,97 @@ data:
     announce_timeout: 60
 ```
 
-## Supported functionality
+## 支持的功能
 
-The integration provides the following functionality:
+此集成提供以下功能：
 
-### Switches
+### 开关
 
-- **Alarm**: Enables a scheduled alarm to sound. Alarms must also be enabled on the associated player for the alarm to sound, using the Alarms Enabled switch or directly on the Lyrion Music Server for that player.
-- **Alarms Enabled**: Enables a player to sound alarms. Disabling will prevent all alarms from sounding on that player, regardless of whether the individual alarm is enabled.
+- **Alarm**：启用预定的闹钟响铃。闹钟还必须在关联的播放器上启用才能响铃，可以使用 Alarms Enabled 开关，或直接在该播放器的 Lyrion Music Server 上启用。
+- **Alarms Enabled**：允许播放器响铃闹钟。禁用后将阻止该播放器上的所有闹钟响铃，无论单个闹钟是否已启用。
 
-### Binary sensors
+### 二元传感器
 
 - **Alarm active**
-  - **Description**: One of the alarms on the Squeezebox player is currently going off. 
+  - **描述**：Squeezebox 播放器上的某个闹钟当前正在响铃。 
 
 - **Alarm snoozed**
-  - **Description**: One of the alarms on the Squeezebox player is currently active but snoozed. In this case the "Alarm active" binary sensor will be in state OFF.
+  - **描述**：Squeezebox 播放器上的某个闹钟当前处于活动状态但已被贪睡。在这种情况下，"Alarm active" 二元传感器将处于 OFF 状态。
   
 - **Alarm upcoming**
-  - **Description**: The Squeezebox player has an alarm scheduled within the next 24 hours.
+  - **描述**：Squeezebox 播放器在接下来的 24 小时内有预定的闹钟。
 
 - **Library rescan**
-  - **Description**: The music library is currently being scanned by LMS (depending on the type of scan, some content may be unavailable).
+  - **描述**：音乐库当前正在被 LMS 扫描（根据扫描类型，某些内容可能不可用）。
 
 - **Needs restart**
-  - **Description**: Server Service needs to be restarted (typically, this is needed to apply updates).
+  - **描述**：服务器服务需要重启（通常这是应用更新所必需的）。
 
-### Buttons
+### 按钮
 
 - **Preset 1 ... Preset 6**
-  - **Description**: Play media stored in Preset 1 to Preset 6 on Squeezebox.
+  - **描述**：播放 Squeezebox 上 Preset 1 至 Preset 6 中存储的媒体。
 
 - **Brightness up, Brightness down**
-  - **Description**: Adjust the brightness on Logitech Squeezebox players
-  - **Available on**: Logitech hardware players with built-in screen, such as Radio and Boom.
+  - **描述**：调节 Logitech Squeezebox 播放器的亮度
+  - **适用于**：带内置屏幕的 Logitech 硬件播放器，例如 Radio 和 Boom。
   
 - **Bass up, Bass down**
-  - **Description**: Adjust the bass on Logitech Squeezebox players, such as Radio and Boom.
-  - **Available on**: Logitech hardware players such as Radio, Duet and Boom.
+  - **描述**：调节 Logitech Squeezebox 播放器（如 Radio 和 Boom）的低音。
+  - **适用于**：Logitech 硬件播放器，例如 Radio、Duet 和 Boom。
 
 - **Treble up, Treble down**
-  - **Description**: Adjust the treble on Logitech Squeezebox players, such as Radio and Boom.
-  - **Available on**: Logitech hardware players such as Radio, Duet, and Boom.
+  - **描述**：调节 Logitech Squeezebox 播放器（如 Radio 和 Boom）的高音。
+  - **适用于**：Logitech 硬件播放器，例如 Radio、Duet 和 Boom。
 
-### Sensors
+### 传感器
 
 - **Last scan**
-  - **Description**: Date of the last library scan.
+  - **描述**：上次媒体库扫描的日期。
 
 - **Next alarm**
-  - **Description**: Timestamp of the next enabled alarm of a player.
+  - **描述**：播放器下一个已启用闹钟的时间戳。
 
 - **Player count**
-  - **Description**: Number of players on the service.
+  - **描述**：服务上的播放器数量。
 
 - **Player count off service**
-  - **Description**: Number of players not on this service.
+  - **描述**：不在此服务上的播放器数量。
 
 - **Total albums**
-  - **Description**: Total number of albums currently available on the service.
+  - **描述**：服务上当前可用的专辑总数。
 
 - **Total artists**
-  - **Description**: Total number of artists currently available on the service.
+  - **描述**：服务上当前可用的艺术家总数。
 
 - **Total duration**
-  - **Description**: Duration of all tracks in service (HHHH:MM:SS).
+  - **描述**：服务中所有曲目的总时长（HHHH:MM:SS）。
 
 - **Total genres**
-  - **Description**: Total number of genres used in current service.
+  - **描述**：当前服务中使用的流派总数。
 
 - **Total songs**
-  - **Description**: Total number of music files currently in service.
+  - **描述**：服务中当前的音乐文件总数。
 
-### Updates
+### 更新
 
-This integration will notify you when updates are available on the LMS for the LMS version or for plugins installed on the LMS
+当 LMS 上有 LMS 版本或已安装插件的更新可用时，此集成会通知您。
 
-  - **Lyrion Music Server**: Update of the server software is available.
-  - **Updated plugins**: Plugin updates are available. The list of updates can be viewed by selecting the "Read release announcement" link. On the LMS, an option is available on the Manage Plugins settings page to "Update plugins automatically".  If this option is selected, plugins will be downloaded automatically by the LMS and then installed on the next restart of the LMS.  For some installation types of LMS, the LMS can be restarted by selecting the **Update** button. Allow enough time for the LMS to restart as it will become briefly unavailable.
+  - **Lyrion Music Server**：服务器软件有可用更新。
+  - **Updated plugins**：插件有可用更新。可以通过选择 "Read release announcement" 链接查看更新列表。在 LMS 的 Manage Plugins 设置页面上，可以选择 "Update plugins automatically" 选项。如果选择了此选项，插件将由 LMS 自动下载，并在下次重启 LMS 时安装。对于某些 LMS 安装类型，可以通过选择 **Update** 按钮来重启 LMS。请留出足够的时间让 LMS 重启，因为它会短暂不可用。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The integration uses {% term polling %} to receive updates from the Lyrion Music Server (LMS). It uses the web interface of the LMS to send commands. The default port of the web interface is 9000. It is the same port that you use to access the LMS through your web browser.
+此集成使用 {% term polling %} 从 Lyrion Music Server（LMS）接收更新。它使用 LMS 的 Web 界面来发送命令。Web 界面的默认端口是 9000。它与您通过 Web 浏览器访问 LMS 时使用的端口相同。
 
-## Known limitations
+## 已知限制
 
-The LMS API, which is used by this integration, does not currently provide the ability to override or control fade-in & crossfade settings. This means that if you have enabled **Play or Resume fade-in duration** within the player's audio settings, this fade-in will be applied to any announcement played. This could potentially lead to the start of an announcement being missed as it fades in. You should, therefore, consider a short **Play or Resume fade-in duration** or preferably disabling this feature if you use announcements.
+此集成使用的 LMS API 目前不提供覆盖或控制淡入和交叉淡入淡出设置的功能。这意味着如果您在播放器的音频设置中启用了 **Play or Resume fade-in duration**，此淡入效果将应用于播放的任何播报。这可能导致播报的开头在淡入时被错过。因此，如果您使用播报功能，应考虑设置较短的 **Play or Resume fade-in duration**，或者最好禁用此功能。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,133 +1,133 @@
 ---
-description: Control your OpenTherm Gateway from Home Assistant.
+description: 从 Home Assistant 控制您的 OpenTherm Gateway。
 ha_release: 0.81
 ha_domain: opentherm_gw
 ---
 
-The **OpenTherm Gateway** {% term integration %} is used to control the [OpenTherm Gateway](https://otgw.tclcode.com/) from Home Assistant.
+**OpenTherm Gateway** {% term integration %} 集成用于从 Home Assistant 控制 [OpenTherm Gateway](https://otgw.tclcode.com/)。
 
-This integration will add three devices to Home Assistant for each configured gateway. The main control of the integration is a single `climate` entity which can be found on the added `OpenTherm Thermostat` device. All added devices have a collection of `sensor` and `binary_sensor` entities, which are disabled by default. To enable them, follow the steps on [enabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+此集成会为每个已配置的网关向 Home Assistant 添加三个设备。该集成的主要控制是一个单独的 `climate` 实体，可以在添加的 `OpenTherm Thermostat` 设备上找到。所有添加的设备都有一组 `sensor` 和 `binary_sensor` 实体，默认情况下处于禁用状态。要启用它们，请按照[启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)中的步骤操作。
 
 {% note %}
-The OpenTherm protocol is based on polling. The thermostat sends requests to the boiler at specific intervals. As a result, it may take some time for changes to propagate between Home Assistant and the thermostat.
+OpenTherm 协议基于轮询。恒温器会以特定间隔向锅炉发送请求。因此，更改在 Home Assistant 和恒温器之间传播可能需要一些时间。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-The following configuration options are available:
+以下配置选项可用：
 
 {% configuration_basic %}
 path or url:
-  description: "Path to the OpenTherm Gateway device as supported by [PySerial](https://pythonhosted.org/pyserial/url_handlers.html). This is usually either a path to a serial device in `/dev/` if the gateway is connected via serial or USB, or a URL in the form of `socket://[IP address]:[port]` if it is connected over the network.<br/>Examples: `/dev/ttyUSB0`, `socket://192.168.0.250:25238`"
+  description: "OpenTherm Gateway 设备的路径，需符合 [PySerial](https://pythonhosted.org/pyserial/url_handlers.html) 支持的格式。如果网关通过串口或 USB 连接，这通常是 `/dev/` 中串口设备的路径；如果通过网络连接，则是 `socket://[IP address]:[port]` 形式的 URL。<br/>示例：`/dev/ttyUSB0`、`socket://192.168.0.250:25238`"
 id:
-  description: "The `gateway_id` for this OpenTherm Gateway. This is used to identify this specific gateway in action and to generate the entity IDs for the entities related to this gateway. The entered value will be slugified, that is, all spaces and special characters will be converted to underscores, and any accents will be removed from their characters.<br/>Examples: `thermostat`, `living_room`"
+  description: "此 OpenTherm Gateway 的 `gateway_id`。它用于在动作中标识此特定网关，并生成与此网关相关实体的实体 ID。输入的值将被 slug 化，即所有空格和特殊字符都将转换为下划线，并且字符上的重音符号将被移除。<br/>示例：`thermostat`、`living_room`"
 {% endconfiguration_basic %}
 
 {% important %}
-Please make sure no other device or application is connected to the OpenTherm Gateway at the same time as Home Assistant. This is not a supported scenario and may lead to unexpected results.
+请确保在 Home Assistant 连接 OpenTherm Gateway 的同时，没有其他设备或应用程序也连接到该网关。这不是受支持的场景，可能会导致意外结果。
 {% endimportant %}
 
 {% note %}
-The precision and floor_temperature settings that were supported in configuration.yaml entries have been lost upon import of the `configuration.yaml` entry into the Integrations panel. You can now configure them as per the following Options paragraph.
+在将 `configuration.yaml` 条目导入集成面板时，configuration.yaml 条目中曾支持的 precision 和 floor_temperature 设置已丢失。您现在可以按照下面的“选项”段落中的说明进行配置。
 {% endnote %}
 
-# Options
+# 选项
 
-The OpenTherm Gateway can be further configured through the integration settings in the web interface.
+可以通过网页界面中的集成设置进一步配置 OpenTherm Gateway。
 
-The following options are available:
+以下选项可用：
 {% configuration_basic %}
 Read Precision:
-  description: "The desired read precision for this device. Used to display the current temperature on the climate entity. Can be used to match your actual thermostat's precision. Set to `0` to use the default value for your unit preference."
+  description: "此设备所需的读取精度。用于在 climate 实体上显示当前温度。可用于匹配您实际恒温器的精度。设置为 `0` 以使用您单位偏好的默认值。"
 Set Precision:
-  description: "The desired set precision for this device. Used as step size for setting temperature setpoint from the climate entity. Can be used to match your actual thermostat's precision. Set to `0` to use the default value for your unit preference."
+  description: "此设备所需的设置精度。用作从 climate 实体设置温度设定点的步长。可用于匹配您实际恒温器的精度。设置为 `0` 以使用您单位偏好的默认值。"
 Temporary Setpoint Override Mode:
-  description: "The desired setpoint override mode. When Temporary Setpoint Override Mode is set to on, the thermostat will be able to cancel the setpoint override after a program change. When the option is set to off, the Setpoint Override Mode will be ‘Constant’ and a manual temperature adjustment on the thermostat is needed to cancel the setpoint override."
+  description: "所需的设定点覆盖模式。当“临时设定点覆盖模式”设置为开启时，恒温器将能够在程序更改后取消设定点覆盖。当该选项设置为关闭时，设定点覆盖模式将为“恒定”，需要在恒温器上手动调整温度才能取消设定点覆盖。"
 Floor Temperature:
-  description: "Some thermostats round all temperatures down to the lower value according to their precision. Default behavior for Home Assistant is to round temperatures to the nearest value. Enable this setting to override this behavior and round to the lower value according to the configured precision."
+  description: "某些恒温器会根据其精度将所有温度向下舍入到较低的值。Home Assistant 的默认行为是将温度舍入到最接近的值。启用此设置可覆盖此行为，并根据配置的精度向下舍入到较低的值。"
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-### Button
+### 按钮
 
-The integration adds the following buttons to your Home Assistant instance:
+该集成会向您的 Home Assistant 实例添加以下按钮：
 
-#### Cancel Room Setpoint Override
+#### 取消房间设定点覆盖
 
-Pressing this button, which can be found on the `OpenTherm Thermostat` device, cancels an active room setpoint override. Note that it does not change the target temperature, it only returns control to the thermostat.
+按下此按钮（可在 `OpenTherm Thermostat` 设备上找到）将取消活动的房间设定点覆盖。请注意，它不会更改目标温度，只是将控制权交还给恒温器。
 
-#### Heat hot water once
+#### 单次加热热水
 
-Pressing this button, which can be found on the `OpenTherm Boiler` device, triggers a hot water `push` if this functionality is supported on your device (PIC16F1847 firmware only). The boiler will heat its hot water supply once.
+按下此按钮（可在 `OpenTherm Boiler` 设备上找到）将触发一次热水 `push`（如果您的设备支持此功能，仅限 PIC16F1847 固件）。锅炉将对其热水供应进行一次加热。
 
-#### Restart
+#### 重启
 
-The restart button on the `OpenTherm Gateway` device can be used to restart the OpenTherm Gateway.
+`OpenTherm Gateway` 设备上的重启按钮可用于重启 OpenTherm Gateway。
 
-### Number
+### 数字
 
-#### Control setpoint 1 override - Control setpoint 2 override
+#### 控制设定点 1 覆盖 - 控制设定点 2 覆盖
 
 {% warning %}
-The use of these entities involves a level of risk and is not recommended. Possible consequences of using these entities are uncontrolled heating of the boiler, inefficient and inaccurate heating of your home and disturbing your thermostat's internal heating algorithm. This may have a long-term impact even after you stop using these entities.
+使用这些实体存在一定风险，不推荐使用。使用这些实体可能造成的后果包括：锅炉不受控地加热、家庭供暖效率低下且不准确，以及干扰恒温器的内部供暖算法。即使您停止使用这些实体，这也可能产生长期影响。
 
-Read the [stand-alone operation notes](https://otgw.tclcode.com/standalone.html) from the designer of the OpenTherm Gateway before considering using these entities.
+在考虑使用这些实体之前，请阅读 OpenTherm Gateway 设计者提供的[独立运行说明](https://otgw.tclcode.com/standalone.html)。
 
-To reduce the risks involved as much as possible, use the following guidelines:
+为了尽可能降低相关风险，请遵循以下准则：
 
-- Update your OpenTherm Gateway to firmware version 5.8/6.5 or greater.
-- Send values of 8 °C (46.4 °F) or higher at intervals of at most 1 minute as long as there is a heating need.
-- Keep values as low as possible.
+- 将您的 OpenTherm Gateway 更新到固件版本 5.8/6.5 或更高版本。
+- 只要有供暖需求，就以最多 1 分钟的间隔发送 8 °C（46.4 °F）或更高的值。
+- 尽可能保持较低的值。
 
 {% endwarning %}
 
-These number entities, which can be found on the `OpenTherm Gateway` device, allow you to override the control setpoint for the respective central heating circuit. When active, the OpenTherm Gateway overrides the control setpoint determined by the thermostat. Set the entity to 0 °C (32 °F) to return control to the thermostat.
-These entities are disabled by default.
+这些数字实体（可在 `OpenTherm Gateway` 设备上找到）允许您覆盖相应中央供暖回路的控制设定点。激活时，OpenTherm Gateway 会覆盖恒温器确定的控制设定点。将该实体设置为 0 °C（32 °F）可将控制权交还给恒温器。
+这些实体默认处于禁用状态。
 
-### Select
+### 选择
 
-Several `select` configuration entities can be found on the `OpenTherm Gateway` device. These can be used to configure the LEDs and GPIO pins of the OpenTherm Gateway. More information about the available modes can be found in the sections [LED modes](#led-modes) and [GPIO modes](#gpio-modes) or in the [commands documentation](https://otgw.tclcode.com/firmware.html#configuration) of the OpenTherm Gateway.
+在 `OpenTherm Gateway` 设备上可以找到多个 `select` 配置实体。这些实体可用于配置 OpenTherm Gateway 的 LED 和 GPIO 引脚。有关可用模式的更多信息，请参阅 [LED 模式](#led-modes)和 [GPIO 模式](#gpio-modes)部分，或 OpenTherm Gateway 的[命令文档](https://otgw.tclcode.com/firmware.html#configuration)。
 
 {% include integrations/actions.md %}
 
-## GPIO modes
+## GPIO 模式
 
-Possible modes and their meaning for the GPIO pins are listed here:
+GPIO 引脚的可能模式及其含义如下所列：
 {% comment %}
     Bulletpoints and numbers to match the LED mode layout below.
 {% endcomment %}
 
-- 0\. Input - default for both ports on a freshly flashed chip.
-- 1\. Ground - A permanently low output (0V). Could be used for a power LED.
-- 2\. Vcc - A permanently high output (5V). Can be used as a short-proof power supply for some external circuitry used by the other GPIO port.
-- 3\. LED E - An additional LED if you want to present more than 4 LED functions.
-- 4\. LED F - An additional LED if you want to present more than 5 LED functions.
-- 5\. Home - Set thermostat to setback temperature when pulled low.
-- 6\. Away - Set thermostat to setback temperature when pulled high.
-- 7\. DS1820 (GPIO port B only) - Data line for a DS18S20 or DS18B20 temperature sensor used to measure the outside temperature. A 4k7 resistor should be connected between GPIO port B and Vcc.
+- 0\. 输入 - 新刷写芯片上两个端口的默认值。
+- 1\. 接地 - 永久低电平输出（0V）。可用作电源 LED。
+- 2\. Vcc - 永久高电平输出（5V）。可用作其他 GPIO 端口使用的某些外部电路的防短路电源。
+- 3\. LED E - 如果您想呈现超过 4 个 LED 功能时的附加 LED。
+- 4\. LED F - 如果您想呈现超过 5 个 LED 功能时的附加 LED。
+- 5\. Home - 拉低时将恒温器设置为节能回退温度。
+- 6\. Away - 拉高时将恒温器设置为节能回退温度。
+- 7\. DS1820（仅 GPIO 端口 B）- 用于 DS18S20 或 DS18B20 温度传感器的数据线，用于测量室外温度。应在 GPIO 端口 B 和 Vcc 之间连接一个 4k7 电阻。
 
-## LED modes
+## LED 模式
 
-Possible LED modes and their meaning are listed here:
+可能的 LED 模式及其含义如下所列：
 
-- R. Receiving an OpenTherm message from the thermostat or boiler.
-- X. Transmitting an OpenTherm message to the thermostat or boiler.
-- T. Transmitting or receiving a message on the thermostat interface.
-- B. Transmitting or receiving a message on the boiler interface.
-- O. Remote setpoint override is active.
-- F. Flame is on.
-- H. Central heating is on.
-- W. Hot water is on.
-- C. Comfort mode (Domestic Hot Water Enable) is on.
-- E. Transmission error has been detected.
-- M. Boiler requires maintenance.
-- P. Raised power mode active on thermostat interface.
+- R. 正在从恒温器或锅炉接收 OpenTherm 消息。
+- X. 正在向恒温器或锅炉发送 OpenTherm 消息。
+- T. 在恒温器接口上发送或接收消息。
+- B. 在锅炉接口上发送或接收消息。
+- O. 远程设定点覆盖处于活动状态。
+- F. 火焰已点燃。
+- H. 中央供暖已开启。
+- W. 热水已开启。
+- C. 舒适模式（生活热水启用）已开启。
+- E. 检测到传输错误。
+- M. 锅炉需要维护。
+- P. 恒温器接口上的提升功率模式处于活动状态。
 
-## Disabled configuration entities
+## 禁用的配置实体
 
 {% warning %}
-Please read [this information](http://otgw.tclcode.com/standalone.html) from the designer of the OpenTherm Gateway before considering using the information in this section.
+在考虑使用本节中的信息之前，请阅读 OpenTherm Gateway 设计者提供的[此信息](http://otgw.tclcode.com/standalone.html)。
 {% endwarning %}
-For advanced control of your heating system, some `switch` configuration entities can be found on the added `OpenTherm Gateway` device.
-These entities are disabled by default, as they can cause your heating system to run continuously and/or increase your energy consumption significantly if used improperly. In most setups, these entities are not needed and should be left disabled.
+要对您的供暖系统进行高级控制，可以在添加的 `OpenTherm Gateway` 设备上找到一些 `switch` 配置实体。
+这些实体默认处于禁用状态，因为如果使用不当，它们可能导致您的供暖系统持续运行和/或显著增加您的能耗。在大多数设置中，这些实体并非必需，应保持禁用状态。

@@ -171,12 +171,13 @@ function countOf(text, re) {
 
 function structuralFingerprint(text) {
   if (YAML_MODE) {
+    const stripped = stripBlockScalars(text);
     return [
       // Not /^/gm: JavaScript's multiline ^ also matches after \r, which
       // double-counts every line in CRLF files.
       text.split("\n").length,
-      countOf(text, /^[\s-]*[\w."-]+:/gm), // key lines
-      countOf(text, /^[\s]*- /gm), // list entries
+      countOf(stripped, /^[\s-]*[\w."-]+:/gm), // key lines
+      countOf(stripped, /^[\s]*- /gm), // list entries
     ];
   }
   if (HTML_MODE) {
@@ -205,6 +206,17 @@ function frontmatterKeyCount(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return 0;
   return countOf(match[1], /^[\w.-]+:/gm);
+}
+
+// Removes the bodies of YAML block scalars (`key: |` / `key: >` and the
+// more-indented lines that follow). Prose inside those blocks often contains
+// "Word:" lines that look like keys but are content; counting them makes the
+// fingerprint reject valid translations that reflow the block.
+function stripBlockScalars(text) {
+  return text.replace(
+    /^([ \t]*[\w."-]+:[ \t]*[|>][+-]?[ \t]*)\r?\n((?:[ \t]+[^\n]*\n|[ \t]*\r?\n)*)/gm,
+    "$1\n",
+  );
 }
 
 const fingerprintsMatch = (a, b) =>

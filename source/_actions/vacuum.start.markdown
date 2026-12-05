@@ -1,23 +1,23 @@
 ---
-title: "Start vacuum cleaner"
+title: "启动吸尘器"
 action: vacuum.start
 domain: vacuum
-description: "Starts or resumes a cleaning task on a vacuum."
+description: "在吸尘器上启动或恢复清洁任务。"
 ---
 
-The **Start vacuum cleaner** action sends a start or resume command to a vacuum, beginning or continuing a cleaning job.
+**启动吸尘器**动作会向吸尘器发送启动或恢复命令，开始或继续清洁任务。
 
-Use it when you want the robot to begin on a schedule, resume after a pause, or start automatically once the house is empty.
+当您希望机器人按计划开始工作、在暂停后恢复工作，或在家中无人时自动开始清洁时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation:
+要在自动化中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an automation, or select **Create automation**.
-3. In the **Add action** section, search for and select **Start vacuum cleaner**.
-4. Choose one or more vacuum entities or an area.
-5. Configure as needed and select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个自动化，或选择**创建自动化**。
+3. 在**添加动作**部分，搜索并选择**启动吸尘器**。
+4. 选择一个或多个吸尘器实体（entity）或一个区域。
+5. 根据需要进行配置，然后选择**保存**。
 
 {% include actions/yaml_header.md %}
 
@@ -30,11 +30,11 @@ action: |
       - vacuum.upstairs
 {% endexample %}
 
-This starts `vacuum.downstairs` and `vacuum.upstairs`.
+这将启动 `vacuum.downstairs` 和 `vacuum.upstairs`。
 
-The `entity_id` is optional; omit it to target all vacuums.
+`entity_id` 是可选的；省略它则以所有吸尘器为目标。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
@@ -45,22 +45,22 @@ target:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 背景知识
 
-- This action only works if your vacuum supports the start function.
+- 此动作仅在您的吸尘器支持启动功能时有效。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start cleaning after everyone leaves
+### 自动化：所有人离开后开始清洁
 
-When the last person leaves home, this automation starts the downstairs vacuum so it can clean while the house is empty.
+当最后一个人离开家时，此自动化会启动楼下的吸尘器，以便在家中无人时进行清洁。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Action**: Start vacuum cleaner
-  - **Target**: Downstairs vacuum
+- **触发器**：地理围栏占用已清空
+  - **地理围栏（zone）**：Home（`zone.home`）
+- **动作**：启动吸尘器
+  - **目标**：楼下的吸尘器
 
 {% details "YAML example for starting the vacuum when nobody is home" %}
 

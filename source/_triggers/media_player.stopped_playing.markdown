@@ -1,48 +1,48 @@
 ---
-title: "Media player stopped playing"
+title: "媒体播放器停止播放"
 trigger: media_player.stopped_playing
 domain: media_player
-description: "Triggers when one or more media players stop playing."
+description: "当一个或多个媒体播放器停止播放时触发。"
 related_triggers:
   - media_player.paused_playing
   - media_player.started_playing
 ---
 
-The **Media player stopped playing** trigger fires when playback stops on a media player. Use it when you want Home Assistant to react after listening or watching ends.
+**媒体播放器停止播放**触发器在媒体播放器上的播放停止时触发。当您希望 Home Assistant 在收听或观看结束后做出反应时，可以使用它。
 
-Use **Media player stopped playing** to turn off lights, return a room to its normal state, or start another routine only when playback is fully finished.
+使用**媒体播放器停止播放**来关闭灯光、将房间恢复到正常状态，或仅在播放完全结束后启动另一个例程。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player stopped playing** in an automation:
+要在自动化中使用**媒体播放器停止播放**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player stopped playing**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long playback must stay stopped before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您要关注的媒体播放器。您也可以选择区域、楼层、设备或标签。
+5. 在为该目标显示的触发器中，选择**媒体播放器停止播放**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认值为**每个**。
+7. 在**至少持续**下，输入播放必须保持停止多长时间后触发器才会触发。默认值为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - **Each**: Fires every time any targeted media player stops playing (default).
-    - **First**: Fires when the first targeted media player stops playing.
-    - **All**: Fires when every targeted media player stops playing.
+    - **每个**：每当任一目标媒体播放器停止播放时触发（默认）。
+    - **第一个**：当第一个目标媒体播放器停止播放时触发。
+    - **全部**：当所有目标媒体播放器都停止播放时触发。
   required: false
 For at least:
-  description: How long playback must stay stopped before the trigger fires. The default is `0` (fires immediately).
+  description: 播放必须保持停止多长时间后触发器才会触发。默认值为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.stopped_playing`. A basic example looks like this:
+在 YAML 中，此触发器写作 `media_player.stopped_playing`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.living_room_tv
 {% endexample %}
 
-This fires when playback stops on the living room TV.
+当客厅电视上的播放停止时，此触发器会触发。
 
-To wait until all targeted media players have stayed stopped for 5 minutes:
+要等待所有目标媒体播放器保持停止状态 5 分钟：
 
 {% example %}
 trigger: |
@@ -65,21 +65,21 @@ trigger: |
     for: "00:05:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - `each` (default): fires every time any targeted media player stops playing.
-    - `first`: fires when the first targeted media player stops playing.
-    - `all`: fires when every targeted media player stops playing.
+    - `each`（默认）：每当任一目标媒体播放器停止播放时触发。
+    - `first`：当第一个目标媒体播放器停止播放时触发。
+    - `all`：当所有目标媒体播放器都停止播放时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long playback must stay stopped before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 播放必须保持停止多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,24 +89,24 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- This trigger is for playback stopping. If playback is only paused, use [Media player paused playing](/triggers/media_player.paused_playing/) instead.
-- Media players that are `unavailable` or `unknown` do not count as stopped until they report a supported playback state again.
-- If you want to react as soon as playback begins, use [Media player started playing](/triggers/media_player.started_playing/).
+- 此触发器用于播放停止的情况。如果播放只是暂停，请改用[媒体播放器暂停播放](/triggers/media_player.paused_playing/)。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器在重新报告支持的播放状态之前，不会被视为已停止。
+- 如果您想在播放开始时立即做出反应，请使用[媒体播放器开始播放](/triggers/media_player.started_playing/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off a bias light when the TV stops
+### 自动化：电视停止时关闭背景灯
 
-When the living room TV stops playing, turn off the bias light behind it.
+当客厅电视停止播放时，关闭其背后的背景灯。
 
-- **Trigger**: Media player stopped playing
-  - **Target**: Living room TV
-- **Action**: Turn off light
-  - **Target**: TV bias light
+- **触发器**：媒体播放器停止播放
+  - **目标**：客厅电视
+- **动作**：关闭灯
+  - **目标**：电视背景灯
 
 {% details "YAML example for turning off a bias light when playback stops" %}
 
@@ -125,14 +125,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: restore the thermostat after music ends
+### 自动化：音乐结束后恢复恒温器
 
-When the patio speakers stop playing, set the patio climate back to a more comfortable temperature.
+当露台音箱停止播放时，将露台气候设备恢复到更舒适的温度。
 
-- **Trigger**: Media player stopped playing
-  - **Target**: Patio speakers
-- **Action**: Set thermostat target temperature
-  - **Target**: Patio thermostat
+- **触发器**：媒体播放器停止播放
+  - **目标**：露台音箱
+- **动作**：设置恒温器目标温度
+  - **目标**：露台恒温器
 
 {% details "YAML example for restoring temperature after playback stops" %}
 

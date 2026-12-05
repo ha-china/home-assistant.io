@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate SNMP into Home Assistant.
+description: 将 SNMP 集成到 Home Assistant 的说明。
 ha_release: 0.57
 ha_domain: snmp
 ---
 
-Many routers, Wi-Fi access points, printers, and other network-connected devices support the [Simple Network Management Protocol (SNMP)](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol). This is a standardized method for monitoring/managing network-connected devices. SNMP uses a tree-like hierarchy where each node is an object. Many of these objects contain continuously updated lists of metrics like network interfaces throughput, disk activity, active devices on the network, toner levels, and such.
+许多路由器、Wi-Fi 接入点、打印机以及其他联网设备都支持[简单网络管理协议（SNMP）](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)。这是一种用于监控/管理联网设备的标准化方法。SNMP 使用树状层次结构，其中每个节点都是一个对象。许多对象包含持续更新的指标列表，例如网络接口吞吐量、磁盘活动、网络中的活动设备、碳粉余量等。
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Presence detection](#presence-detection)
-- [Sensor](#sensor)
-  - [Finding OIDs](#finding-oids)
-  - [Examples](#examples)
-    - [Printer uptime minutes](#printer-uptime-minutes)
-- [Switch](#switch)
+- [在线检测](#presence-detection)
+- [传感器](#sensor)
+  - [查找 OID](#finding-oids)
+  - [示例](#examples)
+    - [打印机运行分钟数](#printer-uptime-minutes)
+- [开关](#switch)
 
 {% important %}
-This device tracker needs SNMP to be enabled on the target network device. It could be that you need to install SNMP support manually on your router, switch, server, or any other device that you will be trying to extract information from.
+此设备跟踪器需要目标网络设备启用 SNMP。您可能需要在路由器、交换机、服务器或任何您想从中提取信息的设备上手动安装 SNMP 支持。
 {% endimportant %}
 
-## Presence detection
+## 在线检测
 
-The following OIDs refer to the current MAC Address table from various common router brands. These reflect all recent devices seen on the network. However, since devices are usually not removed from these internal tables until after a predefined timeout (typically in a range of 5-15 minutes after they were last active on the network, depending on the specific manufacturer's implementation), this is less effective for [device tracking](/integrations/device_tracker/) than desirable. If near-realtime values are needed, it is recommended to use [Ping](/integrations/ping) or [Nmap](/integrations/nmap_tracker) integrations instead.
+以下 OID 对应各种常见路由器品牌的当前 MAC 地址表。这些表反映了网络上最近出现的所有设备。然而，由于设备通常在预定义的超时时间（通常为设备最后一次在网络上活动后的 5-15 分钟，具体取决于制造商的实现）之后才会从这些内部表中移除，因此这对于[设备跟踪](/integrations/device_tracker/)的效果不如预期。如果需要接近实时的数值，建议改用 [Ping](/integrations/ping) 或 [Nmap](/integrations/nmap_tracker) 集成。
 
-| Brand    | Device/Firmware                  | OID                                             |
+| 品牌     | 设备/固件                         | OID                                             |
 | -------- | -------------------------------- | ----------------------------------------------- |
 | Aerohive | AP230                            | `1.3.6.1.4.1.26928.1.1.1.2.1.2.1.1`             |
-| Apple    | Airport Express (2nd gen.) 7.6.9 | `1.3.6.1.2.1.3.1.1.2` or `1.3.6.1.2.1.4.22.1.2` |
-| Aruba    | IAP325 on AOS 6.5.4.8            | `1.3.6.1.4.1.14823.2.3.3.1.2.4.1.1`             |
-| BiPAC    | 7800DXL Firmware 2.32e           | `1.3.6.1.2.1.17.7.1.2.2.1.1`                    |
-| DD-WRT   | unknown version/model            | `1.3.6.1.2.1.4.22.1.2`                          |
+| Apple    | Airport Express（第二代）7.6.9   | `1.3.6.1.2.1.3.1.1.2` 或 `1.3.6.1.2.1.4.22.1.2` |
+| Aruba    | AOS 6.5.4.8 上的 IAP325          | `1.3.6.1.4.1.14823.2.3.3.1.2.4.1.1`             |
+| BiPAC    | 7800DXL 固件 2.32e               | `1.3.6.1.2.1.17.7.1.2.2.1.1`                    |
+| DD-WRT   | 未知版本/型号                    | `1.3.6.1.2.1.4.22.1.2`                          |
 | IPFire   | 2.25                             | `1.3.6.1.2.1.4.22.1.2`                          |
-| MikroTik | unknown RouterOS version/model   | `1.3.6.1.4.1.14988.1.1.1.2.1.1`                 |
-| MikroTik | RouterOS 6.x on RB2011           | `1.3.6.1.2.1.4.22.1.2`                          |
+| MikroTik | 未知 RouterOS 版本/型号          | `1.3.6.1.4.1.14988.1.1.1.2.1.1`                 |
+| MikroTik | RB2011 上的 RouterOS 6.x         | `1.3.6.1.2.1.4.22.1.2`                          |
 | OpenWrt  | Chaos Calmer 15.05               | `1.3.6.1.2.1.4.22.1.2`                          |
 | OPNsense | 19.1                             | `1.3.6.1.2.1.4.22.1.2`                          |
 | pfSense  | 2.2.4                            | `1.3.6.1.2.1.4.22.1.2`                          |
@@ -42,7 +42,7 @@ The following OIDs refer to the current MAC Address table from various common ro
 | TP-Link  | Archer VR600                     | `1.3.6.1.2.1.3.1.1.2`                           |
 | Ubiquiti | Edgerouter Lite v1.9.0           | `1.3.6.1.2.1.4.22.1.2`                          |
 
-To use SNMP version 1 or 2c in your installation, add the following to your `configuration.yaml` file:
+要在您的安装中使用 SNMP 版本 1 或 2c，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry for SNMP version 1 or 2c
@@ -53,7 +53,7 @@ device_tracker:
     baseoid: 1.3.6.1.4.1.14988.1.1.1.2.1.1
 ```
 
-If your network device supports SNMP version 3 and is configured appropriately, you can enable encryption by adding `auth_key` and `priv_key` variables. Example configuration:
+如果您的网络设备支持 SNMP 版本 3 并且已正确配置，您可以通过添加 `auth_key` 和 `priv_key` 变量来启用加密。配置示例：
 
 ```yaml
 # Example configuration.yaml entry for SNMP version 3
@@ -68,36 +68,36 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of the router, e.g., 192.168.1.1.
+  description: 路由器的 IP 地址，例如 192.168.1.1。
   required: true
   type: string
 community:
-  description: The SNMP community which is set for the device. Most devices have a default community set to `public` with read-only permission (which is sufficient for most purposes).
+  description: 为设备设置的 SNMP 团体名（community）。大多数设备的默认团体名为 `public`，权限为只读（这对大多数用途已经足够）。
   required: true
   type: string
 baseoid:
-  description: The OID prefix where wireless client registrations can be found, usually vendor specific. It's advised to use the numerical notation. To find this base OID, check vendor documentation or check the MIB file for your device.
+  description: 可以找到无线客户端注册信息的 OID 前缀，通常是厂商特定的。建议使用数字表示法。要找到此基础 OID，请查阅厂商文档或设备的 MIB 文件。
   required: true
   type: string
 auth_key:
-  description: "Authentication key for SNMPv3. Variable `priv_key` must also be set."
+  description: "SNMPv3 的认证密钥。还必须设置变量 `priv_key`。"
   required: inclusive
   type: string
 priv_key:
-  description: "Privacy key SNMPv3. Variable `auth_key` must also be set."
+  description: "SNMPv3 的隐私密钥。还必须设置变量 `auth_key`。"
   required: inclusive
   type: string
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
 
 {% include integrations/using_templates.md %}
 
-## Sensor
+## 传感器
 
-The `snmp` sensor platform displays values made available by network devices through the SNMP protocol.
+`snmp` 传感器平台显示网络设备通过 SNMP 协议提供的数值。
 
-To enable this sensor in your installation, add the following to your `configuration.yaml` file:
+要在您的安装中启用此传感器，请将以下内容添加到您的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -109,99 +109,99 @@ sensor:
 
 {% configuration %}
 accept_errors:
-  description: "Determines whether the sensor should start and keep working even if the SNMP host is unreachable or not responding. This allows the sensor to be initialized properly even if, for example, your printer is not on when you start Home Assistant."
+  description: "决定传感器是否应在 SNMP 主机不可达或无响应时仍然启动并继续工作。这样即使例如您启动 Home Assistant 时打印机未开机，传感器也能正常初始化。"
   required: false
   type: string
   default: false
 auth_key:
-  description: Authentication key to use for SNMP v3.
+  description: 用于 SNMP v3 的认证密钥。
   required: false
   type: string
   default: no key
 auth_protocol:
-  description: Authentication protocol to use for SNMP v3.
+  description: 用于 SNMP v3 的认证协议。
   required: false
   type: string
   default: 'none'
 baseoid:
-  description: The OID where the information is located. It's advised to use the numerical notation.
+  description: 信息所在的 OID。建议使用数字表示法。
   required: true
   type: string
 community:
-  description: "The SNMP community which is set for the device for SNMP v1 and v2c. Most devices have a default community set to `public` with read-only permission (which is sufficient for most devices that don't accept direct modifications of their parameters via SNMP, such as printers)."
+  description: "为设备设置的 SNMP 团体名（community），用于 SNMP v1 和 v2c。大多数设备的默认团体名为 `public`，权限为只读（这对大多数不接受通过 SNMP 直接修改参数的设备（如打印机）已经足够）。"
   required: false
   type: string
   default: 'public'
 default_value:
-  description: "Determines what value the sensor should take if `accept_errors` is set and the host is unreachable or not responding. If not set, the sensor will have value `unknown` in case of errors."
+  description: "决定当设置了 `accept_errors` 且主机不可达或无响应时传感器应采用的值。如果未设置，出错时传感器的值将为 `unknown`。"
   required: false
   type: string
 device_class:
-  description: Sets the [class of the device](/integrations/sensor#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备的类别](/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 host:
-  description: The IP address of your host, e.g., `192.168.1.32`.
+  description: 您的主机的 IP 地址，例如 `192.168.1.32`。
   required: false
   type: string
   default: 'localhost'
 icon:
-  description: Defines a template for the icon of the SNMP sensor.
+  description: 为 SNMP 传感器的图标定义模板。
   required: false
   type: template
 name:
-  description: Defines a template for the name of the SNMP sensor.
+  description: 为 SNMP 传感器的名称定义模板。
   required: false
   type: template
   default: SNMP
 picture:
-  description: Defines a template for the entity picture of the SNMP sensor.
+  description: 为 SNMP 传感器的实体图片定义模板。
   required: false
   type: template
 port:
-  description: The SNMP port of your host.
+  description: 您的主机的 SNMP 端口。
   required: false
   type: string
   default: '161'
 priv_key:
-  description: Privacy key to use for SNMP v3.
+  description: 用于 SNMP v3 的隐私密钥。
   required: false
   type: string
   default: no key
 priv_protocol:
-  description: Privacy protocol to use for SNMP v3.
+  description: 用于 SNMP v3 的隐私协议。
   required: false
   type: string
   default: 'none'
 state_class:
-  description: The [state_class](/integrations/sensor/#state-class) of the sensor.
+  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this entity. This allows changing the `name`, `icon` and `entity_id` from the web interface.
+  description: 唯一标识此实体的 ID。这允许从网页界面更改 `name`、`icon` 和 `entity_id`。
   required: false
   type: string
 unit_of_measurement:
-  description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
+  description: 定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 username:
-  description: Username to use for authentication.
+  description: 用于认证的用户名。
   required: false
   type: string
   default: ''
 value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to parse the value."
+  description: "定义用于解析值的[模板](/docs/templating/where-to-use/#processing-incoming-data)。"
   required: false
   type: template
 version:
-  description: "Version of SNMP protocol, `1`, `2c` or `3`. Version `2c` or higher is needed to read data from 64-bit counters."
+  description: "SNMP 协议版本，`1`、`2c` 或 `3`。需要 `2c` 或更高版本才能从 64 位计数器读取数据。"
   required: false
   type: string
   default: '1'
 {% endconfiguration %}
 
-Valid values for `auth_protocol`:
+`auth_protocol` 的有效值：
 
 - **none**
 - **hmac-md5**
@@ -211,7 +211,7 @@ Valid values for `auth_protocol`:
 - **hmac256-sha384**
 - **hmac384-sha512**
 
-Valid values for `priv_protocol`:
+`priv_protocol` 的有效值：
 
 - **none**
 - **des**
@@ -220,28 +220,28 @@ Valid values for `priv_protocol`:
 - **aes-cfb-192**
 - **aes-cfb-256**
 
-### Finding OIDs
+### 查找 OID
 
-OIDs may vary on different systems because they are vendor-specific. The best place to find OIDs is in your device's manual or vendor documentation. For example, the following OIDs are for the load of a Linux system.
+OID 因厂商而异，在不同系统上可能有所不同。查找 OID 的最佳位置是设备手册或厂商文档。例如，以下 OID 用于 Linux 系统的负载。
 
-- 1 minute Load: `1.3.6.1.4.1.2021.10.1.3.1`
-- 5 minute Load: `1.3.6.1.4.1.2021.10.1.3.2`
-- 15 minute Load: `1.3.6.1.4.1.2021.10.1.3.3`
+- 1 分钟负载：`1.3.6.1.4.1.2021.10.1.3.1`
+- 5 分钟负载：`1.3.6.1.4.1.2021.10.1.3.2`
+- 15 分钟负载：`1.3.6.1.4.1.2021.10.1.3.3`
 
-There is a large amount of tools available to work with SNMP. `snmpwalk` let you easily retrieve the value of an OID.
+有许多可用于处理 SNMP 的工具。`snmpwalk` 可以让您轻松获取 OID 的值。
 
 ```bash
 $ snmpwalk -Os -c public -v 2c 192.168.1.32 1.3.6.1.4.1.2021.10.1.3.1
 laLoad.1 = STRING: 0.19
 ```
 
-### Examples
+### 示例
 
-#### Printer uptime minutes
+#### 打印机运行分钟数
 
-According to the most common SNMP standard, the uptime of a device is accessible under OID `1.3.6.1.2.1.1.3.0`. The value represented using a format called `TimeTicks`, in units of hundredths of a second.
+根据最常见的 SNMP 标准，设备的运行时间可通过 OID `1.3.6.1.2.1.1.3.0` 访问。该值使用一种称为 `TimeTicks` 的格式表示，单位为百分之一秒。
 
-To create a sensor that displays the uptime for your printer in minutes, you can use this configuration:
+要创建一个以分钟为单位显示打印机运行时间的传感器，可以使用以下配置：
 
 ```yaml
 # Example configuration.yaml entry
@@ -255,17 +255,17 @@ sensor:
     value_template: "{{((value | int) / 6000) | int}}"
 ```
 
-The `accept_errors` option will allow the sensor to work even if the printer is not on when Home Assistant is first started: the sensor will just display a `-` instead of a minute count.
+`accept_errors` 选项允许传感器在 Home Assistant 首次启动时即使打印机未开机也能正常工作：传感器只会显示 `-` 而不是分钟数。
 
-The `value_template` option converts the original value to minutes.
+`value_template` 选项将原始值转换为分钟。
 
-## Switch
+## 开关
 
-The `snmp` switch platform allows you to control SNMP-enabled equipment.
+`snmp` 开关平台允许您控制支持 SNMP 的设备。
 
-Currently, only SNMP OIDs that accept integer values are supported. SNMP v1, v2c and v3 are supported.
+目前仅支持接受整数值的 SNMP OID。支持 SNMP v1、v2c 和 v3。
 
-To use an SNMP switch in your installation:
+要在您的安装中使用 SNMP 开关：
 
 ```yaml
 # Example configuration.yaml entry:
@@ -277,86 +277,86 @@ switch:
 
 {% configuration %}
 baseoid:
-  description: The SNMP BaseOID which to poll for the state of the switch.
+  description: 用于轮询开关状态的 SNMP BaseOID。
   required: true
   type: string
 command_oid:
-  description: The SNMP OID which to set to turn the switch on and off, if different from `baseoid`.
+  description: 用于设置开关开和关的 SNMP OID（如果与 `baseoid` 不同）。
   required: false
   type: string
 host:
-  description: The IP/host which to control.
+  description: 要控制的主机 IP/主机名。
   required: false
   type: string
   default: 'localhost'
 port:
-  description: The port on which to communicate.
+  description: 用于通信的端口。
   required: false
   type: string
   default: '161'
 community:
-  description: community string to use for authentication (SNMP v1 and v2c).
+  description: 用于认证的团体字符串（SNMP v1 和 v2c）。
   required: false
   type: string
   default: 'private'
 username:
-  description: Username to use for authentication.
+  description: 用于认证的用户名。
   required: false
   type: string
   default: ''
 auth_key:
-  description: Authentication key to use for SNMP v3.
+  description: 用于 SNMP v3 的认证密钥。
   required: false
   type: string
   default: no key
 auth_protocol:
-  description: Authentication protocol to use for SNMP v3.
+  description: 用于 SNMP v3 的认证协议。
   required: false
   type: string
   default: 'none'
 priv_key:
-  description: Privacy key to use for SNMP v3.
+  description: 用于 SNMP v3 的隐私密钥。
   required: false
   type: string
   default: no key
 priv_protocol:
-  description: Privacy protocol to use for SNMP v3.
+  description: 用于 SNMP v3 的隐私协议。
   required: false
   type: string
   default: 'none'
 version:
-  description: SNMP version to use - either `1`, `2c` or `3`.
+  description: 要使用的 SNMP 版本 - `1`、`2c` 或 `3`。
   required: false
   type: string
   default: '1'
 payload_on:
-  description: What return value represents an `On` state for the switch. The same value is used in writes to turn on the switch if `command_payload_on` is not set.
+  description: 表示开关 `On` 状态的返回值。如果未设置 `command_payload_on`，则写入时也使用相同的值来打开开关。
   required: false
   type: string
   default: '1'
 payload_off:
-  description: What return value represents an `Off` state for the switch. The same value is used in writes to turn off the switch if `command_payload_off` is not set.
+  description: 表示开关 `Off` 状态的返回值。如果未设置 `command_payload_off`，则写入时也使用相同的值来关闭开关。
   required: false
   type: string
   default: '0'
 command_payload_on:
-  description: The value to write to turn on the switch, if different from `payload_on`.
+  description: 打开开关时要写入的值（如果与 `payload_on` 不同）。
   required: false
   type: string
 command_payload_off:
-  description: The value to write to turn off the switch, if different from `payload_off`.
+  description: 关闭开关时要写入的值（如果与 `payload_off` 不同）。
   required: false
   type: string
 vartype:
-  description: The SNMP vartype for the `payload_on` and `payload_off` commands as defined in [RFC1902](https://tools.ietf.org/html/rfc1902.html).
+  description: `payload_on` 和 `payload_off` 命令的 SNMP vartype，如 [RFC1902](https://tools.ietf.org/html/rfc1902.html) 中所定义。
   required: false
   type: string
   default: 'none'
 {% endconfiguration %}
 
-You should check with your device's vendor to find out the correct OID and what values turn the switch on and off.
+您应该向设备厂商确认正确的 OID 以及打开和关闭开关所用的值。
 
-Valid values for `auth_protocol`:
+`auth_protocol` 的有效值：
 
 - **none**
 - **hmac-md5**
@@ -366,7 +366,7 @@ Valid values for `auth_protocol`:
 - **hmac256-sha384**
 - **hmac384-sha512**
 
-Valid values for `priv_protocol`:
+`priv_protocol` 的有效值：
 
 - **none**
 - **des**
@@ -375,7 +375,7 @@ Valid values for `priv_protocol`:
 - **aes-cfb-192**
 - **aes-cfb-256**
 
-Valid values for `vartype`:
+`vartype` 的有效值：
 
 - **Counter32**
 - **Counter64**
@@ -389,7 +389,7 @@ Valid values for `vartype`:
 - **TimeTicks**
 - **Unsigned32**
 
-Complete examples:
+完整示例：
 
 ```yaml
 switch:

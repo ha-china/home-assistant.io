@@ -1,19 +1,17 @@
 ---
-description: Instructions on how to integrate Shodan sensors into Home Assistant.
+description: 将 Shodan 传感器集成到 Home Assistant 的说明。
 ha_release: 0.51
 ha_domain: shodan
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Shodan** {% term integration %} is displaying the total of result of a
-[Shodan](https://www.shodan.io/) query.
+**Shodan** {% term integration %} 用于显示 [Shodan](https://www.shodan.io/) 查询的结果总数。
 
-Use "Show API Key" in the upper right corner when you are logged in or got to
-your "My Account" page to retrieve your API key.
+登录后点击右上角的“Show API Key”，或前往“我的账户”页面，即可获取您的 API 密钥。
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 file:
 
@@ -27,15 +25,15 @@ sensor:
 
 {% configuration %}
   api_key:
-    description: The API key for Shodan.io.
+    description: Shodan.io 的 API 密钥。
     required: true
     type: string
   query:
-    description: The search string.
+    description: 搜索字符串。
     required: true
     type: string
   name:
-    description: Name of the Shodan sensor.
+    description: Shodan 传感器的名称。
     required: false
     type: string
 {% endconfiguration %}

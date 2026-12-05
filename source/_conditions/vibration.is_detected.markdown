@@ -1,39 +1,39 @@
 ---
-title: "Vibration is detected"
+title: "检测到振动"
 condition: vibration.is_detected
 domain: vibration
-description: "Tests if one or more vibration sensors are detecting vibration."
+description: "测试一个或多个振动传感器是否正在检测到振动。"
 related_conditions:
   - vibration.is_not_detected
 ---
 
-The **Vibration is detected** condition passes when one or more vibration sensors are detecting vibration. Use it in an automation to act only while something is shaking or running, such as holding off a quiet-hours routine while an appliance is still working, or sending an alert if a machine is running when it should not be.
+当有一个或多个振动传感器正在检测到振动时，**检测到振动**条件通过。在自动化中使用它，以便仅在物体正在晃动或运行时执行操作，例如在家电仍在工作时推迟安静时段的例行任务，或者在机器本不该运行时却在运行时发送警报。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Vibration is detected**.
-5. Under **Targets** (see [Targets](#targets)), select one or more vibration entities, devices, an area, a floor, or a label.
-6. If you selected more than one target, under **Condition passes if**, pick **Any** or **All**.
-7. Under **For at least**, you can set for how long one or more sensors must be detecting vibration before the condition passes. Leave it at zero for the condition to pass as soon as the sensors start detecting vibration.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**检测到振动**。
+5. 在**目标**下（参见[目标](#targets)），选择一个或多个振动实体、设备、一个区域、一个楼层或一个标签。
+6. 如果选择了多个目标，在**条件通过条件**下，选择**任意**或**全部**。
+7. 在**至少持续**下，可以设置一个或多个传感器必须持续检测到振动多长时间后条件才通过。保持为零，则传感器一开始检测到振动条件即通过。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple vibration sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor is detecting vibration, or **All** to pass only when every sensor is detecting vibration.
+  description: 当目标为多个振动传感器时，控制结果的组合方式。选择**任意**表示只要至少一个目标传感器检测到振动即通过，或选择**全部**表示只有所有传感器都检测到振动才通过。
 For at least:
-  description: How long one or more sensors must be continuously detecting vibration before the condition passes. The default is `0` hours, `00` minutes and `00` seconds.
+  description: 一个或多个传感器必须持续检测到振动多长时间后条件才通过。默认为 `0` 小时、`00` 分钟和 `00` 秒。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `vibration.is_detected`. A basic example looks like this:
+在 YAML 中，此条件写作 `vibration.is_detected`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,20 +44,20 @@ condition: |
     for: "00:05:00"
 {% endexample %}
 
-This passes when the entity `binary_sensor.dishwasher_vibration` has been continuously detecting vibration for 5 minutes.
+当实体 `binary_sensor.dishwasher_vibration` 持续检测到振动达 5 分钟时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple vibration sensors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个振动传感器时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long one or more vibration sensors must be continuously detecting vibration before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    一个或多个振动传感器必须持续检测到振动多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,24 +67,24 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- With the **For at least** option, the timer resets if the sensor stops detecting vibration during that period. This helps confirm a machine is really running before acting.
-- A vibration sensor reports movement, not what caused it. In a busy spot, brief vibrations from nearby activity can make the condition pass, so choose the sensor placement and **For at least** value to match.
+- 使用**至少持续**选项时，如果传感器在该期间内停止检测到振动，计时器将重置。这有助于在执行操作前确认机器确实在运行。
+- 振动传感器报告的是移动，而不是引起移动的原因。在繁忙的位置，附近活动产生的短暂振动可能使条件通过，因此请根据实际情况选择传感器的放置位置和**至少持续**的值。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: remind you if the dishwasher is still running at bedtime
+### 自动化：睡前提醒洗碗机仍在运行
 
-At bedtime, if the dishwasher's vibration sensor shows it is still running, this automation sends a reminder so you can decide whether to wait up or leave it.
+在睡前，如果洗碗机的振动传感器显示它仍在运行，此自动化会发送提醒，以便您决定是继续等待还是不管它。
 
-- **Trigger**: Time (at 22:30:00)
-- **Condition**: Vibration is detected
-  - **Target**: Dishwasher vibration sensor
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：时间（22:30:00）
+- **条件**：检测到振动
+  - **目标**：洗碗机振动传感器
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a dishwasher-still-running reminder" %}
 

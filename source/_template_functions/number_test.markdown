@@ -1,7 +1,7 @@
 ---
 title: "Test if number: number"
 function_name: "number"
-description: "Tests whether a value is a number (integer or float)."
+description: "测试一个值是否为数字（整数或浮点数）。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `number` test checks whether a value is a number, meaning either an integer or a float. It returns `true` for both types and `false` for anything else, including numeric strings.
+`number` 测试用于检查一个值是否为数字，即整数或浮点数。对于这两种类型它返回 `true`，对于其他任何值（包括数字字符串）都返回 `false`。
 
-This test checks the Python type of the value, not whether a string can be parsed as a number. If you need to check whether a string like `21.5` can be converted to a number, use [`is_number`](/template-functions/is_number/) instead. The `number` test is useful when you already have a value from a calculation or attribute and want to confirm it is numeric before proceeding.
+此测试检查的是值的 Python 类型，而不是字符串能否被解析为数字。如果你需要检查像 `21.5` 这样的字符串能否转换为数字，请改用 [`is_number`](/template-functions/is_number/)。当你已经拥有一个来自计算或属性的值，并希望在继续之前确认它是数字时，`number` 测试就很有用。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ number(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+此测试可以接受以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is an integer or float.
+    要测试的值。如果该值是整数或浮点数，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- This checks the Python type. Numeric strings like `"21.5"` do not pass.
-- To test whether a value can be parsed as a number, use [`is_number`](/template-functions/is_number/) instead.
+- 此测试检查的是 Python 类型。像 `"21.5"` 这样的数字字符串无法通过。
+- 要测试一个值能否被解析为数字，请改用 [`is_number`](/template-functions/is_number/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various types
+### 检查各种类型
 
-Both integers and floats pass the `number` test, but strings do not.
+整数和浮点数都能通过 `number` 测试，但字符串不能。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Validate attribute values
+### 校验属性值
 
-Check that an {% term entity %} attribute is a numeric type before doing math.
+在进行数学运算之前，检查{% term entity %}实体（entity）的属性是否为数字类型。
 
 {% example %}
 template: |

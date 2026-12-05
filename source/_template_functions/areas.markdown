@@ -1,7 +1,7 @@
 ---
-title: "Get all areas: areas"
+title: "获取所有区域：areas"
 function_name: "areas"
-description: "Returns a list of all area IDs in your Home Assistant instance."
+description: "返回你的 Home Assistant 实例中所有区域 ID 的列表。"
 available_as:
   - function
 category: area
@@ -15,9 +15,9 @@ related_functions:
   - area_devices
 ---
 
-The `areas` template function returns a list of all {% term area %} IDs in your Home Assistant instance. Each area you've created in Home Assistant has a unique ID, and this function gives you all of them.
+`areas` 模板函数会返回你的 Home Assistant 实例中所有 {% term area %} ID 的列表。你在 Home Assistant 中创建的每个区域都有一个唯一的 ID，而这个函数会把它们全部提供给你。
 
-This is useful when you want to loop through every area in your home and do something with it. For example, you could check all areas for motion, count how many rooms have lights on, or build a dynamic dashboard that adapts to your areas. Since areas can be added or removed at any time, using `areas()` ensures your {% term templates %} always reflect your current setup.
+当你想要遍历家中的每个区域并对其执行某些操作时，这个函数非常有用。例如，你可以检查所有区域是否有运动，统计有多少个房间的灯是亮着的，或者构建一个会根据你的区域动态调整的仪表盘。由于区域可以随时添加或删除，使用 `areas()` 能确保你的 {% term templates %} 始终反映当前的设置。
 
 {% include template_functions/usage.md %}
 
@@ -39,18 +39,18 @@ output: |
 areas() -> list[str]
 ```
 
-## Good to know
+## 须知
 
-- Returns area IDs, not human-readable names. Pair with [`area_name`](/template-functions/area_name/) to get names for display.
-- The list is unordered. Apply [`| sort`](/template-functions/sort/) if you need a consistent order.
+- 返回的是区域 ID，而不是人类可读的名称。请与 [`area_name`](/template-functions/area_name/) 搭配使用，以获取用于显示的名称。
+- 该列表是无序的。如果你需要一致的顺序，请应用 [`| sort`](/template-functions/sort/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many areas you have
+### 统计你拥有多少个区域
 
-A convenient way to see how many areas are set up in your Home Assistant instance.
+一种便捷的方式，用于查看你的 Home Assistant 实例中设置了多少个区域。
 
 {% example %}
 template: '{{ areas() | count }}'
@@ -58,9 +58,9 @@ type: integer
 output: "4"
 {% endexample %}
 
-### Check if any area has motion
+### 检查是否有任何区域存在运动
 
-Loop through all areas and check if any has an active motion {% term sensor %}.
+遍历所有区域，并检查其中是否有任何区域存在处于活动状态的运动 {% term sensor %}。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ template: |
   {% endfor %}
 {% endexample %}
 
-### Count lights on per room
+### 统计每个房间亮着的灯
 
-Build a summary of how many lights are on in each area. This loops through all areas and counts the active lights in each one.
+生成一份摘要，说明每个区域有多少盏灯处于开启状态。它会遍历所有区域，并统计每个区域中处于活动状态的灯。
 
 {% example %}
 template: |

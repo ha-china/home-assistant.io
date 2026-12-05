@@ -1,41 +1,41 @@
 ---
-title: "Garage door is open"
+title: "车库门处于打开状态"
 condition: garage_door.is_open
 domain: garage_door
-description: "Tests if one or more garage doors are open."
+description: "测试一个或多个车库门是否处于打开状态。"
 related_conditions:
   - garage_door.is_closed
 ---
 
-The **Garage door is open** condition passes when one or more targeted garage doors are currently open. Use it when an automation should continue only if a garage door is still open at the moment the automation runs.
+当目标中的一个或多个车库门当前处于打开状态时，**车库门处于打开状态**条件通过。当自动化只有在运行时车库门仍处于打开状态才应继续执行时，可以使用此条件。
 
-This condition is useful for reminders, security checks, and routines that should warn you when a garage door has been left open.
+此条件适用于提醒、安全检查，以及应在车库门被遗忘打开时向您发出警告的日常流程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Garage door is open**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your garage door is in, like your garage or driveway. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the garage door must have stayed open before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **车库门处于打开状态**。
+5. 选择要检查的对象。在 **按目标** 下（参见[目标](#targets)），选择车库门所在的区域，例如车库或车道。您也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入车库门必须保持打开状态多长时间后条件才通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple garage doors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted garage door is open, or **All** to pass only when every targeted garage door is open.
+  description: 当目标为多个车库门时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标车库门打开即通过，或选择 **全部** 表示只有所有目标车库门都打开才通过。
 For at least:
-  description: How long the garage door must have stayed open before the condition passes.
+  description: 车库门必须保持打开状态多长时间后条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `garage_door.is_open`. A basic example looks like this:
+在 YAML 中，此条件写作 `garage_door.is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,20 +44,20 @@ condition: |
     entity_id: cover.garage_door
 {% endexample %}
 
-This passes when `cover.garage_door` is currently open.
+当 `cover.garage_door` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple garage doors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个车库门时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the garage door must have stayed open before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    车库门必须保持打开状态多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,28 +67,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The target must be a garage door contact sensor with the garage door device class or a garage door cover with the garage device class.
+- 目标必须是带有车库门设备类别的车库门接触传感器，或带有车库设备类别的车库门卷帘（cover）。
 {% include conditions/unavailable_targets.md entities="garage doors" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: remind you at bedtime if the garage door is still open
+### 自动化：就寝时如果车库门仍打开则提醒您
 
-If you have created a {% term helper %} to mark bedtime, this automation can use it to check whether the garage door is still open before you settle in for the night.
+如果您已创建用于标记就寝时间的 {% term helper %}，此自动化可以使用它在您就寝前检查车库门是否仍处于打开状态。
 
-- **Trigger**: State changed
-  - **Entity**: Bedtime mode helper
-  - **To**: On
-- **Condition**: Garage door is open
-  - **Target**: Garage door
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：就寝模式辅助元素
+  - **到**：On
+- **条件**：车库门处于打开状态
+  - **目标**：车库门
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a bedtime garage door reminder" %}
+{% details "就寝时车库门提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -112,19 +112,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert you if the garage door is still open after you leave home
+### 自动化：离开家后如果车库门仍打开则向您发出警报
 
-When Frenck leaves home, this automation checks whether the garage door is still open. If it is, Home Assistant sends an alert so Frenck can close it before getting too far away.
+当 Frenck 离开家时，此自动化会检查车库门是否仍处于打开状态。如果是，Home Assistant 会发送警报，以便 Frenck 在走远之前将其关闭。
 
-- **Trigger**: Zone left
-  - **Target**: Frenck
-  - **Zone**: Home
-- **Condition**: Garage door is open
-  - **Target**: Garage door
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：离开地理区域（zone）
+  - **目标**：Frenck
+  - **地理区域**：Home
+- **条件**：车库门处于打开状态
+  - **目标**：车库门
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for checking the garage door when leaving home" %}
+{% details "离开家时检查车库门的 YAML 示例" %}
 
 {% example %}
 automation: |

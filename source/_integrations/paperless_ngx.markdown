@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Paperless-ngx into Home Assistant
+description: 将 Paperless-ngx 集成到 Home Assistant 的说明
 ha_release: 2025.6
 ha_domain: paperless_ngx
 related:
@@ -7,25 +7,25 @@ related:
     title: Paperless-ngx
 ---
 
-The **Paperless-ngx** {% term integration %} allows you to connect your [Paperless-ngx](https://docs.paperless-ngx.com/) instance to Home Assistant and monitor its status and activity.
+**Paperless-ngx** {% term integration %} 允许您将 [Paperless-ngx](https://docs.paperless-ngx.com/) 实例连接到 Home Assistant，并监控其状态和活动。
 
-## Prerequisites
+## 前提条件
 
 {% important %}
-This integration is only fully supported with **Paperless-ngx version 2.19 or later**. Earlier versions are not supported.
+此集成仅在 **Paperless-ngx 2.19 或更高版本**上得到完全支持。不支持更早的版本。
 {% endimportant %}
 
-To ensure full functionality of this integration, you must have **read permissions** for all document-related resources, including documents, tags, document types, and correspondents.
+为确保此集成的完整功能，您必须对所有与文档相关的资源（包括文档、标签、文档类型和通信人）拥有**读取权限**。
 
-To enable monitoring of diagnostic sensors, you must have **administrator permissions**. Without administrator rights, specific API endpoints cannot be accessed, and the sensor states will not be available.
+要启用诊断传感器的监控，您必须拥有**管理员权限**。如果没有管理员权限，将无法访问特定的 API 端点，传感器状态也将不可用。
 
-{% details "Create an access token" %}
+{% details "创建访问令牌" %}
 
-1. Log in to your **Paperless-ngx** instance.
-2. In the upper-right corner, select your profile icon.
-3. Select **My Profile**.
-4. Under **API Auth Token**, select the right **Refresh** button next to the textbox to generate a new token. Confirm with **yes**.
-5. Copy the token and use it during the integration setup in Home Assistant.
+1. 登录您的 **Paperless-ngx** 实例。
+2. 在右上角，选择您的个人资料图标。
+3. 选择 **My Profile**（我的个人资料）。
+4. 在 **API Auth Token** 下，选择文本框旁边的 **Refresh**（刷新）按钮以生成新令牌。确认时选择 **yes**（是）。
+5. 复制该令牌，并在 Home Assistant 的集成设置过程中使用它。
 
 {% enddetails %}
 
@@ -33,48 +33,48 @@ To enable monitoring of diagnostic sensors, you must have **administrator permis
 
 {% configuration_basic %}
 URL:
-  description: "URL to connect to the Paperless-ngx instance."
+  description: "用于连接 Paperless-ngx 实例的 URL。"
 API key:
-  description: "API key to connect to the Paperless-ngx API."
+  description: "用于连接 Paperless-ngx API 的 API 密钥。"
 Verify SSL certificate:
-  description: "Verify the SSL certificate of the Paperless-ngx instance. Disable this option if you're using a self-signed certificate."
+  description: "验证 Paperless-ngx 实例的 SSL 证书。如果您使用的是自签名证书，请禁用此选项。"
 {% endconfiguration_basic %}
 
-## Use cases
+## 使用场景
 
-The integration can be used to build automations to help and notify you of new documents in your paperless instance.
-The update sensor could notify you if a new paperless-ngx version is available.
+此集成可用于构建自动化，以帮助您并通知您 paperless 实例中的新文档。
+更新传感器可以在有新的 paperless-ngx 版本可用时通知您。
 
-## Supported functionality
+## 支持的功能
 
-The Paperless-ngx integration provides statistic and diagnostic entities to Home Assistant.
-Below is an overview of these entities and their function.
+Paperless-ngx 集成为 Home Assistant 提供统计和诊断实体。
+以下是这些实体及其功能的概览。
 
-## Sensors
+## 传感器
 
-This integration provides {% term sensors %} for the following information from Paperless-ngx:
+此集成为来自 Paperless-ngx 的以下信息提供 {% term sensors %}：
 
-| Sensor                   | Description                                                                    |
+| 传感器                   | 描述                                                                    |
 |--------------------------|--------------------------------------------------------------------------------|
-| **Correspondents**       | Indicates the total number of defined correspondents.                          |
-| **Document types**       | Indicates the total number of defined document types.                          |
-| **Documents in inbox**   | Indicates the number of documents currently in the inbox.                      |
-| **Tags**                 | Indicates the total number of defined tags                                     |
-| **Total characters**     | Indicates the total number of characters extracted from all documents.         |
-| **Total documents**      | Indicates the total number of documents stored.                                |
-| **Total storage**        | Indicates the total disk space used by Paperless-ngx.                          |
-| **Available storage**    | Indicates the remaining available disk space for Paperless-ngx.                |
-| **Status database**      | Indicates whether the database is reachable and functioning correctly.         |
-| **Status index**         | Indicates whether the document indexing service is operational.                |
-| **Status classifier**    | Indicates whether the document classifier service is running properly.         |
-| **Status Celery**        | Indicates whether the Celery task queue is active and processing tasks.        |
-| **Status Redis**         | Indicates whether the Redis service used for task queuing is available.        |
-| **Status sanity**        | Indicates the sanity of the Paperless-ngx documents.                           |
-| **Software**             | Indicates whether a new Paperless-ngx update ist available.                    |
+| **Correspondents**（通信人）       | 表示已定义的通信人总数。                          |
+| **Document types**（文档类型）       | 表示已定义的文档类型总数。                          |
+| **Documents in inbox**（收件箱中的文档）   | 表示当前收件箱中的文档数量。                      |
+| **Tags**（标签）                 | 表示已定义的标签总数                                     |
+| **Total characters**（总字符数）     | 表示从所有文档中提取的字符总数。         |
+| **Total documents**（文档总数）      | 表示已存储的文档总数。                                |
+| **Total storage**（总存储空间）        | 表示 Paperless-ngx 使用的总磁盘空间。                          |
+| **Available storage**（可用存储空间）    | 表示 Paperless-ngx 剩余的可用磁盘空间。                |
+| **Status database**（数据库状态）      | 表示数据库是否可访问且正常运行。         |
+| **Status index**（索引状态）         | 表示文档索引服务是否正常运行。                |
+| **Status classifier**（分类器状态）    | 表示文档分类器服务是否正常运行。         |
+| **Status Celery**（Celery 状态）        | 表示 Celery 任务队列是否处于活动状态并正在处理任务。        |
+| **Status Redis**（Redis 状态）         | 表示用于任务排队的 Redis 服务是否可用。        |
+| **Status sanity**（完整性状态）        | 表示 Paperless-ngx 文档的完整性。                           |
+| **Software**（软件）             | 表示是否有新的 Paperless-ngx 更新可用。                    |
 
-## Example automations
+## 自动化示例
 
-{% details "Send a push notification if a new document is available" %}
+{% details "有新文档可用时发送推送通知" %}
 
 ```yaml
 alias: New document push notification
@@ -101,46 +101,47 @@ actions:
 ```
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-This integration retrieves data using a pull-based mechanism.
+此集成使用基于拉取的机制获取数据。
 
-- **Statistic sensors** are pulled every **120 seconds**  
-- **Diagnostic sensors** are pulled every **300 seconds**  
-- **Update checks** to detect new Paperless-ngx versions are performed **every 24 hours**
+- **统计传感器**每 **120 秒**拉取一次  
+- **诊断传感器**每 **300 秒**拉取一次  
+- 用于检测新 Paperless-ngx 版本的**更新检查**每 **24 小时**执行一次
 
-## Known limitations
+## 已知限制
 
-There are a few known limitations for using the integration:
+使用此集成存在一些已知的限制：
 
-- This integration is only fully supported with **Paperless-ngx version 2.19 or later**. Earlier versions are not supported.
-- To enable monitoring of diagnostic sensors, you must have **administrator permissions**. Without administrator rights, specific API endpoints cannot be accessed, and the sensor states will not be available.
+- 此集成仅在 **Paperless-ngx 2.19 或更高版本**上得到完全支持。不支持更早的版本。
+- 要启用诊断传感器的监控，您必须拥有**管理员权限**。如果没有管理员权限，将无法访问特定的 API 端点，传感器状态也将不可用。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Message: 'Invalid hostname or IP address'" %}
+{% details "消息：'Invalid hostname or IP address'" %}
 
-If you get the message **Invalid hostname or IP address**, try the following steps:
+如果您收到 **Invalid hostname or IP address**（无效的主机名或 IP 地址）消息，请尝试以下步骤：
 
-1. Make sure you enter a complete URL, such as `https://paperless.example.com` or `https://192.168.178.11:8011`.
+1. 确保您输入了完整的 URL，例如 `https://paperless.example.com` 或 `https://192.168.178.11:8011`。
 
-2. SSL is enabled by default. If you're using an unencrypted connection, you must explicitly use `http://` instead of `https://` in the URL.
+2. SSL 默认处于启用状态。如果您使用的是未加密的连接，则必须在 URL 中显式使用 `http://` 而不是 `https://`。
 
-3. If you're using a self-signed certificate, disable the **Verify SSL certificate** option.
+3. 如果您使用的是自签名证书，请禁用 **Verify SSL certificate**（验证 SSL 证书）选项。
 
 {% enddetails %}
 
-{% details "Message: 'The token does not have permission to access the API'" %}
+{% details "消息：'The token does not have permission to access the API'" %}
 
-If you get the message **The token does not have permission to access the API**, try the following steps:
+如果您收到 **The token does not have permission to access the API**（令牌无权访问 API）消息，请尝试以下步骤：
 
-1. Verify whether the token is still valid and correctly assigned to the user.
+1. 验证令牌是否仍然有效，以及是否已正确分配给该用户。
 
-2. Test the token using the Swagger interface available at
+2. 使用位于
 `https://paperless.example.com/api/schema/view/`
-   - Click on **"Authorize"** in the Swagger UI to enter your token at **tokenAuth (apiKey)**.
-   - Then, try accessing the relevant endpoints like `/api/statistics/` to ensure they respond as expected.
+的 Swagger 界面测试该令牌
+   - 在 Swagger UI 中点击 **"Authorize"**（授权），在 **tokenAuth (apiKey)** 处输入您的令牌。
+   - 然后，尝试访问相关端点（如 `/api/statistics/`），以确保它们按预期响应。
 
-3. If everything works correctly in Swagger but the integration still fails, check whether a reverse proxy (e.g., NGINX) is returning an **HTTP 403 error**. If so, the integration may also report this as a permission issue.
+3. 如果在 Swagger 中一切正常，但集成仍然失败，请检查反向代理（例如 NGINX）是否返回了 **HTTP 403 错误**。如果是，集成也可能将此报告为权限问题。
 
 {% enddetails %}

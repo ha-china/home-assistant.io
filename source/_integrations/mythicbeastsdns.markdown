@@ -1,17 +1,17 @@
 ---
-description: Keep your mythic beasts DNS updated
+description: 保持您的 Mythic Beasts DNS 更新
 ha_release: 0.85
 ha_domain: mythicbeastsdns
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-With the **Mythic Beasts DNS** {% term integration %} you can automatically update your dynamic DNS entry at [Mythic Beasts](https://www.mythic-beasts.com/).
+通过 **Mythic Beasts DNS** {% term integration %}，您可以自动更新您在 [Mythic Beasts](https://www.mythic-beasts.com/) 上的动态 DNS 记录。
 
-## Configuration
+## 配置
 
-To use the {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用该 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,15 +24,15 @@ mythicbeastsdns:
 
 {% configuration %}
   host:
-    description: The first part, or subdomain that you want to be dynamic.
+    description: 您想要设为动态的第一部分，即子域名。
     required: true
     type: string
   domain:
-    description: Your domain, e.g., `example.com`.
+    description: 您的域名，例如 `example.com`。
     required: true
     type: string
   password:
-    description: The password for your domain. You can set this by clicking "DNS API" on the domain page.
+    description: 您域名的密码。您可以在域名页面上点击“DNS API”来设置。
     required: true
     type: string
 {% endconfiguration %}

@@ -1,54 +1,54 @@
 ---
-title: "State changed"
+title: "状态已更改"
 trigger: state
 domain: homeassistant
-description: "Triggers when the state or an attribute changes."
+description: "当状态或某个属性发生更改时触发。"
 related_triggers:
   - numeric_state
   - time
 ---
 
-The **State changed** trigger is useful when you want an automation to react to a change in an entity or one of its attributes. Use it when you care about a device turning on or off, a door opening or closing, or a person arriving home.
+当您希望自动化对实体（entity）或其某个属性的更改做出反应时，**状态已更改**触发器非常有用。当您关心设备开启或关闭、门打开或关闭，或某人到家时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for and select the **State changed** trigger.
-5. In **Entity**, select the entity whose state or attribute value Home Assistant should watch.
-6. Optional: Select **Add entity** to watch additional entities.
-7. Optional: In **Attribute**, select an attribute instead of the main state.
-8. Optional: In **From**, enter the state (or attribute value) the entity must have before the trigger fires. To fire when the entity changes from any state except one, select **Is not**, and then select that state.
-9. Optional: In **To**, enter the state (or attribute value) the entity must have when the trigger fires. To fire when the entity changes to any state except one, select **Is not**, and then select that state.
-10. Optional: In **For at least**, enter how long the entity must be in the new state, or hold the new attribute value, before the trigger fires. Instead of a **Duration**, you can enter a **Template**.
-11. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 搜索并选择 **状态已更改** 触发器。
+5. 在 **Entity** 中，选择 Home Assistant 应监视其状态或属性值的实体。
+6. 可选：选择 **Add entity** 以监视其他实体。
+7. 可选：在 **Attribute** 中，选择一个属性而不是主状态。
+8. 可选：在 **From** 中，输入触发器触发前实体必须具有的状态（或属性值）。若要在实体从除某个状态以外的任何状态更改时触发，请选择 **Is not**，然后选择该状态。
+9. 可选：在 **To** 中，输入触发器触发时实体必须具有的状态（或属性值）。若要在实体更改为除某个状态以外的任何状态时触发，请选择 **Is not**，然后选择该状态。
+10. 可选：在 **For at least** 中，输入实体必须保持新状态（或保持新属性值）多长时间后触发器才触发。您可以使用 **Template** 代替 **Duration**。
+11. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: Entity whose state or attribute value to watch.
+  description: 要监视其状态或属性值的实体。
   required: true
 Attribute:
-  description: Entity attribute to watch instead of the main state.
+  description: 要监视的实体属性，而不是主状态。
   required: false
 From:
-  description: The starting state or starting attribute value to match. Select **Is not** to match any starting state except the one you select.
+  description: 要匹配的起始状态或起始属性值。选择 **Is not** 可匹配除您所选状态之外的任何起始状态。
   required: false
 To:
-  description: The new state or new attribute value to match. Select **Is not** to match any new state except the one you select.
+  description: 要匹配的新状态或新属性值。选择 **Is not** 可匹配除您所选状态之外的任何新状态。
   required: false
 For at least:
-  description: The amount of time the new state or new attribute value must remain unchanged before the trigger fires. Default is `0` hours, `00` minutes and `00` seconds (fires immediately).
+  description: 触发器触发前，新状态或新属性值必须保持不变的时间。默认为 `0` 小时、`00` 分钟和 `00` 秒（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: state`. A basic example looks like this:
+在 YAML 中，使用 `trigger: state`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -57,76 +57,76 @@ trigger: |
   to: "on"
 {% endexample %}
 
-This runs when the front door changes to `on`.
+当前门更改为 `on` 时，此自动化会运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `state`.
+  description: 触发器类型。对于此触发器，使用 `state`。
   required: true
   type: string
 entity_id:
-  description: The ID of the entity or a list of IDs of the entities to watch.
+  description: 要监视的实体的 ID，或多个实体的 ID 列表。
   required: true
   type: [string, list]
 from:
-  description: The starting state or starting attribute value to match. You can use one state, a list of states, or `null` to match any starting state while ignoring attribute-only changes.
+  description: 要匹配的起始状态或起始属性值。可以使用单个状态、状态列表，或使用 `null` 匹配任何起始状态，同时忽略仅属性的更改。
   required: false
   type: [string, list]
 to:
-  description: The new state or new attribute value to match. You can use one state, a list of states, or `null` to match any new state while ignoring attribute-only changes.
+  description: 要匹配的新状态或新属性值。可以使用单个状态、状态列表，或使用 `null` 匹配任何新状态，同时忽略仅属性的更改。
   required: false
   type: [string, list]
 not_from:
-  description: The starting state or starting attribute value to exclude. You can use one state or a list of states.
+  description: 要排除的起始状态或起始属性值。可以使用单个状态或状态列表。
   required: false
   type: [string, list]
 not_to:
-  description: The new state or new attribute value to exclude. You can use one state or a list of states.
+  description: 要排除的新状态或新属性值。可以使用单个状态或状态列表。
   required: false
   type: [string, list]
 attribute:
-  description: The entity attribute to watch instead of the main state.
+  description: 要监视的实体属性，而不是主状态。
   required: false
   type: string
 for:
-  description: The amount of time the new state or new attribute value must remain unchanged before the trigger fires. With a list of states in `to`, the entity must stay in the state it changed to; changing to another state in the list starts the time again. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. You can also use a template. For a list of all accepted formats and templates, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 触发器触发前，新状态或新属性值必须保持不变的时间。当 `to` 中使用状态列表时，实体必须保持在其更改到的状态；更改为列表中的另一个状态会重新开始计时。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。也可以使用模板。有关所有接受的格式和模板的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Targets of the trigger
+## 触发器的目标
 
-This trigger watches one or more entities:
+此触发器监视一个或多个实体：
 
-- Use the UI option **Entity**, or YAML option `entity_id`, to watch one entity.
-- Select **Add entity** and pick another entity from the UI, or use a list of `entity_id` values in YAML, to watch more than one entity.
+- 使用 UI 选项 **Entity** 或 YAML 选项 `entity_id` 来监视一个实体。
+- 在 UI 中选择 **Add entity** 并选择另一个实体，或在 YAML 中使用 `entity_id` 值列表，以监视多个实体。
 
-## Good to know
+## 温馨提示
 
-- If you do not set **From** or **To**, either as **Is** or **Is not** (`from`, `to`, `not_from`, or `not_to`), this trigger fires on all state changes. It also fires when only an attribute changes.
-- If you set **From** or **To**, either as **Is** or **Is not** (`from`, `to`, `not_from`, or `not_to`), attribute-only changes do not fire the trigger.
-- In the UI, **Any state (ignoring attribute changes)** for **From** or **To** means "match any state, but only when the state changes." In YAML, this appears as `from: null` or `to: null` (the key is present, but the value is empty), which prevents attribute-only changes from firing. This is useful for sensors that update attributes often while their main state changes less often.
-- **From** and **To** each match either the states you select (**Is**) or every state except those (**Is not**), not both. In YAML, this means you cannot combine `from` with `not_from`, or `to` with `not_to`.
-- If you use the **For at least** (`for`) option, the timer resets if Home Assistant restarts or automations reload.
-- If you use **For at least** (`for`) with several states in **To** (`to`), the entity must stay in the state it changed to for the whole time. The time isn't added up across the states: a change from one of the states to another starts the time again. For example, with `to: ["off", "unavailable"]` and `for: "00:05:00"`, a light that is off for 3 minutes and then unavailable for 3 minutes doesn't fire the trigger after 5 minutes. It fires once the light has been unavailable for 5 minutes.
+- 如果您未设置 **From** 或 **To**（无论是 **Is** 还是 **Is not**，即 `from`、`to`、`not_from` 或 `not_to`），此触发器会在所有状态更改时触发。当仅有属性更改时也会触发。
+- 如果您设置了 **From** 或 **To**（无论是 **Is** 还是 **Is not**，即 `from`、`to`、`not_from` 或 `not_to`），仅属性的更改不会触发此触发器。
+- 在 UI 中，**From** 或 **To** 的 **Any state (ignoring attribute changes)** 意为"匹配任何状态，但仅在状态更改时"。在 YAML 中，这显示为 `from: null` 或 `to: null`（键存在，但值为空），这可防止仅属性的更改触发。这对于经常更新属性而主状态较少更改的传感器非常有用。
+- **From** 和 **To** 各自要么匹配您选择的状态（**Is**），要么匹配除这些状态之外的所有状态（**Is not**），不能两者兼有。在 YAML 中，这意味着您不能将 `from` 与 `not_from` 组合，或将 `to` 与 `not_to` 组合。
+- 如果您使用 **For at least**（`for`）选项，当 Home Assistant 重启或自动化重新加载时，计时器会重置。
+- 如果您在 **To**（`to`）中使用多个状态并配合 **For at least**（`for`），实体必须在其更改到的状态中保持整个时间段。时间不会跨状态累加：从一个状态更改为另一个状态会重新开始计时。例如，使用 `to: ["off", "unavailable"]` 和 `for: "00:05:00"`，一盏灯先关闭 3 分钟，然后不可用 3 分钟，在 5 分钟后不会触发触发器。只有当灯不可用达到 5 分钟时才会触发。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a reminder when a door stays open for 5 minutes
+### 自动化：门保持打开 5 分钟时发送提醒
 
-If a door stays open longer than expected, this automation sends a message to your phone.
+如果门保持打开的时间超过预期，此自动化会向您的手机发送消息。
 
-- **Trigger**: State changed
-  - **Entity**: Back door sensor (`binary_sensor.back_door`)
-  - **To**: On
-  - **For at least**: 5 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态已更改
+  - **Entity**：后门传感器（`binary_sensor.back_door`）
+  - **To**：On
+  - **For at least**：5 分钟
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
 
 {% details "YAML example for a door-left-open reminder" %}
 
@@ -148,15 +148,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when someone arrives home
+### 自动化：某人到家时发送通知
 
-If you want a message when a person arrives, this automation watches for a state change to `home`.
+如果您希望在某人到达时收到消息，此自动化会监视状态更改为 `home` 的情况。
 
-- **Trigger**: State changed
-  - **Entity**: Person entity (`person.sam`)
-  - **To**: Home
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态已更改
+  - **Entity**：人员实体（`person.sam`）
+  - **To**：Home
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
 
 {% details "YAML example for an arrival notification" %}
 
@@ -177,16 +177,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when a sensor value stops changing
+### 自动化：传感器值停止变化时发送通知
 
-If you want to know when a sensor value has not changed for a period, use **Any state (ignoring attribute changes)** for **To** and set **For at least** to the amount of time you want to wait.
+如果您想知道传感器值在一段时间内没有变化，请将 **To** 设置为 **Any state (ignoring attribute changes)**，并将 **For at least** 设置为您希望等待的时间。
 
-- **Trigger**: State changed
-  - **Entity**: Power sensor (`sensor.current_power`)
-  - **To**: Any state (ignoring attribute changes)
-  - **For at least**: 30 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态已更改
+  - **Entity**：功率传感器（`sensor.current_power`）
+  - **To**：Any state (ignoring attribute changes)
+  - **For at least**：30 分钟
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
 
 {% details "YAML example for a sensor value that stops changing" %}
 

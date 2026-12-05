@@ -1,7 +1,7 @@
 ---
-title: "Get devices in an area: area_devices"
+title: "获取区域中的设备：area_devices"
 function_name: "area_devices"
-description: "Returns a list of device IDs associated with a given area."
+description: "返回与给定区域关联的设备 ID 列表。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - area_name
 ---
 
-The `area_devices` template function returns a list of device IDs that belong to a given {% term area %}. You can specify the area by its name or by its internal ID. While [`area_entities`](/template-functions/area_entities/) gives you individual {% term entity %} IDs, `area_devices` gives you the {% term devices %} themselves.
+`area_devices` 模板函数返回属于给定{% term area %}的设备 ID 列表。您可以通过区域名称或其内部 ID 来指定区域。虽然 [`area_entities`](/template-functions/area_entities/) 为您提供单个{% term entity %}的 ID，但 `area_devices` 为您提供{% term devices %}本身。
 
-This is useful when you need to work at the device level rather than the entity level. For example, you might want to count how many physical devices are in a room, check if a specific device is assigned to an area, or loop through all devices to find their attributes. Each device can have multiple entities, so the device list is typically shorter than the entity list for the same area.
+当您需要在设备层面而非实体层面进行操作时，这非常有用。例如，您可能想统计一个房间里有多少物理设备、检查某个特定设备是否已分配给某个区域，或者遍历所有设备以查找它们的属性。每个设备可以拥有多个实体，因此同一区域的设备列表通常比实体列表更短。
 
 {% include template_functions/usage.md %}
 
@@ -49,31 +49,31 @@ area_devices(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 area_name_or_id:
   description: >
-    The name or ID of the area. You can find area IDs in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+    区域的名称或 ID。您可以在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 中查找区域 ID。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Returns an empty list when the area has no devices or when the name does not match. It does not raise an error.
-- A device can only belong to one area. Entities assigned directly to an area but not through a device are not included here.
-- The list contains device IDs, not entity IDs. Use [`device_entities`](/template-functions/device_entities/) to get entities from each device.
+- 当区域没有设备或名称不匹配时，返回一个空列表。它不会抛出错误。
+- 一个设备只能属于一个区域。直接分配给某个区域但未通过设备分配的实体不包含在此列表中。
+- 该列表包含的是设备 ID，而不是实体 ID。使用 [`device_entities`](/template-functions/device_entities/) 可以获取每个设备的实体。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many devices are in a room
+### 统计一个房间中有多少设备
 
-Find out how many physical devices are assigned to an area.
+了解某个区域中分配了多少物理设备。
 
 {% example %}
 template: '{{ area_devices("Kitchen") | count }}'
@@ -81,9 +81,9 @@ type: integer
 output: "5"
 {% endexample %}
 
-### Get the name of each device in an area
+### 获取区域中每个设备的名称
 
-Loop through all devices in an area and display their names using [`device_name`](/template-functions/device_name/).
+遍历区域中的所有设备，并使用 [`device_name`](/template-functions/device_name/) 显示它们的名称。
 
 {% example %}
 template: |
@@ -92,9 +92,9 @@ template: |
   {% endfor %}
 {% endexample %}
 
-### Check if any device in an area has a firmware update
+### 检查区域中是否有设备有固件更新
 
-Combine `area_devices` with entity lookups to see if any device in a room has a pending update.
+将 `area_devices` 与实体查询结合使用，查看房间中是否有设备有待处理的更新。
 
 {% example %}
 template: |

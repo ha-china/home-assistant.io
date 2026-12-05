@@ -1,7 +1,7 @@
 ---
-title: "Absolute value: abs"
+title: "绝对值：abs"
 function_name: "abs"
-description: "Returns the absolute value of a number."
+description: "返回一个数字的绝对值。"
 available_as:
   - filter
 category: math
@@ -15,8 +15,8 @@ related_functions:
   - clamp
 ---
 
-The `abs` filter returns the absolute value of a number, which is its distance from zero regardless of sign. Negative numbers become positive, while positive numbers and zero remain unchanged.
-This is useful when you care about the magnitude of a difference but not its direction. For example, when calculating how far a temperature is from a target, the absolute value tells you the size of the deviation regardless of whether the actual temperature is above or below the target. It is also helpful for computing the difference between two {% term sensor %} readings where the order might vary.
+`abs` 过滤器返回一个数字的绝对值，即该数字到零的距离，与正负号无关。负数会变为正数，而正数和零保持不变。
+当你只关心差异的大小而不关心方向时，这非常有用。例如，在计算温度与目标值相差多少时，绝对值能告诉你偏差的大小，而无论实际温度是高于还是低于目标值。它也适用于计算两个 {% term sensor %} 读数之间的差值，因为读数的顺序可能不确定。
 
 {% include template_functions/usage.md %}
 
@@ -32,21 +32,21 @@ output: "5"
 value | abs() -> number
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The number to get the absolute value of. Negative values become positive, positive values remain unchanged.
+    要获取绝对值的数字。负值会变为正值，正值保持不变。
   required: true
   type: float
 {% endfunction_parameters %}
 
-## Absolute value of a float
+## 浮点数的绝对值
 
-The filter works with both integers and floating-point numbers.
+该过滤器既适用于整数，也适用于浮点数。
 
 {% example %}
 template: '{{ -21.5 | abs }}'
@@ -54,18 +54,18 @@ type: float
 output: "21.5"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Raises an error when the value is not a number, so convert with [`float`](/template-functions/float/) or [`int`](/template-functions/int/) first if you're working with state strings.
-- Works on integers and floats and preserves the original numeric type.
+- 当值不是数字时会引发错误，因此如果你处理的是状态字符串，请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。
+- 适用于整数和浮点数，并保留原始数字类型。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Calculate temperature deviation
+### 计算温度偏差
 
-Find how far the current temperature is from a target, regardless of direction.
+计算当前温度与目标值相差多少，无论方向如何。
 
 {% example %}
 template: |
@@ -76,9 +76,9 @@ type: string
 output: "1.5 degrees from target"
 {% endexample %}
 
-### Compute the difference between two sensors
+### 计算两个传感器之间的差值
 
-Calculate the absolute difference between two {% term sensor %} readings.
+计算两个 {% term sensor %} 读数之间的绝对差值。
 
 {% example %}
 template: |
@@ -89,9 +89,9 @@ type: string
 output: "Difference: 8.3 degrees"
 {% endexample %}
 
-### Use in an automation condition
+### 在自动化条件中使用
 
-Only trigger when the power consumption change exceeds a threshold, regardless of direction.
+仅当功耗变化超过阈值时才触发，无论方向如何。
 
 {% example %}
 automation: |

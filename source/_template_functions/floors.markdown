@@ -1,7 +1,7 @@
 ---
-title: "Get all floors: floors"
+title: "获取所有楼层：floors"
 function_name: "floors"
-description: "Returns a list of all floor IDs in your Home Assistant instance."
+description: "返回 Home Assistant 实例中所有楼层 ID 的列表。"
 available_as:
   - function
 category: floor
@@ -16,9 +16,9 @@ related_functions:
   - areas
 ---
 
-The `floors` template function returns a list of all {% term floor %} IDs in your Home Assistant instance. Each floor you've created in Home Assistant has a unique ID, and this function gives you all of them.
+`floors` 模板函数返回 Home Assistant 实例中所有 {% term floor %} ID 的列表。你在 Home Assistant 中创建的每个楼层都有一个唯一的 ID，此函数会为你提供所有这些 ID。
 
-This is useful when you want to loop through every floor in your home and do something with it. For example, you could check which floors have lights on, count how many {% term areas %} are on each floor, or build a summary of activity across your entire home. Since floors can be added or removed at any time, using `floors()` ensures your {% term templates %} always reflect your current setup.
+当你想要遍历家中的每个楼层并对其进行某些操作时，这会非常有用。例如，你可以检查哪些楼层的灯是开着的，统计每个楼层有多少个 {% term areas %}，或者构建整个家中活动情况的摘要。由于楼层可以随时添加或删除，使用 `floors()` 可以确保你的 {% term templates %} 始终反映当前的设置。
 
 {% include template_functions/usage.md %}
 
@@ -39,18 +39,18 @@ output: |
 floors() -> list[str]
 ```
 
-## Good to know
+## 需要了解的信息
 
-- Returns floor IDs, not names. Pair with [`floor_name`](/template-functions/floor_name/) to display names.
-- The order is not guaranteed, so sort before display if you need a stable ordering.
+- 返回的是楼层 ID，而不是名称。可以配合 [`floor_name`](/template-functions/floor_name/) 来显示名称。
+- 返回的顺序没有保证，因此如果需要稳定的排序，请在显示前先进行排序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many floors you have
+### 统计你有多少个楼层
 
-A convenient way to see how many floors are set up in your Home Assistant instance.
+一种查看 Home Assistant 实例中设置了多少个楼层的便捷方法。
 
 {% example %}
 template: '{{ floors() | count }}'
@@ -58,9 +58,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### List all floor names
+### 列出所有楼层名称
 
-Loop through all floors and display their names using [`floor_name`](/template-functions/floor_name/).
+遍历所有楼层，并使用 [`floor_name`](/template-functions/floor_name/) 显示它们的名称。
 
 {% example %}
 template: |
@@ -74,9 +74,9 @@ output: |
   Basement
 {% endexample %}
 
-### Count lights on per floor
+### 统计每个楼层开着的灯的数量
 
-Build a summary of how many lights are on across each floor. This loops through all floors, gathers the {% term entities %} on each one using [`floor_entities`](/template-functions/floor_entities/), and counts the active lights.
+构建一个摘要，显示每个楼层有多少盏灯是开着的。此示例遍历所有楼层，使用 [`floor_entities`](/template-functions/floor_entities/) 获取每个楼层上的 {% term entities %}，并统计处于开启状态的灯的数量。
 
 {% example %}
 template: |

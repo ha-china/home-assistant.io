@@ -1,169 +1,168 @@
 ---
-description: Instructions on how to integrate Kiosker with Home Assistant
+description: 将 Kiosker 与 Home Assistant 集成的说明
 ha_release: 2026.5
 ha_domain: kiosker
 ---
 
-[Kiosker](https://kiosker.io) is a powerful yet easy-to-use web kiosk for iPad and iPhone. This integration gives you control over your Kiosker app via the Kiosker API.
+[Kiosker](https://kiosker.io) 是一款功能强大且易于使用的 iPad 和 iPhone 网页信息亭（kiosk）应用。本集成使你可以通过 Kiosker API 控制你的 Kiosker 应用。
 
-## Requirements
+## 前提条件
 
-This integration requires that you have bought Kiosker Pro or have a valid Kiosker subscription. You can try Kiosker, including this integration, free for 7 days.
+本集成要求你已购买 Kiosker Pro 或拥有有效的 Kiosker 订阅。你可以免费试用 Kiosker（包括本集成）7 天。
 
-You need to enable the API server in Kiosker settings. You also need to generate an access token, and find the IP address of the device. Please refer to the [Kiosker documentation](https://docs.kiosker.io/#/api) for further information on how to configure the Kiosker App.
+你需要在 Kiosker 设置中启用 API 服务器。你还需要生成一个访问令牌（access token），并找到设备的 IP 地址。有关如何配置 Kiosker 应用的更多信息，请参阅 [Kiosker 文档](https://docs.kiosker.io/#/api)。
 
-## Supported devices
+## 支持的设备
 
-You need to run version 26.4.1 or later for this integration to be fully functional.
+你需要运行 26.4.1 或更高版本，本集成才能完全正常工作。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The IP address or hostname of the device.
+  description: 设备的 IP 地址或主机名。
 API Token:
-  description: The generated API token from the Kiosker App.
+  description: 从 Kiosker 应用生成的 API 令牌。
 Use SSL:
-  description: Connect to the Kiosker App using HTTPS. The Kiosker API has to be configured for SSL.
+  description: 使用 HTTPS 连接到 Kiosker 应用。Kiosker API 必须已配置为 SSL。
 Verify certificate:
-  description: Verify SSL certificate. Enable for valid certificates only.
+  description: 验证 SSL 证书。仅对有效证书启用。
 {% endconfiguration_basic %}
 
-## Capabilities
+## 功能
 
 {% note %}
-Due to Apple's restrictive approach to device control, it's not possible to control any physical features like the screen or device sleep through this integration.
+由于 Apple 对设备控制的严格限制，无法通过本集成控制任何物理功能，例如屏幕或设备休眠。
 {% endnote %}
 
-This integration exposes all Kiosker API functionality to Home Assistant.
+本集成将所有 Kiosker API 功能开放给 Home Assistant。
 
-## Supported functionality
+## 支持的功能
 
-The **Kiosker** integration provides the following entities.
+**Kiosker** 集成提供以下实体（entity）。
 
-### Sensors
+### 传感器
 
-- **Battery level**
-  - Shows the current battery percentage of your device.
-- **Last interaction**
-  - Shows when your device was last interacted with.
-- **Last motion**
-  - Shows when motion was last detected. This is available if a screensaver with motion detection is scheduled or if the camera sensor is enabled.
-- **Ambient light**
-  - Shows the current ambient light level. This is available if a screensaver with motion detection is scheduled or if the camera sensor is enabled.
-- **Blackout text** ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-  - Shows the text currently displayed on the blackout screen. Defaults to unknown if no visible blackout.
-- **Blackout icon** (disabled by default)
-  - Shows the SF Symbol icon name currently displayed on the blackout screen. Defaults to unknown if no visible blackout.
-- **Blackout background color** (disabled by default)
-  - Shows the background color of the blackout screen as a hex color string (e.g. #000000). Defaults to unknown if no visible blackout.
-- **Blackout foreground color** (disabled by default)
-  - Shows the text/icon color of the blackout screen as a hex color string (e.g. #FFFFFF). Defaults to unknown if no visible blackout.
-- **Blackout expiry** (disabled by default)
-  - Shows the remaining time in seconds before the blackout expires. Defaults to unknown if no visible blackout.
-- **Blackout button background color** (disabled by default)
-  - Shows the background color of the dismiss button as a hex color string (e.g. #FFFFFF). Defaults to unknown if no visible blackout.
-- **Blackout button foreground color** (disabled by default)
-  - Shows the text color of the dismiss button as a hex color string (e.g. #000000). Defaults to unknown if no visible blackout.
-- **Blackout button text** (disabled by default)
-  - Shows the label on the dismiss button. Defaults to unknown if no visible blackout.
-- **Blackout sound** (disabled by default)
-  - Shows the SystemSoundID of the sound played when the blackout was displayed. Defaults to unknown if no visible blackout.
+- **电池电量**
+  - 显示设备当前的电池电量百分比。
+- **最后交互**
+  - 显示设备最后一次被交互的时间。
+- **最后运动**
+  - 显示最后一次检测到运动的时间。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
+- **环境光**
+  - 显示当前的环境光照水平。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
+- **黑屏文本**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+  - 显示当前在黑屏上显示的文本。如果没有可见的黑屏，则默认为未知。
+- **黑屏图标**（默认禁用）
+  - 显示当前在黑屏上显示的 SF Symbol 图标名称。如果没有可见的黑屏，则默认为未知。
+- **黑屏背景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #000000）显示黑屏的背景颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏前景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #FFFFFF）显示黑屏的文本/图标颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏到期时间**（默认禁用）
+  - 显示黑屏到期前的剩余时间（秒）。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮背景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #FFFFFF）显示关闭按钮的背景颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮前景颜色**（默认禁用）
+  - 以十六进制颜色字符串（例如 #000000）显示关闭按钮的文本颜色。如果没有可见的黑屏，则默认为未知。
+- **黑屏按钮文本**（默认禁用）
+  - 显示关闭按钮上的标签。如果没有可见的黑屏，则默认为未知。
+- **黑屏声音**（默认禁用）
+  - 显示黑屏显示时所播放声音的 SystemSoundID。如果没有可见的黑屏，则默认为未知。
 
-### Binary sensors
+### 二进制传感器
 
-- **Charging state**
-  - Shows whether the device is connected to a charger.
-- **Screensaver state**
-  - Shows whether the screensaver is currently active.
-- **Blackout state**
-  - Shows whether the screen is currently blacked out.
-- **Blackout dismissible** (disabled by default)
-  - Shows whether the current blackout is dismissible by the user. Shows as unknown when no blackout is active.
+- **充电状态**
+  - 显示设备是否已连接充电器。
+- **屏幕保护程序状态**
+  - 显示屏幕保护程序当前是否处于活动状态。
+- **黑屏状态**
+  - 显示屏幕当前是否处于黑屏状态。
+- **黑屏可关闭**（默认禁用）
+  - 显示当前的黑屏是否可由用户关闭。当没有黑屏处于活动状态时显示为未知。
 
-### Switches
+### 开关
 
-- **Disable screensaver**
-  - Disables the currently active screensaver.
+- **禁用屏幕保护程序**
+  - 禁用当前处于活动状态的屏幕保护程序。
 
-### Buttons
+### 按钮
 
 - **Ping**
-  - Sends a ping to the device to verify it is reachable. A logbook entry is
-  created when the device responds.
-- **Refresh page**
-  - Reloads the current page displayed on the device.
-- **Go home**
-  - Navigates the device to its configured home URL.
-- **Go forward**
-  - Navigates forward in the browser history.
-- **Go back**
-  - Navigates backward in the browser history.
-- **Print page**
-  - Triggers a print of the current page.
-- **Clear cache**
-  - Clears the browser cache on the device.
-- **Clear cookies**
-  - Clears all cookies on the device.
-- **Dismiss screensaver**
-  - Dismisses the currently active screensaver.
-- **Clear blackout**
-  - Clears the currently active blackout.
+  - 向设备发送 ping 以验证其是否可达。当设备响应时会创建一条日志簿（logbook）条目。
+- **刷新页面**
+  - 重新加载设备上显示的当前页面。
+- **回到主页**
+  - 将设备导航到其配置的主页 URL。
+- **前进**
+  - 在浏览器历史记录中向前导航。
+- **后退**
+  - 在浏览器历史记录中向后导航。
+- **打印页面**
+  - 触发打印当前页面。
+- **清除缓存**
+  - 清除设备上的浏览器缓存。
+- **清除 Cookie**
+  - 清除设备上的所有 Cookie。
+- **关闭屏幕保护程序**
+  - 关闭当前处于活动状态的屏幕保护程序。
+- **清除黑屏**
+  - 清除当前处于活动状态的黑屏。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-This integration fetches data from the device every 15 seconds.
+本集成每 15 秒从设备获取一次数据。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Symptom
+#### 症状
 
-When trying to set up the integration, the form shows an error message.
+尝试设置集成时，表单显示错误消息。
 
-##### Description
+##### 描述
 
-This means that Home Assistant can't connect to the Kiosker App.
+这意味着 Home Assistant 无法连接到 Kiosker 应用。
 
-##### Resolution
+##### 解决方法
 
-1. Make sure that Kiosker is running in the foreground.
-2. Make sure that the API is enabled in the settings.
-3. Make sure that you have generated an API token.
-4. Make sure that the host or IP is correct.
-5. If you have enabled IP-filtering, make sure that your host IP is in the whitelist.
-6. If you have enabled TLS, make sure that you have installed a valid certificate in the Kiosker App, typically a self-signed certificate.
-7. If you have enabled `Verify certificate`, make sure that the certificate is valid and that the root certificate is marked as trusted on the host.
+1. 确保 Kiosker 正在前台运行。
+2. 确保已在设置中启用 API。
+3. 确保你已生成 API 令牌。
+4. 确保主机名或 IP 地址正确。
+5. 如果你启用了 IP 过滤，请确保你的主机 IP 在白名单中。
+6. 如果你启用了 TLS，请确保你已在 Kiosker 应用中安装了有效证书，通常是自签名证书。
+7. 如果你启用了 `Verify certificate`，请确保证书有效，并且根证书在主机上被标记为受信任。
 
-### Device went unavailable
+### 设备变为不可用
 
-#### Symptom
+#### 症状
 
-The device and entities are greyed out.
+设备和实体显示为灰色。
 
-##### Description
+##### 描述
 
-This means that Home Assistant can't connect to the Kiosker App.
+这意味着 Home Assistant 无法连接到 Kiosker 应用。
 
-##### Resolution
+##### 解决方法
 
-1. Make sure that Kiosker is running in the foreground.
-2. Make sure that the API is enabled in the settings.
-3. Make sure that you have generated an API token and has not changed it.
-4. Make sure that the host or IP is correct and that it has not changed.
-5. If you have enabled IP-filtering, make sure that your host IP is in the whitelist.
-6. If you have enabled TLS, make sure that you have installed a valid certificate in the Kiosker App, typically a self-signed certificate.
-7. If you have enabled `Verify certificate`, make sure that the certificate is valid and that the root certificate is marked as trusted on the host.
+1. 确保 Kiosker 正在前台运行。
+2. 确保已在设置中启用 API。
+3. 确保你已生成 API 令牌且未更改过它。
+4. 确保主机名或 IP 地址正确且未发生更改。
+5. 如果你启用了 IP 过滤，请确保你的主机 IP 在白名单中。
+6. 如果你启用了 TLS，请确保你已在 Kiosker 应用中安装了有效证书，通常是自签名证书。
+7. 如果你启用了 `Verify certificate`，请确保证书有效，并且根证书在主机上被标记为受信任。
 
-### Home Assistant asks you to reauthenticate
+### Home Assistant 要求你重新进行身份验证
 
-If the API token in the Kiosker App is regenerated or changed, Home Assistant detects the failed authentication and starts a reauthentication flow. Select **Reconfigure** on the integration's notification and enter the new token. The integration reconnects without losing your existing entities or automations.
+如果 Kiosker 应用中的 API 令牌被重新生成或更改，Home Assistant 会检测到身份验证失败并启动重新身份验证流程。在集成的通知上选择 **重新配置**，并输入新令牌。集成将重新连接，而不会丢失你现有的实体或自动化（automation）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

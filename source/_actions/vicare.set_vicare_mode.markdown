@@ -1,39 +1,39 @@
 ---
-title: "Set ViCare mode"
+title: "设置 ViCare 模式"
 action: vicare.set_vicare_mode
 domain: vicare
-description: "Sets the mode of the climate device as defined by Viessmann."
+description: "按照 Viessmann 的定义设置气候设备的模式。"
 ---
 
-The **Viessmann ViCare: Set ViCare mode** action sets the mode of the climate device as defined by Viessmann.
+**Viessmann ViCare: 设置 ViCare 模式**动作按照 Viessmann 的定义设置气候设备的模式。
 
-This gives you more fine-grained control of the heating modes than the standard [`climate.set_hvac_mode`](/integrations/climate/) action, because it exposes the Viessmann operation modes directly.
+与标准的 [`climate.set_hvac_mode`](/integrations/climate/) 动作相比，这可以让您对供暖模式进行更细粒度的控制，因为它直接暴露了 Viessmann 的运行模式。
 
 {% include actions/targets.md domain="climate" %}
 
 {% include actions/ui_header.md %}
 
-To set the ViCare mode from an automation or a script:
+要在自动化或脚本中设置 ViCare 模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Viessmann ViCare: Set ViCare mode**.
-6. Select the climate entity as the target, then enter the **ViCare mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在创建新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Viessmann ViCare: 设置 ViCare 模式**。
+6. 选择气候实体作为目标，然后输入 **ViCare 模式**。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 ViCare mode:
-  description: The new ViCare mode. For the values your device supports, see the `vicare_modes` attribute of the climate entity.
+  description: 新的 ViCare 模式。有关您的设备支持的值，请参阅气候实体的 `vicare_modes` 属性。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vicare.set_vicare_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `vicare.set_vicare_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,37 +44,37 @@ action: |
     vicare_mode: heating
 {% endexample %}
 
-This sets the selected climate device to the `heating` mode.
+这会将选定的气候设备设置为 `heating` 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 vicare_mode:
   description: >
-    The new ViCare mode. For the values your device supports, see the
-    `vicare_modes` attribute of the climate entity.
+    新的 ViCare 模式。有关您的设备支持的值，请参阅
+    气候实体的 `vicare_modes` 属性。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-The available modes depend on your specific Viessmann device. Always check the `vicare_modes` attribute of the climate entity for the values it accepts.
+可用的模式取决于您具体的 Viessmann 设备。请务必查看气候实体的 `vicare_modes` 属性，以了解它接受的值。
 
-For a mapping of the standard Home Assistant climate modes to Viessmann operation modes, see [heating](/integrations/vicare/#heating) on the integration page.
+有关标准 Home Assistant 气候模式与 Viessmann 运行模式的映射，请参阅集成页面上的[供暖](/integrations/vicare/#heating)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Switch to reduced heating at night
+### 自动化：夜间切换到低功耗供暖
 
-This automation sets your Viessmann device to a reduced heating mode every night, then you can pair it with a second automation in the morning to return to your normal mode.
+此自动化每晚将您的 Viessmann 设备设置为低功耗供暖模式，然后您可以在早上将其与第二个自动化配对，以恢复到正常模式。
 
-- Trigger: the time is 11:00 PM
-- Action: set the ViCare mode
-  - Target: the living room climate entity
-  - ViCare mode: `heating`
+- 触发器：时间为晚上 11:00
+- 动作：设置 ViCare 模式
+  - 目标：客厅气候实体
+  - ViCare 模式：`heating`
 
 {% details "Show example YAML" %}
 

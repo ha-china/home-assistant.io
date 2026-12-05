@@ -1,42 +1,42 @@
 ---
-title: "Alarm armed away"
+title: "警报离家布防"
 trigger: alarm_control_panel.armed_away
 domain: alarm_control_panel
-description: "Triggers when one or more alarms become armed in away mode."
+description: "当一个或多个警报切换为离家布防模式时触发。"
 related_triggers:
   - alarm_control_panel.armed
   - alarm_control_panel.disarmed
 ---
 
-The **Alarm armed away** trigger fires after an alarm control panel {% term entity %} switches to the armed away state. Away mode is typically the full-protection mode you set when everyone leaves the house. Use this trigger to automate tasks that should only happen when the home is completely empty, like turning off the HVAC to save energy, closing the garage door, or starting a security camera recording schedule.
+**警报离家布防**（Alarm armed away）触发器在警报控制面板{% term 实体 %}切换为离家布防状态后触发。离家模式通常是所有人离开家时设置的全防护模式。使用此触发器来自动执行只应在家完全无人时发生的任务，例如关闭 HVAC 以节省能源、关闭车库门，或启动安防摄像头录制计划。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Alarm armed away**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must stay armed away before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择警报面板所在的区域（例如走廊或玄关）。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**警报离家布防**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制多个警报面板作为目标时触发器的行为。
+7. 在**至少持续**下，设置警报必须保持离家布防状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple alarm panels are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted panel arms away, **First** to fire only when the first panel in a group arms away, or **All** to fire only after every targeted panel is armed away.
+  description: 当多个警报面板作为目标时，控制触发器何时触发。选择**每个**表示任一目标面板离家布防时都触发，**首个**表示仅当组中第一个面板离家布防时触发，或**全部**表示仅在所有目标面板都离家布防后触发。
   required: false
   default: Each
 For at least:
-  description: How long the alarm must stay armed away before the trigger fires. Set to zero to fire immediately.
+  description: 警报必须保持离家布防状态多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `alarm_control_panel.armed_away`. A basic example looks like this:
+在 YAML 中，此触发器写作 `alarm_control_panel.armed_away`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -45,20 +45,20 @@ trigger: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This fires every time `alarm_control_panel.home_alarm` transitions to the armed away state.
+每当 `alarm_control_panel.home_alarm` 切换为离家布防状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个警报面板作为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,29 +68,29 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when an alarm panel transitions from a known, valid state. If an alarm panel comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Away mode typically means all sensors are active, including interior motion sensors. If you only want perimeter protection while you are home, look at [Alarm armed home](/triggers/alarm_control_panel.armed_home/) instead.
-- To react when the alarm is disarmed after being away, use [Alarm disarmed](/triggers/alarm_control_panel.disarmed/).
+- 触发器仅在警报面板从已知的有效状态切换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 离家模式通常意味着所有传感器都处于活动状态，包括室内移动传感器。如果你在家时只需要周界防护，请改用[警报在家布防](/triggers/alarm_control_panel.armed_home/)。
+- 要在离家布防后警报被撤防时做出反应，请使用[警报撤防](/triggers/alarm_control_panel.disarmed/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the HVAC and close the garage when armed away
+### 自动化：离家布防时关闭 HVAC 并关闭车库
 
-When the alarm is armed in away mode, nobody is home. Save energy by turning off the climate system and make sure the garage door is closed.
+当警报以离家模式布防时，家中无人。通过关闭气候系统节省能源，并确保车库门已关闭。
 
-- **Trigger**: Alarm armed away
-  - **Target**: Home alarm panel
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Turn off thermostat
-- **Action**: Close cover
-  - **Target**: Garage door
+- **触发器**：警报离家布防
+  - **目标**：家庭警报面板
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：关闭恒温器
+- **动作**：关闭遮罩
+  - **目标**：车库门
 
-{% details "YAML example for energy saving on away arm" %}
+{% details "离家布防时节能的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -113,18 +113,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start security camera recording when everyone leaves
+### 自动化：所有人离开时启动安防摄像头录制
 
-When the alarm switches to away mode, start recording on all security cameras so you have footage of everything that happens while the house is empty.
+当警报切换为离家模式时，在所有安防摄像头上开始录制，以便记录房屋无人期间发生的一切。
 
-- **Trigger**: Alarm armed away
-- **Target**: Home alarm panel
-- **Trigger when**: Each
-- **For at least**: 00:00:00
-- **Action**: Turn on switch
-  - **Target**: Security cameras (by label)
+- **触发器**：警报离家布防
+- **目标**：家庭警报面板
+- **触发条件**：每个
+- **至少持续**：00:00:00
+- **动作**：打开开关
+  - **目标**：安防摄像头（按标签）
 
-{% details "YAML example for camera recording on away" %}
+{% details "离家布防时摄像头录制的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,11 +1,10 @@
 ---
-description: Instructions on how to integrate PurpleAir sensors with Home Assistant.
+description: 将 PurpleAir 传感器与 Home Assistant 集成的说明。
 ha_release: 2023.1
 ha_domain: purpleair
 ---
 
-[PurpleAir](https://www2.purpleair.com/) makes sensors that measure hyper-local air
-quality data and share it with the public.
+[PurpleAir](https://www2.purpleair.com/) 制造的传感器可以测量超本地空气质量数据并与公众共享。
 
 {% include integrations/config_flow.md %}
 
@@ -13,60 +12,48 @@ quality data and share it with the public.
 
 {% configuration_basic %}
 Add Sensor:
-  description: Track an additional sensor.
+  description: 追踪一个额外的传感器。
 Remove Sensor:
-  description: Untrack a sensor.
+  description: 取消追踪一个传感器。
 Settings:
-  description: Configure additional settings (e.g., show/hide sensor icons on the map).
+  description: 配置其他设置（例如，在地图上显示/隐藏传感器图标）。
 {% endconfiguration_basic %}
 
-## Creating an API key
+## 创建 API 密钥
 
-To add this integration, you need a (free) Purple Air API Key. A new account currently comes with 1 million free points. After that, you need to buy additional points to continue to use the API. The current plugin uses ~30K points/day. The 1 million points last about a month. A lack of points will trigger API errors until you buy more points.
+要添加此集成，您需要一个（免费的）Purple Air API 密钥。新账户目前附带 100 万个免费点数。之后，您需要购买额外的点数才能继续使用 API。当前插件每天使用约 3 万点数。100 万点数大约可以使用一个月。点数不足将触发 API 错误，直到您购买更多点数。
 
-Detailed instructions can be found [here](https://community.purpleair.com/t/creating-api-keys/3951) but in summary you:
+详细说明可以在[这里](https://community.purpleair.com/t/creating-api-keys/3951)找到，但概括来说，您需要：
 
-- Create an account at https://develop.purpleair.com/ (which uses Single Sign-On through a Google account).
-- On the ['keys'](https://develop.purpleair.com/keys) page press the "plus" button to create an API key. Leave the defaults of **Read** and **Enabled**.
-- Go to the ['projects'](https://develop.purpleair.com/projects) page and select the edit (pencil) button on the listed Project. Add points (for example 1,000,000), then select **Update**.
-- Go back to the ['keys'](https://develop.purpleair.com/keys) page and copy the API key. It will be a value like XXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXXX.
-- Paste that API key into the **API Key** field when creating the integration in Home Assistant.
+- 在 https://develop.purpleair.com/ 创建一个账户（该网站通过 Google 账户使用单点登录）。
+- 在['keys'](https://develop.purpleair.com/keys)页面上，按下"加号"按钮创建一个 API 密钥。保持 **Read** 和 **Enabled** 的默认设置。
+- 前往['projects'](https://develop.purpleair.com/projects)页面，选择所列项目上的编辑（铅笔）按钮。添加点数（例如 1,000,000），然后选择 **Update**。
+- 返回['keys'](https://develop.purpleair.com/keys)页面并复制 API 密钥。它将是一个类似 XXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXXX 的值。
+- 在 Home Assistant 中创建集成时，将该 API 密钥粘贴到 **API Key** 字段中。
 
-Note that if you are using your own sensor, it will need to be set to **Public** to be visible.
+请注意，如果您使用自己的传感器，则需要将其设置为 **Public** 才能被看到。
 
 
-## Creating an AQI Rating from Raw Particulate Data
+## 从原始颗粒物数据创建 AQI 评级
 
-The PurpleAir API does not provide AQI data; therefore, the integration does not create
-an AQI sensor automatically. However, sensors providing raw particulate data can be used
-to create a human-friendly AQI rating sensor.
+PurpleAir API 不提供 AQI 数据；因此，该集成不会自动创建 AQI 传感器。不过，可以使用提供原始颗粒物数据的传感器来创建一个人类友好的 AQI 评级传感器。
 
 {% warning %}
-The guidelines within this documentation constitute estimates and are intended to help
-informed decision making. They should not replace analysis, advice or diagnosis from a
-trained medical professional.
+本文档中的指南仅供参考估算，旨在帮助做出明智的决策。它们不能替代经过培训的医疗专业人员的分析、建议或诊断。
 {% endwarning %}
 
-### Understanding EPA Guidelines
+### 了解 EPA 指南
 
-The United States Environmental Protection Agency (EPA) provides
-[guidelines](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html) on
-correlating the concentration of pollution over a time period to overall "healthiness."
-For example, a PM2.5 concentration between 0.0 and 12.0 µg/m³ over a 24-hour period
-equates to a "Good" AQI rating.
+美国环境保护署（EPA）提供了[指南](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html)，用于将一段时间内的污染浓度与整体"健康程度"相关联。例如，24 小时内 0.0 到 12.0 µg/m³ 之间的 PM2.5 浓度相当于"良好"的 AQI 评级。
 
-Therefore, a common strategy would be to use the guidelines for the particulate types
-provided by the PurpleAir integration and "merge" them into a single AQI rating.
+因此，一种常见的策略是使用 PurpleAir 集成所提供的颗粒物类型的指南，并将它们"合并"为单一的 AQI 评级。
 
-### Creating Statistics Sensors
+### 创建统计传感器
 
-With the EPA guidelines in hand, the next step is to create
-[`statistics`](/integrations/statistics/) sensors for each particulate sensor you are
-interested. This example uses PM2.5 and PM10.0 over a 24-hour period:
+有了 EPA 指南，下一步是为您感兴趣的每个颗粒物传感器创建[`statistics`](/integrations/statistics/)传感器。此示例使用 24 小时内的 PM2.5 和 PM10.0：
 
 {% note %}
-The entity IDs provided below are simulated; make sure that you use entity IDs that
-actually exist in your Home Assistant instance.
+下面提供的实体 ID 是模拟的；请确保使用在您的 Home Assistant 实例中实际存在的实体 ID。
 {% endnote %}
 
 ```yaml
@@ -86,15 +73,12 @@ sensor:
       hours: 24
 ```
 
-### Creating the AQI Rating Sensor
+### 创建 AQI 评级传感器
 
-The [`statistics`](/integrations/statistics/) sensors can then be combined into a template
-sensor. Note that this example takes a conservative approach: the "worse" of the two
-values (PM2.5 or PM10.0) is used to determine the overall rating.
+然后可以将[`statistics`](/integrations/statistics/)传感器组合成一个模板传感器。请注意，此示例采用保守的方法：使用两个值（PM2.5 或 PM10.0）中"较差"的一个来确定整体评级。
 
 {% tip %}
-Reminder that the breakpoints used below can be determined from the aforementioned EPA
-guidelines.
+提醒一下，下面使用的断点可以根据前述的 EPA 指南确定。
 {% endtip %}
 
 ```yaml

@@ -1,44 +1,44 @@
 ---
-title: "Set mode"
+title: "设置模式"
 action: yeelight.set_mode
 domain: yeelight
-description: "Sets the operation mode of a Yeelight light."
+description: "设置 Yeelight 灯的工作模式。"
 related_actions:
   - yeelight.set_music_mode
   - yeelight.start_flow
   - yeelight.set_color_flow_scene
 ---
 
-The **Yeelight: Set mode** action sets the operation mode of a Yeelight light.
+**Yeelight: 设置模式** 动作用于设置 Yeelight 灯的工作模式。
 
-This is useful for switching a light into a specific mode, such as moonlight mode for a soft nighttime glow, or color flow mode for a continuous color effect.
+这可用于将灯切换到特定模式，例如用于柔和夜间照明的月光模式，或用于连续色彩效果的流光模式。
 
 {% include actions/ui_header.md %}
 
-To set the mode of a Yeelight light from an automation or a script:
+要在自动化或脚本中设置 Yeelight 灯的模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Yeelight light you want to control.
-6. From the actions shown for that target, under **Yeelight**, select **Set mode**.
-7. Select the **Mode**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要控制的 Yeelight 灯。
+6. 在该目标显示的动作中，在 **Yeelight** 下，选择 **Set mode**。
+7. 选择 **Mode**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Mode:
   description: >
-    The operation mode to set. One of: last, normal, rgb, hsv, color_flow, or
-    moonlight.
+    要设置的工作模式。可选值：last、normal、rgb、hsv、color_flow 或
+    moonlight。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `yeelight.set_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `yeelight.set_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,13 +49,13 @@ action: |
     mode: moonlight
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
   description: >
-    The operation mode to set. One of: last, normal, rgb, hsv, color_flow, or
-    moonlight.
+    要设置的工作模式。可选值：last、normal、rgb、hsv、color_flow 或
+    moonlight。
   required: true
   type: string
 {% endoptions_yaml %}

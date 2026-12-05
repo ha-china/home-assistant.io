@@ -1,39 +1,39 @@
 ---
-title: "Siren is on"
+title: "警报器已开启"
 condition: siren.is_on
 domain: siren
-description: "Tests if one or more sirens are on."
+description: "测试一个或多个警报器是否已开启。"
 related_conditions:
   - siren.is_off
 ---
 
-The **Siren is on** condition is useful when an automation should continue only while a siren is sounding. You can use it to send repeated reminders, stop a siren after a set time, or make sure a follow-up action only runs while the siren is still on.
+当自动化应仅在警报器（siren）鸣响期间继续运行时，**警报器已开启**条件非常有用。您可以用它来发送重复提醒、在设定时间后停止警报器，或确保后续动作仅在警报器仍处于开启状态时才运行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your siren is in. You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Siren is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple sirens are targeted.
-7. Under **For at least**, set how long the siren must stay on before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择您要检查的对象。在 **按目标** 下（参见[目标](#targets)），选择您的警报器所在的区域。您也可以选择楼层、设备、特定实体或标签。
+5. 在该目标显示的条件中，选择 **警报器已开启**。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制针对多个警报器时检查的行为方式。
+7. 在 **至少持续** 下，设置警报器必须保持开启多长时间条件才通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple sirens are targeted, controls how results combine. Pick **Any** to pass if at least one targeted siren is on, or **All** to pass only when every targeted siren is on.
+  description: 当针对多个警报器时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标警报器开启即通过，或选择 **全部** 表示只有所有目标警报器都开启才通过。
 For at least:
-  description: How long the siren must stay on before the condition passes.
+  description: 警报器必须保持开启多长时间条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `siren.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `siren.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -42,22 +42,22 @@ condition: |
     entity_id: siren.patio
 {% endexample %}
 
-This passes when `siren.patio` is currently on.
+当 `siren.patio` 当前处于开启状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sirens are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当针对多个警报器时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the siren must stay on before the condition passes.
-    Accepts a duration string like `00:05:00`. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    警报器必须保持开启多长时间条件才通过。
+    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,26 +67,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="sirens" %}
-- With **All** behavior, the condition passes only if every targeted siren is on for the selected time.
-- To check whether a siren is not sounding, use [Siren is off](/conditions/siren.is_off/).
+- 使用 **全部** 行为时，只有每个目标警报器都在所选时间内保持开启，条件才通过。
+- 要检查警报器是否未在鸣响，请使用[警报器已关闭](/conditions/siren.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder while the siren is still on
+### 自动化：在警报器仍开启时发送提醒
 
-If a siren keeps sounding, it is easy to miss the first alert and forget to check again. This automation runs every minute and sends a reminder only if the patio siren has stayed on for at least 5 minutes.
+如果警报器持续鸣响，很容易错过第一次警报并忘记再次检查。此自动化每分钟运行一次，仅在露台警报器已持续开启至少 5 分钟时才发送提醒。
 
-- **Trigger**: Time pattern: Every minute
-- **Condition**: Siren is on
-  - **Target**: Patio siren
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每分钟
+- **条件**：警报器已开启
+  - **目标**：露台警报器
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a siren reminder" %}
 
@@ -115,14 +115,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the siren when the alarm is disarmed
+### 自动化：警报解除时关闭警报器
 
-When you disarm your alarm, you usually want the noise to stop too. This automation turns off the entry siren only if it is still on when the alarm control panel changes to the disarmed state.
+当您解除警报时，通常也希望噪音停止。此自动化仅在警报控制面板切换到已解除状态时入口警报器仍处于开启状态的情况下，才将其关闭。
 
-- **Trigger**: State changed: Home alarm to disarmed
-- **Condition**: Siren is on
-  - **Target**: Entry siren
-- **Action**: Turn off siren
+- **触发器**：状态改变：Home alarm 变为 disarmed
+- **条件**：警报器已开启
+  - **目标**：入口警报器
+- **动作**：关闭警报器
 
 {% details "YAML example for silencing the siren after disarming" %}
 

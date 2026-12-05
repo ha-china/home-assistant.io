@@ -1,7 +1,7 @@
 ---
-title: "Decode from base64: base64_decode"
+title: "从 base64 解码：base64_decode"
 function_name: "base64_decode"
-description: "Decodes a base64-encoded string."
+description: "解码 base64 编码的字符串。"
 available_as:
   - filter
 category: encoding
@@ -12,9 +12,9 @@ related_functions:
   - base64_encode
 ---
 
-The `base64_decode` filter takes a base64-encoded string and decodes it back to its original form. By default, it returns a UTF-8 string, but you can set the encoding to `none` to get raw bytes instead.
+`base64_decode` 过滤器接收一个 base64 编码的字符串，并将其解码回原始形式。默认情况下，它返回一个 UTF-8 字符串，但你可以将编码设置为 `none` 以获取原始字节。
 
-This is useful when you receive base64-encoded data from external services or {% term sensors %}. For example, some MQTT messages include base64-encoded payloads, certain APIs return data in base64 format, or you might receive encoded credentials that need to be decoded. The optional `encoding` parameter lets you control how the decoded bytes are interpreted. Set it to `none` when working with binary data that is not a text string.
+当你从外部服务或 {% term sensors %} 接收 base64 编码的数据时，这非常有用。例如，某些 MQTT 消息包含 base64 编码的负载，某些 API 以 base64 格式返回数据，或者你可能收到需要解码的编码凭据。可选的 `encoding` 参数让你可以控制解码后的字节如何被解释。在处理不是文本字符串的二进制数据时，将其设置为 `none`。
 
 {% include template_functions/usage.md %}
 
@@ -32,27 +32,27 @@ value | base64_decode(
 ) -> str | bytes
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The base64-encoded string to decode.
+    要解码的 base64 编码字符串。
   required: true
   type: string
 encoding:
   description: >
-    The character encoding to use when converting the decoded bytes to a string. Defaults to `utf-8`. Set to `none` to return raw bytes instead of a string.
+    将解码后的字节转换为字符串时使用的字符编码。默认为 `utf-8`。设置为 `none` 可返回原始字节而不是字符串。
   required: false
   default: '"utf-8"'
   type: string
 {% endfunction_parameters %}
 
-## Decoding to raw bytes
+## 解码为原始字节
 
-Set `encoding` to `none` to get the raw bytes instead of a string. This is useful when the encoded data is not text.
+将 `encoding` 设置为 `none` 以获取原始字节而不是字符串。当编码的数据不是文本时，这非常有用。
 
 {% example %}
 template: '{{ "AQIDBA==" | base64_decode(encoding=none) }}'
@@ -60,18 +60,18 @@ type: bytes
 output: "b'\\x01\\x02\\x03\\x04'"
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- By default, the decoded bytes are interpreted as UTF-8. Non-UTF-8 binary data raises an error unless you pass `encoding=none`.
-- Setting `encoding=none` returns raw bytes, which display with a `b'...'` prefix and cannot be concatenated with strings directly.
+- 默认情况下，解码后的字节被解释为 UTF-8。非 UTF-8 的二进制数据会引发错误，除非你传入 `encoding=none`。
+- 设置 `encoding=none` 会返回原始字节，它们会以 `b'...'` 前缀显示，并且不能直接与字符串拼接。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Decode an MQTT payload
+### 解码 MQTT 负载
 
-Decode a base64-encoded message received from an MQTT topic.
+解码从 MQTT 主题接收到的 base64 编码消息。
 
 {% example %}
 template: '{{ states("sensor.mqtt_encoded") | base64_decode }}'
@@ -79,9 +79,9 @@ type: string
 output: "Temperature: 21.5C"
 {% endexample %}
 
-### Decode and parse JSON
+### 解码并解析 JSON
 
-Decode a base64 string that contains JSON data, then parse it.
+解码一个包含 JSON 数据的 base64 字符串，然后解析它。
 
 {% example %}
 template: |

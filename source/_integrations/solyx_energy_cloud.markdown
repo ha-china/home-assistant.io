@@ -1,6 +1,6 @@
 ---
 title: Solyx Energy Cloud
-description: Instructions on how to monitor your Solyx Energy Nymo devices in Home Assistant.
+description: 关于如何在 Home Assistant 中监控您的 Solyx Energy Nymo 设备的说明。
 ha_release: 2026.11
 ha_categories:
   - energy.meters_monitoring
@@ -16,94 +16,94 @@ ha_domain: solyx_energy_cloud
 ha_integration_type: hub
 related:
   - url: https://www.solyxenergy.nl
-    title: Solyx Energy website
+    title: Solyx Energy 网站
   - url: https://www.solyxenergy.nl/faq/
-    title: Frequently asked questions
+    title: 常见问题
   - url: https://www.solyxenergy.nl/contact/
-    title: Ask a question or report device issues
+    title: 提问或报告设备问题
   - url: https://github.com/home-assistant/core/issues?q=label%3A%22integration%3A+solyx_energy_cloud%22
-    title: Issues list for the Solyx Energy Cloud integration
+    title: Solyx Energy Cloud 集成的问题列表
 ---
 
-The **Solyx Energy Cloud** {% term integration %} is used to integrate with Nymo devices from [Solyx Energy](https://www.solyxenergy.nl). The Nymo controls an electric boiler with exactly the amount of solar energy that would otherwise be fed back into the grid. It allows households to store their surplus solar power and minimize feed-in, without huge investments.
+**Solyx Energy Cloud** {% term integration %} 用于与来自 [Solyx Energy](https://www.solyxenergy.nl) 的 Nymo 设备集成。Nymo 控制电锅炉，使用恰好原本会回馈到电网的太阳能。它让家庭能够储存多余的光伏电力并最大限度地减少馈电，而无需巨额投资。
 
-## Prerequisites
+## 前提条件
 
-1. Open the app store on your Android or iOS device, and install the **Solyx Energy** app.
-2. Create an account.
-3. Add a new device to the app, and follow the instructions to set up your Nymo.
-4. Once finished, go to the home screen and select the Nymo you have added. Go to the **Settings** tab.
-5. Scroll down to the **Connect your Home Assistant** section, and press **Connect**.
-6. Copy the Client ID and Client Secret, and use them when adding the integration in Home Assistant.
+1. 在您的 Android 或 iOS 设备上打开应用商店，并安装 **Solyx Energy** 应用。
+2. 创建一个账户。
+3. 在应用中添加新设备，并按照说明设置您的 Nymo。
+4. 完成后，转到主屏幕并选择您添加的 Nymo。进入 **Settings**（设置）选项卡。
+5. 向下滚动到 **Connect your Home Assistant** 部分，然后按 **Connect**（连接）。
+6. 复制 Client ID 和 Client Secret，并在 Home Assistant 中添加集成时使用它们。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Client ID:
-    description: "The Client ID of your Solyx Energy account. You can find it under the **Settings tab** of a device in the Solyx Energy app."
+    description: "您的 Solyx Energy 账户的 Client ID。您可以在 Solyx Energy 应用中某个设备的 **Settings 选项卡**下找到它。"
 Client Secret:
-    description: "The Client Secret of your Solyx Energy account. You can find it under the **Settings tab** of a device in the Solyx Energy app."
+    description: "您的 Solyx Energy 账户的 Client Secret。您可以在 Solyx Energy 应用中某个设备的 **Settings 选项卡**下找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Solyx Energy Cloud** integration provides the following entities.
+**Solyx Energy Cloud** 集成提供以下实体（entity）。
 
-### Sensors
+### 传感器
 
 - **Boiler current**
-  - **Description**: Measures the electrical current drawn by the boiler in amperes (A).
+  - **描述**：以安培（A）为单位测量锅炉消耗的电流。
 
 - **Boiler power**
-  - **Description**: Measures the boiler's electrical power consumption in watts (W).
+  - **描述**：以瓦特（W）为单位测量锅炉的电力消耗。
 
 - **Boiler voltage**
-  - **Description**: Measures the electrical voltage supplied to the boiler in volts (V).
+  - **描述**：以伏特（V）为单位测量供给锅炉的电压。
 
 - **Days since maximum temperature**
-  - **Description**: Shows how many days have passed since the boiler last reached its maximum temperature.
+  - **描述**：显示自锅炉上次达到最高温度以来经过的天数。
 
 - **Grid power**
-  - **Description**: Measures the power exchanged with the electrical grid in watts (W). This can be a positive or negative value.
+  - **描述**：以瓦特（W）为单位测量与电网交换的功率。该值可以为正或为负。
 
 - **Days since last legionella prevention**
-  - **Description**: Number of days since the boiler last ran its legionella prevention cycle, in days (d).
+  - **描述**：自锅炉上次运行军团菌预防周期以来的天数，单位为天（d）。
 
 - **Saved today**
-  - **Description**: Shows the amount of energy saved during the current day, in watt-hours (Wh).
+  - **描述**：显示当天节省的能量，单位为瓦时（Wh）。
 
 - **Saved this week**
-  - **Description**: Shows the amount of energy saved during the current week, in kilowatt-hours (kWh).
+  - **描述**：显示本周节省的能量，单位为千瓦时（kWh）。
 
 - **Saved this month**
-  - **Description**: Shows the amount of energy saved during the current month, in kilowatt-hours (kWh).
+  - **描述**：显示本月节省的能量，单位为千瓦时（kWh）。
 
-## Data updates
+## 数据更新
 
-The **Solyx Energy Cloud** integration polls data from the device every minute. Since it uses a cloud connection, an internet connection is required for the integration to work.
+**Solyx Energy Cloud** 集成每分钟从设备轮询一次数据。由于它使用云连接，因此需要互联网连接才能使集成正常工作。
 
-## Known limitations
+## 已知限制
 
-The integration uses a cloud connection; therefore, full local control is not possible.
+该集成使用云连接；因此，无法实现完全的本地控制。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Authentication error
+#### 身份验证错误
 
-Verify that you have copied the correct credentials from the Solyx Energy app. To re-authenticate, remove the integration and set it up again.
+请确认您已从 Solyx Energy 应用复制了正确的凭据。要重新进行身份验证，请移除该集成并重新设置。
 
-#### Couldn't retrieve device data due to a communication error
+#### 由于通信错误无法获取设备数据
 
-A communication error may appear when configuring the device. This is often caused by no data being available to be retrieved or sent by Home Assistant. If the device has been set up very recently (less than 30 minutes ago), it might help to wait and try again.
+在配置设备时可能会出现通信错误。这通常是由于没有可供 Home Assistant 获取或发送的数据。如果设备是最近才设置的（不到 30 分钟），等待后重试可能会有所帮助。
 
-### Device data is not updating
+### 设备数据未更新
 
-If the data in the Solyx Energy app does not correspond with the Home Assistant data, check your internet connection. Be aware that a cloud connection is required, and data is only updated once per minute.
+如果 Solyx Energy 应用中的数据与 Home Assistant 中的数据不一致，请检查您的互联网连接。请注意，云连接是必需的，并且数据每分钟仅更新一次。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

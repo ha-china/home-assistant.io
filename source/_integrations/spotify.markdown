@@ -1,114 +1,90 @@
 ---
-description: Instructions on how to integrate Spotify into Home Assistant.
+description: 将 Spotify 集成到 Home Assistant 的说明。
 ha_release: 0.43
 ha_domain: spotify
 ---
 
-The **Spotify** {% term integration %} lets you control your Spotify
-account playback and browse the [Spotify](https://www.spotify.com/) media
-library from Home Assistant.
+**Spotify** {% term integration 集成 %} 让您可以从 Home Assistant 控制 Spotify 账户的播放，并浏览 [Spotify](https://www.spotify.com/) 媒体库。
 
-## Prerequisites
+## 前提条件
 
-- An active Spotify Premium account. As of February 2026, Spotify requires a
-  Premium account to access the Developer Portal and create an application.
-  This means the integration only works with a Spotify Premium account.
-- A Spotify-compatible playback [source](#selecting-output-source) device.
-- A Spotify Developer application. Instructions for that are in
-  the next step.
+- 一个有效的 Spotify Premium 账户。自 2026 年 2 月起，Spotify 要求使用 Premium 账户才能访问开发者门户并创建应用程序。这意味着该集成仅适用于 Spotify Premium 账户。
+- 一个支持 Spotify 的播放[源](#selecting-output-source)设备。
+- 一个 Spotify 开发者应用程序。相关说明见下一步。
 
-### Create a Spotify application
+### 创建 Spotify 应用程序
 
-For Home Assistant to communicate with Spotify, we need to create
-an application at Spotify using the Spotify Developer website. This will
-provide you with the Spotify application credentials Home Assistant needs
-to allow you to log in with your Spotify account.
+为了让 Home Assistant 与 Spotify 通信，我们需要在 Spotify 开发者网站上创建一个应用程序。这将为您提供 Home Assistant 登录 Spotify 账户所需的 Spotify 应用程序凭据。
 
-1. If Spotify was previously integrated with your Home Assistant with _outdated_ credentials,
-   it might be required to remove these old Spotify account credentials using the
-   {% my application_credentials title="Home Assistant Application Credentials dashboard" %}.
+1. 如果之前使用_过时的_凭据将 Spotify 集成到了您的 Home Assistant 中，可能需要使用
+   {% my application_credentials title="Home Assistant Application Credentials dashboard" %} 移除这些旧的 Spotify 账户凭据。
 
-2. Log in to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. 登录 [Spotify 开发者仪表盘](https://developer.spotify.com/dashboard)。
 
-3. Select the [**Create app**](https://developer.spotify.com/dashboard/create) button in the top right.
+3. 选择右上角的 [**Create app**](https://developer.spotify.com/dashboard/create) 按钮。
   
     ![Spotify Developer Dashboard](/images/integrations/spotify/create-spotify-application.png)
 
-4. Enter a name and description; feel free to use any name and description you like.
+4. 输入名称和描述；您可以随意使用任何您喜欢的名称和描述。
 
-   - Set the _"Redirect URI"_ to the following:
+   - 将 _"Redirect URI"_ 设置为以下内容：
 
     `https://my.home-assistant.io/redirect/oauth`
 
-    - Please copy and paste the exact URL above. You **do not** have to change it.
+    - 请复制并粘贴上面的确切 URL。您**不需要**更改它。
 
     ![Creating a Spotify Application](/images/integrations/spotify/create-spotify-application.png)
 
-5. Select Web API.
+5. 选择 Web API。
 
-6. Check the box to agree with the requirements and click the **Save** button
-   to confirm the application creation.
+6. 勾选同意相关要求的复选框，然后点击 **Save** 按钮以确认创建应用程序。
 
-7. Spotify will now show the new application you have just created. Select
-   the **Settings** button in the top right to configure it.
+7. Spotify 现在会显示您刚创建的新应用程序。选择右上角的 **Settings** 按钮进行配置。
 
    ![Edit the Spotify Application settings](/images/integrations/spotify/edit-settings.png)
 
-8. Before we can start configuring Home Assistant, we need to grab the application
-   credentials Home Assistant needs.
+8. 在开始配置 Home Assistant 之前，我们需要获取 Home Assistant 所需的应用程序凭据。
 
-   - Select on the **View client secret** button to reveal the client secret.
+   - 选择 **View client secret** 按钮以显示客户端密钥。
 
    ![Show the client secret of the Spotify Application](/images/integrations/spotify/show-client-secret.png)
 
-9. The _"Client ID"_ and _"Client secret"_ are the two pieces of information
-   that Home Assistant needs to communicate with Spotify and is what we
-   call: Application credentials.
+9. _"Client ID"_ 和 _"Client secret"_ 是 Home Assistant 与 Spotify 通信所需的两项信息，也就是我们所说的：应用程序凭据。
 
    ![Get the application credentials from the Spotify Application](/images/integrations/spotify/application-credentials.png)
 
-   - You will need the _"Client ID"_ and _"Client secret"_ during the Spotify
-   integration setup process in Home Assistant.
+   - 在 Home Assistant 中进行 Spotify 集成设置的过程中，您将需要 _"Client ID"_ 和 _"Client secret"_。
 
-You can now continue with the next chapter to configure the Spotify integration
-in Home Assistant.
+现在您可以继续下一章节，在 Home Assistant 中配置 Spotify 集成。
 
 {% details "I have manually disabled My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+如果您的安装中没有 [My Home Assistant](/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的 URL 相同。
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`."
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} at least every 30 seconds.
-If the track that is playing ends in less than 30 seconds, the integration will poll again after the track has ended to update the state again.
+该集成 {% term polling 轮询 %} 至少每 30 秒一次。
+如果正在播放的曲目将在 30 秒内结束，集成会在曲目结束后再次轮询以更新状态。
 
-## Using multiple Spotify accounts
+## 使用多个 Spotify 账户
 
-This integration supports multiple Spotify accounts at once. You don't need to
-create another Spotify application in the Spotify Developer Portal.
-Multiple Spotify accounts can be linked to a _single_ Spotify application.
+此集成同时支持多个 Spotify 账户。您无需在 Spotify 开发者门户中创建另一个 Spotify 应用程序。多个 Spotify 账户可以关联到_同一个_ Spotify 应用程序。
 
-You will have to add those accounts into the **User Management** section of
-your application in the Spotify Developer Portal.
+您必须将这些账户添加到 Spotify 开发者门户中您应用程序的 **User Management** 部分。
 
-To add an additional Spotify account to Home Assistant, go to the Spotify
-website, log out, and then repeat _only_ the steps in the
-[Configuration](#configuration) section. 
+要将其他 Spotify 账户添加到 Home Assistant，请前往 Spotify 网站，退出登录，然后仅重复[配置](#configuration)部分中的步骤。
 
-## Selecting output source
+## 选择输出源
 
-To play media Spotify first needs a device selected for audio output known as the `source`.
+要播放媒体，Spotify 首先需要选择一个用于音频输出的设备，即 `source`。
 
 ```yaml
 # Example code to select an AV receiver as the output device
@@ -119,12 +95,12 @@ data:
   source: "Denon AVR-X2000"
 ```
 
-The Spotify API cannot initiate playback to a device not already known to the Spotify API. The source list of available devices can be found in the Details section of the Spotify Media Player Control and the `source_list` attribute in the {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+Spotify API 无法向其尚未知晓的设备发起播放。可用设备的源列表可以在 Spotify 媒体播放器控制的 Details 部分以及 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中的 `source_list` 属性中找到。
 
-## Playing Spotify playlists
+## 播放 Spotify 播放列表
 
-You can send playlists to Spotify using the `"media_content_type": "playlist"`, which is part of the
-[media_player.play_media](/integrations/media_player/#action-play-media) action, for example:
+您可以使用 `"media_content_type": "playlist"` 向 Spotify 发送播放列表，它是
+[media_player.play_media](/integrations/media_player/#action-play-media) 动作的一部分，例如：
 
 ```yaml
 # Example script to play playlist
@@ -139,14 +115,14 @@ script:
           media_content_type: playlist
 ```
 
-The `media_content_id` value can be obtained from the Spotify desktop app by clicking on the more options ("...") next to the album art picture, selecting "Share" and then "Copy Spotify URI" or "Copy Playlist Link" (also available in the Spotify phone and web app). Alternatively a Spotify URI string (e.g. `spotify:playlist:5xddIVAtLrZKtt4YGLM1SQ`) can be supplied for the `media_content_id`.
+`media_content_id` 值可以从 Spotify 桌面应用中获取：点击专辑封面图片旁边的更多选项（"..."），选择 "Share"，然后选择 "Copy Spotify URI" 或 "Copy Playlist Link"（在 Spotify 手机和网络应用中也可用）。或者，也可以为 `media_content_id` 提供 Spotify URI 字符串（例如 `spotify:playlist:5xddIVAtLrZKtt4YGLM1SQ`）。
 
-## Unsupported devices
+## 不支持的设备
 
-- **Sonos**: Although Sonos is a Spotify Connect device, it is not supported by the official Spotify API. One workaround to use Sonos players with Spotify is through [Music Assistant](https://www.music-assistant.io/) using the action `music_assistant.play_media`. Music Assistant creates another media_player entity named after the original media_player, which you can use to play from Spotify.
+- **Sonos**：虽然 Sonos 是 Spotify Connect 设备，但官方 Spotify API 不支持它。一种在 Spotify 中使用 Sonos 播放器的变通方法是通过 [Music Assistant](https://www.music-assistant.io/) 使用 `music_assistant.play_media` 动作。Music Assistant 会创建另一个以原 media_player 命名的 media_player 实体，您可以用它来播放 Spotify 的内容。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

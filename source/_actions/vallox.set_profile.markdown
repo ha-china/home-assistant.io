@@ -1,42 +1,42 @@
 ---
-title: "Activate profile for duration"
+title: "在指定时长内激活配置文件"
 action: vallox.set_profile
 domain: vallox
-description: "Activates a ventilation profile on a Vallox unit, optionally for a set duration."
+description: "在 Vallox 设备上激活通风配置文件，可选择设置持续时长。"
 related_actions:
   - vallox.set_profile_fan_speed_home
   - vallox.set_profile_fan_speed_away
   - vallox.set_profile_fan_speed_boost
 ---
 
-Use this action to activate a ventilation profile on your Vallox unit, and optionally set how long it stays active.
+使用此动作在您的 Vallox 设备上激活通风配置文件，并可选择设置其保持激活状态的时长。
 
 {% include actions/ui_header.md %}
 
-To set the profile from an automation or a script:
+要从自动化或脚本中设置配置文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Vallox: Activate profile for duration**.
-6. Set the **Profile**, and optionally a **Duration**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Vallox: Activate profile for duration**。
+6. 设置 **Profile**，并可选择设置 **Duration**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Profile:
-  description: "The profile to activate: `home`, `away`, `boost`, `fireplace`, `extra`, or `auto`."
+  description: "要激活的配置文件：`home`、`away`、`boost`、`fireplace`、`extra` 或 `auto`。"
   required: true
 Duration:
-  description: "How long to keep the profile active, in minutes, between 1 and 65535. Only applies to the `boost`, `fireplace`, and `extra` profiles. A value of 65535 activates the profile without a timeout."
+  description: "配置文件保持激活状态的时长（以分钟为单位），取值范围为 1 到 65535。仅适用于 `boost`、`fireplace` 和 `extra` 配置文件。值为 65535 时将激活配置文件且不设超时。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `vallox.set_profile`. A basic example looks like this:
+在 YAML 中，此动作引用为 `vallox.set_profile`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,22 +46,22 @@ action: |
     duration: 30
 {% endexample %}
 
-This activates the Boost profile for 30 minutes.
+这会将 Boost 配置文件激活 30 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 profile:
-  description: "The profile to activate: `home`, `away`, `boost`, `fireplace`, `extra`, or `auto`."
+  description: "要激活的配置文件：`home`、`away`、`boost`、`fireplace`、`extra` 或 `auto`。"
   required: true
   type: string
 duration:
-  description: "How long to keep the profile active, in minutes, between 1 and 65535. Only applies to the `boost`, `fireplace`, and `extra` profiles. A value of 65535 activates the profile without a timeout."
+  description: "配置文件保持激活状态的时长（以分钟为单位），取值范围为 1 到 65535。仅适用于 `boost`、`fireplace` 和 `extra` 配置文件。值为 65535 时将激活配置文件且不设超时。"
   required: false
   type: integer
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标（target）。
 
 {% include actions/try_it.md %}
 

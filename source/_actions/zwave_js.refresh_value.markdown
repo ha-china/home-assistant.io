@@ -1,39 +1,39 @@
 ---
-title: "Refresh values"
+title: "刷新值"
 action: zwave_js.refresh_value
 domain: zwave_js
-description: "Forces a refresh of the values of a Z-Wave entity."
+description: "强制刷新 Z-Wave 实体的值。"
 ---
 
-Use this action to force a refresh of the values of one or more Z-Wave entities. This is handy when you suspect an entity's state is stale and want Home Assistant to ask the device for its current value.
+使用此动作强制刷新一个或多个 Z-Wave 实体的值。当您怀疑某个实体的状态已过时，并希望 Home Assistant 向设备询问其当前值时，此动作非常实用。
 
-This action generates extra traffic on your Z-Wave network, so use it sparingly. Updates from battery-powered devices may take some time to arrive, since the device only responds when it next wakes up.
+此动作会在您的 Z-Wave 网络上产生额外的通信流量，因此请谨慎使用。电池供电设备的更新可能需要一些时间才能到达，因为设备只会在下次唤醒时才响应。
 
 {% include actions/ui_header.md %}
 
-To refresh values from an automation or a script:
+要在自动化或脚本中刷新值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Refresh values**.
-6. Select the Z-Wave entities to refresh.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在动作列表中，搜索并选择 **Z-Wave: Refresh values**。
+6. 选择要刷新的 Z-Wave 实体。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entities:
-  description: The entity, or entities, to refresh.
+  description: 要刷新的一个或多个实体。
 Refresh all values:
-  description: When on, refreshes all watched values. When off, only the primary value is refreshed. Defaults to off.
+  description: 开启时，刷新所有被监视的值。关闭时，仅刷新主要值。默认为关闭。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.refresh_value`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zwave_js.refresh_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,23 +42,23 @@ action: |
     entity_id: sensor.family_room_motion
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The entity ID, or list of entity IDs, to refresh.
+  description: 要刷新的实体 ID 或实体 ID 列表。
   required: true
   type: [string, list]
 refresh_all_values:
-  description: When true, refreshes all watched values. When false, only the primary value is refreshed.
+  description: 为 true 时，刷新所有被监视的值。为 false 时，仅刷新主要值。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action generates extra Z-Wave traffic. Use it sparingly rather than on a frequent schedule.
+- 此动作会产生额外的 Z-Wave 通信流量。请谨慎使用，而不要在频繁的计划中调用。
 
 {% include actions/stuck.md %}
 

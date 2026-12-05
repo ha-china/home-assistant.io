@@ -1,23 +1,23 @@
 ---
-title: "Return vacuum cleaner to dock"
+title: "让吸尘器返回充电座"
 action: vacuum.return_to_base
 domain: vacuum
-description: "Sends the vacuum to the charging dock."
+description: "将吸尘器送回充电座。"
 ---
 
-The **Return vacuum cleaner to dock** action instructs the vacuum to stop its current task and return to its charging dock.
+**让吸尘器返回充电座**动作会指示吸尘器停止当前任务并返回充电座。
 
-Use it when you want the robot to head home in an orderly way, like before bedtime, before guests arrive, or when you want the floor clear without leaving the vacuum stranded in the middle of a room.
+当你希望机器人有序地回家时可以使用它，比如睡前、客人到来之前，或者你想让地面保持整洁而不让吸尘器滞留在房间中央时。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. Add an action and search for **Return vacuum cleaner to dock**.
-4. Select a vacuum, area, or group.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开或创建一个自动化。
+3. 添加一个动作并搜索 **让吸尘器返回充电座**。
+4. 选择一个吸尘器、区域或分组。
+5. 选择 **保存**。
 
 {% include actions/yaml_header.md %}
 
@@ -28,38 +28,38 @@ action: |
     entity_id: vacuum.living_room
 {% endexample %}
 
-This sends `vacuum.living_room` back to its dock.
+这会将 `vacuum.living_room` 送回其充电座。
 
-If you omit `entity_id`, the action will target all vacuums.
+如果省略 `entity_id`，该动作将作用于所有吸尘器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
-  description: The vacuum, area, or device to send to base.
+  description: 要送回充电座的吸尘器、区域或设备。
   required: false
   type: map
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Not all vacuums support returning to base from every state.
+- 并非所有吸尘器都支持从每种状态返回充电座。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send the vacuum back before bedtime
+### 自动化：睡前让吸尘器返回
 
-At the end of the evening, this automation sends the vacuum back to its dock so the floor is clear and the robot is charging overnight.
+在晚间结束时，此自动化会让吸尘器返回充电座，这样地面保持整洁，机器人也能整夜充电。
 
-- **Trigger**: Time: 22:30
-- **Action**: Return vacuum cleaner to dock
-  - **Target**: Downstairs vacuum
+- **触发器**：时间：22:30
+- **动作**：让吸尘器返回充电座
+  - **目标**：楼下吸尘器
 
-{% details "YAML example for sending a vacuum home at night" %}
+{% details "夜间让吸尘器回家的 YAML 示例" %}
 
 {% example %}
 automation: |

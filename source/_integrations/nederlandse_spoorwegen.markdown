@@ -1,65 +1,65 @@
 ---
-description: Instructions on how to integrate timetable data for traveling by train in the Netherlands within Home Assistant.
+description: 关于如何在 Home Assistant 中集成荷兰火车出行的时刻表数据的说明。
 ha_release: 0.57
 ha_domain: nederlandse_spoorwegen
 ---
 
-The **Nederlandse Spoorwegen (NS)** {% term integration %} provides real-time information about Dutch train schedules using the [NS API](https://apiportal.ns.nl/). This integration allows you to monitor departure times, delays, and travel information for your regular routes.
+**Nederlandse Spoorwegen (NS)** {% term integration %} 集成通过 [NS API](https://apiportal.ns.nl/) 提供荷兰火车时刻表的实时信息。此集成允许您监控常用路线的发车时间、延误和出行信息。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need an API key from the NS API Portal.
+要使用此集成，您需要一个来自 NS API Portal 的 API 密钥。
 
-### Obtaining an API Key
+### 获取 API 密钥
 
-1. Create an account on the [NS API Portal](https://apiportal.ns.nl/).
-2. Request an API key for the `Reisinformatie` API, which is part of the `Ns-App` product.
+1. 在 [NS API Portal](https://apiportal.ns.nl/) 上创建一个账户。
+2. 为 `Reisinformatie` API 申请一个 API 密钥，该 API 属于 `Ns-App` 产品。
 
 {% include integrations/config_flow.md %}
 
-### Managing routes
+### 管理路线
 
-After adding the integration, you can manage your travel routes:
+添加集成后，您可以管理您的出行路线：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the **Nederlandse Spoorwegen** integration.
-3. Click **Configure**.
-4. Add or remove routes as needed.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 找到 **Nederlandse Spoorwegen** 集成。
+3. 点击 **Configure**。
+4. 根据需要添加或删除路线。
 
-The integration provides a station selector in the UI, so you don't need to manually look up station codes. Simply search for and select your departure and arrival stations from the dropdown menus during route configuration.
+该集成在用户界面中提供了车站选择器，因此您无需手动查找车站代码。在配置路线时，只需从下拉菜单中搜索并选择您的出发站和到达站即可。
 
-## Searching for a specific train vs. the next train
+## 搜索特定火车与下一班火车
 
-The default behavior (without specifying a time) gives you information about the next available train that fits your route criteria (from, to, via stations).
+默认行为（不指定时间）会为您提供符合您路线条件（出发站、到达站、途经站）的下一班可用火车的信息。
 
-When you specify a departure time during route configuration, the integration filters trips to show only those departing at or after your specified time. This time-based filter compares only the time component (for example, 17:00), ignoring the date, so it works continuously throughout the day.
+当您在路线配置中指定出发时间时，该集成会筛选行程，仅显示在您指定时间或之后出发的行程。此基于时间的筛选器仅比较时间部分（例如 17:00），而忽略日期，因此它在全天持续有效。
 
-This is useful when you want to focus on specific parts of your daily schedule. For example:
+当您想关注日常日程的特定部分时，这非常有用。例如：
 
-- Set time to "08:00" for morning commute trains
-- Set time to "17:00" to only see evening trains home
-- Avoid seeing very early morning trains when you're interested in your regular departure
+- 将时间设置为 "08:00" 以查看早高峰通勤火车
+- 将时间设置为 "17:00" 以仅查看傍晚回家的火车
+- 当您只关心常规出发时间时，避免看到清晨很早的火车
 
-The sensor automatically handles day transitions. If the current time is past your configured time, it will show tomorrow's first trip at or after that time. This ensures you always see relevant upcoming trips matching your schedule, without the sensor becoming unavailable.
+传感器会自动处理日期切换。如果当前时间已超过您配置的时间，它将显示明天在该时间或之后的第一班行程。这确保您始终能看到符合您日程的相关即将出发的行程，而传感器不会变为不可用。
 
-## Data source
+## 数据来源
 
-The data is provided by Nederlandse Spoorwegen through their official API, ensuring high-quality and up-to-date information about train schedules, delays, and service disruptions.
+数据由 Nederlandse Spoorwegen 通过其官方 API 提供，确保了关于火车时刻表、延误和服务中断的高质量且最新的信息。
 
-## Troubleshooting
+## 故障排除
 
-### Authentication errors
+### 身份验证错误
 
-If you encounter authentication errors:
+如果您遇到身份验证错误：
 
-- Verify your API key is correct.
-- Ensure your NS API subscription is active.
-- Check that you're using the correct API (Reisinformatie API).
+- 验证您的 API 密钥是否正确。
+- 确保您的 NS API 订阅处于有效状态。
+- 检查您使用的是否为正确的 API（Reisinformatie API）。
 
-### Removing the integration
+### 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-All entities and data associated with the integration will be removed.
+与该集成关联的所有实体和数据都将被移除。

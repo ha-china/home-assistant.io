@@ -1,6 +1,6 @@
 ---
 title: Kripsol
-description: Connect and control your Kripsol pool controllers using the NeoPool integration
+description: 使用 NeoPool 集成连接并控制您的 Kripsol 泳池控制器
 ha_domain: kripsol_neopool
 ha_integration_type: virtual
 ha_supporting_domain: neopool

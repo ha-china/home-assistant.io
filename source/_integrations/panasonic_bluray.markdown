@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate a Panasonic Blu-Ray player into Home Assistant.
+description: 将 Panasonic Blu-Ray 播放器集成到 Home Assistant 的说明。
 ha_release: 0.83
 ha_domain: panasonic_bluray
 ---
 
-The **Panasonic Blu-Ray Player** {% term integration %} allows you to control a Panasonic Blu-Ray player. Note that the device must be on the same subnet as Home Assistant; connections from a different subnet will return an error.
+**Panasonic Blu-Ray Player** {% term integration %} 允许您控制 Panasonic Blu-Ray 播放器。请注意，设备必须与 Home Assistant 位于同一子网；来自不同子网的连接将返回错误。
 
-Currently known supported models:
+目前已知支持的型号：
 
 - DMP-BDT120
 - DMP-BDT220
@@ -15,15 +15,15 @@ Currently known supported models:
 - DMP-BDT500
 - DMP-BBT01
 
-The following newer models currently support a limited set of status commands:
+以下较新型号目前仅支持一组有限的状态命令：
 
 - DP-UB420
 - DP-UB820
 - DP-UB9000
  
-If your model is not on the list, then give it a try, if everything works correctly then add it to the list on [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/panasonic_bluray.markdown).
+如果您的型号不在列表中，可以尝试使用；如果一切正常，请将其添加到 [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/panasonic_bluray.markdown) 上的列表中。
 
-Example configuration:
+示例配置：
 
 ```yaml
 media_player:
@@ -33,16 +33,16 @@ media_player:
 
 {% configuration %}
 host:
-  description: The IP of the Panasonic Blu-Ray device, e.g., `192.168.0.10`.
+  description: Panasonic Blu-Ray 设备的 IP，例如 `192.168.0.10`。
   required: true
   type: string
 name:
-  description: The name you would like to give to the Panasonic Blu-Ray device.
+  description: 您希望为 Panasonic Blu-Ray 设备指定的名称。
   required: false
   default: Panasonic Blu-Ray
   type: string
 {% endconfiguration %}
 
-### Supported operations
+### 支持的操作
 
-- These devices support play, pause, stop and power on/off operations. They will also report the current status, title duration and current playing position.
+- 这些设备支持播放、暂停、停止以及开机/关机操作。它们还会报告当前状态、标题时长和当前播放位置。

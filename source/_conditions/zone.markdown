@@ -1,49 +1,49 @@
 ---
-title: "Zone"
+title: "地理位置区域"
 condition: zone
 domain: zone
-description: "Older condition that tests if a person, device tracker, or other entity with a location is in a zone."
+description: "较旧的条件，用于测试人员、设备跟踪器或其他具有位置信息的实体是否位于某个地理位置区域（zone）中。"
 related_conditions:
   - zone.in_zone
   - zone.not_in_zone
   - zone.occupancy_is_detected
 ---
 
-The **Zone** condition checks whether a person, a device tracker, or another {% term entity %} with a location is in a [zone](/integrations/zone/). You can check several entities and several zones in one condition. For example, the condition can check whether Sam is at work or at the gym.
+**Zone** 条件用于检查人员、设备跟踪器或其他具有位置信息的 {% term entity %}（实体）是否位于某个[地理位置区域](/integrations/zone/)中。你可以在一个条件中检查多个实体和多个地理位置区域。例如，该条件可以检查 Sam 是在工作还是在健身房。
 
-This is an older condition. When you select **Add condition**, it isn't in the list anymore, but automations that use it keep working. For new automations, use the conditions in the **Zone** group, such as [Is in zone](/conditions/zone.in_zone/). This page helps you read and change automations that already use the **Zone** condition.
+这是一个较旧的条件。当你选择**添加条件**时，它已不再出现在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用 **Zone** 组中的条件，例如[是否在地理位置区域中](/conditions/zone.in_zone/)。本页面帮助你阅读和修改已经在使用 **Zone** 条件的自动化。
 
-## Choosing a zone condition for new automations
+## 为新自动化选择地理位置区域条件
 
-For new automations, use these conditions instead:
+对于新的自动化，请改用以下条件：
 
-- Whether people or device trackers are in a zone: [Is in zone](/conditions/zone.in_zone/)
-  - With **For at least**, it can also check how long they've been there.
-- Whether people or device trackers are not in a zone: [Is not in zone](/conditions/zone.not_in_zone/)
-- Whether one person or device tracker is in one of several zones: an **Or** block with an [Is in zone](/conditions/zone.in_zone/) condition for each zone
-- Whether anyone is in a zone: [Zone occupancy is detected](/conditions/zone.occupancy_is_detected/)
-- Whether an entity that isn't a person or a device tracker is in a zone: no newer condition checks this. Keep using the **Zone** condition in YAML.
+- 人员或设备跟踪器是否在某个地理位置区域中：[是否在地理位置区域中](/conditions/zone.in_zone/)
+  - 配合**至少持续**，它还可以检查他们在那里待了多久。
+- 人员或设备跟踪器是否不在某个地理位置区域中：[是否不在地理位置区域中](/conditions/zone.not_in_zone/)
+- 某个人或设备跟踪器是否在多个地理位置区域之一中：使用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/conditions/zone.in_zone/)条件
+- 是否有人在某个地理位置区域中：[检测到地理位置区域有人占用](/conditions/zone.occupancy_is_detected/)
+- 非人员或设备跟踪器的实体是否在某个地理位置区域中：没有更新的条件可以检查这一点。请继续在 YAML 中使用 **Zone** 条件。
 
-## Editing this condition in the UI
+## 在 UI 中编辑此条件
 
-When you open an automation that uses the **Zone** condition, the editor shows its options:
+当你打开一个使用 **Zone** 条件的自动化时，编辑器会显示其选项：
 
 {% options_ui %}
 Entity with location:
-  description: The person, device tracker, or other entity with a location to check.
+  description: 要检查的人员、设备跟踪器或其他具有位置信息的实体。
   required: true
 Zone:
-  description: The zone the entity must be in.
+  description: 实体必须位于的地理位置区域。
   required: true
 {% endoptions_ui %}
 
-The editor shows one entity and one zone. To check several entities or zones, edit the condition in YAML.
+编辑器只显示一个实体和一个地理位置区域。要检查多个实体或地理位置区域，请在 YAML 中编辑该条件。
 
-To switch to a newer condition, delete the **Zone** condition, then add one from the **Zone** group.
+要切换到更新的条件，请删除 **Zone** 条件，然后从 **Zone** 组中添加一个。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, the condition uses `condition: zone`. A basic example looks like this:
+在 YAML 中，该条件使用 `condition: zone`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -52,28 +52,28 @@ condition: |
   zone: zone.home
 {% endexample %}
 
-This passes when Sam is home.
+当 Sam 在家时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
-**Entity with location** is `entity_id`, and **Zone** is `zone`. In YAML, both also accept a list.
+**Entity with location** 对应 `entity_id`，**Zone** 对应 `zone`。在 YAML 中，两者也都接受列表。
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `zone`.
+  description: 条件类型。对于此条件，请使用 `zone`。
   required: true
   type: string
 entity_id:
-  description: The entity to check, or a list of entities. Use a person, a device tracker, or another entity with `latitude` and `longitude` attributes. With a list, every entity must be in one of the zones.
+  description: 要检查的实体或实体列表。请使用人员、设备跟踪器或其他具有 `latitude` 和 `longitude` 属性的实体。使用列表时，每个实体都必须位于其中一个地理位置区域中。
   required: true
   type: [string, list]
 zone:
-  description: The zone to check, or a list of zones. With a list, the condition passes if the entity is in any of these zones.
+  description: 要检查的地理位置区域或地理位置区域列表。使用列表时，只要实体位于其中任意一个地理位置区域中，条件即通过。
   required: true
   type: [string, list]
 {% endoptions_yaml %}
 
-The following example passes if Sam is at work or at the gym:
+以下示例在 Sam 在工作或在健身房时通过：
 
 {% example %}
 condition: |
@@ -84,34 +84,34 @@ condition: |
     - zone.gym
 {% endexample %}
 
-## Good to know
+## 了解更多
 
-- With several entities, the condition only passes if every entity is in one of the zones. They don't have to be in the same zone.
-- For people and device trackers, the condition uses the zones they're in, from their `in_zones` attribute. For other entities, and for device trackers without that attribute, it uses their `latitude` and `longitude` attributes and their GPS accuracy.
-- If an entity is unavailable or unknown, it doesn't count as being in a zone, so the condition doesn't pass.
-- A person without a location doesn't count as being in a zone.
-- If the zone or the entity doesn't exist, or an entity other than a person has no location, the condition fails with an error. The error is shown in the trace.
+- 使用多个实体时，只有当每个实体都位于其中一个地理位置区域中时，条件才通过。它们不必位于同一个地理位置区域中。
+- 对于人员和设备跟踪器，该条件使用其 `in_zones` 属性中记录的所在地理位置区域。对于其他实体，以及没有该属性的设备跟踪器，它使用其 `latitude` 和 `longitude` 属性以及 GPS 精度。
+- 如果实体不可用或未知，则不算作位于地理位置区域中，因此条件不会通过。
+- 没有位置信息的人员不算作位于地理位置区域中。
+- 如果地理位置区域或实体不存在，或者除人员以外的实体没有位置信息，则条件会因错误而失败。该错误会显示在追踪（trace）中。
 
-## Examples
+## 示例
 
-These examples show automations that use the **Zone** condition, and what to use instead in a new automation.
+这些示例展示了使用 **Zone** 条件的自动化，以及在新自动化中应改用什么。
 
-### Automation: turn on the hallway light when the door opens and Sam is home
+### 自动化：当门打开且 Sam 在家时打开走廊灯
 
-When the front door opens, this automation turns on the hallway light, but only if Sam is home.
+当前门打开时，此自动化会打开走廊灯，但仅当 Sam 在家时才会执行。
 
-- **Trigger**: State changed
-  - **Entity**: Front door (`binary_sensor.front_door`)
-  - **To**: Open
-- **Condition**: Zone
-  - **Entity with location**: Sam (`person.sam`)
-  - **Zone**: Home (`zone.home`)
-- **Action**: Turn on light
-  - **Target**: Hallway light (`light.hallway`)
+- **触发器**：状态改变
+  - **实体**：前门（`binary_sensor.front_door`）
+  - **到**：打开
+- **条件**：Zone
+  - **具有位置的实体**：Sam（`person.sam`）
+  - **地理位置区域**：家（`zone.home`）
+- **动作**：打开灯
+  - **目标**：走廊灯（`light.hallway`）
 
-In a new automation, use [Is in zone](/conditions/zone.in_zone/) instead.
+在新的自动化中，请改用[是否在地理位置区域中](/conditions/zone.in_zone/)。
 
-{% details "YAML example for the hallway light when Sam is home" %}
+{% details "Sam 在家时走廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -132,13 +132,13 @@ automation: |
 
 {% enddetails %}
 
-### Automation: remind Sam to buy groceries when at work or at the gym
+### 自动化：当 Sam 在工作或在健身房时提醒其购买食品杂货
 
-At 17:00, this automation sends Sam a reminder to buy groceries, but only if Sam is at work or at the gym. This condition checks two zones, so it's written in YAML.
+在 17:00，此自动化会向 Sam 发送购买食品杂货的提醒，但仅当 Sam 在工作或在健身房时才会执行。此条件检查两个地理位置区域，因此需要用 YAML 编写。
 
-In a new automation, use an **Or** block with an [Is in zone](/conditions/zone.in_zone/) condition for each zone instead.
+在新的自动化中，请改用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/conditions/zone.in_zone/)条件。
 
-{% details "YAML example for a grocery reminder" %}
+{% details "食品杂货提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

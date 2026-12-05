@@ -1,7 +1,7 @@
 ---
-title: "Set difference: difference"
+title: "集合差集：difference"
 function_name: "difference"
-description: "Returns items in the first list but not in the second (set difference)."
+description: "返回在第一个列表中但不在第二个列表中的项（集合差集）。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - set
 ---
 
-The `difference` template function returns a list of items that are in the first list but not in the second. This is the set difference operation: it removes from the first list any items that also appear in the second list.
+`difference` 模板函数返回一个列表，其中包含在第一个列表中但不在第二个列表中的项。这就是集合差集运算：它会从第一个列表中移除所有也出现在第二个列表中的项。
 
-This is useful when you want to exclude certain items from a collection. For example, you might have all the {% term entities %} in a room and want to remove the ones that are already off, or you might have a list of all family members and want to exclude those who are currently home. You can also use it to find which {% term devices %} have been removed from a group, or to filter out known items from a detection list. Duplicates are removed from the result since it operates as a set operation.
+当你想从集合中排除某些项时，这非常有用。例如，你可能有一个房间里的所有{% term 实体 %}，想移除其中已经关闭的那些；或者你有一个所有家庭成员的列表，想排除当前在家的成员。你也可以用它来找出哪些{% term 设备 %}已从分组中移除，或者从检测列表中过滤掉已知项。由于它作为集合运算执行，结果中的重复项会被移除。
 
 {% include template_functions/usage.md %}
 
@@ -42,36 +42,36 @@ difference(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The first list (the base set). Must be a list or collection.
+    第一个列表（基准集合）。必须是列表或集合。
   required: true
   type: list
 other:
   description: >
-    The second list (items to remove). Must be a list or collection.
+    第二个列表（要移除的项）。必须是列表或集合。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Duplicates are removed in the result because this works as a set operation.
-- Order is not preserved. Add [`| sort`](/template-functions/sort/) if you need a consistent order.
-- This is one-sided. Items only in the second list do not appear in the result. Use [`symmetric_difference`](/template-functions/symmetric_difference/) to get items unique to either side.
+- 由于这是一种集合运算，结果中的重复项会被移除。
+- 不保证保留原有顺序。如果需要一致的顺序，请添加 [`| sort`](/template-functions/sort/)。
+- 这是单向的。仅存在于第二个列表中的项不会出现在结果中。如需获取任一侧独有的项，请使用 [`symmetric_difference`](/template-functions/symmetric_difference/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find entities not in a specific group
+### 查找不在特定分组中的实体
 
-Determine which lights are in one group but not another.
+确定哪些灯在一个分组中但不在另一个分组中。
 
 {% example %}
 template: |
@@ -84,9 +84,9 @@ type: list
 output: '["light.porch", "light.garage"]'
 {% endexample %}
 
-### Exclude unavailable entities
+### 排除不可用的实体
 
-Filter out entities that are currently unavailable from a list.
+从列表中过滤掉当前不可用的实体。
 
 {% example %}
 template: |

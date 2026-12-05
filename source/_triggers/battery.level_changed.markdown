@@ -1,54 +1,54 @@
 ---
-title: "Battery level changed"
+title: "电池电量变化"
 trigger: battery.level_changed
 domain: battery
-description: "Triggers when the battery level of one or more batteries changes."
+description: "当一个或多个电池的电量发生变化时触发。"
 related_triggers:
   - battery.level_crossed_threshold
 ---
 
-The **Battery level changed** trigger fires after a battery level reading changes. Battery levels drain gradually as devices are used, recharge when plugged in, or spike briefly when sensors report a fresh reading. Use the threshold type to filter which changes matter to your automation.
+**电池电量变化**触发器在电池电量读数发生变化后触发。电池电量会随着设备的使用逐渐耗尽，在插入电源时充电，或在传感器报告新读数时短暂跳变。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
-The threshold type controls where the new reading must land for the trigger to fire. You can require the new value to be above a level, below a level, within a range, or outside a range. You can also select **Any change** to fire on any change at all.
+阈值类型控制新读数必须落在什么范围内触发器才会触发。你可以要求新值高于某个电量、低于某个电量、在某个范围内，或在某个范围之外。你也可以选择**任何变化**，在任何变化时都触发。
 
-Use **Battery level changed** to get notified when a device starts running low, log battery drain over time, or trigger a reminder to swap out the batteries in a frequently used sensor.
+使用**电池电量变化**可以在设备电量开始不足时收到通知、记录电池随时间的耗电情况，或触发更换常用传感器电池的提醒。
 
 {% include triggers/ui_header.md %}
 
-To use **Battery level changed** in an automation:
+要在自动化中使用**电池电量变化**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your battery-powered device is in (like your hallway or garden). You can also select a device, a specific entity, or a label. When you target multiple entities (via area, label, or multiple entity selections), the trigger fires whenever any of them changes.
-5. From the triggers shown for that target, select **Battery level changed**.
-6. Under **Threshold type**, configure what kind of change fires the trigger:
-   - Select **Any change** to fire on any change, regardless of direction or new value.
-   - Select **Above** or **Below** and enter a value to fire only when the new reading is above or below that value.
-   - Select **In range** and enter a lower and upper bound to fire only when the new reading falls inside the range.
-   - Select **Outside range** and enter a lower and upper bound to fire only when the new reading is outside the range.
-   - For each option, you can enter a fixed percentage (0–100%), pick a sensor entity, or a [number helper](/integrations/input_number/) entity as the threshold.
-     - If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择你的电池供电设备所在的区域（例如走廊或花园）。你也可以选择设备、特定实体或标签。当你以多个实体为目标（通过区域、标签或多个实体选择）时，其中任何一个发生变化都会触发。
+5. 从该目标显示的触发器中，选择**电池电量变化**。
+6. 在**阈值类型**下，配置哪种变化会触发触发器：
+   - 选择**任何变化**，无论方向或新值如何，任何变化都会触发。
+   - 选择**高于**或**低于**并输入一个值，仅当新读数高于或低于该值时触发。
+   - 选择**在范围内**并输入下限和上限，仅当新读数落在该范围内时触发。
+   - 选择**在范围外**并输入下限和上限，仅当新读数在该范围之外时触发。
+   - 对于每个选项，你可以输入固定的百分比（0–100%）、选择一个传感器实体，或一个[数字辅助元素](/integrations/input_number/)实体作为阈值。
+     - 如果你还没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which changes fire the trigger:
+    控制哪些变化会触发触发器：
 
-    - **Any change**: fires on any change, regardless of direction or new value.
-    - **Above** or **Below** (exclusive): fires only when the new reading is strictly above or below the threshold. A reading equal to the threshold does not fire the trigger.
-    - **In range** (inclusive): fires when the new reading is between the two bounds. A reading equal to either bound fires the trigger.
-    - **Outside range** (exclusive): fires when the new reading is below the lower bound or above the upper bound. A reading equal to either bound does not fire the trigger.
+    - **任何变化**：任何变化都会触发，无论方向或新值如何。
+    - **高于**或**低于**（不含边界）：仅当新读数严格高于或低于阈值时触发。读数等于阈值时不触发。
+    - **在范围内**（含边界）：当新读数介于两个边界之间时触发。读数等于任一边界时也会触发。
+    - **在范围外**（不含边界）：当新读数低于下限或高于上限时触发。读数等于任一边界时不触发。
 
-    For each mode you can enter a fixed percentage (0–100%), reference a sensor entity, or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，你可以输入固定的百分比（0–100%）、引用一个传感器实体，或一个[数字辅助元素](/integrations/input_number/)实体。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Battery level changed** is referred to as `battery.level_changed`. A basic example looks like this:
+在 YAML 中，**电池电量变化**表示为 `battery.level_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -62,9 +62,9 @@ trigger: |
         number: 20
 {% endexample %}
 
-The trigger reacts whenever the front door sensor battery level changes to a value below 20%.
+当前门传感器电池电量变化到低于 20% 的值时，触发器就会做出反应。
 
-To fire only when the new reading falls within a healthy charge range after a recharge:
+要仅在充电后新读数落在健康电量范围内时触发：
 
 {% example %}
 trigger: |
@@ -82,9 +82,9 @@ trigger: |
         number: 100
 {% endexample %}
 
-This fires whenever either device charges back into the 80% to 100% range. The range includes both bounds, so a reading of 80% or 100% also fires the trigger.
+只要任一设备充电回到 80% 到 100% 的范围内，就会触发。该范围包含两个边界，因此读数为 80% 或 100% 时也会触发。
 
-To use a number helper as a dynamic threshold you can adjust without editing the automation:
+要使用数字辅助元素作为可动态调整的阈值而无需编辑自动化：
 
 {% example %}
 trigger: |
@@ -98,47 +98,47 @@ trigger: |
         entity: input_number.low_battery_alert_threshold
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines which kind of change fires the trigger:
+    一个映射，定义哪种变化会触发触发器：
 
-    - `type: any`: Fires on any change (no additional keys needed).
-    - `type: above` or `type: below` (exclusive): fires when the reading is strictly above or below `value`. A reading equal to `value` does not fire the trigger. Provide `value` with a `number` key (for a literal percentage) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): fires when the reading is between `value_min` and `value_max`. Readings equal to either bound fire the trigger.
-    - `type: outside` (exclusive): fires when the reading is below `value_min` or above `value_max`. Readings equal to either bound do not fire the trigger.
+    - `type: any`：任何变化都会触发（无需其他键）。
+    - `type: above` 或 `type: below`（不含边界）：当读数严格高于或低于 `value` 时触发。读数等于 `value` 时不触发。`value` 需提供 `number` 键（字面百分比）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（含边界）：当读数介于 `value_min` 和 `value_max` 之间时触发。读数等于任一边界时也会触发。
+    - `type: outside`（不含边界）：当读数低于 `value_min` 或高于 `value_max` 时触发。读数等于任一边界时不触发。
 
-    For `type: between` and `type: outside`, provide `value_min` and `value_max`, each with a `number` key (for a literal percentage) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
+    对于 `type: between` 和 `type: outside`，需提供 `value_min` 和 `value_max`，每个都带 `number` 键（字面百分比）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
   required: true
   type: map
 {% endoptions_yaml %}
 
 {% include triggers/targets.md entity_type="battery level sensor" example="sensor.phone_battery" %}
 
-## Good to know
+## 须知
 
-- Use a sensor with the battery device class.
-- If you use an entity as the threshold, it must use `%` as its unit. If it has a different unit, or no unit, the trigger doesn't react.
-- The threshold type checks only the new value, not the direction of the change. With **Above**, the trigger reacts to every change where the new value is above the threshold, whether the value went up or down. For example, with **Above** 50%, a change from 80% to 70% makes the trigger react. **Below**, **In range**, and **Outside range** work the same way.
-- Use **Any change** to fire on every reading update regardless of direction or where the new value lands.
-- To react only when a battery level first crosses a specific value, use [Battery level crossed threshold](/triggers/battery.level_crossed_threshold/) instead.
-- Pair this trigger with the Battery level condition to verify the reading meets a threshold before continuing the automation.
+- 使用带有电池设备类别的传感器。
+- 如果使用实体作为阈值，其实体单位必须是 `%`。如果单位不同或没有单位，触发器不会做出反应。
+- 阈值类型只检查新值，而不检查变化的方向。使用**高于**时，只要新值高于阈值，无论数值是上升还是下降，触发器都会做出反应。例如，使用**高于** 50% 时，从 80% 变化到 70% 也会使触发器做出反应。**低于**、**在范围内**和**在范围外**的工作方式相同。
+- 使用**任何变化**可在每次读数更新时触发，无论方向或新值落在何处。
+- 要仅在电池电量首次越过特定值时做出反应，请改用[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)。
+- 将此触发器与电池电量条件配合使用，以在继续自动化之前验证读数是否满足阈值。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when a door sensor battery is running low
+### 自动化：门传感器电量不足时通知
 
-Door sensors sit in corners and rarely get attention until they stop responding. This automation sends a notification whenever the front door sensor battery drops below 25%, so you can replace it before it fails.
+门传感器通常安装在角落里，很少受到关注，直到它们停止响应。此自动化在前门传感器电池电量低于 25% 时发送通知，以便你可以在其失效前更换电池。
 
-- **Trigger**: Battery level changed
-  - **Target**: Front door sensor battery entity
-  - **Threshold type**: Below 25%
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：电池电量变化
+  - **目标**：前门传感器电池实体
+  - **阈值类型**：低于 25%
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a low battery notification" %}
 
@@ -163,4 +163,3 @@ automation: |
 {% endexample %}
 
 {% enddetails %}
-

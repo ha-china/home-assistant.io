@@ -1,14 +1,14 @@
 ---
-title: "Volatile organic compounds value"
+title: "挥发性有机化合物值"
 condition: air_quality.is_voc_value
 domain: air_quality
-description: "Tests the volatile organic compounds level of one or more entities."
+description: "测试一个或多个实体的挥发性有机化合物水平。"
 related_conditions:
   - air_quality.is_voc_ratio_value
   - air_quality.is_co2_value
 ---
 
-The **Volatile organic compounds value** condition passes when a <abbr title="volatile organic compounds">VOC</abbr> sensor's reading meets a specific level. VOCs are invisible gases released by paints, cleaning supplies, new furniture, and even scented candles. You often notice them as that "new car" or "fresh paint" smell, and at higher concentrations they affect comfort and health. This condition lets your automation respond proportionally, turning on the ventilation fan only when VOC readings are genuinely elevated and leaving it off during a normal day so you save energy.
+当 <abbr title="volatile organic compounds">VOC</abbr> 传感器的读数达到特定水平时，**挥发性有机化合物值**条件通过。VOC 是由油漆、清洁用品、新家具甚至香薰蜡烛释放的无形气体。你常常会注意到它们，就像那种"新车"或"新刷油漆"的气味，而在浓度较高时，它们会影响舒适度和健康。此条件让你的自动化能够按比例响应，仅在 VOC 读数确实升高时才打开通风扇，在平常的日子里则保持关闭，从而节省能源。
 
 {% include conditions/ui_header.md %}
 
@@ -21,7 +21,7 @@ The **Volatile organic compounds value** condition passes when a <abbr title="vo
    unit_label="concentration unit"
    unit_options="μg/m³ or mg/m³" %}
 
-### Options in the UI
+### UI 中的选项
 
 {% include conditions/threshold_value_options_ui.md
    value_short="a fixed level"
@@ -31,7 +31,7 @@ The **Volatile organic compounds value** condition passes when a <abbr title="vo
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_voc_value`. A basic example looks like this:
+在 YAML 中，将此条件引用为 `air_quality.is_voc_value`。基本示例如下所示：
 
 {% example %}
 condition: |
@@ -47,9 +47,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the living room VOC sensor reads above 300 μg/m³.
+当客厅 VOC 传感器的读数高于 300 μg/m³ 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -62,27 +62,27 @@ This passes when the living room VOC sensor reads above 300 μg/m³.
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- Some sensors report VOCs as a ratio instead of an absolute concentration. For those sensors, use [Volatile organic compounds ratio value](/conditions/air_quality.is_voc_ratio_value/).
+- 有些传感器将 VOC 报告为比率而非绝对浓度。对于这些传感器，请使用[挥发性有机化合物比值](/conditions/air_quality.is_voc_ratio_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: start the air purifier when you wake up only if VOC levels are high
+### 自动化：仅在 VOC 水平较高时于起床时启动空气净化器
 
-Overnight, off-gassing from furniture, carpets, and cleaning products pushes VOC levels up in a closed room. This automation triggers at wake-up time and checks the living room VOC reading. If the level is above 300 μg/m³, the air purifier turns on to clear the air before you start your day. On mornings when the air is already fresh, the purifier stays off and you save energy.
+夜间，家具、地毯和清洁产品释放的气体使封闭房间内的 VOC 水平升高。此自动化在起床时间触发，并检查客厅的 VOC 读数。如果水平高于 300 μg/m³，空气净化器就会打开，在你开始新的一天之前净化空气。在空气已经清新的早晨，净化器保持关闭，从而节省能源。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Volatile organic compounds value
-  - **Target**: Living room VOC sensor
-  - **Threshold type**: Above 300 μg/m³
-- **Action**: Turn on fan
-  - **Target**: Living room purifier
+- **触发器**：时间：07:00
+- **条件**：挥发性有机化合物值
+  - **目标**：客厅 VOC 传感器
+  - **阈值类型**：高于 300 μg/m³
+- **动作**：打开风扇
+  - **目标**：客厅净化器
 
-{% details "YAML example for starting the purifier on high VOCs at wake-up" %}
+{% details "起床时因高 VOC 启动净化器的 YAML 示例" %}
 
 {% example %}
 automation: |

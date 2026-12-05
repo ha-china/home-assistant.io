@@ -1,15 +1,15 @@
 ---
-title: "Volatile organic compounds ratio changed"
+title: "挥发性有机化合物比率变化"
 trigger: air_quality.voc_ratio_changed
 domain: air_quality
-description: "Triggers when one or more volatile organic compound ratios change."
+description: "当一个或多个挥发性有机化合物比率发生变化时触发。"
 related_triggers:
   - air_quality.voc_ratio_crossed_threshold
 ---
 
-The **Volatile organic compounds ratio changed** trigger fires after the <abbr title="volatile organic compounds">VOC</abbr> ratio reading on one or more air quality sensors changes. Some sensors report VOCs as a ratio: their share of the air, in parts per billion (ppb) or parts per million (ppm), instead of their mass in μg/m³. A rising ratio means the air quality is getting worse. It is particularly handy for tracking off-gassing from new furniture, fresh paint, or cleaning products over time.
+**挥发性有机化合物比率变化**（Volatile organic compounds ratio changed）触发器在一个或多个空气质量传感器上的 <abbr title="volatile organic compounds">VOC</abbr> 比率读数发生变化后触发。有些传感器以比率形式报告 VOC：即它们在空气中所占的份额，单位为十亿分比（ppb）或百万分比（ppm），而不是以 μg/m³ 为单位的质量。比率上升意味着空气质量正在变差。它特别适合用于长期跟踪新家具、新刷的油漆或清洁产品的挥发物释放。
 
-Imagine getting a notification the moment your living room air quality starts dipping after you've finished cleaning, so you know to crack a window. Use this trigger to automate ventilation, send alerts, or log trends. Use the threshold type to filter which changes matter to your automation.
+想象一下，当你打扫完客厅后，空气质量一开始下降你就立即收到通知，这样你就知道该开窗通风了。使用此触发器可以实现通风自动化、发送警报或记录趋势。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine getting a notification the moment your living room air quality starts di
    unit_label="ratio unit"
    unit_options="ppb or ppm" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine getting a notification the moment your living room air quality starts di
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.voc_ratio_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.voc_ratio_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppb"
 {% endexample %}
 
-This fires whenever the living room VOC ratio changes to a value above 150 ppb. To fire on any change, use `type: any` and leave out `value`.
+每当客厅的 VOC 比率变为高于 150 ppb 的值时，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -63,25 +63,25 @@ This fires whenever the living room VOC ratio changes to a value above 150 ppb. 
 
 {% include triggers/targets.md entity_type="volatile organic compounds ratio sensor" example="sensor.living_room_voc_ratio" %}
 
-## Good to know
+## 了解更多
 
-- The VOC ratio provides a relative reading. A rising ratio means air quality is degrading compared to the sensor's baseline.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new ratio is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when the VOC ratio crosses a specific value in one direction, use [Volatile organic compounds ratio crossed threshold](/triggers/air_quality.voc_ratio_crossed_threshold/) instead.
+- VOC 比率提供的是相对读数。比率上升意味着空气质量相对于传感器的基线正在恶化。
+- 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新比率高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 若只想在 VOC 比率朝某个方向越过特定值时作出反应，请改用 [挥发性有机化合物比率越过阈值](/triggers/air_quality.voc_ratio_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: alert when living room air quality shifts
+### 自动化：客厅空气质量变化时发出警报
 
-Maybe someone just sprayed cleaning solution, or the new couch is off-gassing. This automation sends a notification when the VOC ratio in the living room changes to a value above 150 ppb, so you know to investigate the cause and open a window.
+也许有人刚喷了清洁剂，或者新沙发正在释放挥发物。当客厅的 VOC 比率变为高于 150 ppb 的值时，此自动化会发送通知，这样你就知道该查明原因并打开窗户了。
 
-- **Trigger**: Volatile organic compounds ratio changed
-  - **Target**: Living room VOC ratio sensor
-  - **Threshold type**: Above 150 ppb
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：挥发性有机化合物比率变化
+  - **目标**：客厅 VOC 比率传感器
+  - **阈值类型**：高于 150 ppb
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for VOC ratio alert" %}
 

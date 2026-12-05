@@ -1,7 +1,7 @@
 ---
-title: "Create a time duration: timedelta"
+title: "创建时间长度：timedelta"
 function_name: "timedelta"
-description: "Creates a timedelta object from numeric time components."
+description: "根据数值时间组件创建 timedelta 对象。"
 available_as:
   - function
 category: datetime
@@ -17,9 +17,9 @@ related_functions:
   - as_datetime
 ---
 
-The `timedelta` template function creates a timedelta object from numeric values like days, hours, minutes, and seconds. This gives you a duration that you can add to or subtract from {% term datetime %} objects to calculate future or past times.
+`timedelta` 模板函数根据天数、小时、分钟和秒等数值创建 timedelta 对象。这会生成一个时长，你可以将其与 {% term datetime %} 对象相加或相减，以计算未来或过去的时间。
 
-Whenever you need to offset a time by a specific amount, `timedelta` is how you express that amount. For example, you might want to check if a sensor changed in the last 10 minutes, calculate what time it will be in 2 hours, or determine if an event happened more than 3 days ago. You create a timedelta with the desired duration and then add or subtract it from a datetime like [`now`](/template-functions/now/). If you need to parse a duration from an ISO 8601 string instead of numeric values, use [`as_timedelta`](/template-functions/as_timedelta/).
+每当你需要将时间偏移特定数量时，`timedelta` 就是表达该数量的方式。例如，你可能想检查传感器在过去 10 分钟内是否发生了变化、计算 2 小时后是什么时间，或者判断某个事件是否发生在 3 天之前。你可以先创建一个具有所需时长的 timedelta，然后将其与 [`now`](/template-functions/now/) 这样的 datetime 相加或相减。如果你需要从 ISO 8601 字符串而不是数值解析时长，请使用 [`as_timedelta`](/template-functions/as_timedelta/)。
 
 {% include template_functions/usage.md %}
 
@@ -43,57 +43,57 @@ timedelta(
 ) -> timedelta
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function. All parameters are optional and default to 0. You can combine multiple parameters to create any duration.
+以下参数可以提供给此函数。所有参数都是可选的，默认值为 0。你可以组合多个参数来创建任意时长。
 
 {% function_parameters %}
 days:
-  description: Number of days.
+  description: 天数。
   required: false
   default: "0"
   type: float
 seconds:
-  description: Number of seconds.
+  description: 秒数。
   required: false
   default: "0"
   type: float
 microseconds:
-  description: Number of microseconds.
+  description: 微秒数。
   required: false
   default: "0"
   type: float
 milliseconds:
-  description: Number of milliseconds.
+  description: 毫秒数。
   required: false
   default: "0"
   type: float
 minutes:
-  description: Number of minutes.
+  description: 分钟数。
   required: false
   default: "0"
   type: float
 hours:
-  description: Number of hours.
+  description: 小时数。
   required: false
   default: "0"
   type: float
 weeks:
-  description: Number of weeks.
+  description: 周数。
   required: false
   default: "0"
   type: float
 {% endfunction_parameters %}
 
-## Good to know
+## 值得了解
 
-- All arguments are keyword-only. Call it as `timedelta(hours=2)`, not `timedelta(2)`.
-- Values can be negative and can exceed their usual range. `timedelta(hours=36)` and `timedelta(days=1, hours=12)` produce the same duration.
-- There is no `months` or `years` argument. Use `days=30` for an approximate month, or calculate a future date by adjusting `now()` components directly.
+- 所有参数都仅限关键字参数。应调用为 `timedelta(hours=2)`，而不是 `timedelta(2)`。
+- 数值可以为负数，也可以超出其通常的范围。`timedelta(hours=36)` 和 `timedelta(days=1, hours=12)` 产生相同的时长。
+- 没有 `months` 或 `years` 参数。可以用 `days=30` 表示大约一个月，或者通过直接调整 `now()` 的组件来计算未来日期。
 
-## Adding and subtracting durations
+## 时长的加减
 
-The most common use is adding or subtracting a timedelta from [`now`](/template-functions/now/) to calculate a time in the past or future.
+最常见的用法是将 timedelta 与 [`now`](/template-functions/now/) 相加或相减，以计算过去或未来的时间。
 
 {% example %}
 template: '{{ now() - timedelta(hours=1) }}'
@@ -111,9 +111,9 @@ output: "2024-03-22 14:30:00.123456+01:00"
 
 {% include template_functions/more_examples.md %}
 
-### Check if something changed recently
+### 检查某物最近是否发生变化
 
-Determine whether a sensor changed {% term state %} in the last 10 minutes.
+判断传感器在过去 10 分钟内是否改变了 {% term state %}。
 
 {% example %}
 template: |
@@ -125,9 +125,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Check if something is overdue
+### 检查某事是否已逾期
 
-Determine whether a plant was last watered more than 3 days ago.
+判断一株植物上次浇水是否已超过 3 天。
 
 {% example %}
 template: |
@@ -139,9 +139,9 @@ type: boolean
 output: "false"
 {% endexample %}
 
-### Calculate a future time for display
+### 计算用于显示的未来时间
 
-Show what time it will be in 45 minutes, formatted for a notification.
+显示 45 分钟后是什么时间，并格式化以便用于通知。
 
 {% example %}
 template: '{{ (now() + timedelta(minutes=45)).strftime("%H:%M") }}'

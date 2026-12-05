@@ -1,15 +1,15 @@
 ---
-title: "Carbon monoxide level changed"
+title: "一氧化碳浓度变化"
 trigger: air_quality.co_changed
 domain: air_quality
-description: "Triggers when one or more carbon monoxide levels change."
+description: "当一个或多个一氧化碳浓度发生变化时触发。"
 related_triggers:
   - air_quality.co_crossed_threshold
 ---
 
-The **Carbon monoxide level changed** trigger fires after the carbon monoxide (CO) reading on one or more air quality sensors changes. Carbon monoxide is a colorless, odorless gas produced by incomplete combustion of fuels like gas, oil, wood, and charcoal. A faulty furnace, a blocked chimney, or a car left running in an attached garage all release CO without any visible warning. Even small increases in CO levels indoors deserve your attention, because prolonged exposure is dangerous.
+**一氧化碳浓度变化**触发器（trigger）在一个或多个空气质量传感器的一氧化碳（CO）读数发生变化后触发。一氧化碳是一种无色无味的气体，由燃气、燃油、木材和木炭等燃料不完全燃烧产生。故障的锅炉、堵塞的烟囱，或停在相连车库中未熄火的汽车，都会在没有任何可见警示的情况下释放一氧化碳。室内一氧化碳浓度即使只有小幅上升也值得您关注，因为长时间暴露是危险的。
 
-Imagine getting an instant phone alert the moment your garage CO sensor picks up a shift, giving you time to ventilate before the situation becomes serious. Use this trigger to kick off a ventilation routine, send a safety notification, or log concentration changes. Use the threshold type to filter which changes matter to your automation.
+想象一下，当车库的一氧化碳传感器检测到变化时，您的手机立即收到警报，让您有时间在情况变得严重之前进行通风。使用此触发器来启动通风流程、发送安全通知，或记录浓度变化。使用阈值类型来筛选哪些变化对您的自动化（automation）有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine getting an instant phone alert the moment your garage CO sensor picks up
    unit_label="concentration unit"
    unit_options="ppb, ppm, mg/m³, or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine getting an instant phone alert the moment your garage CO sensor picks up
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.co_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.co_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppm"
 {% endexample %}
 
-This fires whenever the living room CO sensor reading changes to a value above 9 ppm. To fire on any change, use `type: any` and leave out `value`.
+只要客厅一氧化碳传感器的读数变化为高于 9 ppm 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -62,25 +62,25 @@ This fires whenever the living room CO sensor reading changes to a value above 9
 
 {% include triggers/targets.md entity_type="carbon monoxide sensor" example="sensor.hallway_carbon_monoxide" %}
 
-## Good to know
+## 背景知识
 
-- Carbon monoxide is produced by gas stoves, fireplaces, furnaces, and running vehicles in attached garages. A sudden rise in CO is a safety concern.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when CO crosses a specific level in one direction, use [Carbon monoxide level crossed threshold](/triggers/air_quality.co_crossed_threshold/) instead.
+- 一氧化碳由燃气灶、壁炉、锅炉以及停在相连车库中运转的车辆产生。一氧化碳浓度突然上升是一个安全问题。
+- 阈值类型控制哪些变化会触发此触发器。使用**高于**或**低于**仅在新的浓度高于或低于某个值时触发，使用**在范围内**仅在浓度位于某个范围内时触发，使用**在范围外**仅在浓度位于某个范围之外时触发。使用**任何变化**则在每次变化时都触发。
+- 若只想在一氧化碳沿某个方向越过特定浓度时做出反应，请改用[一氧化碳浓度越过阈值](/triggers/air_quality.co_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: alert when CO rises in the garage
+### 自动化：车库一氧化碳升高时发出警报
 
-Maybe someone left the car idling or the workshop heater is acting up. This automation sends a notification to your phone whenever the carbon monoxide level in the garage changes to a value above 10 ppm, so you know to open the garage door or investigate the source right away.
+也许有人让汽车怠速运转，或者工作间的取暖器出了问题。当车库中的一氧化碳浓度变化为高于 10 ppm 的值时，此自动化会向您的手机发送通知，让您知道该打开车库门或立即排查源头。
 
-- **Trigger**: Carbon monoxide level changed
-  - **Target**: Garage CO sensor
-  - **Threshold type**: Above 10 ppm
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：一氧化碳浓度变化
+  - **目标**：车库一氧化碳传感器
+  - **阈值类型**：高于 10 ppm
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for a garage CO alert" %}
 

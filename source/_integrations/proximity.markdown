@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to set up Proximity monitoring within Home Assistant.
+description: 在 Home Assistant 中设置距离（Proximity）监测的说明。
 ha_release: 0.13
 ha_domain: proximity
 ---
 
-The **Proximity** {% term integration %} allows you to monitor the proximity of devices or persons to a particular [zone](/integrations/zone/) and the direction of travel.
+**距离（Proximity）**{% term integration %}允许您监测设备或人员与特定[地理位置区域](/integrations/zone/)的距离以及行进方向。
 
-This integration is useful to reduce the number of automation rules required when wanting to perform automations based on locations outside a particular zone. The [zone](/docs/automation/trigger#zone-trigger) and [state](/docs/automation/trigger#state-trigger) based triggers allow similar control but the number of rules grows exponentially when factors such as direction of travel need to be taken into account.
+当您希望基于特定区域以外的位置执行自动化时，此集成有助于减少所需的自动化规则数量。基于[地理位置区域](/docs/automation/trigger#zone-trigger)和[状态](/docs/automation/trigger#state-trigger)的触发器可以实现类似的控制，但当需要考虑行进方向等因素时，规则数量会呈指数级增长。
 
-Some examples of its use include:
+一些使用示例包括：
 
-- Increase thermostat temperature as you near home
-- Decrease temperature the further away from home you travel
+- 当您接近家时调高恒温器温度
+- 当您离家越远时调低温度
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-When adding the **Proximity** integration, you are prompted to define the **Tolerance distance**. The tolerance distance must be provided in meters (m) and is used to filter out small GPS coordinate changes (_due to inaccuracies of GPS_) to calculate the direction of travel.
+添加**距离（Proximity）**集成时，系统会提示您定义**容差距离**。容差距离必须以米（m）为单位提供，用于过滤掉微小的 GPS 坐标变化（_由于 GPS 的不精确性_），以计算行进方向。
 {% endnote %}
 
-## Sensors
+## 传感器
 
-The following sensor entities will be created.
+将创建以下传感器实体。
 
-### Distance
+### 距离
 
-For each tracked [device](/integrations/device_tracker/) or [person](/integrations/person/), a sensor is created showing the distance from the edge of monitored zone in a unit depending on your [Home Assistant Unit System](/docs/configuration/basic) selection. When a tracked person or device enters the monitored zone, the distance is set to 0.
+对于每个被追踪的[设备](/integrations/device_tracker/)或[人员](/integrations/person/)，都会创建一个传感器，显示其与被监测区域边缘的距离，单位取决于您在 [Home Assistant 单位系统](/docs/configuration/basic)中的选择。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
 
-### Direction of travel
+### 行进方向
 
-For each tracked device or person, a sensor is created showing the direction of travel to or from the monitored zone. Possible states are:
+对于每个被追踪的设备或人员，都会创建一个传感器，显示其前往或离开被监测区域的行进方向。可能的状态为：
 
 - `arrived`
 - `away_from`
@@ -38,20 +38,20 @@ For each tracked device or person, a sensor is created showing the direction of 
 - `unknown`
 
 {% important %}
-To calculate the distance and the direction of travel for a tracked device or person, they must specify a geo-location.
+要计算被追踪设备或人员的距离和行进方向，他们必须提供地理位置信息。
 {% endimportant %}
 
-### Nearest device
+### 最近的设备
 
-A sensor is created showing the device or person which is nearest (_shortest distance_) to the monitored zone. If several devices or persons are at the same nearest distance, this sensor displays them all.
+会创建一个传感器，显示距离被监测区域最近（_距离最短_）的设备或人员。如果多个设备或人员处于相同的最近距离，此传感器将显示所有这些设备或人员。
 
-### Nearest distance
+### 最近距离
 
-This sensor shows the distance of the device or person nearest to the monitored zone. The unit depends on your settings for the [Home Assistant unit system](/docs/configuration/basic). When a tracked person or device enters the monitored zone, the distance is set to 0.
+此传感器显示距离被监测区域最近的设备或人员的距离。单位取决于您在 [Home Assistant 单位系统](/docs/configuration/basic)中的设置。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
 
-### Nearest Direction of travel
+### 最近行进方向
 
-This sensor shows the direction of travel of the nearest device or person to the monitored zone. Possible states are:
+此传感器显示距离被监测区域最近的设备或人员的行进方向。可能的状态为：
 
 - `arrived`
 - `away_from`
@@ -59,8 +59,8 @@ This sensor shows the direction of travel of the nearest device or person to the
 - `towards`
 - `unknown`
 
-### Video tutorial
+### 视频教程
 
-This comprehensive video tutorial explains how to use the Proximity integration to automatically adjust the heating in your home based on your presence, whether you're leaving or entering an area around your house.
+这个全面的视频教程讲解了如何使用距离（Proximity）集成，根据您的存在状态（离开或进入房屋周围的区域）自动调节家中的供暖。
 
 <lite-youtube videoid="0ojMz1s3Y84" videotitle="Mastering Geofencing in Home Assistant with Proximity and Presence Detection: An Ultimate Guide" posterquality="maxresdefault"></lite-youtube>

@@ -1,47 +1,47 @@
 ---
-title: "Set scheduled charging"
+title: "设置预约充电"
 action: teslemetry.set_scheduled_charging
 domain: teslemetry
-description: "Sets a time at which the vehicle should start charging."
+description: "设置车辆应开始充电的时间。"
 related_actions:
   - teslemetry.set_scheduled_departure
   - teslemetry.add_charge_schedule
   - teslemetry.navigation_gps_request
 ---
 
-The **Teslemetry: Set scheduled charging** action tells your Tesla vehicle to start charging at a specific time of day. This is the same scheduled charging feature you can set on the car's screen, controlled from Home Assistant.
+**Teslemetry: Set scheduled charging**（Teslemetry：设置预约充电）动作会让你的 Tesla 车辆在一天中的特定时间开始充电。这与你在车辆屏幕上可以设置的预约充电功能相同，由 Home Assistant 进行控制。
 
-Use it to line up charging with cheaper electricity rates, for example starting a charge in the middle of the night when off-peak pricing begins.
+可以用它来配合更便宜的电价安排充电，例如在夜间低谷电价开始时启动充电。
 
 {% include actions/ui_header.md %}
 
-To set scheduled charging from an automation or a script:
+要在自动化或脚本中设置预约充电：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Set scheduled charging**.
-6. Select the **Vehicle** to schedule.
-7. Turn **Enable** on to schedule charging, or off to clear the schedule.
-8. Set the **Time** at which charging should start.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在创建新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Teslemetry: Set scheduled charging**。
+6. 选择要预约的 **车辆**。
+7. 打开 **启用** 以预约充电，或关闭以清除预约。
+8. 设置充电应开始的 **时间**。
+9. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to schedule.
+  description: 要预约的车辆。
 Enable:
-  description: Turn scheduled charging on or off.
+  description: 打开或关闭预约充电。
 Time:
-  description: The time at which charging should start. Required when you enable scheduled charging.
+  description: 充电应开始的时间。启用预约充电时必填。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.set_scheduled_charging`. A basic example looks like this:
+在 YAML 中，此动作写作 `teslemetry.set_scheduled_charging`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,31 +52,31 @@ action: |
     time: "06:00"
 {% endexample %}
 
-This schedules the vehicle to start charging at 6:00 in the morning.
+这会让车辆在早上 6:00 开始充电。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to schedule.
+    要预约的车辆的 ID。
   required: true
   type: string
 enable:
   description: >
-    Turn scheduled charging on or off.
+    打开或关闭预约充电。
   required: true
   type: boolean
 time:
   description: >
-    The time at which charging should start, in `HH:MM` format. Required when you enable scheduled charging.
+    充电应开始的时间，格式为 `HH:MM`。启用预约充电时必填。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When you enable scheduled charging, you must provide a time.
+- 启用预约充电时，必须提供时间。
 
 {% include actions/try_it.md %}
 

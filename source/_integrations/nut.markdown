@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to set up NUT sensors within Home Assistant.
+description: 在 Home Assistant 中设置 NUT 传感器的说明。
 ha_release: 0.34
 ha_domain: nut
 related:
@@ -7,299 +7,285 @@ related:
     title: Network UPS Tools
 ---
 
-The **Network UPS Tools (NUT)** {% term integration %} allows you to monitor and manage an Uninterruptible Power Supply (UPS) for battery backup, a Power Distribution Unit (PDU), or other similar power device using a [NUT](https://networkupstools.org/) server. It lets you view the status, receive notifications about important events, and execute commands as device actions for one or more such devices.
+**Network UPS Tools (NUT)** {% term integration %} 集成允许您通过 [NUT](https://networkupstools.org/) 服务器监控和管理用于电池备份的不间断电源（UPS）、电源分配单元（PDU）或其他类似的电源设备。它让您可以查看状态、接收重要事件的通知，并作为一个或多个此类设备的设备动作执行命令。
 
-This integration cannot communicate directly with a UPS or power device.
-For this reason, a NUT server is required. The integration talks to the
-NUT server using the NUT protocol to retrieve data and status information.
+此集成无法直接与 UPS 或电源设备通信。
+因此，需要一台 NUT 服务器。该集成使用 NUT 协议与
+NUT 服务器通信，以获取数据和状态信息。
 
-## Supported devices
+## 支持的设备
 
-This integration supports hardware devices compatible with
-NUT. NUT's hardware compatibility list is available from the [Network
-UPS Tools](https://networkupstools.org/) website.
+此集成支持与 NUT 兼容的硬件设备。NUT 的硬件兼容性列表可在 [Network
+UPS Tools](https://networkupstools.org/) 网站上获取。
 
-## Prerequisites
+## 前提条件
 
-You must have a NUT server configured to monitor one or more supported
-power device(s).
+您必须已配置一台 NUT 服务器来监控一台或多台受支持的
+电源设备。
 
-It is not possible to automatically detect a NUT server IP address
-change. You should therefore configure the NUT server with a static
-IP address, assign a fixed IP address reservation with DHCP, or use
-DNS as appropriate for your network.
+无法自动检测 NUT 服务器 IP 地址的
+变化。因此，您应该为 NUT 服务器配置静态
+IP 地址、通过 DHCP 分配固定的 IP 地址保留，或根据您的网络情况
+使用 DNS。
 
-In addition, you will need a username and password for
-this integration to log into the NUT server if authentication is
-required.
+此外，如果需要身份验证，您还需要
+用户名和密码才能登录 NUT 服务器。
 
 {% include integrations/config_flow.md %}
 
-Setting up the integration requires the following information:
+设置此集成需要以下信息：
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your NUT server."
+  description: "您的 NUT 服务器的 IP 地址或主机名。"
 Port:
-  description: "The network port of your NUT server. The NUT server's default port is '3493'."
+  description: "您的 NUT 服务器的网络端口。NUT 服务器的默认端口为 '3493'。"
 Username:
-  description: "The username to sign in to your NUT server. The username is optional."
+  description: "登录您的 NUT 服务器所用的用户名。用户名是可选的。"
 Password:
-  description: "The password to sign in to your NUT server. The password is optional."
+  description: "登录您的 NUT 服务器所用的密码。密码是可选的。"
 {% endconfiguration_basic %}
 
-You can update these settings after installation. To do so,
-reconfigure the NUT device via
-{% my integrations title="**Settings** > **Devices & services**" %},
-select {% icon "mdi:dots-vertical" %} for the NUT device you wish to update,
-and select **Reconfigure**.
+您可以在安装后更新这些设置。为此，请通过
+{% my integrations title="**Settings** > **Devices & services**" %} 重新配置 NUT 设备，
+选择要更新的 NUT 设备对应的 {% icon "mdi:dots-vertical" %}，
+然后选择 **Reconfigure**。
 
-## Supported functionality
+## 支持的功能
 
 {% note %}
-This NUT integration uses the NUT protocol to retrieve "variables"
-from the NUT server. Only sensors and diagnostic sensors available for
-your device are added to Home Assistant.
+此 NUT 集成使用 NUT 协议从 NUT 服务器获取“变量”。
+只有您的设备可用的传感器和诊断传感器才会被添加到 Home Assistant 中。
 {% endnote %}
 
 {% important %}
-The username and password configured for the device must be granted
-`instcmds` permissions on the NUT server to use buttons and
-switches. Buttons and switches will not be available if user
-credentials are not specified. See the [NUT server
-documentation](https://networkupstools.org/documentation.html) for
-configuration information.
+为使用按钮和开关，为设备配置的用户名和密码必须在 NUT 服务器上被授予
+`instcmds` 权限。如果未指定用户
+凭据，按钮和开关将不可用。有关配置信息，请参阅 [NUT 服务器
+文档](https://networkupstools.org/documentation.html)。
 {% endimportant %}
 
-### Sensors
+### 传感器
 
-Sensors provide information about a NUT device.
+传感器提供有关 NUT 设备的信息。
 
-The following sensors may be available:
+以下传感器可能可用：
 
-- **Alarms**: UPS alarms
-- **Battery charge (%)**: Battery charge
-- **Charging status**: Status of the battery charger, with the available states: `charging`, `discharging`, `floating`, `resting`, `unknown`, `disabled`, and `off`
-- **Input current (A)**: Input current
-- **Input load (%)**: Load on (ePDU) input
-- **Input voltage (V)**: Input voltage
-- **Load (%)**: Load on UPS
-- **Outlet apparent power (VA)**: Apparent power for all outlets
-- **Outlet current (A)**: Current for all outlets
-- **Outlet real power (W)**: Real power for all outlets
-- **Outlet voltage (V)**: Voltage for all outlets
-- **Output phases**: Output phases
-- **Output voltage (V)**: Output voltage
-- **Status**: Human-readable version of "Status data" (see below)
-- **Status data**: UPS status
+- **Alarms**：UPS 报警
+- **Battery charge (%)**：电池电量
+- **Charging status**：电池充电器的状态，可用状态为：`charging`、`discharging`、`floating`、`resting`、`unknown`、`disabled` 和 `off`
+- **Input current (A)**：输入电流
+- **Input load (%)**：（ePDU）输入上的负载
+- **Input voltage (V)**：输入电压
+- **Load (%)**：UPS 上的负载
+- **Outlet apparent power (VA)**：所有插座的视在功率
+- **Outlet current (A)**：所有插座的电流
+- **Outlet real power (W)**：所有插座的有功功率
+- **Outlet voltage (V)**：所有插座的电压
+- **Output phases**：输出相位
+- **Output voltage (V)**：输出电压
+- **Status**：“Status data”的人类可读版本（见下文）
+- **Status data**：UPS 状态
 
-The **Status data** sensor is translated into a human-readable virtual
-sensor named **Status**.
+**Status data** 传感器会被转换为一个名为 **Status** 的人类可读虚拟
+传感器。
 
-Some power devices provide monitoring information about individual
-outlets. The following sensors may be available for each such outlet:
+一些电源设备提供关于单个插座的监控信息。以下传感器可能对每个此类插座可用：
 
-- **Outlet NAME current (A)**: Current of named outlet
-- **Outlet NAME description**: Description of named outlet
-- **Outlet NAME power (VA)**: Apparent power of named outlet
-- **Outlet NAME real power (W)**: Real power of named outlet
+- **Outlet NAME current (A)**：指定插座的电流
+- **Outlet NAME description**：指定插座的描述
+- **Outlet NAME power (VA)**：指定插座的视在功率
+- **Outlet NAME real power (W)**：指定插座的有功功率
 
-Additional information about the values reported for these sensors can
-be found in the Network UPS Tools repository documentation on
-[variable names](https://github.com/networkupstools/nut/blob/master/docs/nut-names.txt).
+有关这些传感器报告值的更多信息，可参阅 Network UPS Tools 仓库中关于
+[变量名称](https://github.com/networkupstools/nut/blob/master/docs/nut-names.txt)的文档。
 
-### Diagnostic sensors
+### 诊断传感器
 
-Diagnostic sensors provide additional information about a NUT device.
+诊断传感器提供有关 NUT 设备的附加信息。
 
 {% important %}
-Most of this integration's diagnostic sensors are disabled by default
-to reduce storage overhead for Home Assistant. The diagnostic sensors
-marked with an asterisk \* are enabled by default. To use a disabled
-sensor, you need to enable them first. See the [enabling or disabling
-entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
-documentation for information on how to do this.
+为减少 Home Assistant 的存储开销，此集成的大多数诊断传感器默认处于禁用状态。
+标有星号 \* 的诊断传感器默认启用。要使用已禁用的
+传感器，您需要先启用它们。有关如何操作的说明，请参阅[启用或禁用
+实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+文档。
 {% endimportant %}
 
 {% note %}
-Certain diagnostic sensor values are described as "opaque by mfg" in
-the table below and NUT's documentation. This means the value returned
-for the sensor may vary by manufacturer.
+某些诊断传感器的值在下表和 NUT 的文档中被描述为“opaque by mfg”（由制造商定义的不透明值）。
+这意味着传感器返回的值可能因制造商而异。
 {% endnote %}
 
-The following diagnostic sensors may be available:
+以下诊断传感器可能可用：
 
-- **Ambient humidity (%)**\*: Ambient relative humidity
-- **Ambient humidity status**\*: Ambient humidity status relative to the thresholds, with the available states: `good`, `warning-low`, `critical-low`, `warning-high`, and `critical-high`
-- **Ambient temperature (°C)**\*: Ambient temperature
-- **Ambient temperature status**\*: Ambient temperature status relative to the thresholds, with the available states: `good`, `warning-low`, `critical-low`, `warning-high`, and `critical-high`
-- **Apparent power (VA)**: Current value of apparent power
-- **Battery alarm threshold**: Battery alarm threshold
-- **Battery capacity (Ah)**: Battery capacity
-- **Battery chemistry**: Battery chemistry (opaque by mfg)
-- **Battery current (A)**: Battery current
-- **Battery date**: Battery installation or last change date (opaque by mfg)
-- **Battery manuf date**: Battery manufacturing date (opaque by mfg)
-- **Battery runtime (secs)**: Remaining battery runtime as estimated by the device
-- **Battery temperature (°C)**: Battery temperature
-- **Battery voltage (V)**: Battery voltage
-- **Beeper status**: UPS beeper status, with the available states: `enabled`, `disabled`, and `muted`
-- **Efficiency (%)**: Efficiency of the UPS (ratio of output to input current)
-- **External contacts**: UPS external contact sensors (opaque by mfg)
-- **High battery voltage (V)**: Maximum battery voltage (100% charge)
-- **High voltage transfer (V)**: High voltage transfer point
-- **Input L1 current (A)**: Input L1 current
-- **Input L1 line frequency (Hz)**: Input L1 line frequency
-- **Input L1 real power (W)**: Input L1 current sum value of all (ePDU) phases real power
-- **Input L1-N voltage (V)**: Input L1-N voltage
-- **Input L2 current (A)**: Input L2 current
-- **Input L2 line frequency (Hz)**: Input L2 line frequency
-- **Input L2 real power (W)**: Input L2 current sum value of all (ePDU) phases real power
-- **Input L2-N voltage (V)**: Input L2-N voltage
-- **Input L3 current (A)**: Input L3 current
-- **Input L3 line frequency (Hz)**: Input L3 line frequency
-- **Input L3-N voltage (V)**: Input L3-N voltage
-- **Input L3 real power (W)**: Input L3 current sum value of all (ePDU) phases real power
-- **Input bypass L1 current (A)**: Input bypass L1 current
-- **Input bypass L1 real power (W)**: Input bypass L1 value of real power
-- **Input bypass L1-N voltage (V)**: Input bypass L1-N voltage
-- **Input bypass L2 current (A)**: Input bypass L2 current
-- **Input bypass L2 real power (W)**: Input bypass L2 value of real power
-- **Input bypass L2-N voltage (V)**: Input bypass L2-N voltage
-- **Input bypass L3 current (A)**: Input bypass L3 current
-- **Input bypass L3 real power (W)**: Input bypass L3 value of real power
-- **Input bypass L3-N voltage (V)**: Input bypass L3-N voltage
-- **Input bypass current (A)**: Input bypass current
-- **Input bypass frequency (Hz)**: Input bypass line frequency
-- **Input bypass phases**: Input bypass line phases
-- **Input bypass real power (W)**: Input bypass value of real power
-- **Input bypass voltage (V)**: Input bypass voltage
-- **Input current status**: Current status relative to the thresholds, with the available states: `good`, `warning-low`, `critical-low`, `warning-high`, and `critical-high`
-- **Input frequency (Hz)**: Input line frequency
-- **Input frequency status**: Frequency status, with the available states: `good` and `out-of-range`
-- **Input nominal frequency (Hz)**: Nominal input line frequency
-- **Input phases**: Input line phases
-- **Input power (VA)**: Current sum value of all (ePDU) phases apparent power
-- **Input power sensitivity**: Input power sensitivity
-- **Input real power (W)**: Current sum value of all (ePDU) phases real power
-- **Input voltage status**: Status relative to the thresholds
-- **Language**: Language to use on front panel (opaque by mfg)
-- **Load reboot timer (secs)**: Time before the load will be rebooted
-- **Load restart delay (secs)**: Interval to wait before restarting the load
-- **Load shutdown timer (secs)**: Time before the load will be shutdown
-- **Load start timer (secs)**: Time before the load will be started
-- **Low battery runtime (secs)**: Remaining battery runtime when UPS switches to low battery (LB)
-- **Low battery setpoint (%)**: Remaining battery level when UPS switches to low battery (LB)
-- **Low battery voltage (V)**: Minimum battery voltage that triggers FSD status
-- **Low voltage transfer (V)**: Low voltage transfer point
-- **Minimum battery runtime to start (secs)**: Minimum battery runtime for UPS restart after power-off
-- **Minimum battery to start (%)**: Minimum battery level for UPS restart after power-off
-- **Nominal battery voltage (V)**: Nominal battery voltage
-- **Nominal input voltage (V)**: Nominal input voltage
-- **Nominal output current (A)**: Nominal output current
-- **Nominal output frequency (Hz)**: Nominal output frequency
-- **Nominal output power (VA)**: Nominal output apparent power
-- **Nominal output real power (W)**: Nominal output real power
-- **Nominal output voltage (V)**: Nominal output voltage
-- **Nominal power (VA)**: Nominal value of apparent power
-- **Nominal real power (W)**: Nominal value of real power
-- **Number of bad batteries**: Number of bad battery packs
-- **Number of batteries**: Number of internal battery packs
-- **Output L1 current (A)**: Output L1 current
-- **Output L1 power percent (%)**: Output L1 percentage of apparent power relative to maximum load
-- **Output L1 real power (W)**: Output L1 real power
-- **Output L1-N voltage (V)**: Output L1-N voltage
-- **Output L2 current (A)**: Output L2 current
-- **Output L2 power percent (%)**: Output L2 percentage of apparent power relative to maximum load
-- **Output L2 real power (W)**: Output L2 real power
-- **Output L2-N voltage (V)**: Output L2-N voltage
-- **Output L3 current (A)**: Output L3 current
-- **Output L3 power percent (%)**: Output L3 percentage of apparent power relative to maximum load
-- **Output L3 real power (W)**: Output L3 real power
-- **Output L3-N voltage (V)**: Output L3-N voltage
-- **Output apparent power (VA)**: Output apparent power
-- **Output current (A)**: Output current
-- **Output frequency (Hz)**: Output frequency
-- **Output phases**: Output phases
-- **Output real power (W)**: Output real power
-- **Overload setting (%)**: Load when UPS switches to overload condition
-- **Real power (W)**: Current value of real power
-- **Reboot on battery**: UPS coldstarts from battery
-- **Self test date**: Date of last self test (opaque by mfg)
-- **Self test interval (secs)**: Interval between self tests
-- **Self test result**: Results of last self test (opaque by mfg)
-- **Shutdown ability**: Enable or disable UPS shutdown ability
-- **Start on ac**: UPS starts when power is applied or re-applied
-- **Start on battery**: Allow to start UPS from battery
-- **System identifier**: UPS system identifier (opaque by mfg)
-- **Total battery current (A)**: Total battery current
-- **UPS reboot delay (secs)**: Interval to wait before rebooting the UPS
-- **UPS shutdown delay (secs)**: Interval to wait after shutdown with delay command
-- **UPS temperature (°C)**: UPS temperature
-- **UPS type**: UPS type (opaque by mfg)
-- **Voltage transfer reason**: Reason for last transfer to battery (opaque by mfg)
-- **Warning battery setpoint (%)**: Battery level when UPS switches to "Warning" state
-- **Watchdog status**: UPS watchdog status
+- **Ambient humidity (%)**\*：环境相对湿度
+- **Ambient humidity status**\*：相对于阈值的环境湿度状态，可用状态为：`good`、`warning-low`、`critical-low`、`warning-high` 和 `critical-high`
+- **Ambient temperature (°C)**\*：环境温度
+- **Ambient temperature status**\*：相对于阈值的环境温度状态，可用状态为：`good`、`warning-low`、`critical-low`、`warning-high` 和 `critical-high`
+- **Apparent power (VA)**：视在功率的当前值
+- **Battery alarm threshold**：电池报警阈值
+- **Battery capacity (Ah)**：电池容量
+- **Battery chemistry**：电池化学类型（opaque by mfg）
+- **Battery current (A)**：电池电流
+- **Battery date**：电池安装或上次更换日期（opaque by mfg）
+- **Battery manuf date**：电池制造日期（opaque by mfg）
+- **Battery runtime (secs)**：设备估算的剩余电池续航时间
+- **Battery temperature (°C)**：电池温度
+- **Battery voltage (V)**：电池电压
+- **Beeper status**：UPS 蜂鸣器状态，可用状态为：`enabled`、`disabled` 和 `muted`
+- **Efficiency (%)**：UPS 的效率（输出电流与输入电流之比）
+- **External contacts**：UPS 外部接触传感器（opaque by mfg）
+- **High battery voltage (V)**：最大电池电压（100% 电量）
+- **High voltage transfer (V)**：高电压转换点
+- **Input L1 current (A)**：输入 L1 电流
+- **Input L1 line frequency (Hz)**：输入 L1 线路频率
+- **Input L1 real power (W)**：输入 L1 所有（ePDU）相位有功功率的总和值
+- **Input L1-N voltage (V)**：输入 L1-N 电压
+- **Input L2 current (A)**：输入 L2 电流
+- **Input L2 line frequency (Hz)**：输入 L2 线路频率
+- **Input L2 real power (W)**：输入 L2 所有（ePDU）相位有功功率的总和值
+- **Input L2-N voltage (V)**：输入 L2-N 电压
+- **Input L3 current (A)**：输入 L3 电流
+- **Input L3 line frequency (Hz)**：输入 L3 线路频率
+- **Input L3-N voltage (V)**：输入 L3-N 电压
+- **Input L3 real power (W)**：输入 L3 所有（ePDU）相位有功功率的总和值
+- **Input bypass L1 current (A)**：输入旁路 L1 电流
+- **Input bypass L1 real power (W)**：输入旁路 L1 的有功功率值
+- **Input bypass L1-N voltage (V)**：输入旁路 L1-N 电压
+- **Input bypass L2 current (A)**：输入旁路 L2 电流
+- **Input bypass L2 real power (W)**：输入旁路 L2 的有功功率值
+- **Input bypass L2-N voltage (V)**：输入旁路 L2-N 电压
+- **Input bypass L3 current (A)**：输入旁路 L3 电流
+- **Input bypass L3 real power (W)**：输入旁路 L3 的有功功率值
+- **Input bypass L3-N voltage (V)**：输入旁路 L3-N 电压
+- **Input bypass current (A)**：输入旁路电流
+- **Input bypass frequency (Hz)**：输入旁路线路频率
+- **Input bypass phases**：输入旁路线路相位
+- **Input bypass real power (W)**：输入旁路的有功功率值
+- **Input bypass voltage (V)**：输入旁路电压
+- **Input current status**：相对于阈值的电流状态，可用状态为：`good`、`warning-low`、`critical-low`、`warning-high` 和 `critical-high`
+- **Input frequency (Hz)**：输入线路频率
+- **Input frequency status**：频率状态，可用状态为：`good` 和 `out-of-range`
+- **Input nominal frequency (Hz)**：标称输入线路频率
+- **Input phases**：输入线路相位
+- **Input power (VA)**：所有（ePDU）相位视在功率的总和值
+- **Input power sensitivity**：输入电源灵敏度
+- **Input real power (W)**：所有（ePDU）相位有功功率的总和值
+- **Input voltage status**：相对于阈值的状态
+- **Language**：前面板使用的语言（opaque by mfg）
+- **Load reboot timer (secs)**：负载重启前的等待时间
+- **Load restart delay (secs)**：重启负载前的等待间隔
+- **Load shutdown timer (secs)**：负载关闭前的等待时间
+- **Load start timer (secs)**：负载启动前的等待时间
+- **Low battery runtime (secs)**：UPS 切换到低电量（LB）时的剩余电池续航时间
+- **Low battery setpoint (%)**：UPS 切换到低电量（LB）时的剩余电池电量
+- **Low battery voltage (V)**：触发 FSD 状态的最低电池电压
+- **Low voltage transfer (V)**：低电压转换点
+- **Minimum battery runtime to start (secs)**：断电后 UPS 重启所需的最小电池续航时间
+- **Minimum battery to start (%)**：断电后 UPS 重启所需的最小电池电量
+- **Nominal battery voltage (V)**：标称电池电压
+- **Nominal input voltage (V)**：标称输入电压
+- **Nominal output current (A)**：标称输出电流
+- **Nominal output frequency (Hz)**：标称输出频率
+- **Nominal output power (VA)**：标称输出视在功率
+- **Nominal output real power (W)**：标称输出有功功率
+- **Nominal output voltage (V)**：标称输出电压
+- **Nominal power (VA)**：标称视在功率值
+- **Nominal real power (W)**：标称有功功率值
+- **Number of bad batteries**：损坏电池组的数量
+- **Number of batteries**：内部电池组的数量
+- **Output L1 current (A)**：输出 L1 电流
+- **Output L1 power percent (%)**：输出 L1 相对于最大负载的视在功率百分比
+- **Output L1 real power (W)**：输出 L1 有功功率
+- **Output L1-N voltage (V)**：输出 L1-N 电压
+- **Output L2 current (A)**：输出 L2 电流
+- **Output L2 power percent (%)**：输出 L2 相对于最大负载的视在功率百分比
+- **Output L2 real power (W)**：输出 L2 有功功率
+- **Output L2-N voltage (V)**：输出 L2-N 电压
+- **Output L3 current (A)**：输出 L3 电流
+- **Output L3 power percent (%)**：输出 L3 相对于最大负载的视在功率百分比
+- **Output L3 real power (W)**：输出 L3 有功功率
+- **Output L3-N voltage (V)**：输出 L3-N 电压
+- **Output apparent power (VA)**：输出视在功率
+- **Output current (A)**：输出电流
+- **Output frequency (Hz)**：输出频率
+- **Output phases**：输出相位
+- **Output real power (W)**：输出有功功率
+- **Overload setting (%)**：UPS 切换到过载状态时的负载
+- **Real power (W)**：有功功率的当前值
+- **Reboot on battery**：UPS 从电池冷启动
+- **Self test date**：上次自检的日期（opaque by mfg）
+- **Self test interval (secs)**：自检之间的间隔
+- **Self test result**：上次自检的结果（opaque by mfg）
+- **Shutdown ability**：启用或禁用 UPS 的关机能力
+- **Start on ac**：UPS 在通电或重新通电时启动
+- **Start on battery**：允许 UPS 从电池启动
+- **System identifier**：UPS 系统标识符（opaque by mfg）
+- **Total battery current (A)**：电池总电流
+- **UPS reboot delay (secs)**：重启 UPS 前的等待间隔
+- **UPS shutdown delay (secs)**：使用延迟关机命令后关机的等待间隔
+- **UPS temperature (°C)**：UPS 温度
+- **UPS type**：UPS 类型（opaque by mfg）
+- **Voltage transfer reason**：上次转换到电池的原因（opaque by mfg）
+- **Warning battery setpoint (%)**：UPS 切换到“Warning”状态时的电池电量
+- **Watchdog status**：UPS 看门狗状态
 
-The following diagnostic sensors may be available for each
-individually monitored outlet:
+以下诊断传感器可能对每个单独监控的插座可用：
 
-- **Outlet NAME current status**: Current status relative to the thresholds for the named outlet
+- **Outlet NAME current status**：指定插座相对于阈值的电流状态
 
-### Buttons
+### 按钮
 
-This NUT integration will add buttons for NUT server commands
-available for your device.
+此 NUT 集成将为您的设备可用的 NUT 服务器命令添加按钮。
 
-The following buttons are available for each switchable outlet:
+以下按钮对每个可开关的插座可用：
 
-- **Power cycle outlet NAME**: Power cycle the named outlet
+- **Power cycle outlet NAME**：对指定插座执行电源循环
 
-### Switches
+### 开关
 
-This NUT integration will add switches for NUT server commands
-available for your device.
+此 NUT 集成将为您的设备可用的 NUT 服务器命令添加开关。
 
-The following switches are available for each switchable outlet:
+以下开关对每个可开关的插座可用：
 
-- **Power outlet NAME**: Turn power on/off for named outlet
+- **Power outlet NAME**：打开/关闭指定插座的电源
 
-## Data updates
+## 数据更新
 
-The integration uses {% term polling %} to retrieve data from the NUT
-server. The default polling interval is once every 60 seconds. You can
-also [define a custom polling
-interval](/common-tasks/general/#defining-a-custom-polling-interval)
-if needed.
+此集成使用 {% term polling %} 从 NUT
+服务器获取数据。默认轮询间隔为每 60 秒一次。如有需要，您也可以
+[定义自定义轮询
+间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
 
-## NUT device commands
+## NUT 设备命令
 
 {% important %}
-The username and password configured for the device must be granted `instcmds` permissions on the NUT server to use buttons, switches, and device {% term actions %}. These entities and device actions will not be available if user credentials are not specified. See the [NUT server documentation](https://networkupstools.org/documentation.html) for configuration information.
+为使用按钮、开关和设备 {% term actions %}，为设备配置的用户名和密码必须在 NUT 服务器上被授予 `instcmds` 权限。如果未指定用户凭据，这些实体和设备动作将不可用。有关配置信息，请参阅 [NUT 服务器文档](https://networkupstools.org/documentation.html)。
 {% endimportant %}
 
-Home Assistant creates a device action for each supported parameterless NUT [command](https://networkupstools.org/docs/user-manual.chunked/apcs03.html). For supported outlet commands, you can also use the switch entity, the button entity in the UI, or the standard [button press action](/actions/button.press/) in an automation.
+Home Assistant 会为每个受支持的无参数 NUT [命令](https://networkupstools.org/docs/user-manual.chunked/apcs03.html)创建一个设备动作。对于受支持的插座命令，您还可以在 UI 中使用开关实体、按钮实体，或在自动化中使用标准的[按钮按下动作](/actions/button.press/)。
 
-## NUT automation examples
+## NUT 自动化示例
 
-You can use NUT sensors in Home Assistant {% term automations %} to respond to power events, such as a UPS switching to battery or a battery charge dropping below a level you choose. The examples below show the UI steps first, followed by the same automation in YAML.
+您可以在 Home Assistant {% term automations %} 中使用 NUT 传感器来响应电源事件，例如 UPS 切换到电池供电，或电池电量降至您选择的水平以下。以下示例首先展示 UI 操作步骤，随后展示相同的 YAML 自动化。
 
-Before using these examples, make sure the NUT integration is configured and your notification target is available. The examples use `notify.my_device` as the mobile device notification target. Replace it with the notification target you use in your own Home Assistant setup.
+在使用这些示例之前，请确保 NUT 集成已配置，并且您的通知目标可用。这些示例使用 `notify.my_device` 作为移动设备通知目标。请将其替换为您自己的 Home Assistant 设置中使用的通知目标。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the UPS switches to battery
+### 自动化：UPS 切换到电池供电时发送通知
 
-This automation sends a notification when the UPS status sensor changes to **On Battery, Battery Discharging**.
+当 UPS 状态传感器变为 **On Battery, Battery Discharging** 时，此自动化会发送通知。
 
-In the visual automation editor:
+在可视化自动化编辑器中：
 
-- **Trigger**: State changed
-  - **Entity**: UPS status (`sensor.ups_status`)
-  - **To**: `On Battery, Battery Discharging`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: `The UPS lost power and is now on battery.`
+- **触发器**：状态改变
+  - **实体**：UPS 状态（`sensor.ups_status`）
+  - **到**：`On Battery, Battery Discharging`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：`The UPS lost power and is now on battery.`
 
 {% details "YAML example for notifying when the UPS switches to battery" %}
 
@@ -320,18 +306,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when the UPS battery is low
+### 自动化：UPS 电池电量低时发送通知
 
-This automation sends a notification when the UPS battery charge drops below 25 percent.
+当 UPS 电池电量降至 25% 以下时，此自动化会发送通知。
 
-In the automation editor:
+在自动化编辑器中：
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: UPS battery charge (`sensor.ups_battery_charge`)
-  - **Below**: `25`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: `The UPS battery charge is below 25 percent.`
+- **触发器**：数值状态越过阈值
+  - **实体**：UPS 电池电量（`sensor.ups_battery_charge`）
+  - **低于**：`25`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：`The UPS battery charge is below 25 percent.`
 
 {% details "YAML example for notifying when the UPS battery is low" %}
 
@@ -352,28 +338,27 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-Not all NUT functionality is available through this integration. The
-following are known limitations:
+并非所有 NUT 功能都可通过此集成使用。以下是
+已知限制：
 
-- This NUT integration only supports a subset of NUT "variables" and
-"commands".
-- This NUT integration only supports retrieving, but not setting, NUT
-"variables".
-- This NUT integration does not support NUT "commands" that require
-parameters.
+- 此 NUT 集成仅支持 NUT“变量”和
+“命令”的一个子集。
+- 此 NUT 集成仅支持读取，而不支持设置 NUT
+“变量”。
+- 此 NUT 集成不支持需要
+参数的 NUT“命令”。
 
-## Troubleshooting
+## 故障排除
 
-### Using NUT to list all variables
+### 使用 NUT 列出所有变量
 
-The NUT server provides "variables" about your power device. If you
-have command line access to the system running your NUT server, you
-can query NUT directly using the `upsc` command.
+NUT 服务器提供关于您的电源设备的“变量”。如果您
+对运行 NUT 服务器的系统有命令行访问权限，您
+可以使用 `upsc` 命令直接查询 NUT。
 
-Below is an example where the NUT server is configured with a device
-named `my_ups`:
+以下示例中，NUT 服务器配置了一个名为 `my_ups` 的设备：
 
 ```shell
 $ upsc my_ups
@@ -412,15 +397,13 @@ output.voltage: 121.50
 output.voltage.nominal: 120
 ```
 
-### Using NUT to list all commands
+### 使用 NUT 列出所有命令
 
-The NUT server provides commands for controlling your power device. If
-you have command line access to the system running your NUT server,
-you can query NUT directly for the available remote commands using
-`upscmd -l`.
+NUT 服务器提供用于控制您的电源设备的命令。如果您
+对运行 NUT 服务器的系统有命令行访问权限，您
+可以使用 `upscmd -l` 直接查询 NUT 以获取可用的远程命令。
 
-Below is an example where the NUT server is configured with a device
-named `my_ups`:
+以下示例中，NUT 服务器配置了一个名为 `my_ups` 的设备：
 
 ```bash
 $ upscmd -l my_ups
@@ -431,13 +414,13 @@ test.battery.start.quick - Start a quick battery test
 test.battery.stop - Stop the battery test
 ```
 
-### User credentials and permissions
+### 用户凭据和权限
 
-To execute device actions through the NUT integration, you must specify user credentials in the configuration. These credentials are stored in the `upsd.users` file, part of the NUT server configuration. This file defines the usernames, passwords, and permissions for users accessing the UPS devices.
+要通过 NUT 集成执行设备动作，您必须在配置中指定用户凭据。这些凭据存储在 `upsd.users` 文件中，该文件是 NUT 服务器配置的一部分。此文件定义了访问 UPS 设备的用户的用户名、密码和权限。
 
-No actions will be available if no user credentials are specified for a given device.
+如果未为给定设备指定用户凭据，则不会有任何动作可用。
 
-Ensure the user you specify has the required permissions to execute the desired commands. Here's an example of a user with command permissions in the `upsd.users` file:
+请确保您指定的用户具有执行所需命令的必要权限。以下是 `upsd.users` 文件中具有命令权限的用户示例：
 
 ```text
 [my_user]
@@ -446,13 +429,13 @@ Ensure the user you specify has the required permissions to execute the desired 
     instcmds = ALL
 ```
 
-In this example, the user `my_user` has permission to execute all commands (`instcmds = ALL`).
+在此示例中，用户 `my_user` 有权执行所有命令（`instcmds = ALL`）。
 
-Home Assistant cannot determine whether a user can access a specific action without executing it. If you attempt to perform an action for which the user does not have permission, an exception will be thrown at runtime.
+Home Assistant 无法在不执行动作的情况下判断用户是否可以访问某个特定动作。如果您尝试执行用户没有权限执行的动作，将在运行时抛出异常。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps
-are required.
+此集成遵循标准的集成移除流程。无需
+额外步骤。
 
 {% include integrations/remove_device_service.md %}

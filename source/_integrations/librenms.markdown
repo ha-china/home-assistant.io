@@ -1,61 +1,61 @@
 ---
-description: Instructions on how to integrate a LibreNMS instance into Home Assistant.
+description: 将 LibreNMS 实例集成到 Home Assistant 的说明。
 ha_release: 2026.9
 ha_domain: librenms
 ---
 
-This {% term integration %} allows you to add a [LibreNMS](https://www.librenms.org/) instance to Home Assistant.
+此{% term integration %}允许您将 [LibreNMS](https://www.librenms.org/) 实例添加到 Home Assistant。
 
-## Prerequisites
+## 前提条件
 
-You need to [obtain an API key (token)](https://docs.librenms.org/API/#tokens) for your LibreNMS instance.
+您需要为您的 LibreNMS 实例[获取 API 密钥（token）](https://docs.librenms.org/API/#tokens)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "The URL of your LibreNMS instance. For example `https://librenms.example.com`."
+  description: "您的 LibreNMS 实例的 URL。例如 `https://librenms.example.com`。"
 API key:
-  description: "API key of your user account to connect to your LibreNMS instance."
+  description: "用于连接到您的 LibreNMS 实例的用户账户的 API 密钥。"
 Verify SSL certificate:
-  description: "Whether to verify the SSL certificate when SSL encryption is used to connect to your LibreNMS instance."
+  description: "当使用 SSL 加密连接到您的 LibreNMS 实例时，是否验证 SSL 证书。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration polls data every 60 seconds.
+该集成每 60 秒轮询一次数据。
 
-## Binary sensors
+## 二进制传感器
 
-The following {% term "binary sensor" %} entities are created.
+将创建以下{% term "binary sensor" %}实体（entity）。
 
-| Entity | Description | Default enabled |
+| 实体 | 描述 | 默认启用 |
 | --- | --- | --- |
-| **Status** | Shows the status if the device is connected or not | ✅ |
+| **Status** | 显示设备是否已连接的状态 | ✅ |
 
-## Sensors
+## 传感器
 
-The following {% term sensor %} entities are created.
+将创建以下{% term sensor %}实体。
 
-| Entity | Description | Default enabled |
+| 实体 | 描述 | 默认启用 |
 | --- | --- | --- |
-| **Database version** | Shows the version of the database used by the LibreNMS instance | ❌ |
-| **NetSNMP version** | Shows the version of the NetSNMP client used by the LibreNMS instance | ❌ |
-| **PHP version** | Shows the version of the PHP used by the LibreNMS instance | ❌ |
-| **RRDTool version** | Shows the version of the RRDTool used by the LibreNMS instance | ❌ |
-| **Python version** | Shows the version of the Python used by the LibreNMS instance | ❌ |
-| **Total device count** | Shows the total count of by the LibreNMS instance monitored devices | ✅ |
+| **Database version** | 显示 LibreNMS 实例所使用的数据库版本 | ❌ |
+| **NetSNMP version** | 显示 LibreNMS 实例所使用的 NetSNMP 客户端版本 | ❌ |
+| **PHP version** | 显示 LibreNMS 实例所使用的 PHP 版本 | ❌ |
+| **RRDTool version** | 显示 LibreNMS 实例所使用的 RRDTool 版本 | ❌ |
+| **Python version** | 显示 LibreNMS 实例所使用的 Python 版本 | ❌ |
+| **Total device count** | 显示 LibreNMS 实例监控的设备总数 | ✅ |
 
-## Troubleshooting
+## 故障排除
 
-When reporting an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and once the issue recurs, disable debug logging again (the debug log download starts automatically). If possible, also download the [diagnostics](/integrations/diagnostics/) data, and include both the debug log and diagnostics data with your issue report.
+在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，待问题再次出现后，再次禁用调试日志（调试日志将自动开始下载）。如果可能，还请下载[诊断](/integrations/diagnostics/)数据，并在您的问题报告中同时附上调试日志和诊断数据。
 
-## Known limitations
+## 已知限制
 
-There are no known limitations.
+没有已知的限制。
 
-## Remove the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer use the API key, you can remove it from your LibreNMS instance.
+如果您不再使用该 API 密钥，可以从您的 LibreNMS 实例中将其删除。

@@ -1,23 +1,23 @@
 ---
-title: "Set vacuum cleaner fan speed"
+title: "设置吸尘器风速"
 action: vacuum.set_fan_speed
 domain: vacuum
-description: "Sets the fan/power level for cleaning."
+description: "设置清扫时的风速/吸力级别。"
 ---
 
-The **Set vacuum cleaner fan speed** action changes the fan or suction power level of the vacuum while running or before cleaning starts.
+**设置吸尘器风速**动作可在吸尘器运行时或清扫开始前更改其风速或吸力级别。
 
-Use it when you want stronger suction for dirtier rooms, a quieter mode during the evening, or different cleaning intensity for different schedules.
+当您想为较脏的房间使用更强吸力、在晚间使用更安静的模式，或为不同的日程安排使用不同的清扫强度时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open or create an automation.
-3. Add an action and search for **Set vacuum cleaner fan speed**.
-4. Choose the target vacuum, then select or enter the desired fan speed/power.
-5. Save the automation.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开或创建一个自动化。
+3. 添加一个动作并搜索 **Set vacuum cleaner fan speed**。
+4. 选择目标吸尘器，然后选择或输入所需的风速/吸力。
+5. 保存自动化。
 
 {% include actions/yaml_header.md %}
 
@@ -30,11 +30,11 @@ action: |
     fan_speed: turbo
 {% endexample %}
 
-This sets `vacuum.cleaner` to `turbo`.
+这会将 `vacuum.cleaner` 设置为 `turbo`。
 
-The `fan_speed` value (label or number) is platform-dependent. Allowed values are typically found in your vacuum's manual or entity attributes.
+`fan_speed` 的值（标签或数字）取决于平台。允许的值通常可以在吸尘器的说明书或实体（entity）属性中找到。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target:
@@ -49,22 +49,22 @@ fan_speed:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Some platforms use named speeds; others use numeric values.
+- 有些平台使用命名的速度；有些则使用数值。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: use turbo mode for weekday cleaning
+### 自动化：工作日清扫时使用强力模式
 
-Before the weekday cleaning run starts, this automation sets the vacuum to a stronger fan speed so it can do a deeper clean while the house is empty.
+在工作日清扫开始前，此自动化会将吸尘器设置为更强的风速，以便在房屋无人时进行更深入的清洁。
 
-- **Trigger**: Time: 09:00
-- **Action**: Set fan speed
-  - **Target**: Main vacuum
-  - **Fan speed**: turbo
+- **触发器**：时间：09:00
+- **动作**：设置风速
+  - **目标**：主吸尘器
+  - **风速**：turbo
 
 {% details "YAML example for increasing vacuum suction before cleaning" %}
 

@@ -1,52 +1,52 @@
 ---
-title: "Issue Zigbee group command"
+title: "发送 Zigbee 组命令"
 action: zha.issue_zigbee_group_command
 domain: zha
-description: "Sends a command to a Zigbee cluster on a group of devices."
+description: "向一组设备上的 Zigbee 簇发送命令。"
 related_actions:
   - zha.issue_zigbee_cluster_command
   - zha.set_zigbee_cluster_attribute
 ---
 
-Use this action to send a command to a Zigbee cluster on a whole Zigbee group at once. This is a low-level tool that lets you control all members of a group with a single command, instead of addressing each device individually. You need to know the group's address, the cluster, and the command you want to send.
+使用此动作可以一次性向整个 Zigbee 组上的 Zigbee 簇发送命令。这是一个底层工具，让你可以用一条命令控制组内的所有成员，而无需逐个寻址每台设备。你需要知道组的地址、簇以及要发送的命令。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To issue a group command from an automation or a script:
+要从自动化或脚本中发送组命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Zigbee Home Automation: Issue Zigbee group command**.
-6. Fill in the group, cluster, command, and any arguments.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Zigbee Home Automation: Issue Zigbee group command**。
+6. 填写组、簇、命令以及任何参数。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Group:
-  description: The hexadecimal address of the group to send the command to.
+  description: 要向其发送命令的组的十六进制地址。
 Cluster ID:
-  description: The cluster to send the command to.
+  description: 要向其发送命令的簇。
 Cluster type:
-  description: Whether the cluster is an input (server) or output (client) cluster. Defaults to input.
+  description: 该簇是输入（服务器）簇还是输出（客户端）簇。默认为输入。
   required: false
 Command:
-  description: The ID of the command to send.
+  description: 要发送的命令的 ID。
 Args:
-  description: The arguments to pass to the command, as a list.
+  description: 要传递给命令的参数，以列表形式。
   required: false
 Manufacturer:
-  description: The manufacturer code to use for the command. Use -1 to force no manufacturer code.
+  description: 用于该命令的制造商代码。使用 -1 可强制不使用制造商代码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.issue_zigbee_group_command`. A basic example looks like this:
+在 YAML 中，此动作写作 `zha.issue_zigbee_group_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -57,41 +57,41 @@ action: |
     command: 1
 {% endexample %}
 
-This sends the on command of the on/off cluster to every device in the group.
+这会向组内的每台设备发送开/关簇的开命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 group:
-  description: The hexadecimal address of the group to send the command to.
+  description: 要向其发送命令的组的十六进制地址。
   required: true
   type: string
 cluster_id:
-  description: The cluster to send the command to.
+  description: 要向其发送命令的簇。
   required: true
   type: integer
 cluster_type:
-  description: Whether the cluster is an input (server) or output (client) cluster, set as `in` or `out`. Defaults to `in`.
+  description: 该簇是输入（服务器）簇还是输出（客户端）簇，设置为 `in` 或 `out`。默认为 `in`。
   required: false
   type: string
 command:
-  description: The ID of the command to send.
+  description: 要发送的命令的 ID。
   required: true
   type: integer
 args:
-  description: The arguments to pass to the command, as a list.
+  description: 要传递给命令的参数，以列表形式。
   required: false
   type: list
 manufacturer:
-  description: The manufacturer code to use for the command. Use -1 to force no manufacturer code.
+  description: 用于该命令的制造商代码。使用 -1 可强制不使用制造商代码。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The group must already exist. You can create Zigbee groups on the ZHA configuration page.
-- Cluster and command IDs are specific to the device type behind the group.
+- 该组必须已经存在。你可以在 ZHA 配置页面上创建 Zigbee 组。
+- 簇和命令的 ID 取决于组背后的设备类型。
 
 {% include actions/stuck.md %}
 

@@ -1,109 +1,109 @@
 ---
-description: Instructions on how to integrate Netatmo integration into Home Assistant.
+description: 将 Netatmo 集成接入 Home Assistant 的说明。
 ha_release: '0.20'
 ha_domain: netatmo
 ---
 
-[Netatmo](https://www.netatmo.com/) is a smart home brand from the Legrand group that makes connected devices for the home, including weather stations, indoor and outdoor cameras, video doorbells, smart thermostats and radiator valves, air quality monitors, and Legrand and BTicino electrical products such as switches, dimmers, and power plugs.
+[Netatmo](https://www.netatmo.com/) 是 Legrand 集团旗下的智能家居品牌，生产家用互联设备，包括气象站、室内外摄像头、可视门铃、智能恒温器和暖气阀、空气质量监测仪，以及 Legrand 和 BTicino 的电气产品，如开关、调光器和电源插头。
 
-The **Netatmo** {% term integration %} connects these devices to Home Assistant, so you can monitor and control your Netatmo products alongside the rest of your smart home. It communicates with Netatmo's cloud service, so an active internet connection and a Netatmo account are required.
+**Netatmo** {% term integration %} 将这些设备连接到 Home Assistant，让您可以将 Netatmo 产品与智能家居的其他部分一起监控和控制。它与 Netatmo 的云服务通信，因此需要有效的互联网连接和 Netatmo 账户。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Camera](#camera)
-- [Climate](#climate)
-- [Cover](#cover)
-- [Fan](#fan)
-- [Light](#light)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Webhook Events](#webhook-events)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [摄像头](#camera)
+- [温控](#climate)
+- [卷帘](#cover)
+- [风扇](#fan)
+- [灯](#light)
+- [传感器](#sensor)
+- [开关](#switch)
+- [Webhook 事件](#webhook-events)
 
-## Prerequisites
+## 前提条件
 
-Before you set up the integration, make sure you have the following:
+在设置该集成之前，请确保您具备以下条件：
 
-- A Netatmo account. If you don't have one yet, create one in the Netatmo app or on the [Netatmo website](https://www.netatmo.com/) and add your devices there first.
-- At least one Netatmo device set up and working in the Netatmo app.
-- An active internet connection. The integration talks to Netatmo's cloud service, so your devices need to be reachable through your Netatmo account.
+- 一个 Netatmo 账户。如果您还没有，请在 Netatmo 应用或 [Netatmo 网站](https://www.netatmo.com/)上创建一个，并先在其中添加您的设备。
+- 至少一台已在 Netatmo 应用中设置并正常工作的 Netatmo 设备。
+- 有效的互联网连接。该集成与 Netatmo 的云服务通信，因此您的设备需要能够通过您的 Netatmo 账户访问。
 
-To receive instant updates through [webhook events](#webhook-events), your Home Assistant instance needs to be reachable from the internet. This is optional, but recommended for the best responsiveness. See [Webhook Events](#webhook-events) for setup requirements and limitations.
+要通过 [webhook 事件](#webhook-events)接收即时更新，您的 Home Assistant 实例需要能够从互联网访问。这是可选的，但为了获得最佳响应速度，建议进行此设置。有关设置要求和限制，请参阅 [Webhook 事件](#webhook-events)。
 
 {% include integrations/config_flow.md %}
 
-### Extra configuration of the integration
+### 集成的额外配置
 
-Configuration of Netatmo public weather stations is offered from the front end. Enter the Netatmo integration and press the "CONFIGURE", then set "Area name" for new area.
+Netatmo 公共气象站的配置可从前端进行。进入 Netatmo 集成并按下“CONFIGURE”，然后为新区域设置“Area name”。
 
-In the dialog, it is possible to create, edit and remove public weather sensors. For each area a unique name has to be set along with an area to be covered and whether to display average, maximum or minimum values.
+在对话框中，可以创建、编辑和删除公共天气传感器。每个区域必须设置一个唯一的名称，以及要覆盖的区域，以及是否显示平均值、最大值或最小值。
 
-To edit an existing area, enter its name and follow the dialog.
+要编辑现有区域，请输入其名称并按照对话框操作。
 
-By default, the opening entity *device class* (e.g. `door`, `window`) shows up as best match to Netatmo configuration. You can manually change its icon (e.g. `mdi:cupboard` for `furniture`) to better match the real appliance when no matching device class in Home Assistant.
+默认情况下，开合实体（entity）的 *device class*（例如 `door`、`window`）会显示为与 Netatmo 配置最匹配的选项。当 Home Assistant 中没有匹配的设备类别时，您可以手动更改其图标（例如为 `furniture` 使用 `mdi:cupboard`），以更好地匹配实际设备。
 
-## Binary sensor
+## 二进制传感器
 
-The binary sensor platform shows connectivity entities for the [Netatmo Smart Home Weather Station](https://www.netatmo.com/smart-weather-station).
-It also exposes [Netatmo Smart Door and Window Sensors](https://www.netatmo.com/smart-door-and-window-sensors) as *opening* binary sensors (open/closed) and provides additional connectivity entity.
+二进制传感器平台显示 [Netatmo 智能家居气象站](https://www.netatmo.com/smart-weather-station)的连接实体。
+它还将 [Netatmo 智能门窗传感器](https://www.netatmo.com/smart-door-and-window-sensors)暴露为 *开合*（opening）二进制传感器（打开/关闭），并提供额外的连接实体。
 
-## Button
+## 按钮
 
-The `netatmo` button sensor platform provides support for moving compatible shutters to a preferred position.
-Not all covers support this functionality, and we cannot automatically determine the capability, so these entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+`netatmo` 按钮平台支持将兼容的卷帘移动到首选位置。
+并非所有卷帘都支持此功能，我们无法自动判断该能力，因此这些实体[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## Camera
+## 摄像头
 
-The `netatmo` camera platform is consuming the information provided by a [Netatmo Smart Indoor](https://www.netatmo.com/smart-indoor-camera), [Outdoor](https://www.netatmo.com/smart-outdoor-camera) and [Netatmo Smart Video Doorbell](https://www.netatmo.com/smart-video-doorbell) camera. This integration allows you to view the current live stream created by the camera (exception: video doorbell).
+`netatmo` 摄像头平台使用 [Netatmo 智能室内摄像头](https://www.netatmo.com/smart-indoor-camera)、[室外摄像头](https://www.netatmo.com/smart-outdoor-camera)和 [Netatmo 智能可视门铃](https://www.netatmo.com/smart-video-doorbell)提供的信息。该集成允许您查看摄像头创建的当前实时画面（例外：可视门铃）。
 
-The doorbell is currently not supported with the Home Assistant Link mode (configured in the integration). Please use a [Netatmo dev account](#development--testing-with-your-own-client-id). Note that: if you have already created the Netatmo integration, you must remove it and configure it with the Netatmo dev account as explained in the previous link. Then you will see a Smart Doorbell device with a camera sensor.
+门铃目前不支持 Home Assistant Link 模式（在集成中配置）。请使用 [Netatmo 开发者账户](#development--testing-with-your-own-client-id)。请注意：如果您已经创建了 Netatmo 集成，则必须按照上一个链接中的说明将其删除，并使用 Netatmo 开发者账户重新配置。之后您将看到一个带有摄像头传感器的智能门铃设备。
 
-## Climate
+## 温控
 
-The `netatmo` thermostat platform is consuming the information provided by a [Netatmo Smart Thermostat](https://www.netatmo.com/product/energy/thermostat), [Smart Modulating Thermostat](https://www.netatmo.com/smart-modulating-thermostat) and [Netatmo Smart Radiator Valve](https://www.netatmo.com/additional-smart-radiator-valve). This integration allows you to view the current temperature and control the setpoint.
+`netatmo` 温控器平台使用 [Netatmo 智能恒温器](https://www.netatmo.com/product/energy/thermostat)、[智能调节恒温器](https://www.netatmo.com/smart-modulating-thermostat)和 [Netatmo 智能暖气阀](https://www.netatmo.com/additional-smart-radiator-valve)提供的信息。该集成允许您查看当前温度并控制设定点。
 
-## Cover
+## 卷帘
 
-The `netatmo` cover platform provides support for Bubendorff shutters. 
+`netatmo` 卷帘平台支持 Bubendorff 卷帘。
 
-## Fan
+## 风扇
 
-The `netatmo` fan platform provides support for Legrand centralized ventilation control.
+`netatmo` 风扇平台支持 Legrand 集中通风控制。
 
-## Light
+## 灯
 
-The `netatmo` light platform is consuming information provided by a [Netatmo Smart Outdoor](https://www.netatmo.com/smart-outdoor-camera) camera and requires an active webhook. This integration allows you to turn on/off the flood lights.
-It further provides support for Legrand/BTicino dimmers.
+`netatmo` 灯平台使用 [Netatmo 智能室外摄像头](https://www.netatmo.com/smart-outdoor-camera)提供的信息，并且需要有效的 webhook。该集成允许您打开/关闭泛光灯。
+它还支持 Legrand/BTicino 调光器。
 
-## Sensor
+## 传感器
 
-The `netatmo` sensor platform is consuming the information provided by a [Netatmo Smart Home Weather Station](https://www.netatmo.com/smart-weather-station) a
-[Netatmo Smart Indoor Air Quality Monitor](https://www.netatmo.com/smart-indoor-air-quality-monitor) device or [Netatmo Public Weather Stations](https://weathermap.netatmo.com/).
+`netatmo` 传感器平台使用 [Netatmo 智能家居气象站](https://www.netatmo.com/smart-weather-station)、
+[Netatmo 智能室内空气质量监测仪](https://www.netatmo.com/smart-indoor-air-quality-monitor)设备或 [Netatmo 公共气象站](https://weathermap.netatmo.com/)提供的信息。
 
-## Switch
+## 开关
 
-The `netatmo` switch platform provides support for Legrand/BTicino switches and power plugs.
+`netatmo` 开关平台支持 Legrand/BTicino 开关和电源插头。
 
 {% include integrations/actions.md %}
 
-## Webhook Events
+## Webhook 事件
 
-The Netatmo backend sends instant events to Home Assistant by using webhooks which unlocks improved responsiveness of most devices with the exception of [Netatmo Smart Home Weather Station](https://www.netatmo.com/smart-weather-station),
-[Netatmo Smart Indoor Air Quality Monitor](https://www.netatmo.com/smart-indoor-air-quality-monitor) or [Netatmo Public Weather Stations](https://weathermap.netatmo.com/).
+Netatmo 后端通过 webhook 向 Home Assistant 发送即时事件，从而提升大多数设备的响应速度，但 [Netatmo 智能家居气象站](https://www.netatmo.com/smart-weather-station)、
+[Netatmo 智能室内空气质量监测仪](https://www.netatmo.com/smart-indoor-air-quality-monitor)或 [Netatmo 公共气象站](https://weathermap.netatmo.com/)除外。
 
 {% warning %}
-Netatmo webhook events have known issues with Home Assistant Link.
-It is therefore recommended to use [an individual development account](#development--testing-with-your-own-client-id).
+Netatmo webhook 事件在 Home Assistant Link 下存在已知问题。
+因此建议使用[独立的开发者账户](#development--testing-with-your-own-client-id)。
 {% endwarning %}
 
-To be able to receive events from [Netatmo](https://www.netatmo.com/), your Home Assistant instance needs to be accessible from the web over port `443`. To achieve this you can either use your Nabu Casa account or for example Duck DNS ([Home Assistant instructions](/addons/duckdns/)). You also need to have the external URL configured in the Home Assistant [configuration](/integrations/homeassistant/#allowlist_external_urls).
+为了能够接收来自 [Netatmo](https://www.netatmo.com/) 的事件，您的 Home Assistant 实例需要能够通过端口 `443` 从网络访问。为此，您可以使用您的 Nabu Casa 账户，或例如 Duck DNS（[Home Assistant 说明](/addons/duckdns/)）。您还需要在 Home Assistant [配置](/integrations/homeassistant/#allowlist_external_urls)中设置外部 URL。
 
-Events coming in from Netatmo will be available as an event in Home Assistant and are fired as `netatmo_event`, along with their data. You can use these events to trigger automations.
+来自 Netatmo 的事件将作为事件在 Home Assistant 中可用，并以 `netatmo_event` 触发，同时附带其数据。您可以使用这些事件来触发自动化。
 
-You can find the available event types at the [official Netatmo API documentation](https://dev.netatmo.com/apidocumentation/security#events).
+您可以在 [Netatmo 官方 API 文档](https://dev.netatmo.com/apidocumentation/security#events)中找到可用的事件类型。
 
-Example:
+示例：
 
 ```yaml
 # Example automation for webhooks based Netatmo events
@@ -117,7 +117,7 @@ Example:
       entity_id: counter.event_counter
 ```
 
-Example:
+示例：
 
 ```yaml
 # Example automation for Netatmo Welcome
@@ -137,7 +137,7 @@ Example:
         title: "Netatmo event"
 ```
 
-Example:
+示例：
 
 ```yaml
 # Example automation for Netatmo Presence
@@ -157,7 +157,7 @@ Example:
         title: Netatmo event
 ```
 
-Example:
+示例：
 
 ```yaml
 # Example automation
@@ -184,61 +184,60 @@ Example:
         title: "Netatmo event"
 ```
 
-## Device triggers
+## 设备触发器
 
-In addition to the raw [webhook events](#webhook-events), the Netatmo integration provides device triggers that you can select in the automation editor.
-Go to {% my automations title="**Settings** > **Automations & scenes**" %}, create or open an automation, then select **Add trigger** > **Device**.
-These triggers wrap the underlying `netatmo_event` types for supported devices.
+除了原始的 [webhook 事件](#webhook-events)之外，Netatmo 集成还提供可在自动化编辑器中选择的设备触发器。
+前往 {% my automations title="**Settings** > **Automations & scenes**" %}，创建或打开一个自动化，然后选择 **Add trigger** > **Device**。
+这些触发器封装了受支持设备的底层 `netatmo_event` 类型。
 
-The following device triggers are available:
+以下设备触发器可用：
 
 - **Smart Indoor Camera**
-  - Detected movement
-  - Detected a person
-  - Detected a person has left
-  - Detected an alarm
+  - 检测到移动
+  - 检测到人
+  - 检测到有人离开
+  - 检测到警报
 - **Smart Outdoor Camera**
-  - Detected an outdoor event
-  - Detected a human
-  - Detected an animal
-  - Detected a vehicle
-- **Smart Thermostat** and **Smart Valve**
-  - Target temperature set manually
-  - Has resumed its schedule
-  - Switched to "{subtype}" (subtype: Schedule, Frost guard, or Away)
+  - 检测到室外事件
+  - 检测到人
+  - 检测到动物
+  - 检测到车辆
+- **Smart Thermostat** 和 **Smart Valve**
+  - 手动设置了目标温度
+  - 已恢复其日程
+  - 切换到“{subtype}”（subtype：Schedule、Frost guard 或 Away）
 
-## Development / Testing with your own client ID
+## 使用您自己的客户端 ID 进行开发/测试
 
-To enable the Netatmo integration with your own development credentials, you have
-to declare a new application in the [Netatmo Developer Page](https://dev.netatmo.com/).
+要使用您自己的开发凭据启用 Netatmo 集成，您必须在 [Netatmo 开发者页面](https://dev.netatmo.com/)上声明一个新应用。
 
-Sign in using your username and password from your regular Netatmo account.
+使用您常规 Netatmo 账户的用户名和密码登录。
 
 {% important %}
-In your Netatmo Application configuration, do not enter a 'redirect URI' or a 'webhook URI'.  The 'webhook URI' is automatically registered by this integration based on the external URL configured in the Home Assistant [configuration](/integrations/homeassistant/#editing-the-general-settings-in-yaml).
+在您的 Netatmo 应用配置中，不要输入“redirect URI”或“webhook URI”。“webhook URI”会由该集成根据 Home Assistant [配置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)中设置的外部 URL 自动注册。
 {% endimportant %}
 
-See [Application Credentials](/integrations/application_credentials) for instructions on how to configure your *Client ID* and *Client Secret*, then enable Netatmo through the integrations page.
+有关如何配置 *Client ID* 和 *Client Secret* 的说明，请参阅[应用凭据](/integrations/application_credentials)，然后通过集成页面启用 Netatmo。
 
-Menu: **Settings** > **Devices & services**.
+菜单：**Settings** > **Devices & services**。
 
-Click on the `+` sign to add an integration and click on **Netatmo**.
-After completing the configuration flow, the Netatmo integration will be available.
+点击 `+` 号添加集成，然后点击 **Netatmo**。
+完成配置流程后，Netatmo 集成即可使用。
 
-During the process you have to choose the new Application Credentials name.
+在此过程中，您需要选择新的应用凭据名称。
 
-## Troubleshooting
+## 故障排除
 
-### Receiving events
+### 接收事件
 
-To confirm your Home Assistant instance is receiving events via webhooks, you can listen to `netatmo_event` in {% my tools_events title="**Settings** > **Tools** > **Events**" %}.
+要确认您的 Home Assistant 实例正在通过 webhook 接收事件，您可以在 {% my tools_events title="**Settings** > **Tools** > **Events**" %} 中监听 `netatmo_event`。
 
-### Light
+### 灯
 
-If the lights show as unavailable, the webhook has likely been banned by Netatmo. To resolve this, go to the [Netatmo Developer Page](https://dev.netatmo.com/) to unban your webhook, and then reload the integration.
+如果灯显示为不可用，则 webhook 很可能已被 Netatmo 封禁。要解决此问题，请前往 [Netatmo 开发者页面](https://dev.netatmo.com/)解封您的 webhook，然后重新加载该集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+该集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

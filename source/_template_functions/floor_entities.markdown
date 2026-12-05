@@ -1,7 +1,7 @@
 ---
-title: "Get entities on a floor: floor_entities"
+title: "获取楼层上的实体：floor_entities"
 function_name: "floor_entities"
-description: "Returns a list of entity IDs for all entities on a given floor."
+description: "返回指定楼层上所有实体的实体 ID 列表。"
 available_as:
   - function
   - filter
@@ -17,12 +17,12 @@ related_functions:
   - area_entities
 ---
 
-The `floor_entities` template function returns a list of {% term entity %} IDs for all entities on a given {% term floor %}. You can specify the floor by its name (like _"Ground Floor"_) or by its internal ID. It gathers entities from every {% term area %} assigned to that floor, giving you a single flat list.
+`floor_entities` 模板函数返回指定 {% term floor %} 上所有 {% term entity %} 的 ID 列表。你可以通过楼层的名称（例如 _"Ground Floor"_）或其内部 ID 来指定楼层。它会收集分配给该楼层的每个 {% term area %} 中的实体，并为你提供一个单一的扁平列表。
 
-This is useful when you want to work with all entities across an entire floor at once, without having to loop through each area individually. For example, you could turn off every light on the upstairs floor at bedtime, count how many {% term sensors %} are active on the ground floor, or check if any window on a particular floor is open. As you add or remove {% term devices %} and areas from a floor in Home Assistant, the list automatically updates, so your {% term automations %} and {% term templates %} always stay in sync.
+当你希望一次处理整个楼层中的所有实体，而不必逐个区域循环时，这会很有用。例如，你可以在就寝时关闭楼上楼层的所有灯光，统计一楼有多少个 {% term sensors %} 处于活动状态，或者检查某个楼层上是否有任何窗户打开。当你在 Home Assistant 中向楼层添加或移除 {% term devices %} 和区域时，该列表会自动更新，因此你的 {% term automations %} 和 {% term templates %} 始终保持同步。
 
 {% tip %}
-Automation actions can target an entire floor through the visual editor, no template needed. Reach for `floor_entities()` when you need to loop over or filter the entities inside a template expression.
+自动化动作可以通过可视化编辑器以整个楼层为目标，无需模板。当你需要在模板表达式中循环遍历或筛选实体时，请使用 `floor_entities()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -38,7 +38,6 @@ output: |
     "sensor.kitchen_humidity",
     "light.hallway",
   ]
-
 ---
 filter: '{{ "Ground Floor" | floor_entities }}'
 type: list
@@ -60,30 +59,30 @@ floor_entities(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可提供给此函数。
 
 {% function_parameters %}
 floor_id_or_name:
   description: >
-    The name or ID of the floor. You can find floor IDs in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+    楼层的名称或 ID。你可以在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 中找到楼层 ID。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Entities without an area (or whose area is not assigned to a floor) are not included.
-- The result aggregates entities across every area on the floor, including entities inherited from devices in those areas.
+- 没有区域的实体（或其区域未分配到楼层）不会包含在内。
+- 结果会汇总该楼层上每个区域中的实体，包括从这些区域中的设备继承的实体。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count the lights that are on across a floor
+### 统计楼层中处于开启状态的灯光数量
 
-Want to know how many lights are currently on across an entire floor? This filters the floor's entities down to lights and counts the ones that are on.
+想要知道整个楼层当前有多少盏灯处于开启状态？此示例会将楼层中的实体筛选为灯光，并统计处于开启状态的数量。
 
 {% example %}
 template: |
@@ -98,9 +97,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### Check if any window is open on a floor
+### 检查楼层上是否有窗户打开
 
-This checks whether any window sensor on the first floor is currently open. Useful as a {% term condition %} in automations, for example to prevent turning on the heating if a window is open upstairs.
+此示例检查一楼是否有任何窗户传感器当前处于打开状态。它可用作自动化中的 {% term condition %}，例如，当楼上窗户打开时阻止开启供暖。
 
 {% example %}
 template: |
@@ -115,9 +114,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Turn off all lights on a floor
+### 关闭楼层上的所有灯光
 
-Use `floor_entities` in an {% term automation %} action to turn off every light on a given floor. This is handy for a "goodnight" routine that shuts down an entire floor.
+在 {% term automation %} 动作中使用 `floor_entities` 来关闭指定楼层上的所有灯光。这对于会关闭整个楼层的"晚安"例程非常方便。
 
 {% example %}
 action: |

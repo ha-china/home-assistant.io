@@ -1,17 +1,17 @@
 ---
-description: Keep your computer registered with the NO-IP.com dynamic DNS.
+description: 让你的计算机在 NO-IP.com 动态 DNS 中保持注册。
 ha_release: 0.57
 ha_domain: no_ip
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-With the **No-IP.com** {% term integration %} you can keep your current IP address in sync with your [NO-IP.com](https://www.noip.com)  hostname or domain.  
+通过 **No-IP.com** {% term integration %}，你可以将当前的 IP 地址与你的 [NO-IP.com](https://www.noip.com) 主机名或域名保持同步。
 
-Note that it does not confirm your hostname (as is required periodically for free domain names); you will still need to do that manually.
+请注意，它不会确认你的主机名（免费域名需要定期确认）；你仍需手动完成此操作。
 
-To use the {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用该 {% term integration %}，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,19 +24,19 @@ no_ip:
 
 {% configuration %}
   domain:
-    description: Your fully qualified domain name (FQDN).
+    description: 你的完全限定域名（FQDN）。
     required: true
     type: string
   username:
-    description: The generated username for this DDNS record.
+    description: 为此 DDNS 记录生成的用户名。
     required: true
     type: string
   password:
-    description: The generated password for this DDNS record.
+    description: 为此 DDNS 记录生成的密码。
     required: true
     type: string
   timeout:
-    description: Timeout (in seconds) for the API calls.
+    description: API 调用的超时时间（秒）。
     required: false
     type: integer
     default: 10

@@ -1,7 +1,7 @@
 ---
 title: "Tau: tau"
 function_name: "tau"
-description: "The mathematical constant tau (2 * pi), approximately 6.28318."
+description: "数学常数 tau（2 * pi），约为 6.28318。"
 available_as:
   - function
 category: math
@@ -16,9 +16,9 @@ related_functions:
   - tan
 ---
 
-The `tau` template constant provides the mathematical constant tau, which equals 2 * [`pi`](/template-functions/pi/), approximately 6.28318. Tau represents one full turn in radians, making some circular and angular calculations more intuitive.
+`tau` 模板常量提供数学常数 tau，其值等于 2 * [`pi`](/template-functions/pi/)，约为 6.28318。Tau 表示一整圈对应的弧度，使一些圆周和角度计算更加直观。
 
-This is useful when working with full rotations or cyclic values. For example, instead of writing `2 * pi` to represent a full circle, you can use `tau`. This can make {% term templates %} involving angular {% term sensor %} data or periodic calculations cleaner and easier to read.
+在处理完整旋转或周期性数值时，这非常有用。例如，可以用 `tau` 代替 `2 * pi` 来表示一个完整的圆。这可以让涉及角度 {% term sensor %} 数据或周期性计算的 {% term templates %} 更简洁、更易读。
 
 {% include template_functions/usage.md %}
 
@@ -28,18 +28,18 @@ type: float
 output: "6.283185307179586"
 {% endtemplate_function_usage %}
 
-## Good to know
+## 背景知识
 
-- This is a mathematical constant approximately equal to 6.28318, the same as `2 * pi`.
-- Use it without parentheses. `tau` is a value, not a function you call.
+- 这是一个数学常数，约等于 6.28318，与 `2 * pi` 相同。
+- 使用时无需加括号。`tau` 是一个值，而不是可以调用的函数。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Fraction of a full rotation
+### 完整旋转的一部分
 
-Calculate one quarter of a full rotation (90 degrees in radians).
+计算完整旋转的四分之一（90 度对应的弧度）。
 
 {% example %}
 template: |

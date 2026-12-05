@@ -1,48 +1,48 @@
 ---
-title: "Set client name"
+title: "设置客户端名称"
 action: tplink_omada.set_client_name
 domain: tplink_omada
-description: "Sets the name of a network client on the Omada controller."
+description: "在 Omada 控制器上设置网络客户端的名称。"
 ---
 
-The **TP-Link Omada: Set client name** action sets the name of a network client on your Omada controller. The name is shown in the Omada client list. Home Assistant uses the client name when creating device tracker entities for the device, which is useful for clients that only identify themselves by their MAC address or a generic hostname.
+**TP-Link Omada: 设置客户端名称** 动作会在你的 Omada 控制器上设置网络客户端的名称。该名称会显示在 Omada 客户端列表中。Home Assistant 在为该设备创建设备追踪器实体（entity）时会使用客户端名称，这对于仅通过 MAC 地址或通用主机名标识自己的客户端非常有用。
 
-This action does not target an entity. Instead, you select the Omada device of the client and enter the new name. The client's MAC address is taken from the device's registered network connection.
+此动作不针对实体。相反，你需要选择客户端的 Omada 设备并输入新名称。客户端的 MAC 地址取自该设备注册的网络连接。
 
 {% important %}
-Only users with administrator privileges can run this action.
+只有具有管理员权限的用户才能运行此动作。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To set the name of a network client from an automation or a script:
+要在自动化或脚本中设置网络客户端的名称：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **TP-Link Omada: Set client name**.
-6. Select the **Device** of the client you want to rename, and the **Omada controller** to use.
-7. Enter the new **Name** for the client.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **TP-Link Omada: Set client name**。
+6. 选择要重命名的客户端的 **Device**，以及要使用的 **Omada controller**。
+7. 输入客户端的新 **Name**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Omada controller:
-  description: The Omada integration the client is connected to.
+  description: 客户端所连接的 Omada 集成（integration）。
   required: true
 Device:
-  description: The device of the network client to rename. The client's MAC address is taken from the device.
+  description: 要重命名的网络客户端的设备。客户端的 MAC 地址取自该设备。
   required: true
 Name:
-  description: The new name for the client.
+  description: 客户端的新名称。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tplink_omada.set_client_name`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tplink_omada.set_client_name`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,21 +53,21 @@ action: |
     name: "Ting sensor"
 {% endexample %}
 
-This renames the client with the given device ID to "Ting sensor" on the Omada controller.
+这会在 Omada 控制器上将具有给定设备 ID 的客户端重命名为 "Ting sensor"。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Omada integration the client is connected to.
+  description: 客户端所连接的 Omada 集成。
   required: true
   type: string
 device_id:
-  description: The ID of the device of the network client to rename.
+  description: 要重命名的网络客户端的设备 ID。
   required: true
   type: string
 name:
-  description: The new name for the client.
+  description: 客户端的新名称。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -76,14 +76,14 @@ name:
 
 {% include actions/more_examples.md %}
 
-### Automation: Name a newly discovered client
+### 自动化：为新发现的客户端命名
 
-This automation renames a client to a friendly name the first time it connects to your network.
+此自动化会在客户端首次连接到你的网络时，将其重命名为一个友好的名称。
 
-- **Trigger**: State changed
-  - **Entity**: My device
-  - **To**: Home
-- **Action**: TP-Link Omada: Set client name, with the device and the new name
+- **触发器**：状态改变
+  - **实体**：My device
+  - **到**：Home
+- **动作**：TP-Link Omada: Set client name，并指定设备和新的名称
 
 {% details "Show example YAML" %}
 

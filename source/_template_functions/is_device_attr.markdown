@@ -1,7 +1,7 @@
 ---
-title: "Test device attribute: is_device_attr"
+title: "测试设备属性：is_device_attr"
 function_name: "is_device_attr"
-description: "Tests if a specific attribute of a device has a given value."
+description: "测试设备的特定属性是否具有给定的值。"
 available_as:
   - function
   - test
@@ -16,9 +16,9 @@ related_functions:
   - device_entities
 ---
 
-The `is_device_attr` template function checks whether a specific attribute of a {% term device %} matches a given value. It returns `true` or `false`. This is the device-level equivalent of [`is_state_attr`](/template-functions/is_state_attr/), working with the device registry instead of entity states.
+`is_device_attr` 模板函数用于检查 {% term device %} 的特定属性是否与给定的值匹配。它返回 `true` 或 `false`。这是设备层面的 [`is_state_attr`](/template-functions/is_state_attr/) 等价函数，使用的是设备注册表而不是实体状态。
 
-This is useful when you want to make decisions in {% term automations %} or {% term templates %} based on device properties. For example, you could check if a device is made by a specific manufacturer, runs a particular firmware version, or matches a certain model. You might use it to apply different logic depending on the hardware vendor, or to trigger an alert when a device's software version doesn't match the expected value after an update.
+当你希望根据设备属性在 {% term automations %} 或 {% term templates %} 中做出决策时，这个函数非常有用。例如，你可以检查某个设备是否由特定制造商生产、运行的是否是某个特定的固件版本，或者是否属于某个特定型号。你可以用它根据硬件厂商应用不同的逻辑，或者在设备更新后其软件版本与预期值不匹配时触发警报。
 
 {% include template_functions/usage.md %}
 
@@ -46,41 +46,41 @@ is_device_attr(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 device_or_entity_id:
   description: >
-    The device ID or entity ID to check. When using an entity ID, the function first resolves the device the entity belongs to.
+    要检查的设备 ID 或实体 ID。使用实体 ID 时，函数会先解析该实体所属的设备。
   required: true
   type: string
 attr_name:
   description: >
-    The name of the device attribute to test. Common attributes include `manufacturer`, `model`, `sw_version`, `hw_version`, and `serial_number`.
+    要测试的设备属性名称。常见属性包括 `manufacturer`、`model`、`sw_version`、`hw_version` 和 `serial_number`。
   required: true
   type: string
 attr_value:
-  description: The value to compare the attribute against.
+  description: 要与该属性进行比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Returns `false` (not an error) when the device or attribute does not exist.
-- The device or entity ID must be text. If it's `None`, the template fails with the error **Must provide a device or entity ID**.
-- String comparison is case-sensitive. `is_device_attr(id, "manufacturer", "philips")` does not match `"Philips"`.
-- Accepts either a device ID or an entity ID. With an entity ID, the device is resolved first.
+- 当设备或属性不存在时，返回 `false`（而不是错误）。
+- 设备 ID 或实体 ID 必须是文本。如果它是 `None`，模板将失败并报错 **Must provide a device or entity ID**。
+- 字符串比较区分大小写。`is_device_attr(id, "manufacturer", "philips")` 不会匹配 `"Philips"`。
+- 接受设备 ID 或实体 ID。使用实体 ID 时，会先解析出设备。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if a device is a specific model
+### 检查设备是否为特定型号
 
-Verify that a device matches an expected model, for example to apply model-specific logic in an automation.
+验证设备是否与预期型号匹配，例如在自动化中应用针对特定型号的逻辑。
 
 {% example %}
 template: '{{ is_device_attr("light.living_room", "model", "LCA001") }}'
@@ -88,9 +88,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Use in an automation condition
+### 在自动化条件中使用
 
-Only run the rest of the {% term automation %} if the device is from a specific manufacturer.
+仅当设备来自特定制造商时，才运行 {% term automation %} 的其余部分。
 
 {% example %}
 automation: |
@@ -100,9 +100,9 @@ automation: |
         {{ is_device_attr("sensor.front_door", "manufacturer", "Aqara") }}
 {% endexample %}
 
-### Check firmware version across devices in an area
+### 检查某个区域内各设备的固件版本
 
-Combine with [`area_devices`](/template-functions/area_devices/) to find devices in an area that are running a specific firmware version.
+结合 [`area_devices`](/template-functions/area_devices/) 找出某个区域内运行特定固件版本的设备。
 
 {% example %}
 template: |

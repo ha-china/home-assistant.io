@@ -1,25 +1,25 @@
 ---
-description: Instructions how to integrate SQL sensors into Home Assistant.
+description: 将 SQL 传感器集成到 Home Assistant 的说明。
 ha_release: 0.63
 ha_domain: sql
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **SQL** {% term integration %} enables you to use values from an [SQL](https://en.wikipedia.org/wiki/SQL) database supported by the [sqlalchemy](https://www.sqlalchemy.org) library, to populate a sensor state (and attributes).
-This can be used to present statistics about Home Assistant sensors if used with the `recorder` integration database. It can also be used with an external data source.
+**SQL** {% term integration %} 集成使您能够使用 [sqlalchemy](https://www.sqlalchemy.org) 库支持的 [SQL](https://en.wikipedia.org/wiki/SQL) 数据库中的值来填充传感器状态（及属性）。
+如果与 `recorder` 集成数据库一起使用，可用于展示关于 Home Assistant 传感器的统计信息。它也可以与外部数据源一起使用。
 
-**This integration can be configured using both config flow and by YAML.**
+**此集成可以通过配置流程和 YAML 两种方式进行配置。**
 
 {% include integrations/config_flow.md %}
 
-## Configuration by YAML
+## 通过 YAML 配置
 
-To configure this sensor, define the sensor connection variables and a list of queries to your {% term "`configuration.yaml`" %} file. A sensor will be created for each query.
+要配置此传感器，请在您的 {% term "`configuration.yaml`" %} 文件中定义传感器连接变量和查询列表。每个查询都会创建一个传感器。
 
-To enable it, add the following lines to your {% term "`configuration.yaml`" %} file.
-After changing the {% term "`configuration.yaml`" %} file, [restart Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the changes. Sensors that you set up in YAML are listed on the {% my entities title="**Entities**" %} tab. The YAML setup doesn't add an entry for them on the integrations page.
+要启用它，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
+修改 {% term "`configuration.yaml`" %} 文件后，[重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。您在 YAML 中设置的传感器会列在 {% my entities title="**Entities**" %} 标签页中。YAML 设置不会在集成页面上为它们添加条目。
 
 ```yaml
 # Example configuration.yaml
@@ -51,95 +51,95 @@ sql:
 
 {% configuration %}
 sql:
-  description: Integration.
+  description: 集成。
   required: true
   type: map
   keys:
     db_url:
-      description: The URL which points to your database. See [supported engines](/integrations/recorder/#custom-database-engines).
+      description: 指向您数据库的 URL。请参阅[支持的数据库引擎](/integrations/recorder/#custom-database-engines)。
       required: false
-      default: "Defaults to the recorder `db_url`."
+      default: "默认使用 recorder 的 `db_url`。"
       type: string
     name:
-      description: The name of the sensor.
+      description: 传感器的名称。
       required: true
       type: template
     query:
-      description: An SQL QUERY string, should return 1 result at most.
+      description: SQL 查询字符串，最多应返回 1 个结果。
       required: true
       type: template
     column:
-      description: The field name to select.
+      description: 要选择的字段名称。
       required: true
       type: string
     unit_of_measurement:
-      description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
+      description: 定义传感器的测量单位（如有）。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
       required: false
       type: string
     value_template:
-      description: Defines a template to extract a value from the payload.
+      description: 定义一个模板，用于从数据中提取值。
       required: false
       type: template
     unique_id:
-      description: Provide a unique id for this sensor.
+      description: 为此传感器提供一个唯一 ID。
       required: false
       type: string
     device_class:
-      description: "Provide [device class](/integrations/sensor#device-class) for this sensor."
+      description: "为此传感器提供[设备类别（device class）](/integrations/sensor#device-class)。"
       required: false
       type: string
     state_class:
-      description: "Provide [state class](/integrations/sensor/#state-class) for this sensor."
+      description: "为此传感器提供[状态类别（state class）](/integrations/sensor/#state-class)。"
       required: false
       type: string
     icon:
-      description: "Defines a template for the icon of the entity."
+      description: "定义实体图标的模板。"
       required: false
       type: template
     picture:
-      description: "Defines a template for the entity picture of the entity."
+      description: "定义实体图片的模板。"
       required: false
       type: template
     availability:
-      description: "Defines a template if the entity state is available or not."
+      description: "定义实体状态是否可用的模板。"
       required: false
       type: template
 {% endconfiguration %}
 
-## Data updates
+## 数据更新
 
-By default, the integration executes the SQL query to update the sensor every 30 seconds.
-If you set up the integration in the UI and want to update at a different interval, you can disable the automatic refresh in the integration’s system options (**Enable polling for changes**) and create your own automation with your desired frequency.
+默认情况下，该集成每 30 秒执行一次 SQL 查询来更新传感器。
+如果您在 UI 中设置了该集成，并希望以不同的间隔更新，可以在集成的系统选项中禁用自动刷新（**Enable polling for changes**），并按照您期望的频率创建自己的自动化。
 
-Sensors that you set up in YAML don't have an integration entry, so you can't turn off their default polling through **System options**.
+您在 YAML 中设置的传感器没有集成条目，因此无法通过**系统选项**关闭它们的默认轮询。
 
-If you set up the integration in the UI, follow the procedure below for more detailed steps on how to define a custom interval.
+如果您在 UI 中设置了该集成，请按照以下步骤了解如何定义自定义间隔的详细步骤。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
 {% include integrations/actions.md %}
 
-## Information
+## 信息
 
-See [supported engines](/integrations/recorder/#custom-database-engines) for which you can connect with this integration.
+请参阅[支持的数据库引擎](/integrations/recorder/#custom-database-engines)，了解此集成可以连接哪些数据库。
 
-The SQL integration will connect to the Home Assistant Recorder database if "Database URL" has not been specified.
+如果未指定“Database URL”，SQL 集成将连接到 Home Assistant Recorder 数据库。
 
-There is no explicit configuration required for attributes. The integration will set all columns returned by the query as attributes.
+属性无需显式配置。集成会将查询返回的所有列设置为属性。
 
-Note that in all cases only the first row returned will be used.
+请注意，在所有情况下，仅使用返回的第一行。
 
 {% include integrations/using_templates.md %}
 
-## Examples
+## 示例
 
-In this section, you find some real-life examples of how to use this sensor.
+在本节中，您可以找到一些如何使用此传感器的实际示例。
 
-### Current state of an entity
+### 实体的当前状态
 
-This example shows the previously *recorded* state of the sensor `sensor.temperature_in`.
+此示例显示传感器 `sensor.temperature_in` 之前*记录的*状态。
 
 ```yaml
 sensor:
@@ -148,7 +148,7 @@ sensor:
     unit_of_measurement: "°C"
 ```
 
-The query will look like this:
+查询将如下所示：
 
 ```sql
 SELECT
@@ -170,12 +170,12 @@ LIMIT
   1;
 ```
 
-Use `state` as column for value.
+使用 `state` 作为值的列。
 
-### Amount of state changes since using a template
+### 使用模板统计状态变化次数
 
-This example shows the amount of state changes of the sensor `sensor.temperature_in`
-using another sensor's state to provide the time window.
+此示例显示传感器 `sensor.temperature_in` 的状态变化次数，
+使用另一个传感器的状态来提供时间窗口。
 
 ```yaml
 sensor:
@@ -184,7 +184,7 @@ sensor:
     unit_of_measurement: "°C"
 ```
 
-The query will look like this:
+查询将如下所示：
 
 {% raw %}
 
@@ -212,11 +212,11 @@ FROM
 
 {% endraw %}
 
-Use `changes` as column for value.
+使用 `changes` 作为值的列。
 
-### Previous state of an entity
+### 实体的上一个状态
 
-Based on previous example with temperature, the query to get the former state is :
+基于前面温度的示例，获取之前状态的查询为：
 ```sql
 SELECT
   states.state
@@ -245,11 +245,11 @@ WHERE
   );
 ```
 
-Use `state` as column for value.
+使用 `state` 作为值的列。
 
-### State of an entity x time ago
+### 实体 x 时间之前的状态
 
-If you want to extract the state of an entity from a day, hour, or minute ago, the query is:
+如果您想提取实体在一天、一小时或一分钟之前的状态，查询为：
 
 ```sql
 SELECT 
@@ -267,14 +267,14 @@ LIMIT
   1;
 ```
 
-Replace `-1 day` with the target offset, for example, `-1 hour`.
-Use `state` as column for value.
+将 `-1 day` 替换为目标偏移量，例如 `-1 hour`。
+使用 `state` 作为值的列。
 
-Keep in mind that, depending on the update frequency of your sensor and other factors, this may not be a 100% accurate reflection of the actual situation you are measuring. Since your database won’t necessarily have a value saved exactly 24 hours ago, use “>=” or “<=” to get one of the closest values.
+请记住，根据传感器的更新频率和其他因素，这可能无法 100% 准确地反映您所测量的实际情况。由于您的数据库不一定保存了恰好 24 小时前的值，请使用 “>=” 或 “<=” 来获取最接近的值之一。
 
 #### MariaDB
 
-On MariaDB the following where clause can be used to compare the timestamp:
+在 MariaDB 上，可以使用以下 where 子句来比较时间戳：
 
 ```sql
 ...
@@ -282,50 +282,50 @@ On MariaDB the following where clause can be used to compare the timestamp:
 ...
 ```
 
-Replace `- INTERVAL 1 DAY` with the target offset, for example, `- INTERVAL 1 HOUR`.
+将 `- INTERVAL 1 DAY` 替换为目标偏移量，例如 `- INTERVAL 1 HOUR`。
 
-### Database size
+### 数据库大小
 
 #### Postgres
 
 ```sql
 SELECT pg_database_size('dsmrreader')/1024/1024 as db_size;
 ```
-Use `db_size` as column for value.
-Replace `dsmrreader` with the correct name of your database.
+使用 `db_size` 作为值的列。
+将 `dsmrreader` 替换为您数据库的正确名称。
 
 {% tip %}
-The unit of measurement returned by the above query is `MiB`, please configure this correctly.
+上述查询返回的测量单位是 `MiB`，请正确配置。
 
-Set the device class to `Data size` so you can use UI unit conversion.
+将设备类别设置为 `Data size`，以便您可以使用 UI 单位转换。
 {% endtip %}
 
 #### MariaDB/MySQL
 
-Change `table_schema="homeassistant"` to the name that you use as the database name, to ensure that your sensor will work properly.
+将 `table_schema="homeassistant"` 更改为您用作数据库名称的名称，以确保您的传感器正常工作。
 
 ```sql
 SELECT table_schema "database", Round(Sum(data_length + index_length) / POWER(1024,2), 1) "value" FROM information_schema.tables WHERE table_schema="homeassistant" GROUP BY table_schema;
 ```
-Use `value` as column for value.
+使用 `value` 作为值的列。
 
 {% tip %}
-The unit of measurement returned by the above query is `MiB`, please configure this correctly.
+上述查询返回的测量单位是 `MiB`，请正确配置。
 
-Set the device class to `Data size` so you can use UI unit conversion.
+将设备类别设置为 `Data size`，以便您可以使用 UI 单位转换。
 {% endtip %}
 
 #### SQLite
 
-If you are using the `recorder` integration then you don't need to specify the location of the database. For all other cases, add `sqlite:////path/to/database.db` as Database URL.
+如果您使用的是 `recorder` 集成，则无需指定数据库的位置。对于所有其他情况，请添加 `sqlite:////path/to/database.db` 作为 Database URL。
 
 ```sql
 SELECT ROUND(page_count * page_size / 1024 / 1024, 1) as size FROM pragma_page_count(), pragma_page_size();
 ```
-Use `size` as column for value.
+使用 `size` 作为值的列。
 
 {% tip %}
-The unit of measurement returned by the above query is `MiB`, please configure this correctly.
+上述查询返回的测量单位是 `MiB`，请正确配置。
 
-Set the device class to `Data size` so you can use UI unit conversion.
+将设备类别设置为 `Data size`，以便您可以使用 UI 单位转换。
 {% endtip %}

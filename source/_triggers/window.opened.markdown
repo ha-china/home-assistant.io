@@ -1,41 +1,41 @@
 ---
-title: "Window opened"
+title: "窗户打开"
 trigger: window.opened
 domain: window
-description: "Triggers when one or more windows open."
+description: "当一个或多个窗户打开时触发。"
 related_triggers:
   - window.closed
 ---
 
-The **Window opened** trigger fires when a targeted window opens. Use it when you want Home Assistant to react right away, like sending an alert when a window opens after dark or pausing heating when fresh air starts coming in.
+**窗户打开**（Window opened）触发器会在目标窗户打开时触发。当你希望 Home Assistant 立即做出反应时可以使用它，例如在天黑后窗户打开时发送提醒，或在新鲜空气开始进入时暂停供暖。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area the window is in, like your bedroom or kitchen. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Window opened**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple windows are targeted.
-7. Under **For at least**, set how long the window must stay open before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择你要监控的对象。在 **By target** 下（参见[目标](#targets)），选择窗户所在的区域，例如卧室或厨房。你也可以选择楼层、设备、特定实体（entity）或标签（label）。
+5. 从该目标显示的触发器中，选择 **Window opened**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制目标为多个窗户时触发器的行为。
+7. 在 **For at least** 下，设置窗户必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple windows are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted window opens, **First** to fire only when the first targeted window opens, or **All** to fire only after every targeted window is open.
+  description: 当目标为多个窗户时，控制触发器何时触发。选择 **Each** 表示任一目标窗户打开时都触发，**First** 表示仅在第一个目标窗户打开时触发，**All** 表示仅在所有目标窗户都打开后才触发。
   required: false
 For at least:
-  description: How long the window must stay open before the trigger fires. Set to zero to fire immediately.
+  description: 窗户必须保持打开多长时间后触发器才会触发。设置为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `window.opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `window.opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,20 +44,20 @@ trigger: |
     entity_id: binary_sensor.kitchen_window
 {% endexample %}
 
-This fires when `binary_sensor.kitchen_window` opens.
+当 `binary_sensor.kitchen_window` 打开时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple windows are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个窗户时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the window must stay open before the trigger fires. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    窗户必须保持打开多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,27 +67,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a binary sensor or cover that uses the window device class.
-- The trigger only fires when a window transitions from a known, valid state. If a window comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- To react when a window closes instead, use [Window closed](/triggers/window.closed/).
+- 使用带有窗户设备类别（device class）的二进制传感器（binary sensor）或窗帘（cover）。
+- 触发器仅在窗户从已知的有效状态发生转换时触发。如果窗户从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 若要在窗户关闭时做出反应，请使用[窗户关闭](/triggers/window.closed/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when kitchen window opens after sunset
+### 自动化：日落后厨房窗户打开时发送通知
 
-If a kitchen window opens after dark, a quick notification can help you notice it before you lock up for the night.
+如果天黑后厨房窗户打开，一条快速通知可以帮助你在夜间锁门前注意到它。
 
-- **Trigger**: Window opened
-  - **Target**: Kitchen window sensor
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Condition**: Sun is below horizon
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：窗户打开
+  - **目标**：厨房窗户传感器
+  - **Trigger when**：Each
+  - **For at least**：00:00:00
+- **条件**：太阳位于地平线以下
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a nighttime window-open notification" %}
 
@@ -115,16 +115,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: pause cooling when skylight opens
+### 自动化：天窗打开时暂停制冷
 
-When a motorized skylight opens, there is little point in keeping the air conditioning running. This automation turns cooling off after the skylight has been open for 2 minutes.
+当电动天窗打开时，继续运行空调几乎没有意义。此自动化会在天窗打开 2 分钟后关闭制冷。
 
-- **Trigger**: Window opened
-- **Target**: Hallway skylight cover
-- **Trigger when**: Each
-- **For at least**: 00:02:00
-- **Action**: Turn off thermostat
-  - **Target**: Upstairs thermostat
+- **触发器**：窗户打开
+- **目标**：走廊天窗窗帘
+- **Trigger when**：Each
+- **For at least**：00:02:00
+- **动作**：关闭恒温器
+  - **目标**：楼上恒温器
 
 {% details "YAML example for pausing cooling when a skylight opens" %}
 

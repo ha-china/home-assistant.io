@@ -1,37 +1,37 @@
 ---
-title: "Carbon monoxide cleared"
+title: "一氧化碳已解除"
 condition: air_quality.is_co_cleared
 domain: air_quality
-description: "Tests if one or more carbon monoxide sensors are cleared."
+description: "测试一个或多个一氧化碳传感器是否已解除警报。"
 related_conditions:
   - air_quality.is_co_detected
   - air_quality.is_co_value
 ---
 
-The **Carbon monoxide cleared** condition passes when one or more carbon monoxide sensors are no longer detecting carbon monoxide (CO). After a CO event, you want to be absolutely sure the air is safe before letting your automation silence the alarm or tell the household everything is fine.
+当一氧化碳（CO）传感器不再检测到一氧化碳时，**一氧化碳已解除**条件通过。在一氧化碳事件发生后，在让自动化静音警报或告知家中一切正常之前，您需要绝对确保空气是安全的。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your CO sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Carbon monoxide cleared**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple sensors are targeted.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择您要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择您的一氧化碳传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **一氧化碳已解除**。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制当目标为多个传感器时检查的行为。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor is cleared, or **All** to pass only when every targeted sensor is cleared.
+  description: 当目标为多个传感器时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标传感器已解除即通过，或选择 **全部** 表示只有当所有目标传感器都已解除时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_co_cleared`. A basic example looks like this:
+在 YAML 中，此条件引用为 `air_quality.is_co_cleared`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -40,14 +40,14 @@ condition: |
     entity_id: binary_sensor.hallway_co
 {% endexample %}
 
-This passes when the hallway carbon monoxide sensor is no longer detecting CO.
+当走廊的一氧化碳传感器不再检测到一氧化碳时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个传感器时，控制结果的组合方式。接受 `all` 或 `any`。
   required: true
   type: string
   default: any
@@ -57,27 +57,27 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- To check whether carbon monoxide is currently detected, use [Carbon monoxide detected](/conditions/air_quality.is_co_detected/).
-- To check the actual CO concentration, use [Carbon monoxide value](/conditions/air_quality.is_co_value/).
+- 要检查当前是否检测到一氧化碳，请使用[一氧化碳检测](/conditions/air_quality.is_co_detected/)。
+- 要检查实际的一氧化碳浓度，请使用[一氧化碳数值](/conditions/air_quality.is_co_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only silence the alarm once every CO sensor has cleared
+### 自动化：只有当所有一氧化碳传感器都解除后才静音警报
 
-After a CO event, you want the alarm to keep sounding until every room is safe. This automation triggers when you press the silence button, but the condition requires _every_ CO sensor in the house to read clear before the siren actually turns off. If any sensor still detects carbon monoxide, the alarm keeps going.
+在一氧化碳事件发生后，您希望警报持续鸣响，直到每个房间都安全为止。此自动化在您按下静音按钮时触发，但条件要求家中_每一个_一氧化碳传感器都显示解除后，警笛才会真正关闭。如果任何传感器仍检测到一氧化碳，警报将继续鸣响。
 
-- **Trigger**: State changed: Silence alarm button pressed
-- **Condition**: Carbon monoxide cleared
-  - **Target**: All CO sensors (hallway, basement)
-  - **Condition passes if**: All
-- **Action**: Turn off siren
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变：按下静音警报按钮
+- **条件**：一氧化碳已解除
+  - **目标**：所有一氧化碳传感器（走廊、地下室）
+  - **条件通过条件**：全部
+- **动作**：关闭警笛
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for silencing the alarm only after full CO all-clear" %}
 

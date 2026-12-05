@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to add Pushsafer notifications to Home Assistant.
+description: 将 Pushsafer 通知添加到 Home Assistant 的说明。
 ha_release: 0.39
 ha_domain: pushsafer
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The [Pushsafer service](https://www.pushsafer.com/) is a platform for the notify integration. This allows you to send messages to the user using Pushsafer.
+[Pushsafer 服务](https://www.pushsafer.com/) 是 notify 集成的一个平台。它允许您使用 Pushsafer 向用户发送消息。
 
-To get a private or alias key you need to go to the [Pushsafer website](https://www.pushsafer.com) and register.
+要获取私钥（private key）或别名密钥（alias key），您需要前往 [Pushsafer 网站](https://www.pushsafer.com) 进行注册。
 
-To use Pushsafer notifications, add the following to your {% term "`configuration.yaml`" %} file.
+要使用 Pushsafer 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,19 +24,19 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 private_key:
-  description: Your private or alias key. Private key = send the notification to all devices with standard params, alias key send the notification to the devices stored in the alias with predefined params.
+  description: 您的私钥或别名密钥。私钥 = 使用标准参数向所有设备发送通知；别名密钥则使用预定义参数向存储在该别名中的设备发送通知。
   required: true
   type: string
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Message to two devices with formatted text.
+向两台设备发送带有格式化文本的消息。
 
 ```yaml
 actions:
@@ -54,7 +54,7 @@ actions:
         time2live: "0"
 ```
 
-Message to one device with formatted text and image from an external URL.
+向一台设备发送带有格式化文本以及来自外部 URL 图片的消息。
 
 ```yaml
 actions:
@@ -74,7 +74,7 @@ actions:
           url: "https://www.home-assistant.io/images/integrations/alexa/alexa-512x512.png"
 ```
 
-Message to two devices and one device group with formatted text and local image.
+向两台设备和一个设备组发送带有格式化文本和本地图片的消息。
 
 ```yaml
 actions:
@@ -102,8 +102,8 @@ actions:
           path: "C:\\Users\\Kevin\\AppData\\Roaming\\.homeassistant\\image-760-testimage.jpg"
 ```
 
-To customize your push-notification you can take a look at the [Pushsafer API description](https://www.pushsafer.com/en/pushapi).
+要自定义您的推送通知，可以查看 [Pushsafer API 说明](https://www.pushsafer.com/en/pushapi)。
 
-When setting up the application you can use this [icon](/images/favicon-192x192.png).
+在设置应用程序时，您可以使用这个[图标](/images/favicon-192x192.png)。
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

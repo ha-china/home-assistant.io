@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate Roth Touchline SL within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Roth Touchline SL 的说明。
 ha_release: 2024.9
 ha_domain: touchline_sl
 ---
 
-The **Roth Touchline SL** {% term integration %} enables you to control [Roth Touchline SL](https://www.roth-uk.com/products/control-systems/roth-touchliner-sl-wireless-system) underfloor heating systems.
+**Roth Touchline SL** {% term integration %} 集成（integration）可让您控制 [Roth Touchline SL](https://www.roth-uk.com/products/control-systems/roth-touchliner-sl-wireless-system) 地暖系统。
 
-## Prerequisites
+## 前提条件
 
-You must have an account registered with the [Roth Touchline SL dashboard](https://roth-touchlinesl.com/login).
+您必须已在 [Roth Touchline SL 仪表盘](https://roth-touchlinesl.com/login) 注册账户。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
 ### Climate
 
-The integration will present each Roth Touchline SL zone as a climate entity, which can:
+该集成会将每个 Roth Touchline SL 区域（zone）呈现为一个 climate 实体（entity），它可以：
 
-- Display the current temperature
-- Display the current humidity
-- Display when the zone is being actively heated or cooled.
-- Set a target temperature
-- Assign to a configured "Global Schedule" using Home Assistant climate entity presets.
+- 显示当前温度
+- 显示当前湿度
+- 显示该区域正在主动加热或制冷的时间。
+- 设置目标温度
+- 使用 Home Assistant climate 实体预设将其分配给已配置的“全局计划”（Global Schedule）。
 
-### Sensor
+### 传感器
 
-For each zone, the integration exposes the following diagnostic sensor:
+对于每个区域，该集成会公开以下诊断传感器：
 
-| Sensor | Description |
+| 传感器 | 描述 |
 |--------|-------------|
-| Battery | Battery level of the wireless thermostat. Wired thermostats will report this sensor as unknown. |
+| 电池 | 无线恒温器的电池电量。有线恒温器会将此传感器报告为未知。 |

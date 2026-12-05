@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate your SFR Box broadband router into Home Assistant.
+description: 将您的 SFR Box 宽带路由器集成到 Home Assistant 的说明。
 ha_release: 2023.2
 ha_domain: sfr_box
 ---
 
-The **SFR Box** {% term integration %} connects your **SFR** broadband router to Home Assistant over your local network. It shows the state of your internet connection, details about your DSL or fiber line, and the status of your phone line. You can restart the box from Home Assistant.
+**SFR Box** {% term integration %} 集成通过本地网络将您的 **SFR** 宽带路由器连接到 Home Assistant。它会显示您的互联网连接状态、DSL 或光纤线路的详细信息，以及电话线路的状态。您可以从 Home Assistant 重启该盒子。
 
-For example, you can get notified when your internet connection comes back after an outage, keep track of DSL line quality over time, or restart the box automatically when the connection stays down.
+例如，您可以在断网后互联网连接恢复时收到通知、长期跟踪 DSL 线路质量，或者在连接持续中断时自动重启盒子。
 
-## Supported devices
+## 支持的设备
 
-The integration uses the local API of the box. This API is known to be available on the following models:
+该集成使用盒子的本地 API。已知以下型号提供此 API：
 
 - NB4
 - NB5
@@ -18,127 +18,127 @@ The integration uses the local API of the box. This API is known to be available
 - NB6V
 - NB6VAC
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- NCC models: these models do not appear to provide the local API that the integration uses.
+- NCC 型号：这些型号似乎不提供该集成所使用的本地 API。
 
-## Prerequisites
+## 前提条件
 
-- Your SFR Box and Home Assistant must be on the same local network.
-- To use the phone line entities and the restart button, you need the username and password of the box's web interface. The default username is `admin`. The default password is the Wi-Fi security key printed on the label of the box.
+- 您的 SFR Box 和 Home Assistant 必须位于同一本地网络中。
+- 要使用电话线路实体和重启按钮，您需要盒子网页界面的用户名和密码。默认用户名为 `admin`。默认密码是印在盒子标签上的 Wi-Fi 安全密钥。
 
 {% include integrations/config_flow.md %}
 
-After you enter the host, Home Assistant asks whether you want to set credentials. Credentials are optional, but they enable the phone line entities and the restart button. Select **Set credentials (recommended)** to enter them, or **Skip authentication** to continue without them.
+输入主机地址后，Home Assistant 会询问您是否要设置凭据。凭据是可选的，但它们可以启用电话线路实体和重启按钮。选择 **Set credentials (recommended)**（设置凭据（推荐））以输入凭据，或选择 **Skip authentication**（跳过身份验证）以不使用凭据继续。
 
 {% configuration_basic %}
 Host:
-  description: "The hostname, IP address, or full URL of your SFR Box. For example, `192.168.1.1` or `https://sfrbox.example.com`. The default is `192.168.0.1`."
+  description: "您的 SFR Box 的主机名、IP 地址或完整 URL。例如，`192.168.1.1` 或 `https://sfrbox.example.com`。默认值为 `192.168.0.1`。"
 Username:
-  description: "Optional. The username for accessing your SFR Box's web interface. The default is `admin`."
+  description: "可选。用于访问 SFR Box 网页界面的用户名。默认值为 `admin`。"
 Password:
-  description: "Optional. The password for accessing your SFR Box's web interface. The default is the Wi-Fi security key found on the device label."
+  description: "可选。用于访问 SFR Box 网页界面的密码。默认值为设备标签上的 Wi-Fi 安全密钥。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **SFR Box** integration provides the following entities.
+**SFR Box** 集成提供以下实体。
 
-Some entities depend on the type of internet line, which the integration detects when it starts:
+某些实体取决于互联网线路的类型，集成会在启动时检测线路类型：
 
-- DSL entities are only available when the box uses a DSL line.
-- The **FTTH status** entity is only available when the box uses a fiber line.
-- Phone line (VoIP) entities and the **Restart** button are only available when you set credentials.
+- DSL 实体仅在盒子使用 DSL 线路时可用。
+- **FTTH status**（FTTH 状态）实体仅在盒子使用光纤线路时可用。
+- 电话线路（VoIP）实体和 **Restart**（重启）按钮仅在您设置了凭据时可用。
 
-### Binary sensors
+### 二进制传感器
 
-- **DSL status**
-  - **Description**: Whether the DSL line is connected
-  - **Remarks**: Only available on DSL lines
-- **FTTH status**
-  - **Description**: Whether the fiber line is connected
-  - **Remarks**: Only available on fiber lines
-- **VoIP call history active**
-  - **Description**: Whether the call history is turned on in the box
-  - **Remarks**: Requires credentials
-- **VoIP phone hook status**
-  - **Description**: Whether the phone connected to the box is **On-hook** or **Off-hook**
-  - **Remarks**: Requires credentials
-- **VoIP status**
-  - **Description**: Whether the phone line is connected
-  - **Remarks**: Requires credentials
-- **WAN status**
-  - **Description**: Whether the box is connected to the internet
+- **DSL status**（DSL 状态）
+  - **描述**：DSL 线路是否已连接
+  - **备注**：仅在 DSL 线路上可用
+- **FTTH status**（FTTH 状态）
+  - **描述**：光纤线路是否已连接
+  - **备注**：仅在光纤线路上可用
+- **VoIP call history active**（VoIP 通话记录已启用）
+  - **描述**：盒子中是否开启了通话记录
+  - **备注**：需要凭据
+- **VoIP phone hook status**（VoIP 电话摘挂机状态）
+  - **描述**：连接到盒子的电话是 **On-hook**（挂机）还是 **Off-hook**（摘机）
+  - **备注**：需要凭据
+- **VoIP status**（VoIP 状态）
+  - **描述**：电话线路是否已连接
+  - **备注**：需要凭据
+- **WAN status**（WAN 状态）
+  - **描述**：盒子是否已连接到互联网
 
-### Buttons
+### 按钮
 
-- **Restart**
-  - **Description**: Restarts the SFR Box
-  - **Remarks**: Requires credentials
+- **Restart**（重启）
+  - **描述**：重启 SFR Box
+  - **备注**：需要凭据
 
-### Sensors
+### 传感器
 
-- **DSL attenuation down** and **DSL attenuation up**
-  - **Description**: Signal attenuation of the DSL line, in dB, for download and upload
-  - **Remarks**: Only available on DSL lines. These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
-- **DSL connect count**
-  - **Description**: Number of DSL connection attempts
-  - **Remarks**: Only available on DSL lines. This entity is disabled by default
-- **DSL CRC error count**
-  - **Description**: Number of transmission errors on the DSL line
-  - **Remarks**: Only available on DSL lines. This entity is disabled by default
-- **DSL line mode**
-  - **Description**: The DSL standard used by the line
-  - **Remarks**: Only available on DSL lines. This entity is disabled by default
-- **DSL line status**
-  - **Description**: Current state of the DSL line: **No defect**, **Loss of frame**, **Loss of signal**, **Loss of power**, or **Loss of signal quality**
-  - **Remarks**: Only available on DSL lines. This entity is disabled by default
-- **DSL noise down** and **DSL noise up**
-  - **Description**: Noise margin of the DSL line, in dB, for download and upload
-  - **Remarks**: Only available on DSL lines. These entities are disabled by default
-- **DSL rate down** and **DSL rate up**
-  - **Description**: Synchronization speed of the DSL line, in kbit/s, for download and upload
-  - **Remarks**: Only available on DSL lines
-- **DSL training**
-  - **Description**: Current step of the DSL line synchronization, such as **Idle** or **Showtime** when the line is synchronized
-  - **Remarks**: Only available on DSL lines. This entity is disabled by default
-- **Network infrastructure**
-  - **Description**: Type of internet line used by the box: **ADSL**, **FTTH**, or **GPRS**
-  - **Remarks**: This entity is disabled by default
-- **Temperature**
-  - **Description**: Internal temperature of the box
-  - **Remarks**: This entity is disabled by default
-- **Voltage**
-  - **Description**: Power supply voltage of the box, in mV
-  - **Remarks**: This entity is disabled by default
-- **VoIP infrastructure**
-  - **Description**: Type of line used for the phone service: **ADSL**, **FTTH**, or **GPRS**
-  - **Remarks**: Requires credentials. This entity is disabled by default
-- **WAN mode**
-  - **Description**: How the box connects to the internet, such as **ADSL (PPP)** or **FTTH (Routed)**
-  - **Remarks**: This entity is disabled by default
+- **DSL attenuation down**（DSL 下行衰减）和 **DSL attenuation up**（DSL 上行衰减）
+  - **描述**：DSL 线路的信号衰减，单位为 dB，分为下行和上行
+  - **备注**：仅在 DSL 线路上可用。这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+- **DSL connect count**（DSL 连接次数）
+  - **描述**：DSL 连接尝试次数
+  - **备注**：仅在 DSL 线路上可用。此实体默认禁用
+- **DSL CRC error count**（DSL CRC 错误计数）
+  - **描述**：DSL 线路上的传输错误数量
+  - **备注**：仅在 DSL 线路上可用。此实体默认禁用
+- **DSL line mode**（DSL 线路模式）
+  - **描述**：线路使用的 DSL 标准
+  - **备注**：仅在 DSL 线路上可用。此实体默认禁用
+- **DSL line status**（DSL 线路状态）
+  - **描述**：DSL 线路的当前状态：**No defect**（无故障）、**Loss of frame**（帧丢失）、**Loss of signal**（信号丢失）、**Loss of power**（电源丢失）或 **Loss of signal quality**（信号质量丢失）
+  - **备注**：仅在 DSL 线路上可用。此实体默认禁用
+- **DSL noise down**（DSL 下行噪声）和 **DSL noise up**（DSL 上行噪声）
+  - **描述**：DSL 线路的噪声容限，单位为 dB，分为下行和上行
+  - **备注**：仅在 DSL 线路上可用。这些实体默认禁用
+- **DSL rate down**（DSL 下行速率）和 **DSL rate up**（DSL 上行速率）
+  - **描述**：DSL 线路的同步速率，单位为 kbit/s，分为下行和上行
+  - **备注**：仅在 DSL 线路上可用
+- **DSL training**（DSL 训练）
+  - **描述**：DSL 线路同步的当前步骤，例如 **Idle**（空闲）或线路同步完成时的 **Showtime**（展示）
+  - **备注**：仅在 DSL 线路上可用。此实体默认禁用
+- **Network infrastructure**（网络基础设施）
+  - **描述**：盒子使用的互联网线路类型：**ADSL**、**FTTH** 或 **GPRS**
+  - **备注**：此实体默认禁用
+- **Temperature**（温度）
+  - **描述**：盒子的内部温度
+  - **备注**：此实体默认禁用
+- **Voltage**（电压）
+  - **描述**：盒子的电源电压，单位为 mV
+  - **备注**：此实体默认禁用
+- **VoIP infrastructure**（VoIP 基础设施）
+  - **描述**：电话服务使用的线路类型：**ADSL**、**FTTH** 或 **GPRS**
+  - **备注**：需要凭据。此实体默认禁用
+- **WAN mode**（WAN 模式）
+  - **描述**：盒子连接到互联网的方式，例如 **ADSL (PPP)** 或 **FTTH (Routed)**
+  - **备注**：此实体默认禁用
 
-## SFR Box automation examples
+## SFR Box 自动化示例
 
-The **WAN status** binary sensor and the **Restart** button let you react when your internet connection drops.
-Here are some ideas to get you started.
+**WAN status**（WAN 状态）二进制传感器和 **Restart**（重启）按钮让您可以在互联网连接中断时做出反应。
+以下是一些帮助您入门的思路。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified when the internet connection comes back
+### 自动化：互联网连接恢复时收到通知
 
-While your internet connection is down, notifications to your phone cannot be delivered. This automation sends a notification as soon as the connection is back, so you know there was an outage. Replace the entity IDs in the example with the entity IDs of your box and your phone.
+当您的互联网连接中断时，发送到手机的通知无法送达。此自动化会在连接恢复后立即发送通知，让您知道曾发生过断网。请将示例中的实体 ID 替换为您盒子和手机的实体 ID。
 
-- **Trigger**: State changed
-  - **Target**: Your box's **WAN status** binary sensor
-  - **From**: Off
-  - **To**: On
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **目标**：您盒子的 **WAN status**（WAN 状态）二进制传感器
+  - **从**：Off
+  - **到**：On
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for notifying when the internet connection comes back" %}
+{% details "互联网连接恢复时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -158,18 +158,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Restart the box when the internet connection stays down
+### 自动化：互联网连接持续中断时重启盒子
 
-Restarting the box often fixes a connection that does not recover on its own. This automation presses the **Restart** button when the connection has been down for 15 minutes. The **Restart** button is only available when you set credentials. If the outage is on SFR's side, the box restarts every 15 minutes until the connection is back. Replace the entity IDs in the example with the entity IDs of your box.
+重启盒子通常可以修复无法自行恢复的连接。此自动化会在连接中断持续 15 分钟后按下 **Restart**（重启）按钮。**Restart**（重启）按钮仅在您设置了凭据时可用。如果断网是 SFR 方面的问题，盒子会每 15 分钟重启一次，直到连接恢复。请将示例中的实体 ID 替换为您盒子的实体 ID。
 
-- **Trigger**: State changed
-  - **Target**: Your box's **WAN status** binary sensor
-  - **To**: Off
-  - **For at least**: `00:15:00`
-- **Action**: Press button
-  - **Target**: Your box's **Restart** button
+- **触发器**：状态改变
+  - **目标**：您盒子的 **WAN status**（WAN 状态）二进制传感器
+  - **到**：Off
+  - **至少持续**：`00:15:00`
+- **动作**：按下按钮
+  - **目标**：您盒子的 **Restart**（重启）按钮
 
-{% details "YAML example for restarting the box when the connection stays down" %}
+{% details "连接持续中断时重启盒子的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -188,103 +188,103 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **SFR Box** integration {% term polling polls %} data from the box every minute.
+**SFR Box** 集成每分钟{% term polling 轮询 %}一次盒子的数据。
 
-## Known limitations
+## 已知限制
 
-- The integration only works on your local network. It cannot connect to the box through SFR's online services.
-- Home Assistant does not discover the box automatically. You need to enter its host during setup.
-- The integration detects the type of internet line when it starts. If your line changes, for example from DSL to fiber, reload the integration to get the matching entities.
-- Boxes that report another type of line, such as FTTB, do not get DSL or fiber entities.
-- The integration does not provide Wi-Fi settings or the list of connected devices.
+- 该集成仅在您的本地网络中工作。它无法通过 SFR 的在线服务连接到盒子。
+- Home Assistant 不会自动发现盒子。您需要在设置过程中输入其主机地址。
+- 集成会在启动时检测互联网线路的类型。如果您的线路类型发生变化，例如从 DSL 变为光纤，请重新加载集成以获取相应的实体。
+- 报告其他线路类型（如 FTTB）的盒子不会获得 DSL 或光纤实体。
+- 该集成不提供 Wi-Fi 设置或已连接设备列表。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Home Assistant cannot connect to the box" %}
+{% details "Home Assistant 无法连接到盒子" %}
 
-### Symptom: Setup fails with a connection error
+### 症状：设置失败并出现连接错误
 
-When you set up the integration, you get an error that Home Assistant cannot connect to the box.
+在设置集成时，您收到一个错误，提示 Home Assistant 无法连接到盒子。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the local API of the box with the host you entered.
+Home Assistant 无法使用您输入的主机地址访问盒子的本地 API。
 
-#### Resolution
+#### 解决方案
 
-1. Check that the box is turned on and that Home Assistant is on the same local network.
-2. Check that you can open the box's web interface from a browser on your network, using the same host.
-3. If you use a full URL, check that it starts with `http://` or `https://`.
-4. Check that your model is listed under [Supported devices](#supported-devices).
-
-{% enddetails %}
-
-{% details "Home Assistant reports that the credentials are invalid" %}
-
-### Symptom: Home Assistant asks you to enter the credentials again
-
-You see one of the following:
-
-- During setup, you get an invalid authentication error.
-- After setup, **SFR Box** appears under **Attention required** in **Settings** > **Devices & services**.
-- When you press the **Restart** button, Home Assistant shows **The provided credentials are invalid.**
-
-#### Description
-
-The box doesn't accept the username and password that Home Assistant uses. This usually happens after you change the password in the box's web interface. Home Assistant notices this during setup, during data updates, and when you press the **Restart** button. It then asks you to enter the credentials again.
-
-#### Resolution
-
-1. Check that you can sign in to the box's web interface with the same username and password.
-2. If you have never changed them, use `admin` as the username and the Wi-Fi security key from the label of the box as the password.
-3. In the box's web interface, check that signing in with a password is allowed.
-4. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-5. Under **Attention required**, select **Reconfigure** on the **SFR Box** card, and enter the new credentials.
-   - If **SFR Box** is not listed there, select **SFR Box**, then the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**. Confirm the host, select **Set credentials (recommended)**, and enter the new credentials.
+1. 检查盒子是否已开启，以及 Home Assistant 是否位于同一本地网络中。
+2. 检查您是否可以在网络中的浏览器上使用相同的主机地址打开盒子的网页界面。
+3. 如果您使用完整 URL，请检查它是否以 `http://` 或 `https://` 开头。
+4. 检查您的型号是否列在[支持的设备](#supported-devices)下。
 
 {% enddetails %}
 
-{% details "Some entities are missing" %}
+{% details "Home Assistant 报告凭据无效" %}
 
-### Symptom: You cannot find some of the entities listed on this page
+### 症状：Home Assistant 要求您重新输入凭据
 
-Some entities listed under [Supported functionality](#supported-functionality) do not appear in Home Assistant.
+您会看到以下情况之一：
 
-#### Description
+- 在设置过程中，您收到身份验证无效的错误。
+- 设置完成后，**SFR Box** 出现在 **Settings**（设置）> **Devices & services**（设备与服务）中的 **Attention required**（需要注意）下。
+- 当您按下 **Restart**（重启）按钮时，Home Assistant 显示 **The provided credentials are invalid.**（提供的凭据无效。）
 
-Many sensors are disabled by default. Other entities only exist for some line types, or only when you set credentials.
+#### 描述
 
-#### Resolution
+盒子不接受 Home Assistant 使用的用户名和密码。这通常发生在您在盒子的网页界面中更改密码之后。Home Assistant 会在设置过程中、数据更新期间以及您按下 **Restart**（重启）按钮时注意到这一点，然后要求您重新输入凭据。
 
-1. To turn on a disabled entity, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **SFR Box**, then select the entity and turn on **Enabled** in its settings.
-2. For the phone line entities and the **Restart** button, add credentials. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, select **Reconfigure**, confirm the host, and then select **Set credentials (recommended)**.
-3. If your line type changed, reload the integration from the three dots {% icon "mdi:dots-vertical" %} menu.
+#### 解决方案
 
-{% enddetails %}
-
-{% details "The IP address of the box changed" %}
-
-### Symptom: All entities become unavailable
-
-All entities of the box become unavailable, but you can still open the box's web interface at a new address.
-
-#### Description
-
-The integration connects to the host you entered during setup. If the address of the box changes, Home Assistant can no longer reach it.
-
-#### Resolution
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **SFR Box**.
-3. Select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**.
-4. Enter the new host and follow the steps.
+1. 检查您是否可以使用相同的用户名和密码登录盒子的网页界面。
+2. 如果您从未更改过它们，请使用 `admin` 作为用户名，并使用盒子标签上的 Wi-Fi 安全密钥作为密码。
+3. 在盒子的网页界面中，检查是否允许使用密码登录。
+4. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+5. 在 **Attention required**（需要注意）下，在 **SFR Box** 卡片上选择 **Reconfigure**（重新配置），并输入新的凭据。
+   - 如果 **SFR Box** 未列在其中，请选择 **SFR Box**，然后选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择 **Reconfigure**（重新配置）。确认主机地址，选择 **Set credentials (recommended)**（设置凭据（推荐）），并输入新的凭据。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "某些实体缺失" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：您找不到本页列出的某些实体
+
+[支持的功能](#supported-functionality)下列出的某些实体没有出现在 Home Assistant 中。
+
+#### 描述
+
+许多传感器默认禁用。其他实体仅存在于某些线路类型，或仅在您设置了凭据时才存在。
+
+#### 解决方案
+
+1. 要启用已禁用的实体，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **SFR Box**，然后选择该实体并在其设置中开启 **Enabled**（已启用）。
+2. 对于电话线路实体和 **Restart**（重启）按钮，请添加凭据。选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，选择 **Reconfigure**（重新配置），确认主机地址，然后选择 **Set credentials (recommended)**（设置凭据（推荐））。
+3. 如果您的线路类型发生了变化，请从三个点 {% icon "mdi:dots-vertical" %} 菜单重新加载集成。
+
+{% enddetails %}
+
+{% details "盒子的 IP 地址发生了变化" %}
+
+### 症状：所有实体都变为不可用
+
+盒子的所有实体都变为不可用，但您仍然可以在新地址打开盒子的网页界面。
+
+#### 描述
+
+该集成连接到您在设置过程中输入的主机地址。如果盒子的地址发生变化，Home Assistant 将无法再访问它。
+
+#### 解决方案
+
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **SFR Box**。
+3. 选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择 **Reconfigure**（重新配置）。
+4. 输入新的主机地址并按照步骤操作。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

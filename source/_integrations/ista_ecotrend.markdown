@@ -1,110 +1,110 @@
 ---
-description: Instructions on how to integrate ista EcoTrend with Home Assistant.
+description: 将 ista EcoTrend 与 Home Assistant 集成的说明。
 ha_release: 2024.7
 ha_domain: ista_ecotrend
 ---
 
-The **ista EcoTrend** {% term integration %} for Home Assistant allows you to import your monthly meter readings from the [ista EcoTrend](https://ecotrend.ista.de) service.
+**ista EcoTrend** {% term integration %}（集成）用于 Home Assistant，可让您从 [ista EcoTrend](https://ecotrend.ista.de) 服务导入您的每月抄表数据。
 
-## About ista SE
+## 关于 ista SE
 
-**ista SE** is a company based in Germany that provides metering services for lessors and property owners. Its solutions are designed for rented or self-inhabited multi-party properties, enabling accurate measurement, assignment, and billing of heating and water consumption for renters or individual property owners.
+**ista SE** 是一家总部位于德国的公司，为出租人和业主提供计量服务。其解决方案专为出租或自住的多户住宅设计，能够为租户或个别业主准确测量、分摊和结算供暖与用水消耗。
 
-## How you can use this integration
+## 如何使用此集成
 
-The **ista EcoTrend** integration allows you to monitor your monthly heating and water usage in Home Assistant's energy dashboard. View historical usage trends, track monthly consumption, and receive notifications when new data is available. This integration helps you stay informed about your household's resource usage and make informed decisions about energy efficiency.
+**ista EcoTrend** 集成允许您在 Home Assistant 的能源仪表盘中监控您每月的供暖和用水情况。查看历史用量趋势、跟踪每月消耗量，并在有新数据时接收通知。此集成帮助您随时了解家庭的资源使用情况，并就能源效率做出明智决策。
 
-## Prerequisites
+## 前提条件
 
-### For new users
+### 新用户
 
-1. If you received an activation code by mail, register at [ecotrend.ista.com](https://ecotrend.ista.com/).
-2. If you did not receive an activation code after moving into a property with **ista** metering devices, contact your lessor or property manager.
+1. 如果您通过邮件收到了激活码，请在 [ecotrend.ista.com](https://ecotrend.ista.com/) 注册。
+2. 如果您搬入带有 **ista** 计量设备的房产后未收到激活码，请联系您的出租人或物业管理人。
 
-### For existing users
+### 现有用户
 
-1. Ensure you have an active **ista EcoTrend** account to set up the integration.
-2. During the setup process in Home Assistant, enter the email address and password associated with your **ista EcoTrend** account.
+1. 确保您拥有一个有效的 **ista EcoTrend** 账户以设置此集成。
+2. 在 Home Assistant 的设置过程中，输入与您的 **ista EcoTrend** 账户关联的电子邮件地址和密码。
 
 {% note %}
-The integration currently supports only the German EcoTrend service.
+此集成目前仅支持德国的 EcoTrend 服务。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-  description: "Enter the email address associated with your ista EcoTrend account to connect it to Home Assistant."
+  description: "输入与您的 ista EcoTrend 账户关联的电子邮件地址，以将其连接到 Home Assistant。"
 Password:
-  description: "Enter the password for your ista EcoTrend account to enable the connection with Home Assistant."
+  description: "输入您的 ista EcoTrend 账户的密码，以启用与 Home Assistant 的连接。"
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The **ista EcoTrend** integration exposes the last monthly readings as sensors. It provides the following sensors:
+**ista EcoTrend** 集成将最近一个月的抄表数据公开为传感器。它提供以下传感器：
 
-- **Heating**: readings from your heat cost allocators (measured in units)
-- **Heating energy**: estimated value in kWh
-- **Heating costs**: estimated costs in EUR
-- **Hot water**: consumption readings in m³
-- **Hot water energy**: estimated value in kWh
-- **Hot water costs**: estimated costs in EUR
-- **Water**: consumption readings in m³
-- **Water costs**: estimated costs in EUR
+- **Heating（供暖）**：来自您的热耗分摊器的读数（以单位计量）
+- **Heating energy（供暖能量）**：以 kWh 为单位的估算值
+- **Heating costs（供暖费用）**：以 EUR 为单位的估算费用
+- **Hot water（热水）**：以 m³ 为单位的消耗读数
+- **Hot water energy（热水能量）**：以 kWh 为单位的估算值
+- **Hot water costs（热水费用）**：以 EUR 为单位的估算费用
+- **Water（水）**：以 m³ 为单位的消耗读数
+- **Water costs（水费）**：以 EUR 为单位的估算费用
 
-Not all values may be available in your ista EcoTrend account. Cost estimation is an optional service that has to be booked by your property manager or lessor. Therefore, the cost sensors are deactivated by default.
+并非所有值在您的 ista EcoTrend 账户中都可用。费用估算是需要由您的物业管理人或出租人订购的可选服务。因此，费用传感器默认处于停用状态。
 
-## Long-term statistics
+## 长期统计
 
-The **ista EcoTrend** integration allows you to import all your historical consumption readings from your ista EcoTrend account into long-term statistic entities. These entities can be displayed in your Home Assistant energy dashboard, providing a comprehensive view of your consumption data over time.
+**ista EcoTrend** 集成允许您将 ista EcoTrend 账户中的所有历史消耗数据导入长期统计实体（entity）。这些实体可以显示在您的 Home Assistant 能源仪表盘中，全面展示您随时间变化的消耗数据。
 
-### Identifying ista EcoTrend statistic entities
+### 识别 ista EcoTrend 统计实体
 
-The statistic entities imported via this integration have a `ista_ecotrend:` prefix. This prefix helps you identify and distinguish these entities from other sensor statistics when setting up the long-term statistics in the energy dashboard.
+通过此集成导入的统计实体带有 `ista_ecotrend:` 前缀。此前缀可帮助您在能源仪表盘中设置长期统计时，识别这些实体并将其与其他传感器统计数据区分开来。
 
-### Setting up long-term statistics in the energy dashboard
+### 在能源仪表盘中设置长期统计
 
-To set up the **ista EcoTrend** long-term statistics in your Home Assistant energy dashboard, follow these steps:
+要在您的 Home Assistant 能源仪表盘中设置 **ista EcoTrend** 长期统计，请按照以下步骤操作：
 
-- **Access the energy configuration panel**
-  - Go to the [energy configuration panel](https://my.home-assistant.io/redirect/config_energy/) of your Home Assistant instance.
+- **访问能源配置面板**
+  - 前往您的 Home Assistant 实例的[能源配置面板](https://my.home-assistant.io/redirect/config_energy/)。
 
-    [![Open your Home Assistant instance and show your energy configuration panel.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)
+    [![打开您的 Home Assistant 实例并显示能源配置面板。](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)
 
-- **Add heating energy usage**
-  - Go to **Gas consumption**.
-  - Select **Add gas source**.
-  - Choose your **Heating energy** entity (for example, `ista_ecotrend:luxemburger_str_1_heating_energy`).
-  - For cost tracking, select the **Use an entity tracking the total costs** option.
-  - Select the corresponding **Heating costs** entity (for example, `ista_ecotrend:luxemburger_str_1_heating_cost`).
-- **Add hot water energy usage**
-  - To track hot water energy usage and costs (for example, `ista_ecotrend:luxemburger_str_1_hot_water_energy` and `ista_ecotrend:luxemburger_str_1_hot_water_cost`), repeat the above steps for your **Hot water energy** and **Hot water costs** entities.
-- **Add hot water consumption**
-  - Go to **Water consumption**.
-  - Select **Add water source**.
-  - Choose the **Hot water** entity (for example, `ista_ecotrend:luxemburger_str_1_hot_water`).
-  - For cost tracking, select the **Use an entity tracking the total costs** option.
-  - Select the corresponding **Hot water costs** entity (for example, `ista_ecotrend:luxemburger_str_1_hot_water_cost`).
-- **Add water consumption**
-  - To track cold water consumption and costs (for example, `ista_ecotrend:luxemburger_str_1_water` and `ista_ecotrend:luxemburger_str_1_water_cost`), repeat the above steps for your **Water** and **Water costs** entities.
+- **添加供暖能量使用**
+  - 前往 **Gas consumption（燃气消耗）**。
+  - 选择 **Add gas source（添加燃气来源）**。
+  - 选择您的 **Heating energy（供暖能量）** 实体（例如，`ista_ecotrend:luxemburger_str_1_heating_energy`）。
+  - 对于费用跟踪，选择 **Use an entity tracking the total costs（使用跟踪总费用的实体）** 选项。
+  - 选择对应的 **Heating costs（供暖费用）** 实体（例如，`ista_ecotrend:luxemburger_str_1_heating_cost`）。
+- **添加热水能量使用**
+  - 要跟踪热水能量的使用和费用（例如，`ista_ecotrend:luxemburger_str_1_hot_water_energy` 和 `ista_ecotrend:luxemburger_str_1_hot_water_cost`），请为您的 **Hot water energy（热水能量）** 和 **Hot water costs（热水费用）** 实体重复上述步骤。
+- **添加热水消耗**
+  - 前往 **Water consumption（用水消耗）**。
+  - 选择 **Add water source（添加水源）**。
+  - 选择 **Hot water（热水）** 实体（例如，`ista_ecotrend:luxemburger_str_1_hot_water`）。
+  - 对于费用跟踪，选择 **Use an entity tracking the total costs（使用跟踪总费用的实体）** 选项。
+  - 选择对应的 **Hot water costs（热水费用）** 实体（例如，`ista_ecotrend:luxemburger_str_1_hot_water_cost`）。
+- **添加用水消耗**
+  - 要跟踪冷水的消耗和费用（例如，`ista_ecotrend:luxemburger_str_1_water` 和 `ista_ecotrend:luxemburger_str_1_water_cost`），请为您的 **Water（水）** 和 **Water costs（水费）** 实体重复上述步骤。
 
-## Data updates
+## 数据更新
 
-The integration checks for new readings every 24 hours.
+此集成每 24 小时检查一次新的抄表数据。
 
-## Known limitations
+## 已知限制
 
-- The integration does not support two-factor authentication. To connect Home Assistant to **ista Ecotrend**, you must first disable two-factor authentication. To do this, navigate to **Menü** > **Benutzerkonto** > **Zwei-Stufen-Authentifizierung** and remove any registered authentication devices.
-- Sensor values reflect the meter readings from the previous month, as **ista** publishes new readings a few days after the end of the billing period. Long-term statistics are adjusted to display these readings as of the last day of the corresponding month.
+- 此集成不支持双因素身份验证。要将 Home Assistant 连接到 **ista Ecotrend**，您必须先禁用双因素身份验证。为此，请前往 **Menü** > **Benutzerkonto** > **Zwei-Stufen-Authentifizierung**，并移除所有已注册的身份验证设备。
+- 传感器值反映的是上个月的抄表数据，因为 **ista** 会在账单周期结束几天后发布新的读数。长期统计会进行调整，以将这些读数显示为对应月份的最后一天的数据。
 
-## Troubleshooting
+## 故障排除
 
-The **ista EcoTrend** integration relies on an active internet connection to communicate with ista. If you encounter issues, verify that your network connection is stable. Additionally, the ista EcoTrend service itself may experience downtime, whether unexpected or due to scheduled maintenance.
+**ista EcoTrend** 集成依赖有效的互联网连接与 ista 通信。如果遇到问题，请确认您的网络连接稳定。此外，ista EcoTrend 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs, stop the debug logging again (*download of debug log file will start automatically*). Further, if still possible, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启此集成，并在问题再次出现后立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+此集成可以按照以下步骤移除：
 
 {% include integrations/remove_device_service.md %}

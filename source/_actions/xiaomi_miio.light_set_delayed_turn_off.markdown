@@ -1,41 +1,41 @@
 ---
-title: "Light set delayed turn off"
+title: "灯具设置延迟关闭"
 action: xiaomi_miio.light_set_delayed_turn_off
 domain: xiaomi_miio
-description: "Schedules a Xiaomi Philips light to turn off after a delay."
+description: "安排小米飞利浦灯具在延迟一段时间后关闭。"
 related_actions:
   - xiaomi_miio.light_set_scene
 ---
 
-The **Xiaomi Home: Light set delayed turn off** action schedules a Xiaomi Philips light to turn off automatically after a set amount of time.
+**Xiaomi Home：灯具设置延迟关闭**动作可安排小米飞利浦灯具在设定的时间后自动关闭。
 
 {% include actions/ui_header.md %}
 
-To schedule a delayed turn off from an automation or a script:
+要在自动化或脚本中安排延迟关闭：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Light set delayed turn off**.
-6. Enter the **Time period** after which the light turns off.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Xiaomi Home：灯具设置延迟关闭**。
+6. 输入灯具关闭前的 **Time period**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Xiaomi Philips light to act on. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在 UI 中，请使用 **Entity ID** 字段选择要操作的小米飞利浦灯具。如果留空，该动作将应用于所有灯具。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Xiaomi Philips light to act on. If you leave this empty, all of them are affected.
+  description: 要操作的小米飞利浦灯具。如果留空，将影响所有灯具。
 Time period:
-  description: "The delay after which the light turns off, as a number of seconds or as a time in the format HH:MM:SS."
+  description: "灯具关闭前的延迟时间，以秒数或 HH:MM:SS 格式的时间表示。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.light_set_delayed_turn_off`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.light_set_delayed_turn_off`。基本示例如下：
 
 {% example %}
 action: |
@@ -45,17 +45,17 @@ action: |
     time_period: "00:05:00"
 {% endexample %}
 
-This turns off `light.philips_light` after five minutes.
+这将在五分钟后关闭 `light.philips_light`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Xiaomi Philips light to act on. If you leave this out, all of them are affected.
+  description: 要操作的小米飞利浦灯具。如果省略此项，将影响所有灯具。
   required: false
   type: [string, list]
 time_period:
-  description: "The delay after which the light turns off, as a number of seconds or as a time in the format HH:MM:SS."
+  description: "灯具关闭前的延迟时间，以秒数或 HH:MM:SS 格式的时间表示。"
   required: true
   type: string
 {% endoptions_yaml %}

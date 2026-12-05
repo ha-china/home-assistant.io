@@ -1,7 +1,7 @@
 ---
-title: "MD5 hash: md5"
+title: "MD5 哈希：md5"
 function_name: "md5"
-description: "Calculates the MD5 hash of a string."
+description: "计算字符串的 MD5 哈希值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - sha512
 ---
 
-The `md5` template function calculates the MD5 hash of a string and returns the result as a hexadecimal string. MD5 produces a 128-bit (32-character hex) hash value from any input string.
+`md5` 模板函数计算字符串的 MD5 哈希值，并以十六进制字符串的形式返回结果。MD5 会从任意输入字符串生成一个 128 位（32 个十六进制字符）的哈希值。
 
-This is useful when you need to generate a consistent, fixed-length identifier from a variable-length string. For example, you might hash an entity ID to create a unique filename, generate a cache key, or create a deterministic identifier for use with external services. Note that MD5 is not considered cryptographically secure for password hashing or security purposes. For stronger hashing, use [`sha256`](/template-functions/sha256/) or [`sha512`](/template-functions/sha512/).
+当您需要从一个可变长度的字符串生成一个一致的、固定长度的标识符时，这会很有用。例如，您可以对实体（entity）ID 进行哈希以创建唯一的文件名、生成缓存键，或创建一个确定性标识符供外部服务使用。请注意，MD5 在密码哈希或安全用途上不被认为是加密安全的。如需更强的哈希算法，请使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
 
 {% include template_functions/usage.md %}
 
@@ -40,30 +40,30 @@ md5(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to hash. The string is encoded to UTF-8 before hashing.
+    要哈希的字符串。该字符串在哈希之前会被编码为 UTF-8。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- MD5 is not secure for passwords or sensitive data. Use [`sha256`](/template-functions/sha256/) or [`sha512`](/template-functions/sha512/) for those.
-- The input is encoded as UTF-8 before hashing, and the output is lowercase hexadecimal, always 32 characters long.
+- MD5 对于密码或敏感数据来说并不安全。对于这些用途，请使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
+- 输入在哈希之前会被编码为 UTF-8，输出为小写十六进制，长度始终为 32 个字符。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Generate a unique identifier
+### 生成唯一标识符
 
-Create a short, consistent identifier from an entity ID.
+从实体 ID 创建一个简短且一致的标识符。
 
 {% example %}
 template: '{{ "light.living_room_ceiling" | md5 }}'

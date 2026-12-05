@@ -1,34 +1,34 @@
 ---
-title: "Doorbell rang"
+title: "门铃响铃"
 trigger: doorbell.rang
 domain: doorbell
-description: "Triggers when one or more doorbells ring."
+description: "当一个或多个门铃响铃时触发。"
 related_triggers:
   - event.received
 ---
 
-The **Doorbell rang** trigger reacts when someone rings a doorbell. It works with [event entities](/integrations/event/) that have the doorbell device class, such as the doorbell button of a video doorbell.
+**门铃响铃**（Doorbell rang）触发器会在有人按门铃时作出反应。它适用于具有门铃设备类别的[事件实体（event entity）](/integrations/event/)，例如可视门铃的门铃按钮。
 
-Use it to get a notification when someone is at the door, or to turn on a light at the front door when someone rings.
+您可以用它在有人到门口时收到通知，或者在有人按门铃时打开前门的灯。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Doorbell rang**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the doorbell you want to monitor, or the area it is in, like your hallway or entrance. You can also select a floor, a device, a specific entity, or a label.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Doorbell rang**。
+5. 选择您要监控的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要监控的门铃，或其所在的区域，例如您的走廊或入口。您也可以选择楼层、设备、特定实体或标签。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `doorbell.rang`. A basic example looks like this:
+在 YAML 中，此触发器写作 `doorbell.rang`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -37,36 +37,36 @@ trigger: |
     entity_id: event.front_door_doorbell
 {% endexample %}
 
-This reacts every time someone rings the doorbell of `event.front_door_doorbell`.
+每当有人按响 `event.front_door_doorbell` 的门铃时，它都会作出反应。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md entity_type="doorbell event entity" example="event.front_door_doorbell" %}
 
-## Good to know
+## 了解更多
 
-- If you select a device, an area, a floor, or a label, Home Assistant only watches the doorbell event entities behind that target, and skips entities marked as configuration or diagnostic entities.
-- The trigger only reacts to the **Ring** event type. Other event types of the same entity don't start the automation.
-- If you select several doorbells, the trigger reacts every time any one of them rings.
-- The first ring after Home Assistant starts also counts, even if the doorbell showed **Unknown** before. If a doorbell comes back from **Unavailable**, that recovery doesn't count as a ring.
-- To react to other event types that your integration provides, use the [Event received](/triggers/event.received/) trigger instead.
+- 如果您选择的是设备、区域、楼层或标签，Home Assistant 只会监控该目标背后的门铃事件实体，并跳过被标记为配置或诊断实体的实体。
+- 此触发器只对 **Ring** 事件类型作出反应。同一实体的其他事件类型不会启动自动化。
+- 如果您选择了多个门铃，则只要其中任何一个响铃，触发器都会作出反应。
+- Home Assistant 启动后的第一次响铃也会被计入，即使门铃之前显示为 **Unknown**。如果门铃从 **Unavailable** 恢复，该恢复不会被计为一次响铃。
+- 要对您的集成提供的其他事件类型作出反应，请改用[事件接收（Event received）](/triggers/event.received/)触发器。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a notification when someone rings the doorbell
+### 自动化：有人按门铃时发送通知
 
-Get a notification on your phone when someone rings the front door, so you know someone is there even when you can't hear the chime.
+当有人按前门门铃时，在您的手机上收到通知，这样即使您听不到门铃声，也能知道有人来了。
 
-- **Trigger**: Doorbell rang
-  - **Target**: Front door doorbell
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：门铃响铃
+  - **目标**：前门门铃
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a doorbell notification" %}
+{% details "门铃通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -85,19 +85,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the porch light when someone rings after sunset
+### 自动化：日落后有人按门铃时打开门廊灯
 
-When someone rings the doorbell after sunset, turn on the porch light so you can see who is at the door.
+当日落后有人按门铃时，打开门廊灯，这样您就能看清门口是谁。
 
-- **Trigger**: Doorbell rang
-  - **Target**: Front door doorbell
-- **Condition**: State
-  - **Entity**: Sun
-  - **State**: Below horizon
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：门铃响铃
+  - **目标**：前门门铃
+- **条件**：状态
+  - **实体**：Sun
+  - **状态**：Below horizon
+- **动作**：打开灯
+  - **目标**：门廊灯
 
-{% details "YAML example for turning on the porch light" %}
+{% details "打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |

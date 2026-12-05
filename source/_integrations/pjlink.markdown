@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate PJLink enabled projectors into Home Assistant.
+description: 将支持 PJLink 的投影仪集成到 Home Assistant 的说明。
 ha_release: 0.76
 ha_domain: pjlink
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **PJLink** {% term integration %} allows you to control PJLink-compatible projectors from Home Assistant using the [PJLink protocol](https://pjlink.jbmia.or.jp/english/index.html).
+**PJLink** {% term integration %} 集成允许您通过 [PJLink 协议](https://pjlink.jbmia.or.jp/english/index.html) 从 Home Assistant 控制 PJLink 兼容的投影仪。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "IP address or hostname of the device. Example: `192.168.1.2`"
+    description: "设备的 IP 地址或主机名。例如：`192.168.1.2`"
 Port:
-    description: "Port on which the PJLink service runs on the device."
+    description: "设备上 PJLink 服务运行的端口。"
 Password:
-    description: "Password to authenticate with the projector."
+    description: "用于向投影仪进行身份验证的密码。"
 {% endconfiguration_basic %}

@@ -1,7 +1,7 @@
 ---
-title: "Maximum value: max"
+title: "最大值：max"
 function_name: "max"
-description: "Returns the largest value from a list of values."
+description: "返回一组值中的最大值。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - expand
 ---
 
-The `max` template function returns the largest value from a collection. The `max` filter comes from Jinja. Home Assistant adds a `max` function that wraps this filter. With the function, you can pass values as a list or as separate arguments.
+`max` 模板函数返回集合中的最大值。`max` 过滤器来自 Jinja。Home Assistant 添加了一个包装此过滤器的 `max` 函数。使用该函数时，您可以将值作为列表或作为多个独立参数传入。
 
-This is useful whenever you need to find the highest reading among multiple {% term sensors %}. For example, you might want to find the warmest room in your house, the highest power consumption across all your {% term devices %}, or the peak value in a set of readings. You can also use it with [`expand`](/template-functions/expand/) to work with groups of entities.
+当您需要在多个 {% term sensors %} 中找出最高读数时，这非常有用。例如，您可能想找出家中最温暖的房间、所有 {% term devices %} 中最高的功耗，或一组读数中的峰值。您还可以将它与 [`expand`](/template-functions/expand/) 一起使用来处理实体（entity）组。
 
 {% include template_functions/usage.md %}
 
@@ -44,46 +44,46 @@ max(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function or filter.
+以下参数可以提供给此函数或过滤器。
 
 {% function_parameters %}
 values:
   description: >
-    The values to find the maximum of. Can be a list or multiple separate arguments.
+    要查找最大值的数值。可以是列表或多个独立参数。
   required: true
   type: list
 case_sensitive:
   description: >
-    Whether to compare text with case sensitivity. By default, uppercase and lowercase letters count as equal.
+    比较文本时是否区分大小写。默认情况下，大写和小写字母视为相等。
   required: false
   type: boolean
   default: "false"
 attribute:
   description: >
-    The attribute to compare when the values are objects or dictionaries. Supports dotted notation (for example, `attributes.brightness`).
+    当值为对象或字典时要比较的属性。支持点号表示法（例如 `attributes.brightness`）。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- With one argument, the argument must be a list or another iterable. With two or more arguments, `max` compares the arguments directly.
-- The result has the same type as the items. For example, a list of numbers returns a number.
-- An empty list returns an undefined value. The output is empty, and Home Assistant logs a warning. Calling `max()` without arguments raises an error.
-- Strings are compared as text, not as numbers. For example, `max("9", "21")` returns `"9"`. Convert state strings with [`float`](/template-functions/float/) first.
-- Text comparison ignores case by default. Set `case_sensitive=true` to compare uppercase and lowercase letters as different.
-- Mixing strings and numbers in the input raises an error. Convert state strings with [`float`](/template-functions/float/) first.
-- You can use `max` as a filter directly after [`map`](/template-functions/map/). You don't need to add [`| list`](/template-functions/list/) first.
+- 只有一个参数时，该参数必须是列表或其他可迭代对象。有两个或更多参数时，`max` 直接比较这些参数。
+- 结果与各项的类型相同。例如，数字列表返回一个数字。
+- 空列表返回未定义的值。输出为空，并且 Home Assistant 会记录一条警告。不带参数调用 `max()` 会引发错误。
+- 字符串按文本比较，而不是按数字比较。例如，`max("9", "21")` 返回 `"9"`。请先使用 [`float`](/template-functions/float/) 转换状态字符串。
+- 文本比较默认忽略大小写。设置 `case_sensitive=true` 可将大写和小写字母视为不同。
+- 在输入中混合字符串和数字会引发错误。请先使用 [`float`](/template-functions/float/) 转换状态字符串。
+- 您可以在 [`map`](/template-functions/map/) 之后直接将 `max` 用作过滤器。无需先添加 [`| list`](/template-functions/list/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Maximum sensor value
+### 最大传感器值
 
-Find the highest temperature across multiple rooms.
+找出多个房间中的最高温度。
 
 {% example %}
 template: |
@@ -98,9 +98,9 @@ type: float
 output: "22.0"
 {% endexample %}
 
-### Maximum from a list
+### 列表中的最大值
 
-Pass a list directly to the function.
+直接将列表传给函数。
 
 {% example %}
 template: |
@@ -109,9 +109,9 @@ type: float
 output: "22.0"
 {% endexample %}
 
-### Maximum across a group of entities
+### 实体组中的最大值
 
-If you have a {% term group %} of sensors, expand the group and find the largest value.
+如果您有一个传感器 {% term group %}，可以展开该组并找出最大值。
 
 {% example %}
 template: |

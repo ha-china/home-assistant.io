@@ -1,7 +1,7 @@
 ---
-title: "Test if true: true"
+title: "测试是否为真：true"
 function_name: "true"
-description: "Tests whether a value is true."
+description: "测试一个值是否为 true。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - sameas
 ---
 
-The `true` test checks whether a value is `true`. It performs a strict identity check, meaning only the boolean value `true` passes. Values like `1`, `true`, or non-empty strings do not match.
+`true` 测试用于检查一个值是否为 `true`。它执行严格的同一性检查，也就是说只有布尔值 `true` 才能通过。像 `1`、`true` 或非空字符串这样的值都无法匹配。
 
-This is useful when you need to verify that a value is specifically the boolean `true` and not merely a truthy value. In Home Assistant, {% term entity %} attributes can be actual booleans, and this test lets you check for an exact `true` value without accidentally matching other truthy types.
+当你需要验证一个值是否严格为布尔值 `true`，而不仅仅是一个真值（truthy value）时，这个测试非常有用。在 Home Assistant 中，{% term entity %} 属性可以是真正的布尔值，而这个测试让你能够精确检查 `true` 值，而不会意外匹配其他真值类型。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ true(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` only if the value is the boolean `true`.
+    要测试的值。仅当该值为布尔值 `true` 时才返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- This is a strict identity check. Truthy values like `1`, `"yes"`, or a non-empty list do not pass. Use [`boolean`](/template-functions/boolean_test/) if you want looser matching.
-- The string `"true"` is not the boolean `true`. Entity states are always strings, so comparing a state with this test always returns `false`.
+- 这是一个严格的同一性检查。像 `1`、`"yes"` 或非空列表这样的真值无法通过。如果你想要更宽松的匹配，请使用 [`boolean`](/template-functions/boolean_test/)。
+- 字符串 `"true"` 不是布尔值 `true`。实体状态始终是字符串，因此将状态与此测试进行比较总是返回 `false`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Strict boolean check
+### 严格的布尔值检查
 
-Only the boolean `true` passes; truthy values like `1` or `true` do not.
+只有布尔值 `true` 能通过；像 `1` 或 `true` 这样的真值无法通过。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Verify a boolean attribute
+### 验证布尔值属性
 
-Check that an {% term entity %} attribute is specifically `true`.
+检查某个 {% term entity %} 属性是否严格为 `true`。
 
 {% example %}
 template: |

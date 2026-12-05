@@ -1,12 +1,12 @@
 ---
-description: Documentation about Steamist steam showers.
+description: 关于 Steamist 蒸汽淋浴的文档。
 ha_release: 2022.2
 ha_domain: steamist
 ---
 
-The **Steamist** {% term integration %} allows you to monitor the state of your [Steamist](https://steamist.com/digital-controls/) steam shower and turn on and off the steam generator.
+**Steamist** {% term integration %} 集成允许您监控 [Steamist](https://steamist.com/digital-controls/) 蒸汽淋浴的状态，并开启和关闭蒸汽发生器。
 
-## Supported devices
+## 支持的设备
 
 - 450 Digital Control
 - 550 Digital Control

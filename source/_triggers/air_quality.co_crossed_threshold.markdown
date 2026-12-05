@@ -1,15 +1,15 @@
 ---
-title: "Carbon monoxide level crossed threshold"
+title: "一氧化碳浓度超过阈值"
 trigger: air_quality.co_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more carbon monoxide levels cross a threshold."
+description: "当一个或多个一氧化碳浓度超过阈值时触发。"
 related_triggers:
   - air_quality.co_changed
 ---
 
-The **Carbon monoxide level crossed threshold** trigger fires when a carbon monoxide (CO) reading on one or more air quality sensors crosses a specific level. Carbon monoxide is a colorless, odorless gas produced by incomplete combustion of fuels, and it is life-threatening at elevated concentrations. Most residential CO alarms activate around 35 to 70 ppm, but you deserve to know the moment levels start climbing, not just when an alarm goes off.
+**一氧化碳浓度超过阈值**（Carbon monoxide level crossed threshold）触发器在一个或多个空气质量传感器上的一氧化碳（CO）读数超过特定浓度时触发。一氧化碳是燃料不完全燃烧产生的无色无味气体，浓度升高时会危及生命。大多数家用一氧化碳报警器在 35 到 70 ppm 左右才会启动，但您应该在一氧化碳浓度开始攀升的那一刻就得到通知，而不是等到报警器响起。
 
-Imagine getting an urgent alert on your phone the second CO reaches a dangerous level in the garage, even in the middle of the night. Or having your exhaust fan kick on automatically when a sensor detects rising CO while you are away. This trigger gives you that early warning, so your home protects your family before a situation becomes critical.
+想象一下，当车库中的一氧化碳浓度达到危险水平时，即使是在深夜，您的手机也会立即收到紧急警报。或者当您外出时，传感器检测到一氧化碳浓度上升，排气扇自动开启。这个触发器为您提供这种早期预警，让您的家在情况变得危急之前保护您的家人。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine getting an urgent alert on your phone the second CO reaches a dangerous 
    unit_label="concentration unit"
    unit_options="ppb, ppm, mg/m³, or μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine getting an urgent alert on your phone the second CO reaches a dangerous 
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.co_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.co_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppm"
 {% endexample %}
 
-This fires when the living room CO sensor reading rises above 35 ppm.
+当客厅一氧化碳传感器的读数超过 35 ppm 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -64,26 +64,26 @@ This fires when the living room CO sensor reading rises above 35 ppm.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- Most residential CO alarms activate around 35 to 70 ppm depending on exposure time. A threshold in that range is a good starting point for safety automations.
-- Pair this trigger with [Carbon monoxide level changed](/triggers/air_quality.co_changed/) if you want to react to every change of the level instead.
+- 阈值类型决定触发方向。选择**高于**（Above）时，浓度超过阈值即触发。选择**低于**（Below）时，浓度低于阈值即触发。
+- 大多数家用一氧化碳报警器根据暴露时间在 35 到 70 ppm 左右启动。将阈值设在该范围内是安全自动化的良好起点。
+- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与[一氧化碳浓度变化](/triggers/air_quality.co_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a safety alert when garage CO gets dangerous
+### 自动化：当车库一氧化碳达到危险水平时发送安全警报
 
-Nobody wants to discover a CO problem too late. This automation sends an urgent notification straight to your phone the moment the garage sensor rises above 35 ppm, giving you time to open the door and check for running engines or faulty appliances.
+没有人希望太晚才发现一氧化碳问题。这个自动化会在车库传感器读数超过 35 ppm 的那一刻，立即向您的手机发送紧急通知，让您有时间打开车库门，检查是否有运转中的发动机或故障电器。
 
-- **Trigger**: Carbon monoxide level crossed threshold
-  - **Target**: Garage CO sensor
-  - **Threshold type**: Above 35 ppm
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：一氧化碳浓度超过阈值
+  - **目标**：车库一氧化碳传感器
+  - **阈值类型**：高于 35 ppm
+  - **触发时机**：每次
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a garage CO threshold alert" %}
 

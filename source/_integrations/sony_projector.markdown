@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate Sony Projector switches into Home Assistant.
+description: 将 Sony 投影仪开关集成到 Home Assistant 的说明。
 ha_release: 0.89
 ha_domain: sony_projector
 ---
 
-The **Sony Projector** {% term integration %} allows you to control the state of SDCP compatible network-connected projectors from [Sony](https://www.sony.com/).
+**Sony Projector** {% term integration %} 允许您控制来自 [Sony](https://www.sony.com/) 的兼容 SDCP 的网络连接投影仪的状态。
 
-## Configuration
+## 配置
 
-To use your Sony Projector in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中使用 Sony 投影仪，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -20,15 +20,15 @@ switch:
 
 {% configuration %}
 host:
-  description: The hostname or IP address of the projector.
+  description: 投影仪的主机名或 IP 地址。
   required: true
   type: string
 name:
-  description: The name to use when displaying this switch.
+  description: 显示此开关时使用的名称。
   required: false
   type: string
 {% endconfiguration %}
 
-Under your projector's web interface **Advanced Menu**, you may need to:
-- Enable/start the **PJ Talk** service.
-- Add the IP of your Home Assistant server to the **Host Address** field.
+在投影仪的网页界面 **Advanced Menu**（高级菜单）中，您可能需要：
+- 启用/启动 **PJ Talk** 服务。
+- 将 Home Assistant 服务器的 IP 添加到 **Host Address**（主机地址）字段中。

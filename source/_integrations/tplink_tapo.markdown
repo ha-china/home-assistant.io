@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Tapo devices using the TP-Link Smart Home integration
+description: 使用 TP-Link Smart Home 集成连接并控制您的 Tapo 设备
 ha_domain: tplink_tapo
 ha_release: 0.89
 ---

@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to add Prowl notifications to Home Assistant.
+description: 关于如何将 Prowl 通知添加到 Home Assistant 的说明。
 ha_release: 0.52
 ha_domain: prowl
 ---
 
-The **Prowl** {% term integration %} uses [Prowl](https://www.prowlapp.com/) to deliver push notifications from Home Assistant to your iOS device.
+**Prowl** {% term integration %} 集成使用 [Prowl](https://www.prowlapp.com/) 将推送通知从 Home Assistant 发送到您的 iOS 设备。
 
-## Prerequisites
+## 前提条件
 
-Go to the [Prowl website](https://www.prowlapp.com/) and create a new API key.
+前往 [Prowl 网站](https://www.prowlapp.com/) 并创建一个新的 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The Prowl API key you created on the Prowl website."
+  description: "您在 Prowl 网站上创建的 Prowl API 密钥。"
 {% endconfiguration_basic %}
 
-## Sending notifications
+## 发送通知
 
-The **Prowl** integration adds a notify {% term entity %} for each configured API key. To send a notification, use the [**Send a notification message**](/actions/notify.send_message/) (`notify.send_message`) {% term action %} and select the Prowl notify entity as the target. To set a priority or attach a URL, use the [**Prowl: Send message**](/actions/prowl.send_message/) (`prowl.send_message`) action instead.
+**Prowl** 集成为每个已配置的 API 密钥添加一个 notify {% term entity %} 实体。要发送通知，请使用 [**Send a notification message**](/actions/notify.send_message/)（`notify.send_message`）{% term action %} 动作，并选择 Prowl notify 实体作为目标。要设置优先级或附加 URL，请改用 [**Prowl: Send message**](/actions/prowl.send_message/)（`prowl.send_message`）动作。
 
 {% example %}
 action: |
@@ -33,21 +33,21 @@ action: |
 
 {% include integrations/actions.md %}
 
-## Prowl automation examples
+## Prowl 自动化示例
 
-You can use this integration to send a push notification to your iOS device when something happens in your home.
+您可以使用此集成，在您家中发生某些事情时向您的 iOS 设备发送推送通知。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a notification when the front door opens
+### 自动化：前门打开时发送通知
 
-This automation sends a high-priority notification when the front door opens.
+此自动化在前门打开时发送一条高优先级通知。
 
-- **Trigger**: Door opened
-  - **Target**: Front door (`binary_sensor.front_door`)
-- **Action**: Send message
-  - **Target**: Prowl (`notify.prowl`)
-  - **Priority**: High
+- **触发器**：门被打开
+  - **目标**：前门（`binary_sensor.front_door`）
+- **动作**：发送消息
+  - **目标**：Prowl（`notify.prowl`）
+  - **优先级**：高
 
 {% details "YAML example for a notification when the front door opens" %}
 
@@ -70,8 +70,8 @@ automation: |
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

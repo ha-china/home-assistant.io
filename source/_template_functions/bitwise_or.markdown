@@ -1,7 +1,7 @@
 ---
-title: "Bitwise OR: bitwise_or"
+title: "按位 OR：bitwise_or"
 function_name: "bitwise_or"
-description: "Performs a bitwise OR operation on two values."
+description: "对两个值执行按位 OR 运算。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - bitwise_xor
 ---
 
-The `bitwise_or` template function performs a bitwise OR operation on two integer values. Each bit in the result is set to 1 if at least one of the corresponding bits in the input values is 1.
+`bitwise_or` 模板函数对两个整数值执行按位 OR 运算。如果输入值中对应的至少一个位为 1，则结果中的每个位都设置为 1。
 
-This is useful when you need to combine multiple status flags into a single value or set specific bits in a bitmask. For example, if different {% term sensors %} each report a single flag bit and you want to combine them into a single status register, `bitwise_or` lets you merge them together.
+当你需要将多个状态标志组合成单个值，或在位掩码中设置特定位时，这很有用。例如，如果不同的 {% term sensors %} 各自报告一个标志位，而你想将它们组合成单个状态寄存器，`bitwise_or` 可以让你将它们合并在一起。
 
 {% include template_functions/usage.md %}
 
@@ -40,9 +40,9 @@ bitwise_or(
 ) -> int
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 first_value:
@@ -57,18 +57,18 @@ second_value:
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Both inputs must be integers. Convert state strings with [`int`](/template-functions/int/) first.
-- Binary literals like `0b0010` work and can make bit flags more readable.
+- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 像 `0b0010` 这样的二进制字面量可用，并且可以让位标志更易读。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Combining status flags
+### 组合状态标志
 
-Combine two flag values into a single bitmask.
+将两个标志值组合成单个位掩码。
 
 {% example %}
 template: |

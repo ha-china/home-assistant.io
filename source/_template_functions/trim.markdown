@@ -1,7 +1,7 @@
 ---
-title: "Strip whitespace: trim"
+title: "去除空白字符：trim"
 function_name: "trim"
-description: "Strips leading and trailing whitespace (or specified characters) from a string."
+description: "去除字符串开头和结尾的空白字符（或指定字符）。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - striptags
 ---
 
-The `trim` filter removes leading and trailing whitespace from a string. You can optionally specify which characters to strip instead of whitespace.
-This is useful when working with {% term sensor %} values or other data that may include extra spaces or unwanted characters at the beginning or end. For example, some {% term devices %} report states with trailing spaces, or you may need to remove surrounding quotes or other characters before processing a value further.
+`trim` 过滤器会去除字符串开头和结尾的空白字符。你也可以选择指定要去除的字符，而不是空白字符。
+这在处理 {% term sensor %} 值或其他可能在开头或结尾包含多余空格或不需要字符的数据时非常有用。例如，某些 {% term devices %} 报告的状态带有尾随空格，或者你可能需要在进一步处理值之前去除周围的引号或其他字符。
 
 {% include template_functions/usage.md %}
 
@@ -33,46 +33,46 @@ trim(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to strip. Leading and trailing whitespace (or specified characters) will be removed.
+    要去除的字符串。开头和结尾的空白字符（或指定字符）将被移除。
   required: true
   type: string
 chars:
   description: >
-    A string of characters to strip from both ends. If not provided, whitespace is stripped.
+    要从两端去除的字符组成的字符串。如果未提供，则去除空白字符。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Stripping specific characters
+## 去除特定字符
 
-Pass a string of characters to remove from both ends instead of whitespace.
+传入一个由要移除字符组成的字符串，以替代空白字符从两端移除。
 
 {% example %}
 template: '{{ "---hello---" | trim("-") }}'
-title: Strip dashes from both ends
+title: 从两端去除短横线
 type: string
 output: hello
 {% endexample %}
 
-## Good to know
+## 需要了解的内容
 
-- Only affects the beginning and end of the string. Whitespace between words is kept intact. Use [`replace`](/template-functions/replace/) for inner cleanup.
-- When you pass the `chars` argument, every character in that string is treated as a candidate to strip. `trim("-_")` removes both dashes and underscores from each end.
+- 只影响字符串的开头和结尾。单词之间的空白字符保持不变。如需清理内部内容，请使用 [`replace`](/template-functions/replace/)。
+- 当你传入 `chars` 参数时，该字符串中的每个字符都会被视为待去除的候选字符。`trim("-_")` 会从两端同时移除短横线和下划线。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Clean up a sensor value
+### 清理传感器值
 
-Remove extra whitespace from a sensor state before using it in a comparison.
+在将传感器状态用于比较之前，去除多余的空白字符。
 
 {% example %}
 template: |

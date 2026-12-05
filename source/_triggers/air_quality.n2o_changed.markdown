@@ -1,15 +1,15 @@
 ---
-title: "Nitrous oxide level changed"
+title: "一氧化二氮水平变化"
 trigger: air_quality.n2o_changed
 domain: air_quality
-description: "Triggers when one or more nitrous oxide levels change."
+description: "当一个或多个一氧化二氮水平发生变化时触发。"
 related_triggers:
   - air_quality.n2o_crossed_threshold
 ---
 
-The **Nitrous oxide level changed** trigger fires after the nitrous oxide (N2O) reading on one or more air quality sensors changes. Nitrous oxide is a potent greenhouse gas produced by agricultural activities, industrial processes, and combustion of fossil fuels. While it is less commonly monitored at home than other pollutants, specialized sensors track it in greenhouses, workshops near agricultural operations, and laboratory or medical settings.
+**一氧化二氮水平变化**（Nitrous oxide level changed）触发器在一个或多个空气质量传感器上的一氧化二氮（N2O）读数发生变化后触发。一氧化二氮是一种强效温室气体，由农业活动、工业过程和化石燃料燃烧产生。虽然与其他污染物相比，家庭中较少监测它，但专用传感器会在温室、农业作业附近的工坊以及实验室或医疗环境中对其进行跟踪。
 
-Imagine your greenhouse ventilation fans spinning up automatically when N2O rises after a round of fertilizing, keeping the growing environment healthy without an extra trip outside. Use this trigger to log environmental data, activate ventilation, or send alerts when your N2O sensor reports a change. Use the threshold type to filter which changes matter to your automation.
+想象一下，在施肥后 N2O 升高时，温室的通风扇自动启动，无需您额外跑一趟室外就能保持种植环境的健康。使用此触发器来记录环境数据、启动通风，或在您的 N2O 传感器报告变化时发送警报。使用阈值类型来筛选哪些变化对您的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Imagine your greenhouse ventilation fans spinning up automatically when N2O rise
    areas="greenhouse or workshop"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.n2o_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.n2o_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,34 +40,34 @@ trigger: |
         number: 900
 {% endexample %}
 
-This fires whenever the greenhouse N2O sensor reading changes to a value above 900 μg/m³. To fire on any change, use `type: any` and leave out `value`.
+只要温室 N2O 传感器的读数变化为高于 900 μg/m³ 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³" %}
 
 {% include triggers/targets.md entity_type="nitrous oxide sensor" example="sensor.living_room_nitrous_oxide" %}
 
-## Good to know
+## 谨记
 
-- Nitrous oxide is a potent greenhouse gas with roughly 300 times the warming potential of carbon dioxide. Monitoring it is valuable for environmental tracking.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when N2O crosses a specific concentration in one direction, use [Nitrous oxide level crossed threshold](/triggers/air_quality.n2o_crossed_threshold/) instead.
-- The threshold is in μg/m³. A sensor that reports N2O in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- 一氧化二氮是一种强效温室气体，其增温潜势约为二氧化碳的 300 倍。监测它对环境追踪很有价值。
+- 阈值类型控制哪些变化会触发触发器。使用**高于**或**低于**仅在新的水平高于或低于某个值时触发，使用**在范围内**仅在水平位于某个范围内时触发，使用**在范围外**仅在水平位于某个范围之外时触发。使用**任何变化**则在每次变化时都触发。
+- 若只想在 N2O 朝某个方向越过特定浓度时做出反应，请改用[一氧化二氮水平越过阈值](/triggers/air_quality.n2o_crossed_threshold/)。
+- 阈值单位为 μg/m³。以其他单位报告 N2O 的传感器永远不会匹配。如果您使用实体作为阈值，它也必须以 μg/m³ 报告。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: ventilate the greenhouse on N2O change
+### 自动化：N2O 变化时为温室通风
 
-After fertilizing, N2O levels in a greenhouse tend to climb. This automation turns on the ventilation fans when N2O levels change to a value above 900 μg/m³, keeping the growing environment healthy for your plants without an extra trip outside to check.
+施肥后，温室中的 N2O 水平往往会攀升。此自动化在 N2O 水平变化为高于 900 μg/m³ 的值时打开通风扇，无需您额外跑一趟室外检查，就能为您的植物保持健康的种植环境。
 
-- **Trigger**: Nitrous oxide level changed
-  - **Target**: Greenhouse N2O sensor
-  - **Threshold type**: Above 900 μg/m³
-- **Action**: Turn on fan
+- **触发器**：一氧化二氮水平变化
+  - **目标**：温室 N2O 传感器
+  - **阈值类型**：高于 900 μg/m³
+- **动作**：打开风扇
 
 {% details "YAML example for N2O greenhouse ventilation" %}
 

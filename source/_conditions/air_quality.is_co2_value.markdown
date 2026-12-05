@@ -1,13 +1,13 @@
 ---
-title: "Carbon dioxide value"
+title: "二氧化碳数值"
 condition: air_quality.is_co2_value
 domain: air_quality
-description: "Tests the carbon dioxide level of one or more entities."
+description: "测试一个或多个实体的二氧化碳水平。"
 related_conditions:
   - air_quality.is_voc_value
 ---
 
-The **Carbon dioxide value** condition passes when a carbon dioxide (CO2) sensor's reading meets a specific level. A stuffy meeting room, a crowded living room on movie night, or a bedroom with the door closed overnight all push CO2 levels higher than you would expect. This condition lets your automation act only when CO2 is genuinely elevated, so the ventilation fan starts when it is truly needed and stays off when the air is fine.
+当二氧化碳（CO2）传感器的读数达到特定水平时，**二氧化碳数值**条件即通过。闷热的会议室、电影之夜挤满人的客厅，或整夜关着门的卧室，都会使 CO2 水平高于你的预期。此条件让你的自动化只在 CO2 确实升高时才执行动作，因此通风风扇会在真正需要时启动，而在空气良好时保持关闭。
 
 {% include conditions/ui_header.md %}
 
@@ -17,14 +17,14 @@ The **Carbon dioxide value** condition passes when a carbon dioxide (CO2) sensor
    areas="bedroom or office"
    value_long="a fixed level directly, for example `1000` for 1000 ppm" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
    value_short="a fixed level in ppm" %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_co2_value`. A basic example looks like this:
+在 YAML 中，此条件写作 `air_quality.is_co2_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -39,9 +39,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the office CO2 sensor reads above 1000 ppm.
+当办公室 CO2 传感器读数高于 1000 ppm 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    range_note="ppm"
@@ -53,26 +53,26 @@ This passes when the office CO2 sensor reads above 1000 ppm.
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- Outdoor CO2 levels are typically around 420 ppm. Indoor levels above 1000 ppm often suggest the room needs better ventilation.
-- The threshold is in ppm. A sensor that reports CO2 in another unit never matches. If you use an entity as the threshold, it must also report ppm.
+- 室外 CO2 水平通常在 420 ppm 左右。室内水平高于 1000 ppm 通常表明房间需要更好的通风。
+- 阈值单位为 ppm。以其他单位报告 CO2 的传感器永远不会匹配。如果你使用实体（entity）作为阈值，它也必须以 ppm 为单位报告。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on ventilation at bedtime only if CO2 is elevated
+### 自动化：仅在 CO2 升高时在就寝时间开启通风
 
-After you spend an evening in the living room with the doors closed, CO2 levels are sometimes higher than you would expect by the time you head to bed. This automation triggers at your usual bedtime and checks the bedroom CO2 reading. If the level is above 1000 ppm, the ventilation fan turns on so you sleep with fresh air. On evenings when the room already has good airflow, the fan stays off.
+当你在客厅度过一个关着门的夜晚后，到你准备睡觉时，CO2 水平有时会高于你的预期。此自动化在你通常的就寝时间触发，并检查卧室的 CO2 读数。如果水平高于 1000 ppm，通风风扇将开启，让你在新鲜空气中入睡。而在房间空气流通已经良好的夜晚，风扇保持关闭。
 
-- **Trigger**: Time: 22:30
-- **Condition**: Carbon dioxide value
-  - **Target**: Bedroom CO2 sensor
-  - **Threshold type**: Above 1000 ppm
-- **Action**: Turn on fan
-  - **Target**: Bedroom ventilation
+- **触发器**：时间：22:30
+- **条件**：二氧化碳数值
+  - **目标**：卧室 CO2 传感器
+  - **阈值类型**：高于 1000 ppm
+- **动作**：开启风扇
+  - **目标**：卧室通风
 
 {% details "YAML example for bedtime ventilation on high CO2" %}
 

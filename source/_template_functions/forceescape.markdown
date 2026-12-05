@@ -1,7 +1,7 @@
 ---
-title: "Force-escape HTML characters: forceescape"
+title: "强制转义 HTML 字符：forceescape"
 function_name: "forceescape"
-description: "Escapes HTML special characters, even on strings already marked as safe."
+description: "转义 HTML 特殊字符，即使字符串已被标记为安全。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - striptags
 ---
 
-The `forceescape` filter escapes HTML special characters (`&`, `<`, `>`, `"`, `'`) just like the [`escape`](/template-functions/escape/) filter, but it enforces escaping even on strings that have already been marked as safe. Normally, once a string is marked safe with the [`safe`](/template-functions/safe/) filter, [`escape`](/template-functions/escape/) will not escape it again. The `forceescape` filter overrides that behavior.
-This is useful when you need to guarantee that a value is escaped regardless of how it was produced earlier in a template chain. For example, if a value was marked as safe somewhere upstream but you want to display it as literal text rather than rendered HTML, `forceescape` ensures it gets escaped.
+`forceescape` 过滤器会转义 HTML 特殊字符（`&`、`<`、`>`、`"`、`'`），与 [`escape`](/template-functions/escape/) 过滤器类似，但它会强制进行转义，即使字符串已被标记为安全。通常情况下，一旦字符串通过 [`safe`](/template-functions/safe/) 过滤器被标记为安全，[`escape`](/template-functions/escape/) 就不会再对其进行转义。而 `forceescape` 过滤器会覆盖这一行为。
+当你需要确保某个值无论在模板链中之前是如何生成的都会被转义时，这非常有用。例如，如果某个值在上游某处被标记为安全，但你希望将其显示为字面文本而不是渲染后的 HTML，`forceescape` 可以确保它被转义。
 
 {% include template_functions/usage.md %}
 
@@ -33,29 +33,29 @@ forceescape(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to escape. All HTML special characters are converted to their entity equivalents, even if the string was previously marked as safe.
+    要转义的字符串。所有 HTML 特殊字符都会被转换为对应的实体，即使该字符串之前已被标记为安全。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Use this instead of [`escape`](/template-functions/escape/) when an upstream [`safe`](/template-functions/safe/) call has already marked a string as trusted HTML.
+- 当上游的 [`safe`](/template-functions/safe/) 调用已经将字符串标记为受信任的 HTML 时，请使用此过滤器代替 [`escape`](/template-functions/escape/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Escape a pre-marked safe string
+### 转义预先标记为安全的字符串
 
-Show the raw HTML markup of a value that was previously marked as safe.
+显示之前被标记为安全的某个值的原始 HTML 标记。
 
 {% example %}
 template: |

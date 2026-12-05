@@ -1,48 +1,48 @@
 ---
-title: "Media player turned on"
+title: "媒体播放器已开启"
 trigger: media_player.turned_on
 domain: media_player
-description: "Triggers when one or more media players turn on."
+description: "当一个或多个媒体播放器开启时触发。"
 related_triggers:
   - media_player.turned_off
   - media_player.started_playing
 ---
 
-The **Media player turned on** trigger fires when a media player powers on. Use it when you want Home Assistant to react as soon as the device becomes available for use, even before playback starts.
+**媒体播放器已开启**触发器在媒体播放器通电开启时触发。当你希望 Home Assistant 在设备一变为可用状态（甚至在播放开始之前）就做出反应时，可以使用它。
 
-Use **Media player turned on** to prepare the room, set a source, or turn on supporting devices whenever a TV, speaker, or receiver powers up.
+使用**媒体播放器已开启**来准备房间环境、设置音源，或在电视、音箱或功放通电时开启配套设备。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player turned on** in an automation:
+要在自动化中使用**媒体播放器已开启**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long the media player must stay on before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个已有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择你想要监控的对象。在**按目标**下（参见[目标](#targets)），选择你想要关注的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择**媒体播放器已开启**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器的触发方式。默认为**每个**。
+7. 在**至少持续**下，输入触发器触发前媒体播放器必须保持开启的时长。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器的触发方式：
 
-    - **Each**: Fires every time any targeted media player turns on (default).
-    - **First**: Fires when the first targeted media player turns on.
-    - **All**: Fires when every targeted media player turns on.
+    - **每个**：任意一个目标媒体播放器开启时都会触发（默认）。
+    - **第一个**：第一个目标媒体播放器开启时触发。
+    - **全部**：所有目标媒体播放器都开启时触发。
   required: false
 For at least:
-  description: How long the media player must stay on before the trigger fires. The default is `0` (fires immediately).
+  description: 触发器触发前媒体播放器必须保持开启的时长。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.turned_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `media_player.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.family_room_tv
 {% endexample %}
 
-This fires when the family room TV turns on.
+当家庭客厅的电视开启时触发。
 
-To wait until all targeted media players have stayed on for 30 seconds:
+要等待所有目标媒体播放器保持开启 30 秒后才触发：
 
 {% example %}
 trigger: |
@@ -65,21 +65,21 @@ trigger: |
     for: "00:00:30"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器的触发方式：
 
-    - `each` (default): fires every time any targeted media player turns on.
-    - `first`: fires when the first targeted media player turns on.
-    - `all`: fires when every targeted media player turns on.
+    - `each`（默认）：任意一个目标媒体播放器开启时都会触发。
+    - `first`：第一个目标媒体播放器开启时触发。
+    - `all`：所有目标媒体播放器都开启时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the media player must stay on before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 触发器触发前媒体播放器必须保持开启的时长。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,26 +89,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- This trigger reacts to the power state. If the media player was already on and only playback starts, use [Media player started playing](/triggers/media_player.started_playing/) instead.
-- Media players that are `unavailable` or `unknown` do not count as on until they report a supported power state again.
-- If you want to react when the device powers off, use [Media player turned off](/triggers/media_player.turned_off/).
+- 此触发器对电源状态做出反应。如果媒体播放器已经开启，只是开始播放，请改用[媒体播放器开始播放](/triggers/media_player.started_playing/)。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器，在其重新报告支持的电源状态之前，不会被视为已开启。
+- 如果你希望在设备断电关闭时做出反应，请使用[媒体播放器已关闭](/triggers/media_player.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a bias light when the TV powers on
+### 自动化：电视通电时开启氛围灯
 
-When the family room TV turns on, also turn on the light behind it.
+当家庭客厅的电视开启时，同时开启其背后的灯光。
 
-- **Trigger**: Media player turned on
-  - **Target**: Family room TV
-- **Action**: Turn on light
-  - **Target**: TV bias light
+- **触发器**：媒体播放器已开启
+  - **目标**：家庭客厅电视
+- **动作**：开启灯光
+  - **目标**：电视氛围灯
 
-{% details "YAML example for turning on a bias light when the TV powers on" %}
+{% details "电视通电时开启氛围灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -125,16 +125,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: set the receiver source when it turns on
+### 自动化：功放开启时设置其音源
 
-When the receiver powers on, switch it to the TV source automatically.
+当功放通电开启时，自动将其切换到电视音源。
 
-- **Trigger**: Media player turned on
-  - **Target**: Receiver
-- **Action**: Select media player source
-  - **Target**: Receiver
+- **触发器**：媒体播放器已开启
+  - **目标**：功放
+- **动作**：选择媒体播放器音源
+  - **目标**：功放
 
-{% details "YAML example for selecting a source when the receiver powers on" %}
+{% details "功放通电时选择音源的 YAML 示例" %}
 
 {% example %}
 automation: |

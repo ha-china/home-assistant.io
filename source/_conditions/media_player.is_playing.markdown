@@ -1,46 +1,46 @@
 ---
-title: "Media player is playing"
+title: "媒体播放器正在播放"
 condition: media_player.is_playing
 domain: media_player
-description: "Tests if one or more media players are playing."
+description: "测试一个或多个媒体播放器是否正在播放。"
 related_conditions:
   - media_player.is_not_playing
   - media_player.is_paused
 ---
 
-The **Media player is playing** condition passes when the selected media player is actively playing media. Use it when an automation should continue only during active audio or video playback.
+当所选媒体播放器正在主动播放媒体时，**媒体播放器正在播放**条件通过。当自动化应仅在音频或视频正在播放时继续执行时，可使用此条件。
 
-Use **Media player is playing** to send reminders only while something is on, to adjust lighting for movie watching, or to stop another routine from interrupting playback.
+使用**媒体播放器正在播放**可以仅在节目播放时发送提醒、为观影调整灯光，或阻止其他例程打断播放。
 
 {% include conditions/ui_header.md %}
 
-To use **Media player is playing** in an automation:
+要在自动化中使用**媒体播放器正在播放**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the media player you want to evaluate. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Media player is playing**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Any**.
-7. Under **For at least**, enter how long playback must stay active before the condition passes. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择要评估的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择**媒体播放器正在播放**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何组合判断。默认为**任意**。
+7. 在**至少持续**下，输入播放必须保持活跃多长时间条件才通过。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - **Any**: Passes if at least one targeted media player is playing (default).
-    - **All**: Passes only when every targeted media player is playing.
+    - **任意**：只要至少一个目标媒体播放器正在播放即通过（默认）。
+    - **全部**：仅当所有目标媒体播放器都在播放时才通过。
 For at least:
-  description: How long playback must stay active before the condition passes. The default is `0` (passes immediately).
+  description: 播放必须保持活跃多长时间条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `media_player.is_playing`. A basic example looks like this:
+在 YAML 中，此条件写作 `media_player.is_playing`。基本示例如下：
 
 {% example %}
 condition: |
@@ -49,9 +49,9 @@ condition: |
     entity_id: media_player.bedroom_speaker
 {% endexample %}
 
-This passes when the bedroom speaker is playing.
+当卧室音箱正在播放时，此条件通过。
 
-To require all targeted media players to stay in a playing state for 2 minutes:
+若要求所有目标媒体播放器保持播放状态 2 分钟：
 
 {% example %}
 condition: |
@@ -63,20 +63,20 @@ condition: |
     for: "00:02:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - `any` (**Any** in the UI, default): passes if at least one targeted media player is playing.
-    - `all` (**All** in the UI): passes only when every targeted media player is playing.
+    - `any`（界面中的**任意**，默认）：只要至少一个目标媒体播放器正在播放即通过。
+    - `all`（界面中的**全部**）：仅当所有目标媒体播放器都在播放时才通过。
   required: false
   type: string
   default: any
 for:
-  description: How long playback must stay active before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 播放必须保持活跃多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -86,25 +86,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This condition checks for active playback. If the device is on but idle, the condition does not pass.
+- 此条件检查的是正在进行的播放。如果设备已开启但处于空闲状态，条件不会通过。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- If you want the opposite test, use [Media player is not playing](/conditions/media_player.is_not_playing/).
+- 如果需要相反的测试，请使用[媒体播放器未在播放](/conditions/media_player.is_not_playing/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a bedtime reminder if the bedroom speaker is still playing
+### 自动化：如果卧室音箱仍在播放，则发送就寝提醒
 
-At bedtime, send a notification only if the bedroom speaker is still playing.
+在就寝时间，仅当卧室音箱仍在播放时发送通知。
 
-- **Trigger**: Time: 23:00
-- **Condition**: Media player is playing
-  - **Target**: Bedroom speaker
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：23:00
+- **条件**：媒体播放器正在播放
+  - **目标**：卧室音箱
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a bedtime playback reminder" %}
 
@@ -129,17 +129,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: dim the room only when every media player in it is playing
+### 自动化：仅当房间内所有媒体播放器都在播放时才调暗灯光
 
-When the movie scene starts, dim the room only if every targeted media player in the media room is already playing.
+当观影场景启动时，仅当媒体室中所有目标媒体播放器都已在播放时才调暗房间灯光。
 
-- **Trigger**: State changed
-  - **Entity**: Movie scene button helper
-- **Condition**: Media player is playing
-  - **Target**: Media room
-  - **Condition passes if**: All
-- **Action**: Turn on light
-  - **Target**: Media room lights
+- **触发器**：状态改变
+  - **实体**：观影场景按钮辅助元素
+- **条件**：媒体播放器正在播放
+  - **目标**：媒体室
+  - **条件通过条件**：全部
+- **动作**：打开灯
+  - **目标**：媒体室灯光
 
 {% details "YAML example for dimming the room only when playback is active" %}
 

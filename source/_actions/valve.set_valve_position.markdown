@@ -1,8 +1,8 @@
 ---
-title: "Set valve position"
+title: "设置阀门位置"
 action: valve.set_valve_position
 domain: valve
-description: "Moves a valve to a specific position."
+description: "将阀门移动到指定位置。"
 related_actions:
   - valve.close_valve
   - valve.open_valve
@@ -10,31 +10,31 @@ related_actions:
   - valve.toggle
 ---
 
-Use this action to move a valve to a specific position, for example to half-open a water valve instead of fully opening it.
+使用此动作将阀门移动到指定位置，例如将水阀半开而不是完全打开。
 
 {% include actions/ui_header.md %}
 
-To set a valve position from an automation or a script:
+要在自动化或脚本中设置阀门位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the valve you want to set.
-6. From the actions shown for that target, select **Set valve position**.
-7. Set the **Position** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要设置的阀门。
+6. 在该目标显示的动作中，选择 **Set valve position**。
+7. 设置您要应用的 **Position**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Position:
-  description: The position to move the valve to, from 0 (fully closed) to 100 (fully open).
+  description: 阀门要移动到的位置，从 0（完全关闭）到 100（完全打开）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `valve.set_valve_position`. A basic example looks like this:
+在 YAML 中，此动作写作 `valve.set_valve_position`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,36 +45,36 @@ action: |
     position: 50
 {% endexample %}
 
-This moves `valve.garden_water` to the halfway position.
+这会将 `valve.garden_water` 移动到半开位置。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 position:
-  description: The position to move the valve to, from 0 (fully closed) to 100 (fully open).
+  description: 阀门要移动到的位置，从 0（完全关闭）到 100（完全打开）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with valves that support setting a specific position.
-- The position is a percentage from 0 (fully closed) to 100 (fully open).
+- 此动作仅支持支持设置指定位置的阀门。
+- 位置是一个百分比，从 0（完全关闭）到 100（完全打开）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: half-open a valve to reduce flow
+### 自动化：半开阀门以减小流量
 
-Move a valve to a partial position, for example to lower the water flow during the day.
+将阀门移动到部分打开的位置，例如在白天降低水流量。
 
-- **Trigger**: Time: 12:00
-- **Action**: Set valve position
-  - **Target**: Garden water valve
-  - **Position**: 50
+- **触发器**：时间：12:00
+- **动作**：设置阀门位置
+  - **目标**：花园水阀
+  - **位置**：50
 
 {% details "Show example YAML" %}
 

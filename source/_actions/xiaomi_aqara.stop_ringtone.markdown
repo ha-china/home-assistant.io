@@ -1,43 +1,43 @@
 ---
-title: "Stop ringtone"
+title: "停止铃声"
 action: xiaomi_aqara.stop_ringtone
 domain: xiaomi_aqara
-description: "Stops a ringtone that is playing on a Xiaomi Aqara Gateway."
+description: "停止正在小米 Aqara 网关上播放的铃声。"
 related_actions:
   - xiaomi_aqara.play_ringtone
   - xiaomi_aqara.add_device
   - xiaomi_aqara.remove_device
 ---
 
-The **Xiaomi Gateway (Aqara): Stop ringtone** action immediately stops a ringtone that is playing on a Xiaomi Aqara Gateway.
+**Xiaomi Gateway (Aqara)：停止铃声**动作会立即停止正在小米 Aqara 网关上播放的铃声。
 
-This is useful for silencing a sound before it finishes on its own, for example stopping an alarm sound once you have acknowledged it.
+这适用于在声音自然结束之前将其静音，例如在您确认警报后停止警报声。
 
 {% include actions/ui_header.md %}
 
-To stop a ringtone from an automation or a script:
+要从自动化或脚本中停止铃声：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Gateway (Aqara): Stop ringtone**.
-6. Enter the **Gateway MAC**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Gateway (Aqara)：停止铃声**。
+6. 输入 **网关 MAC**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway MAC:
-  description: The MAC address of the gateway. When you have a single gateway, it is selected automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动选中它。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_aqara.stop_ringtone`. A basic example looks like this:
+在 YAML 中，此动作写作 `xiaomi_aqara.stop_ringtone`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,11 +46,11 @@ action: |
     gw_mac: aa:bb:cc:dd:ee:ff
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gw_mac:
-  description: The MAC address of the gateway. When you have a single gateway, it is used automatically.
+  description: 网关的 MAC 地址。当您只有一个网关时，会自动使用它。
   required: true
   type: string
 {% endoptions_yaml %}

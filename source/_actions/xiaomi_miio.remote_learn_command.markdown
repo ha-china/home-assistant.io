@@ -1,40 +1,40 @@
 ---
-title: "Remote learn command"
+title: "遥控学习命令"
 action: xiaomi_miio.remote_learn_command
 domain: xiaomi_miio
-description: "Learns an IR command with a Xiaomi IR remote."
+description: "使用小米红外遥控器学习红外命令。"
 related_actions:
   - xiaomi_miio.remote_set_led_on
   - xiaomi_miio.remote_set_led_off
 ---
 
-The **Xiaomi Home: Remote learn command** action puts a Xiaomi IR remote into learning mode. After you start it, point a physical remote at the device and press a button. The learned command is shown as a notification in Overview, ready to copy into your configuration.
+**Xiaomi Home: 遥控学习命令**动作会让小米红外遥控器进入学习模式。启动后，将实体遥控器对准设备并按下一个按钮。学习到的命令会以通知的形式显示在“概览”中，可直接复制到你的配置中。
 
 {% include actions/ui_header.md %}
 
-To learn a command from an automation or a script:
+要从自动化或脚本中学习命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Xiaomi IR remote you want to control.
-6. From the actions shown for that target, under **Xiaomi Home**, select **Remote learn command**.
-7. Optionally, set the **Slot** and **Timeout**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择你要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择你要控制的小米红外遥控器。
+6. 在该目标显示的动作中，在 **Xiaomi Home** 下，选择 **遥控学习命令**。
+7. 可选：设置 **槽位** 和 **超时时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Slot:
-  description: The storage slot to save the learned IR command in.
+  description: 用于保存学习到的红外命令的存储槽位。
 Timeout:
-  description: How long, in seconds, to wait for a command to be learned before giving up.
+  description: 等待学习命令的时长（以秒为单位），超时后放弃。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.remote_learn_command`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.remote_learn_command`。基本示例如下：
 
 {% example %}
 action: |
@@ -46,18 +46,18 @@ action: |
     timeout: 30
 {% endexample %}
 
-This starts learning a command on `remote.xiaomi_miio_remote`, saving it to slot 1, and waits up to 30 seconds.
+这会在 `remote.xiaomi_miio_remote` 上开始学习命令，将其保存到槽位 1，并最多等待 30 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 slot:
-  description: The storage slot to save the learned IR command in.
+  description: 用于保存学习到的红外命令的存储槽位。
   required: false
   type: integer
   default: 1
 timeout:
-  description: How long, in seconds, to wait for a command to be learned before giving up.
+  description: 等待学习命令的时长（以秒为单位），超时后放弃。
   required: false
   type: integer
   default: 10

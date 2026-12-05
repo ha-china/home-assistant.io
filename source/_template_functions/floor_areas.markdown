@@ -1,7 +1,7 @@
 ---
-title: "Get areas on a floor: floor_areas"
+title: "获取楼层上的区域：floor_areas"
 function_name: "floor_areas"
-description: "Returns a list of area IDs that belong to a given floor."
+description: "返回属于给定楼层的区域 ID 列表。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - area_name
 ---
 
-The `floor_areas` template function returns a list of {% term area %} IDs that belong to a given {% term floor %}. You can specify the floor by its name (like _"Ground Floor"_) or by its internal ID. It gives you all areas that have been assigned to that floor in Home Assistant.
+`floor_areas` 模板函数返回属于给定 {% term floor %} 的 {% term area %} ID 列表。你可以通过楼层名称（如 _"Ground Floor"_）或其内部 ID 来指定楼层。它会返回在 Home Assistant 中被分配到该楼层的所有区域。
 
-This is useful when you want to work with all areas on a particular floor at once. For example, you could turn off every light on the ground floor at bedtime, check if any room upstairs has an open window, or count how many rooms are on each floor. As you add or remove areas from a floor in Home Assistant, the list automatically updates, so your {% term automations %} and {% term templates %} always stay in sync with your actual setup.
+当你想一次性处理某个楼层上的所有区域时，这非常有用。例如，你可以在就寝时关闭一楼的所有灯，检查楼上是否有房间开着窗户，或者统计每个楼层有多少个房间。当你在 Home Assistant 中向楼层添加或移除区域时，该列表会自动更新，因此你的 {% term automations %} 和 {% term templates %} 始终与实际配置保持同步。
 
 {% include template_functions/usage.md %}
 
@@ -53,30 +53,30 @@ floor_areas(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 floor_id_or_name:
   description: >
-    The name or ID of the floor. You can find floor IDs in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+    楼层的名称或 ID。你可以在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 中找到楼层 ID。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Returns an empty list when the floor does not exist or has no areas assigned.
-- Returns area IDs, not human-readable names. Use [`area_name`](/template-functions/area_name/) to get the names.
+- 当楼层不存在或没有分配任何区域时，返回空列表。
+- 返回的是区域 ID，而不是人类可读的名称。使用 [`area_name`](/template-functions/area_name/) 获取名称。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many areas are on a floor
+### 统计某个楼层上有多少个区域
 
-Find out how many areas are assigned to a given floor.
+了解某个楼层上分配了多少个区域。
 
 {% example %}
 template: '{{ floor_areas("Ground Floor") | count }}'
@@ -84,9 +84,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### List the area names on a floor
+### 列出某个楼层上的区域名称
 
-Loop through all areas on a floor and display their names using [`area_name`](/template-functions/area_name/).
+遍历某个楼层上的所有区域，并使用 [`area_name`](/template-functions/area_name/) 显示它们的名称。
 
 {% example %}
 template: |
@@ -100,9 +100,9 @@ output: |
   Hallway
 {% endexample %}
 
-### Check if any area on a floor has motion
+### 检查某个楼层上是否有区域存在移动
 
-Loop through all areas on a floor and check if any has an active motion {% term sensor %}. This uses [`area_entities`](/template-functions/area_entities/) to get the entities for each area.
+遍历某个楼层上的所有区域，检查是否有区域存在处于活动状态的移动 {% term sensor %}。这会使用 [`area_entities`](/template-functions/area_entities/) 获取每个区域的实体。
 
 {% example %}
 template: |

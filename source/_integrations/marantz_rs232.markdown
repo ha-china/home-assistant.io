@@ -1,88 +1,88 @@
 ---
-description: Instructions on how to integrate a Marantz receiver via its RS-232 serial port into Home Assistant.
+description: 介绍如何通过 RS-232 串口将 Marantz 功放集成到 Home Assistant 中。
 ha_release: 2026.11
 ha_domain: marantz_rs232
 ---
 
-The **Marantz RS-232** {% term integration %} lets you control a [Marantz](https://www.marantz.com/) receiver through its RS-232 serial port. It provides local control and receives state changes from the receiver over the serial connection.
+**Marantz RS-232** {% term integration %} 让您可以通过 RS-232 串口控制 [Marantz](https://www.marantz.com/) 功放。它提供本地控制，并通过串口连接接收功放的状态变化。
 
-With it, you can include the receiver in a movie-night scene that selects the TV input and sets the listening volume, control an additional zone independently from the main listening area, or put a zone in standby at bedtime so it isn't left on overnight.
+借助它，您可以将功放加入电影之夜场景（该场景会选择电视输入源并设置聆听音量）、独立于主聆听区域控制附加区域，或在就寝时让某个区域进入待机状态，避免整夜开机。
 
-## Supported devices
+## 支持的设备
 
-The integration supports Marantz receivers that use the 2007 Marantz RS-232 protocol.
+该集成支持使用 2007 Marantz RS-232 协议的 Marantz 功放。
 
-### Tested models
+### 已测试的型号
 
-The integration has been tested with the following models:
+该集成已在以下型号上测试通过：
 
 - Marantz SR7002
 - Marantz SR6004
 
-Other receivers using the 2007 Marantz protocol may also work but have not been tested.
+其他使用 2007 Marantz 协议的功放也可能正常工作，但尚未经过测试。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/serial_connected.md %}
 
-- A Marantz receiver with an RS-232 port that uses the 2007 Marantz protocol.
-- Turn the receiver on for the initial setup.
+- 一台带有 RS-232 端口且使用 2007 Marantz 协议的 Marantz 功放。
+- 在初始设置时请打开功放电源。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Port:
-    description: "The serial port connected to your receiver. Select a local serial port or an ESPHome Serial Proxy."
+    description: "连接到功放的串口。选择本地串口或 ESPHome Serial Proxy。"
 {% endconfiguration_basic %}
 
-There are no additional configuration options after setup.
+设置完成后没有其他配置选项。
 
-## Supported functionality
+## 支持的功能
 
-Home Assistant adds a media player {% term entity %} for each supported zone, allowing you to control the zones independently. The main zone is always added. If the receiver reports an additional **Multi-room A** zone when Home Assistant connects, Home Assistant adds a separate media player named **Multi-room** for that zone.
+Home Assistant 会为每个受支持的区域添加一个媒体播放器 {% term entity %}，让您可以独立控制各个区域。主区域始终会被添加。如果功放在 Home Assistant 连接时报告了附加的 **Multi-room A** 区域，Home Assistant 会为该区域添加一个名为 **Multi-room** 的独立媒体播放器。
 
-Each zone's media player supports:
+每个区域的媒体播放器支持：
 
-- Turning the zone on and off.
-- Setting the volume and stepping it up or down. For the **Multi-room** media player, the volume controls adjust the receiver's multi-room output volume, not the main zone volume.
-- Muting and unmuting.
-- Selecting an input source.
+- 打开和关闭该区域。
+- 设置音量以及增大或减小音量。对于 **Multi-room** 媒体播放器，音量控制调节的是功放的多房间输出音量，而不是主区域音量。
+- 静音和取消静音。
+- 选择输入源。
 
-## Data updates
+## 数据更新
 
-The integration enables automatic status feedback when it connects. Changes made with the receiver's remote control or front panel are pushed to Home Assistant over the serial connection, without regular {% term polling %}.
+该集成在连接时会启用自动状态反馈。使用功放遥控器或前面板所做的更改会通过串口连接推送到 Home Assistant，无需定期 {% term polling %}。
 
-## Known limitations
+## 已知限制
 
-- The input list includes all sources defined by the 2007 protocol. Some inputs may not be available on your receiver, and their names may differ.
-- Tuner presets, surround-mode selection, and other advanced receiver settings are not exposed.
-- At the receiver's minimum volume setting, Home Assistant may not show a numeric volume level.
+- 输入源列表包含 2007 协议定义的所有源。某些输入源在您的功放上可能不可用，其名称也可能有所不同。
+- 不支持调谐器预设、环绕声模式选择以及其他高级功放设置。
+- 在功放的最低音量设置下，Home Assistant 可能无法显示数字音量级别。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the device
+### 无法设置设备
 
-#### Symptom: "Failed to connect"
+#### 症状："Failed to connect"
 
-The setup form shows "Failed to connect".
+设置表单显示 "Failed to connect"。
 
-#### Description
+#### 描述
 
-Home Assistant could not communicate with the receiver over the selected serial port.
+Home Assistant 无法通过所选串口与功放通信。
 
-#### Resolution
+#### 解决方法
 
-1. Confirm the receiver uses the 2007 Marantz protocol and is powered on.
-2. Check that the correct serial port is selected and that no other software is using it.
-3. Check the RS-232 cable and adapter connections.
-4. If you use an ESPHome Serial Proxy, check its connection to Home Assistant and the receiver.
+1. 确认功放使用 2007 Marantz 协议并且已通电。
+2. 检查是否选择了正确的串口，并确保没有其他软件正在使用该串口。
+3. 检查 RS-232 线缆和适配器的连接。
+4. 如果您使用 ESPHome Serial Proxy，请检查其与 Home Assistant 和功放的连接。
 
-### The receiver becomes unavailable
+### 功放变为不可用
 
-If the serial connection is lost, the entities become unavailable and Home Assistant attempts to reconnect. Check the cable, adapter, and ESPHome Serial Proxy connection, if used.
+如果串口连接丢失，实体会变为不可用，Home Assistant 会尝试重新连接。请检查线缆、适配器以及（如果使用的话）ESPHome Serial Proxy 的连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

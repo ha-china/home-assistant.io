@@ -1,45 +1,45 @@
 ---
-description: How to integrate Speedtest.net within Home Assistant.
+description: 如何在 Home Assistant 中集成 Speedtest.net。
 ha_release: 0.13
 ha_domain: speedtestdotnet
 ---
 
-The **Speedtest.net** {% term integration %} uses the [Speedtest.net](https://speedtest.net/) web service to measure network bandwidth performance.
+**Speedtest.net** {% term integration %} 使用 [Speedtest.net](https://speedtest.net/) Web 服务来测量网络带宽性能。
 
 {% include integrations/config_flow.md %}
 
-Most Speedtest.net servers require TCP port 8080 outbound to function. Without this port open you may experience significant delays or no results at all. See note on their [help page](https://www.speedtest.net/help).
+大多数 Speedtest.net 服务器需要出站 TCP 端口 8080 才能正常工作。如果未开放此端口，您可能会遇到明显的延迟，甚至完全无法获得结果。请参阅其[帮助页面](https://www.speedtest.net/help)中的说明。
 
-By default, a speed test will be run every hour. You can disable polling using system options and use the `update_entity` action to automate the speed test frequency.
+默认情况下，每小时会运行一次速度测试。您可以使用系统选项禁用轮询，并使用 `update_entity` 动作来自动控制速度测试的频率。
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Configuration options
+## 配置选项
 
-After setup, you can choose which server the speed test runs against. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Speedtest.net** integration, and then select the cogwheel {% icon "mdi:cog-outline" %} (**Configure**).
+设置完成后，您可以选择速度测试所使用的服务器。转到 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Speedtest.net** 集成，然后选择齿轮图标 {% icon "mdi:cog-outline" %}（**配置**）。
 
 {% configuration_basic %}
-Select test server:
-  description: "The Speedtest.net server to use for tests. Select `*Auto Detect` to automatically choose a server. Defaults to `*Auto Detect`."
+选择测试服务器:
+  description: "用于测试的 Speedtest.net 服务器。选择 `*Auto Detect` 可自动选择服务器。默认为 `*Auto Detect`。"
 {% endconfiguration_basic %}
 
-## Integration sensors
+## 集成传感器
 
-The following sensors are added by the integration:
+该集成会添加以下传感器：
 
 sensors:
 
-- Ping sensor: Reaction time in ms of your connection (how fast you get a response after you’ve sent out a request).
-- Download sensor: The download speed (Mbit/s).
-- Upload sensor: The upload speed (Mbit/s).
+- Ping 传感器：您的连接的反应时间（单位为毫秒，即发送请求后获得响应的速度）。
+- 下载传感器：下载速度（Mbit/s）。
+- 上传传感器：上传速度（Mbit/s）。
 
-This integration uses [speedtest-cli](https://github.com/sivel/speedtest-cli) to gather network performance data from Speedtest.net.
-Please be aware of the potential [inconsistencies](https://github.com/sivel/speedtest-cli#inconsistency) that this integration may display.
+此集成使用 [speedtest-cli](https://github.com/sivel/speedtest-cli) 从 Speedtest.net 收集网络性能数据。
+请注意此集成可能显示的潜在[不一致性](https://github.com/sivel/speedtest-cli#inconsistency)。
 
-## Examples
+## 示例
 
-In this section you will find some real-life examples of how to use this integration.
-### Using as a trigger in an automation
+在本节中，您将找到一些有关如何使用此集成的真实示例。
+### 在自动化中用作触发器
 
 ```yaml
 # Example configuration.yaml entry
@@ -77,15 +77,15 @@ automation:
           rgb_color: [255, 0, 0]
 ```
 
-## Notes
+## 注意事项
 
-- When running on Raspberry Pi the maximum speed is limited by the LAN adapter. The Raspberry Pi 3+ models come with a Gigabit LAN adapter which supports a [maximum throughput](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/) of 300 Mbit/s.
-- Running this integration can have negative effects on the system's performance as it requires a fair amount of memory.
-- If run frequently, this integration can use a considerable amount of data. Frequent updates should be avoided on bandwidth-capped connections.
-- While the speedtest is running your network capacity is fully utilized. This may have a negative effect on other devices using the network such as gaming consoles or streaming boxes.
+- 在 Raspberry Pi 上运行时，最大速度受限于 LAN 适配器。Raspberry Pi 3+ 型号配备千兆 LAN 适配器，支持 [300 Mbit/s 的最大吞吐量](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/)。
+- 运行此集成可能会对系统性能产生负面影响，因为它需要相当多的内存。
+- 如果频繁运行，此集成可能会消耗大量数据。在带宽受限的连接上应避免频繁更新。
+- 速度测试运行时会充分利用您的网络容量。这可能会对使用网络的其他设备（如游戏主机或流媒体盒）产生负面影响。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Format timestamp as UTC time: timestamp_utc"
+title: "将时间戳格式化为 UTC 时间：timestamp_utc"
 function_name: "timestamp_utc"
-description: "Formats a UNIX timestamp as a UTC datetime string."
+description: "将 UNIX 时间戳格式化为 UTC 日期时间字符串。"
 available_as:
   - filter
 category: datetime
@@ -15,9 +15,9 @@ related_functions:
   - utcnow
 ---
 
-The `timestamp_utc` filter formats a UNIX timestamp as a datetime string in UTC (Coordinated Universal Time). It returns the date and time in the standard ISO-like format, without any local time zone conversion.
+`timestamp_utc` 过滤器将 UNIX 时间戳格式化为 UTC（协调世界时）的日期时间字符串。它以标准的类 ISO 格式返回日期和时间，不进行任何本地时区转换。
 
-This is useful when you need to display or log times in UTC, share timestamps with external services that expect UTC, or compare times across different time zones without ambiguity. If you want the local time representation instead, use [`timestamp_local`](/template-functions/timestamp_local/). If you need a custom format, use [`timestamp_custom`](/template-functions/timestamp_custom/) with the `local` parameter set to `false`.
+当您需要以 UTC 显示或记录时间、与期望 UTC 的外部服务共享时间戳，或者在不同时区之间无歧义地比较时间时，这非常有用。如果您想要本地时间的表示方式，请使用 [`timestamp_local`](/template-functions/timestamp_local/)。如果需要自定义格式，请使用 [`timestamp_custom`](/template-functions/timestamp_custom/) 并将 `local` 参数设置为 `false`。
 
 {% include template_functions/usage.md %}
 
@@ -35,21 +35,21 @@ value | timestamp_utc(
 ) -> str | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 default:
   description: >
-    The value to return if the formatting fails, such as `"unknown"`. If you leave out `default` and the formatting fails, `timestamp_utc` raises an error and the template fails.
+    当格式化失败时返回的值，例如 `"unknown"`。如果您省略 `default` 且格式化失败，`timestamp_utc` 会引发错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input might not be a valid timestamp, provide a default to avoid errors. `float(none)` turns invalid text into `none`, so the default is used.
+如果输入可能不是有效的时间戳，请提供默认值以避免错误。`float(none)` 会将无效文本转换为 `none`，因此会使用默认值。
 
 {% example %}
 template: '{{ "invalid" | float(none) | timestamp_utc(default="unknown") }}'
@@ -57,20 +57,20 @@ type: string
 output: "unknown"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- The input must be a UNIX timestamp (a number of seconds). Pass a datetime object through [`as_timestamp`](/template-functions/as_timestamp/) first.
-- The result is a string, not a datetime object.
-- The input must be a number, not text. A numeric string such as `"1700000000"` fails too. Convert states with [`float`](/template-functions/float/) or [`int`](/template-functions/int/) first.
-- Without a `default`, the filter raises an error if the input isn't a number.
+- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换。
+- 结果是字符串，而不是日期时间对象。
+- 输入必须是数字，而不是文本。诸如 `"1700000000"` 这样的数字字符串也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 如果没有 `default`，当输入不是数字时，过滤器会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display a sensor timestamp in UTC
+### 以 UTC 显示传感器时间戳
 
-Convert the last changed timestamp of an entity to a UTC datetime string.
+将实体的最后更改时间戳转换为 UTC 日期时间字符串。
 
 {% example %}
 template: |
@@ -79,9 +79,9 @@ type: string
 output: "2024-03-15T13:30:00+00:00"
 {% endexample %}
 
-### Compare local and UTC representations
+### 比较本地时间和 UTC 表示
 
-Display the same timestamp in both local and UTC format to see the difference. This example uses a time zone of UTC+1.
+以本地和 UTC 两种格式显示相同的时间戳以查看差异。此示例使用 UTC+1 时区。
 
 {% example %}
 template: |
@@ -94,9 +94,9 @@ output: |
   UTC: 2024-03-15T13:30:00+00:00
 {% endexample %}
 
-### Log an event time in UTC
+### 以 UTC 记录事件时间
 
-Use UTC timestamps in {% term automations %} for consistent logging regardless of time zone.
+在 {% term automations %} 中使用 UTC 时间戳，以确保无论时区如何都能进行一致的日志记录。
 
 {% example %}
 action: |

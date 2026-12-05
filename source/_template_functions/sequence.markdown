@@ -1,7 +1,7 @@
 ---
-title: "Test if sequence: sequence"
+title: "sequence 测试"
 function_name: "sequence"
-description: "Tests whether a value is a sequence (list, tuple, string, or dictionary)."
+description: "测试一个值是否为序列（sequence，列表、元组、字符串或字典）。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `sequence` test checks whether a value has a length and can be indexed. This includes lists, tuples, strings, and dictionaries. Unlike the [`iterable`](/template-functions/iterable/) test, it returns `false` for generators and sets. It also returns `false` for numbers and `none`.
+`sequence` 测试检查一个值是否具有长度并且可以被索引。这包括列表、元组、字符串和字典。与 [`iterable`](/template-functions/iterable/) 测试不同，它对生成器和集合返回 `false`。它对数字和 `none` 也返回 `false`。
 
-This is useful when you need to distinguish between sequences (ordered, indexed collections) and mappings (key-value collections). For example, when processing {% term entity %} attributes that could be either a list or a dictionary, testing with `sequence` (and confirming the value is not a [`mapping`](/template-functions/mapping/)) lets you determine the correct way to access the data.
+当你需要区分序列（有序、可索引的集合）和映射（mapping，键值对集合）时，这个测试非常有用。例如，在处理可能是列表或字典的 {% term entity %} 属性时，使用 `sequence` 进行测试（并确认该值不是 [`mapping`](/template-functions/mapping/)）可以让你确定访问数据的正确方式。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ sequence(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+此测试可以接受以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a sequence (list, tuple, string, or dictionary).
+    要测试的值。如果该值是序列（列表、元组、字符串或字典），则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Dictionaries pass this test in Jinja, so pair with `is not mapping` when you need to exclude them.
-- Strings pass as sequences because they behave like sequences of characters.
+- 在 Jinja 中，字典也会通过此测试，因此当你需要排除字典时，请配合 `is not mapping` 使用。
+- 字符串会作为序列通过测试，因为它们的行为类似于字符组成的序列。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various types
+### 检查各种类型
 
-Lists, strings, and dictionaries are sequences, but numbers are not.
+列表、字符串和字典都是序列，但数字不是。
 
 {% example %}
 template: |
@@ -77,9 +77,9 @@ output: |
   false
 {% endexample %}
 
-### Determine how to process data
+### 确定如何处理数据
 
-Check whether an attribute is a list-like sequence before indexing into it.
+在索引访问之前，先检查某个属性是否为类似列表的序列。
 
 {% example %}
 template: |

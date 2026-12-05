@@ -1,50 +1,50 @@
 ---
-title: "Light level cleared"
+title: "光照解除"
 trigger: illuminance.cleared
 domain: illuminance
-description: "Triggers when one or more light sensors stop detecting light."
+description: "当一个或多个光照传感器停止检测到光照时触发。"
 related_triggers:
   - illuminance.detected
   - illuminance.changed
   - illuminance.crossed_threshold
 ---
 
-The **Light level cleared** trigger fires when one or more light sensors stop detecting light.
+**光照解除**触发器在一个或多个光照传感器停止检测到光照时触发。
 
-Use it to automate actions when an area becomes dark, like turning on hallway lights at dusk when an outdoor sensor reports no more daylight, or sending a notification when a room sensor stops detecting light.
+可以用它在区域变暗时自动执行动作，例如黄昏时室外传感器报告不再有日光时打开走廊灯，或者在房间传感器停止检测到光照时发送通知。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Light level cleared**.
-5. Select **Add target** (see [Targets](#targets)) and pick the light sensor that you want to watch. You can also select an area, a floor, a device, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, you can set how long the sensor must remain dark before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Light level cleared**。
+5. 选择 **Add target**（参见[目标](#targets)），然后选择要监视的光照传感器。你也可以选择区域、楼层、设备或标签。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制多个传感器作为目标时触发器的行为。
+7. 在 **For at least** 下，可以设置传感器必须保持黑暗多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple light sensors are targeted, controls when the trigger fires:
+    当多个光照传感器作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor stops detecting light.
-    - **First**: fires only when the first sensor stops detecting light.
-    - **All**: fires only after every targeted sensor stops detecting light.
+    - **Each**（默认）：任何目标传感器停止检测到光照时都会触发。
+    - **First**：仅在第一个传感器停止检测到光照时触发。
+    - **All**：仅在所有目标传感器都停止检测到光照后触发。
   required: false
 For at least:
-  description: How long the sensor or sensors must remain dark before the trigger fires. The default is `0` (fires immediately).
+  description: 传感器必须保持黑暗多长时间后触发器才触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `illuminance.cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `illuminance.cleared`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -56,24 +56,24 @@ trigger: |
       minutes: 2
 {% endexample %}
 
-This fires 2 minutes after the outdoor light sensor stops detecting light.
+这会在室外光照传感器停止检测到光照 2 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple light sensors are targeted, controls when the trigger fires:
+    当多个光照传感器作为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted sensor stops detecting light.
-    - `first`: fires only when the first sensor stops detecting light.
-    - `all`: fires only after every targeted sensor stops detecting light.
+    - `each`：任何目标传感器停止检测到光照时都会触发。
+    - `first`：仅在第一个传感器停止检测到光照时触发。
+    - `all`：仅在所有目标传感器都停止检测到光照后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the sensor or sensors must remain dark before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    传感器必须保持黑暗多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -83,26 +83,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use a binary sensor with the light device class.
-- The sensor's threshold for what counts as "light cleared" is set on the device itself.
-- For numeric illuminance readings (in lux), use [Illuminance changed](/triggers/illuminance.changed/) or [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/) instead.
-- Add a small **For at least** delay to avoid firing when a cloud briefly passes over an outdoor sensor.
+- 使用带有光照设备类别的二进制传感器。
+- 传感器判定"光照解除"的阈值是在设备本身上设置的。
+- 对于数值型照度读数（单位为勒克斯），请改用 [Illuminance changed](/triggers/illuminance.changed/) 或 [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/)。
+- 添加一个较短的 **For at least** 延迟，以避免室外传感器被云层短暂遮挡时触发。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on hallway lights at dusk
+### 自动化：黄昏时打开走廊灯
 
-When the outdoor light sensor reports no more daylight for at least 5 minutes, turn on the hallway lights.
+当室外光照传感器报告不再有日光至少 5 分钟时，打开走廊灯。
 
-- **Trigger**: Light level cleared
-  - **Target**: Outdoor light sensor
-  - **For at least**: 00:05:00
-- **Action**: Turn on light
-  - **Target**: light.hallway
+- **触发器**：Light level cleared
+  - **目标**：室外光照传感器
+  - **For at least**：00:05:00
+- **动作**：打开灯
+  - **目标**：light.hallway
 
 {% details "YAML example for turning hallway lights on at dusk" %}
 

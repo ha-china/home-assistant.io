@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to set up OneDrive to be used with backups.
+description: 有关如何设置 OneDrive 以配合备份使用的说明。
 ha_release: 2025.2
 ha_domain: onedrive
 related:
   - docs: /common-tasks/general/backups/
-    title: Backups
+    title: 备份
 ---
 
-This {% term integration %} allows you to use [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) for [Home Assistant Backups](/common-tasks/general/backups/) as well as uploading generic files to your OneDrive.
+本{% term integration 集成 %}允许您使用 [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 进行 [Home Assistant 备份](/common-tasks/general/backups/)，以及将通用文件上传到您的 OneDrive。
 
-Backup encryption is enabled by default and can be disabled as shown in the [backup documentation](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups).
+备份加密默认启用，可以按照[备份文档](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
 
-Backups will be created in a folder called `Home Assistant\backups_<id>` in the `App Folder` of your OneDrive by default.
-`id` is part of your Home Assistant instance's unique id to allow backups from multiple instances to the same OneDrive account.
+默认情况下，备份将创建在 OneDrive 的 `App Folder` 中一个名为 `Home Assistant\backups_<id>` 的文件夹内。
+`id` 是 Home Assistant 实例唯一标识的一部分，以便多个实例的备份可以存放到同一个 OneDrive 账户中。
 
-The integration only has access to an application specific `Home Assistant` folder in the `App Folder` and cannot access any other parts of your OneDrive.
+该集成只能访问 `App Folder` 中一个应用专属的 `Home Assistant` 文件夹，无法访问您 OneDrive 的任何其他部分。
 
 {% important %}
-Because of an issue in Microsoft's APIs, the application-specific folder is often called `Graph` instead of `Home Assistant`. More on that [below](#backup-folder-is-called-graph).
+由于 Microsoft API 中的一个已知问题，该应用专属文件夹通常被命名为 `Graph` 而不是 `Home Assistant`。更多信息请见[下文](#backup-folder-is-called-graph)。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 Client ID:
-  description: "Application ID of the app registration to be used with the integration. Uses Home Assistant provided by default."
+  description: "要与集成一起使用的应用注册的应用程序 ID。默认使用 Home Assistant 提供的。"
 Client secret:
-  description: "Application secret for the app registration. Uses Home Assistant provided by default."
+  description: "应用注册的应用程序密钥。默认使用 Home Assistant 提供的。"
 Folder name:
-  description: "The name of the instance specific [backup folder](#backup-folder)."
+  description: "实例专属[备份文件夹](#backup-folder)的名称。"
 
 {% endconfiguration_basic %}
 
@@ -35,56 +35,56 @@ Folder name:
 
 {% configuration_basic %}
 Delete files permanently:
-  description: By default, files are put into the Recycle Bin when deleted, where they remain available for another 30 days. If you enable this option, files will be deleted immediately when they are cleaned up by the backup system.
+  description: 默认情况下，文件被删除时会放入回收站，并在其中再保留 30 天。如果启用此选项，文件在被备份系统清理时将立即被删除。
 {% endconfiguration_basic %}
 
-## Backup folder
+## 备份文件夹
 
-The backup folder is `root:\Apps\[Home Assistant | Graph]\backups_{id}`. This is not configurable because otherwise the integration would need permissions to write into your entire drive. You can, however, rename the application folder which is called `Home Assistant` or `Graph` in your OneDrive. 
+备份文件夹为 `root:\Apps\[Home Assistant | Graph]\backups_{id}`。此项不可配置，否则该集成将需要写入您整个云盘的权限。不过，您可以重命名 OneDrive 中名为 `Home Assistant` 或 `Graph` 的应用文件夹。
 
-The last folder in the hierarchy (`backups_{id}`) is always a unique folder per Home Assistant instance to ensure that backups from different instances are not mixed. The name of this folder can be set during integration setup and can be changed later through reconfiguring the integration or by renaming the folder in OneDrive.
+层级结构中的最后一个文件夹（`backups_{id}`）始终是每个 Home Assistant 实例专属的唯一文件夹，以确保不同实例的备份不会混在一起。此文件夹的名称可以在集成设置时指定，之后可以通过重新配置集成或在 OneDrive 中重命名该文件夹来更改。
 
-### Backup folder is called `Graph`
+### 备份文件夹被命名为 `Graph`
 
-This integration uses Microsoft's Graph API to communicate with your OneDrive. Because of an [issue](https://github.com/OneDrive/onedrive-api-docs/issues/1866) in that API, the application folder is often not named with the name of the application (`Home Assistant`), but `Graph` instead. 
+本集成使用 Microsoft 的 Graph API 与您的 OneDrive 通信。由于该 API 中的一个[问题](https://github.com/OneDrive/onedrive-api-docs/issues/1866)，应用文件夹通常不会以应用程序的名称（`Home Assistant`）命名，而是被命名为 `Graph`。
 
-There is no risk of different applications mixing in that `Graph` folder, if you already have such a `Graph` folder from a different application, the next folders will just be called `Graph 1`, `Graph 2` and so on. 
+不同的应用程序不会在 `Graph` 文件夹中混在一起，如果您已经因为其他应用程序而拥有一个 `Graph` 文件夹，接下来的文件夹将依次被命名为 `Graph 1`、`Graph 2` 等等。
 
-You should be able to manually rename the folder to something else, without the integration breaking.
+您应该可以手动将该文件夹重命名为其他名称，而不会导致集成失效。
 
-## Requested permissions by the integration
+## 集成所请求的权限
 
-The integration will request the following permissions on your OneDrive for the integration to work:
+为了正常工作，该集成将在您的 OneDrive 上请求以下权限：
 
-- `Files.ReadWrite.AppFolder`: Grants the application permission to read and write in its own, app-specific folder inside your OneDrive
-- `offline_access`: Grants the application permission to refresh its authentication token without requiring your manual intervention
-- `openid`: Grants the application permission to read basic information, e.g. if you have a OneDrive
+- `Files.ReadWrite.AppFolder`：授予应用程序在其位于您 OneDrive 内的专属应用文件夹中读取和写入的权限
+- `offline_access`：授予应用程序刷新其身份验证令牌的权限，无需您手动干预
+- `openid`：授予应用程序读取基本信息的权限，例如您是否拥有 OneDrive
 
 
-<img src='/images/integrations/onedrive/onedrive-permissions.png' alt='Lists of permissions that the application will request.'>
+<img src='/images/integrations/onedrive/onedrive-permissions.png' alt='应用程序将请求的权限列表。'>
 
-## Sensors
+## 传感器
 
-The integration provides the following sensors, which are updated every 5 minutes:
+该集成提供以下传感器，每 5 分钟更新一次：
 
-- **Total available storage**: The total size of your drive ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-- **Used storage**: The amount of storage you have used up
-- **Remaining storage**: The amount of storage that is left in your drive
-- **Drive state**: Calculated state of your drive, based on the storage left. Possible values: `Normal`, `Nearing limit`, `Critical`, `Exceeded`
+- **总可用存储空间**：您的云盘的总大小（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **已用存储空间**：您已使用的存储量
+- **剩余存储空间**：云盘中剩余的存储量
+- **云盘状态**：根据剩余存储空间计算出的云盘状态。可能的值：`Normal`、`Nearing limit`、`Critical`、`Exceeded`
 
 {% note %}
-A drive that is in **Drive state** `Exceeded` will be automatically frozen (meaning you can't upload any more backups & files), until you clear up enough storage.
+处于 **云盘状态** `Exceeded` 的云盘将被自动冻结（即您无法再上传任何备份和文件），直到您清理出足够的存储空间。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Automations
+## 自动化
 
-Get started with these automation examples.
+通过以下自动化示例快速上手。
 
-### Send alert when drive is near storage limit
+### 当云盘接近存储上限时发送警报
 
-Send an alert when the drive usage is close to the storage limit and needs cleanup.
+当云盘使用量接近存储上限并需要清理时，发送警报。
 
 {% details "Example YAML configuration" %}
 
@@ -116,46 +116,46 @@ mode: single
 {% enddetails %}
 
 
-## Getting application credentials
+## 获取应用程序凭据
 
-This integration comes with a predefined set of [application credentials](/integrations/application_credentials/) through Home Assistant account linking. This means you should not need to provide credentials, but get redirected to Microsoft's sign-in page.
+本集成通过 Home Assistant 账户链接提供了一组预定义的[应用程序凭据](/integrations/application_credentials/)。这意味着您无需提供凭据，而是会被重定向到 Microsoft 的登录页面。
 
-Even if you use the default credentials, nobody will ever have access to your data except you, as the app does not have permission to do anything on its own. It only works with a signed-in user (it only has `delegated` not `application permissions`). 
+即使您使用默认凭据，除了您自己，任何人都无法访问您的数据，因为该应用自身没有任何操作权限。它仅在有用户登录的情况下工作（它只有 `delegated` 权限，而非 `application permissions`）。
 
-However, if you want to use your own credentials, follow [this guide](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app?tabs=certificate) to create your own client ID and secret.
+不过，如果您想使用自己的凭据，请按照[此指南](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app?tabs=certificate)创建您自己的客户端 ID 和密钥。
 
 {% tip %}
-You will need an Azure tenant with an active Azure subscription to create your own client credentials.
+您需要一个拥有有效 Azure 订阅的 Azure 租户才能创建自己的客户端凭据。
 {% endtip %}
 
-Make sure to configure the following settings on the app registration:
+请确保在应用注册中配置以下设置：
 
-- **Supported account types**: Personal Microsoft accounts only
-- **Redirect URI**: Type: `Web`, URL: `https://my.home-assistant.io/redirect/oauth`
+- **受支持的账户类型**：仅限个人 Microsoft 账户
+- **重定向 URI**：类型：`Web`，URL：`https://my.home-assistant.io/redirect/oauth`
 
-<img src='/images/integrations/onedrive/onedrive-app-registration.png' alt='Configuring a custom app.'>
+<img src='/images/integrations/onedrive/onedrive-app-registration.png' alt='配置自定义应用。'>
 
 
 {% note %}
-If you set the integration up with the default credentials and switch to custom credentials later, your backup folder will change inside your OneDrive, and you will have to manually copy existing backups from the old folder to the new one.
+如果您先使用默认凭据设置集成，之后切换到自定义凭据，您的备份文件夹在 OneDrive 中的位置将会改变，您需要手动将现有备份从旧文件夹复制到新文件夹。
 {% endnote %}
 
-## Known limitations
+## 已知限制
 
-- Only personal OneDrives are supported at the moment.
+- 目前仅支持个人 OneDrive。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Troubleshooting
+## 故障排除
 
-{% details "Unknown error while adding the integration" %}
+{% details "添加集成时出现未知错误" %}
 
-Make sure that your OneDrive is not frozen. This can happen if you haven't used it for a longer period of time, or went over your data quota. {% enddetails %}
+请确保您的 OneDrive 未被冻结。如果您长时间未使用它，或者超出了数据配额，就可能会发生这种情况。{% enddetails %}
 
-{% details "Default credentials not available" %}
+{% details "默认凭据不可用" %}
 
-If the integration asks you for a `client ID` and a `client secret`, that likely means you disabled part of the `default_config` in your Home Assistant configuration. For account linking to work you'll need `my` & `cloud` integrations loaded. {% enddetails %}
+如果集成要求您提供 `client ID` 和 `client secret`，这很可能意味着您在 Home Assistant 配置中禁用了 `default_config` 的部分内容。要使账户链接正常工作，您需要加载 `my` 和 `cloud` 集成。{% enddetails %}

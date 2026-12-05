@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Madeco devices using the Motionblinds integration
+description: 使用 Motionblinds 集成连接并控制您的 Madeco 设备
 ha_domain: madeco
 ha_release: 2020.12
 ---

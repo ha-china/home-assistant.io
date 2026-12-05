@@ -1,35 +1,35 @@
 ---
-title: "And"
+title: "与"
 condition: and
 domain: homeassistant
-description: "Tests if all of its conditions pass."
+description: "测试其所有条件是否都通过。"
 related_conditions:
   - or
   - not
 ---
 
-The **And** condition groups several conditions and passes only if all of them pass. Use it inside an [**Or**](/conditions/or/) or a [**Not**](/conditions/not/) condition. For example, the automation continues if it's very hot, or if it's warm and humid at the same time.
+**与**条件会将多个条件组合在一起，只有当所有条件都通过时才会通过。可在[**或**](/conditions/or/)或[**非**](/conditions/not/)条件中使用它。例如，如果天气非常炎热，或者同时温暖且潮湿，自动化就会继续执行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select **Blocks**, then select **And**.
-   - To add **And** inside an **Or** or a **Not** condition, select **Add condition** inside that condition, and then select **Blocks** > **And**.
-5. Inside the **And** condition, select **Add condition**, and add the conditions that must all pass.
-   - You can add any condition, including other **And**, **Or**, and **Not** conditions.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在**与如果**部分中，选择**添加条件**。
+4. 选择**积木**，然后选择**与**。
+   - 要在**或**或**非**条件中添加**与**，请在该条件内选择**添加条件**，然后选择**积木** > **与**。
+5. 在**与**条件内，选择**添加条件**，并添加必须全部通过的条件。
+   - 你可以添加任何条件，包括其他**与**、**或**和**非**条件。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-The **And** condition has no options of its own. It checks the conditions that you add inside it.
+**与**条件没有自己的选项。它会检查你在其中添加的条件。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, use `condition: and`, with the conditions under `conditions`. A basic example looks like this:
+在 YAML 中，使用 `condition: and`，并将条件放在 `conditions` 下。一个基本示例如下所示：
 
 {% example %}
 condition: |
@@ -43,9 +43,9 @@ condition: |
       below: 20
 {% endexample %}
 
-This passes if Alex is home and the living room temperature is below 20 °C.
+如果 Alex 在家且客厅温度低于 20 °C，则此条件通过。
 
-There is also a shorter form, with the conditions under `and`:
+还有一种更简短的形式，将条件放在 `and` 下：
 
 {% example %}
 condition: |
@@ -58,50 +58,50 @@ condition: |
       below: 20
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `and`. In the shorter form, leave out `condition`, and use `and` instead of `conditions`.
+  description: 条件类型。对于此条件，请使用 `and`。在简短形式中，省略 `condition`，并使用 `and` 代替 `conditions`。
   required: true
   type: string
 conditions:
-  description: The conditions that must all pass.
+  description: 必须全部通过的条件。
   required: true
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- The conditions are checked in order. As soon as one of them doesn't pass, the rest aren't checked.
-- The conditions in the **And if** section of an automation, and in building blocks like [**If-then**](/building-blocks/if/), already must all pass. You don't need an **And** condition there.
-- To pass if at least one condition passes, use [**Or**](/conditions/or/). To pass if none of them pass, use [**Not**](/conditions/not/).
+- 条件会按顺序检查。一旦其中一个条件不通过，其余条件就不会再检查。
+- 自动化中**与如果**部分中的条件，以及[**如果-那么**](/building-blocks/if/)等积木中的条件，本身就必须全部通过。在这些地方不需要再添加**与**条件。
+- 如果至少有一个条件通过就要通过，请使用[**或**](/conditions/or/)。如果所有条件都不通过才通过，请使用[**非**](/conditions/not/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the fan when it's hot, or warm and humid
+### 自动化：炎热时，或温暖且潮湿时打开风扇
 
-When the living room temperature or humidity changes, this automation turns on the fan if the temperature is above 26 °C. It also turns on the fan if the temperature is above 24 °C and the humidity is above 70% at the same time.
+当客厅温度或湿度发生变化时，如果温度高于 26 °C，此自动化会打开风扇。如果温度高于 24 °C 且湿度同时高于 70%，它也会打开风扇。
 
-- **Trigger**: State changed
-  - **Entity**: Living room temperature (`sensor.living_room_temperature`), Living room humidity (`sensor.living_room_humidity`)
-- **Condition**: Or
-  - **Condition**: Numeric state
-    - **Entity**: Living room temperature (`sensor.living_room_temperature`)
-    - **Above**: 26
-  - **Condition**: And
-    - **Condition**: Numeric state
-      - **Entity**: Living room temperature (`sensor.living_room_temperature`)
-      - **Above**: 24
-    - **Condition**: Numeric state
-      - **Entity**: Living room humidity (`sensor.living_room_humidity`)
-      - **Above**: 70
-- **Action**: Turn on fan
-  - **Target**: Living room fan (`fan.living_room`)
+- **触发器**：状态变化
+  - **实体**：客厅温度（`sensor.living_room_temperature`）、客厅湿度（`sensor.living_room_humidity`）
+- **条件**：或
+  - **条件**：数值状态
+    - **实体**：客厅温度（`sensor.living_room_temperature`）
+    - **高于**：26
+  - **条件**：与
+    - **条件**：数值状态
+      - **实体**：客厅温度（`sensor.living_room_temperature`）
+      - **高于**：24
+    - **条件**：数值状态
+      - **实体**：客厅湿度（`sensor.living_room_humidity`）
+      - **高于**：70
+- **动作**：打开风扇
+  - **目标**：客厅风扇（`fan.living_room`）
 
-{% details "YAML example for turning on the fan" %}
+{% details "用于打开风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -133,24 +133,24 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder at night when not all doors are locked
+### 自动化：夜间在并非所有门都已上锁时发送提醒
 
-At 22:00, this automation sends a reminder if the front door or the back door isn't locked. A [**Not**](/conditions/not/) condition with the two doors directly in it would only pass if neither door is locked. With an **And** condition inside the **Not** condition, it passes as soon as one door isn't locked.
+在 22:00，如果前门或后门未上锁，此自动化会发送提醒。如果直接在[**非**](/conditions/not/)条件中放入两扇门，只有两扇门都未上锁时才会通过。在**非**条件内使用**与**条件后，只要有一扇门未上锁，它就会通过。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Not
-  - **Condition**: And
-    - **Condition**: State
-      - **Entity**: Front door (`lock.front_door`)
-      - **State**: Locked
-    - **Condition**: State
-      - **Entity**: Back door (`lock.back_door`)
-      - **State**: Locked
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: Not all doors are locked.
+- **触发器**：时间：22:00
+- **条件**：非
+  - **条件**：与
+    - **条件**：状态
+      - **实体**：前门（`lock.front_door`）
+      - **状态**：已锁定
+    - **条件**：状态
+      - **实体**：后门（`lock.back_door`）
+      - **状态**：已锁定
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
+  - **消息**：并非所有门都已上锁。
 
-{% details "YAML example for the door reminder" %}
+{% details "门提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

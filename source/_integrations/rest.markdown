@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate REST sensors and binary sensors into Home Assistant.
+description: 关于如何将 REST 传感器和二进制传感器集成到 Home Assistant 的说明。
 ha_release: 0.7.4
 ha_domain: rest
 ---
 
-The **RESTful** {% term integration %} is consuming a given endpoint which is exposed by a [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) of a device, an application, or a web service. The sensor has support for GET and POST requests.
+**RESTful** {% term integration %} 集成会访问由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 所提供的指定端点。该传感器支持 GET 和 POST 请求。
 
-[RESTful Sensor](/integrations/sensor.rest) and [RESTful Binary Sensor](/integrations/binary_sensor.rest) can also be set up as platforms if there is only a single sensor per endpoint.
+如果每个端点只有一个传感器，[RESTful 传感器](/integrations/sensor.rest)和 [RESTful 二进制传感器](/integrations/binary_sensor.rest)也可以作为平台进行设置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -100,83 +100,83 @@ rest:
 
 {% configuration %}
 resource:
-  description: The resource or endpoint that contains the value.
+  description: 包含该值的资源或端点。
   required: true
   type: string
 resource_template:
-  description: The resource or endpoint that contains the value with template support.
+  description: 包含该值的资源或端点，支持模板。
   required: true
   type: template
 method:
-  description: The method of the request. Either `POST` or `GET`.
+  description: 请求的方法。`POST` 或 `GET`。
   required: false
   type: string
   default: GET
 payload:
-  description: The payload to send with a POST request. Depends on the service, but usually formed as JSON.
+  description: 随 POST 请求发送的有效载荷。取决于服务，但通常为 JSON 格式。
   required: false
   type: string
 payload_template:
-  description: The payload to send with a POST request, with template support. Depends on the service, but usually formed as JSON.
+  description: 随 POST 请求发送的有效载荷，支持模板。取决于服务，但通常为 JSON 格式。
   required: false
   type: template
 verify_ssl:
-  description: Whether to verify the SSL certificate of the endpoint.
+  description: 是否验证端点的 SSL 证书。
   required: false
   type: boolean
   default: true
 ssl_cipher_list:
-  description: The list of SSL ciphers to be accepted from this endpoint. `python_default` (_default_), `modern` or `intermediate` (_inspired by [Mozilla Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS)_).
+  description: 此端点可接受的 SSL 加密套件列表。`python_default`（_默认_）、`modern` 或 `intermediate`（_灵感来自 [Mozilla Security/Server Side TLS](https://wiki.mozilla.org/Security/Server_Side_TLS)_）。
   required: false
   type: string
   default: default
 timeout:
-  description: The maximum time in seconds to wait for data from the endpoint. If the timeout is reached, the sensor will become `unavailable`.
+  description: 等待端点数据的最长时间（秒）。如果超时，传感器将变为 `unavailable`。
   required: false
   type: integer
   default: 10
 authentication:
-  description:  Type of the HTTP authentication. `basic` or `digest`.
+  description:  HTTP 身份验证的类型。`basic` 或 `digest`。
   required: false
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 headers:
-  description: The headers for the requests.
+  description: 请求的标头。
   required: false
   type: [list, template]
 params:
-  description: The query params for the requests.
+  description: 请求的查询参数。
   required: false
   type: [list, template]
 scan_interval:
-  description: The frequency in seconds to call the REST endpoint.
+  description: 调用 REST 端点的频率（秒）。
   required: false
   type: integer
   default: 30
 encoding:
-  description: The character encoding to use if none provided in the header of the shared data.
+  description: 当共享数据的标头中未提供时要使用的字符编码。
   required: false
   type: string
   default: UTF-8
 sensor:
-  description: A list of sensors to create from the shared data. All configuration settings that are supported by [RESTful Sensor](/integrations/sensor.rest#configuration-variables) not listed above can be used here.
+  description: 要从共享数据创建的传感器列表。上面未列出的、[RESTful 传感器](/integrations/sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
   required: false
   type: list
 binary_sensor:
-  description: A list of binary sensors to create from the shared data. All configuration settings that are supported by [RESTful Binary Sensor](/integrations/binary_sensor.rest#configuration-variables) not listed above can be used here.
+  description: 要从共享数据创建的二进制传感器列表。上面未列出的、[RESTful 二进制传感器](/integrations/binary_sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
   required: false
   type: list
 {% endconfiguration %}
 
 {% important %}
-Use either `resource` or `resource_template`.
+请使用 `resource` 或 `resource_template` 之一。
 {% endimportant %}
 
 

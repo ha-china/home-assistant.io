@@ -1,41 +1,41 @@
 ---
-title: "Lock unlocked"
+title: "锁已解锁"
 trigger: lock.unlocked
 domain: lock
-description: "Triggers when one or more locks unlock."
+description: "当一个或多个锁解锁时触发。"
 related_triggers:
   - lock.locked
 ---
 
-The **Lock unlocked** trigger helps you react when a lock reaches the unlocked state. Use it when you want Home Assistant to welcome someone home, keep track of entry events, or adjust security devices after a door is no longer locked.
+**锁已解锁**（Lock unlocked）触发器可帮助您在锁达到解锁状态时做出反应。当您希望 Home Assistant 欢迎某人回家、记录进门事件，或在门不再上锁后调整安防设备时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Lock unlocked**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay unlocked before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当**（When）部分，选择 **添加触发器**。
+4. 选择您要监控的对象。在 **按目标**（By target）下（参见[目标](#targets)），选择您的锁所在的区域，例如前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择 **锁已解锁**。
+6. 在 **触发条件**（Trigger when）下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**（Each）、**第一个**（First）或 **全部**（All），以控制当目标为多个锁时触发器的行为。
+7. 在 **至少持续**（For at least）下，设置锁必须保持解锁多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple locks are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted lock unlocks, **First** to fire only when the first targeted lock unlocks, or **All** to fire only after every targeted lock is unlocked.
+  description: 当目标为多个锁时，控制触发器何时触发。选择 **每个**（Each）表示每次任一目标锁解锁时触发，**第一个**（First）表示仅在第一个目标锁解锁时触发，或 **全部**（All）表示仅在所有目标锁都解锁后触发。
   required: false
 For at least:
-  description: How long the lock must stay unlocked before the trigger fires. Set to zero to fire immediately.
+  description: 锁必须保持解锁多长时间后触发器才触发。设置为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lock.unlocked`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lock.unlocked`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,22 +44,21 @@ trigger: |
     entity_id: lock.front_door
 {% endexample %}
 
-This fires when `lock.front_door` changes to the unlocked state.
+当 `lock.front_door` 变为解锁状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多个锁时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the lock must stay unlocked before the trigger fires. Accepts a
-    duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持解锁多长时间后触发器才触发。接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,27 +68,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger fires only when a lock changes into the unlocked state from a known state. If a lock comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- Use **For at least** if you want to ignore very brief unlock events.
-- To react when the door is secured again, use [Lock locked](/triggers/lock.locked/).
+- 触发器仅在锁从已知状态变为解锁状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 如果您想忽略非常短暂的解锁事件，请使用 **至少持续**（For at least）。
+- 要在门重新上锁时做出反应，请使用[锁已上锁](/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the hallway light when the front door unlocks
+### 自动化：前门解锁时打开走廊灯
 
-If you often arrive home with your hands full, it helps when the light is already on. This automation turns on the hallway light when the front door unlocks.
+如果您经常满手东西回家，灯已经亮着会很有帮助。此自动化在前门解锁时打开走廊灯。
 
-- **Trigger**: Lock unlocked
-- **Target**: Front door lock
-- **Trigger when**: Each
-- **For at least**: 00:00:00
-- **Action**: Turn on light
+- **触发器**：锁已解锁
+- **目标**：前门锁
+- **触发条件**：每个（Each）
+- **至少持续**：00:00:00
+- **动作**：打开灯
 
-{% details "YAML example for turning on the hallway light" %}
+{% details "打开走廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -109,18 +108,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a message when any storage door lock unlocks
+### 自动化：任一储藏室门锁解锁时发送消息
 
-If several storage areas use smart locks, you may want a quick record when one of them is unlocked. This automation sends a phone notification when any targeted storage lock unlocks.
+如果多个储藏区域使用智能锁，您可能希望在其中一个解锁时快速获得记录。此自动化在任一目标储藏室锁解锁时发送手机通知。
 
-- **Trigger**: Lock unlocked
-  - **Target**: Storage locks (by label)
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：锁已解锁
+  - **目标**：储藏室锁（按标签）
+  - **触发条件**：每个（Each）
+  - **至少持续**：00:00:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a storage lock notification" %}
+{% details "储藏室锁通知的 YAML 示例" %}
 
 {% example %}
 automation: |

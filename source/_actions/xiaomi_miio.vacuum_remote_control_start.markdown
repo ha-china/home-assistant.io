@@ -1,30 +1,30 @@
 ---
-title: "Vacuum remote control start"
+title: "吸尘器遥控启动"
 action: xiaomi_miio.vacuum_remote_control_start
 domain: xiaomi_miio
-description: "Puts a Xiaomi robot vacuum into remote control mode."
+description: "让小米扫地机器人进入遥控模式。"
 related_actions:
   - xiaomi_miio.vacuum_remote_control_move
   - xiaomi_miio.vacuum_remote_control_stop
 ---
 
-The **Xiaomi Home: Vacuum remote control start** action puts a Xiaomi robot vacuum into remote control mode. Once it is in this mode, you can steer it with the [Vacuum remote control move](/actions/xiaomi_miio.vacuum_remote_control_move/) action. When you're done, use [Vacuum remote control stop](/actions/xiaomi_miio.vacuum_remote_control_stop/).
+**Xiaomi Home：吸尘器遥控启动**动作可让小米扫地机器人进入遥控模式。进入该模式后，你可以使用[吸尘器遥控移动](/actions/xiaomi_miio.vacuum_remote_control_move/)动作来操控它。完成后，请使用[吸尘器遥控停止](/actions/xiaomi_miio.vacuum_remote_control_stop/)。
 
 {% include actions/ui_header.md %}
 
-To start remote control mode from an automation or a script:
+要从自动化或脚本中启动遥控模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Xiaomi robot vacuum you want to control.
-6. From the actions shown for that target, under **Xiaomi Home**, select **Vacuum remote control start**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择你要控制的设备。在**按目标**下（参见[目标](#targets)），选择你要控制的小米扫地机器人。
+6. 在该目标显示的动作中，在 **Xiaomi Home** 下，选择**吸尘器遥控启动**。
+7. 选择**保存**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.vacuum_remote_control_start`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.vacuum_remote_control_start`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -33,7 +33,7 @@ action: |
     entity_id: vacuum.xiaomi_vacuum
 {% endexample %}
 
-This puts `vacuum.xiaomi_vacuum` into remote control mode.
+这会让 `vacuum.xiaomi_vacuum` 进入遥控模式。
 
 {% include actions/targets.md domain="vacuum" %}
 

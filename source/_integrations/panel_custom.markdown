@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to add customized panels to the front end of Home Assistant.
+description: 有关如何将自定义面板添加到 Home Assistant 前端的说明。
 ha_release: 0.26
 ha_domain: panel_custom
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Custom panel** {% term integration %} allows you to write your own panels in JavaScript and add them to Home Assistant. See the developer documentation on [instructions how to build your own panels](https://contributors.home-assistant.io/frontend/custom-ui/panel/).
+**自定义面板** {% term integration %} 允许你使用 JavaScript 编写自己的面板，并将它们添加到 Home Assistant。有关[如何构建自己的面板的说明](https://contributors.home-assistant.io/frontend/custom-ui/panel/)，请参阅开发者文档。
 
-To enable customized panels in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中启用自定义面板，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,51 +25,51 @@ panel_custom:
 ```
 
 {% tip %}
-Store your custom panels in `<config>/www` to make them available in the frontend at the path `/local`.
+将你的自定义面板存储在 `<config>/www` 中，以便它们可以在前端的 `/local` 路径下访问。
 {% endtip %}
 
 {% configuration %}
 name:
-  description: Name of the web integration that renders your panel.
+  description: 渲染你的面板的 Web 集成名称。
   required: true
   type: string
 sidebar_title:
-  description: Friendly title for the panel in the sidebar. Omitting it means no sidebar entry (but still accessible through the URL).
+  description: 侧边栏中该面板的友好标题。省略它意味着没有侧边栏条目（但仍可通过 URL 访问）。
   required: false
   type: string
 sidebar_icon:
-  description: Icon for entry. Pick an icon that from [Material Design Icons](https://pictogrammers.com/library/mdi/) to use for your input and prefix the name with `mdi:`. For example `mdi:car`, `mdi:ambulance`, or  `mdi:motorbike`.
+  description: 条目的图标。从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择一个图标用于你的输入，并在名称前加上 `mdi:` 前缀。例如 `mdi:car`、`mdi:ambulance` 或 `mdi:motorbike`。
   required: false
   default: "mdi:bookmark"
   type: icon
 url_path:
-  description: The URL your panel will be available on in the frontend. If omitted will default to the panel name.
+  description: 你的面板将在前端中可用的 URL。如果省略，将默认为面板名称。
   required: false
   type: string
 js_url:
-  description: The URL that contains the JavaScript of your panel. If used together with `module_url`, will only be served to users that use the ES5 build of the frontend.
+  description: 包含你的面板 JavaScript 的 URL。如果与 `module_url` 一起使用，将仅提供给使用前端 ES5 构建版本的用户。
   required: false
   type: string
 module_url:
-  description: The URL that contains the JavaScript module of your panel. Loaded as a JavaScript module instead of a script. If used together with `module_url`, will only be served to users that use the "latest" build of the frontend.
+  description: 包含你的面板 JavaScript 模块的 URL。作为 JavaScript 模块而不是脚本加载。如果与 `js_url` 一起使用，将仅提供给使用前端 "latest" 构建版本的用户。
   required: false
   type: string
 config:
-  description: Configuration to be passed into your web component when being instantiated.
+  description: 在实例化时传递给你的 Web 组件的配置。
   required: false
   type: list
 require_admin:
-  description: If admin access is required to see this panel.
+  description: 是否需要管理员访问权限才能看到此面板。
   required: false
   type: boolean
   default: false
 embed_iframe:
-  description: Set to `true` to embed panel in iframe. This is necessary if the panel is using the React framework or if it contains conflicting web components.
+  description: 设置为 `true` 以将面板嵌入 iframe 中。如果面板使用 React 框架或包含冲突的 Web 组件，则此设置是必要的。
   required: false
   default: false
   type: boolean
 trust_external_script:
-  description: By default the user has to confirm before loading a script from an external source. Setting this to `true` will omit this confirmation.
+  description: 默认情况下，用户在从外部源加载脚本之前必须进行确认。将此设置为 `true` 将省略此确认。
   required: false
   default: false
   type: boolean

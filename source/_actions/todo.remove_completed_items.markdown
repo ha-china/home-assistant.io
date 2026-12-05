@@ -1,34 +1,34 @@
 ---
-title: "Remove completed to-do list items"
+title: "移除已完成的待办事项"
 action: todo.remove_completed_items
 domain: todo
-description: "Removes all completed items from a to-do list."
+description: "从待办列表中移除所有已完成的条目。"
 related_actions:
   - todo.remove_item
   - todo.get_items
 ---
 
-Use this action to remove all completed items from a to-do list at once, for example to clean up your shopping list after a trip.
+使用此动作可一次性移除待办列表中所有已完成的条目，例如在购物归来后清理您的购物清单。
 
 {% include actions/ui_header.md %}
 
-To remove completed to-do list items from an automation or a script:
+要在自动化或脚本中移除已完成的待办事项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the to-do list you want to clean up.
-6. From the actions shown for that target, select **Remove completed to-do list items**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要清理的待办列表。
+6. 在该目标显示的动作中，选择 **Remove completed to-do list items**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `todo.remove_completed_items`. A basic example looks like this:
+在 YAML 中，此动作写作 `todo.remove_completed_items`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,31 +37,31 @@ action: |
     entity_id: todo.personal_tasks
 {% endexample %}
 
-This removes all completed items from `todo.personal_tasks`.
+这将从 `todo.personal_tasks` 中移除所有已完成的条目。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除目标外没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- To remove a single item by its name or UID, use [Remove to-do list item](/actions/todo.remove_item/) instead.
+- 要按名称或 UID 移除单个条目，请改用[移除待办列表条目](/actions/todo.remove_item/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clear your shopping list after you get home
+### 自动化：到家后清空购物清单
 
-When you arrive home from the store, clear off everything you have already picked up.
+当您从商店回到家时，清空所有您已经买到的物品。
 
-- **Trigger**: Zone entered
-  - **Target**: Me
-  - **Zone**: Home
-- **Action**: Remove completed to-do list items
-  - **Target**: Shopping list
+- **触发器**：进入地理区域（Zone）
+  - **目标**：我
+  - **地理区域**：Home
+- **动作**：移除已完成的待办事项
+  - **目标**：购物清单
 
 {% details "Show example YAML" %}
 

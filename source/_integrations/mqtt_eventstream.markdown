@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up MQTT eventstream within Home Assistant.
+description: 在 Home Assistant 中设置 MQTT Eventstream 的说明。
 ha_release: 0.11
 ha_domain: mqtt_eventstream
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **MQTT Eventstream** {% term integration %} connects two Home Assistant instances via MQTT.
+**MQTT Eventstream** {% term integration %} 通过 MQTT 连接两个 Home Assistant 实例。
 
-## Configuration
+## 配置
 
-To integrate MQTT Eventstream into Home Assistant, add the following section to your {% term "`configuration.yaml`" %} file.
+要将 MQTT Eventstream 集成到 Home Assistant 中，请将以下部分添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,22 +23,22 @@ mqtt_eventstream:
 
 {% configuration %}
 publish_topic:
-  description: Topic for publishing local events.
+  description: 用于发布本地事件的主题。
   required: false
   type: string
 subscribe_topic:
-  description: Topic to receive events from the remote server.
+  description: 用于从远程服务器接收事件的主题。
   required: false
   type: string
 ignore_event:
-  description: List of [events](/docs/configuration/events/) which will not be sent over MQTT.
+  description: 不会通过 MQTT 发送的[事件](/docs/configuration/events/)列表。
   required: false
   type: list
 {% endconfiguration %}
 
-## Multiple instances
+## 多个实例
 
-Events from multiple instances can be aggregated to a single parent instance by subscribing to a wildcard topic from the parent instance.
+通过在父实例上订阅通配符主题，可以将来自多个实例的事件聚合到一个父实例中。
 
 ```yaml
 # Example parent instance configuration.yaml entry
@@ -50,7 +50,7 @@ mqtt_eventstream:
     - state_changed
 ```
 
-For a multiple instance setup, each child instance would publish to their own topic.
+在多实例设置中，每个子实例都会发布到自己的主题。
 
 ```yaml
 # Example child instance configuration.yaml entry

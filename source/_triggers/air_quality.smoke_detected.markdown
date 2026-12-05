@@ -1,41 +1,41 @@
 ---
-title: "Smoke detected"
+title: "检测到烟雾"
 trigger: air_quality.smoke_detected
 domain: air_quality
-description: "Triggers when one or more smoke sensors start detecting smoke."
+description: "当一个或多个烟雾传感器开始检测到烟雾时触发。"
 related_triggers:
   - air_quality.smoke_cleared
 ---
 
-The **Smoke detected** trigger fires the moment a smoke sensor {% term entity %} starts detecting smoke, giving you the earliest possible warning of a potential fire. Whether you are deep asleep at 3 AM, away on vacation, or simply in another part of the house, this trigger makes sure Home Assistant reacts on your behalf. Flash the lights to wake sleeping children, unlock doors to speed up evacuation, or send an urgent alert to your phone so you always know what is happening at home.
+**检测到烟雾**触发器会在烟雾传感器{% term 实体 %}开始检测到烟雾的那一刻触发，为您提供关于潜在火灾的最早预警。无论您在凌晨 3 点熟睡、外出度假，还是仅仅在房子的另一个角落，此触发器都能确保 Home Assistant 代表您做出反应。闪烁灯光唤醒熟睡的孩子、解锁房门加快疏散，或向您的手机发送紧急警报，让您随时了解家中的情况。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your smoke sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Smoke detected**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, set how long the sensor must stay in the detected state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的烟雾传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**检测到烟雾**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个传感器作为目标时触发器的行为。
+7. 在**至少持续**下，设置传感器必须保持检测状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple sensors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted sensor detects smoke, **First** to fire only when the first sensor in a group detects smoke, or **All** to fire only after every targeted sensor detects smoke.
+  description: 当多个传感器作为目标时，控制触发器何时触发。选择**每个**，则任何目标传感器检测到烟雾时都会触发；选择**第一个**，则仅当组中第一个传感器检测到烟雾时触发；选择**全部**，则仅在所有目标传感器都检测到烟雾后触发。
   required: false
   default: Each
 For at least:
-  description: How long the sensor must stay in the detected state before the trigger fires. Set to zero to fire immediately.
+  description: 传感器必须保持检测状态多长时间后触发器才触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.smoke_detected`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.smoke_detected`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,20 +44,20 @@ trigger: |
     entity_id: binary_sensor.living_room_smoke
 {% endexample %}
 
-This fires every time `binary_sensor.living_room_smoke` transitions to the detected state.
+每当 `binary_sensor.living_room_smoke` 转换为检测状态时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个传感器作为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,29 +67,29 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The trigger only fires when a sensor transitions from a known, valid state. If a sensor comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- For fire safety, keep the **For at least** delay short or at zero. Every second counts when smoke is involved.
-- To react to the opposite transition, use [Smoke cleared](/triggers/air_quality.smoke_cleared/).
+- 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 出于消防安全考虑，请将**至少持续**延迟设置得较短或为零。涉及烟雾时，每一秒都至关重要。
+- 要对相反的转换做出反应，请使用[烟雾清除](/triggers/air_quality.smoke_cleared/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: flash the lights and alert everyone in the household
+### 自动化：闪烁灯光并提醒家中所有人
 
-Picture this: it is the middle of the night and a smoke sensor activates in the hallway. A standard alarm beeps, but someone wearing earplugs or a heavy sleeper might not notice. This automation flashes every light in the living room and sends an urgent notification to your phone at the same time, making sure the alert reaches everyone through both sight and sound.
+想象一下：深夜时分，走廊里的烟雾传感器被激活。标准警报器会发出蜂鸣声，但戴着耳塞的人或熟睡的人可能不会注意到。此自动化会闪烁客厅里的所有灯光，同时向您的手机发送紧急通知，确保警报通过视觉和听觉同时传达给每个人。
 
-- **Trigger**: Smoke detected
-  - **Target**: All smoke sensors (by label)
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Turn on light (flash)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：检测到烟雾
+  - **目标**：所有烟雾传感器（按标签）
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：打开灯光（闪烁）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a smoke detection alert" %}
+{% details "烟雾检测警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -117,17 +117,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: unlock the front door so your family gets out faster
+### 自动化：解锁前门，让家人更快撤离
 
-In a fire, fumbling with a lock in the dark costs precious seconds. This automation unlocks the front door after smoke has been confirmed for 30 seconds, removing one obstacle from the evacuation path. Your family gets a clear exit, and you get the peace of mind that your home is actively looking out for their safety.
+在火灾中，在黑暗中摸索开锁会浪费宝贵的时间。此自动化会在确认烟雾持续 30 秒后解锁前门，为疏散路径清除一个障碍。您的家人可以获得清晰的逃生出口，而您也可以安心，因为您的家正在积极守护他们的安全。
 
-- **Trigger**: Smoke detected
-- **Target**: All smoke sensors (by label)
-- **Trigger when**: Each
-- **For at least**: 00:00:30
-- **Action**: Unlock lock
+- **触发器**：检测到烟雾
+- **目标**：所有烟雾传感器（按标签）
+- **触发条件**：每个
+- **至少持续**：00:00:30
+- **动作**：解锁锁具
 
-{% details "YAML example for unlocking the door on smoke detection" %}
+{% details "检测到烟雾时解锁房门的 YAML 示例" %}
 
 {% example %}
 automation: |

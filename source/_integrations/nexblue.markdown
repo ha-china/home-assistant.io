@@ -1,109 +1,109 @@
 ---
-description: Instructions for integrating NexBlue EV chargers and smart meters with Home Assistant.
+description: 将 NexBlue EV 充电桩和智能电表与 Home Assistant 集成的说明。
 ha_release: 2026.9
 ha_domain: nexblue
 ---
 
-The **NexBlue** {% term integration %} connects NexBlue EV chargers and smart meters to Home Assistant through the NexBlue cloud service. It provides charger status, charging measurements, energy consumption, and diagnostic information.
+**NexBlue** {% term integration %} 通过 NexBlue 云服务将 NexBlue EV 充电桩和智能电表连接到 Home Assistant。它提供充电桩状态、充电测量数据、能耗以及诊断信息。
 
-## Supported devices
+## 支持的设备
 
-The integration supports NexBlue EV chargers and NexBlue Zen smart meters that are associated with your NexBlue account.
+该集成支持与您的 NexBlue 账户关联的 NexBlue EV 充电桩和 NexBlue Zen 智能电表。
 
-## Prerequisites
+## 前提条件
 
-To use the NexBlue integration, you need:
+要使用 NexBlue 集成，您需要：
 
-- A NexBlue account.
-- At least one supported NexBlue charger or smart meter associated with your NexBlue account.
-- An online charger to receive current charger data, if you use a charger.
+- 一个 NexBlue 账户。
+- 至少一台与您的 NexBlue 账户关联的受支持的 NexBlue 充电桩或智能电表。
+- 如果您使用充电桩，则需要一台在线的充电桩以接收当前的充电桩数据。
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 Username:
-  description: The email address or username used to sign in to your NexBlue account.
+  description: 用于登录您的 NexBlue 账户的电子邮件地址或用户名。
 Password:
-  description: The password for your NexBlue account.
+  description: 您的 NexBlue 账户的密码。
 {% endconfiguration_basic %}
 
-## Local Modbus TCP
+## 本地 Modbus TCP
 
-Compatible NexBlue chargers can also be configured locally using Home Assistant's built-in [Modbus](/integrations/modbus/) integration. This is a separate YAML configuration and does not add local control or discovery to the NexBlue cloud integration.
+兼容的 NexBlue 充电桩也可以使用 Home Assistant 内置的 [Modbus](/integrations/modbus/) 集成进行本地配置。这是一个独立的 YAML 配置，不会为 NexBlue 云集成添加本地控制或发现功能。
 
-For supported models, firmware requirements, setup instructions, and the configuration example, refer to the [NexBlue Modbus TCP YAML example](https://github.com/NexBlue-AB/home-assistant-nexblue/tree/main/examples/modbus).
+有关支持的型号、固件要求、设置说明和配置示例，请参阅 [NexBlue Modbus TCP YAML 示例](https://github.com/NexBlue-AB/home-assistant-nexblue/tree/main/examples/modbus)。
 
-For multiple chargers, use a reserved IP address for each charger instead of relying on automatically assigned mDNS hostname suffixes.
+对于多台充电桩，请为每台充电桩使用保留的 IP 地址，而不是依赖自动分配的 mDNS 主机名后缀。
 
-## Supported functionality
+## 支持的功能
 
-The NexBlue integration provides sensors, binary sensors, a charging switch, and a current limit control for each charger in your account. It also provides household consumption sensors for supported smart meters.
+NexBlue 集成为您账户中的每台充电桩提供传感器、二进制传感器、充电开关和电流限制控制。它还为受支持的智能电表提供家庭用电量传感器。
 
-### Sensors
+### 传感器
 
-The integration provides the following charger information:
+该集成提供以下充电桩信息：
 
-- **Charging state**: The current charger status, such as ready to charge, charging, charging complete, or waiting for available power.
-- **Charging power**: The current charging power in kilowatts (kW).
-- **Session energy**: The energy used during the current charging session in kilowatt-hours (kWh).
-- **Lifetime energy**: The total energy delivered by the charger in kilowatt-hours (kWh). This sensor can be used in the [Home Assistant energy dashboard](/home-energy-management/).
-- **Current and voltage**: Measurements for L1, L2, and L3 when reported by the charger.
-- **Max charging current**: The configured maximum charging current.
-- **Cable rating** and **circuit fuse**: Electrical limits reported by the charger.
-- **Charger diagnostics**: Cable lock mode, access level, charging phase, network status, and LED brightness.
+- **充电状态**：当前的充电桩状态，例如准备充电、正在充电、充电完成或等待可用电力。
+- **充电功率**：当前以千瓦（kW）为单位的充电功率。
+- **会话电量**：当前充电会话期间使用的电量，以千瓦时（kWh）为单位。
+- **累计电量**：充电桩输送的总电量，以千瓦时（kWh）为单位。此传感器可用于 [Home Assistant 能源仪表盘](/home-energy-management/)。
+- **电流和电压**：充电桩上报时 L1、L2 和 L3 的测量值。
+- **最大充电电流**：已配置的最大充电电流。
+- **电缆额定值**和**熔断器**：充电桩上报的电气限制。
+- **充电桩诊断**：电缆锁模式、访问级别、充电阶段、网络状态和 LED 亮度。
 
-For each supported smart meter, the integration provides household consumption sensors in kilowatt-hours (kWh) for today, this month, and this year. These values are period totals from NexBlue, rather than a continuously increasing energy reading.
+对于每台受支持的智能电表，该集成提供以千瓦时（kWh）为单位的今日、本月和今年家庭用电量传感器。这些值是来自 NexBlue 的周期总量，而不是持续递增的电量读数。
 
-### Binary sensors
+### 二进制传感器
 
-The integration provides the following binary sensors:
+该集成提供以下二进制传感器：
 
-- **Cable lock state**: Whether the charging cable is locked by the charger.
-- **Charging enabled**: Whether charging is enabled on the charger.
+- **电缆锁状态**：充电电缆是否被充电桩锁定。
+- **已启用充电**：充电桩上是否已启用充电。
 
-### Switches
+### 开关
 
-The integration provides a charging switch for each charger:
+该集成为每台充电桩提供一个充电开关：
 
-- Turn the switch on to start charging.
-- Turn the switch off to stop charging.
+- 打开开关以开始充电。
+- 关闭开关以停止充电。
 
-If the charger is offline or rejects a command, Home Assistant reports the command failure.
+如果充电桩处于离线状态或拒绝命令，Home Assistant 会报告命令失败。
 
-### Number
+### 数字
 
-The **Current limit** control adjusts the dynamic charging current limit between 6 and 32 A on supported chargers. It can only be changed during an active charging session and does not change the configured maximum charging current.
+**电流限制**控件可在受支持的充电桩上调整 6 至 32 A 之间的动态充电电流限制。它只能在活动充电会话期间更改，并且不会更改已配置的最大充电电流。
 
-The dynamic limit remains after the charging session ends and is cleared when the charger restarts. The control is unavailable if the charger does not report a dynamic current limit.
+动态限制在充电会话结束后仍然保留，并在充电桩重启时被清除。如果充电桩未上报动态电流限制，则该控件不可用。
 
-## NexBlue and automations
+## NexBlue 与自动化
 
-NexBlue does not provide integration-specific triggers, conditions, or actions in this initial version. You can still use its sensor entities with standard Home Assistant automations, such as sending a notification when charging completes.
+在此初始版本中，NexBlue 不提供集成特定的触发器、条件或动作。您仍然可以将其传感器实体与标准的 Home Assistant 自动化一起使用，例如在充电完成时发送通知。
 
-## Data updates
+## 数据更新
 
-The NexBlue integration uses cloud {% term polling %}. Charger data is updated every minute, and smart meter consumption data is updated every five minutes.
+NexBlue 集成使用云{% term polling %}。充电桩数据每分钟更新一次，智能电表用电量数据每五分钟更新一次。
 
-## Known limitations
+## 已知限制
 
-- The integration requires an internet connection between Home Assistant and the NexBlue cloud service.
-- Household consumption statistics are currently available for NexBlue Zen smart meters, but not for Zen CT devices.
-- A charger that is offline remains visible, but its entities become unavailable until the charger can be reached again.
+- 该集成需要 Home Assistant 与 NexBlue 云服务之间的互联网连接。
+- 家庭用电量统计目前适用于 NexBlue Zen 智能电表，但不适用于 Zen CT 设备。
+- 离线的充电桩仍然可见，但其实体将变为不可用，直到充电桩可以再次被访问。
 
-## Troubleshooting
+## 故障排除
 
-### No chargers are shown
+### 未显示任何充电桩
 
-Make sure the charger is visible in the NexBlue app and is assigned to the same NexBlue account used to configure the integration.
+请确保充电桩在 NexBlue 应用中可见，并且已分配给用于配置该集成的同一 NexBlue 账户。
 
-### Charger entities are unavailable
+### 充电桩实体不可用
 
-Check that the charger is online in the NexBlue app. If it is online, verify that Home Assistant can reach the internet and try reloading the NexBlue integration.
+请检查充电桩在 NexBlue 应用中是否在线。如果在线，请验证 Home Assistant 是否可以访问互联网，并尝试重新加载 NexBlue 集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

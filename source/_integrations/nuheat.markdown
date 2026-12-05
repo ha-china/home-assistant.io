@@ -1,123 +1,122 @@
 ---
-description: Instructions on how to integrate your NuHeat Signature thermostats within Home Assistant.
+description: 有关如何将您的 NuHeat Signature 温控器集成到 Home Assistant 中的说明。
 ha_release: 0.61
 ha_domain: nuheat
 ---
 
-The **NuHeat** {% term integration %} lets control your connected [NuHeat Signature](https://www.nuheat.com/products/thermostats/signature-thermostat) floor heating thermostats from [NuHeat](https://www.nuheat.com/).
+**NuHeat** {% term integration %} 让您可以从 [NuHeat](https://www.nuheat.com/) 控制您已连接的 [NuHeat Signature](https://www.nuheat.com/products/thermostats/signature-thermostat) 地暖温控器。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Climate
+- Climate（温控）
 
-## Prerequisites
+## 前提条件
 
-First, you will need to obtain your thermostat's numeric serial number or ID by logging into [MyNuHeat.com](https://mynuheat.com/) and selecting your thermostat(s).
+首先，您需要登录 [MyNuHeat.com](https://mynuheat.com/) 并选择您的温控器，以获取温控器的数字序列号或 ID。
 
 {% include integrations/config_flow.md %}
 
-## Concepts
+## 概念
 
-The NuHeat Thermostat supports the following key concepts.
+NuHeat 温控器支持以下关键概念。
 
-The `target temperature` is the temperature that the device attempts to achieve. The target temperature is either determined by the schedule programmed into the thermostat (`auto mode`) or may be overridden. When the target temperature is set by Home Assistant, the thermostat will hold this temperature until the schedule is resumed.
+`target temperature`（目标温度）是设备试图达到的温度。目标温度要么由温控器中编程的时间表（`auto mode`，自动模式）决定，也可以被覆盖。当目标温度由 Home Assistant 设置时，温控器将保持该温度，直到恢复时间表。
 
-## Attributes
+## 属性
 
-The following attributes are provided by the NuHeat thermostat: `name`, `temperature_unit`, `current_temperature`, `target_temperature`, `current_hold_mode`, `current_operation`, `operation_list`, `min_temp` and `max_temp`.
+NuHeat 温控器提供以下属性：`name`、`temperature_unit`、`current_temperature`、`target_temperature`、`current_hold_mode`、`current_operation`、`operation_list`、`min_temp` 和 `max_temp`。
 
-### Attribute `name`
+### 属性 `name`
 
-Returns the name of the NuHeat Thermostat.
+返回 NuHeat 温控器的名称。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | Name of the thermostat
+| 字符串 | 温控器的名称
 
-### Attribute `temperature_unit`
+### 属性 `temperature_unit`
 
-Returns the unit of measurement used for temperature by the thermostat.
+返回温控器使用的温度单位。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | Name of the temperature unit
+| 字符串 | 温度单位的名称
 
-### Attribute `current_temperature`
+### 属性 `current_temperature`
 
-Returns the current temperature measured by the thermostat.
+返回温控器测量的当前温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Currently measured temperature
+| 整数 | 当前测量的温度
 
-### Attribute `target_temperature`
+### 属性 `target_temperature`
 
-Returns the target temperature of the thermostat, when the thermostat is
-not in auto operation mode.
+当温控器不处于自动运行模式时，返回温控器的目标温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Target temperature
+| 整数 | 目标温度
 
-### Attribute `preset_mode`
+### 属性 `preset_mode`
 
-Returns the current temperature hold, if any.
+返回当前的温度保持状态（如果有）。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | such as 'temperature', 'temporary_temperature', or 'auto'
+| 字符串 | 例如 'temperature'、'temporary_temperature' 或 'auto'
 
-### Attribute `hvac_action`
+### 属性 `hvac_action`
 
-Returns the current HVAC mode of the thermostat.
+返回温控器当前的 HVAC 模式。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| String | 'heat', 'idle'
+| 字符串 | 'heat'、'idle'
 
-### Attribute `preset_modes`
+### 属性 `preset_modes`
 
-Returns the list of available preset modes.
+返回可用预设模式的列表。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| List of String | Available preset modes
+| 字符串列表 | 可用的预设模式
 
-### Attribute `min_temp`
+### 属性 `min_temp`
 
-Returns the minimum supported temperature by the thermostat
+返回温控器支持的最低温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Minimum supported temperature
+| 整数 | 支持的最低温度
 
-### Attribute `max_temp`
+### 属性 `max_temp`
 
-Returns the maximum supported temperature by the thermostat
+返回温控器支持的最高温度。
 
-| Attribute type | Description |
+| 属性类型 | 描述 |
 | ---------------| ----------- |
-| Integer | Maximum supported temperature
+| 整数 | 支持的最高温度
 
-## Using the thermostat in automations
+## 在自动化中使用温控器
 
-To control a NuHeat thermostat from an automation or a script, use the climate actions and select your NuHeat climate entity as the target.
+要通过自动化或脚本控制 NuHeat 温控器，请使用 climate 动作，并选择您的 NuHeat climate 实体（entity）作为目标。
 
-Available actions include:
+可用动作包括：
 
-- [**Set thermostat HVAC mode**](/actions/climate.set_hvac_mode/): Set the thermostat to `auto` or `heat` mode.
-- [**Set thermostat preset mode**](/actions/climate.set_preset_mode/): Set the schedule hold mode. Available preset modes are `Run Schedule`, `Temporary Hold`, and `Permanent Hold`.
-- [**Set thermostat target temperature**](/actions/climate.set_temperature/): Set the target floor temperature.
+- [**设置温控器 HVAC 模式**](/actions/climate.set_hvac_mode/)：将温控器设置为 `auto` 或 `heat` 模式。
+- [**设置温控器预设模式**](/actions/climate.set_preset_mode/)：设置时间表保持模式。可用的预设模式有 `Run Schedule`、`Temporary Hold` 和 `Permanent Hold`。
+- [**设置温控器目标温度**](/actions/climate.set_temperature/)：设置目标地面温度。
 
-To use these actions from an automation or a script:
+要在自动化或脚本中使用这些动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you are setting up a new automation, add a trigger in the **When** section. Scripts do not need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target**, select your NuHeat climate entity.
-6. From the actions shown for that target, select the thermostat action you want to use.
-7. Set the required fields.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下，选择您的 NuHeat climate 实体。
+6. 从该目标显示的动作中，选择您要使用的温控器动作。
+7. 设置必填字段。
+8. 选择 **Save**。
 
-NuHeat thermostats do not have an off mode. To stop active heating, set the thermostat to its minimum temperature with the `heat` HVAC mode. This puts the thermostat in `Permanent Hold`, and it stops heating unless freeze protection is needed.
+NuHeat 温控器没有关闭模式。要停止主动加热，请将温控器设置为其最低温度并使用 `heat` HVAC 模式。这会使温控器进入 `Permanent Hold`（永久保持）状态，除非需要防冻保护，否则将停止加热。

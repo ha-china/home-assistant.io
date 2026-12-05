@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to set up siren devices within Home Assistant.
+description: 在 Home Assistant 中设置警报器（siren）设备的说明。
 ha_release: '2021.8'
 ha_domain: siren
 ---
 
-The **Siren** {% term integration %} lets you control siren and chime devices and build automations around when they turn on or off.
+**Siren**（警报器）{% term integration %} 让您可以控制警报器和门铃设备，并围绕它们的开启或关闭构建自动化。
 
 {% include integrations/building_block_integration.md %}
 
-## Siren states
+## 警报器状态
 
-A siren entity can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+警报器实体（entity）可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **On** (`on`): The siren is turned on.
-- **Off** (`off`): The siren is turned off.
+- **On**（`on`）：警报器已开启。
+- **Off**（`off`）：警报器已关闭。
 
-In addition, the entity can have the following states:
+此外，该实体还可能具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **Unavailable**（`unavailable`）：实体当前不可用。
+- **Unknown**（`unknown`）：状态尚不可知。
 
 {% include integrations/triggers.md %}
 
@@ -26,20 +26,20 @@ In addition, the entity can have the following states:
 
 {% include integrations/actions.md %}
 
-## Siren automation examples
+## 警报器自动化示例
 
-You can use siren triggers and conditions in automations to stay informed, light a path, or silence a siren at the right time.
+您可以在自动化中使用警报器触发器和条件，以便及时了解情况、照亮路径，或在合适的时机让警报器静音。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: get a phone alert when the siren starts
+### 自动化：警报器启动时收到手机提醒
 
-If a siren turns on while you are in another part of the building, you may want a notification right away. This automation sends a message to your phone as soon as the entry siren starts.
+如果您在建筑物的其他地方，而警报器开启了，您可能希望立即收到通知。此自动化会在入口警报器启动时立即向您的手机发送消息。
 
-- **Trigger**: Siren turned on
-  - **Target**: Entry siren
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：警报器已开启
+  - **目标**：入口警报器
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a siren start notification" %}
 
@@ -62,15 +62,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off a siren after it has been on for 5 minutes
+### 自动化：警报器开启 5 分钟后将其关闭
 
-If you want a siren to stop after a set time, you can check whether it is still on before turning it off. This automation checks every minute and turns off the patio siren after it has stayed on for 5 minutes.
+如果您希望警报器在设定时间后停止，可以在关闭它之前检查它是否仍然处于开启状态。此自动化每分钟检查一次，并在露台警报器持续开启 5 分钟后将其关闭。
 
-- **Trigger**: Time pattern: Every minute
-- **Condition**: Siren is on
-  - **Target**: Patio siren
-  - **For at least**: 00:05:00
-- **Action**: Turn off siren
+- **触发器**：时间模式：每分钟
+- **条件**：警报器处于开启状态
+  - **目标**：露台警报器
+  - **至少持续**：00:05:00
+- **动作**：关闭警报器
 
 {% details "YAML example for turning off a siren after 5 minutes" %}
 

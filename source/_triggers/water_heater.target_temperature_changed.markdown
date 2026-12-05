@@ -1,55 +1,55 @@
 ---
-title: "Water heater target temperature changed"
+title: "热水器目标温度已更改"
 trigger: water_heater.target_temperature_changed
 domain: water_heater
-description: "Triggers when the temperature setpoint of one or more water heaters changes."
+description: "当一个或多个热水器的温度设定点发生更改时触发。"
 related_triggers:
   - water_heater.target_temperature_crossed_threshold
   - water_heater.operation_mode_changed
 ---
 
-The **Water heater target temperature changed** trigger fires when the target temperature setting of a water heater {% term entity %} changes. The target temperature is the setpoint you want the water heater to maintain, not the current measured water temperature. Use this trigger when you want to react to any meaningful setpoint change, like sending an alert when someone raises the target temperature higher than usual.
+当热水器（water heater）{% term entity %} 的目标温度设置发生更改时，**热水器目标温度已更改**触发器会被触发。目标温度是您希望热水器维持的设定点，而不是当前测量的水温。当您想对任何有意义的设定点更改做出反应时，可以使用此触发器，例如在有人将目标温度调高到超出平常水平时发送警报。
 
-Use the threshold type to decide which changes matter. You can fire on any change, only when the new setpoint is above or below a value, or only when it lands inside or outside a range.
+使用阈值类型来决定哪些更改是重要的。您可以在任何更改时触发，也可以仅在新设定点高于或低于某个值时触发，或者仅在新设定点落在某个范围之内或之外时触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Water heater target temperature changed** in an automation:
+要在自动化中使用**热水器目标温度已更改**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your water heater is in, or select a device, a specific entity, a floor, or a label.
-5. From the triggers shown for that target, select **Water heater target temperature changed**.
-6. Under **Threshold type**, choose which kind of setpoint change should fire the trigger:
-   - Select **Any change** to fire on any setpoint change.
-   - Select **Above** or **Below** to fire only when the new setpoint lands above or below a value.
-   - Select **In range** or **Outside range** to fire only when the new setpoint lands inside or outside a range.
-   - You can use a fixed number or select a temperature sensor, a temperature number entity, or a [number helper](/integrations/input_number/) as the threshold.
-   - If you need a helper, create the {% term helper %} separately before using it here.
-7. Under **Unit**, select the temperature unit to use for the comparison when you enter a number.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的热水器所在的区域，或选择设备、特定实体、楼层或标签。
+5. 从该目标显示的触发器中，选择**热水器目标温度已更改**。
+6. 在**阈值类型**下，选择应触发触发器的设定点更改类型：
+   - 选择**任何更改**以在任何设定点更改时触发。
+   - 选择**高于**或**低于**以仅在新设定点高于或低于某个值时触发。
+   - 选择**在范围内**或**在范围外**以仅在新设定点落在某个范围之内或之外时触发。
+   - 您可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
+   - 如果您需要辅助元素，请先单独创建该 {% term helper %}，然后再在此处使用。
+7. 在**单位**下，选择输入数字时用于比较的温度单位。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which setpoint changes fire the trigger:
+    控制哪些设定点更改会触发触发器：
 
-    - **Any change**: Fires on any setpoint change.
-    - **Above** or **Below** (exclusive): Fires only when the new setpoint is strictly above or below the threshold. A setpoint equal to the threshold does not fire the trigger.
-    - **In range** (inclusive): Fires when the new setpoint is between the two bounds. A setpoint equal to either bound fires the trigger.
-    - **Outside range** (exclusive): Fires when the new setpoint is below the lower bound or above the upper bound. A setpoint equal to either bound does not fire the trigger.
+    - **任何更改**：在任何设定点更改时触发。
+    - **高于**或**低于**（不含边界）：仅在新设定点严格高于或低于阈值时触发。设定点等于阈值时不触发触发器。
+    - **在范围内**（含边界）：在新设定点介于两个边界之间时触发。设定点等于任一边界时触发触发器。
+    - **在范围外**（不含边界）：在新设定点低于下边界或高于上边界时触发。设定点等于任一边界时不触发触发器。
 
-    You can use a fixed number or select a temperature sensor, a temperature number entity, or a [number helper](/integrations/input_number/) as the threshold.
+    您可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
 Unit:
-  description: The temperature unit to use for threshold comparison. Accepts `°C` or `°F`. Required when using numerical thresholds (not required when using entity references). Default is `°C`.
+  description: 用于阈值比较的温度单位。接受 `°C` 或 `°F`。使用数字阈值时必填（使用实体引用时不需要）。默认为 `°C`。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Water heater target temperature changed** is referred to as `water_heater.target_temperature_changed`. A basic example looks like this:
+在 YAML 中，**热水器目标温度已更改**被称为 `water_heater.target_temperature_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -64,9 +64,9 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-This fires when the target temperature of `water_heater.utility_room` changes to a value above 55°C.
+当 `water_heater.utility_room` 的目标温度更改为高于 55°C 的值时，此触发器会被触发。
 
-To fire when the setpoint lands outside a preferred range:
+要在设定点落在首选范围之外时触发：
 
 {% example %}
 trigger: |
@@ -82,49 +82,49 @@ trigger: |
         entity: input_number.water_heater_max_target
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines which setpoint changes fire the trigger:
+    定义哪些设定点更改会触发触发器的映射：
 
-    - `type: any`: Fires on any target temperature change.
-    - `type: above` (exclusive): Fires when the new setpoint lands strictly above `value`. A setpoint equal to `value` does not fire the trigger.
-    - `type: below` (exclusive): Fires when the new setpoint lands strictly below `value`. A setpoint equal to `value` does not fire the trigger.
-    - `type: between` (inclusive): Fires when the new setpoint lands between `value_min` and `value_max`. A setpoint equal to either bound fires the trigger.
-    - `type: outside` (exclusive): Fires when the new setpoint is below `value_min` or above `value_max`. A setpoint equal to either bound does not fire the trigger.
+    - `type: any`：在任何目标温度更改时触发。
+    - `type: above`（不含边界）：在新设定点严格高于 `value` 时触发。设定点等于 `value` 时不触发触发器。
+    - `type: below`（不含边界）：在新设定点严格低于 `value` 时触发。设定点等于 `value` 时不触发触发器。
+    - `type: between`（含边界）：在新设定点介于 `value_min` 和 `value_max` 之间时触发。设定点等于任一边界时触发触发器。
+    - `type: outside`（不含边界）：在新设定点低于 `value_min` 或高于 `value_max` 时触发。设定点等于任一边界时不触发触发器。
 
-    For `type: above` and `type: below`, use `value` with either `number` and `unit_of_measurement`, or `entity`. For `type: between` and `type: outside`, use `value_min` and `value_max`, each with either `number` and `unit_of_measurement`, or `entity`.
+    对于 `type: above` 和 `type: below`，请使用 `value`，并搭配 `number` 和 `unit_of_measurement`，或 `entity`。对于 `type: between` 和 `type: outside`，请使用 `value_min` 和 `value_max`，每个都搭配 `number` 和 `unit_of_measurement`，或 `entity`。
 
-    The `entity` value can reference an input number, sensor, or number entity. When you use a helper, create the {% term helper %} separately before using it here.
+    `entity` 值可以引用输入数字、传感器或数字实体。使用辅助元素时，请先单独创建该 {% term helper %}，然后再在此处使用。
   required: true
   type: map
 {% endoptions_yaml %}
 
 {% include triggers/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The target water heater entity must expose a target temperature attribute.
-- This trigger watches the target temperature setpoint, not the current measured water temperature.
-- To react only when the setpoint crosses a threshold boundary, use [Water heater target temperature crossed threshold](/triggers/water_heater.target_temperature_crossed_threshold/).
-- Threshold entities must provide temperature values. Supported threshold sources are temperature sensors, temperature number entities, and input number helpers.
-- When you use an entity as the threshold, Home Assistant uses that entity's current value when the setpoint changes.
+- 目标热水器实体必须公开目标温度属性。
+- 此触发器监控的是目标温度设定点，而不是当前测量的水温。
+- 若要仅在设定点越过阈值边界时做出反应，请使用[热水器目标温度越过阈值](/triggers/water_heater.target_temperature_crossed_threshold/)。
+- 阈值实体必须提供温度值。支持的阈值来源包括温度传感器、温度数字实体和输入数字辅助元素。
+- 当您使用实体作为阈值时，Home Assistant 会在设定点更改时使用该实体的当前值。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the target temperature is raised above a safe routine
+### 自动化：当目标温度被调高到超出安全日常设置时通知
 
-When someone raises the water heater target temperature above your usual daily setting, send a notification so you can double-check the change.
+当有人将热水器目标温度调高到超出您平常的日常设置时，发送通知，以便您可以再次确认该更改。
 
-- **Trigger**: Water heater target temperature changed
-  - **Target**: Utility room water heater
-  - **Threshold type**: Above (55°C)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：热水器目标温度已更改
+  - **目标**：设备间热水器
+  - **阈值类型**：高于（55°C）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a high setpoint notification" %}
 
@@ -151,14 +151,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: switch to Eco mode when the setpoint returns to the normal range
+### 自动化：当设定点回到正常范围时切换到节能模式
 
-When the target temperature is changed back into your normal range, switch the water heater back to an energy-saving mode.
+当目标温度被改回您的正常范围时，将热水器切换回节能模式。
 
-- **Trigger**: Water heater target temperature changed
-  - **Target**: Utility room water heater
-  - **Threshold type**: In range (50-52°C)
-- **Action**: Set water heater operation mode
+- **触发器**：热水器目标温度已更改
+  - **目标**：设备间热水器
+  - **阈值类型**：在范围内（50-52°C）
+- **动作**：设置热水器运行模式
 
 {% details "YAML example for returning to Eco mode" %}
 

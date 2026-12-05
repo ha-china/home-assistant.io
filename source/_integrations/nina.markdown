@@ -1,128 +1,128 @@
 ---
-description: Instructions on how to set up NINA warnings in Home Assistant.
+description: 在 Home Assistant 中设置 NINA 预警的说明。
 ha_release: 2022.2
 ha_domain: nina
 ---
 
-The [NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) {% term integration %} displays warnings from the [Bundesamt für Bevölkerungsschutz und Katastrophenhilfe](https://www.bbk.bund.de/) in Germany.
+[NINA](https://www.bbk.bund.de/DE/Warnung-Vorsorge/Warn-App-NINA/warn-app-nina_node.html) {% term integration %} 集成显示来自德国联邦民众保护与灾害援助局（[Bundesamt für Bevölkerungsschutz und Katastrophenhilfe](https://www.bbk.bund.de/)）的预警。
 
-For each county/city it creates warning slots that change to Unsafe when warnings are present. The details of the warning are provided in separate entities.
+它会为每个县/市创建预警槽位，当存在预警时状态会变为 Unsafe（不安全）。预警的详细信息通过单独的实体提供。
 
-Use case: Make your home react to official warnings. For example, you can turn off your ventilation system to help prevent smoke from entering your home when a fire is reported, or close the skylights when a storm is expected.
+使用场景：让您的家对官方预警做出反应。例如，当报告发生火灾时，您可以关闭通风系统以防止烟雾进入家中；或者在预计有风暴时关闭天窗。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 City/county:
-  description: "City/county to receive warnings for. Grouped for better searchability."
+  description: "要接收预警的市/县。为便于搜索进行了分组。"
 Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
+  description: "每个市/县获取的最大预警数量"
 Affected area filter:
-  description: "Whitelist regex to filter warnings based on affected areas. For details see below."
+  description: "用于根据受影响区域筛选预警的白名单正则表达式。详情见下文。"
 Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
+  description: "用于根据标题筛选预警的黑名单正则表达式。详情见下文。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 City/county:
-  description: "City/county to receive warnings for. Grouped for better searchability."
+  description: "要接收预警的市/县。为便于搜索进行了分组。"
 Maximum warnings:
-  description: "Maximum warnings fetched per city/county"
+  description: "每个市/县获取的最大预警数量"
 Affected area filter:
-  description: "Whitelist regex to filter warnings based on affected areas. For details see below."
+  description: "用于根据受影响区域筛选预警的白名单正则表达式。详情见下文。"
 Headline blocklist:
-  description: "Blacklist regex to filter warning based on headlines. For details see below."
+  description: "用于根据标题筛选预警的黑名单正则表达式。详情见下文。"
 {% endconfiguration_basic %}
 
-## Filter
+## 筛选器
 
-The integration includes the possibility to filter warnings in two ways via a regex.
+该集成支持通过正则表达式以两种方式筛选预警。
 
 {% note %}
-All filters are applied to lowercase text only.
+所有筛选器仅应用于小写文本。
 {% endnote %}
 
-### Headline blocklist
+### 标题黑名单
 
-This blocklist filters warnings based on the headline. In other words, if the regular expression matches the headline of the warning, the warning will be **ignored**.
+此黑名单根据标题筛选预警。换句话说，如果正则表达式匹配到预警的标题，该预警将被**忽略**。
 
-Default: Match nothing (`/(?!)/`)
+默认值：不匹配任何内容（`/(?!)/`）
 
-#### Example
+#### 示例
 
-Ignore warnings that contain the word `corona`
+忽略包含单词 `corona` 的预警
 
-Regex: `.*corona.*` <br>
-Headline: `corona-verordnung des landes: warnstufe durch landesgesundheitsamt ausgerufen`
+正则表达式：`.*corona.*` <br>
+标题：`corona-verordnung des landes: warnstufe durch landesgesundheitsamt ausgerufen`
 
-### Affected area filter
+### 受影响区域筛选器
 
-This filter **whitelists** warnings based on the affected area. In other words, if the regular expression matches the area, the warning will be **displayed**.
+此筛选器根据受影响区域对预警进行**白名单**筛选。换句话说，如果正则表达式匹配到该区域，该预警将被**显示**。
 
-Default: Match all (`.*`)
+默认值：匹配所有内容（`.*`）
 
-#### Example
+#### 示例
 
-Show only warnings from the city of nagold.
+仅显示来自 nagold 市的预警。
 
-Regex: `.*nagold.*` <br>
-Areas: `gemeinde oberreichenbach, gemeinde neuweiler, stadt nagold`
+正则表达式：`.*nagold.*` <br>
+区域：`gemeinde oberreichenbach, gemeinde neuweiler, stadt nagold`
 
-## Supported functionality
+## 支持的功能
 
-This integration provides the following entities for each warning slot.
+该集成为每个预警槽位提供以下实体。
 
-### Sensors
+### 传感器
 
-- **Affected areas**:
-  - **Description**: Areas affected by the warning.
-  - **Remarks**: Shortened to 250 characters. To get all areas, use the [Get warning details](#action-get-warning-details) action (`nina.get_details`).
-- **Expires**:
-  - **Description**: Expiration timestamp of the warning.
-- **Headline**:
-  - **Description**: Headline of the warning.
-- **More information URL**:
-  - **Description**: URL with further information about the warning.
-- **Sender**:
-  - **Description**: Sender of the warning.
-- **Sent**:
-  - **Description**: Transmission timestamp of the warning.
-- **Severity**:
-  - **Description**: Severity of the warning.
-  - **Options**: Extreme, Severe, Moderate, Minor, Unknown
-- **Start**:
-  - **Description**: Starting timestamp of the warning.
+- **受影响区域**：
+  - **描述**：受预警影响的区域。
+  - **备注**：缩短至 250 个字符。要获取所有区域，请使用[获取预警详情](#action-get-warning-details)动作（`nina.get_details`）。
+- **过期时间**：
+  - **描述**：预警的过期时间戳。
+- **标题**：
+  - **描述**：预警的标题。
+- **更多信息 URL**：
+  - **描述**：包含有关预警更多信息的 URL。
+- **发送方**：
+  - **描述**：预警的发送方。
+- **发送时间**：
+  - **描述**：预警的传输时间戳。
+- **严重程度**：
+  - **描述**：预警的严重程度。
+  - **选项**：Extreme（极端）、Severe（严重）、Moderate（中等）、Minor（轻微）、Unknown（未知）
+- **开始时间**：
+  - **描述**：预警的开始时间戳。
 
-### Binary sensors
+### 二进制传感器
 
-- **Warning**:
-  - **Description**: Presence of a warning.
-  - **Attributes**: Available attributes are listed below.
+- **预警**：
+  - **描述**：是否存在预警。
+  - **属性**：可用属性如下所列。
 
-### Attributes
+### 属性
 
-The following attributes are available for the warnings.
+以下属性可用于预警。
 
-- **Attributes**:
-  - `id`: Individual ID for each warning.
+- **属性**：
+  - `id`：每条预警的唯一 ID。
 
-## Actions
+## 动作
 
-The integration provides the following actions.
+该集成提供以下动作。
 
-### Action: Get warning details
+### 动作：获取预警详情
 
-The `nina.get_details` action is used to fetch all details of a warning.
+`nina.get_details` 动作用于获取预警的所有详细信息。
 
-- **Target**: NINA binary sensor entity
-  - **Description**: The NINA warning binary sensor to get the recommended actions for.
-  - **Optional**: No
+- **目标**：NINA 二进制传感器实体
+  - **描述**：要获取其建议行动的 NINA 预警二进制传感器。
+  - **可选**：否
 
-#### Response data
+#### 响应数据
 
-The response data is an object containing all the warning data. Returns `null` when no warning is active.
+响应数据是一个包含所有预警数据的对象。当没有活动预警时返回 `null`。
 
 ```json
 {
@@ -143,7 +143,7 @@ The response data is an object containing all the warning data. Returns `null` w
 }
 ```
 
-## Examples
+## 示例
 
 {% details "Example usage" %}
 {% raw %}
@@ -169,12 +169,12 @@ actions:
 {% endraw %}
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration checks for warnings every 5 minutes.
+该集成每 5 分钟检查一次预警。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

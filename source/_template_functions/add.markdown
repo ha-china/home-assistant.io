@@ -1,7 +1,7 @@
 ---
-title: "Add to a value: add"
+title: "为数值添加：add"
 function_name: "add"
-description: "Adds a specified amount to a numeric value, with an optional default if conversion fails."
+description: "将指定的数值加到一个数值上，如果转换失败可返回可选的默认值。"
 available_as:
   - filter
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - round
 ---
 
-The `add` filter converts a value to a float and adds a specified amount to it. If the value cannot be converted to a number, it returns the default you provide instead of raising an error.
+`add` 过滤器将一个值转换为浮点数（float），并将指定的数值加到它上面。如果该值无法转换为数字，它会返回你提供的默认值，而不是抛出错误。
 
-This is a convenient shorthand for arithmetic on {% term sensor %} values. Instead of converting to a float first and then adding, you can do it in a single step. It is especially useful when you need to apply a fixed offset to a reading, such as adjusting a temperature sensor by a calibration value, adding a base cost to a calculated price, or shifting a time value. For multiplication, see [`multiply`](/template-functions/multiply/).
+这是对 {% term sensor %} 值进行算术运算的便捷简写方式。你无需先转换为浮点数再相加，而是可以在一步中完成。当你需要对读数应用固定偏移量时，它尤其有用，例如根据校准值调整温度传感器、为计算出的价格添加基础费用，或平移时间值。关于乘法，请参阅 [`multiply`](/template-functions/multiply/)。
 
 {% include template_functions/usage.md %}
 
@@ -37,74 +37,74 @@ add(
 ) -> float | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a float and add to. Must be a number or a string that can be converted to a float.
+    要转换为浮点数并加数的值。必须是数字或可以转换为浮点数的字符串。
   required: true
   type: any
 amount:
   description: >
-    The amount to add to the value. Can be negative to subtract.
+    要加到该值上的数值。可以为负数以进行减法。
   required: true
   type: float
 default:
   description: >
-    The value to return if the conversion fails, such as `0`. If you leave out `default` and the conversion fails, `add` raises an error and the template fails.
+    转换失败时返回的值，例如 `0`。如果省略 `default` 且转换失败，`add` 会抛出错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Subtracting values
+## 减去数值
 
-To subtract, pass a negative amount.
+要进行减法，请传入负数。
 
 {% example %}
 template: '{{ states("sensor.temperature") | add(-5) }}'
-title: Subtract 5 from a value
+title: 从一个值中减去 5
 type: float
 output: "16.5"
 {% endexample %}
 
-## Using a default value
+## 使用默认值
 
-If the sensor might be unavailable, provide a default to prevent errors.
+如果传感器可能不可用，请提供默认值以防止错误。
 
 {% example %}
 template: '{{ states("sensor.temperature") | add(2.5, default=0) }}'
-title: Safe addition with default
+title: 使用默认值的安全加法
 type: float
 output: "24.0"
 {% endexample %}
 
-## Good to know
+## 需要知道的事
 
-- There is no subtract filter. Pass a negative amount to subtract.
-- The result is always a float, even when both inputs are integers.
-- Without a default, a non-numeric input raises an error. Always pass a default when working with state values.
+- 没有减法过滤器。请传入负数来进行减法。
+- 结果始终是浮点数，即使两个输入都是整数。
+- 不提供默认值时，非数字输入会抛出错误。在处理状态值时，请始终传入默认值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Apply a calibration offset
+### 应用校准偏移量
 
-Correct a temperature sensor reading by a known offset.
+使用已知的偏移量修正温度传感器读数。
 
 {% example %}
 template: '{{ states("sensor.outdoor_temperature") | add(-1.2) | round(1) }}'
-title: Apply a -1.2 degree calibration offset
+title: 应用 -1.2 度的校准偏移量
 type: float
 output: "17.1"
 {% endexample %}
 
-### Calculate a total with a base fee
+### 计算包含基础费用的总额
 
-Add a fixed base cost to a calculated usage charge.
+为计算出的用量费用添加固定的基础费用。
 
 {% example %}
 template: |
@@ -112,7 +112,7 @@ template: |
     (states("sensor.energy_today") | float(0) * 0.25)
     | add(5.0) | round(2)
   }}
-title: Energy cost with a base fee
+title: 包含基础费用的能源成本
 type: float
 output: "8.47"
 {% endexample %}

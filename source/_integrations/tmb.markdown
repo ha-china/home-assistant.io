@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate TMB iBus sensor within Home Assistant.
+description: 在 Home Assistant 中集成 TMB iBus 传感器的说明。
 ha_release: 0.104
 ha_domain: tmb
 ---
 
-This {% term integration %} will provide you the remaining time, in minutes, for the next bus in a specific stop by using the [iBus service](https://www.tmb.cat/en/barcelona/tmb-ibus).
+此{% term integration %}通过 [iBus 服务](https://www.tmb.cat/en/barcelona/tmb-ibus)为您提供特定站点下一班公交车的剩余时间（以分钟为单位）。
 
-You must create an application on [developer.tmb.cat](https://developer.tmb.cat/account/applications/public/new) to obtain the `app_id` and `app_key` values that you will need.
+您必须在 [developer.tmb.cat](https://developer.tmb.cat/account/applications/public/new) 上创建一个应用，以获取所需的 `app_id` 和 `app_key` 值。
 
-Add the data to your {% term "`configuration.yaml`" %} file as shown in the example:
+按照示例所示，将数据添加到您的{% term "`configuration.yaml`" %}文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -23,31 +23,31 @@ sensor:
 
 {% configuration %}
 app_id:
-  description: Your TMB APP identifier.
+  description: 您的 TMB APP 标识符。
   required: true
   type: string
 app_key:
-  description: Your TMB APP key.
+  description: 您的 TMB APP 密钥。
   required: true
   type: string
 stops:
-  description: List of bus stops to track.
+  description: 要跟踪的公交站点列表。
   required: false
   type: list
   keys:
     line:
-      description: Identifier of the line to track.
+      description: 要跟踪的线路标识符。
       required: true
       type: string
     stop:
-      description: Stop identifier.
+      description: 站点标识符。
       required: true
       type: integer
     name:
-      description: Name you want to use to identifier that stop.
+      description: 您希望用于标识该站点的名称。
       required: false
       type: string
       default: "LINE - STOP"
 {% endconfiguration %}
 
-Data provided by [TMB](https://tmb.cat/).
+数据由 [TMB](https://tmb.cat/) 提供。

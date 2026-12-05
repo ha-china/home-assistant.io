@@ -1,51 +1,51 @@
 ---
-description: Integrate your Redgtech smart switches with Home Assistant.
+description: 将您的 Redgtech 智能开关与 Home Assistant 集成。
 ha_release: 2026.3
 ha_domain: redgtech
 ---
 
-The **Redgtech** {% term integration %} connects your [Redgtech](https://redgtech.com.br/) smart switches to Home Assistant. Redgtech is a Brazilian smart home brand that makes cloud-connected switches and relays. With this integration, you can control and monitor your Redgtech switches directly from Home Assistant.
+**Redgtech** {% term integration 集成 %} 将您的 [Redgtech](https://redgtech.com.br/) 智能开关连接到 Home Assistant。Redgtech 是一个巴西智能家居品牌，生产连接云端的开关和继电器。通过此集成，您可以直接从 Home Assistant 控制和监控您的 Redgtech 开关。
 
-## Prerequisites
+## 前提条件
 
-1. Create a **Redgtech** account if you do not already have one.
-2. Add your devices to the account using the Redgtech app.
+1. 如果您还没有 **Redgtech** 账户，请先创建一个。
+2. 使用 Redgtech 应用将您的设备添加到账户中。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-  description: The email address associated with your Redgtech account.
+  description: 与您的 Redgtech 账户关联的电子邮件地址。
 Password:
-  description: The password for your Redgtech account.
+  description: 您的 Redgtech 账户密码。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Switches
+### 开关
 
-The **Redgtech** integration provides a switch entity for each smart switch in your Redgtech account. Each switch entity supports turning on and off.
+**Redgtech** 集成为您 Redgtech 账户中的每个智能开关提供一个开关实体（entity）。每个开关实体都支持开启和关闭。
 
-## Data updates
+## 数据更新
 
-The **Redgtech** integration {% term polling polls %} the Redgtech cloud API for device states every 15 seconds. The integration automatically handles token renewal when needed, so you will not need to re-authenticate manually.
+**Redgtech** 集成每 15 秒{% term polling 轮询 %}一次 Redgtech 云端 API 以获取设备状态。该集成会在需要时自动处理令牌续期，因此您无需手动重新进行身份验证。
 
-## Troubleshooting
+## 故障排除
 
-### The integration can't connect
+### 集成无法连接
 
-Make sure your internet connection is working and that your Redgtech devices are visible and controllable in the Redgtech app. If they are not, check the device's power and network connection.
+请确保您的互联网连接正常，并且您的 Redgtech 设备在 Redgtech 应用中可见且可控制。如果不可见或不可控制，请检查设备的电源和网络连接。
 
-### Devices don't appear after setup
+### 设置后设备未出现
 
-Make sure your devices are properly configured in the Redgtech app and that your Redgtech account has access to them. If devices are still missing, try removing and re-adding the integration.
+请确保您的设备已在 Redgtech 应用中正确配置，并且您的 Redgtech 账户有权访问这些设备。如果设备仍然缺失，请尝试移除并重新添加该集成。
 
-### Authentication errors
+### 身份验证错误
 
-Verify that your email address and password are correct and that your Redgtech account is active. You can confirm your credentials by logging in to the Redgtech app.
+请验证您的电子邮件地址和密码是否正确，以及您的 Redgtech 账户是否处于活动状态。您可以通过登录 Redgtech 应用来确认您的凭据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

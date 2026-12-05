@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to set up your lights with Home Assistant.
+description: 关于如何在 Home Assistant 中设置灯的说明。
 ha_release: pre 0.7
 ha_domain: light
 ---
 
-The **Light** {% term integration %} allows you to track and control various light bulbs. Read the integration documentation for your particular light hardware to learn how to enable it.
+**Light** {% term integration %}（集成）允许您跟踪和控制各种灯泡。请阅读您的特定灯硬件对应的集成文档，了解如何启用它。
 
 {% include integrations/building_block_integration.md %}
 
-## State and attributes of a light entity
+## 灯实体的状态和属性
 
-Light {% term entities %} can have the following {% term states %}: `on` or `off`. The list of available attributes depends on the {% term device %}. Refer to the integration documentation of your light.
+灯 {% term entities %}（实体）可以具有以下 {% term states %}（状态）：`on` 或 `off`。可用属性列表取决于 {% term device %}（设备）。请参阅您的灯对应的集成文档。
 
 <p class='img'>
   <img src='/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
-  A light with the state <code>on</code> and its attributes.
+  一个状态为 <code>on</code> 的灯及其属性。
 </p>
 
-## Default turn-on values
+## 默认开启值
 
-To set the default color, brightness and transition values when the light is turned on, create a custom `light_profiles.csv`, normally located in the default configuration folder where you find {% term "`configuration.yaml`" %}.
+要设置灯开启时的默认颜色、亮度和过渡值，请创建一个自定义的 `light_profiles.csv`，通常位于您找到 {% term "`configuration.yaml`" %} 的默认配置文件夹中。
 
-The `light_profiles.csv` has to have a header. The format of the header is:
+`light_profiles.csv` 必须包含表头。表头的格式为：
 
 ```txt
 id,x,y,brightness,transition
 ```
 
-- `id`: The name of the profile, used to reference it in action calls.
-- `x`: The X coordinate of the CIE 1931 color space (xy color). It is a float typically between 0 and 1.
-- `y`: The Y coordinate of the CIE 1931 color space. It is a float typically between 0 and 1.
-- `brightness`: The brightness level to apply. It is a byte value between 0 and 255, not a percentage.
-- `transition`: An optional positive integer specifying the transition time, in seconds, for the light to fade to a new state. This column can be omitted from the file.
+- `id`：配置文件的名称，用于在动作调用中引用它。
+- `x`：CIE 1931 色彩空间（xy 颜色）的 X 坐标。它是一个通常介于 0 和 1 之间的浮点数。
+- `y`：CIE 1931 色彩空间的 Y 坐标。它是一个通常介于 0 和 1 之间的浮点数。
+- `brightness`：要应用的亮度级别。它是一个介于 0 和 255 之间的字节值，而不是百分比。
+- `transition`：一个可选的正整数，指定灯过渡到新状态的过渡时间（以秒为单位）。此列可以从文件中省略。
 
-The `.default` suffix should be added to the entity identifier of each light to define a default value. For example, for `light.ceiling_2` the `profile` field is `light.ceiling_2.default`. To define a default for all lights, the identifier `group.all_lights.default` can be used. Individual settings always supersede the `all_lights` default setting.
+应为每个灯的实体标识符添加 `.default` 后缀以定义默认值。例如，对于 `light.ceiling_2`，`profile` 字段为 `light.ceiling_2.default`。要为所有灯定义默认值，可以使用标识符 `group.all_lights.default`。单个设置始终优先于 `all_lights` 的默认设置。
 
 {% note %}
-If a light entity is in the `on` state, the default profile brightness will only be applied if it is called in the action data attribute `profile`, like any other named profile. The transition attribute will be applied for all `light.turn_on`, `light.toggle`, and `light.turn_off` actions, unless specified otherwise in the action data.
+如果灯实体处于 `on` 状态，则只有在动作数据属性 `profile` 中调用默认配置文件时，才会应用其亮度，就像其他任何命名配置文件一样。除非在动作数据中另有指定，否则过渡属性将应用于所有 `light.turn_on`、`light.toggle` 和 `light.turn_off` 动作。
 {% endnote %}
 
-### Example of a `light_profiles.csv` file
+### `light_profiles.csv` 文件示例
 
 ```txt
 id,x,y,brightness,transition

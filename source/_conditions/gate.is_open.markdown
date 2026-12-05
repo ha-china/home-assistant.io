@@ -1,41 +1,41 @@
 ---
-title: "Gate is open"
+title: "门处于打开状态"
 condition: gate.is_open
 domain: gate
-description: "Tests if one or more gates are open."
+description: "测试一个或多个门是否处于打开状态。"
 related_conditions:
   - gate.is_closed
 ---
 
-The **Gate is open** condition passes when one or more targeted gates are currently open. Use it when an automation should continue only if a gate is still open at the moment the automation runs.
+当目标门中有一个或多个当前处于打开状态时，**门处于打开状态**条件就会通过。当自动化只有在门于运行时刻仍处于打开状态时才应继续执行时，请使用此条件。
 
-This condition is useful for reminders, security checks, and routines that should warn you before you leave the property or settle in for the night.
+此条件适用于提醒、安全检查，以及在你离开住所或准备就寝前应当发出警告的日常例程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Gate is open**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your gate is in, like your driveway or courtyard. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the gate must have stayed open before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **门处于打开状态**。
+5. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择门所在的区域，例如你的车道或庭院。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过如果** 下（参见[含多个目标时的行为](#behavior-with-multiple-targets)），选择 **任一** 或 **全部**。
+7. 在 **至少持续** 下，输入门必须保持打开多长时间后条件才会通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple gates are targeted, controls how results combine. Pick **Any** to pass if at least one targeted gate is open, or **All** to pass only when every targeted gate is open.
+  description: 当目标为多个门时，控制结果的合并方式。选择 **任一**，只要至少一个目标门处于打开状态即通过；选择 **全部**，则仅当所有目标门都处于打开状态时才通过。
 For at least:
-  description: How long the gate must have stayed open before the condition passes.
+  description: 门必须保持打开多长时间后条件才会通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `gate.is_open`. A basic example looks like this:
+在 YAML 中，请将此条件引用为 `gate.is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,9 +44,9 @@ condition: |
     entity_id: cover.driveway_gate
 {% endexample %}
 
-This passes when `cover.driveway_gate` is currently open.
+当 `cover.driveway_gate` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
@@ -67,27 +67,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a cover entity with the gate device class.
+- 目标必须是设备类别为门的 cover 实体。
 {% include conditions/unavailable_targets.md entities="gates" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: remind you at sunset if the driveway gate is still open
+### 自动化：日落时如果车道门仍处于打开状态则提醒你
 
-At sunset, this automation checks whether the driveway gate is still open. If it is, Home Assistant sends a reminder so you can secure the property before it gets dark.
+在日落时，此自动化会检查车道门是否仍处于打开状态。如果是，Home Assistant 会发送提醒，以便你在天黑前确保住所安全。
 
-- **Trigger**: Sunset
-- **Condition**: Gate is open
-  - **Target**: Driveway gate
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: Mobile app
+- **触发器**：日落
+- **条件**：门处于打开状态
+  - **目标**：车道门
+  - **条件通过如果**：任一
+- **动作**：发送通知消息
+  - **目标**：移动应用
 
-{% details "YAML example for an open-gate reminder at sunset" %}
+{% details "日落时门未关闭提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -111,20 +111,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: warn you if any gate is open when you leave home
+### 自动化：你离开家时如果有任何门处于打开状态则警告你
 
-When you leave home, this automation checks whether any targeted gate is still open. If one is, you get a warning before you get too far away to do anything about it.
+当你离开家时，此自动化会检查是否有任何目标门仍处于打开状态。如果有，你会收到警告，以免走得太远而无法处理。
 
-- **Trigger**: Zone left
-  - **Target**: Frenck
-  - **Zone**: Home
-- **Condition**: Gate is open
-  - **Target**: Driveway gate and courtyard gate
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: Mobile app
+- **触发器**：离开地理位置区域
+  - **目标**：Frenck
+  - **地理位置区域**：家
+- **条件**：门处于打开状态
+  - **目标**：车道门和庭院门
+  - **条件通过如果**：任一
+- **动作**：发送通知消息
+  - **目标**：移动应用
 
-{% details "YAML example for checking gates when you leave home" %}
+{% details "你离开家时检查门的 YAML 示例" %}
 
 {% example %}
 automation: |

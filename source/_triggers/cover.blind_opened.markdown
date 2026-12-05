@@ -1,43 +1,43 @@
 ---
-title: "Blind opened"
+title: "百叶窗已打开"
 trigger: cover.blind_opened
 domain: cover
-description: "Triggers when one or more blinds open."
+description: "当一个或多个百叶窗打开时触发。"
 related_triggers:
   - cover.blind_closed
 ---
 
-The **Blind opened** trigger fires when a targeted blind changes to open. Use it when you want Home Assistant to react as soon as a blind opens.
+**百叶窗已打开**触发器在目标百叶窗变为打开状态时触发。当你希望 Home Assistant 在百叶窗一打开就做出反应时，可以使用它。
 
-This trigger is useful for lighting, notifications, and routines that should run as soon as a blind opens.
+此触发器适用于照明、通知，以及任何应在百叶窗打开后立即运行的日常任务。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Blind opened**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your blind is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the blind must stay open before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**百叶窗已打开**。
+5. 选择你要监控的对象。在**按目标**下（参见[目标](#targets)），选择百叶窗所在的区域，例如客厅或卧室。你也可以选择楼层、设备、特定实体或标签。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，输入百叶窗必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple blinds are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted blind opens, **First** to fire only when the first targeted blind opens, or **All** to fire only after every targeted blind is open. The default is **Each**.
+  description: 当目标为多个百叶窗时，控制触发器何时触发。选择**每个**表示任一目标百叶窗打开时都触发，**第一个**表示仅在第一个目标百叶窗打开时触发，**全部**表示仅在所有目标百叶窗都打开后触发。默认为**每个**。
   required: false
 For at least:
-  description: How long the blind must stay open before the trigger fires. The default is `0` (fires immediately).
+  description: 百叶窗必须保持打开多长时间后触发器才会触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `cover.blind_opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `cover.blind_opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,22 +46,22 @@ trigger: |
     entity_id: cover.office_blind
 {% endexample %}
 
-This fires when `cover.office_blind` changes to open.
+当 `cover.office_blind` 变为打开状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple blinds are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多个百叶窗时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the blind must stay open before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    百叶窗必须保持打开多长时间后触发器才会触发。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,26 +71,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use a cover entity with the blind device class.
-- If a blind comes back from **Unavailable** or **Unknown**, that recovery does not count as the opening.
-- The **For at least** option fires the automation only if the blind stays open for the entire time you set.
+- 使用带有百叶窗设备类别的卷帘（cover）实体。
+- 如果百叶窗从**不可用**或**未知**状态恢复，该恢复不算作打开。
+- **至少持续**选项仅在百叶窗在你设置的整个时间段内保持打开时才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the nearby light when the blind opens after sunrise
+### 自动化：日出后百叶窗打开时关闭附近的灯
 
-When daylight is enough for the room, this automation turns off a nearby light as soon as the blind opens.
+当日光足以照亮房间时，此自动化会在百叶窗打开后立即关闭附近的灯。
 
-- **Trigger**: Blind opened
-  - **Target**: Office blind
-- **Action**: Turn off light
-  - **Target**: Office lamp
+- **触发器**：百叶窗已打开
+  - **目标**：办公室百叶窗
+- **动作**：关闭灯
+  - **目标**：办公室台灯
 
-{% details "YAML example for turning off the nearby light when the blind opens" %}
+{% details "百叶窗打开时关闭附近灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,17 +110,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the blind opens while you are away
+### 自动化：你不在家时百叶窗打开则通知你
 
-If the blind changes while nobody is home, this automation sends a notification so you can check whether it was expected.
+如果百叶窗在无人在家时发生变化，此自动化会发送通知，以便你确认这是否在预期之内。
 
-- **Trigger**: Blind opened
-  - **Target**: Office blind
-  - **For at least**: 00:00:10
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：百叶窗已打开
+  - **目标**：办公室百叶窗
+  - **至少持续**：00:00:10
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a notification when the blind opens" %}
+{% details "百叶窗打开时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

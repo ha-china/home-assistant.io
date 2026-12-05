@@ -1,7 +1,7 @@
 ---
-title: "Multiply a value: multiply"
+title: "数值相乘：multiply"
 function_name: "multiply"
-description: "Multiplies a numeric value by a specified amount, with an optional default if conversion fails."
+description: "将数值乘以指定的量，转换失败时可返回可选的默认值。"
 available_as:
   - filter
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - round
 ---
 
-The `multiply` filter converts a value to a float and multiplies it by a specified amount. If the value cannot be converted to a number, it returns the default you provide instead of raising an error.
+`multiply` 过滤器会将值转换为浮点数（float），然后乘以指定的量。如果该值无法转换为数字，它会返回你提供的默认值，而不是抛出错误。
 
-This is a convenient shorthand for scaling {% term sensor %} values. Instead of converting to a float first and then multiplying, you can do it in a single step. Common uses include converting units (watts to kilowatts, Celsius to Fahrenheit), applying a cost rate to an energy reading, or scaling a percentage to a different range. For addition, see [`add`](/template-functions/add/).
+这是缩放 {% term sensor %} 数值的便捷简写方式。无需先转换为浮点数再相乘，你可以一步完成。常见用途包括单位换算（瓦特转千瓦、摄氏度转华氏度）、将费率应用于能耗读数，或将百分比缩放到不同的范围。关于加法，请参阅 [`add`](/template-functions/add/)。
 
 {% include template_functions/usage.md %}
 
@@ -37,52 +37,52 @@ multiply(
 ) -> float | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a float and multiply. Must be a number or a string that can be converted to a float.
+    要转换为浮点数并相乘的值。必须是数字或可转换为浮点数的字符串。
   required: true
   type: any
 amount:
   description: >
-    The amount to multiply the value by.
+    用于乘以该值的量。
   required: true
   type: float
 default:
   description: >
-    The value to return if the conversion fails, such as `0`. If you leave out `default` and the conversion fails, `multiply` raises an error and the template fails.
+    转换失败时返回的值，例如 `0`。如果省略 `default` 且转换失败，`multiply` 会抛出错误，模板将失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the sensor might be unavailable, provide a default to prevent errors.
+如果传感器可能不可用，请提供默认值以防止错误。
 
 {% example %}
 template: '{{ states("sensor.power_watts") | multiply(0.001, default=0) }}'
-title: Safe multiplication with default
+title: 使用默认值的安全乘法
 type: float
 output: "1.5"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- There is no division filter. Pass a fractional amount, like `0.001` to divide by 1000.
-- The result is always a float, even when both inputs are integers.
-- Without a default, non-numeric input raises an error. Always pass a default when working with state values.
+- 没有除法过滤器。传入一个小数，例如 `0.001`，即可除以 1000。
+- 结果始终是浮点数，即使两个输入都是整数。
+- 不提供默认值时，非数字输入会抛出错误。在处理状态值时，请始终传入默认值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Convert watts to kilowatts
+### 将瓦特转换为千瓦
 
-Scale a power reading from watts to kilowatts for cleaner display.
+将功率读数从瓦特缩放为千瓦，以便更清晰地显示。
 
 {% example %}
 template: '{{ states("sensor.power_usage") | multiply(0.001) | round(2) }}'
@@ -90,20 +90,20 @@ type: float
 output: "1.50"
 {% endexample %}
 
-### Calculate energy cost
+### 计算能源费用
 
-Multiply today's energy consumption by the price per kWh.
+将今天的能耗乘以每千瓦时的价格。
 
 {% example %}
 template: '{{ states("sensor.energy_today") | multiply(0.25) | round(2) }}'
-title: Energy cost at 0.25 per kWh
+title: 每千瓦时 0.25 时的能源费用
 type: float
 output: "3.47"
 {% endexample %}
 
-### Scale a percentage to a brightness value
+### 将百分比缩放为亮度值
 
-Convert a 0-100 percentage to a 0-255 brightness scale for a light.
+将 0-100 的百分比转换为灯具的 0-255 亮度范围。
 
 {% example %}
 action: |

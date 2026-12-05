@@ -1,7 +1,7 @@
 ---
-title: "Reverse a list or string: reverse"
+title: "反转列表或字符串：reverse"
 function_name: "reverse"
-description: "Reverses the order of items in a list or characters in a string."
+description: "反转列表中条目的顺序或字符串中字符的顺序。"
 available_as:
   - filter
 category: collection
@@ -14,9 +14,9 @@ related_functions:
   - last
 ---
 
-The `reverse` filter reverses the order of items in a list or characters in a string. When applied to a list, the last item becomes the first and vice versa. When applied to a string, the characters are reversed.
+`reverse` 过滤器会反转列表中条目的顺序或字符串中字符的顺序。应用于列表时，最后一个条目变为第一个，反之亦然。应用于字符串时，字符会被反转。
 
-This is useful when you need to display items in the opposite order from how they are stored. For example, you might have a list of recent events sorted oldest-first and want to show them newest-first, or you might want to reverse the order of {% term entities %} returned by [`expand`](/template-functions/expand/) after sorting. It provides a convenient way to flip any sequence without needing to re-sort with `reverse=true`.
+当您需要以与存储顺序相反的顺序显示条目时，这非常有用。例如，您可能有一个按时间从早到晚排序的近期事件列表，希望按从晚到早的顺序显示；或者您可能想反转 [`expand`](/template-functions/expand/) 在排序后返回的{% term entities %}的顺序。它提供了一种便捷的方式来翻转任何序列，而无需使用 `reverse=true` 重新排序。
 
 {% include template_functions/usage.md %}
 
@@ -34,21 +34,21 @@ reverse(
 ) -> list | str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list or string to reverse. For lists, the result is a reverse iterator (use `| list` to convert back to a list). For strings, a reversed string is returned directly.
+    要反转的列表或字符串。对于列表，结果是一个反向迭代器（使用 `| list` 转换回列表）。对于字符串，直接返回反转后的字符串。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Reversing a string
+## 反转字符串
 
-When applied to a string, the characters are reversed directly.
+应用于字符串时，字符会被直接反转。
 
 {% example %}
 template: '{{ "hello" | reverse }}'
@@ -56,18 +56,18 @@ type: string
 output: "olleh"
 {% endexample %}
 
-## Good to know
+## 需要了解的内容
 
-- Returns a reverse iterator for lists. Add [`| list`](/template-functions/list/) before counting or accessing by index.
-- On strings, the characters are reversed, which can break multi-byte sequences like emoji in some cases.
+- 对于列表，返回一个反向迭代器。在计数或按索引访问之前，请添加 [`| list`](/template-functions/list/)。
+- 对于字符串，字符会被反转，这在某些情况下可能会破坏像表情符号这样的多字节序列。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display entities in reverse order
+### 以相反顺序显示实体
 
-Reverse the alphabetical order of expanded entities.
+反转展开后的实体的字母顺序。
 
 {% example %}
 template: |
@@ -82,9 +82,9 @@ type: list
 output: '["light.porch", "light.kitchen", "light.bedroom"]'
 {% endexample %}
 
-### Show most recent events first
+### 优先显示最近的事件
 
-Reverse a chronologically sorted list so the most recent items appear first.
+反转按时间顺序排序的列表，使最近的条目排在最前面。
 
 {% example %}
 template: |

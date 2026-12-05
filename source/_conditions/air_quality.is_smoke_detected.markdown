@@ -1,36 +1,36 @@
 ---
-title: "Smoke detected"
+title: "检测到烟雾"
 condition: air_quality.is_smoke_detected
 domain: air_quality
-description: "Tests if one or more smoke sensors are detecting smoke."
+description: "测试一个或多个烟雾传感器是否检测到烟雾。"
 related_conditions:
   - air_quality.is_smoke_cleared
 ---
 
-The **Smoke detected** condition passes when one or more smoke sensors are actively detecting smoke. When seconds count, your automation needs to act on confirmed smoke, not on a brief sensor glitch. This condition makes sure that emergency lighting, alarm sirens, or urgent phone notifications only fire while smoke is truly present.
+当一个或多个烟雾传感器正在主动检测到烟雾时，**检测到烟雾**条件通过。在分秒必争的情况下，您的自动化需要基于确认的烟雾采取行动，而不是基于传感器的短暂异常。此条件可确保应急照明、警报器或紧急手机通知仅在确实存在烟雾时触发。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your smoke sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Smoke detected**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple sensors are targeted.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择您要检查的内容。在 **按目标**（见[目标](#targets)）下，选择烟雾传感器所在的区域（例如厨房或车库）。您还可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**检测到烟雾**。
+6. 在**条件通过，如果**（见[行为](#behavior-with-multiple-targets)）下，选择**任意**或**全部**，以控制当目标为多个传感器时该检查的行为。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor detects smoke, or **All** to pass only when every targeted sensor detects smoke.
+条件通过，如果:
+  description: 当目标为多个传感器时，控制结果如何合并。选择**任意**表示只要至少一个目标传感器检测到烟雾就通过；选择**全部**表示仅当所有目标传感器都检测到烟雾时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_smoke_detected`. A basic example looks like this:
+在 YAML 中，通过 `air_quality.is_smoke_detected` 引用此条件。基本示例如下：
 
 {% example %}
 condition: |
@@ -39,14 +39,14 @@ condition: |
     entity_id: binary_sensor.kitchen_smoke
 {% endexample %}
 
-This passes when the kitchen smoke sensor is currently detecting smoke.
+当厨房烟雾传感器当前检测到烟雾时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个传感器时，控制结果如何合并。接受 `all` 或 `any`。
   required: true
   type: string
   default: any
@@ -56,25 +56,25 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- To check whether smoke is no longer detected, use [Smoke cleared](/conditions/air_quality.is_smoke_cleared/).
+- 要检查是否不再检测到烟雾，请使用[烟雾已清除](/conditions/air_quality.is_smoke_cleared/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder every 5 minutes while smoke is detected
+### 自动化：检测到烟雾时每 5 分钟发送提醒
 
-During a smoke event, a single notification is easy to miss. This automation fires every 5 minutes and checks whether the kitchen smoke sensor is still detecting smoke. As long as smoke is present, you keep getting reminders so you stay up to date.
+在烟雾事件期间，单条通知很容易被错过。此自动化每 5 分钟触发一次，并检查厨房烟雾传感器是否仍在检测到烟雾。只要烟雾仍然存在，您就会持续收到提醒，从而随时了解最新情况。
 
-- **Trigger**: Time pattern: Every 5 minutes
-- **Condition**: Smoke detected
-  - **Target**: Kitchen smoke sensor
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 5 分钟
+- **条件**：检测到烟雾
+  - **目标**：厨房烟雾传感器
+  - **条件通过，如果**：任意
+- **动作**：发送通知消息
+  - **目标**：我的设备 (`notify.my_device`)
 
 {% details "YAML example for repeating smoke reminders" %}
 

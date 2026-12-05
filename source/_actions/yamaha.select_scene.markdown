@@ -1,39 +1,39 @@
 ---
-title: "Select scene"
+title: "选择场景"
 action: yamaha.select_scene
 domain: yamaha
-description: "Selects a scene on a Yamaha receiver."
+description: "在 Yamaha 功放上选择一个场景。"
 related_actions:
   - yamaha.enable_output
   - yamaha.menu_cursor
 ---
 
-Use this action to select one of the scenes configured on a Yamaha receiver, such as a scene for movie viewing or radio listening.
+使用此动作可以选择 Yamaha 功放上已配置的场景之一，例如观影场景或收听广播场景。
 
 {% include actions/ui_header.md %}
 
-To select a scene from an automation or a script:
+要在自动化或脚本中选择场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the receiver you want to control.
-6. From the actions shown for that target, under **Yamaha Network Receivers**, select **Select scene**.
-7. Set the **Scene** to select.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下（参见[目标](#targets)），选择您要控制的功放。
+6. 在该目标显示的动作中，在 **Yamaha Network Receivers** 下，选择 **Select scene**。
+7. 设置要选择的 **Scene**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Scene:
-  description: The name of the scene to select, for example `TV Viewing`.
+  description: 要选择的场景名称，例如 `TV Viewing`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `yamaha.select_scene`. A basic example looks like this:
+在 YAML 中，此动作写作 `yamaha.select_scene`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,13 +44,13 @@ action: |
     scene: "TV Viewing"
 {% endexample %}
 
-This selects the `TV Viewing` scene on `media_player.living_room_stereo`.
+这会在 `media_player.living_room_stereo` 上选择 `TV Viewing` 场景。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 scene:
-  description: The name of the scene to select, for example `TV Viewing`.
+  description: 要选择的场景名称，例如 `TV Viewing`。
   required: true
   type: string
 {% endoptions_yaml %}

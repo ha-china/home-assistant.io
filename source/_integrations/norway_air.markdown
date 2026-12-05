@@ -1,15 +1,15 @@
 ---
-description: Display the current status of Norway air quality.
+description: 显示挪威空气质量的当前状态。
 ha_release: 0.88
 ha_domain: norway_air
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Norway Air** {% term integration %} [queries](https://luftkvalitet.miljostatus.no/) the Norway air quality [data feed](https://api.met.no/weatherapi/airqualityforecast/0.1/documentation) provided by the Norwegian Meteorological Institute.
+**Norway Air** {% term integration %} 会[查询](https://luftkvalitet.miljostatus.no/)由挪威气象研究所提供的挪威空气质量[数据源](https://api.met.no/weatherapi/airqualityforecast/0.1/documentation)。
 
-To add the air quality {% term integration %} to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将空气质量 {% term integration %} 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -20,21 +20,21 @@ air_quality:
 
 {% configuration %}
 name:
-  description: Additional name for the sensor.
+  description: 传感器的附加名称。
   required: false
   type: string
   default: Air quality
 forecast:
-  description: If you want to get forecast data instead of the current data, set this to the number of hours that you want to look into the future.
+  description: 如果您想获取预报数据而不是当前数据，请将此项设置为您想要展望未来的小时数。
   required: false
   type: integer
 latitude:
-  description: Manually specify latitude.
+  description: 手动指定纬度。
   required: false
   type: float
   default: Provided by Home Assistant configuration
 longitude:
-  description: Manually specify longitude.
+  description: 手动指定经度。
   required: false
   type: float
   default: Provided by Home Assistant configuration

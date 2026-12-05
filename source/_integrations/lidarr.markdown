@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate Lidarr with Home Assistant
+description: 将 Lidarr 与 Home Assistant 集成的说明
 ha_release: '2022.10'
 ha_domain: lidarr
 ---
 
-The **Lidarr** {% term integration %} pulls data from a specified [Lidarr](https://lidarr.audio/) instance.
+**Lidarr** {% term integration %} 会从指定的 [Lidarr](https://lidarr.audio/) 实例中获取数据。
 
 {% include integrations/config_flow.md %}
 
-To retrieve your API key, open your Lidarr web interface and navigate to Settings, then General tab. Your Lidarr API Key will be listed on this page under the Security section.
+要获取您的 API 密钥，请打开 Lidarr 网页界面，导航到 Settings（设置），然后进入 General（常规）选项卡。您的 Lidarr API 密钥将显示在该页面的 Security（安全）部分下。
 
-## Sensors
+## 传感器
 
-The Lidarr integration will add the following sensors:
+Lidarr 集成将添加以下传感器：
 
-- Available disk space for each root folder.
-- The number of tracks in the queue.
-- The number of albums still wanted.
+- 每个根文件夹的可用磁盘空间。
+- 队列中的曲目数量。
+- 仍处于想要状态的专辑数量。

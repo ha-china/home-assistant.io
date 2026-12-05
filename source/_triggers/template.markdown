@@ -1,43 +1,43 @@
 ---
-title: "Template"
+title: "模板"
 trigger: template
 domain: homeassistant
-description: "Triggers when a template changes from false to true."
+description: "当模板从 false 变为 true 时触发。"
 related_triggers:
   - state
   - numeric_state
   - time_pattern
 ---
 
-The **Template** trigger is useful when no single entity tells you what you want to react to. You write a {% term template %} that combines several entities or calculates a value, and the trigger reacts when the template changes from false to true. For example, it can react when your solar panels produce more power than your home uses, or when the power use of a washing machine drops to almost zero.
+当没有单一实体能告诉你想要响应的情况时，**模板**触发器就非常有用。你可以编写一个 {% term template %}，将多个实体组合起来或计算出一个值，当该模板从 false 变为 true 时，触发器就会响应。例如，它可以在你的太阳能电池板发电量超过家庭用电量时响应，或者在洗衣机的耗电量降至接近零时响应。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for and select the **Template** trigger.
-5. In **Value template**, enter a template that renders `true` when the trigger should react.
-   - For example: `{{ is_state('device_tracker.paulus', 'home') }}`
-6. Optional: In **For at least**, enter how long the template must stay true before the trigger reacts. Instead of a **Duration**, you can enter a **Template**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当…时**部分，选择**添加触发器**。
+4. 搜索并选择**模板**触发器。
+5. 在**值模板**中，输入一个在触发器应当响应时渲染为 `true` 的模板。
+   - 例如：`{{ is_state('device_tracker.paulus', 'home') }}`
+6. 可选：在**至少持续**中，输入模板必须保持为 true 多长时间后触发器才响应。除了**时长**，你还可以输入一个**模板**。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Value template:
-  description: The template to check. The trigger reacts when the template changes from false to true.
+  description: 要检查的模板。当模板从 false 变为 true 时，触发器响应。
   required: true
 For at least:
-  description: How long the template must stay true before the trigger reacts. Default is `0` hours, `00` minutes, and `00` seconds (reacts immediately).
+  description: 模板必须保持为 true 多长时间后触发器才响应。默认为 `0` 小时、`00` 分钟、`00` 秒（立即响应）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: template`. A basic example looks like this:
+在 YAML 中，使用 `trigger: template`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,27 +46,27 @@ trigger: |
   for: "00:01:00"
 {% endexample %}
 
-This runs when Paulus has been home for 1 minute.
+当 Paulus 在家满 1 分钟时，此触发器运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `template`.
+  description: 触发器类型。对于此触发器，使用 `template`。
   required: true
   type: string
 value_template:
-  description: The template to check. The trigger reacts when the template changes from false to true.
+  description: 要检查的模板。当模板从 false 变为 true 时，触发器响应。
   required: true
   type: template
 for:
-  description: How long the template must stay true before the trigger reacts. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. You can also use a template, which Home Assistant renders when `value_template` becomes true. For a list of all accepted formats and templates, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 模板必须保持为 true 多长时间后触发器才响应。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。你也可以使用一个模板，Home Assistant 会在 `value_template` 变为 true 时渲染它。有关所有可接受格式和模板的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-This example uses a template for `for`. The trigger reacts when Paulus has been home for as many minutes as `input_number.minutes` is set to:
+此示例为 `for` 使用了一个模板。当 Paulus 在家的分钟数等于 `input_number.minutes` 所设置的值时，触发器响应：
 
 {% example %}
 trigger: |
@@ -76,34 +76,34 @@ trigger: |
     minutes: "{{ states('input_number.minutes') | int(0) }}"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- The trigger only reacts when the template changes from false to true. If the template is already true when Home Assistant sets up the trigger, the trigger only reacts after the template has been false first.
-- These results count as true: `true`, a number other than `0`, and the strings `yes`, `on`, and `enable`. Any other result counts as false.
-- Home Assistant renders the template again when one of the entities in the template changes. You can also check an attribute, for example, with `{{ is_state_attr('climate.living_room', 'preset_mode', 'away') }}`.
-- A template that uses the current time, with `now()`, `utcnow()`, `today_at`, `relative_time`, `time_since`, or `time_until`, is rendered again at the start of every minute. For details, refer to [Getting the current time](/docs/templating/dates-and-times/#getting-the-current-time). A template without entities that doesn't use any of these is only rendered once, when Home Assistant sets up the trigger.
-- If you use **For at least** (`for`), the template must stay true for the entire time. If it becomes false before the time is up, the trigger doesn't react. Use a template that renders `true` or `false`: if the result changes while it stays true, for example from `5` to `6`, the timer stops, and the trigger only reacts after the template has been false first.
-- If you use **For at least** (`for`), the timer resets when Home Assistant restarts or automations reload. If that's a problem for your automation, you can have the automation set a [date and time helper](/integrations/input_datetime/) instead, and use that helper in a [Time trigger](/triggers/time/).
-- If the template can't be rendered, for example, because of an error in the template, the trigger doesn't react, and Home Assistant logs a warning.
-- For the data that this trigger passes to your conditions and actions, such as `trigger.entity_id`, refer to [Template triggers](/docs/automation/trigger-data/#template-triggers).
+- 触发器仅在模板从 false 变为 true 时响应。如果 Home Assistant 设置触发器时模板已经为 true，则触发器只有在模板先变为 false 之后才会响应。
+- 以下结果被视为 true：`true`、不为 `0` 的数字，以及字符串 `yes`、`on` 和 `enable`。任何其他结果都被视为 false。
+- 当模板中的某个实体发生变化时，Home Assistant 会重新渲染该模板。你也可以检查某个属性，例如使用 `{{ is_state_attr('climate.living_room', 'preset_mode', 'away') }}`。
+- 使用当前时间的模板，例如使用了 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 或 `time_until` 的模板，会在每分钟开始时重新渲染。详情请参阅[获取当前时间](/docs/templating/dates-and-times/#getting-the-current-time)。不包含实体且未使用上述任何内容的模板只会在 Home Assistant 设置触发器时渲染一次。
+- 如果你使用了**至少持续**（`for`），模板必须在整段时间内保持为 true。如果时间未到模板就变为 false，触发器不会响应。请使用渲染为 `true` 或 `false` 的模板：如果结果在保持为 true 期间发生变化，例如从 `5` 变为 `6`，计时器会停止，触发器只有在模板先变为 false 之后才会响应。
+- 如果你使用了**至少持续**（`for`），当 Home Assistant 重启或自动化重新加载时，计时器会重置。如果这对你的自动化造成问题，你可以让自动化改为设置一个[日期和时间辅助元素](/integrations/input_datetime/)，然后在[时间触发器](/triggers/time/)中使用该辅助元素。
+- 如果模板无法渲染，例如由于模板中存在错误，触发器不会响应，并且 Home Assistant 会记录一条警告。
+- 有关此触发器传递给你的条件和动作的数据，例如 `trigger.entity_id`，请参阅[模板触发器](/docs/automation/trigger-data/#template-triggers)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, change one of the entities that the template uses, so that the template becomes true.
+对于此触发器，请更改模板所使用的某个实体，使模板变为 true。
 
 {% include triggers/more_examples.md %}
 
-### Automation: run the dishwasher on surplus solar power
+### 自动化：利用太阳能盈余运行洗碗机
 
-When the solar panels produce more than 1.5 kW above what your home uses, for 10 minutes, turn on the dishwasher. In this example, both sensors report power in kW. The template only becomes true when both sensors have a value, so the dishwasher doesn't start when one of the sensors is unavailable.
+当太阳能电池板的发电量超过家庭用电量 1.5 kW 并持续 10 分钟时，打开洗碗机。在此示例中，两个传感器都以 kW 为单位报告功率。只有当两个传感器都有值时，模板才会变为 true，因此当其中一个传感器不可用时，洗碗机不会启动。
 
-- **Trigger**: Template
-  - **Value template**: The template from the YAML example below
-  - **For at least**: 10 minutes
-- **Action**: Turn on switch
-  - **Target**: Dishwasher (`switch.dishwasher`)
+- **触发器**：模板
+  - **值模板**：下方 YAML 示例中的模板
+  - **至少持续**：10 分钟
+- **动作**：打开开关
+  - **目标**：洗碗机（`switch.dishwasher`）
 
-{% details "YAML example for running the dishwasher on surplus solar power" %}
+{% details "利用太阳能盈余运行洗碗机的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -127,18 +127,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when the washing machine is done
+### 自动化：洗衣机洗完时发送通知
 
-When the power use of the washing machine stays below 5 W, but not at 0 W, for 3 minutes, send a notification to your phone. Waiting 3 minutes prevents a notification during short low-power moments in the middle of a cycle, such as when the machine starts or pauses to soak.
+当洗衣机的耗电量保持在 5 W 以下但不为 0 W，并持续 3 分钟时，向你的手机发送通知。等待 3 分钟可以避免在洗涤周期中短暂的低功率时刻（例如机器启动或暂停浸泡时）发送通知。
 
-- **Trigger**: Template
-  - **Value template**: The template from the YAML example below
-  - **For at least**: 3 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: The washing machine is done.
+- **触发器**：模板
+  - **值模板**：下方 YAML 示例中的模板
+  - **至少持续**：3 分钟
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
+  - **消息**：洗衣机已洗完。
 
-{% details "YAML example for sending a notification when the washing machine is done" %}
+{% details "洗衣机洗完时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,6 +1,6 @@
 ---
 title: Leviton Z-Wave
-description: Connect and control your Leviton Z-Wave devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 Leviton Z-Wave 设备
 ha_release: '2021.2'
 ha_iot_class: Local Push
 ha_codeowners:
@@ -31,18 +31,18 @@ ha_platforms:
 ha_iot_standard: zwave
 ---
 
-[Leviton](https://leviton.com) is a member of the Works with Home Assistant partner program for their Z-Wave products. Leviton is committed to making sure their products are up-to-date and ready to use in Home Assistant. [Leviton Z-Wave products](https://www.amazon.com/Leviton) make it easy to automate your lighting using any of their products including the DZ6HD dimmer, DZ15S switch, ZW4SF Fan Speed Controller, DZPD3 Plug-in Dimmer, DZPA1 Plug-in Switch, and ZW15R Outlet.
+[Leviton](https://leviton.com) 是 Works with Home Assistant 合作伙伴计划的成员，涵盖其 Z-Wave 产品。Leviton 致力于确保其产品保持最新状态，并可在 Home Assistant 中直接使用。[Leviton Z-Wave 产品](https://www.amazon.com/Leviton) 让您能够轻松实现照明自动化，其产品包括 DZ6HD 调光器、DZ15S 开关、ZW4SF 风扇速度控制器、DZPD3 插入式调光器、DZPA1 插入式开关和 ZW15R 插座。
 
-Leviton Z-Wave devices work locally and integrate seamlessly with the Z-Wave integration in Home Assistant (Z-Wave stick required). As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant. Each device that is connected to power will also act as a Z-Wave router to extend your Z-Wave mesh network.
+Leviton Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave 集成无缝集成（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制可在 Home Assistant 中即时完成。每个连接到电源的设备还可以作为 Z-Wave 路由器，扩展您的 Z-Wave 网状网络。
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 <br><br>
-To find more information, please use the [Z-Wave integration](/integrations/zwave_js) page.
+欲了解更多信息，请使用 [Z-Wave 集成](/integrations/zwave_js) 页面。
 
-## Firmware updates
+## 固件更新
 
-Leviton provides firmware updates that are publicly available to download. In Home Assistant, you can navigate to your device page and use the Update Device Firmware option to upload the firmware from Leviton for your device.
+Leviton 提供可公开下载的固件更新。在 Home Assistant 中，您可以前往设备页面，使用“更新设备固件”选项从 Leviton 上传您设备的固件。
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="leviton" %}

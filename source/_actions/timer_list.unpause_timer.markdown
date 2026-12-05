@@ -1,38 +1,38 @@
 ---
-title: "Resume timer"
+title: "恢复计时器"
 action: timer_list.unpause_timer
 domain: timer_list
-description: "Resumes a paused timer."
+description: "恢复已暂停的计时器。"
 ---
 
-Use this action to continue a paused timer from its remaining time.
+使用此动作从剩余时间继续已暂停的计时器。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Resume timer**.
-7. Enter the **Timer ID**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 对于新的自动化，在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+5. 选择要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择计时器列表。
+6. 从该目标显示的动作中，选择 **恢复计时器**。
+7. 输入 **计时器 ID**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Timer ID:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从创建计时器、获取计时器或计时器触发器中获取。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.unpause_timer` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.unpause_timer` 作为 `action` 值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration. Replace `REPLACE_WITH_TIMER_ID` with an ID returned by [Get timers](/actions/timer_list.get_timers/).
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -43,40 +43,40 @@ action: |
     timer_id: "REPLACE_WITH_TIMER_ID"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_id:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从创建计时器、获取计时器或计时器触发器中获取。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Good to know
+## 请注意
 
-- This action only changes paused timers. The timer receives a new finish time based on its remaining duration.
-- Available actions depend on the integration that provides the timer list.
-- The timer ID must exist in each targeted list. An unknown ID causes an error. Finished or canceled timers are unchanged.
+- 此动作仅更改已暂停的计时器。计时器将根据其剩余时长获得新的结束时间。
+- 可用的动作取决于提供计时器列表的集成。
+- 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会更改。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own. A timer name must match exactly; if no timer matches, the item action is skipped.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。计时器名称必须完全匹配；如果没有匹配的计时器，则跳过该项动作。
 
-### Automation: resume a work timer when the office door closes
+### 自动化：办公室门关闭时恢复工作计时器
 
-Resume paused timers named Work session when the office door closes. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+当办公室门关闭时，恢复名为 Work session 的已暂停计时器。YAML 会从响应中选择当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Office door changes from `on` to `off`
-- **Action**: Get timers
-  - **Target**: `timer_list.office`
-  - **Status**: Paused
-- For each returned timer named `Work session`, use **Resume timer** with that item's timer ID.
+- **触发器**：办公室门从 `on` 变为 `off`
+- **动作**：获取计时器
+  - **目标**：`timer_list.office`
+  - **状态**：已暂停
+- 对于每个返回的名为 `Work session` 的计时器，使用该项的计时器 ID 执行 **恢复计时器**。
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |
@@ -107,17 +107,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: resume timers in the morning
+### 自动化：早上恢复计时器
 
-Resume every paused timer on the house timer list at 08:00. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+在 08:00 恢复住宅计时器列表上的所有已暂停计时器。YAML 会从响应中选择当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Time, at 08:00
-- **Action**: Get timers
-  - **Target**: `timer_list.house`
-  - **Status**: Paused
-- For each returned timer, use **Resume timer** with that item's timer ID.
+- **触发器**：时间，08:00
+- **动作**：获取计时器
+  - **目标**：`timer_list.house`
+  - **状态**：已暂停
+- 对于每个返回的计时器，使用该项的计时器 ID 执行 **恢复计时器**。
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |

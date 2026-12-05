@@ -1,26 +1,26 @@
 ---
-description: How to use Iperf3 within Home Assistant to measure your network bandwidth.
+description: 如何在 Home Assistant 中使用 Iperf3 测量您的网络带宽。
 ha_release: 0.71
 ha_domain: iperf3
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Iperf3** {% term integration %} allows you to measure network bandwidth performance against a private or public [Iperf3](https://software.es.net/iperf/index.html) server.
+**Iperf3** {% term integration %} 允许您针对私有或公共的 [Iperf3](https://software.es.net/iperf/index.html) 服务器测量网络带宽性能。
 
-Enabling this {% term integration %} will automatically create the Iperf3 sensors for the monitored conditions (below). By default, it will run every hour. The user can change the update frequency in the configuration by defining the `scan_interval` for a Iperf3 test to run.
+启用此 {% term integration %} 后，将自动为受监控的条件（见下文）创建 Iperf3 传感器。默认情况下，它每小时运行一次。用户可以在配置中通过为 Iperf3 测试定义 `scan_interval` 来更改更新频率。
 
-## Setup
+## 设置
 
-This integration requires the `iperf3` command to be installed on your OS. Please, refer to the [official Iperf3 documentation](https://software.es.net/iperf/obtaining.html) for installation instructions.
+此集成要求您的操作系统上已安装 `iperf3` 命令。请参阅 [Iperf3 官方文档](https://software.es.net/iperf/obtaining.html) 了解安装说明。
 
-## Configuration
+## 配置
 
-To add the `iperf3` sensor to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 `iperf3` 传感器添加到您的安装中，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
-Once per hour, on the hour (default):
+每小时整点运行一次（默认）：
 
 ```yaml
 # Example configuration.yaml entry
@@ -31,59 +31,59 @@ iperf3:
 
 {% configuration %}
   monitored_conditions:
-    description: Sensors to display in the frontend.
+    description: 在前端显示的传感器。
     required: false
     type: list
     keys:
       download:
-        description: The download speed (Mbit/s).
+        description: 下载速度（Mbit/s）。
       upload:
-        description: The upload speed (Mbit/s).
+        description: 上传速度（Mbit/s）。
   hosts:
-    description: A list of Iperf3 servers to perform the test against.
+    description: 用于执行测试的 Iperf3 服务器列表。
     required: true
     type: list
   scan_interval:
-    description: "Minimum time interval between updates. Supported formats: `scan_interval: 'HH:MM:SS'`, `scan_interval: 'HH:MM'` and Time period dictionary (see example below)."
+    description: "更新之间的最小时间间隔。支持的格式：`scan_interval: 'HH:MM:SS'`、`scan_interval: 'HH:MM'` 以及时间段字典（参见下方示例）。"
     required: false
     default: 60 minutes
     type: time
   manual:
-    description: "`true` or `false` to turn manual mode on or off. Manual mode will disable scheduled tests."
+    description: "`true` 或 `false`，用于开启或关闭手动模式。手动模式将禁用计划测试。"
     required: false
     type: boolean
     default: false
 {% endconfiguration %}
 
-Configuration variables (host):
+配置变量（host）：
 
 {% configuration %}
   host:
-    description: Server name/IP address running Iperf3 to test against.
+    description: 运行 Iperf3 的服务器名称/IP 地址，用于测试。
     required: true
     type: string
   port:
-    description: Port that Iperf3 is running on.
+    description: Iperf3 运行所在的端口。
     required: false
     default: 5201
     type: integer
   duration:
-    description: Specify the test duration in seconds. Default is 10 and the valid range is from 5 to 10.
+    description: 指定测试持续时间（秒）。默认为 10，有效范围为 5 到 10。
     required: false
     default: 10
     type: integer
   parallel:
-    description: Specify the number of concurrent streams to connect to the server. Default is 1 and the valid range is from 1 to 20.
+    description: 指定连接到服务器的并发流数量。默认为 1，有效范围为 1 到 20。
     default: 1
     type: integer
   protocol:
-    description: Specify the protocol to be used on the test. Default is TCP and the valid values are TCP or UDP. If your Iperf3 server is located in the Internet, consider to use TCP instead of UDP. If the protocol is set to use UDP, the sensor may not get updated due to package retransmission issues due to its nature.
+    description: 指定测试使用的协议。默认为 TCP，有效值为 TCP 或 UDP。如果您的 Iperf3 服务器位于互联网上，建议使用 TCP 而不是 UDP。如果协议设置为 UDP，由于其数据包重传问题的特性，传感器可能无法更新。
     required: false
     default: tcp
     type: string
 {% endconfiguration %}
 
-### Time period dictionary example
+### 时间段字典示例
 
 ```yaml
 scan_interval:
@@ -95,12 +95,12 @@ scan_interval:
   milliseconds: 0
 ```
 
-You can find a list of public Iperf3 servers [here](https://iperf.fr/iperf-servers.php). You can also start your own Iperf3 server using the [mlabbe/iperf3's](https://hub.docker.com/r/mlabbe/iperf3/) Docker image or just refer to your `iperf3` command's man page.
+您可以在[这里](https://iperf.fr/iperf-servers.php)找到公共 Iperf3 服务器列表。您也可以使用 [mlabbe/iperf3 的](https://hub.docker.com/r/mlabbe/iperf3/) Docker 镜像启动自己的 Iperf3 服务器，或者参考 `iperf3` 命令的 man 手册页。
 
-The frequency when the test will be automatically triggered can be adjusted by setting the value `scan_interval` in seconds.
+测试自动触发的频率可以通过以秒为单位设置 `scan_interval` 的值来调整。
 
-Parallel streams can help in some situations. As TCP attempts to be fair and conservative, you may consider increasing the `parallel` attribute. Use this value with careful and refer to Iperf3 man page for more information.
+并行流在某些情况下会有所帮助。由于 TCP 会尽量保持公平和保守，您可以考虑增加 `parallel` 属性。请谨慎使用此值，并参阅 Iperf3 man 手册页了解更多信息。
 
-You can use the `sensor.iperf3_update` action to trigger a manual speed test for all sensors. Iperf3 has its own action that allows performing a speed test on a particular entity.
+您可以使用 `sensor.iperf3_update` 动作为所有传感器触发手动速度测试。Iperf3 还有自己的动作，允许对特定实体执行速度测试。
 
 {% include integrations/actions.md %}

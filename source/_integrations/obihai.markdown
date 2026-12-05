@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate your Obihai device into Home Assistant.
+description: 将您的 Obihai 设备集成到 Home Assistant 的说明。
 ha_release: 0.99
 ha_domain: obihai
 ---
 
-The **Obihai** {% term integration %} allows you to view the call status for your [Obihai devices](https://www.obitalk.com/info/products#home_section).
+**Obihai** {% term integration %} 集成允许您查看 [Obihai 设备](https://www.obitalk.com/info/products#home_section) 的通话状态。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-  description: IP Address of Obihai device
+  description: Obihai 设备的 IP 地址
 username:
-  description: Username for the Obihai device.
+  description: Obihai 设备的用户名。
 password:
-  description: Password for the Obihai device.
+  description: Obihai 设备的密码。
 {% endconfiguration_basic %}
 
-The following is a list of expected sensors and their expected states when using the `user` account:
+以下是使用 `user` 账户时预期会出现的传感器及其预期状态列表：
 
-- Sensor if the device requires a reboot (`True` or `False`)
-- Sensor for each configured service (`0` for no calls, `1` for a call and `2` for call waiting/3way calling)
-- Sensor for the last reboot date
-- Sensor for call direction (`No Active Calls`, `Inbound Call` or `Outbound Call`) 
+- 设备是否需要重启的传感器（`True` 或 `False`）
+- 每个已配置服务的传感器（`0` 表示无通话，`1` 表示有通话，`2` 表示呼叫等待/三方通话）
+- 上次重启日期的传感器
+- 通话方向的传感器（`No Active Calls`、`Inbound Call` 或 `Outbound Call`）
 
-In addition to the above list the `admin` account can expect to see the following sensors:
+除上述列表外，`admin` 账户还可以看到以下传感器：
 
-- Obihai service status (`Normal`, `Down` or other states from Obihais network)
-- Sensors for each phone port in use (`On Hook`, `Off Hook` and `Ringing`)
-- Sensors for last caller name and number (this is also the current incoming call, will also show `--` if no data provided)
+- Obihai 服务状态（`Normal`、`Down` 或来自 Obihai 网络的其他状态）
+- 每个使用中的电话端口的传感器（`On Hook`、`Off Hook` 和 `Ringing`）
+- 最后来电者姓名和号码的传感器（这也是当前来电，如果没有提供数据则显示 `--`）
 
-You will also see a reboot button for each configured Obihai, this button will restart the Obihai when pressed.
+您还会看到每个已配置 Obihai 的重启按钮，按下该按钮将重启 Obihai。

@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate a Nibe Heat Pump into Home Assistant.
+description: 将 Nibe 热泵集成到 Home Assistant 的说明。
 ha_release: '2022.10'
 ha_domain: nibe_heatpump
 ---
 
-The **Nibe Heat Pump** {% term integration %} allows you to control and monitor [Nibe Heat Pumps](https://www.nibe.eu/en-eu/products/heat-pumps) in Home Assistant.
+**Nibe Heat Pump** {% term integration %} 集成允许您在 Home Assistant 中控制和监控 [Nibe 热泵](https://www.nibe.eu/en-eu/products/heat-pumps)。
 
-Supported devices:
+支持的设备：
 
 - F1145/F1245
 - F1155/F1255
@@ -32,101 +32,101 @@ Supported devices:
 
 {% include integrations/config_flow.md %}
 
-## Connection Methods
+## 连接方式
 
-To communicate with the pump there are a few different connection methods available depending on hardware. At the moment the following methods are supported.
+要与热泵通信，根据硬件的不同，有几种不同的连接方式可供选择。目前支持以下方式。
 
-- [Connection Methods](#connection-methods)
-  - [UDP Gateway using NibeGw](#udp-gateway-using-nibegw)
+- [连接方式](#connection-methods)
+  - [使用 NibeGw 的 UDP 网关](#udp-gateway-using-nibegw)
     - [ESPHome](#esphome)
     - [Arduino](#arduino)
     - [Raspberry Pi / Linux](#raspberry-pi--linux)
-  - [Modbus Connection](#modbus-connection)
+  - [Modbus 连接](#modbus-connection)
     - [TCP/IP](#tcpip)
     - [RCU](#rcu)
 
-### UDP Gateway using NibeGw
+### 使用 NibeGw 的 UDP 网关
 
-The heat pump exposes an RS485 interface for communication with extensions. This can be used to speak to the pump by emulating the Nibe MODBUS40 accessory.
+热泵提供一个 RS485 接口用于与扩展设备通信。通过模拟 Nibe MODBUS40 附件，可以使用该接口与热泵通信。
 
-Since the pump will go into an error state if the accessory is not responding, dedicated hardware running a gateway software is the preferable choice.
+由于当附件无响应时热泵会进入错误状态，因此运行网关软件的专用硬件是更好的选择。
 
-This can be built using a Raspberry Pi with an RS485 hat, an Arduino with RS485 support or an ESP32 with RS485 converters.
+可以使用带有 RS485 扩展板的 Raspberry Pi、支持 RS485 的 Arduino 或带有 RS485 转换器的 ESP32 来搭建。
 
 #### ESPHome
 
-An ESPHome base hardware solution also works well, and integrate nicely into Home Assistant.
+基于 ESPHome 的硬件解决方案也能很好地工作，并且可以很好地集成到 Home Assistant 中。
 
-- [Homepage](https://github.com/elupus/esphome-nibe)
+- [主页](https://github.com/elupus/esphome-nibe)
 
 #### Arduino
 
-An Arduino-based solution has been tested by OpenHAB community with Arduino uno + RS485 and Ethernet shields. The ProDiNo NetBoards are also supported. A ProDiNo has an Ethernet and RS-485 port on the board.
+OpenHAB 社区已经使用 Arduino uno + RS485 和以太网扩展板测试了基于 Arduino 的解决方案。ProDiNo NetBoards 也受支持。ProDiNo 板载以太网和 RS-485 端口。
 
-- [Documentation from OpenHAB](https://www.openhab.org/addons/bindings/nibeheatpump/#arduino)
-- [Source code in OpenHAB Contrib](https://github.com/openhab/openhab-addons/tree/main/bundles/org.openhab.binding.nibeheatpump/contrib/NibeGW/Arduino/NibeGW)
+- [OpenHAB 文档](https://www.openhab.org/addons/bindings/nibeheatpump/#arduino)
+- [OpenHAB Contrib 中的源代码](https://github.com/openhab/openhab-addons/tree/main/bundles/org.openhab.binding.nibeheatpump/contrib/NibeGW/Arduino/NibeGW)
 
 #### Raspberry Pi / Linux
 
-A standard Linux application for running the Nibe Gateway software is also available.
+还有一个用于运行 Nibe Gateway 软件的标准 Linux 应用程序。
 
-- [Documentation from OpenHAB](https://www.openhab.org/addons/bindings/nibeheatpump/#raspberry-pi-or-other-linux-unix-based-boards)
-- [Source code in OpenHAB Contrib](https://github.com/openhab/openhab-addons/tree/main/bundles/org.openhab.binding.nibeheatpump/contrib/NibeGW/RasPi)
+- [OpenHAB 文档](https://www.openhab.org/addons/bindings/nibeheatpump/#raspberry-pi-or-other-linux-unix-based-boards)
+- [OpenHAB Contrib 中的源代码](https://github.com/openhab/openhab-addons/tree/main/bundles/org.openhab.binding.nibeheatpump/contrib/NibeGW/RasPi)
 
-#### Creating a LOG.SET file
+#### 创建 LOG.SET 文件
 
-When you use the NibeGW connection method, the pump sends the registers listed in a `LOG.SET` file without being asked. Home Assistant polls all other registers. To create a `LOG.SET` file for the entities you have enabled:
+当您使用 NibeGW 连接方式时，热泵会主动发送 `LOG.SET` 文件中列出的寄存器。Home Assistant 会轮询所有其他寄存器。要为您已启用的实体（entity）创建 `LOG.SET` 文件：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and then select **Nibe Heat Pump**.
-2. Select **Configure** and download `LOG.SET`.
-3. Copy the file to a USB stick and load it from the USB menu on the pump.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}，然后选择 **Nibe Heat Pump**。
+2. 选择 **Configure** 并下载 `LOG.SET`。
+3. 将该文件复制到 U 盘，并在热泵的 USB 菜单中加载它。
 
-The pump only sends the first 20 registers in the file. A 32-bit register counts as two. Home Assistant places read-only registers first and polls the remaining registers.
+热泵只发送文件中的前 20 个寄存器。一个 32 位寄存器算作两个。Home Assistant 会将只读寄存器放在前面，并轮询其余寄存器。
 
-### Modbus Connection
+### Modbus 连接
 
-Home Assistant support connecting to Nibe heat pumps over Modbus over either TCP or RCU like connections. When connecting to the pump inside a Home Assistant, the Modbus connection string must be specified.
+Home Assistant 支持通过 TCP 或类似 RCU 的连接方式，基于 Modbus 连接 Nibe 热泵。在 Home Assistant 中连接热泵时，必须指定 Modbus 连接字符串。
 
 {% note %}
-This integration requires write access over Modbus. Make sure Modbus is configured to allow writes on the heat pump.
+此集成需要通过 Modbus 进行写访问。请确保热泵上的 Modbus 已配置为允许写入。
 {% endnote %}
 
 #### TCP/IP
 
-The newer S-series pump exposes a built-in TCP Modbus server that can be used to communicate with the pump. To enable support for this integration, the pump must be connected to your local network and network (5.2 - Network settings) and Modbus (7.5.9 - Modbus TCP/IP) must be enabled. More details on the Modbus support in the pump can be found in Nibe document [M12676EN](https://www.nibe.eu/download/18.3db69dc1795e0d992c5722/1622634529178/Modbus%20S-series%20EN%20M12676EN-1.pdf).
+较新的 S 系列热泵提供内置的 TCP Modbus 服务器，可用于与热泵通信。要启用此集成的支持，热泵必须连接到您的本地网络，并且必须启用网络（5.2 - Network settings）和 Modbus（7.5.9 - Modbus TCP/IP）。有关热泵中 Modbus 支持的更多详细信息，请参阅 Nibe 文档 [M12676EN](https://www.nibe.eu/download/18.3db69dc1795e0d992c5722/1622634529178/Modbus%20S-series%20EN%20M12676EN-1.pdf)。
 
 - `tcp://[IP OR HOSTNAME]`
 - `tcp://[IP OR HOSTNAME]:502`
 
 #### RCU
 
-If your system is equipped with a MODBUS40 accessory, this can be used to control your pump. To connect Home Assistant to the MODBUS40 accessory, a RS485 USB dongle is needed, which can be locally connected to your Home Assistant system, or on a separate computer exposed via [ser2net](https://linux.die.net/man/8/ser2net)
+如果您的系统配备了 MODBUS40 附件，则可以使用它来控制热泵。要将 Home Assistant 连接到 MODBUS40 附件，需要一个 RS485 USB 适配器，它可以本地连接到您的 Home Assistant 系统，也可以连接到单独的计算机并通过 [ser2net](https://linux.die.net/man/8/ser2net) 暴露。
 
-- `serial://[DEVICE PATH]` for direct local connection
-- `rfc2217://[IP OR HOSTNAME]:[PORT]` for a [ser2net](https://linux.die.net/man/8/ser2net) type proxy
+- `serial://[DEVICE PATH]` 用于直接本地连接
+- `rfc2217://[IP OR HOSTNAME]:[PORT]` 用于 [ser2net](https://linux.die.net/man/8/ser2net) 类型的代理
 
 {% note %}
-Support for RCU-based communication is currently untested.
+目前对基于 RCU 的通信的支持尚未经过测试。
 {% endnote %}
 
-## Supported functionality
+## 支持的功能
 
-Besides the entities for the registers of your pump, the **Nibe Heat Pump** integration provides the following entities.
+除了热泵寄存器对应的实体之外，**Nibe Heat Pump** 集成还提供以下实体。
 
-### Images
+### 图像
 
-- **Heating curve**
-  - **Description**: Shows the heating curve of a climate system: the supply temperature the pump aims for at each outdoor temperature, limited by the minimum and maximum supply temperatures. The current outdoor, supply, and return temperatures are marked on the curve.
-  - **Available for**: Each climate system, for example **Heating curve S1**.
-  - **Remarks**: Disabled by default for climate systems that need an accessory.
+- **Heating curve（供暖曲线）**
+  - **描述**：显示气候系统的供暖曲线：热泵在每个室外温度下目标达到的供水温度，受最低和最高供水温度限制。当前的室外温度、供水温度和回水温度会标注在曲线上。
+  - **适用范围**：每个气候系统，例如 **Heating curve S1**。
+  - **备注**：对于需要附件的气候系统，默认禁用。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required within Home Assistant.
+此集成遵循标准的集成移除流程。在 Home Assistant 中无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, you can turn off what you set up on the pump for it, if nothing else uses it:
+移除集成后，如果没有其他用途，您可以关闭热泵上为此设置的功能：
 
-- **Modbus connection**: Turn off Modbus TCP/IP on the pump (menu 7.5.9 on S-series pumps).
-- **NibeGW**: If you also remove the NibeGW unit, turn off the MODBUS40 accessory in the pump's settings, or the pump raises an alarm about the missing accessory.
+- **Modbus 连接**：在热泵上关闭 Modbus TCP/IP（S 系列热泵的菜单 7.5.9）。
+- **NibeGW**：如果您同时移除了 NibeGW 设备，请在热泵设置中关闭 MODBUS40 附件，否则热泵会因缺少附件而发出警报。

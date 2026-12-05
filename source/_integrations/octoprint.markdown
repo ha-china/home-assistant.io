@@ -1,91 +1,91 @@
 ---
-description: Integration between OctoPrint and Home Assistant.
+description: OctoPrint 与 Home Assistant 之间的集成。
 ha_release: 0.19
 ha_domain: octoprint
 ---
 
-[OctoPrint](https://octoprint.org/) is a web interface for your 3D printer. This is the main integration to integrate OctoPrint sensors.
+[OctoPrint](https://octoprint.org/) 是一个用于 3D 打印机的网页界面。这是集成 OctoPrint 传感器的主要集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 username:
-  description: Username for the server.
+  description: 服务器的用户名。
 host:
-  description: Address of the server, e.g., `192.168.1.32`.
+  description: 服务器地址，例如 `192.168.1.32`。
 port:
-  description:  Port of the server.
+  description: 服务器端口。
 path:
-  description: URL path of the server
+  description: 服务器的 URL 路径
 ssl:
-  description: Whether to use SSL or not when communicating.
+  description: 通信时是否使用 SSL。
 verify ssl:
-  description: Should the SSL certificate be validated.
+  description: 是否应验证 SSL 证书。
 {% endconfiguration_basic %}
 
-### API key
+### API 密钥
 
-For the integration to work, please check that in Octoprint, the [Discovery Plugin](https://docs.octoprint.org/en/master/bundledplugins/discovery.html) is enabled and in the **Settings** > **Printer Notifications** menu that **Enable popups** is checked.
-The Octoprint integration will attempt to register itself via the [Application Keys Plugin](https://docs.octoprint.org/en/master/bundledplugins/appkeys.html). After submitting the configuration UI in Home Assistant, log in to Octoprint as the user whose credentials you just entered in Home Assistant, and select **Allow** on the prompt.
+要使集成正常工作，请检查在 OctoPrint 中是否启用了 [Discovery 插件](https://docs.octoprint.org/en/master/bundledplugins/discovery.html)，并在 **Settings** > **Printer Notifications** 菜单中勾选了 **Enable popups**。
+OctoPrint 集成将尝试通过 [Application Keys 插件](https://docs.octoprint.org/en/master/bundledplugins/appkeys.html) 注册自身。在 Home Assistant 中提交配置界面后，请使用您刚刚在 Home Assistant 中输入的凭据对应的用户登录 OctoPrint，并在提示中选择 **Allow**。
 
-NOTE: You *must* be logged into Octoprint as the user which you are adding to Home Assistant. If you log in to Octoprint as any other user, you will not see the prompt to allow access.
+注意：您*必须*以要添加到 Home Assistant 的用户身份登录 OctoPrint。如果您以其他任何用户身份登录 OctoPrint，将不会看到允许访问的提示。
 
-## Binary sensor
+## 二进制传感器
 
-The OctoPrint integration provides the following binary sensors:
+OctoPrint 集成提供以下二进制传感器：
 
-- Printing
-- Print Error
+- 正在打印
+- 打印错误
 
-## Sensor
+## 传感器
 
-The OctoPrint integration lets you monitor various states of your 3D printer and its print jobs.
+OctoPrint 集成让您可以监控 3D 打印机及其打印任务的多种状态。
 
-Supported sensors:
+支持的传感器：
 
-- Actual Bed Temperature
-- Actual Tool (Nozzle) Temperature
-- Current Printer State
-- Estimated Finish Time
-- Job Completed Percentage
-- Estimated Start Time
-- Target Bed Temperature
-- Target Tool (Nozzle) Temperature
-- Current File Name
-- Current File Size
+- 实际热床温度
+- 实际喷头温度
+- 当前打印机状态
+- 预计完成时间
+- 任务完成百分比
+- 预计开始时间
+- 目标热床温度
+- 目标喷头温度
+- 当前文件名
+- 当前文件大小
 
-## Camera
+## 摄像头
 
-The OctoPrint integration provides a camera feed if one is configured in OctoPrint.
+如果在 OctoPrint 中配置了摄像头，OctoPrint 集成将提供摄像头画面。
 
-## Buttons
+## 按钮
 
-The OctoPrint integration provides the following buttons:
+OctoPrint 集成提供以下按钮：
 
-- Pause Job
-- Reboot System
-- Restart Octoprint
-- Resume Job
-- Shutdown System
-- Stop Job
+- 暂停任务
+- 重启系统
+- 重启 OctoPrint
+- 恢复任务
+- 关闭系统
+- 停止任务
 
-## Number
+## 数字
 
-The OctoPrint integration lets you set target bed and tool temperature. These writable properties return the same data as Target Temperature sensors, and additionally allow changing Target Temperature from automation, scripts, or entities card interaction.
+OctoPrint 集成让您可以设置目标热床和喷头温度。这些可写属性返回与目标温度传感器相同的数据，并且还允许通过自动化、脚本或实体卡片交互来更改目标温度。
 
-- Set Target Bed Temperature
-- Set Target Tool (Nozzle) Temperature
+- 设置目标热床温度
+- 设置目标喷头温度
 
 {% include integrations/actions.md %}
 
-## Troubleshooting
+## 故障排除
 
-### Device is already configured for a second instance
+### 设备已为第二个实例配置
 
-This is typically caused by copying/backup/restoring part of the config files between OctoPrint instances.
+这通常是由于在 OctoPrint 实例之间复制/备份/恢复部分配置文件导致的。
 
-1. SSH into the OctoPrint instance that is being added.
-2. Edit the `config.yaml` for the instance (Typically `/home/pi/.octoprint`)
-3. Under `plugins/discovery`, change the value of `upnpUuid` to have a different uuid.
-4. Restart the OctoPrint service
-5. Attempt to add the instance once again.
+1. 通过 SSH 连接到正在添加的 OctoPrint 实例。
+2. 编辑该实例的 `config.yaml`（通常位于 `/home/pi/.octoprint`）
+3. 在 `plugins/discovery` 下，将 `upnpUuid` 的值更改为不同的 uuid。
+4. 重启 OctoPrint 服务
+5. 再次尝试添加该实例。

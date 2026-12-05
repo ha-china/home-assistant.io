@@ -1,100 +1,81 @@
 ---
-description: Instructions on how to integrate a KACO solar inverter with Home Assistant over Modbus TCP.
+description: 通过 Modbus TCP 将 KACO 太阳能逆变器与 Home Assistant 集成的说明。
 ha_release: '2026.10'
 ha_domain: kaco_modbus
 ---
 
-The **KACO Modbus** {% term integration %} connects Home Assistant to a
-[KACO new energy](https://kaco-newenergy.com/) solar inverter, and shows what
-it is producing. The inverter is read directly over your local network, so no
-cloud account or manufacturer portal is involved.
+**KACO Modbus** {% term integration 集成 %} 将 Home Assistant 连接到
+[KACO new energy](https://kaco-newenergy.com/) 太阳能逆变器，并显示其发电情况。
+逆变器通过您的本地网络直接读取，因此无需云账户或制造商门户。
 
-## Supported devices
+## 支持的设备
 
-KACO inverters that provide SunSpec over Modbus TCP, which covers the current
-three-phase range including the NX3, TL3 and NH3 families.
+通过 Modbus TCP 提供 SunSpec 的 KACO 逆变器，涵盖当前的三相产品系列，包括 NX3、TL3 和 NH3 系列。
 
-## Prerequisites
+## 前提条件
 
-- The inverter needs a network connection to Home Assistant, over its Ethernet port.
-- Modbus TCP needs to be enabled on the inverter. This is a setting on the
-  inverter itself, reachable either from its display or through its web
-  interface, usually under the SunSpec or Modbus protocol settings.
-- The inverter accepts one Modbus connection at a time, so anything else
-  polling it over Modbus needs to be stopped first.
+- 逆变器需要通过其以太网端口与 Home Assistant 建立网络连接。
+- 需要在逆变器上启用 Modbus TCP。这是逆变器本身的一项设置，可以通过其显示屏或 Web 界面访问，通常位于 SunSpec 或 Modbus 协议设置中。
+- 逆变器一次只接受一个 Modbus 连接，因此任何其他通过 Modbus 轮询它的程序都需要先停止。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of the inverter."
+  description: "逆变器的主机名或 IP 地址。"
 Port:
-  description: "The Modbus TCP port to connect to. KACO inverters use `502` unless this has been changed."
+  description: "要连接的 Modbus TCP 端口。除非已更改，KACO 逆变器使用 `502`。"
 Modbus unit ID:
-  description: "The inverter's Modbus unit ID, also called its device address. Leave this at `1` unless the inverter is reached through an RS485-to-TCP gateway, which needs the address configured on that gateway."
+  description: "逆变器的 Modbus 单元 ID，也称为其设备地址。除非逆变器通过 RS485 转 TCP 网关访问（此时需要使用在该网关上配置的地址），否则请保持为 `1`。"
 {% endconfiguration_basic %}
 
-If the inverter's Modbus unit ID changes, go to {% my integrations title="**Settings** > **Devices & services**" %}, open the three dots menu {% icon "mdi:dots-vertical" %} on the integration card, and select **Reconfigure**.
+如果逆变器的 Modbus 单元 ID 发生变化，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开集成卡片上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-- **AC power**: The power the inverter is currently feeding into the grid.
-- **AC current**: The current it is delivering, across all phases.
-- **DC power**: The power coming in from your solar panels, before conversion.
-- **Total energy produced**: The inverter's lifetime energy counter. Add this to
-  the [Energy dashboard](/docs/energy/) as a solar production source, as
-  described in [integrating your solar panels](/docs/energy/solar-panels/).
-- **Temperature**: The temperature inside the inverter's cabinet.
-- **Operating state**: **Off**, **Asleep**, **Starting up**, **Producing**,
-  **Throttled**, **Shutting down**, **Fault**, or **Standby**. In automations,
-  use the underlying value, so **Shutting down** is `shutting_down`.
+- **AC power（交流功率）**：逆变器当前馈入电网的功率。
+- **AC current（交流电流）**：逆变器正在输出的电流，涵盖所有相。
+- **DC power（直流功率）**：来自太阳能电池板、转换前的功率。
+- **Total energy produced（总发电量）**：逆变器的生命周期电能计数器。按照[集成您的太阳能电池板](/docs/energy/solar-panels/)中的说明，将其作为太阳能发电来源添加到[能源仪表盘](/docs/energy/)。
+- **Temperature（温度）**：逆变器机柜内的温度。
+- **Operating state（运行状态）**：**Off（关闭）**、**Asleep（休眠）**、**Starting up（启动中）**、**Producing（发电中）**、**Throttled（受限）**、**Shutting down（关机中）**、**Fault（故障）**或 **Standby（待机）**。在自动化中，请使用底层值，例如 **Shutting down** 对应 `shutting_down`。
 
-These sensors are disabled by default:
+以下传感器默认禁用：
 
-- **Apparent power**, **Reactive power**, and **Power factor**: How the
-  inverter's output relates to the grid.
-- **Grid frequency**: The frequency of the grid it is feeding.
-- **DC voltage** and **DC current**: What is coming in from the panels.
-- **Voltage L1**, **Voltage L2**, **Voltage L3**: The phase-to-neutral voltage
-  of each phase. The line-to-line voltages are not available.
-- **Current L1**, **Current L2**, **Current L3**: The current on each phase.
+- **Apparent power（视在功率）**、**Reactive power（无功功率）**和 **Power factor（功率因数）**：逆变器输出与电网的关系。
+- **Grid frequency（电网频率）**：其馈入电网的频率。
+- **DC voltage（直流电压）**和 **DC current（直流电流）**：来自电池板的输入。
+- **Voltage L1**、**Voltage L2**、**Voltage L3**：每相的相电压。线电压不可用。
+- **Current L1**、**Current L2**、**Current L3**：每相的电流。
 
-While the inverter is asleep, it stops measuring, so **Temperature**, **Power
-factor**, **Grid frequency**, and the phase voltages read as unknown overnight.
-Readings that genuinely are zero, such as **AC power**, still report zero.
+当逆变器处于休眠状态时，它会停止测量，因此 **Temperature**、**Power factor**、**Grid frequency** 以及各相电压在夜间会显示为未知。真正为零的读数（例如 **AC power**）仍会报告为零。
 
-### MPP trackers
+### MPP 追踪器
 
-Each maximum power point (MPP) tracker in the inverter has its own device: **MPPT 1**, **MPPT 2**, and so on. An MPP tracker is a DC input, usually with its own string of solar panels. These devices are child devices of the inverter. Their sensors are named after them; for example, **MPPT 1 DC power**.
+逆变器中的每个最大功率点（MPP）追踪器都有自己的设备：**MPPT 1**、**MPPT 2** 等。MPP 追踪器是一个直流输入，通常连接着自己的一串太阳能电池板。这些设备是逆变器的子设备。它们的传感器以其命名；例如 **MPPT 1 DC power**。
 
-- **DC power**: The power coming in on this input.
-- **DC voltage** and **DC current**: The voltage and current on this input.
-  [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **DC power**：此输入上的输入功率。
+- **DC voltage** 和 **DC current**：此输入上的电压和电流。
+  [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-Together, the MPP trackers' **DC power** adds up to the inverter's **DC power**.
-Inverters that don't report their MPP trackers over SunSpec don't get these
-devices.
+各 MPP 追踪器的 **DC power** 之和等于逆变器的 **DC power**。不通过 SunSpec 报告其 MPP 追踪器的逆变器不会生成这些设备。
 
-## Data updates
+## 数据更新
 
-The **KACO Modbus** {% term integration %} {% term polling polls %} the inverter
-every 30 seconds.
+**KACO Modbus** {% term integration 集成 %} 每 30 秒{% term polling 轮询 %}一次逆变器。
 
-## Known limitations
+## 已知限制
 
-Only inverters that offer Modbus TCP are supported. KACO inverters that provide
-only the manufacturer's serial protocol can't be used with this integration.
+仅支持提供 Modbus TCP 的逆变器。仅提供制造商串口协议的 KACO 逆变器无法与此集成一起使用。
 
-## Diagnostics
+## 诊断
 
-The diagnostics download includes the inverter's raw register map, which can help developers reproduce issues without access to the hardware. The serial number is redacted.
-Attach the downloaded file when reporting an issue. For more information, see [Download diagnostics](/docs/configuration/troubleshooting/#download-diagnostics).
+诊断下载包含逆变器的原始寄存器映射，可以帮助开发人员在没有硬件的情况下重现问题。序列号会被隐去。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断](/docs/configuration/troubleshooting/#download-diagnostics)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. Disabling Modbus TCP on
-the inverter afterwards is optional.
+此集成遵循标准的集成移除流程。之后在逆变器上禁用 Modbus TCP 是可选的。
 
 {% include integrations/remove_device_service.md %}

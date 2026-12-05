@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Smartblinds devices using the Motionblinds integration
+description: 使用 Motionblinds 集成连接并控制您的 Smartblinds 设备
 ha_domain: smart_blinds
 ha_release: 2020.12
 ---

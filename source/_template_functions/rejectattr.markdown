@@ -1,7 +1,7 @@
 ---
-title: "Remove items by attribute test: rejectattr"
+title: "按属性测试移除条目：rejectattr"
 function_name: "rejectattr"
-description: "Filters a list, removing items where a specified attribute passes a test. The opposite of selectattr."
+description: "过滤一个列表，移除指定属性通过测试的条目。selectattr 的反向操作。"
 available_as:
   - filter
 category: collection
@@ -16,9 +16,9 @@ related_functions:
   - expand
 ---
 
-The `rejectattr` filter is the opposite of [`selectattr`](/template-functions/selectattr/). It iterates over a list of objects and removes those where a specified attribute passes the given test, keeping only those that fail it.
+`rejectattr` 过滤器是 [`selectattr`](/template-functions/selectattr/) 的反向操作。它遍历一个对象列表，并移除其中指定属性通过给定测试的条目，只保留未通过测试的条目。
 
-This is useful when you want to exclude {% term entities %} based on an attribute rather than select them. For example, you might want to remove all unavailable entities from a list, exclude entities that are off, or filter out sensors with a specific device class. It provides a cleaner, more readable alternative to writing [`selectattr`](/template-functions/selectattr/) with a negated condition.
+当你想根据属性排除{% term 实体 %}而不是选择它们时，这非常有用。例如，你可能想从列表中移除所有不可用的实体、排除处于关闭状态的实体，或过滤掉具有特定设备类别的传感器。它为编写带有否定条件的 [`selectattr`](/template-functions/selectattr/) 提供了一种更简洁、更易读的替代方案。
 
 {% include template_functions/usage.md %}
 
@@ -43,31 +43,31 @@ rejectattr(
 ) -> iterable
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list of objects to filter.
+    要过滤的对象列表。
   required: true
   type: list
 attribute:
   description: >
-    The attribute to test on each item. Supports dotted notation for nested attributes (for example, `attributes.device_class`).
+    要在每个条目上测试的属性。支持使用点号表示法访问嵌套属性（例如，`attributes.device_class`）。
   required: true
   type: string
 args:
   description: >
-    The test name and optional arguments. If only an attribute is provided (no test), items are removed when the attribute is truthy. Common tests include [`eq`](/template-functions/eq/), [`ne`](/template-functions/ne/), [`gt`](/template-functions/gt/), [`lt`](/template-functions/lt/), [`contains`](/template-functions/contains/), and `in`.
+    测试名称和可选参数。如果只提供了属性（没有测试），则当属性为真值时移除该条目。常见的测试包括 [`eq`](/template-functions/eq/)、[`ne`](/template-functions/ne/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/)、[`contains`](/template-functions/contains/) 和 `in`。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Reject by truthiness
+## 按真值移除
 
-When no test is specified, items are removed if the attribute value is truthy.
+当未指定测试时，如果属性值为真值，则移除该条目。
 
 {% example %}
 template: |
@@ -77,24 +77,24 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Lights without a brightness value set
+title: 未设置亮度值的灯
 type: list
 output: '["light.hall", "light.porch"]'
 {% endexample %}
 
-## Good to know
+## 需要知道
 
-- Returns an iterable, not a list. Add [`| list`](/template-functions/list/) before using it with [`length`](/template-functions/length/), [`first`](/template-functions/first/), or looping twice.
-- Without a test, items are removed when the attribute is truthy.
-- Numeric comparisons against state strings compare alphabetically unless you convert first. `"9"` is greater than `"10"` as strings.
+- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 不指定测试时，当属性为真值则移除条目。
+- 对状态字符串进行数值比较时，除非先进行转换，否则会按字母顺序比较。作为字符串，`"9"` 大于 `"10"`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Exclude unavailable entities
+### 排除不可用的实体
 
-Remove entities that are unavailable or unknown before processing.
+在处理之前移除不可用或未知的实体。
 
 {% example %}
 template: |
@@ -104,14 +104,14 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: Only available sensors
+title: 仅可用的传感器
 type: list
 output: '["sensor.temperature", "sensor.humidity", "sensor.pressure"]'
 {% endexample %}
 
-### Remove entities that are off
+### 移除处于关闭状态的实体
 
-Keep only entities that are not in the "off" state.
+只保留不处于 "off" 状态的实体。
 
 {% example %}
 template: |
@@ -125,9 +125,9 @@ type: string
 output: "Kitchen light, Living room light"
 {% endexample %}
 
-### Exclude a specific device class
+### 排除特定的设备类别
 
-Remove sensors of a particular device class from a collection.
+从集合中移除特定设备类别的传感器。
 
 {% example %}
 template: |
@@ -137,14 +137,14 @@ template: |
     | map(attribute="entity_id")
     | list
   }}
-title: All sensors except battery sensors
+title: 除电池传感器外的所有传感器
 type: list
 output: '["sensor.temperature", "sensor.humidity", "sensor.pressure"]'
 {% endexample %}
 
-### Chain rejectattr with selectattr
+### 将 rejectattr 与 selectattr 链式使用
 
-Combine both filters to precisely control which entities are included.
+组合这两个过滤器，以精确控制包含哪些实体。
 
 {% example %}
 template: |
@@ -157,7 +157,7 @@ template: |
     | average
     | round(1)
   }}
-title: Average temperature excluding unavailable sensors
+title: 排除不可用传感器后的平均温度
 type: float
 output: "21.2"
 {% endexample %}

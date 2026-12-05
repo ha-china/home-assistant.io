@@ -1,235 +1,235 @@
 ---
-description: Instructions on how to integrate Saunum sauna control units into Home Assistant.
+description: 将 Saunum 桑拿控制单元集成到 Home Assistant 的说明。
 ha_release: 2025.12
 ha_domain: saunum
 related:
   - url: https://www.saunum.com/
     title: Saunum
   - url: https://saunum.com/en/product/control-devices/
-    title: Saunum Leil product page
+    title: Saunum Leil 产品页面
 ---
 
-The **Saunum** {% term integration %} integrates your [Saunum Leil](https://saunum.com/en/product/control-devices/) sauna control unit with Home Assistant. [Saunum](https://saunum.com/) is an Estonian company that creates advanced sauna heaters and control systems with smart features.
+**Saunum** {% term integration 集成 %} 可将您的 [Saunum Leil](https://saunum.com/en/product/control-devices/) 桑拿控制单元与 Home Assistant 集成。[Saunum](https://saunum.com/) 是一家爱沙尼亚公司，致力于打造具有智能功能的先进桑拿加热器和控制系统。
 
-With the Leil control unit, you can precisely control temperature, customize your sauna experience, and monitor your sauna's operation.
+借助 Leil 控制单元，您可以精确控制温度、定制桑拿体验，并监控桑拿的运行状态。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
-- Saunum Leil touch screen control panel
+- Saunum Leil 触摸屏控制面板
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, you need to:
+在设置该集成之前，您需要：
 
-1. Have a Saunum Leil sauna control unit installed and connected to your network.
-2. Know the IP address of your control unit. You can find this on the Leil touch panel:
-   - Navigate to **Settings** > **Modbus Settings**
-   - Note the IP address displayed
+1. 已安装 Saunum Leil 桑拿控制单元并连接到您的网络。
+2. 知道控制单元的 IP 地址。您可以在 Leil 触摸面板上找到：
+   - 导航至 **Settings** > **Modbus Settings**
+   - 记下显示的 IP 地址
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The IP address of your Saunum Leil control unit. You can find it in the Leil touch panel under **Settings** > **Modbus Settings**."
+    description: "您的 Saunum Leil 控制单元的 IP 地址。您可以在 Leil 触摸面板的 **Settings** > **Modbus Settings** 下找到它。"
 {% endconfiguration_basic %}
 
-{% details "Changing temperature unit" %}
+{% details "更改温度单位" %}
 
-The temperature unit displayed in Home Assistant is controlled by your Home Assistant system settings, not by the integration or the Leil touch panel settings.
+Home Assistant 中显示的温度单位由您的 Home Assistant 系统设置控制，而不是由该集成或 Leil 触摸面板设置控制。
 
-To change between Celsius and Fahrenheit:
+要在摄氏度和华氏度之间切换：
 
-1. Go to {% my general title="**Settings** > **System** > **General**" %}.
-2. Under **Unit system**, select either:
-   - **Metric** for Celsius (°C)
-   - **Imperial** for Fahrenheit (°F)
-3. The temperature entities will automatically update to display in your chosen unit.
+1. 前往 {% my general title="**Settings** > **System** > **General**" %}。
+2. 在 **Unit system** 下，选择以下之一：
+   - **Metric** 表示摄氏度（°C）
+   - **Imperial** 表示华氏度（°F）
+3. 温度实体将自动更新为您所选单位的显示方式。
 
-The Saunum Leil control unit natively operates in Celsius, even if Fahrenheit is selected in the Leil touch panel display settings. Home Assistant automatically converts and displays temperatures in Fahrenheit when the Imperial unit system is selected. Temperature ranges are:
+Saunum Leil 控制单元本身以摄氏度运行，即使在 Leil 触摸面板显示设置中选择了华氏度也是如此。当选择 Imperial 单位系统时，Home Assistant 会自动转换并以华氏度显示温度。温度范围为：
 
-- Celsius: 40-100°C
-- Fahrenheit: 104-212°F
+- 摄氏度：40-100°C
+- 华氏度：104-212°F
 
 {% enddetails %}
 
-## Using the sauna
+## 使用桑拿
 
-### Starting a sauna session
+### 开始桑拿会话
 
-1. **Turn on the session** by setting the **Sauna** climate entity to heat mode.
-2. **Adjust the target temperature** using climate entity temperature dial (40-100°C / 104-212°F).
-3. **Adjust the fan mode** (optional) to control the sauna air circulation fan speed.
+1. **开启会话**：将 **Sauna** 气候实体设置为加热模式。
+2. **调节目标温度**：使用气候实体的温度旋钮（40-100°C / 104-212°F）。
+3. **调节风扇模式**（可选）：控制桑拿空气循环风扇的速度。
 
-Once started, the sauna begins heating to the target temperature and automatically turns off after the configured duration. During an active session, you cannot change the sauna type, sauna duration, or fan duration settings.
+会话开始后，桑拿开始加热至目标温度，并在配置的时长结束后自动关闭。在会话进行期间，您无法更改桑拿类型、桑拿时长或风扇时长设置。
 
 {% note %}
-You cannot start a sauna session when the sauna door is open. The control unit will prevent heating from starting as a safety measure. Close the sauna door before attempting to start a heating session. You can monitor the door status using the **Door open** binary sensor.
+桑拿门打开时无法开始桑拿会话。作为安全措施，控制单元会阻止加热启动。在尝试开始加热会话之前，请先关闭桑拿门。您可以使用 **Door open** 二进制传感器监控门的状态。
 {% endnote %}
 
-### Sauna type preset modes
+### 桑拿类型预设模式
 
-The Saunum Leil control unit supports three sauna type presets that can store different configurations for temperature, sauna duration, and fan duration. These presets allow you start your sauna session with different settings quickly.
+Saunum Leil 控制单元支持三种桑拿类型预设，可以存储不同的温度、桑拿时长和风扇时长配置。这些预设让您可以快速以不同的设置开始桑拿会话。
 
-You can select the active preset using the climate entity's preset mode control. The preset determines the default values for temperature, duration, and fan settings when starting a sauna session.
+您可以使用气候实体的预设模式控件选择当前激活的预设。预设决定了开始桑拿会话时温度、时长和风扇设置的默认值。
 
 {% note %}
-The preset mode (sauna type) can only be changed when the sauna session is not active.
+预设模式（桑拿类型）只能在桑拿会话未激活时更改。
 {% endnote %}
 
-#### Customizing preset names
+#### 自定义预设名称
 
-Preset names can be configured on the Saunum Leil control unit itself. You can also customize the preset names in Home Assistant to match the names configured on your device:
+预设名称可以在 Saunum Leil 控制单元本身上进行配置。您也可以在 Home Assistant 中自定义预设名称，以匹配您设备上配置的名称：
 
-1. Go to the Saunum integration in {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **Configure** for your Saunum Leil device.
-3. Enter custom names for each of the three sauna type presets to match those configured on your Leil touch panel (for example, **Finnish Sauna**, **Quick Session**, **Deep Heat**).
-4. Select **Submit** to save your changes.
+1. 在 {% my integrations title="**Settings** > **Devices & services**" %} 中前往 Saunum 集成。
+2. 为您的 Saunum Leil 设备选择 **Configure**。
+3. 为三个桑拿类型预设分别输入自定义名称，以匹配您在 Leil 触摸面板上配置的名称（例如 **Finnish Sauna**、**Quick Session**、**Deep Heat**）。
+4. 选择 **Submit** 保存更改。
 
-The custom preset names will immediately appear in the climate entity's preset mode selector, making it easier to identify and select your preferred sauna configuration.
+自定义预设名称将立即出现在气候实体的预设模式选择器中，便于识别和选择您偏好的桑拿配置。
 
-### Fan mode settings
+### 风扇模式设置
 
-The sauna heater has a built-in ventilation fan that helps circulate air and maintain even temperature distribution. You can adjust the fan speed during an active sauna session using the climate entity's fan mode control:
+桑拿加热器内置通风风扇，有助于空气循环并保持温度均匀分布。您可以在桑拿会话进行期间使用气候实体的风扇模式控件调节风扇速度：
 
-- **Off** (0): Fan is turned off
-- **Low** (1): Low fan speed
-- **Medium** (2): Medium fan speed
-- **High** (3): High fan speed
+- **Off**（0）：风扇关闭
+- **Low**（1）：低风扇速度
+- **Medium**（2）：中风扇速度
+- **High**（3）：高风扇速度
 
 {% note %}
-The fan mode can only be changed when a sauna session is active (heating mode is on). When the sauna is off, the fan mode setting is not available.
+只有在桑拿会话激活（加热模式开启）时才能更改风扇模式。当桑拿关闭时，风扇模式设置不可用。
 {% endnote %}
 
 {% warning %}
-**Fire and burn hazards**: Flammable materials such as towels, clothes, or cleaning supplies left on or near the sauna heater can ignite and cause fire, leading to property damage, serious injury, or death. Hot sauna surfaces can cause severe burns.
+**火灾和烧伤危险**：留在桑拿加热器上或附近易燃物品（如毛巾、衣物或清洁用品）可能被点燃并引发火灾，导致财产损失、严重伤害或死亡。高温的桑拿表面可能造成严重烧伤。
 
-Never leave a heating sauna unattended for extended periods. Always ensure proper ventilation and never place flammable materials near or on the sauna heater. Keep the sauna area clear of combustible items before starting a heating session.
+切勿长时间让加热中的桑拿处于无人看管状态。务必确保通风良好，切勿在桑拿加热器附近或上面放置易燃物品。在开始加热会话之前，请保持桑拿区域没有可燃物品。
 
-{% details "Remote control safety guidelines" %}
+{% details "远程控制安全指南" %}
 
-When controlling your sauna remotely through Home Assistant:
+通过 Home Assistant 远程控制桑拿时：
 
-- Always verify the sauna is empty before starting a remote heating session.
-- Ensure no flammable materials have been left in or near the sauna.
-- Set appropriate session durations to prevent prolonged unattended operation.
-- Monitor alarm sensors regularly for any safety issues.
-- Sauna surfaces, especially near the heater, can cause severe burns. Use caution when the sauna is hot.
+- 在开始远程加热会话之前，务必确认桑拿房内无人。
+- 确保桑拿房内或附近没有遗留易燃物品。
+- 设置适当的会话时长，以防止长时间无人看管运行。
+- 定期监控报警传感器，留意任何安全问题。
+- 桑拿表面，尤其是加热器附近，可能造成严重烧伤。桑拿高温时请小心谨慎。
 
 {% enddetails %}
 
 {% endwarning %}
 
-## Supported functionality
+## 支持的功能
 
-The **Saunum** integration provides the following entities.
+**Saunum** 集成提供以下实体。
 
-### Climate
+### Climate（气候）
 
 - **Sauna**
-  - **Description**: Main climate control for your sauna, allowing you to set target temperature and control heating.
-  - **Features**: Temperature control, HVAC modes (off, heat), fan mode (off, low, medium, high), preset mode (sauna type selection).
+  - **描述**：桑拿的主气候控制，允许您设置目标温度并控制加热。
+  - **功能**：温度控制、HVAC 模式（关闭、加热）、风扇模式（关闭、低、中、高）、预设模式（桑拿类型选择）。
 
-### Lights
+### Lights（灯）
 
 - **Sauna light**
-  - **Description**: Control the sauna lighting if light is connected to the control unit.
-  - **Features**: Turn the sauna light on or off.
+  - **描述**：如果灯连接到控制单元，则可控制桑拿照明。
+  - **功能**：打开或关闭桑拿灯。
 
-### Numbers
+### Numbers（数字）
 
 - **Sauna duration**
-  - **Description**: Configure how long the sauna session will run before automatically turning off.
-  - **Unit**: Minutes
-  - **Range**: 1-720 minutes (0-12 hours)
-  - **Default**: 120 minutes (2 hours) when not set
-  - **Remarks**: Cannot be changed during an active sauna session.
+  - **描述**：配置桑拿会话在自动关闭之前运行的时长。
+  - **单位**：分钟
+  - **范围**：1-720 分钟（0-12 小时）
+  - **默认值**：未设置时为 120 分钟（2 小时）
+  - **备注**：在桑拿会话进行期间无法更改。
 
 - **Fan duration**
-  - **Description**: Configure how long the sauna air circulation fan runs before automatically turning off.
-  - **Unit**: Minutes
-  - **Range**: 1-15 minutes
-  - **Default**: 15 minutes when not set
-  - **Remarks**: Cannot be changed during an active sauna session.
+  - **描述**：配置桑拿空气循环风扇在自动关闭之前运行的时长。
+  - **单位**：分钟
+  - **范围**：1-15 分钟
+  - **默认值**：未设置时为 15 分钟
+  - **备注**：在桑拿会话进行期间无法更改。
 
-### Sensors
+### Sensors（传感器）
 
 - **Temperature**
-  - **Description**: Current temperature inside the sauna.
-  - **Unit**: °C (Celsius) or °F (Fahrenheit) depending on your Home Assistant unit system.
+  - **描述**：桑拿房内的当前温度。
+  - **单位**：°C（摄氏度）或 °F（华氏度），取决于您的 Home Assistant 单位系统。
 
 - **Heater elements active**
-  - **Description**: Number of active heating elements (0-3).
-  - **Use case**: Monitor heating intensity and power consumption.
+  - **描述**：激活的加热元件数量（0-3）。
+  - **用途**：监控加热强度和功耗。
 
 - **On time**
-  - **Description**: Total accumulated operating time of the Leil touch screen control panel since last restart.
-  - **Unit**: Seconds
-  - **Remarks**: This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable it in the entity settings if you want to track usage statistics.
+  - **描述**：Leil 触摸屏控制面板自上次重启以来的累计运行时间。
+  - **单位**：秒
+  - **备注**：该传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想跟踪使用统计信息，请在实体设置中启用它。
 
-### Binary sensors
+### Binary sensors（二进制传感器）
 
 - **Door open**
-  - **Description**: Indicates whether the sauna door is currently open.
-  - **Device class**: Door
-  - **Use case**: Monitor sauna door status for safety and automation purposes.
+  - **描述**：指示桑拿门当前是否打开。
+  - **设备类别**：Door
+  - **用途**：出于安全和自动化目的监控桑拿门状态。
 
 - **Door open during heating alarm**
-  - **Description**: Safety alarm triggered when the sauna door is opened while the heater is actively running.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Important safety alert to prevent overheating and ensure safe operation.
+  - **描述**：当加热器正在运行时打开桑拿门而触发的安全报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：防止过热并确保安全运行的重要安全警报。
 
 - **Door open too long alarm**
-  - **Description**: Alarm triggered when the sauna door has been left open for an extended period.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Alerts you to potential energy waste or forgotten open door.
+  - **描述**：当桑拿门长时间保持打开时触发的报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：提醒您可能存在能源浪费或门被遗忘未关。
 
 - **Thermal cutoff alarm**
-  - **Description**: Critical safety alarm triggered when the thermal safety cutoff has activated due to excessive heat.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Immediate attention required - indicates a serious overheating condition.
+  - **描述**：当因过热导致热安全切断装置启动时触发的关键安全报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：需要立即关注——表示存在严重的过热情况。
 
 - **Internal temperature alarm**
-  - **Description**: Alarm triggered when the internal electronics temperature is too high.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Indicates potential ventilation or cooling issues with the control unit.
+  - **描述**：当内部电子元件温度过高时触发的报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：表示控制单元可能存在通风或散热问题。
 
 - **Temperature sensor shorted alarm**
-  - **Description**: Diagnostic alarm indicating the temperature sensor has a short circuit.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Sensor malfunction requiring technical service.
+  - **描述**：指示温度传感器短路的诊断报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：传感器故障，需要技术维修。
 
 - **Temperature sensor disconnected alarm**
-  - **Description**: Diagnostic alarm indicating the temperature sensor is disconnected or has an open circuit.
-  - **Device class**: Problem
-  - **Category**: Diagnostic
-  - **Use case**: Sensor connection issue requiring technical service.
+  - **描述**：指示温度传感器断开连接或存在断路的诊断报警。
+  - **设备类别**：Problem
+  - **类别**：Diagnostic
+  - **用途**：传感器连接问题，需要技术维修。
 
 {% important %}
-Monitor the alarm binary sensors regularly. Any active alarm sensor indicates a potential safety or operational issue that should be addressed immediately. The sauna heater will automatically shut down when safety alarms are triggered.
+请定期监控报警二进制传感器。任何处于激活状态的报警传感器都表示存在潜在的安全或运行问题，应立即处理。当触发安全报警时，桑拿加热器将自动关闭。
 {% endimportant %}
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-Examples of automations you can create using the Saunum integration.
+使用 Saunum 集成可以创建的自动化示例。
 
-### Sauna ready notification with light
+### 桑拿就绪通知（带灯光）
 
-Send a notification and turn on the sauna light when the target temperature is reached.
+当达到目标温度时发送通知并打开桑拿灯。
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/sauna-ready-notification-with-light-saunum/986784" %}
 <!-- markdownlint-enable MD034 -->
 
-{% details "Example YAML configuration" %}
+{% details "YAML 配置示例" %}
 
 ```yaml
 alias: "Sauna ready notification with light"
@@ -271,60 +271,60 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Saunum** integration {% term polling polls %} data from the control unit every 1 minute by default.
+**Saunum** 集成默认每 1 分钟从控制单元{% term polling 轮询 %}一次数据。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with the control unit using the Modbus TCP protocol. Ensure your network allows communication on port 502.
-- When the sauna session is active, the sauna duration, fan duration, and sauna type cannot be changed.
-- The integration does not provide the ability to reboot, which can instead be done via the Leil touch screen control panel.
+- 该集成使用 Modbus TCP 协议与控制单元通信。请确保您的网络允许 502 端口上的通信。
+- 当桑拿会话激活时，无法更改桑拿时长、风扇时长和桑拿类型。
+- 该集成不提供重启功能，可以通过 Leil 触摸屏控制面板进行重启。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Cannot connect to the device" %}
+{% details "无法连接到设备" %}
 
-**Symptom:** "Failed to connect to the device"
+**症状：**“无法连接到设备”
 
-When trying to set up the integration, you receive an error message that the connection failed.
+在尝试设置该集成时，您收到连接失败的错误消息。
 
-This typically means the control unit is not reachable on your network, or the Modbus TCP settings are incorrect.
+这通常意味着控制单元在您的网络上不可达，或 Modbus TCP 设置不正确。
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify the control unit is powered on and connected to your network.
-2. Check the IP address on the Leil touch panel:
-   - Go to **Settings** > **Modbus Settings**.
-   - Verify the IP address matches what you entered.
-3. Ensure your Home Assistant instance can reach the control unit:
-   - Try pinging the IP address from your Home Assistant host system.
-   - Check for firewalls or network segmentation blocking communication.
-4. Verify the port **502** is accessible:
-   - Check your router and firewall settings.
-5. Ensure no other device or software is already communicating with the control unit on the same Modbus connection.
-
-{% enddetails %}
-
-{% details "Entities show as unavailable" %}
-
-**Symptom:** All entities show as "unavailable"
-
-After successful setup, the entities appear but show unavailable status.
-
-This indicates the integration successfully connected initially but is now unable to communicate with the control unit.
-
-1. Check that the control unit is still powered on.
-2. Verify network connectivity between Home Assistant and the control unit.
-3. Check if the IP address of the control unit has changed (DHCP):
-   - Consider setting a static IP address for the control unit in your router.
-   - If the IP address changed, remove and re-add the integration with the new address.
-4. Restart the Saunum Leil control unit if communication issues persist.
+1. 确认控制单元已通电并连接到您的网络。
+2. 在 Leil 触摸面板上检查 IP 地址：
+   - 前往 **Settings** > **Modbus Settings**。
+   - 确认 IP 地址与您输入的一致。
+3. 确保您的 Home Assistant 实例可以访问控制单元：
+   - 尝试从您的 Home Assistant 主机系统 ping 该 IP 地址。
+   - 检查是否有防火墙或网络分段阻止通信。
+4. 确认端口 **502** 可访问：
+   - 检查您的路由器和防火墙设置。
+5. 确保没有其他设备或软件已在同一 Modbus 连接上与控制单元通信。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "实体显示为不可用" %}
 
-This integration follows standard integration removal. No extra steps are required.
+**症状：**所有实体显示为“不可用”
+
+设置成功后，实体已出现但显示不可用状态。
+
+这表示该集成最初成功连接，但现在无法与控制单元通信。
+
+1. 检查控制单元是否仍然通电。
+2. 验证 Home Assistant 与控制单元之间的网络连接。
+3. 检查控制单元的 IP 地址是否已更改（DHCP）：
+   - 考虑在路由器中为控制单元设置静态 IP 地址。
+   - 如果 IP 地址已更改，请使用新地址移除并重新添加该集成。
+4. 如果通信问题持续存在，请重启 Saunum Leil 控制单元。
+
+{% enddetails %}
+
+## 移除该集成
+
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

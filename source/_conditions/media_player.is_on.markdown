@@ -1,46 +1,46 @@
 ---
-title: "Media player is on"
+title: "媒体播放器已开启"
 condition: media_player.is_on
 domain: media_player
-description: "Tests if one or more media players are on."
+description: "测试一个或多个媒体播放器是否已开启。"
 related_conditions:
   - media_player.is_off
   - media_player.is_playing
 ---
 
-The **Media player is on** condition passes when the selected media player is turned on. Use it when an automation should continue only if the device is powered and ready.
+当所选媒体播放器已开启时，**媒体播放器已开启**条件通过。当自动化应仅在设备已通电并就绪时才继续运行时，可使用此条件。
 
-Use **Media player is on** to send follow-up commands only to active devices, to decide whether a room is in use, or to guard actions that only make sense when a TV, speaker, or receiver is already on.
+使用**媒体播放器已开启**可以仅向处于活动状态的设备发送后续命令、判断某个房间是否正在使用，或保护那些仅在电视、扬声器或接收器已开启时才有意义的动作。
 
 {% include conditions/ui_header.md %}
 
-To use **Media player is on** in an automation:
+要在自动化中使用**媒体播放器已开启**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the media player you want to evaluate. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Media player is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Any**.
-7. Under **For at least**, enter how long the media player must stay on before the condition passes. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择要评估的媒体播放器。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择**媒体播放器已开启**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认为**任意**。
+7. 在**至少持续**下，输入媒体播放器必须保持开启多长时间条件才通过。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - **Any**: Passes if at least one targeted media player is on (default).
-    - **All**: Passes only when every targeted media player is on.
+    - **任意**：只要至少一个目标媒体播放器已开启即通过（默认）。
+    - **全部**：仅当所有目标媒体播放器都已开启时才通过。
 For at least:
-  description: How long the media player must stay on before the condition passes. The default is `0` (passes immediately).
+  description: 媒体播放器必须保持开启多长时间条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `media_player.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `media_player.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -49,9 +49,9 @@ condition: |
     entity_id: media_player.receiver
 {% endexample %}
 
-This passes when the receiver is on.
+当接收器已开启时，此条件通过。
 
-To require all targeted media players to stay on for 1 minute:
+若要求所有目标媒体播放器保持开启 1 分钟：
 
 {% example %}
 condition: |
@@ -63,20 +63,20 @@ condition: |
     for: "00:01:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how results combine:
+    当目标为多个媒体播放器时，控制结果如何组合：
 
-    - `any` (**Any** in the UI, default): passes if at least one targeted media player is on.
-    - `all` (**All** in the UI): passes only when every targeted media player is on.
+    - `any`（界面中的**任意**，默认）：只要至少一个目标媒体播放器已开启即通过。
+    - `all`（界面中的**全部**）：仅当所有目标媒体播放器都已开启时才通过。
   required: false
   type: string
   default: any
 for:
-  description: How long the media player must stay on before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 媒体播放器必须保持开启多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -86,26 +86,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- This condition checks whether the device is on, even if nothing is playing yet.
+- 此条件检查设备是否已开启，即使尚未播放任何内容。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- If you need to make sure playback has actually started, use [Media player is playing](/conditions/media_player.is_playing/) instead.
+- 如果你需要确保播放确实已开始，请改用[媒体播放器正在播放](/conditions/media_player.is_playing/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only set the source when the receiver is already on
+### 自动化：仅在接收器已开启时设置音源
 
-When you press a dashboard button, change the receiver source only if it is already on.
+当你按下仪表盘按钮时，仅在接收器已开启的情况下更改其音源。
 
-- **Trigger**: State changed
-  - **Entity**: Receiver source button helper
-- **Condition**: Media player is on
-  - **Target**: Receiver
-- **Action**: Select media player source
-  - **Target**: Receiver
+- **触发器**：状态改变
+  - **实体**：接收器音源按钮辅助元素
+- **条件**：媒体播放器已开启
+  - **目标**：接收器
+- **动作**：选择媒体播放器音源
+  - **目标**：接收器
 
 {% details "YAML example for setting a source only when the receiver is on" %}
 
@@ -129,17 +129,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start a movie scene only when all room devices are on
+### 自动化：仅在房间内所有设备已开启时启动电影场景
 
-When the movie scene button is pressed, close the blinds only if every targeted media player in the room is already on.
+当电影场景按钮被按下时，仅当房间内每个目标媒体播放器都已开启时才关闭窗帘。
 
-- **Trigger**: State changed
-  - **Entity**: Movie scene button helper
-- **Condition**: Media player is on
-  - **Target**: Media room
-  - **Condition passes if**: All
-- **Action**: Close cover
-  - **Target**: Media room blinds
+- **触发器**：状态改变
+  - **实体**：电影场景按钮辅助元素
+- **条件**：媒体播放器已开启
+  - **目标**：媒体室
+  - **条件通过条件**：全部
+- **动作**：关闭窗帘
+  - **目标**：媒体室窗帘
 
 {% details "YAML example for starting a scene only when room devices are on" %}
 

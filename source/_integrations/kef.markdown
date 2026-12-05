@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate KEF Speakers into Home Assistant.
+description: 将 KEF 音箱集成到 Home Assistant 的说明。
 ha_release: 0.104
 ha_domain: kef
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **KEF** {% term integration %} allows you to control the KEF LS50 Wireless and [KEF LSX](https://international.kef.com/products/lsx) speakers from Home Assistant.
+**KEF** {% term integration %} 集成允许您在 Home Assistant 中控制 KEF LS50 Wireless 和 [KEF LSX](https://international.kef.com/products/lsx) 音箱。
 
-Supported devices:
+支持的设备：
 
 - KEF LS50 Wireless
 - KEF LSX
 
-## Configuration
+## 配置
 
-To add KEF Speakers to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 KEF 音箱添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,50 +29,50 @@ media_player:
 
 {% configuration %}
 host:
-  description: "IP address of the device. Example: 192.168.1.32"
+  description: "设备的 IP 地址。例如：192.168.1.32"
   required: true
   type: string
 type:
-  description: The speaker type, either `LS50` or `LSX`.
+  description: 音箱类型，`LS50` 或 `LSX`。
   required: true
   type: string
 name:
-  description: The name of the device
+  description: 设备的名称
   required: false
   default: KEF
   type: string
 port:
-  description: The port of the device
+  description: 设备的端口
   required: false
   default: 50001
   type: integer
 maximum_volume:
-  description: Maximum volume allowed. Number between 0 and 1.
+  description: 允许的最大音量。0 到 1 之间的数字。
   required: false
   default: 0.5
   type: float
 volume_step:
-  description: Volume step when increasing volume.
+  description: 增大音量时的音量步长。
   required: false
   default: 0.05
   type: float
 inverse_speaker_mode:
-  description: Switch channels from L/R to R/L.
+  description: 将声道从 L/R 切换为 R/L。
   required: false
   default: false
   type: boolean
 standby_time:
-  description: The speakers automatically turn to standby mode after either `20` or `60` minutes. Leave out for the speaker to never go into standby mode.
+  description: 音箱会在 `20` 或 `60` 分钟后自动进入待机模式。若不设置，音箱将永远不会进入待机模式。
   required: false
   type: integer
 supports_on:
-  description: LS50 Wireless with a serial number below LS50W13074K24L/R2G do not support turning on the speakers over the network. Set this to false if you have an older model.
+  description: 序列号低于 LS50W13074K24L/R2G 的 LS50 Wireless 不支持通过网络开启音箱。如果您的型号较旧，请将此项设置为 false。
   default: true
   required: false
   type: boolean
 {% endconfiguration %}
 
-## Advanced - configuration example
+## 高级 - 配置示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -85,14 +85,14 @@ media_player:
    volume_step: 0.05
 ```
 
-Just like in the KEF Control app, you can change the digital signal processing (DSP) settings of the speaker. The speaker's DSP settings update automatically every hour and after each action.
-To refresh them manually, use the [Update DSP](/actions/kef.update_dsp/) action.
+与 KEF Control 应用一样，您可以更改音箱的数字信号处理（DSP）设置。音箱的 DSP 设置每小时以及每次操作后都会自动更新。
+要手动刷新它们，请使用 [Update DSP](/actions/kef.update_dsp/) 动作。
 
 {% include integrations/actions.md %}
 
-## Notes
+## 注意事项
 
-- The LS50 Wireless was tested with the latest firmware of 19-11-2019: `p6.3001902221.105039422` and older firmware: `p6.2101809171.105039422`
-- The LSX Wireless was tested with the latest firmware of 10-10-2019 v4.1: `p20.4101909240.105243`
+- LS50 Wireless 已使用 2019 年 11 月 19 日的最新固件 `p6.3001902221.105039422` 以及更早的固件 `p6.2101809171.105039422` 进行了测试
+- LSX Wireless 已使用 2019 年 10 月 10 日的最新固件 v4.1：`p20.4101909240.105243` 进行了测试
 
 [KEF Speakers]: /integrations/kef/

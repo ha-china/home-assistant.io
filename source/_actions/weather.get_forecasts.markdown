@@ -1,38 +1,38 @@
 ---
-title: "Get weather forecasts"
+title: "获取天气预报"
 action: weather.get_forecasts
 domain: weather
 response: required
-description: "Retrieves the forecasts from one or more weather entities."
+description: "从一个或多个天气实体中检索预报。"
 ---
 
-Use this action to retrieve the forecast from one or more weather entities, for example to read out tomorrow's weather or to drive an automation based on the chance of rain.
+使用此动作（action）从一个或多个天气实体中检索预报，例如读取明天的天气，或根据降雨概率驱动自动化（automation）。
 
 {% include actions/ui_header.md %}
 
-To get weather forecasts from an automation or a script:
+要从自动化或脚本中获取天气预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the weather entity you want to read. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Get weather forecasts**.
-7. Select the **Forecast type** to retrieve.
-8. In the **Response variable** field, enter a name to store the forecast data in. Choose a short, descriptive name that reflects what it holds, such as `berlin_forecast`. You'll use this name to read the forecast in later steps.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要读取的天气实体。您也可以选择一个区域（area）、设备（device）或标签（label）。
+6. 在该目标显示的动作中，选择 **Get weather forecasts**。
+7. 选择要检索的 **Forecast type**。
+8. 在 **Response variable** 字段中，输入一个用于存储预报数据的名称。请选择一个简短且能反映其内容的描述性名称，例如 `berlin_forecast`。您将在后续步骤中使用此名称来读取预报。
+9. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Forecast type:
-  description: The scope of the forecast to retrieve. One of daily, hourly, or twice daily. When not set, defaults to daily.
+  description: 要检索的预报范围。可选 daily、hourly 或 twice daily。未设置时默认为 daily。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `weather.get_forecasts`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作称为 `weather.get_forecasts`。将结果存储在响应变量（response variable）中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -46,43 +46,43 @@ action: |
   response_variable: weather_forecast
 {% endexample %}
 
-This returns the hourly forecast for both weather entities.
+这将返回两个天气实体的小时预报。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 type:
-  description: The scope of the forecast to retrieve. One of `daily`, `hourly`, or `twice_daily`.
+  description: 要检索的预报范围。可选 `daily`、`hourly` 或 `twice_daily`。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is keyed by each weather entity you targeted, with a `forecast` list. Each entry in the list describes the forecasted conditions at a given point in time and includes the following fields:
+响应以您指定的每个天气实体为键，包含一个 `forecast` 列表。列表中的每一项描述某一给定时间点的预报状况，并包含以下字段：
 
-- `datetime`: The time of the forecasted conditions.
-- `is_daytime`: Whether the forecast period is during the day. Only set for `twice_daily` forecasts.
-- `condition`: The weather condition.
-- `apparent_temperature`: The apparent (feels-like) temperature, in the unit indicated by the `temperature_unit` state attribute.
-- `temperature`: The temperature, in the unit indicated by the `temperature_unit` state attribute. When `templow` is also provided, this is the higher temperature.
-- `templow`: The lower temperature, in the unit indicated by the `temperature_unit` state attribute.
-- `dew_point`: The dew point temperature, in the unit indicated by the `temperature_unit` state attribute.
-- `humidity`: The relative humidity, in percent.
-- `cloud_coverage`: The cloud coverage, in percent.
-- `precipitation`: The precipitation amount, in the unit indicated by the `precipitation_unit` state attribute.
-- `precipitation_probability`: The probability of precipitation, in percent.
-- `pressure`: The air pressure, in the unit indicated by the `pressure_unit` state attribute.
-- `uv_index`: The UV index.
-- `wind_bearing`: The wind bearing, as an azimuth angle in degrees or a cardinal direction.
-- `wind_gust_speed`: The wind gust speed, in the unit indicated by the `wind_speed_unit` state attribute.
-- `wind_speed`: The wind speed, in the unit indicated by the `wind_speed_unit` state attribute.
+- `datetime`: 预报状况的时间。
+- `is_daytime`: 预报时段是否在白天。仅对 `twice_daily` 预报设置。
+- `condition`: 天气状况。
+- `apparent_temperature`: 体感温度，单位由 `temperature_unit` 状态属性指示。
+- `temperature`: 温度，单位由 `temperature_unit` 状态属性指示。当同时提供 `templow` 时，这是较高的温度。
+- `templow`: 较低的温度，单位由 `temperature_unit` 状态属性指示。
+- `dew_point`: 露点温度，单位由 `temperature_unit` 状态属性指示。
+- `humidity`: 相对湿度，以百分比表示。
+- `cloud_coverage`: 云量，以百分比表示。
+- `precipitation`: 降水量，单位由 `precipitation_unit` 状态属性指示。
+- `precipitation_probability`: 降水概率，以百分比表示。
+- `pressure`: 气压，单位由 `pressure_unit` 状态属性指示。
+- `uv_index`: 紫外线指数。
+- `wind_bearing`: 风向，以方位角（度）或基本方位表示。
+- `wind_gust_speed`: 阵风风速，单位由 `wind_speed_unit` 状态属性指示。
+- `wind_speed`: 风速，单位由 `wind_speed_unit` 状态属性指示。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 weather.home:
@@ -113,10 +113,10 @@ weather.toronto_forecast:
       precipitation_probability: 40
 ```
 
-## Good to know
+## 需要了解的信息
 
-- A weather entity may not provide every field. Fields that aren't available are omitted from the forecast.
-- A weather entity only supports the forecast types it provides, such as daily, hourly, or twice daily. Make sure the entity supports the type you request.
+- 天气实体可能不会提供所有字段。不可用的字段将从预报中省略。
+- 天气实体仅支持其提供的预报类型，例如 daily、hourly 或 twice daily。请确保实体支持您请求的类型。
 
 {% include actions/try_it.md %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Test state attribute: is_state_attr"
+title: "测试状态属性：is_state_attr"
 function_name: "is_state_attr"
-description: "Tests if a specific attribute of an entity has a given value."
+description: "测试实体（entity）的特定属性是否具有给定值。"
 available_as:
   - function
   - test
@@ -16,9 +16,9 @@ related_functions:
   - has_value
 ---
 
-The `is_state_attr` template function checks whether a specific attribute of an {% term entity %} matches a given value. It returns `true` or `false`. This is the attribute equivalent of [`is_state`](/template-functions/is_state/), which checks the main state.
+`is_state_attr` 模板函数检查 {% term entity %} 的特定属性是否与给定值匹配。它返回 `true` 或 `false`。这是 [`is_state`](/template-functions/is_state/) 的属性版本，后者检查主状态。
 
-You'll use this when you need to make decisions based on an entity's attributes rather than its main state. For example, checking if a light's color mode is set to `color_temp`, if a media player's source is a specific input, or if a {% term device %}'s battery level is at a certain value. Like [`is_state`](/template-functions/is_state/), it safely returns `false` if the entity doesn't exist.
+当你需要根据实体（entity）的属性而不是其主状态做出决策时，就会用到它。例如，检查灯的颜色模式是否设置为 `color_temp`、媒体播放器的源是否为特定输入，或 {% term device %} 的电量是否处于某个值。与 [`is_state`](/template-functions/is_state/) 一样，如果实体不存在，它会安全地返回 `false`。
 
 {% include template_functions/usage.md %}
 
@@ -46,41 +46,41 @@ is_state_attr(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以将以下参数提供给此函数。
 
 {% function_parameters %}
 entity_id:
-  description: The entity ID to check.
+  description: 要检查的实体 ID。
   required: true
   type: string
 attribute:
-  description: The name of the attribute to test.
+  description: 要测试的属性的名称。
   required: true
   type: string
 value:
-  description: The value to compare the attribute against.
+  description: 用于与该属性比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
 {% tip %}
 
-To find the exact attribute names and values for an entity, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and select the entity.
+要查找实体的确切属性名称和值，请转到 {% my tools_states title="**Settings** > **Tools** > **States**" %} 并选择该实体。
 
 {% endtip %}
 
-## Good to know
+## 须知
 
-- Returns `false` (not an error) when the entity or attribute does not exist.
-- The comparison is type-strict. `is_state_attr("light.x", "brightness", "255")` is `false` when the attribute is the integer `255`.
+- 当实体或属性不存在时，返回 `false`（而不是错误）。
+- 比较是类型严格的。当属性是整数 `255` 时，`is_state_attr("light.x", "brightness", "255")` 为 `false`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if a media player is playing from a specific source
+### 检查媒体播放器是否正在从特定源播放
 
 {% example %}
 template: '{{ is_state_attr("media_player.tv", "source", "HDMI 1") }}'
@@ -88,9 +88,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Use in an {% term automation %} {% term condition %}
+### 在 {% term automation %} {% term condition %} 中使用
 
-Only proceed if the climate system is in heating mode.
+仅当温控系统处于制热模式时才继续。
 
 {% example %}
 automation: |

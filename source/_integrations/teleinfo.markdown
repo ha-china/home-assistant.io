@@ -1,135 +1,135 @@
 ---
-description: Read electricity consumption data from French Linky smart meters using the Télé-Information Client (TIC) protocol.
+description: 使用 Télé-Information Client (TIC) 协议读取法国 Linky 智能电表的用电数据。
 ha_release: 2026.5
 ha_domain: teleinfo
 ---
 
-The **Teleinfo** {% term integration %} reads data from the French electricity metering system known as Télé-Information Client (TIC). This protocol is used by Linky smart meters and older electronic meters deployed by [Enedis](https://www.enedis.fr/), the French electricity distribution network operator.
+**Teleinfo** {% term integration %} 集成从法国称为 Télé-Information Client (TIC) 的电力计量系统读取数据。该协议被 Linky 智能电表以及由法国电网配电运营商 [Enedis](https://www.enedis.fr/) 部署的较旧电子电表所使用。
 
-By connecting a Teleinfo USB adapter to your meter's TIC output, you can monitor real-time electricity consumption data directly in Home Assistant. This includes energy indexes for each tariff period, apparent power, instantaneous current, and tariff information. All data is read locally from the serial port, with no cloud dependency.
+通过将 Teleinfo USB 适配器连接到电表的 TIC 输出端口，您可以直接在 Home Assistant 中监控实时用电数据。这包括每个电价时段的电能指数、视在功率、瞬时电流以及电价信息。所有数据均从串口本地读取，不依赖云端。
 
-## Supported devices
+## 支持的设备
 
-### Meters
+### 电表
 
-- Linky smart meters (deployed by Enedis in France) with the TIC output enabled in historique mode
-- Older electronic meters with TIC output (pre-Linky) in historique mode
+- 启用了 TIC 输出并处于 historique 模式的 Linky 智能电表（由 Enedis 在法国部署）
+- 带有 TIC 输出的较旧电子电表（Linky 之前），处于 historique 模式
 
-### USB adapters
+### USB 适配器
 
-The integration auto-discovers the following USB adapters:
+该集成会自动发现以下 USB 适配器：
 
-- **FTDI FT2232** (USB VID:PID `0403:6015`): GCE Electronics Teleinfo USB, Cartelectronic
-- **Silicon Labs CP2102** (USB VID:PID `10C4:EA60`): Various Teleinfo USB dongles
+- **FTDI FT2232**（USB VID:PID `0403:6015`）：GCE Electronics Teleinfo USB、Cartelectronic
+- **Silicon Labs CP2102**（USB VID:PID `10C4:EA60`）：各种 Teleinfo USB 适配器
 
-You can also manually configure any serial adapter connected to the meter's TIC output.
+您也可以手动配置连接到电表 TIC 输出端口的任何串口适配器。
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, make sure you have the following:
+在设置此集成之前，请确保您具备以下条件：
 
-1. A Linky meter (or compatible electronic meter) with the TIC output enabled and set to historique mode. The newer standard mode is not supported. If your meter is in standard mode, you can ask Enedis to switch it back to historique mode.
-2. A Teleinfo USB adapter connected to the meter's TIC terminals (I1 and I2).
-3. The USB adapter plugged into your Home Assistant host.
+1. 一台启用了 TIC 输出并设置为 historique 模式的 Linky 电表（或兼容的电子电表）。不支持较新的 standard 模式。如果您的电表处于 standard 模式，可以请求 Enedis 将其切换回 historique 模式。
+2. 一个连接到电表 TIC 端子（I1 和 I2）的 Teleinfo USB 适配器。
+3. USB 适配器已插入您的 Home Assistant 主机。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Serial port:
-    description: "The path to the serial port connected to the Teleinfo USB adapter (for example, `/dev/ttyUSB0` or a `/dev/serial/by-id/` path)."
+    description: "连接到 Teleinfo USB 适配器的串口路径（例如 `/dev/ttyUSB0` 或 `/dev/serial/by-id/` 路径）。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Teleinfo** integration provides the following {% term entities %}.
+**Teleinfo** 集成提供以下 {% term entities %} 实体。
 
-### Sensors
+### 传感器
 
-The sensors created depend on your electricity contract type. The integration automatically detects your contract and creates only the relevant sensors.
+创建的传感器取决于您的用电合同类型。该集成会自动检测您的合同，并仅创建相关的传感器。
 
-#### Common sensors (all contracts)
+#### 通用传感器（所有合同）
 
-- **Apparent power** (`PAPP`)
-  - **Description**: Instantaneous apparent power (VA).
-  - **Device class**: `apparent_power`
+- **视在功率**（`PAPP`）
+  - **描述**：瞬时视在功率（VA）。
+  - **设备类别**：`apparent_power`
 
-- **Instantaneous current** (`IINST`)
-  - **Description**: Instantaneous current draw (A). [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-  - **Device class**: `current`
+- **瞬时电流**（`IINST`）
+  - **描述**：瞬时电流（A）。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **设备类别**：`current`
 
-- **Current tariff period** (`PTEC`)
-  - **Description**: The active tariff period code.
+- **当前电价时段**（`PTEC`）
+  - **描述**：当前生效的电价时段代码。
 
-#### Base contract
+#### Base 合同
 
-- **Base index** (`BASE`)
-  - **Description**: Total energy index (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **Base 指数**（`BASE`）
+  - **描述**：总电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-#### HC (Heures Creuses) contract
+#### HC（Heures Creuses，低谷时段）合同
 
-- **Off-peak index** (`HCHC`)
-  - **Description**: Energy index for off-peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **低谷时段指数**（`HCHC`）
+  - **描述**：低谷时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Peak index** (`HCHP`)
-  - **Description**: Energy index for peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **高峰时段指数**（`HCHP`）
+  - **描述**：高峰时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-#### EJP contract
+#### EJP 合同
 
-- **Normal hours index** (`EJPHN`)
-  - **Description**: Energy index for normal hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **正常时段指数**（`EJPHN`）
+  - **描述**：正常时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Peak mobile hours index** (`EJPHPM`)
-  - **Description**: Energy index for peak mobile hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **高峰移动时段指数**（`EJPHPM`）
+  - **描述**：高峰移动时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **EJP warning** (`PEJP`)
-  - **Description**: Minutes before the next EJP peak period. Disabled by default.
-  - **Device class**: `duration`
+- **EJP 预警**（`PEJP`）
+  - **描述**：距离下一个 EJP 高峰时段的分钟数。默认禁用。
+  - **设备类别**：`duration`
 
-#### Tempo (BBR) contract
+#### Tempo (BBR) 合同
 
-- **Blue day off-peak index** (`BBRHCJB`)
-  - **Description**: Energy index for blue day off-peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **蓝色日低谷指数**（`BBRHCJB`）
+  - **描述**：蓝色日低谷时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Blue day peak index** (`BBRHPJB`)
-  - **Description**: Energy index for blue day peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **蓝色日高峰指数**（`BBRHPJB`）
+  - **描述**：蓝色日高峰时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **White day off-peak index** (`BBRHCJW`)
-  - **Description**: Energy index for white day off-peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **白色日低谷指数**（`BBRHCJW`）
+  - **描述**：白色日低谷时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **White day peak index** (`BBRHPJW`)
-  - **Description**: Energy index for white day peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **白色日高峰指数**（`BBRHPJW`）
+  - **描述**：白色日高峰时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Red day off-peak index** (`BBRHCJR`)
-  - **Description**: Energy index for red day off-peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **红色日低谷指数**（`BBRHCJR`）
+  - **描述**：红色日低谷时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Red day peak index** (`BBRHPJR`)
-  - **Description**: Energy index for red day peak hours (Wh). Total increasing counter.
-  - **Device class**: `energy`
+- **红色日高峰指数**（`BBRHPJR`）
+  - **描述**：红色日高峰时段的电能指数（Wh）。总量递增计数器。
+  - **设备类别**：`energy`
 
-- **Tomorrow color** (`DEMAIN`)
-  - **Description**: The Tempo color for the next day. Disabled by default.
+- **明日颜色**（`DEMAIN`）
+  - **描述**：次日的 Tempo 颜色。默认禁用。
 
-## Examples
+## 示例
 
-### Energy dashboard
+### 能源仪表盘
 
-You can add the energy index sensors to the energy dashboard to track your electricity consumption over time:
+您可以将电能指数传感器添加到能源仪表盘中，以跟踪您随时间变化的用电量：
 
-1. Go to {% my energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Under **Electricity grid** > **Consumption**, select **Add consumption**.
-3. Select the appropriate index sensors based on your tariff. For the Tempo tariff, add all six index sensors (blue, white, and red day peak and off-peak).
+1. 前往 {% my energy title="**设置** > **仪表盘** > **能源**" %}。
+2. 在**电网** > **用电量**下，选择**添加用电量**。
+3. 根据您的电价选择相应的指数传感器。对于 Tempo 电价，请添加全部六个指数传感器（蓝色、白色和红色日的高峰和低谷）。
 
-### Automation: high power alert
+### 自动化：高功率警报
 
 ```yaml
 - alias: "High power consumption alert"
@@ -146,7 +146,7 @@ You can add the energy index sensors to the energy dashboard to track your elect
         message: "Apparent power is above 6000 VA"
 ```
 
-### Automation: tomorrow's Tempo color
+### 自动化：明日 Tempo 颜色
 
 ```yaml
 - alias: "Notify tomorrow's Tempo color"
@@ -172,51 +172,51 @@ You can add the energy index sensors to the energy dashboard to track your elect
           ) }} day
 ```
 
-## Data updates
+## 数据更新
 
-The **Teleinfo** integration {% term polling polls %} data from the serial port every 10 seconds. Each poll opens the serial port at 1200 baud (historique mode), reads a complete Teleinfo frame, and decodes the label-value pairs using the `pyteleinfo` library.
+**Teleinfo** 集成每 10 秒从串口 {% term polling 轮询 %} 一次数据。每次轮询会以 1200 波特率（historique 模式）打开串口，读取一个完整的 Teleinfo 帧，并使用 `pyteleinfo` 库解码标签-值对。
 
-If no data is received or the frame is incomplete within the 10-second timeout, the entities become unavailable until the next successful read.
+如果在 10 秒超时内未收到数据或帧不完整，实体将变为不可用状态，直到下一次成功读取。
 
-## Known limitations
+## 已知限制
 
-### Historique mode only
- 
-Only the legacy 1200 baud historique TIC mode is supported. The newer "standard" mode (9600 baud) available on some Linky meters is not yet implemented.
+### 仅支持 historique 模式
 
-### Single-phase only
+仅支持旧版 1200 波特率的 historique TIC 模式。某些 Linky 电表上提供的较新 "standard" 模式（9600 波特率）尚未实现。
 
-The integration reads single-phase Teleinfo labels. Three-phase installations are not supported.
+### 仅支持单相
 
-## Troubleshooting
+该集成读取单相 Teleinfo 标签。不支持三相安装。
 
-### Serial port not found
+## 故障排除
 
-- Make sure the USB adapter is plugged in. You can verify by checking for `/dev/ttyUSB*` or `/dev/serial/by-id/` devices.
-- If you are using Home Assistant OS, the device should be automatically passed through. For container installations, make sure the device is mapped (for example, `--device=/dev/ttyUSB0`).
+### 找不到串口
 
-### Permission denied on serial port
+- 确保 USB 适配器已插入。您可以通过检查 `/dev/ttyUSB*` 或 `/dev/serial/by-id/` 设备来验证。
+- 如果您使用的是 Home Assistant OS，设备应会自动透传。对于容器安装，请确保已映射设备（例如 `--device=/dev/ttyUSB0`）。
 
-- The user running Home Assistant needs read access to the serial device.
-- On Linux, add the user to the `dialout` group: `sudo usermod -aG dialout homeassistant`.
-- Restart Home Assistant after changing group membership.
+### 串口权限被拒绝
 
-### Timeout waiting for Teleinfo data
+- 运行 Home Assistant 的用户需要对串口设备的读取权限。
+- 在 Linux 上，将该用户添加到 `dialout` 组：`sudo usermod -aG dialout homeassistant`。
+- 更改组成员身份后重启 Home Assistant。
 
-- Make sure the meter's TIC output is enabled (contact Enedis if needed).
-- Check the wiring between the meter's I1/I2 terminals and the USB adapter.
-- If your adapter has a mode switch, verify it is set to historique mode (1200 baud).
+### 等待 Teleinfo 数据超时
 
-### "Failed to decode Teleinfo frame" error
+- 确保电表的 TIC 输出已启用（如有需要请联系 Enedis）。
+- 检查电表 I1/I2 端子与 USB 适配器之间的接线。
+- 如果您的适配器有模式开关，请确认其设置为 historique 模式（1200 波特率）。
 
-This typically indicates corrupted data on the serial line. Check for electrical interference or loose connections, and try using a shorter cable between the meter and the adapter.
+### “无法解码 Teleinfo 帧”错误
 
-### USB device not auto-detected
+这通常表示串行线路上的数据已损坏。请检查是否存在电磁干扰或连接松动，并尝试使用电表与适配器之间更短的电缆。
 
-Only FTDI FT2232 (`0403:6015`) and Silicon Labs CP2102 (`10C4:EA60`) adapters are auto-discovered. For other adapters, use the manual configuration flow and enter the serial port path directly.
+### USB 设备未被自动检测
 
-## Removing the integration
+只有 FTDI FT2232（`0403:6015`）和 Silicon Labs CP2102（`10C4:EA60`）适配器会被自动发现。对于其他适配器，请使用手动配置流程并直接输入串口路径。
 
-This integration follows standard integration removal.
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,51 +1,51 @@
 ---
-title: "Battery no longer low"
+title: "电池电量不再低"
 trigger: battery.no_longer_low
 domain: battery
-description: "Triggers after one or more battery sensors stop reporting a low battery."
+description: "在一个或多个电池传感器停止报告电池电量低之后触发。"
 related_triggers:
   - battery.became_low
 ---
 
-The **Battery no longer low** trigger fires when a battery sensor stops reporting that the battery is low. This happens when batteries are replaced or, for rechargeable devices, when the battery charges back above the low threshold.
+当电池传感器停止报告电池电量低时，**电池电量不再低**触发器就会触发。这种情况发生在更换电池之后，或者对于可充电设备，当电池充电回升到低电量阈值以上时。
 
-Use **Battery no longer low** to confirm that a device is ready to use again after maintenance, resume automations that were paused during a low-battery state, or log when devices return to a healthy battery level.
+使用**电池电量不再低**来确认设备在维护后已可再次使用、恢复在低电量状态下暂停的自动化，或记录设备电池恢复到健康水平的时间。
 
-For an overview of the status of all your battery {% term entities %}, open {% my maintenance title="**Maintenance** dashboard" %}. This dashboard allows you to quickly see which batteries need replacing.
+要查看所有电池{% term entities %}的状态概览，请打开{% my maintenance title="**维护**仪表盘" %}。该仪表盘可让您快速查看哪些电池需要更换。
 
 {% include triggers/ui_header.md %}
 
-To use **Battery no longer low** in an automation:
+要在自动化中使用**电池电量不再低**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your battery-powered device is in (like your hallway or garden). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Battery no longer low**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, enter how long the sensor must remain reporting a normal battery level before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往{% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的电池供电设备所在的区域（例如走廊或花园）。您也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**电池电量不再低**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个传感器作为目标时触发器的行为。
+7. 在**至少持续**下，输入传感器必须保持报告正常电池水平多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple battery sensors are targeted, controls when the trigger fires:
+    当多个电池传感器作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor stops reporting a low battery.
-    - **First**: fires only when the first targeted sensor stops reporting a low battery.
-    - **All**: fires only after every targeted sensor stops reporting a low battery.
+    - **每个**（默认）：每当任何目标传感器停止报告电池电量低时触发。
+    - **第一个**：仅当第一个目标传感器停止报告电池电量低时触发。
+    - **全部**：仅在所有目标传感器都停止报告电池电量低之后触发。
   required: false
   default: Each
 For at least:
-  description: How long the sensor or sensors must remain reporting a normal battery level before the trigger fires. The default is `0` hours, `00` minutes and `00` seconds (fires immediately).
+  description: 传感器必须保持报告正常电池水平多长时间后触发器才会触发。默认为 `0` 小时、`00` 分钟和 `00` 秒（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Battery no longer low** is referred to as `battery.no_longer_low`. A basic example looks like this:
+在 YAML 中，**电池电量不再低**被称为 `battery.no_longer_low`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -54,9 +54,9 @@ trigger: |
     entity_id: binary_sensor.front_door_lock_battery
 {% endexample %}
 
-This fires the moment `binary_sensor.front_door_lock_battery` stops reporting a low battery.
+这会在 `binary_sensor.front_door_lock_battery` 停止报告电池电量低的瞬间触发。
 
-To watch all battery sensors in a room and fire when any of them returns to a normal level:
+要监控房间内的所有电池传感器，并在其中任何一个恢复正常水平时触发：
 
 {% example %}
 trigger: |
@@ -65,22 +65,22 @@ trigger: |
     area_id: living_room
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple battery sensors are targeted, controls when the trigger fires:
+    当多个电池传感器作为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted sensor stops reporting a low battery.
-    - `first`: fires only when the first targeted sensor stops reporting a low battery.
-    - `all`: fires only after every targeted sensor stops reporting a low battery.
+    - `each`：每当任何目标传感器停止报告电池电量低时触发。
+    - `first`：仅当第一个目标传感器停止报告电池电量低时触发。
+    - `all`：仅在所有目标传感器都停止报告电池电量低之后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the sensor or sensors must remain reporting a normal battery level before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    传感器必须保持报告正常电池水平多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,25 +90,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- Use a binary sensor entity with the battery device class.
-- What counts as "low" depends on the device and its integration. The battery binary sensor is controlled by the device or its integration, not by Home Assistant.
-- For battery percentage sensors, use [Battery level crossed threshold](/triggers/battery.level_crossed_threshold/) instead.
-- Use this trigger together with [Battery became low](/triggers/battery.became_low/) to build a complete low-battery workflow: alert when a device goes low, and confirm or log when it is healthy again.
+- 使用带有电池设备类别的二进制传感器实体。
+- 何为"低"取决于设备及其集成。电池二进制传感器由设备或其集成控制，而不是由 Home Assistant 控制。
+- 对于电池百分比传感器，请改用[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)。
+- 将此触发器与[电池电量变为低](/triggers/battery.became_low/)结合使用，可构建完整的低电量工作流程：在设备电量变低时发出警报，并在恢复正常时进行确认或记录。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: log when a device battery is healthy again
+### 自动化：记录设备电池恢复健康的时间
 
-After you replace batteries or recharge a device, it can be useful to know that the sensor is back to normal. This automation sends a notification when a front door lock battery stops reporting low, confirming the replacement worked.
+更换电池或为设备充电后，了解传感器已恢复正常会很有用。当前门锁电池停止报告电量低时，此自动化会发送通知，确认更换成功。
 
-- **Trigger**: Battery no longer low
-  - **Target**: Front door lock battery entity
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：电池电量不再低
+  - **目标**：前门锁电池实体
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a battery recovery notification" %}
 

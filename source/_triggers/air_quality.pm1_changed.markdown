@@ -1,15 +1,15 @@
 ---
-title: "PM1 level changed"
+title: "PM1 水平变化"
 trigger: air_quality.pm1_changed
 domain: air_quality
-description: "Triggers when one or more PM1 levels change."
+description: "当一个或多个 PM1 水平发生变化时触发。"
 related_triggers:
   - air_quality.pm1_crossed_threshold
 ---
 
-The **PM1 level changed** trigger fires after the PM1 (particulate matter 1 micrometer or smaller) reading on one or more air quality sensors changes. PM1 particles are ultrafine and originate from combustion, vehicle exhaust, and industrial emissions. Because of their tiny size, they penetrate deep into the lungs and bloodstream. Cooking on a gas stove, nearby traffic, or a wildfire miles away all push PM1 levels up inside your home.
+**PM1 水平变化**触发器在一个或多个空气质量传感器的 PM1（直径 1 微米或更小的颗粒物）读数发生变化后触发。PM1 颗粒属于超细颗粒，来源于燃烧、机动车尾气和工业排放。由于其体积极小，它们可以深入渗透到肺部和血液中。在燃气灶上做饭、附近的交通，甚至数英里外的野火，都会使您家中的 PM1 水平升高。
 
-Imagine your nursery air purifier ramping up the moment particle levels shift, keeping the air as clean as possible for little ones without you doing anything. Use this trigger to start an air purifier, adjust HVAC filtration, or log particle count changes. Use the threshold type to filter which changes matter to your automation.
+想象一下，当颗粒物水平发生变化时，您婴儿房的空气净化器立即加速运转，无需您做任何事情，就能为小宝宝保持尽可能清洁的空气。使用此触发器来启动空气净化器、调节 HVAC 过滤，或记录颗粒物数量的变化。使用阈值类型来筛选哪些变化对您的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Imagine your nursery air purifier ramping up the moment particle levels shift, k
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm1_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm1_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,36 +40,36 @@ trigger: |
         number: 5
 {% endexample %}
 
-This fires whenever the living room PM1 sensor reading changes to a value above 5 μg/m³. To fire on any change, use `type: any` and leave out `value`.
+只要客厅 PM1 传感器的读数变化为高于 5 μg/m³ 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³" %}
 
 {% include triggers/targets.md entity_type="PM1 sensor" example="sensor.living_room_pm1" %}
 
-## Good to know
+## 背景知识
 
-- PM1 particles are the smallest commonly measured particulate matter. They are especially relevant for respiratory health.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when PM1 crosses a specific concentration in one direction, use [PM1 level crossed threshold](/triggers/air_quality.pm1_crossed_threshold/) instead.
-- The threshold is in μg/m³. A sensor that reports PM1 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- PM1 颗粒是常见可测量的颗粒物中最小的，对呼吸系统健康尤为重要。
+- 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 若只想在 PM1 沿某个方向越过特定浓度时作出反应，请改用 [PM1 水平越过阈值](/triggers/air_quality.pm1_crossed_threshold/)。
+- 阈值单位为 μg/m³。以其他单位报告 PM1 的传感器永远不会匹配。如果您使用实体作为阈值，该实体也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: boost the air purifier when PM1 shifts
+### 自动化：当 PM1 变化时提升空气净化器
 
-Ultrafine particles from cooking or traffic drift into every room, and tiny lungs are the most vulnerable. This automation increases your air purifier speed whenever PM1 levels in the nursery change to a value above 5 μg/m³, keeping the air as clean as possible for little ones.
+烹饪或交通产生的超细颗粒会飘散到每个房间，而幼小的肺部最为脆弱。此自动化会在婴儿房的 PM1 水平变化为高于 5 μg/m³ 的值时，提高空气净化器的速度，为小宝宝保持尽可能清洁的空气。
 
-- **Trigger**: PM1 level changed
-  - **Target**: Nursery PM1 sensor
-  - **Threshold type**: Above 5 μg/m³
-- **Action**: Set fan speed
-  - **Target**: Nursery air purifier
-  - **Percentage**: `80`%
+- **触发器**：PM1 水平变化
+  - **目标**：婴儿房 PM1 传感器
+  - **阈值类型**：高于 5 μg/m³
+- **动作**：设置风扇速度
+  - **目标**：婴儿房空气净化器
+  - **百分比**：`80`%
 
 {% details "YAML example for PM1-driven air purifier boost" %}
 

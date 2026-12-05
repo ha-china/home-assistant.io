@@ -1,151 +1,149 @@
 ---
-description: Instructions on how to integrate Palazzetti within Home Assistant.
+description: 如何在 Home Assistant 中集成 Palazzetti 的说明。
 ha_release: 2024.11
 ha_domain: palazzetti
 ---
 
-The **Palazzetti** {% term integration %} integrates pellet stoves manufactured by [Palazzetti](https://palazzettigroup.com/)
-and OEM or rebranded stoves using the same hardware architecture (such as Jøtul, TurboFonte, and others)
-equipped with a [Connection Box](https://palazzettigroup.com/research-and-development/app/).
-It accesses the device's local API. Third-party bridges such as [WPalaControl](https://github.com/Domochip/WPalaControl)
-implement a compatible API and are supported by this integration as well.
+**Palazzetti** {% term integration %} 集成可连接由 [Palazzetti](https://palazzettigroup.com/) 制造的颗粒炉，
+以及使用相同硬件架构的 OEM 或贴牌炉具（如 Jøtul、TurboFonte 等），
+这些设备均配备 [Connection Box](https://palazzettigroup.com/research-and-development/app/)。
+它通过设备的本地 API 进行访问。第三方桥接器（如 [WPalaControl](https://github.com/Domochip/WPalaControl)）
+实现了兼容的 API，同样受此集成支持。
 
-## Supported devices and brands
+## 支持的设备和品牌
 
-This integration supports pellet stoves equipped with a Palazzetti Connection Box, an OEM equivalent, or a compatible bridge (such as WPalaControl). Many manufacturers share this electronic architecture (Fumis controller).
+此集成支持配备 Palazzetti Connection Box、OEM 等效产品或兼容桥接器（如 WPalaControl）的颗粒炉。许多制造商共享这种电子架构（Fumis 控制器）。
 
-Compatible brands and their commercial gateway names include:
+兼容品牌及其商用网关名称包括：
 
-- **Casatelli** (Kit Wi-Fi)
-- **Fonte Flamme** (FFBox / FFBox2)
-- **Godin** (Kit Wi-Fi C-Box)
-- **Invicta** (Kit Wi-Fi C-Box)
-- **Jøtul** (Jøtul Connection Box / CBox)
-- **Palazzetti** (Palazzetti Connection Box)
-- **Royal 1915** (Connection Box)
-- **TurboFonte** (Connection Box / CBox)
-- **WPalaControl** (open-source hardware bridge)
+- **Casatelli**（Kit Wi-Fi）
+- **Fonte Flamme**（FFBox / FFBox2）
+- **Godin**（Kit Wi-Fi C-Box）
+- **Invicta**（Kit Wi-Fi C-Box）
+- **Jøtul**（Jøtul Connection Box / CBox）
+- **Palazzetti**（Palazzetti Connection Box）
+- **Royal 1915**（Connection Box）
+- **TurboFonte**（Connection Box / CBox）
+- **WPalaControl**（开源硬件桥接器）
 
-### Identifying compatible hardware
+### 识别兼容硬件
 
-Compatible Wi-Fi modules connect directly to the stove's serial interface (RJ11/RJ12), communicate over local network HTTP (typically with hostname `connbox` or initial setup Wi-Fi SSID `connboxXXXXX`), and do not require a cloud service.
+兼容的 Wi-Fi 模块直接连接到炉具的串行接口（RJ11/RJ12），通过本地网络 HTTP 通信（通常主机名为 `connbox`，或初始设置的 Wi-Fi SSID 为 `connboxXXXXX`），并且不需要云服务。
 
 {% note %}
-If your stove is equipped with a **Fumis WiRCU** Wi-Fi module (requiring a MAC address and PIN code to connect to the Fumis cloud), use the [Fumis](/integrations/fumis) integration instead.
+如果您的炉具配备的是 **Fumis WiRCU** Wi-Fi 模块（需要 MAC 地址和 PIN 码才能连接到 Fumis 云），请改用 [Fumis](/integrations/fumis) 集成。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-- You need the Connection Box bridge or WPalaControl to be added to a network accessible to Home Assistant.
-- You either need to:
-  - know the IP address or hostname of the Connection Box or WPalaControl on the network.
-  - or configure the Connection Box or WPalaControl with DHCP on the same network as Home Assistant.
+- 您需要将 Connection Box 桥接器或 WPalaControl 添加到 Home Assistant 可访问的网络中。
+- 您需要：
+  - 知道 Connection Box 或 WPalaControl 在网络中的 IP 地址或主机名。
+  - 或者将 Connection Box 或 WPalaControl 配置为与 Home Assistant 在同一网络中使用 DHCP。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your Connection Box. You can find it in your router or in the Palazzetti app under **Settings** > **Diagnostic information** > **Ethernet** or **Wifi**."
+  description: "您的 Connection Box 的 IP 地址或主机名。您可以在路由器中找到它，或在 Palazzetti 应用中的 **Settings** > **Diagnostic information** > **Ethernet** 或 **Wifi** 下找到。"
   required: true
   type: string
 {% endconfiguration_basic %}
 
-## Climate
+## 气候
 
-The Palazzetti integration offers a climate entity that allows you to read the
-room temperature, start and stop the stove, set the target temperature, and set
-the fan speed.
+Palazzetti 集成提供了一个气候实体（entity），可用于读取室温、启动和停止炉具、设置目标温度以及设置风扇速度。
 
-### Integration actions
+### 集成动作
 
-This integration supports the following actions (see [Climate](/integrations/climate/)).
+此集成支持以下动作（参见 [Climate](/integrations/climate/)）。
 
 - [`set_temperature`](/integrations/climate/#action-set-temperature)
 - [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
-  - `heat` for heating mode
-  - `off` to turn the stove off
+  - `heat` 为加热模式
+  - `off` 为关闭炉具
 - [`set_fan_mode`](/integrations/climate/#action-set-fan-mode)
-  - `0` to `5` increasing fan speeds
-  - `High` the highest available fan speed
-  - `Auto` let the stove set the optimal fan speed
+  - `0` 到 `5`，风扇速度逐渐增加
+  - `High` 为最高可用风扇速度
+  - `Auto` 让炉具自动设置最佳风扇速度
 
-## Buttons
+## 按钮
 
-For the stoves that support it, this integration provides a Silent button to trigger the silent mode.
+对于支持的炉具，此集成提供一个“静音”按钮，用于触发静音模式。
 
-## Numbers
+## 数字
 
-When the appliance supports it, the Palazzetti integration offers control over the following elements:
+当设备支持时，Palazzetti 集成提供对以下元素的控制：
 
-- The combustion power of the stove on a scale from `1` to `5`.
-- The speed of the Left and Right fans.
+- 炉具的燃烧功率，范围为 `1` 到 `5`。
+- 左风扇和右风扇的速度。
 
-## Sensors
+## 传感器
 
-The Palazzetti integration offers the following sensors, for the products that provide them:
+Palazzetti 集成为提供这些功能的产品提供以下传感器：
 
-State sensors:
+状态传感器：
 
-- Status (current operational state) can take the following values:
-  - `off`: Off
-  - `off_timer`: Timer-regulated switch off
-  - `test_fire`: Ignition test
-  - `heatup`: Pellet feed
-  - `fueling`: Ignition
-  - `ign_test`: Fuel check
-  - `burning`: Operating
-  - `burning_mod`: Operating - Modulating
-  - `unknown`: Unknown
-  - `cool_fluid`: Stand-by
-  - `fire_stop`: Switch off
-  - `clean_fire`: Burn pot cleaning
-  - `cool`: Cooling in progress
-  - `cleanup`: Final cleaning
-  - `ecomode`: Ecomode
-  - `chimney_alarm`: Chimney alarm
-  - `grate_error`: Grate error
-  - `pellet_water_error`: Pellet probe or return water error
-  - `t05_error`: T05 error disconnected or faulty probe
-  - `hatch_door_open`: Feed hatch or door open
-  - `pressure_error`: Safety pressure switch error
-  - `main_probe_failure`: Main probe failure
-  - `flue_probe_failure`: Flue gas probe failure
-  - `exhaust_temp_high`: Too high exhaust gas temperature
-  - `pellet_finished`: Pellets finished or ignition failed
-  - `firewood_finished`: Firewood finished
-  - `cooling`: Cooling
-  - `general_error`: General error
-  - `door_open`: Door open
-  - `temp_too_high`: Temperature too high
-  - `cleaning_warning`: Cleaning warning
-  - `fuel_error`: Fuel error
+- 状态（当前运行状态）可以取以下值：
+  - `off`：关闭
+  - `off_timer`：定时关闭
+  - `test_fire`：点火测试
+  - `heatup`：颗粒送料
+  - `fueling`：点火中
+  - `ign_test`：燃料检查
+  - `burning`：运行中
+  - `burning_mod`：运行中 - 调节模式
+  - `unknown`：未知
+  - `cool_fluid`：待机
+  - `fire_stop`：关机
+  - `clean_fire`：燃烧盘清洁
+  - `cool`：冷却中
+  - `cleanup`：最终清洁
+  - `ecomode`：节能模式
+  - `chimney_alarm`：烟囱报警
+  - `grate_error`：炉栅错误
+  - `pellet_water_error`：颗粒探针或回水错误
+  - `t05_error`：T05 错误，探针断开或故障
+  - `hatch_door_open`：加料口或炉门打开
+  - `pressure_error`：安全压力开关错误
+  - `main_probe_failure`：主探针故障
+  - `flue_probe_failure`：烟气探针故障
+  - `exhaust_temp_high`：排气温度过高
+  - `pellet_finished`：颗粒耗尽或点火失败
+  - `firewood_finished`：木柴燃尽
+  - `cooling`：冷却中
+  - `general_error`：一般错误
+  - `door_open`：炉门打开
+  - `temp_too_high`：温度过高
+  - `cleaning_warning`：清洁警告
+  - `fuel_error`：燃料错误
   
-Temperature sensors:
+温度传感器：
 
-- Outlet air temperature (°C)
-- Wood combustion temperature (°C)
-- Room temperature (°C)
-- Return water temperature (°C)
-- Tank water temperature (°C)
-- Hydro temperature 1 (°C)
-- Hydro temperature 2 (°C)
+- 出风温度（°C）
+- 木材燃烧温度（°C）
+- 室温（°C）
+- 回水温度（°C）
+- 水箱水温（°C）
+- 水暖温度 1（°C）
+- 水暖温度 2（°C）
 
-Fuel Sensors:
+燃料传感器：
 
-- Pellet quantity (kg - cumulative quantity consumed)
-- Pellet level (cm - current level)
+- 颗粒数量（kg - 累计消耗量）
+- 颗粒料位（cm - 当前料位）
 
-## Possible use-cases
+## 可能的使用场景
 
-- Control the operations, temperature, and fans.
-- Get alerts when the pellet level is low or empty, or on stove errors.
-- Auto start or stop the stove based on presence.
+- 控制运行、温度和风扇。
+- 在颗粒料位低或耗尽时，或炉具出错时接收警报。
+- 根据是否有人在家自动启动或停止炉具。
 
-## Automations
+## 自动化
 
-Get started quickly with these automation examples.
+通过以下自动化示例快速上手。
 
-### Automatically lower the temperature when the last person leaves home
+### 当最后一个人离开家时自动降低温度
 
 {% details "Example YAML configuration" %}
 
@@ -168,26 +166,25 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The Palazzetti integration {% term polling polls %} the device for new data every 60 seconds.
+Palazzetti 集成每 60 秒 {% term polling 轮询 %} 一次设备以获取新数据。
 
-## Known limitations
+## 已知限制
 
-This integration does **not** yet support the following features and sensors:
+此集成尚**不**支持以下功能和传感器：
 
-- Light and Door entities on stove models equipped with them.
+- 配备相应硬件的炉具型号上的灯光和炉门实体。
 
-## Troubleshooting
+## 故障排除
 
-{% details "On and off switch does not always work" %}
-During certain operations, it is not possible to turn the stove on or off. This action is available
-only when the status of the stove is in one of the following states: `off`, `off_timer`, `burning`, `burning_mod`, `cool_fluid`,
-`clean_fire`, `cooling`, `ecomode`, `firewood_finished`.
+{% details "开/关开关并不总是有效" %}
+在某些操作期间，无法打开或关闭炉具。此动作仅在炉具状态处于以下状态之一时可用：`off`、`off_timer`、`burning`、`burning_mod`、`cool_fluid`、
+`clean_fire`、`cooling`、`ecomode`、`firewood_finished`。
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

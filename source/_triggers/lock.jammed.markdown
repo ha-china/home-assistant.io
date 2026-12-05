@@ -1,41 +1,41 @@
 ---
-title: "Lock jammed"
+title: "锁卡住"
 trigger: lock.jammed
 domain: lock
-description: "Triggers when one or more locks jam."
+description: "当一个或多个锁卡住时触发。"
 related_triggers:
   - lock.locked
 ---
 
-The **Lock jammed** trigger helps you react when a lock cannot finish its movement. Use it when you want Home Assistant to warn you about a problem at the door, like a misaligned bolt or something blocking the lock.
+**锁卡住**触发器可帮助您在锁无法完成其动作时做出反应。当您希望 Home Assistant 就门口的问题（例如门闩错位或有东西挡住锁）向您发出警告时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Lock jammed**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay jammed before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**锁卡住**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制针对多个锁时触发器的行为。
+7. 在**至少持续**下，设置锁必须保持卡住多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple locks are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted lock jams, **First** to fire only when the first targeted lock jams, or **All** to fire only after every targeted lock is jammed.
+  description: 当针对多个锁时，控制触发器何时触发。选择**每个**可在任何目标锁卡住时每次都触发，选择**第一个**仅在第一个目标锁卡住时触发，或选择**全部**仅在所有目标锁都卡住后触发。
   required: false
 For at least:
-  description: How long the lock must stay jammed before the trigger fires. Set to zero to fire immediately.
+  description: 锁必须保持卡住多长时间后触发器才触发。设置为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lock.jammed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lock.jammed`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,22 +44,21 @@ trigger: |
     entity_id: lock.front_door
 {% endexample %}
 
-This fires when `lock.front_door` enters the jammed state.
+当 `lock.front_door` 进入卡住状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当针对多个锁时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the lock must stay jammed before the trigger fires. Accepts a
-    duration like `00:01:00` for one minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持卡住多长时间后触发器才触发。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,28 +68,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger fires only when a lock changes into the jammed state from a known state. If a lock comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- A jammed lock often needs attention right away, so keep **For at least** short unless you want to ignore brief reports.
-- To confirm that the lock later reaches its normal state, use [Lock locked](/triggers/lock.locked/).
+- 触发器仅在锁从已知状态变为卡住状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 卡住的锁通常需要立即处理，因此除非您想忽略短暂的报告，否则请将**至少持续**设置得较短。
+- 要确认锁稍后达到其正常状态，请使用[锁已上锁](/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify you when the front door lock jams
+### 自动化：前门锁卡住时通知您
 
-If the front door lock jams while someone is leaving, you want to know right away so the door is not left unsecured. This automation sends a phone notification as soon as the lock reports a jam.
+如果前门锁在有人外出时卡住，您需要立即知道，以免门处于未锁好的状态。此自动化会在锁报告卡住时立即发送手机通知。
 
-- **Trigger**: Lock jammed
-  - **Target**: Front door lock
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：锁卡住
+  - **目标**：前门锁
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a jammed lock alert" %}
+{% details "锁卡住警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -113,18 +112,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the porch light if any outside door lock jams at night
+### 自动化：夜间任何室外门锁卡住时打开门廊灯
 
-If a lock at an outside entry jams after dark, extra light can help you see what is wrong. This automation turns on the porch light when any targeted outside lock stays jammed for 10 seconds.
+如果天黑后室外入口的锁卡住，额外的光线可以帮助您看清问题所在。此自动化会在任何目标室外锁保持卡住 10 秒时打开门廊灯。
 
-- **Trigger**: Lock jammed
-- **Target**: Outside door locks (by label)
-- **Trigger when**: Each
-- **For at least**: 00:00:10
-- **Condition**: Sun is below the horizon
-- **Action**: Turn on light
+- **触发器**：锁卡住
+- **目标**：室外门锁（按标签）
+- **触发条件**：每个
+- **至少持续**：00:00:10
+- **条件**：太阳位于地平线以下
+- **动作**：打开灯
 
-{% details "YAML example for lighting the entry when a lock jams" %}
+{% details "锁卡住时照亮入口的 YAML 示例" %}
 
 {% example %}
 automation: |

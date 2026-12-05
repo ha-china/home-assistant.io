@@ -1,88 +1,88 @@
 ---
-description: Instructions on how to integrate Libre Hardware Monitor within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Libre Hardware Monitor 的说明。
 ha_release: '2025.10'
 ha_domain: libre_hardware_monitor
 ---
 
-The **Libre Hardware Monitor** {% term integration %} uses your [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) installation as a source for sensors to display that system information in Home Assistant.
+**Libre Hardware Monitor** {% term integration 集成 %} 使用你的 [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 安装作为传感器数据来源，以便在 Home Assistant 中显示系统信息。
 
-Libre Hardware Monitor, a fork of Open Hardware Monitor, is free software that can monitor the temperature sensors, fan speeds, voltages, load and clock speeds of your computer.
+Libre Hardware Monitor 是 Open Hardware Monitor 的一个分支，是一款免费软件，可以监控计算机的温度传感器、风扇转速、电压、负载和时钟频率。
 
-Use this integration to keep an eye on your computer from anywhere, for example while gaming or running heavy workloads. You can also use it to get notified when a value crosses a threshold, such as a GPU running hot.
+使用此集成，你可以随时随地关注你的计算机，例如在游戏或运行高负载任务时。你还可以在数值超过阈值时收到通知，例如 GPU 温度过高。
 
-## Supported devices
+## 支持的设备
 
-Any hardware that Libre Hardware Monitor detects is supported, such as CPUs, GPUs, motherboards, memory, storage drives, and network adapters.
+Libre Hardware Monitor 检测到的任何硬件均受支持，例如 CPU、GPU、主板、内存、存储驱动器和网络适配器。
 
-## Prerequisites
+## 前提条件
 
-- Libre Hardware Monitor version 0.9.5 or later is installed on the system (host) you want to monitor. Earlier versions are not supported. You can download the latest release from the [Libre Hardware Monitor releases page](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases).
-- Libre Hardware Monitor must be running during setup.
-- In Libre Hardware Monitor, make sure **Options** > **Remote web server** > **Run** is active.
-  - Optionally, set up authentication for the web server. You might have to restart the server for this to take effect.
-- Make sure to open the inbound port (8085 by default) on the host system's firewall.
-- In Libre Hardware Monitor, go to **File** > **Hardware** and check the devices you want to monitor.
+- 在要监控的系统（主机）上安装 Libre Hardware Monitor 0.9.5 或更高版本。不支持更早的版本。你可以从 [Libre Hardware Monitor 发布页面](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) 下载最新版本。
+- 设置期间 Libre Hardware Monitor 必须处于运行状态。
+- 在 Libre Hardware Monitor 中，确保 **Options** > **Remote web server** > **Run** 处于启用状态。
+  - 可选：为 Web 服务器设置身份验证。你可能需要重启服务器才能使设置生效。
+- 确保在主机系统的防火墙上打开入站端口（默认为 8085）。
+- 在 Libre Hardware Monitor 中，前往 **File** > **Hardware**，勾选你想要监控的设备。
 
-### To open a port (on Windows Firewall)
+### 打开端口（在 Windows 防火墙上）
 
-1. In Windows, navigate to **Control Panel** > **System and Security** > **Windows Defender Firewall**.
-2. Select **Advanced settings** and highlight **Inbound Rules** in the left pane.
-3. Right-click **Inbound Rules** and select **New Rule**.
-4. Add the port you need to open and select **Next**.
-5. Add the protocol (TCP) and the port number (8085 by default) into the next window and select **Next**.
-6. In the next window, select **Allow the connection**, then select **Next**.
-7. Select the network type as you see fit and select **Next**.
-8. Name the rule and select **Finish**.
+1. 在 Windows 中，导航到 **控制面板** > **系统和安全** > **Windows Defender 防火墙**。
+2. 选择 **高级设置**，并在左侧窗格中选中 **入站规则**。
+3. 右键点击 **入站规则**，选择 **新建规则**。
+4. 添加你需要打开的端口，选择 **下一步**。
+5. 在下一个窗口中，添加协议（TCP）和端口号（默认为 8085），选择 **下一步**。
+6. 在下一个窗口中，选择 **允许连接**，然后选择 **下一步**。
+7. 根据需要选择网络类型，选择 **下一步**。
+8. 为规则命名，选择 **完成**。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: IP address or hostname of the system where Libre Hardware Monitor is running. This is the system you want to monitor.
+  description: 运行 Libre Hardware Monitor 的系统的 IP 地址或主机名。这是你想要监控的系统。
 Port:
-  description: The port of your Libre Hardware Monitor API. Defaults to 8085.
+  description: Libre Hardware Monitor API 的端口。默认为 8085。
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options only if authentication is required:
+仅当需要身份验证时，集成才会提供以下配置选项：
 
 {% configuration_basic %}
 Username:
-  description: The username used to access the Libre Hardware Monitor server. Note that this is **not** your Windows username.
+  description: 用于访问 Libre Hardware Monitor 服务器的用户名。请注意，这**不是**你的 Windows 用户名。
 Password:
-  description: The password used to access the Libre Hardware Monitor server. Note that this is **not** your Windows password.
+  description: 用于访问 Libre Hardware Monitor 服务器的密码。请注意，这**不是**你的 Windows 密码。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration mirrors all hardware and sensors that Libre Hardware Monitor shows for the monitored system.
+该集成会镜像 Libre Hardware Monitor 为被监控系统显示的所有硬件和传感器。
 
-- Each hardware component, such as the CPU or a drive, becomes a device in Home Assistant. The device name starts with the computer name, for example `[MY-PC] NVIDIA GeForce RTX 4080`.
-- Each sensor of that hardware becomes a sensor entity, for example temperatures, loads, clock speeds, fan speeds, voltages, power, and data sizes.
-- Each sensor has the **Min value** and **Max value** attributes, which show the lowest and highest values recorded by Libre Hardware Monitor.
-- When you add or remove hardware in Libre Hardware Monitor (**File** > **Hardware**), the matching devices are added to or removed from Home Assistant automatically.
+- 每个硬件组件（例如 CPU 或某个驱动器）都会成为 Home Assistant 中的一个设备。设备名称以计算机名称开头，例如 `[MY-PC] NVIDIA GeForce RTX 4080`。
+- 该硬件的每个传感器都会成为一个传感器实体，例如温度、负载、时钟频率、风扇转速、电压、功率和数据大小。
+- 每个传感器都有 **Min value** 和 **Max value** 属性，显示 Libre Hardware Monitor 记录的最低值和最高值。
+- 当你在 Libre Hardware Monitor 中添加或移除硬件（**File** > **Hardware**）时，对应的设备会自动添加到 Home Assistant 或从中移除。
 
-If you do not require all sensors of a device, you can disable the corresponding entities in the UI.
+如果你不需要设备的所有传感器，可以在 UI 中禁用相应的实体。
 
-## Automation examples
+## 自动化示例
 
-Below are example automations to get notified when something needs your attention.
+以下是一些自动化示例，用于在需要你关注某些情况时收到通知。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified when your GPU is too hot
+### 自动化：GPU 温度过高时收到通知
 
-This automation sends a notification to your phone when the GPU temperature goes above 95 °C.
+当 GPU 温度超过 95 °C 时，此自动化会向你的手机发送通知。
 
-- **Trigger**: Temperature crossed threshold
-  - **Target**: GPU Core (`sensor.my_pc_nvidia_geforce_rtx_4080_gpu_core_temperature`)
-  - **Threshold type**: Above (95 °C)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: Your GPU temperature is above 95 °C.
+- **触发器**：温度越过阈值
+  - **目标**：GPU Core（`sensor.my_pc_nvidia_geforce_rtx_4080_gpu_core_temperature`）
+  - **阈值类型**：高于（95 °C）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：你的 GPU 温度已超过 95 °C。
 
-{% details "YAML example for a GPU temperature alert" %}
+{% details "GPU 温度警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -107,18 +107,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Get notified when a drive is almost full
+### 自动化：驱动器即将存满时收到通知
 
-This automation sends a notification to your phone when the free space on an NVMe drive drops below 100 GiB. The **Below** value uses the unit the sensor is displayed in, which is GiB by default.
+当 NVMe 驱动器的可用空间低于 100 GiB 时，此自动化会向你的手机发送通知。**Below** 值使用传感器显示的单位，默认为 GiB。
 
-- **Trigger**: Numeric state
-  - **Entity**: Free disk space (`sensor.my_pc_samsung_ssd_990_pro_2tb_free_space_data`)
-  - **Below**: 100
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: Your NVMe drive has less than 100 GiB of free space left.
+- **触发器**：数值状态
+  - **实体**：Free disk space（`sensor.my_pc_samsung_ssd_990_pro_2tb_free_space_data`）
+  - **低于**：100
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：你的 NVMe 驱动器剩余可用空间不足 100 GiB。
 
-{% details "YAML example for a low disk space alert" %}
+{% details "磁盘空间不足警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -137,47 +137,47 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} data from Libre Hardware Monitor every 10 seconds.
+该集成每 10 秒从 Libre Hardware Monitor {% term polling 轮询 %} 一次数据。
 
-When the monitored system is not reachable, for example because it is turned off, its sensors change to `unavailable`. They resume updating once the system is reachable again. If you want to be notified when the connection is lost, create an automation that triggers when a sensor changes to `unavailable`.
+当被监控系统不可达时（例如已关机），其传感器会变为 `unavailable`。一旦系统重新可达，它们会恢复更新。如果你希望在连接丢失时收到通知，可以创建一个在传感器变为 `unavailable` 时触发的自动化。
 
-## Known limitations
+## 已知限制
 
-- If Home Assistant starts while the monitored system is offline, the integration shows an error state. It recovers automatically once the system is reachable again.
-- A lost connection to the monitored system is not logged as an error, because computers are usually not online all the time.
+- 如果 Home Assistant 在被监控系统离线时启动，集成会显示错误状态。一旦系统重新可达，它会自动恢复。
+- 与被监控系统的连接丢失不会记录为错误，因为计算机通常不会一直在线。
 
-## Troubleshooting
+## 故障排除
 
-### Problem with connection during setup
+### 设置期间出现连接问题
 
-Check if the Libre Hardware Monitor remote web server is running and accessible.
-On a device that is **not** the device running Libre Hardware Monitor (a smartphone is sufficient), open a browser and navigate to `http://<IP address>:<Port>`.
-Make sure you can see and refresh the data there.
+检查 Libre Hardware Monitor 远程 Web 服务器是否正在运行且可访问。
+在一台**不是**运行 Libre Hardware Monitor 的设备上（智能手机即可），打开浏览器并访问 `http://<IP address>:<Port>`。
+确保你可以在那里查看并刷新数据。
 
-### Libre Hardware Monitor version is not supported
+### Libre Hardware Monitor 版本不受支持
 
-During integration setup, the form might show this message:
+在集成设置期间，表单可能会显示以下消息：
 
-> Your version of Libre Hardware Monitor is no longer supported. Please update to version 0.9.5 or later.
+> 你的 Libre Hardware Monitor 版本已不再受支持。请更新到 0.9.5 或更高版本。
 
-Note that Libre Hardware Monitor versions before 0.9.5 do not provide stable sensor data. The integration does not support these versions.
+请注意，0.9.5 之前的 Libre Hardware Monitor 版本无法提供稳定的传感器数据。该集成不支持这些版本。
 
-#### Resolution
+#### 解决方法
 
-1. Download version 0.9.5 or later from the [Libre Hardware Monitor releases page](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases).
-2. On the system you want to monitor, close Libre Hardware Monitor.
-3. Install or extract the new version, then start Libre Hardware Monitor again.
-4. Check that **Options** > **Remote web server** > **Run** is still active. You might have to enable it again.
-5. In Home Assistant, set up the integration again. If it was set up before, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Libre Hardware Monitor**, and select **Reload**.
+1. 从 [Libre Hardware Monitor 发布页面](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases) 下载 0.9.5 或更高版本。
+2. 在要监控的系统上，关闭 Libre Hardware Monitor。
+3. 安装或解压新版本，然后重新启动 Libre Hardware Monitor。
+4. 检查 **Options** > **Remote web server** > **Run** 是否仍处于启用状态。你可能需要重新启用它。
+5. 在 Home Assistant 中重新设置该集成。如果之前已设置过，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Libre Hardware Monitor**，然后选择 **重新加载**。
 
-### Integration stops working
+### 集成停止工作
 
-Make sure the IP address of the system you are monitoring has not changed. Ideally, set a static IP address for that system in your router.
+确保你正在监控的系统的 IP 地址没有变化。理想情况下，在路由器中为该系统设置静态 IP 地址。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

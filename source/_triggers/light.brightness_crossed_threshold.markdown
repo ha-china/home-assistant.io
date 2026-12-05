@@ -1,18 +1,18 @@
 ---
-title: "Light brightness crossed threshold"
+title: "灯光亮度越过阈值"
 trigger: light.brightness_crossed_threshold
 domain: light
-description: "Triggers when the brightness of one or more lights crosses a threshold."
+description: "当一个或多个灯的亮度越过某个阈值时触发。"
 related_triggers:
   - light.brightness_changed
   - light.turned_on
 ---
 
-The **Light brightness crossed threshold** trigger fires when the brightness of a light {% term entity %} crosses into a zone you define. Use it to react to a light rising above a level, dropping below a level, entering a range, or leaving a range, like starting an automation only once brightness rises above 50%. Brightness is measured as a percentage of full brightness, from 0 to 100.
+**灯光亮度越过阈值**（Light brightness crossed threshold）触发器在灯的{% term entity %}亮度越过您定义的区域时触发。您可以用它来响应亮度升高超过某个水平、降低低于某个水平、进入某个范围或离开某个范围的情况，例如仅在亮度升高超过 50% 时启动自动化。亮度以最大亮度的百分比衡量，范围为 0 到 100。
 
-Unlike [Light brightness changed](/triggers/light.brightness_changed/), which fires on every change that matches the threshold, this trigger only fires at the moment the brightness crosses into the zone. It does not fire again until the brightness leaves the zone and crosses into it again.
+与[灯光亮度变化](/triggers/light.brightness_changed/)（每次符合阈值的更改都会触发）不同，此触发器仅在亮度越过进入该区域的时刻触发。在亮度离开该区域并再次越过进入之前，它不会再次触发。
 
-When you target more than one light, the trigger's **Trigger when** option controls when it fires.
+当您以多个灯为目标时，触发器的 **Trigger when**（触发时机）选项控制其触发时机。
 
 {% include triggers/ui_header.md %}
 
@@ -22,14 +22,14 @@ When you target more than one light, the trigger's **Trigger when** option contr
    areas="living room or bedroom"
    unit_phrase_ui="a fixed percentage (0–100%)" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed percentage (0–100%)" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `light.brightness_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `light.brightness_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -43,9 +43,9 @@ trigger: |
         number: 50
 {% endexample %}
 
-This fires when the living room light's brightness rises above 50%.
+当客厅灯的亮度升高超过 50% 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal percentage 0–100"
@@ -55,30 +55,30 @@ This fires when the living room light's brightness rises above 50%.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 值得了解
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the brightness rises above the threshold. With **Below**, it fires when the brightness drops below it.
-- A light that is off has no brightness value. Turning a light off does not fire the trigger, not even with **Below**. Turning a light on fires the trigger if the new brightness is inside the zone, for example, turning a light on at 70% fires an **Above** 50% trigger.
-- If you use an entity as the threshold, it must report its value in percent (`%`). An entity with a different unit, or no unit, is ignored and the trigger does not fire.
-- Pair this trigger with [Light brightness](/conditions/light.is_brightness/) in follow-up conditions to double-check the final state.
+- 阈值类型决定方向。选择 **Above**（高于）时，亮度升高超过阈值时触发。选择 **Below**（低于）时，亮度降低低于阈值时触发。
+- 关闭的灯没有亮度值。关闭灯不会触发此触发器，即使选择 **Below**（低于）也不会。打开灯时，如果新亮度位于该区域内，则会触发，例如以 70% 亮度打开灯会触发 **Above**（高于）50% 的触发器。
+- 如果您使用实体作为阈值，它必须以百分比（`%`）报告其值。单位不同或没有单位的实体将被忽略，触发器不会触发。
+- 将此触发器与[灯光亮度](/conditions/light.is_brightness/)条件结合使用，在后续条件中再次确认最终状态。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: start mood lighting when the ceiling light dims below 40%
+### 自动化：当吸顶灯调暗至 40% 以下时启动氛围照明
 
-When you dim the ceiling light below 40% in the evening, turn on the accent lighting so the room feels layered instead of dim.
+当您在晚上将吸顶灯调暗至 40% 以下时，打开装饰照明，让房间显得有层次感而不是昏暗。
 
-- **Trigger**: Light brightness crossed threshold
-  - **Target**: Living room ceiling light
-  - **Threshold type**: Below 40%
-  - **Trigger when**: Each
-- **Condition**: Sun is below horizon
-- **Condition**: Light brightness
-  - **Target**: Living room ceiling light
-  - **Threshold type**: Below 40%
-- **Action**: Turn on light (accent lights)
+- **触发器**：灯光亮度越过阈值
+  - **目标**：客厅吸顶灯
+  - **阈值类型**：低于 40%
+  - **触发时机**：每次
+- **条件**：太阳位于地平线以下
+- **条件**：灯光亮度
+  - **目标**：客厅吸顶灯
+  - **阈值类型**：低于 40%
+- **动作**：打开灯（装饰灯）
 
 {% details "YAML example for mood lighting on dim" %}
 

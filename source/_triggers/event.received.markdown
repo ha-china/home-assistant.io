@@ -1,8 +1,8 @@
 ---
-title: "Event received"
+title: "事件接收"
 trigger: event.received
 domain: event
-description: "Triggers when one or more event entities receive a matching event type."
+description: "当一个或多个事件实体接收到匹配的事件类型时触发。"
 related_triggers:
   - event
   - state
@@ -12,30 +12,30 @@ related_triggers:
   - button.hold_ended
 ---
 
-The **Event received** trigger runs an automation when a physical event entity — such as a doorbell, a remote control button, or a motion sensor — detects a specific type of event. Use it when you want to react to a particular event type, like a doorbell ring or a double press, rather than any state change on the entity.
+**事件接收**（Event received）触发器会在物理事件实体——例如门铃、遥控器按钮或运动传感器——检测到特定类型的事件时运行自动化。当你想要对特定事件类型（如门铃响铃或双击）做出反应，而不是对实体的任何状态变化做出反应时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to monitor.
-5. From the triggers shown for that target, select **Event received**.
-6. Under **Event type**, select one or more event types you want to match.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择你想要监控的对象。在 **By target** 下（参见[目标](#targets)），选择你想要监控的区域、楼层、设备、标签或实体。
+5. 从该目标显示的触发器中，选择 **Event received**。
+6. 在 **Event type** 下，选择一个或多个你想要匹配的事件类型。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Event type:
-  description: "The event types to trigger on. Select one or more types. The available types depend on the target entity. Required."
+  description: "用于触发的事件类型。选择一个或多个类型。可用类型取决于目标实体。必填。"
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `event.received`. A basic example looks like this:
+在 YAML 中，此触发器写作 `event.received`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,41 +47,41 @@ trigger: |
       - ring
 {% endexample %}
 
-This fires every time `event.front_door_doorbell` receives a `ring` event.
+每当 `event.front_door_doorbell` 接收到 `ring` 事件时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-YAML uses an `options` mapping for trigger-specific settings.
+YAML 使用 `options` 映射来配置触发器特定的设置。
 
 {% options_yaml %}
 event_type:
-  description: "One or more event types to match. The available event types depend on the target entity. Use a list for multiple types."
+  description: "要匹配的一个或多个事件类型。可用的事件类型取决于目标实体。多个类型时使用列表。"
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include triggers/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Use an event entity that supports the event type you want to select.
-- This trigger fires only when the entity receives one of the specified event types. Changes to **Unavailable** or **Unknown** do not fire the trigger.
-- You can select multiple event types in a single trigger to react to any of them.
-- To trigger on any event type from an entity, use the [**State changed** trigger](/docs/automation/trigger/#state-trigger) instead.
+- 使用支持你想要选择的事件类型的事件实体。
+- 此触发器仅在实体接收到指定事件类型之一时触发。实体变为 **Unavailable** 或 **Unknown** 不会触发此触发器。
+- 你可以在单个触发器中选择多个事件类型，以便对其中任何一个做出反应。
+- 若要在实体发生任何事件类型时触发，请改用[**状态改变**触发器](/docs/automation/trigger/#state-trigger)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a notification when the doorbell rings
+### 自动化：门铃响铃时发送通知
 
-Use this automation to get a message on your phone whenever someone presses your doorbell.
+使用此自动化，每当有人按下你的门铃时，你的手机上就会收到一条消息。
 
-- **Trigger**: Event received
-  - **Target**: Front door doorbell (`event.front_door_doorbell`)
-  - **Event type**: Ring
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：事件接收
+  - **目标**：前门门铃（`event.front_door_doorbell`）
+  - **事件类型**：Ring
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a doorbell ring notification" %}
 
@@ -105,14 +105,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on a scene when the remote is double-pressed
+### 自动化：遥控器被双击时开启场景
 
-Use this automation to activate a scene when a remote control button is pressed twice.
+使用此自动化，当遥控器按钮被按下两次时激活场景。
 
-- **Trigger**: Event received
-  - **Target**: Living room remote (`event.living_room_remote_on_button`)
-  - **Event type**: Double press
-- **Action**: Activate scene
+- **触发器**：事件接收
+  - **目标**：客厅遥控器（`event.living_room_remote_on_button`）
+  - **事件类型**：Double press
+- **动作**：激活场景
 
 {% details "YAML example for activating a scene on a remote double press" %}
 

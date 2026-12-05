@@ -1,7 +1,7 @@
 ---
-title: "Find regex match at index: regex_findall_index"
+title: "查找指定索引处的正则表达式匹配：regex_findall_index"
 function_name: "regex_findall_index"
-description: "Finds all occurrences of a regex pattern and returns the match at a specific index."
+description: "查找正则表达式模式的所有匹配项，并返回指定索引处的匹配。"
 available_as:
   - filter
 category: regex
@@ -15,9 +15,9 @@ related_functions:
   - regex_replace
 ---
 
-The `regex_findall_index` template filter finds all occurrences of a regular expression (regex) pattern in a string and returns the match at a specific position (index). A regular expression is a special text pattern that describes what you are looking for. This filter is a shorthand for using [`regex_findall`](/template-functions/regex_findall/) and then picking one result from the list by its index number.
+`regex_findall_index` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并返回指定位置（索引）处的匹配。正则表达式是一种描述你要查找内容的特殊文本模式。此过滤器是使用 [`regex_findall`](/template-functions/regex_findall/) 然后按索引号从列表中选取一个结果的简写方式。
 
-This is useful when you know a sensor value or text contains multiple matches but you only need one specific one. For example, a sensor might report "23.5C / 45% humidity" and you want only the first number (temperature) or the second number (humidity). The index starts at 0 for the first match, 1 for the second, and so on.
+当你知道传感器数值或文本包含多个匹配项，但只需要其中一个特定的匹配时，这会很有用。例如，传感器可能报告"23.5C / 45% humidity"，而你只想要第一个数字（温度）或第二个数字（湿度）。索引从 0 开始表示第一个匹配，1 表示第二个，依此类推。
 
 {% include template_functions/usage.md %}
 
@@ -38,38 +38,38 @@ regex_findall_index(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to search within for matches of the regex pattern.
+    要在其中搜索正则表达式模式匹配项的字符串。
   required: true
   type: string
 find:
   description: >
-    The regular expression pattern to search for. All non-overlapping matches are found, and the one at the specified index is returned.
+    要搜索的正则表达式模式。会找到所有不重叠的匹配项，并返回指定索引处的那个。
   required: true
   type: string
 index:
   description: >
-    The position of the match to return, starting from 0 for the first match. Defaults to 0 (the first match).
+    要返回的匹配项的位置，从 0 开始表示第一个匹配。默认为 0（第一个匹配）。
   required: false
   default: "0"
   type: integer
 ignorecase:
   description: >
-    Set to `true` to make the search case-insensitive.
+    设置为 `true` 可使搜索不区分大小写。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Selecting different matches
+## 选择不同的匹配项
 
-Use the `index` parameter to pick which match you want from the results.
+使用 `index` 参数来选择你想要的结果中的哪个匹配项。
 
 {% example %}
 template: |
@@ -81,25 +81,25 @@ template: |
     "10:15 - 23.5C, 11:30 - 24.1C"
     | regex_findall_index("\\d+\\.\\d+", index=1)
   }}
-title: First and second decimal number
+title: 第一个和第二个小数
 type: string
 output: |
   23.5
   24.1
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- Indexing starts at 0 for the first match. Out-of-range indexes raise an error.
-- Returns the string form of the match. For numbers, convert with [`float`](/template-functions/float/) or [`int`](/template-functions/int/) afterward.
+- 索引从 0 开始表示第一个匹配项。超出范围的索引会引发错误。
+- 返回匹配项的字符串形式。对于数字，请在此之后使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Extract a specific value from a multi-part sensor
+### 从多部分传感器中提取特定值
 
-When a sensor returns a combined string with multiple values, pick the one you need.
+当传感器返回包含多个值的组合字符串时，可以提取你需要的那个。
 
 {% example %}
 template: |
@@ -109,9 +109,9 @@ type: string
 output: "Voltage: 230V"
 {% endexample %}
 
-### Get the second word in a string
+### 获取字符串中的第二个单词
 
-Extract the second capitalized word from a status message.
+从状态消息中提取第二个首字母大写的单词。
 
 {% example %}
 template: |
@@ -123,9 +123,9 @@ type: string
 output: Device
 {% endexample %}
 
-### Parse a formatted date component
+### 解析格式化日期的组成部分
 
-Extract a specific part from a formatted date string.
+从格式化的日期字符串中提取特定部分。
 
 {% example %}
 template: |

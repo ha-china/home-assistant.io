@@ -1,43 +1,43 @@
 ---
-title: "Door opened"
+title: "门已打开"
 trigger: door.opened
 domain: door
-description: "Triggers when one or more doors open."
+description: "当一个或多个门打开时触发。"
 related_triggers:
   - door.closed
 ---
 
-The **Door opened** trigger reacts when a targeted door changes to open. Use it when you want Home Assistant to respond the moment someone opens a front door, patio door, or back door.
+**门已打开**触发器会在目标门变为打开状态时作出反应。当你希望 Home Assistant 在有人打开前门、露台门或后门的那一刻作出响应时，可以使用它。
 
-This trigger is useful for entry lighting, arrival notifications, security checks, and automations that should start as soon as access to a room or building changes.
+此触发器适用于入口照明、到家通知、安全检查，以及应在房间或建筑的进出状态发生变化时立即启动的自动化。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Door opened**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your door is in, like your entryway or hallway. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the door must stay open before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**门已打开**。
+5. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择门所在的区域，例如玄关或走廊。你也可以选择楼层、设备、特定实体或标签。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，输入门必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple doors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted door opens, **First** to fire only when the first targeted door opens, or **All** to fire only after every targeted door is open. Default is **Each**.
+  description: 当目标为多个门时，控制触发器何时触发。选择**每个**表示任一目标门打开时都触发，**第一个**表示仅在第一个目标门打开时触发，**全部**表示仅在所有目标门都打开后触发。默认为**每个**。
   required: false
 For at least:
-  description: How long the door must stay open before the trigger fires. Set it to zero to fire immediately.
+  description: 门必须保持打开多长时间后触发器才会触发。设为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `door.opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `door.opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,21 +46,21 @@ trigger: |
     entity_id: binary_sensor.front_door
 {% endexample %}
 
-This fires when `binary_sensor.front_door` opens.
+当 `binary_sensor.front_door` 打开时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple doors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个门时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the door must stay open before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    门必须保持打开多长时间后触发器才会触发。
+    接受时长值，例如 `00:00:10` 表示 10 秒。所有可接受的格式请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,26 +70,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a door contact sensor or door cover that uses the door device class.
-- Garage doors have their own trigger. To react when a garage door opens, use [Garage door opened](/triggers/garage_door.opened/).
-- If an entity comes back from **Unavailable** or **Unknown**, that recovery does not count as opening the door.
-- The **For at least** option only fires the automation if the door stays open for the entire time you set.
+- 使用门磁传感器或设备类为门（door）的门罩（cover）。
+- 车库门有自己的触发器。要在车库门打开时作出反应，请使用[车库门已打开](/triggers/garage_door.opened/)。
+- 如果实体从**不可用**或**未知**状态恢复，该恢复不算作门被打开。
+- **至少持续**选项只有在门在你设置的整个时间段内保持打开时才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the entry light when the front door opens after dark
+### 自动化：天黑后前门打开时打开入口灯
 
-If someone comes home after sunset, this automation turns on the entry light as soon as the front door opens. It gives you light right where you need it instead of leaving the hallway dark.
+如果有人在日落后回家，此自动化会在前门打开时立即打开入口灯。它能在你正需要的地方提供照明，而不是让走廊一片漆黑。
 
-- **Trigger**: Door opened
-- **Target**: Front door sensor
-- **Action**: Turn on light
+- **触发器**：门已打开
+- **目标**：前门传感器
+- **动作**：打开灯
 
-{% details "YAML example for entry lighting on arrival" %}
+{% details "到家入口照明的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -111,17 +111,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the back door opens after you leave home
+### 自动化：离开家后后门打开时通知你
 
-If the back door opens after you leave home, you probably want to know right away. This automation waits 30 seconds, then sends a notification so brief movement does not alert you unnecessarily.
+如果你离开家后后门打开了，你可能想立即知道。此自动化会等待 30 秒，然后发送通知，这样短暂的开合就不会造成不必要的提醒。
 
-- **Trigger**: Door opened
-  - **Target**: Back door
-  - **For at least**: 00:00:30
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：门已打开
+  - **目标**：后门
+  - **至少持续**：00:00:30
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a back door alert after leaving home" %}
+{% details "离开家后后门警报的 YAML 示例" %}
 
 {% example %}
 automation: |

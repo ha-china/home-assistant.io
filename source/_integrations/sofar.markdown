@@ -1,173 +1,172 @@
 ---
-description: Instructions on how to integrate a Sofar solar inverter with Home Assistant over Modbus TCP or a serial RS485 connection.
+description: 关于如何通过 Modbus TCP 或串行 RS485 连接将 Sofar 太阳能逆变器与 Home Assistant 集成的说明。
 ha_release: 2026.9
 ha_domain: sofar
 ---
 
-The **Sofar** {% term integration %} connects Home Assistant to a Sofar Solar inverter over Modbus. You can reach the inverter over the network (Modbus TCP), either directly or through a Modbus TCP bridge, or over a serial port wired to its RS485 terminals (Modbus RTU).
+**Sofar** {% term integration %} 通过 Modbus 将 Home Assistant 连接到 Sofar Solar 逆变器。您可以通过网络（Modbus TCP）访问逆变器，可以是直接连接，也可以通过 Modbus TCP 网桥连接；或者通过连接到其 RS485 端子的串行端口（Modbus RTU）访问。
 
-## Use cases
+## 使用场景
 
-The **Sofar** integration brings your inverter's own measurements into Home Assistant, so the solar system becomes something you can build automations on rather than something you check in a vendor app:
+**Sofar** 集成将逆变器自身的测量数据引入 Home Assistant，使太阳能系统成为您可以构建自动化的对象，而不是只能在厂商应用中查看的东西：
 
-- Putting your solar production on the [Energy dashboard](/docs/energy/). Feed the inverter's own production, import, export, and battery energy totals into Home Assistant's Energy dashboard, measured at the inverter rather than estimated.
-- Running appliances on surplus solar. Start the dishwasher or washing machine once the inverter reports more production than the house is using, and raise or lower a car charger's rate as production rises and falls.
-- Automating around the battery. Use the battery's state of charge to decide when to run heavy loads, when to hold charge back for the evening, and when to warn that the reserve is nearly gone.
-- Noticing problems the same day they happen. The fault binary sensors, the fault event, and the system state sensor turn a silent underperforming string or a tripped inverter into a notification, instead of something you find weeks later in the monthly yield.
-- Keeping an eye on the hardware. Inverter, heatsink, and module temperatures, plus battery state of health and charge cycles, show how the installation is aging.
-- Stopping and resuming the inverter remotely. Put the inverter into its waiting state for grid work or an export ban, then bring it back, without going to the unit.
+- 将太阳能发电量显示在[能源仪表盘](/docs/energy/)上。将逆变器自身的发电、购电、售电和电池能量总量输入 Home Assistant 的能源仪表盘，这些数据是在逆变器处实测的，而非估算值。
+- 利用太阳能盈余运行电器。当逆变器报告的发电量超过家庭用电量时启动洗碗机或洗衣机，并根据发电量的升降调整汽车充电器的功率。
+- 围绕电池进行自动化。使用电池的荷电状态来决定何时运行大功率负载、何时为晚间保留电量，以及何时发出储备电量即将耗尽的警告。
+- 在问题发生的当天就发现它。故障二进制传感器、故障事件和系统状态传感器可以将静默的欠发电串或跳闸的逆变器转化为通知，而不是让您在月度收益中几周后才发现问题。
+- 关注硬件状况。逆变器、散热器和组件温度，以及电池健康状态和充放电循环次数，可以显示安装系统的老化情况。
+- 远程停止和恢复逆变器。在进行电网作业或执行禁止售电规定时，将逆变器置于等待状态，然后再恢复，无需亲自前往设备处。
 
-## Supported devices
+## 支持的设备
 
-The integration supports Sofar inverters that use the current-generation Modbus register map, including HYD hybrid inverters and KTL-X and KTLM PV inverters. During setup, the integration reads the inverter's serial number to detect its type and the registers that apply to it.
+该集成支持使用新一代 Modbus 寄存器映射的 Sofar 逆变器，包括 HYD 混合逆变器和 KTL-X 及 KTLM 光伏逆变器。在设置过程中，集成会读取逆变器的序列号以检测其类型以及适用于它的寄存器。
 
-The integration recognizes these serial-number prefixes directly:
+该集成可直接识别以下序列号前缀：
 
-- `SP1`, `SP2`, `ZP1`, and `ZP2` for three-phase HYD hybrid models.
-- `SM2E` and `ZM2E` for single-phase HYD hybrid models.
-- `SH1` for HYD5-8KTL-3P hybrid models.
-- `SH3E`, `SS2E`, `ZS2E`, `SQ1ES1`, and `SS1` for KTL-X, KTLM, and related PV models.
-- `SA1`, `SB1`, `SC1`, `SD1`, `SF4`, `SL1`, and `SJ2` for additional current-generation PV models.
+- `SP1`、`SP2`、`ZP1` 和 `ZP2`，对应三相 HYD 混合型号。
+- `SM2E` 和 `ZM2E`，对应单相 HYD 混合型号。
+- `SH1`，对应 HYD5-8KTL-3P 混合型号。
+- `SH3E`、`SS2E`、`ZS2E`、`SQ1ES1` 和 `SS1`，对应 KTL-X、KTLM 及相关光伏型号。
+- `SA1`、`SB1`、`SC1`、`SD1`、`SF4`、`SL1` 和 `SJ2`，对应其他新一代光伏型号。
 
-If the serial number starts with another prefix, the integration asks the inverter which registers it serves instead. From that answer, it works out whether the inverter is single-phase or three-phase, whether it's a hybrid or PV-only model, and how many PV strings it has. This means you can usually set up current-generation models that aren't on the list above, too.
+如果序列号以其他前缀开头，集成会改为询问逆变器它提供哪些寄存器。根据该应答，它会判断逆变器是单相还是三相、是混合型还是纯光伏型，以及它有多少路光伏组串。这意味着您通常也可以设置不在上面列表中的新一代型号。
 
-Some serial-number prefixes are also used by older Sofar models, so the marketed model name or serial prefix alone does not always identify the register generation. If the inverter answers but neither its serial number nor the registers it serves identify a supported model, setup fails.
+某些序列号前缀也被较旧的 Sofar 型号使用，因此仅凭 marketed 型号名称或序列号前缀并不总能确定寄存器代际。如果逆变器有应答，但其序列号和所提供的寄存器都无法识别为受支持的型号，则设置将失败。
 
-## Unsupported devices
+## 不支持的设备
 
-Older Sofar inverters that use the legacy Modbus register map aren't supported. These devices use different register ranges from the current-generation inverters, even when their serial-number prefix is similar or identical.
+使用旧版 Modbus 寄存器映射的较旧 Sofar 逆变器不受支持。这些设备使用的寄存器范围与新一代逆变器不同，即使它们的序列号前缀相似或相同。
 
-## Prerequisites
+## 前提条件
 
-Depending on how you connect the inverter, you need one of the following:
+根据您连接逆变器的方式，您需要以下之一：
 
-- **Modbus TCP**: The inverter has its own Modbus TCP port, or its RS485 port is wired to a Modbus TCP bridge or a data logger stick that speaks Modbus TCP.
-- **Serial port (Modbus RTU)**: The inverter's RS485 terminals are wired to a USB-to-RS485 adapter on your Home Assistant host. Alternatively, an ESPHome serial proxy with an RS485 interface can share the port with Home Assistant over the network.
+- **Modbus TCP**：逆变器拥有自己的 Modbus TCP 端口，或者其 RS485 端口连接到支持 Modbus TCP 的 Modbus TCP 网桥或数据记录器。
+- **串行端口（Modbus RTU）**：逆变器的 RS485 端子连接到 Home Assistant 主机上的 USB 转 RS485 适配器。或者，带有 RS485 接口的 ESPHome 串行代理也可以通过网络与 Home Assistant 共享该端口。
 
-Modbus also needs to be enabled on the inverter, if it has a setting for this.
+如果逆变器有相关设置，还需要在逆变器上启用 Modbus。
 
-For help with each way to connect, such as setting up an ESPHome serial proxy, a Modbus gateway, or a serial device server, refer to [Setting up a device integration that uses Modbus](/connectivity/modbus/#setting-up-a-device-integration-that-uses-modbus).
+有关每种连接方式的帮助，例如设置 ESPHome 串行代理、Modbus 网关或串行设备服务器，请参阅[设置使用 Modbus 的设备集成](/connectivity/modbus/#setting-up-a-device-integration-that-uses-modbus)。
 
 {% include integrations/config_flow.md %}
 
-When you add the integration, choose how the inverter is reached: **Modbus TCP** or **Serial port (Modbus RTU)**. The settings that follow depend on your choice.
+添加集成时，请选择访问逆变器的方式：**Modbus TCP** 或 **串行端口（Modbus RTU）**。后续的设置取决于您的选择。
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of the inverter, or of the Modbus TCP bridge it's connected through. Only shown for a network connection."
+  description: "逆变器的主机名或 IP 地址，或其所连接的 Modbus TCP 网桥的主机名或 IP 地址。仅在网络连接时显示。"
 Port:
-  description: "The Modbus TCP port to connect to. The default is `502`. Only shown for a network connection."
+  description: "要连接的 Modbus TCP 端口。默认值为 `502`。仅在网络连接时显示。"
 Serial port:
-  description: "The serial port the inverter's RS485 bus is wired to. Ports shared over the network by an ESPHome serial proxy are listed alongside the local ones. Only shown for a serial connection."
+  description: "逆变器 RS485 总线所连接的串行端口。由 ESPHome 串行代理通过网络共享的端口会与本地端口一起列出。仅在串行连接时显示。"
 Baud rate:
-  description: "The speed of the RS485 bus, as set on the inverter. The default is `9600`, which matches the Sofar default. Only shown for a serial connection."
+  description: "RS485 总线的速率，与逆变器上设置的值一致。默认值为 `9600`，与 Sofar 默认值相同。仅在串行连接时显示。"
 Modbus unit ID:
-  description: "The inverter's Modbus unit ID, also called its Modbus device address. The default is `1`."
+  description: "逆变器的 Modbus 单元 ID，也称为其 Modbus 设备地址。默认值为 `1`。"
 {% endconfiguration_basic %}
 
 {% note %}
-Home Assistant can share a Modbus connection between integrations when their connection settings are compatible. If another integration already uses the same serial port or bridge with different settings, such as another baud rate, setup fails with a connection error.
+当连接设置兼容时，Home Assistant 可以在多个集成之间共享 Modbus 连接。如果另一个集成已使用相同的串行端口或网桥但设置不同（例如不同的波特率），则设置将因连接错误而失败。
 {% endnote %}
 
-During setup, the integration also detects whether the inverter has EPS (Emergency Power Supply) wiring for an off-grid backup output, and polls its registers only if it does. In the same way, it detects whether a hybrid inverter has a BTS battery tower. If the tower doesn't answer when the integration loads again later, for example after a restart, its battery packs are kept.
+在设置过程中，集成还会检测逆变器是否具有用于离网备用输出的 EPS（应急电源）接线，并且只有在具有该接线时才会轮询其寄存器。同样，它会检测混合逆变器是否具有 BTS 电池塔。如果稍后集成重新加载时（例如重启后）电池塔没有应答，其电池包将被保留。
 
-## Reconfiguration
+## 重新配置
 
-You can update the connection settings without removing and adding the integration again. For example, in the following situations:
+您可以在不删除并重新添加集成的情况下更新连接设置。例如，在以下情况下：
 
-- The inverter gets a new IP address after a DHCP lease change.
-- You replace the Modbus TCP bridge it's connected through.
-- You rewire it to another serial port.
-- You move it between a network and a serial connection.
+- 逆变器在 DHCP 租约变更后获得了新的 IP 地址。
+- 您更换了其所连接的 Modbus TCP 网桥。
+- 您将其重新接线到另一个串行端口。
+- 您在网络连接和串行连接之间切换。
 
-To update the connection settings:
+要更新连接设置：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and find the **Sofar** integration.
-2. Select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Reconfigure**.
-3. Choose how the inverter is reached from now on: **Modbus TCP** or **Serial port (Modbus RTU)**.
-4. Enter the connection settings. For a network connection, these are the **Host**, **Port**, and **Modbus unit ID**. For a serial connection, these are the **Serial port**, **Baud rate**, and **Modbus unit ID**. 
-   - If you keep the same connection type, the current settings are filled in for you. 
-   - If you switch, only the **Modbus unit ID** carries over.
-5. Select **Submit** to save the new settings.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并找到 **Sofar** 集成。
+2. 选择三点菜单 {% icon "mdi:dots-vertical" %} 并选择 **重新配置**。
+3. 选择今后访问逆变器的方式：**Modbus TCP** 或 **串行端口（Modbus RTU）**。
+4. 输入连接设置。对于网络连接，这些设置是 **Host**、**Port** 和 **Modbus unit ID**。对于串行连接，这些设置是 **Serial port**、**Baud rate** 和 **Modbus unit ID**。
+   - 如果您保持相同的连接类型，当前设置会自动填入。
+   - 如果您切换连接类型，只有 **Modbus unit ID** 会被保留。
+5. 选择 **提交** 以保存新设置。
 
-The integration reads the serial number again and only accepts the new settings if they lead to the same inverter, so reconfiguring can't accidentally point an entry at a different device and take its history with it.
+集成会再次读取序列号，只有在新设置指向同一台逆变器时才会接受，因此重新配置不会意外将条目指向另一台设备并带走其历史记录。
 
-## Supported functionality
+## 支持的功能
 
-The **Sofar** integration provides the following entities.
+**Sofar** 集成提供以下实体。
 
-The inverter's power limits, its passive-mode setpoints, and its battery cut-offs each span several registers that it only accepts written together, so they are actions rather than entities. All of them require an administrator.
+逆变器的功率限制、其被动模式设定值以及其电池截止值各自跨越多个寄存器，且逆变器只接受一次性写入，因此它们是动作（action）而非实体。所有这些操作都需要管理员权限。
 
-### Binary sensors
+### 二进制传感器
 
-- **Active power limit enabled**: Whether the inverter is currently applying the active power limit, rather than generating unrestricted. Set by the [Set active power limit](/actions/sofar.set_active_power_limit/) action, which still writes the limit while this is off, but the inverter ignores it until it's enabled again. Disabled by default.
-- **Faults**: One diagnostic binary sensor per fault category, such as grid, battery, thermal, or communication. Each one turns on if any underlying fault bits in that category are currently active. Faults are grouped by category rather than by vendor register, since a single register can hold faults from more than one category at once. Combiner box, string fuse, input fuse, and AFCI (Arc-Fault Circuit Interrupter) faults are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), since PV and hybrid inverters don't have that hardware. The integration's diagnostics download includes the complete, decoded list of every currently active fault.
+- **有功功率限制已启用**：逆变器当前是否正在应用有功功率限制，而不是不受限制地发电。由[设置有功功率限制](/actions/sofar.set_active_power_limit/)动作设置，即使此开关关闭，该动作仍会写入限制值，但在重新启用之前逆变器会忽略它。默认禁用。
+- **故障**：每个故障类别对应一个诊断二进制传感器，例如电网、电池、热学或通信。如果该类别中任何底层故障位当前处于活动状态，则该传感器开启。故障按类别而非按厂商寄存器分组，因为单个寄存器可能同时包含来自多个类别的故障。汇流箱、组串保险丝、输入保险丝和 AFCI（电弧故障断路器）故障[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为光伏和混合逆变器没有这些硬件。集成的诊断下载包含当前所有活动故障的完整解码列表。
 
-### Buttons
+### 按钮
 
-- **RTC sync**: Writes the current date and time to the inverter's clock.
-- **IV curve scan**: Starts a scan of the PV strings' I-V curves. Only shown for inverters with battery storage.
+- **RTC 同步**：将当前日期和时间写入逆变器的时钟。
+- **IV 曲线扫描**：启动对光伏组串 I-V 曲线的扫描。仅对带电池储能的逆变器显示。
 
-### Events
+### 事件
 
-- **Fault**: Reports each fault the inverter records in its own fault log, by name, such as **Grid overvoltage** or **AC output hardware overcurrent**. You can use it to start an automation. Each fault shows its **Category**, its **Fault ID**, which is the fault code listed in your inverter's manual, and **Occurred at**, the time the inverter recorded it. It doesn't report when a fault clears. Only shown for inverters that keep a fault log.
-  - The fault log is more detailed than the alarm history in the Sofar app. It also records brief faults that the inverter clears by itself, so you may see faults here that the app doesn't show.
-  - Recent faults the inverter recorded while Home Assistant couldn't reach it are reported once the connection is back. Faults that were already in the log when you added the integration aren't reported.
-  - **Occurred at** uses the inverter's own clock. If the time looks wrong, select the **RTC sync** button to correct the clock.
+- **故障**：按名称报告逆变器在其自身故障日志中记录的每个故障，例如 **电网过压** 或 **交流输出硬件过流**。您可以用它来启动自动化。每个故障会显示其 **类别**、**故障 ID**（即逆变器手册中列出的故障代码）以及 **发生时间**（逆变器记录该故障的时间）。它不会报告故障何时清除。仅对保留故障日志的逆变器显示。
+  - 故障日志比 Sofar 应用中的报警历史更详细。它还会记录逆变器自行清除的短暂故障，因此您可能会在这里看到应用中未显示的故障。
+  - 在 Home Assistant 无法连接到逆变器期间记录的近期故障，会在连接恢复后报告。添加集成时日志中已存在的故障不会被报告。
+  - **发生时间** 使用逆变器自身的时钟。如果时间看起来不对，请选择 **RTC 同步** 按钮来校正时钟。
 
-### Selects
+### 选择器
 
-- **Charger use mode**: The battery charger's operating mode, such as self use, time of use, or feed-in priority. Only shown for inverters with battery storage.
-- **EPS mode**: Turns the EPS/backup output off and on, and whether it's allowed to cold-start from battery power alone. Only shown for inverters wired for EPS/backup power.
+- **充电器使用模式**：电池充电器的工作模式，例如自用、分时或馈电优先。仅对带电池储能的逆变器显示。
+- **EPS 模式**：关闭和开启 EPS/备用输出，以及是否允许其仅靠电池电力冷启动。仅对已接线 EPS/备用电源的逆变器显示。
 
-### Sensors
+### 传感器
 
-The **Sofar** integration reads a large number of sensors from the inverter. Only the sensors relevant to your inverter's type and configuration are added.
+**Sofar** 集成从逆变器读取大量传感器。仅添加与您的逆变器类型和配置相关的传感器。
 
-- **System state**: The inverter's operating state, including fault conditions.
-- **Temperatures**: Inverter, heatsink, and module temperatures.
-- **Device information**: The status of the last real-time clock sync.
-- **Grid and output measurements**: Frequency, and active, reactive, and apparent power, both at the inverter's output and at the point of common coupling (PCC). Total household load and external solar production, as reported by the inverter, are also included. Per-phase voltage, current, power, and power factor are available for inverters with multiple phases.
-- **Off-grid (EPS/backup) measurements**: The same kind of readings for the EPS/backup output. Only shown for inverters wired for EPS/backup power.
-- **PV strings**: Power for each solar panel string, plus voltage and current if you need more detail. Each string the inverter supports gets its own device, connected via the inverter. Only shown for PV-capable inverters.
-- **Battery**: Voltage, current, power, temperature, state of charge, state of health, and charge cycles for each battery connected to the inverter's battery inputs, as the inverter measures them, plus combined power, state of charge, and state of health totals. Each battery gets its own device, such as **Battery 1**, connected via the inverter, and is added once it reports a voltage. If Home Assistant starts while a battery is asleep at its discharge cut-off, it reads 0 V, and its sensors appear on their own when it wakes, without reloading the integration. The combined totals are always shown. Only shown for inverters with battery storage.
-- **Battery packs**: Remaining capacity, full charge capacity, charge cycles, highest and lowest cell voltage, and MOSFET and internal temperatures for each pack in a BTS battery tower, such as the BTS 5K, as the tower reports them. The tower as a whole is a battery on one of the inverter's battery inputs, and each module stacked in it is a battery pack. Each pack gets its own device, connected via the inverter and named after its group and place in the tower, such as **Battery pack 2.1**. The device shows the pack's model, <abbr title="battery management system">BMS</abbr> version, and serial number. A pack's sensors are added once it first answers, and are unavailable while it doesn't answer. Only shown for hybrid inverters with a BTS battery tower.
-  - Each cell's voltage and the pack's four cell temperatures are also available. Only the cells the pack has get a sensor.
-- **Battery configuration**: The battery parameters configured on the inverter, such as capacity, protocol, cell type, and voltage and current limits. This includes the state of charge at which the battery stops charging, the levels at which it stops discharging on-grid and off-grid, and the level at which off-grid discharging resumes. Only shown for inverters with battery storage.
-- **Energy totals**: Import, export, load consumption, solar generation, and battery charge/discharge energy, both for today and all-time.
-- **Current settings**: The feed-in limit, the active power limit, and the passive-mode setpoints as they're currently stored on the inverter, so you can read back what the actions below have set.
+- **系统状态**：逆变器的运行状态，包括故障状态。
+- **温度**：逆变器、散热器和组件温度。
+- **设备信息**：上次实时时钟同步的状态。
+- **电网和输出测量**：频率，以及在逆变器输出端和公共连接点（PCC）处的有功、无功和视在功率。还包括逆变器报告的家庭总负载和外部太阳能发电量。对于多相逆变器，还提供每相的电压、电流、功率和功率因数。
+- **离网（EPS/备用）测量**：EPS/备用输出的同类读数。仅对已接线 EPS/备用电源的逆变器显示。
+- **光伏组串**：每个太阳能板组串的功率，如需更多细节还包括电压和电流。逆变器支持的每个组串都有自己的设备，通过逆变器连接。仅对支持光伏的逆变器显示。
+- **电池**：连接到逆变器电池输入端的每块电池的电压、电流、功率、温度、荷电状态、健康状态和充放电循环次数（按逆变器的测量值），以及合并的功率、荷电状态和健康状态总量。每块电池都有自己的设备（例如 **Battery 1**），通过逆变器连接，并在其报告电压后添加。如果 Home Assistant 在某块电池因达到放电截止值而休眠时启动，它会读取 0 V，其传感器会在电池唤醒时自行出现，无需重新加载集成。合并总量始终显示。仅对带电池储能的逆变器显示。
+- **电池包**：BTS 电池塔（例如 BTS 5K）中每个电池包的剩余容量、满充容量、充放电循环次数、最高和最低单体电压，以及 MOSFET 和内部温度（按电池塔的报告值）。电池塔整体是逆变器某个电池输入端上的一块电池，其中堆叠的每个模块是一个电池包。每个电池包都有自己的设备，通过逆变器连接，并以其在塔中的组和位置命名，例如 **Battery pack 2.1**。该设备显示电池包的型号、<abbr title="battery management system">BMS</abbr> 版本和序列号。电池包的传感器在其首次应答后添加，在其不应答时不可用。仅对带 BTS 电池塔的混合逆变器显示。
+  - 每个单体的电压和电池包的四个单体温度也可用。只有电池包实际具有的单体才会有传感器。
+- **电池配置**：在逆变器上配置的电池参数，例如容量、协议、单体类型以及电压和电流限制。这包括电池停止充电的荷电状态、并网和离网时停止放电的水平，以及离网放电恢复的水平。仅对带电池储能的逆变器显示。
+- **能量总量**：购电、售电、负载消耗、太阳能发电以及电池充/放电能量，包括今日和累计值。
+- **当前设置**：当前存储在逆变器上的馈电限制、有功功率限制和被动模式设定值，以便您读回以下动作所设置的值。
 
-The readings most people need are enabled by default. Per-phase detail, the reactive power totals, daily energy counters, the battery configuration, the battery pack cell sensors, and the current settings are disabled. To use one of them, enable it from the entity's settings.
+大多数人需要的读数默认启用。每相详细信息、无功功率总量、每日能量计数器、电池配置、电池包单体传感器和当前设置默认禁用。要使用其中某项，请从实体设置中启用它。
 
-### Switches
+### 开关
 
-The integration adds one switch, named after the inverter itself, that stops and resumes its operation remotely. Turning it off puts the inverter into its waiting state rather than cutting power to it.
+该集成添加一个以逆变器本身命名的开关，用于远程停止和恢复其运行。将其关闭会使逆变器进入等待状态，而不是切断其电源。
 
 {% include integrations/actions.md %}
 
-## Sofar automation examples
+## Sofar 自动化示例
+您的逆变器对太阳能发电的测量数据远比任何月度报告显示的要多。以下是一些帮助您入门的思路。
 
-Your inverter measures far more about your solar production than any monthly report shows. Here are a few ideas to get you started.
-
-The entity IDs below are named after the inverter, so replace `sofar` with your own inverter's name.
+下方的实体 ID 以逆变器命名，因此请将 `sofar` 替换为您自己逆变器的名称。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: get a notification when the inverter reports a fault
+### 自动化：逆变器报告故障时发送通知
 
-An installation on the roof is easy to forget about, and an inverter that has stopped producing costs you money every sunny hour. This automation sends a notification as soon as the inverter raises a fault or drops out of normal grid-connected operation, so you find out the same day instead of weeks later in the monthly yield.
+安装在屋顶的设备很容易被遗忘，而一台停止发电的逆变器会在每个晴天让您损失金钱。此自动化会在逆变器报告故障或脱离正常并网运行状态时立即发送通知，让您当天就能发现，而不是几周后在月度发电报告中才得知。
 
-- **Trigger**: State changed
-  - **Entity**: Sofar grid fault sensor, Sofar pv fault sensor, Sofar battery fault sensor, Sofar thermal fault sensor
-  - **From**: Off
-  - **To**: On
-- **Trigger**: State changed
-  - **Entity**: Sofar system state sensor
-  - **To**: Recoverable fault, Permanent fault
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：Sofar 电网故障传感器、Sofar 光伏故障传感器、Sofar 电池故障传感器、Sofar 热故障传感器
+  - **从**：Off
+  - **到**：On
+- **触发器**：状态改变
+  - **实体**：Sofar 系统状态传感器
+  - **到**：Recoverable fault、Permanent fault
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a fault notification" %}
+{% details "故障通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -200,15 +199,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: run an appliance on surplus solar
+### 自动化：利用太阳能余电运行电器
 
-Appliances that don't care when they run are the cheapest way to use your own production instead of selling it. This automation starts the dishwasher once the inverter has been producing more than the house is using for 10 minutes, which is long enough to know it isn't a passing gap in the clouds.
+对运行时间不敏感的电器是使用自发电而非出售的最省钱方式。此自动化会在逆变器持续 10 分钟发电量超过家庭用电量后启动洗碗机，这段时间足以确认这不是云层遮挡造成的短暂波动。
 
-- **Trigger**: Template, true while **PV power total** stays more than 1.5 kW above **Active power load system** for 10 minutes
-- **Action**: Turn on switch
-  - **Target**: Dishwasher
+- **触发器**：模板，当 **PV power total** 持续 10 分钟高于 **Active power load system** 1.5 kW 以上时为真
+- **动作**：打开开关
+  - **目标**：洗碗机
 
-{% details "YAML example for running an appliance on surplus solar" %}
+{% details "利用太阳能余电运行电器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -229,17 +228,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: warn when the battery reserve runs low
+### 自动化：电池备用电量不足时发出警告
 
-The battery is worth the most in the evening, when the panels have stopped and the grid is expensive. This automation notifies you when the battery drops below a fifth of its capacity, so you can decide whether to hold the rest back or let heavy loads keep running.
+电池在傍晚最有价值，此时光伏板已停止发电而电网电价昂贵。此自动化会在电池电量降至容量的五分之一以下时通知您，以便您决定是保留剩余电量还是让大功率负载继续运行。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Sofar battery state of charge total
-  - **Below**: `20`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：数值状态超过阈值
+  - **实体**：Sofar 电池总荷电状态
+  - **低于**：`20`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a low battery warning" %}
+{% details "低电量警告的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -261,76 +260,76 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Sofar** {% term integration %} {% term polling polls %} the inverter's live readings every 5 seconds. Values that rarely change, such as the device information and the battery configuration, are polled every 60 seconds instead, so each poll stays short. The packs of a BTS battery tower are polled every 5 minutes, one pack at a time.
+**Sofar** {% term integration 集成 %} 每 5 秒{% term polling 轮询 %}一次逆变器的实时读数。很少变化的值（例如设备信息和电池配置）则每 60 秒轮询一次，以保持每次轮询的时间较短。BTS 电池塔的电池组每 5 分钟轮询一次，每次轮询一个电池组。
 
-A PV inverter switches off when there's no sunlight, so its entities are unavailable at night. If Home Assistant starts while the inverter is off, the integration still loads as long as the Modbus TCP bridge or serial port is reachable. Its entities stay unavailable until the inverter answers again.
+光伏逆变器在没有阳光时会关机，因此其实体在夜间不可用。如果 Home Assistant 在逆变器关机时启动，只要 Modbus TCP 桥接器或串口可达，集成仍会正常加载。其实体将保持不可用状态，直到逆变器再次响应。
 
-## Known limitations
+## 已知限制
 
-- Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
+- 串口连接使用 8 个数据位、无校验位、1 个停止位（8N1），这是 Sofar 逆变器在其 RS485 端口上使用的设置。只有波特率可以更改。
 
-## Troubleshooting
+## 故障排除
 
-If these steps don't help, [open an issue on GitHub](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=Sofar&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsofar) and include the details listed for your symptom.
+如果这些步骤没有帮助，请[在 GitHub 上提交 issue](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=Sofar&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fsofar)，并附上与您的症状对应的详细信息。
 
-### Cannot connect to the inverter
+### 无法连接到逆变器
 
-1. Make sure the inverter is powered on. If it's connected through a Modbus TCP bridge or an ESPHome serial proxy, make sure that device is also powered on and reachable on your network.
-2. For a network connection, confirm the host and port are correct, and that nothing else is holding open the same Modbus connection.
-3. For a serial connection, confirm the serial port is correct.
-4. Check that Modbus is enabled on the inverter, if it has a setting for this.
-5. If it still fails, include the connection type, the connection settings, and the Modbus unit ID in the issue report. If the integration is already added, also enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the failure, and include the log.
+1. 确保逆变器已通电。如果它通过 Modbus TCP 桥接器或 ESPHome 串口代理连接，请确保该设备也已通电并且可以在您的网络中访问。
+2. 对于网络连接，请确认主机和端口正确，并且没有其他程序占用同一个 Modbus 连接。
+3. 对于串口连接，请确认串口正确。
+4. 检查逆变器上是否启用了 Modbus（如果它有此设置）。
+5. 如果仍然失败，请在 issue 报告中附上连接类型、连接设置和 Modbus unit ID。如果已添加该集成，还应启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重现故障并附上日志。
 
-### Inverter isn't answering
+### 逆变器没有响应
 
-#### Description
+#### 描述
 
-If setup reports that the adapter is reachable but the inverter behind it didn't answer, Home Assistant reached the Modbus TCP bridge or serial port, but the inverter didn't reply.
+如果设置过程报告适配器可达但其背后的逆变器没有响应，说明 Home Assistant 已连接到 Modbus TCP 桥接器或串口，但逆变器没有回复。
 
-#### Resolution
+#### 解决方法
 
-1. A PV inverter switches off when there's no sunlight. If you're setting it up after dark, try again in daylight.
-2. Confirm the **Modbus unit ID** matches the one set on the inverter. The default is `1`.
-3. For a serial connection, or a Modbus TCP bridge wired to the inverter's RS485 port, confirm the baud rate matches the one set on the inverter. Check the RS485 wiring: if A and B are swapped, the inverter doesn't answer.
-4. Check that Modbus is enabled on the inverter, if it has a setting for this.
-5. If it still doesn't answer, include the connection type, the connection settings, and the Modbus unit ID in the issue report.
+1. 光伏逆变器在没有阳光时会关机。如果您在天黑后进行设置，请在白天重试。
+2. 确认 **Modbus unit ID** 与逆变器上设置的一致。默认值为 `1`。
+3. 对于串口连接，或连接到逆变器 RS485 端口的 Modbus TCP 桥接器，请确认波特率与逆变器上设置的一致。检查 RS485 接线：如果 A 和 B 接反了，逆变器不会响应。
+4. 检查逆变器上是否启用了 Modbus（如果它有此设置）。
+5. 如果仍然没有响应，请在 issue 报告中附上连接类型、连接设置和 Modbus unit ID。
 
-### Inverter isn't recognized
+### 逆变器无法被识别
 
-#### Description
+#### 描述
 
-The integration identifies the inverter by its serial number or by the registers it reports it serves. If setup fails with an unrecognized inverter error, neither matches a supported model. The inverter might use the older register map, or your model may not be supported yet.
+集成通过逆变器的序列号或其报告所服务的寄存器来识别逆变器。如果设置失败并报出无法识别的逆变器错误，说明两者都不匹配受支持的型号。该逆变器可能使用较旧的寄存器映射，或者您的型号可能尚不受支持。
 
-#### Resolution
+#### 解决方法
 
-Because setup didn't finish, the integration isn't added yet, so the **Download diagnostics** option isn't shown. Include the first 10 characters of your inverter's serial number and the model name from its label in the issue report instead. Together, those identify which register map the inverter uses. The rest of the serial number isn't needed.
+由于设置未完成，集成尚未添加，因此不会显示 **Download diagnostics** 选项。请在 issue 报告中附上逆变器序列号的前 10 个字符以及其标签上的型号名称。这两者结合起来可以确定逆变器使用的寄存器映射。序列号的其余部分无需提供。
 
-### Entities are missing for your inverter
+### 您的逆变器缺少实体
 
-#### Description
+#### 描述
 
-If the integration set up successfully but entities you expect aren't there, such as battery or EPS/backup sensors on a hybrid inverter, the inverter is reporting that it doesn't serve those registers.
+如果集成设置成功，但您期望的实体不存在，例如混合逆变器上的电池或 EPS/备用电源传感器，说明逆变器报告它不提供这些寄存器。
 
-#### Resolution
+#### 解决方法
 
-If battery sensors are missing after Home Assistant restarted at night, or show as no longer provided, the battery was probably asleep at its discharge cut-off when Home Assistant started. They come back on their own once the battery charges again, so check that first.
+如果 Home Assistant 在夜间重启后电池传感器缺失，或显示为不再提供，则电池在 Home Assistant 启动时可能正处于放电截止后的休眠状态。电池再次充电后它们会自动恢复，因此请先检查这一点。
 
-If entities are still missing, download the {% term diagnostics %} data and include it in the issue report. It lists which register blocks the inverter reports it supports, which shows whether the model genuinely lacks that hardware or the integration is reading it wrongly.
+如果实体仍然缺失，请下载 {% term diagnostics 诊断 %} 数据并将其附在 issue 报告中。其中列出了逆变器报告支持的寄存器块，可以据此判断该型号确实缺少相应硬件，还是集成读取有误。
 
-To download it, go to {% my integrations title="**Settings** > **Devices & services**" %} and find the **Sofar** integration. Select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Download diagnostics**.
+要下载数据，请前往 {% my integrations title="**Settings** > **Devices & services**" %} 并找到 **Sofar** 集成。选择三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Download diagnostics**。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-### To remove a battery or battery pack
+### 移除电池或电池组
 
-Batteries and battery packs appear as separate devices under the inverter. One you physically remove stays listed until you delete its device. Batteries and packs the inverter still reports can't be deleted. A battery or battery pack you reconnect is added back on the next update. The inverter and its PV strings can't be deleted individually, since PV strings come from the inverter model rather than from a reading.
+电池和电池组作为独立设备显示在逆变器之下。物理移除的电池会一直显示在列表中，直到您删除其设备。逆变器仍在报告的电池和电池组无法删除。重新连接的电池或电池组会在下次更新时重新添加。逆变器和它的光伏组串无法单独删除，因为光伏组串来自逆变器型号而非某个读数。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Sofar** integration card.
-2. From the list of devices, find the battery or battery pack you want to remove.
-3. Next to it, select the three dots {% icon "mdi:dots-vertical" %} menu. Then, select **Delete**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Sofar** 集成卡片。
+2. 在设备列表中找到您要移除的电池或电池组。
+3. 在其旁边，选择三点菜单 {% icon "mdi:dots-vertical" %}。然后选择 **Delete**。

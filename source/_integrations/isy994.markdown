@@ -1,68 +1,68 @@
 ---
-description: Instructions on how to set up an ISY controller within Home Assistant.
+description: 在 Home Assistant 中设置 ISY 控制器的说明。
 ha_release: 0.28
 ha_domain: isy994
 ---
 
-ISY is a home automation controller capable of controlling Insteon, X10, Z-Wave and Zigbee/Matter devices connected to supported hardware manufactured by [Universal Devices, Inc.](https://www.universal-devices.com/).
+ISY 是一款家庭自动化控制器，能够控制连接到 [Universal Devices, Inc.](https://www.universal-devices.com/) 所制造受支持硬件上的 Insteon、X10、Z-Wave 和 Zigbee/Matter 设备。
 
-This integration supports the legacy ISY994 hardware family, as well as current ISY-on-Anything (IoX) hardware, such as the [eisy](https://www.universal-devices.com/product/eisy-home/) or [Polisy](https://www.universal-devices.com/polisy/) devices.
+此集成支持旧版 ISY994 硬件系列，以及当前的 ISY-on-Anything（IoX）硬件，例如 [eisy](https://www.universal-devices.com/product/eisy-home/) 或 [Polisy](https://www.universal-devices.com/polisy/) 设备。
 
-There is currently support for the following platforms within Home Assistant:
+目前 Home Assistant 中支持以下平台：
 
-- Binary sensor
-- Button
-- Climate
-- Cover
-- Event
-- Light
-- Fan
-- Lock
-- Number
-- Select
-- Sensor
-- Switch
+- 二进制传感器
+- 按钮
+- 气候
+- 卷帘
+- 事件
+- 灯
+- 风扇
+- 锁
+- 数字
+- 选择
+- 传感器
+- 开关
 
-Home Assistant is capable of communicating with any binary sensor, cover, fan, light, lock, sensor and switch that is configured on the controller. Using the programs on the controller, custom binary sensors, covers, fans, locks, and switches can also be created. Each device and the ISY hub also include a Query button to query the device.
+Home Assistant 能够与控制器上配置的任何二进制传感器、卷帘、风扇、灯、锁、传感器和开关进行通信。使用控制器上的程序，还可以创建自定义的二进制传感器、卷帘、风扇、锁和开关。每个设备以及 ISY 集线器都包含一个 Query（查询）按钮，用于查询设备。
 
-ISY Networking Module Resources can be executed using the buttons created.
+可以使用创建的按钮来执行 ISY 网络模块资源（ISY Networking Module Resources）。
 
 {% include integrations/config_flow.md %}
 
-Once the ISY controller is configured, it will automatically import any binary sensors, covers, fans, lights, locks, sensors and switches it can locate.
+一旦配置了 ISY 控制器，它将自动导入其能找到的所有二进制传感器、卷帘、风扇、灯、锁、传感器和开关。
 
-### Configuration Options
+### 配置选项
 
-There are several options available to further customize what is imported from the ISY controller and entity behavior.
+有多个选项可用于进一步自定义从 ISY 控制器导入的内容以及实体行为。
 
-- Sensor String: This is the string that is used to identify which devices are to be assumed to be sensors instead of lights or switches. If this string is found in the device name or folder, Home Assistant will consider it a sensor or binary sensor (if the device has on/off or true/false states). This is only necessary for nodes that are not automatically detected as sensors by Home Assistant. Insteon door, window, motion, and leak sensors should all be detected automatically.
-- Variable Sensor String: This is the string that is used to identify which Integer or State Variables are to be enabled by default as `number` entities. If this string is found in the device name, Home Assistant will assume it is a sensor. The default is `"HA."`.
-- Ignore String: Any devices that contain this string in their name (or folder path) will be ignored by Home Assistant. They will not become entities and will not fire `control_events`. The default is `"{IGNORE ME}"`.
-- Restore Light State: If disabled (default behavior), lights turned ON from Home Assistant without a `brightness` parameter set will turn on to the `on_level` set within the physical device. For example, on Insteon devices, this would be the same brightness as if the switch/device was turned ON. If this setting is enabled, lights that are turned on from Home Assistant will go to the last known brightness value. Both the `on_level` and `last_brightness` values are available as attributes if needed for device-specific customization.
+- Sensor String（传感器字符串）：此字符串用于标识哪些设备应被视为传感器而不是灯或开关。如果在该设备名称或文件夹中找到此字符串，Home Assistant 会将其视为传感器或二进制传感器（如果设备具有开/关或真/假状态）。仅对于未被 Home Assistant 自动检测为传感器的节点才需要此设置。Insteon 门窗、运动和漏水传感器都应能被自动检测。
+- Variable Sensor String（变量传感器字符串）：此字符串用于标识哪些整数（Integer）或状态（State）变量默认启用为 `number` 实体。如果在设备名称中找到此字符串，Home Assistant 会将其视为传感器。默认值为 `"HA."`。
+- Ignore String（忽略字符串）：名称（或文件夹路径）中包含此字符串的任何设备都会被 Home Assistant 忽略。它们不会成为实体，也不会触发 `control_events`。默认值为 `"{IGNORE ME}"`。
+- Restore Light State（恢复灯状态）：如果禁用（默认行为），从 Home Assistant 打开且未设置 `brightness` 参数的灯将以物理设备内设置的 `on_level` 亮度打开。例如，在 Insteon 设备上，这与手动打开开关/设备时的亮度相同。如果启用此设置，从 Home Assistant 打开的灯将恢复到最后已知的亮度值。`on_level` 和 `last_brightness` 两个值都可作为属性使用，以便进行设备特定的自定义。
 
-### Sensors
+### 传感器
 
-An Insteon door/window sensor will show up as a single binary sensor rather than two discrete devices like it does in the ISY Admin Console. Note that when in "Two Nodes" mode, the sensor will have an UNKNOWN state until the sensor changes for the first time since the last Home Assistant reboot. If you do not use Insteon scenes that are controlled directly from the door sensor, you may prefer to set the sensor to "One Node" mode using the ISY Admin Panel.
+Insteon 门窗传感器将显示为单个二进制传感器，而不是像 ISY Admin Console 中那样显示为两个独立的设备。请注意，在“Two Nodes”（双节点）模式下，自上次 Home Assistant 重启以来，在传感器第一次变化之前，其状态将为 UNKNOWN（未知）。如果您不使用直接从门窗传感器控制的 Insteon 场景，您可能更愿意在 ISY Admin Panel 中将传感器设置为“One Node”（单节点）模式。
 
-Each Insteon leak sensor will also show up as a single binary sensor as opposed to the two nodes seen in the ISY Admin Console. The name of the device will be based on what the parent node is named in the ISY, which is typically the one with "-Dry" at the end of the name. This may be confusing, because "On" means wet in Home Assistant. You can rename this node in Home Assistant to be more clear, see the [Customization section](/docs/configuration/customizing-entities/) of your configuration.
+每个 Insteon 漏水传感器也将显示为单个二进制传感器，而不是 ISY Admin Console 中看到的两个节点。设备名称将基于其在 ISY 中父节点的名称，通常是名称末尾带有“-Dry”的那个节点。这可能会令人困惑，因为在 Home Assistant 中“On”（开）表示有水。您可以在 Home Assistant 中重命名此节点以使其更清晰，请参阅配置中的[自定义部分](/docs/configuration/customizing-entities/)。
 
-If your leak or door/window sensor supports heartbeats, a new binary_sensor device will be added to Home Assistant to represent the battery state. The sensor will stay "Off" so long as the daily heartbeats occur. If a heartbeat is missed, the sensor will flip to "On". The name of this device will be based on the heartbeat node in the ISY.
+如果您的漏水或门窗传感器支持心跳（heartbeat），Home Assistant 中将添加一个新的 binary_sensor 设备来表示电池状态。只要每日心跳正常发生，该传感器将保持“Off”（关）。如果错过心跳，传感器将切换为“On”（开）。此设备的名称将基于 ISY 中的心跳节点。
 
-### ISY/IoX Variables
+### ISY/IoX 变量
 
-Integer and State Variables from the ISY are imported as `number` entities. You can choose which variables are enabled by default by setting the "Variable Sensor String" Config Option and using it as part of the variable name in the ISY Admin Console (e.g., `HA.` in options and `HA.Variable Name` on the ISY) or you can manually enable the entities you need from the ISY Variables device in Home Assistant.
+ISY 中的整数（Integer）和状态（State）变量将作为 `number` 实体导入。您可以通过设置“Variable Sensor String”配置选项并在 ISY Admin Console 中将其用作变量名称的一部分（例如，选项中为 `HA.`，ISY 上为 `HA.Variable Name`）来选择默认启用哪些变量，也可以在 Home Assistant 中从 ISY Variables 设备手动启用所需的实体。
 
-### Button events
+### 按钮事件
 
-Insteon switches and dimmers (such as SwitchLinc and KeypadLinc) and KeypadLinc secondary buttons are exposed as `event` entities with the device class `button`. Each entity represents a physical button and fires when the ISY reports a control event for that button. The supported event types are `single_press`, `multi_press`, `long_press_start`, and `long_press_end`. A `direction` attribute (`up` or `down`) tells you which side of the paddle triggered the event, and events for double-taps include a `press_count` attribute.
+Insteon 开关和调光器（例如 SwitchLinc 和 KeypadLinc）以及 KeypadLinc 的辅助按钮将作为设备类为 `button` 的 `event` 实体公开。每个实体代表一个物理按钮，并在 ISY 报告该按钮的控制事件时触发。支持的事件类型为 `single_press`、`multi_press`、`long_press_start` 和 `long_press_end`。`direction` 属性（`up` 或 `down`）告诉您是翘板开关的哪一侧触发了事件，双击事件还包含 `press_count` 属性。
 
-Primary load buttons are enabled by default. KeypadLinc secondary buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to avoid creating unused entities. To use them, enable the entity from the device page.
+主负载按钮默认启用。KeypadLinc 辅助按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以避免创建未使用的实体。要使用它们，请从设备页面启用该实体。
 
-You can use these entities directly as triggers in automations without needing to write event listeners. For details on automating on event entities and matching specific event types, see the [Event entity documentation](/integrations/event/).
+您可以直接将这些实体用作自动化中的触发器，而无需编写事件监听器。有关基于事件实体进行自动化以及匹配特定事件类型的详细信息，请参阅[事件实体文档](/integrations/event/)。
 
-### Handling Insteon or Other ISY Control Events
+### 处理 Insteon 或其他 ISY 控制事件
 
-A Home Assistant `isy994_control` event is emitted for every "control" event in the ISY's device network (as long as the device has not been ignored or disabled in Home Assistant). This allows you to write automations that trigger based on events such as Insteon button presses. You can also trigger off of the unique Insteon/Zigbee/Z-Wave events, such as double-presses or long-holds.
+对于 ISY 设备网络中的每个“control”事件（只要该设备未在 Home Assistant 中被忽略或禁用），Home Assistant 都会发出一个 `isy994_control` 事件。这使您可以编写基于诸如 Insteon 按钮按下等事件触发的自动化。您还可以基于独特的 Insteon/Zigbee/Z-Wave 事件（例如双击或长按）触发。
 
 ```yaml
 automation:
@@ -83,33 +83,33 @@ automation:
           entity_id: light.lr_track_lights_rear
 ```
 
-All `isy994_control` events will have an `entity_id` and `control` parameter in its `event_data`. You'll need to refer to ISY documentation for the list of every possible control type, but the common ones are:
+所有 `isy994_control` 事件的 `event_data` 中都会包含 `entity_id` 和 `control` 参数。您需要查阅 ISY 文档以获取所有可能的控制类型列表，但常见的有：
 
-- `DON`: On button.
-- `DOF`: Off button.
-- `DFON`: "Fast On", usually from double-tapping an On button.
-- `DFOF`: "Fast Off", usually from double-tapping an Off button.
-- `FDUP`: "Fade Up", usually while holding down an On button.
-- `FDDOWN`: "Fade Down", usually while holding down an Off button.
-- `FDSTOP`: "Fade Stop", when releasing a long-held button.
-- `BRT`: "Brighten", from controllers that issue a single command to slightly brighten a light.
-- `DIM`: "Dim", from controllers that issue a single command to slightly dim a light.
+- `DON`：开按钮。
+- `DOF`：关按钮。
+- `DFON`：“Fast On”（快速开），通常来自双击开按钮。
+- `DFOF`：“Fast Off”（快速关），通常来自双击关按钮。
+- `FDUP`：“Fade Up”（渐亮），通常在按住开按钮时。
+- `FDDOWN`：“Fade Down”（渐暗），通常在按住关按钮时。
+- `FDSTOP`：“Fade Stop”（渐变停止），在松开长按的按钮时。
+- `BRT`：“Brighten”（调亮），来自发出单个命令以稍微调亮灯光的控制器。
+- `DIM`：“Dim”（调暗），来自发出单个命令以稍微调暗灯光的控制器。
 
-### Insteon Scenes & Keypad/Remote Buttons
+### Insteon 场景与键盘/遥控器按钮
 
-All Insteon scenes configured in the ISY Admin Console will show up as a `switch` in Home Assistant, as they do not support dimming or setting specific brightness settings as Home Assistant's `light` integration.
+在 ISY Admin Console 中配置的所有 Insteon 场景都将在 Home Assistant 中显示为 `switch`，因为它们不支持像 Home Assistant 的 `light` 集成那样进行调光或设置特定亮度。
 
-Insteon Secondary Keypad buttons and Remote buttons are added to Home Assistant to allow support for using Control Events in Automations. These devices are added as `sensors` since they cannot be directly controlled (turned on/off); their state is the last ON level command they sent, in a range from `0` (Off) to `255` (On 100%).  Note: these devices may report incorrect states before being used after a reboot of the ISY. Secondary Keypad buttons may be turned on or off using ISY Scenes (refer to ISY Documentation for more details).
+Insteon 辅助键盘按钮和遥控器按钮会被添加到 Home Assistant 中，以支持在自动化中使用控制事件。这些设备被添加为 `sensors`（传感器），因为它们无法被直接控制（打开/关闭）；它们的状态是它们发送的最后一条 ON 亮度命令，范围从 `0`（关）到 `255`（100% 开）。注意：在 ISY 重启后首次使用之前，这些设备可能会报告错误的状态。可以使用 ISY 场景来打开或关闭辅助键盘按钮（更多详情请参阅 ISY 文档）。
 
-### Insteon Device Configuration Support
+### Insteon 设备配置支持
 
-Insteon devices will include entities for setting the device On Level, Ramp Rate, and Backlight Level, if supported; as well as `button` entities for `Beep` and `Query` actions. Note: Backlight Level cannot be read from the device, so an assumed state is used. The current state in Home Assistant will be valid if the backlight is changed from Home Assistant and will also be updated if changed from the ISY Admin Console or REST command while Home Assistant is running. Additional configuration changes still require the ISY Admin Console.
+Insteon 设备将包含用于设置设备 On Level（开启亮度）、Ramp Rate（渐变速率）和 Backlight Level（背光亮度）的实体（如果支持）；以及用于 `Beep` 和 `Query` 操作的 `button` 实体。注意：无法从设备读取背光亮度，因此使用的是假定状态。如果背光是从 Home Assistant 更改的，Home Assistant 中的当前状态将是有效的；如果在 Home Assistant 运行期间从 ISY Admin Console 或 REST 命令更改，该状态也会被更新。其他配置更改仍需要 ISY Admin Console。
 
 {% include integrations/actions.md %}
 
-### Creating Custom Devices using ISY Programs
+### 使用 ISY 程序创建自定义设备
 
-Using the Programs tab in the controller's Administrative Console, custom devices can be created that will appear natively inside of Home Assistant. Home Assistant will scan the following folders and build the device to the associated domains:
+使用控制器管理控制台中的 Programs（程序）选项卡，可以创建将原生显示在 Home Assistant 中的自定义设备。Home Assistant 将扫描以下文件夹并构建对应域的设备：
 
 ```text
 My Programs
@@ -148,45 +148,45 @@ My Programs
 |   |   └── status
 ```
 
-A device is created by creating a directory, with the name for the device, under any of the following root directories:
+通过在以下任一根目录下创建一个以设备名称命名的目录来创建设备：
 
-- *HA.binary_sensor* will create a binary sensor (to set the sensor class, refer to [Device class](/integrations/homeassistant/#device-class)).
-- *HA.cover* will create a cover.
-- *HA.fan* will create a fan.
-- *HA.lock* will create a lock.
-- *HA.switch* will create a switch.
+- *HA.binary_sensor* 将创建一个二进制传感器（要设置传感器类，请参阅[设备类](/integrations/homeassistant/#device-class)）。
+- *HA.cover* 将创建一个卷帘。
+- *HA.fan* 将创建一个风扇。
+- *HA.lock* 将创建一个锁。
+- *HA.switch* 将创建一个开关。
 
-A program, named *status*, is required under the program device directory. A program, named *actions*, is required for all program devices except for binary_sensor. Any other programs in these device directories will be ignored.
+在程序设备目录下需要一个名为 *status* 的程序。除 binary_sensor 外，所有程序设备都需要一个名为 *actions* 的程序。这些设备目录中的任何其他程序都将被忽略。
 
 <p class='img'>
   <img src='/images/isy994/isy994_CoverExample.png' />
 </p>
 
-The *status* program requires that you create a state variable with the name of your choice. Note that you must use a state variable, not an integer variable. This variable will store the actual status of the new device and will be updated by the *action* program.
+*status* 程序要求您创建一个名称任选的状态变量。请注意，必须使用状态变量，而不是整数变量。此变量将存储新设备的实际状态，并由 *action* 程序更新。
 
 ![Screenshot of switch variable](/images/isy994/isy994_switch_variable_example.png)
 
-The IF clause of the *status* program in the device directory is what indicates the state of the device:
+设备目录中 *status* 程序的 IF 子句决定了设备的状态：
 
-- *binary_sensor* on if the clause returns true, otherwise off.
-- *cover* closed if the clause returns true, otherwise open.
-- *fan* on if the clause returns true, otherwise off.
-- *lock* locked if the clause returns true, otherwise unlocked.
-- *switch* on if the clause returns true, otherwise off.
+- *binary_sensor*：如果子句返回 true 则为开，否则为关。
+- *cover*：如果子句返回 true 则为关闭，否则为打开。
+- *fan*：如果子句返回 true 则为开，否则为关。
+- *lock*：如果子句返回 true 则为已上锁，否则为未上锁。
+- *switch*：如果子句返回 true 则为开，否则为关。
 
 <p class='img'>
   <img src='/images/isy994/isy994_SwitchStatusExample.png' />
 </p>
 
-The *actions* program indicates what should be performed for the following device actions:
+*actions* 程序指示以下设备操作应执行的内容：
 
-- *cover* the THEN clause is evaluated for the `open_cover` action, the ELSE clause is evaluated for the `close_cover` action.
-- *fan* the THEN clause is evaluated for the `turn_on` action, the ELSE clause is evaluated for the `turn_off` action.
-- *lock* the THEN clause is evaluated for the `lock` action, the ELSE clause is evaluated for the `unlock` action.
-- *switch* the THEN clause is evaluated for the `turn_on` action, the ELSE clause is evaluated for the `turn_off` action.
+- *cover*：THEN 子句为 `open_cover` 动作求值，ELSE 子句为 `close_cover` 动作求值。
+- *fan*：THEN 子句为 `turn_on` 动作求值，ELSE 子句为 `turn_off` 动作求值。
+- *lock*：THEN 子句为 `lock` 动作求值，ELSE 子句为 `unlock` 动作求值。
+- *switch*：THEN 子句为 `turn_on` 动作求值，ELSE 子句为 `turn_off` 动作求值。
 
 <p class='img'>
   <img src='/images/isy994/isy994_SwitchActionsExample.png' />
 </p>
 
-The example program above shows how to control a legacy X10 device from Home Assistant using an ISY controller.
+上面的示例程序展示了如何使用 ISY 控制器从 Home Assistant 控制旧版 X10 设备。

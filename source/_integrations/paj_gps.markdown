@@ -1,59 +1,59 @@
 ---
-description: Instructions on how to integrate PAJ GPS devices into Home Assistant.
+description: 将 PAJ GPS 设备集成到 Home Assistant 的说明。
 ha_release: 2026.6
 ha_domain: paj_gps
 ---
 
-The **PAJ GPS** {% term integration %} allows you to incorporate PAJ GPS devices from <www.paj-gps.de> into your Home Assistant.
+**PAJ GPS** {% term integration %} 允许您将来自 <www.paj-gps.de> 的 PAJ GPS 设备接入您的 Home Assistant。
 
-It provides entities for tracking the location of your PAJ GPS devices, monitoring their speed, and checking the battery level of battery-powered devices.
+它提供实体（entity）用于追踪 PAJ GPS 设备的位置、监控其速度，以及检查电池供电设备的电池电量。
 
-## Possible use cases
+## 可能的使用场景
 
-- Track the location of your PAJ GPS devices on a map in Home Assistant.
-- Create automations based on the location or status of your PAJ GPS devices (for example, open garage door when car is near).
-- Get notified when a device's battery is running low so you can recharge it before it goes offline.
+- 在 Home Assistant 的地图上追踪您的 PAJ GPS 设备的位置。
+- 根据 PAJ GPS 设备的位置或状态创建自动化（例如，当汽车靠近时打开车库门）。
+- 当设备电量不足时收到通知，以便在设备离线前为其充电。
 
-## Supported devices
+## 支持的设备
 
-All PAJ GPS devices that are compatible with the PAJ GPS cloud platform (<www.v2.finder-portal.com>) should work with this integration.
-The integration is using official API provided by PAJ GPS, so it should be compatible with all devices that are supported by the API.
-If you encounter any issues with PAJ GPS devices, please report them.
+所有与 PAJ GPS 云平台（<www.v2.finder-portal.com>）兼容的 PAJ GPS 设备都应能与此集成配合使用。
+该集成使用 PAJ GPS 提供的官方 API，因此应与该 API 支持的所有设备兼容。
+如果您在使用 PAJ GPS 设备时遇到任何问题，请报告。
 
-## Prerequisites
+## 前提条件
 
-- To use this integration you need to have an account on <www.v2.finder-portal.com> and your device must be properly configured and connected to the platform.
-- You then authenticate the integration with the same credentials you use to log in on <www.v2.finder-portal.com>. This data will be saved only in your Home Assistant and is required to generate API tokens.
+- 要使用此集成，您需要在 <www.v2.finder-portal.com> 上拥有一个账户，并且您的设备必须已正确配置并连接到该平台。
+- 然后，您使用登录 <www.v2.finder-portal.com> 时相同的凭据对该集成进行身份验证。这些数据仅保存在您的 Home Assistant 中，用于生成 API 令牌。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "Email address used to log in on <www.v2.finder-portal.com>."
+    description: "用于登录 <www.v2.finder-portal.com> 的电子邮件地址。"
 Password:
-    description: "Password used to log in on <www.v2.finder-portal.com>."
+    description: "用于登录 <www.v2.finder-portal.com> 的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The PAJ GPS integration provides the following entities.
+PAJ GPS 集成提供以下实体。
 
-### Device tracker
+### 设备追踪器
 
-The PAJ GPS {% term integration %} will track the location of each device registered to your account. The integration provides real-time GPS coordinates (latitude and longitude) for your PAJ GPS devices.
+PAJ GPS {% term integration %} 将追踪您账户中注册的每台设备的位置。该集成为您的 PAJ GPS 设备提供实时 GPS 坐标（纬度和经度）。
 
-### Sensors
+### 传感器
 
-- **Speed**
-  - **Description**: The current speed of the PAJ GPS device in km/h, as reported by the GPS module.
-- **Battery level**
-  - **Description**: Remaining battery charge (0–100%) for PAJ GPS devices that have a built-in battery. Devices that are powered by the vehicle's electrical system, such as OBD, USB, or hardwired trackers, usually do not have this sensor.
-- **Voltage**
-  - **Description**: The voltage reported by the PAJ GPS device's voltage sensor, displayed in volts.
+- **速度**
+  - **描述**：PAJ GPS 设备的当前速度（单位：km/h），由 GPS 模块报告。
+- **电池电量**
+  - **描述**：内置电池的 PAJ GPS 设备的剩余电量（0–100%）。由车辆电气系统供电的设备（如 OBD、USB 或硬接线追踪器）通常没有此传感器。
+- **电压**
+  - **描述**：PAJ GPS 设备电压传感器报告的电压，以伏特显示。
 
-## Examples
+## 示例
 
-Opening the garage door when a car with a PAJ GPS device is near using automations:
+使用自动化在装有 PAJ GPS 设备的汽车靠近时打开车库门：
 
 {% example %}
 automation: |
@@ -70,7 +70,7 @@ automation: |
         entity_id: button.garage_door_open
 {% endexample %}
 
-Sending a notification when a device's battery drops below 25%:
+当设备电量低于 25% 时发送通知：
 
 {% example %}
 automation: |
@@ -88,19 +88,19 @@ automation: |
         message: "Please recharge your tracker soon."
 {% endexample %}
 
-## Data updates
+## 数据更新
 
-- The location updates are not real-time and depend on the polling intervals, so there may be a small delay (up to 30 seconds) in receiving updates about the device's location or status.
+- 位置更新并非实时，取决于轮询间隔，因此接收设备位置或状态的更新可能会有轻微延迟（最多 30 秒）。
 
-## Known limitations
+## 已知限制
 
-- The integration relies on the PAJ GPS cloud API, so if there are any issues with the API or your internet connection, the integration may not work properly.
-- PAJ GPS devices also rely on GPS and cellular signals, so if the device is in an area with poor signal, the location updates may be inaccurate or delayed.
-- PAJ GPS platform alerts, such as SOS/panic button, geofence entry/exit, movement, and speed alerts, are not currently supported.
-- Fleet-management features available on the PAJ GPS platform, such as logbooks, are not currently supported.
+- 该集成依赖 PAJ GPS 云 API，因此如果 API 或您的互联网连接出现问题，集成可能无法正常工作。
+- PAJ GPS 设备也依赖 GPS 和蜂窝信号，因此如果设备处于信号较差的区域，位置更新可能不准确或延迟。
+- 目前不支持 PAJ GPS 平台的警报，例如 SOS/紧急按钮、进入/离开地理围栏、移动和速度警报。
+- 目前不支持 PAJ GPS 平台上提供的车队管理功能，例如行车日志。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

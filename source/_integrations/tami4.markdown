@@ -1,37 +1,37 @@
 ---
-description: Tami4 Edge Integration
+description: Tami4 Edge 集成
 ha_release: 2023.11
 ha_domain: tami4
 ---
 
-The **Tami4 Edge** {% term integration %} allows you to control and monitor [Tami4 Edge / Edge+ by Strauss](https://www.tami4.co.il/tami4edge-collection) devices in Home Assistant.
+**Tami4 Edge** {% term integration %} 让您可以在 Home Assistant 中控制和监测 [Strauss 的 Tami4 Edge / Edge+](https://www.tami4.co.il/tami4edge-collection) 设备。
 
-You can boil water and get filter / UV information, such as when you need to replace them.
-Also, all of your personal drinks will be available as buttons for you to use.
+您可以烧水并获取滤芯 / UV（紫外线）信息，例如何时需要更换它们。
+此外，您的所有个人饮品都会以按钮的形式提供，供您使用。
 
-You can easily pair your device by confirming your phone number which is registered with your Edge app account.
+您只需确认在 Edge 应用账户中注册的手机号码，即可轻松配对您的设备。
 
-## Prerequisites
+## 前提条件
 
-- Strauss'es Tami4 Edge / Edge+ device
-- Tami4 Edge account and app
-- Have your phone number registered with your Edge app account
+- Strauss 的 Tami4 Edge / Edge+ 设备
+- Tami4 Edge 账户和应用
+- 已在您的 Edge 应用账户中注册手机号码
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-The Tami4 Edge integration provides the following entities.
+Tami4 Edge 集成提供以下实体。
 
-### Buttons
+### 按钮
 
-- **Boil water**: Select this button to start boiling the water.
-- **Prepare drink**: Select this button to start preparing the drink. There's a button for each predefined drink.
+- **烧水**：选择此按钮开始烧水。
+- **制作饮品**：选择此按钮开始制作饮品。每个预定义的饮品都有一个对应的按钮。
 
-### Sensors
+### 传感器
 
-**UV upcoming replacement**: Date when the UV lamp needs to be replaced.
-**UV installed**: Date when the UV lamp was installed.
-**Filter upcoming replacement**: Date when the filter needs to be replaced.
-**Filter installed**: Date when the filter was installed.
-**Filter water passed**: Amount of water (in liters) that has been filtered with the currently installed filter.
+**UV 即将更换**：UV 灯需要更换的日期。
+**UV 已安装**：UV 灯的安装日期。
+**滤芯即将更换**：滤芯需要更换的日期。
+**滤芯已安装**：滤芯的安装日期。
+**滤芯过滤水量**：当前已安装的滤芯所过滤的水量（以升为单位）。

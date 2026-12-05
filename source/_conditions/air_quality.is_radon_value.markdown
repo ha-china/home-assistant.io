@@ -1,16 +1,16 @@
 ---
-title: "Radon value"
+title: "氡浓度值"
 condition: air_quality.is_radon_value
 domain: air_quality
-description: "Tests the radon level of one or more entities."
+description: "测试一个或多个实体的氡浓度水平。"
 related_conditions:
   - air_quality.is_co2_value
   - air_quality.is_voc_value
 ---
 
-The **Radon value** condition passes when a radon sensor's reading meets the threshold you define. Radon is a naturally occurring radioactive gas that seeps into buildings from the ground. It is colorless and odorless, so a sensor is the only way to know it is there. Levels tend to be highest in rooms that touch the ground, such as basements and ground-floor bedrooms, and they rise and fall with the weather, the season, and how well a room is ventilated.
+当一个氡传感器的读数满足你设定的阈值时，**氡浓度值**条件即通过。氡是一种天然存在的放射性气体，会从地下渗入建筑物。它无色无味，因此传感器是了解其存在的唯一方式。接触地面的房间（例如地下室和一楼的卧室）中氡浓度往往最高，而且会随天气、季节以及房间通风情况而起伏。
 
-Radon is measured in becquerels per cubic meter (Bq/m³) or picocuries per liter (pCi/L). Health authorities around the world publish reference levels, often between 100 and 300 Bq/m³ (about 2.7 to 8 pCi/L), above which they recommend taking action. Check the guidance that applies where you live. This condition lets your automation act on real readings, like running a ventilation fan only if radon is still elevated when the automation runs, or reminding you to air out a room before you spend the night in it. You can set the threshold in either unit, and Home Assistant converts between them automatically.
+氡以贝可勒尔每立方米（Bq/m³）或皮居里每升（pCi/L）计量。世界各地的卫生机构都会公布参考水平，通常在 100 到 300 Bq/m³ 之间（约 2.7 到 8 pCi/L），超过该水平即建议采取行动。请查阅适用于你所在地区的指导建议。此条件让你的自动化能够根据真实读数采取行动，例如只在自动化运行时氡浓度仍然偏高的情况下开启通风扇，或者提醒你在房间过夜前先通风。你可以使用任一单位设置阈值，Home Assistant 会自动在两者之间换算。
 
 {% include conditions/ui_header.md %}
 
@@ -23,7 +23,7 @@ Radon is measured in becquerels per cubic meter (Bq/m³) or picocuries per liter
    unit_label="radon unit"
    unit_options="Bq/m³ or pCi/L" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
    value_short="a fixed radon concentration"
@@ -34,7 +34,7 @@ Radon is measured in becquerels per cubic meter (Bq/m³) or picocuries per liter
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_radon_value`. A basic example looks like this:
+在 YAML 中，将此条件称为 `air_quality.is_radon_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -49,9 +49,9 @@ condition: |
         unit_of_measurement: "Bq/m³"
 {% endexample %}
 
-This passes when the basement radon reading is above 100 Bq/m³.
+当地下室氡读数高于 100 Bq/m³ 时，此条件通过。
 
-You can set the threshold in pCi/L even if your sensors report in Bq/m³. Home Assistant converts the values before comparing them. To check that every bedroom sensor is below a limit:
+即使你的传感器以 Bq/m³ 报告，你也可以用 pCi/L 设置阈值。Home Assistant 会在比较前先换算数值。要检查每个卧室传感器都低于某个限值：
 
 {% example %}
 condition: |
@@ -69,9 +69,9 @@ condition: |
     behavior: all
 {% endexample %}
 
-This passes when both bedroom readings are below 4 pCi/L (148 Bq/m³).
+当两个卧室的读数都低于 4 pCi/L（148 Bq/m³）时，此条件通过。
 
-To use a user-created {% term helper %} as a dynamic threshold that you can adjust without editing the automation:
+要使用用户创建的{% term helper %}作为动态阈值，从而无需编辑自动化即可调整：
 
 {% example %}
 condition: |
@@ -85,9 +85,9 @@ condition: |
         entity: input_number.radon_action_level
 {% endexample %}
 
-Set the helper's unit of measurement to `Bq/m³` or `pCi/L`, because an entity without one of those units never matches.
+请将该辅助元素的计量单位设置为 `Bq/m³` 或 `pCi/L`，因为不具备这两种单位之一的实体永远不会匹配。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -100,29 +100,29 @@ Set the helper's unit of measurement to `Bq/m³` or `pCi/L`, because an entity w
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- This condition works with sensors that have the radon device class.
-- Supported radon units are `Bq/m³` and `pCi/L`. The threshold and the sensor can use different units. Home Assistant converts both to Bq/m³ before comparing them, so 4 pCi/L and 148 Bq/m³ are treated as the same level.
-- Supported thresholds can use fixed values, a sensor with the radon device class, a number entity with the radon device class, or a user-created {% term helper %} from the [Input number integration](/integrations/input_number/). When you use an entity, its current value is read each time the condition runs.
-- Entities that are `unavailable` or `unknown` are skipped when the condition is evaluated. With **Any**, at least one remaining valid sensor must match. With **All**, every remaining valid sensor must match.
-- Radon is an indoor air quality concern, so it often pairs well with [Carbon dioxide value](/conditions/air_quality.is_co2_value/) and [Volatile organic compounds value](/conditions/air_quality.is_voc_value/) when deciding whether a room needs ventilation.
+- 此条件适用于具有氡设备类别的传感器。
+- 支持的氡单位为 `Bq/m³` 和 `pCi/L`。阈值和传感器可以使用不同的单位。Home Assistant 会在比较前将两者都换算为 Bq/m³，因此 4 pCi/L 和 148 Bq/m³ 会被视为同一水平。
+- 支持的阈值可以使用固定值、具有氡设备类别的传感器、具有氡设备类别的数值实体，或来自[输入数字集成](/integrations/input_number/)的用户创建的{% term helper %}。使用实体时，每次运行条件都会读取其当前值。
+- 状态为 `unavailable` 或 `unknown` 的实体在评估条件时会被跳过。使用 **Any** 时，至少有一个剩余的有效传感器必须匹配。使用 **All** 时，每一个剩余的有效传感器都必须匹配。
+- 氡属于室内空气质量问题，因此在判断房间是否需要通风时，它通常与[二氧化碳浓度值](/conditions/air_quality.is_co2_value/)和[挥发性有机化合物浓度值](/conditions/air_quality.is_voc_value/)搭配使用效果很好。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: run the basement fan overnight only if radon is high
+### 自动化：仅当氡浓度偏高时在夜间运行地下室风扇
 
-Radon often builds up in a closed basement during the day. This automation runs at 22:00 and checks the basement radon reading. If the level is above 100 Bq/m³, the ventilation fan turns on so the air is cleared before morning. On days when the reading has stayed low, nothing happens. This automation only turns the fan on, so use a separate automation or schedule to turn it off.
+白天密闭的地下室中氡往往会积聚。此自动化在 22:00 运行，并检查地下室氡读数。如果水平高于 100 Bq/m³，则开启通风扇，以便在早晨前换气。在读数一直较低的日子里，则不会发生任何操作。此自动化只会开启风扇，因此请使用单独的自动化或计划来关闭它。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Radon value (above 100 Bq/m³)
-  - **Target**: Basement radon sensor
-- **Action**: Turn on fan
-  - **Target**: Basement ventilation fan
+- **触发器**：时间：22:00
+- **条件**：氡浓度值（高于 100 Bq/m³）
+  - **目标**：地下室氡传感器
+- **动作**：开启风扇
+  - **目标**：地下室通风扇
 
-{% details "YAML example for overnight basement ventilation on high radon" %}
+{% details "高氡浓度时夜间地下室通风的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -148,19 +148,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: remind you to air out the bedroom when you get home
+### 自动化：到家时提醒你给卧室通风
 
-If a bedroom sensor shows elevated radon, you want to know before you sleep there, not after. This automation triggers when you enter the home zone and checks the bedroom radon reading. If the level is above 4 pCi/L, you get a notification suggesting you open the windows for a while. The threshold is set in pCi/L, and Home Assistant converts it automatically if the sensor reports in Bq/m³.
+如果卧室传感器显示氡浓度偏高，你会希望在入睡前就知道，而不是之后才发现。此自动化在你进入家所在的地理位置区域时触发，并检查卧室氡读数。如果水平高于 4 pCi/L，你会收到一条通知，建议你开窗一段时间。阈值以 pCi/L 设置，如果传感器以 Bq/m³ 报告，Home Assistant 会自动换算。
 
-- **Trigger**: Zone entered
-  - **Target**: Frenck
-  - **Zone**: Home
-- **Condition**: Radon value (above 4 pCi/L)
-  - **Target**: Bedroom radon sensor
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：进入地理位置区域
+  - **目标**：Frenck
+  - **地理位置区域**：Home
+- **条件**：氡浓度值（高于 4 pCi/L）
+  - **目标**：卧室氡传感器
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a radon reminder on arrival home" %}
+{% details "到家时氡提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

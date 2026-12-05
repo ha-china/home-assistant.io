@@ -1,120 +1,120 @@
 ---
-description: Instructions on how to integrate Nextcloud monitor api data into Home Assistant.
+description: 将 Nextcloud monitor api 数据集成到 Home Assistant 的说明。
 ha_release: 0.108
 ha_domain: nextcloud
 ---
 
-The **Nextcloud** {% term integration %} pulls summary [Nextcloud](https://nextcloud.com/) information into Home Assistant.
+**Nextcloud** {% term integration %} 会将 [Nextcloud](https://nextcloud.com/) 的摘要信息拉取到 Home Assistant 中。
 
-The integration provides sensors and binary sensors for most of the data points that the built-in Nextcloud [serverinfo app](https://github.com/nextcloud/serverinfo) provides.
+该集成为内置 Nextcloud [serverinfo 应用](https://github.com/nextcloud/serverinfo)提供的大多数数据点提供传感器和二进制传感器。
 
-To see which datapoints your nextcloud instance exposes, browse to this url: `https://<your_nextcloud_url>/ocs/v2.php/apps/serverinfo/api/v1/info?format=json&skipUpdate=false`.
+要查看你的 Nextcloud 实例暴露了哪些数据点，请浏览以下网址：`https://<your_nextcloud_url>/ocs/v2.php/apps/serverinfo/api/v1/info?format=json&skipUpdate=false`。
 
-![Nextcloud Example Sensor](/images/screenshots/nextcloud-sample-sensor.png)
+![Nextcloud 示例传感器](/images/screenshots/nextcloud-sample-sensor.png)
 
-## Prerequisites
+## 前提条件
 
-This integration has the following Nextcloud Server prerequisites:
+该集成有以下 Nextcloud Server 前提条件：
 
-- The user must be in the Nextcloud `admin` group (__*Nextcloud*__ > __*Users*__)
-- The Nextcloud 'Monitoring' app must be installed (__*Nextcloud*__ > __*Apps*__ > 🔍(Search Icon) > __*Monitoring*__ > __*Enable*__)
-- (Recommended) A Nextcloud App password should be generated for use in Home Assistant (__*Nextcloud*__ > __*Settings*__ > __*Personal*__ > __*Security*__ > __*Devices & sessions*__ > __*Create new app password*__)
+- 用户必须属于 Nextcloud `admin` 组（__*Nextcloud*__ > __*Users*__）
+- 必须安装 Nextcloud 的 'Monitoring' 应用（__*Nextcloud*__ > __*Apps*__ > 🔍（搜索图标）> __*Monitoring*__ > __*Enable*__）
+- （推荐）应为 Home Assistant 生成一个 Nextcloud 应用密码（__*Nextcloud*__ > __*Settings*__ > __*Personal*__ > __*Security*__ > __*Devices & sessions*__ > __*Create new app password*__）
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-For each entry, the integration will create the following {% term sensors %}:
+对于每个条目，该集成将创建以下 {% term sensors %}：
 
-| Sensor | Enabled by default |
+| 传感器 | 默认启用 |
 | ------ | ------------------ |
-| Amount of active users last 5 minutes | ✅ |
-| Amount of active users last day | ✅ |
-| Amount of active users last hour | ✅ |
-| Amount of files | ✅ |
-| Amount of group shares | ✅ |
-| Amount of link shares | ✅ |
-| Amount of local storages | ✅ |
-| Amount of mail shares | ✅ |
-| Amount of other storages | ✅ |
-| Amount of passwordless link shares | ✅ |
-| Amount of room shares | ✅ |
-| Amount of shares | ✅ |
-| Amount of shares received | ✅ |
-| Amount of shares sent | ✅ |
-| Amount of storages | ✅ |
-| Amount of storages at home | ✅ |
-| Amount of user | ✅ |
-| Amount of user shares | ✅ |
-| Apps installed | ✅ |
-| Avatars enabled | ✅ |
-| CPU load last 1 minute | ✅ |
-| CPU load last 15 minutes | ✅ |
-| CPU load last 5 minutes | ✅ |
-| Cache TTL | ❌ |
-| Cache expunges | ❌ |
-| Cache memory | ❌ |
-| Cache memory size | ✅ |
-| Cache number of entries | ❌ |
-| Cache number of hits | ❌ |
-| Cache number of inserts | ❌ |
-| Cache number of misses | ❌ |
-| Cache number of slots | ❌ |
-| Cache start time | ❌ |
-| Database size | ✅ |
-| Database type | ✅ |
-| Database version | ✅ |
-| Debug enabled | ✅ |
-| Filelocking enabled | ✅ |
-| Free memory | ✅ |
-| Free space | ✅ |
-| Free swap memory | ✅ |
-| Interned buffer size | ❌ |
-| Interned free memory | ❌ |
-| Interned number of strings | ❌ |
-| Interned used memory | ❌ |
-| JIT active | ❌ |
-| JIT buffer free | ❌ |
-| JIT buffer size | ❌ |
-| JIT enabled | ❌ |
-| JIT kind | ❌ |
-| JIT opt flags | ❌ |
-| JIT opt level | ❌ |
-| Opcache blacklist miss ratio | ❌ |
-| Opcache blacklist misses | ❌ |
-| Opcache cached keys | ❌ |
-| Opcache cached scripts | ❌ |
-| Opcache current wasted percentage | ❌ |
-| Opcache free memory | ❌ |
-| Opcache hash restarts | ❌ |
-| Opcache hit rate | ❌ |
-| Opcache hits | ❌ |
-| Opcache last restart time | ❌ |
-| Opcache manual restarts | ❌ |
-| Opcache max cached keys | ❌ |
-| Opcache misses | ❌ |
-| Opcache out of memory restarts | ❌ |
-| Opcache start time | ❌ |
-| Opcache used memory | ❌ |
-| Opcache wasted memory | ❌ |
-| PHP max execution time | ✅ |
-| PHP memory limit | ✅ |
-| PHP upload maximum filesize | ✅ |
-| PHP version | ✅ |
-| Previews enabled | ✅ |
-| SMA available memory | ❌ |
-| SMA number of segments | ❌ |
-| SMA segment size | ❌ |
-| System memcache distributed | ❌ |
-| System memcache local | ❌ |
-| System memcache locking | ❌ |
-| System theme | ✅ |
-| System version | ✅ |
-| Total memory | ✅ |
-| Total swap memory | ✅ |
-| Updates available | ✅ |
-| Webserver | ✅ |
+| 最近 5 分钟活跃用户数 | ✅ |
+| 最近一天活跃用户数 | ✅ |
+| 最近一小时活跃用户数 | ✅ |
+| 文件数量 | ✅ |
+| 群组共享数量 | ✅ |
+| 链接共享数量 | ✅ |
+| 本地存储数量 | ✅ |
+| 邮件共享数量 | ✅ |
+| 其他存储数量 | ✅ |
+| 无密码链接共享数量 | ✅ |
+| 房间共享数量 | ✅ |
+| 共享数量 | ✅ |
+| 收到的共享数量 | ✅ |
+| 发送的共享数量 | ✅ |
+| 存储数量 | ✅ |
+| 主目录存储数量 | ✅ |
+| 用户数量 | ✅ |
+| 用户共享数量 | ✅ |
+| 已安装的应用 | ✅ |
+| 头像已启用 | ✅ |
+| 最近 1 分钟 CPU 负载 | ✅ |
+| 最近 15 分钟 CPU 负载 | ✅ |
+| 最近 5 分钟 CPU 负载 | ✅ |
+| 缓存 TTL | ❌ |
+| 缓存清除次数 | ❌ |
+| 缓存内存 | ❌ |
+| 缓存内存大小 | ✅ |
+| 缓存条目数 | ❌ |
+| 缓存命中数 | ❌ |
+| 缓存插入数 | ❌ |
+| 缓存未命中数 | ❌ |
+| 缓存槽位数 | ❌ |
+| 缓存启动时间 | ❌ |
+| 数据库大小 | ✅ |
+| 数据库类型 | ✅ |
+| 数据库版本 | ✅ |
+| 调试已启用 | ✅ |
+| 文件锁定已启用 | ✅ |
+| 空闲内存 | ✅ |
+| 可用空间 | ✅ |
+| 空闲交换内存 | ✅ |
+| 内部缓冲区大小 | ❌ |
+| 内部空闲内存 | ❌ |
+| 内部字符串数量 | ❌ |
+| 内部已用内存 | ❌ |
+| JIT 已激活 | ❌ |
+| JIT 缓冲区空闲 | ❌ |
+| JIT 缓冲区大小 | ❌ |
+| JIT 已启用 | ❌ |
+| JIT 类型 | ❌ |
+| JIT 优化标志 | ❌ |
+| JIT 优化级别 | ❌ |
+| Opcache 黑名单未命中率 | ❌ |
+| Opcache 黑名单未命中数 | ❌ |
+| Opcache 已缓存键数 | ❌ |
+| Opcache 已缓存脚本数 | ❌ |
+| Opcache 当前浪费百分比 | ❌ |
+| Opcache 空闲内存 | ❌ |
+| Opcache 哈希重启次数 | ❌ |
+| Opcache 命中率 | ❌ |
+| Opcache 命中数 | ❌ |
+| Opcache 上次重启时间 | ❌ |
+| Opcache 手动重启次数 | ❌ |
+| Opcache 最大缓存键数 | ❌ |
+| Opcache 未命中数 | ❌ |
+| Opcache 内存不足重启次数 | ❌ |
+| Opcache 启动时间 | ❌ |
+| Opcache 已用内存 | ❌ |
+| Opcache 浪费内存 | ❌ |
+| PHP 最大执行时间 | ✅ |
+| PHP 内存限制 | ✅ |
+| PHP 上传文件大小上限 | ✅ |
+| PHP 版本 | ✅ |
+| 预览已启用 | ✅ |
+| SMA 可用内存 | ❌ |
+| SMA 段数量 | ❌ |
+| SMA 段大小 | ❌ |
+| 系统分布式 memcache | ❌ |
+| 系统本地 memcache | ❌ |
+| 系统锁定 memcache | ❌ |
+| 系统主题 | ✅ |
+| 系统版本 | ✅ |
+| 总内存 | ✅ |
+| 总交换内存 | ✅ |
+| 可用更新 | ✅ |
+| Web 服务器 | ✅ |
 
-## Update entity
+## 更新实体
 
-An {% term update %} entity will be created for each entry.
+将为每个条目创建一个 {% term update %} 实体。

@@ -1,78 +1,78 @@
 ---
-description: Instructions on how to integrate Samsung TVs via their ExLink (RS-232) serial port into Home Assistant.
+description: 有关如何通过 ExLink（RS-232）串口将三星电视集成到 Home Assistant 的说明。
 ha_release: 2026.9
 ha_domain: samsung_exlink
 ---
 
-The **Samsung TV via ExLink** {% term integration %} lets you control Samsung consumer TVs by connecting to their RS-232 serial port, which Samsung markets as **ExLink** (also written EX-Link or EXT Link). Because Home Assistant talks straight to the TV, control is local and fast, and it also works on TVs that lack smart features or a network connection.
+**通过 ExLink 连接的三星电视**{% term integration %}（集成）允许您通过连接三星消费级电视的 RS-232 串口来控制它们，该串口由三星以 **ExLink**（也写作 EX-Link 或 EXT Link）的名称销售。由于 Home Assistant 直接与电视通信，控制是本地且快速的，并且它也适用于缺乏智能功能或网络连接的电视。
 
-Controlling a TV over ExLink is more reliable and responsive than using the TV's network or IR interfaces. It also allows you to control TVs that do not have smart features or network connectivity.
+通过 ExLink 控制电视比使用电视的网络或红外接口更可靠、响应更迅速。它还允许您控制没有智能功能或网络连接的电视。
 
-This integration speaks the serial control protocol only; it does not use the TV's network or Wi-Fi APIs. For network control, use the [Samsung Smart TV]({% link _integrations/samsungtv.markdown %}) integration instead.
+此集成仅使用串口控制协议；它不使用电视的网络或 Wi-Fi API。如需网络控制，请改用 [Samsung Smart TV]({% link _integrations/samsungtv.markdown %}) 集成。
 
-## Supported devices
+## 支持的设备
 
-The following devices have been tested with the integration:
+以下设备已通过此集成进行测试：
 
-- Samsung The Frame (LS03B, 2022), using a 3.5&nbsp;mm cable
-- Samsung QN55S84FAFXZC, using a 3.5&nbsp;mm cable
+- Samsung The Frame（LS03B，2022 年），使用 3.5&nbsp;mm 线缆
+- Samsung QN55S84FAFXZC，使用 3.5&nbsp;mm 线缆
 
-In general, Samsung consumer TVs (The Frame, Q-series, 8000-series, and similar) that expose an ExLink control port are supported.
+一般来说，凡是带有 ExLink 控制端口的三星消费级电视（The Frame、Q 系列、8000 系列及类似型号）均受支持。
 
-Samsung TVs expose ExLink in one of two ways:
+三星电视以以下两种方式之一提供 ExLink：
 
-- A native 3.5&nbsp;mm ExLink jack, found on higher-end sets (Q70 and above).
-- A USB port together with the proprietary Samsung USB-to-ExLink dongle, used on the 8000 and Q60 series.
+- 原生 3.5&nbsp;mm ExLink 插孔，见于较高端的机型（Q70 及以上）。
+- USB 端口配合三星专有的 USB 转 ExLink 加密狗，用于 8000 和 Q60 系列。
 
-## Unsupported devices
+## 不支持的设备
 
-- Samsung TVs that do not have an ExLink jack and do not support the Samsung USB-to-ExLink dongle.
-- Samsung commercial displays that use the MDC protocol rather than ExLink.
+- 没有 ExLink 插孔且不支持三星 USB 转 ExLink 加密狗的三星电视。
+- 使用 MDC 协议而非 ExLink 的三星商用显示器。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/serial_connected.md %}
 
-- On Samsung TVs, connect a serial cable into the ExLink jack, or use the Samsung USB-to-ExLink dongle. Serial settings are 9600&nbsp;baud, 8 data bits, no parity, and 1 stop bit (8N1).
-- On TVs that use the USB-to-ExLink dongle, **EXT Link Support** and **USB Serial** must be enabled in the TV's hidden service menu. To open it, with the TV off, press **Mute → 1 → 8 → 2 → Power** on the IR remote. The exact location of these settings varies by model, so consult your TV's documentation.
+- 在三星电视上，将串口线缆连接到 ExLink 插孔，或使用三星 USB 转 ExLink 加密狗。串口设置为 9600&nbsp;波特率、8 个数据位、无校验位、1 个停止位（8N1）。
+- 在使用 USB 转 ExLink 加密狗的电视上，必须在电视的隐藏服务菜单中启用 **EXT Link Support** 和 **USB Serial**。要打开该菜单，请在电视关机状态下，使用红外遥控器依次按下 **Mute → 1 → 8 → 2 → Power**。这些设置的具体位置因型号而异，请查阅您电视的文档。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Port:
-    description: "The serial port the TV is connected to. Select it from the list of ports that Home Assistant found, which includes the ports shared by your serial proxies. For a port on another system, select **Enter manually** and enter its URL, such as `socket://192.168.1.10:4001`."
+    description: "电视所连接的串口。从 Home Assistant 发现的端口列表中选择，其中包括您的串口代理共享的端口。对于其他系统上的端口，请选择 **Enter manually** 并输入其 URL，例如 `socket://192.168.1.10:4001`。"
 TV generation:
-    description: "Optional. Select your TV's generation so Home Assistant can translate the active input back into a named source (for example, `HDMI 1`). Samsung encodes this read-back value differently per generation. Leave it empty if your model is not listed; you can still switch sources, but the currently active input is then tracked only from the commands Home Assistant sends."
+    description: "可选。选择您电视的代数，以便 Home Assistant 能将当前活动输入转换回命名源（例如 `HDMI 1`）。三星对每一代电视对此回读值的编码方式不同。如果您的型号未列出，请留空；您仍然可以切换源，但当前活动输入将仅根据 Home Assistant 发送的命令进行跟踪。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration adds a single media player {% term entity %} for the TV.
+此集成为电视添加一个媒体播放器{% term entity %}（实体）。
 
-### Media player
+### 媒体播放器
 
-For supported TVs, you can use Home Assistant to:
+对于受支持的电视，您可以使用 Home Assistant：
 
-- Turn the TV on and off.
-- Change the volume and step it up or down.
-- Mute and unmute the TV.
-- Select the input source.
+- 打开和关闭电视。
+- 更改音量，以及增大或减小音量。
+- 使电视静音和取消静音。
+- 选择输入源。
 
-### Remote
+### 遥控器
 
-The integration also creates a remote entity for the TV. You can use it to turn the TV on or off, or to send one or more remote key commands with the [**Send remote command**](/actions/remote.send_command/) action. Use Samsung ExLink key names, such as `KEY_HOME` or `KEY_VOLUP`. For the full list, see the [key names in the samsung-exlink library](https://github.com/home-assistant-libs/samsung-exlink/blob/main/src/samsung_exlink/const.py). Whether a key has an effect depends on your TV model.
+此集成还会为电视创建一个遥控器实体。您可以使用它打开或关闭电视，或通过 [**Send remote command**](/actions/remote.send_command/) 动作发送一个或多个遥控器按键命令。请使用 Samsung ExLink 按键名称，例如 `KEY_HOME` 或 `KEY_VOLUP`。完整列表请参阅 [samsung-exlink 库中的按键名称](https://github.com/home-assistant-libs/samsung-exlink/blob/main/src/samsung_exlink/const.py)。某个按键是否有效取决于您的电视型号。
 
-The remote entity state follows the TV's reported power state. It becomes unavailable when the serial connection is lost.
+遥控器实体的状态跟随电视报告的电源状态。当串口连接丢失时，它将变为不可用。
 
- To send a key command from the UI:
+ 要从用户界面发送按键命令：
  
- 1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
- 2. Select **Send remote command** (`remote.send_command`).
- 3. Select **Add target** and choose your TV's remote entity.
- 4. In **Command**, enter `KEY_HOME`.
- 5. Select **Perform action**.
+ 1. 前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。
+ 2. 选择 **Send remote command**（`remote.send_command`）。
+ 3. 选择 **Add target** 并选择您电视的遥控器实体。
+ 4. 在 **Command** 中输入 `KEY_HOME`。
+ 5. 选择 **Perform action**。
  
- If you prefer YAML, use the following action with your TV's remote entity ID:
+ 如果您更喜欢 YAML，请使用以下动作并指定您电视的遥控器实体 ID：
 
 ```yaml
 action: remote.send_command
@@ -82,21 +82,21 @@ data:
   command: KEY_HOME
 ```
 
-## Data updates
+## 数据更新
 
-Samsung TVs do not report changes on their own over ExLink, so Home Assistant {% term polling polls %} the TV every 5 seconds for its power state, volume, mute state, and input source.
+三星电视不会通过 ExLink 主动报告变化，因此 Home Assistant 每 5 秒{% term polling polls %}（轮询）一次电视的电源状态、音量、静音状态和输入源。
 
-While the TV is in standby it does not answer status queries. This is treated as the TV being off (not unavailable), and the volume, mute, and input source controls are only offered once the TV is on.
+当电视处于待机状态时，它不会响应状态查询。这被视为电视已关闭（而非不可用），并且音量、静音和输入源控件仅在电视开机后才会提供。
 
-The active input source is only read back from the TV when a TV generation is selected during setup. Without it, the source shown reflects the last input Home Assistant selected, and changes made with the TV's own remote are not detected.
+只有在设置过程中选择了电视代数，才会从电视回读当前活动输入源。否则，显示的源反映的是 Home Assistant 最后选择的输入，使用电视自带遥控器所做的更改将不会被检测到。
 
-## Automation examples
+## 自动化示例
 
-The real power of this integration is tying the TV into the rest of your home.
+此集成的真正威力在于将电视与您家中的其他设备联系起来。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Turn the TV off when everyone leaves home
+### 当所有人离开家时关闭电视
 
 ```yaml
 automation:
@@ -111,7 +111,7 @@ automation:
           entity_id: media_player.samsung_tv
 ```
 
-### Switch to the HDMI input when starting movie night
+### 在开启电影之夜时切换到 HDMI 输入
 
 ```yaml
 automation:
@@ -131,42 +131,42 @@ automation:
           source: "HDMI 1"
 ```
 
-## Known limitations
+## 已知限制
 
-- While the TV is in standby, it only accepts the power-on command. The volume, mute, and input source controls are hidden until the TV is on.
-- Reading back the active input source requires selecting a known TV generation during setup. Without it, the input shown reflects only what Home Assistant last selected.
-- Different Samsung generations encode the source read-back value differently. If your model is not in the list of known generations, the active input cannot be named automatically.
-- Some TVs and firmware do not answer status queries at all. On those sets, the power state and other attributes are tracked only from the commands Home Assistant sends.
+- 当电视处于待机状态时，它只接受开机命令。音量、静音和输入源控件在电视开机之前是隐藏的。
+- 回读当前活动输入源需要在设置过程中选择一个已知的电视代数。否则，显示的输入仅反映 Home Assistant 最后选择的内容。
+- 不同代的三星电视对源回读值的编码方式不同。如果您的型号不在已知代数列表中，则无法自动命名当前活动输入。
+- 某些电视和固件完全不响应状态查询。在这些设备上，电源状态和其他属性仅根据 Home Assistant 发送的命令进行跟踪。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the device
+### 无法设置设备
 
-#### Symptom: "Failed to connect"
+#### 症状："Failed to connect"
 
-When trying to set up the integration, the form shows the message "Failed to connect".
+在尝试设置集成时，表单显示消息 "Failed to connect"。
 
-#### Description
+#### 描述
 
-Home Assistant could not communicate with the TV over the serial port.
+Home Assistant 无法通过串口与电视通信。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. On TVs that use the USB-to-ExLink dongle, make sure **EXT Link Support** and **USB Serial** are enabled in the TV's service menu (to open it, with the TV off, press **Mute → 1 → 8 → 2 → Power**).
-2. If you use the 3.5&nbsp;mm ExLink jack, try turning off **USB Serial** in the TV settings. On some models, enabling this setting disables the 3.5&nbsp;mm connection.
-3. Verify the cable is connected to the TV's 3.5&nbsp;mm ExLink jack (or the Samsung USB-to-ExLink dongle) and is fully seated.
-4. Confirm the correct serial port was selected, and that no other software is using it.
+1. 在使用 USB 转 ExLink 加密狗的电视上，确保在电视的服务菜单中启用了 **EXT Link Support** 和 **USB Serial**（要打开该菜单，请在电视关机状态下依次按下 **Mute → 1 → 8 → 2 → Power**）。
+2. 如果您使用 3.5&nbsp;mm ExLink 插孔，请尝试在电视设置中关闭 **USB Serial**。在某些型号上，启用此设置会禁用 3.5&nbsp;mm 连接。
+3. 检查线缆是否已连接到电视的 3.5&nbsp;mm ExLink 插孔（或三星 USB 转 ExLink 加密狗），并且已完全插紧。
+4. 确认选择了正确的串口，并且没有其他软件正在使用它。
 
-### The TV becomes unavailable
+### 电视变为不可用
 
-If the serial connection is lost, the entity becomes unavailable and Home Assistant automatically reconnects. Check the cable and, for network serial proxies, the network connection between Home Assistant and the proxy.
+如果串口连接丢失，实体会变为不可用，Home Assistant 会自动重新连接。请检查线缆，对于网络串口代理，请检查 Home Assistant 与代理之间的网络连接。
 
-Note that a TV in standby is shown as off, not unavailable. The entity only becomes unavailable when the serial connection itself drops.
+请注意，处于待机状态的电视显示为关闭，而非不可用。只有当串口连接本身断开时，实体才会变为不可用。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

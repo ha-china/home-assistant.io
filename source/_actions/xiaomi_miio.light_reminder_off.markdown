@@ -1,37 +1,37 @@
 ---
-title: "Light reminder off"
+title: "关闭灯光提醒"
 action: xiaomi_miio.light_reminder_off
 domain: xiaomi_miio
-description: "Disables the eye fatigue reminder on a Xiaomi Philips Eyecare Smart Lamp 2."
+description: "禁用小米飞利浦智睿护眼台灯二代的眼部疲劳提醒。"
 related_actions:
   - xiaomi_miio.light_reminder_on
 ---
 
-The **Xiaomi Home: Light reminder off** action disables the eye fatigue reminder notification. This action only works with the Philips Eyecare Smart Lamp 2.
+**Xiaomi Home：关闭灯光提醒**动作会禁用眼部疲劳提醒通知。此动作仅适用于飞利浦智睿护眼台灯二代（Philips Eyecare Smart Lamp 2）。
 
 {% include actions/ui_header.md %}
 
-To disable the reminder from an automation or a script:
+要在自动化或脚本中禁用提醒：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Light reminder off**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当（When）** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行（Then do）** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Home：关闭灯光提醒**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Eyecare Smart Lamp 2 to act on. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在 UI 中，请使用 **实体 ID** 字段来选择要对哪台护眼台灯二代执行操作。如果留空，该动作将应用于所有设备。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Eyecare Smart Lamp 2 to act on. If you leave this empty, all of them are affected.
+  description: 要对其执行操作的护眼台灯二代。如果留空，则会影响所有设备。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.light_reminder_off`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.light_reminder_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,13 +40,13 @@ action: |
     entity_id: light.eyecare_lamp
 {% endexample %}
 
-This disables the eye fatigue reminder on `light.eyecare_lamp`.
+这会禁用 `light.eyecare_lamp` 上的眼部疲劳提醒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Eyecare Smart Lamp 2 to act on. If you leave this out, all of them are affected.
+  description: 要对其执行操作的护眼台灯二代。如果省略此项，则会影响所有设备。
   required: false
   type: [string, list]
 {% endoptions_yaml %}

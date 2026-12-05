@@ -1,19 +1,19 @@
 ---
-description: Get data for LaCrosse View-connected sensors
+description: 获取 LaCrosse View 连接传感器的数据
 ha_release: '2022.9'
 ha_domain: lacrosse_view
 ---
 
-[**LaCrosse View**](https://www.lacrossetechnology.com/pages/la-crosse-view) is the service provided by LaCrosse Technology that allows access to LaCrosse sensors.
+[**LaCrosse View**](https://www.lacrossetechnology.com/pages/la-crosse-view) 是 LaCrosse Technology 提供的服务，可用于访问 LaCrosse 传感器。
 
-It is also available in Europe as [**TFA View**](https://www.tfa-dostmann.de/en/produkte/weather-stations/wifi-weather-stations/).
+在欧洲，它也以 [**TFA View**](https://www.tfa-dostmann.de/en/produkte/weather-stations/wifi-weather-stations/) 的形式提供。
 
 {% tip %}
-If you are looking for an integration for [**Jeelink LaCrosse sensors**](/integrations/lacrosse), you can find that integration [**here**](/integrations/lacrosse).
+如果您在寻找 [**Jeelink LaCrosse 传感器**](/integrations/lacrosse) 的集成，可以在[**这里**](/integrations/lacrosse)找到该集成。
 {% endtip %}
 
 {% include integrations/config_flow.md %}
 
-## Supported sensors
+## 支持的传感器
 
-All of the sensors on [**this page**](https://www.lacrossetechnology.com/collections/lacrosse-view-connected) are supported by this integration.
+[**此页面**](https://www.lacrossetechnology.com/collections/lacrosse-view-connected)上的所有传感器均受此集成支持。

@@ -1,15 +1,15 @@
 ---
-title: "PM1 level crossed threshold"
+title: "PM1 浓度超过阈值"
 trigger: air_quality.pm1_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more PM1 levels cross a threshold."
+description: "当一个或多个 PM1 浓度超过阈值时触发。"
 related_triggers:
   - air_quality.pm1_changed
 ---
 
-The **PM1 level crossed threshold** trigger fires when the PM1 (particulate matter 1 micrometer or smaller) reading on one or more air quality sensors crosses a specific level. PM1 particles are ultrafine, small enough to pass deep into the lungs and even enter the bloodstream. Everyday activities like burning candles, cooking, and using a fireplace produce these tiny particles.
+**PM1 浓度超过阈值**触发器会在一个或多个空气质量传感器上的 PM1（直径 1 微米或更小的颗粒物）读数超过特定浓度时触发。PM1 颗粒属于超细颗粒，小到可以深入肺部，甚至进入血液。点蜡烛、烹饪和使用壁炉等日常活动都会产生这些微小颗粒。
 
-With this trigger, your air purifier switches on the second PM1 rises above your chosen limit, clearing the air before you even notice a difference. You also get the option to send a notification to your phone when candle smoke or cooking pushes ultrafine particles past a safe level, giving you peace of mind that the air your family breathes is being watched around the clock.
+借助此触发器，一旦 PM1 超过您设定的限值，空气净化器就会立即开启，在您察觉之前就净化空气。您还可以选择在蜡烛烟雾或烹饪使超细颗粒超过安全浓度时向手机发送通知，让您安心无忧，因为家人呼吸的空气正受到全天候的监控。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ With this trigger, your air purifier switches on the second PM1 rises above your
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm1_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm1_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,9 +40,9 @@ trigger: |
         number: 25
 {% endexample %}
 
-This fires when the living room PM1 sensor reading rises above 25 μg/m³.
+当客厅 PM1 传感器读数超过 25 μg/m³ 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³"
@@ -52,26 +52,26 @@ This fires when the living room PM1 sensor reading rises above 25 μg/m³.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 注意事项
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- PM1 is one of the finest fractions of particulate matter. If your sensor also reports PM2.5 or PM10, you get a fuller picture of air quality by combining triggers for each size.
-- Pair this trigger with [PM1 level changed](/triggers/air_quality.pm1_changed/) if you want to react to every change of the level instead.
-- The threshold is in μg/m³. A sensor that reports PM1 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- 阈值类型决定触发方向。选择**高于**时，浓度超过阈值即触发；选择**低于**时，浓度低于阈值即触发。
+- PM1 是颗粒物中最细小的部分之一。如果您的传感器还能报告 PM2.5 或 PM10，可以为每种粒径分别设置触发器并组合使用，从而更全面地了解空气质量。
+- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与 [PM1 浓度变化](/triggers/air_quality.pm1_changed/)配合使用。
+- 阈值单位为 μg/m³。以其他单位报告 PM1 的传感器永远无法匹配。如果您使用实体作为阈值，该实体也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: start the air purifier when ultrafine particles rise
+### 自动化：超细颗粒浓度升高时启动空气净化器
 
-Candles, cooking, and fireplaces all release ultrafine particles that are invisible but still matter. This automation starts the living room air purifier the moment PM1 rises above 25 μg/m³, clearing the air before you notice a thing.
+蜡烛、烹饪和壁炉都会释放肉眼看不见但确实有害的超细颗粒。此自动化会在 PM1 超过 25 μg/m³ 的瞬间启动客厅空气净化器，在您察觉之前就净化空气。
 
-- **Trigger**: PM1 level crossed threshold
-- **Target**: Living room PM1 sensor
-- **Threshold type**: Above 25 μg/m³
-- **Trigger when**: Each
-- **Action**: Turn on switch (air purifier)
+- **触发器**：PM1 浓度超过阈值
+- **目标**：客厅 PM1 传感器
+- **阈值类型**：高于 25 μg/m³
+- **触发时机**：每次
+- **动作**：打开开关（空气净化器）
 
 {% details "YAML example for PM1-based air purifier" %}
 

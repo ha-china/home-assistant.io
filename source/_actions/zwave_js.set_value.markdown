@@ -1,69 +1,69 @@
 ---
-title: "Set a value"
+title: "设置值"
 action: zwave_js.set_value
 domain: zwave_js
-description: "Changes any value that Z-Wave recognizes on a Z-Wave device."
+description: "更改 Z-Wave 设备上 Z-Wave 识别的任意值。"
 related_actions:
   - zwave_js.multicast_set_value
   - zwave_js.invoke_cc_api
 ---
 
-Use this action to change any value that Z-Wave recognizes on a device. It is for use cases where you need to change the state of a node and can't do it through a regular Home Assistant entity.
+使用此动作更改设备上 Z-Wave 识别的任意值。它适用于需要更改节点状态、但无法通过常规 Home Assistant 实体完成的场景。
 
-Correctly using this action requires specific knowledge of Z-Wave, such as the value addressing model of a Z-Wave device and the Z-Wave specification for the relevant Command Class. The action performs minimal validation and passes your input straight to the Z-Wave JS API, so trouble usually means an incorrect value somewhere. To change a configuration parameter, use the [Set device configuration parameter](/actions/zwave_js.set_config_parameter/) or [Bulk set partial configuration parameters](/actions/zwave_js.bulk_set_partial_config_parameters/) action instead.
+正确使用此动作需要具备 Z-Wave 的专业知识，例如 Z-Wave 设备的值寻址模型以及相关命令类（Command Class）的 Z-Wave 规范。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API，因此出现问题通常意味着某处的值不正确。要更改配置参数，请改用[设置设备配置参数](/actions/zwave_js.set_config_parameter/)或[批量设置部分配置参数](/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
 
-You can target the action at one or more entities, devices, or areas. At least one of those must be provided.
+您可以将此动作指向一个或多个实体、设备或区域。至少必须提供其中一项。
 
 {% include actions/ui_header.md %}
 
-To set a value from an automation or a script:
+要在自动化或脚本中设置值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Set a value**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Command class**, **Property**, and **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中，搜索并选择 **Z-Wave: Set a value**。
+6. 选择要指向的 Z-Wave 实体、设备或区域，然后设置 **Command class**、**Property** 和 **Value**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要指向的区域。该区域内的所有 Z-Wave 设备和实体都会被指向。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要指向的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要指向的实体。
   required: false
 Command class:
-  description: The ID of the command class for the value.
+  description: 该值所属命令类的 ID。
   required: true
 Endpoint:
-  description: The endpoint for the value.
+  description: 该值所属的端点。
   required: false
 Property:
-  description: The ID of the property for the value.
+  description: 该值所属属性的 ID。
   required: true
 Property key:
-  description: The ID of the property key for the value.
+  description: 该值所属属性键的 ID。
   required: false
 Value:
-  description: The new value to set.
+  description: 要设置的新值。
   required: true
 Options:
-  description: A map of set value options. Refer to the Z-Wave JS documentation for the available options.
+  description: 设置值选项的映射。可用选项请参阅 Z-Wave JS 文档。
   required: false
 Wait for result:
-  description: When on, waits for a response from the node. When not set, the integration decides whether to wait. Waiting can take a while for an asleep battery device.
+  description: 开启时，等待节点的响应。未设置时，由集成决定是否等待。对于处于休眠状态的电池设备，等待可能需要较长时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.set_value`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zwave_js.set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -76,56 +76,56 @@ action: |
     value: 2
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会被指向。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的设备 ID 或设备 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的实体 ID 或实体 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 command_class:
-  description: The ID of the command class for the value.
+  description: 该值所属命令类的 ID。
   required: true
   type: integer
 property:
-  description: The ID of the property for the value.
+  description: 该值所属属性的 ID。
   required: true
   type: [string, integer]
 property_key:
-  description: The ID of the property key for the value.
+  description: 该值所属属性键的 ID。
   required: false
   type: [string, integer]
 endpoint:
-  description: The endpoint for the value.
+  description: 该值所属的端点。
   required: false
   type: integer
 value:
-  description: The new value to set.
+  description: 要设置的新值。
   required: true
   type: any
 options:
-  description: A map of set value options. Refer to the Z-Wave JS documentation for the available options.
+  description: 设置值选项的映射。可用选项请参阅 Z-Wave JS 文档。
   required: false
   type: map
 wait_for_result:
-  description: When true, waits for a response from the node. When not set, the integration decides whether to wait. Waiting can take a while for an asleep battery device.
+  description: 为 true 时，等待节点的响应。未设置时，由集成决定是否等待。对于处于休眠状态的电池设备，等待可能需要较长时间。
   required: false
   type: boolean  
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 谨记
 
-- You must target at least one entity, device, or area.
-- This action does minimal validation. If it isn't working, double-check the command class, property, and value against the Z-Wave JS documentation.
+- 您必须至少指向一个实体、设备或区域。
+- 此动作仅执行最少的验证。如果它不起作用，请对照 Z-Wave JS 文档仔细检查命令类、属性和值。
 
 {% include actions/stuck.md %}
 

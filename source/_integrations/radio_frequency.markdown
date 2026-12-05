@@ -1,68 +1,68 @@
 ---
-description: Instructions on how to use radio frequency entities in Home Assistant.
+description: 关于如何在 Home Assistant 中使用射频（radio frequency）实体的说明。
 ha_release: 2026.5
 ha_domain: radio_frequency
 related:
   - docs: /connectivity/radio-frequency/
-    title: About radio frequency control
+    title: 关于射频控制
   - docs: /connectivity/radio-frequency/#radio-frequency-remote-adapters
-    title: Radio frequency remote adapters
+    title: 射频遥控适配器
   - docs: /integrations/#radio-frequency-controlled
-    title: Integrations for radio frequency-controlled devices
+    title: 用于射频控制设备的集成
   - url: https://esphome.io/projects/?type=irrf
-    title: ESPHome radio frequency proxy projects
+    title: ESPHome 射频代理项目
   - url: https://esphome.io/components/ir_rf_proxy/
-    title: ESPHome radio frequency proxy component
+    title: ESPHome 射频代理组件
 ---
 
-The **Radio Frequency** {% term integration %} allows you to use Home Assistant to send commands to radio frequency-controlled devices, or to receive signals from radio frequency remotes. The integration acts as an abstraction layer between the following components:
+**射频（Radio Frequency）**{% term integration %}允许您使用 Home Assistant 向射频控制的设备发送命令，或接收来自射频遥控器的信号。该集成在以下组件之间充当抽象层：
 
-- A radio frequency remote adapter (proxy) hardware
-- An integration that provides radio frequency entities by integrating a radio frequency remote adapter (such as [ESPHome](/integrations/esphome/) or [Broadlink](/integrations/broadlink/))
-- Device-specific integrations (such as [Honeywell String Lights](/integrations/honeywell_string_lights/) or [Novy Cooker Hood](/integrations/novy_cooker_hood/))
+- 射频遥控适配器（代理）硬件
+- 通过集成射频遥控适配器来提供射频实体的集成（例如 [ESPHome](/integrations/esphome/) 或 [Broadlink](/integrations/broadlink/)）
+- 设备专用集成（例如 [Honeywell String Lights](/integrations/honeywell_string_lights/) 或 [Novy Cooker Hood](/integrations/novy_cooker_hood/)）
 
-This page documents the **Radio Frequency** integration. To learn more about radio frequency control, refer to [Radio frequency](/connectivity/radio-frequency/).
+本页面介绍**射频**集成。要了解有关射频控制的更多信息，请参阅[射频](/connectivity/radio-frequency/)。
 
-You can control radio frequency-controlled devices from Home Assistant without touching the handheld remote control. Home Assistant can also receive signals from a handheld RF remote. The chart illustrates how this is possible via the integrations.
+您可以从 Home Assistant 控制射频控制的设备，而无需触碰手持遥控器。Home Assistant 也可以接收来自手持射频遥控器的信号。下图展示了如何通过集成实现这一点。
 
 <p class='img'><img class='invertDark' src='/images/integrations/radio_frequency/radio-frequency-overview.png' alt="Diagram showing how the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.">
-How the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.
+射频集成如何通过遥控适配器集成将设备集成连接到射频遥控适配器。
 </p>
 
-A radio frequency {% term entity %} represents either a [radio frequency transmitter](/connectivity/radio-frequency/#radio-frequency-transmitter) or a [radio frequency receiver](/connectivity/radio-frequency/#radio-frequency-receiver).
+射频{% term entity %}表示[射频发射器](/connectivity/radio-frequency/#radio-frequency-transmitter)或[射频接收器](/connectivity/radio-frequency/#radio-frequency-receiver)。
 
 {% include integrations/building_block_integration.md %}
 
-## Radio frequency states
+## 射频状态
 
-A radio frequency entity has no `on` or `off` state. Its {% term state %} is a timestamp showing when the {% term entity %} was last active:
+射频实体没有 `on` 或 `off` 状态。它的{% term state %}是一个时间戳，显示该{% term entity %}最后一次活动的时间：
 
-- For a transmitter, the state is the date and time the last RF command was sent.
-- For a receiver, the state is the date and time the last RF signal was received.
+- 对于发射器，状态是最后一次发送射频命令的日期和时间。
+- 对于接收器，状态是最后一次接收到射频信号的日期和时间。
 
-Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123+00:00`. The Home Assistant interface shows it in your local date and time format.
+Home Assistant 以 UTC 格式存储时间戳，例如 `2026-01-01T12:00:00.123+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-Because the {% term state %} of a radio frequency entity is a timestamp, it changes every time the entity is used. This means you can use it to track when the transmitter last sent a command, or when the receiver last picked up a signal. For a transmitter, **Activity** can also show which {% term integration %} or {% term action %} triggered the transmission.
+由于射频实体的{% term state %}是一个时间戳，因此每次使用该实体时它都会变化。这意味着您可以用它来跟踪发射器最后一次发送命令的时间，或接收器最后一次接收到信号的时间。对于发射器，**活动**还可以显示是哪个{% term integration %}或{% term action %}触发了传输。
 
-## Device class
+## 设备类别
 
-The device class tells Home Assistant whether a radio frequency entity is a transmitter or a receiver. Home Assistant uses the device class to choose the icon and the default name.
+设备类别告诉 Home Assistant 射频实体是发射器还是接收器。Home Assistant 使用设备类别来选择图标和默认名称。
 
-Home Assistant sets the device class automatically, based on whether the entity sends or receives RF signals. You can't change the device class.
+Home Assistant 会根据实体是发送还是接收射频信号自动设置设备类别。您无法更改设备类别。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类别
 
-- Automations: The device class doesn't change how a radio frequency entity works in automations.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `transmitter`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：设备类别不会改变射频实体在自动化中的工作方式。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `transmitter`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类别列表
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it.
+每一项都显示您在 Home Assistant 界面中看到的名称，后跟 Home Assistant 存储的设备类别。
 
-- **Radio frequency transmitter** (`transmitter`): Sends RF signals to a radio frequency-controlled device.
-- **Radio frequency receiver** (`receiver`): Receives RF signals, for example from a handheld remote.
+- **射频发射器**（`transmitter`）：向射频控制的设备发送射频信号。
+- **射频接收器**（`receiver`）：接收射频信号，例如来自手持遥控器的信号。

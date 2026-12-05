@@ -1,285 +1,285 @@
 ---
-description: Setup for LG ThinQ Integration.
+description: LG ThinQ 集成的设置。
 ha_release: '2024.11'
 ha_domain: lg_thinq
 ---
 
-The **LG ThinQ** {% term integration %} allows you to connect LG ThinQ devices to Home Assistant. The features of this integration include:
+**LG ThinQ** {% term integration %} 允许您将 LG ThinQ 设备连接到 Home Assistant。此集成的功能包括：
 
-- Control LG appliances as Home Assistant entities through the LG ThinQ Connect API.
+- 通过 LG ThinQ Connect API 将 LG 家电作为 Home Assistant 实体进行控制。
 
-## Prerequisites
+## 前提条件
 
-- This feature works via LG ThinQ cloud. Therefore, an internet connection is required.
-- A [personal access token](https://connect-pat.lgthinq.com) to use the LG ThinQ Connect API.
+- 此功能通过 LG ThinQ 云端工作。因此，需要互联网连接。
+- 用于使用 LG ThinQ Connect API 的[个人访问令牌](https://connect-pat.lgthinq.com)。
 
-### Personal Access Token (PAT)
+### 个人访问令牌（PAT）
 
-1. Access the **[personal access token](https://connect-pat.lgthinq.com)** page (requires an LG ThinQ account).
-2. Select **ADD NEW TOKEN**.
-3. Enter a new token name and select the following authorized scopes:
-    - **Permission to view all devices**
-    - **Permission to view all device statuses**
-    - **All device control rights**
-    - **All device event subscription rights**
-    - **All device push notification permissions**
-    - **Permission to inquiry device energy consumption**
-4. Select **CREATE TOKEN**.
-5. Once all the steps are completed, you will see that a **PAT** has been generated.
+1. 访问**[个人访问令牌](https://connect-pat.lgthinq.com)**页面（需要 LG ThinQ 账户）。
+2. 选择 **ADD NEW TOKEN**。
+3. 输入新的令牌名称，并选择以下授权范围：
+    - **查看所有设备的权限**
+    - **查看所有设备状态的权限**
+    - **所有设备控制权限**
+    - **所有设备事件订阅权限**
+    - **所有设备推送通知权限**
+    - **查询设备能耗的权限**
+4. 选择 **CREATE TOKEN**。
+5. 完成所有步骤后，您将看到已生成一个 **PAT**。
 
 {% include integrations/config_flow.md %}
 
-1. Enter the information to use LG ThinQ Connect API:
-   - The **Token Value** obtained through the PAT issuance process. (Required)
-   - The entry name.
-2. Choose the region (country).
+1. 输入使用 LG ThinQ Connect API 所需的信息：
+   - 通过 PAT 签发流程获得的**令牌值**。（必填）
+   - 条目名称。
+2. 选择区域（国家）。
 
-## Supported Devices
+## 支持的设备
 
-### Appliance
+### 家电
 
-Support LG Appliances as follows:
+支持以下 LG 家电：
 
-- Air Conditioner
-- Air Purifier
-- Air Purifier Fan
-- Ceiling Fan
-- Cooktop
-- Dehumidifier
-- Dishwasher
-- Dryer
-- Home Brew
-- Hood
-- Humidifier
-- Kimchi Refrigerator
-- Microwave Oven
-- Oven
-- Plant Cultivator
-- Refrigerator
-- Robot Cleaner
-- Stick Cleaner
-- Styler
-- System Boiler
-- Washcombo Main
-- Washcombo Mini
-- Washer
-- Washtower
-- Washtower Dryer
-- Washtower Washer
-- Water Heater
-- Water Purifier
-- Wine Cellar
-- Ventilator
+- 空调
+- 空气净化器
+- 空气净化器风扇
+- 吊扇
+- 灶具
+- 除湿机
+- 洗碗机
+- 干衣机
+- 家用酿酒设备
+- 抽油烟机
+- 加湿器
+- 泡菜冰箱
+- 微波炉
+- 烤箱
+- 植物培养机
+- 冰箱
+- 扫地机器人
+- 手持吸尘器
+- 衣物护理机（Styler）
+- 系统锅炉
+- 洗烘一体机（Washcombo Main）
+- 迷你洗烘一体机（Washcombo Mini）
+- 洗衣机
+- 洗护塔（Washtower）
+- 洗护塔干衣机
+- 洗护塔洗衣机
+- 热水器
+- 净水器
+- 酒柜
+- 新风机
 
-## Data updates
+## 数据更新
 
-- Status: Events are sent when the device's status is changed.
-- Status(legacy old model): Events are sent every 5 minutes because device status changes cannot be aggregated in real time.
-- Energy consumption: Aggregated usage data up to yesterday is updated every morning.
+- 状态：当设备状态发生变化时会发送事件。
+- 状态（旧款旧型号）：由于无法实时聚合设备状态变化，每 5 分钟发送一次事件。
+- 能耗：截至昨日的聚合用量数据每天早上更新。
 
-## Energy consumption
+## 能耗
 
-Support historical energy consumption sensors for individual devices
-- Energy last month (Wh): Energy usage last month.
-- Energy this month (Wh): Energy usage this month.
-- Energy yesterday (Wh): Energy usage yesterday.
+支持单个设备的历史能耗传感器
+- 上月能耗（Wh）：上月的能源使用量。
+- 本月能耗（Wh）：本月的能源使用量。
+- 昨日能耗（Wh）：昨日的能源使用量。
   
-## Platforms
+## 平台
 
-LG ThinQ represents devices as a set of properties. And these are mapped to entities in Home Assistant.
+LG ThinQ 将设备表示为一组属性。这些属性会映射到 Home Assistant 中的实体。
 
-A list of all Entity Platforms provided by LG ThinQ Integration:
+LG ThinQ 集成提供的所有实体平台列表：
 
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Climate](#climate)
-- [Event](#event)
-- [Fan](#fan)
-- [Humidifier](#humidifier)
-- [Number](#number)
-- [Select](#select)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Vacuum](#vacuum)
-- [Water heater](#water-heater)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [气候](#climate)
+- [事件](#event)
+- [风扇](#fan)
+- [加湿器](#humidifier)
+- [数字](#number)
+- [选择](#select)
+- [传感器](#sensor)
+- [开关](#switch)
+- [吸尘器](#vacuum)
+- [热水器](#water-heater)
 
-### Binary sensor
+### 二进制传感器
 
-A read-only property which has only two states that can be toggled is represented as a binary sensor platform.
+只有两种可切换状态的只读属性表示为二进制传感器平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Cooktop | Remote start |
-| Dish Washer | Chime sound<br>Clean indicator light<br>Door<br>Machine clean reminder<br>Remote start<br>Rinse refill needed | 
-| Hood | Power |
-| Oven | Remote start |
-| Refrigerator | Door<br>Eco friendly<br>Power saving mode<br>Sabbath |
-| Kimchi Refrigerator | Fresh air filter |
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Remote start |
-| Water Heater | Power |
-| Wine Cellar | Sabbath |
+| 灶具 | 远程启动 |
+| 洗碗机 | 提示音<br>清洁指示灯<br>门<br>机器清洁提醒<br>远程启动<br>需要补充漂洗剂 | 
+| 抽油烟机 | 电源 |
+| 烤箱 | 远程启动 |
+| 冰箱 | 门<br>节能环保<br>省电模式<br>安息日模式 |
+| 泡菜冰箱 | 新风过滤器 |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 远程启动 |
+| 热水器 | 电源 |
+| 酒柜 | 安息日模式 |
 
-### Button
+### 按钮
 
-A writable property that triggers an action, like starting or pausing a program, is represented as a button platform.
+触发动作的可写属性（如启动或暂停程序）表示为按钮平台。
 
-| Device |Property |Action |
+| 设备 | 属性 | 动作 |
 | ------ |-------- | ------ |
-| Dish Washer | Operation | Start / Pause |
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Operation | Start / Pause |
+| 洗碗机 | 运行 | 启动 / 暂停 |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 运行 | 启动 / 暂停 |
 
-### Climate
+### 气候
 
-The properties for controlling both the temperature and wind strength of the appliance are represented as a climate platform.
+用于控制家电温度和风力的属性表示为气候平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Air Conditioner | Current temperature<br>Fan mode<br>Swing mode<br>Swing horizontal mode<br>HVAC mode<br>Preset mode<br>Temperature<br>Temperature cool<br>Temperature heat<br>Unit |
-| System Boiler | Current temperature<br>HVAC mode<br>Temperature<br>Temperature cool<br>Temperature heat<br>Unit |
+| 空调 | 当前温度<br>风扇模式<br>摆风模式<br>水平摆风模式<br>HVAC 模式<br>预设模式<br>温度<br>制冷温度<br>制热温度<br>单位 |
+| 系统锅炉 | 当前温度<br>HVAC 模式<br>温度<br>制冷温度<br>制热温度<br>单位 |
 
-### Event
+### 事件
 
-A notification message pushed from the server is represented as an event platform. The **Notification codes** shows the full support range, and you can check the range of your device in **Settings** > **Tools**.
+从服务器推送的通知消息表示为事件平台。**通知代码**显示了完整的支持范围，您可以在**设置** > **工具**中查看您的设备支持的范围。
 
-| Device | Property | Notification codes |
+| 设备 | 属性 | 通知代码 |
 | ------ | -------- | ---------- |
-| Air Conditioner | Notification | water_is_full |
-| Air Purifier| Notification | lack_of_water, time_to_clean_filter, pollution_is_high, time_to_change_filter |
-| Air Purifier Fan | Notification | time_to_change_filter |
-| Dehumidifier | Notification | water_is_full |
-| Dish Washer | Error<br>Notification | cleaning_is_complete, error_during_cleaning, water_leak_has_occurred, rinse_is_not_enough, salt_refill_is_needed |
-| Humidifier | Notification | time_to_change_filter, lack_of_water |
-| Kimchi Refrigerator | Notification | door_is_open |
-| Microwave Oven | Notification | none |
-| Oven | Notification | preheating_is_complete, cooking_is_complete, time_to_clean, error_has_occurred |
-| Refrigerator | Notification | time_to_change_filter, time_to_change_water_filter, frozen_is_complete, door_is_open |
-| Robot Cleaner | Error<br>Notification | - |
-| Stick Cleaner | Notification | charging_is_complete, time_to_clean_filter |
-| Washer<br>Dryer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Error<br>Notification | washing_is_complete, error_during_washing, drying_is_complete, drying_failed |
-| Styler | Error<br>Notification | styling_is_complete, error_has_occurred |
-| Wine Cellar | Notification | door_is_open |
+| 空调 | 通知 | water_is_full |
+| 空气净化器 | 通知 | lack_of_water, time_to_clean_filter, pollution_is_high, time_to_change_filter |
+| 空气净化器风扇 | 通知 | time_to_change_filter |
+| 除湿机 | 通知 | water_is_full |
+| 洗碗机 | 错误<br>通知 | cleaning_is_complete, error_during_cleaning, water_leak_has_occurred, rinse_is_not_enough, salt_refill_is_needed |
+| 加湿器 | 通知 | time_to_change_filter, lack_of_water |
+| 泡菜冰箱 | 通知 | door_is_open |
+| 微波炉 | 通知 | none |
+| 烤箱 | 通知 | preheating_is_complete, cooking_is_complete, time_to_clean, error_has_occurred |
+| 冰箱 | 通知 | time_to_change_filter, time_to_change_water_filter, frozen_is_complete, door_is_open |
+| 扫地机器人 | 错误<br>通知 | - |
+| 手持吸尘器 | 通知 | charging_is_complete, time_to_clean_filter |
+| 洗衣机<br>干衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 错误<br>通知 | washing_is_complete, error_during_washing, drying_is_complete, drying_failed |
+| 衣物护理机（Styler） | 错误<br>通知 | styling_is_complete, error_has_occurred |
+| 酒柜 | 通知 | door_is_open |
 
-### Fan
+### 风扇
 
-The properties for controlling the wind strength of the appliance are represented as a fan platform.
+用于控制家电风力的属性表示为风扇平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Ceiling Fan | Power<br>Speed |
+| 吊扇 | 电源<br>风速 |
 
-### Humidifier
+### 加湿器
 
-The properties for controlling the target humidity of the appliance are represented as a humidifier platform.
+用于控制家电目标湿度的属性表示为加湿器平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Dehumidifier | Power<br>Mode<br>Target humidity |
-| Humidifier | Power<br>Mode<br>Target humidity |
+| 除湿机 | 电源<br>模式<br>目标湿度 |
+| 加湿器 | 电源<br>模式<br>目标湿度 |
 
-### Number
+### 数字
 
-A read-write property which has a numeric value is represented as a number platform.
+具有数值的读写属性表示为数字平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Air Conditioner | Schedule turn-off<br>Schedule turn-on<br>Sleep timer |
-| Air Purifier Fan | Sleep timer<br>Wind temperature |
-| Hood | Fan<br>Light |
-| Humidifier | Sleep timer<br>Target humidity |
-| Microwave Oven | Fan<br>Light |
-| Oven | Temperature |
-| Refrigerator | Temperature |
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Delayed start/end |
-| Water Heater | Temperature |
-| Wine Cellar | Light<br>Temperature |
-| Ventilator | Sleep timer |
+| 空调 | 定时关闭<br>定时开启<br>睡眠定时器 |
+| 空气净化器风扇 | 睡眠定时器<br>风温 |
+| 抽油烟机 | 风扇<br>灯光 |
+| 加湿器 | 睡眠定时器<br>目标湿度 |
+| 微波炉 | 风扇<br>灯光 |
+| 烤箱 | 温度 |
+| 冰箱 | 温度 |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 延迟启动/结束 |
+| 热水器 | 温度 |
+| 酒柜 | 灯光<br>温度 |
+| 新风机 | 睡眠定时器 |
 
-### Select
+### 选择
 
-A writable property which has a list of selectable values is represented as a select platform.
+具有可选值列表的可写属性表示为选择平台。
 
-| Device |Property |
+| 设备 | 属性 |
 | ------ |-------- |
-| Air Conditioner | Air purify<br>Air quality sensor |
-| Air Purifier| Operating mode<br>Speed |
-| Air Purifier Fan | Display brightness<br>Operating mode<br>Rotation<br>Speed |
-| Dehumidifier | Speed<br>Operation |
-| Dish Washer | Operation |
-| Humidifier | Display brightness<br>Drying mode<br>Operating mode<br>Speed |
-| Oven | Cook mode<br>Operation |
-| Refrigerator | Fresh air filter |
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Operation |
-| Water Heater | Operating mode |
-| Wine Cellar | Light<br>Operating mode |
-| Ventilator | Speed<br>Operating mode |
+| 空调 | 空气净化<br>空气质量传感器 |
+| 空气净化器 | 运行模式<br>风速 |
+| 空气净化器风扇 | 显示亮度<br>运行模式<br>旋转<br>风速 |
+| 除湿机 | 风速<br>运行 |
+| 洗碗机 | 运行 |
+| 加湿器 | 显示亮度<br>干燥模式<br>运行模式<br>风速 |
+| 烤箱 | 烹饪模式<br>运行 |
+| 冰箱 | 新风过滤器 |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 运行 |
+| 热水器 | 运行模式 |
+| 酒柜 | 灯光<br>运行模式 |
+| 新风机 | 风速<br>运行模式 |
 
-### Switch
+### 开关
 
-A read-write property which has only two states that can be toggled is represented as a switch platform.
+只有两种可切换状态的读写属性表示为开关平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Air Conditioner | Power<br>Lighting<br>Energy saving<br>Air clean |
-| Air Purifier | Power |
-| Air Purifier Fan | Heating<br>Power<br>UVnano |
-| Dehumidifier | Power |
-| Dish Washer | Power |
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Power |
-| Humidifier | Auto mode<br>Heating<br>Mood light<br>Power<br>Sleep mode |
-| Refrigerator | Express mode<br>Express cool<br>Quick freeze |
-| System Boiler | Power<br>Hot water |
-| Wine Cellar | Ventilation |
-| Ventilator | Power |
+| 空调 | 电源<br>照明<br>节能<br>空气净化 |
+| 空气净化器 | 电源 |
+| 空气净化器风扇 | 加热<br>电源<br>UVnano |
+| 除湿机 | 电源 |
+| 洗碗机 | 电源 |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 电源 |
+| 加湿器 | 自动模式<br>加热<br>氛围灯<br>电源<br>睡眠模式 |
+| 冰箱 | 急速模式<br>急速冷却<br>速冻 |
+| 系统锅炉 | 电源<br>热水 |
+| 酒柜 | 通风 |
+| 新风机 | 电源 |
 
-### Vacuum
+### 吸尘器
 
-The properties for controlling the clean operations of the appliance are represented as a vacuum platform.
+用于控制家电清洁操作的属性表示为吸尘器平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Robot Cleaner | Battery<br>Current status<br>Operation |
+| 扫地机器人 | 电池<br>当前状态<br>运行 |
 
-### Water heater
+### 热水器
 
-The properties for controlling the operating mode and temperature are represented as a water_heater platform.
+用于控制运行模式和温度的属性表示为 water_heater 平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Water heater | Mode<br>Current temperature<br>Temperature |
+| 热水器 | 模式<br>当前温度<br>温度 |
 
-### Sensor
+### 传感器
 
-A read-only property which has states is represented as a sensor platform.
+具有状态的只读属性表示为传感器平台。
 
-| Device | Property |
+| 设备 | 属性 |
 | ------ | -------- |
-| Air Conditioner | Filter remaining<br>Humidity<br>Odor<br>Overall air quality<br>PM1<br>PM10<br>PM2.5<br>Schedule turn-off<br>Schedule turn-on<br>Sleep timer |
-| Air Purifier| Humidity<br>Odor<br>Operating mode<br>Overall air quality<br>Personal mode<br>PM1<br>PM10<br>PM2.5<br>Filter remaining<br>Schedule turn-off<br>Schedule turn-on |
-| Air Purifier Fan | Humidity<br>Odor<br>Overall air quality<br>PM1<br>PM10<br>PM2.5<br>Sleep timer<br>Temperature<br>Schedule turn-off<br>Schedule turn-on |
-| Cooktop | Current status<br>Power level<br>Remaining time |
-| Dehumidifier | Humidity<br>Operating mode |
-| Dish Washer | Current cycle<br>Current status<br>Rinse aid dispenser level<br>Softening level<br>Delayed start<br>Remaining time<br>Total time |
-| Home Brew| Brewing duration<br>Brewing period<br>Current status<br>First flavor<br>Second flavor<br>Homebrew recipe<br>First hop<br>Second hop<br>Recipe progress<br>Wort<br>Yeast |
-| Humidifier | Humidity<br>Overall air quality<br>PM1<br>PM10<br>PM2.5<br>Schedule turn-off<br>Schedule turn-on<br>Sleep timer<br>Temperature |
-| Kimchi Refrigerator | Fresh air filter<br>Temperature |
-| Microwave Oven | Current status |
-| Oven | Current status<br>Temperature |
-| Plant Cultivator | Current status<br>Day growth temperature<br>Lighting duration<br>Lighting intensity<br>Lights on time<br>Mode<br>Night growth temperature<br>Temperature<br>Wind speed |
-| Refrigerator | Fresh air filter<br>Water filter used |
-| Robot Cleaner | Current status<br>Operating mode<br>Running time |
-| Stick Cleaner | Battery<br>Current status<br>Operating mode |
-| System Boiler | Indoor temperature<br>Inlet temperature<br>Outlet temperature |
-| Water Purifier | High-temp sterilization<br>Type<br>UVnano|
-| Dryer<br>Styler<br>Washer<br>Washcombo Main<br>Washcombo Mini<br>Washtower<br>Washtower Dryer<br>Washtower Washer | Current status<br>Delayed start/end<br>Remaining time<br>Total time<br>Cycles |
-| Ventilator | Carbon dioxide<br>PM1<br>PM10<br>PM2.5<br>Sleep timer<br>Temperature<br>Schedule turn-off<br>Schedule turn-on |
+| 空调 | 滤网剩余寿命<br>湿度<br>异味<br>综合空气质量<br>PM1<br>PM10<br>PM2.5<br>定时关闭<br>定时开启<br>睡眠定时器 |
+| 空气净化器 | 湿度<br>异味<br>运行模式<br>综合空气质量<br>个人模式<br>PM1<br>PM10<br>PM2.5<br>滤网剩余寿命<br>定时关闭<br>定时开启 |
+| 空气净化器风扇 | 湿度<br>异味<br>综合空气质量<br>PM1<br>PM10<br>PM2.5<br>睡眠定时器<br>温度<br>定时关闭<br>定时开启 |
+| 灶具 | 当前状态<br>功率档位<br>剩余时间 |
+| 除湿机 | 湿度<br>运行模式 |
+| 洗碗机 | 当前程序<br>当前状态<br>漂洗剂存量<br>软水档位<br>延迟启动<br>剩余时间<br>总时间 |
+| 家用酿酒设备 | 酿造时长<br>酿造周期<br>当前状态<br>第一种风味<br>第二种风味<br>自酿配方<br>第一种啤酒花<br>第二种啤酒花<br>配方进度<br>麦芽汁<br>酵母 |
+| 加湿器 | 湿度<br>综合空气质量<br>PM1<br>PM10<br>PM2.5<br>定时关闭<br>定时开启<br>睡眠定时器<br>温度 |
+| 泡菜冰箱 | 新风过滤器<br>温度 |
+| 微波炉 | 当前状态 |
+| 烤箱 | 当前状态<br>温度 |
+| 植物培养机 | 当前状态<br>日间生长温度<br>照明时长<br>照明强度<br>开灯时间<br>模式<br>夜间生长温度<br>温度<br>风速 |
+| 冰箱 | 新风过滤器<br>已使用的滤水器 |
+| 扫地机器人 | 当前状态<br>运行模式<br>运行时间 |
+| 手持吸尘器 | 电池<br>当前状态<br>运行模式 |
+| 系统锅炉 | 室内温度<br>进水温度<br>出水温度 |
+| 净水器 | 高温杀菌<br>类型<br>UVnano |
+| 干衣机<br>衣物护理机（Styler）<br>洗衣机<br>洗烘一体机（Washcombo Main）<br>迷你洗烘一体机（Washcombo Mini）<br>洗护塔（Washtower）<br>洗护塔干衣机<br>洗护塔洗衣机 | 当前状态<br>延迟启动/结束<br>剩余时间<br>总时间<br>程序 |
+| 新风机 | 二氧化碳<br>PM1<br>PM10<br>PM2.5<br>睡眠定时器<br>温度<br>定时关闭<br>定时开启 |
 
-## Automation example
+## 自动化示例
 
-### Notification, error event
+### 通知、错误事件
 
-> - Guide: [Automating on event](/integrations/event/#automating-on-a-button-press)
-> - Important: guide's step 3, 4
-> - You can select the state change you want to act as trigger in step 4
+> - 指南：[基于事件进行自动化](/integrations/event/#automating-on-a-button-press)
+> - 重要：指南中的第 3、4 步
+> - 您可以在第 4 步中选择要作为触发器的状态变化
 
 ```yaml
 alias: lack of water example
@@ -299,28 +299,28 @@ actions:
     domain: switch
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Setup
+### 设置
 
-#### Aborted: The token is not valid
+#### 已中止：令牌无效
 
-This error occurs when the Personal Access Token (PAT) is invalid or entered incorrectly. Please visit the [Personal Access Token Page](https://connect-pat.lgthinq.com) page to check if your token is valid.
+当个人访问令牌（PAT）无效或输入错误时，会出现此错误。请访问[个人访问令牌页面](https://connect-pat.lgthinq.com)检查您的令牌是否有效。
 
-#### Aborted: The country is not supported
+#### 已中止：不支持该国家/地区
 
-Check your PAT's valid country in the **Choose the region / Country** section.
+请在**选择区域 / 国家**部分检查您的 PAT 的有效国家/地区。
 
-#### Error: The number of API calls has been exceeded
+#### 错误：API 调用次数已超出限制
 
-This error occurs when there's an abnormal number of API calls made using the PAT.
-The LG ThinQ integration will work properly after some time.
+当使用 PAT 进行的 API 调用次数异常增多时，会出现此错误。
+一段时间后，LG ThinQ 集成将恢复正常工作。
 
-## Debugging / Issue report
-The LG ThinQ integration will show additional information by enabling log configuration.
-1. [Enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging).
-   - If you change **Enable** to **Disable**, the log will be saved to the download folder.
-2. When reporting an issue:
-   - Provide screenshots of your device configuration (including device name, type, and entities).
-   - Include the debug logs.
-   - Describe the expected behavior and what's not working.
+## 调试 / 问题报告
+LG ThinQ 集成可以通过启用日志配置来显示更多信息。
+1. [启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+   - 如果将**启用**更改为**禁用**，日志将保存到下载文件夹中。
+2. 报告问题时：
+   - 提供设备配置的截图（包括设备名称、类型和实体）。
+   - 附上调试日志。
+   - 描述预期行为以及无法正常工作的部分。

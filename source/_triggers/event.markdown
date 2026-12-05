@@ -1,48 +1,48 @@
 ---
-title: "Manual event received"
+title: "收到手动事件"
 trigger: event
 domain: homeassistant
-description: "Triggers when an event is fired on the Home Assistant event bus."
+description: "当 Home Assistant 事件总线上触发某个事件时触发。"
 related_triggers:
   - event.received
   - homeassistant
   - state
 ---
 
-The **Manual event received** trigger fires an automation when a named event is emitted on the Home Assistant event bus. Use it when an integration, a script, or an API call fires an internal event and you want to match the event type, event data, or the user who triggered it.
+**收到手动事件**触发器（trigger）会在 Home Assistant 事件总线上发出某个命名事件时触发自动化（automation）。当某个集成（integration）、脚本（script）或 API 调用触发了内部事件，而您希望匹配事件类型、事件数据或触发该事件的用户时，可以使用它。
 
 {% note %}
-This trigger listens to the internal Home Assistant event bus. It is not the same as the [**Event received**](/triggers/event.received/) trigger, which fires when a physical event entity — such as a doorbell or a remote control button — detects an event type. If you want to react to a button press or doorbell ring, use the [**Event received**](/triggers/event.received/) trigger instead.
+此触发器监听的是 Home Assistant 内部事件总线。它与[**收到事件**](/triggers/event.received/)触发器不同，后者是在物理事件实体（entity）——例如门铃或遥控器按钮——检测到某种事件类型时触发。如果您想对按钮按下或门铃响铃做出反应，请改用[**收到事件**](/triggers/event.received/)触发器。
 {% endnote %}
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the type of trigger to add.
-5. Select **Manual event received**.
-6. In **Event type**, enter the event name you want to match.
-7. Optional: In **Event data**, add event data that must match.
-8. Optional: Under **Limit to events triggered by**, select a user.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要添加的触发器类型。
+5. 选择**收到手动事件**。
+6. 在**事件类型**中，输入您要匹配的事件名称。
+7. 可选：在**事件数据**中，添加必须匹配的事件数据。
+8. 可选：在**限制为以下用户触发的事件**下，选择一个用户。
+9. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Event type:
-  description: The event name to listen for.
+  description: 要监听的事件名称。
 Event data:
-  description: Optional event data that must match before the trigger fires.
+  description: 可选的事件数据，触发器触发前必须匹配。
 Limit to events triggered by:
-  description: Optional user filter. If set, only events triggered by that user will match.
+  description: 可选的用户筛选。如果设置，只有该用户触发的事件才会匹配。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: event`. A basic example looks like this:
+在 YAML 中，使用 `trigger: event`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -50,53 +50,53 @@ trigger: |
   event_type: shopping_list_updated
 {% endexample %}
 
-This runs when the `shopping_list_updated` event is fired.
+当 `shopping_list_updated` 事件被触发时，此配置会运行。
 
-### Options in YAML
+### YAML 中的选项
 
-YAML supports matching event data, full event context, multiple event types, and limited templates.
+YAML 支持匹配事件数据、完整的事件上下文、多种事件类型以及受限模板。
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `event`.
+  description: 触发器类型。对于此触发器，使用 `event`。
   required: true
   type: string
 event_type:
-  description: The event type to listen for. You can use one event type or a list of event types.
+  description: 要监听的事件类型。可以使用一个事件类型或事件类型列表。
   required: true
   type: string
 event_data:
-  description: Optional event data that must match.
+  description: 可选的事件数据，必须匹配。
   required: false
   type: map
 context:
-  description: Optional event context that must match. In the UI, only user selection is available.
+  description: 可选的事件上下文，必须匹配。在界面中，只能选择用户。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger listens for events on the Home Assistant event bus. It does not watch an entity state.
-- In YAML, you can use one event type or a list of event types.
-- In the UI, you can limit the trigger by user. In YAML, you can also match other context fields.
-- Home Assistant does not allow the `state_reported` event with this trigger.
-- [Limited templates](/docs/templating/limited-templates/) in `event_type`, `event_data`, and `context` are evaluated only when the trigger is set up.
+- 此触发器监听 Home Assistant 事件总线上的事件。它不会监视实体状态（state）。
+- 在 YAML 中，您可以使用一个事件类型或事件类型列表。
+- 在界面中，您可以按用户限制触发器。在 YAML 中，您还可以匹配其他上下文字段。
+- Home Assistant 不允许在此触发器中使用 `state_reported` 事件。
+- `event_type`、`event_data` 和 `context` 中的[受限模板](/docs/templating/limited-templates/)仅在触发器设置时求值。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, fire an event from {% my tools_events title="**Settings** > **Tools** > **Events**" %}.
+对于此触发器，没有可更改的目标实体。要测试它，请从 {% my tools_events title="**设置** > **工具** > **事件**" %} 触发一个事件。
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a notification when the shopping list changes
+### 自动化：购物清单变化时发送通知
 
-If you want to know when the shopping list changes, this automation listens for the related event and sends a message to your phone.
+如果您想知道购物清单何时发生变化，此自动化会监听相关事件并向您的手机发送消息。
 
-- **Trigger**: Manual event received
-- **Event type**: `shopping_list_updated`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：收到手动事件
+- **事件类型**：`shopping_list_updated`
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a shopping list event notification" %}
 
@@ -116,13 +116,13 @@ automation: |
 
 {% enddetails %}
 
-### Automation: refresh an entity after an automation reload
+### 自动化：自动化重新加载后刷新实体
 
-If you reload automations while testing, this automation can refresh an entity right after the reload event is fired.
+如果您在测试时重新加载自动化，此自动化可以在重新加载事件触发后立即刷新一个实体。
 
-- **Trigger**: Manual event received
-- **Event type**: `automation_reloaded`
-- **Action**: Update entity
+- **触发器**：收到手动事件
+- **事件类型**：`automation_reloaded`
+- **动作**：更新实体
 
 {% details "YAML example for reacting to an automation reload event" %}
 

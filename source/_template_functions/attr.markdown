@@ -1,7 +1,7 @@
 ---
-title: "Get object attribute: attr"
+title: "获取对象属性：attr"
 function_name: "attr"
-description: "Reads an attribute from an object when the attribute name comes from a variable."
+description: "当属性名来自变量时，从对象中读取该属性。"
 available_as:
   - filter
 category: collection
@@ -14,9 +14,9 @@ related_functions:
   - map
 ---
 
-The `attr` filter reads an attribute from an object by name, the same way a dot does. Writing `foo | attr("bar")` works like writing `foo.bar`. Unlike the dot, `attr` never falls back to a dictionary key such as `foo["bar"]`. The difference is that with `attr`, the attribute name can come from a variable or be built at the moment the template runs, instead of being written into the template as fixed text.
+`attr` 过滤器按名称从对象中读取属性，方式与点号相同。写 `foo | attr("bar")` 的效果就像写 `foo.bar` 一样。与点号不同的是，`attr` 永远不会回退到字典键，例如 `foo["bar"]`。区别在于，使用 `attr` 时，属性名可以来自变量，或在模板运行时动态构建，而不是作为固定文本写死在模板中。
 
-This is useful when you don't know in advance which attribute you need to read. You might store an attribute name in a variable and look it up on a state object, or loop over a list of attribute names and read each one in turn. For most everyday templates, a regular dot (`states.sensor.temperature.state`) is simpler and should be preferred.
+当你事先不知道需要读取哪个属性时，这非常有用。你可以把属性名存储在变量中，然后在状态对象（state object）上查找它，或者遍历一个属性名列表并依次读取每一个。对于大多数日常模板，普通的点号写法（`states.sensor.temperature.state`）更简单，应当优先使用。
 
 {% include template_functions/usage.md %}
 
@@ -35,26 +35,26 @@ attr(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The object to read from. Most often a state object like `states.sensor.temperature`.
+    要从中读取的对象。最常见的是像 `states.sensor.temperature` 这样的状态对象。
   required: true
   type: any
 name:
   description: >
-    The attribute to read, as text. On a state object, common values include `state`, `entity_id`, `attributes`, `last_changed`, `last_updated`, `domain`, `object_id`, and `name`. Entity attributes, such as `brightness` on a light, are not reachable this way.
+    要读取的属性，以文本形式表示。在状态对象上，常见值包括 `state`、`entity_id`、`attributes`、`last_changed`、`last_updated`、`domain`、`object_id` 和 `name`。实体的属性（attribute），例如灯的 `brightness`，无法通过这种方式访问。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Using a variable name
+## 使用变量名
 
-Use a variable to decide which attribute to read from an object at runtime.
+使用变量在运行时决定从对象中读取哪个属性。
 
 {% example %}
 template: |
@@ -64,20 +64,20 @@ type: string
 output: "21.5"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- This reads object attributes, not entity state attributes. For example, `states.light.living_room | attr("brightness")` returns an undefined value. For entity attributes, use [`state_attr`](/template-functions/state_attr/) or `.attributes.brightness` instead.
-- It doesn't read dictionary keys. For example, `{"a": 1} | attr("a")` returns an undefined value.
-- Names that start with an underscore (`_`) are blocked.
-- When the attribute does not exist, it produces an undefined value, which pairs well with [`| default(value)`](/template-functions/default/).
+- 此过滤器读取的是对象属性，而不是实体的状态属性。例如，`states.light.living_room | attr("brightness")` 会返回未定义的值。对于实体属性，请改用 [`state_attr`](/template-functions/state_attr/) 或 `.attributes.brightness`。
+- 它不会读取字典键。例如，`{"a": 1} | attr("a")` 会返回未定义的值。
+- 以下划线（`_`）开头的名称会被阻止访问。
+- 当属性不存在时，它会产生一个未定义的值，这与 [`| default(value)`](/template-functions/default/) 配合使用效果很好。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Access state object properties dynamically
+### 动态访问状态对象的属性
 
-Retrieve different properties from an entity state object based on a variable.
+根据变量从实体状态对象中检索不同的属性。
 
 {% example %}
 template: |
@@ -87,9 +87,9 @@ type: string
 output: "2026-04-03 10:15:00.123456+00:00"
 {% endexample %}
 
-### Iterate over multiple attributes
+### 遍历多个属性
 
-Loop over a list of attribute names and retrieve each one from a state object.
+遍历一个属性名列表，并从状态对象中逐一检索每个属性。
 
 {% example %}
 template: |

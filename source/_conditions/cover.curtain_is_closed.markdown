@@ -1,43 +1,43 @@
 ---
-title: "Curtain is closed"
+title: "窗帘已关闭"
 condition: cover.curtain_is_closed
 domain: cover
-description: "Tests if one or more curtains are closed."
+description: "测试一个或多个窗帘是否已关闭。"
 related_conditions:
   - cover.curtain_is_open
 ---
 
-The **Curtain is closed** condition passes when one or more targeted curtains are currently closed. Use it when an automation should continue only if a curtain is still closed at the moment the automation runs.
+当目标窗帘中有一个或多个当前处于关闭状态时，**窗帘已关闭**条件通过。当自动化仅在自动化运行的那一刻窗帘仍处于关闭状态时才应继续时，请使用此条件。
 
-This condition is useful for reminders, lighting checks, and routines that depend on whether a curtain is closed.
+此条件适用于提醒、照明检查以及依赖窗帘是否关闭的例行流程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Curtain is closed**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your curtain is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the curtain must have stayed closed before the condition passes.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **窗帘已关闭**。
+5. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择窗帘所在的区域，例如客厅或卧室。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过，如果** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入在条件通过之前窗帘必须保持关闭的时长。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple curtains are targeted, controls how results combine. Pick **Any** to pass if at least one targeted curtain is closed, or **All** to pass only when every targeted curtain is closed. The default is **Any**.
+条件通过，如果:
+  description: 当目标为多个窗帘时，控制结果的组合方式。选择 **任意** 表示至少有一个目标窗帘关闭时即通过，选择 **全部** 表示仅当所有目标窗帘都关闭时才通过。默认为 **任意**。
   required: false
-For at least:
-  description: How long the curtain must have stayed closed before the condition passes. The default is `0` (passes immediately).
+至少持续:
+  description: 在条件通过之前窗帘必须保持关闭的时长。默认为 `0`（立即通过）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `cover.curtain_is_closed`. A basic example looks like this:
+在 YAML 中，将此条件引用为 `cover.curtain_is_closed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,22 @@ condition: |
     entity_id: cover.living_room_curtain
 {% endexample %}
 
-This passes when `cover.living_room_curtain` is currently closed.
+当 `cover.living_room_curtain` 当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple curtains are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当目标为多个窗帘时，控制结果的组合方式。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the curtain must have stayed closed before the condition
-    passes. Accepts a duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    在条件通过之前窗帘必须保持关闭的时长。接受诸如 `00:05:00` 的
+    时长表示五分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,25 +71,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a cover entity with the curtain device class.
+- 目标必须是具有窗帘设备类别的 cover 实体。
 {% include conditions/unavailable_targets.md entities="curtains" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: open the curtain at sunrise if it is still closed
+### 自动化：日出时如果窗帘仍处于关闭状态则打开它
 
-At sunrise, this automation checks whether the curtain is still closed. If it is, Home Assistant opens it to let in daylight.
+在日出时，此自动化会检查窗帘是否仍处于关闭状态。如果是，Home Assistant 会打开它以引入日光。
 
-- **Trigger**: Sunrise
-- **Condition**: Curtain is closed
-  - **Target**: Living room curtain
-- **Action**: Open cover
+- **触发器**：日出
+- **条件**：窗帘已关闭
+  - **目标**：客厅窗帘
+- **动作**：打开窗帘
 
-{% details "YAML example for opening the curtain at sunrise" %}
+{% details "日出时打开窗帘的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -108,19 +108,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the nearby light if the curtain is still closed when motion is detected
+### 自动化：检测到移动时如果窗帘仍处于关闭状态则打开附近的灯
 
-If the curtain is still closed when motion is detected, this automation turns on a nearby light so the area is easier to see.
+如果在检测到移动时窗帘仍处于关闭状态，此自动化会打开附近的灯，以便更容易看清该区域。
 
-- **Trigger**: State changed
-  - **Entity**: Hallway motion sensor
-  - **To**: Detected
-- **Condition**: Curtain is closed
-  - **Target**: Living room curtain
-- **Action**: Turn on light
-  - **Target**: Living room lamp
+- **触发器**：状态改变
+  - **实体**：走廊移动传感器
+  - **变为**：检测到
+- **条件**：窗帘已关闭
+  - **目标**：客厅窗帘
+- **动作**：打开灯
+  - **目标**：客厅台灯
 
-{% details "YAML example for turning on a nearby light when the curtain stays closed" %}
+{% details "窗帘保持关闭时打开附近灯的 YAML 示例" %}
 
 {% example %}
 automation: |

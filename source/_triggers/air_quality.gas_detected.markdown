@@ -1,41 +1,41 @@
 ---
-title: "Gas detected"
+title: "检测到燃气"
 trigger: air_quality.gas_detected
 domain: air_quality
-description: "Triggers when one or more gas sensors start detecting gas."
+description: "当一个或多个燃气传感器开始检测到燃气时触发。"
 related_triggers:
   - air_quality.gas_cleared
 ---
 
-The **Gas detected** trigger fires the moment a gas sensor {% term entity %} starts detecting gas in your home, whether it is a natural gas leak near the stove or a combustible gas buildup in the basement. A gas leak is one of those situations where every second of early warning matters. With this trigger, Home Assistant alerts you instantly so you and your family have time to react, even in the middle of the night or while you are away from home.
+当燃气传感器{% term 实体 %}开始检测到家中的燃气时，**检测到燃气**触发器会立即触发，无论是炉灶附近的天然气泄漏，还是地下室积聚的可燃气体。燃气泄漏是一种每一秒的早期预警都至关重要的紧急情况。借助此触发器，Home Assistant 会立即向您发出警报，让您和家人有时间做出反应，即使是在深夜或您外出不在家时。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your gas sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Gas detected**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, set how long the sensor must stay in the detected state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择燃气传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**检测到燃气**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**首个**或**全部**，以控制多个传感器被指定为触发目标时触发器的行为。
+7. 在**至少持续**下，设置传感器必须保持检测状态多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple sensors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted sensor detects gas, **First** to fire only when the first sensor in a group detects gas, or **All** to fire only after every targeted sensor detects gas.
+  description: 当多个传感器被指定为触发目标时，控制触发器何时触发。选择**每个**，则任何被指定的传感器检测到燃气时都会触发；选择**首个**，则仅当组中第一个传感器检测到燃气时触发；选择**全部**，则仅在所有被指定的传感器都检测到燃气后触发。
   required: false
   default: Each
 For at least:
-  description: How long the sensor must stay in the detected state before the trigger fires. Set to zero to fire immediately.
+  description: 传感器必须保持检测状态多长时间后触发器才会触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.gas_detected`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.gas_detected`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,20 +44,20 @@ trigger: |
     entity_id: binary_sensor.kitchen_gas
 {% endexample %}
 
-This fires every time `binary_sensor.kitchen_gas` transitions to the detected state.
+每当 `binary_sensor.kitchen_gas` 转换为检测状态时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个传感器被指定为触发目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,28 +67,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The trigger only fires when a sensor transitions from a known, valid state. If a sensor comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Use the **For at least** option to avoid false alarms from brief sensor spikes. Setting a short delay (like one or two minutes) helps confirm the reading is genuine.
-- To react to the opposite transition, use [Gas cleared](/triggers/air_quality.gas_cleared/).
+- 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 使用**至少持续**选项可避免传感器短暂波动导致的误报。设置一个较短的延迟（例如一到两分钟）有助于确认读数是真实的。
+- 要对相反的转换做出反应，请使用[燃气已清除](/triggers/air_quality.gas_cleared/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: get an urgent phone alert the moment gas is detected in the kitchen
+### 自动化：厨房检测到燃气的瞬间收到紧急手机警报
 
-Imagine you are upstairs or out running errands and a burner valve is leaking in the kitchen. This automation sends an urgent notification straight to your phone the instant your kitchen gas sensor picks something up, giving you the earliest possible warning to take action.
+想象一下，您在楼上或外出办事，而厨房里的一个灶具阀门正在泄漏。此自动化会在您的厨房燃气传感器检测到燃气的一瞬间，立即向您的手机发送紧急通知，让您尽早收到警告并采取行动。
 
-- **Trigger**: Gas detected
-  - **Target**: Kitchen gas sensor
-  - **Trigger when**: Each
-  - **For at least**: 00:00:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：检测到燃气
+  - **目标**：厨房燃气传感器
+  - **触发条件**：每个
+  - **至少持续**：00:00:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a gas detection notification" %}
+{% details "燃气检测通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -111,17 +111,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: automatically shut off the gas valve to protect your home
+### 自动化：自动关闭燃气阀门以保护您的家
 
-When a gas leak happens while everyone is asleep or nobody is home, you want the house to protect itself. This automation watches every gas sensor in the house and, after a confirmed 30-second reading, shuts off the main gas valve automatically. That extra layer of safety means you never have to rely on being awake and nearby to prevent a dangerous situation.
+当燃气泄漏发生在所有人都熟睡或无人在家时，您希望房子能够自我保护。此自动化会监控家中的每一个燃气传感器，并在确认读数持续 30 秒后，自动关闭主燃气阀门。这层额外的安全保障意味着您无需依赖自己保持清醒并在附近，也能防止危险情况的发生。
 
-- **Trigger**: Gas detected
-- **Target**: All gas sensors (by label)
-- **Trigger when**: Each
-- **For at least**: 00:00:30
-- **Action**: Close valve
+- **触发器**：检测到燃气
+- **目标**：所有燃气传感器（按标签）
+- **触发条件**：每个
+- **至少持续**：00:00:30
+- **动作**：关闭阀门
 
-{% details "YAML example for automatic gas shutoff" %}
+{% details "自动关闭燃气的 YAML 示例" %}
 
 {% example %}
 automation: |

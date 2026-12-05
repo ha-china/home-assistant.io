@@ -1,45 +1,45 @@
 ---
-title: "Vacuum cleaner encountered an error"
+title: "吸尘器遇到错误"
 trigger: vacuum.errored
 domain: vacuum
-description: "Triggers when one or more vacuum cleaners encounter an error."
+description: "当一个或多个吸尘器遇到错误时触发。"
 related_triggers:
   - vacuum.paused_cleaning
   - vacuum.returned_to_dock
 ---
 
-The **Vacuum cleaner encountered an error** trigger fires as soon as your vacuum reports an error state.
-You can use it to create alerts, notifications, or proactive automations when something interrupts a cleaning session.
+**吸尘器遇到错误**触发器会在您的吸尘器报告错误状态时立即触发。
+您可以使用它来创建警报、通知，或在清洁过程中出现中断时创建主动式自动化。
 
-This is useful when you want to know right away that the robot is tangled, blocked, out of water, or needs another kind of manual help before it can continue.
+当您想立即知道机器人被缠绕、被阻挡、缺水，或需要其他人工帮助才能继续工作时，这个触发器非常有用。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Vacuum cleaner encountered an error**.
-5. Under **Targets**, pick the vacuum entities (or an area/floor) you want to monitor.
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control group behavior.
-7. Under **For at least**, enter how long the vacuum must remain in the error state before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当...时** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **吸尘器遇到错误**。
+5. 在 **目标** 下，选择您要监控的吸尘器实体（entity），或区域/楼层。
+6. 在 **触发条件** 下，选择 **每个**、**首个** 或 **全部** 来控制分组行为。
+7. 在 **至少持续** 下，输入吸尘器必须保持错误状态多长时间后触发器才会触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When more than one vacuum is targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted vacuum reports an error, **First** to fire only on the first error event, or **All** to fire only after all targeted vacuums have reported an error.
+  description: 当目标为多个吸尘器时，控制触发器的触发时机。选择 **每个** 表示任何目标吸尘器报告错误时都会触发，**首个** 表示仅在第一个错误事件时触发，**全部** 表示仅在所有目标吸尘器都报告错误后才触发。
   required: false
 For at least:
-  description: The time the vacuum must remain in the error state before the trigger fires.
+  description: 吸尘器必须保持错误状态多长时间后触发器才会触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `vacuum.errored`. A basic example looks like this:
+在 YAML 中，此触发器写作 `vacuum.errored`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -52,21 +52,21 @@ trigger: |
     behavior: first
 {% endexample %}
 
-This fires after the first vacuum reports an error.
+这会在第一个吸尘器报告错误后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple vacuums are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个吸尘器时，控制触发器的触发时机。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    The time the vacuum must remain in the error state before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    吸尘器必须保持错误状态多长时间后触发器才会触发。
+    接受时长格式，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
 {% endoptions_yaml %}
@@ -75,25 +75,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger fires only when a vacuum actually enters an error state.
-- If a vacuum comes back online from `unavailable` or `unknown`, that does not count as an error event.
+- 此触发器仅在吸尘器实际进入错误状态时触发。
+- 如果吸尘器从 `unavailable` 或 `unknown` 状态恢复在线，这不算作错误事件。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: alert when the vacuum reports an error
+### 自动化：吸尘器报告错误时发出警报
 
-When the vacuum enters an error state, send a notification right away so you can clear the problem before the cleaning run is abandoned for the rest of the day.
+当吸尘器进入错误状态时，立即发送通知，以便您在当天的清洁任务被放弃之前解决问题。
 
-- **Trigger**: Vacuum cleaner encountered an error
-  - **Target**: Upstairs vacuum
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：吸尘器遇到错误
+  - **目标**：楼上吸尘器
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a vacuum error alert" %}
+{% details "吸尘器错误警报的 YAML 示例" %}
 
 {% example %}
 automation: |

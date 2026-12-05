@@ -1,7 +1,7 @@
 ---
-title: "Set union: union"
+title: "集合并集：union"
 function_name: "union"
-description: "Returns all unique items from both lists (set union)."
+description: "返回两个列表中所有不重复的条目（集合并集）。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - set
 ---
 
-The `union` template function combines two lists and returns all unique items from both. This is the set union operation: every item that appears in either list is included once in the result, with duplicates removed.
+`union` 模板函数将两个列表合并，并返回两者中所有不重复的条目。这是集合并集操作：出现在任一列表中的每个条目都会在结果中出现一次，重复项会被移除。
 
-This is useful when you want to merge two collections without getting duplicate entries. For example, you might want to combine {% term entities %} from two different groups into one list, merge detected objects from multiple {% term sensors %}, or build a complete list of all {% term devices %} across multiple rooms. Since it operates as a set operation, each item appears only once in the result regardless of how many times it appeared in the input lists.
+当您想合并两个集合而不产生重复条目时，这非常有用。例如，您可能想将来自两个不同分组的 {% term entities %} 合并为一个列表，合并来自多个 {% term sensors %} 的检测到的对象，或者构建跨多个房间的所有 {% term devices %} 的完整列表。由于它作为集合操作运行，每个条目在结果中只出现一次，无论它在输入列表中出现了多少次。
 
 {% include template_functions/usage.md %}
 
@@ -42,35 +42,35 @@ union(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The first list. Must be a list or collection.
+    第一个列表。必须是列表或集合。
   required: true
   type: list
 other:
   description: >
-    The second list. Must be a list or collection.
+    第二个列表。必须是列表或集合。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Duplicates within either input list are removed in the result.
-- The order of items is not guaranteed, so do not rely on a specific ordering.
+- 任一输入列表内部的重复项都会在结果中被移除。
+- 条目的顺序无法保证，因此不要依赖特定的排序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Combine entities from multiple groups
+### 合并来自多个分组的实体
 
-Build a complete list of all unique {% term entities %} across two groups.
+构建跨两个分组的所有不重复 {% term entities %} 的完整列表。
 
 {% example %}
 template: |
@@ -83,9 +83,9 @@ type: list
 output: '["light.kitchen", "light.hallway", "light.bedroom", "light.bathroom"]'
 {% endexample %}
 
-### Merge detected objects from multiple cameras
+### 合并来自多个摄像头的检测对象
 
-Combine detection lists to get a complete picture of what has been detected across all cameras.
+合并检测列表，以全面了解所有摄像头检测到的内容。
 
 {% example %}
 template: |

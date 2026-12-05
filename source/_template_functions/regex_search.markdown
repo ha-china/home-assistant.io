@@ -1,7 +1,7 @@
 ---
-title: "Search for a regex pattern: regex_search"
+title: "搜索正则表达式模式：regex_search"
 function_name: "regex_search"
-description: "Searches for a regular expression pattern anywhere in a string."
+description: "在字符串中的任意位置搜索正则表达式模式。"
 available_as:
   - filter
 category: regex
@@ -16,9 +16,9 @@ related_functions:
   - search
 ---
 
-The `regex_search` template filter searches for a regular expression (regex) pattern anywhere in a string. A regular expression is a special text pattern that describes what you are looking for, such as "a sequence of digits" or "the word error". It returns `true` if the pattern is found anywhere in the string, and `false` otherwise.
+`regex_search` 模板过滤器会在字符串中的任意位置搜索正则表达式（regex）模式。正则表达式是一种特殊的文本模式，用于描述你要查找的内容，例如"一串数字"或"单词 error"。如果在字符串中的任意位置找到该模式，则返回 `true`，否则返回 `false`。
 
-This is useful when you need to check whether some text contains a particular pattern, regardless of where it appears. For example, you might want to check if a sensor's state contains a number, see if an error message mentions a specific keyword, or test whether a device's firmware version string includes a certain format. Unlike [`regex_match`](/template-functions/regex_match/), which only checks the beginning of the string, `regex_search` scans the entire string.
+当你需要检查某段文本是否包含特定模式、而不关心它出现在哪里时，这个功能非常有用。例如，你可能想检查传感器的状态中是否包含数字、查看错误消息中是否提到某个特定关键词，或者测试设备的固件版本字符串是否包含某种特定格式。与 [`regex_match`](/template-functions/regex_match/)（只检查字符串开头）不同，`regex_search` 会扫描整个字符串。
 
 {% include template_functions/usage.md %}
 
@@ -38,32 +38,32 @@ regex_search(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to search within for the regex pattern.
+    要在其中搜索正则表达式模式的字符串。
   required: true
   type: string
 find:
   description: >
-    The regular expression pattern to search for anywhere in the string.
+    要在字符串中任意位置搜索的正则表达式模式。
   required: true
   type: string
 ignorecase:
   description: >
-    Set to `true` to make the search case-insensitive.
+    设置为 `true` 可使搜索不区分大小写。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Case-insensitive searching
+## 不区分大小写的搜索
 
-Set `ignorecase` to `true` to find matches regardless of upper or lowercase letters.
+将 `ignorecase` 设置为 `true`，即可在匹配时忽略字母的大小写。
 
 {% example %}
 template: |
@@ -72,18 +72,18 @@ type: boolean
 output: "true"
 {% endexample %}
 
-## Good to know
+## 使用须知
 
-- Returns `true` or `false`, not the matched text. Use [`regex_findall`](/template-functions/regex_findall/) to extract the match.
-- Matches anywhere in the string. Use [`regex_match`](/template-functions/regex_match/) to require a match at the start.
+- 返回 `true` 或 `false`，而不是匹配到的文本。如需提取匹配内容，请使用 [`regex_findall`](/template-functions/regex_findall/)。
+- 在字符串中的任意位置进行匹配。如需要求匹配必须位于字符串开头，请使用 [`regex_match`](/template-functions/regex_match/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if a sensor value contains a number
+### 检查传感器值是否包含数字
 
-Test whether a sensor state that returns text includes a numeric value.
+测试返回文本的传感器状态中是否包含数值。
 
 {% example %}
 template: '{{ states("sensor.status_message") | regex_search("\\d+") }}'
@@ -91,9 +91,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Filter entities by pattern in state
+### 按状态中的模式筛选实体
 
-Use `regex_search` in a condition to check if a sensor's state mentions a specific keyword.
+在条件中使用 `regex_search`，检查传感器的状态中是否提到某个特定关键词。
 
 {% example %}
 template: |
@@ -107,9 +107,9 @@ type: string
 output: "Bad weather expected"
 {% endexample %}
 
-### Check for a version number format
+### 检查版本号格式
 
-Verify that a firmware version string contains a semantic version pattern.
+验证固件版本字符串是否包含语义化版本（semantic version）模式。
 
 {% example %}
 template: '{{ "Firmware v2.4.1-beta" | regex_search("v\\d+\\.\\d+\\.\\d+") }}'

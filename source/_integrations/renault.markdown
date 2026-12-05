@@ -1,195 +1,195 @@
 ---
-description: Instructions on how to integrate your Renault, Dacia, or Alpine vehicle into Home Assistant using the My Renault service.
+description: 有关如何通过 My Renault 服务将您的 Renault、Dacia 或 Alpine 车辆集成到 Home Assistant 的说明。
 ha_release: 2021.8
 ha_domain: renault
 ---
 
-The **Renault** {% term integration %} connects your Renault, Dacia, or Alpine vehicle to Home Assistant through the **My Renault** cloud service. It uses the same account as the My Renault app on your phone.
+**Renault** {% term integration %} 集成通过 **My Renault** 云服务将您的 Renault、Dacia 或 Alpine 车辆连接到 Home Assistant。它使用与您手机上 My Renault 应用相同的账户。
 
-For example, you can:
+例如，您可以：
 
-- See the battery level, range, charge state, and mileage of your vehicle on your dashboard.
-- Get notified when charging is complete.
-- Pre-heat or pre-cool the cabin before you leave in the morning.
-- Start or stop charging, or set battery charge limits, based on your energy prices.
-- Track the location of your vehicle.
+- 在仪表盘上查看您车辆的电池电量、续航里程、充电状态和里程数。
+- 在充电完成时收到通知。
+- 在早上出门前预热或预冷车厢。
+- 根据您的能源价格开始或停止充电，或设置电池充电限制。
+- 追踪您车辆的位置。
 
-## Supported devices
+## 支持的设备
 
-The integration works with vehicles that are linked to a My Renault account. The features available depend on the vehicle model, and some features require a subscription. The following models are known to work:
+该集成适用于已关联到 My Renault 账户的车辆。可用功能取决于车辆型号，某些功能需要订阅。以下型号已知可以正常工作：
 
-- **Renault**: 4 E-Tech, 5 E-Tech, Arkana E-Tech, Austral, Captur II, Clio V, Espace VI, Master E-Tech, Megane IV, Megane E-Tech, Rafale, Scenic E-Tech, Symbioz, Twingo III Z.E., Zoe
-- **Dacia**: Bigster, Duster III, Sandero III, Spring
-- **Alpine**: A290
+- **Renault**：4 E-Tech、5 E-Tech、Arkana E-Tech、Austral、Captur II、Clio V、Espace VI、Master E-Tech、Megane IV、Megane E-Tech、Rafale、Scenic E-Tech、Symbioz、Twingo III Z.E.、Zoe
+- **Dacia**：Bigster、Duster III、Sandero III、Spring
+- **Alpine**：A290
 
-Other models linked to a My Renault account may also work. In that case, the integration uses a default set of features and writes a message to the log.
+其他已关联到 My Renault 账户的型号也可能正常工作。在这种情况下，集成会使用一组默认功能，并向日志写入一条消息。
 
-## Prerequisites
+## 前提条件
 
-- A My Renault account with your vehicle linked to it. If you can see your vehicle in the My Renault app, the integration can access it.
-- The email address and password you use to sign in to the My Renault app.
-- If two-factor authentication is turned on for your My Renault account, access to the email inbox that receives the verification codes.
-- For remote control features, such as starting the air conditioning or charging, your vehicle might need an active subscription, such as the _Pack EV Remote Control_ or the _Pack Smart Navigation_.
+- 一个已关联您车辆的 My Renault 账户。如果您能在 My Renault 应用中看到您的车辆，集成就可以访问它。
+- 您用于登录 My Renault 应用的电子邮件地址和密码。
+- 如果您的 My Renault 账户开启了双因素认证，则需要能够访问接收验证码的电子邮箱收件箱。
+- 对于远程控制功能，例如启动空调或充电，您的车辆可能需要有效的订阅，例如 _Pack EV Remote Control_ 或 _Pack Smart Navigation_。
 
 {% include integrations/config_flow.md %}
 
-If two-factor authentication is turned on for your My Renault account, Home Assistant asks for a verification code after you enter your password:
+如果您的 My Renault 账户开启了双因素认证，Home Assistant 会在您输入密码后要求输入验证码：
 
-1. If more than one email address is registered for two-factor authentication, select the address to send the code to.
-2. Enter the **Verification code** that Renault sent to that address.
+1. 如果注册了多个用于双因素认证的电子邮件地址，请选择要发送验证码的地址。
+2. 输入 Renault 发送到该地址的**验证码**。
 
-Home Assistant then remembers the device, so you do not need a new code each time Home Assistant starts.
+Home Assistant 随后会记住该设备，因此您无需在每次 Home Assistant 启动时都输入新的验证码。
 
-If your email address is linked to more than one Kamereon account, Home Assistant asks you to select the account your vehicles are assigned to. If there is only one account, it is selected automatically.
+如果您的电子邮件地址关联了多个 Kamereon 账户，Home Assistant 会要求您选择车辆所属的账户。如果只有一个账户，则会自动选择该账户。
 
 {% configuration_basic %}
 Locale:
-  description: "Your country code, for example `fr_FR` or `en_GB`. Select the country where your My Renault account is registered."
+  description: "您的国家/地区代码，例如 `fr_FR` 或 `en_GB`。请选择您的 My Renault 账户注册所在的国家/地区。"
 Email:
-  description: "The email address you use to sign in to the My Renault app."
+  description: "您用于登录 My Renault 应用的电子邮件地址。"
 Password:
-  description: "The password you use to sign in to the My Renault app."
+  description: "您用于登录 My Renault 应用的密码。"
 Verification code:
-  description: "The verification code sent to your email address. This is only asked if two-factor authentication is turned on for your My Renault account."
+  description: "发送到您电子邮箱的验证码。仅当您的 My Renault 账户开启了双因素认证时才会要求输入。"
 Account ID:
-  description: "The Kamereon account ID associated with your vehicles. This is only asked if your email address is linked to more than one account."
+  description: "与您的车辆关联的 Kamereon 账户 ID。仅当您的电子邮件地址关联了多个账户时才会要求输入。"
 {% endconfiguration_basic %}
 
-The integration entry is named after your masked email address, for example `e***@example.com`. Each vehicle linked to the account is added as a device, named after its registration number.
+集成条目以您脱敏后的电子邮件地址命名，例如 `e***@example.com`。关联到该账户的每辆车都会作为一个设备添加，以其车牌号命名。
 
-To change the locale, email address, or password later, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Renault**, then select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**. You must select the same Kamereon account. If two-factor authentication is turned on, Home Assistant can ask for a new verification code.
+要稍后更改区域设置、电子邮件地址或密码，请转到 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Renault**，然后选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择 **重新配置**。您必须选择相同的 Kamereon 账户。如果开启了双因素认证，Home Assistant 可能会要求输入新的验证码。
 
-## Supported functionality
+## 支持的功能
 
-The **Renault** integration provides the following entities. The entities available for your vehicle depend on its model, whether it is electric, hybrid, or fuel-powered, and your subscription. The integration only creates entities for the features that your vehicle supports.
+**Renault** 集成提供以下实体。您的车辆可用的实体取决于其型号、是纯电动、混合动力还是燃油车，以及您的订阅。集成只会为您的车辆支持的功能创建实体。
 
-On the device page, the **Minimum charge level** and **Target charge level** numbers and the **Charge mode** select are shown under **Configuration**. The **Charging mode**, **HVAC SoC threshold**, **Last battery activity**, **Last HVAC activity**, **Last location activity**, and **Remote engine start code** sensors are shown under **Diagnostic**.
+在设备页面上，**最低充电电量**和**目标充电电量**数字以及**充电模式**选择器显示在**配置**下方。**充电模式**、**HVAC SoC 阈值**、**上次电池活动**、**上次 HVAC 活动**、**上次位置活动**和**远程启动发动机代码**传感器显示在**诊断**下方。
 
-### Binary sensors
+### 二进制传感器
 
-- **Charging**
-  - **Description**: Whether the vehicle is charging
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Plug**
-  - **Description**: Whether the charging cable is plugged in
-  - **Available for**: Electric and plug-in hybrid vehicles
+- **充电中**
+  - **描述**：车辆是否正在充电
+  - **适用于**：纯电动和插电式混合动力车辆
+- **插头**
+  - **描述**：充电线缆是否已插入
+  - **适用于**：纯电动和插电式混合动力车辆
 - **HVAC**
-  - **Description**: Whether the air conditioning is running
-- **Lock**
-  - **Description**: Whether the vehicle is locked or unlocked
-- **Driver door**, **Passenger door**, **Rear left door**, **Rear right door**, and **Hatch**
-  - **Description**: Whether each door or the hatch is open
+  - **描述**：空调是否正在运行
+- **锁**
+  - **描述**：车辆是已上锁还是已解锁
+- **驾驶员车门**、**乘客车门**、**左后车门**、**右后车门**和**后备箱**
+  - **描述**：每个车门或后备箱是否打开
 
-### Buttons
+### 按钮
 
-- **Start air conditioner**
-  - **Description**: Starts the air conditioning at 21°C
-  - **Remarks**: To use another temperature or start time, use the [Start A/C](/actions/renault.ac_start/) action
-- **Start charge** and **Stop charge**
-  - **Description**: Starts or stops charging
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Flash lights**
-  - **Description**: Flashes the lights of the vehicle, for example to find it in a parking lot
-- **Sound horn**
-  - **Description**: Sounds the horn of the vehicle
+- **启动空调**
+  - **描述**：以 21°C 启动空调
+  - **备注**：要使用其他温度或启动时间，请使用 [Start A/C](/actions/renault.ac_start/) 动作
+- **开始充电**和**停止充电**
+  - **描述**：开始或停止充电
+  - **适用于**：纯电动和插电式混合动力车辆
+- **闪烁车灯**
+  - **描述**：闪烁车辆的车灯，例如用于在停车场找到车辆
+- **鸣笛**
+  - **描述**：鸣响车辆的喇叭
 
-### Device tracker
+### 设备追踪器
 
-- **Location**
-  - **Description**: The last known GPS location of the vehicle
+- **位置**
+  - **描述**：车辆最后已知的 GPS 位置
 
-### Numbers
+### 数字
 
-- **Minimum charge level**
-  - **Description**: The minimum battery charge level that the vehicle keeps, from 15% to 45% in steps of 5%
-  - **Available for**: Electric and plug-in hybrid vehicles that support charge limits
-- **Target charge level**
-  - **Description**: The battery charge level at which charging stops, from 55% to 100% in steps of 5%
-  - **Available for**: Electric and plug-in hybrid vehicles that support charge limits
-  - **Remarks**: For example, a target of 80% can help preserve long-term battery health
+- **最低充电电量**
+  - **描述**：车辆保持的最低电池充电电量，范围为 15% 到 45%，步长为 5%
+  - **适用于**：支持充电限制的纯电动和插电式混合动力车辆
+- **目标充电电量**
+  - **描述**：停止充电时的电池充电电量，范围为 55% 到 100%，步长为 5%
+  - **适用于**：支持充电限制的纯电动和插电式混合动力车辆
+  - **备注**：例如，80% 的目标有助于长期保持电池健康
 
-### Selects
+### 选择器
 
-- **Charge mode**
-  - **Description**: How the vehicle charges when it is plugged in
-  - **Options**: Always, Always charging, Schedule mode, Scheduled
-  - **Available for**: Electric and plug-in hybrid vehicles
+- **充电模式**
+  - **描述**：车辆插入充电线后的充电方式
+  - **选项**：Always、Always charging、Schedule mode、Scheduled
+  - **适用于**：纯电动和插电式混合动力车辆
 
-### Sensors
+### 传感器
 
-- **Battery**
-  - **Description**: The battery charge level
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Battery autonomy**
-  - **Description**: The estimated electric range
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Battery available energy**
-  - **Description**: The energy available in the battery
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Battery temperature**
-  - **Description**: The temperature of the battery
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Charge state**
-  - **Description**: The charging state, such as **Not charging**, **Waiting for planned charge**, **Charging**, or **Charge ended**
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Charging mode**
-  - **Description**: The charging mode set in the vehicle: **Always**, **Delayed**, **Delegated**, or **Scheduled**
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Charging power** or **Admissible charging power**
-  - **Description**: The current charging power, or the maximum power the vehicle accepts, depending on the model
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Charging remaining time**
-  - **Description**: The time left until charging is complete
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Plug state**
-  - **Description**: The state of the charging plug, such as **Unplugged** or **Plugged in**
-  - **Available for**: Electric and plug-in hybrid vehicles
-- **Fuel autonomy**
-  - **Description**: The estimated fuel range
-  - **Available for**: Fuel and hybrid vehicles
-- **Fuel quantity**
-  - **Description**: The amount of fuel in the tank
-  - **Available for**: Fuel and hybrid vehicles
-- **Mileage**
-  - **Description**: The total distance traveled by the vehicle
-- **Outside temperature**
-  - **Description**: The temperature outside the vehicle
-- **Inside temperature**
-  - **Description**: The temperature inside the vehicle.
-  - **Remarks**: Updated only when the vehicle sends data, for example at the end of a trip, so the value can be outdated while the vehicle is parked.
-- **HVAC SoC threshold**
-  - **Description**: The minimum battery <abbr title="state of charge">SoC</abbr>, in %, needed to start the air conditioning remotely
-- **Front left tyre pressure**, **Front right tyre pressure**, **Rear left tyre pressure**, and **Rear right tyre pressure**
-  - **Description**: The pressure of each tire
-- **Remote engine start**
-  - **Description**: The status of the last remote engine start
-- **Last battery activity**, **Last HVAC activity**, and **Last location activity**
-  - **Description**: When the vehicle last reported battery, air conditioning, or location data
-  - **Remarks**: These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
-- **Remote engine start code**
-  - **Description**: The code of the last remote engine start
-  - **Remarks**: This entity is disabled by default
+- **电池**
+  - **描述**：电池充电电量
+  - **适用于**：纯电动和插电式混合动力车辆
+- **电池续航**
+  - **描述**：预估的电动续航里程
+  - **适用于**：纯电动和插电式混合动力车辆
+- **电池可用能量**
+  - **描述**：电池中可用的能量
+  - **适用于**：纯电动和插电式混合动力车辆
+- **电池温度**
+  - **描述**：电池的温度
+  - **适用于**：纯电动和插电式混合动力车辆
+- **充电状态**
+  - **描述**：充电状态，例如 **Not charging**、**Waiting for planned charge**、**Charging** 或 **Charge ended**
+  - **适用于**：纯电动和插电式混合动力车辆
+- **充电模式**
+  - **描述**：车辆中设置的充电模式：**Always**、**Delayed**、**Delegated** 或 **Scheduled**
+  - **适用于**：纯电动和插电式混合动力车辆
+- **充电功率**或**允许的充电功率**
+  - **描述**：当前充电功率，或车辆接受的最大功率，取决于型号
+  - **适用于**：纯电动和插电式混合动力车辆
+- **充电剩余时间**
+  - **描述**：充电完成前的剩余时间
+  - **适用于**：纯电动和插电式混合动力车辆
+- **插头状态**
+  - **描述**：充电插头的状态，例如 **Unplugged** 或 **Plugged in**
+  - **适用于**：纯电动和插电式混合动力车辆
+- **燃油续航**
+  - **描述**：预估的燃油续航里程
+  - **适用于**：燃油车和混合动力车辆
+- **燃油量**
+  - **描述**：油箱中的燃油量
+  - **适用于**：燃油车和混合动力车辆
+- **里程数**
+  - **描述**：车辆行驶的总距离
+- **车外温度**
+  - **描述**：车辆外部的温度
+- **车内温度**
+  - **描述**：车辆内部的温度。
+  - **备注**：仅在车辆发送数据时更新，例如行程结束时，因此车辆停放时该值可能已过时。
+- **HVAC SoC 阈值**
+  - **描述**：远程启动空调所需的最低电池 <abbr title="state of charge">SoC</abbr>（百分比）
+- **左前胎压**、**右前胎压**、**左后胎压**和**右后胎压**
+  - **描述**：每个轮胎的胎压
+- **远程启动发动机**
+  - **描述**：上次远程启动发动机的状态
+- **上次电池活动**、**上次 HVAC 活动**和**上次位置活动**
+  - **描述**：车辆上次报告电池、空调或位置数据的时间
+  - **备注**：这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+- **远程启动发动机代码**
+  - **描述**：上次远程启动发动机的代码
+  - **备注**：此实体默认禁用
 
 {% include integrations/actions.md %}
 
-## Renault automation examples
+## Renault 自动化示例
 
-The Renault integration lets you react to the state of your vehicle and control it from your automations.
-Here are some ideas to get you started.
+Renault 集成让您可以在自动化中对车辆的状态做出反应并控制车辆。
+以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified when charging is complete
+### 自动化：充电完成时收到通知
 
-Send a notification to your phone when your vehicle finishes charging. Replace the entity IDs in the example with the entity IDs of your vehicle and phone.
+当您的车辆完成充电时，向您的手机发送通知。请将示例中的实体 ID 替换为您车辆和手机的实体 ID。
 
-- **Trigger**: State changed
-  - **Target**: Your vehicle's **Charge state** sensor
-  - **To**: Charge ended
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **目标**：您车辆的**充电状态**传感器
+  - **到**：Charge ended
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for notifying when charging is complete" %}
+{% details "充电完成时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -208,18 +208,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pre-heat the cabin on weekday mornings
+### 自动化：工作日早晨预热车厢
 
-Start the air conditioning at 19°C at 7:30 on weekdays, so the cabin is comfortable when you leave. To find the vehicle ID for the YAML example, select the vehicle in the UI editor first, then switch to YAML mode.
+在工作日早上 7:30 以 19°C 启动空调，以便您离开时车厢保持舒适。要查找 YAML 示例所需的车辆 ID，请先在 UI 编辑器中选择车辆，然后切换到 YAML 模式。
 
-- **Trigger**: Time
-  - **At time**: `07:30:00`
-  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, and Friday
-- **Action**: Renault: Start A/C
-  - **Vehicle**: `abcde1234567890abcde1234567890ab`
-  - **Temperature**: `19`°C
+- **触发器**：时间
+  - **在时间**：`07:30:00`
+  - **星期几**：星期一、星期二、星期三、星期四和星期五
+- **动作**：Renault: Start A/C
+  - **车辆**：`abcde1234567890abcde1234567890ab`
+  - **温度**：`19`°C
 
-{% details "YAML example for pre-heating the cabin on weekday mornings" %}
+{% details "工作日早晨预热车厢的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -242,209 +242,209 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Renault** integration {% term polling polls %} the Renault servers for data. The vehicle data is split into several groups, such as battery, location, and air conditioning. The integration makes on average one request per minute, so each value is updated about every N minutes, where N is the total number of data groups across all your vehicles. For example, if your vehicle supports 6 groups, each value is updated every 6 minutes. With 2 such vehicles on the same account, each value is updated every 12 minutes.
+**Renault** 集成通过 {% term polling 轮询 %} Renault 服务器获取数据。车辆数据分为多个组，例如电池、位置和空调。集成平均每分钟发出一个请求，因此每个值大约每 N 分钟更新一次，其中 N 是您所有车辆的数据组总数。例如，如果您的车辆支持 6 个组，则每个值每 6 分钟更新一次。如果同一账户下有 2 辆这样的车辆，则每个值每 12 分钟更新一次。
 
-This keeps the integration within the request limits of the Renault servers. If the servers still report that too many requests were made, the integration pauses updates for 15 minutes and keeps showing the last known values.
+这使集成保持在 Renault 服务器的请求限制之内。如果服务器仍然报告请求过多，集成会暂停更新 15 分钟，并继续显示最后已知的值。
 
-The integration also checks the list of vehicles in your My Renault account every hour. New vehicles are added automatically, and vehicles you removed from your account are removed from Home Assistant.
+集成还会每小时检查一次 My Renault 账户中的车辆列表。新车辆会自动添加，而您从账户中移除的车辆也会从 Home Assistant 中移除。
 
-When you change a charge limit, Home Assistant shows the new value right away, before the Renault servers confirm it.
+当您更改充电限制时，Home Assistant 会在 Renault 服务器确认之前立即显示新值。
 
-## Known limitations
+## 已知限制
 
-- The integration depends on the Renault servers and on an internet connection. It cannot connect to the vehicle directly.
-- Some features require a subscription, such as the _Pack EV Remote Control_ or the _Pack Smart Navigation_.
-- Not all features are available on all models. For example, the horn, lights, and tire pressure are not available on many recent vehicles, and some electric vehicles cannot stop charging remotely.
-- Two-factor authentication only supports verification codes sent by email.
-- A vehicle that you add to your My Renault account can take up to an hour to appear in Home Assistant.
-- The **Start air conditioner** button always uses 21°C. To use another temperature, use the [Start A/C](/actions/renault.ac_start/) action.
+- 该集成依赖于 Renault 服务器和互联网连接。它无法直接连接到车辆。
+- 某些功能需要订阅，例如 _Pack EV Remote Control_ 或 _Pack Smart Navigation_。
+- 并非所有型号都提供所有功能。例如，许多新车型不提供喇叭、车灯和胎压功能，某些纯电动车辆无法远程停止充电。
+- 双因素认证仅支持通过电子邮件发送的验证码。
+- 添加到 My Renault 账户的车辆可能需要长达一小时才会出现在 Home Assistant 中。
+- **启动空调**按钮始终使用 21°C。要使用其他温度，请使用 [Start A/C](/actions/renault.ac_start/) 动作。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Home Assistant asks you to sign in again" %}
+{% details "Home Assistant 要求您重新登录" %}
 
-### Symptom: Home Assistant asks you to reauthenticate the Renault integration
+### 症状：Home Assistant 要求您重新认证 Renault 集成
 
-**Renault** appears under **Attention required** in **Settings** > **Devices & services**. An action, button, number, or select can also show **The Renault login has expired, re-authenticate the Renault integration**, or the integration can fail to set up with **Failed to log in to the Renault servers, re-authenticate the Renault integration**.
+**Renault** 显示在**设置** > **设备与服务**中的**需要注意**下方。某个动作、按钮、数字或选择器也可能显示 **The Renault login has expired, re-authenticate the Renault integration**，或者集成可能设置失败并显示 **Failed to log in to the Renault servers, re-authenticate the Renault integration**。
 
-#### Description
+#### 描述
 
-The Renault servers no longer accept the stored sign-in. For example, the login expired, you changed your password in the My Renault app, or two-factor authentication was turned on for your account.
+Renault 服务器不再接受存储的登录信息。例如，登录已过期、您在 My Renault 应用中更改了密码，或者您的账户开启了双因素认证。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Under **Attention required**, select **Reconfigure** on the **Renault** card.
-3. Enter your password.
-4. If Home Assistant asks for it, select the email address to send the code to, then enter the **Verification code** that Renault sent to you.
-
-{% enddetails %}
-
-{% details "The integration keeps retrying to set up" %}
-
-### Symptom: The integration fails to set up and retries
-
-The Renault integration shows that it failed to set up and retries automatically, with a message such as **Failed to connect to the Renault servers** or **Failed to retrieve vehicle details from the Renault servers**.
-
-#### Description
-
-Home Assistant cannot reach the Renault servers, or the servers cannot return the details of your vehicles. This can happen during maintenance of the Renault servers.
-
-#### Resolution
-
-1. Check that your vehicle shows up in the official My Renault app.
-2. If the app also has problems, wait until the Renault servers are available again. The integration retries automatically.
+1. 转到 {% my integrations title="**设置** > **设备与服务**" %}。
+2. 在**需要注意**下方，在 **Renault** 卡片上选择**重新配置**。
+3. 输入您的密码。
+4. 如果 Home Assistant 要求，请选择要发送验证码的电子邮件地址，然后输入 Renault 发送给您的**验证码**。
 
 {% enddetails %}
 
-{% details "The verification code is not accepted" %}
+{% details "集成不断重试设置" %}
 
-### Symptom: Two-factor authentication fails during setup or reauthentication
+### 症状：集成设置失败并重试
 
-When you set up or reauthenticate the integration, Home Assistant shows **Invalid verification code**, or the setup stops with an error.
+Renault 集成显示设置失败并自动重试，并显示诸如 **Failed to connect to the Renault servers** 或 **Failed to retrieve vehicle details from the Renault servers** 之类的消息。
 
-#### Description
+#### 描述
 
-The verification code is wrong or has expired, or Renault cannot send a code to your account.
+Home Assistant 无法访问 Renault 服务器，或者服务器无法返回您车辆的详细信息。这可能发生在 Renault 服务器维护期间。
 
-#### Resolution
+#### 解决方法
 
-1. If Home Assistant shows **Invalid verification code**, check the code in the most recent email from Renault and enter it again.
-2. If the setup stops with **Failed to connect** or **Unexpected error**, start the setup or reauthentication again. Renault sends a new code.
-3. If Home Assistant shows **No email address is registered for two-factor authentication on your Renault account**, add an email address for two-factor authentication in your My Renault account settings.
-
-{% enddetails %}
-
-{% details "No Kamereon account is found during setup" %}
-
-### Symptom: Setup shows Unable to find Kamereon account
-
-When you set up the integration, Home Assistant shows **Unable to find Kamereon account**.
-
-#### Description
-
-None of the accounts linked to your email address has a vehicle with complete details. This can happen when a vehicle was only just added to your My Renault account, or when the Renault servers have a problem.
-
-#### Resolution
-
-1. Check that your vehicle shows up in the official My Renault app.
-2. Wait a while, and try the setup again.
+1. 检查您的车辆是否显示在官方 My Renault 应用中。
+2. 如果应用也有问题，请等待 Renault 服务器恢复可用。集成会自动重试。
 
 {% enddetails %}
 
-{% details "Access to the account is denied" %}
+{% details "验证码不被接受" %}
 
-### Symptom: Setup fails because access to the Kamereon account was denied
+### 症状：设置或重新认证期间双因素认证失败
 
-The Renault integration fails to set up, with a message that access to the Kamereon account was denied by the Renault servers.
+在设置或重新认证集成时，Home Assistant 显示 **Invalid verification code**，或者设置因错误而停止。
 
-#### Description
+#### 描述
 
-The Renault servers refuse access to the Kamereon account stored in Home Assistant. Home Assistant does not retry automatically.
+验证码错误或已过期，或者 Renault 无法向您的账户发送验证码。
 
-#### Resolution
+#### 解决方法
 
-1. Check that your vehicle shows up in the official My Renault app.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Renault**, then select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**.
-3. If you need to use another Kamereon account, remove the integration and add it again with that account.
-
-{% enddetails %}
-
-{% details "The Renault account no longer exists" %}
-
-### Symptom: A repair says that the Renault account no longer exists
-
-Home Assistant shows a repair that your Renault account no longer exists.
-
-#### Description
-
-The Kamereon account stored in Home Assistant is no longer linked to your vehicles, for example after Renault moved them to a new account.
-
-#### Resolution
-
-1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-2. Select the Renault repair and follow the steps to select the new account.
-
-If you already added your vehicles again under a new Renault entry, the repair asks you to delete the entry for the old account instead. If your sign-in is no longer valid, Home Assistant first asks you to reauthenticate.
+1. 如果 Home Assistant 显示 **Invalid verification code**，请检查 Renault 最新一封电子邮件中的验证码并重新输入。
+2. 如果设置因 **Failed to connect** 或 **Unexpected error** 而停止，请重新开始设置或重新认证。Renault 会发送新的验证码。
+3. 如果 Home Assistant 显示 **No email address is registered for two-factor authentication on your Renault account**，请在您的 My Renault 账户设置中为双因素认证添加一个电子邮件地址。
 
 {% enddetails %}
 
-{% details "Some entities or buttons are missing" %}
+{% details "设置期间未找到 Kamereon 账户" %}
 
-### Symptom: Your vehicle has fewer entities than listed on this page
+### 症状：设置显示 Unable to find Kamereon account
 
-Some entities or buttons listed under [Supported functionality](#supported-functionality) do not appear for your vehicle.
+在设置集成时，Home Assistant 显示 **Unable to find Kamereon account**。
 
-#### Description
+#### 描述
 
-The integration only creates entities for the features that your vehicle model and subscription support. When the Renault servers report that a feature is not supported or that access is denied, the integration skips it and writes a message to the log. Some entities are also disabled by default, and some are shown under **Configuration** or **Diagnostic** on the device page instead of with the other entities.
+与您的电子邮件地址关联的所有账户中，没有账户拥有详细信息完整的车辆。这可能发生在车辆刚刚添加到您的 My Renault 账户时，或者 Renault 服务器出现问题时。
 
-#### Resolution
+#### 解决方法
 
-1. Check whether the feature is available in the My Renault app for your vehicle.
-2. Check your subscription in the My Renault app.
-3. To turn on a disabled entity, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Renault**, select your vehicle, and then select **+N disabled entities**. Select the entity, select the cogwheel {% icon "mdi:cog-outline" %}, turn on **Enabled**, and select **Update**.
-
-{% enddetails %}
-
-{% details "An action or button fails" %}
-
-### Symptom: An action or button shows an error
-
-When you use an action, a button, a number, or a select, Home Assistant shows **An unknown error occurred while communicating with the Renault servers**.
-
-#### Description
-
-The Renault servers refused the command. This usually happens when the feature is not available for your vehicle model or subscription, or when the vehicle cannot be reached. The error that the Renault servers returned, such as `err.func.wired.forbidden`, is available in the [debug log](#reporting-an-issue).
-
-If the error says that the Renault login has expired, Home Assistant asks you to reauthenticate. See [Home Assistant asks you to reauthenticate the Renault integration](#symptom-home-assistant-asks-you-to-reauthenticate-the-renault-integration).
-
-When you change a charge limit, you can also get an error that the battery state of charge data is currently unavailable. Wait for the next data update, and try again.
-
-#### Resolution
-
-1. Try the same command in the My Renault app.
-2. If it works in the app but not in Home Assistant, report an issue as described below.
+1. 检查您的车辆是否显示在官方 My Renault 应用中。
+2. 稍等片刻，然后再次尝试设置。
 
 {% enddetails %}
 
-{% details "A new vehicle does not appear" %}
+{% details "账户访问被拒绝" %}
 
-### Symptom: A vehicle you added to your account is missing
+### 症状：设置失败，因为对 Kamereon 账户的访问被拒绝
 
-You added a vehicle to your My Renault account, but it does not appear in Home Assistant.
+Renault 集成设置失败，并显示 Renault 服务器拒绝访问 Kamereon 账户的消息。
 
-#### Description
+#### 描述
 
-The integration checks the list of vehicles every hour. A vehicle without complete details on the Renault servers is skipped until its details are available.
+Renault 服务器拒绝访问存储在 Home Assistant 中的 Kamereon 账户。Home Assistant 不会自动重试。
 
-#### Resolution
+#### 解决方法
 
-1. Wait up to an hour for the next check.
-2. To check right away, go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Renault**. Then select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reload**.
-3. Check that the vehicle shows up in the official My Renault app.
+1. 检查您的车辆是否显示在官方 My Renault 应用中。
+2. 转到 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Renault**，然后选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择**重新配置**。
+3. 如果您需要使用另一个 Kamereon 账户，请移除该集成，然后使用该账户重新添加。
 
 {% enddetails %}
 
-### Reporting an issue
+{% details "Renault 账户已不存在" %}
 
-When you report an issue, include a debug log and the diagnostics data:
+### 症状：修复提示 Renault 账户已不存在
 
-1. Turn on [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) for the Renault integration.
-2. Reload the integration, and wait until the issue occurs again.
-3. Turn off debug logging. The debug log file downloads automatically.
-4. Download the [diagnostics](/integrations/diagnostics/) data of the integration or the vehicle.
+Home Assistant 显示一个修复项，提示您的 Renault 账户已不存在。
 
-## Removing the integration
+#### 描述
 
-This integration follows standard integration removal. No extra steps are required.
+存储在 Home Assistant 中的 Kamereon 账户不再与您的车辆关联，例如在 Renault 将它们转移到新账户之后。
+
+#### 解决方法
+
+1. 转到 {% my repairs title="**设置** > **系统** > **修复**" %}。
+2. 选择 Renault 修复项，并按照步骤选择新账户。
+
+如果您已经通过新的 Renault 条目重新添加了车辆，修复项会要求您改为删除旧账户的条目。如果您的登录信息不再有效，Home Assistant 会先要求您重新认证。
+
+{% enddetails %}
+
+{% details "某些实体或按钮缺失" %}
+
+### 症状：您车辆的实体比本页列出的少
+
+[支持的功能](#supported-functionality)下列出的某些实体或按钮没有出现在您的车辆上。
+
+#### 描述
+
+集成只会为您的车辆型号和订阅所支持的功能创建实体。当 Renault 服务器报告某功能不受支持或访问被拒绝时，集成会跳过该功能并向日志写入一条消息。某些实体也默认禁用，还有一些显示在设备页面的**配置**或**诊断**下方，而不是与其他实体一起显示。
+
+#### 解决方法
+
+1. 检查该功能在 My Renault 应用中是否对您的车辆可用。
+2. 在 My Renault 应用中检查您的订阅。
+3. 要启用已禁用的实体，请转到 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Renault**，选择您的车辆，然后选择 **+N 个已禁用的实体**。选择该实体，选择齿轮图标 {% icon "mdi:cog-outline" %}，开启**已启用**，然后选择**更新**。
+
+{% enddetails %}
+
+{% details "动作或按钮失败" %}
+
+### 症状：动作或按钮显示错误
+
+当您使用动作、按钮、数字或选择器时，Home Assistant 显示 **An unknown error occurred while communicating with the Renault servers**。
+
+#### 描述
+
+Renault 服务器拒绝了该命令。这通常发生在该功能对您的车辆型号或订阅不可用时，或者无法连接到车辆时。Renault 服务器返回的错误（例如 `err.func.wired.forbidden`）可在[调试日志](#reporting-an-issue)中查看。
+
+如果错误提示 Renault 登录已过期，Home Assistant 会要求您重新认证。请参阅 [Home Assistant 要求您重新认证 Renault 集成](#symptom-home-assistant-asks-you-to-reauthenticate-the-renault-integration)。
+
+当您更改充电限制时，也可能会收到电池电量（state of charge）数据当前不可用的错误。请等待下一次数据更新，然后重试。
+
+#### 解决方法
+
+1. 在 My Renault 应用中尝试相同的命令。
+2. 如果在应用中有效但在 Home Assistant 中无效，请按照下述方式报告问题。
+
+{% enddetails %}
+
+{% details "新车辆未出现" %}
+
+### 症状：您添加到账户的车辆缺失
+
+您已将车辆添加到 My Renault 账户，但它没有出现在 Home Assistant 中。
+
+#### 描述
+
+集成每小时检查一次车辆列表。在 Renault 服务器上详细信息不完整的车辆会被跳过，直到其详细信息可用为止。
+
+#### 解决方法
+
+1. 等待最多一小时以进行下一次检查。
+2. 要立即检查，请转到 {% my integrations title="**设置** > **设备与服务**" %} 并选择 **Renault**。然后选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择**重新加载**。
+3. 检查该车辆是否显示在官方 My Renault 应用中。
+
+{% enddetails %}
+
+### 报告问题
+
+报告问题时，请包含调试日志和诊断数据：
+
+1. 为 Renault 集成开启[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+2. 重新加载集成，并等待问题再次出现。
+3. 关闭调试日志记录。调试日志文件会自动下载。
+4. 下载该集成或车辆的[诊断](/integrations/diagnostics/)数据。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-### Removing a vehicle you no longer own
+### 移除您不再拥有的车辆
 
-When you remove a vehicle from your My Renault account, Home Assistant removes it automatically at the next hourly check, or when you reload the integration.
+当您从 My Renault 账户中移除车辆时，Home Assistant 会在下一次每小时检查时或您重新加载集成时自动将其移除。
 
-If you removed all vehicles from your account, Home Assistant keeps them, because an empty list usually means a problem with the Renault servers. In that case, remove the Renault integration.
+如果您从账户中移除了所有车辆，Home Assistant 会保留它们，因为空列表通常意味着 Renault 服务器出现问题。在这种情况下，请移除 Renault 集成。

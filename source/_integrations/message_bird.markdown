@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to add MessageBird notifications to Home Assistant.
+description: 将 MessageBird 通知添加到 Home Assistant 的说明。
 ha_release: 0.16
 ha_domain: message_bird
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **MessageBird** {% term integration %} sends notifications as SMS messages using [MessageBird](https://www.messagebird.com/) to your mobile phone.
+**MessageBird** {% term integration %} 集成使用 [MessageBird](https://www.messagebird.com/) 以短信形式向您的手机发送通知。
 
-## Setup
+## 设置
 
-Go to [MessageBird](https://www.messagebird.com/) to retrieve your API key.
+前往 [MessageBird](https://www.messagebird.com/) 获取您的 API 密钥。
 
-## Configuration
+## 配置
 
-To enable MessageBird notifications in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 MessageBird 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,26 +28,26 @@ notify:
 
 {% configuration %}
 api_key:
-  description: Your MessageBird API key.
+  description: 您的 MessageBird API 密钥。
   required: true
   type: string
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 sender:
-  description: Setting the optional parameter `sender`. This will be the sender of the SMS. It may be either a telephone number (e.g., `+4915112345678`) or a text with a maximum length of 11 characters.
+  description: 设置可选参数 `sender`。这将是短信的发送者。可以是电话号码（例如 `+4915112345678`），也可以是最长 11 个字符的文本。
   required: false
   default: HA
   type: string
 {% endconfiguration %}
 
-### Usage
+### 用法
 
-MessageBird is a notify platform and thus can be controlled by calling the notify action [as described here](/integrations/notify/). It will send a notification to the specified mobile phone number(s).
+MessageBird 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体说明见此处](/integrations/notify/)。它会向指定的手机号码发送通知。
 
-#### Example action payload
+#### 动作数据示例
 
 ```json
 {

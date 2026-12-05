@@ -1,40 +1,40 @@
 ---
-title: "Light level is not detected"
+title: "未检测到光照"
 condition: illuminance.is_not_detected
 domain: illuminance
-description: "Tests if one or more light sensors are not detecting light."
+description: "测试一个或多个光照传感器是否未检测到光照。"
 related_conditions:
   - illuminance.is_detected
   - illuminance.is_value
 ---
 
-The **Light level is not detected** condition passes when one or more light binary sensors are currently dark. Use it to gate an automation on a dark area, like only running a wake-up routine if the bedroom is still dark, or only turning on hallway lights when an outdoor sensor reports no daylight.
+当当前一个或多个光照二进制传感器处于黑暗状态时，**未检测到光照**条件通过。使用它可以在区域黑暗时控制自动化，例如仅在卧室仍然黑暗时运行唤醒例程，或仅在室外传感器报告无日光时才打开走廊灯。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Light level is not detected**.
-5. Under **Targets** (see [Targets](#targets)), select one or more light sensors, devices, an area, a floor, or a label.
-6. If you selected more than one target, under **Condition passes if**, pick **Any** or **All**.
-7. Under **For at least**, you can set how long the sensors must remain dark before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 在搜索框中搜索并选择 **Light level is not detected**。
+5. 在 **Targets** 下（参见[目标](#targets)），选择一个或多个光照传感器、设备、区域、楼层或标签。
+6. 如果选择了多个目标，在 **Condition passes if** 下，选择 **Any** 或 **All**。
+7. 在 **For at least** 下，你可以设置传感器必须保持黑暗多长时间条件才通过。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple light sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor is dark, or **All** to pass only when every sensor is dark.
+  description: 当目标为多个光照传感器时，控制结果的组合方式。选择 **Any** 表示至少有一个目标传感器处于黑暗时通过，或选择 **All** 表示仅当所有传感器都处于黑暗时通过。
 For at least:
-  description: How long the sensor or sensors must remain dark before the condition passes. The default is `0` (passes immediately).
+  description: 传感器必须保持黑暗多长时间条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `illuminance.is_not_detected`. A basic example looks like this:
+在 YAML 中，此条件写作 `illuminance.is_not_detected`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -43,22 +43,22 @@ condition: |
     entity_id: binary_sensor.outdoor_light_sensor
 {% endexample %}
 
-This passes when the outdoor light sensor is currently dark.
+当室外光照传感器当前处于黑暗状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple light sensors are targeted, controls how results combine:
+    当目标为多个光照传感器时，控制结果的组合方式：
 
-    - `any` (default): passes if at least one targeted sensor is dark.
-    - `all`: passes only when every targeted sensor is dark.
+    - `any`（默认）：至少有一个目标传感器处于黑暗时通过。
+    - `all`：仅当所有目标传感器都处于黑暗时通过。
   required: false
   type: string
   default: any
 for:
-  description: How long the sensor or sensors must remain dark before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 传感器必须保持黑暗多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,28 +68,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a binary sensor with the light device class.
-- The sensor's threshold for what counts as "no light detected" is set on the device itself.
+- 目标必须是具有光照设备类别的二进制传感器。
+- 传感器关于"未检测到光照"的阈值是在设备本身上设置的。
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- For numeric illuminance readings (in lux), use [Illuminance](/conditions/illuminance.is_value/) instead.
-- To check for the opposite state, use [Light level is detected](/conditions/illuminance.is_detected/).
+- 对于数值照度读数（以勒克斯为单位），请改用 [Illuminance](/conditions/illuminance.is_value/)。
+- 要检查相反的状态，请使用 [Light level is detected](/conditions/illuminance.is_detected/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only turn on hallway lights when motion is detected and it's dark
+### 自动化：仅在检测到移动且环境黑暗时打开走廊灯
 
-When motion is detected in the hallway, only turn on the hallway light if the outdoor light sensor has been dark for at least 5 minutes.
+当走廊检测到移动时，仅当室外光照传感器已处于黑暗状态至少 5 分钟时才打开走廊灯。
 
-- **Trigger**: Motion detected (hallway sensor)
-- **Condition**: Light level is not detected
-  - **Target**: Outdoor light sensor
-  - **For at least**: 00:05:00
-- **Action**: Turn on light
-  - **Target**: light.hallway
+- **触发器**：检测到移动（走廊传感器）
+- **条件**：未检测到光照
+  - **目标**：室外光照传感器
+  - **For at least**：00:05:00
+- **动作**：打开灯
+  - **目标**：light.hallway
 
 {% details "YAML example for motion-activated lights at night" %}
 

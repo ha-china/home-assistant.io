@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to integrate Smart Meter Texas into Home Assistant.
+description: 将 Smart Meter Texas 集成到 Home Assistant 的说明。
 ha_release: 0.115
 ha_domain: smart_meter_texas
 ---
 
-The [Smart Meter Texas](https://www.smartmetertexas.com/) {% term integration %} allows Texas residents to integrate their electric meters into Home Assistant. This integration will create a sensor for each meter that shows the current reading.
+[Smart Meter Texas](https://www.smartmetertexas.com/) {% term integration %} 允许德克萨斯州居民将其电表集成到 Home Assistant 中。此集成将为每个电表创建一个显示当前读数的传感器。
 
-On its own this sensor is not particularly useful. However, combined with a [`utility_meter`](/integrations/utility_meter/) sensor you can obtain usage over a month, for example.
+这个传感器本身并不特别有用。但是，结合 [`utility_meter`](/integrations/utility_meter/) 传感器，您可以获取例如一个月内的用电量。
 
-## Setup
+## 设置
 
-Any Texas electricity consumer can register an account.
+任何德克萨斯州的电力用户都可以注册账户。
 
-1. Go to [Smart Meter Texas](https://www.smartmetertexas.com/)
-2. Select _Sign Up_
-3. Choose _residential_ as your account type
-4. You will need following details which can be found on your electric bill.
-    - The name of your retail electric provider
-    - Your meter number
-    - Your ESIID (Electric Service Identifier)
+1. 访问 [Smart Meter Texas](https://www.smartmetertexas.com/)
+2. 选择 _Sign Up_
+3. 选择 _residential_ 作为您的账户类型
+4. 您需要以下详细信息，这些信息可以在您的电费账单上找到。
+    - 您的零售电力供应商的名称
+    - 您的电表编号
+    - 您的 ESIID（电力服务标识符）
 
 {% note %}
-Due to API limits, this sensor refreshes once per hour. The limit is 24 meter readings per calendar day.
+由于 API 限制，此传感器每小时刷新一次。限制为每个日历日 24 次电表读数。
 {% endnote %}
 
 {% include integrations/config_flow.md %}

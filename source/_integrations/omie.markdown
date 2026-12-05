@@ -1,33 +1,33 @@
 ---
-description: Monitor OMIE day-ahead electricity market prices for Spain and Portugal directly in Home Assistant.
+description: 在 Home Assistant 中直接监控西班牙和葡萄牙的 OMIE 日前电力市场价格。
 ha_release: 2026.5
 ha_domain: omie
 ---
 
-[OMIE](https://www.omie.es/en) is the electricity market operator for the day-ahead and intraday energy markets in Spain and Portugal. The **OMIE** {% term integration %} retrieves day-ahead market prices from the OMIE APIs and makes them available within Home Assistant.
+[OMIE](https://www.omie.es/en) 是西班牙和葡萄牙日前及日内能源市场的电力市场运营商。**OMIE** {% term integration %} 集成从 OMIE API 获取日前市场价格，并使其在 Home Assistant 中可用。
 
-Having the wholesale electricity prices within Home Assistant enables a range of use cases, such as:
+在 Home Assistant 中获取批发电力价格可以实现多种用例，例如：
 
-- Calculating electricity bills ahead of time (for those on variable-price tariffs that are linked to the wholesale price)
-- Deciding whether to export locally produced energy (for example from solar panels) to the grid
+- 提前计算电费账单（适用于电价与批发价格挂钩的浮动电价用户）
+- 决定是否将本地生产的能源（例如来自太阳能电池板）输出到电网
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The **OMIE** integration retrieves the results of the [day-ahead market](https://www.omie.es/en/mercado-de-electricidad) for Spain and Portugal daily and exposes them as the following {% term sensors %}.
+**OMIE** 集成每天获取西班牙和葡萄牙的[日前市场](https://www.omie.es/en/mercado-de-electricidad)结果，并将其公开为以下 {% term sensors %} 传感器。
 
-- **Portugal spot price**: Current quarter-hour electricity spot price in Portugal, in €/kWh.
-- **Spain spot price**: Current quarter-hour electricity spot price in Spain, in €/kWh.
+- **葡萄牙现货价格**：葡萄牙当前一刻钟的电力现货价格，单位为 €/kWh。
+- **西班牙现货价格**：西班牙当前一刻钟的电力现货价格，单位为 €/kWh。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The OMIE integration {% term polling polls %} OMIE for new data at the start of each quarter-hour (in Central European Time).
+OMIE 集成在每个一刻钟开始时（按中欧时间）{% term polling polls %} 轮询 OMIE 以获取新数据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

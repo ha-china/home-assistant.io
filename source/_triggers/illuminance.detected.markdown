@@ -1,50 +1,50 @@
 ---
-title: "Light level detected"
+title: "检测到光照"
 trigger: illuminance.detected
 domain: illuminance
-description: "Triggers when one or more light sensors start detecting light."
+description: "当一个或多个光照传感器开始检测到光照时触发。"
 related_triggers:
   - illuminance.cleared
   - illuminance.changed
   - illuminance.crossed_threshold
 ---
 
-The **Light level detected** trigger fires when one or more light sensors start detecting light.
+**检测到光照**（Light level detected）触发器在一个或多个光照传感器开始检测到光照时触发。
 
-Use it to automate actions when a dark area becomes lit, like sending a notification when a closet light is accidentally left on, or turning off a night light at dawn when an outdoor sensor first picks up daylight.
+您可以用它在黑暗区域变亮时自动执行动作，例如在储藏室的灯被意外忘关时发送通知，或者在黎明时室外传感器首次检测到日光时关闭夜灯。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Light level detected**.
-5. Select **Add target** (see [Targets](#targets)) and pick the light sensor that you want to watch. You can also select an area, a floor, a device, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, you can set how long the sensor must keep detecting light before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Light level detected**。
+5. 选择 **Add target**（参见[目标](#targets)），然后选择您要监控的光照传感器。您也可以选择区域、楼层、设备或标签。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制目标为多个传感器时触发器的行为。
+7. 在 **For at least** 下，您可以设置传感器必须持续检测到光照多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple light sensors are targeted, controls when the trigger fires:
+    当目标为多个光照传感器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor starts detecting light.
-    - **First**: fires only when the first sensor starts detecting light.
-    - **All**: fires only after every targeted sensor starts detecting light.
+    - **Each**（默认）：任何目标传感器开始检测到光照时都会触发。
+    - **First**：仅在第一个传感器开始检测到光照时触发。
+    - **All**：仅在所有目标传感器都开始检测到光照后触发。
   required: false
 For at least:
-  description: How long the sensor or sensors must keep detecting light before the trigger fires. The default is `0` (fires immediately).
+  description: 传感器必须持续检测到光照多长时间后触发器才会触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `illuminance.detected`. A basic example looks like this:
+在 YAML 中，此触发器写作 `illuminance.detected`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -56,24 +56,24 @@ trigger: |
       minutes: 5
 {% endexample %}
 
-This fires 5 minutes after the closet light sensor starts detecting light.
+这会在储藏室光照传感器开始检测到光照 5 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple light sensors are targeted, controls when the trigger fires:
+    当目标为多个光照传感器时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted sensor starts detecting light.
-    - `first`: fires only when the first sensor starts detecting light.
-    - `all`: fires only after every targeted sensor starts detecting light.
+    - `each`：任何目标传感器开始检测到光照时都会触发。
+    - `first`：仅在第一个传感器开始检测到光照时触发。
+    - `all`：仅在所有目标传感器都开始检测到光照后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the sensor or sensors must keep detecting light before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    传感器必须持续检测到光照多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -83,26 +83,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use a binary sensor with the light device class.
-- The sensor's threshold for what counts as "light detected" is set on the device itself.
-- For numeric illuminance readings (in lux), use [Illuminance changed](/triggers/illuminance.changed/) or [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/) instead.
-- Combine **For at least** with a small duration to avoid false triggers from brief light flickers, such as headlights passing a window.
+- 使用带有光照设备类别的二进制传感器。
+- 传感器判定"检测到光照"的阈值是在设备本身上设置的。
+- 对于数值型照度读数（以勒克斯为单位），请改用 [Illuminance changed](/triggers/illuminance.changed/) 或 [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/)。
+- 将 **For at least** 与较短的时长结合使用，以避免短暂的光线闪烁（例如车灯扫过窗户）造成误触发。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the closet light is left on
+### 自动化：储藏室灯忘关时发送通知
 
-When the closet light sensor detects light for more than 10 minutes, send a notification so a light left on by mistake doesn't go unnoticed.
+当储藏室光照传感器检测到光照超过 10 分钟时，发送通知，以免忘关的灯不被察觉。
 
-- **Trigger**: Light level detected
-  - **Target**: Closet light sensor
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Light level detected
+  - **目标**：储藏室光照传感器
+  - **For at least**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a closet light reminder" %}
 

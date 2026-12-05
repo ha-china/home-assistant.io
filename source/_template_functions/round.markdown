@@ -1,7 +1,7 @@
 ---
-title: "Round a number: round"
+title: "对数字进行四舍五入：round"
 function_name: "round"
-description: "Rounds a numeric value to a specified number of decimal places using various rounding methods."
+description: "使用多种舍入方法将数值四舍五入到指定的小数位数。"
 available_as:
   - filter
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - add
 ---
 
-The `round` filter rounds a numeric value to a specified number of decimal places. It is a Home Assistant override of the standard `round` filter that adds support for a `default` parameter and the `half` rounding method. When rounding to zero decimals, it returns an integer instead of a float.
+`round` 过滤器将数值四舍五入到指定的小数位数。它是 Home Assistant 对标准 `round` 过滤器的重写版本，增加了对 `default` 参数和 `half` 舍入方法的支持。当舍入到零位小数时，它返回整数而不是浮点数。
 
-Rounding is essential whenever you display {% term sensor %} values on a dashboard or in a notification. A temperature of `21.456789` is not useful on a dashboard; `21.5` is much better. Similarly, you might want to round energy costs to two decimal places, or display a percentage as a whole number. The `round` filter supports four rounding methods to cover different use cases, from standard rounding to always rounding up or down.
+在仪表盘或通知中显示 {% term sensor %} 值时，舍入是必不可少的。`21.456789` 的温度在仪表盘上并不实用；`21.5` 要好得多。同样，您可能希望将能源费用四舍五入到两位小数，或者将百分比显示为整数。`round` 过滤器支持四种舍入方法，以覆盖不同的使用场景，从标准舍入到始终向上或向下舍入。
 
 {% include template_functions/usage.md %}
 
@@ -38,96 +38,96 @@ round(
 ) -> float | int | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The value to round. Must be a number or a string that can be converted to a float.
+    要舍入的值。必须是数字或可以转换为浮点数的字符串。
   required: true
   type: any
 precision:
   description: >
-    The number of decimal places to round to. Defaults to `0`, which returns an integer.
+    要舍入到的小数位数。默认为 `0`，此时返回整数。
   required: false
   default: "0"
   type: integer
 method:
   description: >
-    The rounding method to use. One of `common`, `ceil`, `floor`, or `half`. Defaults to `common`.
+    要使用的舍入方法。可以是 `common`、`ceil`、`floor` 或 `half` 之一。默认为 `common`。
   required: false
   default: '"common"'
   type: string
 default:
   description: >
-    The value to return if the conversion fails, such as `0`. If you leave out `default` and the conversion fails, `round` raises an error and the template fails.
+    转换失败时返回的值，例如 `0`。如果省略 `default` 且转换失败，`round` 会引发错误，模板将失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Rounding methods
+## 舍入方法
 
-The `round` filter supports four rounding methods:
+`round` 过滤器支持四种舍入方法：
 
-### Common (default)
+### Common（默认）
 
-The default method uses Python's built-in rounding, which follows the "round half to even" (banker's rounding) strategy. Values exactly halfway between two numbers are rounded to the nearest even number.
+默认方法使用 Python 内置的舍入方式，遵循"四舍六入五成双"（银行家舍入）策略。恰好位于两个数字中间的值会被舍入到最接近的偶数。
 
 {% example %}
 template: '{{ 21.456 | round(1) }}'
-title: Round to 1 decimal
+title: 舍入到 1 位小数
 type: float
 output: "21.5"
 {% endexample %}
 
 {% example %}
 template: '{{ 2.5 | round(0) }}'
-title: "Banker's rounding: 2.5 rounds to even"
+title: "银行家舍入：2.5 舍入到偶数"
 type: integer
 output: "2"
 {% endexample %}
 
 {% example %}
 template: '{{ 2.7 | round(0) }}'
-title: Values above the halfway point round up
+title: 高于中间点的值向上舍入
 type: integer
 output: "3"
 {% endexample %}
 
 {% example %}
 template: '{{ 3.5 | round(0) }}'
-title: "Banker's rounding: 3.5 rounds up to the even 4"
+title: "银行家舍入：3.5 向上舍入到偶数 4"
 type: integer
 output: "4"
 {% endexample %}
 
-### Ceil (always round up)
+### Ceil（始终向上舍入）
 
-Always rounds up to the next value at the given precision.
+始终向上舍入到给定精度下的下一个值。
 
 {% example %}
 template: '{{ 21.1 | round(0, "ceil") }}'
-title: Always round up
+title: 始终向上舍入
 type: integer
 output: "22"
 {% endexample %}
 
-### Floor (always round down)
+### Floor（始终向下舍入）
 
-Always rounds down to the previous value at the given precision.
+始终向下舍入到给定精度下的前一个值。
 
 {% example %}
 template: '{{ 21.9 | round(0, "floor") }}'
-title: Always round down
+title: 始终向下舍入
 type: integer
 output: "21"
 {% endexample %}
 
-### Half (round to nearest 0.5)
+### Half（舍入到最接近的 0.5）
 
-Rounds the value to the nearest 0.5 increment. This is useful for thermostats and other {% term devices %} that operate in half-degree steps.
+将值舍入到最接近的 0.5 增量。这对于以半度为步长工作的恒温器和其他 {% term devices %} 非常有用。
 
 {% example %}
 template: '{{ 21.3 | round(0, "half") }}'
@@ -135,21 +135,21 @@ type: float
 output: "21.5"
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- The default `common` method uses banker's rounding, where 0.5 rounds to the nearest even number. So `2.5 | round` gives `2`, not `3`.
-- With `precision=0` (the default), the result is an integer. With a nonzero precision, the result is a float.
-- The `half` method rounds to the nearest 0.5 rather than the nearest whole number.
-- For example, 2.7 rounds to 3 with common and ceil, and to 2 with floor.
-- With half, set a precision of 1 or higher to keep the .5: 2.7 | round(1, 'half') gives 2.5. At precision 0, the result is cut to a whole number, so 2.7 | round(0, 'half') gives 2
+- 默认的 `common` 方法使用银行家舍入，其中 0.5 会舍入到最接近的偶数。因此 `2.5 | round` 的结果是 `2`，而不是 `3`。
+- 当 `precision=0`（默认值）时，结果是整数。当精度非零时，结果是浮点数。
+- `half` 方法舍入到最接近的 0.5，而不是最接近的整数。
+- 例如，2.7 使用 common 和 ceil 时舍入为 3，使用 floor 时舍入为 2。
+- 使用 half 时，将精度设置为 1 或更高以保留 .5：2.7 | round(1, 'half') 的结果是 2.5。当精度为 0 时，结果会被截断为整数，因此 2.7 | round(0, 'half') 的结果是 2
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display a clean temperature value
+### 显示整洁的温度值
 
-Round a temperature sensor to one decimal place for display on a dashboard.
+将温度传感器舍入到一位小数，以便在仪表盘上显示。
 
 {% example %}
 template: '{{ states("sensor.outdoor_temperature") | float(0) | round(1) }}'
@@ -157,21 +157,21 @@ type: float
 output: "18.3"
 {% endexample %}
 
-### Round up for resource planning
+### 为资源规划向上舍入
 
-When calculating how many items you need, always round up so you don't run short.
+在计算需要多少物品时，始终向上舍入，以免数量不足。
 
 {% example %}
 template: |
   {{ (states("sensor.paint_area") | float(0) / 10) | round(0, "ceil") }}
-title: Cans of paint needed (each covers 10 sqm)
+title: 所需油漆罐数（每罐可覆盖 10 平方米）
 type: integer
 output: "4"
 {% endexample %}
 
-### Round a cost to two decimals
+### 将费用舍入到两位小数
 
-Display an energy cost with exactly two decimal places.
+显示能源费用时保留恰好两位小数。
 
 {% example %}
 template: '{{ (states("sensor.energy_today") | float(0) * 0.25) | round(2) }}'
@@ -179,9 +179,9 @@ type: float
 output: "3.47"
 {% endexample %}
 
-### Set a thermostat to the nearest half degree
+### 将恒温器设置到最接近的半度
 
-Round a calculated target temperature to the nearest 0.5 so it matches what the thermostat accepts.
+将计算出的目标温度舍入到最接近的 0.5，以匹配恒温器接受的值。
 
 {% example %}
 action: |

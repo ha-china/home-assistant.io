@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate a madVR Envy into Home Assistant.
+description: 将 madVR Envy 集成到 Home Assistant 的说明。
 ha_release: '2024.8'
 ha_domain: madvr
 ---
 
-The **madVR Envy** {% term integration %} allows for the automation and control of [madVR Envy devices](https://madvrenvy.com).
+**madVR Envy** {% term integration %} 集成允许对 [madVR Envy 设备](https://madvrenvy.com)进行自动化和控制。
 
-## Supported Devices
+## 支持的设备
 
-This integration supports all current madVR Envy models.
+此集成支持当前所有的 madVR Envy 型号。
 
 {% include integrations/config_flow.md %}
 
-## Remote
+## 遥控器
 
-The madVR Envy remote platform will create a [remote](/integrations/remote/) entity for the device. This entity allows you to send the following commands via the [remote.send_command](/integrations/remote/) action.
+madVR Envy 遥控平台将为该设备创建一个[遥控器（remote）](/integrations/remote/)实体。此实体允许您通过 [remote.send_command](/integrations/remote/) 动作发送以下命令。
 
-The command structure uses the same keywords as the [official documentation](https://madvrenvy.com/wp-content/uploads/EnvyIpControl.pdf?r=113a) and simply sends the corresponding command to the device. Please refer to the official documentation for more details and usage.
+命令结构使用与[官方文档](https://madvrenvy.com/wp-content/uploads/EnvyIpControl.pdf?r=113a)相同的关键字，并简单地将相应的命令发送到设备。更多细节和用法请参阅官方文档。
 
-Using these commands, you can create a digital remote in the UI.
+使用这些命令，您可以在 UI 中创建一个数字遥控器。
 
-Example:
+示例：
 
 ```yaml
 # Command with parameters
@@ -40,9 +40,9 @@ target:
   entity_id: remote.madvr_envy
 ```
 
-### Single Commands
+### 单一命令
 
-These are commands that can be sent standalone, no parameters.
+这些是可以独立发送的命令，无需参数。
 
 - `PowerOff`
 - `Standby`
@@ -59,58 +59,58 @@ These are commands that can be sent standalone, no parameters.
 - `RefreshLicenseInfo`
 - `Force1080p60Output`
 
-### Commands with Parameters
+### 带参数的命令
 
-These are commands that have parameters with a comma separating them.
+这些是带有参数的命令，参数之间用逗号分隔。
 
 - `ActivateProfile (SOURCE | DISPLAY | CUSTOM)`
 - `OpenMenu (Info | Settings | Configuration | Profiles | TestPatterns)`
 - `KeyPress (MENU | UP | DOWN | LEFT | RIGHT | OK | INPUT | SETTINGS | RED | GREEN | BLUE | YELLOW | POWER)`
 - `KeyHold (MENU | UP | DOWN | LEFT | RIGHT | OK | INPUT | SETTINGS | RED | GREEN | BLUE | YELLOW | POWER)`
 
-### Binary sensor
+### 二进制传感器
 
-The integration creates the following binary sensors:
+此集成会创建以下二进制传感器：
 
-- `Power state` is On when the device is turned on.
-- `Signal state` is On when the device is receiving a signal from the source.
-- `HDR flag` is On when the device is receiving an HDR signal. This is useful to trigger automations based on the HDR flag, such as changing projector settings.
-- `Outgoing HDR flag` is On when the device is sending an HDR signal.
+- `Power state` 在设备开启时为 On。
+- `Signal state` 在设备正在接收来自信号源的信号时为 On。
+- `HDR flag` 在设备正在接收 HDR 信号时为 On。这对于基于 HDR 标志触发自动化非常有用，例如更改投影仪设置。
+- `Outgoing HDR flag` 在设备正在发送 HDR 信号时为 On。
 
-These can be used for various purposes, such as triggering your masking system based on the detected aspect ratio.
+这些传感器可用于多种用途，例如根据检测到的宽高比触发您的遮幅系统。
 
-### Sensor
+### 传感器
 
-The following sensors are enabled by default:
+以下传感器默认启用：
 
-- `Aspect ratio decimal`: The aspect ratio as a decimal value.
-- `Incoming bit depth`: The bit depth of the incoming video signal.
-- `Incoming black levels`: The black level setting of the incoming video signal.
-- `Incoming color space`: The color space of the incoming video signal.
-- `Incoming colorimetry`: The colorimetry of the incoming video signal.
-- `Incoming frame rate`: The frame rate of the incoming video signal.
-- `Incoming resolution`: The resolution of the incoming video signal.
-- `Masking decimal`: The masking ratio as a decimal value.
-- `Outgoing bit depth`: The bit depth of the outgoing video signal.
-- `Outgoing black levels`: The black level setting of the outgoing video signal.
-- `Outgoing color space`: The color space of the outgoing video signal.
-- `Outgoing colorimetry`: The colorimetry of the outgoing video signal.
-- `Outgoing frame rate`: The frame rate of the outgoing video signal.
-- `Outgoing resolution`: The resolution of the outgoing video signal.
+- `Aspect ratio decimal`：以小数值表示的宽高比。
+- `Incoming bit depth`：输入视频信号的位深。
+- `Incoming black levels`：输入视频信号的黑位设置。
+- `Incoming color space`：输入视频信号的色彩空间。
+- `Incoming colorimetry`：输入视频信号的色度。
+- `Incoming frame rate`：输入视频信号的帧率。
+- `Incoming resolution`：输入视频信号的分辨率。
+- `Masking decimal`：以小数值表示的遮幅比例。
+- `Outgoing bit depth`：输出视频信号的位深。
+- `Outgoing black levels`：输出视频信号的黑位设置。
+- `Outgoing color space`：输出视频信号的色彩空间。
+- `Outgoing colorimetry`：输出视频信号的色度。
+- `Outgoing frame rate`：输出视频信号的帧率。
+- `Outgoing resolution`：输出视频信号的分辨率。
 
-The following sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity):
+以下传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
-- `Aspect ratio integer`: The aspect ratio as an integer ratio.
-- `Aspect ratio name`: The name of the current aspect ratio.
-- `Aspect ratio resolution`: The resolution corresponding to the current aspect ratio.
-- `CPU temperature`: The temperature of the CPU.
-- `GPU temperature`: The temperature of the GPU.
-- `HDMI temperature`: The temperature of the HDMI interface.
-- `Incoming aspect ratio`: The aspect ratio of the incoming video signal.
-- `Incoming signal type`: The type of the incoming signal (3D or 2D).
-- `Mainboard temperature`: The temperature of the mainboard.
-- `Masking integer`: The masking ratio as an integer ratio.
-- `Masking resolution`: The resolution for the current masking setting.
-- `Outgoing signal type`: The type of the outgoing signal (3D or 2D).
+- `Aspect ratio integer`：以整数比例表示的宽高比。
+- `Aspect ratio name`：当前宽高比的名称。
+- `Aspect ratio resolution`：与当前宽高比对应的分辨率。
+- `CPU temperature`：CPU 的温度。
+- `GPU temperature`：GPU 的温度。
+- `HDMI temperature`：HDMI 接口的温度。
+- `Incoming aspect ratio`：输入视频信号的宽高比。
+- `Incoming signal type`：输入信号的类型（3D 或 2D）。
+- `Mainboard temperature`：主板的温度。
+- `Masking integer`：以整数比例表示的遮幅比例。
+- `Masking resolution`：当前遮幅设置对应的分辨率。
+- `Outgoing signal type`：输出信号的类型（3D 或 2D）。
 
-These sensors are disabled because their values are not commonly needed but they can be enabled in the UI according to your needs.
+这些传感器被禁用是因为它们的值通常不需要，但您可以根据需要在 UI 中启用它们。

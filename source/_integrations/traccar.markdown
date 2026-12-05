@@ -1,15 +1,15 @@
 ---
-description: Instructions how to use Traccar GPS tracker to track devices in Home Assistant.
+description: 关于如何使用 Traccar GPS 追踪器在 Home Assistant 中追踪设备的说明。
 ha_release: 0.83
 ha_domain: traccar
 ---
 
-`Traccar` uses GPS for tracking and has support for over 1500 different types of devices. You can use the [Traccar Client](https://www.traccar.org/client/) app on a smartphone via `webhook`.
+`Traccar` 使用 GPS 进行追踪，支持超过 1500 种不同类型的设备。您可以通过 `webhook` 在智能手机上使用 [Traccar Client](https://www.traccar.org/client/) 应用。
 
 {% tip %}
-Looking for documentation on how to communicate with a Traccar Server? See the [Traccar Server](/integrations/traccar_server/) integration documentation.
+正在寻找如何与 Traccar Server 通信的文档？请参阅 [Traccar Server](/integrations/traccar_server/) 集成文档。
 {% endtip %}
 
-To configure Traccar Client, you must set it up via the integrations panel in the configuration screen. This will give you the webhook URL to use during mobile device configuration. This URL has to be set in the Traccar app.
+要配置 Traccar Client，您必须在配置界面的集成面板中进行设置。这将为您提供在移动设备配置期间使用的 webhook URL。此 URL 需要在 Traccar 应用中设置。
 
 {% include integrations/config_flow.md %}

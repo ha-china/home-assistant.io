@@ -1,5 +1,5 @@
 ---
-description: Integration for Fantini Cosmi IntelliClima Ecocomfort 2.0 and Ecocomfort 3 ventilation devices.
+description: 用于 Fantini Cosmi IntelliClima Ecocomfort 2.0 和 Ecocomfort 3 通风设备的集成。
 ha_release: 2026.3
 ha_domain: intelliclima
 related:
@@ -7,142 +7,142 @@ related:
     title: Fantini Cosmi
 ---
 
-The **IntelliClima** {% term integration %} connects your [Fantini Cosmi](https://www.fantinicosmi.it/en/) Ecocomfort 2.0 and Ecocomfort 3 ventilation devices to Home Assistant. You can control the fan speed and airflow direction, monitor temperature, humidity, and air quality, and automate ventilation using sensor readings and schedules.
+**IntelliClima** {% term integration %} 可将您的 [Fantini Cosmi](https://www.fantinicosmi.it/en/) Ecocomfort 2.0 和 Ecocomfort 3 通风设备连接到 Home Assistant。您可以控制风扇转速和气流方向，监测温度、湿度和空气质量，并根据传感器读数和时间计划实现通风自动化。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
-- Ecocomfort 2.0 with firmware 0.6.8
-- Ecocomfort 3 with firmware 0.8.5 and 0.9.6
+- 固件版本为 0.6.8 的 Ecocomfort 2.0
+- 固件版本为 0.8.5 和 0.9.6 的 Ecocomfort 3
 
-These are the firmware versions that have been tested, not minimum firmware requirements.
+这些是经过测试的固件版本，并非最低固件要求。
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, you must complete the following steps in the IntelliClima+ mobile app:
+在设置此集成之前，您必须在 IntelliClima+ 手机应用中完成以下步骤：
 
-1. Install the IntelliClima+ app on your smartphone (iOS or Android).
-2. Create an account or sign in to your existing account.
-3. Add your Ecocomfort device to the app via Bluetooth.
-4. Complete the device setup and configuration in the app (such as network connection or device name).
-5. Verify that the device appears as Online in the IntelliClima+ app.
+1. 在您的智能手机（iOS 或 Android）上安装 IntelliClima+ 应用。
+2. 创建一个账户或登录您现有的账户。
+3. 通过蓝牙将您的 Ecocomfort 设备添加到应用中。
+4. 在应用中完成设备设置和配置（例如网络连接或设备名称）。
+5. 确认设备在 IntelliClima+ 应用中显示为在线（Online）。
 
-Once your device is set up and responding in the IntelliClima+ app, you can add the integration to Home Assistant.
+一旦您的设备在 IntelliClima+ 应用中完成设置并正常响应，您就可以将该集成添加到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The username associated with your IntelliClima+ account."
+    description: "与您的 IntelliClima+ 账户关联的用户名。"
 Password:
-    description: "The password for your IntelliClima+ account."
+    description: "您的 IntelliClima+ 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **IntelliClima** integration provides the following entities for each discovered Ecocomfort 2.0 or Ecocomfort 3 device.
+**IntelliClima** 集成为每台发现的 Ecocomfort 2.0 或 Ecocomfort 3 设备提供以下实体。
 
-### Binary sensor
+### 二进制传感器
 
-- **Filter Cleaning Required**
-  - **Description**: Indicates whether the device's filter needs cleaning.
-  - **Device class**: Problem
-  - **Entity category**: Diagnostic
-  - **Remarks**: For Ecocomfort 2.0, this entity is unavailable if filter tracking is turned off in the IntelliClima+ app. Ecocomfort 3 reports its filter warning directly through its device status.
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Filter Cleaning Required**（需要清洁滤网）
+  - **描述**：指示设备的滤网是否需要清洁。
+  - **设备类别**：Problem（故障）
+  - **实体类别**：Diagnostic（诊断）
+  - **备注**：对于 Ecocomfort 2.0，如果在 IntelliClima+ 应用中关闭了滤网跟踪，则此实体不可用。Ecocomfort 3 通过其设备状态直接报告滤网警告。
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-The following diagnostic binary sensors show why the **Fan** entity can run at a different speed than the one you set.
+以下诊断二进制传感器用于显示 **Fan**（风扇）实体为何可能以与您设置不同的转速运行。
 
-- **Boost**
-  - **Description**: Indicates whether the device is boosting, which runs the fan above its highest selectable speed. The **Fan** entity shows speed **4** while boosting.
-  - **Entity category**: Diagnostic
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Boost**（增强）
+  - **描述**：指示设备是否处于增强模式，该模式会使风扇以高于最高可选转速运行。增强期间 **Fan** 实体显示转速 **4**。
+  - **实体类别**：Diagnostic（诊断）
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-- **Night mode**
-  - **Description**: Indicates whether night mode is active, which limits the fan to sleep speed. The **Fan** entity shows speed **1** while night mode is active.
-  - **Entity category**: Diagnostic
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Night mode**（夜间模式）
+  - **描述**：指示夜间模式是否激活，该模式将风扇限制为睡眠转速。夜间模式激活期间 **Fan** 实体显示转速 **1**。
+  - **实体类别**：Diagnostic（诊断）
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-- **Advanced control**
-  - **Description**: Indicates whether an advanced control threshold set in the IntelliClima+ app is engaged, which runs the fan one speed step faster.
-  - **Entity category**: Diagnostic
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Advanced control**（高级控制）
+  - **描述**：指示在 IntelliClima+ 应用中设置的高级控制阈值是否已触发，该模式会使风扇转速提高一档。
+  - **实体类别**：Diagnostic（诊断）
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-- **Automatic speed control**
-  - **Description**: Indicates whether the device chooses the fan speed itself, either from its sensors in the **auto** preset or from a weekly program set in the IntelliClima+ app. It turns off when you set a speed yourself.
-  - **Entity category**: Diagnostic
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Automatic speed control**（自动转速控制）
+  - **描述**：指示设备是否自行选择风扇转速，可以是在 **auto**（自动）预设模式下根据其传感器，也可以是根据在 IntelliClima+ 应用中设置的每周程序。当您自行设置转速时，它会关闭。
+  - **实体类别**：Diagnostic（诊断）
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-### Fan
+### 风扇
 
-- **Fan** (Main control entity)
-  - **Description**: Control the ventilation system's operation mode and speed. The entity shows the current speed step reported by the device, which can differ from the speed you set, for example, while boosting or in night mode.
-  - **Supported preset mode**:
-    - **auto**: Full automatic mode that follows in-app programs and sensor thresholds for speeds and direction modes. Setting a speed yourself leaves the **auto** preset, while the **Fan Direction Mode** stays at **sensor**.
-  - **Speed control**: Off and 4 speeds. In automations, the `fan.set_percentage` action maps each speed to 25%, 50%, 75%, and 100%.
-    - **Off**
-    - **1**: Sleep
-    - **2**: Low (Vel1 in-app)
-    - **3**: Medium (Vel2 in-app)
-    - **4**: High (Vel3 in-app), also shown while boosting
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Fan**（风扇）（主控制实体）
+  - **描述**：控制通风系统的运行模式和转速。该实体显示设备报告的当前转速档位，可能与您设置的转速不同，例如在增强模式或夜间模式期间。
+  - **支持的预设模式**：
+    - **auto**（自动）：完全自动模式，遵循应用内程序和传感器阈值来控制转速和方向模式。自行设置转速会离开 **auto** 预设，而 **Fan Direction Mode**（风扇方向模式）保持为 **sensor**（传感器）。
+  - **转速控制**：关闭和 4 个转速档位。在自动化中，`fan.set_percentage` 动作将每个转速映射为 25%、50%、75% 和 100%。
+    - **关闭**
+    - **1**：睡眠（Sleep）
+    - **2**：低速（应用内为 Vel1）
+    - **3**：中速（应用内为 Vel2）
+    - **4**：高速（应用内为 Vel3），增强模式期间也会显示
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-### Select
+### 选择
 
-- **Fan Direction Mode**
-  - **Description**: Select the ventilation system's direction operation mode. When you change the direction mode, the integration keeps the current fan speed whenever the device is already running at a fixed speed. If you change the direction mode while the device is off, or while the **Fan** entity is in the **auto** preset (which does not have a fixed speed), the fan is started at speed **1** (sleep).
-  - **Supported options**:
-    - **forward**: Intake mode (supply air into the room)
-    - **reverse**: Extract mode (exhaust air out of the room)
-    - **alternate**: Alternating mode (cycles between intake and extract)
-    - **sensor**: Sensor-based mode that uses sensor thresholds configured in the app, with a fixed speed when the thresholds are exceeded. Corresponds to the Manual sensor mode in the app. This option is also shown while the **Fan** entity is in the **auto** preset.
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Fan Direction Mode**（风扇方向模式）
+  - **描述**：选择通风系统的方向运行模式。当您更改方向模式时，如果设备已经以固定转速运行，集成会保持当前风扇转速。如果您在设备关闭时，或在 **Fan** 实体处于 **auto** 预设（没有固定转速）时更改方向模式，风扇将以转速 **1**（睡眠）启动。
+  - **支持的选项**：
+    - **forward**（正向）：送风模式（向室内送入空气）
+    - **reverse**（反向）：排风模式（将空气排出室外）
+    - **alternate**（交替）：交替模式（在送风和排风之间循环）
+    - **sensor**（传感器）：基于传感器的模式，使用应用中配置的传感器阈值，超过阈值时以固定转速运行。对应应用中的 Manual sensor（手动传感器）模式。当 **Fan** 实体处于 **auto** 预设时，也会显示此选项。
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-### Sensors
+### 传感器
 
-A sensor shows as unknown while the device has no reading for it.
+当设备没有某个传感器的读数时，该传感器显示为未知（unknown）。
 
-- **Temperature**
-  - **Description**: Current indoor ambient temperature detected by the device.
-  - **Unit**: °C
-  - **Measurement type**: Temperature
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Temperature**（温度）
+  - **描述**：设备检测到的当前室内环境温度。
+  - **单位**：°C
+  - **测量类型**：温度
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-- **Humidity**
-  - **Description**: Current indoor relative humidity detected by the device.
-  - **Unit**: %
-  - **Measurement type**: Humidity
-  - **Available for devices**: Ecocomfort 2.0 and Ecocomfort 3
+- **Humidity**（湿度）
+  - **描述**：设备检测到的当前室内相对湿度。
+  - **单位**：%
+  - **测量类型**：湿度
+  - **适用设备**：Ecocomfort 2.0 和 Ecocomfort 3
 
-- **VOC (Volatile Organic Compounds)**
-  - **Description**: Air quality indicator based on detected volatile organic compounds.
-  - **Unit**: ppm (parts per million)
-  - **Measurement type**: Air quality/VOC level
-  - **Remarks**: Higher values indicate lower air quality and may trigger automatic ventilation adjustments.
-  - **Available for devices**: Ecocomfort 2.0
+- **VOC (Volatile Organic Compounds)**（挥发性有机化合物）
+  - **描述**：基于检测到的挥发性有机化合物的空气质量指标。
+  - **单位**：ppm（百万分率）
+  - **测量类型**：空气质量/VOC 浓度
+  - **备注**：数值越高表示空气质量越差，并可能触发自动通风调节。
+  - **适用设备**：Ecocomfort 2.0
 
-- **Estimated carbon dioxide**
-  - **Description**: An estimated carbon dioxide (eCO₂) level derived from volatile organic compounds.
-  - **Unit**: ppm (parts per million)
-  - **Measurement type**: Estimated carbon dioxide
-  - **Remarks**: This is an estimate, not a direct carbon dioxide measurement. Solvents and cooking can also affect the reading.
-  - **Available for devices**: Ecocomfort 3
+- **Estimated carbon dioxide**（估算二氧化碳）
+  - **描述**：由挥发性有机化合物推导出的估算二氧化碳（eCO₂）浓度。
+  - **单位**：ppm（百万分率）
+  - **测量类型**：估算二氧化碳
+  - **备注**：这是估算值，并非直接的二氧化碳测量值。溶剂和烹饪也会影响读数。
+  - **适用设备**：Ecocomfort 3
 
-## Data updates
+## 数据更新
 
-The **IntelliClima** integration uses **cloud polling** to fetch device status. The integration {% term polling polls %} the IntelliClima cloud API every 1 minute by default to retrieve current device state, sensor readings, and configuration.
+**IntelliClima** 集成使用**云端轮询**来获取设备状态。默认情况下，该集成每 1 分钟{% term polling polls 轮询 %}一次 IntelliClima 云端 API，以获取当前设备状态、传感器读数和配置。
 
-This means:
-- An active internet connection is required on the Home Assistant device.
-- Your Ecocomfort device must be connected to the internet and registered with the IntelliClima+ service.
-- Data updates are limited by cloud API availability and latency.
+这意味着：
+- Home Assistant 设备需要有效的互联网连接。
+- 您的 Ecocomfort 设备必须连接到互联网并已注册到 IntelliClima+ 服务。
+- 数据更新受云端 API 的可用性和延迟限制。
 
-## Examples
+## 示例
 
-### Automatic ventilation based on air quality
+### 基于空气质量的自动通风
 
-The following automation adjusts the fan speed based on VOC sensor readings. Replace `sensor.ecocomfort_2_voc` and `fan.ecocomfort_2` with your own entity IDs.
+以下自动化根据 VOC 传感器读数调整风扇转速。请将 `sensor.ecocomfort_2_voc` 和 `fan.ecocomfort_2` 替换为您自己的实体 ID。
 
 ```yaml
 automation:
@@ -175,9 +175,9 @@ automation:
           percentage: 25
 ```
 
-### Time-based ventilation schedule
+### 基于时间的通风计划
 
-Create a day and night ventilation schedule to run high speed at night and low speed during the day:
+创建一个昼夜通风计划，在夜间以高速运行，白天以低速运行：
 
 ```yaml
 automation:
@@ -206,21 +206,21 @@ automation:
           percentage: 25
 ```
 
-## Known limitations
+## 已知限制
 
-This integration is based on reverse-engineered communication with the IntelliClima+ cloud API. The IntelliClima+ service does not provide an official public API documentation. This means:
+此集成基于对 IntelliClima+ 云端 API 的逆向工程通信。IntelliClima+ 服务没有提供官方的公开 API 文档。这意味着：
 
-- API stability: If Fantini Cosmi changes their cloud API communication protocol or endpoints, this integration may stop working. Updates would be required to restore functionality.
-- Feature support: Only the features and commands that were reverse-engineered are implemented. Future features added by Fantini Cosmi may not be immediately available through this integration.
-- Cloud dependency: The integration requires a working internet connection and access to Fantini Cosmi's cloud servers. It cannot operate with local-only communication.
-- Device support: Ecocomfort 2.0 with firmware 0.6.8 and Ecocomfort 3 with firmware 0.8.5 and 0.9.6 have been tested. Other Ecocomfort models have not been verified.
-- Ecocomfort 3 settings: Season, free cooling, sensor thresholds, and calibration offsets must be configured in the IntelliClima+ app. The integration does not provide entities for these settings.
+- API 稳定性：如果 Fantini Cosmi 更改其云端 API 通信协议或端点，此集成可能会停止工作。需要更新才能恢复功能。
+- 功能支持：仅实现了经过逆向工程的功能和命令。Fantini Cosmi 未来添加的功能可能无法立即通过此集成使用。
+- 云端依赖：此集成需要有效的互联网连接以及对 Fantini Cosmi 云服务器的访问。它无法在仅本地通信的情况下运行。
+- 设备支持：已测试固件版本为 0.6.8 的 Ecocomfort 2.0 以及固件版本为 0.8.5 和 0.9.6 的 Ecocomfort 3。其他 Ecocomfort 型号尚未验证。
+- Ecocomfort 3 设置：季节、自由制冷、传感器阈值和校准偏移必须在 IntelliClima+ 应用中配置。此集成不提供这些设置的实体。
 
-## Troubleshooting
+## 故障排除
 
-### Enabling debugging
+### 启用调试
 
-To turn on debug logging, please check the [documentation on enabling debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics). For fully debugging, you might also want to enable debugging for the external `pyintelliclima` library by modifying your {% term "`configuration.yaml`" %} file in the `/config` directory and adding the following:
+要开启调试日志，请查看[关于启用调试日志和诊断的文档](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。要进行完整调试，您可能还需要为外部 `pyintelliclima` 库启用调试，方法是修改 `/config` 目录中的 {% term "`configuration.yaml`" %} 文件并添加以下内容：
 
 ```yaml
 logger:
@@ -229,82 +229,82 @@ logger:
    pyintelliclima: debug
 ```
 
-### Device appears offline or not responding
+### 设备显示离线或无响应
 
-#### Symptom: Device is offline and device shows as unavailable in IntelliClima+ app
+#### 症状：设备离线，且在 IntelliClima+ 应用中显示为不可用
 
-The integration cannot communicate with your Ecocomfort device through the IntelliClima+ cloud service.
+集成无法通过 IntelliClima+ 云服务与您的 Ecocomfort 设备通信。
 
-#### Resolution
+#### 解决方法
 
-Try the following steps:
+请尝试以下步骤：
 
-1. Verify device status in IntelliClima+ app: Open the IntelliClima+ mobile app and check that your Ecocomfort device shows as "Online" and responsive.
+1. 在 IntelliClima+ 应用中检查设备状态：打开 IntelliClima+ 手机应用，确认您的 Ecocomfort 设备显示为“在线（Online）”且可响应。
 
-2. Check your internet connection: Ensure both your Home Assistant device and your Ecocomfort device have stable internet connectivity.
+2. 检查您的互联网连接：确保您的 Home Assistant 设备和 Ecocomfort 设备都具有稳定的互联网连接。
 
-3. Power cycle the device: 
-   - Turn off the Ecocomfort device at the power supply for 30 seconds.
-   - Turn it back on and wait 2-3 minutes for it to reconnect.
+3. 对设备进行断电重启：
+   - 在电源处关闭 Ecocomfort 设备 30 秒。
+   - 重新打开设备，等待 2-3 分钟让其重新连接。
 
-4. Restart via IntelliClima+ app:
-   - Open the IntelliClima+ app on your smartphone.
-   - Find your Ecocomfort device.
-   - Use the app's restart function if available. For Ecocomfort 2.0, go to Settings > ECOCOMFORT 2.0 MANAGEMENT > RESTART
-   ECOCOMFORT.
-   - Wait for the device to come back online.
+4. 通过 IntelliClima+ 应用重启：
+   - 在智能手机上打开 IntelliClima+ 应用。
+   - 找到您的 Ecocomfort 设备。
+   - 如果可用，使用应用的重启功能。对于 Ecocomfort 2.0，前往 Settings > ECOCOMFORT 2.0 MANAGEMENT > RESTART
+   ECOCOMFORT。
+   - 等待设备重新上线。
 
-5. Check Home Assistant logs: Look for error messages in the Home Assistant logs for more details about the connection failure:
-   - Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-   - Search for "intelliclima" messages.
+5. 检查 Home Assistant 日志：在 Home Assistant 日志中查找错误消息，以获取有关连接失败的更多详细信息：
+   - 前往 {% my logs title="**Settings** > **System** > **Logs**" %}。
+   - 搜索 "intelliclima" 相关消息。
 
-### Integration fails to authenticate
+### 集成身份验证失败
 
-#### Symptom: "Invalid authentication" error during setup
+#### 症状：设置期间出现“Invalid authentication”（身份验证无效）错误
 
-Your IntelliClima+ account credentials are incorrect or authentication with Fantini Cosmi's service failed.
+您的 IntelliClima+ 账户凭据不正确，或与 Fantini Cosmi 服务的身份验证失败。
 
-#### Resolution
+#### 解决方法
 
-1. Verify credentials: Double-check that your email/username and password are correct.
-2. Check account status: Ensure your IntelliClima+ account is active and not locked.
-3. Try in the mobile app: Open the IntelliClima+ app and sign in to confirm your credentials work.
+1. 验证凭据：仔细检查您的电子邮件/用户名和密码是否正确。
+2. 检查账户状态：确保您的 IntelliClima+ 账户处于活动状态且未被锁定。
+3. 在手机应用中尝试：打开 IntelliClima+ 应用并登录，以确认您的凭据有效。
 
-### No devices found after authentication
+### 身份验证后未找到设备
 
-#### Symptom: "No devices found" or setup fails when validating account
+#### 症状：验证账户时出现“No devices found”（未找到设备）或设置失败
 
-The integration authenticated successfully, but no Ecocomfort devices were found in your account.
+集成已成功通过身份验证，但在您的账户中未找到 Ecocomfort 设备。
 
-#### Resolution
+#### 解决方法
 
-1. Verify device is set up: Open the IntelliClima+ mobile app and confirm your Ecocomfort device is listed and shows as "Online".
-2. Check device status: Ensure the device is powered on and connected to the internet (may take a few minutes after powering on).
-3. Re-add the device: If the device doesn't appear, try removing and re-adding it in the IntelliClima+ app.
-4. Wait for sync: After making changes in the IntelliClima+ app, wait a few minutes before retrying the Home Assistant integration setup.
+1. 验证设备已设置：打开 IntelliClima+ 手机应用，确认您的 Ecocomfort 设备已列出并显示为“在线（Online）”。
+2. 检查设备状态：确保设备已通电并连接到互联网（通电后可能需要几分钟）。
+3. 重新添加设备：如果设备未出现，请尝试在 IntelliClima+ 应用中将其移除后重新添加。
+4. 等待同步：在 IntelliClima+ 应用中进行更改后，请等待几分钟再重试 Home Assistant 集成设置。
 
-### Slow response times or delayed updates
+### 响应时间慢或更新延迟
 
-#### Symptom: Fan commands take a long time to execute, or sensor data is stale
+#### 症状：风扇命令执行时间很长，或传感器数据陈旧
 
-Cloud polling introduces latency in command execution and data updates.
+云端轮询会在命令执行和数据更新中引入延迟。
 
-#### Resolution
+#### 解决方法
 
-1. Check internet connection: Ensure stable, fast internet connectivity for both your Home Assistant device and Ecocomfort device.
-2. Check cloud service status: Fantini Cosmi's cloud service may occasionally experience slowdowns. Try again in a few minutes.
-3. Monitor polling interval: By default, the integration polls every 1 minute. If real-time responsiveness is critical, you can set up local automations that don't depend on frequent updates.
+1. 检查互联网连接：确保您的 Home Assistant 设备和 Ecocomfort 设备都具有稳定、快速的互联网连接。
+2. 检查云服务状态：Fantini Cosmi 的云服务偶尔可能会出现速度变慢的情况。请几分钟后再试。
+3. 监控轮询间隔：默认情况下，该集成每 1 分钟轮询一次。如果实时响应至关重要，您可以设置不依赖频繁更新的本地自动化。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration from Home Assistant, you can continue using your device normally with the IntelliClima+ app.
+从 Home Assistant 中删除该集成后，您可以继续通过 IntelliClima+ 应用正常使用您的设备。
 
-## Support and contributions
+## 支持与贡献
 
-If you encounter issues not covered in the troubleshooting section, or if you have suggestions for improvements, please make an issue and tag the author.
+如果您遇到故障排除部分未涵盖的问题，或者有改进建议，请提交 issue 并标记作者。
 
-For users with other Ecocomfort device models who wish to add support, contributions are welcome. Support for additional models can be added to the underlying [`pyintelliclima`](https://github.com/dvdinth/pyintelliclima) library through reverse-engineering or official API documentation.
+对于拥有其他 Ecocomfort 设备型号并希望添加支持的用户，欢迎贡献。可以通过逆向工程或官方 API 文档，为底层 [`pyintelliclima`](https://github.com/dvdinth/pyintelliclima) 库添加对更多型号的支持。

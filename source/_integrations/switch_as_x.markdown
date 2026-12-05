@@ -1,44 +1,39 @@
 ---
-description: Instructions on how to convert any Home Assistant switch into something else.
+description: 关于如何将任意 Home Assistant 开关转换为其他设备类型的说明。
 ha_release: 2022.4
 ha_domain: switch_as_x
 ---
 
-The **Change device type of a switch** helper {% term integration %} lets you convert any Home Assistant switch into
-a Home Assistant Light, Cover, Fan, Lock, Siren, or Valve.
+**更改开关的设备类型**辅助元素（helper）{% term integration %} 可让你将任意 Home Assistant 开关转换为 Home Assistant 的灯、卷帘、风扇、锁、警报器或阀门。
 
-In Home Assistant's world, a wall plug is a switch. And while that is correct
-for a wall plug in general, those plugs are often used with e.g, a light
-fixture or a fan. General-purpose relays are similar, as they are sometimes used for
-things like locks or garage doors.
+在 Home Assistant 的世界里，墙壁插座就是一个开关。虽然这对于墙壁插座本身来说是正确的，但这些插座通常用于灯具或风扇等设备。通用继电器也类似，它们有时用于锁或车库门等用途。
 
-Using the **Change device type of a switch** helper integration, you can convert those switches into the
-entity types that best matches your use case.
+使用**更改开关的设备类型**辅助元素集成，你可以将这些开关转换为最符合你使用场景的实体类型。
 
 {% include integrations/config_flow.md name="Switch as X" %}
 
 {% configuration_basic %}
 Switch entity:
-  description: The switch entity you want to convert into something else.
+  description: 你想要转换为其他类型的开关实体。
 Type:
-  description: The type of entity you want the switch to become.
+  description: 你希望开关转换成的实体类型。
 {% endconfiguration_basic %}
 
-## **Change device type of a switch** from the existing entity
+## 从现有实体进行**更改开关的设备类型**
 
-Where compatible, **Change device type of a switch** will appear on entity properties. A list of entities can be found in **{% my entities title="Settings > Devices & services > Entities" %}**.
+在兼容的情况下，**更改开关的设备类型**会显示在实体属性中。实体列表可以在 **{% my entities title="Settings > Devices & services > Entities" %}** 中找到。
 
-![Entity properties example](/images/integrations/switch_as_x/Entities_Properties.png)
+![实体属性示例](/images/integrations/switch_as_x/Entities_Properties.png)
 
-## Name of the new entity
+## 新实体的名称
 
-The new entity belongs to the same {% term device %} as the switch, and it gets the same name as the switch. If you renamed the switch, the new entity gets your name too.
+新实体属于与开关相同的{% term device %}，并且它与开关同名。如果你重命名了开关，新实体也会使用你设置的名称。
 
-Like other entities of a device, the new entity is shown with the device name in front of its own name. If the entity name repeats the device name, you see it twice. For example, if the device is called _Plug lamp XYZ_ and you name the new entity _Lamp XYZ_, it's shown as _Plug lamp XYZ Lamp XYZ_.
+与设备的其他实体一样，新实体显示时会在自身名称前面加上设备名称。如果实体名称重复了设备名称，你就会看到它出现两次。例如，如果设备名为 _Plug lamp XYZ_，而 you 将新实体命名为 _Lamp XYZ_，它将显示为 _Plug lamp XYZ Lamp XYZ_。
 
-To avoid this, choose one of these options:
+为避免这种情况，请选择以下选项之一：
 
-- Rename the device to what the switch controls, for example _Lamp XYZ_, and give the entity a name that only adds what's missing, or no name.
-- Keep the device name and give the entity a short name for what's connected, for example _Lamp_. It's then shown as _Plug lamp XYZ Lamp_.
+- 将设备重命名为开关所控制的设备，例如 _Lamp XYZ_，并为实体取一个只补充缺失部分的名称，或者不命名。
+- 保留设备名称，并为实体取一个简短的名称来描述所连接的设备，例如 _Lamp_。这样它将显示为 _Plug lamp XYZ Lamp_。
 
-For more about how names are built, see [Entity and card naming](/dashboards/naming/#default-name).
+有关名称构建方式的更多信息，请参阅[实体和卡片命名](/dashboards/naming/#default-name)。

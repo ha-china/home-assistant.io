@@ -1,37 +1,37 @@
 ---
-title: PTZ go to preset
+title: PTZ 转到预置位
 action: unifiprotect.ptz_goto_preset
 domain: unifiprotect
-description: "Moves a UniFi Protect PTZ camera to a saved preset position."
+description: "将 UniFi Protect PTZ 摄像头移动到已保存的预置位。"
 ---
 
-With this action, you can move a <abbr title="pan, tilt, and zoom">PTZ</abbr> camera to a position you saved earlier as a preset. Use it to point a camera at a specific area when something happens, like aiming at the driveway when motion is detected.
+通过此动作，您可以将 <abbr title="pan, tilt, and zoom">PTZ</abbr>（云台）摄像头移动到您之前保存为预置位的位置。当发生某些事情时，可以用它将摄像头对准特定区域，例如在检测到移动时对准车道。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Protect: PTZ go to preset**.
-6. In the **Camera** field, select the PTZ camera you want to move.
-7. In the **Preset** field, enter the name of the preset position. Use `Home` for the home position.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **UniFi Protect: PTZ go to preset**。
+6. 在 **摄像头** 字段中，选择您要移动的 PTZ 摄像头。
+7. 在 **预置位** 字段中，输入预置位位置的名称。使用 `Home` 表示归位位置。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Camera:
-  description: The PTZ camera you want to move.
+  description: 您要移动的 PTZ 摄像头。
 Preset:
-  description: The name of the preset position to move to. Use `Home` for the home position.
+  description: 要移动到的预置位位置的名称。使用 `Home` 表示归位位置。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.ptz_goto_preset`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifiprotect.ptz_goto_preset`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,38 +41,38 @@ action: |
     preset: "Home"
 {% endexample %}
 
-This moves the selected PTZ camera to its home position.
+这会将所选的 PTZ 摄像头移动到其归位位置。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the PTZ camera you want to move.
+  description: 您要移动的 PTZ 摄像头的 ID。
   required: true
   type: string
 preset:
-  description: The name of the preset position to move to. Use `Home` for the home position.
+  description: 要移动到的预置位位置的名称。使用 `Home` 表示归位位置。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action only works on cameras that support pan, tilt, and zoom. For other cameras, it reports an error.
-- The preset name must match a preset saved on the camera. Use `Home` for the built-in home position.
+- 此动作仅适用于支持云台（平移、倾斜和变焦）的摄像头。对于其他摄像头，它会报告错误。
+- 预置位名称必须与摄像头上保存的预置位匹配。使用 `Home` 表示内置的归位位置。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: aim a camera at the driveway on motion
+### 自动化：检测到移动时将摄像头对准车道
 
-Move a PTZ camera to a driveway preset when a motion sensor detects activity.
+当移动传感器检测到活动时，将 PTZ 摄像头移动到车道预置位。
 
-- **Trigger**: State changed: Driveway motion sensor changes to _on_
-- **Action**: UniFi Protect: PTZ go to preset
+- **触发器**：状态改变：车道移动传感器变为 _on_
+- **动作**：UniFi Protect: PTZ go to preset
 
-{% details "YAML example for moving a camera to a preset on motion" %}
+{% details "检测到移动时将摄像头移动到预置位的 YAML 示例" %}
 
 {% example %}
 automation: |

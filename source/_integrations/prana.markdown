@@ -1,5 +1,5 @@
 ---
-description: Integration to control Prana recuperators.
+description: 用于控制 Prana 新风换气机的集成。
 ha_release: 2026.2
 ha_domain: prana
 related:
@@ -7,142 +7,142 @@ related:
     title: Prana
 ---
 
-The **Prana recuperators** {% term integration %} lets you control your Prana recuperator. You can manage motors and their operating modes, and monitor a range of sensors provided by the device.
+**Prana 新风换气机** {% term integration %} 可让您控制 Prana 新风换气机。您可以管理电机及其运行模式，并监控设备提供的多种传感器。
 
-Use case: If you have a Prana recuperator and want to automate ventilation, monitor filter status, or integrate the recuperator with other Home Assistant automations, this integration helps you do that.
+使用场景：如果您拥有 Prana 新风换气机，并希望实现通风自动化、监控滤网状态，或将新风换气机与其他 Home Assistant 自动化集成，此集成可以帮助您实现。
 
-## Supported devices
+## 支持的设备
 
-- Devices with Wi‑Fi control and firmware version 49 or newer
+- 支持 Wi‑Fi 控制且固件版本为 49 或更新的设备
 
-## Unsupported devices
+## 不支持的设备
 
-- Models without a local network interface
-- Devices with firmware version 48 or below
+- 没有本地网络接口的型号
+- 固件版本为 48 或更旧的设备
 
-## Prerequisites
+## 前提条件
 
-1. Connect the Prana recuperator to the same local network as Home Assistant.
+1. 将 Prana 新风换气机连接到与 Home Assistant 相同的本地网络。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your Prana device. This field is not shown when Home Assistant discovered the device on your network."
+  description: "您的 Prana 设备的 IP 地址或主机名。当 Home Assistant 在您的网络上发现该设备时，不会显示此字段。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The integration exposes the following entities.
+此集成提供以下实体。
 
-#### Fans
+#### 风扇
 
-The integration provides fan entities to control the recuperator's speed and airflow.
+此集成提供风扇实体，用于控制新风换气机的速度和气流。
 
-- **Supply**
-  - **Description**: Controls the fresh air intake speed independently.
-- **Extract**
-  - **Description**: Controls the exhaust air speed independently.
+- **送风（Supply）**
+  - **描述**：独立控制新风进气速度。
+- **排风（Extract）**
+  - **描述**：独立控制排气速度。
   
 {% note %}
-When **Bound mode** is active, the Supply and Extract fans operate in sync. Adjusting the speed of one fan will automatically update the other to the same value, ensuring balanced airflow.
+当**绑定模式（Bound mode）**处于活动状态时，送风和排风风扇会同步运行。调整其中一个风扇的速度会自动将另一个更新为相同的值，以确保气流平衡。
 {% endnote %}
 
-All fan entities support speed control (0-100%) and the following presets:
+所有风扇实体都支持速度控制（0-100%）以及以下预设：
 
-  - **Night**: Sets the device to silent, minimum speed operation.
-  - **Boost**: Sets the device to maximum speed.
+  - **夜间（Night）**：将设备设置为静音、最低速度运行。
+  - **加速（Boost）**：将设备设置为最高速度。
 
-#### Switches
+#### 开关
 
-- **Auto**
-  - **Description**: Enable automatic control based on sensor readings.
-- **Auto+**
-  - **Description**: Enhanced automatic mode with quieter operation limits.
-- **Winter**
-  - **Description**: Winter mode to prevent icing and manage defrosting.
-- **Heater**
-  - **Description**: Turn on the mini-heating element (if equipped).
-- **Bound**
-  - **Description**: Synchronizes supply and extract fans. When enabled, you control the Bound fan. When disabled, you control Supply and Extract fans separately.
+- **自动（Auto）**
+  - **描述**：根据传感器读数启用自动控制。
+- **自动+（Auto+）**
+  - **描述**：增强的自动模式，具有更安静的运行限制。
+- **冬季（Winter）**
+  - **描述**：冬季模式，防止结冰并管理除霜。
+- **加热器（Heater）**
+  - **描述**：打开微型加热元件（如果配备）。
+- **绑定（Bound）**
+  - **描述**：同步送风和排风风扇。启用后，您控制的是绑定（Bound）风扇。禁用后，您可以分别控制送风和排风风扇。
 
-#### Numbers
+#### 数字
 
-The integration provides number entities to configure device settings.
+此集成提供数字实体，用于配置设备设置。
 
-- **Display brightness**
-  - **Description**: Adjusts the brightness of the device's display panel. The value can be set on a scale from 0 to 6, where 0 turns the display off and 6 is the maximum brightness.
+- **显示屏亮度**
+  - **描述**：调整设备显示面板的亮度。数值可在 0 到 6 的范围内设置，其中 0 表示关闭显示屏，6 表示最大亮度。
 
-#### Sensors
+#### 传感器
 
-The integration provides sensors to monitor air quality and environmental conditions.
+此集成提供传感器，用于监控空气质量和环境状况。
 
-Air quality and environmental sensors:
+空气质量和环境传感器：
 
 - **CO2**
-  - **Description**: Carbon dioxide concentration in the room.
-  - **Unit**: ppm (parts per million)
+  - **描述**：房间内的二氧化碳浓度。
+  - **单位**：ppm（百万分之一）
 - **VOC**
-  - **Description**: Volatile Organic Compounds level (indoor air pollution).
-  - **Unit**: ppm (parts per million)
-- **Humidity**
-  - **Description**: Relative humidity level inside the room.
-  - **Unit**: % (relative humidity)
-- **Air pressure**
-  - **Description**: Current atmospheric pressure.
-  - **Unit**: mmHg (millimeters of mercury)
+  - **描述**：挥发性有机化合物水平（室内空气污染）。
+  - **单位**：ppm（百万分之一）
+- **湿度**
+  - **描述**：房间内的相对湿度水平。
+  - **单位**：%（相对湿度）
+- **气压**
+  - **描述**：当前大气压力。
+  - **单位**：mmHg（毫米汞柱）
 
-- **Inside temperature**
-  - **Description**: Temperature of the air extracted from the room.
-  - **Unit**: °C
-- **Inside temperature 2**
-  - **Description**: Temperature of the incoming air after it has been warmed by the heat exchanger.
-  - **Unit**: °C
-- **Outside temperature**
-  - **Description**: Fresh outdoor air temperature before entering the unit.
-  - **Unit**: °C
-- **Outside temperature 2**
-  - **Description**: Temperature of the exhaust air after it has passed through the heat exchanger.
-  - **Unit**: °C
+- **室内温度**
+  - **描述**：从房间排出的空气温度。
+  - **单位**：°C
+- **室内温度 2**
+  - **描述**：进入的空气经热交换器加热后的温度。
+  - **单位**：°C
+- **室外温度**
+  - **描述**：进入设备前的新鲜室外空气温度。
+  - **单位**：°C
+- **室外温度 2**
+  - **描述**：排出的空气经过热交换器后的温度。
+  - **单位**：°C
 
 {% note %}
-Some sensors may not appear in Home Assistant if your specific Prana model does not have the corresponding sensors.
+如果您的 Prana 型号没有相应的传感器，某些传感器可能不会出现在 Home Assistant 中。
 {% endnote %}
 
-## Data updates
+## 数据更新
 
-The integration uses local polling. By default, Home Assistant polls the device every 10 seconds. If the device stops responding, entities are marked as *unavailable* until communication is restored.
+此集成使用本地轮询。默认情况下，Home Assistant 每 10 秒轮询一次设备。如果设备停止响应，实体将被标记为*不可用*，直到通信恢复。
 
-## Known limitations
+## 已知限制
 
-- No official support for some older Prana models.
-- Some indicators or device-specific details may only be available in the manufacturer's app.
-- This integration does not provide cloud or remote control.
+- 不正式支持某些较旧的 Prana 型号。
+- 某些指示器或设备特定细节可能仅在制造商的应用程序中可用。
+- 此集成不提供云端或远程控制。
 
-## Troubleshooting
+## 故障排除
 
-### Device is not discovered
+### 未发现设备
 
-1. Make sure Home Assistant and the Prana device are on the same local network.
-2. Restart the device and Home Assistant.
-3. Check whether mDNS/LLMNR is allowed by your router.
+1. 确保 Home Assistant 和 Prana 设备位于同一本地网络中。
+2. 重启设备和 Home Assistant。
+3. 检查您的路由器是否允许 mDNS/LLMNR。
 
-### Entities show as unavailable
+### 实体显示为不可用
 
-- Check the device network connection.
-- Ensure the device is powered on and reachable; entities become available automatically when communication is restored.
-- For fans, remember that supply and extract fans become unavailable when Bound mode is active (and vice versa). This is expected behavior.
+- 检查设备的网络连接。
+- 确保设备已通电且可访问；通信恢复后，实体会自动变为可用。
+- 对于风扇，请注意当绑定模式处于活动状态时，送风和排风风扇会变为不可用（反之亦然）。这是预期行为。
 
-## Community notes
+## 社区说明
 
-- If you have a model that does not work as expected, add a note in the repository or community and include the model and firmware version.
+- 如果您的型号无法按预期工作，请在代码仓库或社区中添加说明，并注明型号和固件版本。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal in Home Assistant.
+此集成遵循 Home Assistant 中的标准集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After you remove the integration from Home Assistant, we recommend checking the device settings in the Prana Online 2.0 app.
+从 Home Assistant 中移除此集成后，我们建议您在 Prana Online 2.0 应用程序中检查设备设置。

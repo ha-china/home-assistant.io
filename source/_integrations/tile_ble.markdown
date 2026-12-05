@@ -1,6 +1,6 @@
 ---
 title: Tile BLE
-description: Instructions on how to track your Tile Bluetooth trackers locally with Home Assistant.
+description: 有关如何在本地通过 Home Assistant 追踪 Tile 蓝牙追踪器的说明。
 ha_release: 2026.12
 ha_categories:
   - presence_location.trackers
@@ -22,74 +22,74 @@ related:
     title: Bluetooth
 ---
 
-The **Tile BLE** {% term integration %} lets you use your [Tile](https://www.tile.com) Bluetooth trackers directly with Home Assistant over Bluetooth. After setup, it tracks whether a Tile is in range and lets you ring it, all locally, without relying on the Tile cloud.
+**Tile BLE** {% term integration %} 集成（integration）让您可以通过蓝牙直接在 Home Assistant 中使用 [Tile](https://www.tile.com) 蓝牙追踪器。设置完成后，它会追踪 Tile 是否在范围内，并允许您让它响铃，这一切都在本地完成，无需依赖 Tile 云端。
 
-Use case: Put a Tile on your keys or in your bag, and let Home Assistant remind you when you leave without them. If you can't find them at home, ring the Tile from Home Assistant.
+使用场景：在您的钥匙上或包里放一个 Tile，当您没带它们出门时，让 Home Assistant 提醒您。如果在家里找不到它们，可以从 Home Assistant 让 Tile 响铃。
 
-This integration is separate from the cloud-based [Tile](/integrations/tile/) integration. You can use either of them, or both.
+此集成与基于云端的 [Tile](/integrations/tile/) 集成是相互独立的。您可以任选其一使用，也可以两者同时使用。
 
-## Prerequisites
+## 前提条件
 
-1. Set up the [Bluetooth](/integrations/bluetooth/) integration with a Bluetooth adapter or a [Bluetooth proxy](/integrations/bluetooth/#remote-adapters-bluetooth-proxies) that can make active connections.
-2. In the Tile app, add your Tile to your Tile account, if you haven't already.
-3. Make sure the Tile is close to your Bluetooth adapter or proxy.
+1. 使用蓝牙适配器或能够建立主动连接的 [蓝牙代理](/integrations/bluetooth/#remote-adapters-bluetooth-proxies) 设置 [Bluetooth](/integrations/bluetooth/) 集成。
+2. 在 Tile 应用中，如果您还没有添加，请将您的 Tile 添加到您的 Tile 账户中。
+3. 确保 Tile 靠近您的蓝牙适配器或代理。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant doesn't discover Tiles automatically, because Tiles owned by your neighbors and visitors are often in range too. Instead, you log in to your Tile account during setup, and pick one of your own Tiles.
+Home Assistant 不会自动发现 Tile，因为您的邻居和访客的 Tile 也经常在范围内。因此，您需要在设置过程中登录您的 Tile 账户，并选择您自己的一个 Tile。
 
 {% configuration_basic %}
 Email:
-  description: "The email address of your Tile account. Home Assistant uses your account to get the names of your Tiles and their keys. Your credentials are not stored."
+  description: "您的 Tile 账户的电子邮箱地址。Home Assistant 使用您的账户来获取您的 Tile 的名称及其密钥。您的凭据不会被存储。"
 Password:
-  description: "The password of your Tile account."
+  description: "您的 Tile 账户的密码。"
 Device:
-  description: "The Tile you want to set up. Your Tiles are listed by name. A Tile listed by its Bluetooth address could not be matched to your account yet. If you pick one, Home Assistant connects to it to find out which Tile it is."
+  description: "您想要设置的 Tile。您的 Tile 会按名称列出。按蓝牙地址列出的 Tile 尚未能与您的账户匹配。如果您选择了一个，Home Assistant 会连接到它以确定它是哪个 Tile。"
 {% endconfiguration_basic %}
 
-Before the Tile is added, Home Assistant connects to it once to check that the key from your account works. Only the key of the Tile you set up is stored.
+在添加 Tile 之前，Home Assistant 会连接到它一次，以检查您账户中的密钥是否有效。只有您设置的 Tile 的密钥会被存储。
 
-To add more Tiles, repeat these steps for each Tile.
+要添加更多 Tile，请为每个 Tile 重复这些步骤。
 
-## Supported functionality
+## 支持的功能
 
-The **Tile BLE** integration provides the following entities for each Tile.
+**Tile BLE** 集成为每个 Tile 提供以下实体（entity）。
 
-### Buttons
+### 按钮
 
-- **Ring**
-  - **Description**: Makes the Tile play its find song at high volume, so you can find it by sound.
-  - **Remarks**: Home Assistant connects to the Tile to ring it. This needs a Bluetooth adapter or proxy that can make active connections, within range of the Tile.
+- **响铃**
+  - **描述**：让 Tile 以高音量播放其寻物铃声，以便您通过声音找到它。
+  - **备注**：Home Assistant 会连接到 Tile 使其响铃。这需要一个能够建立主动连接且在 Tile 范围内的蓝牙适配器或代理。
 
-### Device trackers
+### 设备追踪器
 
-- **Tile** (the entity has the name of your Tile)
-  - **Description**: Shows **Home** while Home Assistant receives the Tile's Bluetooth advertisements, and **Away** once it stops receiving them.
+- **Tile**（实体使用您的 Tile 的名称）
+  - **描述**：当 Home Assistant 接收到 Tile 的蓝牙广播时显示 **Home**，一旦停止接收则显示 **Away**。
 
-### Sensors
+### 传感器
 
-- **Signal strength**
-  - **Description**: The strength of the Tile's Bluetooth signal in dBm, as received by the Bluetooth adapter or proxy Home Assistant currently uses for the Tile. A value closer to 0 means a stronger signal. This helps you find out how well a Tile is received, for example when you decide where to place a Bluetooth proxy.
-  - **Remarks**: Diagnostic entity, [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **信号强度**
+  - **描述**：Home Assistant 当前用于该 Tile 的蓝牙适配器或代理所接收到的 Tile 蓝牙信号强度（单位为 dBm）。数值越接近 0 表示信号越强。这有助于您了解 Tile 的接收效果，例如在决定蓝牙代理的放置位置时。
+  - **备注**：诊断实体，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## Tile BLE automation examples
+## Tile BLE 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get a reminder when you leave without your keys
+### 自动化：出门没带钥匙时收到提醒
 
-When you leave home but your keys are still in range, send a notification to your phone.
+当您离开家但钥匙仍在范围内时，向您的手机发送通知。
 
-- **Trigger**: State changed
-  - **Entity**: Alex
-  - **From**: Home
-- **Condition**: State
-  - **Entity**: Keys (`device_tracker.keys`)
-  - **State**: Home
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：Alex
+  - **从**：Home
+- **条件**：状态
+  - **实体**：Keys (`device_tracker.keys`)
+  - **状态**：Home
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a reminder when you leave without your keys" %}
+{% details "出门没带钥匙时收到提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -113,121 +113,121 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Tile BLE** integration listens to the Bluetooth advertisements a Tile sends out. It doesn't connect to the Tile for this, so it doesn't drain the battery of the Tile. The **Signal strength** sensor updates whenever the signal strength of a new advertisement changes. Home Assistant only connects to the Tile during setup and when you ring it.
+**Tile BLE** 集成监听 Tile 发出的蓝牙广播。它不会为此连接到 Tile，因此不会消耗 Tile 的电池电量。**信号强度** 传感器会在新广播的信号强度发生变化时更新。Home Assistant 仅在设置过程中以及您让 Tile 响铃时才会连接到 Tile。
 
-## Known limitations
+## 已知限制
 
-- Home Assistant can only see a Tile within Bluetooth range of one of your Bluetooth adapters or proxies. **Away** means the Tile is out of range, not that it is in a specific place. To see where a Tile is when you are out, use the [Tile](/integrations/tile/) integration.
-- Setting up and ringing a Tile need an active Bluetooth connection, which not every Bluetooth adapter or proxy can make. See the [Bluetooth](/integrations/bluetooth/) integration for which adapters can make active connections.
-- You can only set up Tiles that are in your own Tile account.
-- Each Tile is set up as its own integration entry.
+- Home Assistant 只能看到位于您某个蓝牙适配器或代理蓝牙范围内的 Tile。**Away** 表示 Tile 超出范围，而不是它位于某个特定地点。要在您外出时查看 Tile 的位置，请使用 [Tile](/integrations/tile/) 集成。
+- 设置和让 Tile 响铃需要主动蓝牙连接，并非每个蓝牙适配器或代理都能建立。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/integrations/bluetooth/) 集成。
+- 您只能设置位于您自己 Tile 账户中的 Tile。
+- 每个 Tile 都作为独立的集成条目进行设置。
 
-## Troubleshooting
+## 故障排除
 
-{% details "My Tile isn't listed during setup" %}
+{% details "我的 Tile 在设置过程中未列出" %}
 
-### Symptom: "No devices found on the network"
+### 症状：“网络上未找到设备”
 
-When you try to set up the integration, the setup stops with the message "No devices found on the network".
+当您尝试设置该集成时，设置停止并显示消息“网络上未找到设备”。
 
-#### Description
+#### 描述
 
-Home Assistant has not received Bluetooth advertisements from any Tile that isn't set up yet.
+Home Assistant 尚未从任何尚未设置的 Tile 接收到蓝牙广播。
 
-#### Resolution
+#### 解决方案
 
-1. Make sure the Bluetooth integration is set up and working.
-2. Move the Tile closer to your Bluetooth adapter or proxy, and try again.
-
-{% enddetails %}
-
-{% details "No Tiles in the Tile account" %}
-
-### Symptom: "No Tiles were found in this Tile account"
-
-After you log in, the setup stops with the message "No Tiles were found in this Tile account".
-
-#### Description
-
-Your Tile account has no Tiles that Home Assistant can get a key for.
-
-#### Resolution
-
-1. Make sure you logged in with the account that owns the Tile.
-2. In the Tile app, check that the Tile is listed in your account.
+1. 确保蓝牙集成已设置并正常工作。
+2. 将 Tile 移近您的蓝牙适配器或代理，然后重试。
 
 {% enddetails %}
 
-{% details "The Tile is not in my account" %}
+{% details "Tile 账户中没有 Tile" %}
 
-### Symptom: "This Tile is not in your Tile account"
+### 症状：“此 Tile 账户中未找到 Tile”
 
-After you pick a Tile, the form shows the message "This Tile is not in your Tile account. Pick another Tile."
+登录后，设置停止并显示消息“此 Tile 账户中未找到 Tile”。
 
-#### Description
+#### 描述
 
-The Tile you picked belongs to someone else, like a neighbor or a visitor.
+您的 Tile 账户中没有 Home Assistant 可以获取密钥的 Tile。
 
-#### Resolution
+#### 解决方案
 
-Pick another Tile from the list. Tiles listed by name are matched to your account already.
-
-{% enddetails %}
-
-{% details "The Tile is not in range of an adapter that can connect" %}
-
-### Symptom: "The Tile is not in range of a Bluetooth adapter or proxy that can connect to devices"
-
-When you select **Ring**, Home Assistant shows the message "The Tile is not in range of a Bluetooth adapter or proxy that can connect to devices".
-
-#### Description
-
-Home Assistant receives the Tile's advertisements, but only through Bluetooth adapters or proxies that can't make active connections. Ringing a Tile needs an active connection.
-
-#### Resolution
-
-1. Make sure at least one of your Bluetooth adapters or proxies can make active connections. See the [Bluetooth](/integrations/bluetooth/) integration for which adapters can.
-2. Move the Tile closer to that adapter or proxy, and try again.
+1. 确保您登录的是拥有该 Tile 的账户。
+2. 在 Tile 应用中，检查该 Tile 是否已列在您的账户中。
 
 {% enddetails %}
 
-{% details "Could not connect to the Tile" %}
+{% details "该 Tile 不在我的账户中" %}
 
-### Symptom: "Could not connect to the Tile"
+### 症状：“此 Tile 不在您的 Tile 账户中”
 
-When you select **Ring**, Home Assistant shows the message "Could not connect to the Tile. Make sure it is close to a Bluetooth adapter or proxy that can connect to devices."
+选择一个 Tile 后，表单显示消息“此 Tile 不在您的 Tile 账户中。请选择另一个 Tile。”
 
-#### Description
+#### 描述
 
-Home Assistant tried to connect to the Tile, but the connection failed or the Tile stopped responding. This can happen when the Tile is at the edge of Bluetooth range.
+您选择的 Tile 属于其他人，例如邻居或访客。
 
-#### Resolution
+#### 解决方案
 
-Move the Tile closer to your Bluetooth adapter or proxy, and try again.
-
-{% enddetails %}
-
-{% details "The Tile did not ring" %}
-
-### Symptom: "The Tile did not ring."
-
-When you select **Ring**, Home Assistant shows the message "The Tile did not ring."
-
-#### Description
-
-Home Assistant connected to the Tile, but the Tile refused to ring or did not accept the key that Home Assistant stored for it.
-
-#### Resolution
-
-1. Try again.
-2. If it keeps failing, remove the Tile from the Tile BLE integration and add it again. Home Assistant then gets the key of the Tile from your Tile account again.
+从列表中选择另一个 Tile。按名称列出的 Tile 已经与您的账户匹配。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "该 Tile 不在可连接的适配器范围内" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：“该 Tile 不在可连接设备的蓝牙适配器或代理的范围内”
+
+当您选择 **响铃** 时，Home Assistant 显示消息“该 Tile 不在可连接设备的蓝牙适配器或代理的范围内”。
+
+#### 描述
+
+Home Assistant 接收到了 Tile 的广播，但仅通过无法建立主动连接的蓝牙适配器或代理。让 Tile 响铃需要主动连接。
+
+#### 解决方案
+
+1. 确保您的至少一个蓝牙适配器或代理能够建立主动连接。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/integrations/bluetooth/) 集成。
+2. 将 Tile 移近该适配器或代理，然后重试。
+
+{% enddetails %}
+
+{% details "无法连接到 Tile" %}
+
+### 症状：“无法连接到 Tile”
+
+当您选择 **响铃** 时，Home Assistant 显示消息“无法连接到 Tile。请确保它靠近可连接设备的蓝牙适配器或代理。”
+
+#### 描述
+
+Home Assistant 尝试连接到 Tile，但连接失败或 Tile 停止响应。当 Tile 处于蓝牙范围的边缘时可能会发生这种情况。
+
+#### 解决方案
+
+将 Tile 移近您的蓝牙适配器或代理，然后重试。
+
+{% enddetails %}
+
+{% details "Tile 没有响铃" %}
+
+### 症状：“Tile 没有响铃。”
+
+当您选择 **响铃** 时，Home Assistant 显示消息“Tile 没有响铃。”
+
+#### 描述
+
+Home Assistant 已连接到 Tile，但 Tile 拒绝响铃，或者未接受 Home Assistant 为其存储的密钥。
+
+#### 解决方案
+
+1. 重试。
+2. 如果持续失败，请从 Tile BLE 集成中移除该 Tile 并重新添加。然后 Home Assistant 会再次从您的 Tile 账户获取该 Tile 的密钥。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

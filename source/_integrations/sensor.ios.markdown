@@ -1,9 +1,9 @@
 ---
-title: "iOS Sensor"
-description: "Instructions on how to use the iOS sensors with Home Assistant."
+title: "iOS 传感器"
+description: "如何在 Home Assistant 中使用 iOS 传感器的说明。"
 ha_release: 0.31
 ha_iot_class: Local Push
 ha_domain: ios
 ---
 
-The **iOS** sensor {% term integration %} is the Home Assistant part for using the iOS companion app. For more information, see the [Home Assistant iOS integration documentation](/integrations/ios/).
+**iOS** 传感器{% term integration %}是使用 iOS 伴侣应用（companion app）的 Home Assistant 部分。更多信息，请参阅 [Home Assistant iOS 集成文档](/integrations/ios/)。

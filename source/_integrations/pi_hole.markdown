@@ -1,61 +1,60 @@
 ---
-description: Instructions on how to integrate Pi-hole with Home Assistant.
+description: 将 Pi-hole 与 Home Assistant 集成的说明。
 ha_release: 0.28
 ha_domain: pi_hole
 ---
 
-The **Pi-hole** {% term integration %} allows you to retrieve statistics and interact with a
-[Pi-hole](https://pi-hole.net/) system.
+**Pi-hole** {% term integration %} 集成允许您获取统计数据并与 [Pi-hole](https://pi-hole.net/) 系统进行交互。
 
 {% include integrations/config_flow.md %}
 
-During the setup, it will ask for the following:
+在设置过程中，它会询问以下内容：
 
-| Item | Description | Example |
+| 项目 | 描述 | 示例 |
 | ---- | ----------- | ------- |
-| `Host` | The IP or domain name of your Pi-hole. | 192.168.1.1 |
-| `Port` | Port used to get to the admin page, typically `80` for `http` connections and `443` for `https` connections. | 80 |
-| `Location` | The path to the admin page. This is ignored for the Pi-hole version 6 API. | /admin |
-| `App password or API key` | The credential used to authenticate with Pi-hole. See below for details on where to find it for Pi-hole v6 and for older versions. | `585a2fe...` |
-| `Uses an SSL certificate` | Whether your Pi-hole uses a certificate, typically true for `https` connections and false for `http`. | {% icon "openmoji:check-mark" %} |
-| `Verify SSL certificate` | Whether to verify your Pi-hole's certificate. Ignored in Pi-hole API version 5. | {% icon "openmoji:check-mark" %} |
+| `Host` | 您的 Pi-hole 的 IP 地址或域名。 | 192.168.1.1 |
+| `Port` | 访问管理页面所使用的端口，`http` 连接通常为 `80`，`https` 连接通常为 `443`。 | 80 |
+| `Location` | 管理页面的路径。Pi-hole 版本 6 API 会忽略此项。 | /admin |
+| `App password or API key` | 用于向 Pi-hole 进行身份验证的凭据。有关在 Pi-hole v6 及更早版本中如何找到它的详细信息，请参见下文。 | `585a2fe...` |
+| `Uses an SSL certificate` | 您的 Pi-hole 是否使用证书，`https` 连接通常为 true，`http` 为 false。 | {% icon "openmoji:check-mark" %} |
+| `Verify SSL certificate` | 是否验证您的 Pi-hole 的证书。Pi-hole API 版本 5 中会忽略此项。 | {% icon "openmoji:check-mark" %} |
 
-The combined host, port, and location should take you to the login page of Pi-hole. Using the example above, it would be `http://192.168.1.1:80/admin`.
+主机、端口和路径组合起来应该能带您进入 Pi-hole 的登录页面。使用上面的示例，即为 `http://192.168.1.1:80/admin`。
 
-### Pi-hole v6 and later
-
-
-For Pi-hole v6 and later, the integration uses an app password. To find it, log into your Pi-hole and go to **Settings** > **Web Interface/API**. Switch from **Basic** to **Expert** mode, then select **Configure app password**. Your admin login password may be used instead, but this is not recommended. 
-
-For Pi-hole v5 and earlier, see below.
+### Pi-hole v6 及更高版本
 
 
-### Pi-hole v5 and earlier
+对于 Pi-hole v6 及更高版本，该集成使用应用密码。要找到它，请登录您的 Pi-hole，然后前往 **Settings** > **Web Interface/API**。将模式从 **Basic** 切换为 **Expert**，然后选择 **Configure app password**。也可以使用您的管理员登录密码代替，但不建议这样做。
 
-For Pi-hole versions before v6, the integration uses an _API token_ if the Pi-hole was password-protected. To find it, go to **Settings** > **API** and select **Show API token**.
+对于 Pi-hole v5 及更早版本，请参见下文。
+
+
+### Pi-hole v5 及更早版本
+
+对于 v6 之前的 Pi-hole 版本，如果 Pi-hole 设置了密码保护，该集成将使用 _API token_。要找到它，请前往 **Settings** > **API**，然后选择 **Show API token**。
 
 {% include integrations/actions.md %}
 
-## Switches
+## 开关
 
-The integration creates a switch for the Pi-hole allowing you to toggle ad-blocking on and off.
+该集成为 Pi-hole 创建一个开关，允许您开启和关闭广告拦截。
 
-## Sensors
+## 传感器
 
-The integration provides nine sensors with statistics about DNS queries, blocked domains, and clients. Some sensor names differ between Pi-hole v5 and v6:
+该集成提供九个传感器，提供有关 DNS 查询、被拦截域名和客户端的统计数据。部分传感器名称在 Pi-hole v5 和 v6 之间有所不同：
 
 <!-- textlint-disable terminology -->
 
-- **Ads blocked today** (v5) / **Ads blocked** (v6): Number of blocked DNS queries.
-- **Ads percentage blocked today** (v5) / **Ads percentage blocked** (v6): Percentage of DNS queries that were blocked.
-- **Seen clients**: Total number of clients seen by Pi-hole.
-- **DNS queries today** (v5) / **DNS queries** (v6): Number of DNS queries processed.
-- **Domains blocked**: Number of domains on the blocklist.
-- **DNS queries cached**: Number of DNS queries answered from the cache.
-- **DNS queries forwarded**: Number of DNS queries forwarded to upstream DNS servers.
-- **DNS unique clients**: Number of unique clients (active clients in v6).
-- **DNS unique domains**: Number of unique domains queried.
+- **Ads blocked today**（v5）/ **Ads blocked**（v6）：被拦截的 DNS 查询数量。
+- **Ads percentage blocked today**（v5）/ **Ads percentage blocked**（v6）：被拦截的 DNS 查询百分比。
+- **Seen clients**：Pi-hole 看到的客户端总数。
+- **DNS queries today**（v5）/ **DNS queries**（v6）：已处理的 DNS 查询数量。
+- **Domains blocked**：拦截列表中的域名数量。
+- **DNS queries cached**：从缓存中应答的 DNS 查询数量。
+- **DNS queries forwarded**：转发到上游 DNS 服务器的 DNS 查询数量。
+- **DNS unique clients**：唯一客户端数量（v6 中为活跃客户端）。
+- **DNS unique domains**：查询过的唯一域名数量。
 
 <!-- textlint-enable terminology -->
 
-In Pi-hole v5, the sensors labeled *today* report daily statistics. Pi-hole v6 uses counters without the daily distinction.
+在 Pi-hole v5 中，带有 *today* 标签的传感器报告每日统计数据。Pi-hole v6 使用不带每日区分的计数器。

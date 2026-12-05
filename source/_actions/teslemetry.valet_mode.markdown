@@ -1,45 +1,45 @@
 ---
-title: "Set valet mode"
+title: "设置代客泊车模式"
 action: teslemetry.valet_mode
 domain: teslemetry
-description: "Turns valet mode on or off for the vehicle."
+description: "为车辆开启或关闭代客泊车模式。"
 related_actions:
   - teslemetry.speed_limit
   - teslemetry.navigation_gps_request
 ---
 
-The **Teslemetry: Set valet mode** action turns valet mode on or off for your Tesla vehicle. Valet mode limits the car's speed and power, locks the glovebox and front trunk, and hides personal data, so you can hand the keys to a parking attendant with peace of mind.
+**Teslemetry: Set valet mode**（设置代客泊车模式）动作为您的 Tesla 车辆开启或关闭代客泊车模式。代客泊车模式会限制车辆的速度和功率，锁上手套箱和前备箱，并隐藏个人数据，让您可以放心地把钥匙交给泊车员。
 
-Use it to automatically enable valet mode in certain situations, for example when the car arrives at a restaurant or hotel, and turn it back off when you return.
+您可以用它在特定情况下自动开启代客泊车模式，例如当车辆到达餐厅或酒店时，并在您返回时将其关闭。
 
 {% include actions/ui_header.md %}
 
-To set valet mode from an automation or a script:
+要在自动化或脚本中设置代客泊车模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Set valet mode**.
-6. Select the **Vehicle** to control.
-7. Turn **Enable** on to activate valet mode, or off to deactivate it.
-8. Enter a 4-digit **PIN**.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Teslemetry: Set valet mode**。
+6. 选择要控制的 **车辆**。
+7. 打开 **启用** 以激活代客泊车模式，或关闭以停用它。
+8. 输入 4 位 **PIN 码**。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to control.
+  description: 要控制的车辆。
 Enable:
-  description: Turn valet mode on or off.
+  description: 开启或关闭代客泊车模式。
 PIN:
-  description: A 4-digit code used to enable or disable valet mode.
+  description: 用于启用或停用代客泊车模式的 4 位代码。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.valet_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `teslemetry.valet_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,31 +50,31 @@ action: |
     pin: 1234
 {% endexample %}
 
-This activates valet mode and protects it with the PIN `1234`.
+这将激活代客泊车模式，并使用 PIN 码 `1234` 进行保护。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to control.
+    要控制的车辆的 ID。
   required: true
   type: string
 enable:
   description: >
-    Turn valet mode on or off.
+    开启或关闭代客泊车模式。
   required: true
   type: boolean
 pin:
   description: >
-    A 4-digit code (1000 to 9999) used to enable or disable valet mode.
+    用于启用或停用代客泊车模式的 4 位代码（1000 到 9999）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 请注意
 
-- The PIN must be a 4-digit number between 1000 and 9999.
+- PIN 码必须是介于 1000 和 9999 之间的 4 位数字。
 
 {% include actions/try_it.md %}
 

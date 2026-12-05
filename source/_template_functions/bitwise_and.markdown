@@ -1,7 +1,7 @@
 ---
-title: "Bitwise AND: bitwise_and"
+title: "按位与：bitwise_and"
 function_name: "bitwise_and"
-description: "Performs a bitwise AND operation on two values."
+description: "对两个值执行按位与运算。"
 available_as:
   - function
   - filter
@@ -14,9 +14,9 @@ related_functions:
   - bitwise_xor
 ---
 
-The `bitwise_and` template function performs a bitwise AND operation on two integer values. Each bit in the result is set to 1 only if both corresponding bits in the input values are 1.
+`bitwise_and` 模板函数对两个整数值执行按位与运算。只有当输入值中对应的两个位都为 1 时，结果中的该位才被设置为 1。
 
-This is useful when working with {% term devices %} that communicate status or configuration using bitmasks. For example, some {% term sensors %} report multiple flags packed into a single integer value, and you can use `bitwise_and` to check whether a specific flag bit is set. It is also helpful for masking out specific bits from a register value.
+当处理使用位掩码（bitmask）通信状态或配置的{% term devices %}时，这非常有用。例如，某些{% term sensors %}会将多个标志打包到一个整数值中上报，你可以使用 `bitwise_and` 检查某个特定标志位是否已设置。它也有助于从寄存器值中屏蔽出特定的位。
 
 {% include template_functions/usage.md %}
 
@@ -40,35 +40,35 @@ bitwise_and(
 ) -> int
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 first_value:
   description: >
-    The first integer value for the AND operation.
+    用于 AND 运算的第一个整数值。
   required: true
   type: integer
 second_value:
   description: >
-    The second integer value for the AND operation.
+    用于 AND 运算的第二个整数值。
   required: true
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Both inputs must be integers. Convert state strings with [`int`](/template-functions/int/) first.
-- To test whether a specific bit is set, compare the result to the bit mask or to zero.
+- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 要测试某个特定位是否已设置，请将结果与位掩码或零进行比较。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Checking a status bit
+### 检查状态位
 
-Check if bit 2 (value 4) is set in a sensor's status register.
+检查传感器状态寄存器中的第 2 位（值为 4）是否已设置。
 
 {% example %}
 template: |

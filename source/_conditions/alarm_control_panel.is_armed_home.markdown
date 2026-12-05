@@ -1,40 +1,40 @@
 ---
-title: "Alarm is armed home"
+title: "警报已在家布防"
 condition: alarm_control_panel.is_armed_home
 domain: alarm_control_panel
-description: "Tests if one or more alarms are armed in home mode."
+description: "检查一个或多个警报是否处于在家模式布防状态。"
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed
 ---
 
-The **Alarm is armed home** condition passes when one or more alarm control panel {% term entities %} are armed in home mode. Use it to gate automations to your nighttime or stay-at-home routine, for example, keeping exterior motion lights active while interior motion sensors stay quiet.
+当一个或多个警报控制面板{% term entities %}处于在家模式布防状态时，**警报已在家布防**条件通过。用它来为夜间或居家日常例程的自动化把关，例如在外围运动灯保持活动的同时让室内运动传感器保持静默。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Alarm is armed home**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must have been in this state before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分中，选择 **添加条件**。
+4. 选择你想要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择你的警报面板所在的区域（例如你的走廊或玄关）。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **警报已在家布防**。
+6. 在 **条件满足如果** 下（参见[多个目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制当针对多个警报面板时的检查行为。
+7. 在 **至少持续** 下，设置警报必须处于此状态多长时间后条件才通过。将其保留为零以立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple alarm panels are targeted, controls how results combine. Pick **Any** to pass if at least one targeted alarm is armed home, or **All** to pass only when every targeted alarm is armed home.
+  description: 当针对多个警报面板时，控制结果如何组合。选择 **任意** 以在至少一个目标警报已在家布防时通过，或选择 **全部** 以仅在每个目标警报都已在家布防时通过。
 For at least:
-  description: How long the alarm must have been armed in home mode before the condition passes. Set to zero to pass immediately.
+  description: 警报必须处于在家模式布防状态多长时间后条件才通过。设置为零以立即通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `alarm_control_panel.is_armed_home`. A basic example looks like this:
+在 YAML 中，将此条件称为 `alarm_control_panel.is_armed_home`。基本示例如下：
 
 {% example %}
 condition: |
@@ -43,20 +43,20 @@ condition: |
     entity_id: alarm_control_panel.hallway
 {% endexample %}
 
-This passes when the hallway alarm panel is currently armed in home mode.
+当走廊警报面板当前处于在家模式布防状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls how results combine. Accepts `all` or `any`.
+    当针对多个警报面板时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the alarm must have been armed in home mode before the condition passes. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过之前警报必须处于在家模式布防状态的持续时间。接受诸如 `00:05:00` 表示五分钟的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,28 +66,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- If you want to check whether the alarm is armed in any mode (not just home), use [Alarm is armed](/conditions/alarm_control_panel.is_armed/).
-- To check the opposite state, use [Alarm is disarmed](/conditions/alarm_control_panel.is_disarmed/).
+- 如果你想检查警报是否处于任意模式（不仅是在家）布防，请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: activate exterior motion lights only when armed home
+### 自动化：仅在家布防时激活外围运动灯
 
-When an exterior motion sensor detects movement, turn on the porch and driveway lights, but only while the alarm is armed in home mode. During the day when the alarm is disarmed, you probably don't need those lights.
+当外围运动传感器检测到移动时，打开门廊和车道灯，但仅在警报处于在家模式布防状态时。在白天警报撤防时，你大概不需要那些灯。
 
-- **Trigger**: State changed
-  - **Entity**: Exterior motion sensor
-  - **To**: On
-- **Condition**: Alarm is armed home
-  - **Target**: Hallway alarm panel
-- **Action**: Turn on light (porch, driveway)
+- **触发器**：状态已更改
+  - **实体**：外围运动传感器
+  - **到**：开
+- **条件**：警报已在家布防
+  - **目标**：走廊警报面板
+- **动作**：打开灯（门廊、车道）
 
-{% details "YAML example for exterior motion lights when armed home" %}
+{% details "在家布防时外围运动灯的 YAML 示例" %}
 
 {% example %}
 automation: |

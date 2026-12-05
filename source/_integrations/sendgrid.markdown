@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to add email notifications via SendGrid to Home Assistant.
+description: 关于如何通过 SendGrid 向 Home Assistant 添加电子邮件通知的说明。
 ha_release: 0.14
 ha_domain: sendgrid
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **SendGrid** {% term integration %} sends email notifications via [SendGrid](https://sendgrid.com/), a proven cloud-based email platform.
+**SendGrid** {% term integration %} 通过 [SendGrid](https://sendgrid.com/)（一个成熟可靠的基于云的电子邮件平台）发送电子邮件通知。
 
-## Setup
+## 设置
 
-You need an [API key](https://app.sendgrid.com/settings/api_keys) from SendGrid.
+您需要一个来自 SendGrid 的 [API 密钥](https://app.sendgrid.com/settings/api_keys)。
 
-## Configuration
+## 配置
 
-To enable notification emails via SendGrid in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用通过 SendGrid 发送的通知邮件，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,26 +30,26 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 api_key:
-  description: Your SendGrid API key.
+  description: 您的 SendGrid API 密钥。
   required: true
   type: string
 sender:
-  description: The email address of the sender.
+  description: 发件人的电子邮件地址。
   required: true
   type: string
 sender_name:
-  description: The name of the sender. Defaults to "Home Assistant" if not set.
+  description: 发件人的名称。如果未设置，默认为 "Home Assistant"。
   required: false
   type: string
 recipient:
-  description: The recipient of the notification.
+  description: 通知的接收者。
   required: true
   type: string
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

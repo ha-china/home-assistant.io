@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to set up the Rainforest Eagle with Home Assistant.
+description: 如何在 Home Assistant 中设置 Rainforest Eagle 的说明。
 ha_release: 0.97
 ha_domain: rainforest_eagle
 ---
 
-Integrates energy usage and pricing from the Rainforest Automation's [Eagle 3](https://www.rainforestautomation.com/rfa-z114-eagle-200-2/), Eagle-200 and [Legacy Eagle](https://rainforestautomation.com/support/rfa-z109-eagle-support/) energy gateways. These devices work over Zigbee Energy Profile to connect to your smart meter. As such, they do not connect to your regular Zigbee network (you don't even need a Zigbee network as part of your system), but typically will need to be provisioned (that is to say, connected to your meter) by your utility. You then connect the Eagle to your home network and can pull energy usage via the device's local API. The price will only be included if it is provided by the electricity meter. If you picked an electricity plan in the app, the price data will not be available.
+集成来自 Rainforest Automation 的 [Eagle 3](https://www.rainforestautomation.com/rfa-z114-eagle-200-2/)、Eagle-200 和[旧版 Eagle](https://rainforestautomation.com/support/rfa-z109-eagle-support/) 能量网关的用电量与电价数据。这些设备通过 Zigbee Energy Profile 连接到您的智能电表。因此，它们不会连接到您常规的 Zigbee 网络（您的系统中甚至不需要 Zigbee 网络），但通常需要由您的电力公司进行配置（也就是说，连接到您的电表）。然后，您将 Eagle 连接到家庭网络，即可通过设备的本地 API 获取用电量数据。只有当电表提供电价信息时才会包含价格数据。如果您在应用程序中选择了电价方案，则价格数据将不可用。
 
-As the Eagle 3 runs the same API as the Eagle 200, Home Assistant will set up your Eagle 3 as an "Eagle 200".
+由于 Eagle 3 运行与 Eagle 200 相同的 API，Home Assistant 会将您的 Eagle 3 设置为“Eagle 200”。
 
 {% include integrations/config_flow.md %}
 
-## Meter connectivity
+## 电表连接
 
-For Eagle-200 and Eagle 3 gateways, the **Meter connectivity** binary sensor reports whether the gateway is connected to its electricity meter. Its state is **Connected** or **Disconnected**. If Home Assistant cannot retrieve data from the gateway, the sensor becomes **Unavailable** instead.
+对于 Eagle-200 和 Eagle 3 网关，**电表连接**（Meter connectivity）二进制传感器会报告网关是否已连接到其电表。其状态为**已连接**（Connected）或**已断开**（Disconnected）。如果 Home Assistant 无法从网关获取数据，该传感器将变为**不可用**（Unavailable）。
 
-To view connection changes, go to **Settings** > **Devices & services**, select **Rainforest Eagle**, and open your gateway's device page. The **Activity** panel shows changes to the meter connectivity sensor. Power and energy readings are shown in **History** because numeric sensor changes are excluded from **Activity**.
+要查看连接变化，请前往**设置** > **设备与服务**，选择 **Rainforest Eagle**，并打开您网关的设备页面。**活动**面板会显示电表连接传感器的变化。功率和电量读数显示在**历史记录**中，因为数值传感器的变化不会显示在**活动**中。
 
-The integration checks the meter connection every 30 seconds. A disconnect and reconnect between checks may not be detected. Legacy Eagle-100 gateways do not provide this sensor.
+该集成每 30 秒检查一次电表连接。在两次检查之间发生的断开并重新连接可能不会被检测到。旧版 Eagle-100 网关不提供此传感器。

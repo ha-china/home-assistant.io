@@ -1,7 +1,7 @@
 ---
-title: "Get device attribute: device_attr"
+title: "获取设备属性：device_attr"
 function_name: "device_attr"
-description: "Returns the value of a specific attribute from a device."
+description: "返回设备中特定属性的值。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - device_entities
 ---
 
-The `device_attr` template function returns the value of a specific attribute from a {% term device %} in the device registry. You can pass either a device ID or an {% term entity %} ID along with the attribute name you want to retrieve. If the device or attribute doesn't exist, it returns `None`.
+`device_attr` 模板函数返回设备注册表中某个{% term device %}（设备）的特定属性的值。您可以传入设备 ID 或{% term entity %}（实体）ID，以及要检索的属性名称。如果设备或属性不存在，则返回 `None`。
 
-This is useful when you need device-level information that isn't available through entity states or attributes. For example, you might want to check the manufacturer, model, software version, or serial number of a device. You could use this to track which devices need firmware updates, build a hardware inventory, or include model information in a support request notification. Common attribute names include `manufacturer`, `model`, `sw_version`, `hw_version`, `serial_number`, and `identifiers`.
+当您需要通过实体状态或属性无法获取的设备级信息时，这非常有用。例如，您可能想检查设备的制造商、型号、软件版本或序列号。您可以用它来跟踪哪些设备需要固件更新、构建硬件清单，或在支持请求通知中包含型号信息。常见的属性名称包括 `manufacturer`、`model`、`sw_version`、`hw_version`、`serial_number` 和 `identifiers`。
 
 {% include template_functions/usage.md %}
 
@@ -42,43 +42,43 @@ device_attr(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 device_or_entity_id:
   description: >
-    The device ID or entity ID to look up. When using an entity ID, the function first resolves the device the entity belongs to.
+    要查找的设备 ID 或实体 ID。使用实体 ID 时，该函数会先解析实体所属的设备。
   required: true
   type: string
 attr_name:
   description: >
-    The name of the device attribute to retrieve. Common attributes include `manufacturer`, `model`, `sw_version`, `hw_version`, `serial_number`, and `identifiers`.
+    要检索的设备属性名称。常见属性包括 `manufacturer`、`model`、`sw_version`、`hw_version`、`serial_number` 和 `identifiers`。
   required: true
   type: string
 {% endfunction_parameters %}
 
 {% tip %}
 
-Device attributes are stored in the device registry and are separate from entity state attributes. You can view commonly used device information, such as the manufacturer, model, software version, hardware version, and serial number, by going to {% my integrations title="**Settings** > **Devices & services**" %}, selecting **Devices**, and then selecting a device. Not every device registry attribute is shown in the user interface.
+设备属性存储在设备注册表中，与实体状态属性是分开的。您可以转到 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Devices**，然后选择一个设备，查看常用的设备信息，例如制造商、型号、软件版本、硬件版本和序列号。并非所有设备注册表属性都会显示在用户界面中。
 
 {% endtip %}
 
-## Good to know
+## 了解更多
 
-- Returns `None` when the device or attribute does not exist, so chain with [`| default(value)`](/template-functions/default/) for display fallbacks.
-- The device or entity ID must be text. If it's `None`, the template fails with the error **Must provide a device or entity ID**. This can happen when you nest two calls, such as `device_attr(device_attr(device_id, "via_device_id"), "name")`. If the inner call returns `None`, the outer call fails.
-- This reads from the device registry, not the entity state. Attributes like `manufacturer` and `sw_version` live here, not in [`state_attr`](/template-functions/state_attr/).
-- Accepts either a device ID or an entity ID. When given an entity ID, it resolves to the device first.
+- 当设备或属性不存在时返回 `None`，因此可以与 [`| default(value)`](/template-functions/default/) 链接使用以提供显示回退值。
+- 设备 ID 或实体 ID 必须是文本。如果为 `None`，模板将失败并报错 **Must provide a device or entity ID**。当您嵌套两次调用时可能会发生这种情况，例如 `device_attr(device_attr(device_id, "via_device_id"), "name")`。如果内部调用返回 `None`，外部调用就会失败。
+- 这是从设备注册表读取的，而不是从实体状态读取。像 `manufacturer` 和 `sw_version` 这样的属性存放在这里，而不是在 [`state_attr`](/template-functions/state_attr/) 中。
+- 接受设备 ID 或实体 ID。当给定实体 ID 时，它会先解析为对应的设备。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get the model of a device from an entity ID
+### 通过实体 ID 获取设备的型号
 
-You can pass an entity ID directly. The function automatically resolves the device behind the entity.
+您可以直接传入实体 ID。该函数会自动解析实体背后的设备。
 
 {% example %}
 template: '{{ device_attr("light.living_room", "model") }}'
@@ -86,9 +86,9 @@ type: string
 output: "LCA001"
 {% endexample %}
 
-### Check the firmware version of a device
+### 检查设备的固件版本
 
-Read the software version to see if a device is up to date.
+读取软件版本以查看设备是否为最新版本。
 
 {% example %}
 template: '{{ device_attr("a1b2c3d4e5f6a1b2c3d4e5f6", "sw_version") }}'
@@ -96,9 +96,9 @@ type: string
 output: "1.104.2"
 {% endexample %}
 
-### Include device info in a notification
+### 在通知中包含设备信息
 
-Send a {% term notification %} with the manufacturer and model when a device goes offline.
+当设备离线时，发送包含制造商和型号的{% term notification %}（通知）。
 
 {% example %}
 action: |

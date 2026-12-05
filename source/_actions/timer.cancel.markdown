@@ -1,8 +1,8 @@
 ---
-title: "Cancel timer"
+title: "取消计时器"
 action: timer.cancel
 domain: timer
-description: "Cancels a running or paused timer without firing the finished event."
+description: "取消正在运行或已暂停的计时器，且不触发完成事件。"
 related_actions:
   - timer.start
   - timer.pause
@@ -10,27 +10,27 @@ related_actions:
   - timer.change
 ---
 
-Use this action to cancel a running or paused timer. The timer resets to its last initial value, and the timer finished event does not fire. This is handy when you want to stop a countdown without triggering whatever the timer was supposed to set off.
+使用此动作取消正在运行或已暂停的计时器。计时器会重置为其上次的初始值，并且不会触发计时器完成事件。当你想停止倒计时、但不触发计时器原本要启动的内容时，这个动作非常实用。
 
 {% include actions/ui_header.md %}
 
-To cancel a timer from an automation or a script:
+要从自动化或脚本中取消计时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer you want to cancel.
-6. From the actions shown for that target, under **Timer**, select **Cancel timer**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你要取消的计时器。
+6. 在该目标显示的动作中，在 **Timer** 下，选择 **Cancel timer**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `timer.cancel`. A basic example looks like this:
+在 YAML 中，此动作写作 `timer.cancel`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,9 +41,9 @@ action: |
 
 {% include actions/targets.md domain="timer" %}
 
-## Good to know
+## 注意事项
 
-- Canceling does not fire the `timer.finished` event. To end a timer early and fire that event, use the [Finish timer](/actions/timer.finish/) action instead.
+- 取消操作不会触发 `timer.finished` 事件。若要提前结束计时器并触发该事件，请改用 [Finish timer](/actions/timer.finish/) 动作。
 
 {% include actions/stuck.md %}
 

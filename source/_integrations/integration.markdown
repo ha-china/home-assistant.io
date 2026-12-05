@@ -1,45 +1,40 @@
 ---
-description: Instructions on how to integrate Integration Sensor into Home Assistant.
+description: 将 Integration 传感器集成到 Home Assistant 的说明。
 ha_release: 0.87
 ha_domain: integration
 ---
 
-This {% term integration %} provides the [Riemann sum](https://en.wikipedia.org/wiki/Riemann_sum)
-of the values provided by a source sensor. The Riemann sum is an approximation
-of an **integral** by a finite sum.
+此{% term integration %}提供由源传感器提供的数值的[黎曼和](https://en.wikipedia.org/wiki/Riemann_sum)。黎曼和是用有限和来近似**积分**的方法。
 
-The integration sensors are updated whenever the source changes and, optionally, based on a predefined
-time interval.  Source sensors with higher sampling frequency provide more accurate results.
+每当源发生变化时，积分传感器就会更新，也可以选择基于预定义的时间间隔进行更新。采样频率较高的源传感器能提供更精确的结果。
 
 {% note %}
-The integral sensor keeps its value across Home Assistant restarts.
+积分传感器的数值在 Home Assistant 重启后会保留。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have. You can change it again later.
+  description: 传感器应使用的名称。之后可以再次更改。
 Input sensor:
-  description: The entity providing numeric readings to integrate.
+  description: 提供要积分的数值读数的实体。
 Integral method:
-  description: Riemann sum method to be used.
+  description: 要使用的黎曼和方法。
 Precision:
-  description: Round the calculated integration value to at most N decimal places.
+  description: 将计算出的积分值四舍五入到最多 N 位小数。
 Metric prefix:
-  description: Metric unit to prefix the integration result.
+  description: 用于前缀积分结果的公制单位。
 Integration time:
-  description: SI unit of time to integrate over.
+  description: 用于积分的时间 SI 单位。
 Max sub-interval:
-  description: Applies time-based integration if the source did not change for this duration. This implies that at least every `max sub-interval`, the integral is updated. If you don't want time-based updates, enter `0`.
+  description: 如果源在此持续时间内未发生变化，则应用基于时间的积分。这意味着至少每隔 `max sub-interval`，积分就会更新一次。如果不想要基于时间的更新，请输入 `0`。
 Device class:
-  description: Optional device class hint to apply for the created sensor. If this is provided, the supplied class will be applied if the integral sensor unit and state class are compatible.
+  description: 为所创建的传感器应用的可选设备类别提示。如果提供了此项，且积分传感器的单位与状态类别兼容，则会应用所提供的类别。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-Alternatively, this integration can be configured and set up manually via YAML
-as well. To enable the Integration sensor in your installation, add the
-following to your {% term "`configuration.yaml`" %} file:
+或者，也可以通过 YAML 手动配置和设置此集成。要在你的安装中启用 Integration 传感器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -50,81 +45,81 @@ sensor:
 
 {% configuration %}
 source:
-  description: The entity ID of the sensor providing numeric readings.
+  description: 提供数值读数的传感器的实体 ID。
   required: true
   type: string
 name:
-  description: Name to use in the frontend.
+  description: 在前端使用的名称。
   required: false
   default: source entity ID integral
   type: string
 unique_id:
-   description: An ID that uniquely identifies the integration sensor. Set this to a unique value to allow customization through the UI.
+   description: 唯一标识积分传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
    required: false
    type: string
 round:
-  description: Round the calculated integration value to at most N decimal places.
+  description: 将计算出的积分值四舍五入到最多 N 位小数。
   required: false
   default: 3
   type: integer
 unit_prefix:
-  description: "Metric unit to prefix the integration result. Available units are `k`, `M`, `G` and `T`."
+  description: "用于前缀积分结果的公制单位。可用单位为 `k`、`M`、`G` 和 `T`。"
   required: false
   default: None
   type: string
 unit_time:
-  description: "SI unit of time to integrate over. Available units are `s`, `min`, `h` and `d`."
+  description: "用于积分的时间 SI 单位。可用单位为 `s`、`min`、`h` 和 `d`。"
   required: false
   default: h
   type: string
 method:
-  description: "Riemann sum method to be used. Available methods are `trapezoidal`, `left` and `right`."
+  description: "要使用的黎曼和方法。可用方法为 `trapezoidal`、`left` 和 `right`。"
   required: false
   type: string
   default: trapezoidal
 max_sub_interval:
-  description: "Applies time-based integration if the source did not change for this duration. This implies that at least every `max sub-interval`, the integral is updated. If you don't want time-based updates, enter 0."
+  description: "如果源在此持续时间内未发生变化，则应用基于时间的积分。这意味着至少每隔 `max sub-interval`，积分就会更新一次。如果不想要基于时间的更新，请输入 0。"
   required: false
   type: time
   default: 0
 device_class:
-  description: "Optional device class hint to apply for the created sensor. If this is provided, the supplied class will be applied if the integral sensor unit and state class are compatible."
+  description: "为所创建的传感器应用的可选设备类别提示。如果提供了此项，且积分传感器的单位与状态类别兼容，则会应用所提供的类别。"
   required: false
   default: None
   type: string
 {% endconfiguration %}
 
-The unit of `source` together with `unit_prefix` and `unit_time` is used to generate a unit for the integral product. For example, a source in `W` with prefix `k` and time `h` results in `kWh`. Note that `unit_prefix` and `unit_time` are _also_ relevant to the Riemann sum calculation.
+`source` 的单位与 `unit_prefix` 和 `unit_time` 一起用于生成积分结果的单位。例如，单位为 `W` 的源，使用前缀 `k` 和时间 `h`，结果为 `kWh`。请注意，`unit_prefix` 和 `unit_time` _也_ 与黎曼和的计算相关。
 
-For some device classes, the integral sensor can determine its own device class automatically. For example, a source with the `power` device class will automatically apply the `energy` device class to the integral sensor. However, there are many cases where this is not possible. For example, the integral of a `volume_flow_rate` sensor could be `water` or `gas`, so it cannot be determined automatically. To set the device class, specify a `device_class` hint for the integral sensor. If the unit and state class are compatible, Home Assistant applies the hint.
+对于某些设备类别，积分传感器可以自动确定其自身的设备类别。例如，具有 `power` 设备类别的源会自动将 `energy` 设备类别应用于积分传感器。然而，在很多情况下这是不可能的。例如，`volume_flow_rate` 传感器的积分可能是 `water` 或 `gas`，因此无法自动确定。要设置设备类别，请为积分传感器指定 `device_class` 提示。如果单位与状态类别兼容，Home Assistant 将应用该提示。
 
-## Data updates
+## 数据更新
 
-The integral sensor keeps its accumulated value when Home Assistant restarts. After a restart, it picks up where it left off and continues integrating from the restored value as soon as the source sensor starts providing new readings.
+积分传感器在 Home Assistant 重启后会保留其累积值。重启后，它会从上次中断的地方继续，一旦源传感器开始提供新的读数，就会从恢复的值继续积分。
 
-## Integration method
+## 积分方法
 
-The Riemann Sum is an approximation of an integral by a finite sum and is therefore intrinsically inaccurate. Nonetheless, depending on the method used, values can be more or less accurate.
+黎曼和是用有限和来近似积分的方法，因此本质上是不精确的。尽管如此，根据所使用的方法，数值的精确程度会有所不同。
 
-The integration method defines how to calculate the area under the source sensor when it changes. Regardless of the method used, the integration will be more accurate if the source updates more often. The config `max_sub_interval` can be used to trigger integration when the source sensor is constant.
+积分方法定义了在源传感器发生变化时如何计算其下方的面积。无论使用哪种方法，如果源更新得越频繁，积分就会越精确。配置项 `max_sub_interval` 可用于在源传感器保持恒定时触发积分。
 
-### Trapezoidal
+### 梯形法
 
-The `trapezoidal` method follows the [Trapezoidal rule](https://en.wikipedia.org/wiki/Trapezoidal_rule). This method is the most accurate of the currently implemented methods, **if** the source updates often, since it better fits the curve of the intrinsic source. 
+`trapezoidal` 方法遵循[梯形法则](https://en.wikipedia.org/wiki/Trapezoidal_rule)。**如果**源更新频繁，此方法是当前已实现方法中最精确的，因为它能更好地拟合源本身的曲线。
 
-### Left
+### 左矩形法
 
-The `left` method follows the [Left rule](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule). The method **underestimates** the intrinsic source, but is extremely accurate at estimating rectangular functions which are very stable for long periods of time and change very rapidly (e.g. such as the power function of a resistive load can jump instantly to a given value and stay at the same value for hours). If your source keeps its state for long periods of time, this method is preferable to the `trapezoidal`.
+`left` 方法遵循[左矩形法则](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule)。该方法会**低估**源本身的值，但对于估计长时间保持非常稳定且变化非常迅速的矩形函数（例如，电阻性负载的功率函数可以瞬间跳到给定值并保持该值数小时）非常精确。如果你的源会长时间保持其状态，则此方法比 `trapezoidal` 更可取。
 
-### Right
+### 右矩形法
 
-The `right` method follows the [Right rule](https://en.wikipedia.org/wiki/Riemann_sum#Right_rule). The method is similar to the left method, but **overestimates** the intrinsic source. Again it is only appropriate to be used with rectangular functions.
+`right` 方法遵循[右矩形法则](https://en.wikipedia.org/wiki/Riemann_sum#Right_rule)。该方法与左矩形法类似，但会**高估**源本身的值。同样，它只适用于矩形函数。
 
-## Energy
+## 能量
 
-An integration sensor is quite useful in energy billing scenarios since energy is generally billed in kWh and many sensors provide power in W (Watts).
+积分传感器在能源计费场景中非常有用，因为能源通常以 kWh 计费，而许多传感器以 W（瓦特）提供功率。
 
-If you have a sensor that provides you with power readings in Watts (uses `W` as `unit_of_measurement`, `device_class` of `power`), then you can use the `integration` sensor to track how much energy is being consumed. Take the next manual YAML configuration as an example:
+如果你有一个以瓦特为单位提供功率读数的传感器（使用 `W` 作为 `unit_of_measurement`，`device_class` 为 `power`），那么你可以使用 `integration` 传感器来跟踪消耗了多少能量。以下面的手动 YAML 配置为例：
 
 ```yaml
 sensor:
@@ -137,4 +132,4 @@ sensor:
       minutes: 5
 ```
 
-This configuration will provide you with `sensor.energy_consumed` which will have your energy in `kWh`, as a `device_class` of `energy`.
+此配置将为你提供 `sensor.energy_consumed`，它将以 `kWh` 为单位显示你的能量，`device_class` 为 `energy`。

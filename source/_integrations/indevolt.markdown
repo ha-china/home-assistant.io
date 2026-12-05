@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate your Indevolt device with Home Assistant.
+description: 有关如何将 Indevolt 设备与 Home Assistant 集成的说明。
 ha_release: 2026.3
 ha_domain: indevolt
 ---
 
-The **Indevolt** {% term integration %} enables direct local communication between Home Assistant and your [Indevolt](https://www.indevolt.com/) energy storage devices.
+**Indevolt** {% term integration %} 集成使 Home Assistant 能够与您的 [Indevolt](https://www.indevolt.com/) 储能设备进行直接的本地通信。
 
-## Use cases
+## 使用场景
 
-With this integration, you can monitor energy production, consumption, and battery status in real time. You can also manage battery working modes, control real-time charging and discharging behavior, and configure power limits and other battery protection settings.
+通过此集成，您可以实时监控能源生产、消耗和电池状态。您还可以管理电池工作模式、控制实时充放电行为，以及配置功率限制和其他电池保护设置。
 
-Beyond basic monitoring, the Indevolt integration enables advanced energy management automations within Home Assistant. For example, you can:
+除了基本的监控功能外，Indevolt 集成还支持在 Home Assistant 中实现高级能源管理自动化。例如，您可以：
 
-- Optimize battery charging and discharging based on solar production forecasts
-- Automatically adjust energy modes to take advantage of variable electricity pricing
-- Prevent grid feed-in during peak tariff periods by dynamically limiting output power
-- Maintain a minimum battery charge for backup scenarios by adjusting discharge limits when applicable
-- Coordinate battery behavior with other Home Assistant energy devices for whole-home optimization
+- 根据太阳能发电预测优化电池充放电
+- 自动调整能源模式，以利用波动的电价
+- 在高峰电价时段通过动态限制输出功率来防止向电网馈电
+- 在适用情况下通过调整放电限制，为备用场景保持最低电池电量
+- 将电池行为与其他 Home Assistant 能源设备协调，实现全屋优化
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following devices:
+此集成支持以下设备：
 
 - BK1600 / BK1600 Ultra
 - SolidFlex 1200
@@ -28,154 +28,154 @@ The integration supports the following devices:
 - SolidFlex 3000 / PowerFlex 3000
 - SolidFlex 3600 / PowerFlex 3600
 
-## Prerequisites
+## 前提条件
 
 <!-- textlint-disable capitalize -->
-1. Connect your Indevolt device and Home Assistant to the same local network.
-2. Ensure the Indevolt device is powered on and has acquired a network IP address.
-3. In the Indevolt app, enable the **Local API** and set the protocol to `http`.
+1. 将您的 Indevolt 设备和 Home Assistant 连接到同一本地网络。
+2. 确保 Indevolt 设备已通电并已获取网络 IP 地址。
+3. 在 Indevolt 应用中，启用 **Local API** 并将协议设置为 `http`。
 <!-- textlint-disable capitalize -->
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address of your device. You can find it in your router or in the Indevolt app."
+  description: "您设备的 IP 地址。您可以在路由器或 Indevolt 应用中找到它。"
 
 {% endconfiguration_basic %}
 
-By default, the Indevolt sensors will be updated every 30 seconds. You can disable polling using system options and use the [update entity](/actions/homeassistant.update_entity/) action to define your own update frequency.
+默认情况下，Indevolt 传感器每 30 秒更新一次。您可以在系统选项中禁用轮询，并使用 [update entity](/actions/homeassistant.update_entity/) 动作来定义自己的更新频率。
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Supported functionality
+## 支持的功能
 
-The Indevolt integration provides sensors for monitoring your device (read only).
+Indevolt 集成提供用于监控您设备的传感器（只读）。
 
-### Buttons
+### 按钮
 
-The following button entity allows triggering device actions directly from Home Assistant.
+以下按钮实体允许直接从 Home Assistant 触发设备操作。
 
-- **Enable standby mode**: Puts the battery in standby mode which pauses battery charging and discharging. Change the energy mode to resume normal battery activity.
+- **启用待机模式**：将电池置于待机模式，暂停电池充电和放电。更改能源模式即可恢复正常电池活动。
 
-### Sensors
+### 传感器
 
-#### All generations
+#### 所有世代
 
-- Rated capacity (kWh)
-- Device mode (overall setup of the device, for example standalone/cluster)
-- Energy mode (battery and energy management strategy, for example Self-consumption prioritized/Price-Based Strategy)
-- Device heating state (Gen-1 specific, on/off)
-- Real-time mode
-- Real-time power limit (W)
-- Real-time target SOC (%)
-- DC input voltage (2 channels, V)
-- DC input current (2 channels, A)
-- DC input power (2 channels, W)
-- Daily production (kWh)
-- Cumulative production (kWh)
-- Total AC input power (W)
-- Total AC input energy (kWh)
-- Total AC output power (W)
-- Total AC output energy (kWh)
-- Total DC output power (W)
-- Off-grid output energy (kWh)
-- Bypass power (W)
-- Bypass input energy (Wh)
-- Battery power (W)
-- Battery charge/discharge state
-- Battery <abbr title="State of Charge">SOC</abbr> (%)
-- Battery daily charging energy (kWh)
-- Battery daily discharging energy (kWh)
-- Battery total charging energy (kWh)
-- Battery total discharging energy (kWh)
-- Meter connection status
-- Meter power (W)
+- 额定容量（kWh）
+- 设备模式（设备的整体设置，例如独立/集群）
+- 能源模式（电池和能源管理策略，例如自用电优先/基于电价的策略）
+- 设备加热状态（第一代专属，开/关）
+- 实时模式
+- 实时功率限制（W）
+- 实时目标 SOC（%）
+- 直流输入电压（2 通道，V）
+- 直流输入电流（2 通道，A）
+- 直流输入功率（2 通道，W）
+- 当日发电量（kWh）
+- 累计发电量（kWh）
+- 交流输入总功率（W）
+- 交流输入总能量（kWh）
+- 交流输出总功率（W）
+- 交流输出总能量（kWh）
+- 直流输出总功率（W）
+- 离网输出能量（kWh）
+- 旁路功率（W）
+- 旁路输入能量（Wh）
+- 电池功率（W）
+- 电池充电/放电状态
+- 电池 <abbr title="State of Charge">SOC</abbr>（%）
+- 电池当日充电能量（kWh）
+- 电池当日放电能量（kWh）
+- 电池总充电能量（kWh）
+- 电池总放电能量（kWh）
+- 电表连接状态
+- 电表功率（W）
 
-#### BK1600 / BK1600 Ultra (Generation 1)
+#### BK1600 / BK1600 Ultra（第一代）
 
-- Inverter temperature (°C)
-- MOS Temperature charge/discharge (°C)
-- Battery pack 1-3 temperature (°C)
-- Device heating state (on/off)
+- 逆变器温度（°C）
+- MOS 温度充/放电（°C）
+- 电池组 1-3 温度（°C）
+- 设备加热状态（开/关）
 
-#### SolidFlex 1200 / SolidFlex 2000 / PowerFlex 2000 (Generation 2)
+#### SolidFlex 1200 / SolidFlex 2000 / PowerFlex 2000（第二代）
 
-- DC input voltage (4 channels, V)
-- DC input current (4 channels, A)
-- DC input power (4 channels, W)
-- Grid voltage (V)
-- Grid frequency (Hz)
-- Equivalent full cycles
-- Transformer temperature (°C)
-- Remaining charging / discharging time (min)
-- Main battery serial number
-- Main battery cycle count
-- Main battery SOC (%)
-- Main battery temperature (°C)
-- Main battery MOS temperature (°C)
-- Main battery voltage (V)
-- Main battery current (A)
-- Battery pack 1-5 serial number
-- Battery pack 1-5 cycle count
-- Battery pack 1-5 SOC (%)
-- Battery pack 1-5 temperature (°C)
-- Battery pack 1-5 MOS temperature (°C)
-- Battery pack 1-5 voltage (V)
-- Battery pack 1-5 current (A)
-- Battery pack 1-5 heating state (on/off)
+- 直流输入电压（4 通道，V）
+- 直流输入电流（4 通道，A）
+- 直流输入功率（4 通道，W）
+- 电网电压（V）
+- 电网频率（Hz）
+- 等效满循环次数
+- 变压器温度（°C）
+- 剩余充电/放电时间（分钟）
+- 主电池序列号
+- 主电池循环次数
+- 主电池 SOC（%）
+- 主电池温度（°C）
+- 主电池 MOS 温度（°C）
+- 主电池电压（V）
+- 主电池电流（A）
+- 电池组 1-5 序列号
+- 电池组 1-5 循环次数
+- 电池组 1-5 SOC（%）
+- 电池组 1-5 温度（°C）
+- 电池组 1-5 MOS 温度（°C）
+- 电池组 1-5 电压（V）
+- 电池组 1-5 电流（A）
+- 电池组 1-5 加热状态（开/关）
 
-### Configurable entities (Generation 2 only)
+### 可配置实体（仅限第二代）
 
-In addition to the read-only sensors listed above, the Indevolt integration also exposes the following configurable entities for supported Generation 2 devices. You can change these settings from Home Assistant, and they are applied directly to your device.
+除了上面列出的只读传感器外，Indevolt 集成还为受支持的第二代设备提供以下可配置实体。您可以在 Home Assistant 中更改这些设置，它们将直接应用到您的设备上。
 
-- Energy mode: Configure battery and energy management strategy (select)
-- Discharge limit: Set the minimum battery level (emergency power/SOC, %)
-- Max AC output power: Configure maximum discharge power (W)
-- Inverter input limit: Set maximum PV input power (W)
-- Feed-in power limit: Configure grid feed-in power limit (W)
-- Allow grid charging: Enable or disable charging from the grid (switch)
-- Bypass socket: Enable or disable the bypass socket (switch)
-- LED indicator: Enable or disable the LED indicator (switch)
+- 能源模式：配置电池和能源管理策略（选择）
+- 放电限制：设置最低电池电量（应急电量/SOC，%）
+- 最大交流输出功率：配置最大放电功率（W）
+- 逆变器输入限制：设置最大光伏输入功率（W）
+- 馈电功率限制：配置电网馈电功率限制（W）
+- 允许电网充电：启用或禁用从电网充电（开关）
+- 旁路插座：启用或禁用旁路插座（开关）
+- LED 指示灯：启用或禁用 LED 指示灯（开关）
 
 {% include integrations/actions.md %}
 
-## Indevolt automation examples
+## Indevolt 自动化示例
 
-### Automation: Setting emergency SOC based on forecasted minimum temperatures
+### 自动化：根据预测最低温度设置应急 SOC
 
 {% blueprint_example blueprint="indevolt/manage_auto_emergency_soc.yaml" %}
 
-### Automation: Dynamically control battery discharge based on battery state, grid import/export and solar production
+### 自动化：根据电池状态、电网购电/售电和太阳能发电动态控制电池放电
 
 {% blueprint_example blueprint="indevolt/smart_discharge.yaml" %}
 
-## Data updates
+## 数据更新
 
-The Indevolt integration automatically retrieves data from your devices by polling the OpenData API every 30 seconds, unless custom polling has been enabled (see the [configuration](/integrations/indevolt/#configuration) section). If an update fails, the integration will retry again at the set interval (self-recovery).
+Indevolt 集成通过每 30 秒轮询一次 OpenData API 来自动从您的设备获取数据，除非已启用自定义轮询（参见[配置](/integrations/indevolt/#configuration)部分）。如果更新失败，集成将在设定的间隔后重试（自我恢复）。
 
-## Known limitations
+## 已知限制
 
-- Real-time configuration changes may appear with a small delay in Home Assistant and the Indevolt app.
-- Energy mode can only be set when the device is not in "Outdoor / Portable"-mode (BK1600 / BK1600 Ultra).
-- Some sensors are device generation-specific and may not appear for all models.
-- Some sensors / configurations available in the app are not (yet) available in the integration.
-- The inverter temperature only shows when the inverter is active (BK1600 / BK1600 Ultra).
-- The SolidFlex 1200 identifies itself as a SolidFlex 2000 device.
+- 实时配置更改在 Home Assistant 和 Indevolt 应用中可能会出现轻微延迟。
+- 仅当设备不处于“户外/便携”模式时才能设置能源模式（BK1600 / BK1600 Ultra）。
+- 某些传感器因设备世代而异，可能并非在所有型号上都可用。
+- 应用中提供的某些传感器/配置在集成中尚不可用。
+- 逆变器温度仅在逆变器工作时显示（BK1600 / BK1600 Ultra）。
+- SolidFlex 1200 会将自己识别为 SolidFlex 2000 设备。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot add device or obtain data
+### 无法添加设备或获取数据
 
-1. Ensure the device is powered on and functioning normally.
-2. Confirm both the device and Home Assistant are connected to the same local network.
-3. Ensure the device's IP address is correct and hasn't changed.
-4. Check the device's settings in the Indevolt app to ensure that the API is enabled in "HTTP" mode.
+1. 确保设备已通电且运行正常。
+2. 确认设备和 Home Assistant 连接到同一本地网络。
+3. 确保设备的 IP 地址正确且未发生更改。
+4. 在 Indevolt 应用中检查设备设置，确保 API 已以“HTTP”模式启用。
 
-Check the Home Assistant logs for more information.
+查看 Home Assistant 日志以获取更多信息。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Remove items by test: reject"
+title: "按测试移除条目：reject"
 function_name: "reject"
-description: "Filters a list, removing items that pass a given test. The opposite of select."
+description: "过滤列表，移除通过给定测试的条目。与 select 相反。"
 available_as:
   - filter
 category: collection
@@ -15,9 +15,9 @@ related_functions:
   - map
 ---
 
-The `reject` filter is the opposite of [`select`](/template-functions/select/). It iterates over a list and removes items that pass the given test, keeping only those that fail it.
+`reject` 过滤器与 [`select`](/template-functions/select/) 相反。它遍历列表并移除通过给定测试的条目，只保留未通过的条目。
 
-This is useful when it is easier to describe what you want to exclude rather than what you want to keep. For example, you might want to remove all zero values from a list, exclude unavailable states, or filter out empty strings. Instead of writing a complex [`select`](/template-functions/select/) with a negated condition, `reject` lets you express the exclusion directly and clearly.
+当描述想要排除的内容比描述想要保留的内容更容易时，这非常有用。例如，您可能想从列表中移除所有零值、排除不可用的状态，或过滤掉空字符串。与其编写带有取反条件的复杂 [`select`](/template-functions/select/)，`reject` 让您能够直接、清晰地表达排除逻辑。
 
 {% include template_functions/usage.md %}
 
@@ -36,26 +36,26 @@ reject(
 ) -> iterable
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list of items to filter.
+    要过滤的条目列表。
   required: true
   type: list
 args:
   description: >
-    The test name as a string, optionally followed by arguments for the test. If no test is provided, items that are truthy are removed. Common tests include `equalto`, `greaterthan`, `lessthan`, [`string`](/template-functions/string/), `number`, [`contains`](/template-functions/contains/), and [`is_number`](/template-functions/is_number/).
+    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则移除为真值（truthy）的条目。常用测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/template-functions/string/)、`number`、[`contains`](/template-functions/contains/) 和 [`is_number`](/template-functions/is_number/)。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Reject by truthiness
+## 按真值排除
 
-When no test is specified, `reject` removes items that are truthy, keeping only falsy values.
+当未指定测试时，`reject` 移除为真值（truthy）的条目，只保留假值（falsy）。
 
 {% example %}
 template: '{{ [0, 1, "", "hello", none, true] | reject | list }}'
@@ -63,7 +63,7 @@ type: list
 output: "[0, '', None]"
 {% endexample %}
 
-## Exclude specific values
+## 排除特定值
 
 {% example %}
 template: |
@@ -71,23 +71,23 @@ template: |
     ["on", "off", "unavailable", "on", "unknown"]
     | reject("equalto", "unavailable") | list
   }}
-title: Remove unavailable states
+title: 移除不可用的状态
 type: list
 output: "['on', 'off', 'on', 'unknown']"
 {% endexample %}
 
-## Good to know
+## 需要知道
 
-- Returns an iterable, not a list. Add [`| list`](/template-functions/list/) before using it with [`length`](/template-functions/length/), [`first`](/template-functions/first/), or looping twice.
-- Without a test, truthy items are removed. Zero, empty strings, and `None` are kept because they are falsy.
+- 返回的是可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 不带测试时，真值条目会被移除。零、空字符串和 `None` 会被保留，因为它们是假值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Remove zero values before averaging
+### 求平均值前移除零值
 
-Exclude zero readings that might skew an average calculation.
+排除可能使平均值计算产生偏差的零读数。
 
 {% example %}
 template: |
@@ -102,9 +102,9 @@ type: float
 output: "21.2"
 {% endexample %}
 
-### Exclude non-numeric values
+### 排除非数值
 
-Remove values that are not valid numbers before performing calculations.
+在执行计算之前移除不是有效数字的值。
 
 {% example %}
 template: |
@@ -119,9 +119,9 @@ type: list
 output: "[21.5, 19.8, 22.3]"
 {% endexample %}
 
-### Remove empty strings
+### 移除空字符串
 
-Clean up a list by removing empty or blank entries.
+通过移除空或空白条目来清理列表。
 
 {% example %}
 template: |
@@ -131,9 +131,9 @@ type: list
 output: '["kitchen", "bedroom", "hall"]'
 {% endexample %}
 
-### Exclude outlier values
+### 排除异常值
 
-Remove temperature readings that are outside a reasonable range.
+移除超出合理范围的温度读数。
 
 {% example %}
 template: |

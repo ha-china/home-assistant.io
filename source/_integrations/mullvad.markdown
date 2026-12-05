@@ -1,10 +1,10 @@
 ---
-description: Instructions on how to integrate Mullvad VPN api data into Home Assistant.
+description: 将 Mullvad VPN API 数据集成到 Home Assistant 的说明。
 ha_release: 2021.3
 ha_domain: mullvad
 ---
 
-The **Mullvad VPN** {% term integration %} uses the [Mullvad](https://mullvad.net/) VPN API to detect if your Home Assistant instance is connected to the Mullvad VPN service.
+**Mullvad VPN** {% term integration %} 集成使用 [Mullvad](https://mullvad.net/) VPN API 来检测您的 Home Assistant 实例是否已连接到 Mullvad VPN 服务。
 
 ![](/images/screenshots/mullvad_vpn_sample_sensor_connected.png)
 

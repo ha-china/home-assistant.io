@@ -1,68 +1,68 @@
 ---
-description: Instructions on how to add Mastodon posts and account statistics to Home Assistant.
+description: 关于如何将 Mastodon 发帖和账户统计添加到 Home Assistant 的说明。
 ha_release: 0.67
 ha_domain: mastodon
 ---
 
-The **Mastodon** {% term integration %} uses [Mastodon](https://joinmastodon.org/) to post status updates, get account statistics, and mute accounts.
+**Mastodon** {% term integration %} 集成（integration）使用 [Mastodon](https://joinmastodon.org/) 发布状态更新、获取账户统计信息以及静音账户。
 
-## Use cases
+## 使用场景
 
-- Posting your local weather station details to your Mastodon account.
-- Displaying a count of your followers on your Home Assistant dashboard.
-- Receiving a notification when an account you follow publishes a new status.
-- Muting accounts when you are busy or away to reduce your timeline.
+- 将本地气象站的数据发布到您的 Mastodon 账户。
+- 在 Home Assistant 仪表盘上显示您的关注者数量。
+- 当您关注的账户发布新状态时接收通知。
+- 在您忙碌或离开时静音账户，以精简您的时间线。
 
-## Setup
+## 设置
 
-Go to **Preferences** in the Mastodon web interface, then to **Development** and create a new application.
+在 Mastodon 网页界面中前往 **Preferences**（偏好设置），然后进入 **Development**（开发）并创建一个新应用。
 
-Select at a minimum the following scopes: **read:accounts**, **write:accounts**, **write:statuses**, **write:media**, and **write:mutes**.
+至少选择以下权限范围：**read:accounts**、**write:accounts**、**write:statuses**、**write:media** 和 **write:mutes**。
 
-Select **Submit** to create the application and generate the key, secret, and token required for the integration.
+选择 **Submit**（提交）以创建应用，并生成集成所需的密钥、私密密钥和令牌。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: The URL of your Mastodon instance, for example `https://mastodon.social`.
+  description: 您的 Mastodon 实例的 URL，例如 `https://mastodon.social`。
 Client key:
-  description: The client key for the application created within your Mastodon account web interface.
+  description: 在您的 Mastodon 账户网页界面中创建的应用的客户端密钥。
 Client secret:
-  description: The client secret for the application created within your Mastodon account web interface.
+  description: 在您的 Mastodon 账户网页界面中创建的应用的客户端私密密钥。
 Access token:
-  description: The access token for the application created within your Mastodon account web interface.
+  description: 在您的 Mastodon 账户网页界面中创建的应用的访问令牌。
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The integration will create the following sensors for the Mastodon account:
+该集成将为 Mastodon 账户创建以下传感器（sensor）：
 
-- **Followers**: The total number of accounts that follow this account.
-- **Following**: The total number of accounts this account follows.
-- **Posts**: The total number of posts published by the account.
-- **Last post**: When the last post was published
-- **Username**: Displays the account username and avatar, plus attributes like display name, bio, and creation date.
+- **Followers**（关注者）：关注此账户的账户总数。
+- **Following**（正在关注）：此账户关注的账户总数。
+- **Posts**（帖子）：该账户发布的帖子总数。
+- **Last post**（最后发帖）：最后一条帖子发布的时间
+- **Username**（用户名）：显示账户用户名和头像，以及显示名称、简介和创建日期等属性。
 
-Sensors are updated once an hour.
+传感器每小时更新一次。
 
-## Binary sensors
+## 二进制传感器
 
-- **Bot**: Indicates whether the account performs automated actions, is not actively monitored, or identifies as a bot.
-- **Discoverable**: Indicates whether the account is discoverable. Public posts and the profile may be featured or recommended across Mastodon.
-- **Indexable**: Indicates whether public posts may appear in search results on Mastodon.
-- **Limited**: Indicates whether the account has been [limited](https://docs.joinmastodon.org/admin/moderation/#limit-user) by moderators. Limited accounts are hidden from users on the instance, and their content is not publicly visible.
-- **Moved**: Indicates that the account is inactive because the user has moved to a new account.
-- **Suspended**: Indicates whether the account has been suspended.
-- **Memorial**: Indicates whether the account is marked as a memorial.
+- **Bot**（机器人）：表示该账户是否执行自动化操作、是否无人主动监控，或是否标识为机器人。
+- **Discoverable**（可发现）：表示该账户是否可被发现。公开帖子和个人资料可能会在 Mastodon 全站被推荐或精选。
+- **Indexable**（可索引）：表示公开帖子是否会出现在 Mastodon 的搜索结果中。
+- **Limited**（受限）：表示该账户是否已被管理员[限制](https://docs.joinmastodon.org/admin/moderation/#limit-user)。受限账户对该实例上的用户隐藏，其内容不对外公开。
+- **Moved**（已迁移）：表示该账户处于非活动状态，因为用户已迁移到新账户。
+- **Suspended**（已停用）：表示该账户是否已被停用。
+- **Memorial**（纪念账户）：表示该账户是否被标记为纪念账户。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-{% details "Example status post action" %}
+{% details "发布状态动作示例" %}
 
-Example post action that will post a status using your account's default visibility:
+使用您账户的默认可见性发布状态的动作示例：
 
 ```yaml
 - action: mastodon.post
@@ -73,9 +73,9 @@ Example post action that will post a status using your account's default visibil
 
 {% enddetails %}
 
-{% details "Example private post action" %}
+{% details "私密发帖动作示例" %}
 
-This will post a status to Mastodon, but visibility is marked as `private` so only followers will see it.
+这会向 Mastodon 发布一条状态，但可见性标记为 `private`，因此只有关注者才能看到它。
 
 ```yaml
 - action: mastodon.post
@@ -87,9 +87,9 @@ This will post a status to Mastodon, but visibility is marked as `private` so on
 
 {% enddetails %}
 
-{% details "Example status post action avoiding recent duplication" %}
+{% details "避免近期重复发布的状态发帖动作示例" %}
 
-Example post action that will post a status, but ensure that the same status is not posted more than once within one hour. This check is performed by your Mastodon instance.
+发布状态的动作示例，但确保同一状态在一小时内不会被发布多次。此检查由您的 Mastodon 实例执行。
 
 ```yaml
 actions:
@@ -104,9 +104,9 @@ actions:
 
 {% enddetails %}
 
-{% details "Example media post action" %}
+{% details "媒体发帖动作示例" %}
 
-This will post a status to Mastodon that includes an image.
+这会向 Mastodon 发布一条包含图片的状态。
 
 ```yaml
 - action: mastodon.post
@@ -118,9 +118,9 @@ This will post a status to Mastodon that includes an image.
 
 {% enddetails %}
 
-{% details "Example post with media and a content warning that will not be visible in the public timeline" %}
+{% details "包含媒体和内容警告、且不会出现在公开时间线中的发帖示例" %}
 
-This will post a status to Mastodon that includes an image, with a description, a content warning, and a visibility of `unlisted`, so it doesn't show in the public timeline.
+这会向 Mastodon 发布一条包含图片的状态，带有描述、内容警告，且可见性为 `unlisted`，因此不会显示在公开时间线中。
 
 ```yaml
 - action: mastodon.post
@@ -135,9 +135,9 @@ This will post a status to Mastodon that includes an image, with a description, 
 
 {% enddetails %}
 
-{% details "Example of muting an account you follow while you are on holiday" %}
+{% details "度假期间静音您所关注账户的示例" %}
 
-This automation will look for an event in your calendar and mute the specified account while the event is active, and unmute at the end of the event.
+此自动化（automation）会查找您日历中的事件，并在事件进行期间静音指定账户，在事件结束后取消静音。
 
 ```yaml
 alias: Mastodon mute example
@@ -175,32 +175,32 @@ actions:
 
 {% enddetails %}
 
-For more on how to use notifications in your automations, please see the [getting started with automation page](/getting-started/automation/).
+有关如何在自动化中使用通知的更多信息，请参阅[自动化入门页面](/getting-started/automation/)。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide functionality to get the stream, favorite, bookmark, or boost posts of that account.
+该集成不提供获取该账户的时间线、收藏、书签或转推帖子的功能。
 
-Mastodon account details only show the date of the last status you posted, not the time. If you use the `mastodon.get_account` action to monitor new posts, you should instead watch the `statuses_count` field in the action response for changes.
+Mastodon 账户详情仅显示您最后发布状态的日期，而不显示时间。如果您使用 `mastodon.get_account` 动作来监控新帖子，则应改为关注动作响应中的 `statuses_count` 字段的变化。
 
-## Troubleshooting
+## 故障排除
 
-### Unable to use actions
+### 无法使用动作
 
-#### Symptom: “Errors appear in the log when using an action”
+#### 症状：“使用动作时日志中出现错误”
 
-When using actions errors relating to permissions are shown in the logs.
+使用动作时，日志中会显示与权限相关的错误。
 
-#### Description
+#### 描述
 
-Actions require specific permissions within your Mastodon account to read or write data.
+动作需要您的 Mastodon 账户中的特定权限才能读取或写入数据。
 
-#### Resolution
+#### 解决方法
 
-Ensure that you have set these appropriately within your Mastodon account, please see the [setup instructions](#setup).
+请确保您已在 Mastodon 账户中正确设置这些权限，请参阅[设置说明](#setup)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, once the integration is removed you can remove the application registration (assuming it was only used by this integration) from your Mastodon account by going to **Preferences** in the Mastodon web interface, then to **Development** and deleting the application you created for Home Assistant.
+此集成遵循标准的集成移除流程。移除集成后，您可以从 Mastodon 账户中移除应用注册（假设它仅被此集成使用）：在 Mastodon 网页界面中前往 **Preferences**（偏好设置），然后进入 **Development**（开发），并删除您为 Home Assistant 创建的应用。
 
 {% include integrations/remove_device_service.md %}

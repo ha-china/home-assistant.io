@@ -1,49 +1,49 @@
 ---
-description: Instructions on how to integrate live streams within Home Assistant.
+description: 关于如何在 Home Assistant 中集成实时直播流的说明。
 ha_release: '0.90'
 ha_domain: stream
 ---
 
-The **Stream** {% term integration %} provides a way to proxy live streams through Home Assistant. Most users should not need to configure anything or interface with the integration directly since it is an internal integration used by the [camera integration](/integrations/camera).
+**Stream** {% term integration %} 提供了一种通过 Home Assistant 代理实时直播流的方式。大多数用户无需进行任何配置，也无需直接与该集成（integration）交互，因为它是[摄像头集成](/integrations/camera)所使用的内部集成。
 
-## Configuration
+## 配置
 
-The `stream` integration is automatically loaded by `default_config` and enabled by camera platforms that support it. If `default_config` is used, no separate {% term "`configuration.yaml`" %} entry is necessary. If `default_config` is **not** used, add the `stream` integration to {% term "`configuration.yaml`" %} to enable it.
+`stream` 集成会由 `default_config` 自动加载，并由支持它的摄像头平台启用。如果使用了 `default_config`，则无需在 {% term "`configuration.yaml`" %} 中单独添加条目。如果**没有**使用 `default_config`，请将 `stream` 集成添加到 {% term "`configuration.yaml`" %} 中以启用它。
 
-Example configuration:
+配置示例：
 
 ```yaml
 # Enables the stream integration when not using the default configuration
 stream:
 ```
 
-Some extra options can be configured. If specified, these options will be used whenever the stream integration is loaded.
+还可以配置一些额外的选项。如果指定了这些选项，那么在加载 stream 集成时将会使用它们。
 
 {% configuration %}
 ll_hls:
-  description: Allows disabling Low Latency HLS (LL-HLS)
+  description: 允许禁用低延迟 HLS（LL-HLS）
   required: false
   type: boolean
   default: true
 segment_duration:
-  description: The duration of each HLS segment, in seconds (between 2 and 10)
+  description: 每个 HLS 分段的时长，单位为秒（介于 2 到 10 之间）
   type: float
   required: false
   default: 6
 part_duration:
-  description: The duration of each part within a segment, in seconds (between 0.2 and 1.5)
+  description: 分段内每个部分的时长，单位为秒（介于 0.2 到 1.5 之间）
   type: float
   required: false
   default: 1
 {% endconfiguration %}
 
-## LL-HLS - Low Latency HLS
+## LL-HLS - 低延迟 HLS
 
-LL-HLS reduces the start time and delay for a stream, but it has strict timing and network requirements and opens additional browser connections. To avoid running into browser limits it is strongly recommended to use an HTTP/2 proxy (e.g., NGINX or haproxy) to take advantage of request pipelining. LL-HLS is enabled by default, but when not using HTTP/2, the Home Assistant frontend will revert back to regular HLS if too many streams are open.
+LL-HLS 可以减少直播流的启动时间和延迟，但它对时序和网络有严格要求，并且会打开额外的浏览器连接。为避免触及浏览器限制，强烈建议使用 HTTP/2 代理（例如 NGINX 或 haproxy）以利用请求流水线（request pipelining）。LL-HLS 默认启用，但在不使用 HTTP/2 的情况下，如果打开的直播流过多，Home Assistant 前端将回退到普通 HLS。
 
-You can further adjust LL-HLS settings in {% term "`configuration.yaml`" %} as it may perform better or worse with different values depending on your network setup, cameras, or whether they are local or cloud.
+您可以在 {% term "`configuration.yaml`" %} 中进一步调整 LL-HLS 设置，因为根据您的网络环境、摄像头，或者它们是本地还是云端，不同的取值可能会带来更好或更差的表现。
 
-Example configuration:
+配置示例：
 
 ```yaml
 # Example LL-HLS configuration.yaml entry.
@@ -54,12 +54,12 @@ stream:
 ```
 
 
-## Technical details
+## 技术细节
 
-The integration currently supports proxying H.264 and H.265 source streams to the HLS (and LL-HLS) protocol.
+该集成目前支持将 H.264 和 H.265 源直播流代理为 HLS（以及 LL-HLS）协议。
 
-Note that while H.265 works on Android and iOS, it does not work in many browsers. This is a browser limitation and not a Home Assistant issue. Safari has native H.265 support, and H.265 also works in Edge on Windows when "HEVC Video Extensions" is installed. Chrome versions >= 104 may also work when started with the `--enable-features=PlatformHEVCDecoderSupport` option.
+请注意，虽然 H.265 可以在 Android 和 iOS 上工作，但在许多浏览器中无法使用。这是浏览器的限制，而不是 Home Assistant 的问题。Safari 原生支持 H.265，在安装了“HEVC Video Extensions”后，Windows 上的 Edge 浏览器也支持 H.265。Chrome 版本 >= 104 在使用 `--enable-features=PlatformHEVCDecoderSupport` 选项启动时也可能支持。
 
-For testing HEVC browser support, use the ["Unprefixed tests" from caniuse.com](https://tests.caniuse.com/?feat=hevc) or the [hls.js demo app with an HEVC HLS stream](https://hls-js.netlify.app/demo/?src=https%3A%2F%2Fbitmovin-a.akamaihd.net%2Fcontent%2Fdataset%2Fmulti-codec%2Fhevc%2Fstream_fmp4.m3u8). The videos there should play if your browser supports H.265. Do not rely on the [https://www.caniuse.com](https://www.caniuse.com) charts or the [https://html5test.com](https://html5test.com) site. They are inaccurate.
+要测试浏览器的 HEVC 支持，请使用 [caniuse.com 的“Unprefixed tests”](https://tests.caniuse.com/?feat=hevc) 或[带有 HEVC HLS 流的 hls.js 演示应用](https://hls-js.netlify.app/demo/?src=https%3A%2F%2Fbitmovin-a.akamaihd.net%2Fcontent%2Fdataset%2Fmulti-codec%2Fhevc%2Fstream_fmp4.m3u8)。如果您的浏览器支持 H.265，那里的视频应该可以播放。不要依赖 [https://www.caniuse.com](https://www.caniuse.com) 的图表或 [https://html5test.com](https://html5test.com) 网站，它们并不准确。
 
-The `stream` integration supports AAC and MP3 audio. PCM codecs (e.g. G.711/G.723/G.726/G.729) are not supported.
+`stream` 集成支持 AAC 和 MP3 音频。不支持 PCM 编解码器（例如 G.711/G.723/G.726/G.729）。

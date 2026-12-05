@@ -1,7 +1,7 @@
 ---
-title: "Sort a dictionary: dictsort"
+title: "对字典排序：dictsort"
 function_name: "dictsort"
-description: "Sorts a dictionary by its keys or values, returning a list of key/value pairs."
+description: "按字典的键或值对字典排序，返回键/值对列表。"
 available_as:
   - filter
 category: collection
@@ -14,9 +14,9 @@ related_functions:
   - groupby
 ---
 
-The `dictsort` filter sorts a dictionary and returns a list of `(key, value)` tuples in the sorted order. By default, it sorts by key in ascending order, but you can sort by value instead, control case sensitivity, and reverse the sort direction.
+`dictsort` 过滤器对字典进行排序，并按排序后的顺序返回 `(key, value)` 元组的列表。默认情况下，它按键以升序排序，但你也可以改为按值排序、控制大小写敏感性，以及反转排序方向。
 
-This is useful when you want to display or process dictionary data in a predictable order. For example, you might have a dictionary of {% term entity %} attributes and want to display them sorted alphabetically by name, or you might want to sort a mapping of room names to temperatures so the warmest room appears first.
+当你希望以可预测的顺序显示或处理字典数据时，这很有用。例如，你可能有一个由 {% term entity %} 属性组成的字典，想按名称的字母顺序显示它们；或者你可能想对一个房间名称到温度的映射进行排序，让最暖的房间排在最前面。
 
 {% include template_functions/usage.md %}
 
@@ -37,39 +37,39 @@ dictsort(
 ) -> list[tuple]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The dictionary to sort.
+    要排序的字典。
   required: true
   type: map
 case_sensitive:
   description: >
-    Whether the sort should be case-sensitive. Defaults to `false`, meaning uppercase and lowercase letters are treated as equal.
+    排序是否应区分大小写。默认为 `false`，即大写和小写字母被视为相同。
   required: false
   default: "false"
   type: boolean
 by:
   description: >
-    Whether to sort by `key` or `value`. Defaults to `key`.
+    是按 `key` 还是按 `value` 排序。默认为 `key`。
   required: false
   default: '"key"'
   type: string
 reverse:
   description: >
-    If `true`, sorts in descending order. Defaults to `false`.
+    如果为 `true`，则按降序排序。默认为 `false`。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Sort by value
+## 按值排序
 
-Sort dictionary entries by their values instead of keys.
+按字典条目的值而不是键进行排序。
 
 {% example %}
 template: |
@@ -81,9 +81,9 @@ type: list
 output: "[('bedroom', 19.8), ('living_room', 21.3), ('kitchen', 22.5)]"
 {% endexample %}
 
-## Reverse sort order
+## 反转排序顺序
 
-Sort in descending order to see the highest values first.
+按降序排序，以便先看到最高的值。
 
 {% example %}
 template: |
@@ -95,19 +95,19 @@ type: list
 output: "[('kitchen', 22.5), ('living_room', 21.3), ('bedroom', 19.8)]"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Returns a list of `(key, value)` tuples, not a dictionary. Access items with `result[0][0]` for the first key.
-- Case-insensitive by default, which differs from [`sort`](/template-functions/sort/). Pass `case_sensitive=true` to match exact case.
-- Sorting mixed-type values (strings and numbers together) raises an error.
+- 返回的是 `(key, value)` 元组的列表，而不是字典。使用 `result[0][0]` 访问第一个键。
+- 默认不区分大小写，这与 [`sort`](/template-functions/sort/) 不同。传入 `case_sensitive=true` 以匹配精确大小写。
+- 对混合类型的值（字符串和数字混在一起）排序会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display sorted entity attributes
+### 显示排序后的实体属性
 
-Sort and display all attributes of a sensor in alphabetical order.
+按字母顺序排序并显示传感器的所有属性。
 
 {% example %}
 template: |
@@ -121,9 +121,9 @@ output: |
   wind_speed: 12
 {% endexample %}
 
-### Find the warmest room
+### 查找最暖的房间
 
-Sort a temperature mapping by value in descending order and pick the first entry.
+按值降序对温度映射排序，并选取第一条条目。
 
 {% example %}
 template: |

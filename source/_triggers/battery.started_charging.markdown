@@ -1,48 +1,48 @@
 ---
-title: "Battery started charging"
+title: "电池开始充电"
 trigger: battery.started_charging
 domain: battery
-description: "Triggers when one or more batteries start charging."
+description: "当一个或多个电池开始充电时触发。"
 related_triggers:
   - battery.stopped_charging
   - battery.level_changed
   - battery.level_crossed_threshold
 ---
 
-The **Battery started charging** trigger fires when a battery-powered device transitions from not charging to actively charging. A device starts charging when it is connected to a power source, such as a charger, dock, or USB cable. Use this trigger to confirm when a device is plugged in, kick off automations that should run while a device charges, or log charging sessions over time.
+**电池开始充电**触发器（trigger）在电池供电的设备从非充电状态转变为正在充电状态时触发。当设备连接到电源（例如充电器、底座或 USB 线）时，即开始充电。使用此触发器可以确认设备何时已插入电源、启动应在设备充电期间运行的自动化（automation），或随时间记录充电会话。
 
 {% include triggers/ui_header.md %}
 
-To use **Battery started charging** in an automation:
+要在自动化中使用**电池开始充电**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your device is in (like your bedroom or office). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Battery started charging**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple devices are targeted.
-7. Under **For at least**, set how long the device must be actively charging before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择设备所在的区域（area）（例如卧室或办公室）。你也可以选择设备、特定实体（entity）或标签。
+5. 从该目标显示的触发器中，选择**电池开始充电**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个设备作为目标时触发器的行为。
+7. 在**至少持续**下，设置设备必须持续充电多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple devices are targeted, controls when the trigger fires:
+    当多个设备作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted device starts charging.
-    - **First**: fires only on the first device that starts charging.
-    - **All**: fires only after every targeted device starts charging.
+    - **每个**（默认）：任何目标设备开始充电时都会触发。
+    - **第一个**：仅在第一台开始充电的设备上触发。
+    - **全部**：仅在所有目标设备都开始充电后触发。
   required: false
   default: Each
 For at least:
-  description: How long the device must be actively charging before the trigger fires. Default is `0` (fires immediately).
+  description: 设备必须持续充电多长时间后触发器才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Battery started charging** is referred to as `battery.started_charging`. A basic example looks like this:
+在 YAML 中，**电池开始充电**表示为 `battery.started_charging`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,24 +51,24 @@ trigger: |
     entity_id: binary_sensor.phone_battery_charging
 {% endexample %}
 
-This fires every time `binary_sensor.phone_battery_charging` starts charging.
+每当 `binary_sensor.phone_battery_charging` 开始充电时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple devices are targeted, controls when the trigger fires:
+    当多个设备作为目标时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted device starts charging.
-    - `first`: fires only on the first device that starts charging.
-    - `all`: fires only after every targeted device starts charging.
+    - `each`（默认）：任何目标设备开始充电时都会触发。
+    - `first`：仅在第一台开始充电的设备上触发。
+    - `all`：仅在所有目标设备都开始充电后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the device must be actively charging before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:01:00` fires only after the device has been charging for 1 minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    设备必须持续充电多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:01:00` 表示仅在设备已充电 1 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -78,26 +78,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a binary sensor with the battery charging device class.
-- **Battery started charging** fires only when a device transitions from not charging to actively charging. If a device is already charging when Home Assistant starts, the trigger does not fire.
-- To react when a device stops charging, use [Battery stopped charging](/triggers/battery.stopped_charging/).
-- To fire when the battery level crosses a specific percentage, use [Battery level crossed threshold](/triggers/battery.level_crossed_threshold/) instead.
+- 使用带有电池充电设备类别（device class）的二进制传感器（binary sensor）。
+- **电池开始充电**仅在设备从非充电状态转变为正在充电状态时触发。如果设备在 Home Assistant 启动时已经在充电，则触发器不会触发。
+- 要在设备停止充电时做出反应，请使用[电池停止充电](/triggers/battery.stopped_charging/)。
+- 要在电池电量越过特定百分比时触发，请改用[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when a phone starts charging
+### 自动化：手机开始充电时通知
 
-When you plug in your phone at night, this automation confirms it is connected before you fall asleep.
+当你晚上插上手机充电时，此自动化会在你入睡之前确认手机已连接电源。
 
-- **Trigger**: Battery started charging
-  - **Target**: Phone battery entity
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：电池开始充电
+  - **目标**：手机电池实体
+  - **触发条件**：每个
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a charging confirmation notification" %}
 

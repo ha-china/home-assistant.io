@@ -1,39 +1,39 @@
 ---
-title: "Light is on"
+title: "灯已打开"
 condition: light.is_on
 domain: light
-description: "Tests if one or more lights are on."
+description: "测试一个或多个灯当前是否已打开。"
 related_conditions:
   - light.is_off
   - light.is_brightness
 ---
 
-The **Light is on** condition passes when a light {% term entity %} is currently on. Use it to gate an automation so it only runs when a specific light (or every targeted light) is already lit.
+当灯的{% term entity %}（实体）当前处于打开状态时，**灯已打开**条件通过。使用它可以限制自动化，使其仅在特定灯（或所有目标灯）已经点亮时才运行。
 
-When you target more than one light, the condition's **behavior** option controls how the check combines results. You can require any targeted light to be on, or demand that all of them are.
+当您以多个灯为目标时，条件的**行为**选项控制检查结果如何组合。您可以要求任意一个目标灯已打开，或要求所有灯都已打开。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Light is on**.
-5. Under **Targets**, select the light entity, an area, a floor, or a label.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple lights are targeted.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**灯已打开**。
+5. 在**目标**下，选择灯实体、区域、楼层或标签。
+6. 在**条件通过条件**下，选择**任意**或**全部**，以控制以多个灯为目标时检查的行为。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lights are targeted, controls how results combine. Pick **Any** to pass if at least one targeted light is on, or **All** to pass only when every targeted light is on.
+  description: 当以多个灯为目标时，控制结果如何组合。选择**任意**表示只要至少一个目标灯已打开即通过，或选择**全部**表示只有所有目标灯都已打开才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `light.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `light.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -42,14 +42,14 @@ condition: |
     entity_id: light.living_room
 {% endexample %}
 
-This passes when the living room light is currently on.
+当客厅灯当前已打开时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lights are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个灯为目标时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
@@ -57,25 +57,25 @@ behavior:
 
 {% include conditions/targets.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="lights" %}
-- To gate an automation on a light being off instead, use [Light is off](/conditions/light.is_off/).
-- Pair with [Light brightness](/conditions/light.is_brightness/) when you also want to check whether the light's brightness meets a threshold.
+- 若要改为在灯关闭时限制自动化，请使用[灯已关闭](/conditions/light.is_off/)。
+- 如果还想检查灯的亮度是否达到某个阈值，请配合[灯亮度](/conditions/light.is_brightness/)使用。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only announce the doorbell if the living room is lit
+### 自动化：仅在客厅已点亮时播报门铃
 
-When the doorbell rings, only announce it through the living room speaker if the living room light is already on. Keeps the house quiet when the room is empty.
+当门铃响起时，仅在客厅灯已打开的情况下通过客厅音箱播报。房间无人时保持家中安静。
 
-- **Trigger**: State changed: Doorbell button pressed
-- **Condition**: Light is on
-- **Target**: Living room light
-- **Condition passes if**: Any
-- **Action**: Play media
+- **触发器**：状态改变：门铃按钮被按下
+- **条件**：灯已打开
+- **目标**：客厅灯
+- **条件通过条件**：任意
+- **动作**：播放媒体
 
 {% details "YAML example for a doorbell announcement gated on lights" %}
 

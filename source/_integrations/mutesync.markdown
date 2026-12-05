@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate the mütesync button with Home Assistant.
+description: 将 mütesync 按钮与 Home Assistant 集成的说明。
 ha_release: 2021.5
 ha_domain: mutesync
 ---
 
 {% important %}
 
-The **mutesync** desktop app that this integration depends on was [discontinued on 16 November 2024](https://mutesync.com/download). mütesync has since been acquired by MuteMe, and MuteSync devices are now supported through the MuteMe software, which does not expose a compatible API.
+此集成所依赖的 **mutesync** 桌面应用已于 [2024 年 11 月 16 日停止服务](https://mutesync.com/download)。mütesync 此后被 MuteMe 收购，MuteSync 设备现在通过 MuteMe 软件获得支持，但该软件不再提供兼容的 API。
 
-Because of this, new setups of this integration are no longer possible. Existing installations that rely on the mütesync desktop app may continue to work for a while, but will stop working once you migrate to the MuteMe software.
+因此，已无法再新建此集成的配置。依赖 mütesync 桌面应用的现有安装可能仍能继续工作一段时间，但一旦您迁移到 MuteMe 软件，它们将停止工作。
 
 {% endimportant %}
 
-The **mutesync** {% term integration %} for Home Assistant connects to the [mütesync virtual button](https://mutesync.com/). The mütesync tray app pairs with popular video conferencing tools such as Zoom, Google Meet, Discord, and Teams.
+Home Assistant 的 **mutesync** {% term integration %}（集成）连接到 [mütesync 虚拟按钮](https://mutesync.com/)。mütesync 托盘应用可与 Zoom、Google Meet、Discord 和 Teams 等流行的视频会议工具配对。
 
-With this integration, Home Assistant can track when you're in a meeting and whether your microphone is muted.
+通过此集成，Home Assistant 可以跟踪您是否正在开会以及麦克风是否静音。
 
-There is currently support for the following platforms within Home Assistant:
+目前 Home Assistant 支持以下平台：
 
-- Binary sensor: microphone muted/unmuted and meeting live/not-live
+- 二进制传感器（binary sensor）：麦克风静音/取消静音，以及会议进行中/未进行
 
 {% include integrations/config_flow.md %}
 
-When setting up the integration, the UI will ask for the **Host**. This is the hostname or IP address of the machine you run mütesync on, most likely your desktop computer.
+在设置集成时，界面会要求输入 **Host**（主机）。这是运行 mütesync 的机器的主机名或 IP 地址，很可能是您的台式电脑。

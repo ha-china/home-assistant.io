@@ -1,40 +1,40 @@
 ---
-title: "Reconnect wireless client"
+title: "重新连接无线客户端"
 action: tplink_omada.reconnect_client
 domain: tplink_omada
-description: "Forces a wireless client to reconnect to the Omada network."
+description: "强制无线客户端重新连接到 Omada 网络。"
 ---
 
-The **TP-Link Omada: Reconnect wireless client** action forces a Wi-Fi client to reconnect to your Omada network. This is useful when a client has a troublesome connection that needs to be reset.
+**TP-Link Omada: 重新连接无线客户端** 动作会强制 Wi-Fi 客户端重新连接到您的 Omada 网络。当客户端的连接出现问题需要重置时，此操作非常有用。
 
-This action does not target an entity. Instead, you select which Omada controller to use and provide the MAC address of the client you want to reconnect.
+此动作不针对实体（entity）。相反，您需要选择要使用的 Omada 控制器，并提供要重新连接的客户端的 MAC 地址。
 
 {% include actions/ui_header.md %}
 
-To reconnect a wireless client from an automation or a script:
+要从自动化（automation）或脚本（script）中重新连接无线客户端：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **TP-Link Omada: Reconnect wireless client**.
-6. Enter the **MAC address** of the client you want to reconnect. If you have more than one Omada controller, also select the **Omada controller** to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **TP-Link Omada: 重新连接无线客户端**。
+6. 输入要重新连接的客户端的 **MAC 地址**。如果您有多个 Omada 控制器，还需选择要使用的 **Omada 控制器**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Omada controller:
-  description: The Omada integration the wireless client is connected to. If you have a single controller, you can leave this empty.
+  description: 无线客户端所连接的 Omada 集成（integration）。如果您只有一个控制器，可以将此项留空。
   required: false
 MAC address:
-  description: The MAC address of the wireless client to reconnect.
+  description: 要重新连接的无线客户端的 MAC 地址。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tplink_omada.reconnect_client`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tplink_omada.reconnect_client`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,19 +43,19 @@ action: |
     mac: "01:23:45:67:89:AB"
 {% endexample %}
 
-This forces the client with the given MAC address to reconnect to the network.
+这会强制具有给定 MAC 地址的客户端重新连接到网络。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Omada integration the wireless client is connected to. If you
-    have a single controller, you can leave this out.
+    无线客户端所连接的 Omada 集成。如果您
+    只有一个控制器，可以省略此项。
   required: false
   type: string
 mac:
-  description: The MAC address of the wireless client to reconnect.
+  description: 要重新连接的无线客户端的 MAC 地址。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -64,18 +64,18 @@ mac:
 
 {% include actions/more_examples.md %}
 
-### Automation: Reconnect a device when it goes unavailable
+### 自动化：设备不可用时重新连接
 
-This automation forces a wireless client to reconnect to your Omada network whenever a device that depends on it becomes unavailable for a few minutes, which can recover a stuck Wi-Fi connection.
+此自动化会在依赖某无线客户端的设备不可用几分钟后，强制该无线客户端重新连接到您的 Omada 网络，从而恢复卡住的 Wi-Fi 连接。
 
-- **Trigger**: State changed
-  - **Entity**: Garage sensor signal sensor
-  - **To**: Unavailable
-  - **For at least**: `00:05:00`
-- **Action**: TP-Link Omada: Reconnect wireless client
-  - **MAC address**: the client's MAC address
+- **触发器**：状态改变
+  - **实体**：车库传感器信号传感器
+  - **到**：不可用
+  - **至少持续**：`00:05:00`
+- **动作**：TP-Link Omada: 重新连接无线客户端
+  - **MAC 地址**：客户端的 MAC 地址
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

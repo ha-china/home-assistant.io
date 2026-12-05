@@ -1,7 +1,7 @@
 ---
-title: "Truncate text to a length: truncate"
+title: "将文本截断到指定长度：truncate"
 function_name: "truncate"
-description: "Truncates a string to a given length, appending an ellipsis if it was shortened."
+description: "将字符串截断到给定长度，如果字符串被缩短则追加省略号。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - trim
 ---
 
-The `truncate` filter shortens a string to a specified maximum length and appends an end marker (by default `...`) if the string was truncated. By default, it tries to break at a word boundary so words are not cut in half.
-This is useful when you need to limit the length of text for display in notifications, dashboard cards, or other contexts with limited space. For example, a {% term sensor %} that provides a long description or error message can be truncated to a manageable length so it does not overflow your display.
+`truncate` 过滤器将字符串缩短到指定的最大长度，如果字符串被截断，则追加一个结尾标记（默认为 `...`）。默认情况下，它会尽量在单词边界处断开，以免单词被切成两半。
+当您需要限制文本长度以便在通知、仪表盘卡片或其他空间有限的场景中显示时，这非常有用。例如，提供长描述或错误信息的 {% term sensor %}（传感器）可以被截断到可管理的长度，以免超出显示范围。
 
 {% include template_functions/usage.md %}
 
@@ -36,77 +36,77 @@ truncate(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to truncate.
+    要截断的字符串。
   required: true
   type: string
 length:
   description: >
-    The maximum length of the output string, including the end marker. Defaults to `255`.
+    输出字符串的最大长度，包括结尾标记。默认为 `255`。
   required: false
   default: "255"
   type: integer
 killwords:
   description: >
-    If `true`, words may be cut in half at the exact length. If `false` (the default), the string is truncated at the last word boundary before the length limit.
+    如果为 `true`，单词可能会在精确长度处被切成两半。如果为 `false`（默认值），字符串会在长度限制之前的最后一个单词边界处截断。
   required: false
   default: "false"
   type: boolean
 end:
   description: >
-    The string to append when the text is truncated. Defaults to `...`.
+    文本被截断时追加的字符串。默认为 `...`。
   required: false
   default: '"..."'
   type: string
 leeway:
   description: >
-    If the string is only this many characters longer than the length, it is not truncated. Defaults to `5`.
+    如果字符串仅比长度限制长出这么多字符，则不会被截断。默认为 `5`。
   required: false
   default: "5"
   type: integer
 {% endfunction_parameters %}
 
-## Cutting at exact length
+## 在精确长度处截断
 
-Set `killwords` to `true` to truncate at the exact character position, even if it is in the middle of a word.
+将 `killwords` 设置为 `true`，即可在精确的字符位置截断，即使该位置位于单词中间。
 
 {% example %}
 template: '{{ "Hello beautiful world" | truncate(12, true) }}'
-title: Cut at exact length
+title: 在精确长度处截断
 type: string
 output: "Hello bea..."
 {% endexample %}
 
-## Custom end marker
+## 自定义结尾标记
 
-Use a different end marker instead of the default ellipsis.
+使用不同的结尾标记代替默认的省略号。
 
 {% example %}
 template: |
   {{ "A very long status message here" | truncate(20, end=" [more]") }}
-title: Custom end marker
+title: 自定义结尾标记
 type: string
 output: "A very long [more]"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- The `length` limit includes the end marker. Truncating to 20 characters with the default `...` gives you 17 characters of text plus the three-dot ending.
-- Strings within `leeway` characters of the limit are returned unchanged. Set `leeway=0` if you want a strict cutoff every time.
+- `length` 限制包含结尾标记。使用默认的 `...` 截断到 20 个字符时，您将得到 17 个字符的文本加上三个点的结尾。
+- 距离限制在 `leeway` 个字符以内的字符串将原样返回。如果您希望每次都严格截断，请设置 `leeway=0`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Shorten a notification message
+### 缩短通知消息
 
-Truncate a long sensor message so it fits in a mobile notification.
+截断较长的传感器消息，使其适合移动通知显示。
 
 {% example %}
 template: '{{ states("sensor.error_log") | truncate(80) }}'

@@ -1,67 +1,67 @@
 ---
-description: Instructions on how to integrate OSO Energy devices with Home Assistant.
+description: 有关如何将 OSO Energy 设备与 Home Assistant 集成的说明。
 ha_release: '2024.1'
 ha_domain: osoenergy
 ---
 
-The **OSO Energy** {% term integration %} for Home Assistant allows you to interact with supported devices and services offered by [OSO Energy](https://www.osoenergy.no)
+Home Assistant 的 **OSO Energy** {% term integration %} 允许您与 [OSO Energy](https://www.osoenergy.no) 提供的受支持设备和服务进行交互。
 
-This OSO Energy integration uses a subscription key, which a user can create for his account on the [OSO Energy website](https://portal.osoenergy.no/), to configure it within Home Assistant. Once configured Home Assistant will detect and add all OSO Energy devices.
+此 OSO Energy 集成使用订阅密钥进行配置，用户可以在 [OSO Energy 网站](https://portal.osoenergy.no/)上为自己的账户创建该密钥，然后在 Home Assistant 中进行配置。配置完成后，Home Assistant 将检测并添加所有 OSO Energy 设备。
 
 {% include integrations/config_flow.md %}
 
 {% include integrations/actions.md %}
 
-## Binary sensors
+## 二进制传感器
 
-The **OSO Energy** integration exposes OSO Energy data as a binary sensor. It provides the following binary sensors:
+**OSO Energy** 集成将 OSO Energy 数据以二进制传感器（binary sensor）的形式呈现。它提供以下二进制传感器：
 
-- Extra energy
-  - Indication if the water heater is currently in an extra energy/high demand state.
-- Power save
-  - Indication if the water heater is currently in a power save/sleep mode state.
-- Heating
-  - Indication if the water heater is currently heating the water.
+- 额外能量（Extra energy）
+  - 指示热水器当前是否处于额外能量/高需求状态。
+- 节能（Power save）
+  - 指示热水器当前是否处于节能/睡眠模式状态。
+- 加热（Heating）
+  - 指示热水器当前是否正在加热水。
 
-## Sensors
+## 传感器
 
-The **OSO Energy** integration exposes OSO Energy data as a sensor. It provides the following sensors:
+**OSO Energy** 集成将 OSO Energy 数据以传感器（sensor）的形式呈现。它提供以下传感器：
 
-- Heater Mode for water heaters.
-  - Indication of the current heater mode on the device.
-- Optimization Mode for water heaters.
-  - Indication of the way heating is managed by the device according to external factors. For example, electricity prices.
-- Power load (kW) for water heaters.
-  - Indication of the current power load of the water heater - how much energy is currently drawn out of the electricity grid.
-- Tapping capacity (kWh) for water heaters.
-  - Indication for quantity of energy that is stored and available for use at the moment - the current kWh equivalent capacity of the water heater.
-- Capacity mixed water at 40°C (L) for water heaters.
-  - Indication of the current quantity of water that can be drained out after mixing the water in the heater with the inlet tap water to produce water at 40°C.
-- V40 Min (L) for water heaters.
-  - The current minimum allowed quantity of mixed water at 40°C. When the current capacity drops below this threshold, the heater will turn on as a feature to guard against cold water.
-- Minimum Level of V40 Min (L) for water heaters.
-  - The lower boundary of the V40 Min sensor that can be achieved during normal operation of the water heater. Can vary depending on the type of the heater.
-- Maximum Level of V40 Min (L) for water heaters.
-  - The upper boundary of the V40 Min sensor that can be achieved during normal operation of the water heater. Can vary depending on the type of the heater.
-- Temperature top
-  - The current measured temperature of the water from the top sensor of the water heater.
-- Temperature middle
-  - The current measured temperature of the water from the middle sensor of the water heater.
-- Temperature bottom
-  - The current measured temperature of the water from the bottom segment of the water heater.
-- Temperature one
-  - The current measured temperature of the water from the one wire sensor of the water heater.
+- 热水器加热模式（Heater Mode）。
+  - 指示设备当前的加热模式。
+- 热水器优化模式（Optimization Mode）。
+  - 指示设备根据外部因素（例如电价）管理加热的方式。
+- 热水器功率负载（kW）（Power load）。
+  - 指示热水器当前的功率负载——即当前从电网获取的能量。
+- 热水器可用热水容量（kWh）（Tapping capacity）。
+  - 指示当前已储存且可供使用的能量——即热水器当前的 kWh 等效容量。
+- 热水器 40°C 混合水容量（L）（Capacity mixed water at 40°C）。
+  - 指示将热水器中的水与进水自来水混合以产生 40°C 的水后，当前可排出的水量。
+- 热水器 V40 最小值（L）（V40 Min）。
+  - 当前允许的 40°C 混合水最小量。当当前容量低于此阈值时，热水器将开启以防冷水功能。
+- 热水器 V40 最小值的最低水平（L）（Minimum Level of V40 Min）。
+  - 热水器正常运行期间 V40 Min 传感器可达到的下限。可能因热水器类型而异。
+- 热水器 V40 最小值的最高水平（L）（Maximum Level of V40 Min）。
+  - 热水器正常运行期间 V40 Min 传感器可达到的上限。可能因热水器类型而异。
+- 顶部温度（Temperature top）
+  - 热水器顶部传感器当前测得的水温。
+- 中部温度（Temperature middle）
+  - 热水器中部传感器当前测得的水温。
+- 底部温度（Temperature bottom）
+  - 热水器底部区段当前测得的水温。
+- 单线温度（Temperature one）
+  - 热水器单线传感器当前测得的水温。
 
-## Water heater
+## 热水器
 
-The OSO Energy water heater integration integrates your OSO Energy devices into Home Assistant.
+OSO Energy 热水器集成将您的 OSO Energy 设备集成到 Home Assistant 中。
 
-The water heater entity offers the following capabilities:
+热水器实体（entity）提供以下功能：
 
-- Adjust target temperature
-- Enable/disable away mode (will activate the "Holiday Mode" of the water heater)
+- 调整目标温度
+- 启用/禁用离家模式（将激活热水器的“假日模式”）
 
-It supports the following OSO Energy devices:
+它支持以下 OSO Energy 设备：
 
-- Water Heaters
-- Sensors
+- 热水器
+- 传感器

@@ -1,17 +1,17 @@
 ---
-title: "Temperature crossed threshold"
+title: "温度越过阈值"
 trigger: temperature.crossed_threshold
 domain: temperature
-description: "Triggers when one or more temperature readings cross a threshold."
+description: "当一个或多个温度读数越过阈值时触发。"
 related_triggers:
   - temperature.changed
 ---
 
-The **Temperature crossed threshold** trigger fires when a temperature reading crosses into a zone you define. A bedroom sensor crossing below 18°C on a cold night, a living room sensor climbing above 24°C in summer, a reading entering a target comfort range, or a reading escaping that range are all supported.
+**温度越过阈值**（Temperature crossed threshold）触发器会在温度读数越过您定义的区域时触发。卧室传感器在寒冷夜晚降到 18°C 以下、客厅传感器在夏季升到 24°C 以上、读数进入目标舒适范围、或读数脱离该范围，这些情况都受支持。
 
-Use **Temperature crossed threshold** to automate heating or cooling when the temperature becomes uncomfortable, alert you when conditions in a room drift out of range, or coordinate devices that respond to specific temperature levels.
+使用**温度越过阈值**可以在温度变得不舒适时自动进行供暖或制冷、在房间状况偏离范围时提醒您，或协调响应特定温度级别的设备。
 
-When you target more than one entity, the trigger's **Trigger when** option controls when it fires.
+当您以多个实体（entity）为目标时，触发器的**触发时机**（Trigger when）选项控制其何时触发。
 
 {% include triggers/ui_header.md %}
 
@@ -24,7 +24,7 @@ When you target more than one entity, the trigger's **Trigger when** option cont
    unit_label="temperature unit"
    unit_options="°C or °F" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed temperature"
@@ -35,7 +35,7 @@ When you target more than one entity, the trigger's **Trigger when** option cont
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Temperature crossed threshold** is referred to as `temperature.crossed_threshold`. A basic example looks like this:
+在 YAML 中，**温度越过阈值**表示为 `temperature.crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,9 +53,9 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-This fires whenever the living room temperature sensor enters the comfort range (20 to 22°C).
+只要客厅温度传感器进入舒适范围（20 到 22°C），就会触发。
 
-To fire when the reading leaves a comfort range (escapes above 22°C or below 20°C):
+若要在读数离开舒适范围时触发（升到 22°C 以上或降到 20°C 以下）：
 
 {% example %}
 trigger: |
@@ -73,7 +73,7 @@ trigger: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -88,28 +88,28 @@ trigger: |
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- Use a target that provides a current temperature. Climate, water heater, and weather entities must expose a current temperature attribute. Entities without a valid temperature value are excluded automatically.
-- You can also use a sensor with the temperature device class.
-- **Above** and **Below** fire on the crossing moment only. Once the reading is above the threshold, the trigger does not fire again until the reading dips back below it and then crosses above again.
-- **In range** (`between`) fires when the reading moves from outside the bounds into the bounds. **Outside range** (`outside`) fires when the reading moves from inside the bounds past either bound.
-- A comfortable indoor temperature range is typically 20 to 22°C (68 to 72°F). Use **Outside range** with those bounds to fire the moment conditions drift out of that comfort zone.
-- Pair this trigger with [Temperature changed](/triggers/temperature.changed/) if you also want to react to smaller fluctuations between crossings.
-- All temperature values are automatically converted to the unit you specify. For example, if your sensor reports in Fahrenheit but you configure the trigger in Celsius, the conversion happens automatically.
+- 使用能提供当前温度的目标。气候（Climate）、热水器（water heater）和天气（weather）实体必须公开当前温度属性。没有有效温度值的实体会被自动排除。
+- 您也可以使用温度设备类（device class）的传感器。
+- **高于**（Above）和**低于**（Below）仅在越过的那一刻触发。一旦读数高于阈值，触发器不会再次触发，直到读数回落到阈值以下并再次向上越过。
+- **在范围内**（In range，`between`）在读数从范围外移动到范围内时触发。**在范围外**（Outside range，`outside`）在读数从范围内越过任一边界时触发。
+- 室内舒适温度范围通常为 20 到 22°C（68 到 72°F）。使用这些边界的**在范围外**，可在状况偏离舒适区域的那一刻触发。
+- 如果您还想对两次越过之间的较小波动做出反应，可将此触发器与[温度变化](/triggers/temperature.changed/)配合使用。
+- 所有温度值都会自动转换为您指定的单位。例如，如果您的传感器以华氏度报告，而您以摄氏度配置触发器，转换会自动进行。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off climate when temperature enters comfort range
+### 自动化：温度进入舒适范围时关闭气候系统
 
-This automation turns off the living room climate system the moment the temperature crosses into the comfort range (20 to 22°C), saving energy once comfortable conditions are achieved.
+此自动化在温度进入舒适范围（20 到 22°C）的那一刻关闭客厅气候系统，在达到舒适条件后节省能源。
 
-- **Trigger**: Temperature crossed threshold
-  - **Target**: Living room temperature sensor
-  - **Threshold type**: In range (20-22°C)
-- **Action**: Set thermostat HVAC mode (state: off)
+- **触发器**：温度越过阈值
+  - **目标**：客厅温度传感器
+  - **阈值类型**：在范围内（20-22°C）
+- **动作**：将恒温器 HVAC 模式设置为（状态：off）
 
 {% details "YAML example for turning off climate when comfortable" %}
 
@@ -139,15 +139,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert when bedroom temperature enters comfort range
+### 自动化：卧室温度进入舒适范围时提醒
 
-After opening windows to cool down a stuffy bedroom, this automation alerts you the moment the temperature enters your preferred comfort range so you can close the windows.
+在开窗为闷热的卧室降温后，此自动化会在温度进入您偏好的舒适范围的那一刻提醒您，以便您关闭窗户。
 
-- **Trigger**: Temperature crossed threshold
-  - **Target**: Bedroom temperature sensor
-  - **Threshold type**: In range (20-22°C)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：温度越过阈值
+  - **目标**：卧室温度传感器
+  - **阈值类型**：在范围内（20-22°C）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for comfort range entry alert" %}
 
@@ -180,15 +180,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: prevent false triggers with a delay
+### 自动化：使用延迟防止误触发
 
-To avoid false triggers from brief temperature fluctuations when opening a door or window, add a **For at least** delay. This automation only fires after the temperature has been below 18°C for 5 minutes.
+为避免开关门窗时短暂温度波动导致的误触发，请添加**至少持续**（For at least）延迟。此自动化仅在温度低于 18°C 持续 5 分钟后才会触发。
 
-- **Trigger**: Temperature crossed threshold
-  - **Target**: Living room temperature sensor
-  - **Threshold type**: Below (18°C)
-  - **For at least**: 5 minutes
-- **Action**: Set thermostat HVAC mode (state: heat)
+- **触发器**：温度越过阈值
+  - **目标**：客厅温度传感器
+  - **阈值类型**：低于（18°C）
+  - **至少持续**：5 分钟
+- **动作**：将恒温器 HVAC 模式设置为（状态：heat）
 
 {% details "YAML example with delay to prevent false triggers" %}
 
@@ -216,14 +216,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: trigger heating based on adjustable comfort temperature
+### 自动化：基于可调节的舒适温度触发供暖
 
-Trigger the heating when temperature crosses below your personal comfort threshold. Use a number helper as the threshold so you can easily adjust it through the UI without editing the automation.
+当温度低于您的个人舒适阈值时触发供暖。使用数字辅助元素（helper）作为阈值，这样您可以通过界面轻松调整它，而无需编辑自动化。
 
-- **Trigger**: Temperature crossed threshold
-  - **Target**: Living room temperature sensor
-  - **Threshold type**: Below (entity: comfort temperature threshold)
-- **Action**: Set thermostat HVAC mode (state: heat)
+- **触发器**：温度越过阈值
+  - **目标**：客厅温度传感器
+  - **阈值类型**：低于（实体：舒适温度阈值）
+- **动作**：将恒温器 HVAC 模式设置为（状态：heat）
 
 {% details "YAML example for using a number helper as threshold" %}
 

@@ -2,37 +2,37 @@
 title: "Home Assistant"
 trigger: homeassistant
 domain: homeassistant
-description: "Triggers when Home Assistant starts up or shuts down."
+description: "在 Home Assistant 启动或关闭时触发。"
 related_triggers:
   - event
   - time
   - homeassistant.updated
 ---
 
-The **Home Assistant** trigger is useful when you want an automation to run when Home Assistant starts or begins shutting down. Use it to restore part of your setup after a restart, send a status message, or save state before maintenance.
+当你希望自动化（automation）在 Home Assistant 启动或开始关闭时运行，**Home Assistant** 触发器（trigger）就非常有用。可以用它在重启后恢复部分设置、发送状态消息，或在维护前保存状态。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the type of trigger to add.
-5. Select **Home Assistant**.
-6. Under **Event:**, select **Start** or **Shutdown**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要添加的触发器类型。
+5. 选择 **Home Assistant**。
+6. 在 **Event:** 下，选择 **Start** 或 **Shutdown**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Event:
-  description: Select whether the automation should run when Home Assistant starts or shuts down.
+  description: 选择自动化应在 Home Assistant 启动时还是关闭时运行。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: homeassistant` with `event: start` or `event: shutdown`. A basic example looks like this:
+在 YAML 中，使用 `trigger: homeassistant` 并配合 `event: start` 或 `event: shutdown`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,41 +40,41 @@ trigger: |
   event: start
 {% endexample %}
 
-This runs when Home Assistant starts.
+这会在 Home Assistant 启动时运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `homeassistant`.
+  description: 触发器类型。对于此触发器，使用 `homeassistant`。
   required: true
   type: string
 event:
-  description: The Home Assistant lifecycle event to watch. Use `start` or `shutdown`.
+  description: 要监听的 Home Assistant 生命周期事件。使用 `start` 或 `shutdown`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Use `start` to run an automation after Home Assistant finishes starting.
-- Use `shutdown` to run an automation before Home Assistant stops. Shutdown automations have 20 seconds to run.
-- This trigger does not use a target because it applies to the Home Assistant instance itself.
+- 使用 `start` 在 Home Assistant 完成启动后运行自动化。
+- 使用 `shutdown` 在 Home Assistant 停止前运行自动化。关闭自动化有 20 秒的运行时间。
+- 此触发器不使用目标（target），因为它作用于 Home Assistant 实例本身。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, restart Home Assistant from {% my restart title="**Settings** > **System** > **Restart**" %}.
+对于此触发器，没有可更改的目标实体（entity）。要测试它，请从 {% my restart title="**Settings** > **System** > **Restart**" %} 重启 Home Assistant。
 
 {% include triggers/more_examples.md %}
 
-### Automation: send a notification when Home Assistant starts
+### 自动化：在 Home Assistant 启动时发送通知
 
-If you restart Home Assistant for an update or maintenance, this automation lets you know when it is ready again.
+如果你为了更新或维护而重启 Home Assistant，此自动化可以在它重新就绪时通知你。
 
-- **Trigger**: Home Assistant
-  - **Event**: Start
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Home Assistant
+  - **事件**：Start
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for notifying when Home Assistant starts" %}
 
@@ -94,13 +94,13 @@ automation: |
 
 {% enddetails %}
 
-### Automation: save persistent states before Home Assistant shuts down
+### 自动化：在 Home Assistant 关闭前保存持久化状态
 
-If you are about to restart or stop Home Assistant, this automation tells Home Assistant to save persistent states right away.
+如果你即将重启或停止 Home Assistant，此自动化会让 Home Assistant 立即保存持久化状态。
 
-- **Trigger**: Home Assistant
-  - **Event**: Shutdown
-- **Action**: Save persistent states
+- **触发器**：Home Assistant
+  - **事件**：Shutdown
+- **动作**：保存持久化状态
 
 {% details "YAML example for saving persistent states before shutdown" %}
 

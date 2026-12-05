@@ -1,62 +1,62 @@
 ---
-title: "It is night"
+title: "夜晚"
 condition: sun.is_night
 domain: sun
-description: "Tests if it is night."
+description: "测试当前是否为夜晚。"
 related_conditions:
   - sun.is_set
   - sun.is_evening_twilight
   - sun.is_morning_twilight
 ---
 
-The **It is night** condition passes during true darkness: when the sun is 18° or more below the horizon, the point where even astronomical twilight has ended and the sky is fully dark. Home Assistant works this out from your [home location](/docs/configuration/basic/).
+**夜晚**（It is night）条件在真正的黑暗时段通过：当太阳位于地平线以下 18° 或更深时，即天文暮色也已结束、天空完全变暗的时刻。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一点。
 
-Use it when you want an automation to run only in the dead of night, not merely after sunset. For example, dim status lights to their lowest level, or run a stargazing scene that only makes sense once the sky is fully dark.
+当您希望自动化（automation）仅在深夜运行，而不仅仅是在日落后运行时，可以使用此条件。例如，将状态灯调至最低亮度，或者运行一个只有天空完全变暗时才有意义的观星场景（scene）。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **It is night**.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **夜晚**。
+5. 选择 **保存**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_night`. It has no options:
+在 YAML 中，此条件写作 `sun.is_night`。它没有任何选项：
 
 {% example %}
 condition: |
   condition: sun.is_night
 {% endexample %}
 
-This passes only while the sky is fully dark.
+只有当天空完全变暗时才会通过。
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- Night here means the sun is at or below -18° elevation (the end of astronomical twilight). This is stricter than [Sun is set](/conditions/sun.is_set/), which passes during twilight as well.
-- At high latitudes in summer, the sun may never drop below -18°. On those days this condition never passes. The same can happen with [Sun is set](/conditions/sun.is_set/) when the sun does not set at all.
+- 此条件不使用目标（target）。它会检查您配置的家庭位置处的太阳状态。
+- 这里的夜晚指太阳位于 -18° 或更低的高度角（天文暮色结束）。这比[太阳已落山](/conditions/sun.is_set/)更严格，后者在暮色期间也会通过。
+- 在夏季的高纬度地区，太阳可能永远不会降到 -18° 以下。在这些日子里，此条件永远不会通过。当太阳完全不落山时，[太阳已落山](/conditions/sun.is_set/)也会出现同样的情况。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: dim the hallway night light in the dead of night
+### 自动化：深夜调暗走廊夜灯
 
-When motion is detected in the hallway during full darkness, turn the light on at a low brightness instead of full power.
+当在完全黑暗时段检测到走廊有移动时，以低亮度而非全功率打开灯光。
 
-- **Trigger**: State changed
-  - **Entity**: Hallway motion sensor
-  - **To**: Detected
-- **Condition**: It is night
-- **Action**: Turn on light
-  - **Target**: Hallway light
-  - **Brightness**: `10`%
+- **触发器**：状态已更改
+  - **实体**：走廊移动传感器
+  - **到**：已检测到
+- **条件**：夜晚
+- **动作**：打开灯光
+  - **目标**：走廊灯
+  - **亮度**：`10`%
 
-{% details "YAML example for a dim night light" %}
+{% details "调暗夜灯的 YAML 示例" %}
 
 {% example %}
 automation: |

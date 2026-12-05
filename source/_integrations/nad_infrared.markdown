@@ -1,6 +1,6 @@
 ---
-title: NAD Infrared
-description: Integration to control NAD receivers, amplifiers, CD players and cassette decks using an infrared transmitter.
+title: NAD 红外
+description: 通过红外发射器控制 NAD 接收机、功放、CD 播放机和卡座的集成。
 ha_categories:
   - media_entertainment.speakers_audio
 ha_release: 2026.12
@@ -15,85 +15,85 @@ ha_integration_type: device
 ha_quality_scale: silver
 ---
 
-The **NAD Infrared** {% term integration %} lets you control NAD audio equipment using an infrared emitter that is already set up in Home Assistant. It supports NAD receivers, amplifiers, CD players, and cassette decks.
+**NAD 红外**{% term integration %} 集成让您可以使用已在 Home Assistant 中设置好的红外发射器来控制 NAD 音频设备。它支持 NAD 接收机、功放、CD 播放机和卡座。
 
-Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the device but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
+由于该集成通过红外通信，它以单向、即发即忘的方式工作：命令会发送到设备，但没有反馈通道来确认当前状态。因此该集成使用假定状态（assumed state）。
 
-## Use cases
+## 使用场景
 
-- Turn on your receiver and switch to the right input when your TV or media player turns on.
-- Switch the receiver to the tuner and your favorite listening mode with a single tap or a morning routine.
-- Turn off the receiver when everyone leaves the house or when you go to bed.
-- Control a NAD CD player or cassette deck from the same dashboard as the rest of your system.
+- 当您的电视或媒体播放器打开时，打开接收机并切换到正确的输入源。
+- 通过单击或晨间例程，将接收机切换到调谐器和您喜爱的聆听模式。
+- 当所有人离开家或您上床睡觉时关闭接收机。
+- 在与系统其余部分相同的仪表盘上控制 NAD CD 播放机或卡座。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-For example, you can use an ESPHome device with an IR LED pointed at your NAD equipment.
+例如，您可以使用带有红外 LED 的 ESPHome 设备，将其对准您的 NAD 设备。
 
-NAD receivers and amplifiers can be set to one of several IR channels, so that two NAD devices in the same room can be controlled separately. This integration only works with **IR channel 0**, which is the factory default. If your receiver does not respond, check its IR channel setting. On many NAD receivers, you can toggle the IR channel by pressing the **Source <** and **Power** buttons on the front panel at the same time.
+NAD 接收机和功放可以设置为多个红外通道之一，这样同一房间内的两台 NAD 设备就可以被分别控制。此集成仅适用于**红外通道 0**，即出厂默认设置。如果您的接收机没有响应，请检查其红外通道设置。在许多 NAD 接收机上，您可以同时按下面板上的 **Source <** 和 **Power** 按钮来切换红外通道。
 
 {% include integrations/config_flow.md %}
 
-When adding the integration, first select the type of NAD device you want to control, then select the infrared transmitter.
+添加集成时，首先选择您要控制的 NAD 设备类型，然后选择红外发射器。
 
-When adding the integration, first select the type of NAD device you want to control, then select the infrared emitter.
+添加集成时，首先选择您要控制的 NAD 设备类型，然后选择红外发射器。
 
 {% configuration_basic %}
 Device type:
-  description: "The type of NAD device to control: **Receiver (amplifier with tuner)**, **Amplifier**, **CD player**, or **Cassette deck**."
+  description: "要控制的 NAD 设备类型：**Receiver (amplifier with tuner)**（带调谐器的功放）、**Amplifier**（功放）、**CD player**（CD 播放机）或 **Cassette deck**（卡座）。"
 Infrared emitter:
-  description: The infrared emitter entity to use for sending commands. This entity comes from another integration that is already set up with an infrared emitter, such as ESPHome.
+  description: 用于发送命令的红外发射器实体。该实体来自另一个已设置好红外发射器的集成，例如 ESPHome。
 {% endconfiguration_basic %}
 
-You can add the integration multiple times, once for each NAD device you want to control. Devices of different types can share the same infrared emitter. Each combination of device type and emitter can only be added once.
+您可以多次添加该集成，每个要控制的 NAD 设备添加一次。不同类型的设备可以共享同一个红外发射器。每种设备类型和发射器的组合只能添加一次。
 
-## Supported devices
+## 支持的设备
 
-The integration uses the IR codes that NAD publishes for its equipment, combined with codes from the open [IRDB](https://github.com/probonopd/irdb) and codes captured from a NAD AVR 4 remote. All NAD components share the same IR address, so most NAD equipment from the same era is expected to work.
+该集成使用 NAD 为其设备发布的红外代码，并结合来自开放的 [IRDB](https://github.com/probonopd/irdb) 的代码以及从 NAD AVR 4 遥控器捕获的代码。所有 NAD 组件共享相同的红外地址，因此预计同一时代的大多数 NAD 设备都可以工作。
 
-The following receivers have been confirmed to use these codes:
+以下接收机已确认使用这些代码：
 
-- NAD T 175, T 187, T 765, T 775, T 777, T 785 and T 787
+- NAD T 175、T 187、T 765、T 775、T 777、T 785 和 T 787
 
-Not every model supports every command. For example, not every receiver has all inputs or all listening modes.
+并非每个型号都支持所有命令。例如，并非每个接收机都有所有输入源或所有聆听模式。
 
-If you own NAD equipment that uses codes not covered by this integration, you can help by [opening an issue](https://github.com/home-assistant/core/issues) with IR signals captured from your remote.
+如果您拥有的 NAD 设备使用了此集成未涵盖的代码，您可以通过[提交 issue](https://github.com/home-assistant/core/issues) 并附上从您的遥控器捕获的红外信号来提供帮助。
 
-## Supported functionality
+## 支持的功能
 
-### Media player
+### 媒体播放器
 
-Each NAD device gets one media player entity. Its features depend on the device type you selected.
+每个 NAD 设备都有一个媒体播放器实体。其功能取决于您选择的设备类型。
 
-- **Receiver and amplifier**
-  - **Supported features**: Turn on, turn off, volume up, volume down, mute, source select, and sound mode select.
-  - **Sources**: Input 1 to Input 7, Front, MP, and Tuner.
-  - **Sound modes**: Dolby Pro Logic IIx Movie, Dolby Pro Logic IIx Music, Dolby Surround EX, DTS Neo:6 Cinema, DTS Neo:6 Music, Matrix 7.1, EARS, Enhanced stereo, Stereo downmix, Direct, and Bypass.
-  - The last selected source, sound mode, and power state are remembered across restarts of Home Assistant.
-- **CD player**
-  - **Supported features**: Play, pause, stop, next track, and previous track.
-- **Cassette deck**
-  - **Supported features**: Play, pause, and stop.
-  - The commands are sent to deck B. Single-cassette decks also respond to the deck B commands.
+- **接收机和功放**
+  - **支持的功能**：打开、关闭、音量增大、音量减小、静音、音源选择和声音模式选择。
+  - **音源**：Input 1 至 Input 7、Front、MP 和 Tuner。
+  - **声音模式**：Dolby Pro Logic IIx Movie、Dolby Pro Logic IIx Music、Dolby Surround EX、DTS Neo:6 Cinema、DTS Neo:6 Music、Matrix 7.1、EARS、Enhanced stereo、Stereo downmix、Direct 和 Bypass。
+  - 最后选择的音源、声音模式和电源状态会在 Home Assistant 重启后被记住。
+- **CD 播放机**
+  - **支持的功能**：播放、暂停、停止、下一曲和上一曲。
+- **卡座**
+  - **支持的功能**：播放、暂停和停止。
+  - 命令会发送到卡座 B。单卡座设备也会响应卡座 B 的命令。
 
-## NAD Infrared automation examples
+## NAD 红外自动化示例
 
-### Automation: Turn on the receiver and select an input
+### 自动化：打开接收机并选择输入源
 
-This automation turns on the receiver and switches to Input 1 when the TV turns on.
+此自动化在电视打开时打开接收机并切换到 Input 1。
 
-To create this automation in the automation editor:
+要在自动化编辑器中创建此自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
-2. Under **When**, add a **State** trigger for your TV's media player entity, with **To** set to **On**.
-3. Under **Then do**, add the **Media player: Turn on** action, and select the NAD receiver as the target.
-4. Add a **Wait for time to pass (delay)** action of 2 seconds, to give the receiver time to start up.
-5. Add the **Media player: Select source** action, select the NAD receiver as the target, and set **Source** to **Input 1**.
-6. Save the automation.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择 **Create automation** > **Create new automation**。
+2. 在 **When** 下，为电视的媒体播放器实体添加一个 **State** 触发器，并将 **To** 设置为 **On**。
+3. 在 **Then do** 下，添加 **Media player: Turn on** 动作，并选择 NAD 接收机作为目标。
+4. 添加一个 2 秒的 **Wait for time to pass (delay)** 动作，给接收机启动时间。
+5. 添加 **Media player: Select source** 动作，选择 NAD 接收机作为目标，并将 **Source** 设置为 **Input 1**。
+6. 保存自动化。
 
-Alternatively, you can add the automation in YAML:
+或者，您可以在 YAML 中添加此自动化：
 
 {% raw %}
 
@@ -119,34 +119,34 @@ automation:
 
 {% endraw %}
 
-## Known limitations
+## 已知限制
 
-- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the device (for example, whether it is on or off, what the current volume is, or which source is active). Changes made with the physical remote or the front panel are not reflected in Home Assistant.
-- Volume control is step-based only; there is no way to set an absolute volume level.
-- NAD receivers and amplifiers only have a mute toggle, not separate mute on and mute off commands. Muting and unmuting both send the toggle, and the mute state is not tracked.
-- Selecting **Tuner** as the source while the tuner is already selected steps to the next band (AM → FM → DAB), the same as pressing the key on the remote twice.
-- No power commands are known for NAD CD players and cassette decks, so their media players cannot turn them on or off.
-- Fast forward, rewind, reverse play, and recording on cassette decks are not available.
-- Only IR channel 0 is supported. On IR channels 1 to 4, NAD uses a different frame format.
+- 该集成使用假定状态，这意味着 Home Assistant 无法读取设备的实际状态（例如，它是开还是关、当前音量是多少，或哪个音源处于活动状态）。使用物理遥控器或前面板所做的更改不会反映在 Home Assistant 中。
+- 音量控制仅支持步进调节；无法设置绝对音量级别。
+- NAD 接收机和功放只有静音切换功能，没有单独的静音开和静音关命令。静音和取消静音都会发送切换命令，且不跟踪静音状态。
+- 在已选择 Tuner 的情况下再次选择 **Tuner** 作为音源会切换到下一个波段（AM → FM → DAB），与在遥控器上按两次该键相同。
+- 目前不知道 NAD CD 播放机和卡座的电源命令，因此它们的媒体播放器无法打开或关闭它们。
+- 卡座上的快进、快退、倒放和录音功能不可用。
+- 仅支持红外通道 0。在红外通道 1 至 4 上，NAD 使用不同的帧格式。
 
-## Troubleshooting
+## 故障排除
 
-### The device does not respond
+### 设备没有响应
 
-1. Make sure the infrared transmitter has a clear line of sight to the IR receiver on the front of the NAD device.
-2. Check that the NAD device is set to IR channel 0.
-3. Check that the infrared transmitter itself works, for example by controlling another device with it.
+1. 确保红外发射器与 NAD 设备前面的红外接收器之间有清晰的视线。
+2. 检查 NAD 设备是否设置为红外通道 0。
+3. 检查红外发射器本身是否工作，例如用它控制另一台设备。
 
-### A source or sound mode does nothing
+### 选择音源或声音模式没有任何效果
 
-Not every NAD model has every input or every listening mode. Selecting a source or sound mode that your model does not have has no effect.
+并非每个 NAD 型号都有所有输入源或所有聆听模式。选择您的型号所没有的音源或声音模式不会产生任何效果。
 
-### The integration fails to set up after removing the infrared transmitter
+### 移除红外发射器后集成设置失败
 
-If the infrared transmitter entity used by a NAD device has been removed, the integration cannot set up that device and shows the error: "The infrared emitter used by this NAD device no longer exists." Remove the NAD device and add it again with another infrared transmitter.
+如果 NAD 设备使用的红外发射器实体已被移除，该集成将无法设置该设备，并显示错误：“此 NAD 设备使用的红外发射器已不存在。”请移除该 NAD 设备，然后使用另一个红外发射器重新添加。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

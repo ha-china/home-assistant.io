@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate Instituto Português do Mar e Atmosfera weather conditions into Home Assistant.
+description: 关于如何将 Instituto Português do Mar e Atmosfera 天气状况集成到 Home Assistant 的说明。
 ha_release: 0.72
 ha_domain: ipma
 ---
 
-The **IPMA** {% term integration %} uses the [Instituto Português do Mar e Atmosfera](https://www.ipma.pt/) as a source for current and forecast meteorological data.
+**IPMA** {% term integration %} 使用 [Instituto Português do Mar e Atmosfera](https://www.ipma.pt/) 作为当前和预报气象数据的来源。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Sensor
-  - Risk of Fire for your location
-  - UV Index for your district
-  - Weather Alert for your district
-- Weather (current state and forecast)
+- 传感器（sensor）
+  - 您所在地区的火灾风险
+  - 您所在地区的紫外线指数
+  - 您所在地区的天气警报
+- 天气（weather）（当前状态和预报）
 
 {% include integrations/config_flow.md %}
 
-The weather entity provides both *hourly* (72h) and *daily* (10 days) forecasts.
+天气实体提供 *每小时*（72小时）和 *每日*（10天）两种预报。
 
-## Weather Alert sensor
+## 天气警报传感器
 
-The Weather Alert sensor shows the most severe IPMA weather warning currently in effect for the district of your location. Its state is one of `green`, `yellow`, `orange` or `red`, where `green` means there is no warning in effect. Warnings that IPMA has already issued but that have not started yet are not taken into account.
+天气警报传感器显示您所在地区当前生效的最严重的 IPMA 天气警报。其状态为 `green`、`yellow`、`orange` 或 `red` 之一，其中 `green` 表示当前没有生效的警报。IPMA 已发布但尚未开始的警报不会被纳入考虑。
 
-When a warning is in effect, the sensor has the following attributes:
+当有警报生效时，传感器具有以下属性：
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --------- | ----------- |
-| `awarenessTypeName` | Type of warning, for example `Precipitação` or `Vento`. |
-| `awarenessLevelID` | Level of the warning. |
-| `text` | Description of the warning from IPMA. |
-| `startTime` | Start of the warning, in UTC. |
-| `endTime` | End of the warning, in UTC. |
-| `idAreaAviso` | IPMA code of the district, for example `LRA` for Leiria. |
+| `awarenessTypeName` | 警报类型，例如 `Precipitação` 或 `Vento`。 |
+| `awarenessLevelID` | 警报级别。 |
+| `text` | 来自 IPMA 的警报描述。 |
+| `startTime` | 警报开始时间，UTC。 |
+| `endTime` | 警报结束时间，UTC。 |
+| `idAreaAviso` | 地区的 IPMA 代码，例如 Leiria 的 `LRA`。 |

@@ -1,39 +1,31 @@
 ---
-description: Instructions on how to integrate the Queensland Bushfire Alert feed into Home Assistant.
+description: 将昆士兰丛林火灾警报（Queensland Bushfire Alert）信息源集成到 Home Assistant 的说明。
 ha_release: 0.95
 ha_domain: qld_bushfire
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Queensland Bushfire Alert** {% term integration %} lets you integrate a 
-GeoRSS feed containing [bushfire alerts](https://www.qfes.qld.gov.au/Current-Incidents) for Queensland. It retrieves alerts from a feed 
-and shows information of those alerts filtered by distance to Home Assistant's 
-location.
+**Queensland Bushfire Alert** {% term integration %} 集成可让您集成包含昆士兰[丛林火灾警报](https://www.qfes.qld.gov.au/Current-Incidents)的 GeoRSS 信息源。它会从该信息源获取警报，并根据与 Home Assistant 位置的距离进行筛选，显示这些警报的信息。
 
-Entities are generated, updated and removed automatically with each update 
-from the feed. Each entity defines latitude and longitude and will be shown 
-on the default map automatically, or on a map card by defining the source 
-`qld_bushfire`. The distance in kilometers is available as the state 
-of each entity.
+实体（entity）会随着信息源的每次更新自动生成、更新和删除。每个实体都定义了纬度和经度，会自动显示在默认地图上，或通过定义来源 `qld_bushfire` 显示在地图卡片上。以公里为单位的距离可作为每个实体的状态（state）获取。
 
 <p class='img'>
   <img src='/images/screenshots/qld-bushfire-feed-map.png' />
 </p>
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
 {% note %}
-The material used by this integration is provided under the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/legalcode).
-It has only been modified for the purpose of presenting the material in Home Assistant.
-Please refer to the [creator's copyright notice](https://www.qfes.qld.gov.au/copyright) for more information.
+此集成使用的素材根据 [Creative Commons Attribution 4.0 许可证](https://creativecommons.org/licenses/by/4.0/legalcode)提供。
+仅为在 Home Assistant 中呈现该素材的目的而进行了修改。
+更多信息请参阅[创作者的版权声明](https://www.qfes.qld.gov.au/copyright)。
 {% endnote %}
 
-## Configuration
+## 配置
 
-To integrate the Queensland Bushfire Alert feed, add the following lines to 
-your {% term "`configuration.yaml`" %} file.
+要集成昆士兰丛林火灾警报信息源，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -44,44 +36,43 @@ geo_location:
 
 {% configuration %}
 categories:
-  description: List of category names found in the feed. Only alerts from the feed that match any of these categories are included. Valid categories are 'Emergency Warning', 'Watch and Act', 'Advice', 'Notification' and 'Information'.
+  description: 信息源中找到的类别名称列表。只有信息源中匹配这些类别之一的警报才会被包含。有效类别为 'Emergency Warning'、'Watch and Act'、'Advice'、'Notification' 和 'Information'。
   required: false
   type: list
 radius:
-  description: The distance in kilometers around Home Assistant's coordinates in which bushfire alerts are included.
+  description: 以 Home Assistant 坐标为中心、以公里为单位的距离范围，该范围内的丛林火灾警报会被包含。
   required: false
   type: float
   default: 20.0
 latitude:
-  description: Latitude of the coordinates around which events are considered.
+  description: 作为事件考虑范围中心的坐标的纬度。
   required: false
   type: string
   default: Latitude defined in your configuration
 longitude:
-  description: Longitude of the coordinates around which events are considered.
+  description: 作为事件考虑范围中心的坐标的经度。
   required: false
   type: string
   default: Longitude defined in your configuration
 {% endconfiguration %}
 
 
-## State attributes
+## 状态属性
 
-The following state attributes are available for each entity in addition to 
-the standard ones:
+除了标准属性之外，每个实体还可以使用以下状态属性：
 
 | Attribute        | Description                                                                      |
 | ---------------- | -------------------------------------------------------------------------------- |
-| latitude         | Latitude of the bushfire alert.                                                  |
-| longitude        | Longitude of the bushfire alert.                                                 |
-| source           | `qld_bushfire` to be used in conjunction with `geo_location` automation trigger. |
-| external_id      | The external ID used in the feed to identify the bushfire alert in the feed.     |
-| title            | Original title from the feed.                                                    |
-| publication_date | Date and time when this alert was first published.                               |
-| updated_date     | Date and time when this alert was last updated.                                  |
-| status           | Status of the alert, for example, "Patrolled", "Going", "Contained"              |
+| latitude         | 丛林火灾警报的纬度。                                                  |
+| longitude        | 丛林火灾警报的经度。                                                 |
+| source           | `qld_bushfire`，可与 `geo_location` 自动化触发器配合使用。 |
+| external_id      | 信息源中用于标识该丛林火灾警报的外部 ID。     |
+| title            | 来自信息源的原始标题。                                                    |
+| publication_date | 此警报首次发布的日期和时间。                               |
+| updated_date     | 此警报最后更新的日期和时间。                                  |
+| status           | 警报的状态，例如 "Patrolled"、"Going"、"Contained"              |
 
-## Full configuration
+## 完整配置
 
 ```yaml
 # Example configuration.yaml entry

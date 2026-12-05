@@ -1,162 +1,161 @@
 ---
-description: Instructions on how to set up your sensors with Home Assistant.
+description: 关于如何在 Home Assistant 中设置传感器的说明。
 ha_release: 0.7
 ha_domain: sensor
 related:
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing devices
+    title: 自定义设备
   - docs: /dashboards/
-    title: Dashboard
+    title: 仪表盘
 ---
 
-Sensors are a basic integration in Home Assistant. They monitor the states and conditions of a variety of entities. An entity can be many things. This can include a physical device like a motion sensor that reports the battery level, a web service that retrieves the weather temperature, a built-in function that calculates the sun's elevation relative to your GPS position, or even a custom sensor you may have created to report the free space on your laptop. These are all _things_ reporting different types of information.
+传感器（sensor）是 Home Assistant 中的一项基础集成。它们监控各种实体的状态和状况。实体可以是很多东西：可以是报告电池电量的运动传感器等物理设备，可以是获取天气温度的 Web 服务，可以是根据你的 GPS 位置计算太阳仰角的内置功能，甚至可以是你自己创建的、用于报告笔记本电脑剩余空间的传感器。这些都是报告不同类型信息的“东西”。
 
-Some of these sensors are built-in to Home Assistant, some are created automatically when you add an integration (see this [list](/integrations/#sensor)), and some can be created manually. The [Statistics](/integrations/statistics) and [Template](/integrations/template) sensors are two examples of the last case.
+其中一些传感器内置于 Home Assistant，一些在你添加集成时自动创建（参见此[列表](/integrations/#sensor)），还有一些可以手动创建。[Statistics](/integrations/statistics)（统计）和 [Template](/integrations/template)（模板）传感器就是最后一种情况的两个例子。
 
-## Sensor states
+## 传感器状态
 
-The {% term state %} of a sensor entity is its current value. The type of sensor determines how Home Assistant stores the value and how the interface shows it:
+传感器实体的{% term state %}（状态）是它当前的值。传感器的类型决定了 Home Assistant 如何存储该值以及界面如何显示它：
 
-- Numeric sensors store the number without its unit, for example, `21.5`. The interface shows the number in your local number format, with its unit if it has one, for example, **21.5 °C**.
-- Timestamp sensors store the date and time in UTC, for example, `2026-01-01T12:00:00+00:00`. The interface shows it in your local date and time format.
-- Other sensors store text. If the integration translates the possible values, the interface shows the translated label instead of the stored text.
+- 数值传感器存储不带单位的数字，例如 `21.5`。界面以你本地的数字格式显示该数字，如果它有单位则连同单位一起显示，例如 **21.5 °C**。
+- 时间戳传感器以 UTC 存储日期和时间，例如 `2026-01-01T12:00:00+00:00`。界面以你本地的日期和时间格式显示它。
+- 其他传感器存储文本。如果集成对可能的值进行了翻译，界面会显示翻译后的标签，而不是存储的文本。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，实体还可以具有以下状态。每一项显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## State class
+## 状态类别（state class）
 
-The state class tells Home Assistant what kind of value a sensor has. Home Assistant uses it mainly to keep {% term "long-term statistics" %} for the sensor, which you see, for example, in the **Energy** dashboard and in [statistic cards](/dashboards/statistic/).
+状态类别告诉 Home Assistant 传感器的值属于哪种类型。Home Assistant 主要用它来为传感器保存{% term "long-term statistics" %}（长期统计），例如你可以在**能源**仪表盘和[统计卡片](/dashboards/statistic/)中看到的内容。
 
-Not every sensor has a state class. A sensor with a state class must have a number as its state, so a sensor that shows text or a date doesn't have one. A sensor without a state class has no long-term statistics.
+并非每个传感器都有状态类别。具有状态类别的传感器必须以数字作为其状态，因此显示文本或日期的传感器没有状态类别。没有状态类别的传感器没有长期统计。
 
-The integration that provides the sensor usually sets the state class. When you create a sensor yourself, for example with a [template helper](/integrations/template/), you choose the state class. In templates, the state class is the `state_class` attribute of the entity.
+提供传感器的集成通常会设置状态类别。当你自己创建传感器时，例如使用[模板辅助元素](/integrations/template/)，你可以选择状态类别。在模板中，状态类别是实体的 `state_class` 属性。
 
-There are four state classes. Each item shows the name you see in the Home Assistant interface, followed by the state class as Home Assistant stores it.
+共有四种状态类别。每一项显示你在 Home Assistant 界面中看到的名称，后跟 Home Assistant 存储的状态类别。
 
-- **Measurement** (`measurement`): A value right now, for example, a temperature or the current power use.
-- **Measurement angle** (`measurement_angle`): An angle right now, in degrees, for example, the wind direction.
-- **Total** (`total`): An amount that can go up and down, for example, the energy you put into and take out of a home battery.
-- **Total increasing** (`total_increasing`): An amount that only goes up, except when it's reset, for example, an energy meter.
+- **测量值**（`measurement`）：当前时刻的值，例如温度或当前用电功率。
+- **测量角度**（`measurement_angle`）：当前时刻的角度，以度为单位，例如风向。
+- **总量**（`total`）：可以增减的量，例如充入和放出家用电池的电能。
+- **递增总量**（`total_increasing`）：只会增加的量，重置时除外，例如电表。
 
-## Device class
+## 设备类别（device class）
 
-The device class tells Home Assistant what a sensor measures, such as temperature or energy. Home Assistant uses the device class to choose the icon, the unit, and how the value is shown. The device class also decides where you can use the sensor, such as in triggers and conditions, on the [energy dashboard](/docs/energy/), or as the temperature sensor of an [area](/docs/organizing/areas/). If a sensor doesn't show up where you expect it, check its device class.
+设备类别告诉 Home Assistant 传感器测量的是什么，例如温度或能量。Home Assistant 使用设备类别来选择图标、单位以及值的显示方式。设备类别还决定你可以在哪里使用该传感器，例如在触发器和条件中、在[能源仪表盘](/docs/energy/)上，或作为某个[区域](/docs/organizing/areas/)的温度传感器。如果传感器没有出现在你期望的位置，请检查它的设备类别。
 
-The integration that provides the sensor sets the device class. When you create a sensor yourself, for example with a [template helper](/integrations/template/), you choose the device class.
+提供传感器的集成会设置设备类别。当你自己创建传感器时，例如使用[模板辅助元素](/integrations/template/)，你可以选择设备类别。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类别
 
-- Automations: Some device classes have their own triggers and conditions, such as [Temperature changed](/triggers/temperature.changed/). Of your sensors, these triggers and conditions only list the ones with that device class. The list below shows the triggers and conditions of each device class.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `temperature`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：某些设备类别有自己的触发器和条件，例如[温度变化](/triggers/temperature.changed/)。对于你的传感器，这些触发器和条件只列出具有该设备类别的传感器。下面的列表显示了每个设备类别的触发器和条件。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `temperature`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类别列表
 
-A sensor without a device class is a generic sensor.
+没有设备类别的传感器是通用传感器。
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. The description lists the units the device class supports. If the device class has its own triggers and conditions, they're listed below the item.
+每一项显示你在 Home Assistant 界面中看到的名称，后跟 Home Assistant 存储的设备类别。描述中列出了该设备类别支持的单位。如果该设备类别有自己的触发器和条件，它们会列在该项下方。
 
-- **Absolute humidity** (`absolute_humidity`): Amount of water vapor in the air, in `g/m³` or `mg/m³`.
-- **Apparent power** (`apparent_power`): Apparent power, in `mVA`, `VA`, or `kVA`.
-- **Air quality index** (`aqi`): Air quality index, without a unit.
-- **Area** (`area`): Area, in `m²`, `cm²`, `km²`, `mm²`, `in²`, `ft²`, `yd²`, `mi²`, `ac`, or `ha`.
-- **Atmospheric pressure** (`atmospheric_pressure`): Atmospheric pressure, in `mPa`, `Pa`, `hPa`, `kPa`, `bar`, `cbar`, `mbar`, `mmHg`, `inHg`, `inH₂O`, `psi`, or `atm`.
-- **Battery** (`battery`): Battery level, in `%`.
-  - Triggers: [Battery level changed](/triggers/battery.level_changed/), [Battery level crossed threshold](/triggers/battery.level_crossed_threshold/)
-  - Condition: [Battery level](/conditions/battery.is_level/)
-- **Blood glucose concentration** (`blood_glucose_concentration`): Blood glucose concentration, in `mg/dL` or `mmol/L`.
-- **Carbon dioxide** (`carbon_dioxide`): Carbon dioxide (CO₂) concentration, in `ppm`.
-  - Triggers: [Carbon dioxide level changed](/triggers/air_quality.co2_changed/), [Carbon dioxide level crossed threshold](/triggers/air_quality.co2_crossed_threshold/)
-  - Condition: [Carbon dioxide value](/conditions/air_quality.is_co2_value/)
-- **Carbon monoxide** (`carbon_monoxide`): Carbon monoxide (CO) concentration, in `ppb`, `ppm`, `μg/m³`, or `mg/m³`.
-  - Triggers: [Carbon monoxide level changed](/triggers/air_quality.co_changed/), [Carbon monoxide level crossed threshold](/triggers/air_quality.co_crossed_threshold/)
-  - Condition: [Carbon monoxide value](/conditions/air_quality.is_co_value/)
-- **Conductivity** (`conductivity`): Electrical conductivity, in `S/cm`, `mS/cm`, or `μS/cm`.
-- **Current** (`current`): Electric current, in `A`, `mA`, or `μA`.
-- **Data rate** (`data_rate`): Data rate, in `bit/s`, `kbit/s`, `Mbit/s`, `Gbit/s`, `B/s`, `kB/s`, `MB/s`, `GB/s`, `KiB/s`, `MiB/s`, or `GiB/s`.
-- **Data size** (`data_size`): Data size, in `bit`, `kbit`, `Mbit`, `Gbit`, `B`, `kB`, `MB`, `GB`, `TB`, `PB`, `EB`, `ZB`, `YB`, `KiB`, `MiB`, `GiB`, `TiB`, `PiB`, `EiB`, `ZiB`, or `YiB`.
-- **Date** (`date`): A date.
-- **Distance** (`distance`): Distance, in `km`, `m`, `cm`, `mm`, `mi`, `nmi`, `yd`, `ft`, or `in`.
-- **Duration** (`duration`): Duration, in `d`, `h`, `min`, `s`, `ms`, or `μs`.
-- **Energy** (`energy`): Energy, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
-- **Energy per distance** (`energy_distance`): Energy used per distance, in `kWh/100km`, `Wh/km`, `mi/kWh`, or `km/kWh`.
-- **Stored energy** (`energy_storage`): Stored energy, such as in a battery, in `J`, `kJ`, `MJ`, `GJ`, `mWh`, `Wh`, `kWh`, `MWh`, `GWh`, `TWh`, `cal`, `kcal`, `Mcal`, `Gcal`, or `thm`.
-- **Sensor** (`enum`): A sensor with a fixed list of possible text states.
-- **Frequency** (`frequency`): Frequency, in `mHz`, `Hz`, `kHz`, `MHz`, or `GHz`.
-- **Gas** (`gas`): Gas volume, in `L`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Humidity** (`humidity`): Relative humidity of the air, in `%`.
-  - Triggers: [Relative humidity changed](/triggers/humidity.changed/), [Relative humidity crossed threshold](/triggers/humidity.crossed_threshold/)
-  - Condition: [Relative humidity](/conditions/humidity.is_value/)
-- **Illuminance** (`illuminance`): Light level, in `lx`.
-  - Triggers: [Illuminance changed](/triggers/illuminance.changed/), [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/)
-  - Condition: [Illuminance](/conditions/illuminance.is_value/)
-- **Irradiance** (`irradiance`): Irradiance, such as the power of sunlight on a surface, in `W/m²` or `BTU/(h⋅ft²)`.
-- **Moisture** (`moisture`): Water content of a substance, such as soil, in `%`.
-  - Triggers: [Moisture content changed](/triggers/moisture.changed/), [Moisture content crossed threshold](/triggers/moisture.crossed_threshold/)
-  - Condition: [Moisture level](/conditions/moisture.is_value/)
-- **Monetary balance** (`monetary`): An amount of money. The unit is a three-letter currency code from [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes), such as `EUR` or `USD`, not a currency symbol.
-- **Nitrogen dioxide** (`nitrogen_dioxide`): Nitrogen dioxide concentration, in `ppb`, `ppm`, or `μg/m³`.
-  - Triggers: [Nitrogen dioxide level changed](/triggers/air_quality.no2_changed/), [Nitrogen dioxide level crossed threshold](/triggers/air_quality.no2_crossed_threshold/)
-  - Condition: [Nitrogen dioxide value](/conditions/air_quality.is_no2_value/)
-- **Nitrogen monoxide** (`nitrogen_monoxide`): Nitrogen monoxide concentration, in `ppb` or `μg/m³`.
-  - Triggers: [Nitrogen monoxide level changed](/triggers/air_quality.no_changed/), [Nitrogen monoxide level crossed threshold](/triggers/air_quality.no_crossed_threshold/)
-  - Condition: [Nitrogen monoxide value](/conditions/air_quality.is_no_value/)
-- **Nitrous oxide** (`nitrous_oxide`): Nitrous oxide concentration, in `μg/m³`.
-  - Triggers: [Nitrous oxide level changed](/triggers/air_quality.n2o_changed/), [Nitrous oxide level crossed threshold](/triggers/air_quality.n2o_crossed_threshold/)
-  - Condition: [Nitrous oxide value](/conditions/air_quality.is_n2o_value/)
-- **Ozone** (`ozone`): Ozone concentration, in `ppb`, `ppm`, or `μg/m³`.
-  - Triggers: [Ozone level changed](/triggers/air_quality.ozone_changed/), [Ozone level crossed threshold](/triggers/air_quality.ozone_crossed_threshold/)
-  - Condition: [Ozone value](/conditions/air_quality.is_ozone_value/)
-- **pH** (`ph`): pH value of a water solution, without a unit.
-- **PM1** (`pm1`): Concentration of particulate matter smaller than 1 micrometer, in `μg/m³`.
-  - Triggers: [PM1 level changed](/triggers/air_quality.pm1_changed/), [PM1 level crossed threshold](/triggers/air_quality.pm1_crossed_threshold/)
-  - Condition: [PM1 value](/conditions/air_quality.is_pm1_value/)
-- **PM2.5** (`pm25`): Concentration of particulate matter smaller than 2.5 micrometers, in `μg/m³`.
-  - Triggers: [PM2.5 level changed](/triggers/air_quality.pm25_changed/), [PM2.5 level crossed threshold](/triggers/air_quality.pm25_crossed_threshold/)
-  - Condition: [PM2.5 value](/conditions/air_quality.is_pm25_value/)
-- **PM4** (`pm4`): Concentration of particulate matter smaller than 4 micrometers, in `μg/m³`.
-  - Triggers: [PM4 level changed](/triggers/air_quality.pm4_changed/), [PM4 level crossed threshold](/triggers/air_quality.pm4_crossed_threshold/)
-  - Condition: [PM4 value](/conditions/air_quality.is_pm4_value/)
-- **PM10** (`pm10`): Concentration of particulate matter smaller than 10 micrometers, in `μg/m³`.
-  - Triggers: [PM10 level changed](/triggers/air_quality.pm10_changed/), [PM10 level crossed threshold](/triggers/air_quality.pm10_crossed_threshold/)
-  - Condition: [PM10 value](/conditions/air_quality.is_pm10_value/)
-- **Power factor** (`power_factor`): Power factor, without a unit or in `%`.
-- **Power** (`power`): Power, in `mW`, `W`, `kW`, `MW`, `GW`, or `TW`.
-  - Triggers: [Power changed](/triggers/power.changed/), [Power crossed threshold](/triggers/power.crossed_threshold/)
-  - Condition: [Power value](/conditions/power.is_value/)
-- **Precipitation** (`precipitation`): Accumulated precipitation, in `cm`, `in`, or `mm`.
-- **Precipitation intensity** (`precipitation_intensity`): Precipitation intensity, in `in/d`, `in/h`, `mm/d`, or `mm/h`.
-- **Pressure** (`pressure`): Pressure, in `mPa`, `Pa`, `hPa`, `kPa`, `bar`, `cbar`, `mbar`, `mmHg`, `inHg`, `inH₂O`, `psi`, or `atm`.
-- **Radon** (`radon`): Radon concentration, in `Bq/m³` or `pCi/L`.
-- **Reactive energy** (`reactive_energy`): Reactive energy, in `varh` or `kvarh`.
-- **Reactive power** (`reactive_power`): Reactive power, in `mvar`, `var`, or `kvar`.
-- **Signal strength** (`signal_strength`): Signal strength, in `dB` or `dBm`.
-- **Sound pressure** (`sound_pressure`): Sound pressure, in `dB` or `dBA`.
-- **Speed** (`speed`): Speed, in `Beaufort`, `ft/s`, `in/d`, `in/h`, `in/s`, `km/h`, `kn`, `m/min`, `m/s`, `mph`, `mm/d`, `mm/h`, or `mm/s`.
-- **Sulphur dioxide** (`sulphur_dioxide`): Sulfur dioxide concentration, in `ppb` or `μg/m³`.
-  - Triggers: [Sulphur dioxide level changed](/triggers/air_quality.so2_changed/), [Sulphur dioxide level crossed threshold](/triggers/air_quality.so2_crossed_threshold/)
-  - Condition: [Sulphur dioxide value](/conditions/air_quality.is_so2_value/)
-- **Temperature** (`temperature`): Temperature, in `°C`, `°F`, or `K`.
-  - Triggers: [Temperature changed](/triggers/temperature.changed/), [Temperature crossed threshold](/triggers/temperature.crossed_threshold/)
-  - Condition: [Temperature value](/conditions/temperature.is_value/)
-- **Temperature delta** (`temperature_delta`): Difference between two temperatures, in `°C`, `°F`, or `K`.
-- **Timestamp** (`timestamp`): A date and time, such as when something happened.
-  - Trigger: [Time](/triggers/time/)
-- **Uptime** (`uptime`): The date and time a device last started.
-- **Volatile organic compounds** (`volatile_organic_compounds`): Concentration of volatile organic compounds, in `μg/m³` or `mg/m³`.
-  - Triggers: [Volatile organic compounds level changed](/triggers/air_quality.voc_changed/), [Volatile organic compounds level crossed threshold](/triggers/air_quality.voc_crossed_threshold/)
-  - Condition: [Volatile organic compounds value](/conditions/air_quality.is_voc_value/)
-- **Volatile organic compounds parts** (`volatile_organic_compounds_parts`): Ratio of volatile organic compounds, in `ppm` or `ppb`.
-  - Triggers: [Volatile organic compounds ratio changed](/triggers/air_quality.voc_ratio_changed/), [Volatile organic compounds ratio crossed threshold](/triggers/air_quality.voc_ratio_crossed_threshold/)
-  - Condition: [Volatile organic compounds ratio value](/conditions/air_quality.is_voc_ratio_value/)
-- **Voltage** (`voltage`): Voltage, in `V`, `mV`, `μV`, `kV`, or `MV`.
-- **Volume** (`volume`): Volume, in `L`, `mL`, `gal`, `fl. oz.`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Volume flow rate** (`volume_flow_rate`): Volume flow rate, in `m³/h`, `m³/min`, `m³/s`, `ft³/min`, `L/h`, `L/min`, `L/s`, `gal/d`, `gal/h`, `gal/min`, or `mL/s`.
-- **Stored volume** (`volume_storage`): Stored volume, such as in a tank, in `L`, `mL`, `gal`, `fl. oz.`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Water** (`water`): Water consumption, in `L`, `gal`, `m³`, `ft³`, `CCF`, or `MCF`.
-- **Weight** (`weight`): Weight, in `kg`, `g`, `mg`, `μg`, `oz`, `lb`, or `st`.
-- **Wind direction** (`wind_direction`): Wind direction, in `°`.
-- **Wind speed** (`wind_speed`): Wind speed, in `Beaufort`, `ft/s`, `in/s`, `km/h`, `kn`, `m/min`, `m/s`, `mm/s`, or `mph`.
-
+- **绝对湿度**（`absolute_humidity`）：空气中的水蒸气含量，单位为 `g/m³` 或 `mg/m³`。
+- **视在功率**（`apparent_power`）：视在功率，单位为 `mVA`、`VA` 或 `kVA`。
+- **空气质量指数**（`aqi`）：空气质量指数，无单位。
+- **面积**（`area`）：面积，单位为 `m²`、`cm²`、`km²`、`mm²`、`in²`、`ft²`、`yd²`、`mi²`、`ac` 或 `ha`。
+- **大气压**（`atmospheric_pressure`）：大气压力，单位为 `mPa`、`Pa`、`hPa`、`kPa`、`bar`、`cbar`、`mbar`、`mmHg`、`inHg`、`inH₂O`、`psi` 或 `atm`。
+- **电池**（`battery`）：电池电量，单位为 `%`。
+  - 触发器：[电池电量变化](/triggers/battery.level_changed/)、[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)
+  - 条件：[电池电量](/conditions/battery.is_level/)
+- **血糖浓度**（`blood_glucose_concentration`）：血糖浓度，单位为 `mg/dL` 或 `mmol/L`。
+- **二氧化碳**（`carbon_dioxide`）：二氧化碳（CO₂）浓度，单位为 `ppm`。
+  - 触发器：[二氧化碳浓度变化](/triggers/air_quality.co2_changed/)、[二氧化碳浓度越过阈值](/triggers/air_quality.co2_crossed_threshold/)
+  - 条件：[二氧化碳数值](/conditions/air_quality.is_co2_value/)
+- **一氧化碳**（`carbon_monoxide`）：一氧化碳（CO）浓度，单位为 `ppb`、`ppm`、`μg/m³` 或 `mg/m³`。
+  - 触发器：[一氧化碳浓度变化](/triggers/air_quality.co_changed/)、[一氧化碳浓度越过阈值](/triggers/air_quality.co_crossed_threshold/)
+  - 条件：[一氧化碳数值](/conditions/air_quality.is_co_value/)
+- **电导率**（`conductivity`）：电导率，单位为 `S/cm`、`mS/cm` 或 `μS/cm`。
+- **电流**（`current`）：电流，单位为 `A`、`mA` 或 `μA`。
+- **数据速率**（`data_rate`）：数据速率，单位为 `bit/s`、`kbit/s`、`Mbit/s`、`Gbit/s`、`B/s`、`kB/s`、`MB/s`、`GB/s`、`KiB/s`、`MiB/s` 或 `GiB/s`。
+- **数据大小**（`data_size`）：数据大小，单位为 `bit`、`kbit`、`Mbit`、`Gbit`、`B`、`kB`、`MB`、`GB`、`TB`、`PB`、`EB`、`ZB`、`YB`、`KiB`、`MiB`、`GiB`、`TiB`、`PiB`、`EiB`、`ZiB` 或 `YiB`。
+- **日期**（`date`）：一个日期。
+- **距离**（`distance`）：距离，单位为 `km`、`m`、`cm`、`mm`、`mi`、`nmi`、`yd`、`ft` 或 `in`。
+- **时长**（`duration`）：持续时间，单位为 `d`、`h`、`min`、`s`、`ms` 或 `μs`。
+- **能量**（`energy`）：能量，单位为 `J`、`kJ`、`MJ`、`GJ`、`mWh`、`Wh`、`kWh`、`MWh`、`GWh`、`TWh`、`cal`、`kcal`、`Mcal`、`Gcal` 或 `thm`。
+- **单位距离能量**（`energy_distance`）：每单位距离消耗的能量，单位为 `kWh/100km`、`Wh/km`、`mi/kWh` 或 `km/kWh`。
+- **储能**（`energy_storage`）：储存的能量，例如电池中的能量，单位为 `J`、`kJ`、`MJ`、`GJ`、`mWh`、`Wh`、`kWh`、`MWh`、`GWh`、`TWh`、`cal`、`kcal`、`Mcal`、`Gcal` 或 `thm`。
+- **传感器**（`enum`）：具有固定文本状态列表的传感器。
+- **频率**（`frequency`）：频率，单位为 `mHz`、`Hz`、`kHz`、`MHz` 或 `GHz`。
+- **燃气**（`gas`）：燃气用量，单位为 `L`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **湿度**（`humidity`）：空气的相对湿度，单位为 `%`。
+  - 触发器：[相对湿度变化](/triggers/humidity.changed/)、[相对湿度越过阈值](/triggers/humidity.crossed_threshold/)
+  - 条件：[相对湿度](/conditions/humidity.is_value/)
+- **照度**（`illuminance`）：光照强度，单位为 `lx`。
+  - 触发器：[照度变化](/triggers/illuminance.changed/)、[照度越过阈值](/triggers/illuminance.crossed_threshold/)
+  - 条件：[照度](/conditions/illuminance.is_value/)
+- **辐照度**（`irradiance`）：辐照度，例如阳光照射在表面上的功率，单位为 `W/m²` 或 `BTU/(h⋅ft²)`。
+- **湿度（水分）**（`moisture`）：物质（如土壤）的含水量，单位为 `%`。
+  - 触发器：[含水量变化](/triggers/moisture.changed/)、[含水量越过阈值](/triggers/moisture.crossed_threshold/)
+  - 条件：[水分含量](/conditions/moisture.is_value/)
+- **货币余额**（`monetary`）：金额。单位是来自 [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217#Active_codes) 的三字母货币代码，例如 `EUR` 或 `USD`，而不是货币符号。
+- **二氧化氮**（`nitrogen_dioxide`）：二氧化氮浓度，单位为 `ppb`、`ppm` 或 `μg/m³`。
+  - 触发器：[二氧化氮浓度变化](/triggers/air_quality.no2_changed/)、[二氧化氮浓度越过阈值](/triggers/air_quality.no2_crossed_threshold/)
+  - 条件：[二氧化氮数值](/conditions/air_quality.is_no2_value/)
+- **一氧化氮**（`nitrogen_monoxide`）：一氧化氮浓度，单位为 `ppb` 或 `μg/m³`。
+  - 触发器：[一氧化氮浓度变化](/triggers/air_quality.no_changed/)、[一氧化氮浓度越过阈值](/triggers/air_quality.no_crossed_threshold/)
+  - 条件：[一氧化氮数值](/conditions/air_quality.is_no_value/)
+- **一氧化二氮**（`nitrous_oxide`）：一氧化二氮浓度，单位为 `μg/m³`。
+  - 触发器：[一氧化二氮浓度变化](/triggers/air_quality.n2o_changed/)、[一氧化二氮浓度越过阈值](/triggers/air_quality.n2o_crossed_threshold/)
+  - 条件：[一氧化二氮数值](/conditions/air_quality.is_n2o_value/)
+- **臭氧**（`ozone`）：臭氧浓度，单位为 `ppb`、`ppm` 或 `μg/m³`。
+  - 触发器：[臭氧浓度变化](/triggers/air_quality.ozone_changed/)、[臭氧浓度越过阈值](/triggers/air_quality.ozone_crossed_threshold/)
+  - 条件：[臭氧数值](/conditions/air_quality.is_ozone_value/)
+- **pH**（`ph`）：水溶液的 pH 值，无单位。
+- **PM1**（`pm1`）：直径小于 1 微米的颗粒物浓度，单位为 `μg/m³`。
+  - 触发器：[PM1 浓度变化](/triggers/air_quality.pm1_changed/)、[PM1 浓度越过阈值](/triggers/air_quality.pm1_crossed_threshold/)
+  - 条件：[PM1 数值](/conditions/air_quality.is_pm1_value/)
+- **PM2.5**（`pm25`）：直径小于 2.5 微米的颗粒物浓度，单位为 `μg/m³`。
+  - 触发器：[PM2.5 浓度变化](/triggers/air_quality.pm25_changed/)、[PM2.5 浓度越过阈值](/triggers/air_quality.pm25_crossed_threshold/)
+  - 条件：[PM2.5 数值](/conditions/air_quality.is_pm25_value/)
+- **PM4**（`pm4`）：直径小于 4 微米的颗粒物浓度，单位为 `μg/m³`。
+  - 触发器：[PM4 浓度变化](/triggers/air_quality.pm4_changed/)、[PM4 浓度越过阈值](/triggers/air_quality.pm4_crossed_threshold/)
+  - 条件：[PM4 数值](/conditions/air_quality.is_pm4_value/)
+- **PM10**（`pm10`）：直径小于 10 微米的颗粒物浓度，单位为 `μg/m³`。
+  - 触发器：[PM10 浓度变化](/triggers/air_quality.pm10_changed/)、[PM10 浓度越过阈值](/triggers/air_quality.pm10_crossed_threshold/)
+  - 条件：[PM10 数值](/conditions/air_quality.is_pm10_value/)
+- **功率因数**（`power_factor`）：功率因数，无单位或单位为 `%`。
+- **功率**（`power`）：功率，单位为 `mW`、`W`、`kW`、`MW`、`GW` 或 `TW`。
+  - 触发器：[功率变化](/triggers/power.changed/)、[功率越过阈值](/triggers/power.crossed_threshold/)
+  - 条件：[功率数值](/conditions/power.is_value/)
+- **降水量**（`precipitation`）：累计降水量，单位为 `cm`、`in` 或 `mm`。
+- **降水强度**（`precipitation_intensity`）：降水强度，单位为 `in/d`、`in/h`、`mm/d` 或 `mm/h`。
+- **压强**（`pressure`）：压强，单位为 `mPa`、`Pa`、`hPa`、`kPa`、`bar`、`cbar`、`mbar`、`mmHg`、`inHg`、`inH₂O`、`psi` 或 `atm`。
+- **氡**（`radon`）：氡浓度，单位为 `Bq/m³` 或 `pCi/L`。
+- **无功电能**（`reactive_energy`）：无功电能，单位为 `varh` 或 `kvarh`。
+- **无功功率**（`reactive_power`）：无功功率，单位为 `mvar`、`var` 或 `kvar`。
+- **信号强度**（`signal_strength`）：信号强度，单位为 `dB` 或 `dBm`。
+- **声压**（`sound_pressure`）：声压，单位为 `dB` 或 `dBA`。
+- **速度**（`speed`）：速度，单位为 `Beaufort`、`ft/s`、`in/d`、`in/h`、`in/s`、`km/h`、`kn`、`m/min`、`m/s`、`mph`、`mm/d`、`mm/h` 或 `mm/s`。
+- **二氧化硫**（`sulphur_dioxide`）：二氧化硫浓度，单位为 `ppb` 或 `μg/m³`。
+  - 触发器：[二氧化硫浓度变化](/triggers/air_quality.so2_changed/)、[二氧化硫浓度越过阈值](/triggers/air_quality.so2_crossed_threshold/)
+  - 条件：[二氧化硫数值](/conditions/air_quality.is_so2_value/)
+- **温度**（`temperature`）：温度，单位为 `°C`、`°F` 或 `K`。
+  - 触发器：[温度变化](/triggers/temperature.changed/)、[温度越过阈值](/triggers/temperature.crossed_threshold/)
+  - 条件：[温度数值](/conditions/temperature.is_value/)
+- **温度差**（`temperature_delta`）：两个温度之间的差值，单位为 `°C`、`°F` 或 `K`。
+- **时间戳**（`timestamp`）：日期和时间，例如某事发生的时间。
+  - 触发器：[时间](/triggers/time/)
+- **运行时间**（`uptime`）：设备上次启动的日期和时间。
+- **挥发性有机化合物**（`volatile_organic_compounds`）：挥发性有机化合物浓度，单位为 `μg/m³` 或 `mg/m³`。
+  - 触发器：[挥发性有机化合物浓度变化](/triggers/air_quality.voc_changed/)、[挥发性有机化合物浓度越过阈值](/triggers/air_quality.voc_crossed_threshold/)
+  - 条件：[挥发性有机化合物数值](/conditions/air_quality.is_voc_value/)
+- **挥发性有机化合物比例**（`volatile_organic_compounds_parts`）：挥发性有机化合物的比例，单位为 `ppm` 或 `ppb`。
+  - 触发器：[挥发性有机化合物比例变化](/triggers/air_quality.voc_ratio_changed/)、[挥发性有机化合物比例越过阈值](/triggers/air_quality.voc_ratio_crossed_threshold/)
+  - 条件：[挥发性有机化合物比例数值](/conditions/air_quality.is_voc_ratio_value/)
+- **电压**（`voltage`）：电压，单位为 `V`、`mV`、`μV`、`kV` 或 `MV`。
+- **体积**（`volume`）：体积，单位为 `L`、`mL`、`gal`、`fl. oz.`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **体积流量**（`volume_flow_rate`）：体积流量，单位为 `m³/h`、`m³/min`、`m³/s`、`ft³/min`、`L/h`、`L/min`、`L/s`、`gal/d`、`gal/h`、`gal/min` 或 `mL/s`。
+- **储存体积**（`volume_storage`）：储存的体积，例如水箱中的体积，单位为 `L`、`mL`、`gal`、`fl. oz.`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **水**（`water`）：用水量，单位为 `L`、`gal`、`m³`、`ft³`、`CCF` 或 `MCF`。
+- **重量**（`weight`）：重量，单位为 `kg`、`g`、`mg`、`μg`、`oz`、`lb` 或 `st`。
+- **风向**（`wind_direction`）：风向，单位为 `°`。
+- **风速**（`wind_speed`）：风速，单位为 `Beaufort`、`ft/s`、`in/s`、`km/h`、`kn`、`m/min`、`m/s`、`mm/s` 或 `mph`。

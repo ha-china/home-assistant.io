@@ -1,7 +1,7 @@
 ---
-description: This integration is responsible for providing the onboarding endpoints.
+description: 此集成负责提供入门引导（onboarding）端点。
 ha_release: 0.73
 ha_domain: onboarding
 ---
 
-This {% term integration %} creates the endpoints for the onboarding that is built into Home Assistant. There are no configuration options for this integration directly.
+此{% term integration %}为 Home Assistant 内置的入门引导创建端点。此集成本身没有配置选项。

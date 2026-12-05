@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate Linn Ds and Openhome renderers into Home Assistant.
+description: 将 Linn DS 和 Openhome 渲染器集成到 Home Assistant 的说明。
 ha_release: 0.39
 ha_domain: openhome
 ---
 
-The **Linn / OpenHome** {% term integration %} allows you to connect an [Openhome Compliant Renderer](http://openhome.org/) to Home Assistant such as a [Linn Products Ltd](https://www.linn.co.uk) HiFi streamer. It will allow you to control media playback, volume, source and see the current playing item.
+**Linn / OpenHome** {% term integration %} 允许你将 [Openhome 兼容渲染器](http://openhome.org/)连接到 Home Assistant，例如 [Linn Products Ltd](https://www.linn.co.uk) 的 HiFi 流媒体播放器。它允许你控制媒体播放、音量、音源，并查看当前正在播放的项目。
 
 {% include integrations/config_flow.md %}
 
-### Example local audio playback action
+### 本地音频播放动作示例
 
 ```yaml
 actions:
@@ -20,7 +20,7 @@ actions:
       media_content_type: music
 ```
 
-### Example web stream playback action
+### 网络流媒体播放动作示例
 
 ```yaml
   - action: media_player.play_media

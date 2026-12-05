@@ -1,41 +1,41 @@
 ---
-title: "Light set scene"
+title: "灯光设置场景"
 action: xiaomi_miio.light_set_scene
 domain: xiaomi_miio
-description: "Sets a fixed scene on a Xiaomi Philips light."
+description: "在小米飞利浦灯具上设置固定场景。"
 related_actions:
   - xiaomi_miio.light_set_delayed_turn_off
 ---
 
-The **Xiaomi Home: Light set scene** action activates one of the fixed scenes built into a Xiaomi Philips light.
+**Xiaomi Home: 灯光设置场景** 动作可激活小米飞利浦灯具内置的固定场景之一。
 
 {% include actions/ui_header.md %}
 
-To set a scene from an automation or a script:
+要在自动化或脚本中设置场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Light set scene**.
-6. Enter the **Scene** number.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Home: 灯光设置场景**。
+6. 输入 **场景** 编号。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Xiaomi Philips light to act on. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在用户界面中，请使用 **实体 ID** 字段来选择要对哪个小米飞利浦灯具执行操作。如果留空，该动作将应用于所有灯具。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Xiaomi Philips light to act on. If you leave this empty, all of them are affected.
+  description: 要对其执行操作的小米飞利浦灯具。如果留空，将影响所有灯具。
 Scene:
-  description: The number of the fixed scene to activate, from 1 to 6.
+  description: 要激活的固定场景编号，范围为 1 到 6。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.light_set_scene`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.light_set_scene`。基本示例如下：
 
 {% example %}
 action: |
@@ -45,17 +45,17 @@ action: |
     scene: 1
 {% endexample %}
 
-This activates the first fixed scene on `light.philips_light`.
+这将在 `light.philips_light` 上激活第一个固定场景。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Xiaomi Philips light to act on. If you leave this out, all of them are affected.
+  description: 要对其执行操作的小米飞利浦灯具。如果省略此项，将影响所有灯具。
   required: false
   type: [string, list]
 scene:
-  description: The number of the fixed scene to activate, from 1 to 6.
+  description: 要激活的固定场景编号，范围为 1 到 6。
   required: true
   type: integer
 {% endoptions_yaml %}

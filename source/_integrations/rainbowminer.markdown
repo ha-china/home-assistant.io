@@ -1,6 +1,6 @@
 ---
 title: RainbowMiner
-description: Monitor RainbowMiner cryptocurrency mining software from Home Assistant.
+description: 从 Home Assistant 监控 RainbowMiner 加密货币挖矿软件。
 ha_categories:
   - computers_network.monitoring
 ha_release: '2026.11'
@@ -15,73 +15,73 @@ ha_integration_type: device
 ha_quality_scale: bronze
 ---
 
-The **RainbowMiner** {% term integration %} allows you to monitor [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner), an open-source cryptocurrency mining application that automatically switches between algorithms, pools, and coins to maximize profitability.
+**RainbowMiner** {% term integration %} 集成允许您监控 [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner)，这是一款开源加密货币挖矿应用程序，可在算法、矿池和币种之间自动切换，以最大化收益。
 
-RainbowMiner runs a local HTTP API server that this integration connects to. With this integration, you can keep track of your mining status, earnings, and power consumption in Home Assistant.
+RainbowMiner 运行一个本地 HTTP API 服务器，本集成会连接到该服务器。通过此集成，您可以在 Home Assistant 中跟踪您的挖矿状态、收益和功耗。
 
-## Prerequisites
+## 前提条件
 
-1. Make sure [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner) is installed and running on a machine on your network.
-2. Enable the RainbowMiner API server in the RainbowMiner configuration. By default, the API server listens on port 4000.
-3. If API authentication is enabled in RainbowMiner, have your API username and password ready. You only need these when authentication is turned on.
+1. 确保已在您网络中的某台机器上安装并运行 [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner)。
+2. 在 RainbowMiner 配置中启用 RainbowMiner API 服务器。默认情况下，API 服务器监听端口 4000。
+3. 如果 RainbowMiner 中启用了 API 身份验证，请准备好您的 API 用户名和密码。只有在启用身份验证时才需要这些信息。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of the RainbowMiner server. For example, `192.168.1.50` or `rainbowminer.local`."
+    description: "RainbowMiner 服务器的主机名或 IP 地址。例如，`192.168.1.50` 或 `rainbowminer.local`。"
 Port:
-    description: "The port the RainbowMiner API server is listening on. Defaults to `4000`."
+    description: "RainbowMiner API 服务器监听的端口。默认为 `4000`。"
 Username:
-    description: "The API username. Only required when API authentication is enabled in RainbowMiner."
+    description: "API 用户名。仅在 RainbowMiner 中启用了 API 身份验证时才需要。"
 Password:
-    description: "The API password. Only required when API authentication is enabled in RainbowMiner."
+    description: "API 密码。仅在 RainbowMiner 中启用了 API 身份验证时才需要。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The RainbowMiner integration provides the following entities.
+RainbowMiner 集成提供以下实体。
 
-### Sensors
+### 传感器
 
-#### General sensors
+#### 通用传感器
 
-The following sensors are always available:
+以下传感器始终可用：
 
-- **Active miners**: The number of currently running miners.
-- **Power**: The total power draw of all running miners, in watts.
-- **Uptime**: The date and time RainbowMiner was started.
+- **活跃矿工（Active miners）**：当前正在运行的矿工数量。
+- **功耗（Power）**：所有正在运行的矿工的总功耗，单位为瓦特。
+- **运行时间（Uptime）**：RainbowMiner 的启动日期和时间。
 
-#### Earnings in mBTC
+#### 以 mBTC 计的收益
 
-The following sensors show earnings in mBTC and are always available:
+以下传感器以 mBTC 显示收益，并且始终可用：
 
-- **Total earnings (mBTC)**: The total amount earned since RainbowMiner started tracking.
-- **Unpaid balance (mBTC)**: The current unpaid balance across all pools.
-- **Estimated daily profit (mBTC)**: The estimated profit per day based on current mining performance.
-- **Weekly earnings (mBTC)**: The total amount earned over the past week.
-- **Daily earnings (mBTC)**: The total amount earned over the past day.
-- **Hourly earnings (mBTC)**: The total amount earned over the past hour.
+- **总收益（mBTC）**：自 RainbowMiner 开始跟踪以来的总收益。
+- **未支付余额（mBTC）**：所有矿池中当前的未支付余额。
+- **预计每日利润（mBTC）**：基于当前挖矿性能估算的每日利润。
+- **每周收益（mBTC）**：过去一周的总收益。
+- **每日收益（mBTC）**：过去一天的总收益。
+- **每小时收益（mBTC）**：过去一小时的总收益。
 
-#### Earnings in local currency
+#### 以本地货币计的收益
 
-The following sensors show earnings converted to your local currency. They are created whenever Home Assistant has a currency configured:
+以下传感器显示转换为本地货币的收益。只要 Home Assistant 配置了货币，就会创建这些传感器：
 
-- **Total earnings**: The total amount earned, in your local currency.
-- **Unpaid balance**: The current unpaid balance, in your local currency.
-- **Estimated daily profit**: The estimated profit per day, in your local currency.
-- **Weekly earnings**: The total amount earned over the past week, in your local currency.
-- **Daily earnings**: The total amount earned over the past day, in your local currency.
-- **Hourly earnings**: The total amount earned over the past hour, in your local currency.
+- **总收益**：总收益金额，以您的本地货币计。
+- **未支付余额**：当前的未支付余额，以您的本地货币计。
+- **预计每日利润**：估算的每日利润，以您的本地货币计。
+- **每周收益**：过去一周的总收益，以您的本地货币计。
+- **每日收益**：过去一天的总收益，以您的本地货币计。
+- **每小时收益**：过去一小时的总收益，以您的本地货币计。
 
-If the RainbowMiner API does not have an exchange rate for your configured currency, these sensors temporarily report `unknown` until a rate becomes available.
+如果 RainbowMiner API 没有您所配置货币的汇率，这些传感器将暂时报告 `unknown`，直到汇率可用为止。
 
-## Data updates
+## 数据更新
 
-The RainbowMiner integration {% term polling polls %} the RainbowMiner API server every 30 seconds for updates.
+RainbowMiner 集成每 30 秒向 RainbowMiner API 服务器 {% term polling 轮询 %} 一次以获取更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

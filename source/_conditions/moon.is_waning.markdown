@@ -1,60 +1,60 @@
 ---
-title: "Moon is waning"
+title: "月亮正在亏缺"
 condition: moon.is_waning
 domain: moon
-description: "Tests if the moon is waning."
+description: "测试月亮是否正在亏缺。"
 related_conditions:
   - moon.is_waxing
   - moon.is_phase
 ---
 
-The **Moon is waning** condition passes while the moon is waning, the half of the lunar month when the lit part shrinks from the full moon back toward the new moon. Home Assistant works this out from the date, so it needs no account, no internet connection, and no location.
+**月亮正在亏缺**（Moon is waning）条件在月亮处于亏缺阶段时通过。亏缺是农历月的后半段，此时被照亮的部分从满月逐渐缩小回到新月。Home Assistant 根据日期进行计算，因此不需要账户、不需要互联网连接，也不需要位置信息。
 
-Use it to gate an automation on the falling half of the moon's cycle, for example to run a routine only while the moon is heading back toward dark.
+可以使用它将自动化限制在月相周期的亏缺半段，例如只在月亮逐渐走向黑暗时运行某个例程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Moon is waning**.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **月亮正在亏缺**。
+5. 选择 **保存**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `moon.is_waning`. It has no options:
+在 YAML 中，此条件写作 `moon.is_waning`。它没有任何选项：
 
 {% example %}
 condition: |
   condition: moon.is_waning
 {% endexample %}
 
-This passes while the moon is waning.
+在月亮处于亏缺阶段时，此条件通过。
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the moon phase, which is the same everywhere on Earth, so it does not depend on your [home location](/docs/configuration/basic/).
-- The moon wanes from the full moon back to the new moon, then waxes from the new moon up to the full moon. For the opposite check, use [Moon is waxing](/conditions/moon.is_waxing/).
-- The phase is based on the date, so it changes at most once a day.
-- To test for a single phase instead of the direction, use [Moon phase](/conditions/moon.is_phase/).
+- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/docs/configuration/basic/)。
+- 月亮从满月亏缺到新月，然后从新月盈涨到满月。如需相反的检查，请使用[月亮正在盈涨](/conditions/moon.is_waxing/)。
+- 月相基于日期计算，因此每天最多变化一次。
+- 如果要测试单个具体月相而不是盈亏方向，请使用[月相](/conditions/moon.is_phase/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: wind-down reminder while the moon wanes
+### 自动化：月亮亏缺时的放松提醒
 
-Each evening, send a gentle wind-down reminder, but only while the moon is waning.
+每天晚上发送一条温和的放松提醒，但仅在月亮正在亏缺时发送。
 
-- **Trigger**: Time
-  - **At time**: 9:00:00 PM
-- **Condition**: Moon is waning
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **时间**：晚上 9:00:00
+- **条件**：月亮正在亏缺
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a waning moon reminder" %}
+{% details "月亮亏缺提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

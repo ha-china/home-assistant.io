@@ -1,16 +1,16 @@
 ---
-description: Instructions how to integrate IntesisHome AC devices with Home Assistant
+description: 如何将 IntesisHome 空调设备集成到 Home Assistant 的说明
 ha_release: 0.104
 ha_domain: intesishome
 ---
 
-The **IntesisHome** {% term integration %} lets you control [IntesisHome](https://www.intesishome.com), [Airconwithme](https://airconwithme.com) and [anywAIR](https://www.fujitsugeneral.com.au/anywair) devices. IntesisHome provides integrations with air conditioners, including Panasonic, Daikin, Fujitsu, Toshiba, LG and more.
+**IntesisHome** {% term integration %} 可让您控制 [IntesisHome](https://www.intesishome.com)、[Airconwithme](https://airconwithme.com) 和 [anywAIR](https://www.fujitsugeneral.com.au/anywair) 设备。IntesisHome 提供与空调的集成，包括 Panasonic、Daikin、Fujitsu、Toshiba、LG 等。
 
-Note: IntesisHome products are a separate product line to IntesisBox. This platform does not support IntesisBox devices (which can be controlled locally using the WMP protocol).
+注意：IntesisHome 产品是与 IntesisBox 相互独立的产品线。此平台不支持 IntesisBox 设备（这些设备可使用 WMP 协议在本地进行控制）。
 
-## Configuration
+## 配置
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 climate:
@@ -21,27 +21,27 @@ climate:
 
 {% configuration %}
 username:
-  description: "Your username for [IntesisHome.com](https://accloud.intesis.com) / [Airconwithme](https://airconwithme.com)"
+  description: "您在 [IntesisHome.com](https://accloud.intesis.com) / [Airconwithme](https://airconwithme.com) 的用户名"
   required: true
   type: string
 password:
-  description: Your password for IntesisHome
+  description: 您的 IntesisHome 密码
   required: true
   type: string
 device:
-  description: "`IntesisHome`, `airconwithme` or `anywair`."
+  description: "`IntesisHome`、`airconwithme` 或 `anywair`。"
   required: false
   default: IntesisHome
   type: string
 {% endconfiguration %}
 
-This integration opens a TCP connection with the IntesisHome API to receive temperature and status updates, and to issue commands.
-By default, the integration will be named using the friendly device name from the IntesisHome website or application.
-If internet connectivity is lost, the device will be marked as unavailable after 5 minutes.
+此集成会与 IntesisHome API 建立 TCP 连接，以接收温度和状态更新，并下发命令。
+默认情况下，该集成将使用 IntesisHome 网站或应用程序中的友好设备名称进行命名。
+如果互联网连接中断，设备将在 5 分钟后被标记为不可用。
 
-### Supported actions
+### 支持的动作
 
-Available actions:
+可用动作：
 
 - `climate.set_temperature`
 - `climate.set_fan_mode`

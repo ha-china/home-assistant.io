@@ -1,111 +1,111 @@
 ---
-description: Instructions on how to integrate SmartyPlants plant sensors with Home Assistant.
+description: 介绍如何将 SmartyPlants 植物传感器与 Home Assistant 集成的说明。
 ha_release: 2026.11
 ha_domain: smartyplants
 ---
 
-The **SmartyPlants** {% term integration %} connects your SmartyPlants plant sensors to Home Assistant. Each sensor measures soil moisture, temperature, humidity, and light for the plant it is attached to. SmartyPlants combines those readings with the plant's species to produce a health score and a fertilizing countdown.
+**SmartyPlants** {% term integration 集成 %} 将您的 SmartyPlants 植物传感器连接到 Home Assistant。每个传感器会测量其所连接植物的土壤湿度、温度、湿度和光照。SmartyPlants 将这些读数与植物的物种信息相结合，生成健康评分和施肥倒计时。
 
-Each sensor appears as a {% term device %} with its readings as {% term entities %}. The device is named after the plant the sensor is attached to. If the sensor isn't attached to a plant, it uses the sensor's name instead. You can put them on a dashboard, chart them over time, and build automations, such as a reminder to water a plant when its soil dries out, a warning when a sensor's battery runs down, or a grow light that turns on after a dim day.
+每个传感器都会显示为一个 {% term device 设备 %}，其读数则作为 {% term entities 实体 %}。设备以传感器所连接的植物命名。如果传感器未连接到植物，则使用传感器本身的名称。您可以将它们放在仪表盘上、绘制随时间变化的图表，并构建自动化，例如在土壤干燥时提醒浇水、在传感器电量不足时发出警告，或在光照不足的一天后打开植物生长灯。
 
-## Supported devices
+## 支持的设备
 
-The integration works with any SmartyPlants soil sensor that reports to the SmartyPlants cloud. Sensors are taken from your account, so there is nothing to pair in Home Assistant. Every sensor on your account appears here, including any that is not yet attached to a plant.
+该集成适用于任何向 SmartyPlants 云端上报数据的 SmartyPlants 土壤传感器。传感器从您的账户中获取，因此无需在 Home Assistant 中进行配对。您账户中的每个传感器都会显示在这里，包括尚未连接到植物的传感器。
 
-## Prerequisites
+## 前提条件
 
-- The SmartyPlants app, which is where sensors and plants are set up.
-- A SmartyPlants account with at least one sensor.
-- An API key, created in the app under **Settings**.
+- SmartyPlants 应用程序，用于设置传感器和植物。
+- 一个至少拥有一台传感器的 SmartyPlants 账户。
+- 一个 API 密钥，可在应用程序的 **Settings**（设置）中创建。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The API key created in the SmartyPlants app under **Settings**. It identifies your account to Home Assistant."
+  description: "在 SmartyPlants 应用程序的 **Settings**（设置）中创建的 API 密钥。它用于向 Home Assistant 标识您的账户。"
 Webhook secret:
-  description: "Optional. The signing secret shown by the SmartyPlants app after you add Home Assistant's webhook URL. Home Assistant must be reachable from the internet to receive pushed updates, so leave this empty to use polling only. You can change it later. For details, refer to [Reconfiguration](#reconfiguration)."
+  description: "可选。在您添加 Home Assistant 的 webhook URL 后，SmartyPlants 应用程序显示的签名密钥。Home Assistant 必须能够从互联网访问才能接收推送更新，因此如果只想使用轮询，请将此项留空。您可以稍后更改。详情请参阅[重新配置](#reconfiguration)。"
 {% endconfiguration_basic %}
 
-### Live updates with a webhook
+### 通过 webhook 实现实时更新
 
-The integration polls every minute. To have readings arrive immediately as well:
+该集成每分钟轮询一次。若要让读数即时到达：
 
-1. During setup, or later when you [reconfigure](#reconfiguration) the integration, copy the webhook URL shown in the dialog.
-2. In the SmartyPlants app, add that URL as your Home Assistant webhook.
-3. Paste the signing secret the app gives you back into the setup dialog.
+1. 在设置过程中，或稍后[重新配置](#reconfiguration)集成时，复制对话框中显示的 webhook URL。
+2. 在 SmartyPlants 应用程序中，将该 URL 添加为您的 Home Assistant webhook。
+3. 将应用程序提供的签名密钥粘贴回设置对话框。
 
-Pushed updates are verified against that secret, so an update that is not correctly signed is rejected. Polling continues either way as a fallback, so the integration still works if a push is missed.
+推送的更新会根据该密钥进行验证，因此签名不正确的更新将被拒绝。无论哪种情况，轮询都会作为后备机制继续运行，因此即使错过推送，集成仍能正常工作。
 
 {% note %}
-Home Assistant must be reachable from the internet for a webhook to be delivered. If it is not, leave the secret empty and the integration polls instead.
+Home Assistant 必须能够从互联网访问，webhook 才能送达。如果不能，请将密钥留空，集成将改为使用轮询。
 {% endnote %}
 
-## Reconfiguration
+## 重新配置
 
-The API key and the webhook secret can both be changed after setup, without removing the integration:
+API 密钥和 webhook 密钥都可以在设置完成后更改，无需移除集成：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **SmartyPlants**.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} and then **Reconfigure**.
-3. Enter the new API key and, if you are changing it, the new signing secret. To stop using a webhook and use polling only, clear the secret.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **SmartyPlants**。
+2. 选择 **Menu**（菜单）{% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**（重新配置）。
+3. 输入新的 API 密钥，如果您要更改签名密钥，也请输入新的签名密钥。要停止使用 webhook 并仅使用轮询，请清除该密钥。
 
-The new API key must belong to the same SmartyPlants account the integration was set up with. If you enter a key for a different account, the dialog stops with an error, and the existing key is kept.
+新的 API 密钥必须属于设置集成时所用的同一个 SmartyPlants 账户。如果您输入了其他账户的密钥，对话框将报错停止，并保留现有密钥。
 
-The webhook URL does not change when you reconfigure, so there is nothing to update in the SmartyPlants app. If you set up the integration without a webhook secret, you can add one later the same way: copy the webhook URL shown in the dialog, add it in the SmartyPlants app, and paste the signing secret the app gives you. If Home Assistant has no address reachable from the internet, the URL can't be shown, but you can still change or clear the secret, and the webhook you already added in the app keeps working. If you clear the secret, Home Assistant stops listening for pushed updates, so also remove the Home Assistant webhook URL in the SmartyPlants app.
+重新配置时 webhook URL 不会改变，因此无需在 SmartyPlants 应用程序中更新任何内容。如果您在设置集成时没有提供 webhook 密钥，可以稍后以相同方式添加：复制对话框中显示的 webhook URL，在 SmartyPlants 应用程序中添加它，然后粘贴应用程序提供的签名密钥。如果 Home Assistant 没有可从互联网访问的地址，则无法显示该 URL，但您仍然可以更改或清除密钥，并且您已在应用程序中添加的 webhook 会继续工作。如果您清除了密钥，Home Assistant 将停止监听推送更新，因此也请在 SmartyPlants 应用程序中移除 Home Assistant 的 webhook URL。
 
-## Supported functionality
+## 支持的功能
 
-Each plant with a sensor attached provides the following entities.
+每台连接了传感器的植物都会提供以下实体。
 
-### Sensors
+### 传感器
 
-- **Temperature**
-  - **Description**: Air temperature at the plant, in the unit set on your SmartyPlants account.
-- **Humidity**
-  - **Description**: Relative humidity at the plant.
-- **Soil moisture**
-  - **Description**: Moisture measured in the soil.
-- **Illuminance**
-  - **Description**: Light reaching the plant, in lux.
-- **Light quality**
-  - **Description**: A score from 0 to 100 for how suitable the light is for this species.
-- **Health score**
-  - **Description**: A score from 0 to 100 for the overall condition of the plant.
-- **Fertilize in**
-  - **Description**: Days until fertilizing is due.
-- **Battery**
-  - **Description**: Sensor battery level.
-  - **Remarks**: Diagnostic entity.
-- **Last reported**
-  - **Description**: When the sensor last sent readings.
-  - **Remarks**: Diagnostic entity, disabled by default.
+- **Temperature**（温度）
+  - **Description**（描述）：植物处的空气温度，单位为您 SmartyPlants 账户中设置的单位。
+- **Humidity**（湿度）
+  - **Description**（描述）：植物处的相对湿度。
+- **Soil moisture**（土壤湿度）
+  - **Description**（描述）：在土壤中测得的湿度。
+- **Illuminance**（照度）
+  - **Description**（描述）：到达植物的光照，单位为勒克斯。
+- **Light quality**（光照质量）
+  - **Description**（描述）：0 到 100 的评分，表示光照对该物种的适宜程度。
+- **Health score**（健康评分）
+  - **Description**（描述）：0 到 100 的评分，表示植物的整体状况。
+- **Fertilize in**（施肥倒计时）
+  - **Description**（描述）：距离需要施肥的天数。
+- **Battery**（电池）
+  - **Description**（描述）：传感器电池电量。
+  - **Remarks**（备注）：诊断实体。
+- **Last reported**（最后上报时间）
+  - **Description**（描述）：传感器最后一次发送读数的时间。
+  - **Remarks**（备注）：诊断实体，默认禁用。
 
-### Binary sensors
+### 二元传感器
 
-- **Connectivity**
-  - **Description**: Whether SmartyPlants currently has the sensor as online.
-  - **Remarks**: Diagnostic entity.
-- **Needs attention**
-  - **Description**: On when SmartyPlants has flagged the plant as needing attention.
+- **Connectivity**（连接状态）
+  - **Description**（描述）：SmartyPlants 当前是否将传感器视为在线。
+  - **Remarks**（备注）：诊断实体。
+- **Needs attention**（需要关注）
+  - **Description**（描述）：当 SmartyPlants 将该植物标记为需要关注时开启。
 
-## SmartyPlants automation examples
+## SmartyPlants 自动化示例
 
-The readings are most useful when something acts on them for you. Here are a few ideas to get you started.
+当有东西替您对这些读数做出反应时，它们才最有用。以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Remind me to water a plant
+### 自动化：提醒我给植物浇水
 
-Soil moisture falls slowly, so a short dip below the threshold is usually noise rather than a dry plant. Waiting an hour before notifying avoids a reminder that has already fixed itself.
+土壤湿度下降缓慢，因此短暂低于阈值通常只是噪声，而不是植物真的缺水。等待一小时再通知可以避免发出已经自行恢复的提醒。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Monstera Soil moisture
-  - **Below**: 25
-  - **For at least**: 1 hour
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **Trigger**（触发器）：数值状态越过阈值
+  - **Entity**（实体）：Monstera Soil moisture
+  - **Below**（低于）：25
+  - **For at least**（持续至少）：1 小时
+- **Action**（动作）：发送通知消息
+  - **Target**（目标）：My Device (`notify.my_device`)
 
-{% details "YAML example for a watering reminder" %}
+{% details "浇水提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -126,17 +126,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Tell me when a sensor stops reporting
+### 自动化：传感器停止上报时通知我
 
-**Connectivity** turns off when a sensor stops reporting, which is more direct than watching a reading become unavailable. A flat battery is the usual reason.
+当传感器停止上报时，**Connectivity**（连接状态）会关闭，这比观察某个读数变为不可用更直接。电池耗尽是最常见的原因。
 
-- **Trigger**: State changed
-  - **Entity**: Monstera Connectivity
-  - **To**: Disconnected
-  - **For at least**: 30 minutes
-- **Action**: Create persistent notification
+- **Trigger**（触发器）：状态改变
+  - **Entity**（实体）：Monstera Connectivity
+  - **To**（变为）：Disconnected
+  - **For at least**（持续至少）：30 分钟
+- **Action**（动作）：创建持久通知
 
-{% details "YAML example for a sensor that stopped reporting" %}
+{% details "传感器停止上报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -156,22 +156,22 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Top up the light on a dim day
+### 自动化：在光照不足的一天补充光照
 
-**Light quality** scores the light the plant actually received against what its species needs.
-Checking before sunset avoids turning a lamp on for a plant that has run out of daylight anyway.
+**Light quality**（光照质量）会将植物实际接收到的光照与其物种所需的光照进行对比评分。
+在日落前进行检查，可以避免为已经没有日光的植物打开灯具。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Fern Light quality
-  - **Below**: 40
-  - **For at least**: 2 hours
-- **Condition**: Sun
-  - **After**: Sunrise
-  - **Before**: Sunset
-- **Action**: Turn on light
-  - **Target**: Grow lamp
+- **Trigger**（触发器）：数值状态越过阈值
+  - **Entity**（实体）：Fern Light quality
+  - **Below**（低于）：40
+  - **For at least**（持续至少）：2 小时
+- **Condition**（条件）：Sun（太阳）
+  - **After**（在……之后）：Sunrise（日出）
+  - **Before**（在……之前）：Sunset（日落）
+- **Action**（动作）：打开灯
+  - **Target**（目标）：Grow lamp（生长灯）
 
-{% details "YAML example for topping up the light" %}
+{% details "补充光照的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -194,39 +194,39 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} SmartyPlants every minute. If a webhook is configured, readings are also pushed as they arrive, and the poll acts as a fallback.
+该集成每分钟 {% term polling 轮询 %} 一次 SmartyPlants。如果配置了 webhook，读数也会在到达时被推送，轮询则作为后备机制。
 
-A sensor that the SmartyPlants cloud reports as offline has its reading entities marked unavailable, rather than continuing to show values that no longer describe the plant. **Connectivity** and **Last reported** stay available, so you can still see what the sensor itself is doing. The sensors report hourly, so a **Last reported** time several hours old is a sign the readings have stopped arriving even while the sensor still shows as connected.
+被 SmartyPlants 云端报告为离线的传感器，其读数实体会被标记为不可用，而不是继续显示不再反映植物状况的数值。**Connectivity**（连接状态）和 **Last reported**（最后上报时间）保持可用，因此您仍然可以看到传感器本身的状态。传感器每小时上报一次，因此如果 **Last reported**（最后上报时间）已是数小时前，即使传感器仍显示为已连接，也表明读数已停止到达。
 
-## Known limitations
+## 已知限制
 
-- Plant photos from the SmartyPlants app are not shown in Home Assistant.
-- The integration is read-only. Renaming a plant or assigning a sensor is done in the SmartyPlants app.
-- Sensors are read once when the integration starts. A sensor added in the SmartyPlants app appears after you reload the integration.
-- Plants that have no sensor attached are not shown.
+- SmartyPlants 应用程序中的植物照片不会显示在 Home Assistant 中。
+- 该集成为只读。重命名植物或分配传感器需在 SmartyPlants 应用程序中完成。
+- 传感器在集成启动时读取一次。在 SmartyPlants 应用程序中添加的传感器会在您重新加载集成后出现。
+- 未连接传感器的植物不会显示。
 
-## Troubleshooting
+## 故障排除
 
-### The integration cannot connect
+### 集成无法连接
 
-Check that the API key is still valid in the SmartyPlants app under **Settings**. If it was revoked or regenerated, [reconfigure](#reconfiguration) the integration with the new key.
+请在 SmartyPlants 应用程序的 **Settings**（设置）中检查 API 密钥是否仍然有效。如果它已被撤销或重新生成，请使用新密钥[重新配置](#reconfiguration)集成。
 
-### The API key is refused even though it is correct
+### API 密钥被拒绝，即使它是正确的
 
-An API key can be restricted to particular IP addresses. If the restriction does not cover the address your Home Assistant connects from, every request is refused.
+API 密钥可以限制为特定的 IP 地址。如果该限制未涵盖您的 Home Assistant 连接所用的地址，则每个请求都会被拒绝。
 
-The address must be the public one your Home Assistant reaches the internet from, not its address on your local network. The SmartyPlants app shows the address of the last accepted request for each key, which is the value to allow.
+该地址必须是您的 Home Assistant 访问互联网时使用的公网地址，而不是其在本地网络中的地址。SmartyPlants 应用程序会显示每个密钥最后一次被接受的请求的地址，这就是需要允许的值。
 
-### Readings are shown as unavailable
+### 读数显示为不可用
 
-SmartyPlants is reporting the sensor as offline. Check the **Battery** entity on the device. A flat battery or a sensor out of range is the usual cause.
+SmartyPlants 正在将传感器报告为离线。请检查设备上的 **Battery**（电池）实体。电池耗尽或传感器超出范围是最常见的原因。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-If you set up a webhook, also remove the Home Assistant webhook URL in the SmartyPlants app. If you no longer need the API key, delete it there too.
+如果您设置了 webhook，也请在 SmartyPlants 应用程序中移除 Home Assistant 的 webhook URL。如果您不再需要该 API 密钥，也请在那里将其删除。

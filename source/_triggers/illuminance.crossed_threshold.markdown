@@ -1,68 +1,68 @@
 ---
-title: "Illuminance crossed threshold"
+title: "照度越过阈值"
 trigger: illuminance.crossed_threshold
 domain: illuminance
-description: "Triggers when one or more illuminance values cross a threshold."
+description: "当一个或多个照度值越过阈值时触发。"
 related_triggers:
   - illuminance.changed
   - illuminance.detected
   - illuminance.cleared
 ---
 
-The **Illuminance crossed threshold** trigger fires when a light level reading crosses into a zone you define. A patio sensor crossing above 30,000 lx when the sun comes out, a desk sensor dipping below 200 lx as it gets dark in the office, or a reading escaping that range are all supported.
+**照度越过阈值**（Illuminance crossed threshold）触发器在光照读数越过您定义的区域时触发。支持的场景包括：露台传感器在太阳出来时读数升到 30,000 lx 以上、办公桌传感器在办公室变暗时读数降到 200 lx 以下，或读数脱离该范围。
 
-Use **Illuminance crossed threshold** to automate shades when the sun gets too bright, turn on lights when a room becomes too dark, or coordinate devices that respond to specific light levels. The entity that crosses the threshold must be an illuminance sensor. You can use a number entity with the illuminance device class as the threshold value.
+使用**照度越过阈值**可以在阳光过强时自动控制窗帘、在房间过暗时打开灯光，或协调对特定光照水平作出响应的设备。越过阈值的实体必须是照度传感器。您可以使用带有照度设备类别的数字实体（number entity）作为阈值。
 
-When you target more than one entity, the trigger's **Trigger when** option controls when it fires.
+当您针对多个实体时，触发器的**触发时机**（Trigger when）选项控制其何时触发。
 
 {% include triggers/ui_header.md %}
 
-To use **Illuminance crossed threshold** in an automation:
+要在自动化中使用**照度越过阈值**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your light sensor is in (like your office or patio). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Illuminance crossed threshold**.
-6. Under **Threshold type**, configure the zone the reading must enter for the trigger to fire:
-   - Select **Above** or **Below** and enter a value to fire when the reading crosses that level.
-   - Select **In range** and enter a lower and upper bound to fire when the reading enters the range from outside.
-   - Select **Outside range** and enter a lower and upper bound to fire when the reading leaves the range (crosses past either bound).
-   - For each option, you can enter a fixed value in lux, pick a sensor entity, pick a number entity, or pick a [number helper](/integrations/input_number/) entity as the threshold. If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple entities are targeted.
-8. Under **For at least**, set how long the reading must stay past the threshold before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**（When）部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**（By target）下（参见[目标](#targets)），选择您的光照传感器所在的区域（例如办公室或露台）。您也可以选择设备、特定实体或标签。
+5. 在该目标显示的触发器中，选择**照度越过阈值**。
+6. 在**阈值类型**（Threshold type）下，配置读数必须进入的区域，触发器才会触发：
+   - 选择**高于**（Above）或**低于**（Below）并输入一个值，在读数越过该水平时触发。
+   - 选择**在范围内**（In range）并输入下限和上限，在读数从外部进入该范围时触发。
+   - 选择**在范围外**（Outside range）并输入下限和上限，在读数离开该范围（越过任一边界）时触发。
+   - 对于每个选项，您可以输入以 lux 为单位的固定值、选择传感器实体、选择数字实体，或选择[数字辅助元素](/integrations/input_number/)实体作为阈值。如果您还没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
+7. 在**触发时机**（Trigger when）下（参见[行为](#behavior-with-multiple-targets)），选择**每个**（Each）、**首个**（First）或**全部**（All），以控制针对多个实体时触发器的行为。
+8. 在**至少持续**（For at least）下，设置读数必须超过阈值多长时间后触发器才触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which threshold crossings fire the trigger:
+    控制哪些阈值越越会触发触发器：
 
-    - **Above** (exclusive): fires when the reading crosses to strictly above the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **Below** (exclusive): fires when the reading crosses to strictly below the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **In range** (inclusive): fires when the reading crosses into the range. A reading equal to either bound is considered inside the range.
-    - **Outside range** (exclusive): fires when the reading crosses out of the range. A reading equal to either bound is still considered inside the range.
+    - **高于**（Above）（排他）：在读数越过并严格高于阈值时触发。读数等于阈值不算越过。
+    - **低于**（Below）（排他）：在读数越过并严格低于阈值时触发。读数等于阈值不算越过。
+    - **在范围内**（In range）（包含）：在读数越过进入该范围时触发。读数等于任一边界视为在范围内。
+    - **在范围外**（Outside range）（排他）：在读数越过离开该范围时触发。读数等于任一边界仍视为在范围内。
 
-    For each mode you can enter a fixed value in lux or reference a sensor entity, number entity, or [number helper](/integrations/input_number/) entity.
+    对于每种模式，您可以输入以 lux 为单位的固定值，或引用传感器实体、数字实体或[数字辅助元素](/integrations/input_number/)实体。
 Trigger when:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当针对多个实体时，控制触发器何时触发：
 
-    - **Each**: fires every time any targeted entity crosses the threshold.
-    - **First**: fires only on the first crossing.
-    - **All**: fires only after every targeted entity crosses the threshold.
+    - **每个**（Each）：任何目标实体每次越过阈值时都触发。
+    - **首个**（First）：仅在第一次越过时触发。
+    - **全部**（All）：仅在所有目标实体都越过阈值后触发。
 
-    This corresponds to the `behavior` field in YAML. Default is **Each**.
+    这对应于 YAML 中的 `behavior` 字段。默认为**每个**（Each）。
   required: false
 For at least:
-  description: How long the reading must remain past the threshold before the trigger fires. Useful to avoid triggering on brief light fluctuations. For example, set it to `0:05:00` to fire only after the reading has stayed past the threshold for 5 minutes. Default is `0` (fires immediately).
+  description: 读数必须超过阈值多长时间后触发器才触发。有助于避免因短暂的光照波动而触发。例如，设置为 `0:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Illuminance crossed threshold** is referred to as `illuminance.crossed_threshold`. A basic example looks like this:
+在 YAML 中，**照度越过阈值**表示为 `illuminance.crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -76,9 +76,9 @@ trigger: |
         number: 200
 {% endexample %}
 
-This fires whenever the office illuminance sensor drops below 200 lx.
+只要办公室照度传感器降到 200 lx 以下，就会触发。
 
-To fire when the reading leaves a comfortable reading range (escapes above 750 lx or below 300 lx):
+要在读数离开舒适的阅读范围（升到 750 lx 以上或降到 300 lx 以下）时触发：
 
 {% example %}
 trigger: |
@@ -96,9 +96,9 @@ trigger: |
         number: 750
 {% endexample %}
 
-This fires whenever any of the illuminance sensors crosses outside the reading range.
+只要任一照度传感器越过阅读范围之外，就会触发。
 
-To use a number helper as a dynamic threshold that you can adjust without editing the automation:
+要使用数字辅助元素作为动态阈值，无需编辑自动化即可调整：
 
 {% example %}
 trigger: |
@@ -113,21 +113,21 @@ trigger: |
     behavior: first
 {% endexample %}
 
-This fires when the first outdoor illuminance sensor crosses above the threshold set in the number helper.
+当第一个室外照度传感器越过数字辅助元素中设置的阈值时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines the threshold crossing that fires the trigger:
+    定义触发触发器的阈值越过的映射：
 
-    - `type: above` (exclusive): Sets a minimum. Fires when the reading crosses to strictly above `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with a `number` key (for a literal value in lux) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: below` (exclusive): Sets a maximum. Fires when the reading crosses to strictly below `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with a `number` key (for a literal value in lux) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): Defines a range. Fires when the reading crosses into the range. A reading equal to either bound is inside the range. Provide `value_min` and `value_max`, each with a `number` key (for a literal value in lux) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: outside` (exclusive): Defines an outside-range. Fires when the reading crosses out of the range. A reading equal to either bound is still inside the range. Provide `value_min` and `value_max`, each with a `number` key (for a literal value in lux) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
+    - `type: above`（排他）：设置最小值。在读数越过并严格高于 `value` 时触发。读数等于 `value` 不算越过。`value` 可使用 `number` 键（以 lux 为单位的字面值）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: below`（排他）：设置最大值。在读数越过并严格低于 `value` 时触发。读数等于 `value` 不算越过。`value` 可使用 `number` 键（以 lux 为单位的字面值）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（包含）：定义一个范围。在读数越过进入该范围时触发。读数等于任一边界视为在范围内。提供 `value_min` 和 `value_max`，各自使用 `number` 键（以 lux 为单位的字面值）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: outside`（排他）：定义一个范围外条件。在读数越过离开该范围时触发。读数等于任一边界仍视为在范围内。提供 `value_min` 和 `value_max`，各自使用 `number` 键（以 lux 为单位的字面值）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
 
-    For example:
+    例如：
 
     ```yaml
     threshold:
@@ -139,17 +139,17 @@ threshold:
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当针对多个实体时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted entity crosses the threshold.
-    - `first`: fires only on the first threshold crossing.
-    - `all`: fires only after every targeted entity crosses the threshold.
+    - `each`（默认）：任何目标实体每次越过阈值时都触发。
+    - `first`：仅在第一次越过阈值时触发。
+    - `all`：仅在所有目标实体都越过阈值后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the reading must remain past the threshold before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the reading has stayed past the threshold for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -159,31 +159,31 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a sensor with the illuminance device class.
-- Illuminance is measured in lux (lx). For reference: a brightly lit office is around 500 lx, indirect daylight is several thousand lx, and direct sunlight can exceed 100,000 lx.
-- If you use an entity as the threshold, it must use `lx` as its unit. If it has a different unit, or no unit, the trigger doesn't react.
-- Number entity support applies to threshold values, not to the target being checked. The number entity must use the illuminance device class.
-- **Above** and **Below** fire on the crossing moment only. Once the reading is above the threshold, the trigger does not fire again until the reading dips back below it and then crosses above again.
-- **In range** (`between`) fires when the reading moves from outside the bounds into the bounds. **Outside range** (`outside`) fires when the reading moves from inside the bounds past either bound.
-- Pair this trigger with [Illuminance changed](/triggers/illuminance.changed/) if you also want to react to smaller fluctuations between crossings.
-- Use **For at least** to ignore brief light fluctuations, such as clouds passing or a person briefly shading an outdoor sensor.
+- 使用带有照度设备类别的传感器。
+- 照度以 lux（lx）为单位。供参考：明亮的办公室约为 500 lx，间接日光为数千 lx，直射阳光可超过 100,000 lx。
+- 如果您使用实体作为阈值，其实体必须使用 `lx` 作为单位。如果单位不同或没有单位，触发器不会响应。
+- 数字实体支持适用于阈值，而不适用于被检查的目标。数字实体必须使用照度设备类别。
+- **高于**（Above）和**低于**（Below）仅在越过的那一刻触发。一旦读数高于阈值，触发器不会再次触发，直到读数回落到阈值以下并再次越过。
+- **在范围内**（`between`）在读数从边界外移动到边界内时触发。**在范围外**（`outside`）在读数从边界内移动越过任一边界时触发。
+- 如果您还想对越过之间的较小波动作出反应，可将此触发器与[照度变化](/triggers/illuminance.changed/)配合使用。
+- 使用**至少持续**来忽略短暂的光照波动，例如云层飘过或有人短暂遮挡室外传感器。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the desk lamp when the office gets dark
+### 自动化：办公室变暗时打开台灯
 
-When the office illuminance crosses below 200 lx and stays there for at least one minute, turn on the desk lamp.
+当办公室照度降到 200 lx 以下并保持至少一分钟时，打开台灯。
 
-- **Trigger**: Illuminance crossed threshold
-  - **Target**: Office illuminance sensor
-  - **Threshold type**: Below 200 lx
-  - **For at least**: 00:01:00
-- **Action**: Turn on light
-  - **Target**: light.desk_lamp
+- **触发器**：照度越过阈值
+  - **目标**：办公室照度传感器
+  - **阈值类型**：低于 200 lx
+  - **至少持续**：00:01:00
+- **动作**：打开灯
+  - **目标**：light.desk_lamp
 
 {% details "YAML example for turning on a desk lamp when it gets dark" %}
 
@@ -208,16 +208,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close the patio blinds in bright sun
+### 自动化：烈日下关闭露台百叶窗
 
-Protect patio furniture by closing the blinds when the patio illuminance crosses above 30,000 lx for at least 5 minutes.
+当露台照度升到 30,000 lx 以上并持续至少 5 分钟时关闭百叶窗，以保护露台家具。
 
-- **Trigger**: Illuminance crossed threshold
-  - **Target**: Patio illuminance sensors
-  - **Threshold type**: Above 30000 lx
-  - **For at least**: 00:05:00
-- **Action**: Close cover
-  - **Target**: cover.patio_blinds
+- **触发器**：照度越过阈值
+  - **目标**：露台照度传感器
+  - **阈值类型**：高于 30000 lx
+  - **至少持续**：00:05:00
+- **动作**：关闭遮罩
+  - **目标**：cover.patio_blinds
 
 {% details "YAML example for closing patio blinds in bright sun" %}
 

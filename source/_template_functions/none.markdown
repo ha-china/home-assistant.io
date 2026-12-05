@@ -1,7 +1,7 @@
 ---
 title: "Test if none: none"
 function_name: "none"
-description: "Tests whether a value is None."
+description: "测试一个值是否为 None。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - has_value
 ---
 
-The `none` test checks whether a value is `None`. It returns `true` if the value is `None` and `false` otherwise.
+`none` 测试用于检查一个值是否为 `None`。如果该值为 `None`，则返回 `true`，否则返回 `false`。
 
-In Home Assistant, `None` can appear in various situations: an attribute that does not exist on an {% term entity %}, a function that returns nothing, or a variable that has been explicitly set to `None`. Testing for `None` is different from testing for [`undefined`](/template-functions/undefined/): a variable can be defined but have a value of `None`. This test helps you distinguish between "not set" and "set to nothing."
+在 Home Assistant 中，`None` 可能出现在多种情况下：{% term entity %}（实体）上不存在的属性、不返回任何内容的函数，或被显式设置为 `None` 的变量。测试 `None` 与测试 [`undefined`](/template-functions/undefined/) 不同：一个变量可以是已定义的，但其值为 `None`。此测试可帮助您区分"未设置"和"设置为空"。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ none(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is `None`.
+    要测试的值。如果该值为 `None`，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- This is different from [`undefined`](/template-functions/undefined/). A variable can be defined and still be `None`.
-- The string `"None"` does not pass this test, only the actual `None` value does.
+- 这与 [`undefined`](/template-functions/undefined/) 不同。一个变量可以是已定义的，但仍然为 `None`。
+- 字符串 `"None"` 不会通过此测试，只有实际的 `None` 值才会通过。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check for missing attributes
+### 检查缺失的属性
 
-Test whether an {% term entity %} attribute exists before using it.
+在使用 {% term entity %}（实体）属性之前，先测试该属性是否存在。
 
 {% example %}
 template: |
@@ -74,9 +74,9 @@ type: string
 output: "No preset mode available"
 {% endexample %}
 
-### Guard against None in calculations
+### 防止计算中出现 None
 
-Ensure a value is not `None` before performing math.
+在执行数学运算之前，确保值不是 `None`。
 
 {% example %}
 template: |

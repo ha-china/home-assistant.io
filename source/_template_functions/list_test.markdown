@@ -1,7 +1,7 @@
 ---
 title: "Test if list: list"
 function_name: "list"
-description: "Tests whether a value is a list."
+description: "测试一个值是否为列表。"
 available_as:
   - test
 category: type
@@ -13,9 +13,9 @@ related_functions:
   - typeof
 ---
 
-The `list` test checks whether a value is a list. It returns `true` for lists and `false` for everything else, including tuples, sets, dictionaries, and strings.
+`list` 测试用于检查一个值是否为列表。对于列表它返回 `true`，对于其他所有内容（包括元组、集合、字典和字符串）则返回 `false`。
 
-Jinja has no built-in test for lists. Without this test, you would need a long check like `value is iterable and value is not string and value is not mapping`, and that check would still match tuples and sets. This test is useful when a value might be a single item or a list, for example an entity attribute, and you need to handle each case differently.
+Jinja 没有针对列表的内置测试。如果没有这个测试，你需要编写一个很长的检查，例如 `value is iterable and value is not string and value is not mapping`，而且这样的检查仍然会匹配元组和集合。当一个值可能是单个项目或列表时（例如实体（entity）属性），这个测试非常有用，因为你需要对每种情况分别处理。
 
 {% include template_functions/usage.md %}
 
@@ -36,31 +36,31 @@ list(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给这个测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a list.
+    要测试的值。如果该值是列表，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- Only values of the list type pass. Tuples, sets, dictionaries, and strings do not. To test for those, use the [`tuple`](/template-functions/tuple_test/) and [`set`](/template-functions/set_test/) tests, or the [`mapping`](/template-functions/mapping/) test for dictionaries.
-- To accept any collection of values, use the [`iterable`](/template-functions/iterable/) test. Strings are iterable too, so combine it with `is not string` if you want to exclude them.
-- To convert a value to a list, use the [`list`](/template-functions/list/) filter.
+- 只有列表类型的值才能通过。元组、集合、字典和字符串都不能。要测试这些类型，请使用 [`tuple`](/template-functions/tuple_test/) 和 [`set`](/template-functions/set_test/) 测试，对于字典请使用 [`mapping`](/template-functions/mapping/) 测试。
+- 要接受任意值集合，请使用 [`iterable`](/template-functions/iterable/) 测试。字符串也是可迭代的，因此如果要排除字符串，请将其与 `is not string` 结合使用。
+- 要将一个值转换为列表，请使用 [`list`](/template-functions/list/) 过滤器。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish a list from other values
+### 区分列表与其他值
 
-Check whether a value is a list rather than a tuple, string, or dictionary.
+检查一个值是列表，而不是元组、字符串或字典。
 
 {% example %}
 template: |
@@ -76,9 +76,9 @@ output: |
   false
 {% endexample %}
 
-### Handle a single item or a list
+### 处理单个项目或列表
 
-Wrap a value in a list only when it is not already one, so the rest of your template can always treat it as a list.
+仅当值还不是列表时才将其包装在列表中，这样模板的其余部分就可以始终将其作为列表处理。
 
 {% example %}
 template: |

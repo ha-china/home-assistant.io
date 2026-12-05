@@ -1,38 +1,38 @@
 ---
-title: "Nitrogen dioxide value"
+title: "二氧化氮数值"
 condition: air_quality.is_no2_value
 domain: air_quality
-description: "Tests the nitrogen dioxide level of one or more entities."
+description: "测试一个或多个实体的二氧化氮水平。"
 related_conditions:
   - air_quality.is_no_value
   - air_quality.is_n2o_value
   - air_quality.is_ozone_value
 ---
 
-The **Nitrogen dioxide value** condition passes when a nitrogen dioxide (NO2) sensor's reading meets a specific level. NO2 is a reddish-brown gas that comes from traffic and combustion, and elevated levels irritate the airways. This condition helps your automation make informed decisions about outdoor air, for example holding off on opening the windows during rush hour or sending you a notification recommending indoor exercise when NO2 is too high.
+当二氧化氮（NO2）传感器的读数达到特定水平时，**二氧化氮数值**条件通过。NO2 是一种来自交通和燃烧的红棕色气体，浓度升高会刺激呼吸道。此条件可帮助您的自动化对外部空气做出明智的决策，例如在高峰时段暂缓开窗，或在 NO2 过高时向您发送建议进行室内锻炼的通知。
 
 {% include conditions/ui_header.md %}
 
 {% include conditions/threshold_value_steps.md
-   title="Nitrogen dioxide value"
-   sensor="nitrogen dioxide sensor"
-   areas="garden or kitchen"
-   value_long="a fixed level directly, for example `40`"
+   title="二氧化氮数值"
+   sensor="二氧化氮传感器"
+   areas="花园或厨房"
+   value_long="直接输入固定数值，例如 `40`"
    has_unit="true"
-   unit_label="concentration unit"
-   unit_options="ppb, ppm, or μg/m³" %}
+   unit_label="浓度单位"
+   unit_options="ppb、ppm 或 μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
-   value_short="a fixed level"
+   value_short="固定数值"
    has_unit="true"
-   unit_label="concentration unit"
-   unit_options_code="`ppb`, `ppm`, or `μg/m³`" %}
+   unit_label="浓度单位"
+   unit_options_code="`ppb`、`ppm` 或 `μg/m³`" %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_no2_value`. A basic example looks like this:
+在 YAML 中，此条件写作 `air_quality.is_no2_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -48,9 +48,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the outdoor NO2 sensor reads above 40 μg/m³.
+当室外 NO2 传感器读数高于 40 μg/m³ 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -59,32 +59,32 @@ This passes when the outdoor NO2 sensor reads above 40 μg/m³.
    unit_example_value="25"
    threshold_required="true" %}
 
-{% include conditions/targets.md entity_type="nitrogen dioxide sensor" example="sensor.living_room_nitrogen_dioxide" %}
+{% include conditions/targets.md entity_type="二氧化氮传感器" example="sensor.living_room_nitrogen_dioxide" %}
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-{% include conditions/unavailable_targets.md entities="sensors" %}
-- For related pollutants, see [Nitrogen monoxide value](/conditions/air_quality.is_no_value/), [Nitrous oxide value](/conditions/air_quality.is_n2o_value/), and [Ozone value](/conditions/air_quality.is_ozone_value/).
+{% include conditions/unavailable_targets.md entities="传感器" %}
+- 有关相关污染物，请参阅[一氧化氮数值](/conditions/air_quality.is_no_value/)、[氧化亚氮数值](/conditions/air_quality.is_n2o_value/)和[臭氧数值](/conditions/air_quality.is_ozone_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: suggest indoor exercise before your morning run
+### 自动化：在晨跑前建议进行室内锻炼
 
-If you have a daily running routine, you want to know whether the outdoor air is safe before heading out. This automation triggers at 6:30 AM and checks whether outdoor NO2 is above 40 μg/m³. If it is, you get a friendly suggestion to exercise indoors instead. On clean-air mornings, you never hear a thing and head out as usual.
+如果您有每天跑步的习惯，出门前您会想知道室外空气是否安全。此自动化在早上 6:30 触发，检查室外 NO2 是否高于 40 μg/m³。如果是，您会收到一条友好的建议，改为在室内锻炼。在空气清新的早晨，您不会收到任何通知，照常出门。
 
-- **Trigger**: Time: 06:30
-- **Condition**: Nitrogen dioxide value
-  - **Target**: Outdoor NO2 sensor
-  - **Threshold type**: Above 40 μg/m³
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：06:30
+- **条件**：二氧化氮数值
+  - **目标**：室外 NO2 传感器
+  - **阈值类型**：高于 40 μg/m³
+  - **条件通过条件**：任意
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an NO2 exercise suggestion before your run" %}
+{% details "晨跑前 NO2 锻炼建议的 YAML 示例" %}
 
 {% example %}
 automation: |

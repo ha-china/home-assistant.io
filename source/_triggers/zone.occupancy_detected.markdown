@@ -1,41 +1,41 @@
 ---
-title: "Zone occupancy detected"
+title: "地理位置区域有人被检测到"
 trigger: zone.occupancy_detected
 domain: zone
-description: "Triggers when one or more zones become occupied."
+description: "当一个或多个地理位置区域变为有人时触发。"
 related_triggers:
   - zone.occupancy_cleared
   - zone.entered
 ---
 
-The **Zone occupancy detected** trigger fires when a selected zone changes from empty to occupied. Use it when the automation only needs to know that at least one person is now in the zone, instead of reacting to each specific person or device tracker.
+**地理位置区域有人被检测到**（Zone occupancy detected）触发器在所选地理位置区域从无人变为有人时触发。当自动化只需要知道该区域中现在至少有一个人，而不需要对每个特定的人或设备跟踪器做出反应时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Zone occupancy detected**.
-5. Under **Zone**, select the zone to monitor.
-6. Under **For at least**, you can set how long the zone must stay occupied before the trigger fires. Leave it at zero to fire immediately.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当**（When）部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **地理区域有人被检测到**。
+5. 在 **地理区域** 下，选择要监控的地理区域。
+6. 在 **至少持续** 下，你可以设置该区域必须保持有人多长时间后触发器才会触发。保持为零则立即触发。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
 For at least:
-  description: How long the zone must stay occupied before the trigger fires. The default is zero, which fires immediately.
+  description: 该区域必须保持有人多长时间后触发器才会触发。默认为零，即立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `zone.occupancy_detected`. A basic example looks like this:
+在 YAML 中，此触发器写作 `zone.occupancy_detected`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,44 +44,44 @@ trigger: |
     zone: zone.home
 {% endexample %}
 
-This fires when `zone.home` changes from empty to occupied.
+当 `zone.home` 从无人变为有人时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
   type: string
 for:
-  description: How long the zone must stay occupied before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 该区域必须保持有人多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A zone is occupied when its state is a number of `1` or higher.
-- If the zone state is `unknown` or `unavailable`, Home Assistant does not treat the zone as occupied.
-- This trigger fires when the zone changes from empty to occupied. It does not fire again while the zone stays occupied.
-- To react when a zone becomes empty, use [Zone occupancy cleared](/triggers/zone.occupancy_cleared/).
+- 当地理区域的状态为数字 `1` 或更高时，该区域被视为有人。
+- 如果地理区域的状态为 `unknown` 或 `unavailable`，Home Assistant 不会将该区域视为有人。
+- 此触发器在地理区域从无人变为有人时触发。当该区域保持有人状态时，不会再次触发。
+- 要在地理区域变为无人时做出反应，请使用[地理区域无人](/triggers/zone.occupancy_cleared/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the porch light when someone gets home at night
+### 自动化：夜间有人回家时打开门廊灯
 
-When the home zone becomes occupied after sunset, this automation turns on the porch light.
+当日落之后家庭地理区域变为有人时，此自动化会打开门廊灯。
 
-- **Trigger**: Zone occupancy detected
-  - **Zone**: Home (`zone.home`)
-- **Condition**: Sun is below horizon
-- **Action**: Turn on light
-  - **Target**: Porch light (`light.porch`)
+- **触发器**：地理区域有人被检测到
+  - **地理区域**：Home（`zone.home`）
+- **条件**：太阳位于地平线以下
+- **动作**：打开灯
+  - **目标**：门廊灯（`light.porch`）
 
-{% details "YAML example for turning on the porch light when someone gets home" %}
+{% details "夜间有人回家时打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -101,16 +101,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify when someone arrives at the cabin
+### 自动化：有人到达小屋时发送通知
 
-When the cabin zone becomes occupied, this automation sends a notification.
+当小屋地理区域变为有人时，此自动化会发送一条通知。
 
-- **Trigger**: Zone occupancy detected
-  - **Zone**: Cabin (`zone.cabin`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：地理区域有人被检测到
+  - **地理区域**：Cabin（`zone.cabin`）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a cabin arrival notification" %}
+{% details "小屋到达通知的 YAML 示例" %}
 
 {% example %}
 automation: |

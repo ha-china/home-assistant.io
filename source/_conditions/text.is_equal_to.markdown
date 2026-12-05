@@ -1,43 +1,43 @@
 ---
-title: "Text is equal to"
+title: "文本等于"
 condition: text.is_equal_to
 domain: text
-description: "Tests if one or more text entities are equal to a specified value."
+description: "测试一个或多个文本实体是否等于指定值。"
 ---
 
-The **Text is equal to** condition passes when a text {% term entity %} holds a specific value. It works with both [Text](/integrations/text/) entities and [Text helpers](/integrations/input_text/). Use it to branch an automation based on a stored note, only continue when a device reports a known status string, or check that a code helper matches an expected value.
+当文本（text）{% term entity %}持有特定值时，**文本等于**条件通过。它同时适用于[文本](/integrations/text/)实体和[文本辅助元素](/integrations/input_text/)。可用它根据存储的备注对自动化进行分支，仅在设备报告已知状态字符串时继续，或检查代码辅助元素是否与预期值匹配。
 
 {% include conditions/ui_header.md %}
 
-To use **Text is equal to** in an automation:
+要在自动化中使用**文本等于**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the text entity or text helper you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Text is equal to**.
-6. Under **Value**, enter the text the entity must match.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-8. Under **For at least**, set how long the entity must have held the value.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**And if**部分，选择**添加条件**。
+4. 选择要检查的内容。在**By target**下（参见[目标](#targets)），选择要检查的文本实体或文本辅助元素。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择**文本等于**。
+6. 在**Value**下，输入实体必须匹配的文本。
+7. 在**Condition passes if**下（参见[行为](#behavior-with-multiple-targets)），选择**Any**或**All**。
+8. 在**For at least**下，设置实体必须已持有该值的时长。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Value:
-  description: The text the entity must match for the condition to pass. The comparison is exact and case-sensitive.
+  description: 条件通过时实体必须匹配的文本。比较是精确且区分大小写的。
   required: true
 Condition passes if:
-  description: When multiple text entities are targeted, controls whether **Any** targeted entity must match the value or **All** targeted entities must match.
+  description: 当目标为多个文本实体时，控制是**Any**（任一）目标实体必须匹配该值，还是**All**（全部）目标实体必须匹配。
   required: false
 For at least:
-  description: How long the entity must have held the value for the condition to pass. The default is zero (no minimum duration).
+  description: 条件通过时实体必须已持有该值的时长。默认为零（无最短时长要求）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `text.is_equal_to`. A basic example looks like this:
+在 YAML 中，此条件写作 `text.is_equal_to`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -48,22 +48,22 @@ condition: |
     value: "away"
 {% endexample %}
 
-This passes when `input_text.house_mode` is set to `away`.
+当 `input_text.house_mode` 被设置为 `away` 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 value:
-  description: The text the entity must match for the condition to pass. The comparison is exact and case-sensitive.
+  description: 条件通过时实体必须匹配的文本。比较是精确且区分大小写的。
   required: true
   type: string
 behavior:
-  description: When multiple text entities are targeted, controls whether `any` or `all` targeted entities must match the value.
+  description: 当目标为多个文本实体时，控制是 `any` 还是 `all` 目标实体必须匹配该值。
   required: false
   type: string
   default: any
 for:
-  description: How long the entity must have held the value for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 条件通过时实体必须已持有该值的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,28 +73,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The comparison is exact and case-sensitive: `Away` and `away` are not equal.
+- 比较是精确且区分大小写的：`Away` 和 `away` 不相等。
 {% include conditions/unavailable_targets.md entities="text entities" %}
-- To react when a text value changes instead of testing the current value, use the [Text changed](/triggers/text.changed/) trigger.
+- 若要在文本值发生变化时做出反应，而不是测试当前值，请使用[文本已更改](/triggers/text.changed/)触发器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only run a goodbye routine when the house mode is set to away
+### 自动化：仅在房屋模式设置为离开时运行告别例程
 
-When you leave home, this automation checks that the **house mode** helper is set to `away` before turning off the lights and locking the door.
+当你离开家时，此自动化会先检查**house mode**辅助元素是否设置为 `away`，然后才关闭灯光并锁门。
 
-- **Trigger**: State changed: Person leaves home
-- **Condition**: Text is equal to
-  - **Target**: House mode
-  - **Value**: `away`
-- **Action**: Turn off light
-  - **Target**: Living room light
-- **Action**: Lock lock
-  - **Target**: Front door
+- **触发器**：状态已更改：人员离开家
+- **条件**：文本等于
+  - **目标**：House mode
+  - **值**：`away`
+- **动作**：关闭灯
+  - **目标**：客厅灯
+- **动作**：上锁
+  - **目标**：前门
 
 {% details "YAML example for an away-mode goodbye routine" %}
 

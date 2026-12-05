@@ -1,25 +1,25 @@
 ---
-description: Instructions on setting up Melnor Bluetooth devices within Home Assistant.
+description: 在 Home Assistant 中设置 Melnor Bluetooth 设备的说明。
 ha_release: 2022.9
 ha_domain: melnor
 ---
 
-The **Melnor Bluetooth** {% term integration %} allows you to control your Melnor Bluetooth watering valves.
-The devices are set up through Bluetooth and don't need any additional bridge or gateway.
+**Melnor Bluetooth** {% term integration %}（集成）允许您控制 Melnor Bluetooth 浇水阀门。
+这些设备通过 Bluetooth 进行设置，无需任何额外的网桥或网关。
 
-1-zone, 2-zone, and 4-zone valves are supported.
+支持 1 区、2 区和 4 区阀门。
 
-These devices have been sold under at least the following brands:
+这些设备至少曾以以下品牌销售：
 
 - [Melnor](https://melnor.com/)
 - [Eden](https://edengarden.com/)
 
 {% include integrations/config_flow.md %}
 
-The Melnor Bluetooth integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth/) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth/) 集成启用并正常工作，Melnor Bluetooth 集成将自动发现设备。
 
-## Troubleshooting
+## 故障排除
 
-### No devices found on the network
+### 网络上未找到设备
 
-Make sure nothing else is connected to the valve. The valve will not respond to Bluetooth discovery requests from Home Assistant if another device, such as your phone, is already connected.
+请确保没有其他设备连接到阀门。如果其他设备（例如您的手机）已连接，阀门将不会响应来自 Home Assistant 的 Bluetooth 发现请求。

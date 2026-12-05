@@ -1,14 +1,14 @@
 ---
-title: "Nitrogen monoxide value"
+title: "一氧化氮数值"
 condition: air_quality.is_no_value
 domain: air_quality
-description: "Tests the nitrogen monoxide level of one or more entities."
+description: "测试一个或多个实体的一氧化氮水平。"
 related_conditions:
   - air_quality.is_no2_value
   - air_quality.is_n2o_value
 ---
 
-The **Nitrogen monoxide value** condition passes when a nitrogen monoxide (NO) sensor's reading meets a specific level. NO is a reactive gas that shows up mainly around vehicle exhaust and industrial activity. If you live near a busy road, rush-hour traffic raises NO levels noticeably. This condition lets your automation respond to that pattern, closing the garage ventilation when NO spikes during the morning commute and reopening it once readings settle down.
+当一氧化氮（NO）传感器的读数达到特定水平时，**一氧化氮数值**条件即通过。NO 是一种反应性气体，主要出现在汽车尾气和工业活动附近。如果你住在繁忙道路附近，高峰时段的交通会明显提高 NO 水平。此条件可让你的自动化响应这种模式：在早高峰通勤期间 NO 骤升时关闭车库通风，并在读数回落后重新开启。
 
 {% include conditions/ui_header.md %}
 
@@ -21,7 +21,7 @@ The **Nitrogen monoxide value** condition passes when a nitrogen monoxide (NO) s
    unit_label="concentration unit"
    unit_options="ppb or μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
    value_short="a fixed level"
@@ -31,7 +31,7 @@ The **Nitrogen monoxide value** condition passes when a nitrogen monoxide (NO) s
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_no_value`. A basic example looks like this:
+在 YAML 中，将此条件称为 `air_quality.is_no_value`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -47,9 +47,9 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the outdoor NO sensor reads above 100 μg/m³.
+当室外 NO 传感器的读数高于 100 μg/m³ 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    has_unit="true"
@@ -62,26 +62,26 @@ This passes when the outdoor NO sensor reads above 100 μg/m³.
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- Nitrogen monoxide is closely related to nitrogen dioxide (NO2). For NO2 readings, see [Nitrogen dioxide value](/conditions/air_quality.is_no2_value/). For nitrous oxide, see [Nitrous oxide value](/conditions/air_quality.is_n2o_value/).
+- 一氧化氮与二氧化氮（NO2）密切相关。关于 NO2 读数，请参阅[二氧化氮数值](/conditions/air_quality.is_no2_value/)。关于一氧化二氮，请参阅[一氧化二氮数值](/conditions/air_quality.is_n2o_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: keep the garage sealed during the morning commute
+### 自动化：在早高峰通勤期间保持车库封闭
 
-If you live near a busy road, rush-hour exhaust raises outdoor NO levels fast. This automation triggers at 7:30 AM and checks the outdoor NO reading. If the level is above 100 μg/m³, the garage ventilation closes so fumes stay outside. On mornings with light traffic, the ventilation stays open as usual.
+如果你住在繁忙道路附近，高峰时段的尾气会迅速提高室外 NO 水平。此自动化在上午 7:30 触发，并检查室外 NO 读数。如果水平高于 100 μg/m³，车库通风会关闭，使废气留在室外。在交通较少的早晨，通风照常保持开启。
 
-- **Trigger**: Time
-  - **At time**: `07:30:00` AM
-- **Condition**: Nitrogen monoxide value
-  - **Target**: Outdoor NO sensor
-  - **Threshold type**: Above 100 μg/m³
-- **Action**: Close cover
-  - **Target**: Garage ventilation
+- **触发器**：时间
+  - **在时间**：上午 `07:30:00`
+- **条件**：一氧化氮数值
+  - **目标**：室外 NO 传感器
+  - **阈值类型**：高于 100 μg/m³
+- **动作**：关闭遮盖
+  - **目标**：车库通风
 
 {% details "YAML example for closing the garage during the morning commute" %}
 

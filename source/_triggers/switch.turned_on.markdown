@@ -1,41 +1,41 @@
 ---
-title: "Switch turned on"
+title: "开关已打开"
 trigger: switch.turned_on
 domain: switch
-description: "Triggers when one or more switches turn on."
+description: "当一个或多个开关打开时触发。"
 related_triggers:
   - switch.turned_off
 ---
 
-The **Switch turned on** trigger is useful when you want something else to happen as soon as a switch is activated. Use it to start a related device, send a reminder, or begin a timed routine after a switch has been on for a while.
+当你希望开关一被激活就执行其他操作时，**开关已打开**触发器就非常有用。可以用它来启动相关设备、发送提醒，或在开关打开一段时间后开始一个定时流程。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the switch you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Switch turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the switch must stay on before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择要监控的开关。你也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的触发器中，选择**开关已打开**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，设置开关必须保持打开多长时间后触发器才会触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple switches are targeted, controls whether the trigger fires for **Each** switch, only the **First** switch, or after **All** targeted switches are on.
+  description: 当目标为多个开关时，控制触发器是为**每个**开关触发、仅为**第一个**开关触发，还是在**全部**目标开关都打开后触发。
   required: false
 For at least:
-  description: How long the switch must stay on before the trigger fires. The default is `0` (fires immediately).
+  description: 开关必须保持打开多长时间后触发器才会触发。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `switch.turned_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `switch.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,18 +44,18 @@ trigger: |
     entity_id: switch.coffee_machine
 {% endexample %}
 
-This fires whenever `switch.coffee_machine` turns on.
+只要 `switch.coffee_machine` 打开，就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple switches are targeted, controls whether the trigger fires for `each`, `first`, or `all`.
+  description: 当目标为多个开关时，控制触发器是为 `each`、`first` 还是 `all` 触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the switch must stay on before the trigger fires. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 开关必须保持打开多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,27 +65,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- You can use switch entities and [toggle helpers](/integrations/input_boolean/) (`input_boolean`) as [targets](/docs/automation/targets/).
-- A switch in the `unknown` or `unavailable` state does not count as turned on.
-- If the switch turns off before the **For at least** time finishes, the timer resets.
-- To react when a switch stops instead, use [Switch turned off](/triggers/switch.turned_off/).
+- 你可以使用开关实体和[开关辅助元素（toggle helper）](/integrations/input_boolean/)（`input_boolean`）作为[目标](/docs/automation/targets/)。
+- 处于 `unknown` 或 `unavailable` 状态的开关不算作已打开。
+- 如果开关在**至少持续**时间结束前关闭，计时器将重置。
+- 若要在开关停止时做出反应，请使用[开关已关闭](/triggers/switch.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: cut power to the iron after it has been on too long
+### 自动化：熨斗打开时间过长后切断电源
 
-If your iron is plugged into a smart power plug and stays on for more than 15 minutes, this automation cuts the power so it doesn't keep heating unattended.
+如果你的熨斗插在智能电源插头上，并且打开超过 15 分钟，此自动化会切断电源，以免它在无人看管的情况下持续加热。
 
-- **Trigger**: Switch turned on
-  - **Target**: Iron power plug
-  - **Trigger when**: Each
-  - **For at least**: 00:15:00
-- **Action**: Turn off switch
-  - **Target**: Iron power plug
+- **触发器**：开关已打开
+  - **目标**：熨斗电源插头
+  - **触发条件**：每个
+  - **至少持续**：00:15:00
+- **动作**：关闭开关
+  - **目标**：熨斗电源插头
 
 {% details "YAML example for cutting power to the iron" %}
 
@@ -106,14 +106,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start the bathroom fan when the shower light turns on
+### 自动化：淋浴灯打开时启动浴室排气扇
 
-When the shower light goes on, start the bathroom exhaust fan to reduce moisture buildup.
+当淋浴灯亮起时，启动浴室排气扇以减少湿气积聚。
 
-- **Trigger**: Switch turned on
-  - **Target**: Shower light switch
-- **Action**: Turn on fan
-  - **Target**: Bathroom fan
+- **触发器**：开关已打开
+  - **目标**：淋浴灯开关
+- **动作**：打开风扇
+  - **目标**：浴室风扇
 
 {% details "YAML example for starting the bathroom fan" %}
 

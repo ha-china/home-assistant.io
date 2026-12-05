@@ -1,7 +1,7 @@
 ---
-title: "Tangent: tan"
+title: "正切：tan"
 function_name: "tan"
-description: "Returns the tangent of a value given in radians."
+description: "返回以弧度给出的值的正切。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - atan2
 ---
 
-The `tan` template function returns the tangent of a value given in radians. It wraps Python's `math.tan`, so the input is expected to be an angle measured in radians rather than degrees.
+`tan` 模板函数返回以弧度给出的值的正切。它封装了 Python 的 `math.tan`，因此输入应为以弧度（而非角度）度量的角度。
 
-This can be useful in calculations involving slopes, gradients, or angles derived from {% term sensor %} data. For example, you might use it to calculate a projected shadow length from a solar elevation angle.
+这在涉及坡度、梯度或从 {% term sensor %} 数据推导出的角度的计算中非常有用。例如，你可以用它根据太阳高度角计算投影阴影的长度。
 
 {% include template_functions/usage.md %}
 
@@ -44,26 +44,26 @@ tan(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The angle in radians to calculate the tangent of. Must be numeric.
+    要计算正切的角度，以弧度为单位。必须为数值。
   required: true
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is not numeric. If you leave out `default` and the calculation fails, `tan` raises an error and the template fails.
+    计算失败时返回的值，例如 `0`。例如，当输入不是数值时计算会失败。如果省略 `default` 且计算失败，`tan` 将引发错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input value might not be numeric, provide a default to avoid errors. This keeps your {% term template %} from breaking when a sensor is temporarily unavailable.
+如果输入值可能不是数值，请提供默认值以避免错误。这样可以在传感器暂时不可用时防止你的 {% term template %} 出错。
 
 {% example %}
 template: |
@@ -72,18 +72,18 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- The input is expected in radians, not degrees. Multiply degree values by `pi / 180` before passing them in.
-- Tangent is undefined at 90, 270 degrees (and so on). Inputs near these angles return very large numbers due to floating-point behavior.
+- 输入应为弧度而非角度。在传入之前，请将角度值乘以 `pi / 180`。
+- 正切在 90 度、270 度（依此类推）处无定义。由于浮点数行为，接近这些角度的输入会返回非常大的数值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Tangent of a known angle
+### 已知角度的正切
 
-Calculate the tangent of 45 degrees by first converting to radians.
+先将 45 度转换为弧度，再计算其正切。
 
 {% example %}
 template: |

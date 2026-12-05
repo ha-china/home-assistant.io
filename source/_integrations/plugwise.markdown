@@ -1,254 +1,254 @@
 ---
-description: Plugwise Gateway platform integration.
+description: Plugwise Gateway 平台集成。
 ha_release: 0.98
 ha_domain: plugwise
 ---
 
-[Plugwise](https://www.plugwise.com) provides smart home devices that allow you to monitor and control your climate, energy (including gas) consumption, and energy production. The energy information can be used for the [energy dashboard](/home-energy-management).
+[Plugwise](https://www.plugwise.com) 提供智能家居设备，让您可以监控和控制您的气候、能源（包括燃气）消耗以及能源生产。这些能源信息可用于[能源仪表盘](/home-energy-management)。
 
-This integration supports one or multiple Plugwise Gateways connected to your network. You can connect to these gateways using your browser, the Plugwise App, or Home Assistant. There are 4 [supported](#supported-devices) types of gateways:
+此集成支持连接到您网络中的一个或多个 Plugwise Gateway。您可以使用浏览器、Plugwise App 或 Home Assistant 连接到这些网关。共有 4 种[受支持](#supported-devices)的网关类型：
 
-- Full zonecontrol using the [Adam](https://www.plugwise.com/zone-control/) using [additional devices](#adam) such as zone thermostats, smart valves and smart-plugs.
-- A stand-alone smart thermostat called [Anna](https://www.plugwise.com/product/anna/).
-- For power and gas-usage monitoring there is a device simply called the [P1](https://www.plugwise.com/smile-p1).
-- Although no longer sold, there also is support for Stretch, a gateway to create network connectivity for their older power products.
+- 使用 [Adam](https://www.plugwise.com/zone-control/) 进行完整的区域控制，并使用[附加设备](#adam)，例如区域恒温器、智能阀门和智能插头。
+- 名为 [Anna](https://www.plugwise.com/product/anna/) 的独立智能恒温器。
+- 用于电力和燃气使用监控的设备，简称为 [P1](https://www.plugwise.com/smile-p1)。
+- 虽然已不再销售，但仍支持 Stretch，这是一个为其旧款电力产品创建网络连接的网关。
 
-## Pre-requisites
+## 前提条件
 
-Plugwise gateways on your network are automatically discovered and displayed on the integrations dashboard. Each gateway requires its unique 8-character ID, found on a sticker at the bottom, as its password. Repeat this process for each gateway.
+您网络中的 Plugwise 网关会被自动发现并显示在集成仪表盘上。每个网关都需要其唯一的 8 位字符 ID（位于底部贴纸上）作为密码。请为每个网关重复此过程。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your gateway. For example: `192.168.1.25`. You can find it in your router or in the Plugwise app using the **Settings** icon (&#9776;) > **System** > **Network**. In the Plugwise App, to locate a specific device, select **Gateways** on the main screen, choose your desired gateway, and then follow the previous instructions. Normally, the gateway(s) are automatically discovered, and you don't have to provide the hostname or IP address."
+  description: "网关的主机名或 IP 地址。例如：`192.168.1.25`。您可以在路由器中找到它，或在 Plugwise 应用中通过 **Settings** 图标 (&#9776;) > **System** > **Network** 找到。在 Plugwise App 中，要定位特定设备，请在主屏幕上选择 **Gateways**，选择您想要的网关，然后按照前面的说明操作。通常，网关会被自动发现，您无需提供主机名或 IP 地址。"
 Username:
-  description: "Username to log in to the gateway. This should be 'smile' for most devices, or 'stretch' for a Stretch."
+  description: "登录网关的用户名。对于大多数设备应为 'smile'，对于 Stretch 则为 'stretch'。"
 Password:
-  description: "Each gateway requires its unique 8-character ID, found on a sticker at the bottom, as its password."
+  description: "每个网关都需要其唯一的 8 位字符 ID（位于底部贴纸上）作为密码。"
 {% endconfiguration_basic %}
 
-### Schedule Management
+### 日程管理
 
-1. **Initial Setup**: First, use the Plugwise app or the local web interface to create a schedule, and then activate it for one or more thermostats.
-2. **Changing schedules**: Use the **Thermostat schedule** select entity (see [Selects](#selects)):
-    - The select shows the available schedule names plus the **Off** option.
-    - To deactivate the schedule for a thermostat, select **Off**.
-    - If you haven't created any schedules yet, only **Off** is available.
-3. **Control via Home Assistant**:
-    - Use the climate card to activate/deactivate schedules.
-    - **Auto** mode indicates the schedule is active.
-    - **Heat**, **Cool** or **Heat/Cool** modes signify the schedule is inactive.
+1. **初始设置**：首先，使用 Plugwise 应用或本地 Web 界面创建一个日程，然后为一个或多个恒温器激活它。
+2. **更改日程**：使用 **Thermostat schedule** 选择实体（参见[选择实体](#selects)）：
+    - 该选择实体显示可用的日程名称以及 **Off** 选项。
+    - 要为恒温器停用日程，请选择 **Off**。
+    - 如果您尚未创建任何日程，则只有 **Off** 可用。
+3. **通过 Home Assistant 控制**：
+    - 使用气候卡片激活/停用日程。
+    - **Auto** 模式表示日程处于活动状态。
+    - **Heat**、**Cool** 或 **Heat/Cool** 模式表示日程处于非活动状态。
 
 {% note %}
-Only schedules with two or more schedule points will appear as options.
+只有包含两个或更多日程点的日程才会作为选项显示。
 {% endnote %}
 
-## Supported functionality
+## 支持的功能
 
-This integration displays all Plugwise devices in your configuration, including hardware devices, multi-thermostat climate zones, and virtual switch groups. Additionally, a device representing your Plugwise gateway (e.g., Adam, Smile-T, or P1) will be visible.
+此集成会显示您配置中的所有 Plugwise 设备，包括硬件设备、多恒温器气候区域以及虚拟开关组。此外，还会显示一个代表您的 Plugwise 网关的设备（例如 Adam、Smile-T 或 P1）。
 
-For example, if you have an Adam setup with a Lisa named 'Living' and a Tom named 'Bathroom', these will show up as individual devices. The heating/cooling device connected to your gateway will be shown as 'OpenTherm' or 'OnOff', depending on how the gateway communicates with the device. If you have Plugs (as in, pluggable switches connecting to an Adam) or Aqara Smart Plugs, those will be shown as devices as well.
+例如，如果您有一个 Adam 设置，其中包含名为 'Living' 的 Lisa 和名为 'Bathroom' 的 Tom，它们将作为单独的设备显示。连接到网关的供暖/制冷设备将显示为 'OpenTherm' 或 'OnOff'，具体取决于网关与设备的通信方式。如果您有 Plugs（即连接到 Adam 的可插拔开关）或 Aqara Smart Plugs，它们也将作为设备显示。
 
-Each device will list entities such as `binary sensors` or `sensors`, depending on its capabilities: for instance, centralized measurements such as `power` for a P1, `outdoor_temperature` on Anna or Adam will be assigned to your gateway device. Heating/cooling device measurements such as `boiler_temperature` will be assigned to the OpenTherm/OnOff device.
+每个设备都会列出诸如 `binary sensors` 或 `sensors` 之类的实体，具体取决于其功能：例如，集中测量值（如 P1 的 `power`、Anna 或 Adam 上的 `outdoor_temperature`）将被分配给您的网关设备。供暖/制冷设备的测量值（如 `boiler_temperature`）将被分配给 OpenTherm/OnOff 设备。
 
-### Climate entities
+### 气候实体
 
-#### Binary sensors
+#### 二进制传感器
 
-Depending on your setup, one or more binary sensors will provide the state of your connected elements. Examples include:
+根据您的设置，一个或多个二进制传感器将提供已连接元素的状态。示例包括：
 
-- **Cooling** & **Heating** 
-  - **Description**: Indicates if your system is actively cooling or heating.
+- **Cooling** 与 **Heating** 
+  - **描述**：指示您的系统是否正在主动制冷或制热。
 - **DHW State**
-  - **Description**: Indicates active heating of domestic hot water.
+  - **描述**：指示生活热水是否正在被主动加热。
 - **Flame State** 
-  - **Description**: If gas is being consumed by your heater, that is, firing for space or DHW-heating.
+  - **描述**：如果您的加热器正在消耗燃气，即正在为空间供暖或生活热水加热而点火。
 
-#### Numbers
+#### 数字（Number）
 
-Modifying specific number-based settings allows you to fine-tune your setup.
+修改特定的数字类设置可以让您微调您的设置。
 
 - **Maximum boiler temperature setpoint**
-  - **Description**: Adjust the temperature setpoint for the space heating function.
+  - **描述**：调整空间供暖功能的温度设定点。
 - **Temperature offset**
-  - **Description**: Fine-tune the perceived temperature.
+  - **描述**：微调感知温度。
 
-#### Sensors
+#### 传感器
 
-A generous number of sensors is provided for your climate setup. Examples include:
+为您的气候设置提供了大量传感器。示例包括：
 
 - **Setpoint**
-  - **Description**: The setpoint for the current zone (Adam) or generic (Anna).
+  - **描述**：当前区域（Adam）或通用（Anna）的设定点。
 - **Indoor temperature**
-  - **Description**: For Anna, Lisa or Jip this will show the temperature measured at the specific thermostat.
+  - **描述**：对于 Anna、Lisa 或 Jip，这将显示在特定恒温器处测得的温度。
 - **Outdoor temperature**
-  - **Description**: The temperature your climate gateway retrieves online.
+  - **描述**：您的气候网关在线获取的温度。
 - **Outdoor air temperature**
-  - **Description**: The temperature reported by the sensor present in the outdoor unit of your HVAC system, such as a heat pump.
+  - **描述**：由 HVAC 系统（例如热泵）室外机中的传感器报告的温度。
 
-#### Heater sensors
+#### 加热器传感器
 
-Many heaters share extra information over OpenTherm, such as usage counters and status codes. Not every heater provides this information, so these sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). They are only created when your heater reports them. You can find most of them on the **OpenTherm** device.
+许多加热器通过 OpenTherm 共享额外信息，例如使用计数器和状态码。并非每个加热器都提供这些信息，因此这些传感器[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。它们只会在您的加热器报告这些信息时才被创建。您可以在 **OpenTherm** 设备上找到其中大部分传感器。
 
 - **DHW flow rate**
-  - **Description**: The current flow of domestic hot water, in liters per minute.
-- **Burner starts**, **Heating pump starts**, **DHW burner starts**, and **DHW pump starts**
-  - **Description**: The total number of times the burner or pump has started. The heating pump is the pump that circulates water through the heating circuit, not the compressor of a heat pump.
-- **Failed burner starts** and **Failed burner flame ignitions**
-  - **Description**: The total number of burner starts or flame ignitions that failed.
-- **Burner operation time**, **Heating pump operation time**, **DHW burner operation time**, and **DHW pump operation time**
-  - **Description**: The total time, in hours, that the burner or pump has been running.
+  - **描述**：当前生活热水流量，单位为升/分钟。
+- **Burner starts**、**Heating pump starts**、**DHW burner starts** 和 **DHW pump starts**
+  - **描述**：燃烧器或泵启动的总次数。供暖泵是使水在供暖回路中循环的泵，而不是热泵的压缩机。
+- **Failed burner starts** 和 **Failed burner flame ignitions**
+  - **描述**：燃烧器启动或火焰点火失败的总次数。
+- **Burner operation time**、**Heating pump operation time**、**DHW burner operation time** 和 **DHW pump operation time**
+  - **描述**：燃烧器或泵运行的总时间，单位为小时。
 - **OEM fault code**
-  - **Description**: A fault code defined by the manufacturer of your heater, exactly as your heater reports it. To find out what a code means, check the manual of your heater. Many heaters report `255` when there is no fault code to report, so `255` does not always mean there is a fault.
+  - **描述**：由您的加热器制造商定义的故障码，与加热器报告的完全一致。要了解代码的含义，请查看加热器的手册。许多加热器在没有故障码可报告时会报告 `255`，因此 `255` 并不总是意味着存在故障。
 - **Application-specific fault code**
-  - **Description**: A set of standard OpenTherm fault flags, combined into one number. `0` means no flag is set. Each flag adds its own value to the number:
-    - `1`: Service required
-    - `2`: Lockout-reset enabled
-    - `4`: Low water pressure
-    - `8`: Gas or flame fault
-    - `16`: Air pressure fault
-    - `32`: Water over-temperature
+  - **描述**：一组标准的 OpenTherm 故障标志，合并为一个数字。`0` 表示未设置任何标志。每个标志将其自身的值加到该数字上：
+    - `1`：需要维修
+    - `2`：锁定重置已启用
+    - `4`：水压过低
+    - `8`：燃气或火焰故障
+    - `16`：空气压力故障
+    - `32`：水温过高
 
-    For example, `12` means low water pressure (`4`) and a gas or flame fault (`8`).
+    例如，`12` 表示水压过低（`4`）和燃气或火焰故障（`8`）。
 - **OEM diagnostic code**
-  - **Description**: A diagnostic or service code defined by the manufacturer of your heater. Depending on your heater, this code can also show normal operating states, so a value other than `0` does not always mean there is a problem. To find out what a code means, check the manual of your heater.
+  - **描述**：由您的加热器制造商定义的诊断或维修代码。根据您的加热器，此代码也可能显示正常运行状态，因此非 `0` 的值并不总是意味着存在问题。要了解代码的含义，请查看加热器的手册。
 - **Maximum modulation level**
-  - **Description**: The maximum modulation level set on a connected OpenTherm thermostat. You can find this sensor on the thermostat device.
+  - **描述**：在已连接的 OpenTherm 恒温器上设置的最大调节级别。您可以在恒温器设备上找到此传感器。
 
-#### Selects
+#### 选择实体（Select）
 
 - **DHW mode**
-  - **Description**: Select from available DHW modes.
+  - **描述**：从可用的生活热水模式中选择。
 - **Gateway mode**
-  - **Description**: Select from available Adam gateway modes.
+  - **描述**：从可用的 Adam 网关模式中选择。
 - **Regulation mode**
-  - **Description**: Select from available Adam regulation modes.
+  - **描述**：从可用的 Adam 调节模式中选择。
 - **Thermostat schedule**
-  - **Description**: Select from available schedules, generic (Anna) or for the current zone (Adam).
-  - **Remark**: Please check the [further configuration](#further-configuration) for requirements on configuring schedules.
+  - **描述**：从可用的日程中选择，通用（Anna）或当前区域（Adam）。
+  - **备注**：请查看[进一步配置](#further-configuration)以了解配置日程的要求。
 - **Zone profile**
-  - **Description**: Select for the available Adam zone profiles.
+  - **描述**：从可用的 Adam 区域配置文件中选择。
 
-#### Switches
+#### 开关（Switch）
 
 - **Cooling**
-  - **Description**: Toggle if cooling should be enabled.
+  - **描述**：切换是否应启用制冷。
 
-#### Water heaters
+#### 热水器（Water heater）
 
 - **Domestic hot water**
-  - **Description**: Adjust the temperature setpoint for the domestic hot water function.
+  - **描述**：调整生活热水功能的温度设定点。
 
-### Power and gas entities
+### 电力和燃气实体
 
-#### Sensors
+#### 传感器
 
-A generous number of sensors is provided. Examples include:
+提供了大量传感器。示例包括：
 
 - **Electricity consumed point**
-  - **Description**: Electricity (in Watt) consumed currently by a phase (P1) or a plug.
-  - **Gateways**: Adam, P1 or Stretch.
+  - **描述**：当前由某一相（P1）或某个插头消耗的电力（单位：瓦特）。
+  - **网关**：Adam、P1 或 Stretch。
 - **Gas Consumed Interval**
-  - **Description**: The gas consumed since the last interval.
-  - **Gateways**: P1.
+  - **描述**：自上一个间隔以来消耗的燃气。
+  - **网关**：P1。
 - **P1 Net Electricity Point**
-  - **Description**: Your netto electricity use at this time, can be negative when producing energy, for example, through solar panels.
-  - **Gateways**: P1.
+  - **描述**：您当前的净用电量，在生产能源时（例如通过太阳能电池板）可以为负值。
+  - **网关**：P1。
 - **P1 Electricity Produced off-peak cumulative**
-  - **Description**: The total produced electricity during off-peak.
-  - **Gateways**: P1.
+  - **描述**：在低谷时段生产的总电量。
+  - **网关**：P1。
 
-#### Switches
+#### 开关（Switch）
 
 - **Relay**
-  - **Description**: Switch a plug on or off
-  - **Gateways**: Adam, P1 or Stretch.
+  - **描述**：打开或关闭插头
+  - **网关**：Adam、P1 或 Stretch。
 
-## Data updates
+## 数据更新
 
-The interval at which the integration fetches data from the gateway depends on the device-type.
+集成从网关获取数据的时间间隔取决于设备类型。
 
-|Device-type|Interval|
+|设备类型|间隔|
 --- | ---
-| Climate entities |60 seconds|
-| Energy and gas entities |10 seconds|
-| Stretch entities |60 seconds|
+| 气候实体 |60 秒|
+| 能源和燃气实体 |10 秒|
+| Stretch 实体 |60 秒|
 
-## Actions
+## 动作
 
-### Climate control actions
+### 气候控制动作
 
-For information on how to use the available actions, please refer to the [climate](/integrations/climate#list-of-actions) integration.
+有关如何使用可用动作的信息，请参阅[气候](/integrations/climate#list-of-actions)集成。
 
-Available actions to all climate gateways: `climate.set_temperature`, `climate.set_hvac_mode`, and `climate.set_preset_mode`.
+所有气候网关可用的动作：`climate.set_temperature`、`climate.set_hvac_mode` 和 `climate.set_preset_mode`。
 
-Additional actions available for Adam: `climate.turn_on`, `climate.turn_off`, and `climate.toggle`.
-
-{% note %}
-The additional actions will change Adam's **regulation mode** (the HVAC system mode) to either on or off, affecting the operation of **all** connected thermostats. Turning on activates the previously selected heating or cooling mode.
-{% endnote %}
-
-### Schedule select action
-
-Available action: `select.select_option`
-
-{% tip %}
-The available schedules depend on the [schedules](#schedule-management) you have configured.
-{% endtip %}
-
-### HVAC modes
-
-The following HVAC modes are available:
-
-- `auto`: Thermostat schedule active – The thermostat changes presets/setpoints according to the user-created schedule.
-- `cool or heat`: No active schedule – The system is manually set to cooling or heating mode, activating based on room temperature relative to the thermostat setpoint.
-
-For Adam:
-
-- `off`: Regulation is set to off – The HVAC system does not heat or cool, but the domestic hot water heating function (if available) remains active.
-
-If you have an Anna with Elga:
-
-- `heat_cool`: No active schedule – The system is in automatic cooling or heating mode, using the active preset or manually set temperature to control the HVAC system.
+Adam 额外可用的动作：`climate.turn_on`、`climate.turn_off` 和 `climate.toggle`。
 
 {% note %}
-The last schedule that was active is determined the same way long-tapping the top of an Anna works.
+这些额外动作会将 Adam 的 **调节模式**（HVAC 系统模式）更改为开或关，从而影响 **所有** 已连接恒温器的运行。打开将激活之前选择的制热或制冷模式。
 {% endnote %}
 
-## Gateway Modes
+### 日程选择动作
 
-The Adam Gateway supports multiple operational modes that provide flexibility in managing your heating and cooling systems, allowing you to tailor your system's behavior to your needs.
-
-- Normal Mode
-  - **Description**: This is the default operational mode, operating based on the active schedules and presets configured. Ideal for day-to-day operations, ensuring optimal comfort and energy efficiency.
-  - **Remarks**: Smart thermostats and zone controls continue their self-regulating behavior, including pre-heating or cooling based on their forecasted requirements.
-- Pause Mode
-  - **Description**: Pause mode temporarily halts the heating or cooling operations, disabling all schedules and temperature control.
-  - **Remarks**: Useful for scenarios where no climate control is needed, such as extended periods when doors or windows are open for ventilation or maintenance work is ongoing. The system remains idle until switched back to Normal mode or another operational state.
-- Vacation Mode
-  - **Description**: Vacation mode optimizes the system for prolonged absence, reducing energy consumption while maintaining basic functionality. Heating or cooling is set to a minimal level to prevent freezing (in winter) or excessive heat (in summer).
-  - **Remarks**: Ideal for extended trips or holidays when the house will be unoccupied. Active schedules are overridden until the mode is switched back to Normal.
+可用动作：`select.select_option`
 
 {% tip %}
-For best results, ensure your schedules and presets are appropriately configured for Normal mode and align Vacation mode settings with your energy-saving goals.
+可用的日程取决于您已配置的[日程](#schedule-management)。
 {% endtip %}
 
-## Examples
+### HVAC 模式
 
-### Energy-Based Automations
+以下 HVAC 模式可用：
 
-A great example of automating charging your car from the energy data the P1 provides can be found in the [Energy Management System for Car Charging](https://community.home-assistant.io/t/744069) blueprint.
+- `auto`：恒温器日程处于活动状态 – 恒温器根据用户创建的日程更改预设/设定点。
+- `cool or heat`：无活动日程 – 系统被手动设置为制冷或制热模式，根据房间温度相对于恒温器设定点的情况激活。
 
-### Climate-Based Automations
+对于 Adam：
 
-When using smart zone controls or thermostats, relying heavily on additional automations may interfere with their ability to accurately predict warm-up or cool-down times. Instead, leverage their preset modes to optimize energy efficiency and reduce environmental impact, as well as your energy bills. Below are some examples to help you get started.
+- `off`：调节设置为关闭 – HVAC 系统不制热也不制冷，但生活热水加热功能（如果可用）保持活动状态。
 
-For advanced customization and full manual control, consider using a blueprint like [Advanced Heating Control](https://community.home-assistant.io/t/469873). If you choose this route, we recommend disabling your Plugwise schedules to ensure the blueprint takes full control.
+如果您有一台带 Elga 的 Anna：
 
-#### Presence-based preset mode
+- `heat_cool`：无活动日程 – 系统处于自动制冷或制热模式，使用活动预设或手动设置的温度来控制 HVAC 系统。
 
-The example automation below adjusts the active preset to 'away' when no one is home, reducing unnecessary heating or cooling. For instance, if you unexpectedly head to the office on a work-from-home day, the system will conserve energy. The active schedule will later override the 'away' mode, or you can create a complementary automation to activate another preset when someone returns home.
+{% note %}
+上一个活动的日程的确定方式与长按 Anna 顶部的方式相同。
+{% endnote %}
+
+## 网关模式
+
+Adam Gateway 支持多种运行模式，为管理您的供暖和制冷系统提供了灵活性，让您可以根据需要定制系统的行为。
+
+- Normal 模式
+  - **描述**：这是默认的运行模式，基于已配置的活动日程和预设运行。非常适合日常操作，可确保最佳的舒适度和能源效率。
+  - **备注**：智能恒温器和区域控制继续其自我调节行为，包括根据其预测的需求进行预热或预冷。
+- Pause 模式
+  - **描述**：Pause 模式会暂时停止制热或制冷操作，禁用所有日程和温度控制。
+  - **备注**：适用于不需要气候控制的场景，例如门窗长时间打开通风或正在进行维护工作时。系统将保持空闲状态，直到切换回 Normal 模式或其他运行状态。
+- Vacation 模式
+  - **描述**：Vacation 模式针对长期不在家的情况优化系统，在保持基本功能的同时减少能源消耗。制热或制冷被设置为最低水平，以防止冻结（冬季）或过热（夏季）。
+  - **备注**：非常适合房屋无人居住的长期旅行或假期。活动日程会被覆盖，直到该模式切换回 Normal。
+
+{% tip %}
+为获得最佳效果，请确保您的日程和预设已针对 Normal 模式进行适当配置，并使 Vacation 模式设置与您的节能目标保持一致。
+{% endtip %}
+
+## 示例
+
+### 基于能源的自动化
+
+一个很好的示例是利用 P1 提供的能源数据自动为您的汽车充电，可在[用于汽车充电的能源管理系统](https://community.home-assistant.io/t/744069)蓝图中找到。
+
+### 基于气候的自动化
+
+使用智能区域控制或恒温器时，过度依赖额外的自动化可能会干扰它们准确预测升温或降温时间的能力。相反，应利用它们的预设模式来优化能源效率、减少环境影响以及降低您的能源账单。以下是一些帮助您入门的示例。
+
+对于高级自定义和完全手动控制，请考虑使用像[高级供暖控制](https://community.home-assistant.io/t/469873)这样的蓝图。如果您选择此路线，我们建议禁用您的 Plugwise 日程，以确保蓝图获得完全控制权。
+
+#### 基于在场的预设模式
+
+下面的示例自动化会在无人在家时将活动预设调整为 'away'，从而减少不必要的制热或制冷。例如，如果您在居家办公日意外前往办公室，系统将节约能源。活动日程稍后会覆盖 'away' 模式，或者您可以创建一个补充自动化，在有人回家时激活另一个预设。
 
 ```yaml
 automation:
@@ -282,9 +282,9 @@ automation:
         entity_id: climate.anna
 ```
 
-#### Calendar-based Vacation Mode
+#### 基于日历的 Vacation 模式
 
-The example automations below will change the gateway mode of your Adam to Vacation mode (and back) assuming you have a [calendar](/integrations/calendar) integration with a specific calendar set up for events when nobody is at home.
+下面的示例自动化会将您的 Adam 的网关模式更改为 Vacation 模式（并改回），前提是您有一个[日历](/integrations/calendar)集成，并设置了特定的日历用于无人在家时的事件。
 
 ```yaml
 automation:
@@ -316,127 +316,127 @@ automation:
         entity_id: select.adam_gateway_mode
 ```
 
-### Supported devices
+### 支持的设备
 
 ### Adam
 
-A complete zone control system also known as [Adam HA](https://www.plugwise.com/zone-control), supporting:
+一个完整的区域控制系统，也称为 [Adam HA](https://www.plugwise.com/zone-control)，支持：
 
-- On/Off, OpenTherm heating and cooling support.
-- Running firmwares v3.x or v2.3.
-- Additional devices:
-  - Zone thermostats such as Anna, Emma, Lisa or Jip (see warning below on Anna connected to Adam),
-  - Valve controllers called Floor or Tom, can also function as a zone thermostat
-  - An under-floor heating controller Koen (note: a Koen always comes with a Plug, which is the active part),
-  - Smart switches, either Plug or Aqara Smart Plug.
+- On/Off、OpenTherm 制热和制冷支持。
+- 运行固件 v3.x 或 v2.3。
+- 附加设备：
+  - 区域恒温器，例如 Anna、Emma、Lisa 或 Jip（关于连接到 Adam 的 Anna，请参阅下面的警告），
+  - 称为 Floor 或 Tom 的阀门控制器，也可以用作区域恒温器
+  - 地暖控制器 Koen（注意：Koen 总是附带一个 Plug，它是活动部件），
+  - 智能开关，Plug 或 Aqara Smart Plug。
 
 {% note %}
-You can also use the Adam SA (Stand-alone, no Zigbee stick present) to make your regular OpenTherm thermostat smart.
+您还可以使用 Adam SA（独立版，不带 Zigbee 棒）让您的普通 OpenTherm 恒温器变得智能。
 {% endnote %}
 
 ### Anna
 
-A [smart thermostat](https://www.plugwise.com/product/anna/), supporting:
+一款[智能恒温器](https://www.plugwise.com/product/anna/)，支持：
 
-- On/Off, OpenTherm heating and cooling support.
-- Running firmware v4.x, v3.x or v1.x.
+- On/Off、OpenTherm 制热和制冷支持。
+- 运行固件 v4.x、v3.x 或 v1.x。
 
 ### P1 (DSMR)
 
-A [P1](https://www.plugwise.com/smile-p1) smart meter monitor for the single- or multi-phase grid power connection to your home including gas usage monitoring. Running firmware v4.x, v3.x or v2.x.
+一款 [P1](https://www.plugwise.com/smile-p1) 智能电表监控器，适用于您住宅的单相或多相电网电源连接，包括燃气使用监控。运行固件 v4.x、v3.x 或 v2.x。
 
 #### Anna P1
 
-A smart thermostat [combined](https://www.plugwise.com/product/anna-p1/) with an energy monitor can transform the way you manage energy. If your solar setup generates surplus energy and you're charged for it, this combination ensures that excess solar power is redirected efficiently. Powering your heat pump for instance to make the most of renewable energy. Do you have a setup like this? We’d love to hear your experience!
+智能恒温器与能源监控器的[组合](https://www.plugwise.com/product/anna-p1/)可以改变您管理能源的方式。如果您的太阳能装置产生了多余能源并且您需要为此付费，这种组合可确保多余的太阳能电力被高效地重新利用。例如为您的热泵供电，以充分利用可再生能源。您有这样的设置吗？我们很乐意听到您的经验！
 
-### Stretch (end-of-sale)
+### Stretch（停止销售）
 
-For controlling and monitoring legacy power switches, such as the Circles or Stealths, with v3.x or v2.x Stretch firmware.
+用于控制和监控旧款电力开关，例如 Circles 或 Stealths，使用 v3.x 或 v2.x Stretch 固件。
 
-### Unsupported devices
+### 不支持的设备
 
 #### Stick
 
-Plugwise formerly sold power-based products comprised of a USB stick, as the controller, and smart plugs (amongst a few other items). This integration does not support the USB-stick. Reuse of the these products, such as Circles and Stealths using a Stretch or an Adam is supported. Work for USB support is in development by the community, but not ready to become a formal Home Assistant integration just yet.
+Plugwise 曾销售由 USB 棒（作为控制器）和智能插头（以及其他一些物品）组成的电力产品。此集成不支持 USB 棒。支持通过 Stretch 或 Adam 重复使用这些产品，例如 Circles 和 Stealths。社区正在开发 USB 支持的工作，但尚未准备好成为正式的 Home Assistant 集成。
 
  - v3.x
  - v2.x
 
-## Troubleshooting
+## 故障排除
 
-### Accessing the local device
+### 访问本地设备
 
-If you need to configure the gateway directly, without using the Plugwise App, you can find the link to your device by:
+如果您需要在不使用 Plugwise App 的情况下直接配置网关，可以通过以下方式找到您设备的链接：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration.
-2. If you have more than one Plugwise gateway, select the one to configure.
-3. Select the gateway device, this should be called 'Adam', 'Stretch' or contain 'Smile' in its name.
-4. On the integration entry, choose to open the configuration URL left of the {% icon "mdi:dots-vertical" %} icon.
-5. A new window/tab will open, enter 'smile' (or 'stretch') as the username and the ID, from the sticker on the back, as the password.
-6. Consult the manual or click the 'search' button on the [Plugwise Support](https://plugwise.com/support/) page for interactive help.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成。
+2. 如果您有多个 Plugwise 网关，请选择要配置的那个。
+3. 选择网关设备，它应该被称为 'Adam'、'Stretch' 或名称中包含 'Smile'。
+4. 在集成条目上，选择打开 {% icon "mdi:dots-vertical" %} 图标左侧的配置 URL。
+5. 将打开一个新窗口/标签页，输入 'smile'（或 'stretch'）作为用户名，并输入背面贴纸上的 ID 作为密码。
+6. 查阅手册，或在 [Plugwise Support](https://plugwise.com/support/) 页面上点击 'search' 按钮以获取交互式帮助。
 
-### Adjusting the update interval
+### 调整更新间隔
 
-The [default intervals](#data-updates) are considered best practice and according to how Plugwise normally updates their data. Updating too frequently may induce considerable load on your gateway(s) resulting in unexpected results or missing data.
+[默认间隔](#data-updates)被视为最佳实践，符合 Plugwise 通常更新其数据的方式。更新过于频繁可能会给您的网关带来相当大的负载，导致意外结果或数据丢失。
 
 {% include common-tasks/define_custom_polling.md %}
 
-### Diagnostic data
+### 诊断数据
 
-If you need to create an issue to report a bug or want to inspect diagnostic data, use the below method to retrieve diagnostics:
+如果您需要创建 issue 来报告错误或想要检查诊断数据，请使用以下方法检索诊断信息：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration.
-2. If you have more than one Plugwise gateway, select the gateway that is experiencing issues.
-3. Select the gateway device, this should be called 'Adam', 'Stretch' or contain 'Smile' in its name.
-4. On the integration entry, select the {% icon "mdi:dots-vertical" %}.
-   - Then, select **Download diagnostics** and a JSON file will be downloaded.
-5. You can inspect the downloaded file or, when requested, upload it to your issue report.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成。
+2. 如果您有多个 Plugwise 网关，请选择出现问题的网关。
+3. 选择网关设备，它应该被称为 'Adam'、'Stretch' 或名称中包含 'Smile'。
+4. 在集成条目上，选择 {% icon "mdi:dots-vertical" %}。
+   - 然后，选择 **Download diagnostics**，将下载一个 JSON 文件。
+5. 您可以检查下载的文件，或者在需要时将其上传到您的 issue 报告中。
 
-### Rebooting your gateway
+### 重启您的网关
 
-For each gateway, there will be a reboot button available in your integration.
+对于每个网关，您的集成中都会有一个重启按钮。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration.
-2. If you have more than one Plugwise Smile, select the gateway that is experiencing issues.
-3. Select the gateway device, this should be called 'Adam', 'Stretch' or contain 'Smile' in its name.
-4. On the integration entry, look for the 'Reboot' button to press in the **Configuration** section.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成。
+2. 如果您有多个 Plugwise Smile，请选择出现问题的网关。
+3. 选择网关设备，它应该被称为 'Adam'、'Stretch' 或名称中包含 'Smile'。
+4. 在集成条目上，在 **Configuration** 部分中找到 'Reboot' 按钮并按下。
 
-## Known limitations
+## 已知限制
 
-### Schedule configuration and pre-requisites
+### 日程配置和前提条件
 
-Creation, modification or deleting of climate schedules is not supported through this integration. We recommend using the Plugwise App or visit the local device to configure schedules. See [accessing the local device](#accessing-the-local-device) above on how to access the local device from Home Assistant.
+不支持通过此集成创建、修改或删除气候日程。我们建议使用 Plugwise App 或访问本地设备来配置日程。有关如何从 Home Assistant 访问本地设备，请参阅上面的[访问本地设备](#accessing-the-local-device)。
 
-To display your schedule as a valid `select` option for this integration, ensure that the schedule has a minimal of two schedule points.
+要将您的日程显示为此集成的有效 `select` 选项，请确保该日程至少有两个日程点。
 
-### Anna connected to Adam
+### 连接到 Adam 的 Anna
 
-If you are using your Anna as part of your Adam zone control system, it becomes a zone thermostat, and cannot be configured as a smart thermostat. The integration will not discover your Anna or allow manual configuration.
+如果您将 Anna 用作 Adam 区域控制系统的一部分，它将成为区域恒温器，无法配置为智能恒温器。该集成将不会发现您的 Anna，也不允许手动配置。
 
-### Anna with Elga
+### 带 Elga 的 Anna
 
-The cooling mode can only be toggled via a **physical switch** on the device (not through a toggle in the Plugwise App or using Home Assistant).
+制冷模式只能通过设备上的 **物理开关** 切换（不能通过 Plugwise App 中的开关或使用 Home Assistant）。
 
-The change in cooling mode should be detected by Home Assistant. If not, please try to **reload** the Plugwise integration as indicated below and report your findings.
+Home Assistant 应该能检测到制冷模式的变化。如果没有，请尝试按照下面的说明 **重新加载** Plugwise 集成并报告您的发现。
 
-1. Create an issue including your [diagnostic data](#diagnostic-data).
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration.
-3. On the "**Hubs**" page, use the {% icon "mdi:dots-vertical" %} icon next to your Anna and choose "**Reload**".
+1. 创建一个包含您的[诊断数据](#diagnostic-data)的 issue。
+2. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成。
+3. 在 "**Hubs**" 页面上，使用您的 Anna 旁边的 {% icon "mdi:dots-vertical" %} 图标并选择 "**Reload**"。
 
-### Vacation preset
+### Vacation 预设
 
-The `vacation` preset is only available on an Anna. Adam has a vacation-mode (called Action in the Plugwise App) that disables the active schedule and sets the vacation-preset for all zones.
+`vacation` 预设仅在 Anna 上可用。Adam 有一个 vacation 模式（在 Plugwise App 中称为 Action），它会禁用活动日程并为所有区域设置 vacation 预设。
 
-Also, there's a pause-mode that disables the active schedule and sets the away-preset for all zones.
+此外，还有一个 pause 模式，它会禁用活动日程并为所有区域设置 away 预设。
 
-### Idling climate actions
+### 空闲的气候动作
 
-You can only stop climate actions on an Adam, see [turn on / turn off](#turn-on--turn-off). An alternative could be to adjust your [preset mode](#set-preset-mode) to `no_frost` to stop any heating actions.
+您只能在 Adam 上停止气候动作，请参阅[打开 / 关闭](#turn-on--turn-off)。另一种方法是将您的[预设模式](#set-preset-mode)调整为 `no_frost` 以停止任何制热动作。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required within Home Assistant or on your Plugwise devices.
+此集成遵循标准集成移除流程。在 Home Assistant 或您的 Plugwise 设备上无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-This will also remove all connected Adam devices (such as Anna, Tom or Lisa) or connected Adam/Stretch plugs.
+这还将移除所有已连接的 Adam 设备（例如 Anna、Tom 或 Lisa）或已连接的 Adam/Stretch 插头。

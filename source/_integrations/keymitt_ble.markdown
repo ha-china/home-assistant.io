@@ -1,39 +1,39 @@
 ---
-description: Instructions on how to set up the MicroBot Push.
+description: 设置 MicroBot Push 的说明。
 ha_release: '2022.10'
 ha_domain: keymitt_ble
 ---
 
-This {% term integration %} allows you to locally control a MicroBot Push (previously manufactured by Naran but now under the Keymitt brand).
+此{% term integration %}允许您在本地控制 MicroBot Push（此前由 Naran 制造，现归 Keymitt 品牌）。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, it is required to have working [Bluetooth](/integrations/bluetooth) set up on the device running Home Assistant. A Naran/Keymitt hub is not required.
+要使用此集成，必须在运行 Home Assistant 的设备上设置好可用的 [Bluetooth](/integrations/bluetooth)。不需要 Naran/Keymitt 网关。
 
-The device will need to be in pairing mode before adding to Home Assistant. To reset the MicroBot Push, turn it off, then back on, and immediately hold the push button while the LED is red. After approximately 5 seconds, the LED will flash rapidly, at which point release the button. The LED will blink blue if the pairing mode has been successfully activated.
+在添加到 Home Assistant 之前，设备需要处于配对模式。要重置 MicroBot Push，请将其关闭后再打开，并在 LED 呈红色时立即按住推送按钮。大约 5 秒后，LED 会快速闪烁，此时松开按钮。如果配对模式已成功激活，LED 将闪烁蓝光。
 
-If you have multiple devices, you will need to know the BTLE MAC address of your device to tell them apart.
+如果您有多个设备，则需要知道设备的 BTLE MAC 地址以区分它们。
 
-The devices cannot remain paired to the MicroBot application for this integration to function. They will be paired to Home Assistant exclusively.
+设备不能保持与 MicroBot 应用程序的配对状态，此集成才能正常工作。它们将专门与 Home Assistant 配对。
 
 {% include integrations/config_flow.md %}
 
-## Supported devices
+## 支持的设备
 
-This Integration is for the MicroBot Push only. The Keymitt lock is not supported.
+此集成仅适用于 MicroBot Push。不支持 Keymitt 锁。
 
 {% include integrations/actions.md %}
 
-## Error codes and troubleshooting
+## 错误代码和故障排除
 
-The integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth/) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth/) 集成启用并正常工作，该集成将自动发现设备。
 
-Due to the device going into deep sleep after extended periods of no activity, the response time can be up to a minute in extreme cases. On average it will be much quicker.
+由于设备在长时间无活动后会进入深度睡眠，在极端情况下响应时间可能长达一分钟。通常情况下会快得多。
 
-{% details "Failed to pair" %}
-Make sure your devices are powered on, in range, and in pairing mode. Pressing the button on the MicroBot Push to take it out of deep sleep may also be beneficial.
+{% details "配对失败" %}
+请确保您的设备已通电、在范围内并处于配对模式。按下 MicroBot Push 上的按钮使其退出深度睡眠也可能有所帮助。
 {% enddetails %}
 
-{% details "No unconfigured devices found" %}
-Make sure your devices are powered on, in range, and in pairing mode. Pressing the button on the MicroBot Push to take it out of deep sleep may also be beneficial.
+{% details "未找到未配置的设备" %}
+请确保您的设备已通电、在范围内并处于配对模式。按下 MicroBot Push 上的按钮使其退出深度睡眠也可能有所帮助。
 {% enddetails %}

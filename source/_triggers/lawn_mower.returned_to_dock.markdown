@@ -1,39 +1,39 @@
 ---
-title: "Lawn mower returned to dock"
+title: "割草机返回充电座"
 trigger: lawn_mower.returned_to_dock
 domain: lawn_mower
-description: "Triggers after one or more lawn mowers have returned to dock."
+description: "在一台或多台割草机返回充电座后触发。"
 ---
 
-The **Lawn mower returned to dock** trigger fires when a mower finishes its run and reaches its dock.
-Use it when you want Home Assistant to react the moment yard work is done, like sending a notification, turning off a patio light, or starting a follow-up task.
+**割草机返回充电座**触发器（trigger）会在割草机完成作业并到达充电座时触发。
+当你希望 Home Assistant 在庭院作业完成的瞬间做出反应时可以使用它，例如发送通知、关闭露台灯，或启动后续任务。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Lawn mower returned to dock**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the mower must stay docked before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **割草机返回充电座**。
+5. 选择要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择你的割草机使用的区域（area）。你也可以选择楼层、设备（device）、特定实体（entity）或标签（label）。
+6. 在 **触发条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**、**第一个** 或 **全部**。
+7. 在 **至少持续** 下，设置割草机必须在充电座上停留多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple lawn mowers are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted mower docks, **First** to fire only when the first targeted mower docks, or **All** to fire only after every targeted mower has docked.
+  description: 当目标为多台割草机时，控制触发器何时触发。选择 **每个** 表示任何一台目标割草机返回充电座都会触发，**第一个** 表示仅在第一台目标割草机返回充电座时触发，**全部** 表示仅在所有目标割草机都返回充电座后触发。
   required: false
 For at least:
-  description: How long the mower must stay docked before the trigger fires. Leave it at zero to fire immediately.
+  description: 割草机必须在充电座上停留多长时间后触发器才触发。保持为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lawn_mower.returned_to_dock`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lawn_mower.returned_to_dock`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -42,22 +42,22 @@ trigger: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This fires when `lawn_mower.backyard` reaches the dock.
+当 `lawn_mower.backyard` 到达充电座时会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多台割草机时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the mower must stay docked before the trigger fires. Accepts a
-    duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机必须在充电座上停留多长时间后触发器才触发。接受时长值，
+    例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,25 +67,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger only fires when a mower changes into the docked state from a known state. If a mower comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- Use **For at least** if you want to wait until the mower has fully settled at the dock before the automation runs.
+- 该触发器仅在割草机从已知状态变为充电座状态时触发。如果割草机从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 如果你希望等割草机在充电座上完全停稳后再运行自动化，请使用 **至少持续**。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: Send a notification when mowing is finished
+### 自动化：割草完成后发送通知
 
-If you want a simple heads-up when yard work is done, use this trigger to send a message as soon as the mower gets back to its dock.
+如果你想在庭院作业完成时收到简单提醒，可以使用此触发器在割草机返回充电座后立即发送消息。
 
-- **Trigger**: Lawn mower returned to dock
-  - **Target**: Backyard mower
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：割草机返回充电座
+  - **目标**：后院割草机
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for notifying when the mower docks" %}
+{% details "割草机返回充电座时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -104,16 +104,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn off the patio light after the mower is back
+### 自动化：割草机返回后关闭露台灯
 
-If you turn on the patio light earlier in the mowing routine to help the mower reach the dock, this trigger is a good way to end that routine. Waiting 30 seconds after docking gives the mower time to settle before the automation runs.
+如果你在割草流程中提前打开露台灯以帮助割草机找到充电座，那么此触发器是结束该流程的好方法。在返回充电座后等待 30 秒，可以让割草机在自动化运行前有时间停稳。
 
-- **Trigger**: Lawn mower returned to dock
-  - **Target**: Backyard mower
-  - **For at least**: 00:00:30
-- **Action**: Turn off light
+- **触发器**：割草机返回充电座
+  - **目标**：后院割草机
+  - **至少持续**：00:00:30
+- **动作**：关闭灯
 
-{% details "YAML example for turning off the patio light" %}
+{% details "关闭露台灯的 YAML 示例" %}
 
 {% example %}
 automation: |

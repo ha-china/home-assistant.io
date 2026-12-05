@@ -1,59 +1,58 @@
 ---
-title: "Sun is ascending"
+title: "太阳正在上升"
 condition: sun.is_ascending
 domain: sun
-description: "Tests if the sun is ascending."
+description: "测试太阳是否正在上升。"
 related_conditions:
   - sun.is_descending
   - sun.is_up
   - sun.is_morning_twilight
 ---
 
-The **Sun is ascending** condition passes while the sun is climbing. This happens during the half of the day between solar midnight and solar noon when the sun's elevation is increasing. Home Assistant works this out from your [home location](/docs/configuration/basic/).
+**太阳正在上升**条件在太阳处于上升阶段时通过。这发生在从太阳午夜到太阳正午之间的半天内，此时太阳的高度角正在增加。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一点。
 
-Use it to tell morning apart from afternoon without picking a clock time. For example, run a routine only while the sun is on its way up, regardless of the season.
+使用它可以在不指定具体时钟时间的情况下区分上午和下午。例如，只在太阳正在上升时运行某个例行任务，而不受季节影响。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Sun is ascending**.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 在搜索框中搜索并选择 **Sun is ascending**。
+5. 选择 **Save**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_ascending`. It has no options:
+在 YAML 中，此条件写作 `sun.is_ascending`。它没有任何选项：
 
 {% example %}
 condition: |
   condition: sun.is_ascending
 {% endexample %}
 
-This passes while the sun is rising toward solar noon.
+在太阳向太阳正午上升的过程中，此条件通过。
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- Ascending covers the whole rising half of the day, from solar midnight up to solar noon, including the hours before sunrise. It is not limited to daylight. Combine it with [Sun is up](/conditions/sun.is_up/) if you only want the rising daytime hours.
-- For the opposite half of the day, use [Sun is descending](/conditions/sun.is_descending/).
+- 此条件不使用目标。它检查的是您配置的家庭位置处的太阳状态。
+- "正在上升"涵盖一天中整个上升的半段，从太阳午夜一直到太阳正午，包括日出前的时间。它不仅限于白天。如果您只想要上升阶段的白天时间，请将其与 [Sun is up](/conditions/sun.is_up/) 结合使用。
+- 对于一天中的另一半时间，请使用 [Sun is descending](/conditions/sun.is_descending/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: morning blinds only while the sun is rising
+### 自动化：仅在太阳上升时打开早晨窗帘
 
-When the living room brightens past a threshold, raise the blinds, but only while the sun is still climbing, so an equally bright evening does not trigger it.
+当客厅亮度超过某个阈值时，升起窗帘，但仅在太阳仍在上升时才执行，这样同样明亮的傍晚就不会触发它。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Living room illuminance
-  - **Above**: `5000`
-- **Condition**: Sun is ascending
-- **Action**: Open cover
-  - **Target**: Living room blinds
+- **触发器**：数值状态越过阈值
+  - **实体**：客厅照度
+  - **高于**：`5000`
+- **条件**：太阳正在上升
+- **动作**：打开遮罩（cover）
 
 {% details "YAML example for morning-only blinds" %}
 

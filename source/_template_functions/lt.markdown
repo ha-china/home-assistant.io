@@ -1,7 +1,7 @@
 ---
-title: "Test less than: lt"
+title: "小于测试：lt"
 function_name: "lt"
-description: "Tests if a value is less than another. Also known as lessthan or <."
+description: "测试一个值是否小于另一个值。也称为 lessthan 或 <。"
 available_as:
   - test
 aliases:
@@ -19,9 +19,9 @@ related_functions:
   - ne
 ---
 
-The `lt` test checks whether a value is strictly less than another value. It is also available under the aliases `lessthan` and `<`. When used with `is`, it reads naturally: `value is lt(other)`.
+`lt` 测试用于检查一个值是否严格小于另一个值。它也可以通过别名 `lessthan` 和 `<` 使用。与 `is` 搭配使用时，读起来很自然：`value is lt(other)`。
 
-While you can always use `<` directly in conditions, the `lt` test is essential when working with [`selectattr`](/template-functions/selectattr/), [`select`](/template-functions/select/), and similar filters that require a test name as a string. This lets you filter collections by comparing values to an upper limit without writing explicit loops.
+虽然你总是可以在条件中直接使用 `<`，但在使用 [`selectattr`](/template-functions/selectattr/)、[`select`](/template-functions/select/) 以及其他需要以字符串形式提供测试名称的类似过滤器时，`lt` 测试是必不可少的。这让你可以通过将值与上限进行比较来筛选集合，而无需编写显式循环。
 
 {% include template_functions/usage.md %}
 
@@ -43,32 +43,32 @@ lt(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. This is the left-hand side of the comparison.
+    要测试的值。这是比较的左侧。
   required: true
   type: any
 other:
   description: >
-    The value to compare against.
+    要与之比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Aliases
+## 别名
 
-This test can also be used as:
+此测试还可以用作：
 - `lessthan` - `value is lessthan(other)`
-- `<` - Only as the name of the test in [`select`](/template-functions/select/) or [`selectattr`](/template-functions/selectattr/), such as `select("<", 20)`. `value is <(other)` doesn't work.
+- `<` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中测试的名称，例如 `select("<", 20)`。`value is <(other)` 无法使用。
 
-## Using with selectattr
+## 与 selectattr 一起使用
 
-Filter entities below a certain threshold, for example to find low battery devices.
+筛选低于某个阈值的实体，例如查找低电量的设备。
 
 {% example %}
 template: |
@@ -78,24 +78,24 @@ template: |
     | selectattr("attributes.battery_level", "lt", 20)
     | map(attribute="name") | list
   }}
-title: Low battery devices
+title: 低电量设备
 type: list
 output: "['Remote Control']"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Entity states are always strings, so comparing a state with this test compares text, not numbers. For example, `"9"` and `"unavailable"` both count as greater than `"25"`. Compare a numeric attribute instead, or convert the state with [`float`](/template-functions/float/) first.
-- If an entity doesn't have the attribute, or its value is `None`, the comparison raises an error. To skip those entities, add [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/) first, as in the example above.
-- This is strict. A value equal to the threshold does not pass. Use [`le`](/template-functions/le/) for less-or-equal.
+- 实体（entity）状态始终是字符串，因此使用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被视为大于 `"25"`。请改为比较数值属性，或先使用 [`float`](/template-functions/float/) 转换状态。
+- 如果实体没有该属性，或其值为 `None`，比较将引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/)，如上面的示例所示。
+- 这是严格比较。等于阈值的值不会通过。小于或等于请使用 [`le`](/template-functions/le/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Filter values below a limit
+### 筛选低于限制的值
 
-Use [`select`](/template-functions/select/) to find numbers below a threshold.
+使用 [`select`](/template-functions/select/) 查找低于阈值的数字。
 
 {% example %}
 template: '{{ [10, 25, 30, 15, 40] | select("lt", 20) | list }}'

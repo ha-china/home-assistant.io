@@ -1,51 +1,51 @@
 ---
-title: "Play ringtone"
+title: "播放铃声"
 action: xiaomi_aqara.play_ringtone
 domain: xiaomi_aqara
-description: "Plays a specific ringtone on a Xiaomi Aqara Gateway."
+description: "在小米 Aqara 网关上播放指定的铃声。"
 related_actions:
   - xiaomi_aqara.stop_ringtone
   - xiaomi_aqara.add_device
   - xiaomi_aqara.remove_device
 ---
 
-The **Xiaomi Gateway (Aqara): Play ringtone** action plays a specific ringtone on a Xiaomi Aqara Gateway.
+**Xiaomi Gateway (Aqara): 播放铃声**动作可在小米 Aqara 网关上播放指定的铃声。
 
-This is useful for turning the gateway into a doorbell or an alarm sound, for example playing a chime when someone presses a button or an alert when a door opens.
+这可用于将网关变成门铃或警报器，例如在有人按下按钮时播放提示音，或在门打开时播放警报声。
 
-The gateway firmware must be at least version `1.4.1_145`.
+网关固件版本必须不低于 `1.4.1_145`。
 
 {% include actions/ui_header.md %}
 
-To play a ringtone from an automation or a script:
+要从自动化或脚本中播放铃声：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Gateway (Aqara): Play ringtone**.
-6. Enter the **Gateway MAC** and the **Ringtone ID**, and optionally a **Ringtone volume**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Gateway (Aqara): 播放铃声**。
+6. 输入 **网关 MAC** 和 **铃声 ID**，并可选择输入 **铃声音量**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway MAC:
-  description: The MAC address of the gateway. When you have a single gateway, it is selected automatically.
+  description: 网关的 MAC 地址。如果您只有一个网关，则会自动选中它。
   required: true
 Ringtone ID:
-  description: "The ID of the ringtone to play. See [available ringtone IDs](#available-ringtone-ids)."
+  description: "要播放的铃声 ID。请参阅[可用的铃声 ID](#available-ringtone-ids)。"
   required: true
 Ringtone volume:
-  description: The volume to play the ringtone at, in percent.
+  description: 播放铃声的音量，以百分比表示。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_aqara.play_ringtone`. A basic example looks like this:
+在 YAML 中，此动作写作 `xiaomi_aqara.play_ringtone`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,41 +56,41 @@ action: |
     ringtone_vol: 8
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gw_mac:
-  description: The MAC address of the gateway. When you have a single gateway, it is used automatically.
+  description: 网关的 MAC 地址。如果您只有一个网关，则会自动使用它。
   required: true
   type: string
 ringtone_id:
-  description: "The ID of the ringtone to play. See [available ringtone IDs](#available-ringtone-ids)."
+  description: "要播放的铃声 ID。请参阅[可用的铃声 ID](#available-ringtone-ids)。"
   required: true
   type: integer
 ringtone_vol:
-  description: The volume to play the ringtone at, in percent.
+  description: 播放铃声的音量，以百分比表示。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-### Available ringtone IDs
+### 可用的铃声 ID
 
-- Alarms
-  - 0: Police car 1
-  - 1: Police car 2
-  - 2: Accident
-  - 3: Countdown
-  - 4: Ghost
-  - 5: Sniper rifle
-  - 6: Battle
-  - 7: Air raid
-  - 8: Bark
-- Doorbells
-  - 10: Doorbell
-  - 11: Knock at a door
-  - 12: Amuse
-  - 13: Alarm clock
-- Alarm clock
+- 警报声
+  - 0: 警车 1
+  - 1: 警车 2
+  - 2: 事故
+  - 3: 倒计时
+  - 4: 鬼魂
+  - 5: 狙击步枪
+  - 6: 战斗
+  - 7: 空袭
+  - 8: 狗叫
+- 门铃
+  - 10: 门铃
+  - 11: 敲门声
+  - 12: 娱乐
+  - 13: 闹钟
+- 闹钟
   - 20: MiMix
   - 21: Enthusiastic
   - 22: GuitarClassic
@@ -101,15 +101,15 @@ ringtone_vol:
   - 27: MusicBox
   - 28: Orange
   - 29: Thinker
-- Custom ringtones uploaded through the Mi Home app, starting from 10001
+- 通过 Mi Home 应用上传的自定义铃声，从 10001 开始
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Play a ringtone when a button is held
+### 按住按钮时播放铃声
 
-This example plays a barking sound when a first-generation round button is held down.
+此示例在按住第一代圆形按钮时播放狗叫声。
 
 {% example %}
 automation: |

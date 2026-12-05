@@ -1,33 +1,33 @@
 ---
-description: Automatically update your AWS Route53 DNS records.
+description: 自动更新您的 AWS Route53 DNS 记录。
 ha_release: 0.81
 ha_domain: route53
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-With the **AWS Route53** {% term integration %} can you keep your AWS Route53 DNS records up to date.
+借助 **AWS Route53** {% term integration %}（集成），您可以让 AWS Route53 DNS 记录保持最新。
 
-The integration will run every hour, but can also be started manually by using the `route53.update_records` action.
+该集成每小时运行一次，也可以通过 `route53.update_records` 动作手动启动。
 
-This platform uses the API from [ipify.org](https://www.ipify.org/) to set the public IP address.
+此平台使用 [ipify.org](https://www.ipify.org/) 的 API 来设置公网 IP 地址。
 
-## Setup
+## 设置
 
-You will need to configure your AWS Account with a suitable IAM policy and API keys for this to function.
+您需要在 AWS 账户中配置合适的 IAM 策略和 API 密钥，此功能才能正常工作。
 
-If you are familiar with this process, you can skip the next section and head directly to the configuration section.
+如果您熟悉此流程，可以跳过下一节，直接前往配置部分。
 
-On the AWS side, you need to do the following;
+在 AWS 方面，您需要执行以下操作：
 
-1. Create a suitable zone for a domain that you own and manage in Route53, the domain `home.yourdomain.com` is used as an example.
+1. 在 Route53 中为您拥有并管理的域名创建一个合适的区域（zone），以域名 `home.yourdomain.com` 为例。
 
-2. Once created, write down the Hosted Zone ID value for the domain. This is needed for the plugin and IAM configuration.
+2. 创建完成后，记下该域名的托管区域 ID（Hosted Zone ID）值。插件和 IAM 配置都需要用到它。
 
-3. Create an IAM Policy that provides update and query access to this domain explicitly and has no other permissions to the AWS account.
+3. 创建一个 IAM 策略，明确提供对该域名的更新和查询权限，并且对 AWS 账户没有其他任何权限。
 
-Here is an IAM Policy sample, don't forget to update your Zone ID on the Resource line.
+下面是一个 IAM 策略示例，别忘了在 Resource 行中更新您的区域 ID。
 
 ```json
 {
@@ -53,13 +53,13 @@ Here is an IAM Policy sample, don't forget to update your Zone ID on the Resourc
 }
 ```
 
-4. Once this has been done, create a new user called `homeassistant` and add the IAM policy to the user, allowing it to manage this DNS resource.
+4. 完成上述操作后，创建一个名为 `homeassistant` 的新用户，并将该 IAM 策略添加到此用户，使其能够管理这个 DNS 资源。
 
-5. Under the security credentials tab for the `homeassistant` user, create a set of access keys for placement in the integration definition YAML.
+5. 在 `homeassistant` 用户的安全凭证选项卡下，创建一组访问密钥，用于放置在集成定义的 YAML 中。
 
-## Configuration
+## 配置
 
-To use the {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 {% term integration %}（集成），请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -77,27 +77,27 @@ route53:
 
 {% configuration route53 %}
 aws_access_key_id:
-  description: The AWS access key ID for the account that has IAM access to the domain.
+  description: 对该域名具有 IAM 访问权限的账户的 AWS 访问密钥 ID。
   required: true
   type: string
 aws_secret_access_key:
-  description: The AWS secret access key for the account that has IAM access to the domain.
+  description: 对该域名具有 IAM 访问权限的账户的 AWS 秘密访问密钥。
   required: true
   type: string
 zone:
-  description: The AWS zone ID for the domain in Route53.
+  description: Route53 中该域名的 AWS 区域 ID。
   required: true
   type: string
 domain:
-  description: The domain name for the domain in Route53.
+  description: Route53 中该域名的域名名称。
   required: true
   type: string
 records:
-  description: A list of records you want to update. Use `.` to update the default record ie. *yourdomain.com*.
+  description: 您要更新的记录列表。使用 `.` 更新默认记录，即 *yourdomain.com*。
   required: true
   type: list
 ttl:
-  description: The TTL value for the DNS records.
+  description: DNS 记录的 TTL 值。
   required: false
   type: integer
   default: 300

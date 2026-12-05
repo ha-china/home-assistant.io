@@ -1,7 +1,7 @@
 ---
-title: "Today at a specific time: today_at"
+title: "在指定时间：today_at"
 function_name: "today_at"
-description: "Returns today's date combined with a specific time."
+description: "返回今天的日期与指定时间的组合。"
 available_as:
   - function
 category: datetime
@@ -15,9 +15,9 @@ related_functions:
   - timedelta
 ---
 
-The `today_at` template function returns a {% term datetime %} object for today's date at a specific time you provide. Give it a time string like "08:00" or "14:30:00" and it returns a full datetime representing that time today, in your local time zone.
+`today_at` 模板函数返回一个 {% term datetime %} 对象，表示今天的日期加上您提供的指定时间。给它一个类似 "08:00" 或 "14:30:00" 的时间字符串，它会返回一个完整的日期时间（datetime），表示今天该时刻，使用您的本地时区。
 
-This is especially useful in {% term automations %} when you need to check whether the current time is before or after a specific point in the day. For example, you might want to turn on lights only after 18:00, send a morning summary at 07:00, or check if it is still before bedtime. Instead of manually constructing a datetime from the current date and your target time, `today_at` handles it in a single call.
+这在 {% term automations %} 中特别有用，当您需要检查当前时间是在一天中某个特定时间点之前还是之后时。例如，您可能只想在 18:00 之后开灯，在 07:00 发送晨间摘要，或者检查是否还未到就寝时间。`today_at` 无需手动从当前日期和目标时间构建日期时间，只需一次调用即可完成。
 
 {% include template_functions/usage.md %}
 
@@ -33,22 +33,22 @@ output: "2024-03-15 08:00:00+01:00"
 today_at(time_str: str = "00:00") -> datetime
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 time_str:
   description: >
-    A time string in "HH:MM" or "HH:MM:SS" format. If not provided, defaults to midnight ("00:00").
+    "HH:MM" 或 "HH:MM:SS" 格式的时间字符串。如果未提供，默认为午夜（"00:00"）。
   required: false
   default: '"00:00"'
   type: string
 {% endfunction_parameters %}
 
-## Comparing with the current time
+## 与当前时间比较
 
-A common use is to check if the current time is before or after a specific point in the day, using [`now`](/template-functions/now/) for comparison.
+一个常见用法是使用 [`now`](/template-functions/now/) 进行比较，检查当前时间是在一天中某个特定时间点之前还是之后。
 
 {% example %}
 template: '{{ now() > today_at("18:00") }}'
@@ -56,19 +56,19 @@ type: boolean
 output: "false"
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- The returned datetime is in your Home Assistant time zone, making it safe to compare directly with [`now`](/template-functions/now/).
-- "Today" is determined when the template runs, so a template scheduled at 23:59 and compared at 00:01 will use two different dates.
-- Accepts strings in `"HH:MM"` or `"HH:MM:SS"` format. Other formats raise an error.
+- 返回的日期时间使用您的 Home Assistant 时区，因此可以安全地与 [`now`](/template-functions/now/) 直接比较。
+- "今天"是在模板运行时确定的，因此在 23:59 调度、在 00:01 比较的模板将使用两个不同的日期。
+- 接受 `"HH:MM"` 或 `"HH:MM:SS"` 格式的字符串。其他格式会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Only run an automation in the evening
+### 仅在晚间运行自动化
 
-Use `today_at` in a {% term condition %} to limit an {% term automation %} to run only between 18:00 and 23:00.
+在 {% term condition %} 中使用 `today_at`，将 {% term automation %} 限制为仅在 18:00 到 23:00 之间运行。
 
 {% example %}
 automation: |
@@ -78,9 +78,9 @@ automation: |
         {{ today_at("18:00") <= now() < today_at("23:00") }}
 {% endexample %}
 
-### Calculate minutes until a time
+### 计算距离某个时间的分钟数
 
-Find out how many minutes remain until a specific time today.
+查询距离今天某个特定时间还剩多少分钟。
 
 {% example %}
 template: '{{ ((today_at("17:00") - now()).total_seconds() / 60) | int }}'
@@ -88,9 +88,9 @@ type: integer
 output: "150"
 {% endexample %}
 
-### Set a time-based brightness
+### 设置基于时间的亮度
 
-Adjust light brightness based on how close it is to bedtime.
+根据距离就寝时间的远近调整灯光亮度。
 
 {% example %}
 template: |

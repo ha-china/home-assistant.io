@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to add AI tools from a Model Context Protocol (MCP) server to a Home Assistant conversation agent that uses AI.
+description: 关于如何将 Model Context Protocol (MCP) 服务器中的 AI 工具添加到使用 AI 的 Home Assistant 对话代理的说明。
 ha_release: 2025.2
 ha_domain: mcp
 related:
@@ -9,110 +9,110 @@ related:
     title: Model Context Protocol
 ---
 
-The **Model Context Protocol Client** {% term integration %} adds {% term "AI tools" %} from an MCP server of your choice to Home Assistant. A {% term "conversation agent" %} that uses AI can then use these AI tools. For example, you can connect the MCP server of a service you already use, such as a project tracker or a note-taking app, and then ask Assist about it. You can also connect to an MCP server that lets Assist remember things between conversations, or search the web in ways Home Assistant can't do on its own.
+**Model Context Protocol Client** {% term integration %} 集成可将您选择的 MCP 服务器中的 {% term "AI tools" %} 添加到 Home Assistant。使用 AI 的 {% term "conversation agent" %} 随后即可使用这些 AI 工具。例如，您可以连接您已经在使用的服务的 MCP 服务器，例如项目跟踪器或笔记应用，然后向 Assist 询问相关信息。您还可以连接到能让 Assist 在对话之间记住信息，或以 Home Assistant 自身无法实现的方式搜索网络的 MCP 服务器。
 
-The [Model Context Protocol](https://modelcontextprotocol.io) (<abbr title="Model Context Protocol">MCP</abbr>) is an open standard that lets AI software use tools and information from other services. With this integration, Home Assistant is the MCP *client*. It connects to an MCP server and passes that server's tools on to your conversation agent as AI tools.
+[Model Context Protocol](https://modelcontextprotocol.io)（<abbr title="Model Context Protocol">MCP</abbr>）是一项开放标准，允许 AI 软件使用来自其他服务的工具和信息。通过此集成，Home Assistant 充当 MCP *客户端*。它连接到 MCP 服务器，并将该服务器的工具作为 AI 工具传递给您的对话代理。
 
 {% tip %}
-Home Assistant has two MCP integrations, and they work in opposite directions:
+Home Assistant 有两个 MCP 集成，它们的工作方向相反：
 
-- **Model Context Protocol Client** (this page): Your Home Assistant conversation agent uses AI tools from another service.
-- [**Model Context Protocol**](/integrations/mcp_server/): An {% term "AI app" %}, such as Claude or ChatGPT, controls Home Assistant.
+- **Model Context Protocol Client**（本页）：您的 Home Assistant 对话代理使用来自其他服务的 AI 工具。
+- [**Model Context Protocol**](/integrations/mcp_server/)：由 {% term "AI app" %}（例如 Claude 或 ChatGPT）控制 Home Assistant。
 
-If you want to talk to Claude or ChatGPT and have it turn on your lights, you need the [Model Context Protocol](/integrations/mcp_server/) integration.
+如果您想与 Claude 或 ChatGPT 对话并让它打开您的灯，您需要 [Model Context Protocol](/integrations/mcp_server/) 集成。
 {% endtip %}
 
-## Prerequisites
+## 前提条件
 
-- A conversation agent in Home Assistant that uses AI and can use AI tools. For example, [Anthropic](/integrations/anthropic/), [Google Gemini](/integrations/google_generative_ai_conversation/), [Ollama](/integrations/ollama/), or [OpenAI](/integrations/openai_conversation/).
-- The URL of an [MCP server](https://modelcontextprotocol.io/examples) that Home Assistant can reach over the network.
-- If your MCP server only runs locally using <abbr title="Standard input/output">*stdio*</abbr>, you also need an MCP proxy, such as [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy), to make it available over the network.
-- If your MCP server requires you to sign in, an OAuth client ID and client secret from the service that provides the MCP server.
+- Home Assistant 中使用 AI 且能够使用 AI 工具的对话代理。例如 [Anthropic](/integrations/anthropic/)、[Google Gemini](/integrations/google_generative_ai_conversation/)、[Ollama](/integrations/ollama/) 或 [OpenAI](/integrations/openai_conversation/)。
+- Home Assistant 可以通过网络访问的 [MCP 服务器](https://modelcontextprotocol.io/examples) 的 URL。
+- 如果您的 MCP 服务器仅使用 <abbr title="Standard input/output">*stdio*</abbr> 在本地运行，您还需要一个 MCP 代理（例如 [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy)）来使其可通过网络访问。
+- 如果您的 MCP 服务器要求登录，则需要来自提供该 MCP 服务器的服务的 OAuth 客户端 ID 和客户端密钥。
 
 {% include integrations/config_flow.md %}
 
-If an app you installed in Home Assistant provides an MCP server, Home Assistant can discover it automatically. The MCP server then shows up under **Discovered** in {% my integrations title="**Settings** > **Devices & services**" %}, and you only need to confirm it.
+如果您在 Home Assistant 中安装的应用提供了 MCP 服务器，Home Assistant 可以自动发现它。该 MCP 服务器随后会显示在 {% my integrations title="**Settings** > **Devices & services**" %} 的 **Discovered** 下方，您只需确认即可。
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 URL:
-  description: The URL of the MCP server. Both Streamable HTTP and Server-Sent Events (SSE) endpoints work, for example `http://example.local:8000/mcp` or `http://example.local:8000/sse`.
+  description: MCP 服务器的 URL。Streamable HTTP 和 Server-Sent Events (SSE) 端点均可使用，例如 `http://example.local:8000/mcp` 或 `http://example.local:8000/sse`。
 {% endconfiguration_basic %}
 
-### Signing in to the MCP server
+### 登录 MCP 服务器
 
-If the MCP server requires you to sign in, Home Assistant detects this after you enter the URL. The first time, it asks you for an OAuth **Client ID** and **Client Secret** for the MCP server and stores them as [Application Credentials](/integrations/application_credentials/).
+如果 MCP 服务器要求您登录，Home Assistant 会在您输入 URL 后检测到这一点。首次使用时，它会要求您提供 MCP 服务器的 OAuth **Client ID** 和 **Client Secret**，并将其存储为[应用凭据（Application Credentials）](/integrations/application_credentials/)。
 
-If you entered OAuth credentials for an MCP server before, Home Assistant asks how you want to sign in instead:
+如果您之前为某个 MCP 服务器输入过 OAuth 凭据，Home Assistant 会改为询问您希望如何登录：
 
-- **Set up new credentials**: Enter a new OAuth **Client ID** and **Client Secret** for the MCP server.
-- **Use existing credentials**: Reuse OAuth credentials you entered before.
+- **Set up new credentials**：为 MCP 服务器输入新的 OAuth **Client ID** 和 **Client Secret**。
+- **Use existing credentials**：重复使用您之前输入的 OAuth 凭据。
 
-After that, you sign in to the service that provides the MCP server and give Home Assistant access.
+之后，您登录提供该 MCP 服务器的服务，并授予 Home Assistant 访问权限。
 
-## Using the MCP tools in a conversation agent
+## 在对话代理中使用 MCP 工具
 
-After you add the integration, your conversation agent doesn't use the new AI tools until you allow it.
+添加集成后，在您允许之前，您的对话代理不会使用新的 AI 工具。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the integration of your conversation agent, for example **OpenAI**.
-2. Next to the conversation agent, select the cogwheel {% icon "mdi:cog-outline" %}.
-3. Under **AI tools**, select the set of AI tools of the MCP server. It's listed under the name of the MCP server. You can keep **Device control** selected as well, so the conversation agent can still control your home.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择您的对话代理的集成，例如 **OpenAI**。
+2. 在对话代理旁边，选择齿轮图标 {% icon "mdi:cog-outline" %}。
+3. 在 **AI tools** 下方，选择 MCP 服务器的 AI 工具集。它会列在 MCP 服务器的名称下。您也可以保持 **Device control** 处于选中状态，以便对话代理仍能控制您的家。
+4. 选择 **Submit**。
 
-The next time you talk to this conversation agent, it can use the AI tools from the MCP server.
+下次您与此对话代理对话时，它就可以使用来自 MCP 服务器的 AI 工具了。
 
-## How it works
+## 工作原理
 
-Home Assistant acts as a client to the MCP server you specify. It connects to the MCP server and asks for the list of tools it offers. These tools are then made available to Home Assistant conversation agents as AI tools, in the same way as the AI tools in the **Device control** set. For more details on the protocol, refer to the [Model Context Protocol introduction](https://modelcontextprotocol.io/introduction#general-architecture).
+Home Assistant 充当您指定的 MCP 服务器的客户端。它连接到 MCP 服务器并请求其提供的工具列表。这些工具随后会作为 AI 工具提供给 Home Assistant 对话代理，其方式与 **Device control** 工具集中的 AI 工具相同。有关该协议的更多详细信息，请参阅 [Model Context Protocol 介绍](https://modelcontextprotocol.io/introduction#general-architecture)。
 
-Home Assistant connects to MCP servers over the network. It first tries the [Streamable HTTP transport](https://modelcontextprotocol.io/docs/concepts/transports#streamable-http). If the MCP server doesn't support it, Home Assistant uses the [Server-Sent Events (SSE) transport](https://modelcontextprotocol.io/docs/concepts/transports#server-sent-events-sse) instead.
+Home Assistant 通过网络连接到 MCP 服务器。它首先尝试 [Streamable HTTP 传输](https://modelcontextprotocol.io/docs/concepts/transports#streamable-http)。如果 MCP 服务器不支持，Home Assistant 会改用 [Server-Sent Events (SSE) 传输](https://modelcontextprotocol.io/docs/concepts/transports#server-sent-events-sse)。
 
-Many MCP servers are made to run as a local command-line tool that AI software on your computer starts directly, using the [stdio](https://modelcontextprotocol.io/docs/concepts/transports#standard-input-output-stdio) transport. Home Assistant can't start these servers itself. Use an MCP proxy, such as [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy), to run the server and make it available to Home Assistant over the network.
+许多 MCP 服务器被设计为本地命令行工具，由您计算机上的 AI 软件使用 [stdio](https://modelcontextprotocol.io/docs/concepts/transports#standard-input-output-stdio) 传输直接启动。Home Assistant 无法自行启动这些服务器。请使用 MCP 代理（例如 [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy)）来运行服务器，并使其可通过网络供 Home Assistant 访问。
 
-## Supported functionality
+## 支持的功能
 
-### Tools
+### 工具
 
-[MCP Tools](https://modelcontextprotocol.io/docs/concepts/tools) let a conversation agent perform actions or look up information. The tools of the MCP server become AI tools for the conversation agents that you allow to use them.
+[MCP Tools](https://modelcontextprotocol.io/docs/concepts/tools) 允许对话代理执行操作或查询信息。MCP 服务器的工具会成为您允许使用它们的对话代理的 AI 工具。
 
-### Authorization
+### 授权
 
-The Model Context Protocol supports OAuth, so you can give Home Assistant access to MCP servers that require you to sign in. Home Assistant stores the MCP server's OAuth client ID and client secret as [Application Credentials](/integrations/application_credentials/). For the setup steps, refer to [Signing in to the MCP server](#signing-in-to-the-mcp-server).
+Model Context Protocol 支持 OAuth，因此您可以授予 Home Assistant 访问需要登录的 MCP 服务器的权限。Home Assistant 会将 MCP 服务器的 OAuth 客户端 ID 和客户端密钥存储为[应用凭据（Application Credentials）](/integrations/application_credentials/)。有关设置步骤，请参阅[登录 MCP 服务器](#signing-in-to-the-mcp-server)。
 
-## Data updates
+## 数据更新
 
-Home Assistant checks the MCP server for its list of available tools every 30 minutes.
+Home Assistant 每 30 分钟检查一次 MCP 服务器的可用工具列表。
 
-## Known limitations
+## 已知限制
 
-The Model Context Protocol Client integration only supports MCP tools. It doesn't support the following MCP features:
+Model Context Protocol Client 集成仅支持 MCP 工具。它不支持以下 MCP 功能：
 
-- Prompts
-- Resources
-- Sampling
-- Notifications
+- Prompts（提示）
+- Resources（资源）
+- Sampling（采样）
+- Notifications（通知）
 
-## Troubleshooting
+## 故障排除
 
-### The MCP server does not support a required capability
+### MCP 服务器不支持所需的能力
 
-#### Symptom: "The MCP server does not support a required capability (Tools)"
+#### 症状："The MCP server does not support a required capability (Tools)"
 
-When you add the integration, setup stops with this message.
+添加集成时，设置因该消息而停止。
 
-##### Resolution
+##### 解决方法
 
-Home Assistant only works with MCP servers that provide tools. Check the documentation of the MCP server to make sure it offers tools, and that the URL points to the MCP endpoint of the server.
+Home Assistant 仅适用于提供工具的 MCP 服务器。请查看 MCP 服务器的文档，确保它提供工具，并且 URL 指向该服务器的 MCP 端点。
 
-### General MCP troubleshooting
+### MCP 常规故障排除
 
-Refer to [Model Context Protocol: Debugging](https://modelcontextprotocol.io/docs/tools/debugging) for general tips on debugging MCP. If you are developing your own MCP server and it doesn't work with Home Assistant, use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to verify that your MCP server is working correctly.
+有关调试 MCP 的一般提示，请参阅 [Model Context Protocol: Debugging](https://modelcontextprotocol.io/docs/tools/debugging)。如果您正在开发自己的 MCP 服务器但它无法与 Home Assistant 配合使用，请使用 [MCP Inspector](https://github.com/modelcontextprotocol/inspector) 验证您的 MCP 服务器是否正常工作。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+此集成可以按照以下步骤移除：
 
 {% include integrations/remove_device_service.md %}

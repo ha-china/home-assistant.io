@@ -1,7 +1,7 @@
 ---
-title: "Choose a random value: random"
+title: "选择随机值：random"
 function_name: "random"
-description: "Chooses a random value from a list. Returns a different value each time the template is evaluated."
+description: "从列表中随机选择一个值。每次模板求值时都会返回不同的值。"
 available_as:
   - filter
 category: functional
@@ -12,9 +12,9 @@ related_functions:
   - shuffle
 ---
 
-The `random` filter chooses a random item from a list. This is Home Assistant's override of the built-in `random` filter, with one important difference: it produces a new random value every time the template is evaluated, rather than caching the result.
+`random` 过滤器从列表中随机选择一个项目。这是 Home Assistant 对内置 `random` 过滤器的重写，有一个重要区别：它会在每次模板求值时生成一个新的随机值，而不是缓存结果。
 
-This is useful when you want to add variety to your {% term automations %}. For example, you might want to pick a random color for a light, choose a random greeting message for a {% term notification %}, or select a random playlist to play on a media player. Because the value changes with each evaluation, you get a genuinely different result each time the template runs.
+当你想为 {% term automations %} 增加变化时，这非常有用。例如，你可能想为灯光随机选择一种颜色、为 {% term notification %} 随机选择一条问候语，或者为媒体播放器随机选择一个播放列表。由于该值在每次求值时都会变化，因此每次模板运行时都会得到真正不同的结果。
 
 {% include template_functions/usage.md %}
 
@@ -32,42 +32,42 @@ random(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 values:
   description: >
-    The list of values to randomly choose from. Must contain at least one item.
+    用于随机选择的值列表。必须至少包含一个项目。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Context-dependent evaluation
+## 上下文相关的求值
 
-Unlike many other template functions, `random` is context-dependent. This means the result is not cached between evaluations. Each time the template is rendered, a new random choice is made.
+与许多其他模板函数不同，`random` 是上下文相关的。这意味着结果不会在多次求值之间缓存。每次渲染模板时，都会进行一次新的随机选择。
 
 {% example %}
 template: '{{ ["morning", "afternoon", "evening"] | random }}'
-title: Random greeting period
+title: 随机问候时段
 type: string
 output: afternoon
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- A new random value is picked every time the template is rendered, so template entities using `random` re-evaluate and change often.
-- Calling `random` twice in a single template returns two independent picks, which can surprise you if you expect the same value.
-- An empty list raises an error.
+- 每次渲染模板时都会选取一个新的随机值，因此使用 `random` 的模板实体会经常重新求值并发生变化。
+- 在单个模板中调用两次 `random` 会返回两个独立的选取结果，如果你期望得到相同的值，这可能会让你感到意外。
+- 空列表会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Random light color
+### 随机灯光颜色
 
-Pick a random color for a light from a predefined list.
+从预定义列表中为灯光随机选择一种颜色。
 
 {% example %}
 action: |
@@ -80,9 +80,9 @@ action: |
           {{ ["red", "blue", "green", "purple", "orange"] | random }}
 {% endexample %}
 
-### Random notification message
+### 随机通知消息
 
-Send a different motivational message each time an automation triggers.
+每次自动化触发时发送不同的激励消息。
 
 {% example %}
 action: |

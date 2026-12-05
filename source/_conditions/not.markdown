@@ -2,34 +2,34 @@
 title: "Not"
 condition: not
 domain: homeassistant
-description: "Tests if none of its conditions pass."
+description: "测试其所有条件是否均不通过。"
 related_conditions:
   - and
   - or
 ---
 
-The **Not** condition groups one or more conditions and passes only if none of them pass. Use it when an automation should not continue in a certain situation. For example, the automation sends a notification when a door opens, but only if nobody is home.
+**Not** 条件将一个或多个条件组合在一起，只有当其中所有条件都不通过时才通过。当自动化（automation）在某些情况下不应继续执行时，可以使用它。例如，自动化在门打开时发送通知，但仅在没有人在家时才发送。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select **Blocks**, then select **Not**.
-   - To add **Not** inside an **And** or an **Or** condition, select **Add condition** inside that condition, and then select **Blocks** > **Not**.
-5. Inside the **Not** condition, select **Add condition**, and add the conditions that must not pass.
-   - You can add any condition, including other **And**, **Or**, and **Not** conditions.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 选择 **Blocks**，然后选择 **Not**。
+   - 要在 **And** 或 **Or** 条件内部添加 **Not**，请在该条件内部选择 **Add condition**，然后选择 **Blocks** > **Not**。
+5. 在 **Not** 条件内部，选择 **Add condition**，并添加不应通过的条件。
+   - 你可以添加任何条件，包括其他 **And**、**Or** 和 **Not** 条件。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-The **Not** condition has no options of its own. It checks the conditions that you add inside it.
+**Not** 条件本身没有选项。它会检查你在其中添加的条件。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, use `condition: not`, with the conditions under `conditions`. A basic example looks like this:
+在 YAML 中，使用 `condition: not`，并将条件放在 `conditions` 之下。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -43,9 +43,9 @@ condition: |
       state: "disarmed"
 {% endexample %}
 
-This passes if Alex isn't home, and the alarm isn't disarmed.
+如果 Alex 不在家且警报未解除，则此条件通过。
 
-There is also a shorter form, with the conditions under `not`:
+还有一种更简短的形式，将条件放在 `not` 之下：
 
 {% example %}
 condition: |
@@ -58,7 +58,7 @@ condition: |
       state: "disarmed"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 condition:
@@ -71,33 +71,33 @@ conditions:
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- With several conditions, **Not** only passes if none of them pass. To pass if at least one of them doesn't pass, put them in an [**And**](/conditions/and/) condition inside the **Not** condition. For an example, refer to [Automation: send a reminder at night when not all doors are locked](/conditions/and/#automation-send-a-reminder-at-night-when-not-all-doors-are-locked).
-- The conditions are checked in order. As soon as one of them passes, the rest aren't checked.
-- If an entity usually only has two states, like a light, you often don't need **Not**. For example, to check that a light is off, use a [**State**](/conditions/state/) condition with the state **Off**. The difference: **Not** with the state **On** also passes when the light is unavailable (`unavailable`) or unknown (`unknown`).
+- 当有多个条件时，**Not** 只有在所有条件都不通过时才通过。如果希望在至少有一个条件不通过时通过，请将这些条件放入 **Not** 条件内的 [**And**](/conditions/and/) 条件中。有关示例，请参阅 [Automation: send a reminder at night when not all doors are locked](/conditions/and/#automation-send-a-reminder-at-night-when-not-all-doors-are-locked)。
+- 条件按顺序检查。一旦其中一个条件通过，其余条件将不再检查。
+- 如果一个实体（entity）通常只有两种状态（state），例如灯，你通常不需要 **Not**。例如，要检查灯是否关闭，可以使用状态为 **Off** 的 [**State**](/conditions/state/) 条件。区别在于：使用状态为 **On** 的 **Not** 在灯不可用（`unavailable`）或未知（`unknown`）时也会通过。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a notification when a door opens and nobody is home
+### 自动化：门打开且无人在家时发送通知
 
-When the front door opens, this automation sends a notification, but only if neither Alex nor Sam is home.
+当前门打开时，此自动化会发送通知，但仅在 Alex 和 Sam 都不在家时才发送。
 
-- **Trigger**: State changed
-  - **Entity**: Front door (`binary_sensor.front_door`)
-  - **To**: Open
-- **Condition**: Not
-  - **Condition**: State
-    - **Entity**: Alex (`person.alex`)
-    - **State**: Home
-  - **Condition**: State
-    - **Entity**: Sam (`person.sam`)
-    - **State**: Home
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: The front door opened while nobody is home.
+- **触发器**：状态已更改
+  - **实体**：Front door (`binary_sensor.front_door`)
+  - **到**：Open
+- **条件**：Not
+  - **条件**：State
+    - **实体**：Alex (`person.alex`)
+    - **状态**：Home
+  - **条件**：State
+    - **实体**：Sam (`person.sam`)
+    - **状态**：Home
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：无人在家时前门打开了。
 
 {% details "YAML example for the door notification" %}
 
@@ -127,18 +127,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the living room lights at night, unless the TV is playing
+### 自动化：夜间关闭客厅灯，除非电视正在播放
 
-At 23:00, this automation turns off the living room lights, but not while the TV is playing.
+在 23:00，此自动化会关闭客厅灯，但在电视正在播放时不会关闭。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Condition**: Not
-  - **Condition**: State
-    - **Entity**: Living room TV (`media_player.living_room_tv`)
-    - **State**: Playing
-- **Action**: Turn off light
-  - **Target**: Living room lights (`light.living_room`)
+- **触发器**：时间
+  - **在时间**：`23:00`
+- **条件**：Not
+  - **条件**：State
+    - **实体**：Living room TV (`media_player.living_room_tv`)
+    - **状态**：Playing
+- **动作**：关闭灯
+  - **目标**：Living room lights (`light.living_room`)
 
 {% details "YAML example for turning off the living room lights" %}
 

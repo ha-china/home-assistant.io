@@ -1,7 +1,7 @@
 ---
-title: "Convert to title case: title"
+title: "转换为标题格式：title"
 function_name: "title"
-description: "Converts a string to title case, capitalizing the first letter of each word."
+description: "将字符串转换为标题格式，将每个单词的首字母大写。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - upper
 ---
 
-The `title` filter converts a string to title case, where the first letter of each word is capitalized and the rest are lowered.
-This is useful when you want to present text in a polished, headline-like format. For example, you might want to format a room name or {% term device %} name nicely for a notification or a dashboard display, turning values like `living room light` into `Living Room Light`.
+`title` 过滤器将字符串转换为标题格式，即每个单词的首字母大写，其余字母小写。
+当您希望以精致、类似标题的格式呈现文本时，这非常有用。例如，您可能希望为通知或仪表盘显示将房间名称或{% term device %}名称格式化得更美观，把 `living room light` 这样的值转换为 `Living Room Light`。
 
 {% include template_functions/usage.md %}
 
@@ -33,30 +33,30 @@ title(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to convert to title case. The first letter of each word is capitalized.
+    要转换为标题格式的字符串。每个单词的首字母将被大写。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Words are split on any non-letter character, so names like `"o'brien"` become `"O'Brien"` and values with numbers may capitalize unexpectedly.
-- Every word is capitalized, including short words like "of", "the", and "in". This is not the same as English title-case conventions.
+- 单词按任意非字母字符拆分，因此像 `"o'brien"` 这样的名称会变成 `"O'Brien"`，而包含数字的值可能会出现意外的大写。
+- 每个单词都会被大写，包括像 "of"、"the" 和 "in" 这样的短单词。这与英文标题大小写规范不同。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Format an entity name for display
+### 格式化实体（entity）名称以便显示
 
-Turn a raw entity name into a nicely formatted title for a notification.
+将原始实体名称转换为格式美观的标题，用于通知。
 
 {% example %}
 template: '{{ "front door sensor" | title ~ " is active" }}'
@@ -64,9 +64,9 @@ type: string
 output: "Front Door Sensor is active"
 {% endexample %}
 
-### Create a friendly room name
+### 创建友好的房间名称
 
-Format a room name for use in a dashboard card heading.
+格式化房间名称，用于仪表盘卡片标题。
 
 {% example %}
 template: '{{ "guest bedroom" | title }}'

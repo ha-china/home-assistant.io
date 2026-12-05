@@ -1,43 +1,43 @@
 ---
-title: "Tag"
+title: "标签（Tag）"
 trigger: tag
 domain: tag
-description: "Triggers when a tag is scanned."
+description: "当标签被扫描时触发。"
 related_triggers:
   - event
 ---
 
-The **Tag** trigger fires when a tag is scanned. Use it to start an automation from an NFC tag, a tag reader, or another integration that fires a tag scan in Home Assistant.
+当标签被扫描时，**标签（Tag）**触发器会触发。使用它可以通过 NFC 标签、标签读取器或其他在 Home Assistant 中触发标签扫描的集成来启动自动化。
 
 {% include triggers/ui_header.md %}
 
-To create an automation from a tag:
+要通过标签创建自动化：
 
-1. Go to **Settings** > **Tags**.
-2. Open the actions menu for the tag you want to use.
-3. Select **Create automation**.
+1. 进入 **设置** > **标签**。
+2. 打开要使用的标签的操作菜单。
+3. 选择 **创建自动化**。
 
-To use this trigger in the automation editor:
+要在自动化编辑器中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the type of trigger to add.
-5. Select **Tag**.
-6. In **Tag**, select the tag that should start the automation.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当……时** 部分，选择 **添加触发器**。
+4. 选择要添加的触发器类型。
+5. 选择 **标签**。
+6. 在 **标签** 中，选择应启动自动化的标签。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Tag:
-  description: The tag that starts the automation when scanned.
+  description: 扫描后启动自动化的标签。
   required: true
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: tag`. A basic example looks like this:
+在 YAML 中，使用 `trigger: tag`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -45,9 +45,9 @@ trigger: |
   tag_id: "A7-6B-90-5F"
 {% endexample %}
 
-This runs when the tag with the ID `A7-6B-90-5F` is scanned.
+当 ID 为 `A7-6B-90-5F` 的标签被扫描时，此配置会运行。
 
-To only trigger when the tag is scanned by a specific device or scanner, add `device_id`.
+要仅在标签被特定设备或扫描器扫描时触发，请添加 `device_id`。
 
 {% example %}
 trigger: |
@@ -56,7 +56,7 @@ trigger: |
   device_id: 0e19cd3cf2b311ea88f469a7512c307d
 {% endexample %}
 
-You can also provide multiple tag IDs or device IDs.
+您也可以提供多个标签 ID 或设备 ID。
 
 {% example %}
 trigger: |
@@ -69,45 +69,45 @@ trigger: |
     - 1234567890abcdef1234567890abcdef
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `tag`.
+  description: 触发器类型。对于此触发器，使用 `tag`。
   required: true
   type: string
 tag_id:
-  description: The ID of the tag to watch. You can use one tag ID or a list of tag IDs.
+  description: 要监听的标签 ID。可以使用一个标签 ID 或标签 ID 列表。
   required: true
   type: [string, list]
 device_id:
-  description: The ID of the device or scanner that must scan the tag. You can use one device ID or a list of device IDs. If omitted, any device that scans the tag can start the automation.
+  description: 必须扫描该标签的设备或扫描器的 ID。可以使用一个设备 ID 或设备 ID 列表。如果省略，任何扫描该标签的设备都可以启动自动化。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger listens for `tag_scanned` events.
-- In YAML, `device_id` limits the trigger to scans from specific devices or scanners.
-- The visual editor lets you pick the tag. To limit the trigger by `device_id`, edit the automation in YAML.
+- 此触发器监听 `tag_scanned` 事件。
+- 在 YAML 中，`device_id` 将触发器限制为来自特定设备或扫描器的扫描。
+- 可视化编辑器允许您选择标签。要通过 `device_id` 限制触发器，请在 YAML 中编辑自动化。
 
 {% include triggers/try_it.md %}
 
-For this trigger, scan the tag you selected to test the automation. To inspect tag scan data, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events**, and subscribe to `tag_scanned`.
+对于此触发器，扫描您选择的标签以测试自动化。要查看标签扫描数据，请打开 {% my tools_events title="**设置** > **工具** > **事件**" %}，选择 **监听事件**，并订阅 `tag_scanned`。
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a light when a tag is scanned
+### 自动化：扫描标签时打开灯
 
-Place a tag near an entrance or room and scan it to turn on a light.
+将标签放置在入口或房间附近，扫描它即可打开灯。
 
-- **Trigger**: Tag
-  - **Tag**: Entrance tag
-- **Action**: Turn on light
-  - **Target**: Entry light
+- **触发器**：标签
+  - **标签**：入口标签
+- **动作**：打开灯
+  - **目标**：入口灯
 
-{% details "YAML example for turning on a light when a tag is scanned" %}
+{% details "扫描标签时打开灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -123,17 +123,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: run an action only when a specific scanner reads the tag
+### 自动化：仅当特定扫描器读取标签时运行动作
 
-If several devices can scan the same tag, use `device_id` in YAML to run the automation only when a specific scanner reads it.
+如果多个设备可以扫描同一个标签，请在 YAML 中使用 `device_id`，使其仅在特定扫描器读取标签时运行自动化。
 
-- **Trigger**: Tag
-  - **Tag**: Music tag
-  - device_id: 0e19cd3cf2b311ea88f469a7512c307d (add it in YAML)
-- **Action**: Turn on switch
-  - **Target**: Music player power
+- **触发器**：标签
+  - **标签**：音乐标签
+  - device_id: 0e19cd3cf2b311ea88f469a7512c307d（在 YAML 中添加）
+- **动作**：打开开关
+  - **目标**：音乐播放器电源
 
-{% details "YAML example for running an action from a specific tag scanner" %}
+{% details "从特定标签扫描器运行动作的 YAML 示例" %}
 
 {% example %}
 automation: |

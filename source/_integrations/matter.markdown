@@ -1,535 +1,533 @@
 ---
-description: Instructions on how to integrate Matter with Home Assistant.
+description: 有关如何将 Matter 与 Home Assistant 集成的说明。
 featured: true
 ha_release: '2022.12'
 ha_domain: matter
 related:
   - docs: /connectivity/matter/
-    title: About Matter
+    title: 关于 Matter
   - docs: /connectivity/thread/
-    title: About Thread
+    title: 关于 Thread
   - docs: /integrations/homekit_controller/
     title: HomeKit
   - docs: /integrations/homekit_controller/#adding-a-homekit-device-through-thread
-    title: Adding an Apple HomeKit device through Thread
+    title: 通过 Thread 添加 Apple HomeKit 设备
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **Matter** {% term integration %} allows you to control Matter devices on your local Wi-Fi or {% term Thread %} network.
+**Matter** {% term integration %}（集成）允许您控制本地 Wi-Fi 或 {% term Thread %} 网络上的 Matter 设备。
 
-This page documents the **Matter** integration. To learn more about Matter, refer to [Matter](/connectivity/matter/).
+本页面介绍 **Matter** 集成。要了解更多关于 Matter 的信息，请参阅 [Matter](/connectivity/matter/)。
 
-For communicating with Matter devices, the Home Assistant integration runs its own "Matter controller" as an app (formerly known as add-on). This Matter Server app runs the controller software as a separate process and connects your Matter network (called Fabric in technical terms) and Home Assistant. The Home Assistant Matter integration connects to this server via a WebSocket connection.
+为了与 Matter 设备通信，Home Assistant 集成会以应用（app，以前称为加载项/add-on）的形式运行自己的“Matter 控制器”。这个 Matter Server 应用将控制器软件作为独立进程运行，并连接您的 Matter 网络（技术上称为 Fabric）和 Home Assistant。Home Assistant Matter 集成通过 WebSocket 连接连接到该服务器。
 
-## Supported installation types
+## 支持的安装类型
 
-It is recommended to run the Matter app (formerly known as Matter add-on) on Home Assistant OS. This is currently the only supported option. Other installation types are without support and at your own risk.
+建议在 Home Assistant OS 上运行 Matter 应用（以前称为 Matter 加载项）。这是目前唯一受支持的选项。其他安装类型不受支持，风险自负。
 
-If you run Home Assistant in a container, you can run a Docker image of the [Matter server](https://github.com/matter-js/matterjs-server). The requirements and instructions for your host setup are described on that GitHub page.
+如果您在容器中运行 Home Assistant，可以运行 [Matter 服务器](https://github.com/matter-js/matterjs-server) 的 Docker 镜像。您的主机设置所需的要求和说明在该 GitHub 页面上有描述。
 
-## Matter cameras
+## Matter 摄像头
 
-Home Assistant supports cameras that use Matter 1.5 or later. Camera support requires the Matter Server app 9.3.0 or newer. If you run the Matter server in a container, use [Matter Server](https://github.com/matter-js/matterjs-server) 1.5.0 or newer.
+Home Assistant 支持使用 Matter 1.5 或更高版本的摄像头。摄像头支持需要 Matter Server 应用 9.3.0 或更新版本。如果您在容器中运行 Matter 服务器，请使用 [Matter Server](https://github.com/matter-js/matterjs-server) 1.5.0 或更新版本。
 
-After you add a Matter camera, you can watch its live video, take snapshots, and use the camera in your dashboards and automations, like any other camera in Home Assistant. The live video is streamed with <abbr title="Web Real-Time Communication">WebRTC</abbr>, directly between your browser and the camera. When privacy mode is turned on in the camera, the camera entity shows as off.
+添加 Matter 摄像头后，您可以观看其实时视频、拍摄快照，并在仪表盘和自动化中使用该摄像头，就像 Home Assistant 中的其他摄像头一样。实时视频通过 <abbr title="Web Real-Time Communication">WebRTC</abbr> 在您的浏览器和摄像头之间直接传输。当摄像头开启了隐私模式时，摄像头实体会显示为关闭状态。
 
-If your camera supports two-way audio, you can also talk through it. For the steps, refer to [Talking through a Matter camera](#talking-through-a-matter-camera).
+如果您的摄像头支持双向音频，您还可以通过它进行通话。具体步骤请参阅[通过 Matter 摄像头通话](#talking-through-a-matter-camera)。
 
-## Adding a Matter device to Home Assistant
+## 将 Matter 设备添加到 Home Assistant
 
-Each Matter network is called a fabric. Each home automation controller that controls Matter devices has its own "fabric". You can add devices directly to the fabric of your Home Assistant instance, or share them from another fabric (for example from Google or Apple) to Home Assistant's fabric. We're going to explore all these options below.
+每个 Matter 网络都称为一个 fabric。每个控制 Matter 设备的家庭自动化控制器都有自己的“fabric”。您可以将设备直接添加到 Home Assistant 实例的 fabric 中，也可以将它们从另一个 fabric（例如来自 Google 或 Apple）共享到 Home Assistant 的 fabric。下面我们将探讨所有这些选项。
 
-The following diagram provides an overview of the steps involved in adding a Matter device, depending on whether your device is new or already in use on another platform, and whether it uses Wi-Fi or Thread.
+下图概述了添加 Matter 设备所涉及的步骤，具体取决于您的设备是新的还是已在其他平台上使用，以及它使用的是 Wi-Fi 还是 Thread。
 
 <object type="image/svg+xml" data="/images/integrations/matter/matter-add-device-overview.svg" width="800" style="max-width: 100%; height: auto;" aria-label="Workflow for adding a Matter device">
   <img src="/images/integrations/matter/matter-add-device-overview.png" alt="Workflow for adding a Matter device: prepare Home Assistant, then either share a device that is already in use, or check the logos on the device, prepare your phone, and add the device with the Android or iOS Companion app. Thread devices need a Thread border router.">
 </object>
 
-Note: The section below mentions third-party Thread border routers such as the Nest Hub (2nd Gen) or the HomePod Mini. This doesn’t mean you have to add your devices to these ecosystems. Home Assistant only uses them to access the Thread radio network. The communication between the Home Assistant Matter controller and your Matter devices is encrypted. The Thread border router passes the data along. It cannot read its content.
+注意：下面的章节提到了第三方 Thread 边界路由器，例如 Nest Hub（第 2 代）或 HomePod Mini。这并不意味着您必须将设备添加到这些生态系统中。Home Assistant 仅使用它们来访问 Thread 无线电网络。Home Assistant Matter 控制器与您的 Matter 设备之间的通信是加密的。Thread 边界路由器只是传递数据，无法读取其内容。
 
-### Prerequisites
+### 前提条件
 
-Make sure you have all these components ready before trying to add a Matter device to Home Assistant.
+在尝试将 Matter 设备添加到 Home Assistant 之前，请确保已准备好所有这些组件。
 
-#### Prepare Home Assistant
+#### 准备 Home Assistant
 
-- Make sure you have the latest version of Home Assistant [installed](/installation/).
-- In Home Assistant, have the Matter integration installed.
-  - Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-  - Add the **Matter** integration.
-  - When prompted to **Select the connection method**:
-    - If you run Home Assistant OS in a regular setup: select **Submit**.
-      - This will install the official Matter Server app for Home Assistant.
-      - Note that the official Matter Server app for Home Assistant is not supported on 32-bit platforms.
-    - If you are already running the Matter server in another Home Assistant app or a custom container:
-      - Deselect the checkbox, then select **Submit**.
-      - In the next step, provide the URL to your Matter server.
+- 确保您已[安装](/installation/)最新版本的 Home Assistant。
+- 在 Home Assistant 中，已安装 Matter 集成。
+  - 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+  - 添加 **Matter** 集成。
+  - 当提示**选择连接方式**时：
+    - 如果您在常规设置中运行 Home Assistant OS：选择**提交**。
+      - 这将安装适用于 Home Assistant 的官方 Matter Server 应用。
+      - 请注意，适用于 Home Assistant 的官方 Matter Server 应用不支持 32 位平台。
+    - 如果您已经在另一个 Home Assistant 应用或自定义容器中运行 Matter 服务器：
+      - 取消勾选复选框，然后选择**提交**。
+      - 在下一步中，提供您的 Matter 服务器的 URL。
 
-#### Check logos on the device
+#### 检查设备上的标志
 
-- On the device packaging, check for both the Matter logo and for either the Wi-Fi or the {% term Thread %} logo.
-- Check if the QR code or the numeric setup code is on the device.
-  - If you reset your device you'll need the QR code *or* numeric setup code to {% term commission %} that device again! Without this information, commissioning won't be possible.
-  - If the QR code or the numeric setup code is only in accompanied documentation, it is a good practice to snap a picture of the QR code and/or numeric setup code as a backup, ideally along with the device for reference, and store it in a safe place.
+- 在设备包装上，检查是否有 Matter 标志以及 Wi-Fi 或 {% term Thread %} 标志。
+- 检查设备上是否有二维码或数字设置码。
+  - 如果您重置了设备，则需要二维码*或*数字设置码才能再次{% term commission %}（调试入网）该设备！没有这些信息，将无法进行调试入网。
+  - 如果二维码或数字设置码仅在随附的文档中，建议将二维码和/或数字设置码拍照作为备份，最好连同设备一起作为参考，并妥善保管。
 
-#### Prepare Android or iPhone
+#### 准备 Android 或 iPhone
 
-- Have either an Android or iPhone ready and Bluetooth enabled. For information why Bluetooth is required, refer to the section on [Bluetooth used during commissioning](/connectivity/matter/#bluetooth-used-during-commissioning):
-  - **Android**:
-    - At a minimum, have Android version 8.1. Recommended is version 12 or higher.
-    - Have the latest version of the Home Assistant Companion app, installed from the Play Store (full version).
-    - Set the Home Assistant Companion app's **Location** permission to **Allow all the time**. During commissioning, the Google Matter UI takes the foreground and the Companion App runs in the background. Android restricts Wi-Fi SSID access for background apps when Location is set to "While using the app," which can cause commissioning to fail.
-    - If you are using {% term Thread %}: Make sure there is a Thread border router device (Nest Hub (2nd Gen) or Nest Wi-Fi Pro or Home Assistant with the Home Assistant OpenThread Border Router app) present in your home network.
-      - If you are using OpenThread (for Connect ZBT-1, ZBT-2, or SkyConnect) as border router, make sure you followed the steps in the [Thread documentation](/integrations/thread#turning-home-assistant-into-a-thread-border-router).
+- 准备好 Android 或 iPhone 并启用蓝牙。有关为什么需要蓝牙的信息，请参阅[调试入网期间使用的蓝牙](/connectivity/matter/#bluetooth-used-during-commissioning)章节：
+  - **Android**：
+    - 至少需要 Android 8.1 版本。建议使用 12 或更高版本。
+    - 安装从 Play Store 下载的最新版本的 Home Assistant Companion 应用（完整版本）。
+    - 将 Home Assistant Companion 应用的**位置**权限设置为**始终允许**。在调试入网期间，Google Matter 界面会占据前台，Companion 应用在后台运行。当位置权限设置为“仅在使用该应用时允许”时，Android 会限制后台应用访问 Wi-Fi SSID，这可能导致调试入网失败。
+    - 如果您使用 {% term Thread %}：请确保您的家庭网络中存在 Thread 边界路由器设备（Nest Hub（第 2 代）或 Nest Wi-Fi Pro，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
+      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
   - **iPhone**
-    - Have the iOS version 16 or higher
-    - Have the latest version of the Home Assistant Companion app installed.
-    - If you are using {% term Thread %}: Make sure there is a Thread border router device (HomePod Mini or V2, Apple TV 4K or Home Assistant with the Home Assistant OpenThread Border Router app) present in your home network.
-      - If you are using OpenThread (for Connect ZBT-1, ZBT-2, or SkyConnect) as border router, make sure you followed the steps in the [Thread documentation](/integrations/thread#turning-home-assistant-into-a-thread-border-router).
-- Make sure the phone is in close range of the border router and your device.
-- If you are adding a Wi-Fi-based Matter device: Matter devices often use the 2.4&nbsp;GHz frequency for Wi-Fi. For this reason, make sure your phone is in the same 2.4&nbsp;GHz network where you want to operate your devices.
+    - 需要 iOS 16 或更高版本
+    - 安装最新版本的 Home Assistant Companion 应用。
+    - 如果您使用 {% term Thread %}：请确保您的家庭网络中存在 Thread 边界路由器设备（HomePod Mini 或 V2、Apple TV 4K，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
+      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
+- 确保手机靠近边界路由器和您的设备。
+- 如果您要添加基于 Wi-Fi 的 Matter 设备：Matter 设备通常使用 2.4&nbsp;GHz 频率的 Wi-Fi。因此，请确保您的手机与您想要运行设备的网络处于同一个 2.4&nbsp;GHz 网络中。
 
-### To add a new device using the iOS Companion app
+### 使用 iOS Companion 应用添加新设备
 
-This guide describes how to add a new device. This will use the Bluetooth connection of your phone to add the device.
+本指南介绍如何添加新设备。这将使用您手机的蓝牙连接来添加设备。
 
-1. Open The Home Assistant app on your phone.
-2. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
-3. Select the **Add device** button.
-4. In the dialog, select **No. It’s new.**
-5. Scan the QR-code of the Matter device with your phone camera or select **More options...** to manually enter the Commission code.
-6. Select **Add to Home Assistant**.
-   - This starts the commissioning process which may take a few minutes.
-7. If you're adding a test board or beta device, you might get a prompt about an **Uncertified Accessory**. In this dialog, select **Add Anyway**.
-8. If prompted, enter a custom **Accessory Name**.
-   - You can type whatever you like here.
-   - This is an internal reference for iOS. It won't be visible in Home Assistant.
-   - After entering a name, select **Continue**.
-9. Once the process is complete, select **Done**.
-   - In Home Assistant, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
-   - Select **Finish**, or **Skip and finish** if you didn't change anything.
-   - You are now redirected to the device page within Home Assistant. It is ready for use.
+1. 在手机上打开 Home Assistant 应用。
+2. 前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}。
+3. 选择**添加设备**按钮。
+4. 在对话框中，选择**不，它是新设备。**
+5. 使用手机摄像头扫描 Matter 设备的二维码，或选择**更多选项...**手动输入调试入网码。
+6. 选择**添加到 Home Assistant**。
+   - 这将启动调试入网过程，可能需要几分钟。
+7. 如果您要添加测试板或测试版设备，可能会收到关于**未认证配件**的提示。在此对话框中，选择**仍然添加**。
+8. 如果有提示，请输入自定义的**配件名称**。
+   - 您可以在此处输入任何您喜欢的名称。
+   - 这是 iOS 的内部参考名称，不会在 Home Assistant 中显示。
+   - 输入名称后，选择**继续**。
+9. 过程完成后，选择**完成**。
+   - 在 Home Assistant 中，会打开**设备已添加**对话框。您可以选择输入名称并为设备选择一个区域。
+   - 选择**完成**，或者如果您没有做任何更改，选择**跳过并完成**。
+   - 您现在将被重定向到 Home Assistant 中的设备页面。设备已可使用。
 
-### To add a new device using the Android Companion app
+### 使用 Android Companion 应用添加新设备
 
-This guide describes how to add a new device. This will use the Bluetooth connection of your phone to add the device.
+本指南介绍如何添加新设备。这将使用您手机的蓝牙连接来添加设备。
 
-1. Open The Home Assistant app on your phone.
-2. Power up the device by plugging it in or add a battery. Most devices will now go into pairing mode.
-   - For some devices, you need to enable a pairing mode (like you do with Z-Wave or Zigbee device).
-   - The instructions on how to set the device in pairing mode can usually be found in the device documentation.
-3. For some devices, at this point, your phone shows a pop-up, prompting you to **Scan the QR code**.
-   - Scan the QR code.
-   - When prompted to **Choose an app**, make sure to select Home Assistant.
-   - Once the process is complete, select **Done**, then select **Add device**.
-4. If you did not see a pop-up, go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
-   - Select the **Add device** button.
-   - In the dialog, select **No. It’s new.**
-   - Scan the QR-code of the Matter device with your phone camera or select **Setup without QR-code** to manually enter the commission code.
-      - This starts the commissioning process which may take a few minutes.
-   - If you're adding a test board (e.g. ESP32 running the example apps) and commissioning fails, you might need to take some actions in the Google Developer console, have a look at any instructions for your test device.
-   - Once the process is complete, select **Done**.
-5. In Home Assistant, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
-   - Select **Finish**, or **Skip and finish** if you didn't change anything.
-   - You are now redirected to the device page within Home Assistant. It is ready for use.
+1. 在手机上打开 Home Assistant 应用。
+2. 通过插上电源或装入电池为设备供电。大多数设备此时会进入配对模式。
+   - 对于某些设备，您需要启用配对模式（就像使用 Z-Wave 或 Zigbee 设备那样）。
+   - 关于如何将设备设置为配对模式的说明，通常可以在设备文档中找到。
+3. 对于某些设备，此时您的手机会显示一个弹窗，提示您**扫描二维码**。
+   - 扫描二维码。
+   - 当提示**选择一个应用**时，请确保选择 Home Assistant。
+   - 过程完成后，选择**完成**，然后选择**添加设备**。
+4. 如果您没有看到弹窗，请前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}。
+   - 选择**添加设备**按钮。
+   - 在对话框中，选择**不，它是新设备。**
+   - 使用手机摄像头扫描 Matter 设备的二维码，或选择**不使用二维码进行设置**手动输入调试入网码。
+      - 这将启动调试入网过程，可能需要几分钟。
+   - 如果您要添加测试板（例如运行示例应用的 ESP32）且调试入网失败，您可能需要在 Google Developer 控制台中执行一些操作，请查看您的测试设备的相关说明。
+   - 过程完成后，选择**完成**。
+5. 在 Home Assistant 中，会打开**设备已添加**对话框。您可以选择输入名称并为设备选择一个区域。
+   - 选择**完成**，或者如果您没有做任何更改，选择**跳过并完成**。
+   - 您现在将被重定向到 Home Assistant 中的设备页面。设备已可使用。
 
-### Troubleshooting the installation
+### 安装问题排查
 
-Check these steps if you are experiencing issues when trying to add a Matter device using the Home Assistant Companion app on your Android phone.
+如果您在 Android 手机上使用 Home Assistant Companion 应用添加 Matter 设备时遇到问题，请检查以下步骤。
 
-#### Symptom
+#### 症状
 
-While trying to add the Matter device, I get an error stating that _Matter is currently unavailable_.
+尝试添加 Matter 设备时，我收到一条错误，提示 _Matter is currently unavailable_（Matter 当前不可用）。
 
-#### Remedy
+#### 解决方法
 
-This could mean that not all required Matter modules that are needed by the Home Assistant Companion App have been downloaded yet. Try the following steps:
+这可能意味着 Home Assistant Companion 应用所需的 Matter 模块尚未全部下载。请尝试以下步骤：
 
-1. Wait up to 24 hours for the Google Play Services to download the necessary Matter modules.
-2. Make sure the requirements listed in the [prerequisites](#prerequisites) are met. This includes meeting the minimum system requirements:
-   - **Android**:
-     - Minimum version is 8.1. Recommended is version 12 or higher.
-       - More issues have been reported by people using older Android versions.
-     - Use a regular, Google-account Android setup. No alternative Android versions.
-     - Make sure the Google Play Services are all up to date.
-   - **iPhone**:
-     - Have the iOS version 16 or higher
-3. Home Assistant Companion app:
-   - Make sure you installed the (full) version, downloaded from the Play Store.
-   - Make sure it is the latest version.
-   - If you only just installed or updated the Home Assistant Companion app:
-     - Wait.
-     - It can take a while before the required components are installed in the background.
-     - Try again after 1 hour to ensure the installation is complete.
-4. Verify your device meets all requirements to support Matter:
-   - On your Android device, go to **Settings** > **Google** > **Devices & Sharing**.
-     - There should be an entry there for **Matter devices**.
-5. Reinstalling the Home Assistant Companion app.
-6. Try (re-)installing the Google Home app. Technically, this is not required, but it might trigger another installation attempt of the Matter modules.
-7. Refer to this [Troubleshooting Guide from Google](https://developers.home.google.com/matter/verify-services).
+1. 等待最多 24 小时，让 Google Play Services 下载必要的 Matter 模块。
+2. 确保满足[前提条件](#prerequisites)中列出的要求。这包括满足最低系统要求：
+   - **Android**：
+     - 最低版本为 8.1。建议使用 12 或更高版本。
+       - 使用较旧 Android 版本的用户报告了更多问题。
+     - 使用常规的 Google 账户 Android 设置。不要使用其他 Android 版本。
+     - 确保 Google Play Services 全部为最新版本。
+   - **iPhone**：
+     - 需要 iOS 16 或更高版本
+3. Home Assistant Companion 应用：
+   - 确保您安装的是从 Play Store 下载的（完整）版本。
+   - 确保它是最新版本。
+   - 如果您刚刚安装或更新了 Home Assistant Companion 应用：
+     - 请等待。
+     - 所需组件在后台安装可能需要一段时间。
+     - 1 小时后重试，以确保安装完成。
+4. 验证您的设备满足支持 Matter 的所有要求：
+   - 在您的 Android 设备上，前往**设置** > **Google** > **设备和共享**。
+     - 那里应该有一个**Matter 设备**条目。
+5. 重新安装 Home Assistant Companion 应用。
+6. 尝试（重新）安装 Google Home 应用。从技术上讲，这不是必需的，但它可能会触发 Matter 模块的另一次安装尝试。
+7. 请参阅这份 [Google 故障排查指南](https://developers.home.google.com/matter/verify-services)。
 
-## Sharing a device from another platform with Home Assistant
+## 将其他平台上的设备共享给 Home Assistant
 
-Use one of these methods if your Matter device was added to Apple Home or Google Home and you want to control it from both Apple or Google Home and Home Assistant.
+如果您的 Matter 设备已添加到 Apple Home 或 Google Home，并且您希望同时从 Apple 或 Google Home 和 Home Assistant 控制它，请使用以下方法之一。
 
-### Prerequisites
+### 前提条件
 
-- Latest version of the Home Assistant Companion App installed.
-- Have the Matter device integrated to Apple Home or Google Home respectively
-- In Home Assistant, have the Matter integration installed.
-  - Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-  - Add the **Matter** integration.
-  - When prompted to **Select the connection method**:
-    - If you run Home Assistant OS in a regular setup: select **Submit**.
-      - This will install the official Matter server app.
-    - If you are running the Matter server in a custom container (not recommended):
-      - Deselect the checkbox, then select **Submit**.
-      - In the next step, provide the URL to your Matter server.
+- 已安装最新版本的 Home Assistant Companion 应用。
+- 已将 Matter 设备分别集成到 Apple Home 或 Google Home
+- 在 Home Assistant 中，已安装 Matter 集成。
+  - 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+  - 添加 **Matter** 集成。
+  - 当提示**选择连接方式**时：
+    - 如果您在常规设置中运行 Home Assistant OS：选择**提交**。
+      - 这将安装官方的 Matter 服务器应用。
+    - 如果您在自定义容器中运行 Matter 服务器（不推荐）：
+      - 取消勾选复选框，然后选择**提交**。
+      - 在下一步中，提供您的 Matter 服务器的 URL。
 
-### To share a device from another Matter controller (like Apple or Google Home)
+### 从其他 Matter 控制器（如 Apple 或 Google Home）共享设备
 
-To allow Home Assistant to control the Matter device that has already been added to another Matter controller, like Google Home, follow these steps:
+要让 Home Assistant 控制已添加到其他 Matter 控制器（如 Google Home）的 Matter 设备，请按照以下步骤操作：
 
-1. Open the Home Assistant app on your phone.
-2. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
-3. Select the **Add device** button.
-4. In the dialog, select **Yes. It’s already in use.**, then select which controller it is already connected to. For example, **Google Home**.
-5. Follow the instructions given in the dialog.
-   - Troubleshooting: If Home Assistant fails to add the device, check if you have the Matter integration installed and the latest version of the Companion app.
-6. Once the device has been added, the **Device added** dialog opens. Optionally, enter a name and select an area for the device.
-   - Select **Finish**, or **Skip and finish** if you didn't change anything.
-   - You are now redirected to the device page within Home Assistant.
-   - You can now control your device from within Home Assistant, as well as from Google Home.
+1. 在手机上打开 Home Assistant 应用。
+2. 前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}。
+3. 选择**添加设备**按钮。
+4. 在对话框中，选择**是，它已在使用中。**，然后选择它已连接到哪个控制器。例如，**Google Home**。
+5. 按照对话框中给出的说明操作。
+   - 故障排查：如果 Home Assistant 未能添加设备，请检查您是否已安装 Matter 集成以及最新版本的 Companion 应用。
+6. 设备添加完成后，会打开**设备已添加**对话框。您可以选择输入名称并为设备选择一个区域。
+   - 选择**完成**，或者如果您没有做任何更改，选择**跳过并完成**。
+   - 您现在将被重定向到 Home Assistant 中的设备页面。
+   - 您现在可以在 Home Assistant 以及 Google Home 中控制您的设备。
 
-### Using a Matter bridge
+### 使用 Matter 网桥
+对于某些生态系统，您可以通过 *Matter 桥接器* 将其部分非 Matter 设备添加到 Home Assistant 中。Matter 桥接器的例子有 SwitchBot&nbsp;Hub&nbsp;2、Aqara&nbsp;Hub&nbsp;M2、Ikea&nbsp;Dirigera 或 Philips Hue Bridge。使用桥接器可以让您继续通过其原生 App 控制这些设备，同时让它们在 Home Assistant 中可用。例如，Aqara Hub 使用基于云端的集成。通过 Matter 将其桥接到 Home Assistant（而不是使用其基于云端的集成），您可以使其使用本地通信。
 
-For some ecosystems, you can add some of their non-Matter devices into Home Assistant via a *Matter bridge*. Examples of Matter bridges are the SwitchBot&nbsp;Hub&nbsp;2, Aqara&nbsp;Hub&nbsp;M2, Ikea&nbsp;Dirigera, or the Philips Hue Bridge. Using a bridge allows you to keep controlling these devices via their native App, while having them available in Home Assistant at the same time. The Aqara Hub, for example, uses a cloud-based integration. By bridging it into Home Assistant via Matter (instead of using their cloud-based integration), you can make it use local communication.
+Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**。Home Assistant 本身不是桥接器，也无法将 Home Assistant 中的现有设备转换为兼容 Matter 的设备。
 
-Home Assistant, as a Matter controller, only supports **control** of Matter devices. Home Assistant is not a bridge itself and it cannot turn existing devices within Home Assistant into Matter compatible devices.
+#### 如何将 Matter 桥接器添加到 Home Assistant
 
-#### How to add a Matter bridge to Home Assistant
+如何将桥接器添加到 Home Assistant 取决于设备本身。请查阅该设备的文档以了解具体步骤。例如，对于 SwitchBot&nbsp;Hub&nbsp;2，您需要在应用中启用 Matter 配对模式。然后它会给您一个配对码，并指示您将实际设备设置为配对模式。之后，您就可以将该桥接器设备作为 Matter 设备添加到 Home Assistant 中。无法保证该生态系统中的所有设备都能在 Home Assistant 中使用。例如，SwitchBot Hub 2 V1.5 允许通过 Matter 使用窗帘、锁和百叶窗，但不支持灯。
 
-How you add a bridge to Home Assistant depends on the device. Check the documentation of that device for the specific steps. In case of SwitchBot&nbsp;Hub&nbsp;2, for example, you need to enable the Matter-paring mode within the app. It then gives you a pairing code and tells you to set the actual device into pairing mode. You can then add that bridge device to Home Assistant as a Matter device. There is no guarantee that all the devices from that ecosystem can be used in Home Assistant. SwitchBot Hub 2 V1.5, for example, allows you to use curtain, lock, and blind via Matter, but not light.
+#### 桥接设备的建议区域
 
-#### Suggested areas for bridged devices
+如果您的桥接器将其设备分组到房间中（例如，在 Philips Hue 应用中），Home Assistant 会在每个桥接设备首次添加时使用该分组来为其建议一个区域。这仅在设备首次在 Home Assistant 中创建时发生，因此：
 
-If your bridge groups its devices into rooms (for example, in the Philips Hue app), Home Assistant uses that grouping to suggest an area for each bridged device the first time it is added. This only happens when a device is created in Home Assistant for the first time, so:
+- 您已有的设备不会自动移动到某个区域。
+- 之后在桥接器的应用中将设备移动到另一个房间，不会将其移动到 Home Assistant 中的其他区域。
+- 桥接器稍后添加的设备只有在 Home Assistant 创建它时已经放置在桥接器的某个房间中，才会获得区域。
 
-- Devices you already have won't be moved into an area automatically.
-- Moving a device to another room in the bridge's app afterward does not move it to a different area in Home Assistant.
-- A device the bridge adds later only gets an area if it was already placed in a room on the bridge by the time Home Assistant creates it.
+您之后始终可以更改或移除建议的区域；Home Assistant 绝不会覆盖您自己已分配的区域。
 
-You can always change or remove the suggested area afterward; Home Assistant never overrides an area you have already assigned yourself.
+#### 何时不使用桥接器
 
-#### When not to use a bridge
-
-In some cases, bridging devices into Home Assistant via Matter might not bring you benefits. So far, the Philips Hue Bridge, for example, supports Matter, but Matter only supports a limited set of features. The native Home Assistant integration of Philips Hue comes with a wide variety of features. It also runs locally. You would not gain anything by adding your Philips Hue devices to Home Assistant via Matter bridging. On the contrary, you would lose some of the features.
+在某些情况下，通过 Matter 将设备桥接到 Home Assistant 可能不会带来好处。例如，Philips Hue Bridge 目前支持 Matter，但 Matter 仅支持有限的功能集。Philips Hue 的 Home Assistant 原生集成具有丰富多样的功能，并且也是本地运行的。通过 Matter 桥接将您的 Philips Hue 设备添加到 Home Assistant 不会带来任何好处。相反，您还会失去一些功能。
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="4192" videotitle="Bridge a Matter device to Home Assistant"></lite-youtube>
 
-## Sharing a device across platforms
+## 跨平台共享设备
 
-Follow these steps if you have added a Matter device to Home Assistant and you want to make it available in an other platform, such as Google Home or Apple Home.
+如果您已将 Matter 设备添加到 Home Assistant，并希望使其在其他平台（如 Google Home 或 Apple Home）上可用，请按照以下步骤操作。
 
-1. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} and select **Devices**.
-2. From the list of devices, select the device you want to share.
-3. Select **Share device**, then in the dialog, select **Share device** again.
-   - There is no need to press a hardware button on the device to set it to commissioning mode.
-4. To join the device to the other platform, in their app, scan the QR code or enter the sharing code.
-   - In the Home Assistant Companion app, you can instead select **Add to Apple Home** (iOS) or **Share with app** (Android, `full` flavor only), if shown. This adds the device directly, with its Home Assistant name.
-5. Follow the instructions in their app. Once the process is complete, you can see that the device is shared in Home Assistant:
-   - Next to the **Share device** button, select the three dots {% icon "mdi:dots-vertical" %} menu, then **Manage fabrics**.
-   - In the list there, the new platform should be listed.
-   - For example, if you shared it with Google Home, it lists **Google LLC**.
+1. 前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} 并选择 **Devices**。
+2. 从设备列表中，选择您想要共享的设备。
+3. 选择 **Share device**，然后在对话框中再次选择 **Share device**。
+   - 无需按下设备上的硬件按钮将其设置为调试模式。
+4. 要将设备加入其他平台，请在其应用中扫描二维码或输入共享码。
+   - 在 Home Assistant Companion 应用中，如果显示相应选项，您可以改为选择 **Add to Apple Home**（iOS）或 **Share with app**（Android，仅 `full` 版本）。这会直接添加该设备，并使用其 Home Assistant 名称。
+5. 按照其应用中的说明操作。完成后，您可以在 Home Assistant 中看到该设备已被共享：
+   - 在 **Share device** 按钮旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Manage fabrics**。
+   - 在列表中，应该会列出新平台。
+   - 例如，如果您将其共享给了 Google Home，它会列出 **Google LLC**。
      ![image](/images/integrations/matter/matter_share-device-with-other-platform.png)
 
-## Removing a device from a Matter controller
+## 从 Matter 控制器中移除设备
 
-Follow these steps if you want to remove a device from a particular Matter controller.
+如果您想从特定的 Matter 控制器中移除设备，请按照以下步骤操作。
 
-1. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} and select **Devices**.
-2. From the list of devices, select the device you want to remove from a controller.
-3. In the **Device info** section, next to **Share device**, select the three dots {% icon "mdi:dots-vertical" %} menu. Then, select **Manage fabrics**.
-4. From the list, remove the controller of interest.
-   - If you want to remove Apple Home, also remove the Apple Keychain entry.
+1. 前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} 并选择 **Devices**。
+2. 从设备列表中，选择您想从控制器中移除的设备。
+3. 在 **Device info** 部分，**Share device** 旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单。然后选择 **Manage fabrics**。
+4. 从列表中，移除目标控制器。
+   - 如果您想移除 Apple Home，还需要移除 Apple Keychain 条目。
    ![image](/images/integrations/matter/matter-remove-from-network.png)
-5. If you want to remove the device from Home Assistant itself, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
+5. 如果您想从 Home Assistant 本身移除该设备，请选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Delete**。
 
-## About Matter device information
+## 关于 Matter 设备信息
 
-The device information section provides some diagnostic information of a device.
+设备信息部分提供了设备的一些诊断信息。
 
-1. To view the device details, go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} and select **Devices**.
-2. From the list of devices, select the device you want to look at.
+1. 要查看设备详情，请前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %} 并选择 **Devices**。
+2. 从设备列表中，选择您想查看的设备。
 
 <p class='img'>
 <img src='/images/integrations/matter/matter_device-info.png' alt='Matter device information'>
 </p>
 
-This section provides a bit more information on some of the categories:
+本节对其中一些类别提供了更多信息：
 
-**Network type**: Shows which network type the device belongs to. For example, Thread or Wi-Fi.
+**网络类型**：显示设备所属的网络类型。例如 Thread 或 Wi-Fi。
 
-**Device type**: There are 4 device types:
+**设备类型**：共有 4 种设备类型：
 
-- **End device**: End device that always keeps its radio on. Typically these devices are not battery-powered.
-- **Sleepy end device**: non-routing end device. Normally sleeping, wakes on occasion to check for messages. Typically battery-powered.
-- **Routing end device**: End device that always keeps its radio on and can route traffic for other, routing and non-routing end devices.
-- **Bridge**
+- **终端设备（End device）**：无线电始终保持开启的终端设备。通常这些设备不由电池供电。
+- **休眠终端设备（Sleepy end device）**：非路由终端设备。通常处于休眠状态，偶尔唤醒以检查消息。通常由电池供电。
+- **路由终端设备（Routing end device）**：无线电始终保持开启，并且可以为其他路由和非路由终端设备转发流量的终端设备。
+- **桥接器（Bridge）**
 
-**Network name**: Name of the network the device joined when it was commissioned.
+**网络名称**：设备在调试时加入的网络名称。
 
-**IP addresses**: Typically more than one IPv6 address is shown: link local, unique local, and global unicast. In some cases a device also supports IPv4. In that case there will also be listed an IPv4 address here.
+**IP 地址**：通常会显示多个 IPv6 地址：链路本地地址、唯一本地地址和全局单播地址。在某些情况下，设备还支持 IPv4。在这种情况下，这里还会列出一个 IPv4 地址。
 
-## Talking through a Matter camera
+## 通过 Matter 摄像头通话
 
-Prerequisites:
+前提条件：
 
-- A [Matter camera](#matter-cameras) that supports two-way audio.
-- Home Assistant opened over HTTPS. Browsers only allow microphone access over a secure connection.
+- 一个支持双向音频的 [Matter 摄像头](#matter-cameras)。
+- Home Assistant 通过 HTTPS 打开。浏览器仅允许通过安全连接访问麦克风。
 
-To talk through the camera:
+要通过摄像头通话：
 
-1. Go to {% my labs title="**Settings** > **System** > **Labs**" %} and turn on the **Two-way audio** preview feature.
-2. Open the camera's live view and select **Start talking**.
-3. If your browser asks for microphone access, allow it.
-4. To stop, select **Stop talking**.
+1. 前往 {% my labs title="**Settings** > **System** > **Labs**" %} 并开启 **Two-way audio** 预览功能。
+2. 打开摄像头的实时画面并选择 **Start talking**。
+3. 如果您的浏览器请求麦克风访问权限，请允许。
+4. 要停止，请选择 **Stop talking**。
 
-## Viewing your Matter network map
+## 查看 Matter 网络拓扑图
 
-The network map is an interactive visualization of all your Matter devices and how they reach Home Assistant. It can help you find devices with a weak connection, or devices that are offline.
+网络拓扑图是所有 Matter 设备及其如何连接到 Home Assistant 的交互式可视化。它可以帮助您找到连接较弱的设备或离线的设备。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights in Home Assistant.
-- The Matter Server app 9.2.0 or newer. If you run the Matter server yourself, you need version 1.4.0 or newer.
+- Home Assistant 中的管理员权限。
+- Matter Server 应用 9.2.0 或更新版本。如果您自己运行 Matter 服务器，则需要 1.4.0 或更新版本。
 
-### To view your Matter network map
+### 查看 Matter 网络拓扑图
 
-1. Go to {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}.
-2. Under **My network**, select **Show map**.
-   - The map shows Home Assistant in the middle, with your Matter devices around it. For what the shapes and lines mean, refer to [About the Matter network map](#about-the-matter-network-map).
-   - The map updates by itself when your network changes.
-   - If the map shows **No network topology data is available yet.**, Home Assistant has not received network details from your devices yet.
-   - If the map shows **The connected Matter server does not support network topology.**, update the Matter Server app to 9.2.0 or newer. If you run the Matter server yourself, update it to version 1.4.0 or newer.
-3. To see the details of a device or a connection, point to it or select it.
-   - For a device, you see details such as its role, its network, whether it is online, its area, and when it was last seen.
-   - For a connection, you see the network type and the signal strength, for each direction when it is available. For a connection that is only known from the routing table of a Thread device, you see its overall signal strength and **Learned from routing table** instead.
-4. To open the page of a Matter device that is added to Home Assistant, select it on the map. Border routers, Wi-Fi access points, and unknown devices do not have a device page.
-5. To find a device, enter its name, manufacturer, model, or node ID in the search field.
-6. If the map seems outdated, select **Refresh topology** {% icon "mdi:refresh" %}.
-   - Home Assistant then reads the network details from every online Matter device. This can take a few seconds.
-   - Use it only when needed, because it sends a request to each of your devices.
+1. 前往 {% my config_matter title="**Settings** > **Connectivity** > **Matter**" %}。
+2. 在 **My network** 下，选择 **Show map**。
+   - 拓扑图将 Home Assistant 显示在中间，您的 Matter 设备围绕其周围。有关形状和线条的含义，请参阅[关于 Matter 网络拓扑图](#about-the-matter-network-map)。
+   - 当您的网络发生变化时，拓扑图会自动更新。
+   - 如果拓扑图显示 **No network topology data is available yet.**，则表示 Home Assistant 尚未从您的设备接收到网络详情。
+   - 如果拓扑图显示 **The connected Matter server does not support network topology.**，请将 Matter Server 应用更新到 9.2.0 或更新版本。如果您自己运行 Matter 服务器，请将其更新到 1.4.0 或更新版本。
+3. 要查看设备或连接的详情，请将鼠标悬停在其上或选择它。
+   - 对于设备，您可以看到其角色、网络、是否在线、所在区域以及最后可见时间等详情。
+   - 对于连接，您可以看到网络类型和信号强度（在每个方向可用时分别显示）。对于仅从 Thread 设备的路由表中获知的连接，您会看到其整体信号强度和 **Learned from routing table**。
+4. 要打开已添加到 Home Assistant 的 Matter 设备的页面，请在拓扑图上选择它。边界路由器、Wi-Fi 接入点和未知设备没有设备页面。
+5. 要查找设备，请在搜索框中输入其名称、制造商、型号或节点 ID。
+6. 如果拓扑图看起来过时了，请选择 **Refresh topology** {% icon "mdi:refresh" %}。
+   - 然后 Home Assistant 会从每个在线的 Matter 设备读取网络详情。这可能需要几秒钟。
+   - 仅在需要时使用，因为它会向您的每台设备发送请求。
 
-### About the Matter network map
+### 关于 Matter 网络拓扑图
 
-How Home Assistant reaches your Matter devices depends on the network they use:
+Home Assistant 如何连接到您的 Matter 设备取决于它们使用的网络：
 
-- **Thread devices** through a Thread border router. The Thread devices form a mesh network, where routers pass messages on for other devices.
-- **Wi-Fi devices** through a Wi-Fi access point.
-- **Ethernet devices** through your wired network. The map shows these devices without a connection.
+- **Thread 设备**通过 Thread 边界路由器连接。Thread 设备组成一个网状网络，其中路由器为其他设备转发消息。
+- **Wi-Fi 设备**通过 Wi-Fi 接入点连接。
+- **以太网设备**通过您的有线网络连接。拓扑图显示这些设备时没有连接线。
 
-The legend on the map shows what each shape stands for. The colors below are those of the default theme:
+拓扑图上的图例显示了每种形状的含义。以下颜色是默认主题的颜色：
 
-- <iconify-icon inline icon="mdi:square-rounded" style="color: #009ac7" title="Blue square"></iconify-icon> (blue square) **Home Assistant**: the center of the map.
-- <iconify-icon inline icon="mdi:square-rounded" style="color: #926bc7" title="Purple square"></iconify-icon> (purple square) **Border router**: a Thread border router that connects your Thread network to your home network.
-- <iconify-icon inline icon="mdi:square-rounded" style="color: #ff9800" title="Orange square"></iconify-icon> (orange square) **Wi-Fi access point**: the access point that your Wi-Fi devices connect to.
-- <iconify-icon inline icon="mdi:circle" style="color: #00bcd4" title="Cyan circle"></iconify-icon> (cyan circle) **Router**: a Thread device that can pass messages on for other devices. The router that leads the Thread network has an extra outline.
-- <iconify-icon inline icon="mdi:circle" style="color: #009688" title="Teal circle"></iconify-icon> (teal circle) **End device**: a device that does not pass messages on for other devices.
-- <iconify-icon inline icon="mdi:circle" style="color: #db4437" title="Red circle"></iconify-icon> (red circle) **Offline**: a device that is currently not reachable.
-- <iconify-icon inline icon="mdi:circle" style="color: #bdbdbd" title="Gray circle"></iconify-icon> (gray circle) **Unknown devices**: Thread devices that your Matter devices see as neighbors, but that are not added to Home Assistant. For example, a device of another platform on the same Thread network. Some border routers can show up both as a border router and as an unknown device.
+- <iconify-icon inline icon="mdi:square-rounded" style="color: #009ac7" title="Blue square"></iconify-icon>（蓝色方块）**Home Assistant**：拓扑图的中心。
+- <iconify-icon inline icon="mdi:square-rounded" style="color: #926bc7" title="Purple square"></iconify-icon>（紫色方块）**边界路由器（Border router）**：将您的 Thread 网络连接到家庭网络的 Thread 边界路由器。
+- <iconify-icon inline icon="mdi:square-rounded" style="color: #ff9800" title="Orange square"></iconify-icon>（橙色方块）**Wi-Fi 接入点**：您的 Wi-Fi 设备连接的接入点。
+- <iconify-icon inline icon="mdi:circle" style="color: #00bcd4" title="Cyan circle"></iconify-icon>（青色圆形）**路由器（Router）**：可以为其他设备转发消息的 Thread 设备。领导 Thread 网络的路由器有一个额外的轮廓。
+- <iconify-icon inline icon="mdi:circle" style="color: #009688" title="Teal circle"></iconify-icon>（蓝绿色圆形）**终端设备（End device）**：不为其他设备转发消息的设备。
+- <iconify-icon inline icon="mdi:circle" style="color: #db4437" title="Red circle"></iconify-icon>（红色圆形）**离线**：当前无法访问的设备。
+- <iconify-icon inline icon="mdi:circle" style="color: #bdbdbd" title="Gray circle"></iconify-icon>（灰色圆形）**未知设备**：您的 Matter 设备将其视为邻居、但未添加到 Home Assistant 的 Thread 设备。例如，同一 Thread 网络上其他平台的设备。某些边界路由器可能同时显示为边界路由器和未知设备。
 
-The lines between devices show how they connect, and how well they can reach each other:
+设备之间的线条显示了它们如何连接，以及它们相互之间的可达程度：
 
-- <iconify-icon inline icon="mdi:minus" style="color: #926bc7" title="Purple line"></iconify-icon> (purple line): a Thread connection.
-- <iconify-icon inline icon="mdi:minus" style="color: #ff9800" title="Orange line"></iconify-icon> (orange line): a Wi-Fi connection.
-- <iconify-icon inline icon="mdi:minus-thick" style="color: #9b9b9b" title="Thick line"></iconify-icon> (thick line): a thicker line means a stronger signal. The details of a connection show the signal as **Strong**, **Medium**, **Weak**, or **Unknown** when there is no measurement, together with the <abbr title="Link Quality Indicator">LQI</abbr> or <abbr title="Received Signal Strength Indicator">RSSI</abbr> value when it is available.
-- <iconify-icon inline icon="tabler:line-dashed" style="color: #9b9b9b" title="Dashed line"></iconify-icon> (dashed line): the signal was only seen in one direction, it differs between the two directions, or one of the devices is offline or unknown.
-- <iconify-icon inline icon="tabler:line-dotted" style="color: #9b9b9b" title="Dotted line"></iconify-icon> (dotted line): the connection is only known from the routing table of a Thread device. Its details show **Learned from routing table**.
+- <iconify-icon inline icon="mdi:minus" style="color: #926bc7" title="Purple line"></iconify-icon>（紫色线条）：Thread 连接。
+- <iconify-icon inline icon="mdi:minus" style="color: #ff9800" title="Orange line"></iconify-icon>（橙色线条）：Wi-Fi 连接。
+- <iconify-icon inline icon="mdi:minus-thick" style="color: #9b9b9b" title="Thick line"></iconify-icon>（粗线条）：较粗的线条表示较强的信号。连接的详情将信号显示为 **Strong**、**Medium**、**Weak**，或在无测量数据显示为 **Unknown**，并在可用时显示 <abbr title="Link Quality Indicator">LQI</abbr> 或 <abbr title="Received Signal Strength Indicator">RSSI</abbr> 值。
+- <iconify-icon inline icon="tabler:line-dashed" style="color: #9b9b9b" title="Dashed line"></iconify-icon>（虚线）：信号仅在一个方向上被观测到、两个方向之间存在差异，或者其中一台设备离线或未知。
+- <iconify-icon inline icon="tabler:line-dotted" style="color: #9b9b9b" title="Dotted line"></iconify-icon>（点线）：该连接仅从 Thread 设备的路由表中获知。其详情显示 **Learned from routing table**。
 
-A connection without any recent signal is not drawn. A device that has no known route to Home Assistant is shown without a connection.
+没有任何近期信号的连接不会被绘制。没有已知路由可到达 Home Assistant 的设备将显示为没有连接线。
 
-## Matter OTA device updates
+## Matter OTA 设备更新
 
-The Matter protocol supports OTA (Over-the-Air) software updates. But the OTA software update is an optional feature for Matter devices, so not all Matter devices implement it. Home Assistant creates an update entity for every Matter device which does support Matter updates.
+Matter 协议支持 OTA（Over-the-Air，空中下载）软件更新。但 OTA 软件更新是 Matter 设备的可选功能，因此并非所有 Matter 设备都实现了该功能。Home Assistant 会为每个支持 Matter 更新的 Matter 设备创建一个更新实体。
 
-The CSA operates a Distributed Compliance Ledger (DCL) which provides metadata for firmware updates. By default, the Matter update entities check the DCL every 12 hours for updates. If you want to force an update check, use the `homeassistant.update_entity` [action](/integrations/homeassistant/), with the update entity as the target. For example, Eve, Heiman, IKEA, insta, and Nanoleaf are using the DCL to provide updates. It is expected that in future, more and more firmware updates become available through the DCL.
+CSA 运营着一个分布式合规账本（Distributed Compliance Ledger，DCL），为固件更新提供元数据。默认情况下，Matter 更新实体每 12 小时检查一次 DCL 以获取更新。如果您想强制进行更新检查，请使用 `homeassistant.update_entity` [动作](/integrations/homeassistant/)，并以更新实体作为目标。例如，Eve、Heiman、IKEA、insta 和 Nanoleaf 正在使用 DCL 提供更新。预计未来会有越来越多的固件更新通过 DCL 提供。
 
 <p class='img'>
 <img src='/images/integrations/matter/matter_ota_message.png' alt='Matter device OTA update message'>
-Notification of an OTA update for a Matter device
+Matter 设备 OTA 更新的通知
 </p>
 
 {% note %}
-Home Assistant Matter updates currently don't work for Thread devices on a Thread network with (any) Apple border routers. Instead, you'll typically see a "Target node did not process the update file" error. Apple border routers don't forward the mDNS packets needed to discover the update provider on the Home Assistant end. The Apple Home ecosystem might offer updates from their end as an alternative (for example, for Eve devices).
+Home Assistant 的 Matter 更新目前不适用于位于带有（任何）Apple 边界路由器的 Thread 网络上的 Thread 设备。相反，您通常会看到 "Target node did not process the update file" 错误。Apple 边界路由器不会转发在 Home Assistant 端发现更新提供方所需的 mDNS 数据包。作为替代，Apple Home 生态系统可能会从其端提供更新（例如，对于 Eve 设备）。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Automate on a button press
+## 基于按钮按下进行自动化
 
-You have a device that takes button presses as inputs (such as a Tuo Smart Button, VTM31SN dimmer by Inovelli, or the Matter Pushbutton Module by Innovation Matters) and now want to trigger an automation based on that button press. To learn how to create an automation triggered by a button press, refer to this [tutorial](/integrations/event/#automating-on-a-button-press).
+您有一个接受按钮按下作为输入的设备（例如 Tuo Smart Button、Inovelli 的 VTM31SN 调光器，或 Innovation Matters 的 Matter Pushbutton Module），现在希望基于该按钮按下触发自动化。要了解如何创建由按钮按下触发的自动化，请参阅此[教程](/integrations/event/#automating-on-a-button-press)。
 
-## Experiment with Matter using a ESP32 dev board
+## 使用 ESP32 开发板体验 Matter
+您还没有任何兼容 Matter 的硬件，但想尝试一下，或者想创建自己的 DIY Matter 设备？我们[为您准备了一个页面](https://nabucasa.github.io/matter-example-apps/)，您可以在其中轻松地将 Matter 固件刷写到受支持的 ESP32 开发板上。我们推荐使用运行 Lighting 应用的 M5 Stamp C3 设备。
 
-You do not yet have any Matter-compatible hardware but you do like to try it out or maybe create your own DIY Matter device? We have [prepared a page for you](https://nabucasa.github.io/matter-example-apps/) where you can easily flash Matter firmware to a supported ESP32 development board. We recommend the M5 Stamp C3 device running the Lighting app.
+Android 用户注意：您需要按照页面底部的说明将测试设备添加到 Google 开发者控制台，否则{% term commissioning %}将会失败。iOS 用户不会遇到此问题，但在{% term commissioning %}过程中会收到提示，询问您是否信任该开发设备。
 
-NOTE for Android users: You need to follow the instructions at the bottom of the page to add the test device to the Google developer console, otherwise {% term commissioning %} will fail. iOS users will not have this issue but they will get a prompt during {% term commissioning %} asking if you trust the development device.
+1. 确保您使用的是 Google Chrome 或 Microsoft Edge 浏览器。
+2. 打开 https://nabucasa.github.io/matter-example-apps/
+3. 使用 USB 数据线连接 ESP32 设备。
+4. 选择您想要设置的示例旁边的单选按钮，如果是 M5 Stamp，请点击 **Lighting app for M5STAMP C3**。
+5. 选择 **Connect**。
+6. 在弹出的对话框中，选择正确的串行设备。这通常是类似 "cu-usbserial" 之类的名称。
+7. 点击 **Install Matter Lighting app example**，让它将固件安装到设备上。这需要几分钟时间。
+8. 设备刷入 Matter 固件后，再次连接设备，但这次选择 **Logs & console**。
+9. 您将看到一个控制台界面，其中显示事件的实时日志。这是一个交互式 shell，您可以在其中输入命令。要查看所有命令的列表，请输入 **matter help** 并按回车键。
+10. 要添加设备，我们需要二维码。在控制台中输入 `matter onboardingcodes ble`，然后将 URL 复制/粘贴到您的浏览器中。
+11. 使用二维码，按照上述说明之一在手机上添加设备，例如使用 Home Assistant Companion 应用。
 
-1. Make sure you use Google Chrome or Microsoft Edge browser.
-2. Open https://nabucasa.github.io/matter-example-apps/
-3. Attach the ESP32 device using a USB cable.
-4. Select the radio button next to the example you like to set up, in case of an M5 Stamp, click **Lighting app for M5STAMP C3**.
-5. Select **Connect**.
-6. In the popup dialog that appears, choose the correct serial device. This will usually be something like "cu-usbserial" or alike.
-7. Click **Install Matter Lighting app example** and let it install the firmware on the device. This will take a few minutes.
-8. Once the device is flashed with the Matter firmware, connect to the device again but this time choose **Logs & console**.
-9. You are presented with a console interface where you see live logging of events. This is an interactive shell where you can type commands. For a list of all commands, type **matter help** and press enter.
-10. To add the device, we need the QR code. In the console, type in `matter onboardingcodes ble` and copy/paste the URL into your browser.
-11. Use the QR code to add the device using one of the above instructions on your phone, e.g. using the Home Assistant Companion app.
+## 故障排除
 
-## Troubleshooting
+### 下载诊断信息
 
-### Downloading diagnostics
+当您报告 Matter 设备的问题时，通常会被要求提供诊断文件。Matter 集成在集成级别和设备级别都支持诊断。
 
-When you report an issue with a Matter device, you're usually asked for a diagnostics file. The Matter integration supports diagnostics at both the integration and device level.
+要下载集成级别的诊断信息：
 
-To download integration-level diagnostics:
+1. 转到{% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **Matter** 集成卡片上，选择三个点{% icon "mdi:dots-vertical" %}菜单，然后选择 **Download diagnostics**。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **Matter** integration card, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Download diagnostics**.
+要下载设备级别的诊断信息：
 
-To download device-level diagnostics:
+1. 转到{% my integrations title="**Settings** > **Devices & services**" %}并选择 **Matter** 集成。
+2. 选择您想要获取诊断信息的设备。
+3. 选择三个点{% icon "mdi:dots-vertical" %}菜单，然后选择 **Download diagnostics**。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Matter** integration.
-2. Select the device you want diagnostics for.
-3. Select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Download diagnostics**.
+诊断文件包含设备属性、集群数据和网络信息，其中敏感数据已被隐去。有关更一般的信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
 
-The diagnostics file contains device attributes, cluster data, and network information with sensitive data redacted. For more general information, see [Download diagnostics](/docs/configuration/troubleshooting/#download-diagnostics).
+### 一般建议
 
-### General recommendations
+- 在 Home Assistant 中使用基于 Thread 的 Matter 设备需要 Home Assistant OS 版本 10 及以上。带有 Home Assistant Matter Server 应用的 Home Assistant OS 是在 Home Assistant 中使用 Matter 的受支持方式。将 Matter Server 作为独立的 Docker 容器运行不受支持，但我们提供了[文档](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md)，其中包括对主机和网络要求的说明。
 
-- Using Thread-based Matter devices in Home Assistant requires Home Assistant OS version 10 and above. Home Assistant OS with the Home Assistant Matter Server app is the supported path for using Matter with Home Assistant. Running Matter Server as a standalone Docker container is unsupported, but we provide [documentation](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md) including a description of the host and networking requirements.
+- 要使用{% term Thread %}设备，您需要一个{% term Thread %}网络，并且在{% term Thread %}设备附近至少有一个 Thread 边界路由器。例如，Apple 用户需要 Apple TV 4K 或 HomePod Mini，而 Google 用户需要 Nest Hub（第 2 代）。使用 Home Assistant 中的 Thread 集成来诊断您的{% term Thread %}网络。
 
-- To use {% term Thread %} devices you will need a {% term Thread %} network with at least one Thread border router in your network nearby the {% term Thread %} device(s). Apple users, for example, need the Apple TV 4K or the HomePod Mini, while Google users need a Nest Hub (2nd Gen). Use the Thread integration in Home Assistant to diagnose your {% term Thread %} network(s).
+- 从简单开始，逐步深入，保持网络简单，例如添加一个 ESP32 测试设备。一旦成功，再进行下一步或添加更多设备。
 
-- Start simple and work from there, keep your network simple and add for example an ESP32 test device. Once that works, move on to the next step or more devices.
+- 请意识到您是早期采用者，无论是硬件方面还是软件（控制器）方面，因此您可能会遇到兼容性问题或仍然缺失的功能。报告您发现的任何问题，并在找到解决方法或测试了设备时帮助他人。
 
-- Realize that you are an early adopter, both on the hardware side and on the software (controller) side so you may run into compatibility issues or features that are still missing. Report any issues you may find and help out others if you find a workaround or tested a device.
+- 确保 IPv6（多播）流量可以在您的网络与 Home Assistant 主机之间自由传输。不要求拥有启用 IPv6 的互联网连接或 DHCPv6 服务器。但是，必须在 Home Assistant 上启用 IPv6 支持。转到 **{% my network title="Settings > System > Network" %}**，并确保 **IPv6** 根据您的网络设置设置为 **Automatic** 或 **static**。如果不确定，请使用 **Automatic**。
 
-- Make sure IPv6 (multicast) traffic travels freely from your network to the Home Assistant host. There is no requirement to have an IPv6-enabled internet connection or DHCPv6 server. However, IPv6 support has to be enabled on Home Assistant. Go to **{% my network title="Settings > System > Network" %}**, and make sure **IPv6** is set to **Automatic** or **static**, depending on your network setup. If you're unsure, use **Automatic**.
+- 有关网络配置的更多详细信息，请参阅 [Matter server Docker 文档](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md)。
 
-- For more detailed information on network configuration, refer to the [Matter server Docker documentation](https://github.com/matter-js/matterjs-server/blob/main/docs/docker.md).
+### 我收到消息 _You need to use the Home Assistant Companion app_
 
-### I get the message _You need to use the Home Assistant Companion app_
+#### 症状
 
-#### Symptom
+当您添加新设备时，您选择 **Add device**，然后选择 **No. It’s new.**。设置没有开始，而是对话框显示 **You need to use the Home Assistant Companion app on your mobile phone to add Matter devices.**
 
-When you add a new device, you select **Add device**, then **No. It’s new.** Instead of starting the setup, the dialog shows **You need to use the Home Assistant Companion app on your mobile phone to add Matter devices.**
+#### 原因：Home Assistant 在浏览器中打开
 
-#### Cause: Home Assistant is open in a browser
+添加新的 Matter 设备只能在 Home Assistant Companion 应用中进行。在浏览器中不可用。
 
-Adding a new Matter device only works in the Home Assistant Companion app. It is not available in the browser.
+#### 解决方法
 
-#### Remedy
+在您的手机或平板电脑上打开 Home Assistant Companion 应用，并从那里添加设备。
 
-Open the Home Assistant Companion app on your phone or tablet and add the device from there.
+#### 原因：应用无法在您的手机或平板电脑上添加 Matter 设备
 
-#### Cause: The app can't add Matter devices on your phone or tablet
+您在 Companion 应用中看到此消息，但您的手机、平板电脑或应用版本不满足添加 Matter 设备的要求。
 
-You see this message in the Companion app, but your phone, tablet, or app version doesn't meet the requirements for adding Matter devices.
+#### 解决方法
 
-#### Remedy
+确保满足[前提条件](#prerequisites)中列出的要求。这包括满足最低系统要求：
 
-Make sure the requirements listed in the [prerequisites](#prerequisites) are met. This includes meeting the minimum system requirements:
+- **Android**：
+  - 最低版本为 8.1。推荐版本 12 或更高。
+    - 使用较旧 Android 版本的用户报告了更多问题。
+  - 不支持 Android Automotive。
+  - 从 Google Play 商店安装应用。没有 Google Play 服务的应用版本（例如来自 F-Droid 的版本）无法添加 Matter 设备。
+  - 确保 Google Play Services 全部为最新版本。
+- **iPhone 或 iPad**：
+  - 最低版本为 iOS 或 iPadOS 16.4。
+  - Mac 应用无法添加 Matter 设备。请改用 iPhone 或 iPad。
 
-- **Android**:
-  - Minimum version is 8.1. Recommended is version 12 or higher.
-    - More issues have been reported by people using older Android versions.
-  - Android Automotive is not supported.
-  - Install the app from the Google Play Store. Versions of the app without Google Play services, such as the version from F-Droid, can't add Matter devices.
-  - Make sure the Google Play Services are all up to date.
-- **iPhone or iPad**:
-  - Minimum version is iOS or iPadOS 16.4.
-  - The Mac app can't add Matter devices. Use an iPhone or iPad instead.
+### 使用 Android 尝试调试（commission）时，我收到错误 "Matter is unavailable"
 
-### When trying to commission using Android, I get an error "Matter is unavailable"
+请参阅[安装故障排除](#troubleshooting-the-installation)下的步骤。
 
-Refer to the steps under [Troubleshooting the installation](#troubleshooting-the-installation).
+### Android：卡在 "Checking network connectivity"
 
-### Android: stuck at "Checking network connectivity"
+#### 症状
 
-#### Symptom
+您正在尝试使用 Android 手机{% term commissioning commission %} Matter 设备。在此过程中，您看到 "Checking network connectivity" 消息，并且始终无法通过该步骤。
 
-You are trying to {% term commissioning commission %} a Matter device using an Android phone. During that process, you see the "Checking network connectivity" message and never get past that.
+#### 解决方法
 
-#### Remedy
+1. 确保满足[前提条件](#prerequisites)中列出的要求。
+2. 这包括满足 **Android** 的最低系统要求：
 
-1. Make sure the requirements listed in the [prerequisites](#prerequisites) are met.
-2. This includes meeting the minimum system requirements for **Android**:
+   - 最低版本为 8.1。推荐版本 12 或更高。
+     - 使用较旧 Android 版本的用户报告了更多问题。
+     - 使用常规的 Google 账户 Android 设置。不要使用其他 Android 版本。
+     - 确保 Google Play Services 全部为最新版本。
+3. 如果您要添加基于{% term Thread %}的 Matter 设备，请确保手机靠近边界路由器和您的设备。
+4. 如果您要添加基于 Wi-Fi 的 Matter 设备：
+   - Matter 设备通常使用 2.4&nbsp;GHz 频率进行 Wi-Fi 通信。
+   - 确保您的手机与您想要运行设备的网络处于同一个 2.4&nbsp;GHz 网络。
 
-   - Minimum version is 8.1. Recommended is version 12 or higher.
-     - More issues have been reported by people using older Android versions.
-     - Use a regular, Google-account Android setup. No alternative Android versions.
-     - Make sure the Google Play Services are all up to date.
-3. If you are adding a {% term Thread %}-based Matter device, make sure the phone is in close range of the border router and your device.
-4. If you are adding a Wi-Fi-based Matter device:
-   - Matter devices often use the 2.4&nbsp;GHz frequency for Wi-Fi.
-   - Make sure your phone is in the same 2.4&nbsp;GHz network where you want to operate your devices.
+### 错误 "this device requires a border router"
 
-### Error "this device requires a border router"
+#### 症状
 
-#### Symptom
+在尝试使用 Home Assistant Companion 应用添加 Matter 设备时，您收到错误 "this device requires a border router"。
 
-While trying to add a Matter device with your Home Assistant Companion app, you get the error "this device requires a border router".
+#### 原因
 
-#### Cause
+要添加基于{% term Thread %}无线电协议的 Matter 设备，您需要在设备附近有一个{% term "Thread border router" %}，并且您的手机需要知道您（新创建的）Thread 网络的凭据。
 
-To add a Matter device which is based on the {% term Thread %} radio protocol, you need a {% term "Thread border router" %} near the device and your phone needs to know the credentials of your (newly created) Thread network.
+#### 解决方法
 
-#### Remedy
+设置一个{% term "Thread border router" %}，并将凭据从 Home Assistant 同步到您的 Android 设备：
 
-Set up a {% term "Thread border router" %} and synchronize the credentials from Home Assistant to your Android device:
+1. 按照[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
+2. 确保按照步骤 3 中所述同步 Thread 凭据。
 
-1. Follow the steps on [Turning Home Assistant into a Thread border router](/integrations/thread#turning-home-assistant-into-a-thread-border-router).
-2. Make sure to Sync the Thread credentials as described in step 3.
+### 错误 "Target node did not process the update file"
 
-### Error "Target node did not process the update file"
+#### 症状
 
-#### Symptom
+您正在尝试通过 Home Assistant 更新 Matter over Thread 设备，并看到错误 "Target node did not process the update file"。
 
-You are trying to update a Matter over Thread device via Home Assistant and see the error "Target node did not process the update file".
+#### 原因
 
-#### Cause
+使用 Apple 的{% term "Thread border router" %}时，不支持从 Home Assistant 对 Matter 设备进行空中（OTA）更新。
 
-Over-the-air (OTA) updates of Matter devices from Home Assistant are not supported with an Apple {% term "Thread border router" %}.
+#### 解决方法
 
-#### Remedy
+- 如果您只有 Apple 的{% term "Thread border router" %}，则无法从 Home Assistant 更新设备。
+  - 如果您希望能够在这些设备上使用 OTA 更新，您可以添加另一个边界路由器，例如通过[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread#turning-home-assistant-into-a-thread-border-router)。
 
-- If you only have a {% term "Thread border router" %} from Apple, you cannot update the device from Home Assistant.
-  - If you want to be able to use OTA updates on these devices, you could add another border router, for example by [turning Home Assistant into a Thread border router](/integrations/thread#turning-home-assistant-into-a-thread-border-router).
+- 如果您混合使用 Apple 和其他{% term "Thread border routers" %}（例如 Home Assistant 的 [OpenThread 边界路由器](/connectivity/thread/#openthread-border-routers)），请按照以下步骤操作：
+  1. 关闭所有 Apple 的{% term "Thread border routers" %}的电源。
+  2. 等待至少 30 分钟。
+  3. 再次尝试从 Home Assistant 更新设备。
 
-- If you have a mixture of Apple and other {% term "Thread border routers" %} such as the Home Assistant [OpenThread border router](/connectivity/thread/#openthread-border-routers), follow these steps:
-  1. Power down all the Apple {% term "Thread border routers" %}.
-  2. Wait at least 30 minutes.
-  3. Try again to update the devices from Home Assistant.
+### 无法调试（commission）设备，不断报错或随机停止工作
 
-### Unable to commission devices, it keeps giving errors or stops working randomly
+#### 症状
 
-#### Symptom
+初始{% term commissioning %}不断失败，您在发现设备时遇到问题，或者设备随机变为不可用。
 
-The initial {% term commissioning %} keeps failing, you experience issues with discovering devices, or devices become unavailable randomly.
+#### 原因
 
-#### Cause
+- Matter 协议依赖于（本地）IPv6 和 <abbr title="multicast Domain Name System">mDNS</abbr>（多播流量）在您的网络中自由传输。
+- Matter 是为常规家庭网络设置设计的，可能无法很好地与企业网络解决方案集成，例如 <abbr title="virtual local area networks">VLANs</abbr>、多播过滤和（发生故障的）<abbr title="Internet Group Management Protocol i">IGMP</abbr> snooping。
 
-- The Matter protocol relies on (local) IPv6 and <abbr title="multicast Domain Name System">mDNS</abbr> (multicast traffic) traveling freely in your network.
-- Matter is designed for regular residential network setups and may not integrate well with enterprise networking solutions like <abbr title="virtual local area networks">VLANs</abbr>, Multicast filtering, and (malfunctioning) <abbr title="Internet Group Management Protocol i">IGMP</abbr> snooping.
+#### 解决方法
 
-#### Remedy
-
-1. Make sure that Matter devices that use Wi-Fi (including {% term "Thread border router" %}) are on the same <abbr title="local area networks">VLANs</abbr>/<abbr title="virtual local area networks">VLAN</abbr> as Home Assistant.
-2. Make sure that Matter devices that only use {% term Thread %} are joined to Thread networks for which there is at least one {% term "Thread border router" %} connected to the Home Assistant LAN.
-3. Investigate your network topology.
-   - For instance, a setting on your router or Wi-Fi access point to "optimize" multicast traffic can harm the (discovery) traffic from Matter devices. Keep this in mind when you experience issues trying to add or control Matter devices.
-   - To avoid issues, try to keep your network topology as simple and flat as possible.
+1. 确保使用 Wi-Fi 的 Matter 设备（包括{% term "Thread border router" %}）与 Home Assistant 位于同一个 <abbr title="local area networks">VLANs</abbr>/<abbr title="virtual local area networks">VLAN</abbr> 中。
+2. 确保仅使用{% term Thread %}的 Matter 设备已加入至少有一个{% term "Thread border router" %}连接到 Home Assistant 局域网的 Thread 网络。
+3. 检查您的网络拓扑。
+   - 例如，路由器或 Wi-Fi 接入点上用于“优化”多播流量的设置可能会损害来自 Matter 设备的（发现）流量。当您在添加或控制 Matter 设备时遇到问题时，请记住这一点。
+   - 为避免问题，请尽量保持您的网络拓扑尽可能简单和扁平。

@@ -1,7 +1,7 @@
 ---
-title: "Get state attribute: state_attr"
+title: "获取状态属性：state_attr"
 function_name: "state_attr"
-description: "Returns the value of a specific attribute from an entity's state."
+description: "从实体的状态中返回特定属性的值。"
 available_as:
   - function
   - filter
@@ -16,12 +16,12 @@ related_functions:
   - has_value
 ---
 
-The `state_attr` template function returns the value of a specific attribute from an {% term entity %}'s state. Entities in Home Assistant often have more information than their main state. For example, a climate entity's state might be `heating`, but it also has attributes like `temperature`, `current_temperature`, and `hvac_modes`.
+`state_attr` 模板函数从{% term entity %}（实体）的状态中返回特定属性的值。Home Assistant 中的实体通常比其主状态包含更多信息。例如，一个 climate 实体的状态可能是 `heating`，但它还拥有 `temperature`、`current_temperature` 和 `hvac_modes` 等属性。
 
-You'll use this whenever you need information beyond the main state of an entity. Common examples include reading the brightness of a light, the battery level of a {% term device %}, the friendly name of an entity, or the list of options available on a select entity. If the entity or attribute doesn't exist, it returns `None` instead of causing an error.
+每当您需要实体主状态之外的信息时，就会用到这个函数。常见的例子包括读取灯光的亮度、{% term device %}（设备）的电池电量、实体的友好名称，或者 select 实体上可用的选项列表。如果实体或属性不存在，它会返回 `None` 而不是引发错误。
 
 {% tip %}
-For dashboards, a [Tile card](/dashboards/tile/) can show attributes as badges without a template. Reach for `state_attr()` when you need the value inside an automation, a notification message, or another template.
+对于仪表盘，[Tile 卡片](/dashboards/tile/)无需模板即可将属性显示为徽章。当您需要在自动化、通知消息或其他模板中使用该值时，请使用 `state_attr()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -46,40 +46,40 @@ state_attr(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 entity_id:
-  description: The entity ID to get the attribute from.
+  description: 要从中获取属性的实体 ID。
   required: true
   type: string
 attribute:
   description: >
-    The name of the attribute to retrieve. Returns `None` if the entity or attribute does not exist.
+    要检索的属性名称。如果实体或属性不存在，则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
 {% tip %}
 
-To see all available attributes for an entity, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and select the entity. The attributes are listed below the state value.
+要查看实体的所有可用属性，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %} 并选择该实体。属性列在状态值下方。
 
 {% endtip %}
 
-## Good to know
+## 背景知识
 
-- Returns `None` when the entity or attribute does not exist. Chain with [`| default(value)`](/template-functions/default/) for a fallback.
-- Attribute values keep their original type, so numeric attributes like `brightness` come back as numbers without conversion.
+- 当实体或属性不存在时返回 `None`。可以与 [`| default(value)`](/template-functions/default/) 链接使用以提供回退值。
+- 属性值保持其原始类型，因此像 `brightness` 这样的数值属性会以数字形式返回，无需转换。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get the brightness of a light
+### 获取灯光的亮度
 
-Read how bright a light is currently set.
+读取灯光当前设置的亮度。
 
 {% example %}
 template: '{{ state_attr("light.living_room", "brightness") }}'
@@ -87,9 +87,9 @@ type: integer
 output: "178"
 {% endexample %}
 
-### Get battery level
+### 获取电池电量
 
-Check the battery percentage of a device.
+检查设备的电池百分比。
 
 {% example %}
 template: '{{ state_attr("sensor.phone_battery", "battery_level") }}'
@@ -97,9 +97,9 @@ type: integer
 output: "85"
 {% endexample %}
 
-### Use an attribute in a {% term condition %}
+### 在{% term condition %}（条件）中使用属性
 
-Check if the current temperature is below the target temperature.
+检查当前温度是否低于目标温度。
 
 {% example %}
 template: |

@@ -1,7 +1,7 @@
 ---
-title: "Split list into batches: batch"
+title: "将列表拆分为批次：batch"
 function_name: "batch"
-description: "Splits a list into smaller batches of a specified size."
+description: "将列表拆分为指定大小的较小批次。"
 available_as:
   - filter
 category: collection
@@ -14,9 +14,9 @@ related_functions:
   - flatten
 ---
 
-The `batch` filter splits a list into smaller sub-lists (batches) of a given size. If the last batch has fewer items than the requested size, you can optionally provide a fill value to pad it.
+`batch` 过滤器将一个列表拆分为给定大小的较小子列表（批次）。如果最后一个批次的条目数少于请求的大小，你可以选择提供一个填充值来补齐它。
 
-This is useful when you need to process or display items in fixed-size groups. For example, you might want to display {% term entities %} in rows of three on a dashboard, create notification messages that include a limited number of items per message, or iterate through a large list of {% term devices %} in manageable chunks.
+当你需要以固定大小的分组来处理或显示条目时，这非常有用。例如，你可能想在仪表盘上以每行三个的方式显示 {% term entities %}，创建每条消息包含有限数量条目的通知消息，或者以可管理的块来遍历一个大型的 {% term devices %} 列表。
 
 {% include template_functions/usage.md %}
 
@@ -36,31 +36,31 @@ batch(
 ) -> list[list]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list to split into batches.
+    要拆分为批次的列表。
   required: true
   type: list
 linecount:
   description: >
-    The number of items per batch.
+    每个批次的条目数。
   required: true
   type: integer
 fill_with:
   description: >
-    A value to use for padding the last batch if it has fewer items than the batch size. If not provided, the last batch may be shorter than the others.
+    当最后一个批次的条目数少于批次大小时，用于填充该批次的值。如果未提供，最后一个批次可能比其他批次短。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Padding the last batch
+## 填充最后一个批次
 
-Use the `fill_with` parameter to pad the last batch so all batches have the same number of items.
+使用 `fill_with` 参数来填充最后一个批次，使所有批次具有相同数量的条目。
 
 {% example %}
 template: '{{ [1, 2, 3, 4, 5] | batch(3, "N/A") | list }}'
@@ -68,19 +68,19 @@ type: list
 output: '[[1, 2, 3], [4, 5, "N/A"]]'
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Returns a generator, so add [`| list`](/template-functions/list/) before using it with [`length`](/template-functions/length/) or iterating twice.
-- Without `fill_with`, the last batch can be smaller than the requested size.
-- The batch size must be a positive integer. Passing zero raises an error.
+- 返回一个生成器，因此在将其与 [`length`](/template-functions/length/) 一起使用或迭代两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 如果不使用 `fill_with`，最后一个批次可能小于请求的大小。
+- 批次大小必须是正整数。传入零会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display entities in rows
+### 按行显示实体
 
-Split a list of entity states into rows of three for a formatted display.
+将实体状态列表拆分为每行三个，以便进行格式化显示。
 
 {% example %}
 template: |
@@ -95,9 +95,9 @@ output: |
   Row 2: light.porch, light.garage
 {% endexample %}
 
-### Process devices in chunks
+### 分块处理设备
 
-Iterate through a large list of items in manageable batches.
+以可管理的批次遍历一个大型的条目列表。
 
 {% example %}
 template: |

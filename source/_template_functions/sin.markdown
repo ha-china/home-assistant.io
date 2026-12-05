@@ -1,7 +1,7 @@
 ---
-title: "Sine: sin"
+title: "正弦：sin"
 function_name: "sin"
-description: "Returns the sine of a value given in radians."
+description: "返回以弧度表示的值的正弦。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - atan2
 ---
 
-The `sin` template function returns the sine of a value given in radians. It wraps Python's `math.sin`, so the input is expected to be an angle measured in radians rather than degrees.
+`sin` 模板函数返回以弧度表示的值的正弦。它封装了 Python 的 `math.sin`，因此输入应为以弧度（而非角度）度量的角度。
 
-This is helpful when you need to create smooth cyclic animations, compute positional offsets for {% term automations %}, or perform trigonometric calculations based on {% term sensor %} data such as wind direction or solar elevation.
+当您需要创建平滑的循环动画、为{% term automations %}计算位置偏移，或基于{% term sensor %}数据（如风向或太阳高度角）进行三角函数计算时，这会非常有用。
 
 {% include template_functions/usage.md %}
 
@@ -44,26 +44,26 @@ sin(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The angle in radians to calculate the sine of. Must be numeric.
+    要计算正弦的角度，以弧度表示。必须为数值。
   required: true
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is not numeric. If you leave out `default` and the calculation fails, `sin` raises an error and the template fails.
+    计算失败时返回的值，例如 `0`。例如，当输入不是数值时计算会失败。如果省略 `default` 且计算失败，`sin` 将引发错误并导致模板失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input value might not be numeric, provide a default to avoid errors. This keeps your {% term template %} from breaking when a sensor is temporarily unavailable.
+如果输入值可能不是数值，请提供默认值以避免错误。这样可以在传感器暂时不可用时防止您的{% term template %}出错。
 
 {% example %}
 template: |
@@ -72,18 +72,18 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- The input must be in radians, not degrees. Multiply by `pi / 180` to convert degrees to radians.
-- Due to floating-point precision, `sin(pi)` returns a very small number instead of exactly zero.
+- 输入必须是弧度，而不是角度。将角度乘以 `pi / 180` 即可转换为弧度。
+- 由于浮点数精度问题，`sin(pi)` 返回的是一个极小的数值，而不是精确的零。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Sine of a known angle
+### 已知角度的正弦
 
-Calculate the sine of 90 degrees by first converting to radians.
+先将角度转换为弧度，再计算 90 度的正弦。
 
 {% example %}
 template: |

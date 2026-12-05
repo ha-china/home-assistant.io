@@ -1,7 +1,7 @@
 ---
-title: "Center text in a field: center"
+title: "在字段中居中文本：center"
 function_name: "center"
-description: "Centers a string in a field of a given width, padding with spaces."
+description: "将字符串在给定宽度的字段中居中，并用空格填充。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - truncate
 ---
 
-The `center` filter centers a string within a field of a specified width by padding it with spaces on both sides. If the string is already longer than the given width, it is returned unchanged.
-This can be useful when you need to align text for fixed-width displays or when building formatted text output. For example, you might want to center a title in a notification or format text for a display that expects a fixed number of characters.
+`center` 过滤器通过在字符串两侧填充空格，将字符串居中于指定宽度的字段中。如果字符串的长度已经超过给定宽度，则原样返回。
+当你需要为固定宽度显示对齐文本，或构建格式化文本输出时，这会很有用。例如，你可能希望在通知中居中显示标题，或为期望固定字符数的显示格式化文本。
 
 {% include template_functions/usage.md %}
 
@@ -33,37 +33,37 @@ center(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to center within the field.
+    要在字段中居中的字符串。
   required: true
   type: string
 width:
   description: >
-    The total width of the field. The string is padded with spaces on both sides to fill this width. Defaults to `80`.
+    字段的总宽度。字符串两侧会用空格填充以填满此宽度。默认为 `80`。
   required: false
   default: "80"
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- The default width is 80 characters, not the length of the input.
-- If the string is already as long or longer than the width, it is returned unchanged with no padding or truncation.
-- When the remaining space is odd, one extra space is added on the right side.
+- 默认宽度为 80 个字符，而不是输入字符串的长度。
+- 如果字符串长度已经等于或大于宽度，则原样返回，不进行填充或截断。
+- 当剩余空间为奇数时，会在右侧额外添加一个空格。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Center a heading in formatted text
+### 在格式化文本中居中标题
 
-Create a centered heading within a block of formatted text for a notification.
+在用于通知的格式化文本块中创建居中的标题。
 
 {% example %}
 template: '{{ "hello" | center(20) }}'

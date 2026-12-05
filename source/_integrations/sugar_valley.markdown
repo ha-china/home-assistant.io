@@ -1,6 +1,6 @@
 ---
 title: Sugar Valley
-description: Connect and control your Sugar Valley pool controllers using the NeoPool integration
+description: 使用 NeoPool 集成连接并控制您的 Sugar Valley 泳池控制器
 ha_domain: sugar_valley
 ha_integration_type: virtual
 ha_supporting_domain: neopool

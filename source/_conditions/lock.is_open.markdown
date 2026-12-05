@@ -1,41 +1,41 @@
 ---
-title: "Lock is open"
+title: "锁已打开"
 condition: lock.is_open
 domain: lock
-description: "Tests if one or more locks are open."
+description: "测试一个或多个锁是否处于打开状态。"
 related_conditions:
   - lock.is_locked
 ---
 
-The **Lock is open** condition helps you check whether a lock is no longer secured and has released its latch, so the door can be pushed open without turning the handle. A lock reaches this state through the [Open lock](/actions/lock.open/) action on locks that support it. Use it when an automation should continue only while the lock is in the open state.
+**锁已打开**条件可帮助您检查锁是否已不再锁闭并弹出了锁舌，从而无需转动把手即可推开门。锁通过[打开锁](/actions/lock.open/)动作进入此状态（仅限支持该动作的锁）。当自动化应仅在锁处于打开状态时才继续执行时，可使用此条件。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Lock is open**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay open before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 在该目标显示的条件中，选择**锁已打开**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制针对多个锁时检查的行为方式。
+7. 在**至少持续**下，设置锁必须保持打开多长时间条件才通过。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple locks are targeted, controls how results combine. Pick **Any** to pass if at least one targeted lock is open, or **All** to pass only when every targeted lock is open.
+  description: 当针对多个锁时，控制结果的组合方式。选择**任意**表示只要至少一个目标锁处于打开状态即通过，或选择**全部**表示只有所有目标锁都处于打开状态才通过。
   required: false
 For at least:
-  description: How long the lock must stay open before the condition passes.
+  description: 锁必须保持打开多长时间条件才通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lock.is_open`. A basic example looks like this:
+在 YAML 中，此条件写作 `lock.is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,22 +44,21 @@ condition: |
     entity_id: lock.front_door
 {% endexample %}
 
-This passes when `lock.front_door` is currently open.
+当 `lock.front_door` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当针对多个锁时，控制结果的组合方式。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the lock must stay open before the condition passes. Accepts a
-    duration like `00:01:00` for one minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持打开多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,29 +68,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="locks" %}
-- Only locks that support the [Open lock](/actions/lock.open/) action can reach the open state. On other locks, this condition never passes.
-- To check for the secured state instead, use [Lock is locked](/conditions/lock.is_locked/).
+- 只有支持[打开锁](/actions/lock.open/)动作的锁才能进入打开状态。对于其他锁，此条件永远不会通过。
+- 若要检查锁闭状态，请使用[锁已锁闭](/conditions/lock.is_locked/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: keep the hallway light on while the front door lock is open
+### 自动化：前门锁处于打开状态时保持走廊灯亮起
 
-If the front door lock stays open while you carry things inside, it helps to keep the hallway lit. This automation checks every minute and turns the light on while the lock remains in the open state.
+如果您搬东西进屋时前门锁一直处于打开状态，保持走廊灯亮会很有帮助。此自动化每分钟检查一次，并在锁保持打开状态期间打开灯。
 
-- **Trigger**: Time pattern: Every 1 minute
-- **Condition**: Lock is open
-- **Target**: Front door lock
-- **Condition passes if**: Any
-- **For at least**: 00:00:10
-- **Action**: Turn on light
-  - **Target**: Hallway light
+- **触发器**：时间模式：每 1 分钟
+- **条件**：锁已打开
+- **目标**：前门锁
+- **条件通过条件**：任意
+- **至少持续**：00:00:10
+- **动作**：打开灯
+  - **目标**：走廊灯
 
-{% details "YAML example for keeping a light on while the lock is open" %}
+{% details "锁处于打开状态时保持灯亮起的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -114,19 +113,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder if any patio door lock stays open
+### 自动化：任一露台门锁保持打开状态时发送提醒
 
-If you want a simple reminder before bed, check whether any patio lock is still open. This automation runs at night and sends a message if any targeted patio lock has stayed in the open state for 2 minutes.
+如果您想在睡前收到一个简单的提醒，可以检查是否有露台锁仍处于打开状态。此自动化在夜间运行，如果任一目标露台锁保持打开状态达 2 分钟，则发送一条消息。
 
-- **Trigger**: Time: 22:30
-- **Condition**: Lock is open
-  - **Target**: Patio door locks (by label)
-  - **Condition passes if**: Any
-  - **For at least**: 00:02:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：22:30
+- **条件**：锁已打开
+  - **目标**：露台门锁（按标签）
+  - **条件通过条件**：任意
+  - **至少持续**：00:02:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a patio lock reminder" %}
+{% details "露台锁提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

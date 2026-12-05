@@ -1,40 +1,40 @@
 ---
-description: Instructions on how to use Stookwijzer data within Home Assistant
+description: 在 Home Assistant 中使用 Stookwijzer 数据的说明
 ha_release: 2023.2
 ha_domain: stookwijzer
 ---
 
-The **Stookwijzer** {% term integration %} queries the [Atlas Leefomgeving Stookwijzer](https://www.atlasleefomgeving.nl/stookwijzer) API for windspeed and air quality index. Based on these values, Stookwijzer advises people not to burn pallets or wood or use barbecues. This can help prevent health issues for people in the area.
+**Stookwijzer** {% term integration %} 集成会查询 [Atlas Leefomgeving Stookwijzer](https://www.atlasleefomgeving.nl/stookwijzer) API 以获取风速和空气质量指数。基于这些数值，Stookwijzer 会建议人们不要燃烧托盘或木柴，或使用烧烤架。这有助于防止该地区的人们出现健康问题。
 
-The state can provide three different levels of recommendations:
+状态可以提供三种不同级别的建议：
 
-- **Code Yellow**: Please note: burning wood causes discomfort and air pollution.
-- **Code Orange**: It is recommended not to burn wood now.
-- **Code Red**: Do not burn wood now.
+- **黄色预警（Code Yellow）**：请注意：燃烧木柴会造成不适和空气污染。
+- **橙色预警（Code Orange）**：建议现在不要燃烧木柴。
+- **红色预警（Code Red）**：现在不要燃烧木柴。
 
-Additionally, various sensor entities are provided:
+此外，还提供多种传感器实体：
 
-- **Windspeed**: Sensor containing the current windspeed at the selected location.
-- **Air Quality Index**: Sensor containing the air quality index at the selected location.
+- **风速（Windspeed）**：包含所选位置当前风速的传感器。
+- **空气质量指数（Air Quality Index）**：包含所选位置空气质量指数的传感器。
 
-The integration also provides an image entity:
+该集成还提供一个图像实体：
 
-- **Map**: A map showing the current Stookwijzer advice areas around the selected location, with a legend of the advice codes. This entity is disabled by default.
+- **地图（Map）**：显示所选位置周围当前 Stookwijzer 建议区域的地图，并带有建议代码图例。此实体默认处于禁用状态。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Location:
-  description: "The location you want the Stookwijzer information for. Select it on the map. It defaults to your Home Assistant home location."
+  description: "您想要获取 Stookwijzer 信息的位置。在地图上选择它。默认为您 Home Assistant 的家庭位置。"
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-{% details "Example template sensor using get_forecast" %}
+{% details "使用 get_forecast 的模板传感器示例" %}
 
-Example template sensors containing the Stookwijzer forecast for 6 and 12 hours from now.
+包含从现在起 6 小时和 12 小时 Stookwijzer 预报的模板传感器示例。
 
 ```yaml
 template:
@@ -63,12 +63,12 @@ template:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Stookwijzer API once an hour. The **Get forecast** action fetches the forecast from the API each time it runs.
+该集成每小时{% term polling 轮询 %}一次 Stookwijzer API。**获取预报（Get forecast）**动作在每次运行时都会从 API 获取预报。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

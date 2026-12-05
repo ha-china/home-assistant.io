@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate your Nightscout CGM data into Home Assistant.
+description: 有关如何将您的 Nightscout CGM 数据集成到 Home Assistant 的说明。
 ha_release: 0.115
 ha_domain: nightscout
 ---
 
-The **Nightscout** {% term integration %} allows you to view your CGM data from [Nightscout](https://nightscout.github.io/) in Home Assistant.
+**Nightscout** {% term integration %} 集成（integration）允许您在 Home Assistant 中查看来自 [Nightscout](https://nightscout.github.io/) 的 CGM 数据。
 
 {% include integrations/config_flow.md %}
 
-If your Nightscout instance requires authentication for API access, you are also required to input the API Key in the configuration form.
+如果您的 Nightscout 实例需要身份验证才能访问 API，您还需要在配置表单中输入 API 密钥。
 
-### Sensor
+### 传感器
 
-If you have a sensor session running, and you have enabled the Nightscout integration, you should see a `sensor.blood_glucose` entity.
+如果您有一个正在运行的传感器会话，并且已启用 Nightscout 集成，您应该会看到一个 `sensor.blood_glucose` 实体（entity）。
 
-The icon changes to indicate the direction or trend, of the glucose readings.
-The state is the last reading from Nightscout, and you can see other information about the reading in the sensor's attributes.
+图标会发生变化，以指示血糖读数的方向或趋势。
+状态（state）是来自 Nightscout 的最新读数，您可以在传感器的属性中查看有关该读数的其他信息。
 
-### Glucose threshold sensors
+### 血糖阈值传感器
 
-If your Nightscout server reports its configured glucose thresholds, the integration also creates the following diagnostic sensors:
+如果您的 Nightscout 服务器报告其配置的血糖阈值，该集成还会创建以下诊断传感器：
 
-- **Urgent high threshold**: The `BG_HIGH` setting of your Nightscout site.
-- **Target range top**: The `BG_TARGET_TOP` setting of your Nightscout site.
-- **Target range bottom**: The `BG_TARGET_BOTTOM` setting of your Nightscout site.
-- **Urgent low threshold**: The `BG_LOW` setting of your Nightscout site.
+- **紧急高值阈值**：您的 Nightscout 站点的 `BG_HIGH` 设置。
+- **目标范围上限**：您的 Nightscout 站点的 `BG_TARGET_TOP` 设置。
+- **目标范围下限**：您的 Nightscout 站点的 `BG_TARGET_BOTTOM` 设置。
+- **紧急低值阈值**：您的 Nightscout 站点的 `BG_LOW` 设置。
 
-Nightscout always reports these thresholds in mg/dL, even if your site displays mmol/L. You can change the unit of measurement in the entity settings.
+Nightscout 始终以 mg/dL 报告这些阈值，即使您的站点显示的是 mmol/L。您可以在实体设置中更改测量单位。
 
-### Data updates
+### 数据更新
 
-The integration fetches the latest glucose reading from Nightscout every minute. The server status, including the glucose thresholds, is refreshed every hour.
+该集成每分钟从 Nightscout 获取最新的血糖读数。服务器状态（包括血糖阈值）每小时刷新一次。
 
-### Example automation
+### 自动化示例
 
 ```yaml
 - alias: "overnight_low_kitchen_lights"

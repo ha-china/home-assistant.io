@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to integrate ThermoPro devices into Home Assistant.
+description: 将 ThermoPro 设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: thermopro
 ---
 
-Integrates [ThermoPro](https://buythermopro.com/) devices into Home Assistant.
+将 [ThermoPro](https://buythermopro.com/) 设备集成到 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
-- [TP357 Bluetooth Indoor Thermometer Hygrometer](https://buythermopro.com/products/tp357-bluetooth-hygrometer-thermometer)
-- [TP358 Bluetooth Indoor Thermometer Hygrometer](https://buythermopro.com/products/tp358-bluetooth-indoor-thermometer-hygrometer)
-- [TP359 Bluetooth Indoor Thermometer Hygrometer](https://buythermopro.com/products/tp359-bluetooth-indoor-hygrometer-thermometer)
-- [TP393 Bluetooth Indoor Thermometer Hygrometer](https://device.report/manual/3622300)
-- [TP960 TempSpike Bluetooth Meat Thermometer](https://buythermopro.com/products/tp960-tempspike-bluetooth-meat-thermometer)
-- [TP962 Twin TempSpike Bluetooth Meat Thermometer](https://buythermopro.com/products/tp962-twin-tempspike-bluetooth-meat-thermometer)
-- [TP970 TempSpike Plus Bluetooth Meat Thermometer](https://buythermopro.com/products/tp970-tempspike-plus-bluetooth-meat-thermometer)
+- [TP357 蓝牙室内温湿度计](https://buythermopro.com/products/tp357-bluetooth-hygrometer-thermometer)
+- [TP358 蓝牙室内温湿度计](https://buythermopro.com/products/tp358-bluetooth-indoor-thermometer-hygrometer)
+- [TP359 蓝牙室内温湿度计](https://buythermopro.com/products/tp359-bluetooth-indoor-hygrometer-thermometer)
+- [TP393 蓝牙室内温湿度计](https://device.report/manual/3622300)
+- [TP960 TempSpike 蓝牙肉类温度计](https://buythermopro.com/products/tp960-tempspike-bluetooth-meat-thermometer)
+- [TP962 Twin TempSpike 蓝牙肉类温度计](https://buythermopro.com/products/tp962-twin-tempspike-bluetooth-meat-thermometer)
+- [TP970 TempSpike Plus 蓝牙肉类温度计](https://buythermopro.com/products/tp970-tempspike-plus-bluetooth-meat-thermometer)
 
-The ThermoPro integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，ThermoPro 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}
 
-## Buttons
+## 按钮
 
-These {% term actions %} allow one to set the time on supported devices (TP358, TP393) via Home Assistant.
+这些{% term actions %}允许通过 Home Assistant 为支持的设备（TP358、TP393）设置时间。
 
-### Button `Set Date&Time`
+### 按钮 `Set Date&Time`
 
-Sets the date & time on target devices to the system time in 24-hour notation.
-The device is capable of showing 12-hour notation (AM/PM) but setting this is currently not implemented.
+将目标设备的日期和时间设置为系统时间，采用 24 小时制。
+该设备能够显示 12 小时制（上午/下午），但目前尚未实现此设置。
 
-For example, the following automation sets the datetime of the thermometer each day.
+例如，以下自动化每天设置一次温度计的日期时间。
 
 ```yaml
 mode: single

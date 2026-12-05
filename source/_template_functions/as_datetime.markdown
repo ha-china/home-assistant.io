@@ -1,7 +1,7 @@
 ---
-title: "Convert to datetime: as_datetime"
+title: "转换为日期时间：as_datetime"
 function_name: "as_datetime"
-description: "Converts a string or timestamp to a datetime object."
+description: "将字符串或时间戳转换为日期时间对象。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - now
 ---
 
-The `as_datetime` template function converts a date/time string or a UNIX timestamp into a {% term datetime %} object. Give it an ISO 8601 formatted string like "2024-03-15T14:30:00" or a numeric timestamp, and it returns a proper datetime you can work with in your templates.
+`as_datetime` 模板函数将日期/时间字符串或 UNIX 时间戳转换为 {% term datetime %} 对象。给它一个 ISO 8601 格式的字符串（如 "2024-03-15T14:30:00"）或一个数值时间戳，它会返回一个可在模板中使用的正确日期时间。
 
-Many {% term sensors %} and {% term integrations %} provide dates and times as plain text strings or UNIX timestamps. To compare those values with [`now`](/template-functions/now/), calculate time differences, or format them for display, you first need to turn them into datetime objects. `as_datetime` handles this conversion for you. It accepts ISO 8601 formatted strings (the most common format in Home Assistant) as well as numeric UNIX timestamps.
+许多 {% term sensors %} 和 {% term integrations %} 会将日期和时间以纯文本字符串或 UNIX 时间戳的形式提供。要将这些值与 [`now`](/template-functions/now/) 比较、计算时间差或格式化以便显示，你需要先将它们转换为日期时间对象。`as_datetime` 会为你处理此转换。它接受 ISO 8601 格式的字符串（Home Assistant 中最常见的格式）以及数值型 UNIX 时间戳。
 
 {% include template_functions/usage.md %}
 
@@ -44,26 +44,26 @@ as_datetime(
 ) -> datetime | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a datetime. Can be an ISO 8601 formatted string or a numeric UNIX timestamp.
+    要转换为日期时间的值。可以是 ISO 8601 格式的字符串或数值型 UNIX 时间戳。
   required: true
   type: [string, float]
 default:
   description: >
-    The value to return if the conversion fails, such as `"unknown"`. If you leave out `default` and the input is invalid text, `as_datetime` returns `None`. For other invalid input, `as_datetime` raises an error and the template fails.
+    转换失败时要返回的值，例如 `"unknown"`。如果省略 `default` 且输入为无效文本，`as_datetime` 会返回 `None`。对于其他无效输入，`as_datetime` 会引发错误，模板会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Converting from a UNIX timestamp
+## 从 UNIX 时间戳转换
 
-You can also convert a numeric UNIX timestamp (seconds since January 1, 1970) into a datetime object.
+你也可以将数值型 UNIX 时间戳（自 1970 年 1 月 1 日以来的秒数）转换为日期时间对象。
 
 {% example %}
 template: '{{ as_datetime(1710510600) }}'
@@ -71,9 +71,9 @@ type: datetime
 output: "2024-03-15 13:50:00+00:00"
 {% endexample %}
 
-## Using a default value
+## 使用默认值
 
-If the input string might be invalid, provide a default value to use instead of `None`.
+如果输入字符串可能无效，请提供一个默认值以替代 `None`。
 
 {% example %}
 template: '{{ as_datetime("not a date", default="unknown") }}'
@@ -81,19 +81,19 @@ type: string
 output: "unknown"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- A string without a time zone gives a datetime without a time zone. To compare it with [`now`](/template-functions/now/), add `| as_local` to treat it as local time. Strings with an offset or `Z` suffix keep their time zone.
-- UNIX timestamps are interpreted in UTC, so chain with [`as_local`](/template-functions/as_local/) if you need local time.
-- Without a default, invalid text returns `None`. Other invalid input, such as a list, raises an error.
+- 不带时区的字符串会生成不带时区的日期时间。要将其与 [`now`](/template-functions/now/) 比较，请添加 `| as_local` 将其视为本地时间。带偏移量或 `Z` 后缀的字符串会保留其时区。
+- UNIX 时间戳按 UTC 解释，因此如果需要本地时间，请与 [`as_local`](/template-functions/as_local/) 串联。
+- 未提供默认值时，无效文本会返回 `None`。其他无效输入（例如列表）会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Convert a sensor value to a datetime
+### 将传感器值转换为日期时间
 
-Many sensors store dates as strings. Convert them to datetime objects to perform comparisons or calculations.
+许多传感器将日期存储为字符串。将其转换为日期时间对象以进行比较或计算。
 
 {% example %}
 template: '{{ as_datetime(states("sensor.next_appointment")) }}'
@@ -101,9 +101,9 @@ type: datetime
 output: "2024-03-15 14:30:00+01:00"
 {% endexample %}
 
-### Calculate time until a future event
+### 计算距离未来事件的时间
 
-Convert a date string from a sensor and calculate how many hours remain until that event.
+转换来自传感器的日期字符串，并计算距离该事件还有多少小时。
 
 {% example %}
 template: |
@@ -113,9 +113,9 @@ type: float
 output: "3.5"
 {% endexample %}
 
-### Chain with as_local
+### 与 as_local 串联
 
-Convert a UTC datetime string to your local time zone by chaining `as_datetime` with [`as_local`](/template-functions/as_local/).
+通过将 `as_datetime` 与 [`as_local`](/template-functions/as_local/) 串联，将 UTC 日期时间字符串转换为你的本地时区。
 
 {% example %}
 template: '{{ as_datetime("2024-03-15T13:30:00+00:00") | as_local }}'

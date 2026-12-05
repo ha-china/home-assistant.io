@@ -1,39 +1,39 @@
 ---
-title: "Select sound output"
+title: "选择声音输出"
 action: webostv.select_sound_output
 domain: webostv
 response: optional
-description: "Changes the active sound output of an LG webOS TV."
+description: "更改 LG webOS 电视的当前声音输出。"
 related_actions:
   - webostv.button
   - webostv.command
 ---
 
-Use this action to change the active sound output of your LG webOS TV. This is handy when you want to switch where the audio plays, for example from the built-in TV speakers to a connected soundbar.
+使用此动作来更改 LG webOS 电视的当前声音输出。当您想切换音频播放的位置时，例如从电视内置扬声器切换到已连接的回音壁，这个功能非常实用。
 
 {% include actions/ui_header.md %}
 
-To change the sound output from an automation or a script:
+要在自动化或脚本中更改声音输出：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LG webOS TV: Select sound output**.
-6. In **Entity**, select the TV you want to control.
-7. Set the **Sound output** you want to switch to.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LG webOS TV: Select sound output**。
+6. 在 **Entity** 中，选择您想要控制的电视。
+7. 设置您想要切换到的 **Sound output**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Sound output:
-  description: The name of the sound output to switch to, for example tv_speaker or external_speaker.
+  description: 要切换到的声音输出的名称，例如 tv_speaker 或 external_speaker。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `webostv.select_sound_output`. A basic example looks like this:
+在 YAML 中，此动作写作 `webostv.select_sound_output`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,29 +44,29 @@ action: |
     sound_output: "external_speaker"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 sound_output:
-  description: The name of the sound output to switch to, for example tv_speaker or external_speaker.
+  description: 要切换到的声音输出的名称，例如 tv_speaker 或 external_speaker。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" entity_type="LG webOS TV" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one TV. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在界面中，此动作使用 **Entity** 字段而不是目标。在那里，您可以选择一台电视。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Edit in YAML**。
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains the raw response from the TV, confirming the change. The exact fields depend on your TV.
+响应包含来自电视的原始响应，用于确认更改。具体字段取决于您的电视。
 
-## Good to know
+## 温馨提示
 
-- The available sound outputs depend on your TV and what is connected to it. Common values are `tv_speaker`, `external_speaker`, `external_optical`, `external_arc`, and `headphone`.
-- You can see the current sound output in the state attributes of the media player entity, under `sound_output`.
+- 可用的声音输出取决于您的电视及其连接的设备。常见值包括 `tv_speaker`、`external_speaker`、`external_optical`、`external_arc` 和 `headphone`。
+- 您可以在媒体播放器实体的状态属性中查看当前的声音输出，位于 `sound_output` 下。
 
 {% include actions/stuck.md %}
 

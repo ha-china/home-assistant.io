@@ -1,15 +1,15 @@
 ---
-title: "Sulphur dioxide level crossed threshold"
+title: "二氧化硫水平越过阈值"
 trigger: air_quality.so2_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more sulphur dioxide levels cross a threshold."
+description: "当一个或多个二氧化硫水平越过阈值时触发。"
 related_triggers:
   - air_quality.so2_changed
 ---
 
-The **Sulphur dioxide level crossed threshold** trigger fires when the sulphur dioxide (SO2) reading on one or more air quality sensors crosses a specific level. Sulphur dioxide is a sharp-smelling gas produced by burning fossil fuels that contain sulphur, volcanic activity, and some industrial processes. The WHO recommends keeping 24-hour SO2 exposure below 40 micrograms per cubic meter, because elevated levels irritate the respiratory system and worsen conditions like asthma.
+**二氧化硫水平越过阈值**触发器（trigger）在一个或多个空气质量传感器的二氧化硫（SO2）读数越过特定水平时触发。二氧化硫是一种气味刺鼻的气体，由燃烧含硫化石燃料、火山活动以及某些工业过程产生。世界卫生组织（WHO）建议将 24 小时 SO2 暴露量保持在每立方米 40 微克以下，因为浓度升高会刺激呼吸系统并加重哮喘等疾病。
 
-If you live near industrial areas or in a region with volcanic activity, this trigger is especially valuable. Have your smart windows close automatically the moment outdoor SO2 crosses your safety limit, or get an alert on your phone so you know to stay indoors until the air clears. Your home reacts to changing conditions in real time, keeping irritating fumes outside where they belong.
+如果您住在工业区附近或火山活动活跃的地区，此触发器尤其有价值。让您的智能窗户在室外 SO2 越过安全限值的那一刻自动关闭，或者在手机上收到提醒，以便您知道在空气好转之前待在室内。您的家会实时应对不断变化的环境，把刺激性气体挡在门外。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ If you live near industrial areas or in a region with volcanic activity, this tr
    unit_label="concentration unit"
    unit_options="ppb or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ If you live near industrial areas or in a region with volcanic activity, this tr
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.so2_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.so2_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "μg/m³"
 {% endexample %}
 
-This fires when the outdoor SO2 sensor reading rises above 40 μg/m³.
+当室外 SO2 传感器读数升至 40 μg/m³ 以上时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -64,25 +64,25 @@ This fires when the outdoor SO2 sensor reading rises above 40 μg/m³.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好须知
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- The WHO guideline for 24-hour SO2 exposure is 40 μg/m³. If you live near industrial areas or in regions with volcanic activity, a threshold around that value is a good starting point.
-- Pair this trigger with [Sulphur dioxide level changed](/triggers/air_quality.so2_changed/) if you want to react to every change of the level instead.
+- 阈值类型决定方向。选择**高于**时，水平升至阈值以上时触发。选择**低于**时，水平降至阈值以下时触发。
+- WHO 关于 24 小时 SO2 暴露的指导值为 40 μg/m³。如果您住在工业区附近或火山活动活跃的地区，以该值附近的阈值作为起点是不错的选择。
+- 如果您想对水平的每一次变化都做出反应，可以将此触发器与[二氧化硫水平变化](/triggers/air_quality.so2_changed/)搭配使用。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: seal the house when industrial or volcanic SO2 spikes
+### 自动化：工业或火山 SO2 飙升时封闭房屋
 
-If you live downwind of a factory or in a volcanic region, SO2 levels change fast. This automation closes your smart windows the moment outdoor SO2 rises above 40 μg/m³, keeping that sharp, irritating gas out of the house so your family breathes easy.
+如果您住在工厂下风向或火山地区，SO2 水平变化很快。此自动化会在室外 SO2 升至 40 μg/m³ 以上时立即关闭您的智能窗户，把那种刺鼻的刺激性气体挡在屋外，让您的家人呼吸顺畅。
 
-- **Trigger**: Sulphur dioxide level crossed threshold
-  - **Target**: Outdoor SO2 sensor
-  - **Threshold type**: Above 40 μg/m³
-  - **Trigger when**: Each
-- **Action**: Close cover (windows)
+- **触发器**：二氧化硫水平越过阈值
+  - **目标**：室外 SO2 传感器
+  - **阈值类型**：高于 40 μg/m³
+  - **触发时机**：每次
+- **动作**：关闭窗帘（窗户）
 
 {% details "YAML example for closing windows on high SO2" %}
 

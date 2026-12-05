@@ -1,7 +1,7 @@
 ---
-title: "Test if string: string"
+title: "测试是否为字符串：string"
 function_name: "string"
-description: "Tests whether a value is a string type."
+description: "测试一个值是否为字符串类型。"
 available_as:
   - test
 category: type
@@ -16,9 +16,9 @@ related_functions:
   - float_test
 ---
 
-The [`string`](/template-functions/string/) test checks whether a value is a string. It returns `true` if the value is of string type and `false` for any other type, including numbers and booleans.
+[`string`](/template-functions/string/) 测试用于检查一个值是否为字符串。如果该值是字符串类型，则返回 `true`；对于任何其他类型（包括数字和布尔值），则返回 `false`。
 
-In Home Assistant, {% term entity %} states are always strings, but attributes can be various types including numbers, booleans, and lists. This test is useful when you need to verify that a value is a string before performing string operations like splitting, replacing, or pattern matching.
+在 Home Assistant 中，{% term entity %} 的状态始终是字符串，但属性可以是多种类型，包括数字、布尔值和列表。当你需要在执行拆分、替换或模式匹配等字符串操作之前验证某个值是否为字符串时，此测试非常有用。
 
 {% include template_functions/usage.md %}
 
@@ -39,30 +39,30 @@ string(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+此测试可以接受以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is of string type.
+    要测试的值。如果该值是字符串类型，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- A numeric-looking string such as `"42"` still passes this test. The test looks at the type, not the content.
-- All entity states are strings in Home Assistant, so this test is most useful for attributes or values built inside a template.
+- 形似数字的字符串（例如 `"42"`）仍然会通过此测试。此测试检查的是类型，而不是内容。
+- 在 Home Assistant 中，所有实体状态都是字符串，因此此测试最适用于属性或在模板中构建的值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distinguish strings from numbers
+### 区分字符串和数字
 
-Check whether a value is a string or a numeric type.
+检查一个值是字符串还是数字类型。
 
 {% example %}
 template: |
@@ -76,9 +76,9 @@ output: |
   true
 {% endexample %}
 
-### Conditionally process based on type
+### 根据类型进行条件处理
 
-Handle an attribute differently depending on whether it is a string or another type.
+根据属性是字符串还是其他类型，以不同的方式处理它。
 
 {% example %}
 template: |

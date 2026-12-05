@@ -1,9 +1,9 @@
 ---
-description: Instructions on how to use public transit data from Nextbus in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 NextBus 公共交通数据的说明。
 ha_release: 0.93
 ha_domain: nextbus
 ---
 
-The **NextBus** {% term integration %} will give you the next departure time and associated data from your public transit station/stop. The data comes from [Umo](https://rider.umoiq.com), which provides real-time transit data for several transit authorities.
+**NextBus** {% term integration %} 将为您提供公共交通车站/站点的下一班发车时间及相关数据。数据来自 [Umo](https://rider.umoiq.com)，它为多个交通管理机构提供实时公共交通数据。
 
 {% include integrations/config_flow.md %}

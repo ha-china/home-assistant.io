@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate iTunes into Home Assistant.
+description: 将 iTunes 集成到 Home Assistant 的说明。
 ha_release: 0.7.3
 ha_domain: itunes
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Apple iTunes** {% term integration %} allows you to control [iTunes](https://apple.com/itunes/) from Home Assistant. It uses a 3rd party server that you run on your Mac called [itunes-api](https://github.com/maddox/itunes-api). Play, pause or skip songs remotely on iTunes running on your Mac.
+**Apple iTunes** {% term integration %} 允许您从 Home Assistant 控制 [iTunes](https://apple.com/itunes/)。它使用一个您在 Mac 上运行的第三方服务器，名为 [itunes-api](https://github.com/maddox/itunes-api)。可以远程播放、暂停或跳过 Mac 上运行的 iTunes 中的歌曲。
 
-In addition to controlling iTunes, your available AirPlay endpoints will be added as media players as well. You can then individually address them and turn them on, turn them off or adjust their volume.
+除了控制 iTunes 之外，您可用的 AirPlay 端点也将被添加为媒体播放器。然后您可以单独对它们进行寻址，打开、关闭它们或调整其音量。
 
-## Configuration
+## 配置
 
-To add iTunes to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 iTunes 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,11 +25,11 @@ media_player:
 
 {% configuration %}
 host:
-  description: The IP of the itunes-api API, e.g., 192.168.1.50.
+  description: itunes-api API 的 IP 地址，例如 192.168.1.50。
   required: true
   type: string
 port:
-  description: The port where itunes-api is accessible, e.g., 8181.
+  description: itunes-api 可访问的端口，例如 8181。
   required: false
   default: 8181
   type: integer

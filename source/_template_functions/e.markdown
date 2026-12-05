@@ -1,7 +1,7 @@
 ---
-title: "Euler's number: e"
+title: "欧拉数：e"
 function_name: "e"
-description: "The mathematical constant e (Euler's number), approximately 2.71828."
+description: "数学常数 e（欧拉数），约等于 2.71828。"
 available_as:
   - function
 category: math
@@ -14,9 +14,9 @@ related_functions:
   - log
 ---
 
-The `e` template constant provides the mathematical constant e (Euler's number), approximately 2.71828. This is the base of the natural logarithm and appears throughout mathematics and science.
+`e` 模板常量提供数学常数 e（欧拉数），约等于 2.71828。它是自然对数的底数，在数学和科学中随处可见。
 
-This is useful as the base for natural logarithm and exponential calculations in your {% term templates %}. For example, you might use it with the [`log`](/template-functions/log/) function for natural logarithm calculations, or in exponential growth and decay formulas applied to {% term sensor %} data.
+它可用作 {% term templates %} 中自然对数和指数运算的底数。例如，你可以将它与 [`log`](/template-functions/log/) 函数一起用于自然对数计算，或用于应用于 {% term sensor %} 数据的指数增长和衰减公式中。
 
 {% include template_functions/usage.md %}
 
@@ -26,18 +26,18 @@ type: float
 output: "2.718281828459045"
 {% endtemplate_function_usage %}
 
-## Good to know
+## 须知
 
-- This is a mathematical constant approximately equal to 2.71828.
-- Use it without parentheses. `e` is a value, not a function you call.
+- 这是一个约等于 2.71828 的数学常数。
+- 使用时无需加括号。`e` 是一个值，而不是需要调用的函数。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Natural logarithm verification
+### 验证自然对数
 
-Verify that the natural logarithm of `e` is 1.
+验证 `e` 的自然对数为 1。
 
 {% example %}
 template: |

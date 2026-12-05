@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate manual alarms into Home Assistant with MQTT support.
+description: 关于如何通过 MQTT 支持将手动报警集成到 Home Assistant 的说明。
 ha_release: '0.50'
 ha_domain: manual_mqtt
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **MQTT** {% term integration %} extends the [manual alarm](/integrations/manual) by adding support for MQTT control of the alarm by a remote device. It can be used to create external keypads which simply change the state of the manual alarm in Home Assistant.
+**MQTT** {% term integration %} 集成扩展了[手动报警](/integrations/manual)功能，增加了通过远程设备使用 MQTT 控制报警的支持。它可用于创建外部键盘，只需更改 Home Assistant 中手动报警的状态即可。
 
-It's essentially the opposite of the [MQTT Alarm Panel](/integrations/alarm_control_panel.mqtt/) which allows Home Assistant to observe an existing, fully-featured alarm where all of the alarm logic is embedded in that physical device.
+它本质上是 [MQTT 报警面板](/integrations/alarm_control_panel.mqtt/)的反向操作，后者允许 Home Assistant 观察一个现有的、功能齐全的报警系统，其中所有报警逻辑都嵌入在该物理设备中。
 
-The {% term integration %} will accept the following commands from your Alarm Panel via the `command_topic`:
+该 {% term integration %} 将通过 `command_topic` 接受来自报警面板的以下命令：
 
 - `DISARM`
 - `ARM_HOME`
@@ -20,7 +20,7 @@ The {% term integration %} will accept the following commands from your Alarm Pa
 - `ARM_VACATION`
 - `ARM_CUSTOM_BYPASS`
 
-When the state of the manual alarm changes, Home Assistant will publish one of the following states to the `state_topic`:
+当手动报警的状态发生变化时，Home Assistant 将向 `state_topic` 发布以下状态之一：
 
 - 'disarmed'
 - 'armed_home'
@@ -31,9 +31,9 @@ When the state of the manual alarm changes, Home Assistant will publish one of t
 - 'pending'
 - 'triggered'
 
-## Configuration
+## 配置
 
-To use your panel in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用报警面板，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -44,131 +44,131 @@ alarm_control_panel:
     command_topic: home/alarm/set
 ```
 
-The following configuration variables from the base manual alarm platform are available:
+以下来自基础手动报警平台的配置变量可用：
 
 {% configuration %}
 name:
-  description: The name of the alarm.
+  description: 报警的名称。
   required: false
   type: string
   default: HA Alarm
 code:
   description: >
-    If defined, specifies a code to enable or disable the alarm in the frontend.
-    This code is not required for MQTT interactions.
-    Only one of **code** and **code_template** can be specified.
+    如果定义，则指定在前端启用或禁用报警所需的代码。
+    MQTT 交互不需要此代码。
+    **code** 和 **code_template** 只能指定其中一个。
   required: exclusive
   type: string
 code_template:
   description: >
-    If defined, returns a code to enable or disable the alarm in the frontend; an empty string disables checking the code.
-    Inside the template, the variables **from_state** and **to_state** identify the current and desired state.
-    Only one of **code** and **code_template** can be specified.
+    如果定义，则返回在前端启用或禁用报警所需的代码；空字符串表示禁用代码检查。
+    在模板内部，变量 **from_state** 和 **to_state** 标识当前状态和期望状态。
+    **code** 和 **code_template** 只能指定其中一个。
   required: exclusive
   type: string
 code_arm_required:
   description: >
-   If true, the code is required to arm the alarm. If false, the code is not validated.
+   如果为 true，则布防报警需要代码。如果为 false，则不验证代码。
   required: false
   type: boolean
   default: true
 delay_time:
-  description: The time in seconds of delay added to the triggered state's **pending_time** before triggering the alarm.
+  description: 在触发报警之前，添加到触发状态的 **pending_time** 的延迟时间（秒）。
   required: false
   type: integer
   default: 0
 pending_time:
-  description: The time in seconds of the pending time before effecting a state change.
+  description: 在生效状态更改之前的等待时间（秒）。
   required: false
   type: integer
   default: 60
 trigger_time:
-  description: The time in seconds of the trigger time in which the alarm is firing.
+  description: 报警鸣响的触发时间（秒）。
   required: false
   type: integer
   default: 120
 disarm_after_trigger:
-  description: If true, the alarm will automatically disarm after it has been triggered instead of returning to the previous state.
+  description: 如果为 true，报警在触发后将自动撤防，而不是返回到之前的状态。
   required: false
   type: boolean
   default: false
 armed_home/armed_away/armed_night/armed_vacation/armed_custom_bypass/disarmed/triggered:
-  description: State specific settings
+  description: 特定于状态的设置
   required: false
   type: list
   keys:
     delay_time:
-      description: State specific setting for **delay_time** (all states except **triggered**).
+      description: **delay_time** 的特定于状态的设置（除 **triggered** 外的所有状态）。
       required: false
       type: integer
     pending_time:
-      description: State specific setting for **pending_time** (all states except **disarmed**).
+      description: **pending_time** 的特定于状态的设置（除 **disarmed** 外的所有状态）。
       required: false
       type: integer
     trigger_time:
-      description: State specific setting for **trigger_time** (all states except **triggered**).
+      description: **trigger_time** 的特定于状态的设置（除 **triggered** 外的所有状态）。
       required: false
       type: integer
 {% endconfiguration %}
 
-See the documentation for the [manual alarm platform](/integrations/manual) for a description.
+有关说明，请参阅[手动报警平台](/integrations/manual)的文档。
 
-Additionally, the following MQTT configuration variables are also available.
+此外，以下 MQTT 配置变量也可用。
 
 {% configuration %}
 state_topic:
-  description: The MQTT topic Home Assistant will publish state updates to.
+  description: Home Assistant 将向其发布状态更新的 MQTT 主题。
   required: true
   type: string
 command_topic:
-  description: The MQTT topic Home Assistant will subscribe to, to receive commands from a remote device to change the alarm state.
+  description: Home Assistant 将订阅的 MQTT 主题，用于接收来自远程设备更改报警状态的命令。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 payload_disarm:
-  description: The payload to disarm this Alarm Panel.
+  description: 用于撤防此报警面板的有效载荷。
   required: false
   type: string
   default: DISARM
 payload_arm_home:
-  description: The payload to set armed-home mode on this Alarm Panel.
+  description: 用于在此报警面板上设置在家布防模式的有效载荷。
   required: false
   type: string
   default: ARM_HOME
 payload_arm_away:
-  description: The payload to set armed-away mode on this Alarm Panel.
+  description: 用于在此报警面板上设置离家布防模式的有效载荷。
   required: false
   type: string
   default: ARM_AWAY
 payload_arm_night:
-  description: The payload to set armed-night mode on this Alarm Panel.
+  description: 用于在此报警面板上设置夜间布防模式的有效载荷。
   required: false
   type: string
   default: ARM_NIGHT
 payload_arm_vacation:
-  description: The payload to set armed-vacation mode on this Alarm Panel.
+  description: 用于在此报警面板上设置度假布防模式的有效载荷。
   required: false
   type: string
   default: ARM_VACATION
 payload_arm_custom_bypass:
-  description: The payload to set armed-custom bypass mode on this Alarm Panel.
+  description: 用于在此报警面板上设置自定义绕过布防模式的有效载荷。
   required: false
   type: string
   default: ARM_CUSTOM_BYPASS
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-In the configuration example below:
+在下面的配置示例中：
 
-- The disarmed state never triggers the alarm
-- The armed_home state will leave no time to leave the building or disarm the alarm
-- While other states state will give 30 seconds to leave the building before triggering the alarm, and 20 seconds to disarm the alarm when coming back
-- Setting pending_time to 0 for triggered state allows the alarm to trigger after previous state's delay time only. If not set, the alarm will be pending for previous state's delay_time plus the default pending_time before triggering.
+- 撤防状态永远不会触发报警
+- armed_home 状态将不留下离开建筑物或撤防报警的时间
+- 而其他状态将在触发报警之前提供 30 秒的离开建筑物时间，以及返回时 20 秒的撤防时间
+- 为 triggered 状态将 pending_time 设置为 0，可使报警仅在前一状态的延迟时间之后触发。如果未设置，报警将在前一状态的 delay_time 加上默认 pending_time 的等待时间之后才触发。
 
 ```yaml
 # Example configuration.yaml entry
@@ -188,13 +188,13 @@ alarm_control_panel:
       pending_time: 0
 ```
 
-Refer to the [Manual Alarm Control page](/integrations/manual#examples) for more real-life examples on how to use this panel.
+有关如何使用此面板的更多实际示例，请参阅[手动报警控制页面](/integrations/manual#examples)。
 
-## MQTT control
+## MQTT 控制
 
-The state of this alarm can be controlled using [MQTT](/integrations/mqtt/). Ensure you've configured that before adding this component.
+此报警的状态可以使用 [MQTT](/integrations/mqtt/) 进行控制。在添加此组件之前，请确保您已配置好 MQTT。
 
-To change the state of the alarm, publish one of the following messages to the `command_topic`:
+要更改报警的状态，请向 `command_topic` 发布以下消息之一：
 
  - `DISARM`
  - `ARM_HOME`
@@ -203,7 +203,7 @@ To change the state of the alarm, publish one of the following messages to the `
  - `ARM_VACATION`
  - `ARM_CUSTOM_BYPASS`
 
-To receive state updates from HA, subscribe to the `state_topic`. Home Assistant will publish a new message whenever the state changes:
+要接收来自 HA 的状态更新，请订阅 `state_topic`。每当状态发生变化时，Home Assistant 都会发布一条新消息：
 
  - `disarmed`
  - `armed_home`

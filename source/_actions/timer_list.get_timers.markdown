@@ -1,42 +1,42 @@
 ---
-title: "Get timers"
+title: "获取定时器"
 action: timer_list.get_timers
 domain: timer_list
-description: "Returns timers from a list, optionally filtered by status."
+description: "返回列表中的定时器，可按状态筛选。"
 response: required
 ---
 
-Use this action to read the timers in a list. The result includes timer IDs, names, statuses, and timing details. You can use the IDs in later timer actions.
+使用此动作读取列表中的定时器。结果包括定时器 ID、名称、状态和计时详情。您可以在后续的定时器动作中使用这些 ID。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[定时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Get timers**.
-7. Optionally select the **Status** values to return.
-8. Set a response variable to store the returned data.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 对于新的自动化，在 **当** 部分添加一个触发器。脚本不需要触发器。
+4. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择定时器列表。
+6. 从该目标显示的动作中，选择 **获取定时器**。
+7. 可选择要返回的 **状态** 值。
+8. 设置一个响应变量来存储返回的数据。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 <!-- textlint-disable terminology -->
 {% options_ui %}
 Status:
-  description: Select Active, Paused, Finished, or Cancelled. You can select more than one status. By default, all statuses are included.
+  description: 选择 Active（活动）、Paused（已暂停）、Finished（已完成）或 Cancelled（已取消）。您可以选择多个状态。默认情况下，包含所有状态。
   required: false
 {% endoptions_ui %}
 <!-- textlint-enable terminology -->
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.get_timers` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.get_timers` 作为 `action` 值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration.
+将 `timer_list.kitchen` 替换为您的集成提供的列表。
 
 {% example %}
 action: |
@@ -48,46 +48,46 @@ action: |
   response_variable: timers
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 status:
-  description: Use `active`, `paused`, `finished`, or `cancelled`. A list can contain more than one status. By default, all statuses are included.
+  description: 使用 `active`、`paused`、`finished` 或 `cancelled`。列表可以包含多个状态。默认情况下，包含所有状态。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Action response data
+## 动作响应数据
 
 {% include actions/response.md %}
 
-The response is a mapping keyed by the targeted entity ID. Each entry contains a `timers` list with the matching [timer details](/integrations/timer_list/#timer-details).
+响应是一个以目标实体 ID 为键的映射。每个条目包含一个 `timers` 列表，其中包含匹配的[定时器详情](/integrations/timer_list/#timer-details)。
 
-## Good to know
+## 相关信息
 
-- Without a status filter, this action returns all timers, including archived items. An empty filter also returns all timers.
-- Available actions depend on the integration that provides the timer list.
+- 如果没有状态筛选，此动作将返回所有定时器，包括已归档的项目。空筛选也会返回所有定时器。
+- 可用的动作取决于提供定时器列表的集成。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own.
+这些示例需要由另一个集成提供的定时器列表。请将实体 ID 替换为您自己的。
 
-### Automation: check active kitchen timers in the morning
+### 自动化：早上检查活动的厨房定时器
 
-At 08:00, send a notification with the number of active kitchen timers. A notification entity is required; replace `notify.my_device` with yours.
+在 08:00，发送一条包含活动厨房定时器数量的通知。需要一个通知实体；请将 `notify.my_device` 替换为您自己的。
 
-- **Trigger**: Time, at 08:00
-- **Action**: Get timers
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-  - **Status**: Active
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间，在 08:00
+- **动作**：获取定时器
+  - **目标**：厨房定时器（`timer_list.kitchen`）
+  - **状态**：Active（活动）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |
@@ -113,18 +113,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: check paused kitchen timers in the evening
+### 自动化：晚上检查已暂停的厨房定时器
 
-At 21:00, send a notification only if at least one kitchen timer is still paused. A notification entity is required; replace `notify.my_device` with yours.
+在 21:00，仅当至少有一个厨房定时器仍处于暂停状态时，才发送通知。需要一个通知实体；请将 `notify.my_device` 替换为您自己的。
 
-- **Trigger**: Time, at 21:00
-- **Action**: Get timers
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-  - **Status**: Paused
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间，在 21:00
+- **动作**：获取定时器
+  - **目标**：厨房定时器（`timer_list.kitchen`）
+  - **状态**：Paused（已暂停）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |

@@ -1,30 +1,30 @@
 ---
-title: "Vacuum remote control stop"
+title: "吸尘器遥控停止"
 action: xiaomi_miio.vacuum_remote_control_stop
 domain: xiaomi_miio
-description: "Takes a Xiaomi robot vacuum out of remote control mode."
+description: "让小米扫地机器人退出遥控模式。"
 related_actions:
   - xiaomi_miio.vacuum_remote_control_start
   - xiaomi_miio.vacuum_remote_control_move
 ---
 
-The **Xiaomi Home: Vacuum remote control stop** action takes a Xiaomi robot vacuum out of remote control mode. Use it once you finish steering the vacuum with the [Vacuum remote control move](/actions/xiaomi_miio.vacuum_remote_control_move/) action.
+**Xiaomi Home: 吸尘器遥控停止**动作可让小米扫地机器人退出遥控模式。在您使用[吸尘器遥控移动](/actions/xiaomi_miio.vacuum_remote_control_move/)动作完成对吸尘器的操控后，可以使用该动作。
 
 {% include actions/ui_header.md %}
 
-To stop remote control mode from an automation or a script:
+要从自动化或脚本中停止遥控模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Xiaomi robot vacuum you want to control.
-6. From the actions shown for that target, under **Xiaomi Home**, select **Vacuum remote control stop**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您要控制的设备。在**按目标**下（参见[目标](#targets)），选择您要控制的小米扫地机器人。
+6. 在该目标显示的动作中，在 **Xiaomi Home** 下，选择**吸尘器遥控停止**。
+7. 选择**保存**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.vacuum_remote_control_stop`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.vacuum_remote_control_stop`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -33,7 +33,7 @@ action: |
     entity_id: vacuum.xiaomi_vacuum
 {% endexample %}
 
-This takes `vacuum.xiaomi_vacuum` out of remote control mode.
+这会让 `vacuum.xiaomi_vacuum` 退出遥控模式。
 
 {% include actions/targets.md domain="vacuum" %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Relative time (deprecated): relative_time"
+title: "相对时间（已弃用）：relative_time"
 function_name: "relative_time"
-description: "Returns a human-readable string describing how long ago a datetime was."
+description: "返回一个人类可读的字符串，描述某个日期时间距今多久。"
 available_as:
   - function
   - filter
@@ -17,9 +17,9 @@ related_functions:
   - as_datetime
 ---
 
-The `relative_time` template function returns a human-readable string describing how long ago a {% term datetime %} occurred. Give it a datetime in the past, and it returns something like "2 hours" or "3 days".
+`relative_time` 模板函数返回一个人类可读的字符串，描述某个 {% term datetime %}（日期时间）距今多久。给它一个过去的日期时间，它会返回类似"2 hours"或"3 days"的结果。
 
-This function has been deprecated in favor of [`time_since`](/template-functions/time_since/), which provides the same functionality with the added ability to control precision. You should use [`time_since`](/template-functions/time_since/) for all new {% term templates %}. `relative_time` remains available for backward compatibility, but may be removed in a future release.
+此函数已被弃用，建议改用 [`time_since`](/template-functions/time_since/)，它提供相同的功能，并且额外支持控制精度。对于所有新的 {% term templates %}，你都应该使用 [`time_since`](/template-functions/time_since/)。`relative_time` 仍可用于向后兼容，但可能会在未来版本中移除。
 
 {% include template_functions/usage.md %}
 
@@ -42,21 +42,21 @@ relative_time(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    A datetime object representing a point in the past. The function calculates the time elapsed between this datetime and now.
+    一个表示过去某个时间点的日期时间对象。该函数会计算此日期时间与现在之间经过的时间。
   required: true
   type: datetime
 {% endfunction_parameters %}
 
-## Migrating to time_since
+## 迁移到 time_since
 
-Replace `relative_time` with [`time_since`](/template-functions/time_since/) in your templates. The basic usage is identical:
+在模板中将 `relative_time` 替换为 [`time_since`](/template-functions/time_since/)。基本用法完全相同：
 
 {% example %}
 template: '{{ time_since(states.binary_sensor.front_door.last_changed) }}'
@@ -65,7 +65,7 @@ type: string
 output: "2 hours"
 {% endexample %}
 
-The advantage of [`time_since`](/template-functions/time_since/) is the optional precision parameter, which lets you control how many time components to include in the output:
+[`time_since`](/template-functions/time_since/) 的优势在于可选的精度参数，它可以让你控制输出中包含多少个时间组成部分：
 
 {% example %}
 template: '{{ time_since(states.binary_sensor.front_door.last_changed, 2) }}'
@@ -74,22 +74,22 @@ type: string
 output: "2 hours 30 minutes"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Deprecated. Use [`time_since`](/template-functions/time_since/) for new templates, which supports a precision argument.
-- Only returns the largest time unit, rounded to the nearest whole number. For example, 2 hours 15 minutes gives `"2 hours"`, and 2 hours 45 minutes gives `"3 hours"`.
-- Because of this rounding, the result doesn't carry over to the next unit. For example, 59 minutes 40 seconds gives `"60 minutes"`, not `"1 hour"`.
-- A datetime in the future is returned unchanged, without an error.
-- If the input isn't a datetime, it's returned unchanged.
-- Datetimes without a time zone are accepted. They're treated as your local time.
+- 已弃用。对于新模板，请使用支持精度参数的 [`time_since`](/template-functions/time_since/)。
+- 仅返回最大的时间单位，并四舍五入到最接近的整数。例如，2 小时 15 分钟会返回 `"2 hours"`，而 2 小时 45 分钟会返回 `"3 hours"`。
+- 由于这种舍入方式，结果不会进位到下一个单位。例如，59 分 40 秒会返回 `"60 minutes"`，而不是 `"1 hour"`。
+- 未来的日期时间会原样返回，不会报错。
+- 如果输入不是日期时间，则会原样返回。
+- 接受没有时区的日期时间，它们会被视为你的本地时间。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Show how long ago something happened
+### 显示某事发生在多久之前
 
-Display the elapsed time since a sensor last changed {% term state %}.
+显示自传感器上次更改 {% term state %}（状态）以来经过的时间。
 
 {% example %}
 template: |

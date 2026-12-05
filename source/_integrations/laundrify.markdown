@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate laundrify within Home Assistant.
+description: 在 Home Assistant 中集成 laundrify 的说明。
 ha_release: 2022.6
 ha_domain: laundrify
 ---
 
-Monitor the status of your washing machine or dryer within Home Assistant using a [laundrify](https://laundrify.de/) WiFi power plug.
+使用 [laundrify](https://laundrify.de/) WiFi 智能插座在 Home Assistant 中监控您的洗衣机或烘干机的状态。
 
-The following platforms/entities are currently supported by the integration:
+该集成目前支持以下平台/实体（entity）：
 
-- Binary sensor
-  - Wash Cycle (_running_/_not running_)
-- Sensor
-  - Power (latest measurement in _Watts_)
-  - Energy (total consumption in _kWh_)
+- 二进制传感器
+  - 洗涤周期（_运行中_/_未运行_）
+- 传感器
+  - 功率（最新测量值，单位为_瓦特_）
+  - 能耗（总消耗量，单位为_千瓦时_）
 
-## Generate an Auth Code
+## 生成授权码（Auth Code）
 
-*The laundrify App v1.12.0 is required to activate the Home Assistant integration.*
+*需要 laundrify App v1.12.0 才能激活 Home Assistant 集成。*
 
-The integration requires an Auth Code to complete the account linking. Open the laundrify App and tap on `Home Assistant -> Integration aktivieren` to generate your code.
+该集成需要授权码（Auth Code）才能完成账户关联。打开 laundrify App，点击 `Home Assistant -> Integration aktivieren` 以生成您的授权码。
 
 <p class='img'>
   <img src='/images/integrations/laundrify/generate-code.png' alt='Screenshot: generate an Auth Code in the laundrify App'>
 </p>
 
-Your code will expire within 60 minutes after activation. Make sure to configure your integration in time.
+您的授权码将在激活后 60 分钟内过期。请确保及时配置您的集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Code:
-  description: "Auth Code that can be obtained in the laundrify App (see above), e.g., `123-456`."
+  description: "可在 laundrify App 中获取的授权码（Auth Code）（见上文），例如 `123-456`。"
 {% endconfiguration_basic %}

@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate telnet switches into Home Assistant.
+description: 将 telnet 开关集成到 Home Assistant 的说明。
 ha_release: 0.54
 ha_domain: telnet
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Telnet** {% term integration %} allows you to control devices with telnet commands.
+**Telnet** {% term integration %} 允许您使用 telnet 命令控制设备。
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,46 +29,46 @@ switch:
 
 {% configuration %}
 switches:
-  description: The array that contains all switches.
+  description: 包含所有开关的数组。
   required: true
   type: list
   keys:
     identifier:
-      description: Name of the switch as slug. Multiple entries are possible.
+      description: 开关的 slug 名称。可以有多个条目。
       required: true
       type: list
       keys:
         resource:
-          description: Host name or IP address of the device.
+          description: 设备的主机名或 IP 地址。
           required: true
           type: string
         port:
-          description: Port to connect to.
+          description: 要连接的端口。
           required: false
           default: 23
           type: integer
         command_on:
-          description: Command to turn device on.
+          description: 打开设备的命令。
           required: true
           type: string
         command_off:
-          description: Command to turn device off.
+          description: 关闭设备的命令。
           required: true
           type: string
         command_state:
-          description: Command to determine the state of the switch. If not defined the switch will assume successful state changes.
+          description: 用于确定开关状态的命令。如果未定义，开关将假定状态更改成功。
           required: false
           type: string
         value_template:
-          description: The template evaluating to `true` will indicate that the switch is on.
+          description: 求值为 `true` 的模板表示开关处于开启状态。
           required: false
           type: template
         name:
-          description: The name used to display the switch in the frontend.
+          description: 用于在前端显示开关的名称。
           required: false
           type: string
         timeout:
-          description: How long to wait for a reply after a telnet command is sent. 
+          description: 发送 telnet 命令后等待回复的时长。
           required: false
           default: 0.2
           type: float

@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to integrate Tibber within Home Assistant.
+description: 在 Home Assistant 中集成 Tibber 的说明。
 ha_release: 0.8
 ha_domain: tibber
 ---
 
-The **Tibber** {% term integration %} provides a sensor with the current electricity price if you are a [Tibber](https://tibber.com/) customer.
-If you have a [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) or [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare) it will also show the electricity consumption in real-time. You get a sensor for monthly consumption, monthly cost, and monthly peak hour. If you do have a real-time meter it is updated once every hour, otherwise it is updated once per day. Statistics with hourly consumption and cost data is generated that can be used in the [Energy Dashboard](/docs/energy/) (the ids are `tibber:energy_consumption_HOMEID` and `tibber:energy_totalcost_HOMEID`). If you produce energy there are also statistics with hourly production and profit data generated which can also be used there (the ids are `tibber:energy_production_HOMEID` and `tibber:energy_profit_HOMEID`).
+**Tibber** {% term integration %} 集成为您提供一个显示当前电价的传感器（前提您是 [Tibber](https://tibber.com/) 客户）。
+如果您拥有 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) 或 [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare)，它还会实时显示用电量。您将获得月度用电量、月度费用和月度峰值小时的传感器。如果您有实时电表，它每小时更新一次，否则每天更新一次。系统会生成包含每小时用电量和费用数据的统计数据，可用于[能源仪表盘](/docs/energy/)（其 id 为 `tibber:energy_consumption_HOMEID` 和 `tibber:energy_totalcost_HOMEID`）。如果您有发电，还会生成包含每小时发电量和收益数据的统计数据，同样可在那里使用（其 id 为 `tibber:energy_production_HOMEID` 和 `tibber:energy_profit_HOMEID`）。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Notifications](#notifications)
-- [Sensor](#sensor)
+- [二进制传感器](#binary-sensor)
+- [通知](#notifications)
+- [传感器](#sensor)
 
-## Setup
+## 设置
 
-Go to [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/settings/accesstoken) to get your API token.
+前往 [developer.tibber.com/settings/accesstoken](https://developer.tibber.com/settings/accesstoken) 获取您的 API 令牌。
 
 
-## Client ID and client secret (Tibber Data API)
+## Client ID 和 client secret（Tibber Data API）
 
-1. Go to the Tibber developer portal at https://data-api.tibber.com/clients/manage.
-2. Create a new client.
-3. Add a redirect URI for Home Assistant:
+1. 前往 Tibber 开发者门户 https://data-api.tibber.com/clients/manage。
+2. 创建一个新客户端。
+3. 为 Home Assistant 添加重定向 URI：
    - `https://my.home-assistant.io/redirect/oauth`
 
-4. Save the application.
-5. Copy the **client ID** and **client secret**.
-6. Go to {% my application_credentials title="**Settings** > **Devices & services** > **Application credentials**" %}, add Tibber credentials, and paste your client ID and client secret.
+4. 保存该应用。
+5. 复制 **client ID** 和 **client secret**。
+6. 前往 {% my application_credentials title="**Settings** > **Devices & services** > **Application credentials**" %}，添加 Tibber 凭据，并粘贴您的 client ID 和 client secret。
 
 {% include integrations/config_flow.md %}
 
-## Notifications
+## 通知
 
-Tibber can send a notification by calling the [`notify.send_message` action](/integrations/notify/). It will send a notification to all devices registered in the Tibber account.
+Tibber 可以通过调用 [`notify.send_message` 动作](/integrations/notify/)发送通知。它会向 Tibber 账户中注册的所有设备发送通知。
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-### Send message
+### 发送消息
 
 ```yaml
 actions:
@@ -48,76 +48,76 @@ actions:
       message: "This is a message for you!"
 ```
 
-## Sensor
+## 传感器
 
-The `tibber` sensor provides the current electricity price if you are a [Tibber](https://tibber.com/) customer.
-You also get sensors for monthly consumption, monthly cost, and monthly peak hour
-If you have a Tibber Pulse it will also show the electricity consumption in real time.
+如果您是 [Tibber](https://tibber.com/) 客户，`tibber` 传感器会提供当前电价。
+您还会获得月度用电量、月度费用和月度峰值小时的传感器。
+如果您拥有 Tibber Pulse，它还会实时显示用电量。
 
-## Available sensors
+## 可用传感器
 
-- Accumulated cost since midnight (requires active Tibber power deal)
-- kWh consumed since midnight
-- net kWh produced since midnight
-- net kWh produced since last hour shift
-- Current on L1, L2 and L3
-- Estimate of kWh consumption current hour
-- kWh consumed since last hour shift
-- Average consumption since midnight (Watt)
-- Last meter active import register state (kWh)
-- Last meter active export register state (kWh)
-- Peak consumption since midnight (Watt)
-- Min consumption since midnight (Watt)
-- Consumption at the moment (Watt)
-- Consumption at the moment (Watt)
-- Net production (A-) at the moment (Watt)
-- The total price (energy + taxes)
-- Device signal strength (Pulse - dB; Watty - percent)
-- Voltage on phase 1, 2 and 3
-- Monthly cost
-- Monthly net consumption
-- Monthly peak hour
-- Time of max hour consumption
-- Storage state of charge
-- Storage target state of charge
-- Remaining range
-- Maximum charging current
-- Offline fallback charging current
+- 自午夜起累计费用（需要有效的 Tibber 电力合约）
+- 自午夜起消耗的 kWh
+- 自午夜起净发电量（kWh）
+- 自上一个整点起净发电量（kWh）
+- L1、L2 和 L3 上的电流
+- 当前小时用电量估算
+- 自上一个整点起消耗的 kWh
+- 自午夜起平均用电量（瓦特）
+- 电表最近一次正向有功寄存器状态（kWh）
+- 电表最近一次反向有功寄存器状态（kWh）
+- 自午夜起峰值用电量（瓦特）
+- 自午夜起最小用电量（瓦特）
+- 当前用电量（瓦特）
+- 当前用电量（瓦特）
+- 当前净发电量（A-）（瓦特）
+- 总价格（能源 + 税费）
+- 设备信号强度（Pulse - dB；Watty - 百分比）
+- 相位 1、2 和 3 的电压
+- 月度费用
+- 月度净用电量
+- 月度峰值小时
+- 最大小时用电量的时间
+- 储能荷电状态
+- 储能目标荷电状态
+- 剩余续航里程
+- 最大充电电流
+- 离线回退充电电流
 
-## Binary sensor
+## 二进制传感器
 
-The Tibber integration provides binary sensors.
+Tibber 集成提供二进制传感器。
 
-## Available binary sensors
+## 可用二进制传感器
 
 
-### Charger sensors
+### 充电桩传感器
 
-- Charging: Indicates whether the charger is currently charging a vehicle
-- Plug: Indicates whether a vehicle is plugged into the charger
+- 充电中：指示充电桩当前是否正在为车辆充电
+- 插头：指示车辆是否已插入充电桩
 
-### EV sensors
+### 电动车传感器
 
-- Charging: Indicates whether the EV is currently charging
-- Plug: Indicates whether the EV is plugged in
+- 充电中：指示电动车当前是否正在充电
+- 插头：指示电动车是否已插入
 
-### Heaters
+### 加热器
 
-- Power: Indicates whether the smart plug or thermostat is powered on
+- 电源：指示智能插座或恒温器是否已通电
 
-## Actions
+## 动作
 
-The energy prices are exposed using an action that returns [response data](/docs/automation/action/#action-response-data) with the price data.
+电价通过一个返回包含价格数据的[响应数据](/docs/automation/action/#action-response-data)的动作来提供。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-In this section, you will find some real-life examples of how to use this sensor.
+在本节中，您将找到一些如何使用此传感器的实际示例。
 
-### Electricity price
+### 电价
 
-The electricity price can be used to make automations. The sensor has a `max_price` and `min_price` attribute, with max and min price for the current day. Here is an example to get a notification when the price is above 90% of the maximum price for the day:
+电价可用于创建自动化。该传感器具有 `max_price` 和 `min_price` 属性，分别表示当天的最高和最低价格。以下示例演示了当价格超过当天最高价格的 90% 时发送通知：
 
 ```yaml
 - alias: "Electricity price"

@@ -1,38 +1,38 @@
 ---
-title: "Reconnect wireless client"
+title: "重新连接无线客户端"
 action: unifi.reconnect_client
 domain: unifi
-description: "Tries to get a wireless client to reconnect to the UniFi network."
+description: "尝试让无线客户端重新连接到 UniFi 网络。"
 related_actions:
   - unifi.remove_clients
 ---
 
-Use this action to ask a wireless client to reconnect to your UniFi network, for example to nudge a device that has dropped off Wi-Fi or is stuck on a weaker access point.
+使用此操作可以让无线客户端重新连接到您的 UniFi 网络，例如提醒一台掉线或连接到较弱接入点的设备。
 
-This action only works for wireless clients. Wired clients are skipped.
+此操作仅适用于无线客户端。有线客户端将被跳过。
 
 {% include actions/ui_header.md %}
 
-To reconnect a wireless client from an automation or a script:
+要在自动化或脚本中重新连接无线客户端：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **UniFi Network: Reconnect wireless client**.
-6. Select the UniFi wireless client device you want to reconnect.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在操作列表中，搜索并选择 **UniFi Network: Reconnect wireless client**。
+6. 选择您要重新连接的 UniFi 无线客户端设备。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The wireless client device that should reconnect to the network.
+  description: 应重新连接到网络的无线客户端设备。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifi.reconnect_client`. A basic example looks like this:
+在 YAML 中，此操作引用为 `unifi.reconnect_client`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,34 +41,34 @@ action: |
     device_id: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device ID of the wireless client that should reconnect to the network.
+  description: 应重新连接到网络的无线客户端的设备 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action only works for wireless clients. Wired clients are left untouched.
-- The device must be a client known to your UniFi Network application.
+- 此操作仅适用于无线客户端。有线客户端不会受到影响。
+- 该设备必须是您的 UniFi Network 应用程序已知的客户端。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reconnect a flaky device when it drops off Wi-Fi
+### 自动化：当不稳定的设备掉线时重新连接它
 
-If a wireless device keeps losing its connection, you can ask it to reconnect automatically when it becomes unavailable for a few minutes.
+如果某个无线设备经常断开连接，您可以让它在不可用几分钟后自动重新连接。
 
-- **Trigger**: State changed
-  - **Entity**: Garden smart plug switch
-  - **To**: Unavailable
-  - **For at least**: `00:05:00`
-- **Action**: UniFi Network: Reconnect wireless client
-  - **Device**: Garden smart plug
+- **触发器**：状态改变
+  - **实体**：花园智能插座开关
+  - **到**：不可用
+  - **至少持续**：`00:05:00`
+- **动作**：UniFi Network: Reconnect wireless client
+  - **设备**：花园智能插座
 
 {% details "Show example YAML" %}
 

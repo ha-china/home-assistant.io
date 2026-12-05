@@ -1,20 +1,20 @@
 ---
-description: Instructions how to integrate SENZ thermostats into Home Assistant.
+description: 将 SENZ 恒温器集成到 Home Assistant 的说明。
 ha_release: 2022.5
 ha_domain: senz
 ---
 
-The **nVent RAYCHEM SENZ** {% term integration %} allows you to control and monitor your nVent RAYCHEM SENZ-WIFI thermostats.
+**nVent RAYCHEM SENZ** {% term integration %} 允许您控制和监控您的 nVent RAYCHEM SENZ-WIFI 恒温器。
 
 {% include integrations/config_flow.md %}
 
-## Use cases
+## 使用场景
 
-- Control and monitor the thermostat.
-- Monitor the current temperature.
+- 控制和监控恒温器。
+- 监控当前温度。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

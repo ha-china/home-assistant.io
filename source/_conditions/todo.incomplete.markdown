@@ -1,47 +1,47 @@
 ---
-title: "Incomplete to-do items"
+title: "未完成的待办事项"
 condition: todo.incomplete
 domain: todo
-description: "Tests the number of incomplete to-do items in one or more to-do lists."
+description: "测试一个或多个待办列表中未完成待办事项的数量。"
 related_conditions:
   - todo.all_completed
 ---
 
-The **Incomplete to-do items** condition helps you check whether a list still has work left. You can test whether the number of incomplete items is above, below, inside, or outside a range, and use that result to send a reminder or block another automation until the list is in the state you want.
+**未完成的待办事项**条件可帮助您检查某个列表是否还有未完成的工作。您可以测试未完成事项的数量是高于、低于、在某个范围内还是范围外，并利用该结果发送提醒，或在列表达到您想要的状态之前阻止另一个自动化运行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the to-do list you want to check. You can also select an area, floor, device, entity, or label if that target resolves to one or more to-do lists.
-5. From the conditions shown for that target, select **Incomplete to-do items**.
-6. Under **Threshold type**, set the number of incomplete items the condition checks against:
-   1. Pick whether the list should be **Above**, **Below**, **In range**, or **Outside range** of the threshold.
-   2. Select **Number** or **Entity**:
-      - **Number**: Enter a fixed item count directly.
-      - **Entity**: Use an `input_number`, `number`, or `sensor` entity as the threshold value.
-      - If you use **In range** or **Outside range**, enter both a lower and upper value.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-8. Under **For at least**, set how long the list must stay at the matching count before the condition passes. Leave it at zero to pass right away.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择您要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择您要检查的待办列表。如果该目标解析为一个或多个待办列表，您也可以选择区域、楼层、设备、实体或标签。
+5. 在该目标显示的条件中，选择 **未完成的待办事项**。
+6. 在 **阈值类型** 下，设置条件所检查的未完成事项数量：
+   1. 选择列表应 **高于**、**低于**、**在范围内** 还是 **在范围外** 该阈值。
+   2. 选择 **数字** 或 **实体**：
+      - **数字**：直接输入固定的事项数量。
+      - **实体**：使用 `input_number`、`number` 或 `sensor` 实体作为阈值。
+      - 如果使用 **在范围内** 或 **在范围外**，请输入下限和上限两个值。
+7. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+8. 在 **至少持续** 下，设置列表必须保持匹配数量多长时间后条件才通过。保持为零则立即通过。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold type:
-  description: The number of incomplete items the list must be above, below, inside, or outside. Use **Number** for a fixed value or **Entity** to read the threshold from an `input_number`, `number`, or `sensor` entity.
+  description: 列表的未完成事项数量必须高于、低于、处于或超出该数量。使用 **数字** 表示固定值，或使用 **实体** 从 `input_number`、`number` 或 `sensor` 实体读取阈值。
 Condition passes if:
-  description: When multiple to-do lists are targeted, controls how results combine. Pick **Any** to pass if at least one targeted list matches the threshold, or **All** to pass only when every targeted list matches it.
+  description: 当目标为多个待办列表时，控制结果的组合方式。选择 **任意** 表示至少有一个目标列表匹配阈值即通过，或选择 **全部** 表示只有所有目标列表都匹配才通过。
 For at least:
-  description: How long the targeted to-do list must stay at the matching count before the condition passes.
+  description: 目标待办列表必须保持匹配数量多长时间后条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `todo.incomplete`. A basic example looks like this:
+在 YAML 中，此条件写作 `todo.incomplete`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -55,34 +55,34 @@ condition: |
         number: 3
 {% endexample %}
 
-This passes when `todo.shopping_list` has more than 3 incomplete items.
+当 `todo.shopping_list` 有超过 3 个未完成事项时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The number of incomplete items the list has to match for the condition to pass:
+    列表必须匹配的未完成事项数量，条件才能通过：
 
-    - `above`: Sets a minimum
-    - `below`: Sets a maximum
-    - `between`: Defines a range
-    - `outside`: Defines an outside-range
+    - `above`：设置最小值
+    - `below`：设置最大值
+    - `between`：定义一个范围
+    - `outside`：定义一个范围外区间
 
-    For `above` and `below`, use `value` with either `number` or `entity`. For `between` and `outside`, use `value_min` and `value_max`, each with either `number` or `entity`.
+    对于 `above` 和 `below`，使用 `value`，其值为 `number` 或 `entity`。对于 `between` 和 `outside`，使用 `value_min` 和 `value_max`，每个值可以是 `number` 或 `entity`。
   required: true
   type: map
 behavior:
   description: >
-    When multiple to-do lists are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多个待办列表时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the incomplete item count must stay in the matching range before
-    the condition passes. Accepts a duration like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    未完成事项数量必须保持在匹配范围内多长时间后条件才通过。
+    接受时长格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -92,26 +92,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 良好实践
 
-- The condition checks the current state of the to-do list entity, which is the number of incomplete items.
+- 此条件检查待办列表实体的当前状态，即未完成事项的数量。
 {% include conditions/unavailable_targets.md entities="to-do lists" %}
-- If you only need to know whether a list is fully done, use [All to-do items completed](/conditions/todo.all_completed/) instead.
+- 如果您只需要知道列表是否已全部完成，请改用[所有待办事项已完成](/conditions/todo.all_completed/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder when the shopping list gets too long
+### 自动化：当购物清单过长时发送提醒
 
-If the shopping list keeps growing through the week, this automation sends a reminder when there are more than five incomplete items.
+如果购物清单在一周内不断增长，当未完成事项超过五个时，此自动化会发送提醒。
 
-- **Trigger**: Time: 18:00
-- **Condition**: Incomplete to-do items
-  - **Target**: Shopping list
-- **Threshold type**: Above 5
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：18:00
+- **条件**：未完成的待办事项
+  - **目标**：购物清单
+- **阈值类型**：高于 5
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a long shopping list reminder" %}
 
@@ -141,15 +141,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on an entry light when the errands list still has open items
+### 自动化：当差事列表仍有未完成事项时打开入口灯
 
-If you want a visual reminder before you leave, this automation turns on a light when the errands list still has between 1 and 3 incomplete items.
+如果您希望在出门前有一个视觉提醒，当差事列表仍有 1 到 3 个未完成事项时，此自动化会打开一盏灯。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Incomplete to-do items
-  - **Target**: Errands list
-- **Threshold type**: In range 1 to 3
-- **Action**: Turn on light
+- **触发器**：时间：07:00
+- **条件**：未完成的待办事项
+  - **目标**：差事列表
+- **阈值类型**：在 1 到 3 范围内
+- **动作**：打开灯
 
 {% details "YAML example for an errands reminder light" %}
 

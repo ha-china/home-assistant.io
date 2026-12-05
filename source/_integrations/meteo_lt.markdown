@@ -1,64 +1,64 @@
 ---
-description: Instructions on how to integrate Lithuanian Hydrometeorological Service (Meteo.lt) within Home Assistant.
+description: 关于如何在 Home Assistant 中集成立陶宛水文气象服务（Meteo.lt）的说明。
 ha_release: 2025.11
 ha_domain: meteo_lt
 ---
 
-The **Meteo.lt** {% term integration %} uses meteorological data from the [Lithuanian Hydrometeorological Service](https://www.meteo.lt) (<abbr title="Lietuvos hidrometeorologijos tarnyba">LHMT</abbr>) to provide weather forecasts for locations in Lithuania. You can set up one or more locations via the user interface.
+**Meteo.lt** {% term integration %} 使用来自[立陶宛水文气象服务](https://www.meteo.lt)（<abbr title="Lietuvos hidrometeorologijos tarnyba">LHMT</abbr>）的气象数据，为立陶宛境内的地点提供天气预报。您可以通过用户界面设置一个或多个地点。
 
-The integration provides current weather conditions along with hourly and daily forecasts from official weather stations across Lithuania.
+该集成提供当前天气状况，以及来自立陶宛全国各地官方气象站的逐小时和每日预报。
 
-## Supported functionality
+## 支持的功能
 
-- Current weather conditions including temperature, humidity, pressure, and wind data
-- Hourly weather forecast for the next 24 hours
-- Daily weather forecast for the next 5 days
-- Weather station selection by coordinates or manual selection
-- Multiple location support
+- 当前天气状况，包括温度、湿度、气压和风力数据
+- 未来 24 小时的逐小时天气预报
+- 未来 5 天的每日天气预报
+- 通过坐标或手动选择气象站
+- 支持多个地点
 
-## Prerequisites
+## 前提条件
 
-This integration requires an active internet connection to retrieve weather data from the Meteo.lt <abbr title="Application Programming Interface">API</abbr>.
+此集成需要有效的互联网连接，以便从 Meteo.lt <abbr title="Application Programming Interface">API</abbr> 获取天气数据。
 
 {% include integrations/config_flow.md %}
 
-## Weather platform
+## 天气平台
 
-The weather platform provides current conditions and forecasts that can be used with the weather dashboard card.
+天气平台提供当前状况和预报，可与天气仪表盘卡片配合使用。
 
-### Current conditions
+### 当前状况
 
-The following current weather data is provided:
+提供以下当前天气数据：
 
-- **Temperature** (°C): Current air temperature
-- **Apparent temperature** (°C): "Feels like" temperature
-- **Humidity** (%): Relative humidity
-- **Pressure** (hPa): Atmospheric pressure
-- **Wind speed** (m/s): Current wind speed
-- **Wind direction** (degrees): Wind direction in degrees
-- **Wind gust speed** (m/s): Maximum wind gust speed
-- **Cloud coverage** (%): Percentage of cloud cover
-- **Condition**: Weather condition (such as clear, cloudy, or rainy)
+- **温度**（°C）：当前气温
+- **体感温度**（°C）：“体感”温度
+- **湿度**（%）：相对湿度
+- **气压**（hPa）：大气压力
+- **风速**（m/s）：当前风速
+- **风向**（度）：以度数表示的风向
+- **阵风速度**（m/s）：最大阵风速度
+- **云量**（%）：云层覆盖百分比
+- **天气状况**：天气状况（如晴、多云或雨）
 
-### Forecasts
+### 预报
 
-The integration supports two types of forecasts:
+该集成支持两种类型的预报：
 
-- **Hourly forecast**: Available for the next 24 hours with detailed conditions including temperature, precipitation, wind, and cloud coverage.
-- **Daily forecast**: Available for the next 5 days, aggregated from hourly data showing daily high/low temperatures and midday conditions.
+- **逐小时预报**：提供未来 24 小时的详细状况，包括温度、降水、风力和云量。
+- **每日预报**：提供未来 5 天的预报，由逐小时数据汇总而成，显示每日最高/最低温度和正午状况。
 
-## Data updates
+## 数据更新
 
-Weather data is automatically updated every 30 minutes from the Meteo.lt <abbr title="Application Programming Interface">API</abbr>.
+天气数据每 30 分钟自动从 Meteo.lt <abbr title="Application Programming Interface">API</abbr> 更新一次。
 
-## Known limitations
+## 已知限制
 
-- Weather data is only available for locations within Lithuania
-- Historical weather data is not provided
-- Weather warnings and alerts are not currently supported
+- 天气数据仅适用于立陶宛境内的地点
+- 不提供历史天气数据
+- 目前不支持天气预警和警报
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

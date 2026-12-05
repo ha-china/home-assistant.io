@@ -1,15 +1,15 @@
 ---
-title: "Volatile organic compounds level changed"
+title: "挥发性有机化合物浓度变化"
 trigger: air_quality.voc_changed
 domain: air_quality
-description: "Triggers when one or more volatile organic compound levels change."
+description: "当一个或多个挥发性有机化合物浓度发生变化时触发。"
 related_triggers:
   - air_quality.voc_crossed_threshold
 ---
 
-The **Volatile organic compounds level changed** trigger fires after the <abbr title="volatile organic compounds">VOC</abbr> reading on one or more air quality sensors changes. Volatile organic compounds are gases released by paints, cleaning products, adhesives, new furniture, cooking, and many building materials. That "new furniture smell" or the sharp scent of a freshly cleaned bathroom? Those are VOCs. Elevated levels affect indoor air quality and comfort, and prolonged exposure is a health concern.
+**挥发性有机化合物浓度变化**（Volatile organic compounds level changed）触发器在一个或多个空气质量传感器的 <abbr title="volatile organic compounds">VOC</abbr> 读数发生变化后触发。挥发性有机化合物是由油漆、清洁产品、粘合剂、新家具、烹饪以及许多建筑材料释放的气体。那种"新家具的气味"或刚打扫过的浴室里刺鼻的味道？那就是 VOC。浓度升高会影响室内空气质量和舒适度，长期接触还会危害健康。
 
-Imagine the exhaust fan in your freshly painted room switching on automatically as fumes build up, clearing the air so you don't have to keep checking. Use this trigger to boost ventilation, turn on an air purifier, or log air quality changes. Use the threshold type to filter which changes matter to your automation.
+想象一下，当你刚粉刷过的房间里烟雾积聚时，排气扇自动开启，净化空气，让你无需反复查看。使用此触发器来加强通风、打开空气净化器，或记录空气质量变化。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine the exhaust fan in your freshly painted room switching on automatically 
    unit_label="concentration unit"
    unit_options="μg/m³ or mg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine the exhaust fan in your freshly painted room switching on automatically 
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.voc_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.voc_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "μg/m³"
 {% endexample %}
 
-This fires whenever the kitchen VOC sensor reading changes to a value above 50 μg/m³. To fire on any change, use `type: any` and leave out `value`.
+只要厨房 VOC 传感器的读数变化为高于 50 μg/m³ 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -62,24 +62,24 @@ This fires whenever the kitchen VOC sensor reading changes to a value above 50 �
 
 {% include triggers/targets.md entity_type="volatile organic compounds sensor" example="sensor.living_room_voc" %}
 
-## Good to know
+## 须知
 
-- VOC sensors are especially useful in kitchens, bathrooms, and newly renovated rooms where off-gassing is common.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when VOC levels cross a specific concentration in one direction, use [Volatile organic compounds level crossed threshold](/triggers/air_quality.voc_crossed_threshold/) instead.
+- VOC 传感器在厨房、浴室以及新装修的房间中尤其有用，因为这些地方常有气体释放。
+- 阈值类型控制哪些变化会触发触发器。使用**高于**或**低于**仅在新浓度高于或低于某个值时触发，使用**在范围内**仅在浓度位于某个范围内时触发，使用**在范围外**仅在浓度位于某个范围外时触发。使用**任何变化**则在每次变化时都触发。
+- 若只想在 VOC 浓度朝某个方向越过特定浓度时作出反应，请改用 [挥发性有机化合物浓度越过阈值](/triggers/air_quality.voc_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: ventilate after painting
+### 自动化：粉刷后通风
 
-A freshly painted room smells exciting at first, but those fumes are VOCs you don't want to breathe for hours. This automation turns on the exhaust fan when the VOC level changes to a value above 100 μg/m³, helping clear the fumes faster so the room is ready to enjoy sooner.
+刚粉刷过的房间起初闻起来很"新鲜"，但那些烟雾是你不想吸入数小时的 VOC。此自动化在 VOC 浓度变化为高于 100 μg/m³ 的值时打开排气扇，帮助更快驱散烟雾，让房间更早恢复宜人。
 
-- **Trigger**: Volatile organic compounds level changed
-  - **Target**: Workshop VOC sensor
-  - **Threshold type**: Above 100 μg/m³
-- **Action**: Turn on fan
+- **触发器**：挥发性有机化合物浓度变化
+  - **目标**：工作间 VOC 传感器
+  - **阈值类型**：高于 100 μg/m³
+- **动作**：打开风扇
 
 {% details "YAML example for VOC-driven ventilation" %}
 

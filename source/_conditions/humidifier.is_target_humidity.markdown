@@ -1,48 +1,48 @@
 ---
-title: "Humidifier target humidity"
+title: "加湿器目标湿度"
 condition: humidifier.is_target_humidity
 domain: humidifier
-description: "Tests the target humidity of one or more humidifiers."
+description: "测试一个或多个加湿器的目标湿度。"
 related_conditions:
   - humidifier.is_on
   - humidifier.is_humidifying
   - humidifier.is_drying
 ---
 
-The **Humidifier target humidity** condition passes when a humidifier {% term entity %}'s target humidity setting meets a threshold you define. The target humidity is the setpoint you configure on the device, not the actual current humidity reading from its sensor. For example, you can use it to turn on a ventilation fan when the humidifier is set to 70% or above.
+当加湿器{% term entity %}的目标湿度设置满足你定义的阈值时，**加湿器目标湿度**条件通过。目标湿度是你在设备上配置的设定值，而不是其传感器读取的实际当前湿度。例如，你可以使用它在加湿器设置为 70% 或更高时打开通风扇。
 
-When you target more than one humidifier, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted humidifier to meet the threshold, or demand that all of them do.
+当你定位多个加湿器时，条件的**满足以下条件时通过**选项控制检查如何合并结果。你可以要求任何被定位的加湿器满足阈值，或要求所有加湿器都满足。
 
 {% include conditions/ui_header.md %}
 
-To use **Humidifier target humidity** in an automation:
+要在自动化中使用**加湿器目标湿度**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your humidifier is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Humidifier target humidity**.
-6. Under **Threshold type**, set the comparison direction (**Above**, **Below**, **In range**, or **Outside range**) and the threshold value.
-   - Choose **Number** to enter a fixed humidity percentage between 0 and 100, or **Entity** to use a humidity sensor or input number as the threshold.
-7. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple humidifiers are targeted.
-8. Under **For at least**, set how long the humidifier must have been at the threshold before the condition passes. Leave it at zero to pass immediately.
-9. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分中，选择**添加条件**。
+4. 选择你要检查的内容。在**按目标**下（参见[目标](#targets)），选择你的加湿器所在的区域（如你的卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**加湿器目标湿度**。
+6. 在**阈值类型**下，设置比较方向（**高于**、**低于**、**在范围内**或**在范围外**）和阈值。
+   - 选择**数字**输入 0 到 100 之间的固定湿度百分比，或选择**实体**使用湿度传感器或输入数字作为阈值。
+7. 在**满足以下条件时通过**下（参见[行为](#behavior-with-multiple-targets)），选择**任何**或**全部**来控制当定位多个加湿器时检查的行为方式。
+8. 在**至少持续**下，设置加湿器必须保持在阈值多长时间后条件才通过。将其保留为零以立即通过。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls how the target humidity is compared and where the threshold value comes from. **Above** and **Below** are exclusive: a target humidity equal to the threshold does not pass. **In range** includes both bounds: a target humidity equal to either bound passes. **Outside range** excludes both bounds: a target humidity equal to either bound does not pass. Choose **Number** to enter a fixed percentage between 0 and 100, or **Entity** to use a humidity sensor or input number as the threshold value.
+    控制目标湿度如何比较以及阈值来自何处。**高于**和**低于**是排他的：目标湿度等于阈值时不通过。**在范围内**包含两个边界：目标湿度等于任一边界时通过。**在范围外**排除两个边界：目标湿度等于任一边界时不通过。选择**数字**输入 0 到 100 之间的固定百分比，或选择**实体**使用湿度传感器或输入数字作为阈值。
 Condition passes if:
-  description: When multiple humidifiers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted humidifier meets the threshold, or **All** to pass only when every targeted humidifier does. Default is **Any**.
+  description: 当定位多个加湿器时，控制结果如何合并。选择**任何**以在至少一个被定位的加湿器满足阈值时通过，或选择**全部**以仅当所有被定位的加湿器都满足时才通过。默认为**任何**。
 For at least:
-  description: How long the humidifier must have continuously met the threshold before the condition passes. Default is `0` (passes immediately).
+  description: 加湿器必须连续满足阈值多长时间后条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Humidifier target humidity** is referred to as `humidifier.is_target_humidity`. A basic example looks like this:
+在 YAML 中，**加湿器目标湿度**被称为 `humidifier.is_target_humidity`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -56,32 +56,32 @@ condition: |
         number: 50
 {% endexample %}
 
-This passes when the bedroom humidifier's target humidity is set above 50%.
+当卧室加湿器的目标湿度设置为高于 50% 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The threshold to check the target humidity against:
+    用于检查目标湿度的阈值：
 
-    - `type: above` (exclusive): Sets a minimum. The target humidity must be strictly above `value` to pass.
-    - `type: below` (exclusive): Sets a maximum. The target humidity must be strictly below `value` to pass.
-    - `type: between` (inclusive): Defines a range. The target humidity must be between `value_min` and `value_max`, or equal to one of them, to pass.
-    - `type: outside` (exclusive): Defines an outside-range. The target humidity must be below `value_min` or above `value_max` to pass.
+    - `type: above`（排他）：设置最小值。目标湿度必须严格高于 `value` 才能通过。
+    - `type: below`（排他）：设置最大值。目标湿度必须严格低于 `value` 才能通过。
+    - `type: between`（包含）：定义范围。目标湿度必须介于 `value_min` 和 `value_max` 之间，或等于其中之一，才能通过。
+    - `type: outside`（排他）：定义范围外。目标湿度必须低于 `value_min` 或高于 `value_max` 才能通过。
 
-    For each value, use a `number` key with a percentage from 0 to 100, or an `entity` key with an `input_number`, `number`, or `sensor` entity that reports its value in `%`.
+    对于每个值，使用带有 0 到 100 百分比的 `number` 键，或使用带有以 `%` 报告其值的 `input_number`、`number` 或 `sensor` 实体的 `entity` 键。
   required: true
   type: map
 behavior:
   description: >
-    When multiple humidifiers are targeted, controls how results combine. Accepts `all` or `any`.
+    当定位多个加湿器时，控制结果如何合并。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the humidifier must have continuously met the threshold before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    加湿器必须连续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -91,28 +91,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- This condition checks the humidifier's _target humidity_ setpoint, not the actual measured humidity in the room. To react to the measured humidity, use a sensor-based numeric condition instead.
+- 此条件检查加湿器的_目标湿度_设定值，而不是房间中实际测量的湿度。要对测量的湿度做出反应，请改用基于传感器的数值条件。
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- Target humidity is expressed as a percentage. The valid range depends on the device, but is typically between 20% and 90%.
+- 目标湿度以百分比表示。有效范围取决于设备，但通常在 20% 到 90% 之间。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the ventilation fan when the humidifier is set high
+### 自动化：当加湿器设置较高时打开通风扇
 
-When the bedroom humidifier's target humidity is set above 70%, turn on the ventilation fan to reduce the risk of condensation. This keeps air circulating whenever the humidifier is running at a high setting.
+当卧室加湿器的目标湿度设置为高于 70% 时，打开通风扇以降低冷凝风险。这样在加湿器以高设置运行时保持空气流通。
 
-- **Trigger**: State changed, for the `humidity` attribute of the bedroom humidifier
-- **Condition**: Humidifier target humidity (above 70%)
-  - **Target**: Bedroom humidifier
-  - **Condition passes if**: Any
-- **Action**: Turn on switch
-  - **Target**: Ventilation fan
+- **触发器**：状态变化，针对卧室加湿器的 `humidity` 属性
+- **条件**：加湿器目标湿度（高于 70%）
+  - **目标**：卧室加湿器
+  - **满足以下条件时通过**：任何
+- **动作**：打开开关
+  - **目标**：通风扇
 
-{% details "YAML example for turning on the ventilation fan when the target is high" %}
+{% details "当目标较高时打开通风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

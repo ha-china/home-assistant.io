@@ -1,234 +1,234 @@
 ---
-description: Access your ProxmoxVE instance in Home Assistant.
+description: 在 Home Assistant 中访问您的 ProxmoxVE 实例。
 ha_release: 0.103
 ha_domain: proxmoxve
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-[Proxmox VE](https://www.proxmox.com/en/) is an open-source server virtualization environment. This integration lets you monitor your Proxmox VE nodes, virtual machines, and containers in Home Assistant, and exposes control actions (if your Proxmox permissions allow it).
+[Proxmox VE](https://www.proxmox.com/en/) 是一个开源的服务器虚拟化环境。此集成让您可以在 Home Assistant 中监控您的 Proxmox VE 节点、虚拟机和容器，并公开控制操作（如果您的 Proxmox 权限允许）。
 
-## Supported devices
+## 支持的设备
 
-The integration is tested with the latest version of Proxmox VE (currently Proxmox VE 9), both on a standalone node and in a cluster. Earlier versions should also work, because the integration uses the Proxmox VE API, which has been available since Proxmox VE 2.0. Some features need a more recent version. For details, see [Known limitations](#known-limitations).
+此集成已在最新版本的 Proxmox VE（目前为 Proxmox VE 9）上进行了测试，包括独立节点和集群。更早的版本也应该可以工作，因为该集成使用的是自 Proxmox VE 2.0 起就提供的 Proxmox VE API。某些功能需要更新的版本。详情请参阅[已知限制](#known-limitations)。
 
-## Prerequisites
+## 前提条件
 
 {% important %}
-To see entities in Home Assistant, you need at least one node with at least one virtual machine or container in Proxmox VE.
+要在 Home Assistant 中看到实体（entity），您需要在 Proxmox VE 中至少有一个节点，且该节点上至少有一台虚拟机或容器。
 
-Before you set up the integration, make sure you have created a Proxmox VE user with the right permissions. See [Proxmox permissions](#proxmox-permissions).
+在设置此集成之前，请确保您已创建一个具有正确权限的 Proxmox VE 用户。请参阅 [Proxmox 权限](#proxmox-permissions)。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Authentication Method:
-  description: "Authentication source of Proxmox. Default is `PAM`. For a dedicated Home Assistant account, we recommend using the built-in Proxmox VE realm and selecting `PVE` (see [Proxmox permissions](#proxmox-permissions))."
+  description: "Proxmox 的身份验证来源。默认为 `PAM`。对于专用的 Home Assistant 账户，我们建议使用内置的 Proxmox VE realm 并选择 `PVE`（请参阅 [Proxmox 权限](#proxmox-permissions)）。"
 Host:
-  description: "The hostname or IP address of your Proxmox VE server. Example: `pve.mydomain.local` or `10.20.30.40`."
+  description: "您的 Proxmox VE 服务器的主机名或 IP 地址。例如：`pve.mydomain.local` 或 `10.20.30.40`。"
 Port:
-  description: "Port to connect to Proxmox. Default is `8006`."
+  description: "连接到 Proxmox 的端口。默认为 `8006`。"
 Username:
-  description: "Configured user to authenticate. Example: `hass`."
+  description: "用于身份验证的已配置用户。例如：`hass`。"
 Verify SSL certificate:
-  description: "Checks that the TLS certificate of your Proxmox VE server is valid. Proxmox VE uses a self-signed certificate by default. If you have not installed a trusted certificate on your server, turn this option off."
+  description: "检查您的 Proxmox VE 服务器的 TLS 证书是否有效。Proxmox VE 默认使用自签名证书。如果您尚未在服务器上安装受信任的证书，请关闭此选项。"
 API token:
-  description: "Enable to use an API token or leave disabled to authenticate with a password."
+  description: "启用以使用 API 令牌，或保持禁用以使用密码进行身份验证。"
 Password:
-  description: "When using password authentication: Password associated with the username."
+  description: "使用密码身份验证时：与用户名关联的密码。"
 Token ID:
-  description: "When using API tokens: The name given to the API token during creation."
+  description: "使用 API 令牌时：创建 API 令牌时为其指定的名称。"
 Token Secret:
-  description: "When using API tokens: The secret generated for the API token."
+  description: "使用 API 令牌时：为 API 令牌生成的密钥。"
 Realm:
-  description: "Only required when you choose the Other option for the **Authentication Method** field: Enter the realm name as defined in Proxmox."
+  description: "仅当您为**Authentication Method**字段选择 Other 选项时才需要：输入 Proxmox 中定义的 realm 名称。"
 {% endconfiguration_basic %}
 
 
-## Proxmox permissions
+## Proxmox 权限
 
-To use Proxmox VE with Home Assistant, start by creating a dedicated user in Proxmox and granting it only the permissions Home Assistant needs. The paragraphs below will guide you through the Proxmox configuration. First, decide which authentication realm to use. If Home Assistant shows **Authentication Method** during setup, choose the matching realm.
+要将 Proxmox VE 与 Home Assistant 一起使用，首先需要在 Proxmox 中创建一个专用用户，并仅授予 Home Assistant 所需的权限。以下段落将指导您完成 Proxmox 配置。首先，决定使用哪个身份验证 realm。如果 Home Assistant 在设置过程中显示**Authentication Method**，请选择匹配的 realm。
 
-You can use any realm as long as you have valid credentials, like a username and password or an API token:
+只要您拥有有效的凭据（如用户名和密码或 API 令牌），就可以使用任何 realm：
 
-- **PAM**: Reuse an existing Linux user on the Proxmox node.
-- **PVE**: Create a Proxmox-only user (recommended).
-- **Other**: LDAP, AD, OpenID Connect, or a custom realm. If you choose **Other**, you must enter the realm name manually during setup. See the Authentication Realms section in the [Proxmox User Management](https://pve.proxmox.com/wiki/User_Management) documentation for details.
+- **PAM**：复用 Proxmox 节点上现有的 Linux 用户。
+- **PVE**：创建仅限 Proxmox 的用户（推荐）。
+- **Other**：LDAP、AD、OpenID Connect 或自定义 realm。如果您选择**Other**，则必须在设置过程中手动输入 realm 名称。详情请参阅 [Proxmox User Management](https://pve.proxmox.com/wiki/User_Management) 文档中的 Authentication Realms 部分。
 
-When using password authentication, Home Assistant will use the format username@realm. In the UI, you typically enter only the username portion.
+使用密码身份验证时，Home Assistant 将使用 username@realm 格式。在 UI 中，您通常只需输入用户名部分。
 
 {% important %}
-For security, create a dedicated Proxmox VE user for Home Assistant and grant only the minimum required permissions. We recommend avoiding the root account.
+出于安全考虑，请为 Home Assistant 创建一个专用的 Proxmox VE 用户，并仅授予最低要求的权限。我们建议避免使用 root 账户。
 {% endimportant %}
 
-### Choose the right role
+### 选择合适的角色
 
-Home Assistant only creates the entities your Proxmox VE user has privileges for. The privileges you need depend on what you want to do:
+Home Assistant 只会创建您的 Proxmox VE 用户拥有相应权限的实体。您需要的权限取决于您想做什么：
 
-- Monitor nodes, VMs, containers, and storages: the `PVEAuditor` role.
-- Start, stop, and restart VMs and containers: `VM.PowerMgmt`, included in the `PVEVMUser` role.
-- Create snapshots: `VM.Snapshot`, included in the `PVEVMAdmin` role.
-- Restart and shut down nodes: `Sys.PowerMgmt`.
-- Show updates for nodes: `Sys.Modify`.
+- 监控节点、虚拟机、容器和存储：`PVEAuditor` 角色。
+- 启动、停止和重启虚拟机和容器：`VM.PowerMgmt`，包含在 `PVEVMUser` 角色中。
+- 创建快照：`VM.Snapshot`，包含在 `PVEVMAdmin` 角色中。
+- 重启和关闭节点：`Sys.PowerMgmt`。
+- 显示节点的更新：`Sys.Modify`。
 
-With `PVEVMUser` or `PVEVMAdmin`, a node only shows its **Status** sensor and **Status** binary sensor. The other node entities need `Sys.Audit`, so to monitor nodes fully, assign these roles together with `PVEAuditor`. `Sys.PowerMgmt` and `Sys.Modify` are only included in the `Administrator` role. To use them without full access, create a custom role with only the privileges you need.
+使用 `PVEVMUser` 或 `PVEVMAdmin` 时，节点只显示其**Status**传感器和**Status**二进制传感器。其他节点实体需要 `Sys.Audit`，因此要完整监控节点，请将这些角色与 `PVEAuditor` 一起分配。`Sys.PowerMgmt` 和 `Sys.Modify` 仅包含在 `Administrator` 角色中。要在不拥有完全访问权限的情况下使用它们，请创建一个仅包含所需权限的自定义角色。
 
-### Create a Home Assistant group
+### 创建 Home Assistant 组
 
-Before creating the user, you need to create a group for the user.
-Privileges can be either applied to Groups or Roles.
+在创建用户之前，您需要为该用户创建一个组。
+权限可以应用于组（Group）或角色（Role）。
 
 {% details "Group instructions" %}
 
-1. Select **Datacenter**.
-2. Open **Permissions** and select **Groups**.
-3. Select the **Create** button above all the existing groups.
-4. Name the new group (for example, `HomeAssistant`).
-5. Confirm **Create**.
+1. 选择**Datacenter**。
+2. 打开**Permissions**并选择**Groups**。
+3. 选择所有现有组上方的**Create**按钮。
+4. 为新组命名（例如，`HomeAssistant`）。
+5. 确认**Create**。
 
 {% enddetails %}
 
-### Add Group Permissions to all Assets
+### 为所有资产添加组权限
 
-Assign the role you chose to the group at the root path (**/**) so it applies to all nodes, VMs, and containers.
+将您选择的角色分配给根路径（**/**）上的组，使其应用于所有节点、虚拟机和容器。
 
 {% details "Permissions instructions" %}
 
-1. Select **Datacenter**.
-2. Select **Permissions**.
-3. Open **Add** and select **Group Permission**.
-4. For **Path**, select **/**.
-5. For **Group**, select your Home Assistant group (`HomeAssistant`).
-6. For **Role**, select the role you want to use, like **PVEAuditor** (monitoring only).
-7. Make sure **Propagate** is checked.
-8. Confirm **Create**.
-9. To add another role, like **PVEVMUser**, repeat these steps.
+1. 选择**Datacenter**。
+2. 选择**Permissions**。
+3. 打开**Add**并选择**Group Permission**。
+4. 对于**Path**，选择**/**。
+5. 对于**Group**，选择您的 Home Assistant 组（`HomeAssistant`）。
+6. 对于**Role**，选择您想使用的角色，例如**PVEAuditor**（仅监控）。
+7. 确保勾选**Propagate**。
+8. 确认**Create**。
+9. 要添加其他角色，例如**PVEVMUser**，请重复这些步骤。
 
 {% enddetails %}
 
-### Create a user for Home Assistant
+### 为 Home Assistant 创建用户
 
-Using the `PVE` realm helps limit the account to API access, instead of Linux system authentication and remote (SSH) command line access.
+使用 `PVE` realm 有助于将账户限制为仅 API 访问，而不是 Linux 系统身份验证和远程（SSH）命令行访问。
 
 {% important %}
-If you plan to use the `PVE` realm, make sure you select it during user creation.
+如果您计划使用 `PVE` realm，请确保在创建用户时选择它。
 {% endimportant %}
 
 {% details "User instructions" %}
 
-1. Select **Datacenter**.
-2. Open **Permissions** and select **Users**.
-3. Select **Add**.
-4. Enter a username (for example,`hass`). You don't need to add the realm, just the username.
-5. Set the realm to **Proxmox VE authentication server** for `PVE` (or **Linux PAM standard authentication** for `PAM`).
-6. Enter a secure password (it can be complex as you will only need to copy/paste it into your Home Assistant configuration).
-7. Select the group just created earlier (`HomeAssistant`) to grant access to Proxmox.
-8. Ensure **Enabled** is checked and **Expire** is set to "never" (for example, leave it blank).
-9. Confirm **Add**.
+1. 选择**Datacenter**。
+2. 打开**Permissions**并选择**Users**。
+3. 选择**Add**。
+4. 输入用户名（例如，`hass`）。您无需添加 realm，只需输入用户名。
+5. 将 realm 设置为**Proxmox VE authentication server**（对应 `PVE`）（或**Linux PAM standard authentication**（对应 `PAM`））。
+6. 输入一个安全的密码（它可以很复杂，因为您只需将其复制/粘贴到 Home Assistant 配置中）。
+7. 选择刚创建的组（`HomeAssistant`）以授予 Proxmox 访问权限。
+8. 确保**Enabled**已勾选，且**Expire**设置为"never"（例如，留空）。
+9. 确认**Add**。
 
 {% enddetails %}
 
-### API tokens
+### API 令牌
 
-Optional: You can authenticate using an API token instead of a password. This is recommended because it gives you a separate, revocable credential for Home Assistant, and avoids storing your Proxmox password in Home Assistant. To limit the token to only the permissions Home Assistant needs, make sure you enable privilege separation and assign token-specific permissions.
+可选：您可以使用 API 令牌而不是密码进行身份验证。这是推荐的做法，因为它为 Home Assistant 提供了一个独立的、可撤销的凭据，并避免将您的 Proxmox 密码存储在 Home Assistant 中。要将令牌限制为仅 Home Assistant 所需的权限，请确保启用权限分离（privilege separation）并分配特定于令牌的权限。
 
 {% details "API token instructions" %}
 
-To create a token:
+要创建令牌：
 
-1. Select **Datacenter**.
-2. Open **Permissions** and select **API tokens**.
-3. Select **Add**.
-4. Select the **User** the token will belong to.
-5. Enter a **Token ID** (for example `hass`). This is the value you will enter as **Token ID** during configuration.
-6. Choose whether to enable **Privilege Separation**.
+1. 选择**Datacenter**。
+2. 打开**Permissions**并选择**API tokens**。
+3. 选择**Add**。
+4. 选择令牌所属的**User**。
+5. 输入**Token ID**（例如 `hass`）。这是您在配置过程中作为**Token ID**输入的值。
+6. 选择是否启用**Privilege Separation**。
 
-   - Checked: you can assign specific permissions to the token.
-   - Unchecked: the token inherits all permissions of the user.
-7. (Optional) Set an **Expire** date. When the token expires, you will need to re-authenticate.
-8. Select **Add**.
-9. Copy the **Secret** shown in the dialog. It will be displayed only once, so either use it while configuring or store it safely.
-10. Close the dialog when ready.
+   - 勾选：您可以为令牌分配特定权限。
+   - 未勾选：令牌继承该用户的所有权限。
+7. （可选）设置**Expire**日期。当令牌过期时，您需要重新进行身份验证。
+8. 选择**Add**。
+9. 复制对话框中显示的**Secret**。它只会显示一次，因此请在配置时使用它或将其安全保存。
+10. 完成后关闭对话框。
 
 {% enddetails %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates a device for each node, VM, container, and storage, and adds new ones automatically. Each device page links to the matching page in the Proxmox VE web interface.
+此集成为每个节点、虚拟机、容器和存储创建一个设备（device），并自动添加新设备。每个设备页面都会链接到 Proxmox VE Web 界面中的相应页面。
 
-Some entities are not enabled by default. You can enable them from the device page.
+某些实体默认未启用。您可以从设备页面启用它们。
 
-### Sensors
+### 传感器
 
-- **CPU usage**: Percentage of CPU usage of the node/VM/LXC.
-- **Max CPU**: Number of CPUs of the node/VM/LXC.
-- **Disk usage** and **Max disk usage**: Disk space in use and total disk space of the node/VM/LXC.
-- **Memory usage** and **Memory usage percentage**: The amount of memory in use, and the percentage of memory in use, on the node/VM/LXC.
-- **Max memory usage**: Total amount of memory of the node/VM/LXC.
-- **Network input** and **Network output**: Amount of incoming and outgoing network traffic since the VM/LXC started.
-- **Status** (node): Shows whether the node is **Online** or **Offline**.
-- **Status** (VM/LXC): Shows whether the VM/LXC is **Running**, **Stopped**, or **Suspended**.
-- **Uptime**: Time since the node/VM/LXC started.
-- **Last backup** and **Backup duration**: Time and duration of the last backup on the node. Shows **Unknown** if no backups exist.
-- **Used storage**: Space in use on a storage.
-- **Available storage**: Free space on a storage.
-- **Total storage**: Total size of a storage.
-- **Storage usage percentage**: Percentage of the storage that is in use.
+- **CPU usage**：节点/虚拟机/LXC 的 CPU 使用率百分比。
+- **Max CPU**：节点/虚拟机/LXC 的 CPU 数量。
+- **Disk usage**和**Max disk usage**：节点/虚拟机/LXC 的已用磁盘空间和总磁盘空间。
+- **Memory usage**和**Memory usage percentage**：节点/虚拟机/LXC 的已用内存量以及内存使用百分比。
+- **Max memory usage**：节点/虚拟机/LXC 的总内存量。
+- **Network input**和**Network output**：自虚拟机/LXC 启动以来的传入和传出网络流量。
+- **Status**（节点）：显示节点是**Online**还是**Offline**。
+- **Status**（虚拟机/LXC）：显示虚拟机/LXC 是**Running**、**Stopped**还是**Suspended**。
+- **Uptime**：节点/虚拟机/LXC 自启动以来的运行时间。
+- **Last backup**和**Backup duration**：节点上最后一次备份的时间和持续时间。如果不存在备份，则显示**Unknown**。
+- **Used storage**：存储上已使用的空间。
+- **Available storage**：存储上的可用空间。
+- **Total storage**：存储的总大小。
+- **Storage usage percentage**：存储的使用百分比。
 
-### Binary sensors
+### 二进制传感器
 
-- **Backup status**: for the node. Shows **Problem** if the last backup was not successful, for example because it failed or was canceled, and **OK** if it was successful or no backup exists.
-- **Status**: for each node/VM/LXC. Shows **Running** if the node is online or the VM/LXC is running, and **Not running** for any other state.
-- **Storage active**: for each storage. Shows **Active** if the storage is available on the node, or **Inactive** if it is not.
-- **Storage enabled**: for each storage. Shows **Enabled** if the storage is enabled in Proxmox VE, or **Disabled** if it is not.
-- **Storage shared**: for each storage. Shows **Shared** if the storage is shared between the nodes in a cluster, or **Not shared** if it is local to one node.
+- **Backup status**：用于节点。如果最后一次备份不成功（例如失败或被取消），则显示**Problem**；如果备份成功或不存在备份，则显示**OK**。
+- **Status**：用于每个节点/虚拟机/LXC。如果节点在线或虚拟机/LXC 正在运行，则显示**Running**；对于任何其他状态，则显示**Not running**。
+- **Storage active**：用于每个存储。如果存储在节点上可用，则显示**Active**；否则显示**Inactive**。
+- **Storage enabled**：用于每个存储。如果存储在 Proxmox VE 中已启用，则显示**Enabled**；否则显示**Disabled**。
+- **Storage shared**：用于每个存储。如果存储在集群中的节点之间共享，则显示**Shared**；如果它仅属于单个节点，则显示**Not shared**。
 
-### Buttons
+### 按钮
 
-Buttons are only created when the Proxmox VE user has the required privileges (see [Choose the right role](#choose-the-right-role)).
+只有当 Proxmox VE 用户拥有所需权限时才会创建按钮（请参阅[选择合适的角色](#choose-the-right-role)）。
 
-- **Create snapshot**: Creates a snapshot of a VM/LXC.
-- **Start**: Starts a VM/LXC.
-- **Start all**: Starts all VMs and LXCs known on a node.
-- **Stop**: Stops a VM/LXC immediately.
-- **Stop all**: Stops all VMs and LXCs known on a node.
-- **Suspend all**: Suspends all VMs on a node.
-- **Restart**: Restarts a node/VM/LXC.
-- **Shut down**: Shuts a node/VM down.
-- **Pause**: Pauses a VM; only available to VMs.
-- **Suspend**: Suspends a VM to disk (hibernation); only available to VMs.
-- **Resume**: Resumes a paused VM; only available to VMs.
-- **Reset**: Resets a VM; only available to VMs.
+- **Create snapshot**：创建虚拟机/LXC 的快照。
+- **Start**：启动虚拟机/LXC。
+- **Start all**：启动节点上已知的所有虚拟机和 LXC。
+- **Stop**：立即停止虚拟机/LXC。
+- **Stop all**：停止节点上已知的所有虚拟机和 LXC。
+- **Suspend all**：挂起节点上的所有虚拟机。
+- **Restart**：重启节点/虚拟机/LXC。
+- **Shut down**：关闭节点/虚拟机。
+- **Pause**：暂停虚拟机；仅适用于虚拟机。
+- **Suspend**：将虚拟机挂起到磁盘（休眠）；仅适用于虚拟机。
+- **Resume**：恢复已暂停的虚拟机；仅适用于虚拟机。
+- **Reset**：重置虚拟机；仅适用于虚拟机。
 
 {% note %}
-**Restart** and **Shut down** stop a system cleanly. **Restart** shuts a VM or LXC down and then starts it again. **Shut down** on a VM sends an ACPI shutdown event to the guest operating system. On a node, these buttons restart or shut down the host.
-**Stop** ends a running VM or LXC immediately. It is like pulling the power plug of a running computer and may damage data.
+**Restart**和**Shut down**会干净地关闭系统。**Restart**会先关闭虚拟机或 LXC，然后再次启动它。对虚拟机执行**Shut down**会向客户操作系统发送 ACPI 关机事件。在节点上，这些按钮会重启或关闭主机。
+**Stop**会立即结束正在运行的虚拟机或 LXC。这就像拔掉正在运行的计算机的电源插头，可能会损坏数据。
 {% endnote %}
 
-### Updates
+### 更新
 
-For each node in your Proxmox VE environment, the update entity shows whether the node is up to date or if a new version is available, including any pending package updates.
+对于 Proxmox VE 环境中的每个节点，更新实体会显示该节点是否为最新版本，或者是否有新版本可用，包括所有待处理的软件包更新。
 
-## Use cases
+## 使用场景
 
-- See at a glance on a dashboard whether your nodes, VMs, and containers are running, and how much CPU and memory they use.
-- Get notified when a storage is almost full, or when a VM or container is running low on memory.
-- Get notified when a backup fails, or when a node has updates available.
-- Shut down non-essential VMs when your uninterruptible power supply (UPS) switches to battery, and start them again when the power is back.
-- Start a VM only when you need it, such as a game server, and shut it down again at night.
-- Create a snapshot of a VM or container on a schedule, so you can go back to an earlier state if something goes wrong.
+- 在仪表盘（dashboard）上一目了然地查看您的节点、虚拟机和容器是否正在运行，以及它们使用了多少 CPU 和内存。
+- 当存储即将满载，或虚拟机或容器内存不足时收到通知。
+- 当备份失败，或节点有可用更新时收到通知。
+- 当您的不间断电源（UPS）切换到电池时关闭非必要的虚拟机，并在电力恢复后重新启动它们。
+- 仅在需要时启动虚拟机（例如游戏服务器），并在夜间将其关闭。
+- 按计划为虚拟机或容器创建快照，以便在出现问题时可以回退到较早的状态。
 
-## Data updates
+## 数据更新
 
-Data is {% term polling polled %} from devices every 60 seconds.
+数据每 60 秒从设备{% term polling polled %}一次。
 
-## Proxmox VE automation examples
+## Proxmox VE 自动化示例
 
-### Automation: Alert for offline VM
+### 自动化：虚拟机离线警报
 
-This example automation will alert you if a critical VM is  offline beyond a reasonable time.
+此示例自动化将在关键虚拟机离线超过合理时间时向您发出警报。
 
 {% example %}
 automation: |
@@ -249,9 +249,9 @@ automation: |
         entity_id: notify.notifier
 {% endexample %}
 
-### Automation: Alert for a failed backup
+### 自动化：备份失败警报
 
-This example automation alerts you when the last backup on a node was not successful. It uses the **Backup status** binary sensor, which is not enabled by default.
+此示例自动化在节点上最后一次备份不成功时向您发出警报。它使用**Backup status**二进制传感器，该传感器默认未启用。
 
 {% example %}
 automation: |
@@ -268,9 +268,9 @@ automation: |
         entity_id: notify.notifier
 {% endexample %}
 
-### Automation: Weekly snapshot of a VM
+### 自动化：虚拟机的每周快照
 
-This example automation creates a snapshot of a VM every Sunday night, so you can go back to an earlier state if something goes wrong.
+此示例自动化每周日晚上为虚拟机创建一个快照，以便在出现问题时可以回退到较早的状态。
 
 {% example %}
 automation: |
@@ -286,42 +286,42 @@ automation: |
 {% endexample %}
 
 {% caution %}
-Home Assistant does not remove snapshots. Each time the automation runs, it adds a new snapshot, named `homeassistant_snapshot_` followed by the date and time in UTC. Snapshots take up space on the storage of the VM, so remove old snapshots regularly in Proxmox VE: select the VM, open **Snapshots**, select the snapshot, and select **Remove**.
+Home Assistant 不会删除快照。每次自动化运行时，它都会添加一个新快照，命名为 `homeassistant_snapshot_` 后跟 UTC 日期和时间。快照会占用虚拟机存储上的空间，因此请定期在 Proxmox VE 中删除旧快照：选择虚拟机，打开**Snapshots**，选择快照，然后选择**Remove**。
 {% endcaution %}
 
-## Known limitations
+## 已知限制
 
-- The integration connects to a single host. In a cluster, all nodes are reported through that host, but if that host is down, all entities become unavailable.
-- For a node that is offline, no VM, container, storage, backup, or update data can be retrieved.
-- Backup entities only reflect the most recent backup (`vzdump`) task of a node.
-- The update entity only shows pending updates; installing them must be done in Proxmox VE.
-- Snapshots created with the **Create snapshot** button are not removed automatically. VM snapshots do not include the RAM state.
-- Not all storage types and data are fully available through the Proxmox VE API.
-- The **Suspend all** button requires Proxmox VE 8.1 or later.
-- Authentication with an API token requires Proxmox VE 6.2 or later.
+- 此集成连接到单个主机。在集群中，所有节点都通过该主机报告，但如果该主机宕机，所有实体都将变为不可用。
+- 对于离线的节点，无法获取任何虚拟机、容器、存储、备份或更新数据。
+- 备份实体仅反映节点最近一次的备份（`vzdump`）任务。
+- 更新实体仅显示待处理的更新；安装它们必须在 Proxmox VE 中完成。
+- 使用**Create snapshot**按钮创建的快照不会自动删除。虚拟机快照不包含 RAM 状态。
+- 并非所有存储类型和数据都可以通过 Proxmox VE API 完全获取。
+- **Suspend all**按钮需要 Proxmox VE 8.1 或更高版本。
+- 使用 API 令牌进行身份验证需要 Proxmox VE 6.2 或更高版本。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Buttons, node sensors, or the update entity are missing" %}
 
-Home Assistant only creates entities your Proxmox VE user has privileges for. For example, with only the `PVEVMUser` role, a node shows just its **Status** sensor and **Status** binary sensor.
+Home Assistant 只会创建您的 Proxmox VE 用户拥有相应权限的实体。例如，仅拥有 `PVEVMUser` 角色时，节点只显示其**Status**传感器和**Status**二进制传感器。
 
-1. Check the privileges of your user against [Choose the right role](#choose-the-right-role), and add what is missing in Proxmox VE.
-2. Home Assistant reads the privileges when the integration starts. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Proxmox VE**, and reload the integration.
+1. 将您的用户权限与[选择合适的角色](#choose-the-right-role)进行对照，并在 Proxmox VE 中添加缺失的权限。
+2. Home Assistant 在集成启动时读取权限。前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择**Proxmox VE**，然后重新加载此集成。
 
 {% enddetails %}
 
-### Diagnostic data
+### 诊断数据
 
-If you need to create an issue to report a bug or want to inspect diagnostic data, use the following steps to retrieve diagnostics:
+如果您需要创建 issue 来报告错误或想检查诊断数据，请使用以下步骤获取诊断信息：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration and device.
-2. On the integration entry, select the {% icon "mdi:dots-vertical" %}.
-   - Then, select **Download diagnostics** and a JSON file will be downloaded.
-3. You can inspect the downloaded file or, when requested, upload it to your issue report.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成和设备。
+2. 在集成条目上，选择 {% icon "mdi:dots-vertical" %}。
+   - 然后，选择**Download diagnostics**，将下载一个 JSON 文件。
+3. 您可以检查下载的文件，或者在需要时将其上传到您的 issue 报告中。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required within Home Assistant. Remember to clean up your Proxmox permissions.
+此集成遵循标准的集成移除流程。在 Home Assistant 中无需额外步骤。请记得清理您的 Proxmox 权限。
 
 {% include integrations/remove_device_service.md %}

@@ -1,36 +1,36 @@
 ---
-title: "Smoke cleared"
+title: "烟雾已清除"
 condition: air_quality.is_smoke_cleared
 domain: air_quality
-description: "Tests if one or more smoke sensors are cleared."
+description: "测试一个或多个烟雾传感器是否已清除。"
 related_conditions:
   - air_quality.is_smoke_detected
 ---
 
-The **Smoke cleared** condition passes when one or more smoke sensors are no longer detecting smoke. After a smoke event, the last thing you want is to restore normal lighting or send an all-clear while one room still has hazy air. This condition acts as your safety gate, letting your automation continue only after every sensor in the house confirms the air is clear again.
+当有一个或多个烟雾传感器不再检测到烟雾时，**烟雾已清除** 条件便通过。烟雾事件发生后，你最不希望的就是在某个房间仍空气浑浊时恢复正常照明或发出解除警报。此条件充当你的安全闸门，只有当家中每个传感器都确认空气已恢复清新后，才允许自动化继续执行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your smoke sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Smoke cleared**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple sensors are targeted.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分中，选择 **添加条件**。
+4. 选择你想要检查的内容。在 **按目标** 下（参见 [目标](#targets)），选择烟雾传感器所在的区域（例如厨房或车库）。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **烟雾已清除**。
+6. 在 **条件通过如果** 下（参见 [行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制当目标为多个传感器时该检查的行为方式。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor is cleared, or **All** to pass only when every targeted sensor is cleared.
+  description: 当目标为多个传感器时，控制结果如何合并。选择 **任意** 表示只要至少一个目标传感器已清除即通过，选择 **全部** 表示仅当所有目标传感器都已清除时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_smoke_cleared`. A basic example looks like this:
+在 YAML 中，将此条件称为 `air_quality.is_smoke_cleared`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -39,14 +39,14 @@ condition: |
     entity_id: binary_sensor.kitchen_smoke
 {% endexample %}
 
-This passes when the kitchen smoke sensor is no longer detecting smoke.
+当厨房烟雾传感器不再检测到烟雾时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个传感器时，控制结果如何合并。接受 `all` 或 `any`。
   required: true
   type: string
   default: any
@@ -56,28 +56,28 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- To check whether smoke is currently detected, use [Smoke detected](/conditions/air_quality.is_smoke_detected/).
+- 要检查当前是否检测到烟雾，请使用 [烟雾已检测](/conditions/air_quality.is_smoke_detected/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only restore normal lighting once every smoke sensor has cleared
+### 自动化：仅当所有烟雾传感器都已清除后才恢复正常照明
 
-After a smoke event, you want to keep the emergency lights on until every room is safe. This automation triggers when you press the reset button, but the condition requires _every_ smoke sensor to read clear before the normal lighting scene restores. If any sensor still detects smoke, the emergency lights stay on.
+烟雾事件发生后，你希望在所有房间都安全之前保持应急灯开启。此自动化在你按下重置按钮时触发，但该条件要求 _每个_ 烟雾传感器都读数为已清除，才会恢复正常照明场景。如果任何传感器仍检测到烟雾，应急灯将保持开启。
 
-- **Trigger**: State changed: Reset lighting button pressed
-- **Condition**: Smoke cleared
-  - **Target**: All smoke sensors (kitchen, hallway)
-  - **Condition passes if**: All
-- **Action**: Activate scene (normal lighting)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态变化：重置照明按钮被按下
+- **条件**：烟雾已清除
+  - **目标**：所有烟雾传感器（厨房、走廊）
+  - **条件通过如果**：全部
+- **动作**：激活场景（正常照明）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for restoring lighting only after full smoke all-clear" %}
+{% details "仅在全屋烟雾完全解除后才恢复照明的 YAML 示例" %}
 
 {% example %}
 automation: |

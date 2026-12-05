@@ -1,87 +1,87 @@
 ---
-title: "Device"
+title: "设备"
 trigger: device
 domain: device_automation
-description: "Triggers when something happens to a device, such as a button being pressed on a remote."
+description: "当设备上发生某些事情时触发，例如遥控器上的按钮被按下。"
 related_triggers:
   - state
   - numeric_state
   - event
 ---
 
-The **Device** trigger starts an {% term automation %} when something happens to a {% term device %}, such as a button press on a remote. You select a device first, and then select one of the triggers that the device offers, such as **"Turn on" pressed**. The list comes from the device's {% term integration %}, and not every device offers triggers.
+当{% term device %}上发生某些事情时（例如遥控器上的按钮被按下），**设备**触发器会启动一个{% term automation %}。你先选择一个设备，然后选择该设备提供的触发器之一，例如 **"打开"被按下**。该列表来自设备的{% term integration %}，并非每个设备都提供触发器。
 
-For most changes, such as a door opening or a light turning on, use a purpose-specific trigger instead, such as [Door opened](/triggers/door.opened/) or [Light turned on](/triggers/light.turned_on/). Use the **Device** trigger for button presses and other events that no other trigger covers.
+对于大多数变化，例如门被打开或灯被打开，请改用特定用途的触发器，例如[门被打开](/triggers/door.opened/)或[灯被打开](/triggers/light.turned_on/)。**设备**触发器用于按钮按下以及其他触发器无法覆盖的事件。
 
-## Choosing between the Device trigger and other triggers
+## 在设备触发器和其他触发器之间选择
 
-Use the **Device** trigger for button presses and other {% term events %} that have no entity.
+对于没有实体的按钮按下和其他{% term events %}，请使用**设备**触发器。
 
-For changes that other triggers also cover, use those triggers instead, such as **Door opened** or **Temperature crossed threshold**. They're easier to set up and to read. If you target an entity or an area instead of a device, they're also easier to share in YAML, and they keep working when you replace the device, as long as the new entity gets the same entity ID or is in the same area.
+对于其他触发器也能覆盖的变化，请改用那些触发器，例如**门被打开**或**温度越过阈值**。它们更易于设置和阅读。如果你以实体或区域为目标而不是设备，它们也更容易在 YAML 中共享，并且在你更换设备后仍能继续工作，只要新实体获得相同的实体 ID 或位于同一区域。
 
-## How the Device trigger differs from other triggers
+## 设备触发器与其他触发器的区别
 
-Most triggers are named after what you want to react to, such as **Door opened**. The **Device** trigger starts from the device and shows the triggers that its integration offers for it. They fall into two groups:
+大多数触发器以你想要响应的内容命名，例如**门被打开**。**设备**触发器从设备出发，显示其集成（integration）为它提供的触发器。它们分为两类：
 
-- Many of them react to changes that a purpose-specific trigger also covers, such as a light turning on. For these, use the purpose-specific trigger instead.
-- Some devices, such as some Zigbee remotes, report button presses without an {% term entity %}. The **Device** trigger is the only trigger that lists these button presses, so you can select them. Otherwise, you'd need to enter the event details yourself in a **Manual event received** trigger.
+- 其中许多响应特定用途的触发器也能覆盖的变化，例如灯被打开。对于这些情况，请改用特定用途的触发器。
+- 某些设备（例如一些 Zigbee 遥控器）在没有{% term entity %}的情况下报告按钮按下。**设备**触发器是唯一列出这些按钮按下的触发器，因此你可以选择它们。否则，你需要在**收到手动事件**触发器中自己输入事件详情。
 
-## Two ways to start from a device
+## 从设备出发的两种方式
 
-The **Add trigger** dialog has two tabs, **By type** and **By target**. Both let you start from a device, but only **By type** gets you a **Device** trigger. The steps are in [Adding the Device trigger to an automation](#adding-the-device-trigger-to-an-automation).
+**添加触发器**对话框有两个选项卡：**按类型**和**按目标**。两者都可以让你从设备出发，但只有**按类型**能让你得到一个**设备**触发器。步骤见[将设备触发器添加到自动化](#adding-the-device-trigger-to-an-automation)。
 
-Under **By target**, you can select a device and then pick from the triggers that work with its entities. You get a trigger, such as **Door opened**, with the device as its target. It isn't a **Device** trigger.
+在**按目标**下，你可以选择一个设备，然后从适用于其实体的触发器中进行选择。你会得到一个触发器，例如**门被打开**，以该设备为目标。它不是**设备**触发器。
 
-The two lists often have triggers that react to the same thing, such as **Door opened** and **Front door opened**. Button presses without an entity only show up in the **Device** trigger.
+这两个列表中通常都有响应相同事情的触发器，例如**门被打开**和**前门被打开**。没有实体的按钮按下只会出现在**设备**触发器中。
 
-To tell them apart, look at the name. Many **Device** triggers include the name of your entity, such as **Front door opened**. The other triggers have a general name, such as **Door opened**.
+要区分它们，请看名称。许多**设备**触发器包含你的实体名称，例如**前门被打开**。其他触发器则有一个通用名称，例如**门被打开**。
 
 {% include triggers/ui_header.md %}
 
-### Adding the Device trigger to an automation
+### 将设备触发器添加到自动化
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select **By type**. Under **Generic**, select **Device**.
-   - You can also search for **Device**.
-5. Under **Device**, select the device you want to watch.
-6. Under **Trigger**, select what should start the automation.
-   - Some triggers show more options, such as **Duration**, **Above**, or **Below**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择**按类型**。在**通用**下，选择**设备**。
+   - 你也可以搜索**设备**。
+5. 在**设备**下，选择你想要监视的设备。
+6. 在**触发器**下，选择什么应该启动自动化。
+   - 某些触发器会显示更多选项，例如**持续时间**、**高于**或**低于**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The device to watch.
+  description: 要监视的设备。
   required: true
 Trigger:
-  description: What should start the automation. The list shows the triggers that this device offers, such as **Living room light turned on** or **"Turn on" pressed**.
+  description: 什么应该启动自动化。列表显示该设备提供的触发器，例如**客厅灯被打开**或**"打开"被按下**。
   required: true
 Duration:
-  description: Only for some triggers, such as a light turning on or off. The trigger only reacts after the device has been in the new state for this long. By default, the trigger reacts right away.
+  description: 仅适用于某些触发器，例如灯被打开或关闭。触发器仅在设备保持新状态达到该时长后才响应。默认情况下，触发器立即响应。
   required: false
 Above:
-  description: Only for some triggers, such as a sensor value. The trigger reacts when the value rises above this number. For a sensor, set at least one of **Above** or **Below**. No default.
+  description: 仅适用于某些触发器，例如传感器数值。当数值升高于此数字时触发器响应。对于传感器，至少设置**高于**或**低于**之一。无默认值。
   required: false
 Below:
-  description: Only for some triggers, such as a sensor value. The trigger reacts when the value drops below this number. For a sensor, set at least one of **Above** or **Below**. No default.
+  description: 仅适用于某些触发器，例如传感器数值。当数值低于此数字时触发器响应。对于传感器，至少设置**高于**或**低于**之一。无默认值。
   required: false
 From:
-  description: Only for some triggers, such as an option change on a select entity. The state to change from. If you leave it empty, the trigger reacts to a change from any state.
+  description: 仅适用于某些触发器，例如选择实体（select entity）上的选项更改。要从中更改的状态。如果留空，触发器会响应来自任何状态的更改。
   required: false
 To:
-  description: Only for some triggers. The new state to react to, such as **Heat**. Required for some triggers, such as **Thermostat HVAC mode changed**. Optional for others, such as an option change on a select entity.
+  description: 仅适用于某些触发器。要响应的新状态，例如**制热**。对于某些触发器（例如**恒温器 HVAC 模式更改**）为必填。对于其他触发器（例如选择实体上的选项更改）为可选。
   required: false
 Zone:
-  description: Only for some triggers, such as **Phone enters a zone**. Required for those triggers. The zone to watch.
+  description: 仅适用于某些触发器，例如**手机进入地理区域**。对于这些触发器为必填。要监视的地理区域。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In {% term YAML %}, use `trigger: device`. A **Device** trigger refers to the device, and often an entity, by their internal IDs, not by their names. The easiest way to get the YAML is to create the trigger in the editor first. Then, on the trigger, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**. A basic example looks like this:
+在{% term YAML %}中，使用 `trigger: device`。**设备**触发器通过内部 ID（而不是名称）来引用设备，通常还有实体。获取 YAML 的最简单方法是先在编辑器中创建触发器。然后，在该触发器上，选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。一个基本示例如下所示：
 
 {% example %}
 trigger: |
@@ -92,90 +92,90 @@ trigger: |
   type: turned_on
 {% endexample %}
 
-This trigger reacts when the light of this device turns on.
+当该设备的灯被打开时，此触发器会响应。
 
-### Options in YAML
+### YAML 中的选项
 
-In YAML, the options have different names. **Device** becomes `device_id`. The **Trigger** you select becomes `domain`, `type`, and, depending on the trigger, `entity_id` or `subtype`. **Duration**, **Above**, **Below**, **From**, **To**, and **Zone** become `for`, `above`, `below`, `from`, `to`, and `zone`.
+在 YAML 中，这些选项有不同的名称。**设备**变为 `device_id`。你选择的**触发器**变为 `domain`、`type`，以及（取决于触发器）`entity_id` 或 `subtype`。**持续时间**、**高于**、**低于**、**从**、**到**和**地理区域**分别变为 `for`、`above`、`below`、`from`、`to` 和 `zone`。
 
-The following list shows the common options. Some integrations add their own options. For example, some Z-Wave triggers also need `command_class`. To get the exact options for your device, create the trigger in the editor and copy its YAML.
+以下列表显示了常见选项。某些集成会添加自己的选项。例如，某些 Z-Wave 触发器还需要 `command_class`。要获取你的设备的确切选项，请在编辑器中创建触发器并复制其 YAML。
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `device`.
+  description: 触发器类型。对于此触发器，使用 `device`。
   required: true
   type: string
 device_id:
-  description: The ID of the device to watch.
+  description: 要监视的设备的 ID。
   required: true
   type: string
 domain:
-  description: The integration or entity domain that provides the trigger, such as `light`, `sensor`, or `zha`.
+  description: 提供该触发器的集成或实体域（domain），例如 `light`、`sensor` 或 `zha`。
   required: true
   type: string
 type:
-  description: What should start the automation, such as `turned_on`, `turned_off`, or `remote_button_short_press`. The available types depend on the domain and the device.
+  description: 什么应该启动自动化，例如 `turned_on`、`turned_off` 或 `remote_button_short_press`。可用类型取决于域和设备。
   required: true
   type: string
 entity_id:
-  description: Required for triggers based on an entity. The entity of the device to watch. The editor stores the entity's internal ID. An entity ID, such as `light.living_room`, also works.
+  description: 基于实体的触发器为必填。要监视的设备的实体。编辑器存储实体的内部 ID。实体 ID（例如 `light.living_room`）也可以。
   required: false
   type: string
 subtype:
-  description: Only for some triggers. Narrows down the type, such as which button was pressed.
+  description: 仅适用于某些触发器。进一步细化类型，例如按下了哪个按钮。
   required: false
   type: string
 for:
   description: >
-    Only for some triggers. How long the device must stay in the new state before the trigger reacts. Use a mapping with `days`, `hours`, `minutes`, `seconds`, or `milliseconds`, such as `minutes: 30`. A time string such as `"00:30:00"` doesn't work here. By default, the trigger reacts right away.
+    仅适用于某些触发器。设备必须在新状态中保持多长时间，触发器才会响应。使用带有 `days`、`hours`、`minutes`、`seconds` 或 `milliseconds` 的映射，例如 `minutes: 30`。时间字符串（例如 `"00:30:00"`）在这里不起作用。默认情况下，触发器立即响应。
   required: false
   type: map
 above:
-  description: Only for some triggers. The trigger reacts when the value rises above this number. For a sensor, set at least one of `above` or `below`. No default.
+  description: 仅适用于某些触发器。当数值升高于此数字时触发器响应。对于传感器，至少设置 `above` 或 `below` 之一。无默认值。
   required: false
   type: float
 below:
-  description: Only for some triggers. The trigger reacts when the value drops below this number. For a sensor, set at least one of `above` or `below`. No default.
+  description: 仅适用于某些触发器。当数值低于此数字时触发器响应。对于传感器，至少设置 `above` 或 `below` 之一。无默认值。
   required: false
   type: float
 from:
-  description: Only for some triggers, such as an option change on a select entity. The state to change from. If you leave it out, the trigger reacts to a change from any state.
+  description: 仅适用于某些触发器，例如选择实体上的选项更改。要从中更改的状态。如果省略，触发器会响应来自任何状态的更改。
   required: false
   type: string
 to:
-  description: Only for some triggers. The new state to react to, such as `heat`. Required for some triggers, such as an HVAC mode change on a thermostat. Optional for others, such as an option change on a select entity.
+  description: 仅适用于某些触发器。要响应的新状态，例如 `heat`。对于某些触发器（例如恒温器上的 HVAC 模式更改）为必填。对于其他触发器（例如选择实体上的选项更改）为可选。
   required: false
   type: string
 zone:
-  description: Only for some triggers, such as a device tracker entering or leaving a zone. Required for those triggers. The entity ID of the zone, such as `zone.home`.
+  description: 仅适用于某些触发器，例如设备追踪器进入或离开地理区域。对于这些触发器为必填。地理区域的实体 ID，例如 `zone.home`。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 值得了解
 
-- When you create the trigger in the editor, it uses internal IDs, so you can rename the device or change the entity ID without editing the trigger. After you change an entity ID, restart Home Assistant or {% term reload %} your automations. The trigger then picks up the new entity ID automatically.
-- If you write an entity ID, such as `light.living_room`, in YAML, update the trigger when that entity ID changes.
-- If you remove the device, for example, because you swapped it for a new physical device, the automation stops working. After the next restart or reload, {% my repairs title="**Settings** > **System** > **Repairs**" %} shows that the automation failed to set up, with an `Unknown device` error. If you remove only the entity, the error is `Unknown entity`. If you wrote the entity ID in YAML, such as `light.living_room`, no error is shown. The trigger stays set up but doesn't react until you update it.
-- For a removed device, the editor shows **Editor not available for unknown device**. To fix the automation, delete the trigger and add it again with the new device.
-- This is different from Home Assistant replacing a device with one or more new devices, for example, when it splits one device into separate devices per integration. In that case, the trigger keeps working. For a trigger that an integration provides, such as a button press on a remote, Home Assistant uses the replacement device from that integration. For other triggers, such as a light turning on, Home Assistant keeps using the old device. The editor still opens and, under **Device**, shows which device replaced the old one. Selecting that device and saving is optional. It updates the trigger to refer to the new device directly.
-- If you use the **Duration** (`for`) option, a restart or reload cancels the running timer. The trigger only reacts after the device changes to the new state again and stays there for the full duration.
+- 当你在编辑器中创建触发器时，它使用内部 ID，因此你可以重命名设备或更改实体 ID 而无需编辑触发器。更改实体 ID 后，请重启 Home Assistant 或{% term reload %}你的自动化。之后触发器会自动获取新的实体 ID。
+- 如果你在 YAML 中写入了实体 ID（例如 `light.living_room`），则在该实体 ID 更改时需要更新触发器。
+- 如果你移除了设备（例如，因为你用新的物理设备替换了它），自动化将停止工作。在下次重启或重新加载后，{% my repairs title="**Settings** > **System** > **Repairs**" %} 会显示该自动化设置失败，并带有 `Unknown device` 错误。如果你只移除了实体，则错误为 `Unknown entity`。如果你在 YAML 中写入了实体 ID（例如 `light.living_room`），则不会显示错误。触发器保持设置状态，但在你更新它之前不会响应。
+- 对于已移除的设备，编辑器会显示**编辑器不适用于未知设备**。要修复自动化，请删除该触发器并使用新设备重新添加。
+- 这与 Home Assistant 用一个或多个新设备替换设备的情况不同，例如，当它将一个设备按集成拆分为多个设备时。在这种情况下，触发器会继续工作。对于由集成提供的触发器（例如遥控器上的按钮按下），Home Assistant 使用该集成的替换设备。对于其他触发器（例如灯被打开），Home Assistant 继续使用旧设备。编辑器仍会打开，并在**设备**下显示哪个设备替换了旧设备。选择该设备并保存是可选的。它将触发器更新为直接引用新设备。
+- 如果你使用**持续时间**（`for`）选项，重启或重新加载会取消正在运行的计时器。触发器仅在设备再次更改为新状态并保持完整持续时间后才会响应。
 
-## Try it yourself
+## 自己试试看
 
-Ready to test this? Go to {% my automations title="**Settings** > **Automations & scenes**" %}, create a new automation, and add this trigger. Save the automation. Then do what you selected under **Trigger**, such as pressing the button on your remote, to see the trigger react.
+准备好测试了吗？前往 {% my automations title="**Settings** > **Automations & scenes**" %}，创建一个新自动化，并添加此触发器。保存自动化。然后执行你在**触发器**下选择的操作，例如按下遥控器上的按钮，以查看触发器的响应。
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the lights with a remote button
+### 自动化：用遥控器按钮打开灯
 
-When you press the "Turn on" button on a Zigbee remote, this automation turns on the living room lights.
+当你按下 Zigbee 遥控器上的"打开"按钮时，此自动化会打开客厅的灯。
 
-- **Trigger**: Device
-  - **Device**: Living room remote
-  - **Trigger**: "Turn on" pressed
-- **Action**: Turn on light
-  - **Target**: Living room (area)
+- **触发器**：设备
+  - **设备**：客厅遥控器
+  - **触发器**："打开"被按下
+- **动作**：打开灯
+  - **目标**：客厅（区域）
 
 {% details "YAML example for a remote button" %}
 
@@ -201,15 +201,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off all lights on a floor with a long press
+### 自动化：用长按关闭一个楼层的所有灯
 
-When you press and hold the "Turn off" button on a Zigbee remote, this automation turns off all lights on the ground floor.
+当你按住 Zigbee 遥控器上的"关闭"按钮时，此自动化会关闭一楼的所有灯。
 
-- **Trigger**: Device
-  - **Device**: Living room remote
-  - **Trigger**: "Turn off" continuously pressed
-- **Action**: Turn off light
-  - **Target**: Ground floor (floor)
+- **触发器**：设备
+  - **设备**：客厅遥控器
+  - **触发器**："关闭"被持续按下
+- **动作**：关闭灯
+  - **目标**：一楼（楼层）
 
 {% details "YAML example for a long press" %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Get a device ID: device_id"
+title: "获取设备 ID：device_id"
 function_name: "device_id"
-description: "Returns the device ID for a given entity ID or device name."
+description: "返回给定实体 ID 或设备名称对应的设备 ID。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - is_device_attr
 ---
 
-The `device_id` template function returns the {% term device %} ID associated with an {% term entity %} ID or a device name. If you pass an entity ID, it looks up which device that entity belongs to. If you pass a device name, it searches for a device with that exact name. It returns `None` if no matching device is found.
+`device_id` 模板函数返回与某个{% term entity %}实体（entity）ID 或设备名称相关联的{% term device %}设备（device）ID。如果传入实体 ID，它会查找该实体所属的设备。如果传入设备名称，它会搜索名称完全匹配的设备。如果没有找到匹配的设备，则返回 `None`。
 
-This is the starting point for most device-related template work. Since many device functions require a device ID, you'll often use `device_id` to get that ID from something more human-readable. For example, you might know the entity ID of your thermostat sensor but need the device ID to look up the manufacturer or firmware version with [`device_attr`](/template-functions/device_attr/). Or you might want to find all entities on the same device as a particular sensor using [`device_entities`](/template-functions/device_entities/).
+这是大多数与设备相关的模板工作的起点。由于许多设备函数都需要设备 ID，你通常会使用 `device_id` 从更易读的信息中获取该 ID。例如，你可能知道恒温器传感器的实体 ID，但需要设备 ID 才能通过 [`device_attr`](/template-functions/device_attr/) 查询制造商或固件版本。或者，你可能想使用 [`device_entities`](/template-functions/device_entities/) 查找与某个特定传感器位于同一设备上的所有实体。
 
 {% include template_functions/usage.md %}
 
@@ -41,31 +41,31 @@ device_id(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 entity_id_or_device_name:
   description: >
-    The entity ID or the name of the device. When using a device name, it matches against the custom name you set first, then falls back to the default device name.
+    实体 ID 或设备名称。使用设备名称时，会先匹配你设置的自定义名称，然后回退到默认设备名称。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Returns `None` when no device matches or when the entity does not belong to a device.
-- Name lookups need an exact match, including capitalization and spaces.
-- When you set a custom device name, that name takes precedence over the default device name.
+- 当没有匹配的设备，或实体不属于任何设备时，返回 `None`。
+- 按名称查找需要完全匹配，包括大小写和空格。
+- 设置自定义设备名称后，该名称将优先于默认设备名称。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Look up a device ID by device name
+### 通过设备名称查找设备 ID
 
-You can also pass a device name instead of an entity ID. This is handy when you know the name of the device but not its ID.
+你也可以传入设备名称而不是实体 ID。当你知道设备的名称但不知道其 ID 时，这会非常方便。
 
 {% example %}
 template: '{{ device_id("Living Room Thermostat") }}'
@@ -73,9 +73,9 @@ type: string
 output: "a1b2c3d4e5f6a1b2c3d4e5f6"
 {% endexample %}
 
-### Chain with device_entities to find sibling entities
+### 与 device_entities 链式使用以查找同设备的实体
 
-Find all entities that share the same device as a known entity. This is useful when you know one entity on a device and want to discover the rest.
+查找与某个已知实体位于同一设备上的所有实体。当你知道设备上的一个实体并想发现其余实体时，这非常有用。
 
 {% example %}
 template: |
@@ -92,9 +92,9 @@ output: |
   ]
 {% endexample %}
 
-### Get the manufacturer of a device from an entity ID
+### 通过实体 ID 获取设备的制造商
 
-Combine `device_id` with [`device_attr`](/template-functions/device_attr/) to look up device attributes starting from an entity ID.
+将 `device_id` 与 [`device_attr`](/template-functions/device_attr/) 结合使用，从实体 ID 开始查询设备属性。
 
 {% example %}
 template: |

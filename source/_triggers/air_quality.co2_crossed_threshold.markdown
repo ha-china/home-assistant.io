@@ -1,15 +1,15 @@
 ---
-title: "Carbon dioxide level crossed threshold"
+title: "二氧化碳浓度超过阈值"
 trigger: air_quality.co2_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more carbon dioxide levels cross a threshold."
+description: "当一个或多个二氧化碳浓度超过阈值时触发。"
 related_triggers:
   - air_quality.co2_changed
 ---
 
-The **Carbon dioxide level crossed threshold** trigger fires when a carbon dioxide (CO2) reading on one or more air quality sensors crosses a specific level. CO2 builds up naturally in occupied rooms from breathing, cooking, and heating. Once levels climb above 1,000 ppm, a room feels stuffy, concentration drops, and it is time to let in fresh air.
+**二氧化碳浓度超过阈值**（Carbon dioxide level crossed threshold）触发器在一个或多个空气质量传感器上的二氧化碳（CO2）读数超过特定数值时触发。CO2 会因呼吸、烹饪和取暖而在有人居住的房间中自然积聚。一旦浓度超过 1,000 ppm，房间会让人感到闷，注意力下降，此时就该通风换气了。
 
-Picture your bedroom ventilation fan switching on automatically the moment CO2 rises above 1,000 ppm while you sleep, keeping the air fresh without you lifting a finger. Or getting a gentle reminder on your phone to crack a window when the living room gets stuffy during a gathering. This trigger lets your home respond to stale air the instant it becomes a problem.
+想象一下，当您睡觉时 CO2 浓度一旦超过 1,000 ppm，卧室的通风风扇就会自动开启，无需您动手就能保持空气清新。或者在聚会期间客厅变得闷热时，您的手机会收到一个温和的提醒，提示您开窗。这个触发器让您的家在污浊空气刚成为问题时就立即做出响应。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Picture your bedroom ventilation fan switching on automatically the moment CO2 r
    areas="bedroom or office"
    unit_phrase_ui="a fixed level in ppm" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level in ppm" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.co2_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.co2_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,9 +40,9 @@ trigger: |
         number: 1000
 {% endexample %}
 
-This fires when the bedroom CO2 sensor reading rises above 1,000 ppm.
+当卧室 CO2 传感器读数超过 1,000 ppm 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal value in ppm"
@@ -52,26 +52,26 @@ This fires when the bedroom CO2 sensor reading rises above 1,000 ppm.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好须知
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- Indoor CO2 typically ranges from about 400 ppm (well-ventilated) to over 1,000 ppm (stuffy room). A threshold around 800 to 1,000 ppm works well for most ventilation automations.
-- Pair this trigger with [Carbon dioxide level changed](/triggers/air_quality.co2_changed/) if you want to react to every change of the level instead.
-- The threshold is in ppm. A sensor that reports CO2 in another unit never matches. If you use an entity as the threshold, it must also report ppm.
+- 阈值类型决定方向。选择**高于**（Above）时，当浓度超过阈值时触发。选择**低于**（Below）时，当浓度低于阈值时触发。
+- 室内 CO2 浓度通常在约 400 ppm（通风良好）到超过 1,000 ppm（房间闷热）之间。对于大多数通风自动化，800 到 1,000 ppm 左右的阈值效果较好。
+- 如果您想对浓度的每次变化都做出反应，可以将此触发器与[二氧化碳浓度变化](/triggers/air_quality.co2_changed/)配合使用。
+- 阈值单位为 ppm。以其他单位报告 CO2 的传感器永远不会匹配。如果您使用实体作为阈值，它也必须以 ppm 为单位报告。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: keep the bedroom fresh while you sleep
+### 自动化：睡觉时保持卧室空气清新
 
-Stuffy air makes for restless nights. This automation turns on the bedroom ventilation fan when CO2 rises above 1,000 ppm, so you wake up feeling refreshed instead of groggy.
+闷热的空气会让人整夜难眠。这个自动化在 CO2 超过 1,000 ppm 时开启卧室通风风扇，让您醒来时神清气爽，而不是昏昏沉沉。
 
-- **Trigger**: Carbon dioxide level crossed threshold
-- **Target**: Bedroom CO2 sensor
-- **Threshold type**: Above 1000 ppm
-- **Trigger when**: Each
-- **Action**: Turn on fan
+- **触发器**：二氧化碳浓度超过阈值
+- **目标**：卧室 CO2 传感器
+- **阈值类型**：高于 1000 ppm
+- **触发时机**：每次
+- **动作**：打开风扇
 
 {% details "YAML example for CO2-based bedroom ventilation" %}
 

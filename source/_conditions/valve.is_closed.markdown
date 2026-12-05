@@ -1,43 +1,43 @@
 ---
-title: Valve is closed
+title: 阀门已关闭
 condition: valve.is_closed
 domain: valve
-description: Tests if one or more valves are closed.
+description: 测试一个或多个阀门是否已关闭。
 related_conditions:
   - valve.is_open
 ---
 
-The **Valve is closed** condition passes when a targeted valve {% term entity %} is currently closed.
+当目标阀门（valve）{% term entity %} 当前处于关闭状态时，**阀门已关闭**条件通过。
 
-Use it when you want an automation to continue only if no fluid is flowing through a valve. For example, create an automation to confirm that the main water shutoff is closed before performing maintenance, gate a leak-response action on whether the supply valve has been shut off, or prevent a heating system from firing while a gas valve is closed.
+当你希望自动化（automation）仅在没有流体流经阀门时才继续执行，可以使用此条件。例如，创建一个自动化，在执行维护前确认主水阀已关闭；根据供水阀是否已关闭来控制泄漏响应动作；或在燃气阀关闭时阻止供暖系统点火。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target**, pick the area the valve is in, like your garden or utility room. You can also select a floor, a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the conditions shown for that target, select **Valve is closed**.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple valves are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the valve must have been closed before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下，选择阀门所在的区域（area），例如你的花园或设备间。你也可以选择楼层、设备、特定实体（entity）或标签，如 [目标](#targets) 中所述。
+5. 在该目标显示的条件中，选择 **阀门已关闭**。
+6. 在 **条件通过条件** 下，选择 **任意** 或 **全部**，以控制针对多个阀门时检查的行为，如 [行为](#behavior-with-multiple-targets) 中所述。
+7. 在 **至少持续** 下，设置阀门必须已关闭多长时间条件才通过。保持为零则立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
   description: >
-    When multiple valves are targeted, controls how results combine. Pick **Any** to pass if at least one targeted valve is closed, or **All** to pass only when every targeted valve is closed.
+    当针对多个阀门时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标阀门已关闭即通过，或选择 **全部** 表示仅当所有目标阀门都已关闭时才通过。
 For at least:
   description: >
-    How long the valve must have been closed before the condition passes. Set to zero to pass immediately. Useful to confirm that a valve has been stably shut before acting.
+    阀门必须已关闭多长时间条件才通过。设置为零则立即通过。用于在执行动作前确认阀门已稳定关闭。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `valve.is_closed`. A basic example looks like this:
+在 YAML 中，此条件写作 `valve.is_closed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,22 @@ condition: |
     entity_id: valve.garden_irrigation
 {% endexample %}
 
-This passes when `valve.garden_irrigation` is currently closed.
+当 `valve.garden_irrigation` 当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple valves are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当针对多个阀门时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the valve must have been closed before the condition passes.
-    Accepts a duration string like `00:00:30` for 30 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    阀门必须已关闭多长时间条件才通过。
+    接受时长字符串，例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,30 +71,30 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Valves in the transitional **Closing** state do not satisfy this condition. The condition only passes once the valve is fully **Closed**. You can check the available states in [Valve states](/integrations/valve/#valve-states).
-- Valves reporting position (0 to 100%) are considered closed only when their position is exactly 0. A valve at position 1% is considered open.
+- 处于过渡状态 **正在关闭** 的阀门不满足此条件。只有当阀门完全 **已关闭** 时，条件才会通过。你可以在 [阀门状态](/integrations/valve/#valve-states) 中查看可用状态。
+- 报告位置的阀门（0 到 100%）仅当其位置恰好为 0 时才被视为已关闭。位置为 1% 的阀门被视为打开。
 {% include conditions/unavailable_targets.md entities="valves" %}
-- This condition works with any valve entity in Home Assistant, including water, gas, and air valves from integrations such as MQTT, Z-Wave, Zigbee, and ESPHome.
-- Use the **For at least** option when you need confidence that a valve is stably closed. For example, set up an automation that waits 10 seconds before sending an "all clear" notification, to avoid false positives from a brief closure during valve movement.
+- 此条件适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成（integration）的水阀、燃气阀和空气阀。
+- 当你需要确信阀门已稳定关闭时，请使用 **至少持续** 选项。例如，设置一个自动化，等待 10 秒后再发送"解除警报"通知，以避免阀门移动过程中短暂关闭造成的误报。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: confirm the main water valve is closed before sending an all-clear after a leak alert
+### 自动化：泄漏警报后，确认主水阀已关闭再发送解除警报通知
 
-A safety automation that waits until the main water supply valve is confirmed closed before notifying the household that it is safe to proceed. It avoids premature reassurance while water may still be flowing.
+一个安全自动化，在通知家中人员可以安全行动之前，先确认主供水阀已关闭。它避免了在水可能仍在流动时过早地给出安心保证。
 
-- **Trigger**: Time pattern: every minute
-- **Condition**: Valve is closed
-  - **Target**: `valve.main_water_supply`
-  - **For at least**: 00:00:30
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每分钟
+- **条件**：阀门已关闭
+  - **目标**：`valve.main_water_supply`
+  - **至少持续**：00:00:30
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a post-leak all-clear notification when the supply valve is confirmed closed" %}
+{% details "供水阀确认关闭后发送泄漏解除通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -121,21 +121,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: prevent the heating system from starting while the gas valve is closed
+### 自动化：燃气阀关闭时阻止供暖系统启动
 
-A resource-preservation automation that blocks the boiler from starting if the gas supply valve is closed. It avoids wasted ignition cycles and protects the boiler from dry-running while no gas is available.
+一个资源保护自动化，在燃气供应阀关闭时阻止锅炉启动。它避免了浪费的点火循环，并在没有燃气可用时保护锅炉免于干烧。
 
-- **Trigger**: State changed
-  - **Entity**: Boiler switch
-  - **To**: On
-- **Condition**: Valve is closed
-  - **Target**: `valve.gas_supply`
-- **Action**: Turn off switch
-  - **Target**: Boiler
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：锅炉开关
+  - **变为**：开
+- **条件**：阀门已关闭
+  - **目标**：`valve.gas_supply`
+- **动作**：关闭开关
+  - **目标**：锅炉
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for blocking the boiler when the gas valve is closed" %}
+{% details "燃气阀关闭时阻止锅炉启动的 YAML 示例" %}
 
 {% example %}
 automation: |

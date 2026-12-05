@@ -1,18 +1,18 @@
 ---
-description: Instructions on how to integrate KIWI Smart Lock and Smart Entry.
+description: 关于如何集成 KIWI 智能门锁和智能门禁的说明。
 ha_release: 0.72
 ha_domain: kiwi
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **KIWI** {% term integration %} allows you to open your KIWI Smart Locks and Smart Entry Devices.
-All you need to get started is a KIWI account. Register at [the KIWI website](https://kiwi.ki/login/).
+**KIWI** {% term integration %} 允许您打开 KIWI 智能门锁和智能门禁设备。
+开始使用只需要一个 KIWI 账户。请在 [KIWI 网站](https://kiwi.ki/login/) 注册。
 
-## Configuration
+## 配置
 
-To enable the KIWI {% term integration %}, add it to your {% term "`configuration.yaml`" %} file.
+要启用 KIWI {% term integration %}，请将其添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,10 +26,10 @@ lock:
 {% configuration %}
 username:
   required: true
-  description: The username of your KIWI account.
+  description: 您的 KIWI 账户的用户名。
   type: string
 password:
   required: true
-  description: The password of your KIWI account.
+  description: 您的 KIWI 账户的密码。
   type: string
 {% endconfiguration %}

@@ -1,51 +1,51 @@
 ---
-title: "Play on SpeakerHub"
+title: "在 SpeakerHub 上播放"
 action: yolink.play_on_speaker_hub
 domain: yolink
-description: "Converts text to speech for playback on a YoLink SpeakerHub."
+description: "将文本转换为语音，并在 YoLink SpeakerHub 上播放。"
 ---
 
-The **YoLink: Play on SpeakerHub** action converts a text message to speech and plays it on a YoLink SpeakerHub. You can optionally play a tone first, set the volume for this message, and repeat the message.
+**YoLink: 在 SpeakerHub 上播放**动作会将文本消息转换为语音，并在 YoLink SpeakerHub 上播放。你可以选择先播放提示音、为此消息设置音量，以及重复播放消息。
 
 {% include actions/ui_header.md %}
 
-To play a message from an automation or a script:
+要在自动化或脚本中播放消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **YoLink: Play on SpeakerHub**.
-6. Select the **SpeakerHub device** to play the message on.
-7. Enter the **Text message** to play.
-8. Optionally, set a **Tone**, **Volume**, and **Repeat** count.
-9. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **YoLink: 在 SpeakerHub 上播放**。
+6. 选择要在其上播放消息的 **SpeakerHub 设备**。
+7. 输入要播放的**文本消息**。
+8. 可选：设置**提示音**、**音量**和**重复**次数。
+9. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the SpeakerHub through the **SpeakerHub device** option instead.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。你需要通过 **SpeakerHub 设备**选项来选择 SpeakerHub。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 SpeakerHub device:
-  description: The SpeakerHub device to play the message on.
+  description: 要在其上播放消息的 SpeakerHub 设备。
   required: true
 Text message:
-  description: The text message to play.
+  description: 要播放的文本消息。
   required: true
 Tone:
-  description: The tone to play before the message.
+  description: 在消息之前播放的提示音。
   required: false
 Volume:
-  description: The volume for this message only, between 0 and 15.
+  description: 仅用于此消息的音量，介于 0 到 15 之间。
   required: false
 Repeat:
-  description: The number of times to repeat the message, between 0 and 10.
+  description: 消息重复播放的次数，介于 0 到 10 之间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `yolink.play_on_speaker_hub`:
+在 YAML 中，此动作写作 `yolink.play_on_speaker_hub`：
 
 {% example %}
 action: |
@@ -57,33 +57,33 @@ action: |
     repeat: 1
 {% endexample %}
 
-This plays an alert tone followed by the message on the selected SpeakerHub.
+这会在所选的 SpeakerHub 上先播放警报提示音，然后播放消息。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target_device:
-  description: The device ID of the SpeakerHub to play the message on.
+  description: 要在其上播放消息的 SpeakerHub 的设备 ID。
   required: true
   type: string
 message:
-  description: The text message to play.
+  description: 要播放的文本消息。
   required: true
   type: string
 tone:
   description: >
-    The tone to play before the message. One of `emergency`, `alert`, `warn`,
-    or `tip`.
+    在消息之前播放的提示音。可选值为 `emergency`、`alert`、`warn`
+    或 `tip`。
   required: false
   type: string
   default: tip
 volume:
-  description: The volume for this message only, between 0 and 15.
+  description: 仅用于此消息的音量，介于 0 到 15 之间。
   required: false
   type: integer
   default: 8
 repeat:
-  description: The number of times to repeat the message, between 0 and 10.
+  description: 消息重复播放的次数，介于 0 到 10 之间。
   required: false
   type: integer
   default: 0
@@ -93,18 +93,18 @@ repeat:
 
 {% include actions/more_examples.md %}
 
-### Automation: Announce when a door is left open
+### 自动化：门未关上时发出通知
 
-This automation plays a spoken alert on your YoLink SpeakerHub when the front door stays open for more than two minutes.
+当前门保持打开超过两分钟时，此自动化会在你的 YoLink SpeakerHub 上播放语音提醒。
 
-- **Trigger**: State changed
-  - **Entity**: Front door sensor
-  - **To**: Open
-  - **For at least**: `00:02:00`
-- **Action**: YoLink: Play on SpeakerHub
-  - **SpeakerHub device**: Your SpeakerHub
-  - **Text message**: `The front door is open`
-  - **Tone**: Alert
+- **触发器**：状态改变
+  - **实体**：前门传感器
+  - **到**：打开
+  - **至少持续**：`00:02:00`
+- **动作**：YoLink: 在 SpeakerHub 上播放
+  - **SpeakerHub 设备**：你的 SpeakerHub
+  - **文本消息**：`The front door is open`
+  - **提示音**：Alert
 
 {% details "YAML example for announcing an open door" %}
 

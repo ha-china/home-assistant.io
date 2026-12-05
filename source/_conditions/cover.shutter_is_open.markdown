@@ -1,43 +1,43 @@
 ---
-title: "Shutter is open"
+title: "百叶窗已打开"
 condition: cover.shutter_is_open
 domain: cover
-description: "Tests if one or more shutters are open."
+description: "测试一个或多个百叶窗是否已打开。"
 related_conditions:
   - cover.shutter_is_closed
 ---
 
-The **Shutter is open** condition passes when one or more targeted shutters are currently open. Use it when an automation should continue only if a shutter is still open at the moment the automation runs.
+当目标的一个或多个百叶窗当前处于打开状态时，**百叶窗已打开**条件通过。当自动化仅在百叶窗于自动化运行时仍处于打开状态才应继续时，请使用此条件。
 
-This condition is useful for reminders, lighting checks, and routines that depend on whether a shutter is open.
+此条件适用于提醒、照明检查以及依赖百叶窗是否打开的例程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Shutter is open**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your shutter is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the shutter must have stayed open before the condition passes.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分中，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **百叶窗已打开**。
+5. 选择你要检查的内容。在 **按目标**（参见[目标](#targets)）下，选择百叶窗所在的区域，例如客厅或卧室。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **通过条件**（参见[行为](#behavior-with-multiple-targets)）下，选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入条件通过前百叶窗必须保持打开状态的时长。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple shutters are targeted, controls how results combine. Pick **Any** to pass if at least one targeted shutter is open, or **All** to pass only when every targeted shutter is open. The default is **Any**.
+通过条件:
+  description: 当目标为多个百叶窗时，控制结果如何合并。选择 **任意** 表示只要至少一个目标百叶窗打开就通过，选择 **全部** 表示仅当所有目标百叶窗都打开时才通过。默认值为 **任意**。
   required: false
-For at least:
-  description: How long the shutter must have stayed open before the condition passes. The default is `0` (passes immediately).
+至少持续:
+  description: 条件通过前，百叶窗必须保持打开状态的时长。默认值为 `0`（立即通过）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `cover.shutter_is_open`. A basic example looks like this:
+在 YAML 中，将此条件称为 `cover.shutter_is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,22 @@ condition: |
     entity_id: cover.kitchen_shutter
 {% endexample %}
 
-This passes when `cover.kitchen_shutter` is currently open.
+当 `cover.kitchen_shutter` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple shutters are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当目标为多个百叶窗时，控制结果如何合并。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the shutter must have stayed open before the condition
-    passes. Accepts a duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前，百叶窗必须保持打开状态的时长。接受类似
+    `00:05:00` 的持续时间，表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,23 +71,23 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a cover entity with the shutter device class.
+- 目标必须是具有百叶窗设备类别的 cover 实体。
 {% include conditions/unavailable_targets.md entities="shutters" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: close the shutter at sunset if it is still open
+### 自动化：如果百叶窗在日落时仍打开，则将其关闭
 
-At sunset, this automation checks whether the shutter is still open. If it is, Home Assistant closes it for the night.
+在日落时，此自动化会检查百叶窗是否仍处于打开状态。如果是，Home Assistant 会为夜间将其关闭。
 
-- **Trigger**: Sunset
-- **Condition**: Shutter is open
-  - **Target**: Kitchen shutter
-- **Action**: Close cover
+- **触发器**：日落
+- **条件**：百叶窗已打开
+  - **目标**：厨房百叶窗
+- **动作**：关闭 cover
 
 {% details "YAML example for closing the shutter at sunset" %}
 
@@ -108,17 +108,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the shutter is still open when you leave home
+### 自动化：当你离家时，如果百叶窗仍打开，则通知你
 
-When you leave home, this automation checks whether the shutter is still open. If it is, Home Assistant sends a reminder so you can close it.
+当你离家时，此自动化会检查百叶窗是否仍处于打开状态。如果是，Home Assistant 会发送提醒，以便你将其关闭。
 
-- **Trigger**: Zone left
-  - **Target**: Morgan
-  - **Zone**: Home
-- **Condition**: Shutter is open
-  - **Target**: Kitchen shutter
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：离开地理位置区域
+  - **目标**：Morgan
+  - **地理位置区域**：家
+- **条件**：百叶窗已打开
+  - **目标**：厨房百叶窗
+- **动作**：发送通知消息
+  - **目标**：我的设备 (`notify.my_device`)
 
 {% details "YAML example for checking the shutter when you leave home" %}
 

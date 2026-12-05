@@ -1,15 +1,15 @@
 ---
-title: "Sulphur dioxide level changed"
+title: "二氧化硫水平变化"
 trigger: air_quality.so2_changed
 domain: air_quality
-description: "Triggers when one or more sulphur dioxide levels change."
+description: "当一个或多个二氧化硫水平发生变化时触发。"
 related_triggers:
   - air_quality.so2_crossed_threshold
 ---
 
-The **Sulphur dioxide level changed** trigger fires after the sulphur dioxide (SO2) reading on one or more air quality sensors changes. Sulphur dioxide is a sharp-smelling gas released by burning fossil fuels (especially coal and oil), volcanic activity, and certain industrial processes. It irritates the respiratory system and contributes to acid rain. If you live near an industrial area, a power plant, or in a volcanically active region, SO2 levels are worth watching closely.
+**二氧化硫水平变化**触发器在一个或多个空气质量传感器的二氧化硫（SO2）读数发生变化后触发。二氧化硫是一种气味刺鼻的气体，由化石燃料（尤其是煤和石油）的燃烧、火山活动以及某些工业过程释放。它会刺激呼吸系统，并导致酸雨。如果您住在工业区、发电厂附近或火山活跃地区，SO2 水平值得密切关注。
 
-Imagine your outdoor vents sealing automatically when an industrial plume drifts your way, keeping that acrid air out of your home. Use this trigger to activate air filtration, close outdoor vents, or send notifications. Use the threshold type to filter which changes matter to your automation.
+想象一下，当工业烟羽飘向您的方向时，您的室外通风口自动关闭，让那些刺鼻的空气无法进入您的家中。使用此触发器来启动空气净化、关闭室外通风口或发送通知。使用阈值类型来筛选哪些变化对您的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine your outdoor vents sealing automatically when an industrial plume drifts
    unit_label="concentration unit"
    unit_options="ppb or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine your outdoor vents sealing automatically when an industrial plume drifts
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.so2_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.so2_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppb"
 {% endexample %}
 
-This fires whenever the rooftop SO2 sensor reading changes to a value above 15 ppb. To fire on any change, use `type: any` and leave out `value`.
+只要屋顶 SO2 传感器的读数变化为高于 15 ppb 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -62,24 +62,24 @@ This fires whenever the rooftop SO2 sensor reading changes to a value above 15 p
 
 {% include triggers/targets.md entity_type="sulphur dioxide sensor" example="sensor.living_room_sulphur_dioxide" %}
 
-## Good to know
+## 了解更多
 
-- Sulphur dioxide levels are most relevant near industrial areas, power plants, or regions with volcanic activity. Even moderate exposure irritates the throat and lungs.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when SO2 crosses a specific concentration in one direction, use [Sulphur dioxide level crossed threshold](/triggers/air_quality.so2_crossed_threshold/) instead.
+- 二氧化硫水平在工业区、发电厂附近或火山活动地区最为值得关注。即使是中等程度的暴露也会刺激咽喉和肺部。
+- 阈值类型控制哪些变化会触发该触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 若只想在 SO2 朝某个方向越过特定浓度时做出反应，请改用[二氧化硫水平越过阈值](/triggers/air_quality.so2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: seal the house when SO2 rises
+### 自动化：SO2 升高时封闭房屋
 
-If you live near an industrial site or in a volcanically active area, SO2 plumes drift in without warning. This automation closes the motorized vents when your outdoor SO2 level changes to a value above 15 ppb, keeping that acrid air out of your home.
+如果您住在工业区或火山活跃地区附近，SO2 烟羽会在毫无预警的情况下飘来。当室外 SO2 水平变化为高于 15 ppb 的值时，此自动化会关闭电动通风口，让那些刺鼻的空气无法进入您的家中。
 
-- **Trigger**: Sulphur dioxide level changed
-  - **Target**: Rooftop SO2 sensor
-  - **Threshold type**: Above 15 ppb
-- **Action**: Close cover
+- **触发器**：二氧化硫水平变化
+  - **目标**：屋顶 SO2 传感器
+  - **阈值类型**：高于 15 ppb
+- **动作**：关闭百叶窗（cover）
 
 {% details "YAML example for SO2-driven vent closure" %}
 

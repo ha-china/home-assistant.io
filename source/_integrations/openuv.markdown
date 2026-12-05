@@ -1,87 +1,74 @@
 ---
-description: Instructions on how to integrate OpenUV within Home Assistant.
+description: 如何在 Home Assistant 中集成 OpenUV 的说明。
 ha_release: 0.76
 ha_domain: openuv
 ---
 
-The **OpenUV** {% term integration %} displays UV and Ozone data from [openuv.io](https://www.openuv.io/).
+**OpenUV** {% term integration %} 集成显示来自 [openuv.io](https://www.openuv.io/) 的紫外线（UV）和臭氧数据。
 
 {% warning %}
-The guidelines within this documentation constitute estimates which are intended to help
-informed decision making. They should not replace analysis, advice, or diagnosis from a
-trained medical professional.
+本文档中的指南仅为估算值，旨在帮助做出明智的决策。它们不能替代受过专业训练的医疗人员的分析、建议或诊断。
 {% endwarning %}
 
-## Generating an API Key
+## 生成 API 密钥
 
-To generate an API key, log in at [the OpenUV website](https://www.openuv.io/).
+要生成 API 密钥，请登录 [OpenUV 网站](https://www.openuv.io/)。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-| Name                           | Type          | Value                                                                                                                       |
+| 名称                           | 类型          | 值                                                                                                                       |
 | ------------------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Current Ozone Level            | Sensor        | ozone level in du (Dobson Units)                                                                                            |
-| Current UV Index               | Sensor        | UV Index (numerical value)                                                                                                  |
-| Current UV Level               | Sensor        | UV Level (as literal)                                                                                                       |
-| Max UV Index                   | Sensor        | max UV Index for the day (at solar noon)                                                                                    |
-| Protection window              | Binary sensor | whether sunblock protection should be used                                                                                  |
-| Skin Type 1 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 1](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 2 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 2](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 3 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 3](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 4 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 4](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 5 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 5](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
-| Skin Type 6 Safe Exposure Time | Sensor        | the amount of time [Fitzpatrick skin type 6](https://en.wikipedia.org/wiki/Fitzpatrick_scale) can be in the sun unprotected |
+| 当前臭氧水平            | 传感器        | 臭氧水平（单位：du，多布森单位）                                                                                            |
+| 当前紫外线指数               | 传感器        | 紫外线指数（数值）                                                                                                  |
+| 当前紫外线水平               | 传感器        | 紫外线水平（文字形式）                                                                                                       |
+| 最大紫外线指数                   | 传感器        | 当天最大紫外线指数（太阳正午时）                                                                                    |
+| 防护窗口              | 二元传感器 | 是否应使用防晒保护                                                                                  |
+| 皮肤类型 1 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 1](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 2 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 2](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 3 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 3](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 4 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 4](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 5 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 5](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
+| 皮肤类型 6 安全暴露时间 | 传感器        | [Fitzpatrick 皮肤类型 6](https://en.wikipedia.org/wiki/Fitzpatrick_scale) 在无防护情况下可暴露在阳光下的时间 |
 
-## Updating data
+## 更新数据
 
 {% important %}
-OpenUV does _not_ automatically update data for its entities! Users must manually
-update data via the `homeassistant.update_entity` action.
+OpenUV _不会_ 自动更新其实体的数据！用户必须通过 `homeassistant.update_entity` 动作手动更新数据。
 {% endimportant %}
 
-Beginning February 1, 2019, the "Limited" plan (which is what new users are given by
-default) is limited to 50 API requests per day. Because different API plans and
-locations will have different requirements, the OpenUV integration does not automatically
-query the API for new data after it initially loads. To request new data, the
-`homeassistant.update_entity` action should be used.
+自 2019 年 2 月 1 日起，“Limited” 套餐（新用户默认获得的套餐）每天限制 50 次 API 请求。由于不同的 API 套餐和位置会有不同的需求，OpenUV 集成在初次加载后不会自动查询 API 获取新数据。要请求新数据，应使用 `homeassistant.update_entity` 动作。
 
-Note that in the case of UV and ozone data, selecting any one of:
+请注意，对于紫外线和臭氧数据，选择以下任意一项：
 
-- Current Ozone Level
-- Current UV Index
-- Current UV Level
-- Max UV Index
-- Skin Type 1 Safe Exposure Time
-- Skin Type 2 Safe Exposure Time
-- Skin Type 3 Safe Exposure Time
-- Skin Type 4 Safe Exposure Time
-- Skin Type 5 Safe Exposure Time
-- Skin Type 6 Safe Exposure Time
+- 当前臭氧水平
+- 当前紫外线指数
+- 当前紫外线水平
+- 最大紫外线指数
+- 皮肤类型 1 安全暴露时间
+- 皮肤类型 2 安全暴露时间
+- 皮肤类型 3 安全暴露时间
+- 皮肤类型 4 安全暴露时间
+- 皮肤类型 5 安全暴露时间
+- 皮肤类型 6 安全暴露时间
 
-...as the target for the `homeassistant.update_entity` action will update the data for
-_all_ of these entities.
+...作为 `homeassistant.update_entity` 动作的目标，将会更新 _所有_ 这些实体的数据。
 
-To protect against possible API call waste, all calls to `homeassistant.update_entity`
-that reference an OpenUV entity are throttled to a minimum of 15 minutes between calls.
+为防止可能的 API 调用浪费，所有引用 OpenUV 实体的 `homeassistant.update_entity` 调用都被限速，两次调用之间至少间隔 15 分钟。
 
-### Protection window
+### 防护窗口
 
-The Protection Window binary sensor will be `on` when sunblock protection should be used.
+当应使用防晒保护时，防护窗口二元传感器将处于 `on` 状态。
 
-By default, this occurs anytime the UV index is above 3.5. This behavior can be
-configured via the config entry options within the UI. Two parameters are given:
+默认情况下，只要紫外线指数高于 3.5 就会出现这种情况。此行为可以通过 UI 中的配置条目选项进行配置。提供了两个参数：
 
-- `Starting UV index for the protection window`: the UV index that, when passed, indicates
-  protection should be utilized
-- `Ending UV index for the protection window`: the UV index that, when passed, indicates
-  protection is no longer required
+- `Starting UV index for the protection window`：当超过该紫外线指数时，表示应采取防护措施
+- `Ending UV index for the protection window`：当超过该紫外线指数时，表示不再需要防护措施
 
-## Examples of Updating Data
+## 更新数据的示例
 
-Update the UV index data every 20 minutes while the sun is at least 10 degrees above the
-horizon:
+在太阳位于地平线上方至少 10 度时，每 20 分钟更新一次紫外线指数数据：
 
 ```yaml
 automation:
@@ -100,7 +87,7 @@ automation:
           entity_id: sensor.LATITUDE_LONGITUDE_current_uv_index
 ```
 
-Update the protection window once a day at 12:00pm:
+每天 12:00 更新一次防护窗口：
 
 ```yaml
 automation:
@@ -114,25 +101,20 @@ automation:
           entity_id: binary_sensor.LATITUDE_LONGITUDE_protection_window
 ```
 
-For a reusable schedule that limits updates to daylight hours, use the following blueprint. It supports refresh intervals of 15, 30, 45, or 60 minutes and allows one final refresh shortly after sunset.
+如需一个将更新限制在白天时段的可复用计划，请使用以下蓝图。它支持 15、30、45 或 60 分钟的刷新间隔，并允许在日落后不久进行最后一次刷新。
 
 {% blueprint_example blueprint="openuv/daylight_refresh.yaml" %}
 
-## Expired API Keys and Re-authentication
+## API 密钥过期与重新认证
 
-In OpenUV, an `HTTP 403` response indicates one of two conditions:
+在 OpenUV 中，`HTTP 403` 响应表示以下两种情况之一：
 
-1. An invalid API key
-2. An API key whose daily/monthly limit is reached
+1. 无效的 API 密钥
+2. API 密钥已达到每日/每月限额
 
-Unfortunately, the integration is unable to determine which is which from the API data
-provided by OpenUV. So, this strategy is followed:
+遗憾的是，集成无法从 OpenUV 提供的 API 数据中判断具体是哪种情况。因此，采用以下策略：
 
-1. Any `HTTP 403` response will create a persistent notification asking you to
-   re-authenticate the OpenUV integration.
-2. In the case of an overrun API call limit, once the `homeassistant.update_entity`
-   action is again successful, existing re-authentication notifications will
-   automatically be removed.
+1. 任何 `HTTP 403` 响应都会创建一条持久通知，要求您重新认证 OpenUV 集成。
+2. 如果是超出 API 调用限额的情况，一旦 `homeassistant.update_entity` 动作再次成功，现有的重新认证通知将自动被移除。
 
-If you receive a re-authentication notification and are certain that your key has merely
-reached its daily call limit, you can safely ignore it.
+如果您收到重新认证通知，并且确定您的密钥只是达到了每日调用限额，则可以放心地忽略它。

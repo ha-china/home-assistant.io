@@ -1,8 +1,8 @@
 ---
-title: "Thermostat target temperature"
+title: "恒温器目标温度"
 condition: climate.is_target_temperature
 domain: climate
-description: "Tests the target temperature of one or more thermostats."
+description: "测试一个或多个恒温器的目标温度。"
 related_conditions:
   - climate.is_on
   - climate.is_cooling
@@ -12,47 +12,47 @@ related_conditions:
   - climate.is_target_humidity
 ---
 
-The **Thermostat target temperature** condition passes when a thermostat {% term entity %}'s target temperature setting meets a threshold you define. The target temperature is the setpoint you configure on the device, not the actual current temperature reading. For example, you can use this condition in an automation to turn on a dehumidifier only if the thermostat is set to an unusually high or low temperature.
+当恒温器{% term entity %}的目标温度设置满足你定义的阈值时，**恒温器目标温度**条件通过。目标温度是你在设备上配置的设定点，而不是实际当前温度读数。例如，你可以在自动化中使用此条件，仅在恒温器被设置为异常高或低的温度时才开启除湿机。
 
-When you target more than one thermostat, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted thermostat to meet the threshold, or demand that all of them do.
+当你以多个恒温器为目标时，条件的 **Condition passes if** 选项控制检查如何合并结果。你可以要求任意一个目标恒温器满足阈值，或要求所有目标恒温器都满足。
 
 {% include conditions/ui_header.md %}
 
-To use **Thermostat target temperature** in an automation:
+要在自动化中使用**恒温器目标温度**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Thermostat target temperature**.
-6. Under **Threshold type**, set the temperature level the condition checks against:
-   1. Pick whether the setpoint must be **Above**, **Below**, **In range**, or **Outside range** of the threshold.
-   2. Select **Number** or **Entity**:
-      - **Number**: Enter a fixed temperature directly, for example `20` for 20°C. For **In range** or **Outside range**, enter both a lower and upper bound.
-      - **Entity**: Use a sensor entity or a [number helper](/integrations/input_number/) entity as the threshold. You can compare the setpoint against another temperature value or use a number helper that you can adjust without editing the automation.
-7. Under **Unit**, select the temperature unit (°C or °F) to use for the threshold comparison.
-8. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-9. Under **For at least**, set how long the thermostat must have been at the threshold before the condition passes. Leave it at zero to pass immediately.
-10. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分中，选择 **Add condition**。
+4. 选择你要检查的内容。在 **By target** 下（见[目标](#targets)），选择你的恒温器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**恒温器目标温度**。
+6. 在 **Threshold type** 下，设置条件要检查的温度水平：
+   1. 选择设定点必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
+   2. 选择 **Number** 或 **Entity**：
+      - **Number**：直接输入固定温度，例如 `20` 表示 20°C。对于**在范围内**或**在范围外**，输入下限和上限。
+      - **Entity**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值。你可以将设定点与另一个温度值进行比较，或使用无需编辑自动化即可调整的数字辅助元素。
+7. 在 **Unit** 下，选择用于阈值比较的温度单位（°C 或 °F）。
+8. 在 **Condition passes if** 下（见[行为](#behavior-with-multiple-targets)），选择 **Any** 或 **All**。
+9. 在 **For at least** 下，设置恒温器必须处于阈值状态多长时间后条件才通过。保留为零则立即通过。
+10. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    The temperature level the thermostat setpoint has to meet for the condition to pass. **Above** and **Below** are exclusive: a setpoint equal to the threshold does not pass. **In range** includes both bounds: a setpoint equal to either bound passes. **Outside range** excludes both bounds: a setpoint equal to either bound does not pass. Choose **Number** to enter a fixed temperature value, or **Entity** to use a sensor or number helper as a dynamic threshold.
+    恒温器设定点必须满足的温度水平，条件才会通过。**Above** 和 **Below** 是排他的：设定点等于阈值不会通过。**In range** 包含两个边界：设定点等于任一边界都会通过。**Outside range** 排除两个边界：设定点等于任一边界都不会通过。选择 **Number** 输入固定温度值，或选择 **Entity** 使用传感器或数字辅助元素作为动态阈值。
 Unit:
-  description: The temperature unit to use for threshold comparison. Accepts `°C` or `°F`. Required when using numerical thresholds (not required when using entity references).
+  description: 用于阈值比较的温度单位。接受 `°C` 或 `°F`。使用数值阈值时必需（使用实体引用时不需要）。
   default: °C
 Condition passes if:
-  description: When multiple thermostats are targeted, controls how results combine. Pick **Any** to pass if at least one targeted thermostat meets the threshold, or **All** to pass only when every targeted thermostat does. Default is **Any**.
+  description: 当以多个恒温器为目标时，控制结果如何合并。选择 **Any** 表示至少有一个目标恒温器满足阈值时通过，选择 **All** 表示仅当所有目标恒温器都满足时才通过。默认值为 **Any**。
 For at least:
-  description: How long the thermostat must have continuously met the threshold before the condition passes. Default is zero (passes immediately).
+  description: 恒温器必须持续满足阈值多长时间后条件才通过。默认值为零（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Thermostat target temperature** is referred to as `climate.is_target_temperature`. A basic example looks like this:
+在 YAML 中，**恒温器目标温度**被称为 `climate.is_target_temperature`。一个基本示例如下：
 
 {% example %}
 automation: |
@@ -77,9 +77,9 @@ automation: |
         entity_id: cover.living_room_blinds
 {% endexample %}
 
-This passes when the living room thermostat's target temperature is set above 22°C.
+当客厅恒温器的目标温度设置为高于 22°C 时，此条件通过。
 
-To check that the setpoint stays below a certain level:
+要检查设定点保持在某个水平以下：
 
 {% example %}
 automation: |
@@ -104,21 +104,21 @@ automation: |
         area_id: bedroom
 {% endexample %}
 
-This passes when the bedroom thermostat's target temperature is set below 18°C.
+当卧室恒温器的目标温度设置为低于 18°C 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The temperature level the thermostat setpoint has to meet for the condition to pass:
+    恒温器设定点必须满足的温度水平，条件才会通过：
 
-    - `type: above` (exclusive): Sets a minimum. The setpoint must be strictly above the threshold to pass.
-    - `type: below` (exclusive): Sets a maximum. The setpoint must be strictly below the threshold to pass.
-    - `type: between` (inclusive): Defines a range. The setpoint must be between the two bounds, or equal to one of them, to pass.
-    - `type: outside` (exclusive): Defines an outside-range. The setpoint must be beyond either bound to pass.
+    - `type: above`（排他）：设置最小值。设定点必须严格高于阈值才会通过。
+    - `type: below`（排他）：设置最大值。设定点必须严格低于阈值才会通过。
+    - `type: between`（包含）：定义范围。设定点必须位于两个边界之间，或等于其中一个边界，才会通过。
+    - `type: outside`（排他）：定义范围外。设定点必须超出任一边界才会通过。
 
-    For `type: above` and `type: below`, use `value` with either `number` and `unit_of_measurement`, or `entity`. For `type: between` and `type: outside`, use `value_min` and `value_max`, each with either `number` and `unit_of_measurement`, or `entity`. For example:
+    对于 `type: above` 和 `type: below`，使用 `value`，搭配 `number` 和 `unit_of_measurement`，或搭配 `entity`。对于 `type: between` 和 `type: outside`，使用 `value_min` 和 `value_max`，各自搭配 `number` 和 `unit_of_measurement`，或搭配 `entity`。例如：
 
     ```yaml
     threshold:
@@ -131,18 +131,18 @@ threshold:
         unit_of_measurement: °C
     ```
 
-    When using an `entity`, its current reading is used as the threshold at the moment the condition is evaluated. Home Assistant converts the value from the entity's unit. If the entity has no unit, or a unit that Home Assistant can't convert, the condition doesn't pass.
+    当使用 `entity` 时，其当前读数会在评估条件时作为阈值。Home Assistant 会从实体的单位转换该值。如果实体没有单位，或单位是 Home Assistant 无法转换的，则条件不会通过。
   required: true
   type: map
 behavior:
   description: >
-    Controls how results combine when multiple thermostats are targeted. Accepts `all` or `any`.
+    当以多个恒温器为目标时，控制结果如何合并。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the thermostat must have continuously met the threshold before the condition passes. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -152,29 +152,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target thermostat must support target temperature in the mode being checked.
-- The target thermostat must expose a target temperature attribute to Home Assistant.
-- In **Heat/Cool** mode with dual setpoints, the target thermostat must expose a single target temperature attribute.
-- This condition checks the thermostat's _target temperature_ setpoint, not the actual measured temperature in the room. To react to the measured temperature, use the [Temperature value](/conditions/temperature.is_value/) condition instead.
+- 目标恒温器必须在其被检查的模式下支持目标温度。
+- 目标恒温器必须向 Home Assistant 公开目标温度属性。
+- 在具有双设定点的 **Heat/Cool** 模式下，目标恒温器必须公开单个目标温度属性。
+- 此条件检查恒温器的*目标温度*设定点，而不是房间中的实际测量温度。要响应测量温度，请改用[温度值](/conditions/temperature.is_value/)条件。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- For thermostats in heat-cool mode that support dual setpoints, this condition checks the single target temperature attribute.
+- 对于支持双设定点的 heat-cool 模式恒温器，此条件检查单个目标温度属性。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: close window covers when heating setpoint is high
+### 自动化：供暖设定点较高时关闭窗户遮盖
 
-When the living room thermostat's target temperature is set above 22°C, close the window covers to help retain heat. This automation triggers when the thermostat's temperature setpoint changes.
+当客厅恒温器的目标温度设置为高于 22°C 时，关闭窗户遮盖以帮助保温。此自动化在恒温器的温度设定点变化时触发。
 
-- **Trigger**: State changed, for the `temperature` attribute of the living room thermostat
-- **Condition**: Thermostat target temperature
-  - **Target**: Living room thermostat
-  - **Threshold type**: Above `22`°C
-- **Action**: Close cover
-  - **Target**: Living room blinds
+- **触发器**：状态已更改，针对客厅恒温器的 `temperature` 属性
+- **条件**：恒温器目标温度
+  - **目标**：客厅恒温器
+  - **阈值类型**：高于 `22`°C
+- **动作**：关闭遮盖
+  - **目标**：客厅百叶窗
 
 {% example %}
 automation: |
@@ -199,16 +199,16 @@ automation: |
         entity_id: cover.living_room_blinds
 {% endexample %}
 
-### Automation: adjust fan speed based on temperature setpoint
+### 自动化：根据温度设定点调整风扇速度
 
-When the bedroom thermostat's target temperature is set within the comfort range of 20-22°C, set the ceiling fan to low speed. This provides gentle air circulation without creating drafts.
+当卧室恒温器的目标温度设置在 20-22°C 的舒适范围内时，将吊扇设置为低速。这样可以提供轻柔的空气循环，而不会产生气流。
 
-- **Trigger**: State changed, for the `temperature` attribute of the bedroom thermostat
-- **Condition**: Thermostat target temperature
-  - **Threshold type**: In range, from `20`°C to `22`°C
-- **Action**: Set fan speed
-  - **Target**: Bedroom ceiling fan
-  - **Percentage**: `20` %
+- **触发器**：状态已更改，针对卧室恒温器的 `temperature` 属性
+- **条件**：恒温器目标温度
+  - **阈值类型**：在范围内，从 `20`°C 到 `22`°C
+- **动作**：设置风扇速度
+  - **目标**：卧室吊扇
+  - **百分比**：`20` %
 
 {% example %}
 automation: |

@@ -1,11 +1,11 @@
 ---
-description: Instructions on how to integrate Kraken.com sensors into Home Assistant.
+description: 将 Kraken.com 传感器集成到 Home Assistant 的说明。
 ha_release: 2021.6
 ha_domain: kraken
 ---
 
-The **Kraken** {% term integration %} allows you to monitor exchange rates on [kraken.com](https://www.kraken.com/).
-For a list of tradable asset pairs check [this kraken support article](https://support.kraken.com/articles/kraken-markets).
+**Kraken** {% term integration %} 允许您监控 [kraken.com](https://www.kraken.com/) 上的汇率。
+有关可交易资产对的列表，请查看[这篇 Kraken 支持文章](https://support.kraken.com/articles/kraken-markets)。
 
 {% include integrations/config_flow.md %}
 
@@ -13,9 +13,9 @@ For a list of tradable asset pairs check [this kraken support article](https://s
 
 {% configuration_basic %}
 Tracked Asset Pairs:
-  description: "Select the assets you want to track. This list is automatically updated with a list of tradable assets on kraken.com"
+  description: "选择您想要跟踪的资产。此列表会自动更新为 kraken.com 上可交易资产的列表"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} kraken.com every 60 seconds.
+该集成 {% term polling polls %} 每 60 秒轮询一次 kraken.com。

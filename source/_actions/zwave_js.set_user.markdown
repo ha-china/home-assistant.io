@@ -1,81 +1,81 @@
 ---
-title: "Set user"
+title: "设置用户"
 action: zwave_js.set_user
 domain: zwave_js
 response: required
-description: "Creates or updates an access-control user on a Z-Wave lock."
+description: "在 Z-Wave 门锁上创建或更新门禁控制用户。"
 related_actions:
   - zwave_js.set_credential
   - zwave_js.delete_user
   - zwave_js.get_users
 ---
 
-Use this action to create or update an access-control user on a Z-Wave lock. A user is the person a credential belongs to. You can add a PIN code or password in the same call with the credential options, or afterwards with the [Set credential](/actions/zwave_js.set_credential/) action. Some locks only accept a new user together with a credential.
+使用此动作在 Z-Wave 门锁上创建或更新门禁控制用户。用户是凭证所属的人。您可以在同一次调用中通过凭证选项添加 PIN 码或密码，也可以之后使用[设置凭证](/actions/zwave_js.set_credential/)动作添加。有些门锁只接受同时带有凭证的新用户。
 
-This action supersedes the older [Set lock user code](/actions/zwave_js.set_lock_usercode/) action and works across a variety of legacy and modern Z-Wave locks. It lets you store multiple credentials per user, assign user types, and require multiple credentials to unlock.
+此动作取代了较旧的[设置门锁用户码](/actions/zwave_js.set_lock_usercode/)动作，并适用于多种传统和现代 Z-Wave 门锁。它允许您为每个用户存储多个凭证、分配用户类型，以及要求多个凭证才能解锁。
 
-If you omit the user index, the integration assigns the first available slot. The action returns the assigned user index, and the credential slot when a credential was written, in a response variable.
+如果您省略用户索引，集成会分配第一个可用的槽位。该动作会在响应变量中返回分配的用户索引，以及写入凭证时的凭证槽位。
 
 {% note %}
-The exact set of supported features varies by lock. Use the [Get credential capabilities](/actions/zwave_js.get_credential_capabilities/) action to find out what your lock supports before calling other actions.
+支持的具体功能因门锁而异。在调用其他动作之前，请使用[获取凭证能力](/actions/zwave_js.get_credential_capabilities/)动作来了解您的门锁支持哪些功能。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To create or update a user from an automation or a script:
+要从自动化或脚本中创建或更新用户：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the locks to create or update the user on.
-6. From the actions shown for that target, under **Z-Wave**, select **Set user**.
-7. Set the options you want to use.
-8. In the **Response variable** field, enter a name to store the result, for example, `result`.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择要在其上创建或更新用户的门锁。
+6. 在该目标显示的动作中，在 **Z-Wave** 下，选择**设置用户**。
+7. 设置您想要使用的选项。
+8. 在**响应变量**字段中，输入一个名称来存储结果，例如 `result`。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 User index:
-  description: The user slot index. When not set, the first available slot is used.
+  description: 用户槽位索引。未设置时，使用第一个可用的槽位。
   required: false
 User name:
-  description: The display name for the user.
+  description: 用户的显示名称。
   required: false
 User type:
-  description: The type of user. Defaults to the existing value on update, or general on create.
+  description: 用户类型。更新时默认为现有值，创建时默认为 general。
   required: false
 Credential rule:
-  description: How many credentials must be presented to unlock, one of single, dual, or triple.
+  description: 解锁时需要出示多少个凭证，可选 single、dual 或 triple。
   required: false
 Active:
-  description: Whether the user is active. Inactive users exist on the lock but cannot unlock until reactivated.
+  description: 用户是否处于活动状态。非活动用户存在于门锁上，但在重新激活之前无法解锁。
   required: false
 Credential type:
-  description: The type of credential to write together with the user, either pin_code or password. Set it together with Credential data.
+  description: 与用户一起写入的凭证类型，为 pin_code 或 password。需与 Credential data 一起设置。
   required: false
 Credential slot:
-  description: The credential slot index. When not set, the first available slot for the credential type is used, or, on locks that cannot store a user without a credential, the user's own slot (the user ID). On those locks, writing a credential to an existing user replaces that user's credential.
+  description: 凭证槽位索引。未设置时，使用该凭证类型的第一个可用槽位；对于无法在没有凭证的情况下存储用户的门锁，则使用用户自己的槽位（用户 ID）。在这类门锁上，向现有用户写入凭证会替换该用户的凭证。
   required: false
 Credential data:
-  description: The credential data, such as the PIN digits or password string. Set it together with Credential type.
+  description: 凭证数据，例如 PIN 数字或密码字符串。需与 Credential type 一起设置。
   required: false
 {% endoptions_ui %}
 
-The available user types are:
+可用的用户类型有：
 
-- `general`: Can operate the lock.
-- `programming`: Can program the device, manage users, and operate the lock.
-- `non_access`: Is recognized, but cannot open the lock (only sends events).
-- `duress`: Can open the lock, but sends an alarm to the hub.
-- `disposable`: Can open the lock once, then is disabled.
-- `expiring`: Can operate the lock. Access is disabled after a set time once first used.
-- `remote_only`: Can only operate the lock remotely.
+- `general`：可以操作门锁。
+- `programming`：可以对设备进行编程、管理用户并操作门锁。
+- `non_access`：会被识别，但无法打开门锁（仅发送事件）。
+- `duress`：可以打开门锁，但会向集线器发送警报。
+- `disposable`：只能打开门锁一次，之后被禁用。
+- `expiring`：可以操作门锁。首次使用后经过设定的时间即被禁用。
+- `remote_only`：只能远程操作门锁。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.set_user`. Store the result in a response variable so you can use the assigned user index in later steps:
+在 YAML 中，此动作称为 `zwave_js.set_user`。将结果存储在响应变量中，以便在后续步骤中使用分配的用户索引：
 
 {% example %}
 action: |
@@ -89,7 +89,7 @@ action: |
   response_variable: result
 {% endexample %}
 
-To create a user and its PIN code in one call:
+要在一次调用中创建用户及其 PIN 码：
 
 {% example %}
 action: |
@@ -104,51 +104,51 @@ action: |
   response_variable: result
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 user_id:
-  description: The user slot index. When not set, the first available slot is used.
+  description: 用户槽位索引。未设置时，使用第一个可用的槽位。
   required: false
   type: integer
 user_name:
-  description: The display name for the user. When omitted, the existing name is kept on update or left empty on create.
+  description: 用户的显示名称。省略时，更新时保留现有名称，创建时留空。
   required: false
   type: string
 user_type:
-  description: The type of user. Defaults to the existing value on update, or general on create.
+  description: 用户类型。更新时默认为现有值，创建时默认为 general。
   required: false
   type: string
 credential_rule:
-  description: How many credentials must be presented to unlock, one of single, dual, or triple. Defaults to the existing value on update, or the lock's default on create.
+  description: 解锁时需要出示多少个凭证，可选 single、dual 或 triple。更新时默认为现有值，创建时默认为门锁的默认值。
   required: false
   type: string
 active:
-  description: Whether the user is active. Inactive users exist on the lock but cannot unlock until reactivated. Defaults to the existing value on update, or true on create.
+  description: 用户是否处于活动状态。非活动用户存在于门锁上，但在重新激活之前无法解锁。更新时默认为现有值，创建时默认为 true。
   required: false
   type: boolean
   default: true
 credential_type:
-  description: The type of credential to write together with the user, either pin_code or password. Must be given together with credential_data.
+  description: 与用户一起写入的凭证类型，为 pin_code 或 password。必须与 credential_data 一起提供。
   required: false
   type: string
 credential_slot:
-  description: The credential slot index. When not set, the first available slot for the credential type is used, or, on locks that cannot store a user without a credential, the user's own slot (the user ID). On those locks, writing a credential to an existing user replaces that user's credential.
+  description: 凭证槽位索引。未设置时，使用该凭证类型的第一个可用槽位；对于无法在没有凭证的情况下存储用户的门锁，则使用用户自己的槽位（用户 ID）。在这类门锁上，向现有用户写入凭证会替换该用户的凭证。
   required: false
   type: integer
 credential_data:
-  description: The credential data, such as the PIN digits or password string. Must be given together with credential_type. Always quote the value in YAML, for example "0123", to preserve leading zeros and prevent it from being read as a number. For a PIN code, use digits only.
+  description: 凭证数据，例如 PIN 数字或密码字符串。必须与 credential_type 一起提供。在 YAML 中始终为该值加引号，例如 "0123"，以保留前导零并防止其被读取为数字。PIN 码只能使用数字。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is keyed by lock entity. Each entry includes the assigned user index and the credential slot, which is `null` when no credential was written in the same call:
+响应以门锁实体为键。每个条目包含分配的用户索引和凭证槽位，当同一次调用中未写入凭证时，凭证槽位为 `null`：
 
 ```yaml
 lock.front_door:
@@ -156,10 +156,10 @@ lock.front_door:
   credential_slot: 1
 ```
 
-## Good to know
+## 谨记
 
-- A user is a person; a credential is a PIN code or password. Create the user and its first credential in one call, or create the user first and add credentials with [Set credential](/actions/zwave_js.set_credential/). Locks that require a credential when a user is added answer "This device requires a credential when adding a user" to a call without one.
-- The maximum user name length and the supported user types and credential rules vary by lock. Check them with the [Get credential capabilities](/actions/zwave_js.get_credential_capabilities/) action.
+- 用户是一个人；凭证是一个 PIN 码或密码。可以在一次调用中创建用户及其第一个凭证，也可以先创建用户，然后使用[设置凭证](/actions/zwave_js.set_credential/)添加凭证。当添加用户时要求必须带有凭证的门锁，会对不带凭证的调用返回“此设备在添加用户时需要凭证”。
+- 用户名称的最大长度以及支持的用户类型和凭证规则因门锁而异。请使用[获取凭证能力](/actions/zwave_js.get_credential_capabilities/)动作进行检查。
 
 {% include actions/try_it.md %}
 

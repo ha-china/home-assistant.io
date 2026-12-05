@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate Telldus Live into Home Assistant.
+description: 将 Telldus Live 集成到 Home Assistant 的说明。
 ha_release: 0.11
 ha_domain: tellduslive
 ---
 
-The **Telldus Live** {% term integration %} let you connect to the [Telldus Live](https://live.telldus.com) API. It's cloud platform that connects to your Tellstick Net or Tellstick ZNet connected gear at home.
+**Telldus Live** {% term integration %} 集成（integration）可让你连接到 [Telldus Live](https://live.telldus.com) API。它是一个云平台，用于连接你家中与 Tellstick Net 或 Tellstick ZNet 相连的设备。
 
 {% important %}
-You need a [Telldus Premium](https://telldus.com/en/telldus-premium/) subscription to access the Cloud API (https://telldus.com/en/important-announcement-english/).
+你需要订阅 [Telldus Premium](https://telldus.com/en/telldus-premium/) 才能访问云 API（https://telldus.com/en/important-announcement-english/）。
 {% endimportant %}
 
-Local API supports only one device at this stage. Local API is only supported with the Znet Lite products, the older hardware (such as Tellstick Net) does not support local API.
+本地 API 目前仅支持一台设备。本地 API 仅在 Znet Lite 产品上受支持，较旧的硬件（例如 Tellstick Net）不支持本地 API。
 
 {% include integrations/config_flow.md %}
 
-The integration will offer configuration through the Home Assistant user interface where it will let you associate it with your Telldus Live account.
+该集成将通过 Home Assistant 用户界面提供配置，让你将其与你的 Telldus Live 账户关联。
 
 {% note %}
 
-If you are receiving the error message: "The path '/tellduslive/authorize' was not found", you have to switch to a web browser that allows HTTP connections. Firefox is known to work fine. Chrome is known to cause issues.
+如果你收到错误消息："The path '/tellduslive/authorize' was not found"，你必须切换到允许 HTTP 连接的网页浏览器。已知 Firefox 可以正常工作，而 Chrome 已知会导致问题。
 
 {% endnote %}

@@ -1,41 +1,41 @@
 ---
-title: Vacuum cleaner is returning
+title: 吸尘器正在返回
 condition: vacuum.is_returning
 domain: vacuum
-description: "Passes when the vacuum cleaner is returning to the dock."
+description: "当吸尘器正在返回充电座时通过。"
 ---
 
-The **Vacuum cleaner is returning** condition passes when one or more targeted vacuums are returning to their dock or base.
+当目标吸尘器（vacuum）中的一个或多个正在返回其充电座或基站时，**吸尘器正在返回**条件通过。
 
-Use this when you only want an automation to run while the robot is on its way home, like turning on a light near the dock, delaying another routine, or waiting to start cleanup until the path is clear again.
+当您只想让自动化（automation）在机器人回家的路上运行时，可以使用此条件，例如打开充电座附近的灯、延迟另一个例程，或等待路径再次畅通后再开始清扫。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Vacuum cleaner is returning**.
-5. Under **Targets**, select the vacuum entity, an area, a floor, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the vacuum must keep returning before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **吸尘器正在返回**。
+5. 在 **目标** 下，选择吸尘器实体（entity）、区域（area）、楼层或标签（label）。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入吸尘器必须保持返回状态多长时间条件才通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple vacuums are targeted, controls how results combine. Pick **Any** to pass if at least one targeted vacuum is returning, or **All** to pass only when every targeted vacuum is returning.
+  description: 当目标为多个吸尘器时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标吸尘器正在返回即通过，或选择 **全部** 表示只有所有目标吸尘器都在返回时才通过。
   required: true
 For at least:
-  description: The time the vacuum must keep returning before the condition passes.
+  description: 吸尘器必须保持返回状态多长时间条件才通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `vacuum.is_returning`. A basic example looks like this:
+在 YAML 中，此条件写作 `vacuum.is_returning`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,21 +46,21 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when `vacuum.downstairs` is returning to its dock.
+当 `vacuum.downstairs` 正在返回其充电座时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple vacuums are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个吸尘器时，控制结果的组合方式。接受 `all` 或 `any`。
   required: true
   type: string
   default: any
 for:
   description: >
-    The time the vacuum must keep returning before the condition passes.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    吸尘器必须保持返回状态多长时间条件才通过。
+    接受时长格式，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
 {% endoptions_yaml %}
@@ -69,7 +69,7 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="vacuums" %}
 
@@ -77,14 +77,14 @@ for:
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the dock light if the vacuum is returning
+### 自动化：吸尘器返回时打开充电座灯
 
-At night, this automation checks whether the vacuum is currently returning to the dock. If it is, the nearby light turns on to help light the final part of its path.
+在夜间，此自动化会检查吸尘器当前是否正在返回充电座。如果是，则打开附近的灯，帮助照亮其路径的最后一段。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Vacuum cleaner is returning
-- **Target**: Downstairs vacuum
-- **Action**: Turn on light
+- **触发器**：时间：22:00
+- **条件**：吸尘器正在返回
+- **目标**：楼下的吸尘器
+- **动作**：打开灯
 
 {% details "YAML example for lighting the dock area" %}
 

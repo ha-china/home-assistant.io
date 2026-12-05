@@ -1,7 +1,7 @@
 ---
-title: "Set intersection: intersect"
+title: "集合交集：intersect"
 function_name: "intersect"
-description: "Returns items common to both lists (set intersection)."
+description: "返回两个列表中共同的项（集合交集）。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - set
 ---
 
-The `intersect` template function returns a list of items that appear in both of the two lists you provide. This is the set intersection operation: only items that exist in both lists are included in the result.
+`intersect` 模板函数返回一个列表，其中包含你提供的两个列表里都出现的项。这是集合交集运算：只有同时存在于两个列表中的项才会包含在结果中。
 
-This is useful when you want to find what two collections have in common. For example, you might have a list of {% term entities %} that are on and a list of entities in a specific room, and you want to know which entities in that room are currently on. Or you might want to find which {% term devices %} appear in two different groups, or determine which family members are in both the "home" zone and the "allowed" list. Duplicates are removed from the result since it operates as a set operation.
+当你想要找出两个集合的共同之处时，这很有用。例如，你可能有一个处于开启状态的 {% term entities %} 列表，以及一个特定房间内实体的列表，你想知道该房间内哪些实体当前处于开启状态。或者你可能想找出哪些 {% term devices %} 出现在两个不同的分组中，或确定哪些家庭成员同时位于"home"地理位置区域和"allowed"列表中。由于它按集合运算执行，结果中会移除重复项。
 
 {% include template_functions/usage.md %}
 
@@ -42,36 +42,36 @@ intersect(
 ) -> list
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可传递给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The first list to compare. Must be a list or collection.
+    要比较的第一个列表。必须是列表或集合。
   required: true
   type: list
 other:
   description: >
-    The second list to compare against. Must be a list or collection.
+    要与之比较的第二个列表。必须是列表或集合。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Duplicates are removed in the result because this works as a set operation.
-- Order is not preserved. Add [`| sort`](/template-functions/sort/) if you need a consistent order.
-- Returns an empty list when the two lists share nothing.
+- 结果中会移除重复项，因为此操作按集合运算执行。
+- 顺序不会保留。如果需要一致的顺序，请添加 [`| sort`](/template-functions/sort/)。
+- 当两个列表没有共同项时，返回空列表。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find entities that are in both groups
+### 查找同时属于两个分组的实体
 
-Determine which {% term entities %} appear in two different groups.
+确定哪些 {% term entities %} 出现在两个不同的分组中。
 
 {% example %}
 template: |
@@ -84,9 +84,9 @@ type: list
 output: '["light.kitchen", "light.hallway"]'
 {% endexample %}
 
-### Find common items between two sensor lists
+### 查找两个传感器列表之间的共同项
 
-When two sensors each report a list of detected items, find which items are detected by both.
+当两个传感器各自报告检测到的项目列表时，找出两者都检测到的项目。
 
 {% example %}
 template: |

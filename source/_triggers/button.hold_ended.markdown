@@ -1,36 +1,36 @@
 ---
-title: "Button hold ended"
+title: "按钮长按结束"
 trigger: button.hold_ended
 domain: button
-description: "Triggers when one or more buttons are released after being held."
+description: "当一个或多个按钮在长按后被释放时触发。"
 related_triggers:
   - button.held
   - button.pressed
   - event.received
 ---
 
-Use this trigger when you want an automation to run when you release a button after holding it down. It works with [event entities](/integrations/event/) that have the button device class, such as the buttons of a remote control or a wall switch, if the button reports both the start and the end of a hold.
+当你希望自动化在长按按钮后松开时运行，可以使用此触发器。它适用于具有按钮设备类别的[事件实体（event entity）](/integrations/event/)，例如遥控器或墙壁开关上的按钮，前提是该按钮会同时报告长按的开始和结束。
 
-This is useful together with the [Button held](/triggers/button.held/) trigger: start something when you hold a button, and stop it when you release the button. For example, you can make the blinds move only while you hold a button on your remote control.
+此触发器与[按钮长按中（Button held）](/triggers/button.held/)触发器配合使用非常有用：按住按钮时开始某项操作，松开按钮时停止。例如，你可以让百叶窗只在你按住遥控器上的按钮时移动。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), select the button event entity you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Button hold ended**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要监控的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择要监控的按钮事件实体。你也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的触发器中，选择 **Button hold ended**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `button.hold_ended`. A basic example looks like this:
+在 YAML 中，此触发器写作 `button.hold_ended`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -39,51 +39,51 @@ trigger: |
     entity_id: event.bedroom_switch_button
 {% endexample %}
 
-This fires every time the button of `event.bedroom_switch_button` is released after a hold.
+每当 `event.bedroom_switch_button` 的按钮在长按后被释放时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md entity_type="button event entity" example="event.living_room_remote_open_button" custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器响应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the button event entity that is released.
-- `trigger.from_state`: State object of the entity before the release was reported.
-- `trigger.to_state`: State object of the entity when the release was reported.
-- `trigger.for`: Always `None`, because this trigger has no duration option. It doesn't tell you how long the button was held.
-- `trigger.description`: `state of` followed by the entity ID, such as `state of event.living_room_remote_open_button`.
+- `trigger.entity_id`：被释放的按钮事件实体的实体 ID。
+- `trigger.from_state`：报告释放之前实体的状态对象。
+- `trigger.to_state`：报告释放时实体的状态对象。
+- `trigger.for`：始终为 `None`，因为此触发器没有时长选项。它不会告诉你按钮被按住了多久。
+- `trigger.description`：`state of` 后跟实体 ID，例如 `state of event.living_room_remote_open_button`。
 
-For example, use {% raw %}`{{ trigger.to_state.name }}`{% endraw %} in an action to include the name of the released button in a notification.
+例如，在动作中使用 {% raw %}`{{ trigger.to_state.name }}`{% endraw %}，可以在通知中包含被释放按钮的名称。
 
-For the data that all triggers include, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 了解更多
 
-- This trigger works with [event entities](/integrations/event/) with the button device class (domain `event`). Event entities with another device class are skipped, even if you select them directly. Button entities and [button helpers](/integrations/input_button/) can't report a hold, so they don't work with this trigger.
-- This trigger reacts to the **Long press end** (`long_press_end`) [event type](/integrations/event/#event-types), which the button reports when you release it after a hold.
-- This trigger only works with button event entities that support both **Long press start** and **Long press end**. A button that only supports **Long press end** reports a hold only when you release it, and the [Button held](/triggers/button.held/) trigger already reacts to that. This way, the two triggers never fire for the same event. To see which event types a button supports, add an [Event received](/triggers/event.received/) trigger for it, and open the **Event type** list.
-- You can still select a button event entity that is missing **Long press start**, **Long press end**, or both, but it never starts the automation. Each event it receives records a **Did not trigger** trace instead. For details, refer to [Testing automations](/docs/automation/testing/#how-many-traces-are-kept).
-- Changes to **Unavailable** or **Unknown** don't count as releases. The first release after Home Assistant starts also counts, even if the entity showed **Unknown** before. If the entity comes back from **Unavailable**, that recovery doesn't count as a release.
-- To react to the start of a hold, use the [Button held](/triggers/button.held/) trigger. If you set an interval on **Button held**, its repeats stop when you release the button. To react to a press of the same button, use the [Button pressed](/triggers/button.pressed/) trigger. To react to other event types, such as **Multi-press**, use the [Event received](/triggers/event.received/) trigger instead.
+- 此触发器适用于具有按钮设备类别（domain 为 `event`）的[事件实体](/integrations/event/)。具有其他设备类别的事件实体会被跳过，即使你直接选择了它们。按钮实体和[按钮辅助元素（input button helper）](/integrations/input_button/)无法报告长按，因此它们不适用于此触发器。
+- 此触发器响应 **Long press end**（`long_press_end`）[事件类型](/integrations/event/#event-types)，即按钮在长按后被释放时报告的事件。
+- 此触发器仅适用于同时支持 **Long press start** 和 **Long press end** 的按钮事件实体。只支持 **Long press end** 的按钮只会在你释放它时报告长按，而[按钮长按中（Button held）](/triggers/button.held/)触发器已经会对此作出响应。这样，两个触发器就不会为同一事件触发。要查看按钮支持哪些事件类型，可以为它添加一个[事件接收（Event received）](/triggers/event.received/)触发器，然后打开 **Event type** 列表。
+- 你仍然可以选择缺少 **Long press start**、**Long press end** 或两者都缺失的按钮事件实体，但它永远不会启动自动化。它接收到的每个事件都会记录为 **Did not trigger** 跟踪。详情请参阅[测试自动化](/docs/automation/testing/#how-many-traces-are-kept)。
+- 变为 **Unavailable** 或 **Unknown** 的状态变化不算作释放。Home Assistant 启动后的第一次释放也会计入，即使实体之前显示为 **Unknown**。如果实体从 **Unavailable** 恢复，该恢复也不算作释放。
+- 要响应长按的开始，请使用[按钮长按中（Button held）](/triggers/button.held/)触发器。如果你在 **Button held** 上设置了间隔，当你释放按钮时，其重复会停止。要响应同一按钮的按压，请使用[按钮按下（Button pressed）](/triggers/button.pressed/)触发器。要响应其他事件类型（例如 **Multi-press**），请改用[事件接收（Event received）](/triggers/event.received/)触发器。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: stop the blinds when you release a remote button
+### 自动化：释放遥控器按钮时停止百叶窗
 
-Use this automation to stop the blinds when you release a button on your remote control. Together with an automation that opens the blinds with the [Button held](/triggers/button.held/) trigger, the blinds only move while you hold the button.
+使用此自动化，在你释放遥控器上的按钮时停止百叶窗。与使用[按钮长按中（Button held）](/triggers/button.held/)触发器打开百叶窗的自动化配合使用，百叶窗只会在你按住按钮时移动。
 
-- **Trigger**: Button hold ended
-  - **Target**: Living room remote open button
-- **Action**: Stop cover
-  - **Target**: Living room blinds
+- **触发器**：Button hold ended
+  - **目标**：客厅遥控器打开按钮
+- **动作**：停止遮罩（cover）
+  - **目标**：客厅百叶窗
 
-{% details "YAML example for stopping the blinds when a button is released" %}
+{% details "释放按钮时停止百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -100,16 +100,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close a garden water valve when you release a button
+### 自动化：释放按钮时关闭花园水阀
 
-Use this automation to let water run from the garden hose only while you hold a button, like when you fill a watering can. Together with an automation that opens the valve with the [Button held](/triggers/button.held/) trigger, the water stops as soon as you release the button. To make sure the water also stops if Home Assistant doesn't receive the release, for example because the battery of the button runs out, add another automation that closes the valve after it has been open for a few minutes.
+使用此自动化，让水只在你按住按钮时从花园水管流出，例如在给浇水壶灌水时。与使用[按钮长按中（Button held）](/triggers/button.held/)触发器打开阀门的自动化配合使用，一旦你释放按钮，水就会停止。为确保在 Home Assistant 未接收到释放信号时（例如按钮电池耗尽）水也会停止，请添加另一个自动化，在阀门打开几分钟后将其关闭。
 
-- **Trigger**: Button hold ended
-  - **Target**: Garden switch button
-- **Action**: Close valve
-  - **Target**: Garden hose valve
+- **触发器**：Button hold ended
+  - **目标**：花园开关按钮
+- **动作**：关闭阀门
+  - **目标**：花园水管阀门
 
-{% details "YAML example for closing a water valve when a button is released" %}
+{% details "释放按钮时关闭水阀的 YAML 示例" %}
 
 {% example %}
 automation: |

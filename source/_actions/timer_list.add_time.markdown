@@ -1,41 +1,41 @@
 ---
-title: "Add time"
+title: "添加时间"
 action: timer_list.add_time
 domain: timer_list
-description: "Adds time to an active or paused timer."
+description: "为活动或已暂停的计时器添加时间。"
 ---
 
-Use this action to extend a countdown without creating a new timer. A paused timer stays paused.
+使用此动作可以延长倒计时，而无需创建新的计时器。已暂停的计时器保持暂停状态。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：集成必须提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Add time**.
-7. Enter the **Timer ID** and set **Duration**.
-8. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 对于新自动化，在**当**部分添加触发器。脚本不需要触发器。
+4. 在自动化的**然后执行**部分，或脚本的**序列**部分，选择**添加动作**。
+5. 选择要控制的对象。在**按目标**下（参见[目标](#targets)），选择计时器列表。
+6. 从该目标显示的动作中，选择**添加时间**。
+7. 输入**计时器 ID** 并设置**时长**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Timer ID:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从创建计时器、获取计时器或计时器触发器中获取。
   required: true
 Duration:
-  description: How much time to add.
+  description: 要添加的时间量。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.add_time` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.add_time` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration. Replace `REPLACE_WITH_TIMER_ID` with an ID returned by [Get timers](/actions/timer_list.get_timers/).
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -47,45 +47,45 @@ action: |
     duration: "00:05:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_id:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从创建计时器、获取计时器或计时器触发器中获取。
   required: true
   type: string
 duration:
-  description: How much time to add. For accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 要添加的时间量。有关可接受的格式，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Good to know
+## 了解更多
 
-- The original duration stays unchanged. The progress total increases only if the new remaining time exceeds its previous maximum. Adding zero changes nothing.
-- Available actions depend on the integration that provides the timer list.
-- The timer ID must exist in each targeted list. An unknown ID causes an error. Finished or canceled timers are unchanged.
+- 原始时长保持不变。只有当新的剩余时间超过之前的最大值时，进度总量才会增加。添加零不会产生任何变化。
+- 可用的动作取决于提供计时器列表的集成。
+- 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会发生变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own. A timer name must match exactly; if no timer matches, the item action is skipped.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。计时器名称必须完全匹配；如果没有匹配的计时器，则跳过该项动作。
 
-### Automation: extend a work session in the afternoon
+### 自动化：在下午延长工作时段
 
-Add 15 minutes to active or paused timers named Work session at 17:00. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+在 17:00 为名为 Work session 的活动或已暂停的计时器添加 15 分钟。YAML 会从响应中选择当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Time, at 17:00
-- **Action**: Get timers
-  - **Target**: `timer_list.office`
-  - **Status**: Active, Paused
-- For each returned timer named `Work session`, use **Add time** with that item's timer ID.
-  - **Duration**: `00:15:00`
+- **触发器**：时间，17:00
+- **动作**：获取计时器
+  - **目标**：`timer_list.office`
+  - **状态**：活动、已暂停
+- 对于每个返回的名为 `Work session` 的计时器，使用该项的计时器 ID 执行**添加时间**。
+  - **时长**：`00:15:00`
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |
@@ -117,18 +117,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: extend ventilation when a window opens
+### 自动化：当窗户打开时延长通风
 
-Add two minutes to active or paused timers named Ventilation when the kitchen window opens. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+当厨房窗户打开时，为名为 Ventilation 的活动或已暂停的计时器添加两分钟。YAML 会从响应中选择当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Kitchen window changes from `off` to `on`
-- **Action**: Get timers
-  - **Target**: `timer_list.kitchen`
-  - **Status**: Active, Paused
-- For each returned timer named `Ventilation`, use **Add time** with that item's timer ID.
-  - **Duration**: `00:02:00`
+- **触发器**：厨房窗户从 `off` 变为 `on`
+- **动作**：获取计时器
+  - **目标**：`timer_list.kitchen`
+  - **状态**：活动、已暂停
+- 对于每个返回的名为 `Ventilation` 的计时器，使用该项的计时器 ID 执行**添加时间**。
+  - **时长**：`00:02:00`
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |

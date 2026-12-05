@@ -1,48 +1,48 @@
 ---
-title: "Media player started playing"
+title: "媒体播放器开始播放"
 trigger: media_player.started_playing
 domain: media_player
-description: "Triggers when one or more media players start playing."
+description: "当一个或多个媒体播放器开始播放时触发。"
 related_triggers:
   - media_player.paused_playing
   - media_player.stopped_playing
 ---
 
-The **Media player started playing** trigger fires when a media player starts playback. Use it when you want Home Assistant to react as soon as music, video, or radio begins.
+**媒体播放器开始播放**触发器在媒体播放器开始播放时触发。当您希望 Home Assistant 在音乐、视频或广播一开始播放时就做出反应时，可以使用它。
 
-Use **Media player started playing** to dim lights, close blinds, or start another device that should run while audio or video is playing.
+使用**媒体播放器开始播放**来调暗灯光、关闭百叶窗，或启动另一个应在音频或视频播放期间运行的设备。
 
 {% include triggers/ui_header.md %}
 
-To use **Media player started playing** in an automation:
+要在自动化中使用**媒体播放器开始播放**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the media player you want to watch. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Media player started playing**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), choose how multiple targeted media players should behave. The default is **Each**.
-7. Under **For at least**, enter how long playback must continue before the trigger fires. The default is `0`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您要关注的媒体播放器。您也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的触发器中，选择**媒体播放器开始播放**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标媒体播放器应如何表现。默认为**每个**。
+7. 在**至少持续**下，输入触发器触发前播放必须持续的时长。默认为 `0`。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - **Each**: Fires every time any targeted media player starts playing (default).
-    - **First**: Fires when the first targeted media player starts playing.
-    - **All**: Fires when every targeted media player starts playing.
+    - **每个**：任何目标媒体播放器开始播放时都会触发（默认）。
+    - **第一个**：当第一个目标媒体播放器开始播放时触发。
+    - **全部**：当所有目标媒体播放器都开始播放时触发。
   required: false
 For at least:
-  description: How long playback must continue before the trigger fires. The default is `0` (fires immediately).
+  description: 触发器触发前播放必须持续的时长。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, this trigger is referred to as `media_player.started_playing`. A basic example looks like this:
+在 YAML 中，此触发器写作 `media_player.started_playing`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: media_player.living_room_tv
 {% endexample %}
 
-This fires when the living room TV starts playing.
+当客厅电视开始播放时触发。
 
-To wait until all targeted speakers have played for 30 seconds:
+要等待所有目标音箱都播放了 30 秒：
 
 {% example %}
 trigger: |
@@ -65,21 +65,21 @@ trigger: |
     for: "00:00:30"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple media players are targeted, controls how the trigger fires:
+    当目标为多个媒体播放器时，控制触发器如何触发：
 
-    - `each` (default): fires every time any targeted media player starts playing.
-    - `first`: fires when the first targeted media player starts playing.
-    - `all`: fires when every targeted media player starts playing.
+    - `each`（默认）：任何目标媒体播放器开始播放时都会触发。
+    - `first`：当第一个目标媒体播放器开始播放时触发。
+    - `all`：当所有目标媒体播放器都开始播放时触发。
   required: false
   type: string
   default: each
 for:
-  description: How long playback must continue before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 触发器触发前播放必须持续的时长。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -89,26 +89,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- This trigger fires when playback starts. If you only want to react after a change in volume, use [Media player volume changed](/triggers/media_player.volume_changed/) instead.
-- Media players that are `unavailable` or `unknown` do not count as playing until they report a supported playback state again.
-- If you want to react when playback pauses, use [Media player paused playing](/triggers/media_player.paused_playing/).
+- 此触发器在播放开始时触发。如果您只想在音量变化后做出反应，请改用[媒体播放器音量变化](/triggers/media_player.volume_changed/)。
+- 处于 `unavailable` 或 `unknown` 状态的媒体播放器，在其重新报告支持的播放状态之前，不会被视为正在播放。
+- 如果您想在播放暂停时做出反应，请使用[媒体播放器暂停播放](/triggers/media_player.paused_playing/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: dim the room when the TV starts playing
+### 自动化：电视开始播放时调暗房间灯光
 
-When the living room TV starts a movie, dim the lights for more comfortable viewing.
+当客厅电视开始播放电影时，调暗灯光以获得更舒适的观看体验。
 
-- **Trigger**: Media player started playing
-  - **Target**: Living room TV
-- **Action**: Turn on light
-  - **Target**: Living room lights
+- **触发器**：媒体播放器开始播放
+  - **目标**：客厅电视
+- **动作**：打开灯
+  - **目标**：客厅灯
 
-{% details "YAML example for dimming the room when the TV starts playing" %}
+{% details "电视开始播放时调暗房间灯光的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -127,16 +127,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close the blinds when audio starts in the den
+### 自动化：影音室开始播放音频时关闭百叶窗
 
-When the den media player starts playing during the afternoon, close the blinds to reduce glare.
+当影音室媒体播放器在下午开始播放时，关闭百叶窗以减少眩光。
 
-- **Trigger**: Media player started playing
-  - **Target**: Den media player
-- **Action**: Close cover
-  - **Target**: Den blinds
+- **触发器**：媒体播放器开始播放
+  - **目标**：影音室媒体播放器
+- **动作**：关闭遮罩
+  - **目标**：影音室百叶窗
 
-{% details "YAML example for closing blinds when playback starts" %}
+{% details "播放开始时关闭百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |

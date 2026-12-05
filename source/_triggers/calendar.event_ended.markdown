@@ -1,45 +1,45 @@
 ---
-title: "Calendar event ended"
+title: "日历事件结束"
 trigger: calendar.event_ended
 domain: calendar
-description: "Triggers when one or more calendar events end."
+description: "在一个或多个日历事件结束时触发。"
 related_triggers:
   - calendar.event_started
 ---
 
-The **Calendar event ended** trigger fires when a calendar event ends. You can also set up the trigger to fire before or after the end of the event.
+**日历事件结束**触发器（trigger）会在日历事件结束时触发。你也可以将该触发器设置为在事件结束之前或之后触发。
 
-Use it to automate actions based on the end of a calendar event.
+可以使用它根据日历事件的结束来自动执行操作。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Calendar event ended**.
-5. Under **Targets** (see [Targets](#targets)), select **Add target** and pick what to watch. Select the calendar entity with the event that you want to watch. You can also select a device or a label, for example.
-6. Optionally, set an offset to fire before or after the end of the event:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from the end of the event to fire, such as 15 minutes.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **日历事件结束**。
+5. 在 **目标** 下（参见[目标](#targets)），选择 **添加目标**，然后选择要监视的对象。例如，选择包含要监视事件的日历实体（entity）。你也可以选择设备或标签。
+6. 可选：设置偏移量，以便在事件结束之前或之后触发：
+   - 在 **偏移量** 下，选择 **之前** 或 **之后**。
+   - 在 **持续时间** 下，输入距离事件结束多长时间触发，例如 15 分钟。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after the end of the event:
+    是在事件结束之前还是之后触发：
 
-    - **No offset**: fires exactly when the event ends. This is the default.
-    - **Before**: fires the duration you enter before the end of the event.
-    - **After**: fires the duration you enter after the end of the event.
+    - **无偏移量**：在事件结束时准确触发。这是默认值。
+    - **之前**：在事件结束前你输入的持续时间时触发。
+    - **之后**：在事件结束后你输入的持续时间时触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `calendar.event_ended`. A basic example looks like this:
+在 YAML 中，此触发器写作 `calendar.event_ended`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,14 +51,14 @@ trigger: |
       minutes: 30
 {% endexample %}
 
-This fires 30 minutes after the end of an event in `calendar.personal`.
+这会在 `calendar.personal` 中某个事件结束 30 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from the end of the event. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before the end of the event. A positive value fires after.
+    距离事件结束的时间长度。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的持续时间字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）会在事件结束之前触发。正值则在之后触发。
   required: false
   type: time
   default: "00:00:00"
@@ -67,35 +67,35 @@ offset:
 <!-- Keep the "include" below if your integration supports targets -->
 {% include triggers/targets.md custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器响应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the calendar.
-- `trigger.event`: `end`.
-- `trigger.offset`: Timedelta object of the offset. If the trigger has no offset, the offset is zero.
-- `trigger.calendar_event`: The calendar event, with its `summary`, `start`, `end`, `all_day`, `description`, and `location`.
+- `trigger.entity_id`：日历的实体 ID。
+- `trigger.event`：`end`。
+- `trigger.offset`：偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。
+- `trigger.calendar_event`：日历事件，包含其 `summary`、`start`、`end`、`all_day`、`description` 和 `location`。
 
-For example, use `{{ trigger.calendar_event.summary }}` in an action to include the title of the event in a notification.
+例如，在动作（action）中使用 `{{ trigger.calendar_event.summary }}`，可以在通知中包含事件的标题。
 
-For all properties of the calendar event, refer to [Calendar triggers](/docs/automation/trigger-data/#calendar-triggers).
+有关日历事件的所有属性，请参阅[日历触发器](/docs/automation/trigger-data/#calendar-triggers)。
 
-## Good to know
+## 了解更多
 
-- Note that calendars are read once every 15 minutes. When testing, make sure you do not plan events less than 15 minutes away from the current time, or your {% term trigger %} might not fire.
-- You can also create an automation based on the state of a calendar {% term entity %}.
-- A calendar trigger should not generally use automation mode `single` to ensure the trigger can fire when multiple events end at the same time. For example, use `queued` or `parallel` instead. For details about these modes, refer to the [Automation modes](/docs/automation/modes/) page.
+- 请注意，日历每 15 分钟读取一次。测试时，请确保不要计划距离当前时间不足 15 分钟的事件，否则你的{% term trigger %}可能不会触发。
+- 你也可以基于日历{% term entity %}的状态创建自动化。
+- 日历触发器通常不应使用 `single` 自动化模式，以确保在多个事件同时结束时触发器能够触发。例如，改用 `queued` 或 `parallel`。有关这些模式的详细信息，请参阅[自动化模式](/docs/automation/modes/)页面。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off lights after a family gathering
+### 自动化：家庭聚会后关灯
 
-After a scheduled family gathering takes place at home, this automation turns off specific lights in the living room.
+在预定的家庭聚会于家中举行后，此自动化会关闭客厅中的特定灯光。
 
-- **Trigger**: Calendar event ended
-- **Action**: Turn off light
+- **触发器**：日历事件结束
+- **动作**：关闭灯光
 
 {% details "YAML example for turning off specific lights after a family gathering" %}
 

@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate LED BLE devices into Home Assistant.
+description: 如何将 LED BLE 设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: led_ble
 ---
 
-Integrates multiple brands of Bluetooth Low Energy LED devices into Home Assistant.
+将多个品牌的蓝牙低功耗（Bluetooth Low Energy）LED 设备集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-This integration works with devices that identify with the following names:
+此集成适用于以下列名称标识的设备：
 
-- LEDnet (except LEDnetWF models)
+- LEDnet（LEDnetWF 型号除外）
 - BLE-LED
 - LEDBLE
 - Triones
@@ -19,13 +19,13 @@ This integration works with devices that identify with the following names:
 - QHM
 - AP
 
-These devices have been sold under many brands, including:
+这些设备曾以许多品牌销售，包括：
 
 - ALED
 - AVERYSHOP
 - BLE-LED
 - EPBOWPT
-- HaoDeng (some models)
+- HaoDeng（部分型号）
 - Happy Lighting
 - hun hun
 - ILC

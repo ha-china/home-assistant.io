@@ -1,43 +1,43 @@
 ---
-title: "Schedule is off"
+title: "日程已关闭"
 condition: schedule.is_off
 domain: schedule
-description: "Tests if one or more schedule blocks are currently not active."
+description: "测试一个或多个日程块当前是否未处于活动状态。"
 related_conditions:
   - schedule.is_on
 ---
 
-The **Schedule is off** condition is useful when an automation should continue only while a schedule is inactive. Use it to avoid interruptions during blocked times, or to wait until one or more scheduled routines have finished.
+当自动化应仅在某日程处于非活动状态时才继续执行时，**日程已关闭**条件非常有用。可以使用它来避免在屏蔽时间段内被打断，或等待一个或多个已安排的例程完成。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the schedule you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Schedule is off**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the schedule must have been inactive.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 选择要检查的内容。在 **By target** 下（参见[目标](#targets)），选择要检查的日程。你也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择 **Schedule is off**。
+6. 在 **Condition passes if** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Any** 或 **All**。
+7. 在 **For at least** 下，设置日程必须已处于非活动状态多长时间。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple schedules are targeted, controls whether **Any** targeted schedule must be inactive or **All** targeted schedules must be inactive.
+  description: 当目标为多个日程时，控制是 **Any**（任一）目标日程必须处于非活动状态，还是 **All**（全部）目标日程必须处于非活动状态。
   required: false
   default: Any
 For at least:
-  description: How long the schedule must have been inactive for the condition to pass.
+  description: 日程必须已处于非活动状态多长时间，条件才能通过。
   required: false
   default: 00:00:00
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `schedule.is_off`. A basic example looks like this:
+在 YAML 中，此条件写作 `schedule.is_off`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -48,18 +48,18 @@ condition: |
     for: "00:30:00"
 {% endexample %}
 
-This passes when `schedule.quiet_time` has been inactive for 30 minutes.
+当 `schedule.quiet_time` 已处于非活动状态 30 分钟时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple schedules are targeted, controls whether `any` or `all` targeted schedules must be inactive.
+  description: 当目标为多个日程时，控制是 `any`（任一）还是 `all`（全部）目标日程必须处于非活动状态。
   required: false
   type: string
   default: any
 for:
-  description: How long the schedule must have been inactive for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 日程必须已处于非活动状态多长时间，条件才能通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,25 +69,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 背景知识
 
 {% include conditions/unavailable_targets.md entities="schedules" %}
-- If you use **For at least**, the schedule must stay inactive for the entire time.
-- To check for the opposite state, use [Schedule is on](/conditions/schedule.is_on/).
+- 如果使用 **For at least**，日程必须在整段时间内保持非活动状态。
+- 要检查相反的状态，请使用[日程已开启](/conditions/schedule.is_on/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder when the front door opens outside your delivery schedule
+### 自动化：在配送时间之外前门打开时发送提醒
 
-If you use a schedule to track when deliveries are expected, you can send yourself a reminder when the door opens outside that time.
+如果你使用日程来跟踪预计配送的时间，可以在该时间段之外门打开时给自己发送提醒。
 
-- **Trigger**: State changed: Front door opened
-- **Condition**: Schedule is off
-  - **Target**: Delivery schedule
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变：前门打开
+- **条件**：日程已关闭
+  - **目标**：配送日程
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for sending a reminder when the front door opens outside your delivery schedule" %}
 
@@ -112,16 +112,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start the robot vacuum only when both quiet-time schedules are off
+### 自动化：仅在两个安静时间日程都关闭时启动扫地机器人
 
-If you use schedules to keep certain times interruption-free, you can start your robot vacuum only when both of those schedules are no longer active.
+如果你使用日程来保持某些时间段不受打扰，可以仅在两个日程都不再活动时启动扫地机器人。
 
-- **Trigger**: Time: 14:00
-- **Condition**: Schedule is off
-  - **Target**: Quiet time schedule, Meeting schedule
-  - **Condition passes if**: All
-- **Action**: Start vacuum cleaner
-  - **Target**: Living room vacuum
+- **触发器**：时间：14:00
+- **条件**：日程已关闭
+  - **目标**：安静时间日程、会议日程
+  - **Condition passes if**：All
+- **动作**：启动吸尘器
+  - **目标**：客厅吸尘器
 
 {% details "YAML example for starting the robot vacuum when both quiet-time schedules are off" %}
 

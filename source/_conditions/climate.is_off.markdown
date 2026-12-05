@@ -1,39 +1,39 @@
 ---
-title: "Thermostat is off"
+title: "温控器已关闭"
 condition: climate.is_off
 domain: climate
-description: "Tests if one or more thermostats are off."
+description: "测试一个或多个温控器是否处于关闭状态。"
 related_conditions:
   - climate.is_on
   - climate.is_hvac_mode
 ---
 
-The **Thermostat is off** condition passes when a thermostat {% term entity %} is currently off. Use it to gate an automation so it only runs when a specific thermostat (or every targeted thermostat) is already inactive.
+当温控器{% term entity %}当前处于关闭状态时，**温控器已关闭**条件通过。用它来约束自动化，使其仅在特定温控器（或所有目标温控器）已处于非活动状态时才运行。
 
-When you target more than one thermostat, the condition's **behavior** option controls how the check combines results. You can require any targeted thermostat to be off, or demand that all of them are.
+当您将多个温控器作为目标时，条件的**行为**选项控制检查结果如何组合。您可以要求任一目标温控器已关闭，或要求全部目标温控器都已关闭。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Thermostat is off**.
-5. Under **Targets**, select the thermostat entity, an area, a floor, or a label.
-6. Under **Condition passes if**, pick **Any** or **All**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分中，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **温控器已关闭**。
+5. 在 **目标** 下，选择温控器实体、区域、楼层或标签。
+6. 在 **条件通过如果** 下，选择 **任一** 或 **全部**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple thermostats are targeted, controls how results combine. Pick **Any** to pass if at least one targeted thermostat is off, or **All** to pass only when every targeted thermostat is off.
+  description: 当以多个温控器为目标时，控制结果如何组合。选择 **任一** 可在至少一个目标温控器已关闭时通过，或选择 **全部** 仅在每个目标温控器都已关闭时通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `climate.is_off`. A basic example looks like this:
+在 YAML 中，将此条件称为 `climate.is_off`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -42,14 +42,14 @@ condition: |
     entity_id: climate.bedroom
 {% endexample %}
 
-This passes when the bedroom thermostat is currently off.
+当卧室温控器当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple thermostats are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个温控器为目标时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
@@ -59,28 +59,28 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- To gate an automation on a thermostat being on instead, use [Thermostat is on](/conditions/climate.is_on/).
-- Pair with the [Thermostat turned off](/triggers/climate.turned_off/) trigger to react only when a transition to off happens.
+- 若要改为以温控器处于开启状态来约束自动化，请使用[温控器已开启](/conditions/climate.is_on/)。
+- 与[温控器已关闭](/triggers/climate.turned_off/)触发器搭配使用，仅在发生向关闭状态的转变时作出反应。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on heating when cold and thermostats are off
+### 自动化：寒冷且温控器已关闭时开启供暖
 
-When the outdoor temperature drops below 10°C during winter, automatically turn on any thermostats that are off and set them to heat mode. This prevents the home from getting too cold if heating was accidentally turned off.
+当冬季室外温度降至 10°C 以下时，自动开启所有处于关闭状态的温控器并将其设置为制热模式。这样可避免在供暖被意外关闭时室内变得过冷。
 
-- **Trigger**: Numeric state crossed threshold: Temperature below 10°C
-- **Condition**: State: Season is winter
-- **Condition**: Thermostat is off
-  - **Target**: All thermostats
-  - **Condition passes if**: Any
-- **Action**: Set thermostat HVAC mode
-  - **Target**: Living room, Bedroom, and Office thermostats
-  - **HVAC mode**: Heat
+- **触发器**：数值状态越过阈值：温度低于 10°C
+- **条件**：状态：季节为冬季
+- **条件**：温控器已关闭
+  - **目标**：所有温控器
+  - **条件通过如果**：任一
+- **动作**：设置温控器 HVAC 模式
+  - **目标**：客厅、卧室和办公室温控器
+  - **HVAC 模式**：制热
 
 {% example %}
 automation: |

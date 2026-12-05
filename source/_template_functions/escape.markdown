@@ -1,7 +1,7 @@
 ---
-title: "Escape HTML characters: escape"
+title: "转义 HTML 字符：escape"
 function_name: "escape"
-description: "Escapes HTML special characters in a string so they display as literal text."
+description: "转义字符串中的 HTML 特殊字符，使其以字面文本形式显示。"
 available_as:
   - filter
 aliases:
@@ -16,8 +16,8 @@ related_functions:
   - striptags
 ---
 
-The `escape` filter converts HTML special characters (`&`, `<`, `>`, `"`, `'`) into their HTML entity equivalents so they are displayed as literal text instead of being interpreted as HTML. This filter is also available under the alias `e`.
-This is important when displaying user-provided or dynamic text in contexts where HTML is rendered, such as Markdown cards or notification messages. For example, if a {% term sensor %} state contains characters like `<` or `&`, escaping ensures they appear correctly instead of being treated as HTML markup.
+`escape` 过滤器将 HTML 特殊字符（`&`、`<`、`>`、`"`、`'`）转换为对应的 HTML 实体，使它们以字面文本形式显示，而不会被解析为 HTML。该过滤器也可以通过别名 `e` 使用。
+在 HTML 会被渲染的上下文中显示用户提供或动态生成的文本时（例如 Markdown 卡片或通知消息），这一点非常重要。例如，如果{% term sensor %}（传感器）的状态包含 `<` 或 `&` 等字符，转义可以确保它们正确显示，而不会被当作 HTML 标记处理。
 
 {% include template_functions/usage.md %}
 
@@ -35,41 +35,41 @@ escape(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to escape. Characters `&`, `<`, `>`, `"`, and `'` are replaced with their HTML entity equivalents.
+    要转义的字符串。字符 `&`、`<`、`>`、`"` 和 `'` 会被替换为对应的 HTML 实体。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Using the e alias
+## 使用 e 别名
 
-The `escape` filter can also be used with its shorter alias `e`.
+`escape` 过滤器也可以通过其更短的别名 `e` 使用。
 
 {% example %}
 template: '{{ "Tom & Jerry" | e }}'
-title: Using the e alias
+title: 使用 e 别名
 type: string
 output: "Tom &amp; Jerry"
 {% endexample %}
 
-## Good to know
+## 需要了解的内容
 
-- Only the five HTML-special characters are replaced. Other characters like accented letters or emoji pass through unchanged.
-- The result is marked as safe HTML, so a later [`safe`](/template-functions/safe/) or escape call will not double-escape it.
+- 只有五个 HTML 特殊字符会被替换。其他字符（如带重音的字母或表情符号）会原样通过。
+- 结果会被标记为安全的 HTML，因此后续的 [`safe`](/template-functions/safe/) 调用或转义调用不会对其进行二次转义。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Safely display a sensor value containing special characters
+### 安全显示包含特殊字符的传感器值
 
-Escape a sensor state so that any special characters are rendered literally in a Markdown card.
+对传感器状态进行转义，使任何特殊字符在 Markdown 卡片中以字面形式呈现。
 
 {% example %}
 template: '{{ states("sensor.device_status") | escape }}'
@@ -77,9 +77,9 @@ type: string
 output: "Running &lt;OK&gt;"
 {% endexample %}
 
-### Escape dynamic content in a notification
+### 转义通知中的动态内容
 
-Ensure that user-provided text does not break HTML formatting in a notification message.
+确保用户提供的文本不会破坏通知消息中的 HTML 格式。
 
 {% example %}
 template: |

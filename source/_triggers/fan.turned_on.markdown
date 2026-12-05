@@ -1,41 +1,41 @@
 ---
-title: "Fan turned on"
+title: "风扇已开启"
 trigger: fan.turned_on
 domain: fan
-description: "Triggers when one or more fans turn on."
+description: "当一个或多个风扇开启时触发。"
 related_triggers:
   - fan.turned_off
 ---
 
-The **Fan turned on** trigger is useful when you want something else to happen as soon as a fan starts running. Use it to send a reminder, start a related device, or begin a timed routine after a fan has been on for a while.
+当你希望在风扇开始运行后立即执行其他操作时，**风扇已开启**触发器（trigger）非常有用。可以用它发送提醒、启动相关设备，或在风扇运行一段时间后开始一个定时流程。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the fan you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Fan turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the fan must stay on before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择要监控的风扇。你也可以选择区域（area）、楼层、设备（device）或标签。
+5. 在该目标显示的触发器中，选择**风扇已开启**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**。
+7. 在**至少持续**下，设置触发器触发前风扇必须保持开启的时长。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple fans are targeted, controls whether the trigger fires for **Each** fan, only the **First** fan, or after **All** targeted fans are on.
+  description: 当目标为多个风扇时，控制触发器是针对**每个**风扇触发、仅**第一个**风扇触发，还是在**全部**目标风扇都开启后触发。
   required: false
 For at least:
-  description: How long the fan must stay on before the trigger fires.
+  description: 触发器触发前风扇必须保持开启的时长。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `fan.turned_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `fan.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,18 +47,18 @@ trigger: |
     for: "00:05:00"
 {% endexample %}
 
-This fires when `fan.bedroom` has been on for 5 minutes.
+当 `fan.bedroom` 开启 5 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple fans are targeted, controls whether the trigger fires for `each`, `first`, or `all`.
+  description: 当目标为多个风扇时，控制触发器是针对 `each`、`first` 还是 `all` 触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the fan must stay on before the trigger fires. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 触发器触发前风扇必须保持开启的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,28 +68,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 小贴士
 
-- A fan in the `unknown` or `unavailable` state does not count as turned on.
-- If the fan turns off before the **For at least** time finishes, the timer resets.
-- To react when a fan stops instead, use [Fan turned off](/triggers/fan.turned_off/).
+- 处于 `unknown` 或 `unavailable` 状态的风扇不算作已开启。
+- 如果风扇在**至少持续**时间结束前关闭，计时器会重置。
+- 若想在风扇停止时做出反应，请使用[风扇已关闭](/triggers/fan.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the bathroom fan has been left on
+### 自动化：浴室风扇被遗忘时发送通知
 
-If the bathroom fan has been running for a while, you may want a reminder to turn it off after the room has cleared.
+如果浴室风扇已经运行了一段时间，你可能希望在浴室没人后收到关闭它的提醒。
 
-- **Trigger**: Fan turned on
-  - **Target**: Bathroom fan
-  - **Trigger when**: Each
-  - **For at least**: 00:20:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：风扇已开启
+  - **目标**：浴室风扇
+  - **触发条件**：每个
+  - **至少持续**：00:20:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a bathroom fan reminder" %}
+{% details "浴室风扇提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -111,17 +111,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the bedside lamp when the bedroom fan starts
+### 自动化：卧室风扇启动时打开床头灯
 
-When you start the bedroom fan in the evening, you can also turn on a dim bedside lamp for a calmer bedtime routine.
+晚上启动卧室风扇时，你也可以打开一盏昏暗的床头灯，营造更平静的睡前氛围。
 
-- **Trigger**: Fan turned on
-- **Target**: Bedroom fan
-- **Trigger when**: Each
-- **For at least**: 00:00:00
-- **Action**: Turn on light
+- **触发器**：风扇已开启
+- **目标**：卧室风扇
+- **触发条件**：每个
+- **至少持续**：00:00:00
+- **动作**：打开灯
 
-{% details "YAML example for a bedroom bedtime routine" %}
+{% details "卧室睡前流程的 YAML 示例" %}
 
 {% example %}
 automation: |

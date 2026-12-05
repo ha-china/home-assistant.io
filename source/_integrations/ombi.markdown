@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to set up the Ombi integration in Home Assistant.
+description: 在 Home Assistant 中设置 Ombi 集成的说明。
 ha_release: '0.100'
 ha_domain: ombi
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Ombi** {% term integration %} monitors data from your [Ombi](https://ombi.io) instance.
+**Ombi** {% term integration %} 会监控来自您的 [Ombi](https://ombi.io) 实例的数据。
 
-## Setup
+## 设置
 
-This {% term integration %} needs to authenticate to your Ombi instance with either a user `password` or an `api_key`.
+此 {% term integration %} 需要使用用户 `password` 或 `api_key` 对您的 Ombi 实例进行身份验证。
 
-To find your `api_key` open the Ombi web interface. Navigate to **Settings** and then to **Ombi**, you should then be able to see your `api_key`.
+要找到您的 `api_key`，请打开 Ombi 网页界面。导航到 **Settings**，然后进入 **Ombi**，您应该就能看到您的 `api_key`。
 
-If you want to use `password` authentication simply use the same `password` you normally use to log in to Ombi. Alternatively, you can set up a separate local account in Ombi designated for Home Assistant. To do this, open the Ombi web interface. Navigate to **User Management** and then press **Add User To Ombi**. Input your desired user details and use the same details when configuring this integration.
+如果您想使用 `password` 身份验证，只需使用您平时登录 Ombi 所用的相同 `password` 即可。或者，您也可以在 Ombi 中创建一个专用于 Home Assistant 的单独本地账户。为此，请打开 Ombi 网页界面，导航到 **User Management**，然后点击 **Add User To Ombi**。输入您想要的用户详细信息，并在配置此集成时使用相同的详细信息。
 
-## Configuration
+## 配置
 
-If you want to enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+如果要启用此 {% term integration %}，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,38 +32,38 @@ ombi:
 
 {% configuration %}
 host:
-  description: The hostname or IP Address Ombi is running on.
+  description: Ombi 所运行的主机名或 IP 地址。
   required: true
   type: string
 username:
-  description: Your Ombi username.
+  description: 您的 Ombi 用户名。
   required: true
   type: string
 password:
-  description: Your Ombi password. [`password`](#password) and [`api_key`](#api_key) cannot be specified concurrently.
+  description: 您的 Ombi 密码。[`password`](#password) 和 [`api_key`](#api_key) 不能同时指定。
   required: exclusive
   type: string
 api_key:
-  description: Your Ombi API key. [`password`](#password) and [`api_key`](#api_key) cannot be specified concurrently.
+  description: 您的 Ombi API 密钥。[`password`](#password) 和 [`api_key`](#api_key) 不能同时指定。
   required: exclusive
   type: string
 port:
-  description: The port Ombi is running on.
+  description: Ombi 所运行的端口。
   required: false
   default: 5000
   type: integer
 urlbase:
-  description: The Base URL path of your Ombi instance.
+  description: 您的 Ombi 实例的基础 URL 路径。
   required: false
   type: string
 ssl:
-  description: Whether or not to use SSL when connecting to Ombi.
+  description: 连接到 Ombi 时是否使用 SSL。
   required: false
   default: false
   type: boolean
 {% endconfiguration %}
 
-## Full example for the configuration
+## 配置完整示例
 
 ```yaml
 # Example configuration.yaml entry

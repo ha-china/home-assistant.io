@@ -1,78 +1,78 @@
 ---
-description: Instructions on how to integrate MikroTik/RouterOS based devices into Home Assistant.
+description: 将基于 MikroTik/RouterOS 的设备集成到 Home Assistant 的说明。
 ha_release: 0.44
 ha_domain: mikrotik
 ---
 
-The **MikroTik** {% term integration %} offers presence detection and device management for [MikroTik](https://mikrotik.com) routers, switches, and Cloud Hosted Routers (CHR) running RouterOS.
+**MikroTik** {% term integration %} 集成为运行 RouterOS 的 [MikroTik](https://mikrotik.com) 路由器、交换机和云托管路由器（CHR）提供在线检测和设备管理功能。
 
-Common use cases include:
+常见用例包括：
 
-- Track connected devices for presence detection to trigger automations when family members arrive home or leave.
-- Monitor router health, such as CPU, memory, and disk usage, or device temperature and power voltage.
-- Get notified about RouterOS and RouterBOARD firmware updates and install them from Home Assistant.
-- Enable or disable specific Ethernet or Wi-Fi interfaces, or <abbr title="Power over Ethernet">PoE</abbr> output on interfaces that support it.
-- Restart or shut down the router as part of an automation.
+- 跟踪已连接的设备以进行在线检测，当家庭成员到家或离开时触发自动化。
+- 监控路由器健康状况，例如 CPU、内存和磁盘使用率，或设备温度和电源电压。
+- 接收 RouterOS 和 RouterBOARD 固件更新通知，并从 Home Assistant 安装更新。
+- 启用或禁用特定的以太网或 Wi-Fi 接口，或支持该功能的接口上的 <abbr title="Power over Ethernet">PoE</abbr> 输出。
+- 作为自动化的一部分重启或关闭路由器。
 
-## Supported devices
+## 支持的设备
 
-This integration works with any device running MikroTik RouterOS, including physical routers and switches as well as the Cloud Hosted Router (CHR) virtual appliance, on RouterOS versions 6 and 7.
+此集成适用于任何运行 MikroTik RouterOS 的设备，包括物理路由器和交换机，以及云托管路由器（CHR）虚拟设备，支持 RouterOS 6 和 7 版本。
 
-Some entities depend on hardware and firmware capabilities and are only created when the router reports the corresponding data:
+某些实体取决于硬件和固件功能，只有当路由器报告相应数据时才会创建：
 
-- The **RouterBOARD** update entity is only available on physical devices that have a RouterBOARD. It doesn't appear on the Cloud Hosted Router (CHR) or other RouterOS installations without one.
-- Wireless-related entities depend on which wireless system the router uses: `CAPsMAN`, or the `wireless`, `wifiwave2`, or `wifi` package.
+- **RouterBOARD** 更新实体仅在拥有 RouterBOARD 的物理设备上可用。它不会出现在云托管路由器（CHR）或其他没有 RouterBOARD 的 RouterOS 安装上。
+- 无线相关实体取决于路由器使用的无线系统：`CAPsMAN`，或 `wireless`、`wifiwave2` 或 `wifi` 软件包。
 
-## Prerequisites
+## 前提条件
 
-You have to enable accessing the RouterOS API on your router to use this platform.
+您必须在路由器上启用 RouterOS API 访问才能使用此平台。
 
-RouterOS uses a ping test to determine client presence, make sure you are not blocking this on the client (Windows firewall default behavior), as this will result in the provided `device_tracker` having the state `not_home`.
+RouterOS 使用 ping 测试来确定客户端是否在线，请确保您没有在客户端上阻止此功能（Windows 防火墙的默认行为），否则将导致所提供的 `device_tracker` 处于 `not_home` 状态。
 
-Terminal:
+终端：
 
 ```bash
 /ip service
 set api disabled=no port=8728
 ```
 
-Web Frontend:
+Web 前端：
 
-Go to **IP** > **Services** > **API** and enable it.
+前往 **IP** > **Services** > **API** 并启用它。
 
-Make sure that port 8728 or the port you choose is accessible from your network.
+请确保端口 8728 或您选择的端口可以从您的网络访问。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your MikroTik router."
+  description: "您的 MikroTik 路由器的主机名或 IP 地址。"
 Username:
-  description: "The username used to authenticate with the RouterOS API."
+  description: "用于通过 RouterOS API 进行身份验证的用户名。"
 Password:
-  description: "The password for the username above."
+  description: "上述用户名的密码。"
 Port:
-  description: "The port the RouterOS API listens on. The default is `8728`. If you use SSL, the default `api-ssl` port is `8729`."
+  description: "RouterOS API 监听的端口。默认为 `8728`。如果您使用 SSL，默认的 `api-ssl` 端口为 `8729`。"
 Verify SSL certificate:
-  description: "When enabled, the SSL certificate presented by the router is verified. Disable this if you use a self-signed certificate."
+  description: "启用后，将验证路由器提供的 SSL 证书。如果您使用自签名证书，请禁用此选项。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Force scanning using DHCP:
-  description: "When disabled (default), the integration detects devices from the wireless registration table (CAPSman, wireless, wifiwave2, or wifi). When enabled, it uses the DHCP lease table instead. Enable this if you also want to detect wired (non-wireless) devices connected to your router."
+  description: "禁用时（默认），集成从无线注册表（CAPSman、wireless、wifiwave2 或 wifi）检测设备。启用时，它改用 DHCP 租约表。如果您还想检测连接到路由器的有线（非无线）设备，请启用此选项。"
 Enable ARP ping:
-  description: "When enabled, the integration sends an ARP ping to each non-wireless device that has an active DHCP address to verify that the device is actually reachable on the network. This prevents stale DHCP leases from keeping a device marked as home after it has left."
+  description: "启用后，集成会向每个拥有活动 DHCP 地址的非无线设备发送 ARP ping，以验证该设备在网络中确实可达。这可以防止过期的 DHCP 租约在设备离开后仍将其标记为在家。"
 Consider home interval:
-  description: "The time in seconds a device must be unseen before it is considered away. The default is 300 seconds (5 minutes)."
+  description: "设备在被视为离开之前必须未被看到的时间（以秒为单位）。默认为 300 秒（5 分钟）。"
 {% endconfiguration_basic %}
 
-## Use a certificate
+## 使用证书
 
-To use SSL to connect to the API (via `api-ssl` instead of `api` service) further configuration is required at RouterOS side. You have to upload or generate a certificate and configure `api-ssl` service to use it. Here is an example of a self-signed certificate:
+要使用 SSL 连接到 API（通过 `api-ssl` 服务而不是 `api` 服务），需要在 RouterOS 端进行额外配置。您必须上传或生成证书，并配置 `api-ssl` 服务使用它。以下是一个自签名证书的示例：
 
 ```bash
 /certificate add common-name="Self signed demo certificate for API" days-valid=3650 name="Self signed demo certificate for API" key-usage=digital-signature,key-encipherment,tls-server,key-cert-sign,crl-sign
@@ -81,15 +81,15 @@ To use SSL to connect to the API (via `api-ssl` instead of `api` service) furthe
 /ip service enable api-ssl
 ```
 
-If everything is working fine you can disable the pure `api` service in RouterOS:
+如果一切正常，您可以在 RouterOS 中禁用纯 `api` 服务：
 
 ```bash
 /ip service disable api
 ```
 
-## The user privileges in RouterOS
+## RouterOS 中的用户权限
 
-To use this device tracker, you only need limited privileges. To enhance the security of your MikroTik device, create a "read only" group with solely API and ping test permissions and add a user to that group:
+要使用此设备跟踪器，您只需要有限的权限。为了增强 MikroTik 设备的安全性，可以创建一个仅具有 API 和 ping 测试权限的“只读”组，并将用户添加到该组：
 
 ```bash
 /user
@@ -97,74 +97,74 @@ group add name=homeassistant policy=read,api,test
 add group=homeassistant name=homeassistant
 ```
 
-You will be prompted to set a password for the newly created user. Depending on your RouterOS version and configuration, you might need to set a password yourself:
+系统会提示您为新创建的用户设置密码。根据您的 RouterOS 版本和配置，您可能需要自行设置密码：
 
 ```bash
 /user set [find username=homeassistant] password=PASSWORD
 ```
 
-## Supported functionality
+## 支持的功能
 
-The **MikroTik** {% term integration %} provides the following entities.
+**MikroTik** {% term integration %} 集成提供以下实体。
 
-### Binary Sensor
+### 二进制传感器
 
-The integration creates binary sensor entities when the connected device exposes that information. Not every device supports every sensor.
+当所连接的设备公开相关信息时，集成会创建二进制传感器实体。并非每个设备都支持每个传感器。
 
-- **Interface**: Ethernet, Wifi, Bridge connectivity
+- **接口**：以太网、Wi-Fi、网桥连接状态
 
-### Sensors
+### 传感器
 
-The integration creates sensor entities when the connected device exposes that information. Not every device supports every sensor.
+当所连接的设备公开相关信息时，集成会创建传感器实体。并非每个设备都支持每个传感器。
 
-- Uptime
-- Memory usage
-- Disk usage
-- CPU usage
-- Device temperature
-- Device power voltage
-- Fan 1 speed (<abbr title="revolutions per minute">RPM</abbr>)
+- 运行时间
+- 内存使用率
+- 磁盘使用率
+- CPU 使用率
+- 设备温度
+- 设备电源电压
+- 风扇 1 转速（<abbr title="revolutions per minute">RPM</abbr>）
 
-### Buttons
+### 按钮
 
-The integration creates the following button entities:
+集成会创建以下按钮实体：
 
-- **Restart**: Reboots the MikroTik device.
-- **Shutdown**: Powers off the MikroTik device. After a shutdown, the device is no longer reachable over the network and cannot be powered back on remotely from Home Assistant.
+- **Restart**：重启 MikroTik 设备。
+- **Shutdown**：关闭 MikroTik 设备电源。关机后，设备将无法通过网络访问，也无法从 Home Assistant 远程重新开机。
 
-### Select
+### 选择
 
-The integration creates select entities when the connected device exposes that information. Not every device supports every select entity.
+当所连接的设备公开相关信息时，集成会创建选择实体。并非每个设备都支持每个选择实体。
 
-- **Poe (out)**: Set PoE out behavior for specific interface: `off`, `auto-on`, `forced-on`
+- **Poe (out)**：为特定接口设置 PoE 输出行为：`off`、`auto-on`、`forced-on`
 
-### Switches
+### 开关
 
-The integration creates switch entities when the connected device exposes that information. Not every device supports every sensor.
+当所连接的设备公开相关信息时，集成会创建开关实体。并非每个设备都支持每个传感器。
 
-- Ethernet
-- Wifi
+- 以太网
+- Wi-Fi
 
-### Update
+### 更新
 
-The integration creates the following update entities:
+集成会创建以下更新实体：
 
-- **RouterOS**: Updates OS firmware.
-- **RouterBOARD**: Updates BOARD firmware.
+- **RouterOS**：更新操作系统固件。
+- **RouterBOARD**：更新 BOARD 固件。
 
-## MikroTik automation examples
+## MikroTik 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when a family member arrives home
+### 自动化：家庭成员到家时通知
 
-- **Trigger**: State changed
-  - **Entity**: John's phone
-  - **To**: Home
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：John 的手机
+  - **到**：Home
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a presence detection notification" %}
+{% details "在线检测通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -183,14 +183,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn off the guest Wi-Fi at bedtime
+### 自动化：就寝时关闭访客 Wi-Fi
 
-- **Trigger**: Time
-  - **At time**: `22:00:00`
-- **Action**: Turn off switch
-  - **Target**: Guest Wi-Fi (`switch.guest_wifi`)
+- **触发器**：时间
+  - **时间**：`22:00:00`
+- **动作**：关闭开关
+  - **目标**：访客 Wi-Fi（`switch.guest_wifi`）
 
-{% details "YAML example for turning off the guest Wi-Fi at bedtime" %}
+{% details "就寝时关闭访客 Wi-Fi 的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -206,34 +206,34 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **MikroTik** {% term integration %} {% term polling polls %} the router's RouterOS API every 10 seconds for device, interface, and system information.
+**MikroTik** {% term integration %} 集成每 10 秒{% term polling polls %}一次路由器的 RouterOS API，以获取设备、接口和系统信息。
 
-## Known limitations
+## 已知限制
 
-- Presence detection only tracks clients connected to the router configured in the {% term integration %}. If your network has multiple MikroTik devices, such as a separate wireless access point or a CAPsMAN cluster, add each device as its own integration entry to track the devices connected to it.
-- The RouterBOARD update entity is only created on devices that report RouterBOARD information. It's not available on the Cloud Hosted Router (CHR) or other installations without a RouterBOARD.
-- Tracking isn't limited to MikroTik-branded devices, but not every connected client is tracked. Wireless clients are tracked through the router's wireless registration table, even without a DHCP lease. Wired clients are tracked from the DHCP lease table, which the integration uses when the wireless registration table returns no devices or when **Force scanning using DHCP** is enabled. A wired device without a DHCP lease, such as one with a manually configured static IP address, isn't tracked.
+- 在线检测仅跟踪连接到 {% term integration %} 集成中所配置路由器的客户端。如果您的网络中有多台 MikroTik 设备，例如独立的无线接入点或 CAPsMAN 集群，请将每台设备添加为单独的集成条目，以跟踪连接到它的设备。
+- RouterBOARD 更新实体仅在报告 RouterBOARD 信息的设备上创建。它在云托管路由器（CHR）或其他没有 RouterBOARD 的安装上不可用。
+- 跟踪并不限于 MikroTik 品牌的设备，但并非每个已连接的客户端都会被跟踪。无线客户端通过路由器的无线注册表进行跟踪，即使没有 DHCP 租约也是如此。有线客户端从 DHCP 租约表进行跟踪，当无线注册表未返回任何设备或启用 **Force scanning using DHCP** 时，集成会使用该表。没有 DHCP 租约的有线设备（例如手动配置静态 IP 地址的设备）不会被跟踪。
 
-## Troubleshooting
+## 故障排除
 
-### A wired device shows as not home while it's connected
+### 有线设备已连接却显示不在家
 
-#### Resolution
+#### 解决方法
 
-The integration tracks wired devices from the router's DHCP lease table, which it uses automatically when the wireless registration table returns no devices, and always when **Force scanning using DHCP** is enabled. If a wired device that has a DHCP lease still shows as `not_home` while it's connected, enable the **Force scanning using DHCP** [configuration option](#configuration-options) so the lease table is always scanned, and optionally enable **Enable ARP ping** so the integration verifies that the device is still reachable instead of trusting the lease. A wired device without a DHCP lease, such as one with a manually configured static IP address, can't be tracked.
+集成从路由器的 DHCP 租约表跟踪有线设备，当无线注册表未返回任何设备时会自动使用该表，而在启用 **Force scanning using DHCP** 时则始终使用该表。如果拥有 DHCP 租约的有线设备在已连接的情况下仍显示为 `not_home`，请启用 **Force scanning using DHCP** [配置选项](#configuration-options)，以便始终扫描租约表，并可选择启用 **Enable ARP ping**，让集成验证设备是否仍然可达，而不是直接信任租约。没有 DHCP 租约的有线设备（例如手动配置静态 IP 地址的设备）无法被跟踪。
 
-### Setup fails with a connection or authentication error
+### 设置因连接或身份验证错误而失败
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the RouterOS API service is enabled and reachable on the configured port, as described under [Prerequisites](#prerequisites).
-2. Make sure the username and password are correct and that the user has at least the `read`, `api`, and `test` [privileges](#the-user-privileges-in-routeros).
-3. If you use the `api-ssl` service, make sure **Verify SSL certificate** matches your certificate setup.
+1. 确保 RouterOS API 服务已启用，并且可以在所配置的端口上访问，如[前提条件](#prerequisites)所述。
+2. 确保用户名和密码正确，并且用户至少拥有 `read`、`api` 和 `test` [权限](#the-user-privileges-in-routeros)。
+3. 如果您使用 `api-ssl` 服务，请确保 **Verify SSL certificate** 与您的证书设置相匹配。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

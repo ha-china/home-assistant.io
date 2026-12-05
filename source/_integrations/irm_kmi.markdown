@@ -1,103 +1,103 @@
 ---
-description: Instructions on how to integrate IRM KMI weather within Home Assistant.
+description: 将 IRM KMI 天气集成到 Home Assistant 的说明。
 ha_release: '2025.10'
 ha_domain: irm_kmi
 related:
   - url: https://community.home-assistant.io/t/660421
-    title: Community forum thread
+    title: 社区论坛帖子
 ---
 
-The **Royal Meteorological Institute of Belgium** {% term integration %} integrates the weather data from [IRM KMI (meteo.be)](https://www.meteo.be) with Home Assistant.
+**比利时皇家气象研究所**（Royal Meteorological Institute of Belgium）{% term integration %} 将 [IRM KMI (meteo.be)](https://www.meteo.be) 的天气数据与 Home Assistant 集成。
 
-Although the provider is Belgian, the data is available for Belgium 🇧🇪, Luxembourg 🇱🇺, and The Netherlands 🇳🇱. 
+虽然数据提供方是比利时的，但数据覆盖比利时 🇧🇪、卢森堡 🇱🇺 和荷兰 🇳🇱。
 
-The data provided by this integration is retrieved from their [mobile application](https://www.meteo.be/en/info/faq/products-services/the-rmi-weather-app). 
+此集成提供的数据来自其[移动应用程序](https://www.meteo.be/en/info/faq/products-services/the-rmi-weather-app)。
 
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Location:
-    description: "The location for which you want to get weather data."
+    description: "您想要获取天气数据的位置。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Language:
-    description: "Override the Home Assistant language for forecast texts and warnings. Defaults to **Follow Home Assistant server language**. If that language is not English, French, Dutch, or German, English is used."
+    description: "覆盖 Home Assistant 用于预报文本和警告的语言。默认为**跟随 Home Assistant 服务器语言**。如果该语言不是英语、法语、荷兰语或德语，则使用英语。"
 {% endconfiguration_basic %}
 
-## Supported features
+## 支持的功能
 
-The integration provides a weather entity along with [weather forecast services](/integrations/weather/#action-weatherget_forecasts).
+此集成提供一个天气实体以及[天气预报服务](/integrations/weather/#action-weatherget_forecasts)。
 
-## Supported functionality
+## 支持的功能
 
-The integration provides a weather entity along with [weather forecast services](/integrations/weather/#action-weatherget_forecasts).
+此集成提供一个天气实体以及[天气预报服务](/integrations/weather/#action-weatherget_forecasts)。
 
-### Sensors
+### 传感器
 
-The integration also provides the following sensors for the current weather at your location. Some sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You can enable them after you set up the integration.
+此集成还为您的位置提供以下当前天气传感器。部分传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在设置集成后启用它们。
 
-- **Temperature**: The current outdoor temperature.
-- **Atmospheric pressure**: The current air pressure.
-- **Wind speed**: The current wind speed.
-- **Wind gust speed**: The speed of the strongest wind gusts. Disabled by default.
-- **Wind direction**: The direction the wind is coming from, in degrees.
-- **UV index**: The current ultraviolet index.
-- **Precipitation intensity**: The current rain rate from the radar, in mm/h.
-- **Next warning**: The start time of the next upcoming weather warning. Unknown if no warning is scheduled to start.
+- **温度**：当前室外温度。
+- **大气压**：当前气压。
+- **风速**：当前风速。
+- **阵风速度**：最强阵风的速度。默认禁用。
+- **风向**：风的来向，以度为单位。
+- **紫外线指数**：当前紫外线指数。
+- **降水强度**：雷达测得的当前降雨率，单位为 mm/h。
+- **下一个警告**：下一个即将开始的天气警告的开始时间。如果没有计划开始的警告，则为未知。
 
-There is also a pollen sensor for each type the provider reports, such as **Grass pollen** and **Birch pollen**. The colors follow the provider's [pollen scale](https://www.meteo.be/en/weather/forecasts/pollen-allergy-and-hay-fever):
+对于数据提供方报告的每种花粉类型，还有一个花粉传感器，例如**草花粉**和**桦树花粉**。颜色遵循数据提供方的[花粉等级](https://www.meteo.be/en/weather/forecasts/pollen-allergy-and-hay-fever)：
 
-- `green`: The lowest level.
-- `yellow`: Low.
-- `orange`: Moderate.
-- `red`: High.
-- `purple`: Very high.
-- `active`: The type is in season, but the provider gives no level.
-- `none`: The type is not in season.
+- `green`：最低级别。
+- `yellow`：低。
+- `orange`：中等。
+- `red`：高。
+- `purple`：非常高。
+- `active`：该类型处于当季，但数据提供方未给出级别。
+- `none`：该类型不在当季。
 
-### Image
+### 图像
 
-An image entity is provided for rain radar and short-term rain previsions. 
+提供一个图像实体，用于降雨雷达和短期降雨预报。
 
-### Binary sensors
+### 二进制传感器
 
-- **Warning**: On while at least one official weather warning is in effect. All published warnings, including upcoming ones, are listed in the `warnings` attribute.
+- **警告**：当至少有一个官方天气警告生效时处于开启状态。所有已发布的警告（包括即将到来的警告）都列在 `warnings` 属性中。
 
-Each item in the `warnings` attribute has these fields:
+`warnings` 属性中的每一项都包含以下字段：
 
-- `slug`: The warning type, independent of the language, such as `wind`, `ice_or_snow`, or `thunder`. It is `unknown` if the warning type is not recognized.
-- `id`: The provider ID of the warning type.
-- `level`: The severity, from 1 to 3. Empty if the provider did not send one.
-- `friendly_name`: The name of the warning type in the configured language.
-- `text`: The description of the warning in the configured language.
-- `starts_at` and `ends_at`: When the warning is in effect.
-- `is_active`: Whether the warning is in effect now.
+- `slug`：警告类型，与语言无关，例如 `wind`、`ice_or_snow` 或 `thunder`。如果无法识别警告类型，则为 `unknown`。
+- `id`：警告类型的数据提供方 ID。
+- `level`：严重程度，从 1 到 3。如果数据提供方未发送，则为空。
+- `friendly_name`：以所配置语言表示的警告类型名称。
+- `text`：以所配置语言表示的警告描述。
+- `starts_at` 和 `ends_at`：警告生效的时间。
+- `is_active`：警告当前是否生效。
 
 {% include integrations/actions.md %}
 
-## IRM KMI automation examples
+## IRM KMI 自动化示例
 
-The pollen sensors, the warning entities, and the [radar forecast action](/actions/irm_kmi.get_forecasts_radar/) let you react to pollen levels, official weather warnings, and rain in your automations. Here are a few ideas to get you started.
+花粉传感器、警告实体以及[雷达预报动作](/actions/irm_kmi.get_forecasts_radar/)让您可以在自动化中对花粉级别、官方天气警告和降雨做出反应。以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify on high grass pollen
+### 自动化：草花粉过高时通知
 
-Get a notification when the grass pollen level at your location turns red or purple, the two highest levels on the provider's scale.
+当您所在位置的草花粉级别变为红色或紫色（数据提供方等级中最高的两个级别）时，收到通知。
 
-- **Trigger**: State changed
-  - **Entity**: Your own grass pollen sensor, for example Brussels Grass pollen (`sensor.brussels_grass_pollen`)
-  - **To**: Red
-  - **To**: Purple
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: {% raw %}`Grass pollen level is {{ states('sensor.brussels_grass_pollen') }}.`{% endraw %}
+- **触发器**：状态改变
+  - **实体**：您自己的草花粉传感器，例如 Brussels Grass pollen（`sensor.brussels_grass_pollen`）
+  - **到**：Red
+  - **到**：Purple
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：{% raw %}`Grass pollen level is {{ states('sensor.brussels_grass_pollen') }}.`{% endraw %}
 
-{% details "YAML example for notifying on high grass pollen" %}
+{% details "草花粉过高时通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -118,22 +118,22 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when a weather warning is in effect
+### 自动化：天气警告生效时通知
 
-Get a notification for each warning that is in effect when the **Warning** binary sensor turns on. The editor shows this state as **Unsafe**. The notification shows the warning type as the title and the provider's description as the message, both in the configured language.
+当**警告**二进制传感器变为开启状态时，为每个生效的警告收到通知。编辑器将此状态显示为 **Unsafe**。通知以警告类型作为标题，以数据提供方的描述作为消息，均使用所配置的语言。
 
-- **Trigger**: State changed
-  - **Entity**: Your own warning binary sensor, for example Brussels Warning (`binary_sensor.brussels_warning`)
-  - **To**: Unsafe
-- **Action**: Repeat
-  - **Type**: For each
-  - **Items**: The warnings in effect, see the YAML example
-  - **Action**: Send a notification message
-    - **Target**: My Device (`notify.my_device`)
-    - **Title**: {% raw %}`Weather warning: {{ repeat.item.friendly_name }}`{% endraw %}
-    - **Message**: {% raw %}`{{ repeat.item.text }}`{% endraw %}
+- **触发器**：状态改变
+  - **实体**：您自己的警告二进制传感器，例如 Brussels Warning（`binary_sensor.brussels_warning`）
+  - **到**：Unsafe
+- **动作**：重复
+  - **类型**：对每一项
+  - **项目**：生效中的警告，参见 YAML 示例
+  - **动作**：发送通知消息
+    - **目标**：My Device（`notify.my_device`）
+    - **标题**：{% raw %}`Weather warning: {{ repeat.item.friendly_name }}`{% endraw %}
+    - **消息**：{% raw %}`{{ repeat.item.text }}`{% endraw %}
 
-{% details "YAML example for notifying on a weather warning" %}
+{% details "天气警告时通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -158,16 +158,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Close the awning on a wind warning
+### 自动化：风力警告时收起遮阳篷
 
-Close the awning as soon as a wind warning comes into effect. The trigger filters the `warnings` attribute on `slug`, which does not depend on the language. It also fires when a wind warning starts while another warning is already in effect, which a trigger on the binary sensor would miss. Add other types to the list, such as `thunder_wind_rain`, if you want to react to those too.
+一旦风力警告生效，立即收起遮阳篷。触发器根据 `slug`（与语言无关）过滤 `warnings` 属性。当另一个警告已经生效时又有风力警告开始，它也会触发，而基于二进制传感器的触发器会错过这种情况。如果您也想对其他类型做出反应，可以将其他类型添加到列表中，例如 `thunder_wind_rain`。
 
-- **Trigger**: Template
-  - **Value template**: The template from the YAML example
-- **Action**: Close cover
-  - **Target**: Awning (`cover.awning`)
+- **触发器**：模板
+  - **值模板**：YAML 示例中的模板
+- **动作**：关闭卷帘
+  - **目标**：Awning（`cover.awning`）
 
-{% details "YAML example for closing the awning on a wind warning" %}
+{% details "风力警告时收起遮阳篷的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -188,19 +188,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Skip the sprinklers when rain is on the way
+### 自动化：即将下雨时跳过洒水器
 
-Before the evening watering run, check the radar and only turn on the sprinklers when no rain shows up in any of the frames.
+在傍晚浇水运行之前，检查雷达，只有当所有帧中都没有出现降雨时才打开洒水器。
 
-- **Trigger**: Time, 20:00:00
-- **Action**: Get radar forecasts
-  - **Target**: Brussels (`weather.brussels`)
-  - **Response variable**: `radar`
-- **Condition**: Template, no frame has rain
-- **Action**: Turn on switch
-  - **Target**: Sprinklers (`switch.sprinklers`)
+- **触发器**：时间，20:00:00
+- **动作**：获取雷达预报
+  - **目标**：Brussels（`weather.brussels`）
+  - **响应变量**：`radar`
+- **条件**：模板，没有任何帧有降雨
+- **动作**：打开开关
+  - **目标**：Sprinklers（`switch.sprinklers`）
 
-{% details "YAML example for skipping the sprinklers when rain is coming" %}
+{% details "即将下雨时跳过洒水器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -228,26 +228,26 @@ automation: |
 
 {% enddetails %}
 
-## Limitations
+## 限制
 
-1. The weather provider sometimes uses two weather conditions for the same day (see below). When this is the case, only the first weather condition is taken into account in this integration. <br/> <img src="/images/integrations/irm_kmi/monday.png" height="150" alt="Example of two weather conditions">
+1. 天气数据提供方有时会对同一天使用两种天气状况（见下文）。在这种情况下，此集成只考虑第一种天气状况。<br/> <img src="/images/integrations/irm_kmi/monday.png" height="150" alt="两种天气状况的示例">
 
-2. The trends for 14 days are not shown.
+2. 不显示 14 天的趋势。
 
-3. The provider only has data for Belgium, Luxembourg and The Netherlands. 
+3. 数据提供方只有比利时、卢森堡和荷兰的数据。
 
-4. Not every location gets a pollen forecast. For locations in The Netherlands, all pollen sensors report `none`.
+4. 并非每个位置都有花粉预报。对于荷兰的位置，所有花粉传感器都报告 `none`。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} weather data every 7 minutes by default.
+此集成默认每 7 分钟{% term polling 轮询 %}一次天气数据。
 
-When a poll cannot reach the API, the weather entity keeps showing the data from the last poll that succeeded. Once that poll is more than 17.5 minutes old, the next failed poll makes the entity unavailable, until a poll succeeds again.
+当轮询无法访问 API 时，天气实体将继续显示上一次成功轮询的数据。一旦该次轮询超过 17.5 分钟，下一次失败的轮询会使实体变为不可用，直到某次轮询再次成功。
 
-The pollen levels are downloaded separately. If only that download fails, the other entities keep updating and the pollen sensors keep their last level for the same 17.5 minutes, then become unavailable until a download succeeds again. Right after Home Assistant starts, there is no earlier level to keep, and they are unavailable at once. The log shows "Could not get pollen data from the API" when the problem starts and "Pollen data is available again" when it is over.
+花粉级别是单独下载的。如果只有该下载失败，其他实体将继续更新，而花粉传感器将保持其上一个级别同样 17.5 分钟，然后变为不可用，直到下载再次成功。Home Assistant 刚启动时，没有更早的级别可以保持，因此它们会立即变为不可用。问题开始时日志会显示“Could not get pollen data from the API”，问题结束时显示“Pollen data is available again”。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Count words in text: wordcount"
+title: "统计文本中的单词数：wordcount"
 function_name: "wordcount"
-description: "Counts the number of words in a string."
+description: "统计字符串中的单词数量。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - truncate
 ---
 
-The `wordcount` filter counts the number of words in a string, splitting on whitespace.
-This is useful when you need to measure the length of text content. For example, you might want to check if a sensor message is too long before sending a notification, or display a word count for text entered through an input helper.
+`wordcount` 过滤器以空白字符为分隔，统计字符串中的单词数量。
+当您需要测量文本内容的长度时，这非常有用。例如，您可能想在发送通知前检查传感器消息是否过长，或者显示通过输入辅助元素（input helper）输入的文本的单词数。
 
 {% include template_functions/usage.md %}
 
@@ -32,30 +32,30 @@ wordcount(
 ) -> int
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string in which to count the words. Words are split on whitespace.
+    要统计单词数的字符串。单词以空白字符分隔。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Words are anything separated by whitespace. Punctuation stays attached to its neighboring word and does not add to the count.
-- An empty string returns `0`.
+- 单词是指由空白字符分隔的任意内容。标点符号会保留在其相邻单词上，不会增加计数。
+- 空字符串返回 `0`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check message length before sending
+### 发送前检查消息长度
 
-Only send a notification if the message is not too long.
+仅在消息不太长时才发送通知。
 
 {% example %}
 template: |

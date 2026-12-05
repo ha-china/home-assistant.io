@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate LeaOne devices into Home Assistant.
+description: 将 LeaOne 设备集成到 Home Assistant 的说明。
 ha_release: 2024.2
 ha_domain: leaone
 ---
 
-Integrates LeaOne health devices into Home Assistant.
+将 LeaOne 健康设备集成到 Home Assistant 中。
 
-LeoOne produces Bluetooth scales and other health devices under the Xiaogui and BAGAIL brands.
+LeoOne 以 Xiaogui 和 BAGAIL 品牌生产蓝牙体重秤和其他健康设备。
 
-## Supported devices
+## 支持的设备
 
-- Bluetooth scale TZC4 (metric)
-- Bluetooth scale TZC4 (imperial)
-- Bluetooth scale QJ-J (metric)
+- 蓝牙体重秤 TZC4（公制）
+- 蓝牙体重秤 TZC4（英制）
+- 蓝牙体重秤 QJ-J（公制）
 
-The LeaOne integration cannot automatically discover devices because the LeaOne Bluetooth design uses non-standard discovery.
+LeaOne 集成无法自动发现设备，因为 LeaOne 的蓝牙设计使用了非标准的发现机制。
 
 {% include integrations/config_flow.md %}

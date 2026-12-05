@@ -1,45 +1,45 @@
 ---
-title: "Remote turned on"
+title: "遥控器已打开"
 trigger: remote.turned_on
 domain: remote
-description: "Triggers after one or more remotes turn on."
+description: "在一个或多个遥控器打开后触发。"
 related_triggers:
   - remote.turned_off
 ---
 
-The **Remote turned on** trigger fires after a remote {% term entity %} turns on. Use it to start an automation when a media remote, IR blaster, or RF bridge becomes active, whether that happened from the UI, an action call, or a physical button.
+**遥控器已打开**（Remote turned on）触发器在遥控器{% term entity %}打开后触发。当媒体遥控器、红外发射器或射频桥接器变为活动状态时，无论是通过用户界面、动作调用还是物理按键，都可以使用它来启动自动化。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the remote you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Remote turned on**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the remote must stay on before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要监控的对象。在 **By target** 下（参见[目标](#targets)），选择要监控的遥控器。你也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的触发器中，选择 **Remote turned on**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，设置遥控器必须保持打开多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple remotes are targeted, controls when the trigger fires:
+    当目标为多个遥控器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted remote turns on.
-    - **First**: fires only when the first of a group turns on.
-    - **All**: fires only after every targeted remote is on.
+    - **Each**（默认）：任何目标遥控器每次打开时都触发。
+    - **First**：仅当一组中的第一个打开时触发。
+    - **All**：仅在所有目标遥控器都打开后触发。
   required: false
 For at least:
-  description: How long the remote must stay on before the trigger fires. Default is zero (fires immediately).
+  description: 遥控器必须保持打开多长时间后触发器才触发。默认为零（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Remote turned on** is referred to as `remote.turned_on`. A basic example looks like this:
+在 YAML 中，**遥控器已打开**被称为 `remote.turned_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -48,24 +48,24 @@ trigger: |
     entity_id: remote.living_room
 {% endexample %}
 
-This fires every time `remote.living_room` transitions from off to on.
+每当 `remote.living_room` 从关闭状态转换为打开状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple remotes are targeted, controls when the trigger fires:
+    当目标为多个遥控器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted remote turns on.
-    - `first`: fires only when the first remote turns on.
-    - `all`: fires only after every targeted remote is on.
+    - `each`（默认）：任何目标遥控器每次打开时都触发。
+    - `first`：仅当第一个遥控器打开时触发。
+    - `all`：仅在所有目标遥控器都打开后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the remote must stay on before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the remote has stayed on for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    遥控器必须保持打开多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在遥控器保持打开 10 秒后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -75,26 +75,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Remotes that are unavailable (`unavailable`) or have an unknown state (`unknown`) are skipped and do not count as turning on. The trigger only fires on a transition from a known, valid state to on.
-- If the remote turns off before the **For at least** time finishes, the timer resets.
-- To react when a remote stops instead, use [Remote turned off](/triggers/remote.turned_off/).
+- 处于不可用（`unavailable`）或未知状态（`unknown`）的遥控器会被跳过，不计为打开。触发器仅在从已知有效状态转换为打开时触发。
+- 如果遥控器在 **For at least** 时间结束前关闭，计时器将重置。
+- 若要在遥控器停止时做出反应，请使用[遥控器已关闭](/triggers/remote.turned_off/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: dim the lights when the living room remote turns on
+### 自动化：客厅遥控器打开时调暗灯光
 
-When you power on the living room remote, dim the lights for a movie-friendly atmosphere.
+当你打开客厅遥控器时，调暗灯光以营造适合观影的氛围。
 
-- **Trigger**: Remote turned on
-  - **Target**: Living room remote
-- **Action**: Turn on light
-  - **Target**: Living room lights
+- **触发器**：遥控器已打开
+  - **目标**：客厅遥控器
+- **动作**：打开灯
+  - **目标**：客厅的灯
 
-{% details "YAML example for dimming the lights" %}
+{% details "调暗灯光的 YAML 示例" %}
 
 {% example %}
 automation: |

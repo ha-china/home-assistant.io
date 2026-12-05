@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to integrate real-time NYC subway and bus arrival information within Home Assistant.
+description: 关于如何在 Home Assistant 中集成纽约市地铁和公交实时到站信息的说明。
 ha_release: 2026.3
 ha_domain: mta
 ---
 
-The **MTA New York City Transit** {% term integration %} provides real-time subway and bus arrival predictions for NYC transit lines using GTFS-RT data from the [Metropolitan Transportation Authority (MTA)](https://new.mta.info/).
+**MTA New York City Transit** {% term integration %}（集成）使用来自[大都会运输署（MTA）](https://new.mta.info/)的 GTFS-RT 数据，为纽约市交通线路提供实时的地铁和公交到站预测。
 
-## Prerequisites
+## 前提条件
 
-- **Subway tracking**: No API key is required.
-- **Bus tracking**: An [MTA Bus Time API key](https://bustime.mta.info/wiki/Developers/Index) is required.
+- **地铁追踪**：无需 API 密钥。
+- **公交追踪**：需要 [MTA Bus Time API 密钥](https://bustime.mta.info/wiki/Developers/Index)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "Your MTA Bus Time API key. Required for bus tracking, optional for subway only."
+  description: "您的 MTA Bus Time API 密钥。公交追踪必需，仅追踪地铁时可选。"
 {% endconfiguration_basic %}
 
-## Adding a subway stop
+## 添加地铁站
 
-To add a subway arrival sensor:
+要添加地铁到站传感器：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **MTA New York City Transit** integration.
-2. Select **Add subway stop**.
-3. Select the subway line you want to monitor from the dropdown.
-4. Select the stop and direction (indicated by N/S suffix for northbound/southbound).
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **MTA New York City Transit** 集成。
+2. 选择 **Add subway stop**。
+3. 从下拉菜单中选择要监控的地铁线路。
+4. 选择车站和方向（以 N/S 后缀表示北行/南行）。
 
-## Adding a bus stop
+## 添加公交站
 
-To add a bus arrival sensor:
+要添加公交到站传感器：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **MTA New York City Transit** integration.
-2. Select **Add bus stop**.
-3. Enter the bus route (for example, `M15`, `B46`, `Q10`).
-4. Select the stop from the list. Direction information is included with each stop.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **MTA New York City Transit** 集成。
+2. 选择 **Add bus stop**。
+3. 输入公交线路（例如 `M15`、`B46`、`Q10`）。
+4. 从列表中选择车站。每个车站都附带方向信息。
 
 {% note %}
-Bus tracking requires an API key. If you did not provide one during initial setup, you will be prompted to enter one when you attempt to add a bus stop.
+公交追踪需要 API 密钥。如果您在初始设置时未提供，则在尝试添加公交站时会提示您输入。
 {% endnote %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates a device per stop with 9 sensors, covering the next 3 upcoming arrivals.
+该集成会为每个车站创建一个设备，包含 9 个传感器，覆盖接下来的 3 班即将到站的车辆。
 
-### Sensors
+### 传感器
 
-For each of the next 3 arrivals, the following sensors are created:
+对于接下来的 3 班到站车辆，将创建以下传感器：
 
-- **Arrival**: A timestamp sensor showing the predicted arrival time.
-- **Arrival destination**: The final destination of the train or bus.
-- **Arrival route**: The route identifier of the train or bus.
+- **Arrival**：显示预测到达时间的时间戳传感器。
+- **Arrival destination**：列车或公交车的最终目的地。
+- **Arrival route**：列车或公交车的线路标识。
 
-## Defining a custom polling interval
+## 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
-The default {% term polling %} interval is 30 seconds.
+默认的 {% term polling %}（轮询）间隔为 30 秒。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the MTA's real-time feeds every 30 seconds.
+该集成每 30 秒 {% term polling polls %}（轮询）一次 MTA 的实时数据源。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

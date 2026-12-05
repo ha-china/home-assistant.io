@@ -1,51 +1,51 @@
 ---
-description: Instructions on how to set up your locks with Home Assistant.
+description: 关于如何在 Home Assistant 中设置您的锁的说明。
 ha_release: 0.9
 ha_domain: lock
 ---
 
-Keeps track of the locks in your environment, their state, and lets you control them.
+跟踪您环境中的锁及其状态，并允许您对它们进行控制。
 
-- Maintains a state for each of your locks.
-- Lets you use lock states in automations with built-in triggers, conditions, and actions.
+- 为您的每把锁维护一个状态。
+- 允许您在自动化中使用锁状态，配合内置的触发器、条件和动作。
 
 {% include integrations/building_block_integration.md %}
 
-## Lock states
+## 锁的状态
 
-A lock entity can have the following states. The three main states line up with the actions you can run on a lock. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+锁实体可以具有以下状态。三个主要状态与您可以对锁执行的动作相对应。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储该状态的方式。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Locked** (`locked`): The lock is secured. This is the state a lock reaches after the [Lock](/actions/lock.lock/) action.
-- **Locking** (`locking`): The lock is in the process of being locked.
-- **Unlocked** (`unlocked`): The lock is no longer secured, the result of the [Unlock](/actions/lock.unlock/) action. On a lock with a separate latch, the door can still be held shut until you turn the handle.
-- **Unlocking** (`unlocking`): The lock is in the process of being unlocked.
-- **Open** (`open`): The lock is no longer secured and has released its latch, so the door can be pushed open without turning the handle. This is the state a lock reaches after the [Open](/actions/lock.open/) action, which is only available on locks that support it.
-- **Opening** (`opening`): The lock is in the process of releasing its latch.
-- **Jammed** (`jammed`): The lock tried to move but got stuck before it finished, for example because the bolt is misaligned or something is blocking it.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **已上锁**（`locked`）：锁已锁好。这是锁在执行[上锁](/actions/lock.lock/)动作后达到的状态。
+- **正在上锁**（`locking`）：锁正在上锁的过程中。
+- **已解锁**（`unlocked`）：锁不再处于锁好状态，这是[解锁](/actions/lock.unlock/)动作的结果。对于带有独立门闩的锁，在您转动把手之前，门仍可能保持关闭。
+- **正在解锁**（`unlocking`）：锁正在解锁的过程中。
+- **已打开**（`open`）：锁不再处于锁好状态，并且已释放门闩，因此无需转动把手即可推开门。这是锁在执行[打开](/actions/lock.open/)动作后达到的状态，该动作仅在支持此功能的锁上可用。
+- **正在打开**（`opening`）：锁正在释放门闩的过程中。
+- **卡住**（`jammed`）：锁尝试动作但在完成之前卡住了，例如由于锁舌错位或有东西阻挡。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Lock automation examples
+## 锁自动化示例
 
-The real power of the **Lock** integration is using your locks in automations.
-Here are a few ideas to get you started.
+**锁**集成的真正强大之处在于在自动化中使用您的锁。
+以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn on the hallway light when the front door unlocks
+### 自动化：前门解锁时打开走廊灯
 
-If you often arrive home with your hands full, it helps when the light is already on. This automation turns on the hallway light when the front door unlocks.
+如果您经常满手东西回家，灯已经亮着会很有帮助。此自动化会在前门解锁时打开走廊灯。
 
-- **Trigger**: Lock unlocked
-  - **Target**: Front door lock
-  - **Trigger when**: Each
-  - **For at least**: `00:00:00`
-- **Action**: Turn on light
-  - **Target**: Hallway light
+- **触发器**：锁已解锁
+  - **目标**：前门锁
+  - **触发时机**：每次
+  - **至少持续**：`00:00:00`
+- **动作**：打开灯
+  - **目标**：走廊灯
 
-{% details "YAML example for turning on the hallway light" %}
+{% details "打开走廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -65,19 +65,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a bedtime reminder if the front door is still unlocked
+### 自动化：前门仍未上锁时发送睡前提醒
 
-If you sometimes forget to lock the door before bed, a gentle reminder can help. This automation runs at night and sends a phone notification if the front door has stayed unlocked for 10 minutes.
+如果您有时忘记在睡前锁门，一个温和的提醒会有所帮助。此自动化在夜间运行，如果前门保持解锁状态达 10 分钟，则发送手机通知。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Lock is unlocked
-  - **Target**: Front door lock
-  - **Condition passes if**: Any
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：22:00
+- **条件**：锁已解锁
+  - **目标**：前门锁
+  - **条件满足方式**：任意
+  - **至少持续**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a bedtime lock reminder" %}
+{% details "睡前锁提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

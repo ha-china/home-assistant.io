@@ -1,106 +1,104 @@
 ---
-description: Instructions on how to set up the myUplink integration within Home Assistant.
+description: 在 Home Assistant 中设置 myUplink 集成的说明。
 ha_release: '2024.2'
 ha_domain: myuplink
 related:
   - url: https://myuplink.com/
-    title: myUplink web portal
+    title: myUplink 网页门户
 ---
 
-The **myUplink** {% term integration %} lets you get information about and control heat-pump devices supporting myUplink using the [official cloud API](https://dev.myuplink.com).
+**myUplink** {% term integration %} 集成可让您通过[官方云 API](https://dev.myuplink.com) 获取支持 myUplink 的热泵设备的信息并进行控制。
 
-The integration will connect to your account and download all available data from the API. The downloaded information will be used to create devices and entities in Home Assistant. There can be from a few entities up to many hundreds depending on the type of equipment. The integration will make the best effort to map the data-points in the API to sensors, switches, number, and select entities.
+该集成将连接到您的账户，并从 API 下载所有可用数据。下载的信息将用于在 Home Assistant 中创建设备和实体。实体数量从几个到数百个不等，具体取决于设备类型。该集成会尽最大努力将 API 中的数据点映射为传感器、开关、数字和选择实体。
 
 {% note %}
-You may need a valid subscription with myUplink to control your equipment with switch, select, and number entities.
+您可能需要有效的 myUplink 订阅，才能使用开关、选择和数字实体控制您的设备。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-1. Visit [https://myuplink.com/register](https://myuplink.com/register) and sign up for a user account.
-2. Go to [**Applications**](https://dev.myuplink.com/apps), and register a new App:
+1. 访问 [https://myuplink.com/register](https://myuplink.com/register) 并注册一个用户账户。
+2. 前往 [**Applications**](https://dev.myuplink.com/apps)，注册一个新的 App：
 
-- **Application Name**: Home Assistant (or whatever name makes sense to you)
-- **Description**: A brief description of how you'll use this application (e.g., "Home Assistant integration for controlling my heat pump")
-- **Callback URL**: `https://my.home-assistant.io/redirect/oauth`
+- **Application Name**：Home Assistant（或任何对您有意义的名称）
+- **Description**：简要描述您将如何使用此应用程序（例如，“用于控制热泵的 Home Assistant 集成”）
+- **Callback URL**：`https://my.home-assistant.io/redirect/oauth`
 
-{% details "I have manually disabled My Home Assistant" %}
+{% details "我已手动禁用 My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+如果您的安装中没有 [My Home Assistant](/integrations/my)，
+您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`."
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
 
-The integration configuration will require the **Client ID** and **Client Secret** created above. See [Application Credentials](/integrations/application_credentials) for more details.
+集成配置需要使用上面创建的 **Client ID** 和 **Client Secret**。详情请参阅[应用程序凭据](/integrations/application_credentials)。
 
-## Supported heat-pump systems
+## 支持的热泵系统
 
-The integration supports all heat-pump devices that can be connected to the myUplink cloud service. See [Works with myUplink](https://myuplink.com/works-with).
-However, the representation in Home Assistant depends on how and to what extent the manufacturer has implemented the service.
+该集成支持所有可连接到 myUplink 云服务的热泵设备。请参阅 [Works with myUplink](https://myuplink.com/works-with)。
+不过，在 Home Assistant 中的呈现方式取决于制造商实现该服务的方式和程度。
 
-## Supported functionality
+## 支持的功能
 
-Each device in your myUplink account, such as a heat pump or a control module, becomes a device in Home Assistant, named after its myUplink system. Which entities you get depends on the model and on what the manufacturer makes available in myUplink, so the list differs between installations.
+myUplink 账户中的每台设备（例如热泵或控制模块）都会成为 Home Assistant 中的一个设备，并以它的 myUplink 系统命名。您会得到哪些实体取决于设备型号以及制造商在 myUplink 中提供的内容，因此不同安装之间会有所差异。
 
-Most data points that myUplink reports for a device become an entity. The type of the entity is chosen from what the data point says about itself. Data points used for scheduling are left out, as are some data points that the integration knows aren't useful on specific models.
+myUplink 为设备报告的大多数数据点都会成为一个实体。实体的类型由数据点自身的描述决定。用于调度的数据点会被排除在外，集成已知在特定型号上无用的某些数据点也会被排除。
 
-Entity names come from myUplink, for example "Room temperature (BT50)".
+实体名称来自 myUplink，例如“Room temperature (BT50)”。
 
-### Binary sensors
+### 二进制传感器
 
 - **Alarm**
-  - **Description**: On when the system has an active alarm.
-  - **Remarks**: There is one for each myUplink system, on its first device.
+  - **描述**：当系统存在活动报警时开启。
+  - **备注**：每个 myUplink 系统有一个，位于其第一台设备上。
 - **Connectivity**
-  - **Description**: Whether the device is connected to myUplink.
-  - **Remarks**: There is one for each device.
-- Data points that can only be off or on, and that you can't change.
+  - **描述**：设备是否已连接到 myUplink。
+  - **备注**：每台设备有一个。
+- 只能为开或关、且您无法更改的数据点。
 
-### Numbers
+### 数字
 
-- Data points with a minimum and a maximum value that you can change.
+- 具有最小值和最大值、且您可以更改的数据点。
 
-### Selects
+### 选择
 
-- Data points with a list of options that you can change.
+- 具有选项列表、且您可以更改的数据点。
 
-### Sensors
+### 传感器
 
-- Everything else that has a numeric value, such as temperatures, energy, and operating times.
-  - On some models, a few common data points, such as status, priority, compressor status, and additional heating, show their state as text from myUplink. For those, an extra sensor named after the data point, with "raw" at the end, holds the original number. It is disabled by default.
-  - Energy log sensors are disabled by default.
+- 其他所有具有数值的内容，例如温度、能耗和运行时间。
+  - 在某些型号上，一些常见数据点（例如状态、优先级、压缩机状态和辅助加热）会以 myUplink 的文本形式显示其状态。对于这些数据点，会有一个以该数据点命名、末尾带有“raw”的额外传感器，保存原始数值。它默认处于禁用状态。
+  - 能耗日志传感器默认处于禁用状态。
 
-### Switches
+### 开关
 
-- Data points that can only be off or on, and that you can change.
+- 只能为开或关、且您可以更改的数据点。
 
-### Updates
+### 更新
 
 - **Firmware**
-  - **Description**: The installed and the latest available firmware version.
-  - **Remarks**: Firmware is updated through myUplink, not from Home Assistant.
-## Use cases
+  - **描述**：已安装的固件版本和最新的可用固件版本。
+  - **备注**：固件通过 myUplink 更新，而不是从 Home Assistant 更新。
+## 使用场景
 
-Common use cases include:
+常见的使用场景包括：
 
-- **System Monitoring**: Display the current operation state of the pump (heating house, pool, or hot water)
-- **Smart Notifications**: Get alerts when the water temperature is low in the heater tank
-- **Automation**: Adjust the temperature curve offset during holiday mode
-- **Analytics**: View long-term statistics and graphs for the relevant sensors
+- **系统监控**：显示泵当前的运行状态（为房屋、泳池或热水加热）
+- **智能通知**：当加热水箱中的水温过低时收到警报
+- **自动化**：在假期模式下调整温度曲线偏移量
+- **分析**：查看相关传感器的长期统计数据和图表
 
 {% include integrations/actions.md %}
 
-## Example
+## 示例
 
-Automation that will send a notification to a smartphone when the hot water reserve is getting low. In this example a temperature below 42°C in the middle of the water tank will trigger the notification. Note that actual entity name varies between models of heat pumps. You will have to adapt the yaml code to your own installation.
+当热水储备不足时向智能手机发送通知的自动化。在此示例中，水箱中部的温度低于 42°C 时将触发通知。请注意，实际的实体名称因热泵型号而异。您需要根据自己的安装情况调整 yaml 代码。
 
 ```yaml
 automation:
@@ -119,23 +117,23 @@ automation:
           title: "Water heater"
 ```
 
-## Data updates
+## 数据更新
 
-The integration will poll the API for data every 60 seconds. This polling interval is designed to work within the rate limits of myUplink APIs while providing timely updates.
+该集成将每 60 秒轮询一次 API 以获取数据。此轮询间隔旨在在 myUplink API 的速率限制内工作，同时提供及时的更新。
 
-## Known limitations
+## 已知限制
 
-- The integration makes the best effort to map data-points from the API to relevant entities in Home Assistant. However, some sensors may not appear for certain heat-pump models, or in other cases, numerous irrelevant entities might be created. Please create an issue on GitHub and include a diagnostic download file from your installation if you believe that the mapping can be improved.
-- Entity names are available in English and cannot be automatically translated by Home Assistant. The reason is that the names are defined by the API and can be changed by updates of the API or the firmware in the appliance. However, most entity names are self-explanatory, e.g., "Room temperature (BT50)".
+- 该集成会尽最大努力将 API 中的数据点映射到 Home Assistant 中的相关实体。但是，对于某些热泵型号，某些传感器可能不会出现，或者在其他情况下，可能会创建大量无关的实体。如果您认为映射可以改进，请在 GitHub 上创建一个 issue，并附上您安装中的诊断下载文件。
+- 实体名称仅提供英文，Home Assistant 无法自动翻译。原因是这些名称由 API 定义，并且可能会因 API 或设备固件的更新而更改。不过，大多数实体名称都一目了然，例如“Room temperature (BT50)”。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Can't log in to myUplink API" %}
-Make sure that you have entered the application credentials correctly. A common problem is that leading or trailing spaces are included in the entered credential strings. You may have to delete the application credentials from Home Assistant and install the integration again to get everything right.
+{% details "无法登录 myUplink API" %}
+请确保您正确输入了应用程序凭据。一个常见问题是输入的凭据字符串中包含了前导或尾随空格。您可能需要从 Home Assistant 中删除应用程序凭据并重新安装该集成，才能使一切正常。
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-After removing the integration, go to the myUplink [developer site](https://dev.myuplink.com/apps) and remove the credentials unless you will use them again.
+移除集成后，请前往 myUplink [开发者网站](https://dev.myuplink.com/apps)删除凭据，除非您以后还会使用它们。
 
 {% include integrations/remove_device_service.md %}

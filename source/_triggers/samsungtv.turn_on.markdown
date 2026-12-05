@@ -1,42 +1,42 @@
 ---
-title: "Device is requested to turn on"
+title: "设备被请求打开"
 trigger: samsungtv.turn_on
 domain: samsungtv
-description: "Triggers when a Samsung TV device is requested to turn on."
+description: "当 Samsung TV 设备被请求打开时触发。"
 ---
 
-The **Device is requested to turn on** trigger fires when Home Assistant requests a Samsung TV to turn on. This happens when a turn-on action is called by an automation, a script, or from the UI, targeting a Samsung TV entity.
+当 Home Assistant 请求打开一台 Samsung TV 时，**设备被请求打开**触发器会触发。这种情况发生在自动化、脚本或用户界面调用打开动作并针对 Samsung TV 实体时。
 
-Use it when the built-in Wake-on-LAN (WoL) support in the Samsung TV integration is not sufficient for your setup. For example, when the TV is connected to a smart strip, when WoL is not supported on the TV model, or when you want to run additional actions alongside the turn-on sequence, such as switching on a connected AV receiver or adjusting the room lighting.
+当 Samsung TV 集成内置的 Wake-on-LAN（WoL）支持无法满足你的设置时，可以使用此触发器。例如，当电视连接到智能插排时、当电视型号不支持 WoL 时，或者当你希望在打开序列的同时运行其他动作时，比如打开连接的 AV 功放或调节房间灯光。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the **By type** tab. Under **Generic**, select **Device**.
-5. In the **Device** dropdown list, select your Samsung TV.
-6. In the **Trigger** dropdown list, select **Device is requested to turn on**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择**按类型**标签页。在**通用**下，选择**设备**。
+5. 在**设备**下拉列表中，选择你的 Samsung TV。
+6. 在**触发器**下拉列表中，选择**设备被请求打开**。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
   description: >
-    The Samsung TV media player device that should be watched for a turn-on request. Only Samsung TV devices can be selected.
+    需要监视打开请求的 Samsung TV 媒体播放器设备。只能选择 Samsung TV 设备。
   required: true
 Trigger:
   description: >
-    The trigger **Device is requested to turn on**.
+    触发器**设备被请求打开**。
   required: true
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `samsungtv.turn_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `samsungtv.turn_on`。一个基本示例如下：
 
 {% example %}
 triggers:
@@ -44,52 +44,52 @@ triggers:
     entity_id: media_player.samsung_smart_tv
 {% endexample %}
 
-This fires every time Home Assistant requires `media_player.samsung_smart_tv` to turn on.
+每当 Home Assistant 要求 `media_player.samsung_smart_tv` 打开时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger `samsungtv.turn_on`.
+  description: 触发器 `samsungtv.turn_on`。
   required: true
   type: string
 device_id:
-  description: One or more device IDs of Samsung TV devices to watch. At least one of `device_id` or `entity_id` must be set. To use more than one device ID, enter them as a list.
+  description: 要监视的一个或多个 Samsung TV 设备的设备 ID。`device_id` 和 `entity_id` 中至少必须设置一个。要使用多个设备 ID，请以列表形式输入。
   required: false
   type: string
 entity_id:
-  description: One or more entity IDs of Samsung TV entities to watch. At least one of `device_id` or `entity_id` must be set. To use more than one entity ID, enter them as a list.
+  description: 要监视的一个或多个 Samsung TV 实体的实体 ID。`device_id` 和 `entity_id` 中至少必须设置一个。要使用多个实体 ID，请以列表形式输入。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- To turn on the TV from this trigger, add an action that can power on the TV, such as Wake-on-LAN, HDMI-CEC, or turning on a connected smart plug.
-- This trigger fires when the [Turn on media player](/actions/media_player.turn_on/) action is called targeting the TV entity, not when the TV turns on by itself (for example, after a power cut). It represents a request from Home Assistant, not a state change on the TV.
-- If the TV supports Wake-on-LAN (WoL) and it is enabled in the integration, Home Assistant will attempt WoL automatically without needing this trigger. Use this trigger only when you need to override or supplement that built-in behavior.
-- Set up the [Wake-on-LAN integration](/integrations/wake_on_lan/) before using this trigger to send a Wake-on-LAN packet manually.
-- The trigger does not include a **For at least** option or a **Trigger when** option, which means that it fires immediately on every turn-on request and targets a single device, not a group.
-- This trigger is the recommended way to handle Samsung TVs connected to a smart power strip, where the TV cannot be woken by WoL alone and the strip must be switched on first.
+- 要通过此触发器打开电视，请添加一个能够为电视供电的动作，例如 Wake-on-LAN、HDMI-CEC，或打开连接的智能插头。
+- 此触发器在调用针对电视实体的[打开媒体播放器](/actions/media_player.turn_on/)动作时触发，而不是在电视自行打开时（例如断电恢复后）触发。它表示来自 Home Assistant 的请求，而不是电视上的状态变化。
+- 如果电视支持 Wake-on-LAN（WoL）并且已在集成中启用，Home Assistant 会自动尝试 WoL，无需此触发器。仅当你需要覆盖或补充该内置行为时才使用此触发器。
+- 在使用此触发器手动发送 Wake-on-LAN 数据包之前，请先设置 [Wake-on-LAN 集成](/integrations/wake_on_lan/)。
+- 此触发器不包含**至少持续**选项或**触发条件**选项，这意味着它会在每次打开请求时立即触发，并且只针对单个设备，而不是一组设备。
+- 对于连接到智能插排的 Samsung TV，此触发器是推荐的处理方式，因为在这种情况下电视无法仅通过 WoL 唤醒，必须先打开插排。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on a smart power strip before waking the TV to avoid standby energy waste
+### 自动化：在唤醒电视之前先打开智能插排，以避免待机能耗浪费
 
-When the TV is requested to turn on, this automation first switches on the smart power strip the TV is connected to, then sends a Wake-on-LAN packet. This avoids leaving the strip switched on permanently, which would power all connected devices in standby, while still ensuring the TV receives power before the WoL packet is sent.
+当电视被请求打开时，此自动化会先打开电视所连接的智能插排，然后发送 Wake-on-LAN 数据包。这样可以避免让插排一直处于打开状态（否则会让所有连接的设备处于待机耗电状态），同时仍能确保在发送 WoL 数据包之前电视已通电。
 
-- **Trigger**: Device is requested to turn on
-  - **Targeted device**: `my_samsungtv_device_id`
-- **Action**: Turn on switch
-  - **Target**: Living room AV strip
-- **Action**: Wait for time to pass (delay)
-  - **Duration**: `5` seconds
-- **Action**: Send magic packet
-  - **MAC address**: `AA:BB:CC:DD:EE:FF`
+- **触发器**：设备被请求打开
+  - **目标设备**：`my_samsungtv_device_id`
+- **动作**：打开开关
+  - **目标**：客厅 AV 插排
+- **动作**：等待一段时间（延迟）
+  - **时长**：`5` 秒
+- **动作**：发送 magic packet
+  - **MAC 地址**：`AA:BB:CC:DD:EE:FF`
 
-{% details "YAML example for turning on a smart strip and sending a WoL packet when the TV is requested to turn on" %}
+{% details "YAML 示例：当电视被请求打开时打开智能插排并发送 WoL 数据包" %}
 
 {% example %}
 automation: |

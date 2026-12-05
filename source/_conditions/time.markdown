@@ -1,48 +1,48 @@
 ---
-title: "Time"
+title: "时间"
 condition: time
 domain: homeassistant
-description: "Tests if the current time is after or before a time, or if today is one of the selected days of the week."
+description: "测试当前时间是在某个时间之后还是之前，或者今天是否为所选的星期几之一。"
 related_conditions:
   - schedule.is_on
   - calendar.is_event_active
 ---
 
-The **Time** condition checks whether the current time is in a time window, or whether today is one of the days of the week that you select. Use it when an automation should only continue at certain times. For example, the automation only turns on a light at full brightness during the day, or only sends a reminder on weekdays.
+**时间**（Time）条件用于检查当前时间是否处于某个时间窗口内，或者今天是否为您所选的星期几之一。当自动化只应在特定时间继续执行时，可以使用它。例如，自动化只在白天以全亮度打开灯光，或者只在工作日发送提醒。
 
-The time can be a fixed time, or the value of a [date and time helper](/integrations/input_datetime/), a time {% term entity %}, or a timestamp sensor. With a helper that you create yourself, you can change the time later without editing the automation.
+时间可以是一个固定时间，也可以是[日期和时间辅助元素](/integrations/input_datetime/)的值、时间{% term entity %}或时间戳传感器。使用您自己创建的辅助元素，您可以在之后更改时间，而无需编辑自动化。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Time**.
-5. Set at least one of the following:
-   - For the start of the time window, under **After**, select **Fixed time** or **Value of a date/time helper or timestamp-class sensor**. Then enter the time, or select the entity.
-   - For the end of the time window, do the same under **Before**.
-   - To only pass on some days, select them under **Days of the week**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**时间**。
+5. 至少设置以下其中一项：
+   - 对于时间窗口的开始，在**之后**下，选择**固定时间**或**日期/时间辅助元素或时间戳类传感器的值**。然后输入时间，或选择实体。
+   - 对于时间窗口的结束，在**之前**下执行相同操作。
+   - 要只在某些天通过，请在**星期几**下选择这些天。
+6. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 After:
-  description: The time when the time window starts. Use a **Fixed time**, or the **Value of a date/time helper or timestamp-class sensor**. Default is **Fixed time**.
+  description: 时间窗口开始的时间。使用**固定时间**，或**日期/时间辅助元素或时间戳类传感器的值**。默认为**固定时间**。
   required: false
 Before:
-  description: The time when the time window ends. The window ends just before this time. Use a **Fixed time**, or the **Value of a date/time helper or timestamp-class sensor**. Default is **Fixed time**.
+  description: 时间窗口结束的时间。窗口在此时间之前结束。使用**固定时间**，或**日期/时间辅助元素或时间戳类传感器的值**。默认为**固定时间**。
   required: false
 Days of the week:
-  description: The days on which the condition passes. By default, every day passes.
+  description: 条件通过的天数。默认情况下，每天都通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, use `condition: time`. A basic example looks like this:
+在 YAML 中，使用 `condition: time`。一个基本示例如下所示：
 
 {% example %}
 condition: |
@@ -51,35 +51,35 @@ condition: |
   before: "20:00:00"
 {% endexample %}
 
-This passes from 08:00 until just before 20:00.
+此条件从 08:00 起直到 20:00 之前通过。
 
-### Options in YAML
+### YAML 中的选项
 
-The options in YAML are the same as in the UI.
+YAML 中的选项与用户界面中的相同。
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `time`.
+  description: 条件类型。对于此条件，使用 `time`。
   required: true
   type: string
 after:
   description: >
-    The start of the time window, in `HH:MM:SS` format. Instead of a time, you can use the entity ID of an `input_datetime` helper, a `time` entity, or a `sensor` entity with the `timestamp` device class. You must set `after`, `before`, `weekday`, or a combination of them.
+    时间窗口的开始，格式为 `HH:MM:SS`。除了时间之外，您还可以使用 `input_datetime` 辅助元素的实体 ID、`time` 实体，或具有 `timestamp` 设备类别的 `sensor` 实体。您必须设置 `after`、`before`、`weekday`，或它们的组合。
   required: false
   type: [time, string]
 before:
   description: >
-    The end of the time window, in `HH:MM:SS` format. Instead of a time, you can use the same entities as for `after`. You must set `after`, `before`, `weekday`, or a combination of them.
+    时间窗口的结束，格式为 `HH:MM:SS`。除了时间之外，您还可以使用与 `after` 相同的实体。您必须设置 `after`、`before`、`weekday`，或它们的组合。
   required: false
   type: [time, string]
 weekday:
   description: >
-    The days on which the condition passes. Use one day, or a list of days. Valid values are `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, and `sun`.
+    条件通过的天数。使用一天或一个天数列表。有效值为 `mon`、`tue`、`wed`、`thu`、`fri`、`sat` 和 `sun`。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-The following example uses two date and time helpers that you create yourself, for quiet hours that you can change on a dashboard:
+以下示例使用了两个您自己创建的日期和时间辅助元素，用于可在仪表盘上更改的安静时段：
 
 {% example %}
 condition: |
@@ -88,37 +88,37 @@ condition: |
   before: input_datetime.quiet_hours_end
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- The time window starts exactly at **After**, and ends just before **Before**. For example, with **After** set to 15:00 and **Before** set to 02:00, the condition passes at 15:00:00, but not at 02:00:00.
-- If you only set **After**, the condition passes from that time until midnight. If you only set **Before**, it passes from midnight until that time.
-- If **Before** is earlier than **After**, the time window goes past midnight. For example, with **After** set to 22:00 and **Before** set to 06:00, the condition passes during the night.
-- **Days of the week** checks the current day. In a time window that goes past midnight, the hours after midnight belong to the next day. For example, at 01:00 on a Saturday, the condition only passes if **Saturday** is selected.
-- If you use an entity, only its time counts. The date is ignored. If a time entity or a timestamp sensor is unavailable (`unavailable`) or unknown (`unknown`), the condition doesn't pass.
-- To check for working days, including public holidays, use the [Workday](/integrations/workday/) integration. It creates a sensor that you can check with a [State](/conditions/state/) condition.
-- For time windows that change from day to day, a [schedule helper](/integrations/schedule/) can be easier to set up. You can check it with [Schedule is on](/conditions/schedule.is_on/).
-- The condition uses the time zone of Home Assistant. You can find it in {% my general title="**Settings** > **System** > **Home information**" %}.
-- This condition checks the time right now. To start an automation at a certain time, use the [Time](/triggers/time/) trigger.
+- 时间窗口在**之后**的时间准确开始，并在**之前**的时间之前结束。例如，**之后**设置为 15:00，**之前**设置为 02:00，条件在 15:00:00 通过，但在 02:00:00 不通过。
+- 如果您只设置**之后**，条件从该时间起直到午夜通过。如果您只设置**之前**，条件从午夜起直到该时间通过。
+- 如果**之前**早于**之后**，时间窗口将跨越午夜。例如，**之后**设置为 22:00，**之前**设置为 06:00，条件在夜间通过。
+- **星期几**检查当前日期。在跨越午夜的时间窗口中，午夜之后的时间属于下一天。例如，在星期六的 01:00，只有选择了**星期六**条件才会通过。
+- 如果您使用实体，则只计算其时间，日期会被忽略。如果时间实体或时间戳传感器不可用（`unavailable`）或未知（`unknown`），条件不会通过。
+- 要检查工作日（包括公共假日），请使用 [Workday](/integrations/workday/) 集成。它会创建一个传感器，您可以使用[状态](/conditions/state/)条件进行检查。
+- 对于每天变化的时间窗口，[日程辅助元素](/integrations/schedule/)可能更容易设置。您可以使用[日程已开启](/conditions/schedule.is_on/)进行检查。
+- 此条件使用 Home Assistant 的时区。您可以在 {% my general title="**设置** > **系统** > **家庭信息**" %} 中找到它。
+- 此条件检查当前时间。要在特定时间启动自动化，请使用[时间](/triggers/time/)触发器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: dim the hallway light at night
+### 自动化：夜间调暗走廊灯
 
-When motion is detected in the hallway at night, this automation turns on the hallway light at a low brightness. The time window goes past midnight, from 22:00 until 06:00.
+当夜间在走廊检测到移动时，此自动化以低亮度打开走廊灯。时间窗口跨越午夜，从 22:00 到 06:00。
 
-- **Trigger**: State changed
-  - **Entity**: Hallway motion (`binary_sensor.hallway_motion`)
-  - **To**: Detected
-- **Condition**: Time
-  - **After**: 22:00:00
-  - **Before**: 06:00:00
-- **Action**: Turn on light
-  - **Target**: Hallway light (`light.hallway`)
-  - **Brightness**: 10%
+- **触发器**：状态改变
+  - **实体**：走廊移动（`binary_sensor.hallway_motion`）
+  - **到**：已检测
+- **条件**：时间
+  - **之后**：22:00:00
+  - **之前**：06:00:00
+- **动作**：打开灯
+  - **目标**：走廊灯（`light.hallway`）
+  - **亮度**：10%
 
-{% details "YAML example for dimming the hallway light at night" %}
+{% details "夜间调暗走廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -141,21 +141,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: open the bedroom blinds after the wake-up time on weekdays
+### 自动化：工作日在起床时间后打开卧室百叶窗
 
-When motion is detected in the bedroom on a weekday, this automation opens the blinds, but only after the wake-up time. The wake-up time comes from a [date and time helper](/integrations/input_datetime/) with only a time, which you create yourself. In this example, the helper is called **Wake-up time** (`input_datetime.wake_up_time`).
+当工作日在卧室检测到移动时，此自动化打开百叶窗，但仅在起床时间之后。起床时间来自一个您自己创建的、仅包含时间的[日期和时间辅助元素](/integrations/input_datetime/)。在此示例中，该辅助元素名为**起床时间**（`input_datetime.wake_up_time`）。
 
-- **Trigger**: State changed
-  - **Entity**: Bedroom motion (`binary_sensor.bedroom_motion`)
-  - **To**: Detected
-- **Condition**: Time
-  - **After**: Value of a date/time helper or timestamp-class sensor
-    - Wake-up time (`input_datetime.wake_up_time`)
-  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
-- **Action**: Open cover
-  - **Target**: Bedroom blinds (`cover.bedroom_blinds`)
+- **触发器**：状态改变
+  - **实体**：卧室移动（`binary_sensor.bedroom_motion`）
+  - **到**：已检测
+- **条件**：时间
+  - **之后**：日期/时间辅助元素或时间戳类传感器的值
+    - 起床时间（`input_datetime.wake_up_time`）
+  - **星期几**：星期一、星期二、星期三、星期四、星期五
+- **动作**：打开窗帘
+  - **目标**：卧室百叶窗（`cover.bedroom_blinds`）
 
-{% details "YAML example for opening the bedroom blinds on weekdays" %}
+{% details "工作日打开卧室百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |

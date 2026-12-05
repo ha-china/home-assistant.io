@@ -1,22 +1,20 @@
 ---
-description: Instructions on how to integrate QVR Pro within Home Assistant.
+description: 在 Home Assistant 中集成 QVR Pro 的说明。
 ha_release: 0.107
 ha_domain: qvr_pro
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-[QVR Pro](https://www.qnap.com/en/software/qvr-pro) allows you to create 
-an independent and expandable surveillance environment on your QNAP NAS. The 
-`qvr_pro` integration allows you to view your QVR Pro channels in Home Assistant.
+[QVR Pro](https://www.qnap.com/en/software/qvr-pro) 允许您在 QNAP NAS 上创建独立且可扩展的监控环境。`qvr_pro` 集成允许您在 Home Assistant 中查看您的 QVR Pro 通道。
 
-Currently, only cameras are supported by this integration.
+目前，此集成仅支持摄像头。
 
-## Configuration
+## 配置
 
-To enable QVR Pro integration, add the following to your
-{% term "`configuration.yaml`" %} file.
+要启用 QVR Pro 集成，请将以下内容添加到您的
+{% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,55 +27,53 @@ qvr_pro:
 
 {% configuration %}
 host:
-  description: The IP address where QVR Pro is accessible.
+  description: 可访问 QVR Pro 的 IP 地址。
   required: true
   type: string
 username:
-  description: The username for accessing your QVR account.
+  description: 用于访问您的 QVR 账户的用户名。
   required: true
   type: string
 password:
-  description: The password for accessing your QVR account.
+  description: 用于访问您的 QVR 账户的密码。
   required: true
   type: string
 port:
-  description: The port where QVR accepts connections.
+  description: QVR 接受连接的端口。
   required: false
   default: 8080
   type: integer
 exclude_channels:
-  description: Comma separated list of channel numbers to be excluded.
+  description: 要排除的通道编号列表，以逗号分隔。
   required: false
   type: list
 {% endconfiguration %}
 
-Enabling the QVR Pro camera platform will add all QVR Pro channels by
-default. Please see `exclude_channels` if you would like to exclude
-specific channels from showing up in Home Assistant.
+启用 QVR Pro 摄像头平台后，默认会添加所有 QVR Pro 通道。如果您希望排除特定通道不在 Home Assistant 中显示，请参阅 `exclude_channels`。
 
 {% important %}
-The QVR Pro user must have Surveillance Management permission.
+QVR Pro 用户必须拥有 Surveillance Management（监控管理）权限。
 {% endimportant %}
 
 {% include integrations/actions.md %}
 
-## QVR Pro automation examples
+## QVR Pro 自动化示例
 
-With the recording actions, Home Assistant decides when your QVR Pro server records.
+通过录制动作，Home Assistant 可以决定您的 QVR Pro 服务器何时进行录制。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: record the driveway when motion is detected
+### 自动化：检测到移动时录制车道
 
-Start recording the driveway camera on your QVR Pro server as soon as the motion sensor detects motion.
+一旦移动传感器检测到移动，立即开始在 QVR Pro 服务器上录制车道摄像头。
 
-- **Trigger**: State changed
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
-  - **To**: Detected
-- **Action**: QVR Pro: Start record
-  - **GUID**: `YOUR_CHANNEL_GUID`
+- **触发器**：状态改变
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
+  - **到**：已检测
+- **动作**：QVR Pro: Start record
+  - **GUID**：`YOUR_CHANNEL_GUID`
 
-{% details "YAML example for recording when motion is detected" %}
+{% details "检测到移动时录制的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,18 +90,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop recording when the driveway is quiet again
+### 自动化：车道恢复安静时停止录制
 
-Stop recording the driveway camera when the motion sensor has not detected motion for 2 minutes.
+当移动传感器连续 2 分钟未检测到移动时，停止录制车道摄像头。
 
-- **Trigger**: State changed
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
-  - **To**: Clear
-  - **For at least**: 2 minutes
-- **Action**: QVR Pro: Stop record
-  - **GUID**: `YOUR_CHANNEL_GUID`
+- **触发器**：状态改变
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
+  - **到**：已清除
+  - **持续至少**：2 分钟
+- **动作**：QVR Pro: Stop record
+  - **GUID**：`YOUR_CHANNEL_GUID`
 
-{% details "YAML example for stopping the recording when it's quiet" %}
+{% details "恢复安静时停止录制的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,43 +1,43 @@
 ---
-title: "Schedule block started"
+title: "日程块开始"
 trigger: schedule.block_started
 domain: schedule
-description: "Triggers when a schedule block starts."
+description: "在日程块开始时触发。"
 related_triggers:
   - schedule.block_ended
 ---
 
-The **Schedule block started** trigger is useful when you want an automation to begin exactly when a scheduled time block starts. Use it to turn something on at the start of a routine, or to begin a follow-up action after a schedule has been active for a while.
+当你希望自动化（automation）恰好在某个计划时间段开始时启动，**日程块开始**触发器（trigger）就非常有用。可以用它在一项例行安排开始时打开某个设备，或在日程已运行一段时间后启动后续动作。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the schedule you want to monitor. You can also select an area, a floor, a device, or a label.
-5. From the triggers shown for that target, select **Schedule block started**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, set how long the schedule block must stay active before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 选择要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择要监控的日程。你也可以选择一个区域、楼层、设备或标签。
+5. 在该目标显示的触发器中，选择 **日程块开始**。
+6. 在 **触发条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**、**第一个** 或 **全部**。
+7. 在 **至少持续** 下，设置日程块必须保持活动状态多久后触发器才会触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple schedules are targeted, controls whether the trigger fires for **Each** schedule, only the **First** schedule, or after **All** targeted schedules start a block.
+  description: 当目标为多个日程时，控制触发器是为**每个**日程触发、仅为**第一个**日程触发，还是在**全部**目标日程都开始一个日程块后触发。
   required: false
   default: Each
 For at least:
-  description: How long the schedule block must stay active before the trigger fires.
+  description: 日程块必须保持活动状态多久后触发器才会触发。
   required: false
   default: 00:00:00
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `schedule.block_started`. A basic example looks like this:
+在 YAML 中，此触发器写作 `schedule.block_started`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -48,18 +48,18 @@ trigger: |
     for: "00:15:00"
 {% endexample %}
 
-This fires when `schedule.morning_routine` has been active for 15 minutes.
+当 `schedule.morning_routine` 已持续活动 15 分钟时，此触发器会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple schedules are targeted, controls whether the trigger fires for `each`, `first`, or `all`.
+  description: 当目标为多个日程时，控制触发器是为 `each`、`first` 还是 `all` 触发。
   required: false
   type: string
   default: each
 for:
-  description: How long the schedule block must stay active before the trigger fires. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 日程块必须保持活动状态多久后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,26 +69,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- A schedule in the `unknown` or `unavailable` state does not trigger this automation.
-- If the schedule stops being active before the **For at least** time finishes, the timer resets.
-- To react when a schedule block ends instead, use [Schedule block ended](/triggers/schedule.block_ended/).
+- 处于 `unknown` 或 `unavailable` 状态的日程不会触发此自动化。
+- 如果日程在 **至少持续** 时间结束前停止活动，计时器将重置。
+- 若想在日程块结束时做出反应，请使用[日程块结束](/triggers/schedule.block_ended/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the porch light when the evening schedule starts
+### 自动化：晚间日程开始时打开门廊灯
 
-If you use a schedule to define when your porch light should be active, you can start the light automatically when that schedule block begins.
+如果你使用日程来定义门廊灯应在何时开启，可以在该日程块开始时自动打开灯光。
 
-- **Trigger**: Schedule block started
-  - **Target**: Evening porch light schedule
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：日程块开始
+  - **目标**：晚间门廊灯日程
+- **动作**：打开灯
+  - **目标**：门廊灯
 
-{% details "YAML example for turning on the porch light when the evening schedule starts" %}
+{% details "晚间日程开始时打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,17 +105,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start the kitchen fan after the ventilation schedule has been active for 10 minutes
+### 自动化：通风日程持续活动 10 分钟后启动厨房风扇
 
-If you want a short delay before starting ventilation, you can wait until the schedule block has been active for a while.
+如果你希望在启动通风前有一小段延迟，可以等待日程块持续活动一段时间后再执行。
 
-- **Trigger**: Schedule block started
-  - **Target**: Kitchen ventilation schedule
-  - **For at least**: 00:10:00
-- **Action**: Turn on fan
-  - **Target**: Kitchen fan
+- **触发器**：日程块开始
+  - **目标**：厨房通风日程
+  - **至少持续**：00:10:00
+- **动作**：打开风扇
+  - **目标**：厨房风扇
 
-{% details "YAML example for starting the kitchen fan after the ventilation schedule has been active for 10 minutes" %}
+{% details "通风日程持续活动 10 分钟后启动厨房风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

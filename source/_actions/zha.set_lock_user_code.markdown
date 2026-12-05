@@ -1,41 +1,41 @@
 ---
-title: "Set lock user code"
+title: "设置门锁用户代码"
 action: zha.set_lock_user_code
 domain: zha
-description: "Stores a user code in a slot on a Zigbee lock."
+description: "将用户代码存储到 Zigbee 门锁的一个槽位中。"
 related_actions:
   - zha.enable_lock_user_code
   - zha.disable_lock_user_code
   - zha.clear_lock_user_code
 ---
 
-Use this action to store a user code in a slot on a Zigbee lock. This lets you set or change a PIN code from an automation or a script, for example to hand out a temporary code to a guest and change it after they leave.
+使用此操作将用户代码存储到 Zigbee 门锁的一个槽位中。这让你可以通过自动化或脚本来设置或更改 PIN 码，例如向访客发放临时代码，并在其离开后更改。
 
 {% include actions/ui_header.md %}
 
-To set a lock user code from an automation or a script:
+要通过自动化或脚本设置门锁用户代码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to set a code on.
-6. From the actions shown for that target, under **Zigbee Home Automation**, select **Set lock user code**.
-7. Set the code slot and the code.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要创建新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要设置代码的门锁。
+6. 在该目标显示的动作中，在 **Zigbee Home Automation** 下，选择 **设置门锁用户代码**。
+7. 设置代码槽位和代码。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Code slot:
-  description: The slot to store the code in.
+  description: 用于存储代码的槽位。
 Code:
-  description: The code to store in the slot.
+  description: 要存储到槽位中的代码。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.set_lock_user_code`. A basic example looks like this:
+在 YAML 中，此操作引用为 `zha.set_lock_user_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,25 +47,25 @@ action: |
     user_code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code_slot:
-  description: The slot to store the code in.
+  description: 用于存储代码的槽位。
   required: true
   type: integer
 user_code:
-  description: The code to store in the slot.
+  description: 要存储到槽位中的代码。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 了解更多
 
-- The number of available slots and the allowed code length depend on the lock. For example, a Kwikset 954 supports slots 1 to 32 and codes of 4 to 8 digits.
-- Setting a code in a slot that already has one overwrites the existing code.
+- 可用槽位的数量和允许的代码长度取决于门锁。例如，Kwikset 954 支持槽位 1 到 32，以及 4 到 8 位数字的代码。
+- 在已有代码的槽位中设置代码会覆盖现有代码。
 
 {% include actions/stuck.md %}
 

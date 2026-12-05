@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate NAD receivers into Home Assistant.
+description: 将 NAD 功放接收机集成到 Home Assistant 的说明。
 ha_release: 0.36
 ha_domain: nad
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **NAD** {% term integration %} allows you to control an [NAD receiver](https://nadelectronics.com/) through RS232, TCP and Telnet from Home Assistant.
+**NAD** {% term integration %} 集成允许您通过 RS232、TCP 和 Telnet 从 Home Assistant 控制 [NAD 功放接收机](https://nadelectronics.com/)。
 
-The RS232 interface is only tested with the NAD T748v2, but it should work with other NAD receivers.
-The Telnet interface has been tested with the NAD T787 and the NAD C658.
+RS232 接口仅在 NAD T748v2 上测试过，但应该也适用于其他 NAD 功放接收机。
+Telnet 接口已在 NAD T787 和 NAD C658 上测试过。
 
-## Configuration
+## 配置
 
-To add an NAD receiver to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 NAD 功放接收机添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -42,59 +42,59 @@ media_player:
 
 {% configuration %}
 type:
-  description: Type of communication. Valid types are `RS232`, `Telnet` or `TCP`
+  description: 通信类型。有效类型为 `RS232`、`Telnet` 或 `TCP`
   required: false
   default: RS232
   type: string
 serial_port:
-  description: The serial port. (for `RS232` type only)
+  description: 串口。（仅适用于 `RS232` 类型）
   required: false
   default: /dev/ttyUSB0
   type: string
 host:
-  description: The IP address of your amplifier. (for `TCP` and `Telnet` types)
+  description: 功放的 IP 地址。（适用于 `TCP` 和 `Telnet` 类型）
   required: false
   type: string
 port:
-  description: The port number of the device. (for `Telnet` type only)
+  description: 设备的端口号。（仅适用于 `Telnet` 类型）
   required: false
   default: 53
   type: integer
 name:
-  description: Name of the device.
+  description: 设备名称。
   required: false
   default: NAD Receiver
   type: string
 min_volume:
-  description: Minimum volume in dB to use with the slider.
+  description: 滑块使用的最小音量（dB）。
   required: false
   default: -92
   type: integer
 max_volume:
-  description: Maximum volume in dB to use with the slider.
+  description: 滑块使用的最大音量（dB）。
   required: false
   default: -20
   type: integer
 sources:
-  description: "Maps receiver source identifiers to the names shown in Home Assistant. An identifier is either an integer from `1` to `12` or text that your receiver reports, such as `OPT 1`, `OPT 2`, or `COAX 1`. Text identifiers can't be only digits and can't start or end with a space. Applies to `RS232` and `Telnet` connections."
+  description: "将功放接收机的音源标识符映射为在 Home Assistant 中显示的名称。标识符可以是 `1` 到 `12` 之间的整数，也可以是您的功放接收机报告的文本，例如 `OPT 1`、`OPT 2` 或 `COAX 1`。文本标识符不能只包含数字，也不能以空格开头或结尾。适用于 `RS232` 和 `Telnet` 连接。"
   required: false
   type: map
 volume_step:
-  description: The amount in dB you want to increase the volume with when pressing volume up/down. (for `TCP` type only)
+  description: 按下音量增大/减小时希望增加的音量（dB）。（仅适用于 `TCP` 类型）
   required: false
   default: 4
   type: integer
 {% endconfiguration %}
 
-The `min_volume` and `max_volume` options are there to protect you against misclicks on the slider so you will not blow up your speakers when you go from -92dB to +20dB. You can still force higher or lower volumes than the values set by using the plus and minus buttons.
+`min_volume` 和 `max_volume` 选项用于防止您在滑块上误操作，以免音量从 -92dB 直接跳到 +20dB 而损坏扬声器。您仍然可以使用加号和减号按钮强制设置高于或低于所设值的音量。
 
 {% important %}
-On Linux the user running Home Assistant needs `dialout` permissions to access the serial port.
-This can be added to the user by doing `sudo usermod -a -G dialout <username>`.
-Be aware that the user might need to log out and log on again to activate these permissions.
+在 Linux 上，运行 Home Assistant 的用户需要 `dialout` 权限才能访问串口。
+可以通过执行 `sudo usermod -a -G dialout <username>` 将该权限添加给用户。
+请注意，该用户可能需要注销并重新登录才能激活这些权限。
 {% endimportant %}
 
-An example of a full configuration:
+完整配置示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -109,9 +109,9 @@ media_player:
       2: "TV"
 ```
 
-### Named sources
+### 命名音源
 
-If your NAD receiver uses named sources instead of numeric identifiers, use the exact spelling, capitalization, and spacing expected by your receiver:
+如果您的 NAD 功放接收机使用命名音源而不是数字标识符，请使用您的功放接收机所要求的确切拼写、大小写和空格：
 
 ```yaml
 # Example configuration.yaml entry for named sources
@@ -125,13 +125,13 @@ media_player:
       "COAX 1": "Nintendo"
 ```
 
-Numeric source identifiers must be unquoted YAML integers, such as `2`, rather than strings such as `"2"`. Home Assistant refuses a quoted number with the error "use an integer YAML key for numeric sources".
+数字音源标识符必须是不带引号的 YAML 整数，例如 `2`，而不是像 `"2"` 这样的字符串。如果使用带引号的数字，Home Assistant 会拒绝并报错 "use an integer YAML key for numeric sources"。
 
-### Finding your source identifiers
+### 查找您的音源标识符
 
-For RS232 and Telnet connections, you can use debug logging to find the source identifiers reported by your receiver. Set up the NAD integration with your connection settings first. You can omit `sources` while finding the identifiers.
+对于 RS232 和 Telnet 连接，您可以使用调试日志来查找功放接收机报告的音源标识符。请先使用您的连接设置配置 NAD 集成。在查找标识符期间可以省略 `sources`。
 
-1. Add the following to your `configuration.yaml` file. If you already have a `logger:` section, merge these entries into its `logs:` mapping instead of adding another `logger:` section. Keep your other logging settings.
+1. 在您的 `configuration.yaml` 文件中添加以下内容。如果已有 `logger:` 部分，请将这些条目合并到其 `logs:` 映射中，而不是再添加一个 `logger:` 部分。保留您其他的日志设置。
 
    ```yaml
    logger:
@@ -140,13 +140,13 @@ For RS232 and Telnet connections, you can use debug logging to find the source i
        nad_receiver: debug
    ```
 
-2. [Restart Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the logging settings.
-3. Turn on your receiver. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and select **Home Assistant Core**. Enable **Show raw logs** to view the full log output.
-4. Change the input using your receiver's remote control or front panel. Wait for Home Assistant's next poll, then look for a message like this:
+2. [重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用日志设置。
+3. 打开您的功放接收机。前往 {% my logs title="**Settings** > **System** > **Logs**" %} 并选择 **Home Assistant Core**。启用 **Show raw logs** 以查看完整的日志输出。
+4. 使用功放接收机的遥控器或前面板切换输入源。等待 Home Assistant 的下一次轮询，然后查找类似这样的消息：
 
    ```text
    [nad_receiver] sent: 'Main.Source?' reply: 'Main.Source=OPT 1'
    ```
 
-5. Use the value after `Main.Source=` in the reply as the key in your `sources` mapping. For this example, use `"OPT 1"` and choose a display name, such as `"TV"`. If the reply is `Main.Source=2`, use the unquoted integer `2`. Repeat for each input you want to configure.
-6. After updating `sources`, remove the temporary debug entries or restore their previous logging levels. Restart Home Assistant to apply the source mapping and logging changes.
+5. 将回复中 `Main.Source=` 之后的值用作 `sources` 映射中的键。以本例为例，使用 `"OPT 1"` 并选择一个显示名称，例如 `"TV"`。如果回复是 `Main.Source=2`，则使用不带引号的整数 `2`。对您想要配置的每个输入源重复此操作。
+6. 更新 `sources` 后，删除临时的调试条目或将其恢复为之前的日志级别。重启 Home Assistant 以应用音源映射和日志更改。

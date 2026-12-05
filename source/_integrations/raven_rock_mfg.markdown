@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Raven Rock MFG devices using the Motionblinds integration
+description: 使用 Motionblinds 集成连接并控制您的 Raven Rock MFG 设备
 ha_domain: raven_rock_mfg
 ha_release: 2020.12
 ---

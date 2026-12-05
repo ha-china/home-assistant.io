@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate timers into Home Assistant.
+description: 关于如何将计时器集成到 Home Assistant 的说明。
 ha_release: 0.57
 ha_domain: timer
 ---
 
-The **Timer** {% term integration %} lets you create and manage countdown timers in Home Assistant.
+**Timer**（计时器）{% term integration %} 让您可以在 Home Assistant 中创建和管理倒计时计时器。
 
-You can use timers in automations and scripts to keep a bathroom fan running for 20 minutes, remind yourself when laundry is nearly done, or turn lights off after motion has stopped.
+您可以在自动化和脚本中使用计时器，例如让浴室排气扇运行 20 分钟、在洗衣快完成时提醒自己，或在人体感应停止后关闭灯光。
 
 {% note %}
-Timers will be restored to their correct state and time on Home Assistant startup and restarts when configured with the `restore` option.
+如果配置了 `restore` 选项，计时器会在 Home Assistant 启动和重启时恢复到正确的状态和时间。
 
-However, automations using the `timer.finished` event **will not** trigger on startup if the timer expires when Home Assistant is not running.
+但是，如果计时器在 Home Assistant 未运行时到期，使用 `timer.finished` 事件的自动化在启动时**不会**触发。
 {% endnote %}
 
-## Configuration
+## 配置
 
-The preferred way to create a timer is from the user interface. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, select **Create helper**, and then select **Timer**.
+创建计时器的首选方式是通过用户界面。前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，选择 **创建辅助元素**，然后选择 **Timer**。
 
-If you removed `default_config:` from your {% term "`configuration.yaml`" %}, add `timer:` first before creating timers from the UI.
+如果您从 {% term "`configuration.yaml`" %} 中移除了 `default_config:`，请先添加 `timer:`，然后再从 UI 创建计时器。
 
-You can also define timers in YAML. To add a timer, add the following to your {% term "`configuration.yaml`" %} file:
+您也可以在 YAML 中定义计时器。要添加计时器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -31,57 +31,57 @@ timer:
 
 {% configuration %}
 "[alias]":
-  description: Alias for the timer. Multiple entries are allowed.
+  description: 计时器的别名。允许多个条目。
   required: true
   type: map
   keys:
     name:
-      description: Friendly name of the timer.
+      description: 计时器的友好名称。
       required: false
       type: string
     duration:
-      description: Initial duration in seconds or `00:00:00` when Home Assistant starts.
+      description: Home Assistant 启动时的初始时长，以秒或 `00:00:00` 表示。
       required: false
       type: [integer, time]
       default: 0
     icon:
-      description: Set a custom icon for the state card.
+      description: 为状态卡片设置自定义图标。
       required: false
       type: icon
     restore:
-      description: When true, active and paused timers are restored after Home Assistant starts or restarts.
+      description: 为 true 时，在 Home Assistant 启动或重启后恢复活动中和已暂停的计时器。
       required: false
       type: boolean
       default: false
 {% endconfiguration %}
 
-## Configuration options
+## 配置选项
 
-When you create or edit a timer from the UI, the following options are available.
+从 UI 创建或编辑计时器时，可以使用以下选项。
 
 {% configuration_basic %}
 Name:
-  description: Friendly name of the timer.
+  description: 计时器的友好名称。
 Duration:
-  description: The starting duration for the timer.
+  description: 计时器的起始时长。
 Icon:
-  description: Optional icon to show for the timer.
+  description: 可选的计时器显示图标。
 Restore:
-  description: Restores active and paused timers after Home Assistant starts or restarts.
+  description: 在 Home Assistant 启动或重启后恢复活动中和已暂停的计时器。
 {% endconfiguration_basic %}
 
-Pick an icon from [Material Design Icons](https://pictogrammers.com/library/mdi/) and prefix it with `mdi:`.
+从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择一个图标，并加上 `mdi:` 前缀。
 
-## Supported functionality
+## 支持的功能
 
-The **Timer** integration provides timer entities that you can use in dashboards, scripts, and automations.
+**Timer** 集成提供计时器实体（entity），您可以在仪表盘、脚本和自动化中使用它们。
 
-Use a timer when you want a countdown that can be started, paused, changed, canceled, finished, shown on a dashboard, or reused across multiple automations. Unlike an automation's `for` option, a timer is its own entity, so you can see it, manage it, and use the same countdown in more than one place. If you only need to wait until another trigger or condition stays true for a while, using that automation's `for` option is often simpler.
+当您需要一个可以启动、暂停、更改、取消、完成、显示在仪表盘上或在多个自动化中重复使用的倒计时时，请使用计时器。与自动化的 `for` 选项不同，计时器是一个独立的实体，因此您可以查看它、管理它，并在多个地方使用同一个倒计时。如果您只需要等待另一个触发器或条件保持为真一段时间，使用该自动化的 `for` 选项通常更简单。
 
-- **Timer entity**
-  - **Description**: Represents a countdown that you can start, pause, change, cancel, or finish.
-  - **States**: `idle`, `active`, and `paused`.
-  - **Remarks**: A timer returns to `idle` when it finishes, is canceled, or has not been started yet.
+- **计时器实体**
+  - **描述**：表示一个可以启动、暂停、更改、取消或完成的倒计时。
+  - **状态**：`idle`、`active` 和 `paused`。
+  - **备注**：计时器在完成、被取消或尚未启动时返回 `idle` 状态。
 
 {% include integrations/triggers.md %}
 
@@ -89,36 +89,36 @@ Use a timer when you want a countdown that can be started, paused, changed, canc
 
 {% include integrations/actions.md %}
 
-## Showing when a timer finishes on a dashboard
+## 在仪表盘上显示计时器的完成时间
 
-By default, a [tile card](/dashboards/tile/) or [badge](/dashboards/badges/) for a timer shows the remaining time.
-To also show the time when the timer finishes:
+默认情况下，计时器的[平铺卡片](/dashboards/tile/)或[徽章](/dashboards/badges/)显示剩余时间。
+若要同时显示计时器的完成时间：
 
-1. Start the timer.
-   - **Finishes at** is only in the **State content** list while the timer is active.
-2. Edit your dashboard and open the tile card or badge for the timer.
-3. Under **State content**, add **Finishes at**.
-4. Optional: To change how the finish time is shown, select a **Time format**.
-   - By default, **Date and time** is used. To show only the time, which fits better on a small card, select **Time**.
-   - To make the text shorter or longer, select a **Time format style**.
-5. Select **Save**.
+1. 启动计时器。
+   - 只有在计时器处于活动状态时，**Finishes at** 才会出现在 **State content** 列表中。
+2. 编辑您的仪表盘，并打开该计时器的平铺卡片或徽章。
+3. 在 **State content** 下，添加 **Finishes at**。
+4. 可选：要更改完成时间的显示方式，请选择一种 **Time format**。
+   - 默认使用 **Date and time**。若只显示时间（更适合小卡片），请选择 **Time**。
+   - 要使文本更短或更长，请选择一种 **Time format style**。
+5. 选择 **保存**。
 
-In YAML, use the `time_format` option of the [tile card](/dashboards/tile/#time_format) or [badge](/dashboards/badges/#time_format), for example, `time_format: time`.
+在 YAML 中，使用[平铺卡片](/dashboards/tile/#time_format)或[徽章](/dashboards/badges/#time_format)的 `time_format` 选项，例如 `time_format: time`。
 
-## Timer automation examples
+## 计时器自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn off the bathroom fan when the timer finishes
+### 自动化：计时器完成后关闭浴室排气扇
 
-Use a timer to keep the fan running for a fixed amount of time after a shower.
+使用计时器让排气扇在淋浴后运行固定的时间。
 
-- **Trigger**: Timer finished
-  - **Target**: Bathroom fan timer
-  - **Trigger when**: Each
-- **Action**: Turn off fan
+- **触发器**：Timer finished
+  - **目标**：浴室排气扇计时器
+  - **触发条件**：每次
+- **动作**：关闭排气扇
 
-{% details "YAML example for a bathroom fan timer" %}
+{% details "浴室排气扇计时器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -135,17 +135,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder when only five minutes remain
+### 自动化：仅剩五分钟时发送提醒
 
-Get a reminder shortly before a timer finishes, like when laundry or cooking time is almost done.
+在计时器即将完成时收到提醒，例如洗衣或烹饪时间快结束时。
 
-- **Trigger**: Timer remaining time reached
-  - **Target**: Laundry timer
-  - **Time remaining**: `00:05:00`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Timer remaining time reached
+  - **目标**：洗衣计时器
+  - **剩余时间**：`00:05:00`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a laundry timer reminder" %}
+{% details "洗衣计时器提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -166,12 +166,12 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- If a timer finishes while Home Assistant is not running, automations that use the **Timer finished** trigger do not run after startup.
+- 如果计时器在 Home Assistant 未运行时完成，使用 **Timer finished** 触发器的自动化在启动后不会运行。
 
-## Removing the integration
+## 移除集成
 
-To remove a timer created from the UI, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, select the timer, and delete it.
+要移除从 UI 创建的计时器，请前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，选择该计时器并将其删除。
 
-If you configured a timer in YAML, remove it from your {% term "`configuration.yaml`" %} file and reload or restart Home Assistant.
+如果您在 YAML 中配置了计时器，请将其从 {% term "`configuration.yaml`" %} 文件中移除，然后重新加载或重启 Home Assistant。

@@ -1,15 +1,15 @@
 ---
-title: "PM10 level crossed threshold"
+title: "PM10 浓度超过阈值"
 trigger: air_quality.pm10_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more PM10 levels cross a threshold."
+description: "当一个或多个 PM10 浓度超过阈值时触发。"
 related_triggers:
   - air_quality.pm10_changed
 ---
 
-The **PM10 level crossed threshold** trigger fires when the PM10 (particulate matter 10 micrometers or smaller) reading on one or more air quality sensors crosses a specific level. PM10 includes coarser particles like dust, pollen, and mold spores that irritate the nose, throat, and airways. Levels tend to spike during construction work, dry windy days, and seasonal pollen peaks.
+**PM10 浓度超过阈值**（PM10 level crossed threshold）触发器会在一个或多个空气质量传感器的 PM10（直径 10 微米或更小的颗粒物）读数超过特定数值时触发。PM10 包括较粗的颗粒，如灰尘、花粉和霉菌孢子，它们会刺激鼻子、喉咙和呼吸道。在建筑施工、干燥多风的日子以及季节性花粉高峰期，PM10 浓度往往会飙升。
 
-Get a heads-up on your phone the moment outdoor PM10 rises above 50 μg/m³, so you know to keep the windows shut on a high-pollen day. Or have your smart windows close automatically when a dust storm rolls in. This trigger is especially helpful during allergy season, letting your home shield you from airborne irritants before they become a problem.
+当室外 PM10 超过 50 μg/m³ 时，您的手机会立即收到提醒，这样您就知道在花粉浓度高的日子里要关好窗户。或者在沙尘暴来袭时让智能窗户自动关闭。这个触发器在过敏季节尤其有用，让您的家在空气中的刺激物成为问题之前就为您挡住它们。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Get a heads-up on your phone the moment outdoor PM10 rises above 50 μg/m³, so 
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm10_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm10_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,9 +40,9 @@ trigger: |
         number: 50
 {% endexample %}
 
-This fires when the patio PM10 sensor reading rises above 50 μg/m³.
+当露台 PM10 传感器读数超过 50 μg/m³ 时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³"
@@ -52,27 +52,27 @@ This fires when the patio PM10 sensor reading rises above 50 μg/m³.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- The WHO guideline for 24-hour average PM10 exposure is 45 μg/m³. A threshold between 45 and 100 μg/m³ is a reasonable starting point depending on your local environment.
-- Pair this trigger with [PM10 level changed](/triggers/air_quality.pm10_changed/) if you want to react to every change of the level instead.
-- The threshold is in μg/m³. A sensor that reports PM10 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- 阈值类型决定了方向。选择**高于**（Above）时，浓度超过阈值即触发。选择**低于**（Below）时，浓度低于阈值即触发。
+- WHO 关于 24 小时平均 PM10 暴露的指导值为 45 μg/m³。根据您当地的环境，45 到 100 μg/m³ 之间的阈值是一个合理的起点。
+- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与 [PM10 浓度变化](/triggers/air_quality.pm10_changed/)配合使用。
+- 阈值单位为 μg/m³。以其他单位报告 PM10 的传感器永远不会匹配。如果您使用实体（entity）作为阈值，它也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: get a pollen season heads-up on your phone
+### 自动化：在手机上收到花粉季节提醒
 
-Allergy season is tough enough without guessing whether the air outside is safe. This automation sends a notification to your phone when outdoor PM10 rises above 50 μg/m³, so you know to keep the windows shut and stay comfortable indoors.
+过敏季节已经够难熬了，还要猜测外面的空气是否安全。这个自动化会在室外 PM10 超过 50 μg/m³ 时向您的手机发送通知，让您知道要关好窗户，舒适地待在室内。
 
-- **Trigger**: PM10 level crossed threshold
-  - **Target**: Patio PM10 sensor
-  - **Threshold type**: Above 50 μg/m³
-  - **Trigger when**: Each
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：PM10 浓度超过阈值
+  - **目标**：露台 PM10 传感器
+  - **阈值类型**：高于 50 μg/m³
+  - **触发时机**：每次
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for PM10 pollen season alert" %}
 

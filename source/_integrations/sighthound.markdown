@@ -1,23 +1,23 @@
 ---
-description: Detect people with Sighthound Cloud.
+description: 使用 Sighthound Cloud 检测人员。
 ha_release: 0.105
 ha_domain: sighthound
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Detect people in camera images using [Sighthound Cloud](https://www.sighthound.com/products/cloud). The Sighthound Developer tier (free for non-commercial use) allows 5000 images to be processed per month. If you need more processing per month you will need to sign up for a production account (for example, a Basic or Pro account).
+使用 [Sighthound Cloud](https://www.sighthound.com/products/cloud) 检测摄像头图像中的人员。Sighthound Developer 层级（非商业用途免费）每月允许处理 5000 张图像。如果您每月需要更多处理量，则需要注册生产账户（例如 Basic 或 Pro 账户）。
 
-This {% term integration %} adds an image processing entity where the state of the entity is the number of people detected in an image. For each person detected, an `sighthound.person_detected` event is fired. The event data includes the entity_id of the image processing entity firing the event, and the bounding box around the detected person.
+此{% term integration %}（集成）添加了一个图像处理实体（entity），其状态（state）为图像中检测到的人数。每检测到一个人，就会触发一个 `sighthound.person_detected` 事件。事件数据包括触发该事件的图像处理实体的 entity_id，以及围绕被检测人员的边界框。
 
-If `save_file_folder` is configured, on each new detection of a person, an annotated image with the name `sighthound_{camera_name}_latest.jpg` is saved in the configured folder if it doesn't already exist, and overwritten if it does exist. The saved image shows the bounding box around detected people and can be displayed on the Home Assistant front end using a [Local File](/integrations/local_file/) camera, and used in notifications. If `save_timestamped_file` is configured as `true`, then the annotated image is saved with a file name that includes the time of detection.
+如果配置了 `save_file_folder`，则每次新检测到人员时，会在配置的文件夹中保存一张名为 `sighthound_{camera_name}_latest.jpg` 的标注图像（如果该文件不存在则保存，如果已存在则覆盖）。保存的图像显示围绕被检测人员的边界框，可以通过 [Local File](/integrations/local_file/) 摄像头在 Home Assistant 前端显示，并用于通知。如果 `save_timestamped_file` 配置为 `true`，则标注图像将以包含检测时间的文件名保存。
 
-**Note** that by default the {% term integration %} will not automatically scan images, but requires you to call the `image_processing.scan` action, e.g., using an automation triggered by motion.
+**注意**，默认情况下此{% term integration %}不会自动扫描图像，而是需要您调用 `image_processing.scan` 动作（action），例如使用由移动侦测触发的自动化（automation）。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用此{% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,48 +31,48 @@ image_processing:
 
 {% configuration %}
 api_key:
-  description: Your Sighthound Cloud API key.
+  description: 您的 Sighthound Cloud API 密钥。
   required: true
   type: string
 account_type:
-  description: If you have a paid account, used `prod`.
+  description: 如果您拥有付费账户，请使用 `prod`。
   required: false
   type: string
 save_file_folder:
-  description: The folder to save annotated images to.
+  description: 保存标注图像的文件夹。
   required: false
   type: string
 save_timestamped_file:
-  description: Save the processed image with the time of detection in the filename. Requires save_file_folder to be configured.
+  description: 在文件名中保存带有检测时间的已处理图像。需要配置 save_file_folder。
   required: false
   default: false
   type: boolean
 source:
-  description: The list of image sources.
+  description: 图像来源列表。
   required: true
   type: map
   keys:
     entity_id:
-      description: A camera entity id to get a picture from.
+      description: 用于获取图片的摄像头实体 ID。
       required: true
       type: string
     name:
-      description: This parameter allows you to override the name of your `image_processing` entity.
+      description: 此参数允许您覆盖 `image_processing` 实体的名称。
       required: false
       type: string
 {% endconfiguration %}
 
-To verify the integration, check if a new entity is appeared as `image_processing.sighthound_my_cam`
+要验证集成是否正常，请检查是否出现了新实体 `image_processing.sighthound_my_cam`。
 
-## Process an Image
+## 处理图像
 
-When you want to process an image, you have to call `image_processing.scan` action and listen to the `sighthound.person_detected` and/or `sighthound.vehicle_detected` events.
+当您想要处理图像时，必须调用 `image_processing.scan` 动作，并监听 `sighthound.person_detected` 和/或 `sighthound.vehicle_detected` 事件。
 
-An example using two automations:
+一个使用两个自动化的示例：
 
-- The first automation is triggered, when a motion is detected. It calls the `image_processing.scan` action to send the camera image to the sighthound server for processing.
+- 第一个自动化在检测到移动时触发。它调用 `image_processing.scan` 动作，将摄像头图像发送到 sighthound 服务器进行处理。
 
-- The second automation is triggered by a `sighthound.vehicle_detected` event. It sends a notification to a phone.
+- 第二个自动化由 `sighthound.vehicle_detected` 事件触发。它向手机发送通知。
 
 ```yaml
 # Example automations.yaml entry

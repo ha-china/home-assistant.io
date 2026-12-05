@@ -1,15 +1,15 @@
 ---
-title: "Volatile organic compounds ratio crossed threshold"
+title: "挥发性有机化合物比率越过阈值"
 trigger: air_quality.voc_ratio_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more volatile organic compounds ratios cross a threshold."
+description: "当一个或多个挥发性有机化合物比率越过阈值时触发。"
 related_triggers:
   - air_quality.voc_ratio_changed
 ---
 
-The **Volatile organic compounds ratio crossed threshold** trigger fires when the <abbr title="volatile organic compounds">VOC</abbr> ratio reading on one or more air quality sensors crosses a specific level. While the VOC level measures the mass of VOCs in the air, in μg/m³, the VOC ratio measures their share of the air, in parts per billion (ppb) or parts per million (ppm).
+当一台或多台空气质量传感器上的挥发性有机化合物（volatile organic compounds，简称 <abbr title="volatile organic compounds">VOC</abbr>）比率读数越过特定水平时，**挥发性有机化合物比率越过阈值**触发器就会触发。VOC 浓度测量的是空气中 VOC 的质量（单位为 μg/m³），而 VOC 比率测量的是它们在空气中所占的份额，单位为十亿分之一（ppb）或百万分之一（ppm）。
 
-Picture your kitchen extractor fan turning on the instant cooking fumes push the VOC ratio past its normal baseline, clearing the air before odors spread through the house. Or getting an alert on your phone when cleaning products cause a spike so you know to open a window. This trigger reacts to relative shifts in air quality, which is ideal for catching sudden changes even when absolute readings vary from sensor to sensor.
+想象一下，当烹饪油烟使 VOC 比率超过正常基线时，厨房排风扇立即启动，在异味扩散到整个房子之前净化空气。或者，当清洁用品导致比率飙升时，你的手机收到提醒，让你知道该开窗了。此触发器对空气质量的相对变化做出反应，非常适合捕捉突然的变化，即使不同传感器的绝对读数各不相同。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Picture your kitchen extractor fan turning on the instant cooking fumes push the
    unit_label="ratio unit"
    unit_options="ppb or ppm" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Picture your kitchen extractor fan turning on the instant cooking fumes push the
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.voc_ratio_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.voc_ratio_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppb"
 {% endexample %}
 
-This fires when the kitchen VOC ratio sensor reading rises above 150 ppb.
+当厨房 VOC 比率传感器的读数升至 150 ppb 以上时，此触发器会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -65,25 +65,25 @@ This fires when the kitchen VOC ratio sensor reading rises above 150 ppb.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the ratio rises above the threshold. With **Below**, it fires when the ratio drops below it.
-- The VOC ratio is different from the absolute VOC level. Check your sensor's documentation to understand what scale or baseline it uses.
-- Pair this trigger with [Volatile organic compounds ratio changed](/triggers/air_quality.voc_ratio_changed/) if you want to react to every change of the ratio instead.
+- 阈值类型决定了方向。选择**高于**时，当比率升至阈值以上时触发器触发。选择**低于**时，当比率降至阈值以下时触发。
+- VOC 比率不同于绝对 VOC 浓度。请查阅传感器文档，了解它使用的量程或基线。
+- 如果你想对比率的每一次变化都做出反应，可以将此触发器与[挥发性有机化合物比率变化](/triggers/air_quality.voc_ratio_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: clear cooking fumes before they spread
+### 自动化：在油烟扩散前将其清除
 
-Frying and searing create a burst of fumes that quickly fills the kitchen. This automation turns on the extractor fan the moment the VOC ratio rises above 150 ppb, pulling cooking odors out before they drift into the rest of the house.
+煎炸和烧烤会产生大量油烟，迅速充满厨房。此自动化会在 VOC 比率升至 150 ppb 以上的那一刻打开排风扇，在烹饪异味飘散到屋内其他区域之前将其排出。
 
-- **Trigger**: Volatile organic compounds ratio crossed threshold
-  - **Target**: Kitchen VOC ratio sensor
-  - **Threshold type**: Above 150 ppb
-  - **Trigger when**: Each
-- **Action**: Turn on fan (kitchen extractor)
+- **触发器**：挥发性有机化合物比率越过阈值
+  - **目标**：厨房 VOC 比率传感器
+  - **阈值类型**：高于 150 ppb
+  - **触发时机**：每次
+- **动作**：打开风扇（厨房排风扇）
 
 {% details "YAML example for VOC ratio kitchen extractor" %}
 

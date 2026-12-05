@@ -1,37 +1,37 @@
 ---
-description: Instructions on how to integrate Plaato Airlock and Keg sensors within Home Assistant.
+description: 在 Home Assistant 中集成 Plaato Airlock 和 Keg 传感器的说明。
 ha_release: 0.95
 ha_domain: plaato
 ---
 
-This {% term integration %} sets up integration with [Plaato](https://www.plaato.io/) Airlock and Keg.
+此{% term integration %}用于设置与 [Plaato](https://www.plaato.io/) Airlock 和 Keg 的集成。
 
 ### Plaato Airlock
 
-A tool for beer brewers who want a unique insight into the fermentation process.
-With this integration, you get all your fermentation data available in Home Assistant!
+一款为希望深入了解发酵过程的啤酒酿造者打造的工具。
+通过此集成，您可以在 Home Assistant 中获取所有发酵数据！
 
 ### Plaato Keg
 
-The first all-in-one system that keeps track of important aspects of your kegs, including:
+首款一体化系统，可追踪酒桶的重要信息，包括：
 
-- The Level of beer inside the keg
-- Pouring Status
-- Temperature
+- 酒桶内的啤酒液位
+- 倾倒状态
+- 温度
 
-## Configuration
+## 配置
 
-To configure a Plaato device, you must set it up via the integrations panel in the Home Assistant frontend.
+要配置 Plaato 设备，您必须通过 Home Assistant 前端的集成面板进行设置。
 
-You have two options to choose from: webhook and `auth_token.` The webhook is only available for the Airlock at the moment.
+您有两种选择：webhook 和 `auth_token.` 目前 webhook 仅适用于 Airlock。
 
 ### Auth token
 
-To be able to query the API an `auth_token` is required which can be obtained by following [these](https://intercom.help/plaato/en/articles/5004720-auth_token) instructions.
+要查询 API，需要一个 `auth_token`，可按照[这些](https://intercom.help/plaato/en/articles/5004720-auth_token)说明获取。
 
-### Webhook (Airlock only)
+### Webhook（仅限 Airlock）
 
-The configuration step will give you the webhook URL to use in the PLAATO mobile app. It should be pasted in configuration on the tab "Webhook".
-More information can be found [here](https://intercom.help/plaato/en/articles/5004719-webhook-plaato-airlock).
+配置步骤会为您提供在 PLAATO 移动应用中使用的 webhook URL。应将其粘贴到应用配置的“Webhook”标签页中。
+更多信息请参见[这里](https://intercom.help/plaato/en/articles/5004719-webhook-plaato-airlock)。
 
-This sensor platform was not made by Plaato. It is not official, not developed, and not supported by Plaato.
+此传感器平台并非由 Plaato 开发。它不是官方产品，未由 Plaato 开发，也不受 Plaato 支持。

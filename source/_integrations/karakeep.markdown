@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to integrate Karakeep into Home Assistant.
+description: 将 Karakeep 集成到 Home Assistant 的说明。
 ha_release: 2026.8
 ha_domain: karakeep
 related:
   - url: https://karakeep.app/
     title: Karakeep
   - url: https://docs.karakeep.app/
-    title: Karakeep documentation
+    title: Karakeep 文档
 ---
 
-The **Karakeep** {% term integration %} allows you to connect your [Karakeep](https://karakeep.app/) instance to Home Assistant and monitor bookmark statistics.
+**Karakeep** {% term integration %} 允许您将 [Karakeep](https://karakeep.app/) 实例连接到 Home Assistant，并监控书签统计信息。
 
-Karakeep is a self-hostable bookmarking and read-it-later service for saving, organizing, and tagging links, notes, images, and other content.
+Karakeep 是一项可自托管的书签和稍后阅读服务，用于保存、整理和标记链接、笔记、图片及其他内容。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need:
+要使用此集成，您需要：
 
-- A running Karakeep instance that Home Assistant can reach.
-- A Karakeep API key.
+- 一个 Home Assistant 可以访问的、正在运行的 Karakeep 实例。
+- 一个 Karakeep API 密钥。
 
 {% details "Create an API key" %}
 
-1. Log in to your Karakeep instance.
-2. Go to **Settings** > **API Keys**.
-3. Create a new API key.
-4. If your Karakeep instance is version `0.32.0` or later and uses granular scopes, grant the API key the **User account** > **read** scope.
-5. Copy the API key and use it during setup in Home Assistant.
+1. 登录您的 Karakeep 实例。
+2. 前往 **Settings**（设置）> **API Keys**（API 密钥）。
+3. 创建一个新的 API 密钥。
+4. 如果您的 Karakeep 实例版本为 `0.32.0` 或更高，并且使用了细粒度权限范围（scope），请为该 API 密钥授予 **User account**（用户账户）> **read**（读取）权限范围。
+5. 复制该 API 密钥，并在 Home Assistant 的设置过程中使用它。
 
 {% enddetails %}
 
@@ -34,58 +34,58 @@ To use this integration, you need:
 
 {% configuration_basic %}
 URL:
-  description: "The URL of your Karakeep instance, for example `https://karakeep.example.com`."
+  description: "您的 Karakeep 实例的 URL，例如 `https://karakeep.example.com`。"
 API key:
-  description: "The Karakeep API key used to connect to your instance."
+  description: "用于连接到您的实例的 Karakeep API 密钥。"
 Verify SSL certificate:
-  description: "Whether to verify the SSL certificate of your Karakeep instance. Disable this if your instance uses a self-signed certificate."
+  description: "是否验证您的 Karakeep 实例的 SSL 证书。如果您的实例使用自签名证书，请禁用此选项。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The Karakeep integration provides sensors for account statistics. The Karakeep server version is shown on the integration's device page when your instance is running version `0.29.0` or later.
+Karakeep 集成为账户统计信息提供传感器。当您的实例运行 `0.29.0` 或更高版本时，Karakeep 服务器版本会显示在该集成的设备页面上。
 
-### Sensors
+### 传感器
 
-For each config entry, the integration creates the following {% term sensors %}:
+对于每个配置项，该集成会创建以下 {% term sensors %}：
 
-- **Bookmarks**: Number of bookmarks in Karakeep.
-- **Favorites**: Number of favorite bookmarks.
-- **Archived**: Number of archived items.
-- **Highlights**: Number of highlights.
-- **Lists**: Number of lists.
-- **Tags**: Number of tags.
+- **Bookmarks**（书签）：Karakeep 中的书签数量。
+- **Favorites**（收藏）：收藏书签的数量。
+- **Archived**（已归档）：已归档项目的数量。
+- **Highlights**（高亮）：高亮标注的数量。
+- **Lists**（列表）：列表的数量。
+- **Tags**（标签）：标签的数量。
 
-## Data updates
+## 数据更新
 
-The Karakeep integration {% term polling polls %} the statistics from your Karakeep instance every 5 minutes.
+Karakeep 集成每 5 分钟通过 {% term polling polls %} 从您的 Karakeep 实例获取统计信息。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect to Karakeep
+### 无法连接到 Karakeep
 
-#### Symptom: "Failed to connect"
+#### 症状：“无法连接”
 
-During setup, Home Assistant cannot reach the Karakeep instance.
+在设置过程中，Home Assistant 无法访问 Karakeep 实例。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the URL includes `http://` or `https://`.
-2. Make sure Home Assistant can reach the Karakeep instance over the network.
-3. Check whether a reverse proxy, firewall, or TLS certificate issue is blocking access from Home Assistant.
+1. 确保 URL 包含 `http://` 或 `https://`。
+2. 确保 Home Assistant 可以通过网络访问 Karakeep 实例。
+3. 检查是否有反向代理、防火墙或 TLS 证书问题阻止了 Home Assistant 的访问。
 
-### Authentication fails during setup
+### 设置过程中身份验证失败
 
-#### Symptom: "Invalid authentication"
+#### 症状：“身份验证无效”
 
-During setup, Home Assistant reports that the provided API key is not valid.
+在设置过程中，Home Assistant 报告所提供的 API 密钥无效。
 
-#### Resolution
+#### 解决方法
 
-Verify that the API key is copied correctly and is still valid in Karakeep.
+请确认 API 密钥已正确复制，并且在 Karakeep 中仍然有效。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer use the API key, you can remove it from your Karakeep instance.
+如果您不再使用该 API 密钥，可以将其从您的 Karakeep 实例中删除。

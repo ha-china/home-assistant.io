@@ -1,51 +1,51 @@
 ---
-title: "It is blue hour"
+title: "处于蓝调时刻"
 condition: sun.is_blue_hour
 domain: sun
-description: "Tests if it is blue hour, optionally for a specific period."
+description: "测试当前是否处于蓝调时刻，可选指定特定时段。"
 related_conditions:
   - sun.is_golden_hour
   - sun.is_evening_twilight
   - sun.is_morning_twilight
 ---
 
-The **It is blue hour** condition passes during blue hour, the deeper part of twilight just before sunrise and just after sunset when the sky takes on a rich blue color. Blue hour is the period when the sun's elevation is between 6° and 4° below the horizon, just below golden hour. You can match any blue hour, or narrow it to the morning or the evening. Home Assistant works this out from your [home location](/docs/configuration/basic/).
+**处于蓝调时刻**条件在蓝调时刻（blue hour）期间通过。蓝调时刻是晨昏蒙影中较深的部分，即日出前和日落后天空呈现浓郁蓝色的时段。蓝调时刻是太阳高度角位于地平线以下 6° 到 4° 之间的时段，紧接在黄金时刻（golden hour）之下。您可以匹配任意蓝调时刻，也可以将其限定为早晨或傍晚。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
 
-Use it to run an automation during that short, blue-lit window, like turning on garden or path lighting as the sky darkens, or starting a calm evening scene once the sun is well down.
+您可以用它在那段短暂的蓝色光线窗口期间运行自动化，例如在天空变暗时打开花园或小径照明，或在太阳完全落下后启动一个宁静的傍晚场景。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **It is blue hour**.
-5. Under **Period**, select **Any**, **Morning**, or **Evening**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**处于蓝调时刻**。
+5. 在**时段**下，选择**任意**、**早晨**或**傍晚**。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Period:
   description: |
-    Which blue hour passes the condition:
+    哪个蓝调时刻通过该条件：
 
-    - **Any**: both the morning and the evening blue hour. This is the default.
-    - **Morning**: only the blue hour before sunrise, while the sun is rising.
-    - **Evening**: only the blue hour after sunset, while the sun is descending.
+    - **任意**：早晨和傍晚的蓝调时刻均通过。这是默认值。
+    - **早晨**：仅日出前的蓝调时刻，此时太阳正在升起。
+    - **傍晚**：仅日落后的蓝调时刻，此时太阳正在下落。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_blue_hour`. A basic example looks like this:
+在 YAML 中，此条件写作 `sun.is_blue_hour`。一个基本示例如下：
 
 {% example %}
 condition: |
   condition: sun.is_blue_hour
 {% endexample %}
 
-This passes during any blue hour. To match only the morning or the evening, add the `period` option:
+这会在任意蓝调时刻通过。若要仅匹配早晨或傍晚，请添加 `period` 选项：
 
 {% example %}
 condition: |
@@ -54,39 +54,39 @@ condition: |
     period: evening
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 period:
   description: >
-    Which blue hour passes the condition. Accepts `any` (both the morning and the evening blue hour), `morning` (the blue hour before sunrise, while the sun is rising), or `evening` (the blue hour after sunset, while the sun is descending).
+    哪个蓝调时刻通过该条件。接受 `any`（早晨和傍晚的蓝调时刻均通过）、`morning`（日出前的蓝调时刻，此时太阳正在升起）或 `evening`（日落后的蓝调时刻，此时太阳正在下落）。
   required: false
   type: string
   default: any
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- Blue hour is the period when the sun's elevation is between -6° and -4°. To test if the sun's elevation is just above it, between -4° and 6°, use [It is golden hour](/conditions/sun.is_golden_hour/).
-- Blue hour falls within civil twilight. For the wider twilight periods, use [It is morning twilight](/conditions/sun.is_morning_twilight/) and [It is evening twilight](/conditions/sun.is_evening_twilight/).
-- The length of blue hour changes through the year and with your latitude. Near the poles, it can last much longer or fail to occur on some days, and the condition does not pass then.
+- 此条件不使用目标。它会检查您配置的家庭位置处的太阳状态。
+- 蓝调时刻是太阳高度角位于 -6° 到 -4° 之间的时段。若要测试太阳高度角是否略高于此范围（-4° 到 6° 之间），请使用[处于黄金时刻](/conditions/sun.is_golden_hour/)。
+- 蓝调时刻位于民用晨昏蒙影之内。若要使用更宽泛的晨昏蒙影时段，请使用[处于早晨晨昏蒙影](/conditions/sun.is_morning_twilight/)和[处于傍晚晨昏蒙影](/conditions/sun.is_evening_twilight/)。
+- 蓝调时刻的长度随年份和您的纬度而变化。在极地附近，它可能持续更长时间，或在某些日子不会出现，此时该条件不会通过。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on garden lights during evening blue hour
+### 自动化：在傍晚蓝调时刻打开花园灯
 
-When someone is home during the evening blue hour, turn on the garden lights so the yard is lit as the sky darkens.
+当有人在傍晚蓝调时刻在家时，打开花园灯，让院子在天空变暗时保持照明。
 
-- **Trigger**: State changed
-  - **Entity**: Alex person
-  - **To**: Home
-- **Condition**: It is blue hour
-  - **Period**: Evening
-- **Action**: Turn on light
-  - **Target**: Garden lights
+- **触发器**：状态改变
+  - **实体**：Alex person
+  - **到**：Home
+- **条件**：处于蓝调时刻
+  - **时段**：傍晚
+- **动作**：打开灯
+  - **目标**：花园灯
 
 {% details "YAML example for garden lights during blue hour" %}
 

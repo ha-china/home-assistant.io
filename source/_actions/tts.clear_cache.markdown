@@ -1,37 +1,37 @@
 ---
-title: "Clear TTS cache"
+title: "清除 TTS 缓存"
 action: tts.clear_cache
 domain: tts
-description: "Removes cached text-to-speech files and clears the memory."
+description: "移除缓存的文本转语音（text-to-speech）文件并清空内存。"
 related_actions:
   - tts.speak
   - tts.say
 ---
 
-Use this action to remove cached text-to-speech files and clear the in-memory cache. This is useful when you want to free up space or force messages to be generated again. To keep the messages you use regularly, only remove files that haven't been used for a number of days.
+使用此动作移除缓存的文本转语音文件并清空内存中的缓存。当您想释放空间或强制重新生成消息时，这会很有用。要保留您经常使用的消息，可以只移除若干天内未使用的文件。
 
 {% include actions/ui_header.md %}
 
-To clear the cache from an automation or a script:
+要从自动化或脚本中清除缓存：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Clear TTS cache**.
-6. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **清除 TTS 缓存**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Days unused:
-  description: Only removes files that haven't been used for this many days, from 1 to 3650. For example, a value of 30 keeps every message played in the last 30 days. If omitted, all cached files are removed.
+  description: 只移除这么多天内未使用的文件，范围为 1 到 3650。例如，值为 30 时会保留最近 30 天内播放过的所有消息。如果省略，则移除所有缓存文件。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tts.clear_cache`. This example removes files that haven't been used for 30 days:
+在 YAML 中，此动作写作 `tts.clear_cache`。以下示例移除 30 天内未使用的文件：
 
 {% example %}
 action: |
@@ -40,20 +40,20 @@ action: |
     days: 30
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 days:
-  description: Only removes files that haven't been used for this many days, from 1 to 3650. For example, a value of 30 keeps every message played in the last 30 days. If omitted, all cached files are removed.
+  description: 只移除这么多天内未使用的文件，范围为 1 到 3650。例如，值为 30 时会保留最近 30 天内播放过的所有消息。如果省略，则移除所有缓存文件。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Without `days`, clearing the cache removes both the stored files and the in-memory cache. The next time a message is spoken, it is generated again. For more details, see the [cache section](/integrations/tts/#cache).
-- With `days`, a file counts as used each time a message is played from it. Messages that are still in the in-memory cache are never removed.
-- Home Assistant doesn't clear the cache on its own. To keep it small, call this action with `days` from an automation, for example once a week.
+- 不带 `days` 时，清除缓存会同时移除已存储的文件和内存中的缓存。下次播放消息时会重新生成。更多详情，请参阅[缓存部分](/integrations/tts/#cache)。
+- 带 `days` 时，每次从某个文件播放消息，该文件都会被计为已使用。仍在内存缓存中的消息永远不会被移除。
+- Home Assistant 不会自行清除缓存。为保持缓存较小，可以在自动化中带 `days` 参数调用此动作，例如每周一次。
 
 {% include actions/stuck.md %}
 

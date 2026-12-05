@@ -1,54 +1,44 @@
 ---
-title: "Update is available"
+title: "有可用更新"
 condition: update.is_available
 domain: update
-description: "Tests if one or more updates are available."
+description: "测试是否有一个或多个更新可用。"
 related_conditions:
   - update.is_not_available
 ---
 
-The **Update is available** condition passes when one or more targeted update
-entities currently have an update available. Use it when an automation should continue
-only if a device or service still has an update ready to install.
+当目标更新实体（entity）中有一个或多个当前有可用更新时，**有可用更新**条件通过。当自动化应仅在设备或服务仍有待安装的更新时才继续运行时，可以使用此条件。
 
-This condition is useful for scheduled maintenance automations, reminders, and
-checks you want to run before installing an update.
+此条件适用于定时维护自动化、提醒，以及安装更新前想要运行的检查。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** >
-   **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Update is available**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)),
-   select the update entities you want to check, or a label that you assigned
-   to them.
-   If you select a device, area, or floor instead, update entities marked as
-   configuration or diagnostic entities are not included. This is common for
-   device firmware updates. For details, refer to
-   [Entities that are not part of a target](/docs/automation/targets/#entities-that-are-not-part-of-a-target).
-6. Under **Condition passes if** (see
-   [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the update must have stayed available
-   before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**有可用更新**。
+5. 选择要检查的对象。在**按目标**下（参见[目标](#targets)），选择要检查的更新实体，或分配给它们的标签。
+   如果选择的是设备、区域或楼层，则不会包含被标记为配置或诊断实体的更新实体。设备固件更新通常就是这种情况。详情请参阅
+   [不属于目标的实体](/docs/automation/targets/#entities-that-are-not-part-of-a-target)。
+6. 在**条件通过条件**下（参见
+   [行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+7. 在**至少持续**下，输入更新必须保持可用多长时间后条件才通过。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple update entities are targeted, controls how results combine. Pick **Any** to pass if at least one targeted update is available, or **All** to pass only when every targeted update is available. The default is **Any**.
+  description: 当目标为多个更新实体时，控制结果的组合方式。选择**任意**表示只要至少一个目标更新可用即通过，或选择**全部**表示只有所有目标更新都可用时才通过。默认为**任意**。
 For at least:
-  description: How long the update must have stayed available before the condition passes. The default is `00:00:00`.
+  description: 更新必须保持可用多长时间后条件才通过。默认为 `00:00:00`。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `update.is_available`. A basic example
-looks like this:
+在 YAML 中，此条件写作 `update.is_available`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -57,25 +47,24 @@ condition: |
     entity_id: update.office_router_firmware
 {% endexample %}
 
-This passes when `update.office_router_firmware` is currently available.
+当 `update.office_router_firmware` 当前可用时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
-YAML sometimes provides additional options for more complex use cases that are
-not available through the UI.
+YAML 有时会为更复杂的使用场景提供 UI 中没有的额外选项。
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple update entities are targeted, controls how results combine.
-    Accepts `any` or `all`.
+    当目标为多个更新实体时，控制结果的组合方式。
+    接受 `any` 或 `all`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the update must have stayed available before the condition passes.
-    Use the `HH:MM:SS` format, like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    更新必须保持可用多长时间后条件才通过。
+    使用 `HH:MM:SS` 格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -85,29 +74,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 谨记
 
-- This condition checks update entities whose state is `on`, which means an
-  update is available.
+- 此条件检查状态为 `on` 的更新实体，这表示有可用更新。
 {% include conditions/unavailable_targets.md entities="update entities" %}
-- If you use `for`, each matching update must stay available for the full time
-  you set.
+- 如果使用 `for`，每个匹配的更新必须在您设置的整个时间内保持可用。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: install an update in the evening if it is still available
+### 自动化：如果更新仍然可用，则在晚上安装更新
 
-If you prefer to install updates at a quieter time, this automation checks each
-evening whether an update is still available and starts the installation.
+如果您希望在更安静的时间安装更新，此自动化会在每天晚上检查更新是否仍然可用，并开始安装。
 
-- **Trigger**: Time: 21:00
-- **Condition**: Update is available
-  - **Target**: Office router update
-- **Action**: Install update
+- **触发器**：时间：21:00
+- **条件**：有可用更新
+  - **目标**：办公室路由器更新
+- **动作**：安装更新
 
-{% details "YAML example for installing an update in the evening" %}
+{% details "在晚上安装更新的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -127,19 +113,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: remind yourself every morning about a pending update
+### 自动化：每天早上提醒自己有待处理的更新
 
-If you want a simple daily reminder, this automation checks every morning
-whether your media player still has an update available and sends a message if
-it does.
+如果您想要一个简单的每日提醒，此自动化会在每天早上检查您的媒体播放器是否仍有可用更新，如果有则发送消息。
 
-- **Trigger**: Time: 08:00
-- **Condition**: Update is available
-  - **Target**: Living room media player update
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：08:00
+- **条件**：有可用更新
+  - **目标**：客厅媒体播放器更新
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for reminding you about a pending update" %}
+{% details "提醒您有待处理更新的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,7 +1,7 @@
 ---
-title: "Convert to uppercase: upper"
+title: "转换为大写：upper"
 function_name: "upper"
-description: "Converts all characters in a string to uppercase."
+description: "将字符串中的所有字符转换为大写。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - title
 ---
 
-The `upper` filter converts all characters in a string to uppercase.
-This is useful when you need to display text in all capitals for emphasis, or when normalizing text for comparison purposes. For example, you might want to display a status message in uppercase on a dashboard, or convert a value to uppercase before comparing it against a known constant.
+`upper` 过滤器将字符串中的所有字符转换为大写。
+当您需要以全大写形式显示文本以示强调，或者为了比较目的规范化文本时，这非常有用。例如，您可能希望在仪表盘上以大写形式显示状态消息，或者在将某个值与已知常量进行比较之前将其转换为大写。
 
 {% include template_functions/usage.md %}
 
@@ -33,30 +33,30 @@ upper(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to convert to uppercase.
+    要转换为大写的字符串。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Non-letter characters like digits and punctuation pass through unchanged.
-- For case-insensitive comparisons, convert both sides with the same filter ([`upper`](/template-functions/upper/) or [`lower`](/template-functions/lower/)) rather than mixing them.
+- 数字和标点符号等非字母字符将原样保留。
+- 要进行不区分大小写的比较，请对两侧使用相同的过滤器（[`upper`](/template-functions/upper/) 或 [`lower`](/template-functions/lower/)）进行转换，而不要混用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display a status label in uppercase
+### 以大写形式显示状态标签
 
-Show a sensor state in all capitals for a prominent display.
+以全大写形式显示传感器状态，以获得醒目的展示效果。
 
 {% example %}
 template: '{{ states("sensor.alarm_status") | upper }}'
@@ -64,9 +64,9 @@ type: string
 output: ARMED
 {% endexample %}
 
-### Normalize text for comparison
+### 规范化文本以便比较
 
-Convert to uppercase to ensure a case-insensitive match.
+转换为大写以确保不区分大小写的匹配。
 
 {% example %}
 template: |

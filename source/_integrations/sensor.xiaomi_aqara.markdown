@@ -1,11 +1,11 @@
 ---
-title: "Xiaomi Sensor"
-description: "Instructions on how to set up the Xiaomi sensor within Home Assistant."
+title: "小米传感器"
+description: "在 Home Assistant 中设置小米传感器的说明。"
 ha_release: "0.50"
 ha_iot_class: Local Push
 ha_domain: xiaomi_aqara
 ---
 
-The **Xiaomi Sensor** {% term integration %} allows you to get data from your [Xiaomi](https://www.mi.com/) sensors.
+**小米传感器** {% term integration %} 允许您从 [小米](https://www.mi.com/) 传感器获取数据。
 
-The requirement is that you have set up the [Xiaomi Gateway (Aqara)](/integrations/xiaomi_aqara/) {% term integration %}.
+前提是您已经设置好了 [Xiaomi Gateway (Aqara)](/integrations/xiaomi_aqara/) {% term integration %}。

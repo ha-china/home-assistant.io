@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate Sony Songpal devices into Home Assistant.
+description: 将 Sony Songpal 设备集成到 Home Assistant 的说明。
 ha_release: 0.65
 ha_domain: songpal
 ---
 
-The **Sony Songpal** {% term integration %} allows you to control Sony's Songpal ("[Audio Control API](https://developer.sony.com/develop/audio-control-api/)") compatible devices such as soundbars, AV receivers and wireless speakers from Home Assistant.
+**Sony Songpal** {% term integration %} 允许您从 Home Assistant 控制 Sony 的 Songpal（"[Audio Control API](https://developer.sony.com/develop/audio-control-api/)"）兼容设备，例如回音壁、AV 功放和无线音箱。
 
-Even when the API officially supports only a few devices (HT-ST5000, HT-MT500, HT-CT800, SRS-ZR5 and STR-DN1080), it has also been confirmed to work on others. [The list of supported devices](https://vssupport.sony.net/en_ww/device.html) from Sony's Songpal website lists devices which are likely to be compatible with this platform.
+尽管该 API 官方仅支持少数几款设备（HT-ST5000、HT-MT500、HT-CT800、SRS-ZR5 和 STR-DN1080），但已确认它也可以在其他设备上使用。Sony Songpal 网站上的[支持设备列表](https://vssupport.sony.net/en_ww/device.html)列出了可能与该平台兼容的设备。
 
-If the platform works with your non-listed device, or you encounter bugs, please feel free to [report them upstream](https://github.com/rytilahti/python-songpal).
+如果该平台可以在您未列出的设备上使用，或者您遇到了错误，请随时[向上游报告](https://github.com/rytilahti/python-songpal)。
 
-A few notes:
+一些注意事项：
 
-- The quick start-up mode has to be enabled to turn the device on.
-- Supports currently only one output terminal, that is, the volume control works only on the first volume controller as reported by the backend library.
-- Some devices, e.g., HT-XT3, do not support decreasing the volume step-by-step correctly.
-- Feel free to improve the available actions!
+- 必须启用快速启动模式才能打开设备。
+- 目前仅支持一个输出端子，也就是说，音量控制仅对后端库报告的第一个音量控制器有效。
+- 某些设备（例如 HT-XT3）无法正确支持逐步降低音量。
+- 欢迎您改进可用的动作！
 
 {% include integrations/config_flow.md %}
 
-See [python-songpal's documentation](https://github.com/rytilahti/python-songpal#locating-the-endpoint) how to get your API endpoint.
+请参阅 [python-songpal 的文档](https://github.com/rytilahti/python-songpal#locating-the-endpoint)了解如何获取您的 API 端点。
 
 {% include integrations/actions.md %}
 
-In addition to these, Sony Songpal devices support the general [media player actions](/integrations/media_player/#list-of-actions).
+除此之外，Sony Songpal 设备还支持通用的[媒体播放器动作](/integrations/media_player/#list-of-actions)。

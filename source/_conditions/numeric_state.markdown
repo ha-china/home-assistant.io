@@ -1,66 +1,66 @@
 ---
-title: "Numeric state"
+title: "数值状态"
 condition: numeric_state
 domain: homeassistant
-description: "Tests if the number in the state of an entity, or in one of its attributes, is above or below a limit."
+description: "测试实体状态中的数字，或其某个属性中的数字，是否高于或低于某个限值。"
 related_conditions:
   - state
   - temperature.is_value
   - power.is_value
 ---
 
-The **Numeric state** condition checks whether a number is above or below a limit right now. The number comes from the state of an {% term entity %}, or from one of its attributes. Use it when an automation should only continue if a value is in a certain range. For example, the automation only continues if the temperature in a room is above 24&nbsp;°C, or if the battery of a device is below 20%.
+**数值状态**（Numeric state）条件检查某个数字当前是否高于或低于某个限值。该数字来自{% term entity %}（实体）的状态，或其某个属性。当自动化只应在某个值处于特定范围内时才继续执行时，可以使用它。例如，只有当房间温度高于 24&nbsp;°C，或设备电池电量低于 20% 时，自动化才继续执行。
 
-The limit can be a fixed number, or the value of another entity. With the value of a [number helper](/integrations/input_number/#creating-a-number-helper) that you create yourself, you can change the limit later without editing the automation.
+限值可以是一个固定数字，也可以是另一个实体的值。使用你自己创建的[数字辅助元素](/integrations/input_number/#creating-a-number-helper)的值，可以在以后更改限值而无需编辑自动化。
 
-If the editor shows a condition named after what you want to check, use that one instead. For example, use [Temperature value](/conditions/temperature.is_value/) for temperatures, or [Power value](/conditions/power.is_value/) for power readings.
+如果编辑器显示了以你要检查的内容命名的条件，请改用那个条件。例如，温度请使用[温度值](/conditions/temperature.is_value/)，功率读数请使用[功率值](/conditions/power.is_value/)。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Numeric state**.
-5. In **Entity**, select the entity to check.
-6. Optional: In **Attribute**, select an attribute to check instead of the main state.
-7. Set at least one limit:
-   - For a lower limit, under **Lower limit**, select **Fixed number** or **Value of an entity**. Then, in **Above**, enter the number or select the entity.
-   - For an upper limit, do the same with **Upper limit** and **Below**.
-   - To check whether the value is in a range, set both limits.
-8. Optional: In **Value template**, enter a template that calculates the number from the state.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**数值状态**。
+5. 在**实体**中，选择要检查的实体。
+6. 可选：在**属性**中，选择要检查的属性以代替主状态。
+7. 至少设置一个限值：
+   - 对于下限，在**下限**下选择**固定数字**或**实体的值**。然后，在**高于**中输入数字或选择实体。
+   - 对于上限，对**上限**和**低于**执行相同操作。
+   - 要检查值是否在某个范围内，请同时设置两个限值。
+8. 可选：在**值模板**中，输入一个从状态计算数字的模板。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: The entity to check.
+  description: 要检查的实体。
   required: true
 Attribute:
-  description: An attribute of the entity to check instead of the main state.
+  description: 要检查的实体属性，以代替主状态。
   required: false
 Lower limit:
-  description: Whether **Above** is a **Fixed number**, or the **Value of an entity**. Default is **Fixed number**.
+  description: **高于**是**固定数字**还是**实体的值**。默认为**固定数字**。
   required: false
 Above:
-  description: The value must be higher than this number. The number itself doesn't pass. As **Value of an entity**, you can select a number helper, a number entity, or a sensor.
+  description: 值必须高于此数字。数字本身不通过。作为**实体的值**，你可以选择数字辅助元素、number 实体或传感器。
   required: false
 Upper limit:
-  description: Whether **Below** is a **Fixed number**, or the **Value of an entity**. Default is **Fixed number**.
+  description: **低于**是**固定数字**还是**实体的值**。默认为**固定数字**。
   required: false
 Below:
-  description: The value must be lower than this number. The number itself doesn't pass. As **Value of an entity**, you can select a number helper, a number entity, or a sensor.
+  description: 值必须低于此数字。数字本身不通过。作为**实体的值**，你可以选择数字辅助元素、number 实体或传感器。
   required: false
 Value template:
-  description: A template that calculates the number to check. For example, a template can convert a unit. In the template, `state` is the state object of the entity.
+  description: 一个计算要检查数字的模板。例如，模板可以转换单位。在模板中，`state` 是实体的状态对象。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, use `condition: numeric_state`. A basic example looks like this:
+在 YAML 中，使用 `condition: numeric_state`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -70,43 +70,43 @@ condition: |
   below: 25
 {% endexample %}
 
-This passes when the living room temperature is above 17 and below 25.
+当客厅温度高于 17 且低于 25 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
-The options in YAML are the same as in the UI.
+YAML 中的选项与 UI 中相同。
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `numeric_state`.
+  description: 条件类型。对于此条件，使用 `numeric_state`。
   required: true
   type: string
 entity_id:
-  description: The ID of the entity, or a list of entity IDs, to check. With several entities, all of them must be within the limits.
+  description: 要检查的实体 ID，或实体 ID 列表。有多个实体时，所有实体都必须在限值范围内。
   required: true
   type: [string, list]
 attribute:
-  description: An attribute of the entity to check instead of the main state.
+  description: 要检查的实体属性，以代替主状态。
   required: false
   type: string
 above:
   description: >
-    The value must be higher than this number. Instead of a number, you can use the entity ID of an `input_number`, `number`, `sensor`, or `zone` entity. The condition then uses the current state of that entity. You must set `above`, `below`, or both.
+    值必须高于此数字。除了数字，你还可以使用 `input_number`、`number`、`sensor` 或 `zone` 实体的实体 ID。此时条件将使用该实体的当前状态。你必须设置 `above`、`below`，或两者都设置。
   required: false
   type: [float, string]
 below:
   description: >
-    The value must be lower than this number. Instead of a number, you can use the entity ID of an `input_number`, `number`, `sensor`, or `zone` entity. The condition then uses the current state of that entity. You must set `above`, `below`, or both.
+    值必须低于此数字。除了数字，你还可以使用 `input_number`、`number`、`sensor` 或 `zone` 实体的实体 ID。此时条件将使用该实体的当前状态。你必须设置 `above`、`below`，或两者都设置。
   required: false
   type: [float, string]
 value_template:
   description: >
-    A template that calculates the number to check. In the template, `state` is the state object of the entity.
+    一个计算要检查数字的模板。在模板中，`state` 是实体的状态对象。
   required: false
   type: template
 {% endoptions_yaml %}
 
-The following example passes if both temperatures are below 18:
+以下示例在两个温度都低于 18 时通过：
 
 {% example %}
 condition: |
@@ -117,7 +117,7 @@ condition: |
   below: 18
 {% endexample %}
 
-The following example corrects the value of a sensor by 2&nbsp;degrees before it checks the limits:
+以下示例在检查限值之前，将传感器的值修正 2&nbsp;度：
 
 {% example %}
 condition: |
@@ -128,40 +128,40 @@ condition: |
   value_template: "{{ float(state.state) + 2 }}"
 {% endexample %}
 
-## Targets of the condition
+## 条件的目标
 
-This condition checks one or more entities:
+此条件检查一个或多个实体：
 
-- Use the UI option **Entity**, or the YAML option `entity_id`, to check one entity.
-- To check more than one entity, use a list of `entity_id` values in YAML. All of them must be within the limits. In the UI, add one **Numeric state** condition per entity.
+- 使用 UI 选项**实体**，或 YAML 选项 `entity_id`，检查一个实体。
+- 要检查多个实体，请在 YAML 中使用 `entity_id` 值列表。所有实体都必须在限值范围内。在 UI 中，为每个实体添加一个**数值状态**条件。
 
-## Good to know
+## 须知
 
-- A value that is exactly the same as a limit doesn't pass. For example, with **Above** set to `24`, a value of `24` doesn't pass.
-- If the value is unavailable (`unavailable`) or unknown (`unknown`), the condition doesn't pass. The same happens if an entity that you use as a limit is unavailable or unknown.
-- If an entity that you use as a limit doesn't exist, the condition fails with an error. The error is shown in the trace.
-- If the value isn't a number, the condition fails with an error. For example, a state like `on` or `open` isn't a number. The error is shown in the trace.
-- If you select an **Attribute** that the entity doesn't have, the condition doesn't pass.
-- This condition checks the value right now. To start an automation when a value crosses a limit, use the [Numeric state crossed threshold](/triggers/numeric_state/) trigger.
-- To check a state that isn't a number, use the [State](/conditions/state/) condition.
+- 与限值完全相同的值不会通过。例如，**高于**设置为 `24` 时，值为 `24` 不会通过。
+- 如果值不可用（`unavailable`）或未知（`unknown`），条件不会通过。如果你用作限值的实体不可用或未知，也会发生同样的情况。
+- 如果你用作限值的实体不存在，条件将因错误而失败。错误会显示在追踪中。
+- 如果值不是数字，条件将因错误而失败。例如，像 `on` 或 `open` 这样的状态不是数字。错误会显示在追踪中。
+- 如果你选择的**属性**是实体所没有的，条件不会通过。
+- 此条件检查当前值。要在值越过限值时启动自动化，请使用[数值状态越过阈值](/triggers/numeric_state/)触发器。
+- 要检查不是数字的状态，请使用[状态](/conditions/state/)条件。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the bedroom fan at night only when it's warm
+### 自动化：仅在夜间温暖时打开卧室风扇
 
-At 22:00, this automation turns on the bedroom fan, but only if the bedroom is warmer than 24&nbsp;°C.
+在 22:00，此自动化会打开卧室风扇，但仅当卧室温度高于 24&nbsp;°C 时。
 
-- **Trigger**: Time
-  - **At time**: 22:00:00
-- **Condition**: Numeric state
-  - **Entity**: Bedroom temperature (`sensor.bedroom_temperature`)
-  - **Above**: 24
-- **Action**: Turn on fan
-  - **Target**: Bedroom fan (`fan.bedroom`)
+- **触发器**：时间
+  - **时间**：22:00:00
+- **条件**：数值状态
+  - **实体**：卧室温度（`sensor.bedroom_temperature`）
+  - **高于**：24
+- **动作**：打开风扇
+  - **目标**：卧室风扇（`fan.bedroom`）
 
-{% details "YAML example for turning on the bedroom fan when it's warm" %}
+{% details "在温暖时打开卧室风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -181,20 +181,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: water the garden only when the soil is dry
+### 自动化：仅在土壤干燥时给花园浇水
 
-Every morning at 07:00, this automation turns on the garden irrigation, but only if the soil moisture is below a limit. The limit comes from a [number helper](/integrations/input_number/#creating-a-number-helper) that you create yourself, for example, **Soil moisture limit** (`input_number.soil_moisture_limit`). To change the limit later, change the value of the helper. You don't need to edit the automation.
+每天早上 07:00，此自动化会打开花园灌溉，但仅当土壤湿度低于某个限值时。该限值来自你自己创建的[数字辅助元素](/integrations/input_number/#creating-a-number-helper)，例如**土壤湿度限值**（`input_number.soil_moisture_limit`）。要在以后更改限值，只需更改辅助元素的值，无需编辑自动化。
 
-- **Trigger**: Time
-  - **At time**: 07:00:00
-- **Condition**: Numeric state
-  - **Entity**: Garden soil moisture (`sensor.garden_soil_moisture`)
-  - **Upper limit**: Value of an entity
-  - **Below**: Soil moisture limit (`input_number.soil_moisture_limit`)
-- **Action**: Turn on switch
-  - **Target**: Garden irrigation (`switch.garden_irrigation`)
+- **触发器**：时间
+  - **时间**：07:00:00
+- **条件**：数值状态
+  - **实体**：花园土壤湿度（`sensor.garden_soil_moisture`）
+  - **上限**：实体的值
+  - **低于**：土壤湿度限值（`input_number.soil_moisture_limit`）
+- **动作**：打开开关
+  - **目标**：花园灌溉（`switch.garden_irrigation`）
 
-{% details "YAML example for watering the garden when the soil is dry" %}
+{% details "在土壤干燥时给花园浇水的 YAML 示例" %}
 
 {% example %}
 automation: |

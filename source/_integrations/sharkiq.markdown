@@ -1,16 +1,16 @@
 ---
-description: Integrate your Shark IQ robot vacuum with Home Assistant.
+description: 将您的 Shark IQ 扫地机器人与 Home Assistant 集成。
 ha_release: 0.115
 ha_domain: sharkiq
 ---
 
-The **Shark IQ** {% term integration %} allows you to control your [Shark IQ](https://www.sharkclean.com/vacuums/robot-vacuums/) vacuum.
+**Shark IQ** {% term integration %} 允许您控制您的 [Shark IQ](https://www.sharkclean.com/vacuums/robot-vacuums/) 扫地机器人。
 
 {% include integrations/config_flow.md %}
 
 {% include integrations/actions.md %}
 
-The currently supported [Vacuum](/integrations/vacuum/) actions are:
+目前支持的 [Vacuum](/integrations/vacuum/)（吸尘器）动作有：
 
 - `vacuum.start`
 - `vacuum.pause`
@@ -19,10 +19,10 @@ The currently supported [Vacuum](/integrations/vacuum/) actions are:
 - `vacuum.locate`
 - `vacuum.set_fan_speed`
 
-## Troubleshooting
+## 故障排除
 
-### Integration Disconnecting
+### 集成频繁断开连接
 
-If the integration frequently disconnects and you have an ad blocker runner like [Pi-hole](https://pi-hole.net/) or [AdGuard](https://adguard.com) add `ads-field.aylanetworks.com` to the Allow list . This domain is needed for the connection and can be part of the automatic blocking because of `ads` being part of the subdomain.
+如果该集成频繁断开连接，并且您运行了像 [Pi-hole](https://pi-hole.net/) 或 [AdGuard](https://adguard.com) 这样的广告拦截器，请将 `ads-field.aylanetworks.com` 添加到允许列表中。连接需要此域名，由于子域名中包含 `ads`，它可能会被自动拦截。
 
-If `pause` does not work for you, then it is not supported by your vacuum. The `stop` action will provide similar functionality.
+如果 `pause` 对您不起作用，则说明您的扫地机器人不支持该功能。`stop` 动作可以提供类似的功能。

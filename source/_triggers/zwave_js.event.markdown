@@ -1,66 +1,66 @@
 ---
-title: "Z-Wave JS event received"
+title: "收到 Z-Wave JS 事件"
 trigger: zwave_js.event
 domain: zwave_js
-description: "Triggers on Z-Wave JS controller, driver, or node events, including events that are not handled by Home Assistant automatically."
+description: "在 Z-Wave JS 控制器、驱动或节点事件上触发，包括 Home Assistant 不会自动处理的事件。"
 related_triggers:
   - zwave_js.value_updated
   - event
 ---
 
-The **Z-Wave JS event received** trigger fires on Z-Wave JS controller, driver, or node events. Use it to react to events that the Z-Wave JS layer reports but that Home Assistant does not surface as a regular state change.
+**收到 Z-Wave JS 事件**触发器会在 Z-Wave JS 控制器、驱动或节点事件上触发。使用它可以对 Z-Wave JS 层报告、但 Home Assistant 不会作为常规状态变化呈现的事件做出反应。
 
-This trigger is useful when:
+此触发器适用于以下场景：
 
-- You want to react to controller or driver lifecycle events, like inclusion or interview progress.
-- You want to react to a node event that is not exposed as an entity state.
-- You need to match a specific event by name and, optionally, by event data.
+- 您想对控制器或驱动生命周期事件做出反应，例如包含（inclusion）或访谈（interview）进度。
+- 您想对未作为实体状态公开的节点事件做出反应。
+- 您需要按名称（以及可选地按事件数据）匹配特定事件。
 
-There is strict validation in place based on all known event types. If you come across an event type that is not supported, open a GitHub issue in the [`home-assistant/core`](https://github.com/home-assistant/core/issues) repository.
+系统会根据所有已知事件类型进行严格校验。如果您遇到不支持的事件类型，请在 [`home-assistant/core`](https://github.com/home-assistant/core/issues) 仓库中提交 GitHub issue。
 
 {% include triggers/ui_header.md %}
 
-To use **Z-Wave JS event received** in an automation:
+要在自动化中使用**收到 Z-Wave JS 事件**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for **Z-Wave JS event received** and select it.
-5. Under **Event source**, choose whether you are watching a **Controller**, **Driver**, or **Node** event.
-6. Point the trigger at what should emit the event:
-   - For a **Node** event, pick **Devices**, **Entities**, or both.
-   - For a **Controller** or **Driver** event, pick a **Config entry** instead, and leave devices and entities empty.
-7. Under **Event**, enter the event name, for example `interview failed`.
-8. Optionally set **Event data** to match specific fields, and turn on **Partial dictionary match** if you only want to match a subset of a nested mapping.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当…时**部分，选择**添加触发器**。
+4. 搜索**收到 Z-Wave JS 事件**并选择它。
+5. 在**事件来源**下，选择您要监听的是**控制器**、**驱动**还是**节点**事件。
+6. 将触发器指向应发出事件的对象：
+   - 对于**节点**事件，选择**设备**、**实体**或两者。
+   - 对于**控制器**或**驱动**事件，改为选择一个**配置条目**，并将设备和实体留空。
+7. 在**事件**下，输入事件名称，例如 `interview failed`。
+8. 可选地设置**事件数据**以匹配特定字段，如果您只想匹配嵌套映射的子集，请开启**部分字典匹配**。
+9. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Event source:
   description: |
-    The layer that emits the event:
+    发出事件的层：
 
-    - **Controller**: events from the Z-Wave controller, such as inclusion progress.
-    - **Driver**: events from the Z-Wave JS driver itself.
-    - **Node**: events from a specific node.
+    - **控制器**：来自 Z-Wave 控制器的事件，例如包含进度。
+    - **驱动**：来自 Z-Wave JS 驱动本身的事件。
+    - **节点**：来自特定节点的事件。
 Config entry:
-  description: The Z-Wave config entry to watch. Used for **Controller** and **Driver** events instead of devices and entities.
+  description: 要监听的 Z-Wave 配置条目。用于**控制器**和**驱动**事件，而不是设备和实体。
 Devices:
-  description: The Z-Wave devices whose node events to watch. Used for **Node** events.
+  description: 要监听其节点事件的 Z-Wave 设备。用于**节点**事件。
 Entities:
-  description: Entities whose devices should be watched. Used for **Node** events.
+  description: 要监听其所属设备的实体。用于**节点**事件。
 Event:
-  description: The name of the event to match, for example `value notification`.
+  description: 要匹配的事件名称，例如 `value notification`。
 Event data:
-  description: Event data to match against. The trigger only fires when the event data matches.
+  description: 要匹配的事件数据。只有当事件数据匹配时触发器才会触发。
 Partial dictionary match:
-  description: Match only the listed keys of a nested mapping rather than the whole mapping. The default is off.
+  description: 仅匹配嵌套映射中列出的键，而不是整个映射。默认关闭。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `zwave_js.event`. A basic example looks like this:
+在 YAML 中，此触发器写作 `zwave_js.event`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -70,77 +70,77 @@ trigger: |
   event: "interview failed"
 {% endexample %}
 
-This fires when the `interview failed` event is reported for the targeted device.
+当目标设备报告 `interview failed` 事件时，此触发器会触发。
 
-### Options in YAML
+### YAML 中的选项
 
-For `node` events, at least one of `device_id` or `entity_id` must be set. For `controller` and `driver` events, `config_entry_id` must be set instead.
+对于 `node` 事件，必须至少设置 `device_id` 或 `entity_id` 之一。对于 `controller` 和 `driver` 事件，则必须设置 `config_entry_id`。
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `zwave_js.event`.
+  description: 触发器类型。对于此触发器，使用 `zwave_js.event`。
   required: true
   type: string
 event_source:
-  description: The source of the event. One of `node`, `controller`, or `driver`.
+  description: 事件来源。为 `node`、`controller` 或 `driver` 之一。
   required: true
   type: string
 event:
-  description: "The event name. Refer to the [Z-Wave JS documentation](https://zwave-js.github.io/node-zwave-js/#/) for the available events."
+  description: "事件名称。可用事件请参阅 [Z-Wave JS 文档](https://zwave-js.github.io/node-zwave-js/#/)。"
   required: true
   type: string
 device_id:
-  description: One or more device IDs of Z-Wave devices to watch. Required for `node` events when `entity_id` is not set.
+  description: 要监听的 Z-Wave 设备的一个或多个设备 ID。当未设置 `entity_id` 时，`node` 事件必需。
   required: false
   type: [string, list]
 entity_id:
-  description: One or more entity IDs whose devices should be watched. Required for `node` events when `device_id` is not set.
+  description: 要监听其所属设备的一个或多个实体 ID。当未设置 `device_id` 时，`node` 事件必需。
   required: false
   type: [string, list]
 config_entry_id:
-  description: The config entry ID of the Z-Wave network. Required for `controller` and `driver` events.
+  description: Z-Wave 网络的配置条目 ID。`controller` 和 `driver` 事件必需。
   required: false
   type: string
 event_data:
-  description: A mapping of event data fields that must match for the trigger to fire.
+  description: 必须匹配才能触发触发器的事件数据字段映射。
   required: false
   type: map
 partial_dict_match:
-  description: When `true`, only the fields listed in `event_data` need to match. Other fields in the actual event are ignored.
+  description: 当为 `true` 时，只需匹配 `event_data` 中列出的字段。实际事件中的其他字段将被忽略。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Event names and the structure of event data come from Z-Wave JS. The set of available fields depends on the event.
-- When an event includes nested fields (for example, an `args` mapping inside `event_data`), use `partial_dict_match: true` if you only want to match a subset of those fields.
-- Node events need at least one device or entity. Controller and driver events must not have any, and take a config entry instead.
+- 事件名称和事件数据的结构来自 Z-Wave JS。可用字段的集合取决于具体事件。
+- 当事件包含嵌套字段（例如 `event_data` 内的 `args` 映射）时，如果您只想匹配这些字段的子集，请使用 `partial_dict_match: true`。
+- 节点事件需要至少一个设备或实体。控制器和驱动事件则不能有，而是使用配置条目。
 
-### Available trigger data
+### 可用的触发器数据
 
-In addition to the [standard automation trigger data](/docs/automation/trigger-data/#properties-of-all-triggers), this trigger exposes the following template variables:
+除了[标准自动化触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)之外，此触发器还公开以下模板变量：
 
-- `trigger.device_id`: Device ID for the device in the device registry. Only included for `node` events.
-- `trigger.node_id`: Z-Wave node ID. Only included for `node` events.
-- `trigger.event_source`: Source of the event (`node`, `controller`, or `driver`).
-- `trigger.event`: Name of the event.
-- `trigger.event_data`: Any data included in the event.
+- `trigger.device_id`：设备注册表中该设备的设备 ID。仅对 `node` 事件提供。
+- `trigger.node_id`：Z-Wave 节点 ID。仅对 `node` 事件提供。
+- `trigger.event_source`：事件来源（`node`、`controller` 或 `driver`）。
+- `trigger.event`：事件名称。
+- `trigger.event_data`：事件中包含的任何数据。
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when a node interview fails
+### 自动化：节点访谈失败时通知
 
-This automation fires when the `interview failed` event is reported for one of the listed devices, and only when the failure is final.
+当列出的设备之一报告 `interview failed` 事件、且失败为最终失败时，此自动化会触发。
 
-- **Trigger**: Z-Wave JS event received
-  - **Device**: Garage door lock
-  - **Entities**: `lock.front_lock`, `lock.back_door`
-  - **Event source**: `node`
-  - **Event**: `interview failed`
-  - **Event data**: `args.isFinal: true` with **Partial dict match** enabled
-- **Action**: Send a notification message
+- **触发器**：收到 Z-Wave JS 事件
+  - **设备**：车库门锁
+  - **实体**：`lock.front_lock`、`lock.back_door`
+  - **事件来源**：`node`
+  - **事件**：`interview failed`
+  - **事件数据**：`args.isFinal: true`，并启用**部分字典匹配**
+- **动作**：发送通知消息
 
 {% details "YAML example for a final interview failure notification" %}
 

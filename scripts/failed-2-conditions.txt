@@ -1,0 +1,2 @@
+source/_conditions/alarm_control_panel.is_disarmed.markdown
+source/_conditions/alarm_control_panel.is_armed_vacation.markdown

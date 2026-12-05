@@ -1,5 +1,5 @@
 ---
-description: Read telemetry from Specialized Turbo e-bikes over Bluetooth Low Energy in Home Assistant.
+description: 在 Home Assistant 中通过低功耗蓝牙（Bluetooth Low Energy）读取 Specialized Turbo 电动自行车的遥测数据。
 ha_release: '2026.9'
 ha_domain: specialized_turbo
 related:
@@ -7,13 +7,13 @@ related:
     title: Bluetooth
 ---
 
-The **Specialized Turbo** {% term integration %} connects Home Assistant to [Specialized](https://www.specialized.com/) Turbo e-bikes over Bluetooth Low Energy. The integration reads battery, motor, ride, and system telemetry from the bike.
+**Specialized Turbo** {% term integration %} 集成通过低功耗蓝牙将 Home Assistant 连接到 [Specialized](https://www.specialized.com/) Turbo 电动自行车。该集成从自行车读取电池、电机、骑行和系统遥测数据。
 
-You can use this data to track battery health, record ride information, or create battery charge notifications.
+您可以使用这些数据来跟踪电池健康状况、记录骑行信息，或创建电池充电通知。
 
-## Supported devices
+## 支持的设备
 
-The integration supports Specialized Turbo bikes with these Bluetooth systems:
+该集成支持配备以下蓝牙系统的 Specialized Turbo 自行车：
 
 - TCU1
 - TCX1
@@ -21,171 +21,171 @@ The integration supports Specialized Turbo bikes with these Bluetooth systems:
 - TCX3
 - TCX4
 
-These systems are available in models from the Turbo Vado, Levo, Creo, Como, and Tero families. The integration supports legacy `TURBOHMI` advertisements, modern advertisements, and bikes that advertise only a `WSBC...` name.
+这些系统可用于 Turbo Vado、Levo、Creo、Como 和 Tero 系列的车型。该集成支持旧版 `TURBOHMI` 广播、现代广播，以及仅广播 `WSBC...` 名称的自行车。
 
-## Unsupported devices
+## 不支持的设备
 
-The integration does not support these devices:
+该集成不支持以下设备：
 
-- Specialized bikes without Bluetooth
-- Non-Turbo Specialized bikes
-- E-bikes from other manufacturers
+- 没有蓝牙的 Specialized 自行车
+- 非 Turbo 的 Specialized 自行车
+- 其他制造商的电动自行车
 
-## Prerequisites
+## 前提条件
 
-1. Turn on the bike.
-2. Make sure that Home Assistant has access to a [Bluetooth adapter](/integrations/bluetooth/).
-3. If you use an ESPHome Bluetooth proxy, enable active connections on the proxy.
-4. Disconnect the Specialized app and other Bluetooth clients from the bike.
+1. 打开自行车电源。
+2. 确保 Home Assistant 可以访问 [蓝牙适配器](/integrations/bluetooth/)。
+3. 如果您使用 ESPHome 蓝牙代理，请在代理上启用活动连接。
+4. 将 Specialized 应用和其他蓝牙客户端与自行车断开连接。
 
-An encrypted bike also requires one of these items:
+加密的自行车还需要以下其中一项：
 
-- A Specialized account that contains the bike
-- The 64-character wrapped key for the bike
+- 包含该自行车的 Specialized 账户
+- 该自行车的 64 字符封装密钥（wrapped key）
 
-Home Assistant uses your account password only during key retrieval. Home Assistant stores the wrapped bike key, but it does not store the password or account token.
+Home Assistant 仅在密钥获取期间使用您的账户密码。Home Assistant 会存储封装的自行车密钥，但不会存储密码或账户令牌。
 
 {% include integrations/config_flow.md %}
 
-The bike is usually discovered automatically. If it is not listed, add the integration from {% my integrations title="**Settings** > **Devices & services**" %}.
+自行车通常会被自动发现。如果未列出，请从 {% my integrations title="**Settings** > **Devices & services**" %} 添加该集成。
 
 {% configuration_basic %}
 Encryption key source:
-  description: "For an encrypted bike, select your Specialized account or manual wrapped-key entry."
+  description: "对于加密的自行车，选择您的 Specialized 账户或手动输入封装密钥。"
 Specialized account email:
-  description: "The email address for the Specialized account that contains the bike."
+  description: "包含该自行车的 Specialized 账户的电子邮件地址。"
 Specialized account password:
-  description: "The integration sends this password to Specialized during key retrieval. Home Assistant does not store it."
+  description: "该集成在密钥获取期间将此密码发送给 Specialized。Home Assistant 不会存储它。"
 Wrapped key:
-  description: "The 64-character wrapped key for the bike. Use this option if you do not want to use a Specialized account."
+  description: "该自行车的 64 字符封装密钥。如果您不想使用 Specialized 账户，请使用此选项。"
 {% endconfiguration_basic %}
 
-The Bluetooth backend manages bike pairing. The integration does not ask for or store a pairing PIN.
+蓝牙后端管理自行车配对。该集成不会请求或存储配对 PIN。
 
-Some bikes require confirmation in the operating system. If the Bluetooth backend cannot show this request, pair the bike in the operating system first.
+某些自行车需要在操作系统中进行确认。如果蓝牙后端无法显示此请求，请先在操作系统中配对自行车。
 
-## Reconfigure an encryption key
+## 重新配置加密密钥
 
-You can replace the stored key for an encrypted bike. Use this function after a display replacement or an invalid-key error.
+您可以替换为加密自行车存储的密钥。在更换显示屏或出现无效密钥错误后，请使用此功能。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Specialized Turbo** integration.
-3. Open the three-dot menu for the bike.
-4. Select **Reconfigure**.
-5. Select a Specialized account or manual wrapped-key entry.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Specialized Turbo** 集成。
+3. 打开自行车的三点菜单。
+4. 选择 **重新配置**。
+5. 选择 Specialized 账户或手动输入封装密钥。
 
-Home Assistant starts reauthentication when a stored key is missing, invalid, or stale.
+当存储的密钥缺失、无效或过期时，Home Assistant 会启动重新身份验证。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Specialized Turbo** integration provides 26 sensor entities.
+**Specialized Turbo** 集成提供 26 个传感器实体。
 
-#### Sensors
+#### 传感器
 
 - **Battery**
-  - **Description**: Current battery charge in percent
+  - **描述**：当前电池电量百分比
 
 - **Battery capacity**
-  - **Description**: Total battery capacity in watt-hours
+  - **描述**：电池总容量（瓦时）
 
 - **Battery remaining**
-  - **Description**: Remaining battery energy in watt-hours
+  - **描述**：剩余电池能量（瓦时）
 
 - **Battery health**
-  - **Description**: Battery health in percent
-  - **Category**: Diagnostic
+  - **描述**：电池健康状况百分比
+  - **类别**：诊断
 
 - **Battery temperature**
-  - **Description**: Battery temperature
-  - **Category**: Diagnostic
+  - **描述**：电池温度
+  - **类别**：诊断
 
 - **Charge cycles**
-  - **Description**: Total number of battery charge cycles
-  - **Category**: Diagnostic
+  - **描述**：电池充电循环总次数
+  - **类别**：诊断
 
 - **Battery voltage**
-  - **Description**: Current battery voltage
-  - **Category**: Diagnostic
+  - **描述**：当前电池电压
+  - **类别**：诊断
 
 - **Battery current**
-  - **Description**: Current battery input or output
-  - **Category**: Diagnostic
+  - **描述**：当前电池输入或输出电流
+  - **类别**：诊断
 
 - **Speed**
-  - **Description**: Current bike speed
+  - **描述**：当前自行车速度
 
 - **Rider power**
-  - **Description**: Power from the rider in watts
+  - **描述**：骑行者输出的功率（瓦）
 
 - **Motor power**
-  - **Description**: Power from the motor in watts
+  - **描述**：电机输出的功率（瓦）
 
 - **Cadence**
-  - **Description**: Pedaling cadence in revolutions per minute
+  - **描述**：踩踏节奏（每分钟转数）
 
 - **Odometer**
-  - **Description**: Total bike distance
+  - **描述**：自行车总行驶距离
 
 - **Motor temperature**
-  - **Description**: Motor temperature
-  - **Category**: Diagnostic
+  - **描述**：电机温度
+  - **类别**：诊断
 
 - **Assist level**
-  - **Description**: Current assist mode: Off, Eco, Trail, or Turbo
+  - **描述**：当前助力模式：关闭、Eco、Trail 或 Turbo
 
 - **ECO assist**
-  - **Description**: Configured assistance for Eco mode
-  - **Category**: Diagnostic
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **描述**：为 Eco 模式配置的助力
+  - **类别**：诊断
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 
 - **Trail assist**
-  - **Description**: Configured assistance for Trail mode
-  - **Category**: Diagnostic
-  - **Remarks**: Disabled by default
+  - **描述**：为 Trail 模式配置的助力
+  - **类别**：诊断
+  - **备注**：默认禁用
 
 - **Turbo assist**
-  - **Description**: Configured assistance for Turbo mode
-  - **Category**: Diagnostic
-  - **Remarks**: Disabled by default
+  - **描述**：为 Turbo 模式配置的助力
+  - **类别**：诊断
+  - **备注**：默认禁用
 
 - **Range (long)**
-  - **Description**: Estimated range for the long-range calculation
-  - **Remarks**: Disabled by default
+  - **描述**：长距离计算的预估续航里程
+  - **备注**：默认禁用
 
 - **Range (short)**
-  - **Description**: Estimated range for the short-range calculation
-  - **Remarks**: Disabled by default
+  - **描述**：短距离计算的预估续航里程
+  - **备注**：默认禁用
 
 - **Altitude**
-  - **Description**: Current altitude
-  - **Remarks**: Disabled by default
+  - **描述**：当前海拔
+  - **备注**：默认禁用
 
 - **Altitude gain**
-  - **Description**: Total altitude gain
-  - **Remarks**: Disabled by default
+  - **描述**：总爬升高度
+  - **备注**：默认禁用
 
 - **Gradient**
-  - **Description**: Current gradient in percent
-  - **Remarks**: Disabled by default
+  - **描述**：当前坡度百分比
+  - **备注**：默认禁用
 
 - **System temperature**
-  - **Description**: Temperature reported by the bike system
-  - **Category**: Diagnostic
-  - **Remarks**: Disabled by default
+  - **描述**：自行车系统报告的温度
+  - **类别**：诊断
+  - **备注**：默认禁用
 
 - **Consumption**
-  - **Description**: Energy consumption in watt-hours per kilometer
-  - **Remarks**: Disabled by default
+  - **描述**：能耗（瓦时/公里）
+  - **备注**：默认禁用
 
 - **Calories**
-  - **Description**: Total ride energy in kilocalories
-  - **Remarks**: Disabled by default
+  - **描述**：骑行总能量（千卡）
+  - **备注**：默认禁用
 
-## Automation examples
+## 自动化示例
 
-### Notify when the battery is fully charged
+### 电池充满电时通知
 
 ```yaml
 - alias: "Bike battery full"
@@ -201,7 +201,7 @@ The **Specialized Turbo** integration provides 26 sensor entities.
         message: "Your bike is fully charged."
 ```
 
-### Warn when battery health decreases
+### 电池健康状况下降时警告
 
 {% raw %}
 
@@ -226,109 +226,109 @@ The **Specialized Turbo** integration provides 26 sensor entities.
 
 {% endraw %}
 
-## Data updates
+## 数据更新
 
-The integration keeps an active Bluetooth connection while the bike is awake and in range. The bike sends telemetry changes through Bluetooth notifications.
+当自行车处于唤醒状态且在范围内时，该集成会保持活动的蓝牙连接。自行车通过蓝牙通知发送遥测数据的变化。
 
-The integration also requests telemetry periodically. This request supplies values that the bike does not send through notifications.
+该集成还会定期请求遥测数据。此请求可获取自行车不会通过通知发送的值。
 
-If the connection stops, the entities become unavailable. The integration reconnects after it receives another advertisement from the bike.
+如果连接中断，实体会变为不可用。该集成在收到自行车的另一条广播后会重新连接。
 
-## Known limitations
+## 已知限制
 
-- **Bluetooth range**: The bike must be near a Bluetooth adapter. The typical range is 5 to 10 meters.
-- **One connection at a time**: Disconnect the Specialized app before Home Assistant connects.
-- **Read-only access**: The integration cannot change assistance, tuning, or bike configuration.
-- **Sleep mode**: The bike stops Bluetooth communication when it sleeps.
-- **Encrypted setup**: Account key retrieval requires internet access during setup or reauthentication.
-- **Bluetooth proxies**: Some ESPHome proxies cannot complete operating-system pairing requests.
+- **蓝牙范围**：自行车必须靠近蓝牙适配器。典型范围为 5 到 10 米。
+- **一次只能一个连接**：在 Home Assistant 连接之前，请断开 Specialized 应用。
+- **只读访问**：该集成无法更改助力、调校或自行车配置。
+- **睡眠模式**：自行车进入睡眠时会停止蓝牙通信。
+- **加密设置**：账户密钥获取在设置或重新身份验证期间需要互联网访问。
+- **蓝牙代理**：某些 ESPHome 代理无法完成操作系统配对请求。
 
-## Move from the custom integration
+## 从自定义集成迁移
 
-The built-in integration uses the same domain and entity unique IDs as the custom integration from the Marketplace (formerly known as HACS).
+内置集成与来自 Marketplace（以前称为 HACS）的自定义集成使用相同的域名和实体唯一 ID。
 
-1. Update the custom integration to version 0.6.0 or later.
-2. Restart Home Assistant.
-3. Delete the `specialized_turbo` folder from the `custom_components` folder in your configuration folder. Do not uninstall the integration from the Marketplace, because the Marketplace only uninstalls it together with its configuration entry.
-4. Do not delete the Specialized Turbo configuration entry.
-5. Restart Home Assistant with a version that includes the Core integration.
+1. 将自定义集成更新到 0.6.0 或更高版本。
+2. 重启 Home Assistant。
+3. 从配置文件夹中的 `custom_components` 文件夹删除 `specialized_turbo` 文件夹。不要从 Marketplace 卸载该集成，因为 Marketplace 只会将其与其配置条目一起卸载。
+4. 不要删除 Specialized Turbo 配置条目。
+5. 使用包含核心集成的版本重启 Home Assistant。
 
-Home Assistant keeps the configuration entry, the encrypted bike key, and the entity registry entries.
+Home Assistant 会保留配置条目、加密的自行车密钥和实体注册表条目。
 
-The Marketplace can still list the custom integration as installed. Do not install updates for it from the Marketplace, because that installs the custom integration again and replaces the built-in integration.
+Marketplace 可能仍会将该自定义集成为已安装状态。不要从 Marketplace 为其安装更新，因为那会重新安装自定义集成并替换内置集成。
 
-## Privacy
+## 隐私
 
-The integration can contact Specialized during encrypted bike setup. This request retrieves the wrapped key for the selected bike.
+在加密自行车设置期间，该集成可能会联系 Specialized。此请求会为所选自行车获取封装密钥。
 
-Home Assistant does not store the Specialized account password or account token.
+Home Assistant 不会存储 Specialized 账户密码或账户令牌。
 
-## Troubleshooting
+## 故障排除
 
-### The bike is not discovered
+### 未发现自行车
 
-#### Symptom: The bike is not listed during setup
+#### 症状：设置期间未列出自行车
 
-The bike can be asleep, out of range, or unavailable to the Bluetooth adapter.
+自行车可能处于睡眠状态、超出范围，或对蓝牙适配器不可用。
 
-##### Resolution
+##### 解决方法
 
-1. Turn on the bike.
-2. Move the bike near the Bluetooth adapter.
-3. Make sure that the Bluetooth integration is available.
-4. If you use an ESPHome proxy, make sure that active connections are enabled.
+1. 打开自行车电源。
+2. 将自行车移近蓝牙适配器。
+3. 确保蓝牙集成可用。
+4. 如果您使用 ESPHome 代理，请确保已启用活动连接。
 
-Older bikes can advertise only a `WSBC...` name. The integration supports this name and selects the protocol after connection.
+较旧的自行车可能仅广播 `WSBC...` 名称。该集成支持此名称，并在连接后选择协议。
 
-### The bike does not connect
+### 自行车无法连接
 
-#### Symptom: Setup reports that the bike connection cannot complete
+#### 症状：设置报告无法完成自行车连接
 
-Another Bluetooth client can hold the connection. The Bluetooth backend can also require operating-system pairing.
+另一个蓝牙客户端可能占用了连接。蓝牙后端也可能需要操作系统配对。
 
-##### Resolution
+##### 解决方法
 
-1. Disconnect the Specialized app from the bike.
-2. Remove an old bike pairing from the operating system.
-3. Pair the bike in the operating system.
-4. Start the Home Assistant setup again.
+1. 将 Specialized 应用与自行车断开连接。
+2. 从操作系统中移除旧的自行车配对。
+3. 在操作系统中配对自行车。
+4. 再次启动 Home Assistant 设置。
 
-If you use an ESPHome proxy, complete the first pairing through a local Bluetooth adapter when possible.
+如果您使用 ESPHome 代理，请尽可能通过本地蓝牙适配器完成首次配对。
 
-### Sensor entities are unavailable
+### 传感器实体不可用
 
-#### Symptom: All bike sensor entities show **Unavailable**
+#### 症状：所有自行车传感器实体显示 **不可用**
 
-The bike is asleep, out of range, or disconnected from Home Assistant.
+自行车可能处于睡眠状态、超出范围，或与 Home Assistant 断开连接。
 
-##### Resolution
+##### 解决方法
 
-1. Wake the bike.
-2. Move the bike near the Bluetooth adapter.
-3. Disconnect other Bluetooth clients.
-4. Reload the integration from **Settings** > **Devices & services**.
+1. 唤醒自行车。
+2. 将自行车移近蓝牙适配器。
+3. 断开其他蓝牙客户端。
+4. 从 **Settings** > **Devices & services** 重新加载该集成。
 
-### The encryption key is unavailable
+### 加密密钥不可用
 
-#### Symptom: Setup cannot retrieve or use the bike key
+#### 症状：设置无法获取或使用自行车密钥
 
-The account credentials can be incorrect. The Specialized service can also be unavailable.
+账户凭据可能不正确。Specialized 服务也可能不可用。
 
-##### Resolution
+##### 解决方法
 
-1. Make sure that Home Assistant has internet access.
-2. Make sure that the bike is present in the Specialized account.
-3. Enter the account credentials again.
-4. If account retrieval fails, enter the wrapped key manually.
+1. 确保 Home Assistant 可以访问互联网。
+2. 确保自行车存在于 Specialized 账户中。
+3. 重新输入账户凭据。
+4. 如果账户获取失败，请手动输入封装密钥。
 
-### More than one `WSBC...` device is listed
+### 列出了多个 `WSBC...` 设备
 
-Some bikes expose more than one Bluetooth endpoint. Select the endpoint that is present, has a current signal, and accepts pairing.
+某些自行车会暴露多个蓝牙端点。选择当前存在、信号较新且接受配对的端点。
 
-An endpoint with a signal strength of `-127` can be stale or unavailable.
+信号强度为 `-127` 的端点可能已过期或不可用。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

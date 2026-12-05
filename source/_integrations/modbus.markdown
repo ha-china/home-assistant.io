@@ -1,175 +1,175 @@
 ---
-description: Instructions on how to manually register Modbus entities and platforms.
+description: 关于如何手动注册 Modbus 实体和平台的说明。
 ha_release: pre 0.7
 ha_domain: modbus
 related:
   - docs: /connectivity/modbus/
-    title: About Modbus
+    title: 关于 Modbus
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Modbus** {% term integration %} connects Home Assistant to devices that have a Modbus interface. Many integrations for these devices use the Modbus integration to connect, so you usually don't set it up yourself.
+**Modbus** {% term integration %} 集成将 Home Assistant 连接到具有 Modbus 接口的设备。许多针对这些设备的集成都会使用 Modbus 集成进行连接，因此您通常无需自行设置。
 
-This page documents the **Modbus** integration. To learn more about Modbus, refer to [Modbus](/connectivity/modbus/).
+本页面介绍 **Modbus** 集成。要了解更多关于 Modbus 的信息，请参阅 [Modbus](/connectivity/modbus/)。
 
-If no integration supports your device, you can still get to its data by manually configuring the Modbus registers in YAML. For the steps, refer to [Setting up a Modbus hub in YAML](#setting-up-a-modbus-hub-in-yaml).
+如果没有集成支持您的设备，您仍然可以通过在 YAML 中手动配置 Modbus 寄存器来获取其数据。具体步骤请参阅[在 YAML 中设置 Modbus 集线器](#setting-up-a-modbus-hub-in-yaml)。
 
-## Setting up a Modbus hub in YAML
+## 在 YAML 中设置 Modbus 集线器
 
-Use a Modbus hub in YAML only if no integration supports your device. You then configure the Modbus registers of your device yourself.
+仅在没有集成支持您的设备时才使用 YAML 中的 Modbus 集线器。此时您需要自行配置设备的 Modbus 寄存器。
 
-Prerequisites:
+前提条件：
 
-- You have administrator rights.
-- You can edit your {% term "`configuration.yaml`" %} file.
-- You have a device with a Modbus interface, and its Modbus documentation with the addresses of the values you want to use.
-  - For the terms, such as register types and addresses, refer to [Modbus terms used in YAML](#modbus-terms-used-in-yaml).
-- Home Assistant can reach the Modbus interface of the device in one of these ways:
-  - Over the network (Modbus TCP or Modbus UDP): the device, or a Modbus gateway that translates to Modbus TCP or UDP, is on your network.
-  - Over a serial connection (Modbus RTU): the RS-485 wires of the device are connected to one of these, but not to an ESPHome serial proxy:
-    - A [USB-to-RS-485 adapter](/connectivity/serial/#usb-to-serial-adapter) that is connected to your Home Assistant system.
-    - A [serial device server](/connectivity/serial/#serial-device-server) on your network.
+- 您拥有管理员权限。
+- 您可以编辑 {% term "`configuration.yaml`" %} 文件。
+- 您拥有一台具有 Modbus 接口的设备，以及包含您要使用的值地址的 Modbus 文档。
+  - 有关寄存器类型和地址等术语，请参阅 [YAML 中使用的 Modbus 术语](#modbus-terms-used-in-yaml)。
+- Home Assistant 可以通过以下方式之一访问设备的 Modbus 接口：
+  - 通过网络（Modbus TCP 或 Modbus UDP）：设备，或转换为 Modbus TCP 或 UDP 的 Modbus 网关，位于您的网络中。
+  - 通过串行连接（Modbus RTU）：设备的 RS-485 线缆连接到以下设备之一，但不能连接到 ESPHome 串行代理：
+    - 连接到您的 Home Assistant 系统的 [USB 转 RS-485 适配器](/connectivity/serial/#usb-to-serial-adapter)。
+    - 您网络中的[串行设备服务器](/connectivity/serial/#serial-device-server)。
 
-1. If needed, turn on the Modbus interface of your device.
-2. In your {% term "`configuration.yaml`" %} file, add a Modbus hub for the connection to your device.
-   - For the options, refer to [Configuring Modbus communication](#configuring-modbus-communication).
-   - For a serial device server, use `type: rtuovertcp`. Set the baud rate on the serial device server itself. For details, refer to [Configuring a Modbus RTU over TCP connection](#configuring-a-modbus-rtu-over-tcp-connection).
-3. Under the hub, add an entity for each value you want to read or control. Set `address` to where the device stores the value.
-   - For the options, refer to [Configuring Modbus entities](#configuring-modbus-entities).
-4. Restart Home Assistant.
-   - Result: The entities of your device appear in Home Assistant.
-5. Optional: To check the connection, go to {% my config_modbus title="**Settings** > **Connectivity** > **Modbus**" %}.
-   - For details, refer to [Viewing your Modbus connections](/connectivity/modbus/#viewing-your-modbus-connections).
+1. 如有需要，请打开设备的 Modbus 接口。
+2. 在您的 {% term "`configuration.yaml`" %} 文件中，为与设备的连接添加一个 Modbus 集线器。
+   - 有关选项，请参阅[配置 Modbus 通信](#configuring-modbus-communication)。
+   - 对于串行设备服务器，请使用 `type: rtuovertcp`。在串行设备服务器本身上设置波特率。详情请参阅[配置 Modbus RTU over TCP 连接](#configuring-a-modbus-rtu-over-tcp-connection)。
+3. 在集线器下，为每个您要读取或控制的值添加一个实体。将 `address` 设置为设备存储该值的位置。
+   - 有关选项，请参阅[配置 Modbus 实体](#configuring-modbus-entities)。
+4. 重启 Home Assistant。
+   - 结果：您设备的实体将出现在 Home Assistant 中。
+5. 可选：要检查连接，请前往 {% my config_modbus title="**Settings** > **Connectivity** > **Modbus**" %}。
+   - 详情请参阅[查看您的 Modbus 连接](/connectivity/modbus/#viewing-your-modbus-connections)。
 
-## Modbus YAML reference
+## Modbus YAML 参考
 
-Use these options when you set up a Modbus hub in YAML. For the steps, refer to [Setting up a Modbus hub in YAML](#setting-up-a-modbus-hub-in-yaml).
+在 YAML 中设置 Modbus 集线器时使用这些选项。具体步骤请参阅[在 YAML 中设置 Modbus 集线器](#setting-up-a-modbus-hub-in-yaml)。
 
-### Modbus terms used in YAML
+### YAML 中使用的 Modbus 术语
 
-When you set up a Modbus hub in YAML, you also need the following terms. For general terms, such as a Modbus gateway or the unit ID, refer to [Modbus terminology](/connectivity/modbus/#modbus-terminology).
+在 YAML 中设置 Modbus 集线器时，您还需要以下术语。有关一般术语（如 Modbus 网关或单元 ID），请参阅 [Modbus 术语](/connectivity/modbus/#modbus-terminology)。
 
-#### Modbus hub
+#### Modbus 集线器
 
-A connection that you configure in YAML, under `modbus:`. A Modbus hub keeps a connection of its own, even if an integration uses the same device.
+您在 YAML 中 `modbus:` 下配置的连接。Modbus 集线器保持自己的连接，即使某个集成使用相同的设备。
 
-#### Connection type
+#### 连接类型
 
-The `type` of a Modbus hub sets how Home Assistant reaches the device:
+Modbus 集线器的 `type` 设置 Home Assistant 访问设备的方式：
 
-- `tcp`: [Modbus TCP](/connectivity/modbus/#modbus-tcp), to a device with a network interface, or to a [Modbus gateway](/connectivity/modbus/#modbus-gateway) that translates.
-- `rtuovertcp`: [Modbus RTU over TCP](/connectivity/modbus/#modbus-rtu-over-tcp), to a [serial device server](/connectivity/modbus/#serial-device-server), or to a Modbus gateway in transparent mode.
-- `udp`: [Modbus UDP](#modbus-udp).
-- `serial`: [Modbus RTU](/connectivity/modbus/#modbus-rtu) or [Modbus ASCII](#modbus-ascii), over a serial port, such as a [USB-to-RS-485 adapter](/connectivity/modbus/#usb-to-rs-485-adapter).
+- `tcp`：[Modbus TCP](/connectivity/modbus/#modbus-tcp)，用于具有网络接口的设备，或用于进行转换的 [Modbus 网关](/connectivity/modbus/#modbus-gateway)。
+- `rtuovertcp`：[Modbus RTU over TCP](/connectivity/modbus/#modbus-rtu-over-tcp)，用于[串行设备服务器](/connectivity/modbus/#serial-device-server)，或用于透明模式的 Modbus 网关。
+- `udp`：[Modbus UDP](#modbus-udp)。
+- `serial`：[Modbus RTU](/connectivity/modbus/#modbus-rtu) 或 [Modbus ASCII](#modbus-ascii)，通过串行端口，例如 [USB 转 RS-485 适配器](/connectivity/modbus/#usb-to-rs-485-adapter)。
 
 #### Modbus <abbr title="American Standard Code for Information Interchange">ASCII</abbr>
 
-Modbus over a serial connection, with the data sent as text characters. Only a few devices use it. With `type: serial`, set `method: ascii`. For Modbus RTU, use `method: rtu`.
+通过串行连接的 Modbus，数据以文本字符形式发送。只有少数设备使用它。使用 `type: serial` 时，设置 `method: ascii`。对于 Modbus RTU，请使用 `method: rtu`。
 
 #### Modbus <abbr title="User Datagram Protocol">UDP</abbr>
 
-Modbus over your network, with UDP instead of TCP. It's rarely used. Set `type: udp`.
+通过您的网络使用 UDP 而非 TCP 的 Modbus。它很少被使用。设置 `type: udp`。
 
-#### Device address
+#### 设备地址
 
-The [unit ID](/connectivity/modbus/#unit-id) of the device, set with `device_address` on each entity. Most devices use `1`. Older configurations use `slave`, which works the same.
+设备的[单元 ID](/connectivity/modbus/#unit-id)，通过每个实体上的 `device_address` 设置。大多数设备使用 `1`。较旧的配置使用 `slave`，其作用相同。
 
-#### Register
+#### 寄存器
 
-A place in the device that stores one value of 16 bits. Values that need more space, such as a 32-bit number, use several registers in a row.
+设备中存储一个 16 位值的位置。需要更多空间的值（例如 32 位数字）会连续使用多个寄存器。
 
-Modbus defines four types of data: coils, discrete inputs, input registers, and holding registers. A device only uses the types it needs.
+Modbus 定义了四种数据类型：线圈、离散输入、输入寄存器和保持寄存器。设备只使用它需要的类型。
 
-#### Coil
+#### 线圈
 
-A single bit that you can read and write, for example, to turn a relay on or off. In YAML, it's `coil`.
+一个可以读写的单个位，例如用于打开或关闭继电器。在 YAML 中为 `coil`。
 
-#### Discrete input
+#### 离散输入
 
-A single bit that you can only read, for example, the state of a contact. In YAML, it's `discrete_input`.
+一个只能读取的单个位，例如触点的状态。在 YAML 中为 `discrete_input`。
 
-#### Input register
+#### 输入寄存器
 
-A register that you can only read, for example, a measured value. In YAML, it's `input`.
+一个只能读取的寄存器，例如测量值。在 YAML 中为 `input`。
 
-#### Holding register
+#### 保持寄存器
 
-A register that you can read and write, for example, a setting. In YAML, it's `holding`.
+一个可以读写的寄存器，例如设置值。在 YAML 中为 `holding`。
 
-#### Register address
+#### 寄存器地址
 
-The position of a coil, discrete input, or register in the device. Home Assistant counts addresses from `0`.
+线圈、离散输入或寄存器在设备中的位置。Home Assistant 从 `0` 开始计算地址。
 
-Some manuals count from `1`, or add the type of data in front, such as `40001` for the first holding register. In that case, the address in Home Assistant is `0`.
+有些手册从 `1` 开始计数，或者在前面加上数据类型，例如第一个保持寄存器为 `40001`。在这种情况下，Home Assistant 中的地址为 `0`。
 
-### Configuring Modbus communication
+### 配置 Modbus 通信
 
-Configure the Modbus communication with your Modbus devices. This general setup is needed to access the device.
+配置与您的 Modbus 设备的 Modbus 通信。访问设备需要此通用设置。
 
-The Modbus integration allows you to use multiple connections, each with multiple entities.
+Modbus 集成允许您使用多个连接，每个连接可以有多个实体。
 
-The Modbus integration provides several parameters to help communicate with "difficult" devices. These parameters are independent of the type of communication.
+Modbus 集成提供了多个参数，以帮助与“难以通信”的设备进行通信。这些参数与通信类型无关。
 
-To enable this integration, add it to your {% term "`configuration.yaml`" %} file.
+要启用此集成，请将其添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 {% configuration %}
 delay:
-  description: "Time to delay sending messages in seconds after connecting.
-  Some Modbus devices need a delay of typically 1-2 seconds after connection is established to prepare the communication.
-  If a device does not respond to messages after connecting, then try this parameter.
-  The delay only affects the first message."
+  description: "连接后延迟发送消息的时间（秒）。
+  一些 Modbus 设备在建立连接后通常需要 1-2 秒的延迟来准备通信。
+  如果设备在连接后不响应消息，请尝试此参数。
+  该延迟仅影响第一条消息。"
   required: false
   default: 0
   type: integer
 message_wait_milliseconds:
-  description: "Time to wait in milliseconds between requests."
+  description: "请求之间等待的时间（毫秒）。"
   required: false
-  default: 30 for serial connection, 0 for all other connections.
+  default: 串行连接为 30，其他所有连接为 0。
   type: integer
 name:
-  description: "Name of this hub. Must be unique."
+  description: "此集线器的名称。必须唯一。"
   required: true
   type: string
 timeout:
-  description: "Timeout while waiting for a response in seconds."
+  description: "等待响应的超时时间（秒）。"
   required: false
   default: 3
   type: integer
 type:
-  description: "Type of connection."
+  description: "连接类型。"
   required: true
   type: list
   keys:
     tcp:
-      description: "Modbus TCP, for devices with a Modbus TCP interface, or for a Modbus gateway on your network."
+      description: "Modbus TCP，用于具有 Modbus TCP 接口的设备，或用于您网络中的 Modbus 网关。"
     udp:
-      description: "Modbus UDP, over the network. Rarely used."
+      description: "Modbus UDP，通过网络。很少使用。"
     rtuovertcp:
-      description: "Modbus RTU over TCP, for a serial device server, or a Modbus gateway in transparent mode."
+      description: "Modbus RTU over TCP，用于串行设备服务器，或透明模式的 Modbus 网关。"
     serial:
-      description: "Serial connection (Modbus RTU or Modbus ASCII), for a serial port or a USB-to-RS-485 adapter."
+      description: "串行连接（Modbus RTU 或 Modbus ASCII），用于串行端口或 USB 转 RS-485 适配器。"
 
 {% endconfiguration %}
 
-### Configuring a Modbus TCP connection
+### 配置 Modbus TCP 连接
 
-`type: tcp` is required. Use it for devices with a Modbus TCP interface, and for Modbus gateways that translate to Modbus TCP.
+需要 `type: tcp`。用于具有 Modbus TCP 接口的设备，以及转换为 Modbus TCP 的 Modbus 网关。
 
 {% configuration %}
 host:
-  description: "IP address or name of your Modbus device, for example, `192.168.1.1`."
+  description: "您的 Modbus 设备的 IP 地址或名称，例如 `192.168.1.1`。"
   required: true
   type: string
 port:
-  description: "Network port for the communication."
+  description: "用于通信的网络端口。"
   required: true
   type: integer
 
 {% endconfiguration %}
 
-#### Example: Typical Modbus TCP configuration
+#### 示例：典型的 Modbus TCP 配置
 
 ```yaml
 # Example YAML: typical Modbus TCP connection
@@ -180,7 +180,7 @@ modbus:
     port: 502
 ```
 
-#### Example: Full Modbus TCP configuration
+#### 示例：完整的 Modbus TCP 配置
 
 ```yaml
 # Example YAML: full Modbus TCP connection
@@ -195,23 +195,23 @@ modbus:
     timeout: 5
 ```
 
-### Configuring a Modbus RTU over TCP connection
+### 配置 Modbus RTU over TCP 连接
 
-`type: rtuovertcp` is required. Use it for a serial device server, or for a Modbus gateway in transparent mode. Both pass Modbus RTU unchanged between your network and one or more serial connections.
+需要 `type: rtuovertcp`。用于串行设备服务器，或透明模式的 Modbus 网关。两者都在您的网络与一个或多个串行连接之间原样传递 Modbus RTU。
 
 {% configuration %}
 host:
-  description: "IP address or name of your Modbus device, for example, `192.168.1.1`."
+  description: "您的 Modbus 设备的 IP 地址或名称，例如 `192.168.1.1`。"
   required: true
   type: string
 port:
-  description: "Network port for the communication."
+  description: "用于通信的网络端口。"
   required: true
   type: integer
 
 {% endconfiguration %}
 
-#### Example: Typical Modbus RTU over TCP configuration
+#### 示例：典型的 Modbus RTU over TCP 配置
 
 ```yaml
 # Example YAML: typical Modbus RTU over TCP connection
@@ -222,7 +222,7 @@ modbus:
     port: 502
 ```
 
-#### Example: Full Modbus RTU over TCP configuration
+#### 示例：完整的 Modbus RTU over TCP 配置
 
 ```yaml
 # Example YAML: full Modbus RTU over TCP connection
@@ -237,23 +237,23 @@ modbus:
     timeout: 5
 ```
 
-### Configuring a Modbus UDP connection
+### 配置 Modbus UDP 连接
 
-`type: udp` is required. This is rarely used, and only for very special configurations.
+需要 `type: udp`。这很少使用，仅用于非常特殊的配置。
 
 {% configuration %}
 host:
-  description: "IP address or name of your Modbus device, for example, `192.168.1.1`."
+  description: "您的 Modbus 设备的 IP 地址或名称，例如 `192.168.1.1`。"
   required: true
   type: string
 port:
-  description: "Network port for the communication."
+  description: "用于通信的网络端口。"
   required: true
   type: integer
 
 {% endconfiguration %}
 
-#### Example: Typical Modbus UDP configuration
+#### 示例：典型的 Modbus UDP 配置
 
 ```yaml
 # Example YAML: typical Modbus UDP connection
@@ -264,7 +264,7 @@ modbus:
     port: 502
 ```
 
-#### Example: Full Modbus UDP configuration
+#### 示例：完整的 Modbus UDP 配置
 
 ```yaml
 # Example YAML: full Modbus UDP connection
@@ -279,67 +279,67 @@ modbus:
     timeout: 5
 ```
 
-### Configuring a serial connection
+### 配置串行连接
 
-`type: serial` is required. Use it for devices with an RS-485 interface.
+需要 `type: serial`。用于具有 RS-485 接口的设备。
 
-The device is typically connected through a USB-to-RS-485 adapter, or through an RS-232-to-RS-485 adapter on a serial port.
+设备通常通过 USB 转 RS-485 适配器连接，或通过串行端口上的 RS-232 转 RS-485 适配器连接。
 
 {% configuration %}
 baudrate:
-  description: "Speed of the serial connection, higher speed gives better performance."
+  description: "串行连接的速度，速度越快性能越好。"
   required: true
   type: integer
 bytesize:
-  description: "Data size in bits of each byte."
+  description: "每个字节的数据位数。"
   required: true
   type: list
   keys:
     "5":
-      description: "5 bit for data, rarely used."
+      description: "5 位数据，很少使用。"
     "6":
-      description: "6 bit for data, rarely used."
+      description: "6 位数据，很少使用。"
     "7":
-      description: "7 bit for data, used for very old devices."
+      description: "7 位数据，用于非常老旧的设备。"
     "8":
-      description: "8 bit for data, standard."
+      description: "8 位数据，标准。"
 method:
-  description: "The Modbus variant that the device uses on the serial connection."
+  description: "设备在串行连接上使用的 Modbus 变体。"
   required: true
   type: list
   keys:
     rtu:
-      description: "Modbus RTU: binary data, preceded by the unit ID and followed by a checksum. Standard."
+      description: "Modbus RTU：二进制数据，前面是单元 ID，后面是校验和。标准。"
     ascii:
-      description: "Modbus ASCII: data as text characters, preceded by the unit ID and followed by a checksum. Only a few devices use it."
+      description: "Modbus ASCII：以文本字符形式的数据，前面是单元 ID，后面是校验和。只有少数设备使用它。"
 parity:
-  description: "Parity of the data bytes."
+  description: "数据字节的奇偶校验。"
   required: true
   type: list
   keys:
     E:
-      description: "Even parity bit."
+      description: "偶校验位。"
     O:
-      description: "Odd parity bit."
+      description: "奇校验位。"
     N:
-      description: "No parity bit, standard."
+      description: "无校验位，标准。"
 port:
-  description: "Serial port or USB device where your Modbus device is connected to your Home Assistant host."
+  description: "您的 Modbus 设备连接到 Home Assistant 主机的串行端口或 USB 设备。"
   required: true
   type: string
 stopbits:
-  description: "Stopbits of the data bytes."
+  description: "数据字节的停止位。"
   required: true
   type: list
   keys:
     '1':
-      description: "1 stop bit."
+      description: "1 个停止位。"
     '2':
-      description: "2 stop bits, standard."
+      description: "2 个停止位，标准。"
 
 {% endconfiguration %}
 
-#### Example: Typical serial configuration
+#### 示例：典型的串行配置
 
 ```yaml
 # Example YAML: typical serial connection
@@ -354,7 +354,7 @@ modbus:
     stopbits: 1
 ```
 
-#### Example: Full serial configuration
+#### 示例：完整的串行配置
 
 ```yaml
 # Example YAML: full serial connection
@@ -374,9 +374,9 @@ modbus:
 ```
 
 
-### Configuring multiple connections
+### 配置多个连接
 
-Multiple connections can freely mix different communications:
+多个连接可以自由混合不同的通信方式：
 
 ```yaml
 # Example YAML: multiple Modbus TCP connections
@@ -411,53 +411,53 @@ modbus:
     stopbits: 1
 ```
 
-### Configuring Modbus entities
+### 配置 Modbus 实体
 
-Modbus entities are grouped below each Modbus hub.
+Modbus 实体分组在每个 Modbus 集线器之下。
 
-Each Modbus hub must have at least 1 entity. Otherwise, Home Assistant doesn't load that hub, and shows a repair in {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+每个 Modbus 集线器必须至少有 1 个实体。否则，Home Assistant 不会加载该集线器，并在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中显示修复提示。
 
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
-All Modbus entities have the following parameters:
+所有 Modbus 实体都具有以下参数：
 
 {% configuration %}
 address:
-  description: "Address (0-based) of the coil or register. You can also enter it in hexadecimal, for example, `0x789A`."
+  description: "线圈或寄存器的地址（从 0 开始）。您也可以以十六进制输入，例如 `0x789A`。"
   required: true
   type: integer
 name:
-  description: "Name of the entity which must be unique within the entity type."
+  description: "实体的名称，在该实体类型内必须唯一。"
   required: true
   type: string
 scan_interval:
-  description: "Update interval in seconds.
-  scan_interval = 0 for no polling.
-  Entities are read shortly after startup and then according to scan_interval.
-  When Home Assistant restarts, the last known value is restored."
+  description: "更新间隔（秒）。
+  scan_interval = 0 表示不轮询。
+  实体在启动后不久读取一次，然后按照 scan_interval 读取。
+  当 Home Assistant 重启时，会恢复最后已知的值。"
   required: false
   type: integer
   default: 15
 slave:
-  description: "Identical to `device_address`"
+  description: "与 `device_address` 相同"
   required: false
   type: integer
   default: 1
 device_address:
-  description: "Unit ID of the device. Use it to address several devices on an RS-485 bus, or devices behind a Modbus gateway. On these connections, `0` is the broadcast address."
+  description: "设备的单元 ID。用于在 RS-485 总线上寻址多个设备，或寻址 Modbus 网关后面的设备。在这些连接上，`0` 是广播地址。"
   required: false
   type: integer
   default: 1
 unique_id:
-  description: "ID that uniquely identifies this entity.
-  With `virtual_count`, the additional entities get this unique ID with a number added, for example, `my_unique_id_1`.
-  If two entities have the same unique ID, Home Assistant will raise an exception."
+  description: "唯一标识此实体的 ID。
+  使用 `virtual_count` 时，附加的实体将获得此唯一 ID 并附加一个数字，例如 `my_unique_id_1`。
+  如果两个实体具有相同的唯一 ID，Home Assistant 将抛出异常。"
   required: false
   type: string
 
 {% endconfiguration %}
 
-#### Example: Entities grouping
+#### 示例：实体分组
 
 ```yaml
 # Example YAML: entities grouping
@@ -489,59 +489,59 @@ modbus:
         address: 700
 ```
 
-The different types of entities are detailed in the following.
+下面详细介绍不同类型的实体。
 
-### Configuring binary sensor entities
+### 配置二进制传感器实体
 
-The Modbus binary sensor allows you to gather data from coils which as per standard have state ON/OFF.
+Modbus 二进制传感器允许您从线圈收集数据，按照标准，线圈具有 ON/OFF 状态。
 
-Normally, a register contains 16 coils, giving different addresses depending on the request used.
+通常，一个寄存器包含 16 个线圈，根据使用的请求不同会产生不同的地址。
 
 ```yaml
 Register 512: Coil 1 - 16
 Register 513: Coil 17 - 32
 ```
 
-`input_type: coils` would use addresses from 1 through 32, while `input_type: input` would use addresses 512 and 513.
-For that reason, many devices (especially older ones) do not share the coil address space with the register address space,
-and this `input` would read from a different address space than `coil`. The problem is present in devices with
-shared address space and are a frequent cause of problems when configuring entities.
+`input_type: coils` 将使用从 1 到 32 的地址，而 `input_type: input` 将使用地址 512 和 513。
+因此，许多设备（尤其是较旧的设备）不与寄存器地址空间共享线圈地址空间，
+此时此 `input` 将从与 `coil` 不同的地址空间读取。这个问题存在于共享地址空间的设备中，
+是配置实体时常见的问题原因。
 
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 binary_sensors:
-  description: "A list of all binary sensors configured for this connection."
+  description: "为此连接配置的所有二进制传感器的列表。"
   required: false
   type: map
   keys:
     device_class:
-      description: "The [type/class](/integrations/binary_sensor/#device-class) to be used for the UI."
+      description: "用于 UI 的[类型/类别](/integrations/binary_sensor/#device-class)。"
       required: false
       type: string
     input_type:
-      description: "Type of request `discrete_input`, `coil`, `holding` or `input`"
+      description: "请求类型：`discrete_input`、`coil`、`holding` 或 `input`"
       required: false
       default: coil
       type: string
     slave_count:
-      description: "Identical to `virtual_count`."
+      description: "与 `virtual_count` 相同。"
       required: false
       type: integer
     virtual_count:
-      description: "Creates this binary sensor plus this number of additional binary sensors.
-      Addresses are automatically incremented.
-      The parameter simplifies configuration and provides a much better performance by not using count+1 requests but a single request."
+      description: "创建此二进制传感器以及此数量的附加二进制传感器。
+      地址会自动递增。
+      该参数简化了配置，并通过不使用 count+1 个请求而是单个请求来提供更好的性能。"
       required: false
       type: integer
     unique_id:
-      description: "ID that uniquely identifies the entity. The additional binary sensors get this unique ID with a number added, for example, `my_unique_id_1`. If two sensors have the same unique ID, Home Assistant will raise an exception."
+      description: "唯一标识实体的 ID。附加的二进制传感器将获得此唯一 ID 并附加一个数字，例如 `my_unique_id_1`。如果两个传感器具有相同的唯一 ID，Home Assistant 将抛出异常。"
       required: false
       type: string
 
 {% endconfiguration %}
 
-#### Example: Typical binary sensor configuration
+#### 示例：典型的二进制传感器配置
 
 ```yaml
 # Example YAML: typical binary_sensor
@@ -556,7 +556,7 @@ modbus:
         slave: 1
 ```
 
-#### Example: Full binary sensor configuration
+#### 示例：完整的二进制传感器配置
 
 ```yaml
 # Example YAML: binary_sensor with all options
@@ -576,7 +576,7 @@ modbus:
         unique_id: my_relay
 ```
 
-#### Example: Multiple identical binary sensor configuration
+#### 示例：多个相同二进制传感器的配置
 
 ```yaml
 # Example of 10 identical binary_sensor
@@ -593,396 +593,394 @@ modbus:
         unique_id: my_relay
 ```
 
-This configuration will poll coil addresses 100 to 110 every 15 seconds and update the binary_sensors: `my_relay`
-and `my_relay_1` to `my_relay_10`.
+此配置将每 15 秒轮询线圈地址 100 到 110，并更新二进制传感器：`my_relay`
+以及 `my_relay_1` 到 `my_relay_10`。
 
-The additional binary sensors get the same configuration as the first one, such as `device_class`.
+附加的二进制传感器将获得与第一个相同的配置，例如 `device_class`。
 
-### Configuring climate entities
+### 配置 climate 实体
+Modbus 恒温器（climate）平台允许您监控恒温器或加热器，并设置目标温度、HVAC 动作、HVAC 模式、摆风模式和风扇状态。
 
-The Modbus climate platform allows you to monitor a thermostat or heaters as well as set a target temperature, HVAC action, HVAC mode, swing mode, and fan state.
-
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 climates:
-  description: "A list of all climate entities in this Modbus hub."
+  description: "此 Modbus 集线器中所有恒温器（climate）实体的列表。"
   required: false
   type: map
   keys:
     temperature_unit:
-      description: "Temperature unit: C or F."
+      description: "温度单位：C 或 F。"
       required: false
       default: C
       type: list
       keys:
         C:
-          description: "Celsius"
+          description: "摄氏度"
         F:
-          description: "Fahrenheit"
+          description: "华氏度"
     precision:
-      description: "Number of valid decimals for temperature."
+      description: "温度的有效小数位数。"
       required: false
       type: integer
       default: 0
     temp_step:
-      description: "Step size target temperature."
+      description: "目标温度的步长。"
       required: false
       type: float
       default: 0.5
     max_temp:
-      description: "Maximum setpoint for target temperature."
+      description: "目标温度的最大设定值。"
       required: false
       type: integer
       default: 35
     min_temp:
-      description: "Minimum setpoint for target temperature."
+      description: "目标温度的最小设定值。"
       required: false
       type: integer
       default: 5
     count:
-      description: "Number of registers to read to fetch the current temperature.
-      **only valid for `data_type: custom` and `data_type: string`**, for other data types count is automatically calculated."
+      description: "读取当前温度所需的寄存器数量。
+      **仅对 `data_type: custom` 和 `data_type: string` 有效**，其他数据类型的 count 会自动计算。"
       required: false
       type: integer
     data_type:
-      description: "Response representation when reading the current temperature register(s)."
+      description: "读取当前温度寄存器时响应的表示形式。"
       required: false
       default: int16
       type: list
       keys:
         custom:
-          description: "user defined format, `structure:` and `count:` must be configured."
+          description: "用户自定义格式，必须配置 `structure:` 和 `count:`。"
         float16:
-          description: "16 bit signed float (1 register holds 1 value)."
+          description: "16 位有符号浮点数（1 个寄存器保存 1 个值）。"
         float32:
-          description: "32 bit signed float (2 registers holds 1 value)."
+          description: "32 位有符号浮点数（2 个寄存器保存 1 个值）。"
         float64:
-          description: "64 bit signed float (4 register holds 1 value)."
+          description: "64 位有符号浮点数（4 个寄存器保存 1 个值）。"
         int:
-          description: "**DEPRECATED** is silently converted to `int16`"
+          description: "**已弃用** 会被静默转换为 `int16`"
         int16:
-          description: "16 bit signed integer (1 register holds 1 value)."
+          description: "16 位有符号整数（1 个寄存器保存 1 个值）。"
         int32:
-          description: "32 bit signed integer (2 registers holds 1 value)."
+          description: "32 位有符号整数（2 个寄存器保存 1 个值）。"
         int64:
-          description: "64 bit signed integer (4 registers holds 1 value)."
+          description: "64 位有符号整数（4 个寄存器保存 1 个值）。"
         string:
-          description: "set of 8 bit characters, `count:` must be configured."
+          description: "8 位字符集合，必须配置 `count:`。"
         uint:
-          description: "**DEPRECATED** is silently converted to `uint16`"
+          description: "**已弃用** 会被静默转换为 `uint16`"
         uint16:
-          description: "16 bit unsigned integer (1 register holds 1 value)."
+          description: "16 位无符号整数（1 个寄存器保存 1 个值）。"
         uint32:
-          description: "32 bit unsigned integer (2 registers holds 1 value)."
+          description: "32 位无符号整数（2 个寄存器保存 1 个值）。"
         uint64:
-          description: "64 bit unsigned integer (4 registers holds 1 value)."
+          description: "64 位无符号整数（4 个寄存器保存 1 个值）。"
     input_type:
-      description: Modbus register type for current temperature.
+      description: "当前温度的 Modbus 寄存器类型。"
       required: false
       default: holding
       type: list
       keys:
         holding:
-          description: "Holding register."
+          description: "保持寄存器（holding register）。"
         input:
-          description: "Input register."
+          description: "输入寄存器（input register）。"
     scale:
-      description: "Scale factor (`output` = `scale` * `value` + offset) for setting target and current temperature. Cannot be used together with `current_temp_scale` or `target_temp_scale."
+      description: "设置目标温度和当前温度的比例因子（`output` = `scale` * `value` + offset）。不能与 `current_temp_scale` 或 `target_temp_scale` 一起使用。"
       required: false
       type: float
       default: 1
     offset:
-      description: "Final offset for target and current temperature (`output` = `scale` * `value` + `offset). Cannot be used together with current_temp_offset or target_temp_offset`."
+      description: "目标温度和当前温度的最终偏移量（`output` = `scale` * `value` + `offset`）。不能与 current_temp_offset 或 target_temp_offset` 一起使用。"
       required: false
       type: float
       default: 0
     current_temp_scale:
-      description: "Scale factor for current temperature (output = `current_temp_scale` * `value` + `current_temp_offset`). Cannot be used together with `scale`"
+      description: "当前温度的比例因子（output = `current_temp_scale` * `value` + `current_temp_offset`）。不能与 `scale` 一起使用"
       required: false
       type: float
       default: 1.0
     current_temp_offset:
-      description: "Offset for current temperature (output` = current_temp_scale` * `value` + `current_temp_offset`). Cannot be used together with *offset*."
+      description: "当前温度的偏移量（output` = current_temp_scale` * `value` + `current_temp_offset`）。不能与 *offset* 一起使用。"
       required: false
       type: float
       default: 0.0
     target_temp_scale:
-      description: "Scale factor for target temperature (`output` = `target_temp_scale` * `value` + `target_temp_offset`). Cannot be used together with scale`."
+      description: "目标温度的比例因子（`output` = `target_temp_scale` * `value` + `target_temp_offset`）。不能与 scale` 一起使用。"
       required: false
       type: float
       default: 1.0
     target_temp_offset:
-      description: "Offset for target temperature (`output` = `target_temp_scale` * `value` + `target_temp_offset`). Cannot be used together with offset`."
+      description: "目标温度的偏移量（`output` = `target_temp_scale` * `value` + `target_temp_offset`）。不能与 offset` 一起使用。"
       required: false
       type: float
       default: 0.0
     target_temp_register:
-      description: "Register address for target temperature (Setpoint). Using a list, it is possible to define one register for each of the available HVAC Modes. The list has to have a fixed size of 7 registers corresponding to the 7 available HVAC Modes, as follows: Register **1: HVAC AUTO mode**; Register **2: HVAC Cool mode**; Register **3: HVAC Dry mode**; Register **4: HVAC Fan only mode**; Register **5: HVAC Heat mode**; Register **6: HVAC Heat Cool mode**; Register **7: HVAC OFF mode**. It is possible to set duplicated values for the modes where the devices don't have a related register."
+      description: "目标温度（设定值）的寄存器地址。使用列表时，可以为每个可用的 HVAC 模式定义一个寄存器。该列表必须具有固定大小 7 个寄存器，对应 7 种可用的 HVAC 模式，顺序如下：寄存器 **1：HVAC AUTO 模式**；寄存器 **2：HVAC Cool 模式**；寄存器 **3：HVAC Dry 模式**；寄存器 **4：HVAC Fan only 模式**；寄存器 **5：HVAC Heat 模式**；寄存器 **6：HVAC Heat Cool 模式**；寄存器 **7：HVAC OFF 模式**。对于设备没有对应寄存器的模式，可以设置重复的值。"
       required: true
       type: [integer, list]
     target_temp_write_registers:
-      description: "If `true` use `write_registers` for target temperature (`target_temp_register`), else use `write_register`."
+      description: "如果为 `true`，则对目标温度（`target_temp_register`）使用 `write_registers`，否则使用 `write_register`。"
       required: false
       type: boolean
       default: false
     structure:
-      description: "If `data_type: custom` is specified a double-quoted Python struct is expected,
-      to format the string to unpack the value. See Python documentation for details.
-      Example: `>i`."
+      description: "如果指定了 `data_type: custom`，则需要一个双引号括起的 Python struct，
+      用于格式化字符串以解包值。详情请参阅 Python 文档。
+      示例：`>i`。"
       required: false
       type: string
       default: ">f"
     swap:
-      description: "Swap the order of bytes/words, **not valid with `custom` and `datatype: string`** when setting target temperature"
+      description: "交换字节/字的顺序，设置目标温度时**对 `custom` 和 `datatype: string` 无效**"
       required: false
       default: none
       type: list
       keys:
         byte:
-          description: "Swap bytes AB -> BA."
+          description: "交换字节 AB -> BA。"
         word:
-          description: "Swap word ABCD -> CDAB, **not valid with data types: `int16`, `uint16`**"
+          description: "交换字 ABCD -> CDAB，**对数据类型 `int16`、`uint16` 无效**"
         word_byte:
-          description: "Swap word ABCD -> DCBA, **not valid with data types: `int16`, `uint16`**"
+          description: "交换字 ABCD -> DCBA，**对数据类型 `int16`、`uint16` 无效**"
     hvac_action_register:
-      description: "Configuration of register for HVAC action"
+      description: "HVAC 动作寄存器的配置"
       required: false
       type: map
       keys:
         address:
-          description: "Address of HVAC action register."
+          description: "HVAC 动作寄存器的地址。"
           required: true
           type: integer
         input_type:
-          description: "Type of register, either `holding` or `input`"
+          description: "寄存器类型，`holding` 或 `input`"
           required: false
           default: holding
           type: string
         values:
-          description: "Mapping between the register values and HVAC actions"
+          description: "寄存器值与 HVAC 动作之间的映射"
           required: true
           type: map
           keys:
             action_off:
-              description: "Value corresponding to HVAC Off action."
+              description: "对应 HVAC Off 动作的值。"
               required: false
               type: [integer, list]
             action_cooling:
-              description: "Value corresponding to HVAC Cooling action."
+              description: "对应 HVAC Cooling 动作的值。"
               required: false
               type: [integer, list]
             action_defrosting:
-              description: "Value corresponding to HVAC Defrosting action."
+              description: "对应 HVAC Defrosting 动作的值。"
               required: false
               type: [integer, list]
             action_drying:
-              description: "Value corresponding to HVAC Drying action."
+              description: "对应 HVAC Drying 动作的值。"
               required: false
               type: [integer, list]
             action_fan:
-              description: "Value corresponding to HVAC Fan action."
+              description: "对应 HVAC Fan 动作的值。"
               required: false
               type: [integer, list]
             action_heating:
-              description: "Value corresponding to HVAC Heating action."
+              description: "对应 HVAC Heating 动作的值。"
               required: false
               type: [integer, list]
             action_idle:
-              description: "Value corresponding to HVAC Idle action."
+              description: "对应 HVAC Idle 动作的值。"
               required: false
               type: [integer, list]
             action_preheating:
-              description: "Value corresponding to HVAC Preheating action."
+              description: "对应 HVAC Preheating 动作的值。"
               required: false
               type: [integer, list]
     hvac_mode_register:
-      description: "Configuration of register for HVAC mode"
+      description: "HVAC 模式寄存器的配置"
       required: false
       type: map
       keys:
         address:
-          description: "Address of HVAC mode register."
+          description: "HVAC 模式寄存器的地址。"
           required: true
           type: integer
         write_registers:
-          description: "Request type for setting HVAC mode, use `write_registers` if true else `write_register`.
-            If more than one value is specified for a specific mode, only the first one is used for writing to the register."
+          description: "设置 HVAC 模式的请求类型，为 true 时使用 `write_registers`，否则使用 `write_register`。
+            如果为某个特定模式指定了多个值，则只有第一个值用于写入寄存器。"
           required: false
           type: boolean
           default: false
         values:
-          description: "Mapping between the register values and HVAC modes"
+          description: "寄存器值与 HVAC 模式之间的映射"
           required: true
           type: map
           keys:
             state_off:
-              description: "Value corresponding to HVAC Off mode.
-                If the On/Off state handled on a different address and/or register the `state_off` state should be omitted from your configuration"
+              description: "对应 HVAC Off 模式的值。
+                如果开/关状态由不同的地址和/或寄存器处理，则应在配置中省略 `state_off` 状态"
               required: false
               type: [integer, list]
             state_heat:
-              description: "Value corresponding to HVAC Heat mode."
+              description: "对应 HVAC Heat 模式的值。"
               required: false
               type: [integer, list]
             state_cool:
-              description: "Value corresponding to HVAC Cool mode."
+              description: "对应 HVAC Cool 模式的值。"
               required: false
               type: [integer, list]
             state_auto:
-              description: "Value corresponding to HVAC Auto mode."
+              description: "对应 HVAC Auto 模式的值。"
               required: false
               type: [integer, list]
             state_dry:
-              description: "Value corresponding to HVAC Dry mode."
+              description: "对应 HVAC Dry 模式的值。"
               required: false
               type: [integer, list]
             state_fan_only:
-              description: "Value corresponding to HVAC Fan only mode."
+              description: "对应 HVAC Fan only 模式的值。"
               required: false
               type: [integer, list]
             state_heat_cool:
-              description: "Value corresponding to HVAC Heat/Cool mode."
+              description: "对应 HVAC Heat/Cool 模式的值。"
               required: false
               type: [integer, list]
     fan_mode_register:
-      description: "Configuration of register for Fan mode"
+      description: "风扇模式寄存器的配置"
       required: false
       type: map
       keys:
         address:
-          description: "Address of Fan mode register. (int to call write_register, list of 1 int to call write_registers)"
+          description: "风扇模式寄存器的地址。（整数调用 write_register，包含 1 个整数的列表调用 write_registers）"
           required: true
           type: [integer, list]
         values:
-          description: "Mapping between the register values and Fan modes
-            This is typically used to control one of: Speed, Direction or On/Off state."
+          description: "寄存器值与风扇模式之间的映射
+            这通常用于控制以下之一：风速、风向或开/关状态。"
           required: true
           type: map
           keys:
             state_fan_on:
-              description: "Value corresponding to Fan On mode."
+              description: "对应风扇 On 模式的值。"
               required: false
               type: integer
             state_fan_off:
-              description: "Value corresponding to Fan Off mode."
+              description: "对应风扇 Off 模式的值。"
               required: false
               type: integer
             state_fan_low:
-              description: "Value corresponding to Fan Low mode."
+              description: "对应风扇 Low 模式的值。"
               required: false
               type: integer
             state_fan_medium:
-              description: "Value corresponding to Fan Medium mode."
+              description: "对应风扇 Medium 模式的值。"
               required: false
               type: integer
             state_fan_high:
-              description: "Value corresponding to Fan High mode."
+              description: "对应风扇 High 模式的值。"
               required: false
               type: integer
             state_fan_auto:
-              description: "Value corresponding to Fan Auto mode."
+              description: "对应风扇 Auto 模式的值。"
               required: false
               type: integer
             state_fan_top:
-              description: "Value corresponding to Fan Top mode."
+              description: "对应风扇 Top 模式的值。"
               required: false
               type: integer
             state_fan_middle:
-              description: "Value corresponding to Fan Middle mode."
+              description: "对应风扇 Middle 模式的值。"
               required: false
               type: integer
             state_fan_focus:
-              description: "Value corresponding to Fan Focus mode."
+              description: "对应风扇 Focus 模式的值。"
               required: false
               type: integer
             state_fan_diffuse:
-              description: "Value corresponding to Fan Diffuse mode."
+              description: "对应风扇 Diffuse 模式的值。"
               required: false
               type: integer
     hvac_onoff_coil:
-      description: "Address of On/Off state.
-        Only use this setting if your On/Off state is not handled as an HVAC mode.
-        When zero is read from this coil, the HVAC state is set to Off, otherwise the `hvac_mode_register`
-        dictates the state of the HVAC. If no such coil is defined, it defaults to Auto.
-        When the HVAC mode is set to Off, the value 0 is written to the coil, otherwise the
-        value 1 is written.
-        **Cannot be used with `hvac_onoff_register`.**"
+      description: "开/关状态的地址。
+        仅当您的开/关状态不作为 HVAC 模式处理时才使用此设置。
+        当从此线圈读取到零时，HVAC 状态设置为 Off，否则由 `hvac_mode_register`
+        决定 HVAC 的状态。如果未定义此类线圈，则默认为 Auto。
+        当 HVAC 模式设置为 Off 时，会向线圈写入值 0，否则写入
+        值 1。
+        **不能与 `hvac_onoff_register` 一起使用。**"
       required: false
       type: integer
     hvac_onoff_register:
-      description: "Address of On/Off state.
-        When the value defined by `hvac_off_value` is read from this register, the HVAC
-        state is set to Off. Otherwise, the `hvac_mode_register` dictates the state
-        of the HVAC. If no such register is defined, it defaults to Auto.
-        When the HVAC mode is set to Off, the value defined by `hvac_off_value` is written to
-        the register, otherwise the value defined by `hvac_on_value` is written.
-        **Cannot be used with `hvac_onoff_coil`.**"
+      description: "开/关状态的地址。
+        当从此寄存器读取到 `hvac_off_value` 定义的值时，HVAC
+        状态设置为 Off。否则，由 `hvac_mode_register` 决定 HVAC 的
+        状态。如果未定义此类寄存器，则默认为 Auto。
+        当 HVAC 模式设置为 Off 时，会向寄存器写入 `hvac_off_value` 定义的值，否则写入 `hvac_on_value` 定义的值。
+        **不能与 `hvac_onoff_coil` 一起使用。**"
       required: false
       type: integer
     hvac_on_value:
-      description: "The value that will be written to the `hvac_onoff_register` to turn the HVAC system on.
-        If not specified, the default value is 1."
+      description: "写入 `hvac_onoff_register` 以打开 HVAC 系统的值。
+        如果未指定，默认值为 1。"
       required: false
       type: integer
     hvac_off_value:
-      description: "The value that will be written to the `hvac_onoff_register` to turn the HVAC system off.
-        If not specified, the default value is 0."
+      description: "写入 `hvac_onoff_register` 以关闭 HVAC 系统的值。
+        如果未指定，默认值为 0。"
       required: false
       type: integer
     swing_mode_register:
-      description: "Configuration of the register for swing mode"
+      description: "摆风模式寄存器的配置"
       required: false
       type: map
       keys:
         address:
-          description: "Address of swing mode register. (int to call write_register, list of 1 int to call write_registers). - Reading done through holding register"
+          description: "摆风模式寄存器的地址。（整数调用 write_register，包含 1 个整数的列表调用 write_registers）。- 通过保持寄存器读取"
           required: true
           type: [integer, list]
         values:
-          description: "Mapping between the register values and swing modes"
+          description: "寄存器值与摆风模式之间的映射"
           required: true
           type: map
           keys:
             swing_mode_state_on:
-              description: "Value corresponding to swing mode on."
+              description: "对应摆风模式开启的值。"
               required: false
               type: integer
             swing_mode_state_off:
-              description: "Value corresponding to swing mode off."
+              description: "对应摆风模式关闭的值。"
               required: false
               type: integer
             swing_mode_state_horizontal:
-              description: "Value corresponding to swing mode horizontal."
+              description: "对应摆风模式水平的值。"
               required: false
               type: integer
             swing_mode_state_vertical:
-              description: "Value corresponding to swing mode vertical."
+              description: "对应摆风模式垂直的值。"
               required: false
               type: integer
             swing_mode_state_both:
-              description: "Value corresponding to Swing mode both."
+              description: "对应摆风模式水平和垂直的值。"
               required: false
               type: integer
     hvac_onoff_register:
-      description: "Address of On/Off state.
-        Only use this setting if your On/Off state is not handled as an HVAC mode.
-        When zero is read from this register, the HVAC state is set to Off, otherwise the `hvac_mode_register`
-        dictates the state of the HVAC. If no such register is defined, it defaults to Auto.
-        When the HVAC mode is set to Off, the value 0 is written to the register, otherwise the
-        value 1 is written."
+      description: "开/关状态的地址。
+        仅当您的开/关状态不作为 HVAC 模式处理时才使用此设置。
+        当从此寄存器读取到零时，HVAC 状态设置为 Off，否则由 `hvac_mode_register`
+        决定 HVAC 的状态。如果未定义此类寄存器，则默认为 Auto。
+        当 HVAC 模式设置为 Off 时，会向寄存器写入值 0，否则写入
+        值 1。"
       required: false
       type: integer
     write_registers:
-      description: "If `true` use `write_registers` to control the On/Off state (`hvac_onoff_register`), else use `write_register`.
-      Note that it is not yet possible to control the On/Off state via a coil."
+      description: "如果为 `true`，则使用 `write_registers` 控制开/关状态（`hvac_onoff_register`），否则使用 `write_register`。
+      请注意，目前尚无法通过线圈控制开/关状态。"
       required: false
       type: boolean
       default: false
 
 {% endconfiguration %}
 
-#### Example: Climate configuration
+#### 示例：恒温器（climate）配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1009,83 +1007,82 @@ modbus:
         temperature_unit: C
 ```
 
-### Configuring cover entities
+### 配置卷帘（cover）实体
+`modbus` 卷帘（cover）平台允许您控制卷帘（如百叶窗、卷帘门或车库门）。
 
-The `modbus` cover platform allows you to control covers (such as blinds, a roller shutter, or a garage door).
+目前，cover 平台支持卷帘的打开和关闭。您可以通过线圈（coil）或保持寄存器（holding register）来控制卷帘。
 
-At the moment, platform cover support the opening and closing of a cover. You can control your covers either using coils or holding registers.
+使用 `input_type: coil` 的卷帘无法确定中间状态，例如正在打开和正在关闭。线圈只存储两种状态：`0` 表示卷帘已关闭，`1` 表示已打开。为了能够检测中间状态，有一个可选的 `status_register` 属性。它使您可以将命令（例如打开卷帘）写入线圈，并通过寄存器读回当前卷帘状态。此外，您还可以为 `state_open`、`state_opening`、`state_closed` 和 `state_closing` 属性指定值。这些值将与从 `status_register` 读取的值进行匹配。
 
-A cover that uses `input_type: coil` is not able to determine intermediate states such as opening and closing. A coil stores only two states: `0` means the cover is closed, and `1` means it's open. To allow detecting intermediate states, there is an optional `status_register` attribute. It will enable you to write your command (for example, to open a cover) into a coil, and read current cover status back through the register. Additionally, you can specify values for `state_open`, `state_opening`, `state_closed`, and `state_closing` attributes. These will be matched with the value read from the `status_register`.
+如果您的卷帘使用 `input_type: holding`（默认值）发送命令，它也可以读取中间状态。要调整哪个值代表哪种状态，您可以微调可选的状态属性，例如 `state_open`。这些可选的状态值也用于指定写入寄存器的值。如果您指定了可选的 status_register 属性，卷帘状态将从 status_register 读取，而不是从用于发送命令的寄存器读取。
 
-If your cover uses `input_type: holding` (default) to send commands, it can also read the intermediate states. To adjust which value represents what state, you can fine-tune the optional state attributes, like `state_open`. These optional state values are also used for specifying values written into the register. If you specify an optional status_register attribute, cover states will be read from status_register instead of the register used for sending commands.
-
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 covers:
-  description: "A list of all cover entities configured for this connection."
+  description: "为此连接配置的所有卷帘实体（entity）的列表。"
   required: true
   type: map
   keys:
     device_class:
-      description: "The [type/class](/integrations/cover/#device-class) of the cover to set the icon in the frontend."
+      description: "卷帘的[类型/类别](/integrations/cover/#device-class)，用于设置前端的图标。"
       required: false
       type: device_class
       default: None
     input_type:
-      description: "Cover register type."
+      description: "卷帘寄存器类型。"
       default: holding
       required: false
       type: list
       keys:
         holding:
-          description: "Holding register."
+          description: "保持寄存器。"
         input:
-          description: "Input register."
+          description: "输入寄存器。"
     state_open:
-      description: "A value in `status_register` or `register` representing an open cover.
-        If your configuration uses the `register` attribute, this value will be written into the holding register to open the cover."
+      description: "`status_register` 或 `register` 中表示卷帘已打开的值。
+        如果您的配置使用 `register` 属性，此值将被写入保持寄存器以打开卷帘。"
       required: false
       default: 1
       type: integer
     state_closed:
-      description: "A value in `status_register` or `register` representing a closed cover.
-        If your configuration uses the `register` attribute, this value will be written into the holding register to close the cover."
+      description: "`status_register` 或 `register` 中表示卷帘已关闭的值。
+        如果您的配置使用 `register` 属性，此值将被写入保持寄存器以关闭卷帘。"
       required: false
       default: 0
       type: integer
     state_opening:
-      description: "A value in `status_register` or `register` representing an opening cover.
-        Note that this state should be also supported on your connected Modbus cover.
-        If it won't report the state, this state won't be detected."
+      description: "`status_register` 或 `register` 中表示卷帘正在打开的值。
+        请注意，您连接的 Modbus 卷帘也应支持此状态。
+        如果它不报告该状态，则不会检测到此状态。"
       required: false
       default: 2
       type: integer
     state_closing:
-      description: "A value in `status_register` or `register` representing a closing cover.
-        Note that this state should be also supported on your connected Modbus cover.
-        If it will not report the state, this state won't be detected."
+      description: "`status_register` 或 `register` 中表示卷帘正在关闭的值。
+        请注意，您连接的 Modbus 卷帘也应支持此状态。
+        如果它不报告该状态，则不会检测到此状态。"
       required: false
       default: 3
       type: integer
     status_register:
-      description: "Address of register, from which all the cover states will be read.
-        If you specified `register` attribute, and not `status_register` attribute,
-        your main register will also be used as a status register."
+      description: "寄存器地址，所有卷帘状态都将从该寄存器读取。
+        如果您指定了 `register` 属性而没有指定 `status_register` 属性，
+        则您的主寄存器也将用作状态寄存器。"
       required: false
       type: integer
     status_register_type:
-      description: Cover status register type (holding, input), default holding.
+      description: 卷帘状态寄存器类型（holding、input），默认为 holding。
       required: false
       type: list
       keys:
         holding:
-          description: "Holding register."
+          description: "保持寄存器。"
         input:
-          description: "Input register."
+          description: "输入寄存器。"
 {% endconfiguration %}
 
-#### Example: Modbus cover
+#### 示例：Modbus 卷帘
 
 ```yaml
 # Example configuration.yaml entry
@@ -1110,9 +1107,9 @@ modbus:
 ```
 
 
-#### Example: Modbus cover controlled by a coil
+#### 示例：由线圈控制的 Modbus 卷帘
 
-This example shows a configuration for a Modbus cover controlled using a coil. Intermediate states like opening/closing are not supported. The cover state is polled from Modbus every 10 seconds.
+此示例展示了使用线圈控制的 Modbus 卷帘的配置。不支持正在打开/正在关闭等中间状态。卷帘状态每 10 秒从 Modbus 轮询一次。
 
 ```yaml
 modbus:
@@ -1133,9 +1130,9 @@ modbus:
         scan_interval: 10
 ```
 
-#### Example: Modbus cover controlled by a coil, its state is read from the register
+#### 示例：由线圈控制的 Modbus 卷帘，其状态从寄存器读取
 
-This example shows a configuration for a Modbus cover controlled using a coil. Actual cover state is read from the `status_register`. We've also specified register values to match with the states open/opening/closed/closing. The cover state is polled from Modbus every 10 seconds.
+此示例展示了使用线圈控制的 Modbus 卷帘的配置。实际卷帘状态从 `status_register` 读取。我们还指定了与打开/正在打开/已关闭/正在关闭状态相匹配的寄存器值。卷帘状态每 10 秒从 Modbus 轮询一次。
 
 ```yaml
 modbus:
@@ -1157,9 +1154,9 @@ modbus:
         state_closed: 4
 ```
 
-#### Example: Modbus cover controlled by a holding register
+#### 示例：由保持寄存器控制的 Modbus 卷帘
 
-This example shows a configuration for a Modbus cover controlled using a holding register, from which we also read current cover state. We've also specified register values to match with the states open/opening/closed/closing. The cover state is polled from Modbus every 10 seconds.
+此示例展示了使用保持寄存器控制的 Modbus 卷帘的配置，我们也从该寄存器读取当前卷帘状态。我们还指定了与打开/正在打开/已关闭/正在关闭状态相匹配的寄存器值。卷帘状态每 10 秒从 Modbus 轮询一次。
 
 ```yaml
 modbus:
@@ -1179,9 +1176,9 @@ modbus:
         state_closed: 4
 ```
 
-#### Example: Modbus cover controlled by a holding register, its state is read from the status register
+#### 示例：由保持寄存器控制的 Modbus 卷帘，其状态从状态寄存器读取
 
-This example shows a configuration for a Modbus cover controlled using a holding register. However, cover state is read from a `status_register`. In this case, we've specified only values for `state_open` and `state_closed`, for the rest, default values are used. The cover state is polled from Modbus every 10 seconds.
+此示例展示了使用保持寄存器控制的 Modbus 卷帘的配置。但是，卷帘状态从 `status_register` 读取。在这种情况下，我们只为 `state_open` 和 `state_closed` 指定了值，其余使用默认值。卷帘状态每 10 秒从 Modbus 轮询一次。
 
 ```yaml
 modbus:
@@ -1202,86 +1199,86 @@ modbus:
         state_closed: 0
 ```
 
-### Configuring fan entities
+### 配置风扇实体
 
-The `modbus` fan platform allows you to control [Modbus](http://www.modbus.org/) coils or registers.
+`modbus` 风扇平台允许您控制 [Modbus](http://www.modbus.org/) 线圈或寄存器。
 
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 fans:
-  description: "A list of all fan entities in this Modbus hub."
+  description: "此 Modbus 集线器中所有风扇实体的列表。"
   required: true
   type: map
   keys:
     command_on:
-      description: "Value to write to turn on the fan."
+      description: "打开风扇时要写入的值。"
       required: false
       default: 0x01
       type: integer
     command_off:
-      description: "Value to write to turn off the fan."
+      description: "关闭风扇时要写入的值。"
       required: false
       default: 0x00
       type: integer
     write_type:
-      description: Type of write request.
+      description: 写入请求的类型。
       required: false
       default: holding
       type: list
       keys:
         holding:
-          description: "Write Single Register (function code 06)."
+          description: "写单个寄存器（功能码 06）。"
         holdings:
-          description: "Write Multiple Registers (function code 16)."
+          description: "写多个寄存器（功能码 16）。"
         coil:
-          description: "Write Single Coil (function code 05)."
+          description: "写单个线圈（功能码 05）。"
         coils:
-          description: "Write Multiple Coils (function code 15)."
+          description: "写多个线圈（功能码 15）。"
     verify:
-      description: "Read from Modbus device to verify fan.
-        If used without attributes, it uses the toggle register configuration.
-        If omitted, no verification is done, but the state of the fan is set with each toggle."
+      description: "从 Modbus 设备读取以验证风扇。
+        如果不带属性使用，则使用切换寄存器的配置。
+        如果省略，则不进行验证，但每次切换时都会设置风扇的状态。"
       required: false
       type: map
       keys:
         address:
-          description: "Address to read from."
+          description: "要读取的地址。"
           required: false
           default: write address
           type: integer
         delay:
-          description: "Delay between write and verify."
+          description: "写入和验证之间的延迟。"
           required: false
           default: 0
           type: integer
         input_type:
-          description: Type of address.
+          description: 地址类型。
           required: false
           default: same as `write_type`
           type: list
           keys:
             coil:
-              description: "Coil: a single bit that can be read and written."
+              description: "线圈：一个可读可写的单个位。"
             discrete_input:
-              description: "Discrete input: a single bit that can only be read."
+              description: "离散输入：一个只能读取的单个位。"
             holding:
-              description: "Holding register."
+              description: "保持寄存器。"
             input:
-              description: "Input register."
+              description: "输入寄存器。"
         state_on:
-          description: "Value when the fan is on."
+          description: "风扇打开时的值。"
           required: false
           default: same as `command_on`
           type: integer
         state_off:
-          description: "Value when the fan is off."
+          description: "风扇关闭时的值。"
           required: false
           default: same as `command_off`
           type: integer
 {% endconfiguration %}
 
-#### Example: Fan configuration
+#### 示例：风扇配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1309,107 +1306,107 @@ modbus:
             state_off: 1
 ```
 
-### Configuring light entities
+### 配置灯实体
 
-The `modbus` light platform allows you to control [Modbus](http://www.modbus.org/) coils or registers.
+`modbus` 灯平台允许您控制 [Modbus](http://www.modbus.org/) 线圈或寄存器。
 
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 lights:
-  description: "A list of all light entities in this Modbus hub."
+  description: "此 Modbus 集线器中所有灯实体的列表。"
   required: true
   type: map
   keys:
     command_on:
-      description: "Value to write to turn on the light."
+      description: "打开灯时要写入的值。"
       required: false
       default: 0x01
       type: integer
     command_off:
-      description: "Value to write to turn off the light."
+      description: "关闭灯时要写入的值。"
       required: false
       default: 0x00
       type: integer
     brightness_address: 
-      description: "Address to read/write color brightness."
+      description: "读取/写入颜色亮度的地址。"
       required: false
       default: None
       type: integer
     color_temp_address:
-      description: "Address to read/write color temperature."
+      description: "读取/写入色温的地址。"
       required: false
       default: None
       type: integer
     min_temp:
-      description: "Minimal level of color temperature in Kelvin."
+      description: "以开尔文为单位的最低色温级别。"
       required: false
       default: 2000
       type: integer
     max_temp:
-      description: "Maximal level of color temperature in Kelvin."
+      description: "以开尔文为单位的最高色温级别。"
       required: false
       default: 7000
       type: integer
     write_type:
-      description: "Type of write request."
+      description: "写入请求的类型。"
       required: false
       default: holding
       type: list
       keys:
         holding:
-          description: "Write Single Register (function code 06)."
+          description: "写单个寄存器（功能码 06）。"
         holdings:
-          description: "Write Multiple Registers (function code 16)."
+          description: "写多个寄存器（功能码 16）。"
         coil:
-          description: "Write Single Coil (function code 05)."
+          description: "写单个线圈（功能码 05）。"
         coils:
-          description: "Write Multiple Coils (function code 15)."
+          description: "写多个线圈（功能码 15）。"
     verify:
-      description: "Read from Modbus device to verify the light.
-        If used without attributes, it uses the toggle register configuration.
-        If omitted no verification, is done, but the state of the light is set with each toggle."
+      description: "从 Modbus 设备读取以验证灯。
+        如果不带属性使用，则使用切换寄存器的配置。
+        如果省略，则不进行验证，但每次切换时都会设置灯的状态。"
       required: false
       type: map
       keys:
         address:
-          description: "Address to read from."
+          description: "要读取的地址。"
           required: false
           default: "Same as `address`"
           type: integer
         delay:
-          description: delay between write and verify.
+          description: 写入和验证之间的延迟。
           required: false
           default: 0
           type: integer
         input_type:
-          description: Type of address.
+          description: 地址类型。
           required: false
           default: "Same as `write_type`"
           type: list
           keys:
             coil:
-              description: "Coil: a single bit that can be read and written."
+              description: "线圈：一个可读可写的单个位。"
             discrete_input:
-              description: "Discrete input: a single bit that can only be read."
+              description: "离散输入：一个只能读取的单个位。"
             holding:
-              description: "Holding register."
+              description: "保持寄存器。"
             input:
-              description: "Input register."
+              description: "输入寄存器。"
         state_on:
-          description: "Value when the light is on."
+          description: "灯打开时的值。"
           required: false
           default: "Same as `command_on`"
           type: integer
         state_off:
-          description: "Value when the light is off."
+          description: "灯关闭时的值。"
           required: false
           default: "Same as `command_off`"
           type: integer
 
 {% endconfiguration %}
 
-#### Example: Light configuration
+#### 示例：灯配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1453,147 +1450,147 @@ modbus:
             state_off: 1
 ```
 
-### Configuring sensor entities
+### 配置传感器实体
 
-The `modbus` sensor allows you to gather data from [Modbus](http://www.modbus.org/) registers.
+`modbus` 传感器允许您从 [Modbus](http://www.modbus.org/) 寄存器收集数据。
 
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 sensors:
-  description: "A list of all sensors in this Modbus hub."
+  description: "此 Modbus 集线器中所有传感器的列表。"
   required: true
   type: map
   keys:
     count:
-      description: "Number of registers to read.
-      **only valid for `data_type: custom` and `data_type: string`**, for other data types count is automatically calculated."
+      description: "要读取的寄存器数量。
+      **仅对 `data_type: custom` 和 `data_type: string` 有效**，其他数据类型的数量会自动计算。"
       required: false
       type: integer
     data_type:
-      description: "Response representation."
+      description: "响应的表示形式。"
       required: false
       default: int16
       type: list
       keys:
         custom:
-          description: "user defined format, `structure:` and `count:` must be configured."
+          description: "用户定义的格式，必须配置 `structure:` 和 `count:`。"
         float16:
-          description: "16 bit signed float (1 register holds 1 value)."
+          description: "16 位有符号浮点数（1 个寄存器保存 1 个值）。"
         float32:
-          description: "32 bit signed float (2 registers holds 1 value)."
+          description: "32 位有符号浮点数（2 个寄存器保存 1 个值）。"
         float64:
-          description: "64 bit signed float (4 register holds 1 value)."
+          description: "64 位有符号浮点数（4 个寄存器保存 1 个值）。"
         int:
-          description: "**DEPRECATED** is silently converted to `int16`"
+          description: "**已弃用** 会被静默转换为 `int16`"
         int16:
-          description: "16 bit signed integer (1 register holds 1 value)."
+          description: "16 位有符号整数（1 个寄存器保存 1 个值）。"
         int32:
-          description: "32 bit signed integer (2 registers holds 1 value)."
+          description: "32 位有符号整数（2 个寄存器保存 1 个值）。"
         int64:
-          description: "64 bit signed integer (4 registers holds 1 value)."
+          description: "64 位有符号整数（4 个寄存器保存 1 个值）。"
         string:
-          description: "set of 8 bit characters, `count:` must be configured."
+          description: "8 位字符集合，必须配置 `count:`。"
         uint:
-          description: "**DEPRECATED** is silently converted to `uint16`"
+          description: "**已弃用** 会被静默转换为 `uint16`"
         uint16:
-          description: "16 bit unsigned integer (1 register holds 1 value)."
+          description: "16 位无符号整数（1 个寄存器保存 1 个值）。"
         uint32:
-          description: "32 bit unsigned integer (2 registers holds 1 value)."
+          description: "32 位无符号整数（2 个寄存器保存 1 个值）。"
         uint64:
-          description: "64 bit unsigned integer (4 registers holds 1 value)."
+          description: "64 位无符号整数（4 个寄存器保存 1 个值）。"
     device_class:
-      description: "The [type/class](/integrations/sensor/#device-class) of the sensor to set the icon in the frontend."
+      description: "传感器的[类型/类别](/integrations/sensor/#device-class)，用于设置前端的图标。"
       required: false
       type: device_class
       default: None
     input_type:
-      description: "Modbus register type for sensor."
+      description: "传感器的 Modbus 寄存器类型。"
       required: false
       default: holding
       type: list
       keys:
         holding:
-          description: "Holding register."
+          description: "保持寄存器。"
         input:
-          description: "Input register."
+          description: "输入寄存器。"
     min_value:
-      description: "The minimum allowed value of a sensor. If value < min_value --> min_value. Can be float or integer"
+      description: "传感器允许的最小值。如果值 < min_value --> min_value。可以是浮点数或整数"
       required: false
       type: float
     max_value:
-      description: "The maximum allowed value of a sensor. If value > max_value --> max_value. Can be float or integer"
+      description: "传感器允许的最大值。如果值 > max_value --> max_value。可以是浮点数或整数"
       required: false
       type: float
     nan_value:
-      description: If a Modbus sensor has a defined NaN value, this value can be set as a hex string starting with `0x` containing one or more bytes (for example, `0xFFFF` or `0x80000000`) or provided as an integer directly. If triggered, the sensor becomes `unknown`. The conversion from hex to integer for `nan_value` doesn't use the `data_type`, `structure`, or `swap` options.
+      description: 如果 Modbus 传感器定义了 NaN 值，则可以将此值设置为以 `0x` 开头、包含一个或多个字节的十六进制字符串（例如 `0xFFFF` 或 `0x80000000`），或直接以整数形式提供。如果触发，传感器将变为 `unknown`。`nan_value` 从十六进制到整数的转换不使用 `data_type`、`structure` 或 `swap` 选项。
       required: false
       type: [string, integer]
     zero_suppress:
-      description: Suppress values close to zero. If -zero_suppress <= value <= +zero_suppress --> 0. Can be float or integer
+      description: 抑制接近零的值。如果 -zero_suppress <= 值 <= +zero_suppress --> 0。可以是浮点数或整数
       required: false
       type: float
     offset:
-      description: "Final offset (output = scale * value + offset)."
+      description: "最终偏移量（输出 = scale * 值 + offset）。"
       required: false
       type: float
       default: 0
     precision:
-      description: "Number of valid decimals."
+      description: "有效小数位数。"
       required: false
       type: integer
       default: 0
     scale:
-      description: "Scale factor (output = scale * value + offset)."
+      description: "缩放因子（输出 = scale * 值 + offset）。"
       required: false
       type: float
       default: 1
     slave_count:
-      description: "Identical to `virtual_count`."
+      description: "与 `virtual_count` 相同。"
       required: false
       type: integer
     virtual_count:
-      description: "Creates this sensor plus this number of additional sensors. All their registers are read with a single request."
+      description: "创建此传感器以及此数量的额外传感器。所有它们的寄存器通过单个请求读取。"
       required: false
       type: integer
     state_class:
-      description: "The [state_class](/integrations/sensor/#state-class) of the sensor."
+      description: "传感器的 [state_class](/integrations/sensor/#state-class)。"
       required: false
       type: string
     structure:
-      description: "If `data_type: custom` is specified a double-quoted Python struct is expected,
-      to format the string to unpack the value. See Python documentation for details.
-      Example: `>i`."
+      description: "如果指定了 `data_type: custom`，则需要一个双引号括起来的 Python struct，
+      用于格式化字符串以解包值。详情请参阅 Python 文档。
+      示例：`>i`。"
       required: false
       type: string
       default: ">f"
     swap:
-      description: "Swap the order of bytes/words, **not valid with `custom` and `datatype: string`**"
+      description: "交换字节/字的顺序，**对 `custom` 和 `datatype: string` 无效**"
       required: false
       default: none
       type: list
       keys:
         byte:
-          description: "Swap bytes AB -> BA."
+          description: "交换字节 AB -> BA。"
         word:
-          description: "Swap word ABCD -> CDAB, **not valid with data types: `int16`, `uint16`**"
+          description: "交换字 ABCD -> CDAB，**对数据类型 `int16`、`uint16` 无效**"
         word_byte:
-          description: "Swap word ABCD -> DCBA, **not valid with data types: `int16`, `uint16`**"
+          description: "交换字 ABCD -> DCBA，**对数据类型 `int16`、`uint16` 无效**"
     unit_of_measurement:
-      description: "Unit to attach to value. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes)."
+      description: "附加到值的单位。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。"
       required: false
       type: string
     unique_id:
-      description: ID that uniquely identifies the entity. If two sensors have the same unique ID, Home Assistant will raise an exception.
+      description: 唯一标识实体的 ID。如果两个传感器具有相同的唯一 ID，Home Assistant 将引发异常。
       required: false
       type: string
 {% endconfiguration %}
 
 {% note %}
-If you specify scale or offset as floating point values, double precision floating point arithmetic will be used to calculate final value. This can cause loss of precision for values that are larger than 2^53.
+如果您将 scale 或 offset 指定为浮点值，将使用双精度浮点运算来计算最终值。对于大于 2^53 的值，这可能会导致精度损失。
 {% endnote %}
 
-#### Example: Sensor configuration
+#### 示例：传感器配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1623,9 +1620,9 @@ modbus:
 ```
 
 
-#### Example: Sensor full configuration
+#### 示例：传感器完整配置
 
-Example temperature sensor with a default scan interval:
+使用默认扫描间隔的温度传感器示例：
 
 ```yaml
 modbus:
@@ -1647,87 +1644,86 @@ modbus:
         data_type: integer
 ```
 
-### Configuring switch entities
+### 配置开关实体
+`modbus` 开关平台允许您控制 [Modbus](http://www.modbus.org/) 线圈（coil）或寄存器。
 
-The `modbus` switch platform allows you to control [Modbus](http://www.modbus.org/) coils or registers.
-
-For parameters that can't be used together, refer to the [Parameters usage matrix](#parameters-usage-matrix).
+对于不能一起使用的参数，请参阅[参数使用矩阵](#parameters-usage-matrix)。
 
 {% configuration %}
 switches:
-  description: "A list of all switches in this Modbus hub."
+  description: "此 Modbus 集线器中所有开关的列表。"
   required: true
   type: map
   keys:
     command_on:
-      description: "Value to write to turn on the switch."
+      description: "打开开关时写入的值。"
       required: false
       default: 0x01
       type: integer
     command_off:
-      description: "Value to write to turn off the switch."
+      description: "关闭开关时写入的值。"
       required: false
       default: 0x00
       type: integer
     write_type:
-      description: Type of write request.
+      description: 写入请求的类型。
       required: false
       default: holding
       type: list
       keys:
         holding:
-          description: "Write Single Register (function code 06)."
+          description: "写单个寄存器（功能码 06）。"
         holdings:
-          description: "Write Multiple Registers (function code 16)."
+          description: "写多个寄存器（功能码 16）。"
         coil:
-          description: "Write Single Coil (function code 05)."
+          description: "写单个线圈（功能码 05）。"
         coils:
-          description: "Write Multiple Coils (function code 15)."
+          description: "写多个线圈（功能码 15）。"
     verify:
-      description: "Read from Modbus device to verify switch.
-        If used without attributes, it uses the toggle register configuration.
-        If omitted, no verification is done, but the state of the switch is set with each toggle."
+      description: "从 Modbus 设备读取以验证开关。
+        如果不使用属性，则使用切换寄存器配置。
+        如果省略，则不进行验证，但每次切换时都会设置开关的状态。"
       required: false
       type: map
       keys:
         address:
-          description: "Address to read from."
+          description: "要读取的地址。"
           required: false
-          default: "Same as `write address`"
+          default: "与 `write address` 相同"
           type: integer
         delay:
-          description: "Delay between write and verify."
+          description: "写入和验证之间的延迟。"
           required: false
           default: 0
           type: integer
         input_type:
-          description: Type of address.
+          description: 地址的类型。
           required: false
-          default: same as `write_type`
+          default: 与 `write_type` 相同
           type: list
           keys:
             coil:
-              description: "Coil: a single bit that can be read and written."
+              description: "线圈：一个可读可写的单个位。"
             discrete_input:
-              description: "Discrete input: a single bit that can only be read."
+              description: "离散输入：一个只能读取的单个位。"
             holding:
-              description: "Holding register."
+              description: "保持寄存器。"
             input:
-              description: "Input register."
+              description: "输入寄存器。"
         state_on:
-          description: "Value(s) when switch is on. The value must be an `integer` or a list of integers."
+          description: "开关打开时的值。该值必须是一个 `integer` 或整数列表。"
           required: false
-          default: "Same as `command_on`"
+          default: "与 `command_on` 相同"
           type: [integer, list]
         state_off:
-          description: "Value(s) when switch is off. The value must be an `integer` or a list of integers."
+          description: "开关关闭时的值。该值必须是一个 `integer` 或整数列表。"
           required: false
-          default: "Same as `command_off`"
+          default: "与 `command_off` 相同"
           type: [integer, list]
 
 {% endconfiguration %}
 
-#### Example: Switch configuration
+#### 示例：开关配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1756,7 +1752,7 @@ modbus:
 ```
 
 
-#### Example: Switch full configuration
+#### 示例：开关完整配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -1784,33 +1780,33 @@ modbus:
             state_off: 1
 ```
 
-### Parameters usage matrix
+### 参数使用矩阵
 
-Some parameters exclude other parameters, the following tables show what can be combined:
+某些参数会与其他参数互斥，下表显示了哪些参数可以组合使用：
 
-| Datatype:       | custom | string | *16 | *32 | *64 |
+| 数据类型：      | custom | string | *16 | *32 | *64 |
 | --------------- | ------ | ------ | --- | --- | --- |
-| count           | Yes    | Yes    | No  | No  | No  |
-| structure       | Yes    | No     | No  | No  | No  |
-| slave_count     | No     | No     | Yes | Yes | Yes |
-| virtual_count   | No     | No     | Yes | Yes | Yes |
-| swap: byte      | No     | No     | Yes | Yes | Yes |
-| swap: word      | No     | No     | No  | Yes | Yes |
-| swap: word_byte | No     | No     | No  | Yes | Yes |
+| count           | 是     | 是     | 否  | 否  | 否  |
+| structure       | 是     | 否     | 否  | 否  | 否  |
+| slave_count     | 否     | 否     | 是  | 是  | 是  |
+| virtual_count   | 否     | 否     | 是  | 是  | 是  |
+| swap: byte      | 否     | 否     | 是  | 是  | 是  |
+| swap: word      | 否     | 否     | 否  | 是  | 是  |
+| swap: word_byte | 否     | 否     | 否  | 是  | 是  |
 
 
 {% include integrations/actions.md %}
 
-## Opening an issue
+## 提交问题
 
-When you open an issue, add your current configuration, or a shortened version of it, with at least:
+当您提交问题时，请附上您当前的配置或其简化版本，至少包含：
 
-- The Modbus configuration lines
-- The entity lines, such as for a sensor
+- Modbus 配置行
+- 实体行，例如传感器的配置
 
-To help the developers find the problem, include a debug log:
+为了帮助开发者找到问题，请附上调试日志：
 
-1. Add the following lines to your {% term "`configuration.yaml`" %} file:
+1. 将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
    ```yaml
    logger:
@@ -1820,10 +1816,10 @@ To help the developers find the problem, include a debug log:
        pymodbus: debug
    ```
 
-2. Restart Home Assistant.
-3. Reproduce the problem.
-4. Add the log to the issue.
+2. 重启 Home Assistant。
+3. 复现该问题。
+4. 将日志添加到问题中。
 
-## Building on top of Modbus
+## 在 Modbus 之上构建
 
-The only recommended way is to inherit the entities needed.
+唯一推荐的方式是继承所需的实体。

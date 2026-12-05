@@ -1,43 +1,43 @@
 ---
-description: Record events in Splunk.
+description: 将事件记录到 Splunk。
 ha_release: 0.13
 ha_domain: splunk
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-[Splunk](https://www.splunk.com/) is a data platform for searching, monitoring, and analyzing machine-generated data. The **Splunk** {% term integration %} sends all Home Assistant state changes to a Splunk instance using the [HTTP Event Collector (HEC)](https://docs.splunk.com/Documentation/Splunk/latest/Data/UsetheHTTPEventCollector) feature.
+[Splunk](https://www.splunk.com/) 是一个用于搜索、监控和分析机器生成数据的数据平台。**Splunk** {% term integration %} 集成使用 [HTTP 事件收集器（HEC）](https://docs.splunk.com/Documentation/Splunk/latest/Data/UsetheHTTPEventCollector)功能，将所有 Home Assistant 状态变化发送到 Splunk 实例。
 
-## Prerequisites
+## 前提条件
 
-- A Splunk instance (version 6.3 or later) that is network-accessible from Home Assistant.
-- The HTTP Event Collector (HEC) must be enabled and a token created. To set this up in Splunk:
-  1. Go to **Settings** > **Data inputs**.
-  2. Select **HTTP Event Collector**.
-  3. Select **Global Settings** and ensure HEC is **Enabled**.
-  4. Select **New Token** and follow the prompts to create a token for Home Assistant.
-  5. Copy the generated token value for use in the configuration below.
+- 一个可从 Home Assistant 通过网络访问的 Splunk 实例（版本 6.3 或更高）。
+- 必须启用 HTTP 事件收集器（HEC）并创建令牌。要在 Splunk 中进行设置：
+  1. 前往 **Settings**（设置）> **Data inputs**（数据输入）。
+  2. 选择 **HTTP Event Collector**。
+  3. 选择 **Global Settings**（全局设置），确保 HEC 已**启用**。
+  4. 选择 **New Token**（新建令牌），并按照提示为 Home Assistant 创建令牌。
+  5. 复制生成的令牌值，以便在下面的配置中使用。
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 Token:
-  description: "The HTTP Event Collector (HEC) token configured in your Splunk instance."
+  description: "在您的 Splunk 实例中配置的 HTTP 事件收集器（HEC）令牌。"
 Host:
-  description: "The hostname or IP address of your Splunk instance."
+  description: "您的 Splunk 实例的主机名或 IP 地址。"
 Port:
-  description: "The port of the HTTP Event Collector on your Splunk instance."
+  description: "您的 Splunk 实例上 HTTP 事件收集器的端口。"
 Uses an SSL certificate:
-  description: "Whether to use HTTPS to connect to your Splunk instance."
+  description: "是否使用 HTTPS 连接到您的 Splunk 实例。"
 Verify SSL certificate:
-  description: "Whether to verify the SSL certificate of your Splunk instance."
+  description: "是否验证您的 Splunk 实例的 SSL 证书。"
 Name:
-  description: "A friendly name to send to Splunk as the host, instead of the name of the HTTP Event Collector."
+  description: "发送到 Splunk 的友好主机名，用于替代 HTTP 事件收集器的名称。"
 {% endconfiguration_basic %}
 
-## Filters
+## 过滤器
 
-Optionally, add the following lines to your {% term "`configuration.yaml`" %} file for filtering which entities are sent to Splunk:
+可选地，在您的 {% term "`configuration.yaml`" %} 文件中添加以下几行，以过滤哪些实体被发送到 Splunk：
 
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
@@ -52,39 +52,39 @@ splunk:
 
 {% configuration %}
 filter:
-  description: Filters for entities to be included/excluded from Splunk. Default is to include all entities. ([Configuring a filter](#configuring-a-filter))
+  description: 用于筛选包含在 Splunk 中或从 Splunk 中排除的实体的过滤器。默认为包含所有实体。([配置过滤器](#configuring-a-filter))
   required: false
   type: map
   keys:
     include_domains:
-      description: Domains to be included.
+      description: 要包含的域。
       required: false
       type: list
     include_entity_globs:
-      description: Include all entities matching a listed pattern (e.g., `sensor.weather_*`).
+      description: 包含所有匹配所列模式的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     include_entities:
-      description: Entities to be included.
+      description: 要包含的实体。
       required: false
       type: list
     exclude_domains:
-      description: Domains to be excluded.
+      description: 要排除的域。
       required: false
       type: list
     exclude_entity_globs:
-      description: Exclude all entities matching a listed pattern (e.g., `sensor.weather_*`).
+      description: 排除所有匹配所列模式的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     exclude_entities:
-      description: Entities to be excluded.
+      description: 要排除的实体。
       required: false
       type: list
 {% endconfiguration %}
 
-### Configuring a filter
+### 配置过滤器
 
-By default, no entity will be excluded. To limit which entities are exposed to Splunk, you can use the `filter` parameter.
+默认情况下，不会排除任何实体。要限制哪些实体暴露给 Splunk，可以使用 `filter` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -101,11 +101,11 @@ splunk:
 
 {% include common-tasks/filters.md %}
 
-## Removing the integration
+## 移除集成
 
-To remove the Splunk integration:
+要移除 Splunk 集成：
 
-1. Remove the `splunk:` section from your {% term "`configuration.yaml`" %} file.
-2. Restart Home Assistant.
+1. 从您的 {% term "`configuration.yaml`" %} 文件中移除 `splunk:` 部分。
+2. 重启 Home Assistant。
 
-Data already sent to your Splunk instance will remain there and can still be queried.
+已发送到您的 Splunk 实例的数据将保留在那里，并且仍可查询。

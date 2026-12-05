@@ -1,40 +1,40 @@
 ---
-title: "Sentence"
+title: "句子"
 trigger: conversation
 domain: conversation
-description: "Triggers when Assist matches a sentence that you say or type."
+description: "当 Assist 匹配到您说出或输入的句子时触发。"
 related_triggers:
   - event
   - webhook
 ---
 
-The **Sentence** trigger is useful when you want to start an automation with your voice, or by typing to Assist. You choose one or more sentences, and the trigger reacts when you say or type one of them. For example, you can say "it's party time" to start a party scene, or ask "is the garage door open" and have Assist answer.
+当您想通过语音或向 Assist 输入文字来启动自动化时，**句子**触发器非常有用。您可以选择一个或多个句子，当您说出或输入其中之一时，触发器就会做出反应。例如，您可以说"it's party time"来启动派对场景，或者询问"is the garage door open"并让 Assist 回答。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for and select the **Sentence** trigger.
-5. In **Add sentence**, enter a sentence that should start the automation, and select **Add sentence** {% icon "mdi:plus" %}.
-   - Don't use punctuation, such as a question mark.
-   - To add more sentences, repeat this step. Each of the sentences starts the automation.
-6. Optional: To have Assist answer, add the [**Set conversation response**](/actions/set_conversation_response/) action.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 搜索并选择**句子**触发器。
+5. 在**添加句子**中，输入应启动自动化的句子，然后选择**添加句子** {% icon "mdi:plus" %}。
+   - 不要使用标点符号，例如问号。
+   - 要添加更多句子，请重复此步骤。每个句子都会启动自动化。
+6. 可选：要让 Assist 回答，请添加[**设置对话响应**](/actions/set_conversation_response/)动作。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Add sentence:
-  description: A sentence that starts the automation. You can add several sentences. Don't use punctuation. To remove a sentence, select **Delete sentence** {% icon "mdi:close" %} next to it.
+  description: 启动自动化的句子。您可以添加多个句子。不要使用标点符号。要删除句子，请选择其旁边的**删除句子** {% icon "mdi:close" %}。
   required: true
 {% endoptions_ui %}
 
-## Writing sentences
+## 编写句子
 
-Sentences use the same [template sentence syntax](https://contributors.home-assistant.io/translate/voice/template-syntax/) as custom sentences. Use square brackets for optional words, and parentheses with `|` for alternatives:
+句子使用与自定义句子相同的[模板句子语法](https://contributors.home-assistant.io/translate/voice/template-syntax/)。使用方括号表示可选词，使用带 `|` 的圆括号表示备选项：
 
 {% example %}
 trigger: |
@@ -44,23 +44,23 @@ trigger: |
     - "happy (new year|birthday)"
 {% endexample %}
 
-The first sentence matches both "party time" and "it's party time". The second sentence matches both "happy new year" and "happy birthday". When Assist matches a sentence, it ignores punctuation and capitalization.
+第一个句子同时匹配"party time"和"it's party time"。第二个句子同时匹配"happy new year"和"happy birthday"。当 Assist 匹配句子时，它会忽略标点符号和大小写。
 
-### Sentence wildcards
+### 句子通配符
 
-You can use lists as wildcards to capture text from the matched sentence. The captured text is available in `trigger.slots`. For example, with the sentence `play {album} by {artist}`, `trigger.slots.album` contains the name of the album. For the full data, including `trigger.details`, refer to [Sentence triggers](/docs/automation/trigger-data/#sentence-triggers).
+您可以使用列表作为通配符来从匹配的句子中捕获文本。捕获的文本可在 `trigger.slots` 中使用。例如，对于句子 `play {album} by {artist}`，`trigger.slots.album` 包含专辑名称。有关完整数据（包括 `trigger.details`），请参阅[句子触发器](/docs/automation/trigger-data/#sentence-triggers)。
 
-Wildcards match greedily. If a wildcard captures more text than you expect, add words around the wildcard to make the sentence more specific.
+通配符采用贪婪匹配。如果通配符捕获的文本比您预期的多，请在通配符周围添加单词以使句子更具体。
 
-### Inline number ranges
+### 内联数字范围
 
-To match a number, use a range like `{0..100:brightness}`. This matches numbers from `0` to `100`, and stores the value in the `brightness` slot. It works for digits and words, so the sentence `set brightness to {0..100:brightness} percent` matches both "set brightness to 50 percent" and "set brightness to fifty percent".
+要匹配数字，请使用类似 `{0..100:brightness}` 的范围。这会匹配从 `0` 到 `100` 的数字，并将值存储在 `brightness` 槽位中。它适用于数字和单词，因此句子 `set brightness to {0..100:brightness} percent` 同时匹配"set brightness to 50 percent"和"set brightness to fifty percent"。
 
-In both cases, `trigger.slots.brightness` is `50`. To get the text that was said or typed, use `trigger.details`, such as `trigger.details.brightness.text`.
+在这两种情况下，`trigger.slots.brightness` 都是 `50`。要获取说出或输入的文本，请使用 `trigger.details`，例如 `trigger.details.brightness.text`。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: conversation`. A basic example looks like this:
+在 YAML 中，使用 `trigger: conversation`。一个基本示例如下所示：
 
 {% example %}
 trigger: |
@@ -68,43 +68,43 @@ trigger: |
   command: "[it's ]party time"
 {% endexample %}
 
-This runs when you say or type "party time" or "it's party time".
+当您说出或输入"party time"或"it's party time"时，此配置会运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `conversation`.
+  description: 触发器类型。对于此触发器，请使用 `conversation`。
   required: true
   type: string
 command:
-  description: The sentence, or a list of sentences, that starts the automation. Use the [template sentence syntax](https://contributors.home-assistant.io/translate/voice/template-syntax/), and don't use punctuation.
+  description: 启动自动化的句子或句子列表。请使用[模板句子语法](https://contributors.home-assistant.io/translate/voice/template-syntax/)，并且不要使用标点符号。
   required: true
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 谨记
 
-- The trigger works with every {% term "conversation agent" %} that you talk to through an {% term assistant %}. For example, it also works with the conversation agents of the [OpenAI](/integrations/openai_conversation/) and [Google Gemini](/integrations/google_generative_ai_conversation/) integrations. Home Assistant checks your sentence triggers before the conversation agent gets the sentence. This doesn't depend on **Prefer handling commands locally**.
-- With conversation agents other than the Home Assistant one, sentence triggers don't run in two cases. They don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
-- Home Assistant checks sentence triggers before the built-in sentences. If your sentence also matches a built-in command, such as "turn on the kitchen lights", your automation runs instead of the built-in command.
-- Several automations can use the same sentence. They all run. Assist answers with the first response that one of the automations sets with **Set conversation response**. If none of them sets a response, Assist answers "Done".
-- For the data that this trigger passes to your conditions and actions, such as `trigger.sentence` and `trigger.slots`, refer to [Sentence triggers](/docs/automation/trigger-data/#sentence-triggers).
+- 此触发器适用于您通过 {% term assistant %} 与之对话的每个 {% term "conversation agent" %}。例如，它也适用于 [OpenAI](/integrations/openai_conversation/) 和 [Google Gemini](/integrations/google_generative_ai_conversation/) 集成的对话代理。Home Assistant 会在对话代理获取句子之前检查您的句子触发器。这不依赖于**优先在本地处理命令**。
+- 对于 Home Assistant 以外的对话代理，句子触发器在两种情况下不会运行。当您直接调用对话代理时（例如使用 `conversation.process` 动作），它们不会运行。当您回答对话代理的后续问题时，它们也不会运行。
+- Home Assistant 会在内置句子之前检查句子触发器。如果您的句子同时匹配内置命令（例如"turn on the kitchen lights"），则您的自动化会代替内置命令运行。
+- 多个自动化可以使用相同的句子。它们都会运行。Assist 会使用其中一个自动化通过**设置对话响应**设置的第一个响应进行回答。如果它们都没有设置响应，Assist 会回答"Done"。
+- 有关此触发器传递给您的条件和动作的数据（例如 `trigger.sentence` 和 `trigger.slots`），请参阅[句子触发器](/docs/automation/trigger-data/#sentence-triggers)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, open Assist and say or type one of your sentences. For a complete walkthrough, refer to [Adding a custom sentence to trigger an automation](/voice_control/custom_sentences/).
+对于此触发器，打开 Assist 并说出或输入您的句子之一。有关完整的操作步骤，请参阅[添加自定义句子以触发自动化](/voice_control/custom_sentences/)。
 
 {% include triggers/more_examples.md %}
 
-### Automation: answer whether the garage door is open
+### 自动化：回答车库门是否打开
 
-When you ask Assist "Is the garage door open?", this automation answers with the current state of the garage door, for example, "The garage door is closed."
+当您询问 Assist"Is the garage door open?"时，此自动化会以车库门的当前状态进行回答，例如"The garage door is closed."。
 
-- **Trigger**: Sentence
-  - **Sentence**: `Is the garage door open`
-- **Action**: Set conversation response
-  - **Set conversation response**: `The garage door is {{ states('cover.garage_door') }}.`
+- **触发器**：句子
+  - **句子**：`Is the garage door open`
+- **动作**：设置对话响应
+  - **设置对话响应**：`The garage door is {{ states('cover.garage_door') }}.`
 
 {% details "YAML example for answering whether the garage door is open" %}
 
@@ -121,17 +121,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: play an album by an artist
+### 自动化：播放某位艺术家的专辑
 
-When you say "play" followed by the name of an album, "by", and the name of an artist, play that album on the living room speaker. The wildcards capture both names. This example uses the **Play media** action of the [Music Assistant](/integrations/music_assistant/) integration, which can find an album by its name.
+当您说出"play"加上专辑名称、"by"以及艺术家名称时，在客厅音箱上播放该专辑。通配符会捕获这两个名称。此示例使用 [Music Assistant](/integrations/music_assistant/) 集成的**播放媒体**动作，该集成可以按名称查找专辑。
 
-- **Trigger**: Sentence
-  - **Sentence**: `play {album} by {artist}`
-- **Action**: Play media (Music Assistant)
-  - **Target**: Living room speaker (`media_player.living_room_speaker`)
-  - **Media ID(s)**: `{{ trigger.slots.album }}`
-  - **Media type**: Album
-  - **Artist name**: `{{ trigger.slots.artist }}`
+- **触发器**：句子
+  - **句子**：`play {album} by {artist}`
+- **动作**：播放媒体（Music Assistant）
+  - **目标**：客厅音箱（`media_player.living_room_speaker`）
+  - **媒体 ID**：`{{ trigger.slots.album }}`
+  - **媒体类型**：专辑
+  - **艺术家名称**：`{{ trigger.slots.artist }}`
 
 {% details "YAML example for playing an album by an artist" %}
 

@@ -1,50 +1,50 @@
 ---
-title: "Add torrent"
+title: "添加种子"
 action: transmission.add_torrent
 domain: transmission
-description: "Adds a new torrent to download in Transmission."
+description: "在 Transmission 中添加一个要下载的新种子。"
 related_actions:
   - transmission.remove_torrent
   - transmission.start_torrent
   - transmission.get_torrents
 ---
 
-Use this action to add a new torrent to download in Transmission. You can add a torrent from a URL, a magnet link, a Base64-encoded torrent file, or a local file.
+使用此动作在 Transmission 中添加一个要下载的新种子。你可以通过 URL、磁力链接、Base64 编码的种子文件或本地文件来添加种子。
 
 {% include actions/ui_header.md %}
 
-To add a torrent from an automation or a script:
+要通过自动化或脚本添加种子：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Transmission: Add torrent**.
-6. Select your **Transmission entry** and enter the **Torrent** to add.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Transmission: Add torrent**。
+6. 选择你的 **Transmission 条目**，并输入要添加的 **种子**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the Transmission integration through the **Transmission entry** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在 UI 中，你通过 **Transmission 条目** 字段来选择 Transmission 集成，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Transmission entry:
-  description: The Transmission integration entry to add the torrent to.
+  description: 要添加种子的 Transmission 集成条目。
   required: true
 Torrent:
-  description: The torrent to add. This can be an HTTP, HTTPS, or FTP URL, a magnet link, a Base64-encoded torrent file, or a path to a local file. Local file paths must be in the `allowlist_external_dirs` list.
+  description: 要添加的种子。可以是 HTTP、HTTPS 或 FTP URL、磁力链接、Base64 编码的种子文件，或本地文件的路径。本地文件路径必须位于 `allowlist_external_dirs` 列表中。
   required: true
 Download path:
-  description: The absolute path to the download directory. When you leave this empty, Transmission uses its default download directory.
+  description: 下载目录的绝对路径。如果留空，Transmission 将使用其默认下载目录。
   required: false
 Labels:
-  description: A comma-separated list of labels to assign to the torrent.
+  description: 要分配给该种子的标签列表，以逗号分隔。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `transmission.add_torrent`. A basic example looks like this:
+在 YAML 中，此动作写作 `transmission.add_torrent`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,32 +54,31 @@ action: |
     torrent: "http://releases.ubuntu.com/24.04/ubuntu-24.04-desktop-amd64.iso.torrent"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
   description: >
-    The Transmission integration entry to add the torrent to. To find the
-    value, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose
-    your integration, then switch to YAML mode to read the `entry_id`.
+    要添加种子的 Transmission 集成条目。要找到该值，请前往
+    {% my tools_actions title="**设置** > **工具** > **动作**" %}，选择此动作，选择你的集成，然后切换到 YAML 模式读取 `entry_id`。
   required: true
   type: string
 torrent:
   description: >
-    The torrent to add. This can be an HTTP, HTTPS, or FTP URL, a magnet link,
-    a Base64-encoded torrent file, or a path to a local file. Local file paths
-    must be in the `allowlist_external_dirs` list.
+    要添加的种子。可以是 HTTP、HTTPS 或 FTP URL、磁力链接、
+    Base64 编码的种子文件，或本地文件的路径。本地文件路径
+    必须位于 `allowlist_external_dirs` 列表中。
   required: true
   type: string
 download_path:
   description: >
-    The absolute path to the download directory. When you leave this empty,
-    Transmission uses its default download directory.
+    下载目录的绝对路径。如果留空，
+    Transmission 将使用其默认下载目录。
   required: false
   type: string
 labels:
   description: >
-    A comma-separated list of labels to assign to the torrent.
+    要分配给该种子的标签列表，以逗号分隔。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -88,13 +87,13 @@ labels:
 
 {% include actions/more_examples.md %}
 
-### Automation: download a torrent from a feed item
+### 自动化：从订阅项下载种子
 
-This script adds a torrent and tags it with a label, so a follow-up automation can act on it later, for example to remove it once it finishes.
+此脚本添加一个种子并为其打上标签，以便后续的自动化稍后对其进行处理，例如在下载完成后将其移除。
 
-- **Action**: Transmission: Add torrent
+- **动作**：Transmission: Add torrent
 
-{% details "YAML example for adding a labeled torrent" %}
+{% details "添加带标签种子的 YAML 示例" %}
 
 {% example %}
 script: |

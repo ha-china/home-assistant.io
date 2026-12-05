@@ -1,41 +1,41 @@
 ---
-title: "Lock opened"
+title: "锁已打开"
 trigger: lock.opened
 domain: lock
-description: "Triggers when one or more locks open."
+description: "当一个或多个锁打开时触发。"
 related_triggers:
   - lock.locked
 ---
 
-The **Lock opened** trigger helps you react when a lock is no longer secured and releases its latch, so the door can be pushed open without turning the handle. This is the state a lock reaches after the [Open lock](/actions/lock.open/) action on locks that support it. Use it when you want Home Assistant to respond as someone is let in, like turning on lights, pausing an alarm workflow, or logging entry events.
+**锁已打开**触发器可帮助您在锁不再处于锁定状态并释放锁舌时做出响应，此时无需转动把手即可推开门。这是支持[打开锁](/actions/lock.open/)动作的锁在执行该动作后达到的状态。当您希望 Home Assistant 在有人被放行进入时做出响应（例如打开灯光、暂停警报流程或记录进入事件）时，可以使用此触发器。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Lock opened**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay open before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如您的前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**锁已打开**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制针对多个锁时触发器的行为。
+7. 在**至少持续**下，设置锁必须保持打开状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple locks are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted lock opens, **First** to fire only when the first targeted lock opens, or **All** to fire only after every targeted lock is open.
+  description: 当针对多个锁时，控制触发器何时触发。选择**每个**可在任何目标锁打开时都触发，选择**第一个**仅在第一个目标锁打开时触发，或选择**全部**仅在所有目标锁都打开后触发。
   required: false
 For at least:
-  description: How long the lock must stay open before the trigger fires. Set to zero to fire immediately.
+  description: 锁必须保持打开状态多长时间后触发器才触发。设置为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lock.opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lock.opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,22 +44,22 @@ trigger: |
     entity_id: lock.front_door
 {% endexample %}
 
-This fires when `lock.front_door` changes to the open state.
+当 `lock.front_door` 变为打开状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当针对多个锁时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the lock must stay open before the trigger fires. Accepts a
-    duration like `00:00:30` for 30 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持打开状态多长时间后触发器才触发。接受时长值，
+    例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,28 +69,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger fires only when a lock changes into the open state from a known state. If a lock comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- Only locks that support the [Open lock](/actions/lock.open/) action can reach the open state. On other locks, this trigger never fires.
-- To react when the same lock is secured again, use [Lock locked](/triggers/lock.locked/).
+- 触发器仅在锁从已知状态变为打开状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 只有支持[打开锁](/actions/lock.open/)动作的锁才能达到打开状态。对于其他锁，此触发器永远不会触发。
+- 要在同一个锁重新被锁定时做出响应，请使用[锁已锁定](/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the hall light when the front door lock opens at night
+### 自动化：夜间前门锁打开时打开门厅灯
 
-When you unlatch the front door to come in after dark, it helps if the hallway is already lit. This automation turns on the hall light when the front door lock reaches the open state after sunset.
+天黑后开锁进门时，如果走廊已经亮着灯会很有帮助。此自动化在日落后前门锁达到打开状态时打开门厅灯。
 
-- **Trigger**: Lock opened
-- **Target**: Front door lock
-- **Trigger when**: Each
-- **For at least**: 00:00:00
-- **Condition**: Sun is below the horizon
-- **Action**: Turn on light
+- **触发器**：锁已打开
+- **目标**：前门锁
+- **触发条件**：每个
+- **至少持续**：00:00:00
+- **条件**：太阳位于地平线以下
+- **动作**：打开灯
 
-{% details "YAML example for lighting the hall when the lock opens" %}
+{% details "锁打开时点亮门厅的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -113,17 +113,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: pause the alarm countdown when the patio door lock opens
+### 自动化：露台门锁打开时暂停警报倒计时
 
-If you have created a script to handle alarm entry steps, unlatching the patio door lock can start a different response. This automation runs that script when the patio door lock reaches the open state.
+如果您已创建用于处理警报进入步骤的脚本，打开露台门锁可以启动不同的响应。此自动化在露台门锁达到打开状态时运行该脚本。
 
-- **Trigger**: Lock opened
-- **Target**: Patio door lock
-- **Trigger when**: Each
-- **For at least**: 00:00:00
-- **Action**: Script: Turn on script
+- **触发器**：锁已打开
+- **目标**：露台门锁
+- **触发条件**：每个
+- **至少持续**：00:00:00
+- **动作**：脚本：打开脚本
 
-{% details "YAML example for running a user-created script" %}
+{% details "运行用户创建脚本的 YAML 示例" %}
 
 {% example %}
 automation: |

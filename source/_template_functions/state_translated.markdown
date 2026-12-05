@@ -1,7 +1,7 @@
 ---
-title: "Get translated state: state_translated"
+title: "获取翻译后的状态：state_translated"
 function_name: "state_translated"
-description: "Returns the translated state value of an entity in your configured language."
+description: "以您配置的语言返回实体的翻译后状态值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - is_state
 ---
 
-The `state_translated` template function returns the state of an {% term entity %} translated into the language configured in Home Assistant. While [`states`](/template-functions/states/) returns the raw state value, this function returns the localized version shown in the interface. Raw states are internal values, such as `on`, `off`, or `heat`.
+`state_translated` 模板函数返回 {% term entity %} 的状态，并翻译为 Home Assistant 中配置的语言。[`states`](/template-functions/states/) 返回原始状态值，而此函数返回界面中显示的本地化版本。原始状态是内部值，例如 `on`、`off` 或 `heat`。
 
-This is useful when you want to include entity states in {% term notifications %} or dashboard text that should match your configured language. For example, if your Home Assistant is set to German, `state_translated("climate.living_room")` might return _"Heizen"_ instead of `heat`.
+当您希望在 {% term notifications %} 或仪表盘文本中包含实体状态，并使其与您配置的语言一致时，此函数非常有用。例如，如果您的 Home Assistant 设置为德语，`state_translated("climate.living_room")` 可能会返回 _"Heizen"_ 而不是 `heat`。
 
 {% include template_functions/usage.md %}
 
@@ -40,34 +40,34 @@ state_translated(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 entity_id:
   description: >
-    The entity ID to get the translated state from. Returns the state in your configured language. Returns `unknown` if the entity does not exist.
+    要获取翻译后状态的实体 ID。以您配置的语言返回状态。如果实体不存在，则返回 `unknown`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- The returned text depends on the language configured in Home Assistant, so comparing the result against a fixed English word like `"Heat"` will fail once the language changes. Use [`states`](/template-functions/states/) for comparisons and reserve `state_translated` for display.
-- The language comes from **Settings** > **System** > **General**. The language in your user profile has no effect.
-- Home Assistant first looks for a translation from the entity's integration. Next, it tries the translation for the device class, and then the default translation for the domain.
-- If your language has no translation, the English text is used. If no translation exists at all, you get the raw state value.
-- The states `unknown` and `unavailable` are returned as they are. They are never translated.
-- If the entity does not exist, the result is `unknown`. A badly formed entity ID causes an error.
+- 返回的文本取决于 Home Assistant 中配置的语言，因此将结果与固定的英文单词（如 `"Heat"`）进行比较，在语言更改后将无法匹配。请使用 [`states`](/template-functions/states/) 进行比较，并将 `state_translated` 保留用于显示。
+- 语言来自 **设置** > **系统** > **常规**。用户配置文件中的语言不会产生影响。
+- Home Assistant 首先查找来自实体所属集成的翻译。接着，它会尝试设备类别的翻译，然后是域的默认翻译。
+- 如果您的语言没有翻译，则使用英文文本。如果完全不存在翻译，您将获得原始状态值。
+- 状态 `unknown` 和 `unavailable` 会原样返回。它们永远不会被翻译。
+- 如果实体不存在，结果为 `unknown`。格式错误的实体 ID 会导致错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Use in a notification
+### 在通知中使用
 
-Send a notification with the climate state in your configured language.
+以您配置的语言发送包含温控器状态的通知。
 
 {% example %}
 action: |

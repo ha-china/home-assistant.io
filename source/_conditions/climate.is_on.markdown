@@ -1,40 +1,40 @@
 ---
-title: "Thermostat is on"
+title: "恒温器已开启"
 condition: climate.is_on
 domain: climate
-description: "Tests if one or more thermostats are on."
+description: "测试一个或多个恒温器是否已开启。"
 related_conditions:
   - climate.is_off
   - climate.is_hvac_mode
   - climate.is_heating
 ---
 
-The **Thermostat is on** condition passes when a thermostat {% term entity %} is currently on (in any active mode such as heating, cooling, or fan only). Use it to gate an automation so it only runs when a specific thermostat (or every targeted thermostat) is already active.
+当恒温器 {% term entity %} 当前处于开启状态（处于制热、制冷或仅送风等任何活动模式）时，**恒温器已开启**条件通过。用它来约束自动化，使其仅在特定恒温器（或所有目标恒温器）已处于活动状态时才运行。
 
-When you target more than one thermostat, the condition's **behavior** option controls how the check combines results. You can require any targeted thermostat to be on, or demand that all of them are.
+当您将多个恒温器设为目标时，条件的**行为**选项控制检查结果的组合方式。您可以要求任意一个目标恒温器已开启，或要求全部目标恒温器都已开启。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Thermostat is on**.
-5. Under **Targets**, select the thermostat entity, an area, a floor, or a label.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple thermostats are targeted.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分，选择**添加条件**。
+4. 在搜索框中，搜索并选择**恒温器已开启**。
+5. 在**目标**下，选择恒温器实体、区域、楼层或标签。
+6. 在**条件通过如果**下，选择**任意**或**全部**，以控制当目标为多个恒温器时该检查的行为。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple thermostats are targeted, controls how results combine. Pick **Any** to pass if at least one targeted thermostat is on, or **All** to pass only when every targeted thermostat is on.
+  description: 当目标为多个恒温器时，控制结果如何组合。选择**任意**可在至少一个目标恒温器已开启时通过，选择**全部**则仅当所有目标恒温器都已开启时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `climate.is_on`. A basic example looks like this:
+在 YAML 中，将此条件称为 `climate.is_on`。基本示例如下：
 
 {% example %}
 condition: |
@@ -43,14 +43,14 @@ condition: |
     entity_id: climate.living_room
 {% endexample %}
 
-This passes when the living room thermostat is currently on in any active mode.
+当客厅恒温器当前处于任何活动模式下的开启状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple thermostats are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个恒温器时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
@@ -60,27 +60,27 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- This condition passes when the thermostat is in any active HVAC mode: heat, cool, heat/cool, auto, dry, or fan only. It does not pass when the thermostat is off.
+- 当恒温器处于任何活动 HVAC 模式（制热、制冷、制热/制冷、自动、干燥或仅送风）时，此条件通过。当恒温器关闭时，此条件不通过。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- To gate an automation on a thermostat being off instead, use [Thermostat is off](/conditions/climate.is_off/).
-- To check for a specific HVAC mode, use [Thermostat HVAC mode](/conditions/climate.is_hvac_mode/).
+- 若要改为以恒温器关闭为条件来约束自动化，请使用[恒温器已关闭](/conditions/climate.is_off/)。
+- 若要检查特定的 HVAC 模式，请使用[恒温器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: boost heating when temperature drops
+### 自动化：温度下降时提升供暖
 
-When the outdoor temperature drops below 18°C, increase the target temperature to help warm up faster, but only if the heating is already running. Prevents the automation from adjusting the thermostat if someone deliberately left it off.
+当室外温度降至 18°C 以下时，提高目标温度以帮助更快升温，但仅在供暖已运行时才执行。可防止在有人故意关闭恒温器时自动化仍去调整它。
 
-- **Trigger**: Numeric state crossed threshold: Temperature below 18°C
-- **Condition**: Thermostat is on
-  - **Target**: Living room thermostat
-- **Action**: Set thermostat target temperature
+- **触发器**：数值状态跨越阈值：温度低于 18°C
+- **条件**：恒温器已开启
+  - **目标**：客厅恒温器
+- **动作**：设置恒温器目标温度
 
-{% details "YAML example for boosting heat when cold" %}
+{% details "寒冷时提升供暖的 YAML 示例" %}
 
 {% example %}
 automation: |

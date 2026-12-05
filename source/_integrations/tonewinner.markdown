@@ -1,56 +1,55 @@
 ---
-description: Instructions on how to integrate Tonewinner processors and receivers into Home Assistant.
+description: 有关如何将 Tonewinner 处理器和接收器集成到 Home Assistant 的说明。
 ha_domain: tonewinner
 ha_release: '2026.9'
 ---
 
-The **Tonewinner** {% term integration %} allows you to control [Tonewinner](https://en.tonewinner.com/) AV processors, receivers, and amps from Home Assistant over an RS-232 serial connection.
+**Tonewinner** {% term integration %} 集成允许您通过 RS-232 串口连接，从 Home Assistant 控制 [Tonewinner](https://en.tonewinner.com/) 的 AV 处理器、接收器和功放。
 
-## Supported devices
+## 支持的设备
 
-The integration is known to work with the AT-500, but should work with other Tonewinner devices as well.
+该集成已知可与 AT-500 配合使用，但也应适用于其他 Tonewinner 设备。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/serial_connected.md %}
 
-- A Tonewinner processor or receiver with an RS-232 serial port.
-- The receiver communicates at 9600 baud. If you use a serial proxy, configure its UART for 9600 baud.
+- 一台带有 RS-232 串口的 Tonewinner 处理器或接收器。
+- 接收器以 9600 波特率通信。如果您使用串口代理，请将其 UART 配置为 9600 波特率。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Port:
   description: >-
-    The serial port the receiver is connected to, for example, `/dev/ttyUSB0`.
-    The list shows the serial ports detected by Home Assistant, including
-    USB-to-serial adapters and ESPHome-based serial proxies. If your port is
-    not in the list, you can enter its path manually.
+    接收器所连接的串口，例如 `/dev/ttyUSB0`。
+    列表中显示的是 Home Assistant 检测到的串口，包括
+    USB 转串口适配器和基于 ESPHome 的串口代理。如果您的端口
+    不在列表中，您可以手动输入其路径。
 {% endconfiguration_basic %}
 
-## Change the serial port
+## 更改串口
 
-To connect the receiver to a different serial port later, select **Reconfigure**
-on the integration page and choose the new port.
+若要稍后将接收器连接到其他串口，请在集成页面上选择 **重新配置**，然后选择新的端口。
 
-## Supported functionality
+## 支持的功能
 
-### Media player controls
+### 媒体播放器控制
 
-You can use Home Assistant to:
+您可以使用 Home Assistant 来：
 
-- Turn the receiver on and off.
-- Control volume (set, up, and down) and mute.
-- Select the input source.
-- Select the sound mode (for example, Direct, Pure, Stereo, or All Stereo).
+- 打开和关闭接收器。
+- 控制音量（设置、增大和减小）以及静音。
+- 选择输入源。
+- 选择声音模式（例如 Direct、Pure、Stereo 或 All Stereo）。
 
-## Known limitations
+## 已知限制
 
-- At least for the AT-500, there is a period of a few seconds during startup when the device may not accept commands, and may report incorrect information. Status should be correct once the boot sequence completes.
-- The device needs to be connected to the serial port before setting up the integration, but it can be on or in standby. During setup, the device will be turned on to read its model name, and then returned to standby if it was previously in standby.
+- 至少对于 AT-500 而言，设备在启动后的几秒钟内可能无法接受命令，并可能报告错误信息。启动过程完成后，状态应当会恢复正常。
+- 在设置集成之前，设备需要已连接到串口，但设备可以处于开机或待机状态。在设置过程中，设备将被打开以读取其型号名称，如果之前处于待机状态，之后会恢复为待机状态。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

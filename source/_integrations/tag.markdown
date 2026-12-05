@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to get started with tags in Home Assistant
+description: 关于如何在 Home Assistant 中开始使用标签（tag）的说明
 ha_release: 0.115
 ha_domain: tag
 ---
 
 <p class='img'>
-<img src="/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg" alt="Tag Reader for Home Assistant">
-<a href="https://github.com/adonno/tagreader">Tag Reader for Home Assistant</a>
+<img src="/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg" alt="Home Assistant 的标签读取器">
+<a href="https://github.com/adonno/tagreader">Home Assistant 的标签读取器</a>
 </p>
 
-Home Assistant allows using tags to automate anything. Home Assistant is compatible with any type of tag. Our mobile apps work out of the box with NFC tags, but anything that can read IDs from something can be used.
+Home Assistant 允许使用标签来自动化任何事情。Home Assistant 兼容任何类型的标签。我们的移动应用开箱即支持 NFC 标签，但任何能够读取 ID 的设备都可以使用。
 
-To make tags accessible to anyone in your house hold, there is also a [standalone tag reader](https://github.com/adonno/tagreader) available that works with Home Assistant.
+为了让家中的每个人都能使用标签，还有一个可与 Home Assistant 配合使用的[独立标签读取器](https://github.com/adonno/tagreader)。
 
-## Writing your first tag
+## 写入你的第一个标签
 
-The easiest way to get started with tags is to use NFC tags ([stickers](https://www.amazon.com/dp/B07N38MMTT), [cards](https://www.amazon.com/dp/B074M9J5L3)) with the official Home Assistant mobile apps. Once you have written a card, hover it with your phone to scan it.
+开始使用标签最简单的方法，是配合官方 Home Assistant 移动应用使用 NFC 标签（[贴纸](https://www.amazon.com/dp/B07N38MMTT)、[卡片](https://www.amazon.com/dp/B074M9J5L3)）。写入卡片后，用手机靠近它即可扫描。
 
 <lite-youtube videoid="Xc120lClUgA" videotitle="Writing a tag (iOS)" posterquality="hqdefault"></lite-youtube>
 
 {% important %}
-Only iPhone XS, XR and iPhone 11 or later support background NFC tag reading.
+只有 iPhone XS、XR 和 iPhone 11 或更新机型支持后台 NFC 标签读取。
 {% endimportant %}
 
 <lite-youtube videoid="xE7wm1bxRLs" videotitle="Writing a tag (Android)" posterquality="hqdefault"></lite-youtube>
 
-## Managing tags
+## 管理标签
 
-Home Assistant has a dedicated panel that allows you to manage your tags. You can add names, automate or delete them. If you open the tag dashboard from the mobile app, you can also write them directly to a tag.
+Home Assistant 有一个专门的面板，允许你管理标签。你可以添加名称、创建自动化或删除它们。如果你从移动应用中打开标签仪表盘，还可以将它们直接写入标签。
 
-![Tag user interface in Home Assistant](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
+![Home Assistant 中的标签用户界面](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
 
-### Deleting tags
+### 删除标签
 
-To delete a tag:
+要删除一个标签：
 
-1. Go to {% my tags title="**Settings** > **Tags**" %}.
-2. Select the tag you want to delete.
-3. In the dialog, select **Delete**, then confirm.
+1. 前往 {% my tags title="**设置** > **标签**" %}。
+2. 选择要删除的标签。
+3. 在对话框中，选择 **删除**，然后确认。
 
-To delete several tags at once:
+要一次删除多个标签：
 
-1. Go to {% my tags title="**Settings** > **Tags**" %}.
-2. Select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button.
-3. Select the tags you want to delete.
-4. In the bar at the top of the list, select **Delete**, then confirm.
-   - Result: The selected tags are permanently deleted.
-   - If some tags can't be deleted, a dialog tells you. The other tags are still deleted. For details, check the system logs.
+1. 前往 {% my tags title="**设置** > **标签**" %}。
+2. 选择 {% icon "mdi:format-list-checks" %} **进入选择模式** 按钮。
+3. 选择要删除的标签。
+4. 在列表顶部的栏中，选择 **删除**，然后确认。
+   - 结果：所选标签将被永久删除。
+   - 如果某些标签无法删除，会弹出对话框告知你。其他标签仍会被删除。详情请查看系统日志。
 
-## Entities
+## 实体
 
-Every card automatically creates an `tag` entity. This is useful for automations or for displaying on dashboards to see when the card was last scanned.
+每张卡片都会自动创建一个 `tag` 实体（entity）。这对于自动化或在仪表盘上显示卡片上次被扫描的时间非常有用。
 
-State shows the time when the card was last scanned in datetime string format. For example, `2013-09-17T07:32:51.095+00:00`
+状态以日期时间字符串格式显示卡片上次被扫描的时间。例如，`2013-09-17T07:32:51.095+00:00`
 
-### Attributes
+### 属性
 
-- **Tag ID**: identification as set during creation of the tag.
-- **Last scanned by device ID**: Which device did scan the tag last time, useful in automations for doing different things depending on which device scanned the tag.
+- **标签 ID**：创建标签时设置的标识。
+- **上次扫描设备 ID**：上次是哪个设备扫描了该标签，在自动化中根据扫描标签的设备执行不同操作时非常有用。
 
 {% include integrations/triggers.md %}
 
-## Building an RFID jukebox
+## 打造一个 RFID 点唱机
 
-One of the most fun applications of tags is to pick music in your living room. To make this super easy, you can use the below automation:
+标签最有趣的应用之一，就是在客厅里选音乐。为了让这件事变得超级简单，你可以使用下面的自动化：
 
 ```yaml
 automation:
@@ -103,31 +103,31 @@ automation:
     - delay: 2 # timeout before we allow processing next scan
 ```
 
-To find your scanner's device ID, open {% my tools_events title="**Settings** > **Tools** > **Events**" %}, select **Listen to events** and subscribe to `tag_scanned`.
-Then scan a tag on the reader and note down the `device_id` from the `data` section.
+要找到你的扫描仪设备 ID，请打开 {% my tools_events title="**设置** > **工具** > **事件**" %}，选择 **监听事件** 并订阅 `tag_scanned`。
+然后在读取器上扫描一个标签，并记下 `data` 部分中的 `device_id`。
 
-## Printing tags
+## 打印标签
 
-NFC tags come in many different shapes and formats. [NFC Stickers](https://www.amazon.com/dp/B07N38MMTT) are great to make existing objects scannable, like books or photos. But another fun use case is to get printable NFC cards. The great thing about these cards is that they are very accessible. Kids as young as 1 year old will be able to use it.
+NFC 标签有多种不同的形状和格式。[NFC 贴纸](https://www.amazon.com/dp/B07N38MMTT)非常适合让现有物品变得可扫描，比如书籍或照片。另一个有趣的用例是使用可打印的 NFC 卡片。这些卡片的一大优点是非常易于使用，就连 1 岁的孩子也能使用。
 
-To get started with printing cards, you need the following hardware:
+要开始打印卡片，你需要以下硬件：
 
-- [Canon TS702a Inkjet Printer](https://www.amazon.com/TS702a-Compact-Connected-Inkjet-Printer/dp/B09TG8F4YS/)
-- [Compatible card printing tray](https://www.amazon.com/dp/B07T28MXMK)
-- [Printable NFC cards](https://www.amazon.com/dp/B072FK4RZD)
+- [Canon TS702a 喷墨打印机](https://www.amazon.com/TS702a-Compact-Connected-Inkjet-Printer/dp/B09TG8F4YS/)
+- [兼容的卡片打印托盘](https://www.amazon.com/dp/B07T28MXMK)
+- [可打印的 NFC 卡片](https://www.amazon.com/dp/B072FK4RZD)
 
-The seller of above tray + cards also made an [ID card printing app](https://brainstormidsupply.com/try-id-maker/) available to prepare printable PDFs. It runs fully in your browser and no data is sent to their server. If you've used above equipment, pick Canon MP tray as what you're printing on.
+上述托盘和卡片的卖家还提供了一个[证件卡打印应用](https://brainstormidsupply.com/try-id-maker/)，用于准备可打印的 PDF。它完全在你的浏览器中运行，不会向其服务器发送任何数据。如果你使用的是上述设备，请选择 Canon MP 托盘作为打印介质。
 
-Happy printing!
+祝你打印愉快！
 
-![NFC Cards](/images/blog/2020-09-15-home-assistant-tags/cards.jpg)
+![NFC 卡片](/images/blog/2020-09-15-home-assistant-tags/cards.jpg)
 
-## Tag scanned events
+## 标签扫描事件
 
-When a tag is scanned, the `tag_scanned` event is fired. This event contains the values:
+当标签被扫描时，会触发 `tag_scanned` 事件。该事件包含以下值：
 
-| Value | Description |
+| 值 | 描述 |
 | - | - |
-| `tag_id` | Identifier of the tag. Use this to decide what to do.
-| `name` | Name of the tag. The name is not unique. Multiple tags can have the same name.
-| `device_id` | Device registry identifier of the device that scanned the tag. Use this to decide where to do it.
+| `tag_id` | 标签的标识符。用它来决定要做什么。
+| `name` | 标签的名称。名称不是唯一的，多个标签可以有相同的名称。
+| `device_id` | 扫描标签的设备在设备注册表中的标识符。用它来决定在哪里执行操作。

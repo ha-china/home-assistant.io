@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate timetable data for Danish Rejseplanen within Home Assistant.
+description: 在 Home Assistant 中集成丹麦 Rejseplanen 时刻表数据的说明。
 ha_release: 0.88
 ha_domain: rejseplanen
 related:
@@ -7,96 +7,96 @@ related:
     title: Rejseplanen Labs
 ---
 
-The **Rejseplanen** {% term integration %} provides you with travel details for Danish public transport, using timetable data from [Rejseplanen](https://www.rejseplanen.dk/).
+**Rejseplanen** {% term integration 集成 %} 使用来自 [Rejseplanen](https://www.rejseplanen.dk/) 的时刻表数据，为您提供丹麦公共交通的出行详情。
 
-When you set it up, the integration connects to the Rejseplanen cloud API with your API key. You then add one device per stop that you want to monitor, and each stop device provides sensor entities for the next departure.
+设置时，该集成会使用您的 API 密钥连接到 Rejseplanen 云端 API。然后，您可以为每个要监控的站点添加一个设备，每个站点设备都会提供下一班次出发信息的传感器实体。
 
 {% important %}
-Extra attributes that were previously available on the sensors have been removed to conform to Home Assistant standards.
+为符合 Home Assistant 标准，传感器上先前可用的额外属性已被移除。
 {% endimportant %}
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need a Rejseplanen API key:
+要使用此集成，您需要一个 Rejseplanen API 密钥：
 
-1. Visit the [Rejseplanen API request form](https://labs.rejseplanen.dk/hc/da/requests/new).
-2. Select **Private user** when applying.
-3. Fill out the form and submit your request.
-4. You'll receive your API key by email.
+1. 访问 [Rejseplanen API 申请表单](https://labs.rejseplanen.dk/hc/da/requests/new)。
+2. 申请时选择 **Private user**（私人用户）。
+3. 填写表单并提交您的申请。
+4. 您将通过电子邮件收到 API 密钥。
 
-Private API keys allow up to 50,000 API calls per month, which is enough to monitor multiple stops with regular polling.
+私人 API 密钥每月允许最多 50,000 次 API 调用，足以通过定期轮询监控多个站点。
 
 {% include integrations/config_flow.md %}
 
-During setup, you're asked for the following:
+在设置过程中，系统会要求您提供以下信息：
 
 {% configuration_basic %}
 API key:
-  description: The API key provided by Rejseplanen.dk. It authenticates all API requests and determines your access level and rate limits.
+  description: 由 Rejseplanen.dk 提供的 API 密钥。它用于验证所有 API 请求，并决定您的访问级别和速率限制。
 {% endconfiguration_basic %}
 
 {% note %}
-Rejseplanen supports a single integration entry. To use a different API key, remove the integration and set it up again.
+Rejseplanen 仅支持单个集成条目。要使用其他 API 密钥，请移除该集成并重新设置。
 {% endnote %}
 
-## Migrating from YAML configuration
+## 从 YAML 配置迁移
 
-If you previously configured Rejseplanen through {% term "`configuration.yaml`" %}, it can't be imported automatically. Rejseplanen now requires an API key, which the YAML configuration didn't provide.
+如果您之前通过 {% term "`configuration.yaml`" %} 配置了 Rejseplanen，则无法自动导入。Rejseplanen 现在需要 API 密钥，而 YAML 配置中并未提供。
 
-1. Set up the integration through the UI to provide your API key, then [add a stop](#adding-a-stop) for each location you want to monitor.
-2. Remove the `rejseplanen` entry under `sensor:` from your {% term "`configuration.yaml`" %} file.
-3. [Restart Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) to apply the change.
+1. 通过 UI 设置集成以提供您的 API 密钥，然后为每个要监控的位置[添加站点](#adding-a-stop)。
+2. 从 {% term "`configuration.yaml`" %} 文件中移除 `sensor:` 下的 `rejseplanen` 条目。
+3. [重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
-A repair issue under {% my repairs title="**Settings** > **System** > **Repairs**" %} reminds you to remove the YAML configuration.
+{% my repairs title="**Settings** > **System** > **Repairs**" %} 下的修复问题会提醒您移除 YAML 配置。
 
-## Adding a stop
+## 添加站点
 
-Each stop you want to monitor is added as a separate device. After you set up the integration with your API key, add one stop for each location you want to track:
+每个要监控的站点都作为单独的设备添加。使用 API 密钥设置集成后，为每个要跟踪的位置添加一个站点：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Rejseplanen**.
-2. Select **Add stop**.
-3. Enter the details for the stop. Only the stop ID is required. The options are described after these steps.
-4. Select **Submit**.
-   - Result: The integration immediately starts monitoring the stop and creates sensor entities for the next departure.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Rejseplanen**。
+2. 选择 **Add stop**（添加站点）。
+3. 输入站点的详细信息。只有站点 ID 是必填项。各选项将在这些步骤之后说明。
+4. 选择 **Submit**（提交）。
+   - 结果：集成会立即开始监控该站点，并为下一班次出发创建传感器实体。
 
-When you add a stop, you're asked for the following:
+添加站点时，系统会要求您提供以下信息：
 
 {% configuration_basic %}
 Stop ID:
-  description: The unique identifier for the stop or station you want to monitor. See [Finding a stop ID](#finding-a-stop-id) for how to obtain this value.
+  description: 要监控的站点或车站的唯一标识符。有关如何获取此值，请参阅[查找站点 ID](#finding-a-stop-id)。
 Name:
-  description: An optional name for this stop. The name is used in the device and entity names. It defaults to **Unknown stop**, so give each stop its own name to keep your devices and entities easy to tell apart.
+  description: 此站点的可选名称。该名称用于设备和实体名称中。默认为 **Unknown stop**（未知站点），因此请为每个站点指定自己的名称，以便轻松区分您的设备和实体。
 Direction:
-  description: An optional filter that only shows departures toward a specific destination. Leave it empty to show all departures. You can add multiple directions, and each value must match exactly what the Rejseplanen API returns (case-sensitive). See [Finding direction values](#finding-direction-values).
+  description: 一个可选的筛选器，仅显示开往特定目的地的班次。留空则显示所有班次。您可以添加多个方向，且每个值必须与 Rejseplanen API 返回的内容完全一致（区分大小写）。请参阅[查找方向值](#finding-direction-values)。
 Departure type:
-  description: An optional filter that only shows specific types of departures, such as S-trains, buses, or metro. You can select multiple types. Leave it empty to show all departure types available at the stop. See [Departure types](#departure-types) for all options.
+  description: 一个可选的筛选器，仅显示特定类型的班次，例如 S-tog（市郊列车）、公交车或地铁。您可以选择多种类型。留空则显示该站点可用的所有班次类型。所有选项请参阅[班次类型](#departure-types)。
 {% endconfiguration_basic %}
 
-## Finding a stop ID
+## 查找站点 ID
 
-The stop ID is a unique identifier for each public transport stop or station. You can find it using either a text search or coordinates.
+站点 ID 是每个公共交通站点或车站的唯一标识符。您可以通过文本搜索或坐标来查找。
 
-### To search by name or location
+### 按名称或位置搜索
 
-1. Open a web browser and visit the following URL:
+1. 打开网页浏览器并访问以下 URL：
 
    ```text
    https://www.rejseplanen.dk/api/location.name?input=<search_term>&accessId=<YOUR_API_KEY>
    ```
 
-2. Replace `<search_term>` with the name of your stop (for example, "Roskilde St." or "Copenhagen Airport").
-3. Replace `<YOUR_API_KEY>` with your Rejseplanen API key.
-4. Look for your stop in the XML response and find the `extId` attribute. This is your stop ID.
+2. 将 `<search_term>` 替换为您的站点名称（例如 "Roskilde St." 或 "Copenhagen Airport"）。
+3. 将 `<YOUR_API_KEY>` 替换为您的 Rejseplanen API 密钥。
+4. 在 XML 响应中查找您的站点，并找到 `extId` 属性。这就是您的站点 ID。
 
-#### Example search for "Roskilde St."
+#### 搜索 "Roskilde St." 的示例
 
 ```text
 https://www.rejseplanen.dk/api/location.name?input=Roskilde%20St.&accessId=YOUR_API_KEY
 ```
 
-The response includes stops matching your search. In this example, the stop ID is `8600617`. You can see it in the `extId` attribute of the `StopLocation` element.
+响应中包含与您的搜索匹配的站点。在此示例中，站点 ID 为 `8600617`。您可以在 `StopLocation` 元素的 `extId` 属性中看到它。
 
-{% details "Example XML response" %}
+{% details "XML 响应示例" %}
 
 ```xml
 <LocationList
@@ -135,28 +135,28 @@ The response includes stops matching your search. In this example, the stop ID i
 
 {% enddetails %}
 
-### To search by coordinates
+### 按坐标搜索
 
-1. Find your location on [OpenStreetMap](https://www.openstreetmap.org).
-2. The URL shows the coordinates (for example: `#map=18/56.15756/10.20674`).
-3. Visit the following URL:
+1. 在 [OpenStreetMap](https://www.openstreetmap.org) 上找到您的位置。
+2. URL 中会显示坐标（例如：`#map=18/56.15756/10.20674`）。
+3. 访问以下 URL：
 
    ```text
    https://www.rejseplanen.dk/api/location.nearbystops?originCoordLong=<longitude>&originCoordLat=<latitude>&maxNo=10&accessId=<YOUR_API_KEY>
    ```
 
-4. Replace the coordinates and API key with your values.
-5. The response shows the 10 nearest stops to your location. Find the one you want and use its `extId` as the stop ID.
+4. 将坐标和 API 密钥替换为您的值。
+5. 响应会显示距离您位置最近的 10 个站点。找到您想要的站点，并使用其 `extId` 作为站点 ID。
 
-#### Example search for nearby stops in Roskilde
+#### 搜索 Roskilde 附近站点的示例
 
 ```text
 https://www.rejseplanen.dk/api/location.nearbystops?originCoordLong=12.088367&originCoordLat=55.637912&maxNo=10&accessId=YOUR_API_KEY
 ```
 
-Result:
+结果：
 
-{% details "Example XML response" %}
+{% details "XML 响应示例" %}
 
 ```xml
 <LocationList
@@ -206,23 +206,23 @@ Result:
 
 {% enddetails %}
 
-Find the stop you want in the list and use the `extId` attribute as your stop ID. In this example, you can see two stops: `8651617` and `8650617`.
+在列表中找到您想要的站点，并使用 `extId` 属性作为您的站点 ID。在此示例中，您可以看到两个站点：`8651617` 和 `8650617`。
 
-## Finding direction values
+## 查找方向值
 
-To filter by direction, you need the exact direction values available from your stop. These values come from the `direction` attribute in the API response.
+要按方向筛选，您需要该站点可用的确切方向值。这些值来自 API 响应中的 `direction` 属性。
 
-1. Open a web browser and visit the following URL:
+1. 打开网页浏览器并访问以下 URL：
 
    ```text
    https://www.rejseplanen.dk/api/departureBoard?id=<YOUR_STOP_ID>&accessId=<YOUR_API_KEY>
    ```
 
-2. Replace `<YOUR_STOP_ID>` with your stop ID (see [Finding a stop ID](#finding-a-stop-id)).
-3. Replace `<YOUR_API_KEY>` with your Rejseplanen API key.
-4. In the XML response, find the `direction` attribute on each `Departure` element. These are the available direction values for your stop.
+2. 将 `<YOUR_STOP_ID>` 替换为您的站点 ID（请参阅[查找站点 ID](#finding-a-stop-id)）。
+3. 将 `<YOUR_API_KEY>` 替换为您的 Rejseplanen API 密钥。
+4. 在 XML 响应中，找到每个 `Departure` 元素上的 `direction` 属性。这些就是您的站点可用的方向值。
 
-   {% details "Example XML response" %}
+   {% details "XML 响应示例" %}
 
    ```xml
    <DepartureBoard>
@@ -234,59 +234,59 @@ To filter by direction, you need the exact direction values available from your 
 
    {% enddetails %}
 
-5. Use the exact text from the `direction` attribute in the direction filter. For example, to only show departures toward "Nørrebro St.", enter `Nørrebro St.` (case-sensitive).
-   - After setup, the direction of the next departure is exposed through the **Towards** sensor.
+5. 在方向筛选器中使用 `direction` 属性中的确切文本。例如，要仅显示开往 "Nørrebro St." 的班次，请输入 `Nørrebro St.`（区分大小写）。
+   - 设置完成后，下一班次的方向将通过 **Towards**（开往）传感器公开。
 
-### Departure types
+### 班次类型
 
-You can filter a stop by the following departure types:
+您可以按以下班次类型筛选站点：
 
-- **City buses** (`bus`): Regular city bus services
-- **Express buses** (`express_bus`): Long-distance or high-speed bus services
-- **Ferry** (`ferry`): Ferry services
-- **Flexible transport** (`flexible_bus`): On-demand or flexible bus services
-- **Flight** (`flight`): Flights, where available
-- **InterCity trains** (`ic`): IC and IB long-distance trains
-- **InterCity Lyn trains** (`icl`): Fast trains (ICL, ICL-X, ICL+)
-- **Light rail** (`letbane`): Light rail or tram services (Letbanen)
-- **Metro** (`metro`): Metro or subway services
-- **Night & special buses** (`night_bus`): Night bus and other special bus services
-- **Regional trains** (`re`): Regional trains (Re, RA, RX)
-- **S-trains** (`s_tog`): S-trains (Copenhagen suburban rail)
-- **Long distance trains** (`tog`): EC, IR, ICE, SJ, and other long-distance trains
+- **城市公交车**（`bus`）：常规城市公交服务
+- **快速公交车**（`express_bus`）：长途或高速公交服务
+- **渡轮**（`ferry`）：渡轮服务
+- **灵活交通**（`flexible_bus`）：按需或灵活公交服务
+- **航班**（`flight`）：航班（如有提供）
+- **InterCity 列车**（`ic`）：IC 和 IB 长途列车
+- **InterCity Lyn 列车**（`icl`）：快速列车（ICL、ICL-X、ICL+）
+- **轻轨**（`letbane`）：轻轨或有轨电车服务（Letbanen）
+- **地铁**（`metro`）：地铁服务
+- **夜间及特殊公交车**（`night_bus`）：夜间公交和其他特殊公交服务
+- **区域列车**（`re`）：区域列车（Re、RA、RX）
+- **S-tog 列车**（`s_tog`）：S-tog 列车（哥本哈根市郊铁路）
+- **长途列车**（`tog`）：EC、IR、ICE、SJ 及其他长途列车
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-After you add a stop, the integration creates the following sensor entities, based on the next departure:
+添加站点后，集成会基于下一班次出发创建以下传感器实体：
 
-- **Line** (`sensor.<stop_name>_line`): The line number or name of the next departure
-- **Departing in** (`sensor.<stop_name>_departing_in`): The timestamp of the next departure
-- **Delayed by** (`sensor.<stop_name>_delayed_by`): The number of minutes the departure is delayed, or 0 if it is on time
-- **Towards** (`sensor.<stop_name>_towards`): The destination or direction of the next departure
-- **Departing from track** (`sensor.<stop_name>_departing_from_track`): The track or platform number, if available
-- **Number of departures** (`sensor.<stop_name>_number_of_departures`): The number of upcoming departures that match your filters
+- **Line**（线路）（`sensor.<stop_name>_line`）：下一班次出发的线路编号或名称
+- **Departing in**（出发时间）（`sensor.<stop_name>_departing_in`）：下一班次出发的时间戳
+- **Delayed by**（延误）（`sensor.<stop_name>_delayed_by`）：班次延误的分钟数，准点则为 0
+- **Towards**（开往）（`sensor.<stop_name>_towards`）：下一班次出发的目的地或方向
+- **Departing from track**（出发站台）（`sensor.<stop_name>_departing_from_track`）：轨道或站台编号（如有）
+- **Number of departures**（班次数量）（`sensor.<stop_name>_number_of_departures`）：符合您筛选条件的即将出发的班次数量
 
-The sensors don't add extra state attributes.
+这些传感器不会添加额外的状态属性。
 
-## Rejseplanen automation examples
+## Rejseplanen 自动化示例
 
-The integration polls departure data every 5 minutes by default. You can use automations to update the sensors more often at specific times. Before you do, turn off automatic updates so the default polling doesn't run in addition to your automation (see [Data updates](#data-updates)).
+该集成默认每 5 分钟轮询一次班次数据。您可以使用自动化在特定时间更频繁地更新传感器。在此之前，请关闭自动更新，以免默认轮询与您的自动化同时运行（请参阅[数据更新](#data-updates)）。
 
-The integration fetches the departures for all your stops in a single request, so refreshing one sensor refreshes every stop. The examples below therefore update a single sensor.
+该集成通过单个请求获取所有站点的班次数据，因此刷新一个传感器会刷新所有站点。因此，以下示例仅更新单个传感器。
 
-### Automation: More frequent updates during peak hours
+### 自动化：高峰时段更频繁的更新
 
-This example updates the sensors every 2 minutes during the morning rush hour (7:00–9:00) and every minute during the last 5 minutes before a typical commute time.
+此示例在早高峰时段（7:00–9:00）每 2 分钟更新一次传感器，并在典型通勤时间前的最后 5 分钟内每分钟更新一次。
 
-- **Triggers**:
-  - Time pattern, every 2 minutes
-  - Time, at 08:55, 08:56, 08:57, 08:58, and 08:59
-- **Condition**: Time, between 07:00 and 09:00
-- **Action**: Home Assistant Core Integration: Update entity
+- **触发器**：
+  - 时间模式，每 2 分钟
+  - 时间，在 08:55、08:56、08:57、08:58 和 08:59
+- **条件**：时间，介于 07:00 和 09:00 之间
+- **动作**：Home Assistant Core Integration：更新实体
 
-{% details "YAML example: more frequent updates during peak hours" %}
+{% details "YAML 示例：高峰时段更频繁的更新" %}
 
 ```yaml
 automation:
@@ -314,14 +314,14 @@ automation:
 
 {% enddetails %}
 
-### Automation: Update on demand with a button
+### 自动化：通过按钮按需更新
 
-This example refreshes the departure data whenever you press a dashboard button. The button is an input button {% term helper %} that you create separately under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. This example uses a helper with the entity ID `input_button.refresh_departures`.
+此示例在您按下仪表盘按钮时刷新班次数据。该按钮是一个输入按钮 {% term helper 辅助元素 %}，您可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下单独创建。此示例使用实体 ID 为 `input_button.refresh_departures` 的辅助元素。
 
-- **Trigger**: The dashboard button is pressed
-- **Action**: Home Assistant Core Integration: Update entity
+- **触发器**：仪表盘按钮被按下
+- **动作**：Home Assistant Core Integration：更新实体
 
-{% details "YAML example: update on demand with a button" %}
+{% details "YAML 示例：通过按钮按需更新" %}
 
 ```yaml
 automation:
@@ -339,28 +339,28 @@ automation:
 {% enddetails %}
 
 {% important %}
-Be mindful of the API rate limit (50,000 calls per month for private keys). Frequent updates can quickly use up your allocation. Monitor your usage and adjust your intervals.
-Each data update uses one API call, regardless of the number of configured stops.
+请注意 API 速率限制（私人密钥每月 50,000 次调用）。频繁更新可能会很快耗尽您的配额。请监控您的使用情况并调整更新间隔。
+无论配置了多少个站点，每次数据更新都使用一次 API 调用。
 {% endimportant %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} departure data from the Rejseplanen API every 5 minutes by default.
+该集成默认每 5 分钟从 Rejseplanen API {% term polling 轮询 %}一次班次数据。
 
-To manage polling yourself, for example to update sensors at different frequencies during the day, turn off automatic updates first. Otherwise, the default 5-minute polling continues in addition to your own updates and uses more of your monthly API quota:
+如果您想自行管理轮询，例如在一天中的不同时段以不同频率更新传感器，请先关闭自动更新。否则，默认的 5 分钟轮询会与您自己的更新同时继续进行，并消耗更多每月 API 配额：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Rejseplanen**.
-2. Next to the integration entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then **System options**.
-3. Turn off **Enable polling for changes**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Rejseplanen**。
+2. 在集成条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **System options**（系统选项）。
+3. 关闭 **Enable polling for changes**（启用更改轮询）。
 
-For more on updating entities on your own schedule, see [defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval).
+有关按自己的计划更新实体的更多信息，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
 
-## Known limitations
+## 已知限制
 
-- The sensor entities show only the next departure. The full list of upcoming departures with all their details isn't available. To see how many upcoming departures match your filters, check the **Number of departures** sensor.
+- 传感器实体仅显示下一班次出发。无法获取包含所有详细信息的即将出发班次的完整列表。要查看有多少即将出发的班次符合您的筛选条件，请查看 **Number of departures**（班次数量）传感器。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,64 +1,64 @@
 ---
-title: "Set scheduled departure"
+title: "设置预约出发"
 action: teslemetry.set_scheduled_departure
 domain: teslemetry
-description: "Sets a departure time so the vehicle schedules charging and preconditioning."
+description: "设置出发时间，以便车辆安排充电和预热。"
 related_actions:
   - teslemetry.set_scheduled_charging
   - teslemetry.add_precondition_schedule
   - teslemetry.navigation_gps_request
 ---
 
-The **Teslemetry: Set scheduled departure** action tells your Tesla vehicle when you plan to leave. The car uses this to finish charging and to warm up or cool down the cabin so it's ready by your departure time. You can also let it shift charging into off-peak hours.
+**Teslemetry: Set scheduled departure**（设置预约出发）动作会告诉您的 Tesla 车辆您计划何时出发。车辆会利用这个时间完成充电，并预热或冷却座舱，以便在您出发时准备就绪。您还可以让车辆将充电安排到低谷时段。
 
-Use it to have the car comfortable and fully charged for your morning commute, while charging during cheaper off-peak periods overnight.
+您可以用它让车辆在早晨通勤时座舱舒适、电量充足，同时在夜间更便宜的低谷时段充电。
 
 {% include actions/ui_header.md %}
 
-To set a scheduled departure from an automation or a script:
+要在自动化或脚本中设置预约出发：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Set scheduled departure**.
-6. Select the **Vehicle** to schedule.
-7. Turn **Enable** on to schedule a departure, or off to clear the schedule.
-8. _Optional_: turn on **Preconditioning enabled** and set the **Departure time** so the cabin is ready in time.
-9. _Optional_: turn on **Off-peak charging enabled** and set the **End off-peak time** to shift charging into cheaper hours.
-10. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Teslemetry: Set scheduled departure**。
+6. 选择要安排的 **Vehicle**。
+7. 打开 **Enable** 以安排出发时间，或关闭以清除安排。
+8. _可选_：打开 **Preconditioning enabled** 并设置 **Departure time**，以便座舱及时准备就绪。
+9. _可选_：打开 **Off-peak charging enabled** 并设置 **End off-peak time**，将充电转移到更便宜的低谷时段。
+10. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to schedule.
+  description: 要安排的车辆。
 Enable:
-  description: Turn the scheduled departure on or off.
+  description: 打开或关闭预约出发。
   required: false
 Preconditioning enabled:
-  description: Warm up or cool down the cabin so it's ready by the departure time.
+  description: 预热或冷却座舱，以便在出发时间前准备就绪。
   required: false
 Preconditioning weekdays only:
-  description: Apply preconditioning on weekdays only.
+  description: 仅在工作日应用预热。
   required: false
 Departure time:
-  description: The time you plan to leave. Required when you enable preconditioning.
+  description: 您计划出发的时间。启用预热时必填。
   required: false
 Off-peak charging enabled:
-  description: Allow charging to continue into off-peak hours.
+  description: 允许充电持续到低谷时段。
   required: false
 Off-peak charging weekdays only:
-  description: Apply off-peak charging on weekdays only.
+  description: 仅在工作日应用低谷时段充电。
   required: false
 End off-peak time:
-  description: The time by which charging should finish. Required when you enable off-peak charging.
+  description: 充电应完成的时间。启用低谷时段充电时必填。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.set_scheduled_departure`. A basic example looks like this:
+在 YAML 中，此动作引用为 `teslemetry.set_scheduled_departure`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -70,62 +70,62 @@ action: |
     departure_time: "07:00"
 {% endexample %}
 
-This schedules a 7:00 departure and preconditions the cabin so it's ready in time.
+这会安排 7:00 出发，并预热座舱以便及时准备就绪。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to schedule.
+    要安排的车辆的 ID。
   required: true
   type: string
 enable:
   description: >
-    Turn the scheduled departure on or off.
+    打开或关闭预约出发。
   required: false
   type: boolean
   default: true
 preconditioning_enabled:
   description: >
-    Warm up or cool down the cabin so it's ready by the departure time.
+    预热或冷却座舱，以便在出发时间前准备就绪。
   required: false
   type: boolean
   default: false
 preconditioning_weekdays_only:
   description: >
-    Apply preconditioning on weekdays only.
+    仅在工作日应用预热。
   required: false
   type: boolean
   default: false
 departure_time:
   description: >
-    The time you plan to leave, in `HH:MM` format. Required when you enable preconditioning.
+    您计划出发的时间，格式为 `HH:MM`。启用预热时必填。
   required: false
   type: string
 off_peak_charging_enabled:
   description: >
-    Allow charging to continue into off-peak hours.
+    允许充电持续到低谷时段。
   required: false
   type: boolean
   default: false
 off_peak_charging_weekdays_only:
   description: >
-    Apply off-peak charging on weekdays only.
+    仅在工作日应用低谷时段充电。
   required: false
   type: boolean
   default: false
 end_off_peak_time:
   description: >
-    The time by which charging should finish, in `HH:MM` format. Required when you enable off-peak charging.
+    充电应完成的时间，格式为 `HH:MM`。启用低谷时段充电时必填。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When you enable preconditioning, you must provide a departure time.
-- When you enable off-peak charging, you must provide an end off-peak time.
+- 启用预热时，必须提供出发时间。
+- 启用低谷时段充电时，必须提供低谷结束时间。
 
 {% include actions/try_it.md %}
 

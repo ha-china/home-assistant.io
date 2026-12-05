@@ -1,39 +1,39 @@
 ---
-title: "Disable lock user"
+title: "禁用门锁用户"
 action: zha.disable_lock_user_code
 domain: zha
-description: "Disables a user code in a slot on a Zigbee lock."
+description: "禁用 Zigbee 门锁上某个槽位中的用户码。"
 related_actions:
   - zha.enable_lock_user_code
   - zha.set_lock_user_code
   - zha.clear_lock_user_code
 ---
 
-Use this action to disable a user code that is stored in a slot on a Zigbee lock. The code stays in the slot, so you can enable it again later. This is handy for temporarily turning off a guest code without removing it, for example between visits.
+使用此动作可以禁用存储在 Zigbee 门锁某个槽位中的用户码。该用户码仍保留在槽位中，因此之后可以再次启用它。例如，在访客到访之间临时停用访客码而无需删除它，这非常方便。
 
 {% include actions/ui_header.md %}
 
-To disable a lock user code from an automation or a script:
+要在自动化或脚本中禁用门锁用户码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock with the code you want to disable.
-6. From the actions shown for that target, under **Zigbee Home Automation**, select **Disable lock user**.
-7. Set the code slot.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择包含要禁用用户码的门锁。
+6. 在该目标显示的动作中，在 **Zigbee Home Automation** 下，选择 **禁用门锁用户**。
+7. 设置用户码槽位。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Code slot:
-  description: The slot of the code to disable.
+  description: 要禁用的用户码所在的槽位。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zha.disable_lock_user_code`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zha.disable_lock_user_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,20 +44,20 @@ action: |
     code_slot: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code_slot:
-  description: The slot of the code to disable.
+  description: 要禁用的用户码所在的槽位。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 了解更多
 
-- The code is kept in the slot. To enable it again, use the [Enable lock user](/actions/zha.enable_lock_user_code/) action. To remove it entirely, use the [Clear lock user](/actions/zha.clear_lock_user_code/) action.
+- 用户码会保留在槽位中。要再次启用它，请使用[启用门锁用户](/actions/zha.enable_lock_user_code/)动作。要将其完全删除，请使用[清除门锁用户](/actions/zha.clear_lock_user_code/)动作。
 
 {% include actions/stuck.md %}
 

@@ -1,61 +1,61 @@
 ---
-title: "Bulk set partial configuration parameters"
+title: "批量设置部分配置参数"
 action: zwave_js.bulk_set_partial_config_parameters
 domain: zwave_js
-description: "Sets multiple partial configuration parameters on a Z-Wave device at once."
+description: "一次性在 Z-Wave 设备上设置多个部分配置参数。"
 related_actions:
   - zwave_js.set_config_parameter
 ---
 
-Use this action to set several partial configuration parameters that share one parameter number on a Z-Wave device in a single call. This is useful when a device packs multiple settings into one parameter and you want to change more than one of them at the same time.
+使用此动作可以在一次调用中设置 Z-Wave 设备上共享同一参数编号的多个部分配置参数。当设备将多个设置打包在一个参数中，而您希望同时更改其中多个设置时，此功能非常有用。
 
-Correctly using this action requires advanced knowledge of Z-Wave. For a single parameter, use the [Set device configuration parameter](/actions/zwave_js.set_config_parameter/) action instead.
+正确使用此动作需要具备 Z-Wave 的高级知识。对于单个参数，请改用[设置设备配置参数](/actions/zwave_js.set_config_parameter/)动作。
 
-You can target the action at one or more entities, devices, or areas. At least one of those must be provided.
+您可以将此动作指向一个或多个实体、设备或区域。至少必须提供其中一项。
 
 {% include actions/ui_header.md %}
 
-To bulk set partial configuration parameters from an automation or a script:
+要从自动化或脚本中批量设置部分配置参数：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Bulk set partial configuration parameters**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Parameter** and **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中搜索并选择 **Z-Wave: Bulk set partial configuration parameters**。
+6. 选择要指向的 Z-Wave 实体、设备或区域，然后设置 **Parameter** 和 **Value**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要指向的区域。该区域内的所有 Z-Wave 设备和实体都会被指向。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要指向的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要指向的实体。
   required: false
 Endpoint:
-  description: The configuration parameter's endpoint. Defaults to 0.
+  description: 配置参数的端点。默认为 0。
   required: false
 Parameter:
-  description: The ID of the configuration parameter to change.
+  description: 要更改的配置参数的 ID。
   required: true
 Value:
-  description: Either a raw integer for the whole parameter, or a mapping where each key is the bitmask (hex or integer) or partial parameter name, and each value is the value to set for that partial.
+  description: 可以是整个参数的原始整数，也可以是一个映射，其中每个键是位掩码（十六进制或整数）或部分参数名称，每个值是要为该部分设置的值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.bulk_set_partial_config_parameters`.
+在 YAML 中，此动作称为 `zwave_js.bulk_set_partial_config_parameters`。
 
-The following examples use parameter 21 of [this device](https://devices.zwave-js.io/?jumpTo=0x031e:0x000a:0x0001:0.0). They set `0xff` to `127`, `0x7f00` to `10`, and `0x8000` to `1` (or the raw value `4735`).
+以下示例使用[此设备](https://devices.zwave-js.io/?jumpTo=0x031e:0x000a:0x0001:0.0)的参数 21。它们将 `0xff` 设置为 `127`，将 `0x7f00` 设置为 `10`，将 `0x8000` 设置为 `1`（或原始值 `4735`）。
 
 {% note %}
-When you use the mapping format, the cached values of any partial parameters you leave out are kept. So in the second, third, fourth, and fifth examples, the cached values for `0xff0000`, `0x3f000000`, and `0x40000000` are used. When you send the raw integer value, it is assumed you calculated the full value, so in the first example those partials are all set to `0`.
+使用映射格式时，您未包含的任何部分参数的缓存值将被保留。因此，在第二、第三、第四和第五个示例中，将使用 `0xff0000`、`0x3f000000` 和 `0x40000000` 的缓存值。当您发送原始整数值时，系统假定您已计算出完整值，因此在第一个示例中，这些部分全部被设置为 `0`。
 {% endnote %}
 
 {% example %}
@@ -120,40 +120,40 @@ action: |
       "Quick Strip Effect Intensity Scale": "Fine"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会被指向。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的设备 ID 或设备 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的实体 ID 或实体 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 endpoint:
-  description: The configuration parameter's endpoint.
+  description: 配置参数的端点。
   required: false
   type: integer
   default: 0
 parameter:
-  description: The ID of the configuration parameter to change.
+  description: 要更改的配置参数的 ID。
   required: true
   type: integer
 value:
-  description: Either a raw integer for the whole parameter, or a mapping where each key is the bitmask (hex or integer) or partial parameter name, and each value is the value to set for that partial. Missing partials keep their cached values.
+  description: 可以是整个参数的原始整数，也可以是一个映射，其中每个键是位掩码（十六进制或整数）或部分参数名称，每个值是要为该部分设置的值。缺失的部分将保留其缓存值。
   required: true
   type: [integer, map]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- You must target at least one entity, device, or area.
-- To find the available parameters and bitmasks for your device, look it up in the [Z-Wave JS device database](https://devices.zwave-js.io/).
+- 您必须至少指向一个实体、设备或区域。
+- 要查找您的设备可用的参数和位掩码，请在 [Z-Wave JS 设备数据库](https://devices.zwave-js.io/)中查找。
 
 {% include actions/stuck.md %}
 

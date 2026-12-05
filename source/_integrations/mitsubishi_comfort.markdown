@@ -1,80 +1,80 @@
 ---
-description: Integrate Mitsubishi Electric ductless minisplit heat pump and air conditioning systems with Home Assistant.
+description: 将三菱电机无管道迷你分体式热泵和空调系统与 Home Assistant 集成。
 ha_release: 2026.6
 ha_domain: mitsubishi_comfort
 ---
 
-The **Mitsubishi Comfort** {% term integration %} connects Mitsubishi Electric ductless minisplit heat pump and air conditioning systems to Home Assistant. It communicates directly with each indoor unit over your local network for low-latency control, using the Kumo Cloud account only for initial device discovery and credential retrieval.
+**Mitsubishi Comfort** {% term integration 集成 %} 将三菱电机无管道迷你分体式热泵和空调系统连接到 Home Assistant。它通过本地网络与每台室内机直接通信，实现低延迟控制，仅在初始设备发现和凭据获取时使用 Kumo Cloud 账户。
 
-This integration supports indoor units (full climate control) and Kumo Station outdoor units (temperature monitoring only).
+此集成支持室内机（完整气候控制）和 Kumo Station 室外机（仅温度监测）。
 
-## Supported devices
+## 支持的设备
 
-- **Indoor unit** (ductless, ducted)
-  - Controls: mode, temperature, fan speed, vane direction
-  - Sensors: temperature, humidity, filter status, Wi-Fi signal
-- **Kumo Station** (outdoor unit, read-only)
-  - Sensors: outdoor temperature, Wi-Fi signal
+- **室内机**（无管道、有管道）
+  - 控制：模式、温度、风速、导风板方向
+  - 传感器：温度、湿度、滤网状态、Wi-Fi 信号
+- **Kumo Station**（室外机，只读）
+  - 传感器：室外温度、Wi-Fi 信号
 
-## Prerequisites
+## 前提条件
 
-- A [Kumo Cloud](https://app.kumocloud.com) account with your Mitsubishi devices registered
-- Devices must be connected to your local network via their Wi-Fi adapters
-- During setup you will be asked to enter the **username** and **password** for your Kumo Cloud account. The integration uses these credentials to discover your devices and retrieve the local API passwords needed for direct communication.
+- 一个已注册三菱设备的 [Kumo Cloud](https://app.kumocloud.com) 账户
+- 设备必须通过其 Wi-Fi 适配器连接到本地网络
+- 在设置过程中，系统会要求您输入 Kumo Cloud 账户的**用户名**和**密码**。集成使用这些凭据来发现您的设备，并获取直接通信所需的本地 API 密码。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: The email address for your Kumo Cloud account.
+  description: 您的 Kumo Cloud 账户的电子邮箱地址。
 Password:
-  description: The password for your Kumo Cloud account.
+  description: 您的 Kumo Cloud 账户的密码。
 {% endconfiguration_basic %}
 
-## Finding device IP addresses
+## 查找设备 IP 地址
 
-The Kumo Cloud account provides the device list and credentials, but never a device's local IP address. The integration finds each address automatically through DHCP discovery—including devices that were already seen on the network before the integration was set up—and records the new address when a device's IP changes. Automatic discovery works when your devices are on the same network as Home Assistant.
+Kumo Cloud 账户提供设备列表和凭据，但从不提供设备的本地 IP 地址。集成通过 DHCP 发现自动查找每个地址——包括在集成设置之前就已出现在网络上的设备——并在设备 IP 变化时记录新地址。当您的设备与 Home Assistant 处于同一网络时，自动发现功能有效。
 
-If a device is on a different subnet or VLAN, DHCP discovery cannot reach it. The device then has no entities yet, and the integration raises a repair issue where you can enter the IP address manually:
+如果设备位于不同的子网或 VLAN 上，DHCP 发现无法到达它。此时该设备尚无实体，集成会引发一个修复问题，您可以在其中手动输入 IP 地址：
 
-1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-2. Select the **Mitsubishi Comfort devices have no local IP address** issue.
-3. Enter the local IP address for each listed device. Each field is labeled with the device's MAC address.
-4. Leave a field blank to keep waiting for DHCP discovery for that device.
+1. 前往 {% my repairs title="**设置** > **系统** > **修复**" %}。
+2. 选择 **Mitsubishi Comfort 设备没有本地 IP 地址** 问题。
+3. 为每个列出的设备输入本地 IP 地址。每个字段都标有设备的 MAC 地址。
+4. 将字段留空以继续等待该设备的 DHCP 发现。
 
 {% tip %}
-If you set an IP address manually, give the device a fixed IP address in your router (a DHCP reservation) so the address does not change over time.
+如果您手动设置了 IP 地址，请在路由器中为该设备分配固定 IP 地址（DHCP 保留），以确保地址不会随时间变化。
 {% endtip %}
 
-## Supported functionality
+## 支持的功能
 
-The **Mitsubishi Comfort** integration provides the following entities.
+**Mitsubishi Comfort** 集成提供以下实体。
 
-### Climate
+### 气候
 
-Each indoor unit is exposed as a climate entity with the following capabilities:
+每台室内机都作为一个气候实体呈现，具有以下功能：
 
-- **HVAC modes**: Off, Cool, Heat, Dry, Fan only, Heat/Cool (auto)
-  - Availability depends on the specific unit.
-- **Fan modes**: Super quiet, Quiet, Low, Powerful, Super powerful, Auto
-  - The number of available speeds depends on the unit.
-- **Swing modes**: Horizontal, Mid-Horizontal, Midpoint, Mid-Vertical, Vertical, Auto, Swing
-  - Availability depends on the unit.
-- **Temperature**: Single setpoint in Cool and Heat modes, separate high and low setpoints in Heat/Cool (auto) mode.
-  - Temperature ranges vary by unit and mode.
+- **HVAC 模式**：关闭、制冷、制热、除湿、仅送风、制热/制冷（自动）
+  - 可用性取决于具体设备。
+- **风速模式**：超静音、静音、低、强力、超强、自动
+  - 可用风速档位数量取决于设备。
+- **摆动模式**：水平、中水平、中点、中垂直、垂直、自动、摆动
+  - 可用性取决于设备。
+- **温度**：制冷和制热模式下为单一设定点，制热/制冷（自动）模式下为独立的高温和低温设定点。
+  - 温度范围因设备和模式而异。
 
-## Data updates
+## 数据更新
 
-The Mitsubishi Comfort integration {% term polling polls %} the status of your devices every 60 seconds. When you send a command (such as changing the mode or adjusting the temperature), Home Assistant reflects the change straight away, without waiting for the next poll.
+Mitsubishi Comfort 集成每 60 秒{% term polling 轮询 %}一次设备状态。当您发送命令（例如更改模式或调节温度）时，Home Assistant 会立即反映更改，而无需等待下一次轮询。
 
-## Troubleshooting
+## 故障排除
 
-### Devices show up without entities or stay unavailable
+### 设备显示但无实体或保持不可用状态
 
-A device has no entities until its local IP address is known. The integration normally finds the address through DHCP discovery, which only works when the device is on the same network as Home Assistant. While any device lacks an address, the integration raises a repair issue where you can enter it manually. See [Finding device IP addresses](#finding-device-ip-addresses).
+在设备的本地 IP 地址已知之前，它没有实体。集成通常通过 DHCP 发现来查找地址，这仅在设备与 Home Assistant 处于同一网络时有效。当任何设备缺少地址时，集成会引发一个修复问题，您可以在其中手动输入地址。请参阅[查找设备 IP 地址](#finding-device-ip-addresses)。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration stops all polling and closes connections to the devices. Your Kumo Cloud account and device settings are not affected.
+移除集成将停止所有轮询并关闭与设备的连接。您的 Kumo Cloud 账户和设备设置不受影响。

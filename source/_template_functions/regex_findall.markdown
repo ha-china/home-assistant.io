@@ -1,7 +1,7 @@
 ---
-title: "Find all regex matches: regex_findall"
+title: "查找所有正则表达式匹配：regex_findall"
 function_name: "regex_findall"
-description: "Finds all occurrences of a regular expression pattern in a string and returns them as a list."
+description: "查找字符串中正则表达式模式的所有匹配项，并以列表形式返回。"
 available_as:
   - filter
 category: regex
@@ -15,9 +15,9 @@ related_functions:
   - regex_replace
 ---
 
-The `regex_findall` template filter finds all occurrences of a regular expression (regex) pattern in a string and returns them as a list. A regular expression is a special text pattern that lets you describe what you are looking for. While [`regex_search`](/template-functions/regex_search/) just tells you whether a pattern exists, `regex_findall` collects every match and gives them all back to you.
+`regex_findall` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并以列表形式返回。正则表达式是一种特殊的文本模式，用于描述你要查找的内容。[`regex_search`](/template-functions/regex_search/) 只是告诉你某个模式是否存在，而 `regex_findall` 会收集每一个匹配项，并将它们全部返回给你。
 
-This is useful when you need to extract multiple pieces of data from a text value. For example, you might want to pull all numbers out of a sensor's state string, extract all IP addresses from a log message, or collect all entity IDs mentioned in a text attribute. The result is a list, so you can count the matches, loop through them, or pick a specific one by index.
+当你需要从文本值中提取多段数据时，这非常有用。例如，你可能想从传感器的状态字符串中提取所有数字、从日志消息中提取所有 IP 地址，或者收集文本属性中提到的所有实体（entity）ID。结果是一个列表，因此你可以统计匹配项的数量、遍历它们，或按索引选取特定的一个。
 
 {% include template_functions/usage.md %}
 
@@ -37,32 +37,32 @@ regex_findall(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to search within for all matches of the regex pattern.
+    要在其中搜索正则表达式模式所有匹配项的字符串。
   required: true
   type: string
 find:
   description: >
-    The regular expression pattern to search for. All non-overlapping matches are returned.
+    要搜索的正则表达式模式。返回所有不重叠的匹配项。
   required: true
   type: string
 ignorecase:
   description: >
-    Set to `true` to make the search case-insensitive.
+    设置为 `true` 可使搜索不区分大小写。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Counting matches
+## 统计匹配数量
 
-Since the result is a list, you can use the [`length`](/template-functions/length/) filter to count how many matches were found.
+由于结果是一个列表，你可以使用 [`length`](/template-functions/length/) 过滤器来统计找到了多少个匹配项。
 
 {% example %}
 template: |
@@ -70,24 +70,24 @@ template: |
     "error at 10:15, error at 11:30, error at 12:45"
     | regex_findall("error") | length
   }}
-title: Count the number of errors
+title: 统计错误的数量
 type: integer
 output: "3"
 {% endexample %}
 
-## Good to know
+## 使用须知
 
-- Returns an empty list when nothing matches, not `None` or an error.
-- Capturing groups change the output: with one group, you get strings; with multiple groups, you get tuples.
-- A literal dot in the pattern must be escaped as `\.`, since `.` matches any character in regex.
+- 当没有匹配项时，返回空列表，而不是 `None` 或错误。
+- 捕获组会改变输出：使用一个捕获组时，得到的是字符串；使用多个捕获组时，得到的是元组。
+- 模式中的字面量点号必须转义为 `\\.`，因为 `.` 在正则表达式中匹配任意字符。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Extract all numbers from a sensor state
+### 从传感器状态中提取所有数字
 
-Pull every number out of a text-based sensor value for processing.
+从基于文本的传感器值中提取每个数字以进行处理。
 
 {% example %}
 template: |
@@ -98,9 +98,9 @@ type: list
 output: "['150', '230', '0.65']"
 {% endexample %}
 
-### List all matching words
+### 列出所有匹配的单词
 
-Find all words in a string that start with a capital letter.
+查找字符串中所有以大写字母开头的单词。
 
 {% example %}
 template: '{{ "The Living Room Light is On" | regex_findall("[A-Z][a-z]+") }}'
@@ -108,9 +108,9 @@ type: list
 output: "['The', 'Living', 'Room', 'Light', 'On']"
 {% endexample %}
 
-### Loop through extracted values
+### 遍历提取的值
 
-Extract all temperature values from a multi-sensor string and display them.
+从多传感器字符串中提取所有温度值并显示它们。
 
 {% example %}
 template: |

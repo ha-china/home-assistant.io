@@ -1,7 +1,7 @@
 ---
-title: "Generate placeholder text: lipsum"
+title: "生成占位文本：lipsum"
 function_name: "lipsum"
-description: "Generates lorem ipsum placeholder text. Useful for testing and prototyping templates."
+description: "生成 lorem ipsum 占位文本。可用于测试和原型设计模板。"
 available_as:
   - function
 category: functional
@@ -12,9 +12,9 @@ related_functions:
   - random
 ---
 
-The `lipsum` template function generates lorem ipsum placeholder text. By default, it produces 5 paragraphs of HTML-formatted text with sentences of varying length. You can control the number of paragraphs, whether to output HTML or plain text, and the minimum and maximum number of words per sentence.
+`lipsum` 模板函数用于生成 lorem ipsum 占位文本。默认情况下，它会生成 5 段 HTML 格式的文本，句子长度各不相同。您可以控制段落数量、输出 HTML 还是纯文本，以及每个句子的最小和最大单词数。
 
-This is mainly useful for testing and prototyping. If you are developing a custom dashboard card or testing how a notification handles long text, `lipsum` provides a quick way to generate filler content without writing it yourself.
+这主要用于测试和原型设计。如果您正在开发自定义仪表盘卡片，或者测试通知如何处理长文本，`lipsum` 提供了一种快速生成填充内容的方法，而无需自己编写。
 
 {% include template_functions/usage.md %}
 
@@ -35,49 +35,49 @@ lipsum(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 n:
   description: >
-    The number of paragraphs to generate. Defaults to `5`.
+    要生成的段落数量。默认为 `5`。
   required: false
   default: "5"
   type: integer
 html:
   description: >
-    If `true`, wraps each paragraph in `<p>` tags. If `false`, separates paragraphs with double newlines. Defaults to `true`.
+    如果为 `true`，则将每个段落包裹在 `<p>` 标签中。如果为 `false`，则使用双换行符分隔段落。默认为 `true`。
   required: false
   default: "true"
   type: boolean
 min:
   description: >
-    The minimum number of words per sentence. Defaults to `20`.
+    每个句子的最小单词数。默认为 `20`。
   required: false
   default: "20"
   type: integer
 max:
   description: >
-    The maximum number of words per sentence. Defaults to `100`.
+    每个句子的最大单词数。默认为 `100`。
   required: false
   default: "100"
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- HTML output is the default and wraps paragraphs in `<p>` tags. Pass `html=false` for plain text.
-- The sentence length range is 20-100 words by default, which is longer than typical sentences.
+- HTML 输出是默认设置，会将段落包裹在 `<p>` 标签中。如需纯文本，请传入 `html=false`。
+- 句子长度范围默认为 20-100 个单词，比典型的句子要长。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Generate plain text paragraphs
+### 生成纯文本段落
 
-Produce two paragraphs of plain text without HTML tags.
+生成两段不带 HTML 标签的纯文本段落。
 
 {% example %}
 template: '{{ lipsum(2, html=false, min=5, max=15) }}'

@@ -1,7 +1,7 @@
 ---
-title: "Test if false: false"
+title: "测试是否为 false：false"
 function_name: "false"
-description: "Tests whether a value is false."
+description: "测试某个值是否为 false。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - sameas
 ---
 
-The `false` test checks whether a value is `false`. It performs a strict identity check, meaning only the boolean value `false` passes. Values like `0`, `""`, `none`, and the string `"false"` do not match.
+`false` 测试检查一个值是否为 `false`。它执行严格同一性检查，这意味着只有布尔值 `false` 会通过。像 `0`、`""`、`none` 以及字符串 `"false"` 这样的值不会匹配。
 
-This is useful when you need to verify that a value is specifically the boolean `false` and not merely a falsy value. In Home Assistant, {% term entity %} attributes can be actual booleans, and this test lets you check for an exact `false` value without accidentally matching other falsy types like `0` or an empty string.
+当你需要验证某个值明确是布尔值 `false` 而不仅仅是假值时，这很有用。在 Home Assistant 中，{% term entity %} 属性可以是真正的布尔值，而此测试可让你检查精确的 `false` 值，而不会意外匹配 `0` 或空字符串等其他假值类型。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ false(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` only if the value is the boolean `false`.
+    要测试的值。仅当该值为布尔值 `false` 时返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- This is a strict identity test. Only the boolean `false` passes, while `0`, empty strings, and `None` do not.
-- Entity states are strings, so `states("switch.x") is false` is always `false`. Use `is_state("switch.x", "off")` instead.
+- 这是严格同一性测试。只有布尔值 `false` 会通过，而 `0`、空字符串和 `None` 不会。
+- 实体状态是字符串，因此 `states("switch.x") is false` 始终为 `false`。请改用 `is_state("switch.x", "off")`。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Strict boolean check
+### 严格布尔值检查
 
-Only the boolean `false` passes; falsy values like `0` or `` do not.
+只有布尔值 `false` 会通过；像 `0` 或 `` 这样的假值不会。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Verify a boolean attribute
+### 验证布尔属性
 
-Check that an {% term entity %} attribute is specifically `false`.
+检查 {% term entity %} 属性明确为 `false`。
 
 {% example %}
 template: |

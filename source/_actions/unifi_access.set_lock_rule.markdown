@@ -1,47 +1,47 @@
 ---
-title: "Set lock rule"
+title: "设置门锁规则"
 action: unifi_access.set_lock_rule
 domain: unifi_access
-description: "Applies a temporary lock rule to a UniFi Access door."
+description: "为 UniFi Access 门禁应用临时门锁规则。"
 ---
 
-Use this action to apply a temporary lock rule to a specific UniFi Access door from an automation or a script. It complements the **Door Lock Rule** select entity and adds support for setting how long the rule stays active.
+使用此动作（action）可以在自动化或脚本中为特定的 UniFi Access 门禁应用临时门锁规则。它是对**门锁规则**（Door Lock Rule）选择实体的补充，并增加了设置规则生效时长的支持。
 
-This action is available for controllers that support temporary lock rules.
+此动作适用于支持临时门锁规则的控制器。
 
 {% include actions/ui_header.md %}
 
-To set a lock rule from an automation or a script:
+要在自动化或脚本中设置门锁规则：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Access: Set lock rule**.
-6. Select the **Device** for the UniFi Access door you want to update.
-7. Select the **Rule** you want to apply.
-8. Optionally, set the **Interval** to control how long a custom rule stays active.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **UniFi Access: Set lock rule**。
+6. 选择要更新的 UniFi Access 门禁对应的**设备**。
+7. 选择要应用的**规则**。
+8. 可选：设置**间隔**以控制自定义规则的生效时长。
+9. 选择**保存**。
 
-This action does not support targets. In the UI, you select the door through the **Device** field instead of choosing an area, device, entity, or label as a target.
+此动作不支持目标。在用户界面中，您需要通过**设备**字段选择门禁，而不是选择区域、设备、实体或标签作为目标。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The UniFi Access door to update.
+  description: 要更新的 UniFi Access 门禁。
   required: true
 Rule:
-  description: "The lock rule to apply: `keep_lock`, `keep_unlock`, `custom`, `reset`, or `lock_early`."
+  description: "要应用的门锁规则：`keep_lock`、`keep_unlock`、`custom`、`reset` 或 `lock_early`。"
   required: true
 Interval:
-  description: How long a `custom` rule stays active, as a duration. Defaults to 10 minutes when left empty. The minimum is 1 minute and the maximum is 8 hours.
+  description: `custom` 规则的生效时长，以持续时间表示。留空时默认为 10 分钟。最小值为 1 分钟，最大值为 8 小时。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifi_access.set_lock_rule`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifi_access.set_lock_rule`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,41 +51,41 @@ action: |
     rule: keep_lock
 {% endexample %}
 
-This keeps the door locked.
+这会使门保持锁定状态。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The UniFi Access door to update.
+  description: 要更新的 UniFi Access 门禁。
   required: true
   type: string
 rule:
-  description: "The lock rule to apply: `keep_lock`, `keep_unlock`, `custom`, `reset`, or `lock_early`."
+  description: "要应用的门锁规则：`keep_lock`、`keep_unlock`、`custom`、`reset` 或 `lock_early`。"
   required: true
   type: string
 interval:
   description: >
-    How long a `custom` rule stays active. Use a duration like "00:30:00" for
-    30 minutes. Defaults to 10 minutes when omitted. The minimum is 1 minute
-    and the maximum is 8 hours.
+    `custom` 规则的生效时长。使用持续时间格式，例如 "00:30:00" 表示
+    30 分钟。省略时默认为 10 分钟。最小值为 1 分钟，
+    最大值为 8 小时。
   required: false
   type: string
 {% endoptions_yaml %}
 
-### Automation: keep a door unlocked for half an hour
+### 自动化：让门保持解锁半小时
 
-Apply a custom rule that keeps a door unlocked for 30 minutes when an automation runs.
+在自动化运行时应用一条自定义规则，让门保持解锁 30 分钟。
 
-- **Trigger**: State changed
-  - **Entity**: Delivery mode (`input_boolean.delivery_mode`)
-  - **To**: On
-- **Action**: UniFi Access: Set lock rule
-  - **Door**: Front door
-  - **Rule**: Custom
-  - **Interval**: `00:30:00`
+- **触发器**：状态改变
+  - **实体**：配送模式（`input_boolean.delivery_mode`）
+  - **到**：打开
+- **动作**：UniFi Access: Set lock rule
+  - **门**：前门
+  - **规则**：自定义
+  - **间隔**：`00:30:00`
 
-{% details "YAML example for a timed custom lock rule" %}
+{% details "定时自定义门锁规则的 YAML 示例" %}
 
 {% example %}
 automation: |

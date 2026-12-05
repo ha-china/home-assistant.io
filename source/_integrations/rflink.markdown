@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to integrate RFLink gateway into Home Assistant.
+description: 将 RFLink 网关集成到 Home Assistant 的说明。
 ha_release: 0.38
 ha_domain: rflink
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **RFLink** {% term integration %} supports devices that use [RFLink gateway firmware](https://www.rflink.nl/download.php), for example, the [Nodo RFLink Gateway](https://www.nodo-shop.nl/21-rflink-). RFLink Gateway is an Arduino Mega firmware that allows two-way communication with a multitude of RF wireless devices using cheap hardware (Arduino + transceiver).
+**RFLink** {% term integration %} 支持使用 [RFLink 网关固件](https://www.rflink.nl/download.php) 的设备，例如 [Nodo RFLink Gateway](https://www.nodo-shop.nl/21-rflink-)。RFLink Gateway 是一款 Arduino Mega 固件，可使用廉价的硬件（Arduino + 收发器）与众多 RF 无线设备进行双向通信。
 
-This {% term integration %} is tested with the following hardware/software:
+此 {% term integration %} 已在以下硬件/软件上进行测试：
 
 - Nodo RFLink Gateway V1.4/RFLink R46
 
-### Device support
+### 设备支持
 
-The 433 MHz spectrum is used by many manufacturers. Mostly using their own protocol/standard, they use this spectrum to communicate with devices such as light switches, blinds, weather stations, alarms, and various other sensors.
+433 MHz 频段被众多厂商使用。他们大多使用自己的协议/标准，通过该频段与灯光开关、窗帘、气象站、报警器以及各种其他传感器等设备进行通信。
 
-The RFLink Gateway supports several RF frequencies, using a wide range of low-cost hardware. [Their website](https://www.rflink.nl) provides details for various RF transmitters, receivers, and transceiver modules for 433MHz, 868MHz, and 2.4 GHz.
+RFLink Gateway 使用各种低成本硬件支持多种 RF 频率。[其网站](https://www.rflink.nl) 提供了适用于 433MHz、868MHz 和 2.4 GHz 的各种 RF 发射器、接收器和收发器模块的详细信息。
 
 {% note %}
-Versions later than R44 add support for IKEA Ansluta, Philips Living Colors Gen1, and MySensors devices.
+R44 之后的版本增加了对 IKEA Ansluta、Philips Living Colors Gen1 和 MySensors 设备的支持。
 {% endnote %}
 
-A complete list of devices supported by RFLink can be found [here](https://www.rflink.nl/devlist.php).
+RFLink 支持的设备的完整列表可在[这里](https://www.rflink.nl/devlist.php)找到。
 
-Even though many devices are supported by RFLink, not all have been tested/implemented. If you have a device supported by RFLink but not by this integration, please consider testing and adding support yourself.
+尽管 RFLink 支持许多设备，但并非所有设备都经过测试/实现。如果您有 RFLink 支持但此集成不支持的设备，请考虑自行测试并添加支持。
 
-## Configuration
+## 配置
 
-To enable RFLink in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 RFLink，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -40,35 +40,35 @@ rflink:
 
 {% configuration %}
 port:
-  description: The path to RFLink USB/serial device or TCP port in TCP mode.
+  description: RFLink USB/串口设备的路径，或 TCP 模式下的 TCP 端口。
   required: true
   type: string
 host:
-  description: Switches to TCP mode, connects to host instead of to USB/serial.
+  description: 切换到 TCP 模式，连接到主机而不是 USB/串口。
   required: false
   type: string
 wait_for_ack:
-  description: Wait for RFLink to acknowledge commands sent before sending new command (slower but more reliable).
+  description: 在发送新命令之前等待 RFLink 确认已发送的命令（较慢但更可靠）。
   required: false
   default: true
   type: boolean
 ignore_devices:
-  description: List of device IDs to ignore. Supports wildcards (`*`, `?`).
+  description: 要忽略的设备 ID 列表。支持通配符（`*`、`?`）。
   required: false
   type: [list, string]
 reconnect_interval:
-  description: Time in seconds between reconnect attempts.
+  description: 重新连接尝试之间的时间间隔（秒）。
   required: false
   default: 10
   type: integer
 tcp_keepalive_idle_timer:
-  description: Time in seconds to wait since last data packet was seen before a TCP KEEPALIVE is sent. Value of 0 will disable this feature.
+  description: 自上次看到数据包后到发送 TCP KEEPALIVE 之前等待的时间（秒）。值为 0 将禁用此功能。
   required: false
   default: 3600
   type: integer
 {% endconfiguration %}
 
-### Full example
+### 完整示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -80,29 +80,29 @@ rflink:
     - digitech_*
 ```
 
-### TCP mode
+### TCP 模式
 
-TCP mode allows you to connect to an RFLink device over a TCP/IP network. This is useful if placing the RFLink device next to the Home Assistant server is not optimal or desired (eg: bad reception).
+TCP 模式允许您通过 TCP/IP 网络连接到 RFLink 设备。当将 RFLink 设备放置在 Home Assistant 服务器旁边不理想或不方便时（例如：信号接收差），这会很有用。
 
-The following command can be used to expose the USB/serial interface over TCP on a different host (Linux). The arguments are separated by spaces, further info on all arguments can be found for example [on the Debian manpages](https://manpages.debian.org/stretch/socat/socat.1.en.html).
+以下命令可用于在另一台主机（Linux）上通过 TCP 暴露 USB/串口接口。参数之间用空格分隔，所有参数的更多信息可例如在 [Debian manpages](https://manpages.debian.org/stretch/socat/socat.1.en.html) 上找到。
 
-- `/dev/ttyACM0,b57600,rawer` specifies the device location, a `b57600` 57600 baud rate, and `rawer` causes socat to ignore control sequences sent via the port (for example, it makes socat pass all information 'rawest form', rather than picking up control characters such as control-C which would close socat).
-- `TCP-LISTEN:1234,reuseaddr,range=192.168.0.0/16` listens on IPV4 on the specified port (1234, change as suits your needs), the details behind the `reuseaddr` option [are fairly complex](https://stackoverflow.com/a/3233022/1049701) but it allows faster reconnects from the client (Home Assistant) in case of connection drops. An important security option is `range=192.168.0.0/16`, which specifies that socat should only accept connections from a certain range of IP addresses - the /16 subnet mask specifies a range from 192.168.0.0 to 192.168.255.255. Change this as required for your LAN network.
+- `/dev/ttyACM0,b57600,rawer` 指定设备位置、`b57600` 57600 波特率，`rawer` 使 socat 忽略通过端口发送的控制序列（例如，它使 socat 以“最原始形式”传递所有信息，而不是捕获诸如会关闭 socat 的 control-C 等控制字符）。
+- `TCP-LISTEN:1234,reuseaddr,range=192.168.0.0/16` 在 IPV4 上监听指定端口（1234，可根据需要更改），`reuseaddr` 选项背后的细节[相当复杂](https://stackoverflow.com/a/3233022/1049701)，但它允许客户端（Home Assistant）在连接断开时更快地重新连接。一个重要的安全选项是 `range=192.168.0.0/16`，它指定 socat 应只接受来自特定 IP 地址范围的连接——/16 子网掩码指定了从 192.168.0.0 到 192.168.255.255 的范围。请根据您的局域网需要进行更改。
 
 ```bash
 socat /dev/ttyACM0,b57600,rawer TCP-LISTEN:1234,reuseaddr,range=192.168.0.0/16
 ```
 
-Other methods of exposing the serial interface over TCP are possible (eg: ESP8266 or using Arduino Wifi shield). Essentially the serial stream should be directly mapped to the TCP stream.
+其他通过 TCP 暴露串口接口的方法也是可行的（例如：ESP8266 或使用 Arduino Wifi 扩展板）。本质上，串口数据流应直接映射到 TCP 数据流。
 
-Tested with Wifi serial bridge [esp-link V2.2.3](https://github.com/jeelabs/esp-link/releases/tag/v2.2.3) running on a NodeMCU (ESP8266 Wifi module) with ESP8266 TXD0 (pin D10) and RXD0 (pin D9) connected to Arduino MEGA 2560 RX (Pin 2) and TX (Pin 3) respectively.
+已在运行于 NodeMCU（ESP8266 Wifi 模块）上的 Wifi 串口桥接器 [esp-link V2.2.3](https://github.com/jeelabs/esp-link/releases/tag/v2.2.3) 上进行测试，ESP8266 的 TXD0（引脚 D10）和 RXD0（引脚 D9）分别连接到 Arduino MEGA 2560 的 RX（引脚 2）和 TX（引脚 3）。
 
 {% tip %}
-Due to different logic levels, a voltage level shifter is required between the 3.3V NodeMCU and 5V Arduino MEGA 2560 pins. The BSS138 bidirectional logic level converter has been tested for serial pins and the [link](https://aliexpress.com/item/32238089139.html) is recommended for the CC2500 transceiver (used for IKEA Ansluta and Philips Living Colors)
+由于逻辑电平不同，在 3.3V 的 NodeMCU 和 5V 的 Arduino MEGA 2560 引脚之间需要一个电平转换器。BSS138 双向逻辑电平转换器已在串口引脚上测试通过，对于 CC2500 收发器（用于 IKEA Ansluta 和 Philips Living Colors）推荐使用此[链接](https://aliexpress.com/item/32238089139.html)的产品。
 {% endtip %}
 
 {% tip %}
-When re-flashing the Arduino MEGA, disconnect the ESP8266 to avoid programming difficulties.
+重新烧录 Arduino MEGA 时，请断开 ESP8266 以避免编程困难。
 {% endtip %}
 
 ```yaml
@@ -113,10 +113,10 @@ rflink:
   tcp_keepalive_idle_timer: 600
 ```
 
-### Adding devices Automatically
+### 自动添加设备
 
-To have your devices discovered automatically, you need to add the following to the configuration.
-When pressing the button on the physical remote, RFLink detects the signal and the device should be added automatically to Home Assistant.
+要让您的设备被自动发现，您需要在配置中添加以下内容。
+当按下物理遥控器上的按钮时，RFLink 会检测到信号，设备应会被自动添加到 Home Assistant。
 
 ```yaml
 # Example configuration.yaml entry
@@ -129,15 +129,15 @@ rflink:
     automatic_add: true
 ```
 
-[RFLink Switches](#switch) and [RFLink Binary Sensors](#binary-sensor) cannot be added automatically.
+[RFLink 开关](#switch)和 [RFLink 二进制传感器](#binary-sensor)无法自动添加。
 
-The RFLink integration does not know the difference between a binary sensor, a switch and a light. Therefore, all switchable devices are automatically added as light by default. However, once the ID of a switch is known, it can be used to configure it as a switch or a binary sensor type in Home Assistant, for example, to add it to a different group or configure a nice name.
+RFLink 集成无法区分二进制传感器、开关和灯。因此，默认情况下所有可开关的设备都会自动添加为灯。但是，一旦知道了开关的 ID，就可以用它将其配置为 Home Assistant 中的开关或二进制传感器类型，例如，将其添加到不同的分组或配置一个友好的名称。
 
-### Ignoring devices
+### 忽略设备
 
-The RFLink platform can be configured to completely ignore a device on a platform level. This is useful when you have neighbors which also use 433 MHz technology.
+RFLink 平台可以配置为在平台级别完全忽略某个设备。当您的邻居也使用 433 MHz 技术时，这会很有用。
 
-For example:
+例如：
 
 ```yaml
 # Example configuration.yaml entry
@@ -150,11 +150,11 @@ rflink:
     - kaku_1_*
 ```
 
-This configuration will ignore the button `1` of the `newkaku` device with ID `000001`, all devices of the `digitech` protocol and all switches of the `kaku` protocol device with codewheel ID `1`.
+此配置将忽略 ID 为 `000001` 的 `newkaku` 设备的按钮 `1`、`digitech` 协议的所有设备，以及码轮 ID 为 `1` 的 `kaku` 协议设备的所有开关。
 
-### Invert cover
+### 反转窗帘
 
-Devices can be configure to work in inverted mode by adding option in {% term "`configuration.yaml`" %}:
+可以通过在 {% term "`configuration.yaml`" %} 中添加选项将设备配置为以反转模式工作：
 
 ```yaml
 # Example configuration.yaml entry for inverted RTS cover
@@ -171,22 +171,22 @@ rflink:
         type: inverted
 ```
 
-This configuration uses `0a0a0a` to control the inverted shutter (send UP to close and Down to open) and listen commands sent by `0f1f2f` remote control.
+此配置使用 `0a0a0a` 控制反转的卷帘（发送 UP 关闭、发送 Down 打开），并监听由 `0f1f2f` 遥控器发送的命令。
 
-### Device Incorrectly Identified
+### 设备识别错误
 
-If you find a device is recognized differently, with different protocols or the ON OFF is swapped or detected as two ON commands, it can be overcome with the RFLink 'RF Signal Learning' mechanism from RFLink Rev 46 (11 March 2017). [Link to further detail.](https://www.rflink.nl/faq.php#RFFind)
+如果您发现某个设备被以不同的方式识别，例如协议不同、ON/OFF 被互换，或被识别为两个 ON 命令，可以使用 RFLink Rev 46（2017 年 3 月 11 日）中的 RFLink “RF 信号学习”机制来解决。[更多详情请点击此链接。](https://www.rflink.nl/faq.php#RFFind)
 
-### Technical Overview
+### 技术概述
 
-- The `rflink` Python module is an asyncio transport/protocol which is set up to fire a callback for every (valid/supported) packet received by the RFLink gateway.
-- This integration uses this callback to distribute 'rflink packet events' over [Home Assistant's event bus](/docs/configuration/events/) which can be subscribed to by entities/platform implementations.
-- The platform implementation takes care of creating new devices (if enabled) for unseen incoming packet IDs.
-- Device entities take care of matching to the packet ID, interpreting and performing actions based on the packet contents. Common entity logic is maintained in this main component.
+- `rflink` Python 模块是一个 asyncio 传输/协议，设置为对 RFLink 网关接收到的每个（有效/受支持的）数据包触发回调。
+- 此集成使用该回调将“rflink 数据包事件”分发到 [Home Assistant 的事件总线](/docs/configuration/events/)上，实体/平台实现可以订阅这些事件。
+- 平台实现负责为未见过的传入数据包 ID 创建新设备（如果已启用）。
+- 设备实体负责匹配数据包 ID、解释数据包内容并基于其执行动作。通用的实体逻辑维护在此主组件中。
 
-### Debug Logging
+### 调试日志
 
-For debugging purposes or context when investigating issues you can enable debug logging for RFLink with the following configuration snippet:
+出于调试目的或在调查问题时获取上下文，您可以使用以下配置片段为 RFLink 启用调试日志：
 
 ```yaml
 # Example configuration.yaml entry
@@ -197,7 +197,7 @@ logger:
     homeassistant.components.rflink: debug
 ```
 
-This will give you output looking like this:
+这将为您提供类似如下所示的输出：
 
 ```bash
 17-03-07 20:12:05 DEBUG (MainThread) [rflink.protocol] received data: 20;00;Nod
@@ -210,15 +210,15 @@ This will give you output looking like this:
 17-03-07 20:12:05 DEBUG (MainThread) [homeassistant.components.rflink] event of type unknown: {'version': '1.1', 'firmware': 'RFLink Gateway', 'revision': '45', 'hardware': 'Nodo RadioFrequencyLink', 'id': 'rflink'}
 ```
 
-## Binary sensor
+## 二进制传感器
 
-The RFLink integration does not know the difference between a `binary_sensor`, a `switch`, and a `light`. Therefore, all switchable devices are automatically added as `light` by default.
+RFLink 集成无法区分 `binary_sensor`、`switch` 和 `light`。因此，默认情况下所有可开关的设备都会自动添加为 `light`。
 
-RFLink binary_sensor/switch/light IDs are composed of: protocol, id, switch/channel. For example: `newkaku_0000c6c2_1`.
+RFLink 的 binary_sensor/switch/light ID 由以下部分组成：协议、id、开关/通道。例如：`newkaku_0000c6c2_1`。
 
-Once the ID of a binary sensor is known, it can be used to configure it as a binary sensor type in Home Assistant, for example, to hide it or configure a nice name.
+一旦知道了二进制传感器的 ID，就可以用它将其配置为 Home Assistant 中的二进制传感器类型，例如，将其隐藏或配置一个友好的名称。
 
-Configuring a device as a binary sensor:
+将设备配置为二进制传感器：
 
 ```yaml
 # Example configuration.yaml entry
@@ -232,50 +232,50 @@ rflink:
 
 {% configuration %}
 devices:
-  description: A list of binary sensors.
+  description: 二进制传感器列表。
   required: false
   type: list
   keys:
     rflink_ids:
-      description: RFLink ID of the device
+      description: 设备的 RFLink ID
       required: true
       type: map
       keys:
         name:
-          description: Name of the device.
+          description: 设备的名称。
           required: false
           default: RFLink ID
           type: string
         aliases:
-          description: Alternative RFLink IDs this device is known by.
+          description: 此设备已知的其他 RFLink ID。
           required: false
           type: list
         device_class:
-          description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+          description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         off_delay:
-          description: For sensors that only sends 'On' state updates, this variable sets a delay after which the sensor state will be updated back to 'Off'.
+          description: 对于只发送“On”状态更新的传感器，此变量设置一个延迟，之后传感器状态将被更新回“Off”。
           required: false
           type: integer
         force_update:
-          description: Sends update events even if the value has not changed. Useful for sensors that only sends `On`.
+          description: 即使值未改变也发送更新事件。对于只发送 `On` 的传感器很有用。
           required: false
           type: boolean
           default: false
 {% endconfiguration %}
 
-### Sensor state
+### 传感器状态
 
-Initially, the state of a binary sensor is unknown. When a sensor update is received, the state is known and will be shown in the frontend.
+最初，二进制传感器的状态是未知的。当接收到传感器更新时，状态即为已知，并将显示在前端。
 
-### Device support for binary sensors
+### 二进制传感器的设备支持
 
-See [device support](#device-support)
+参见[设备支持](#device-support)
 
-### Additional configuration examples
+### 其他配置示例
 
-Multiple sensors with custom name and device class and set off_delay
+多个具有自定义名称、设备类别并设置 off_delay 的传感器
 
 ```yaml
 # Example configuration.yaml entry
@@ -294,22 +294,21 @@ rflink:
         off_delay: 5
 ```
 
-## Cover
+## 窗帘
 
-After configuring the RFLink hub, covers will be automatically discovered and added. Except the Somfy RTS devices.
+配置 RFLink 集线器后，窗帘将被自动发现并添加。Somfy RTS 设备除外。
 
-### Setting up a Somfy RTS device
+### 设置 Somfy RTS 设备
 
-You have to add the Somfy RTS manually with the supplied RFlinkLoader (Windows only).
+您必须使用随附的 RFlinkLoader（仅限 Windows）手动添加 Somfy RTS。
 
-Press the Learn button on the original Somfy remote enter the following code within 3 seconds. Your blinds will go up and down shortly:
+按下原始 Somfy 遥控器上的 Learn 按钮，并在 3 秒内输入以下代码。您的窗帘会短暂地上下移动：
 
 ```text
 10;RTS;02FFFF;0412;3;PAIR;
 ```
 
-Your blinds will go up and down again. This means your RFLink is now paired with your RTS motor.
-To check this enter the following code again and see if there is a record.
+您的窗帘将再次上下移动。这表示您的 RFLink 现在已与您的 RTS 电机配对。要检查这一点，请再次输入以下代码并查看是否有记录。
 
 ```text
 10;RTSSHOW;
@@ -334,13 +333,13 @@ RTS Record: 14 Address: FFFFFF RC: FFFF
 RTS Record: 15 Address: FFFFFF RC: FFFF
 ```
 
-After configuring the RFLink Somfy RTS you have to add the cover to the {% term "`configuration.yaml`" %} file like any other RFlink device.
+配置好 RFLink Somfy RTS 后，您必须像添加任何其他 RFlink 设备一样，将窗帘添加到 {% term "`configuration.yaml`" %} 文件中。
 
-RFLink cover IDs are composed of: protocol, id, and gateway. For example: `RTS_0100F2_0`.
+RFLink 窗帘 ID 由以下部分组成：协议、id 和网关。例如：`RTS_0100F2_0`。
 
-Once the ID of a cover is known, it can be used to configure the cover in Home Assistant, for example, to add it to a different group or set a nice name.
+一旦知道了窗帘的 ID，就可以用它来在 Home Assistant 中配置窗帘，例如，将其添加到不同的分组或设置一个友好的名称。
 
-Configuring devices as a cover:
+将设备配置为窗帘：
 
 ```yaml
 # Example configuration.yaml entry
@@ -355,77 +354,77 @@ rflink:
 
 {% configuration %}
 device_defaults:
-  description: The defaults for the devices.
+  description: 设备的默认值。
   required: false
   type: map
   keys:
     fire_event:
-      description: Set default `fire_event` for RFLink cover devices.
+      description: 为 RFLink 窗帘设备设置默认的 `fire_event`。
       required: false
       default: false
       type: boolean
     signal_repetitions:
-      description: Set default `signal_repetitions` for RFLink cover devices.
+      description: 为 RFLink 窗帘设备设置默认的 `signal_repetitions`。
       required: false
       default: 1
       type: integer
 devices:
-  description: A list of covers.
+  description: 窗帘列表。
   required: false
   type: list
   keys:
     rflink_ids:
-      description: RFLink ID of the device
+      description: 设备的 RFLink ID
       required: true
       type: map
       keys:
         name:
-          description: Name of the device.
+          description: 设备的名称。
           required: false
           default: RFLink ID
           type: string
         aliases:
-          description: Alternative RFLink IDs this device is known by.
+          description: 此设备已知的其他 RFLink ID。
           required: false
           type: [list, string]
         fire_event:
-          description: Fire a `button_pressed` event if this device is turned on or off.
+          description: 如果此设备被打开或关闭，则触发 `button_pressed` 事件。
           required: false
           default: false
           type: boolean
         signal_repetitions:
-          description: The number of times every RFLink command should repeat.
+          description: 每个 RFLink 命令应重复的次数。
           required: false
           type: integer
         group:
-          description: Allow light to respond to group commands (ALLON/ALLOFF).
+          description: 允许灯响应分组命令（ALLON/ALLOFF）。
           required: false
           default: true
           type: boolean
         group_aliases:
-          description: The `aliases` which only respond to group commands.
+          description: 仅响应分组命令的 `aliases`。
           required: false
           type: [list, string]
         no_group_aliases:
-          description: The `aliases` which do not respond to group commands.
+          description: 不响应分组命令的 `aliases`。
           required: false
           type: [list, string]
         type:
-          description: The option to invert (`inverted`) on/off commands sent to the RFLink device or not (`standard`).
+          description: 是否反转（`inverted`）发送到 RFLink 设备的开/关命令（`standard`）的选项。
           required: false
           type: string
 {% endconfiguration %}
 
-### Setting up a KAKU ASUN-650 device
+### 设置 KAKU ASUN-650 设备
 
-In RFLink, the ON and DOWN command are used to close the cover and the OFF and UP command are used to open the cover. The KAKU (COCO) ASUN-650 works the other way around, it uses the ON command to open the cover and the OFF command to close the cover.
+在 RFLink 中，ON 和 DOWN 命令用于关闭窗帘，OFF 和 UP 命令用于打开窗帘。而 KAKU (COCO) ASUN-650 的工作方式正好相反，它使用 ON 命令打开窗帘，使用 OFF 命令关闭窗帘。
 
-The RFLink cover device has a property named `type` that takes 2 values:
+RFLink 窗帘设备有一个名为 `type` 的属性，它接受 2 个值：
 
-- `standard`: Do not invert the on/off commands sent to the RFLink device.
-- `inverted`: Invert the on/off commands sent to the RFLink device.
+- `standard`：不反转发送到 RFLink 设备的开/关命令。
+- `inverted`：反转发送到 RFLink 设备的开/关命令。
 
-The following configuration example shows how to use the `type` property:
+以下配置示例展示了如何使用 `type` 属性：
 
 ```yaml
 # Example configuration.yaml entry that shows how to
@@ -453,11 +452,11 @@ rflink:
         name: non_kaku_not_inverted_by_default
 ```
 
-The configuration above shows that the `type` property may be omitted. When the ID starts with `newkaku`, the integration will make sure that the on and off commands are inverted. When the ID does not start with `newkaku`, the on and off commands are not inverted.
+上面的配置表明 `type` 属性可以省略。当 ID 以 `newkaku` 开头时，集成会确保开和关命令被反转。当 ID 不以 `newkaku` 开头时，开和关命令不会被反转。
 
-### Setting up a non-RTS cover
+### 设置非 RTS 窗帘
 
-Configure `automatic_add` for the **light** domain (yes, the light domain).
+为 **light** 域配置 `automatic_add`（是的，light 域）。
 ```yaml
 # Example configuration.yaml entry
 rflink:
@@ -467,9 +466,9 @@ rflink:
     automatic_add: true
 ```
 
-When you press the remote buttons, a new light will show up in {% my entities title="the list of entities" %}.
+当您按下遥控器按钮时，一个新灯将出现在 {% my entities title="实体列表" %} 中。
 
-Also you can enable rflink logs and look for the device_id, for example: `dooya_v4_654321_0f` or `brelmotor_3b35c7_47`.
+您也可以启用 rflink 日志并查找 device_id，例如：`dooya_v4_654321_0f` 或 `brelmotor_3b35c7_47`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -479,7 +478,7 @@ logger:
     homeassistant.components.rflink: debug
 ```
 
-Once the `device_id` is known, the light domain configuration can be removed and configure the device as a cover:
+一旦知道了 `device_id`，就可以移除 light 域的配置，并将该设备配置为窗帘：
 
 ```yaml
 # Example configuration.yaml entry
@@ -492,13 +491,12 @@ rflink:
         name: "Room blinds"
 ```
 
-### Device support for covers
+### 窗帘的设备支持
+请参阅[设备支持](#device-support)。
 
-See [device support](#device-support).
+## 更多配置示例
 
-## Additional configuration examples
-
-Multiple covers with custom names and aliases
+多个带有自定义名称和别名的卷帘
 
 ```yaml
 # Example configuration.yaml entry
@@ -527,15 +525,15 @@ rflink:
         fire_event: true
 ```
 
-## Light
+## 灯
 
-After configuring the RFLink hub, lights will be automatically discovered and added.
+配置 RFLink 集线器后，灯将被自动发现并添加。
 
-RFLink binary_sensor/switch/light IDs are composed of: protocol, id, switch/channel. For example: `newkaku_0000c6c2_1`.
+RFLink binary_sensor/switch/light 的 ID 由以下部分组成：协议、id、switch/channel。例如：`newkaku_0000c6c2_1`。
 
-Once the ID of a light is known, it can be used to configure the light in Home Assistant, for example to add it to a different group or configure a nice name.
+一旦知道了灯的 ID，就可以用它来在 Home Assistant 中配置该灯，例如将其添加到其他分组或设置一个友好的名称。
 
-Configuring devices as a light:
+将设备配置为灯：
 
 ```yaml
 # Example configuration.yaml entry
@@ -620,11 +618,11 @@ devices:
           type: boolean
 {% endconfiguration %}
 
-### Light state
+### 灯的状态
 
-Initially the state of a light is unknown. When the light is turned on or off (via frontend or remote) the state is known and will be shown in the frontend.
+灯的状态最初是未知的。当灯被打开或关闭（通过前端或遥控器）后，状态即为已知，并会显示在前端中。
 
-Sometimes a light is controlled by multiple remotes, each remote has its own code programmed in the light. To allow tracking of the state when switched via other remotes add the corresponding remote codes as `aliases`:
+有时一个灯由多个遥控器控制，每个遥控器都在灯中编程了自己的代码。为了在通过其他遥控器切换时也能跟踪状态，请将相应的遥控器代码添加为 `aliases`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -639,34 +637,34 @@ rflink:
           - kaku_000001_a
 ```
 
-Any `on`/`off` command from any alias ID updates the current state of the light. However when sending a command through the frontend only the primary ID is used.
+来自任何别名 ID 的任何 `on`/`off` 命令都会更新灯的当前状态。但是，通过前端发送命令时只使用主 ID。
 
-### Light types
+### 灯的类型
 
-Light devices can come in different forms. Some only switch on and off, other support dimming. Dimmable devices might not always respond nicely to repeated `on` command as they turn into a pulsating state until `on` is pressed again (for example KlikAanKlikUit). The RFLink integration support three types of lights to make things work in every situation:
+灯设备有多种形式。有些只能开关，有些则支持调光。可调光设备可能并不总是能很好地响应重复的 `on` 命令，因为它们会进入脉动状态，直到再次按下 `on`（例如 KlikAanKlikUit）。RFLink 集成支持三种类型的灯，以便在各种情况下都能正常工作：
 
-- _Hybrid_: This type sends a `dim` followed by an `on` command; and `off` commands. This will make dimmable devices turn on at the requested dim level and on/off devices on. One caveat is this type is not compatible with signal repetition as multiple `on` signals will cause dimmers to go into disco mode.
-- _Switchable_: Device type that sends only `on` and `off` commands. It works for both on/off and dimmable type switches. However, dimmable devices might have issues with signal repetition (see above).
-- _Dimmable_: Sends only `dim` and `off` commands. This does not work on on/off type devices as they don't understand the `dim` command. For dimmers this does not cause issues with signal repetitions.
-- _Toggle_: Device type that sends only `on` commands to turn on or off the device. Some switches like for example Livolo light switches use the same 'on' command to switch on and switch off the lights. If the light is on and 'on' gets sent, the light will turn off and if the light is off and 'on' gets sent, the light will turn on. If the device has an unknown state, it will assume it is off by default.
+- _Hybrid_（混合）：此类型先发送 `dim` 命令，然后发送 `on` 命令；以及 `off` 命令。这会使可调光设备以请求的调光级别打开，而开/关设备则被打开。一个注意事项是此类型与信号重复不兼容，因为多个 `on` 信号会导致调光器进入迪斯科模式。
+- _Switchable_（可开关）：仅发送 `on` 和 `off` 命令的设备类型。它既适用于开/关型开关，也适用于可调光型开关。但是，可调光设备在信号重复时可能会出现问题（见上文）。
+- _Dimmable_（可调光）：仅发送 `dim` 和 `off` 命令。这不适用于开/关型设备，因为它们不理解 `dim` 命令。对于调光器，这不会导致信号重复的问题。
+- _Toggle_（切换）：仅发送 `on` 命令来打开或关闭设备的设备类型。某些开关（例如 Livolo 灯开关）使用相同的 'on' 命令来开灯和关灯。如果灯是开着的并且发送了 'on'，灯将关闭；如果灯是关着的并且发送了 'on'，灯将打开。如果设备状态未知，默认情况下会假定它是关闭的。
 
-By default new lights are assigned the `switchable` type. Protocol supporting dimming are assigned the `hybrid` type. Currently only `newkaku` protocol is detected as dimmable. Please refer to Device Support to get your dimmers supported.
+默认情况下，新灯被分配 `switchable` 类型。支持调光的协议被分配 `hybrid` 类型。目前只有 `newkaku` 协议被检测为可调光。请参阅设备支持以使您的调光器获得支持。
 
-### Hiding/ignoring lights
+### 隐藏/忽略灯
 
-Lights are added automatically when the RFLink gateway intercepts a wireless command in the ether. To prevent cluttering the frontend use any of these methods:
+当 RFLink 网关在空中截获无线命令时，灯会被自动添加。为避免前端杂乱，可使用以下任一方法：
 
-- Disable automatically adding of unconfigured new sensors (set `automatic_add` to `false`).
-- Hide unwanted devices using [customizations](/docs/configuration/customizing-entities/#hiding-an-entity)
-- [Ignore devices on a platform level](#ignoring-devices)
+- 禁用自动添加未配置的新传感器（将 `automatic_add` 设置为 `false`）。
+- 使用[自定义](/docs/configuration/customizing-entities/#hiding-an-entity)隐藏不需要的设备
+- [在平台级别忽略设备](#ignoring-devices)
 
-### Device support for lights
+### 灯的设备支持
 
-See [device support](#device-support)
+请参阅[设备支持](#device-support)
 
-### Additional configuration examples
+### 更多配置示例
 
-Multiple lights with `signal_repetitions` and custom names
+多个带有 `signal_repetitions` 和自定义名称的灯
 
 ```yaml
 # Example configuration.yaml entry
@@ -693,15 +691,15 @@ rflink:
         name: Bedroom Lamp
 ```
 
-## Sensor
+## 传感器
 
-After configuring the RFLink hub, sensors will be automatically discovered and added.
+配置 RFLink 集线器后，传感器将被自动发现并添加。
 
-RFLink sensor IDs are composed of: protocol, ID and type (optional). For example: `alectov1_0334_temp`. Some sensors emit multiple types of data. Each will be created as its own.
+RFLink 传感器 ID 由以下部分组成：协议、ID 和类型（可选）。例如：`alectov1_0334_temp`。有些传感器会发出多种类型的数据，每种数据都会被创建为独立的传感器。
 
-Once the ID of a sensor is known, it can be used to configure the sensor in Home Assistant, for example to add it to a different group or configure a nice name.
+一旦知道了传感器的 ID，就可以用它来在 Home Assistant 中配置该传感器，例如将其添加到其他分组或设置一个友好的名称。
 
-Configuring a device as a sensor:
+将设备配置为传感器：
 
 ```yaml
 # Example configuration.yaml entry
@@ -748,9 +746,9 @@ devices:
           type: [list, string]
 {% endconfiguration %}
 
-### Sensor types
+### 传感器类型
 
-Sensor type values:
+传感器类型值：
 
 - average_windspeed
 - barometric_pressure
@@ -786,20 +784,20 @@ Sensor type values:
 - windspeed
 - windtemp
 
-### Hiding/ignoring sensors
+### 隐藏/忽略传感器
 
-Sensors are added automatically when the RFLink gateway intercepts a wireless command in the ether. To prevent cluttering the frontend use any of these methods:
+当 RFLink 网关在空中截获无线命令时，传感器会被自动添加。为避免前端杂乱，可使用以下任一方法：
 
-- Disable automatically adding of unconfigured new sensors (set `automatic_add` to `false`).
-- [Ignore devices on a platform level](#ignoring-devices)
+- 禁用自动添加未配置的新传感器（将 `automatic_add` 设置为 `false`）。
+- [在平台级别忽略设备](#ignoring-devices)
 
-### Device support for sensors
+### 传感器的设备支持
 
-See [device support](#device-support)
+请参阅[设备支持](#device-support)
 
-### Additional configuration examples
+### 更多配置示例
 
-Multiple sensors with `automatic_add` disabled and `aliases`
+多个禁用了 `automatic_add` 并带有 `aliases` 的传感器
 
 ```yaml
 # Example configuration.yaml entry
@@ -827,15 +825,15 @@ rflink:
           - xiron_4001_bat
 ```
 
-## Switch
+## 开关
 
-The RFLink integration does not know the difference between a `switch`, a `binary_sensor`, and a `light`. Therefore, all switchable devices are automatically added as `light` by default.
+RFLink 集成无法区分 `switch`、`binary_sensor` 和 `light`。因此，默认情况下所有可开关的设备都会被自动添加为 `light`。
 
-RFLink binary_sensor/switch/light IDs are composed of: protocol, id, switch/channel. For example: `newkaku_0000c6c2_1`.
+RFLink binary_sensor/switch/light 的 ID 由以下部分组成：协议、id、switch/channel。例如：`newkaku_0000c6c2_1`。
 
-Once the ID of a switch is known, it can be used to configure it as a switch type in Home Assistant and, for example, to add it to a different group or configure a nice name.
+一旦知道了开关的 ID，就可以用它来在 Home Assistant 中将其配置为开关类型，例如将其添加到其他分组或设置一个友好的名称。
 
-Configuring devices as switch :
+将设备配置为开关：
 
 ```yaml
 # Example configuration.yaml entry
@@ -920,11 +918,11 @@ devices:
           type: [list, string]
 {% endconfiguration %}
 
-### Switch state
+### 开关的状态
 
-Initially, the state of a switch is unknown. When the switch is turned on or off (via frontend or wireless remote) the state is known and will be shown in the frontend.
+开关的状态最初是未知的。当开关被打开或关闭（通过前端或无线遥控器）后，状态即为已知，并会显示在前端中。
 
-Sometimes a switch is controlled by multiple wireless remotes. Each remote has its own code programmed in the switch. To allow tracking of the state when switched via other remotes, add the corresponding remote codes as `aliases`:
+有时一个开关由多个无线遥控器控制。每个遥控器都在开关中编程了自己的代码。为了在通过其他遥控器切换时也能跟踪状态，请将相应的遥控器代码添加为 `aliases`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -940,15 +938,15 @@ rflink:
           - kaku_000001_a
 ```
 
-Any on/off command from any alias ID updates the current state of the switch. However, when sending a command through the frontend only the primary ID is used.
+来自任何别名 ID 的任何开/关命令都会更新开关的当前状态。但是，通过前端发送命令时只使用主 ID。
 
-### Device support for switches
+### 开关的设备支持
 
-See [device support](#device-support)
+请参阅[设备支持](#device-support)
 
-#### Additional configuration examples
+#### 更多配置示例
 
-Multiple switches with signal repetitions and custom names
+多个带有信号重复和自定义名称的开关
 
 ```yaml
 # Example configuration.yaml entry
@@ -966,13 +964,13 @@ rflink:
         name: Motion sensor kitchen
 ```
 
-## Migrating from _legacy_ configuration format
+## 从 _legacy_ 配置格式迁移
 
-Legacy RFLink configuration format is deprecated and will be removed in Home Assistant 2026.12.0. The deprecated configuration will produce a repair that directs you to this section.
+旧版（legacy）RFLink 配置格式已被弃用，并将在 Home Assistant 2026.12.0 中移除。被弃用的配置会产生一个修复提示，引导您前往本节。
 
-If you haven't yet updated your configuration, the change is quite simple.
+如果您尚未更新配置，更改非常简单。
 
-The deprecated configuration consists of several blocks: one for the `rflink` integration and one block for each _platform_ integrated into RFLink, for example:
+被弃用的配置由多个块组成：一个用于 `rflink` 集成，以及每个集成到 RFLink 的 _平台_（platform）各一个块，例如：
 
 ```yaml
 rflink:
@@ -1066,9 +1064,9 @@ switch:
         name: Motion sensor kitchen
 ```
 
-In the new configuration, all devices are defined within the RFLink integration block.
+在新配置中，所有设备都定义在 RFLink 集成块内。
 
-All the references to `- platform: rflink` are removed, while everything else remains the same, with the format adjusted accordingly (the _platform_ key is now indented and inside the `rflink` block):
+所有对 `- platform: rflink` 的引用都被移除，其余内容保持不变，只是格式相应调整（_platform_ 键现在被缩进并位于 `rflink` 块内）：
 
 ```yaml
 rflink:

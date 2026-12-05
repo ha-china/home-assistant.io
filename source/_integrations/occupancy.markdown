@@ -1,10 +1,10 @@
 ---
-description: This integration provides occupancy automation triggers and conditions.
+description: 此集成为具有占用（occupancy）设备类别的二进制传感器提供自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: occupancy
 ---
 
-This {% term integration %} provides automation triggers and conditions for binary sensors with device class occupancy. There are no configuration options for this integration.
+此{% term integration %}为具有占用（occupancy）设备类别的二进制传感器提供自动化触发器和条件。此集成没有配置选项。
 
 {% include integrations/triggers.md %}
 

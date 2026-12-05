@@ -1,7 +1,7 @@
 ---
-title: "Expand groups into entities: expand"
+title: "将组展开为实体：expand"
 function_name: "expand"
-description: "Expands groups and zones into a list of individual entity state objects."
+description: "将组和地理位置区域展开为单个实体状态对象的列表。"
 available_as:
   - function
   - filter
@@ -15,12 +15,12 @@ related_functions:
   - area_entities
 ---
 
-The `expand` template function takes {% term groups %}, {% term zones %}, or lists of entity IDs and expands them into a flat list of individual {% term entity %} state objects. If you pass in a group, it gives you all the individual entities that belong to that group, with duplicates removed.
+`expand` 模板函数接受 {% term groups %}、{% term zones %} 或实体 ID 列表，并将它们展开为单个 {% term entity %} 状态对象的扁平列表。如果传入一个组，它会给出属于该组的所有单个实体，并去除重复项。
 
-This is extremely useful when you want to work with a collection of entities. For example, you might have a group of temperature {% term sensors %} and want to calculate the average, find the highest reading, or count how many are above a threshold. The result contains full state objects, so you can access `.state`, `.entity_id`, `.attributes`, and `.last_changed` on each one.
+当您想处理一组实体集合时，这非常有用。例如，您可能有一个温度 {% term sensors %} 组，并想计算平均值、查找最高读数，或统计有多少个高于阈值。结果包含完整的状态对象，因此您可以访问每个对象上的 `.state`、`.entity_id`、`.attributes` 和 `.last_changed`。
 
 {% tip %}
-A [Group helper](/integrations/group/) can combine entities and expose aggregated values (count, sum, min, max, mean) without any template. Reach for `expand()` when you need to process the individual entities inside a template.
+[组辅助元素](/integrations/group/) 可以组合实体并公开聚合值（计数、总和、最小值、最大值、平均值），而无需任何模板。当您需要在模板中处理各个实体时，请使用 `expand()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -54,32 +54,32 @@ expand(
 ) -> list[State]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可提供给此函数。
 
 {% function_parameters %}
 args:
   description: >
-    One or more entity IDs, state objects, groups, or lists of these. Groups are expanded into their individual entities. Duplicates are removed.
+    一个或多个实体 ID、状态对象、组，或这些的列表。组会展开为其各个实体。重复项会被移除。
   required: true
   type: [string, list]
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Returns full state objects, not entity IDs. Add `| map(attribute="entity_id")` to get IDs.
-- Entities that do not exist are silently dropped from the result.
-- The result has duplicates removed, but it isn't sorted. To sort it by entity ID, add `| sort(attribute="entity_id")`.
-- The group itself isn't part of the result, only its members. This also applies to groups that you create with the [Group](/integrations/group/) integration, such as a light group.
-- A zone expands to the persons in that zone.
-- Nested groups are expanded recursively, so you get every individual entity in the end.
+- 返回完整的状态对象，而不是实体 ID。添加 `| map(attribute="entity_id")` 以获取 ID。
+- 不存在的实体会被静默地从结果中丢弃。
+- 结果已去除重复项，但未排序。要按实体 ID 排序，请添加 `| sort(attribute="entity_id")`。
+- 组本身不属于结果的一部分，只有其成员属于结果。这也适用于您使用 [组](/integrations/group/) 集成创建的组，例如灯组。
+- 一个地理位置区域会展开为该区域中的人员。
+- 嵌套组会递归展开，因此最终会得到每一个单独的实体。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many lights are on in a group
+### 统计一个组中有多少盏灯处于开启状态
 
 {% example %}
 template: |
@@ -93,9 +93,9 @@ type: integer
 output: "5"
 {% endexample %}
 
-### Calculate average temperature from a group
+### 计算一个组的平均温度
 
-Combine `expand` with [`average`](/template-functions/average/) to get the mean temperature across a group of sensors.
+将 `expand` 与 [`average`](/template-functions/average/) 结合使用，以获取一组传感器的平均温度。
 
 {% example %}
 template: |
@@ -109,9 +109,9 @@ type: float
 output: "21.3"
 {% endexample %}
 
-### Find the entity with the highest value
+### 查找值最高的实体
 
-States are text, so sorting the states from high to low puts `"9"` above `"21"`. To sort by value, this example pairs each value, as a number, with its entity ID. It then sorts the pairs from high to low and picks the first one. Sensors without a number, such as unavailable ones, are left out. If no sensor has a number, the template returns nothing.
+状态是文本，因此将状态从高到低排序会把 `"9"` 排在 `"21"` 之上。要按值排序，此示例会将每个值（作为数字）与其实体 ID 配对。然后它会将这些配对从高到低排序，并选取第一个。没有数字的传感器（例如不可用的传感器）会被排除。如果没有传感器具有数字，则模板不返回任何内容。
 
 {% example %}
 template: |

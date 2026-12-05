@@ -1,59 +1,59 @@
 ---
-description: Instructions on how to integrate SIA Based Alarm systems.
+description: 有关如何集成基于 SIA 的报警系统的说明。
 ha_release: 2021.6
 ha_domain: sia
 ---
 
-The **SIA Alarm Systems** {% term integration %} provides integration with several alarm systems that implement the SIA Protocol, including [Ajax Systems](https://ajax.systems/). This protocol is listen-only, so does not allow you to turn on/off your alarm system, it just updates the state to reflect your alarm and allows you to act on that state, for instance turning on all lights and opening the curtains when the alarm triggers. The underlying package has support for different variants of SIA, including DC-09, DC-04 and a limited set of ADM-CID. If your alarm system uses the ADM-CID standard and it isn't working, please log an issue [here](https://github.com/eavanvalkenburg/pysiaalarm/issues/new).
+**SIA 报警系统**{% term integration %} 集成提供了与多种实现 SIA 协议的报警系统的集成，包括 [Ajax Systems](https://ajax.systems/)。该协议仅支持监听，因此不允许您开启/关闭报警系统，它只是更新状态以反映您的报警情况，并允许您根据该状态采取行动，例如在报警触发时打开所有灯光并拉开窗帘。底层软件包支持不同版本的 SIA，包括 DC-09、DC-04 以及有限的 ADM-CID 子集。如果您的报警系统使用 ADM-CID 标准但无法正常工作，请[在此](https://github.com/eavanvalkenburg/pysiaalarm/issues/new)提交 issue。
 
-To use this platform, you need to set up your alarm system to communicate using the SIA Protocol and setup several things on the alarm. This integration basically works by Home Assistant listening on a port for messages from the alarm systems and handling and responding to that message and finally updating one or more entities in Home Assistant.
+要使用此平台，您需要将报警系统设置为使用 SIA 协议进行通信，并在报警系统上配置若干内容。此集成的基本工作原理是 Home Assistant 在一个端口上监听来自报警系统的消息，处理并响应该消息，最后更新 Home Assistant 中的一个或多个实体。
 
-## Alarm Setup (Ajax Systems Hub example)
+## 报警系统设置（以 Ajax Systems 主机为例）
 
-1. In the settings of your hub, go to the monitoring stations page.
-2. Select "SIA Protocol".
-3. Enable "Connect on demand".
-4. Place Account Id - 3-16 ASCII hex characters. For example AAA.
-5. Insert Home Assistant IP address. The hub must be able to reach this IP address. There is no cloud connection necessary.
-6. Insert Home Assistant listening port. This port must not be used by anything else on the machine Home Assistant is running on, see the notes on [port usage](#port-usage) below.
-7. Select Preferred Network. Ethernet is preferred if hub and Home Assistant in same network. Multiple networks are not tested.
-8. Enable Periodic Reports. The interval with which the alarm systems reports to the monitoring station, default is 1 minute. This component adds 30 seconds before setting the alarm unavailable to deal with slights latencies between ajax and Home Assistant and the async nature of Home Assistant.
-9. Encryption is preferred but optional. Password is 16, 24 or 32 ASCII characters.
+1. 在主机的设置中，前往监控站页面。
+2. 选择“SIA Protocol”。
+3. 启用“Connect on demand”。
+4. 填写 Account Id - 3-16 个 ASCII 十六进制字符。例如 AAA。
+5. 填写 Home Assistant 的 IP 地址。主机必须能够访问此 IP 地址。无需云连接。
+6. 填写 Home Assistant 的监听端口。此端口不能被 Home Assistant 所在机器上的其他任何程序使用，请参阅下方关于[端口使用](#port-usage)的说明。
+7. 选择首选网络。如果主机和 Home Assistant 在同一网络中，首选以太网。多网络情况未经测试。
+8. 启用定期报告。这是报警系统向监控站报告的时间间隔，默认为 1 分钟。此组件在将报警系统标记为不可用之前增加了 30 秒，以应对 Ajax 与 Home Assistant 之间的轻微延迟以及 Home Assistant 的异步特性。
+9. 建议使用加密，但这是可选的。密码为 16、24 或 32 个 ASCII 字符。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 port:
-  description: Port that your alarm will communicate with, must be set in the alarm system as explained above.
+  description: 您的报警系统将用于通信的端口，必须按照上述说明在报警系统中设置。
 account:
-  description: Hub account to communicate with. 3-16 ASCII hex characters. Must be set in the alarm system as explained above.
+  description: 用于通信的主机账户。3-16 个 ASCII 十六进制字符。必须按照上述说明在报警系统中设置。
 encryption_key:
-  description: Encoding key. 16, 24 or 32 ASCII characters. Must be same, as in hub properties.
+  description: 编码密钥。16、24 或 32 个 ASCII 字符。必须与主机属性中的设置相同。
 ping_interval:
-  description: Ping interval in minutes that the alarm system uses to send "Automatic communication test report" messages, the component adds 30 seconds before marking all entities for that account (alarm and binary sensors) unavailable. Must be between 1 and 1440 minutes.
+  description: 报警系统发送“自动通信测试报告”消息所使用的 ping 间隔（以分钟为单位），该组件在将该账户的所有实体（报警和二进制传感器）标记为不可用之前会增加 30 秒。必须在 1 到 1440 分钟之间。
 zones:
-  description: The number of zones configured in your alarm.
+  description: 您的报警系统中配置的防区数量。
 additional_account:
-  description: Used to ask if an additional account needs to be included, if so will open a dialog for the next account, after checking the current input.
+  description: 用于询问是否需要添加其他账户，如果需要，在检查当前输入后会打开下一个账户的对话框。
 {% endconfiguration_basic %}
 
-ASCII characters are 0-9 and ABCDEF, so an account is something like `346EB` and the encryption key has the same characters but needs to be 16, 24 or 32 characters in length.
+ASCII 字符为 0-9 和 ABCDEF，因此账户类似于 `346EB`，加密密钥使用相同的字符，但长度必须为 16、24 或 32 个字符。
 
-### Note on monitoring multiple alarm systems
+### 关于监控多个报警系统的说明
 
-If you have multiple accounts (alarm systems) that you want to monitor you can choose to have all communicating with the same port, in that case, use the additional accounts checkbox in the dialog to set up the next account and keep doing that until you have them all. You can also choose to have both running on a different port, in that case set up the component twice with the different ports.
+如果您有多个想要监控的账户（报警系统），可以选择让它们都通过同一端口通信，在这种情况下，使用对话框中的附加账户复选框来设置下一个账户，并重复此操作直到全部设置完成。您也可以选择让它们在不同的端口上运行，在这种情况下，使用不同的端口将此组件设置两次。
 
-### Port usage
+### 端口使用
 
-The port used with this component must be a port no other processes use on the machine your Home Assistant instance is running. If you have a complex network setup or want to monitor alarm systems at other locations you will most likely have to open firewalls and/or create network routes for that purpose, the integration will just listen for messages coming into that port, and will not proactively send, only responding with an acknowledgement to the alarm system.
+此组件使用的端口必须是您的 Home Assistant 实例所在机器上没有其他进程使用的端口。如果您有复杂的网络设置，或者想要监控其他位置的报警系统，您很可能需要为此打开防火墙和/或创建网络路由。该集成只会监听进入该端口的消息，不会主动发送，只会向报警系统回复确认。
 
-### Entities
+### 实体
 
-In the initial version, after setup you will see one alarm_control_panel per account and zone combination. This entity will have 5 attributes that reflect all messages that came in for that account and zone, it includes fields for `last_code`, `last_zone`, `last_message`, `last_id`, `last_timestamp`. The alarm_control_panel state itself is changed based on a subset of values, including but not limited to codes: `CA`, `CB`, `CG`, `BA`, `TA`, `OA`, `NC`, `NL`, for the full list check the code on GitHub. If you expected the state to change then please log which code it was and create an issue on GitHub as well.
+在初始版本中，设置完成后，您会看到每个账户和防区组合对应一个 alarm_control_panel。该实体将具有 5 个属性，反映为该账户和防区收到的所有消息，包括 `last_code`、`last_zone`、`last_message`、`last_id`、`last_timestamp` 字段。alarm_control_panel 的状态本身会根据一个值的子集进行更改，包括但不限于以下代码：`CA`、`CB`、`CG`、`BA`、`TA`、`OA`、`NC`、`NL`，完整列表请查看 GitHub 上的代码。如果您预期状态会发生变化但没有变化，请记录当时的代码，并在 GitHub 上创建一个 issue。
 
-### Events
+### 事件
 
-Each event that comes into your systems through SIA is also forwarded to the internal HA event bus, which can then be used to trigger automations directly on the codes that came in there. The events are created with event_type set to `sia_event_<port>_<account>`. The event_data holds many fields, see details below.
+通过 SIA 进入您系统的每个事件也会被转发到 Home Assistant 的内部事件总线，从而可以直接根据收到的代码触发自动化。这些事件创建时 event_type 设置为 `sia_event_<port>_<account>`。event_data 包含许多字段，详情见下文。
 
 {% details "Fields in event_data for HA events emitted by the SIA integration." %}
 

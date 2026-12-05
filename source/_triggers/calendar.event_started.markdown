@@ -1,45 +1,45 @@
 ---
-title: "Calendar event started"
+title: "日历事件开始"
 trigger: calendar.event_started
 domain: calendar
-description: "Triggers when one or more calendar events start."
+description: "在一个或多个日历事件开始时触发。"
 related_triggers:
   - calendar.event_ended
 ---
 
-The **Calendar event started** trigger fires when a calendar event starts. You can also set up the trigger to fire before or after the start of the event.
+**日历事件开始**触发器（trigger）会在日历事件开始时触发。您还可以设置触发器在事件开始之前或之后触发。
 
-Use it to automate actions based on the start of a calendar event.
+使用它可以根据日历事件的开始自动执行操作。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Calendar event started**.
-5. Under **Targets** (see [Targets](#targets)), select **Add target** and pick what to watch. Select the calendar entity with the event that you want to watch. You can also select a device or a label, for example.
-6. Optionally, set an offset to fire before or after the start of the event:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from the start of the event to fire, such as 15 minutes.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**日历事件开始**。
+5. 在**目标**下（参见[目标](#targets)），选择**添加目标**并选择要监视的对象。例如，选择包含要监视的事件的日历实体（entity）。您也可以选择设备或标签。
+6. 可选：设置偏移量，以便在事件开始之前或之后触发：
+   - 在**偏移量**下，选择**之前**或**之后**。
+   - 在**时长**下，输入距离事件开始多长时间触发，例如 15 分钟。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after the start of the event:
+    是在事件开始之前还是之后触发：
 
-    - **No offset**: fires exactly when the event starts. This is the default.
-    - **Before**: fires the duration you enter before the start of the event.
-    - **After**: fires the duration you enter after the start of the event.
+    - **无偏移量**：在事件开始时准确触发。这是默认值。
+    - **之前**：在事件开始前您输入的时长触发。
+    - **之后**：在事件开始后您输入的时长触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `calendar.event_started`. A basic example looks like this:
+在 YAML 中，此触发器写作 `calendar.event_started`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -54,14 +54,14 @@ trigger: |
       days: -1
 {% endexample %}
 
-This fires 1 day, 1 hour, 15 minutes and 5 seconds before the start of an event in `calendar.personal`.
+这会在 `calendar.personal` 中某个事件开始前 1 天、1 小时、15 分钟和 5 秒触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from the start of the event. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before the start of the event. A positive value fires after.
+    距离事件开始的时间长度。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）会在事件开始之前触发。正值则在之后触发。
   required: false
   type: time
   default: "00:00:00"
@@ -70,37 +70,37 @@ offset:
 <!-- Keep the "include" below if your integration supports targets -->
 {% include triggers/targets.md custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable contains the following data:
+当触发器响应时，`trigger` 变量包含以下数据：
 
-- `trigger.entity_id`: Entity ID of the calendar.
-- `trigger.event`: `start`.
-- `trigger.offset`: Timedelta object of the offset. If the trigger has no offset, the offset is zero.
-- `trigger.calendar_event`: The calendar event, with its `summary`, `start`, `end`, `all_day`, `description`, and `location`.
+- `trigger.entity_id`：日历的实体 ID。
+- `trigger.event`：`start`。
+- `trigger.offset`：偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。
+- `trigger.calendar_event`：日历事件，包含其 `summary`、`start`、`end`、`all_day`、`description` 和 `location`。
 
-For example, use `{{ trigger.calendar_event.summary }}` in an action to include the title of the event in a notification.
+例如，在动作（action）中使用 `{{ trigger.calendar_event.summary }}` 可以在通知中包含事件的标题。
 
-For all properties of the calendar event, refer to [Calendar triggers](/docs/automation/trigger-data/#calendar-triggers).
+有关日历事件的所有属性，请参阅[日历触发器](/docs/automation/trigger-data/#calendar-triggers)。
 
-## Good to know
+## 了解更多
 
-- Note that calendars are read once every 15 minutes. When testing, make sure you do not plan events less than 15 minutes away from the current time, or your {% term trigger %} might not fire.
-- You can also create an automation based on the state of a calendar {% term entity %}.
-- A calendar trigger should not generally use automation mode `single` to ensure the trigger can fire when multiple events start at the same time. For example, use `queued` or `parallel` instead. For details about these modes, refer to the [Automation modes](/docs/automation/modes/) page.
+- 请注意，日历每 15 分钟读取一次。测试时，请确保您规划的事件距离当前时间不少于 15 分钟，否则您的 {% term trigger %} 可能不会触发。
+- 您还可以基于日历 {% term entity %} 的状态创建自动化。
+- 日历触发器通常不应使用 `single` 自动化模式，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。有关这些模式的详细信息，请参阅[自动化模式](/docs/automation/modes/)页面。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: send notification when a calendar event starts
+### 自动化：日历事件开始时发送通知
 
-For the calendar entity `calendar.my_calendar`, at the start of any calendar event, this automation sends a notification that is visible in the notification panel of Home Assistant. This automation allows the start of multiple events at the same time.
+对于日历实体 `calendar.my_calendar`，在任何日历事件开始时，此自动化会发送一条在 Home Assistant 通知面板中可见的通知。此自动化允许多个事件同时开始。
 
-- **Trigger**: Calendar event started
-- **Action**: Send a persistent notification
+- **触发器**：日历事件开始
+- **动作**：发送持久通知
 
-{% details "YAML example for sending a calendar event notification" %}
+{% details "发送日历事件通知的 YAML 示例" %}
 
 {% example %}
 automation: |

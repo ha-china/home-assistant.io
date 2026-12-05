@@ -1,13 +1,13 @@
 ---
-description: Serves the base map used by the Home Assistant map.
+description: 为 Home Assistant 地图提供底图服务。
 ha_release: 2026.9
 ha_domain: map_tiles
 ---
 
-The **Map tiles** {% term integration %} serves the base map that you see behind the Home Assistant map, such as on the [Map dashboard](/dashboards/dashboards/#map-dashboard) and the [Map card](/dashboards/map/). It provides the streets, place names, and other map imagery that your entities are shown on top of.
+**Map tiles** {% term integration %} 集成为 Home Assistant 地图背后的底图提供服务，例如 [地图仪表盘](/dashboards/dashboards/#map-dashboard) 和 [地图卡片](/dashboards/map/) 中显示的地图。它提供街道、地名以及其他地图图像，您的实体就显示在这些图像之上。
 
-The map tiles come from the [OpenStreetMap Foundation](https://osmfoundation.org/) tile servers and are based on OpenStreetMap data from its contributors. This integration proxies those requests and caches recently used tiles in memory to improve performance and help keep the map usable during brief upstream or internet outages.
+地图瓦片来自 [OpenStreetMap Foundation](https://osmfoundation.org/) 的瓦片服务器，并基于其贡献者提供的 OpenStreetMap 数据。此集成会代理这些请求，并在内存中缓存最近使用的瓦片，以提升性能，并帮助地图在上游或互联网短暂中断期间仍保持可用。
 
-This integration is automatically loaded by Home Assistant and requires no configuration. On devices that can't show the detailed map, such as some older tablets, Home Assistant shows a simpler map from the same servers.
+此集成由 Home Assistant 自动加载，无需任何配置。在无法显示详细地图的设备上（例如某些较旧的平板电脑），Home Assistant 会显示来自相同服务器的更简单的地图。
 
-To change the look of the map, such as its colors or its light and dark version, use the **Map style** and **Theme mode** settings of the [Map card](/dashboards/map/#card-settings).
+要更改地图的外观，例如其颜色或浅色与深色版本，请使用 [地图卡片](/dashboards/map/#card-settings) 的 **Map style** 和 **Theme mode** 设置。

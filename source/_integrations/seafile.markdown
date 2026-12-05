@@ -1,6 +1,6 @@
 ---
 title: Seafile
-description: Instructions on how to integrate a Seafile server into Home Assistant.
+description: 如何将 Seafile 服务器集成到 Home Assistant 的说明。
 ha_categories:
   - computers_network.nas_servers
 ha_release: '2026.11'
@@ -17,137 +17,137 @@ ha_integration_type: service
 ha_quality_scale: bronze
 ---
 
-The **Seafile** {% term integration %} connects Home Assistant to your [Seafile](https://www.seafile.com/) server.
+**Seafile** {% term integration %} 集成将 Home Assistant 连接到您的 [Seafile](https://www.seafile.com/) 服务器。
 
-Seafile is a self-hosted file sync and share server. Files are stored in libraries. This integration shows the size, number of files, and last modification time of the libraries you choose, and can store Home Assistant backups in them.
+Seafile 是一个自托管的文件同步和共享服务器。文件存储在资料库（library）中。此集成会显示您所选资料库的大小、文件数量和最后修改时间，并可以在其中存储 Home Assistant 备份。
 
-## Use cases
+## 使用场景
 
-- Keep an eye on how much storage your libraries use and get notified when one grows too large.
-- Check that a library you back up to is still being updated.
-- Store your Home Assistant backups on your own Seafile server.
+- 关注资料库占用了多少存储空间，并在某个资料库增长过大时收到通知。
+- 检查您用于备份的资料库是否仍在更新。
+- 将您的 Home Assistant 备份存储在自己的 Seafile 服务器上。
 
-## Prerequisites
+## 前提条件
 
-- A Seafile server that Home Assistant can reach.
-- A Seafile account with access to the libraries you want to add.
+- 一台 Home Assistant 可以访问的 Seafile 服务器。
+- 一个对您要添加的资料库具有访问权限的 Seafile 账户。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "The address you use to open Seafile in your browser, for example, `https://seafile.example.com`."
+  description: "您在浏览器中打开 Seafile 时使用的地址，例如 `https://seafile.example.com`。"
 Username:
-  description: "The email address or login ID of your Seafile account."
+  description: "您的 Seafile 账户的电子邮件地址或登录 ID。"
 Password:
-  description: "The password of your Seafile account. It is only used to create an access token and is not stored."
+  description: "您的 Seafile 账户的密码。它仅用于创建访问令牌，不会被存储。"
 Verify SSL certificate:
-  description: "Turn this off if your server uses a self-signed certificate."
+  description: "如果您的服务器使用自签名证书，请关闭此选项。"
 {% endconfiguration_basic %}
 
-If your account uses two-factor authentication, you are asked for the code from your authenticator app.
+如果您的账户启用了双因素认证，系统会要求您输入身份验证器应用中的验证码。
 
-Home Assistant exchanges your password for an access token. In Seafile, this token is listed under the linked devices of your account as **Home Assistant**, followed by the name of your home in parentheses. Revoking it there disconnects Home Assistant.
+Home Assistant 会用您的密码换取一个访问令牌。在 Seafile 中，该令牌会列在您账户的已关联设备下，名称为 **Home Assistant**，后跟括号中的您家庭名称。在该处撤销令牌将断开 Home Assistant 的连接。
 
-After logging in, you can select the libraries to add. You can also skip this step and add libraries later.
+登录后，您可以选择要添加的资料库。您也可以跳过此步骤，稍后再添加资料库。
 
-## Adding a library
+## 添加资料库
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Seafile** integration.
-2. Select **Add library**.
-3. Select the library you want to add.
-4. Optionally, turn on **Store backups** and choose a **Backup folder**. See [Backups](#backups).
+1. 转到 {% my integrations title="**设置** > **设备与服务**" %}，然后选择 **Seafile** 集成。
+2. 选择 **添加资料库**。
+3. 选择您要添加的资料库。
+4. （可选）打开 **存储备份** 并选择一个 **备份文件夹**。参见[备份](#backups)。
 
-To change the backup settings of a library later, select the {% icon "mdi:cog-outline" %} **Reconfigure library** button next to the library.
+要稍后更改资料库的备份设置，请选择该资料库旁边的 {% icon "mdi:cog-outline" %} **重新配置资料库** 按钮。
 
 {% configuration_basic %}
 Library:
-  description: "The library to add. Encrypted libraries are not supported."
+  description: "要添加的资料库。不支持加密资料库。"
 Store backups:
-  description: "Make this library available as a backup location in Home Assistant."
+  description: "使此资料库在 Home Assistant 中可用作备份位置。"
 Backup folder:
-  description: "The folder in the library to store backups in. Defaults to `/Home Assistant backups`. It is created when the first backup is uploaded."
+  description: "资料库中用于存储备份的文件夹。默认为 `/Home Assistant backups`。它会在上传第一个备份时创建。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-If your Seafile server moves to a new address, its certificate changes, or you want to log in with a different username or password, you can update the integration without removing and adding it again.
+如果您的 Seafile 服务器迁移到新地址、其证书发生更改，或者您想使用不同的用户名或密码登录，您可以更新此集成，而无需删除后重新添加。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Seafile** integration.
-2. Next to the account, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the **URL**, **Username** and **Password**, and change **Verify SSL certificate** if needed, then select **Submit**.
+1. 转到 {% my integrations title="**设置** > **设备与服务**" %}，然后选择 **Seafile** 集成。
+2. 在账户旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **重新配置**。
+3. 输入 **URL**、**用户名** 和 **密码**，并根据需要更改 **验证 SSL 证书**，然后选择 **提交**。
 
-Home Assistant logs in again and creates a new access token. It then tries to revoke the old token, using the previous URL and SSL setting. If that fails, for example because the old address no longer works, the old **Home Assistant** entry stays under the linked devices of your account, and you can remove it there yourself. You must log in to the same Seafile account that was set up before.
+Home Assistant 会重新登录并创建一个新的访问令牌。然后它会尝试使用之前的 URL 和 SSL 设置撤销旧令牌。如果失败，例如因为旧地址不再可用，旧的 **Home Assistant** 条目将保留在您账户的已关联设备下，您可以自行在该处将其删除。您必须登录到之前设置的同一个 Seafile 账户。
 
-## Supported functionality
+## 支持的功能
 
-Each library is added as a separate device in Home Assistant, with the following entities.
+每个资料库都会作为单独的设备添加到 Home Assistant 中，并带有以下实体。
 
-### Sensors
+### 传感器
 
-- **Size**
-  - **Description**: Total size of the files in the library.
-- **Files**
-  - **Description**: Number of files in the library.
-- **Last modified**
-  - **Description**: Time the library was last changed.
+- **大小**
+  - **描述**：资料库中文件的总大小。
+- **文件**
+  - **描述**：资料库中的文件数量。
+- **最后修改**
+  - **描述**：资料库最后一次更改的时间。
 
-### Buttons
+### 按钮
 
-- **Empty trash**
-  - **Description**: Permanently deletes the files and folders in the trash of the library. This can't be undone. Only the owner or an admin of the library can empty its trash.
+- **清空回收站**
+  - **描述**：永久删除资料库回收站中的文件和文件夹。此操作无法撤销。只有资料库的所有者或管理员才能清空其回收站。
 
-### Selects
+### 选择
 
-- **History**
-  - **Description**: How much file history Seafile keeps for the library, so you can restore older versions of files.
-  - **Options**:
-    - **Keep full history**: Keep all older versions. This is the default in Seafile.
-    - **Don't keep history**: Keep no older versions. Seafile removes the existing history.
-    - **Keep a period of history**: Keep the older versions for a set number of days. Switching to it from another option sets a period of 30 days. A period that is already set stays as it is. Change the number of days with **History days**.
-  - **Remarks**: Only available for libraries you own or administer.
+- **历史记录**
+  - **描述**：Seafile 为该资料库保留多少文件历史记录，以便您可以恢复文件的旧版本。
+  - **选项**：
+    - **保留完整历史记录**：保留所有旧版本。这是 Seafile 中的默认设置。
+    - **不保留历史记录**：不保留任何旧版本。Seafile 会删除现有历史记录。
+    - **保留一段历史记录**：将旧版本保留设定的天数。从其他选项切换到此选项时，会设置 30 天的期限。已设置的期限保持不变。可通过 **历史记录天数** 更改天数。
+  - **备注**：仅适用于您拥有或管理的资料库。
 
-### Numbers
+### 数字
 
-- **History days**
-  - **Description**: For how many days Seafile keeps the older versions of files in the library, from 1 to 3650.
-  - **Remarks**: Only available when **History** is set to **Keep a period of history**.
+- **历史记录天数**
+  - **描述**：Seafile 为资料库中的文件保留旧版本的天数，范围为 1 到 3650 天。
+  - **备注**：仅在 **历史记录** 设置为 **保留一段历史记录** 时可用。
 
-### Backups
+### 备份
 
-Each library with **Store backups** turned on is available as a backup location in Home Assistant, named after the account and the library, for example, **admin@example.com (seafile.example.com) - Documents**. Libraries you select while setting up the integration have backups turned off; turn them on by reconfiguring the library.
+每个启用了 **存储备份** 的资料库都可在 Home Assistant 中用作备份位置，以账户和资料库命名，例如 **admin@example.com (seafile.example.com) - Documents**。在设置集成时选择的资料库默认关闭备份；通过重新配置资料库来开启它。
 
-Each backup is stored in the backup folder as a `.tar` file, with a `_meta.json` file next to it that describes the backup. Don't rename or delete only one of the two files: backups without both files are not listed.
+每个备份都以 `.tar` 文件的形式存储在备份文件夹中，旁边有一个描述该备份的 `_meta.json` 文件。不要只重命名或删除两个文件中的一个：缺少任一文件的备份将不会显示。
 
-Backups are uploaded in parts of 50 MiB, so they also work when Seafile is behind a proxy that limits the request size, such as Cloudflare.
+备份以 50 MiB 的分片上传，因此即使 Seafile 位于限制请求大小的代理（如 Cloudflare）之后也能正常工作。
 
-For more information on backups, see [backups](/common-tasks/general/#backups).
+有关备份的更多信息，请参阅[备份](/common-tasks/general/#backups)。
 
-## Data updates
+## 数据更新
 
-The **Seafile** integration {% term polling polls %} your Seafile server every 5 minutes.
+**Seafile** 集成每 5 分钟{% term polling polls %}一次您的 Seafile 服务器。
 
-The list of backups is cached for 5 minutes. Backups that you add or delete in Seafile directly can take up to 5 minutes to show up in Home Assistant.
+备份列表会缓存 5 分钟。您直接在 Seafile 中添加或删除的备份可能需要长达 5 分钟才会显示在 Home Assistant 中。
 
-## Seafile automation examples
+## Seafile 自动化示例
 
-The following examples use a library named **Documents** and a library named **Laptop backup**. Replace the entities with those of your own libraries. Here are a few ideas to get you started.
+以下示例使用名为 **Documents** 的资料库和名为 **Laptop backup** 的资料库。请将实体替换为您自己资料库的实体。以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
 
-### Automation: Notify when a library grows too large
+### 自动化：资料库增长过大时通知
 
-This automation sends a notification when the **Documents** library grows past 50 GiB. The threshold uses the unit the **Size** sensor is shown in, which is GiB by default.
+当 **Documents** 资料库超过 50 GiB 时，此自动化会发送通知。阈值使用 **大小** 传感器显示的单位，默认为 GiB。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Documents Size
-  - **Above**: `50`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: {% raw %}`The Documents library in Seafile is now {{ states('sensor.documents_size') }} GiB.`{% endraw %}
+- **触发器**：数值状态超过阈值
+  - **实体**：Documents Size
+  - **高于**：`50`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：{% raw %}`The Documents library in Seafile is now {{ states('sensor.documents_size') }} GiB.`{% endraw %}
 
-{% details "YAML example for a notification when a library grows too large" %}
+{% details "资料库增长过大时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -166,17 +166,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Empty the trash of a library every week
+### 自动化：每周清空资料库的回收站
 
-This automation empties the trash of the **Documents** library every Sunday at 03:00. Files in the trash are deleted permanently, so only use this for libraries where you don't need to restore deleted files. Only the owner or an admin of the library can empty its trash.
+此自动化每周日凌晨 03:00 清空 **Documents** 资料库的回收站。回收站中的文件会被永久删除，因此仅对不需要恢复已删除文件的资料库使用此功能。只有资料库的所有者或管理员才能清空其回收站。
 
-- **Trigger**: Time
-  - **At time**: `03:00:00`
-  - **Weekdays**: Sunday
-- **Action**: Press button
-  - **Target**: Documents Empty trash
+- **触发器**：时间
+  - **时间**：`03:00:00`
+  - **星期**：星期日
+- **动作**：按下按钮
+  - **目标**：Documents Empty trash
 
-{% details "YAML example for emptying the trash every week" %}
+{% details "每周清空回收站的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -193,16 +193,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when a backup library stops changing
+### 自动化：备份资料库停止更新时通知
 
-This automation sends a notification when the **Laptop backup** library has not changed for 7 days, which can mean that your backups stopped running.
+当 **Laptop backup** 资料库连续 7 天没有更改时，此自动化会发送通知，这可能意味着您的备份已停止运行。
 
-- **Trigger**: Template, the **Last modified** sensor of the library is more than 7 days ago
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: `The Laptop backup library in Seafile has not changed for 7 days.`
+- **触发器**：模板，该资料库的 **最后修改** 传感器超过 7 天
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **消息**：`The Laptop backup library in Seafile has not changed for 7 days.`
 
-{% details "YAML example for a notification when a backup library stops changing" %}
+{% details "备份资料库停止更新时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -222,66 +222,66 @@ automation: |
 
 {% enddetails %}
 
-## Supported versions
+## 支持的版本
 
-The integration has been tested with Seafile 13 and 14 (Community Edition).
+此集成已在 Seafile 13 和 14（社区版）上进行了测试。
 
-## Known limitations
+## 已知限制
 
-- Encrypted libraries are not supported and are not shown in the list of libraries.
-- An account on a server can only be added once.
-- When a library is deleted on the Seafile server, or your account loses access to it, Home Assistant doesn't remove it automatically because the library might only be unavailable for a while. Instead, a repair issue lets you remove it.
-- Changing **History** or **History days** fails with a permission error if the Seafile server administrator has turned off the library history setting.
+- 不支持加密资料库，它们也不会显示在资料库列表中。
+- 一个服务器上的账户只能添加一次。
+- 当资料库在 Seafile 服务器上被删除，或您的账户失去对它的访问权限时，Home Assistant 不会自动将其移除，因为该资料库可能只是暂时不可用。取而代之的是，会生成一个修复问题让您将其移除。
+- 如果 Seafile 服务器管理员关闭了资料库历史记录设置，更改 **历史记录** 或 **历史记录天数** 将因权限错误而失败。
 
-## Troubleshooting
+## 故障排除
 
-### Symptom: The sensors of a library are unavailable
+### 症状：资料库的传感器不可用
 
-The entities of one or more libraries show as unavailable. You might also see a repair issue named **Seafile library "_name_" not found**, where _name_ is the name of your library.
+一个或多个资料库的实体显示为不可用。您可能还会看到一个名为 **Seafile library "_name_" not found** 的修复问题，其中 _name_ 是您的资料库名称。
 
-#### Description
+#### 描述
 
-Home Assistant can't reach the Seafile server, or the library is no longer available to your account: it was deleted on the server, or your account lost access to it. When the server can't be reached, the sensors of the account are unavailable as well. When the server is reachable but the library is gone, Home Assistant creates a repair issue, and the library can no longer be used as a backup location.
+Home Assistant 无法访问 Seafile 服务器，或者该资料库对您的账户不再可用：它在服务器上被删除了，或者您的账户失去了对它的访问权限。当服务器无法访问时，该账户的传感器也不可用。当服务器可以访问但资料库已不存在时，Home Assistant 会创建一个修复问题，并且该资料库不能再用作备份位置。
 
-#### Resolution
+#### 解决方法
 
-1. Check that Home Assistant can reach the Seafile server, and look for connection errors in {% my logs title="**Settings** > **System** > **Logs**" %}.
-2. Sign in to the Seafile web interface with the same account and check that the library is still listed. If the library comes back, for example because it was shared with you again, the repair issue disappears by itself within a few minutes.
-3. If the library is gone for good, open the repair issue in {% my repairs title="**Settings** > **System** > **Repairs**" %} and select **Submit**. This removes the library, its device and entities, and its backup location from Home Assistant. You can also delete the library entry from the **Seafile** integration page.
+1. 检查 Home Assistant 是否可以访问 Seafile 服务器，并在 {% my logs title="**设置** > **系统** > **日志**" %} 中查找连接错误。
+2. 使用同一账户登录 Seafile 网页界面，检查该资料库是否仍在列表中。如果资料库恢复了，例如因为重新共享给您，修复问题会在几分钟内自动消失。
+3. 如果资料库已永久消失，请在 {% my repairs title="**设置** > **系统** > **修复**" %} 中打开该修复问题并选择 **提交**。这将从 Home Assistant 中移除该资料库、其设备和实体，以及其备份位置。您也可以在 **Seafile** 集成页面上删除该资料库条目。
 
-### Symptom: A library is not listed as a backup location
+### 症状：资料库未列为备份位置
 
-The library is not shown as a location when you create a backup.
+创建备份时，该资料库未显示为位置。
 
-#### Description
+#### 描述
 
-**Store backups** is turned off for the library, or the Seafile account is not loaded.
+该资料库的 **存储备份** 已关闭，或者 Seafile 账户未加载。
 
-#### Resolution
+#### 解决方法
 
-1. On the **Seafile** integration page, select the {% icon "mdi:cog-outline" %} **Reconfigure library** button next to the library.
-2. Turn on **Store backups** and select **Submit**.
-3. If the library still isn't listed, check that the integration is loaded and its sensors are available.
+1. 在 **Seafile** 集成页面上，选择该资料库旁边的 {% icon "mdi:cog-outline" %} **重新配置资料库** 按钮。
+2. 打开 **存储备份** 并选择 **提交**。
+3. 如果该资料库仍未列出，请检查集成是否已加载且其传感器可用。
 
-### Symptom: Home Assistant asks you to log in to Seafile again
+### 症状：Home Assistant 要求您重新登录 Seafile
 
-The Seafile integration needs attention and its entities are unavailable.
+Seafile 集成需要注意，其实体不可用。
 
-#### Description
+#### 描述
 
-The access token of the integration was revoked or is no longer valid, for example, because the **Home Assistant** entry was removed from the linked devices of your account.
+集成的访问令牌已被撤销或不再有效，例如，因为 **Home Assistant** 条目已从您账户的已关联设备中删除。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Reconfigure** on the Seafile integration.
-2. Log in with the username and password of the same Seafile account. If the account uses two-factor authentication, also enter the code.
+1. 转到 {% my integrations title="**设置** > **设备与服务**" %}，然后在 Seafile 集成上选择 **重新配置**。
+2. 使用同一个 Seafile 账户的用户名和密码登录。如果该账户启用了双因素认证，还需输入验证码。
 
-Home Assistant creates a new access token and loads the integration again. Logging in with a different account is not accepted.
+Home Assistant 会创建一个新的访问令牌并重新加载集成。使用其他账户登录将不被接受。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-To also remove the access token from Seafile, delete the **Home Assistant** entry from the linked devices of your account.
+如果还要从 Seafile 中移除访问令牌，请从您账户的已关联设备中删除 **Home Assistant** 条目。

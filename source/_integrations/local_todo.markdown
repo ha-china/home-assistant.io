@@ -1,19 +1,17 @@
 ---
-description: Instructions on how to use local to-do lists in Home Assistant.
+description: 关于如何在 Home Assistant 中使用本地待办列表的说明。
 ha_release: 2023.11
 ha_domain: local_todo
 related:
   - docs: /integrations/todo/
-    title: To-do list integration documentation
+    title: 待办列表集成文档
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办列表卡片
 ---
 
-The **Local to-do list** {% term integration %} allows you to create to-do lists in Home Assistant.
-To-do lists are shown on the **To-do list** dashboard for tracking items and whether
-or not they have been completed.
+**本地待办列表（Local to-do list）**{% term integration %} 允许您在 Home Assistant 中创建待办列表。
+待办列表会显示在**待办列表**仪表盘上，用于跟踪各项事项以及它们是否已完成。
 
-See the [**To-do list** integration](/integrations/todo) for additional details
-about to-do list entities.
+有关待办列表实体（entity）的更多详细信息，请参阅[**待办列表**集成](/integrations/todo)。
 
 {% include integrations/config_flow.md %}

@@ -1,7 +1,7 @@
 ---
-title: "Convert to float: float"
+title: "转换为浮点数：float"
 function_name: "float"
-description: "Converts a value to a floating-point number, with an optional default if conversion fails."
+description: "将值转换为浮点数，转换失败时可返回可选的默认值。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - bool
 ---
 
-The `float` template function converts a value to a floating-point number. If the value cannot be converted, it returns the default you provide instead of raising an error. This "forgiving" behavior makes it safe to use with {% term sensor %} values that might sometimes be `unavailable` or `unknown`.
+`float` 模板函数将值转换为浮点数。如果值无法转换，它会返回你提供的默认值，而不是抛出错误。这种"宽容"的行为使得它可以安全地用于有时可能为 `unavailable` 或 `unknown` 的 {% term sensor %} 值。
 
-In Home Assistant, all {% term entity %} states are stored as strings, even when they represent numbers. This means that `states("sensor.temperature")` returns `21.5` (a string), not `21.5` (a number). Before you can do any math with a state value, such as comparing it to a threshold, adding values together, or using it in a calculation, you must convert it to a number first. The `float` function (or filter) is the standard way to do this.
+在 Home Assistant 中，所有 {% term entity %} 状态都以字符串形式存储，即使它们表示的是数字。这意味着 `states("sensor.temperature")` 返回的是 `21.5`（字符串），而不是 `21.5`（数字）。在对状态值进行任何数学运算之前，例如将其与阈值比较、将值相加或在计算中使用它，你必须先将其转换为数字。`float` 函数（或过滤器）是执行此操作的标准方法。
 
 {% include template_functions/usage.md %}
 
@@ -42,60 +42,60 @@ float(
 ) -> float | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to convert to a float. Strings that represent numbers (like `21.5`) are converted. Non-numeric values raise an error unless a default is provided.
+    要转换为浮点数的值。表示数字的字符串（如 `21.5`）会被转换。非数值会抛出错误，除非提供了默认值。
   required: true
   type: any
 default:
   description: >
-    The value to return if the conversion fails, such as `0`. If you leave out `default` and the conversion fails, `float` raises an error and the template fails. It's best to always set `default`.
+    转换失败时返回的值，例如 `0`。如果省略 `default` 且转换失败，`float` 会抛出错误并导致模板失败。最好始终设置 `default`。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-Since {% term sensor %} states can be `unavailable` or `unknown`, always provide a default to prevent your {% term template %} from breaking.
+由于 {% term sensor %} 状态可能是 `unavailable` 或 `unknown`，请始终提供默认值，以防止你的 {% term template %} 失效。
 
 {% example %}
 template: '{{ states("sensor.temperature") | float(0) }}'
-title: Safe conversion with default
+title: 使用默认值的安全转换
 type: float
 output: "21.5"
 {% endexample %}
 
-If the sensor state were `unavailable`, this would return `0` instead of raising an error.
+如果传感器状态为 `unavailable`，这将返回 `0` 而不是抛出错误。
 
-## Why conversion is needed
+## 为什么需要转换
 
-All entity states in Home Assistant are strings. Without conversion, comparisons and math produce unexpected results or errors:
+Home Assistant 中所有实体状态都是字符串。如果不进行转换，比较和数学运算会产生意外结果或错误：
 
 {% example %}
 template: '{{ states("sensor.temperature") | float > 25 }}'
-title: Compare a sensor value to a threshold
+title: 将传感器值与阈值进行比较
 type: boolean
 output: "false"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Without a default, conversion failures raise an error that can break your template. Always pass a default when reading from entity states.
-- The default is returned when the input is `None`, `unavailable`, `unknown`, or any value that cannot be converted.
-- The default does not have to be a number. Passing a string like `"unknown"` is valid when you want a readable fallback.
+- 不提供默认值时，转换失败会抛出错误，可能导致模板失效。从实体状态读取值时，请始终传递默认值。
+- 当输入为 `None`、`unavailable`、`unknown` 或任何无法转换的值时，会返回默认值。
+- 默认值不必是数字。当你想要一个可读的回退值时，传递像 `"unknown"` 这样的字符串是有效的。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Calculate a temperature difference
+### 计算温差
 
-Calculate the difference between indoor and outdoor temperatures.
+计算室内和室外温度之间的差值。
 
 {% example %}
 template: |
@@ -107,9 +107,9 @@ type: float
 output: "5.3"
 {% endexample %}
 
-### Use in an automation {% term trigger %}
+### 在自动化 {% term trigger %} 中使用
 
-Trigger when the power usage exceeds a threshold. The `float` filter ensures the string state is compared as a number.
+当用电量超过阈值时触发。`float` 过滤器确保字符串状态作为数字进行比较。
 
 {% example %}
 automation: |
@@ -119,9 +119,9 @@ automation: |
         {{ states("sensor.power_usage") | float(0) > 3000 }}
 {% endexample %}
 
-### Convert with a fallback in a notification
+### 在通知中使用回退值进行转换
 
-Send a {% term notification %} that includes a sensor value, using a readable fallback if the sensor is unavailable.
+发送包含传感器值的 {% term notification %}，如果传感器不可用，则使用可读的回退值。
 
 {% example %}
 action: |

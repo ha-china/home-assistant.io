@@ -1,43 +1,43 @@
 ---
-title: "Garage door opened"
+title: "车库门已打开"
 trigger: garage_door.opened
 domain: garage_door
-description: "Triggers when one or more garage doors open."
+description: "当一个或多个车库门打开时触发。"
 related_triggers:
   - garage_door.closed
 ---
 
-The **Garage door opened** trigger fires when a targeted garage door changes to open. Use it when you want Home Assistant to respond as soon as a garage door starts to open or is detected as open.
+**车库门已打开**触发器在目标车库门变为打开状态时触发。当你希望 Home Assistant 在车库门开始打开或被检测为打开时立即做出响应，可以使用此触发器。
 
-This trigger is useful for turning on lights when you arrive, sending alerts if the garage opens while nobody is home, and starting routines that depend on access to the garage.
+此触发器适用于：到家时打开灯光、在无人在家时车库打开发送警报，以及启动依赖于车库通行权限的日常流程。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Garage door opened**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your garage door is in, like your garage or driveway. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the garage door must stay open before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Garage door opened**。
+5. 选择要监控的对象。在 **By target** 下（参见[目标](#targets)），选择车库门所在的区域，例如车库或车道。你也可以选择楼层、设备、特定实体（entity）或标签。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，输入触发器触发前车库门必须保持打开的时长。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple garage doors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted garage door opens, **First** to fire only when the first targeted garage door opens, or **All** to fire only after every targeted garage door is open. The default is **Each**.
+  description: 当目标为多个车库门时，控制触发器何时触发。选择 **Each** 表示每次任一目标车库门打开时都触发，**First** 表示仅在第一个目标车库门打开时触发，**All** 表示仅在所有目标车库门都打开后才触发。默认为 **Each**。
   required: false
 For at least:
-  description: How long the garage door must stay open before the trigger fires. The default is `0` (fires immediately).
+  description: 触发器触发前车库门必须保持打开的时长。默认为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `garage_door.opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `garage_door.opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,21 +46,21 @@ trigger: |
     entity_id: cover.garage_door
 {% endexample %}
 
-This fires when `cover.garage_door` opens.
+当 `cover.garage_door` 打开时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple garage doors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当目标为多个车库门时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the garage door must stay open before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发器触发前车库门必须保持打开的时长。
+    接受时长格式，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,23 +70,23 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- Use a garage door contact sensor with the garage door device class or a garage door cover with the garage device class.
-- If an entity comes back from **Unavailable** or **Unknown**, that recovery does not count as the garage door opening.
-- The **For at least** option only fires the automation if the garage door stays open for the entire time you set.
+- 使用带有车库门设备类别的车库门接触传感器，或带有车库设备类别的车库门卷帘（cover）。
+- 如果实体从**不可用（Unavailable）**或**未知（Unknown）**状态恢复，该恢复不计为车库门打开。
+- **For at least** 选项仅在车库门在你设置的整个时间段内保持打开时才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the garage entry light when the garage door opens after dark
+### 自动化：天黑后车库门打开时打开车库入口灯
 
-If you come home after sunset, this automation turns on the light near the garage entry as soon as the garage door opens.
+如果你在日落后回家，此自动化会在车库门打开时立即打开车库入口附近的灯。
 
-- **Trigger**: Garage door opened
-  - **Target**: Garage door
-- **Action**: Turn on light
+- **触发器**：车库门已打开
+  - **目标**：车库门
+- **动作**：打开灯
 
 {% details "YAML example for turning on the garage entry light" %}
 
@@ -110,17 +110,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the garage door opens while nobody is home
+### 自动化：无人在家时车库门打开则通知你
 
-If the garage door opens after everyone has left, this automation sends a notification right away so you can check what happened.
+如果所有人都离开后车库门打开，此自动化会立即发送通知，以便你查看发生了什么。
 
-- **Trigger**: Garage door opened
-  - **Target**: Garage door
-- **Condition**: Numeric state
-  - **Entity**: Home zone
-  - **Below**: 1
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：车库门已打开
+  - **目标**：车库门
+- **条件**：数值状态
+  - **实体**：Home 地理位置区域（zone）
+  - **低于**：1
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
 {% details "YAML example for notifying you when the garage door opens away from home" %}
 

@@ -1,37 +1,37 @@
 ---
-title: "Get feeder meal plan data"
+title: "获取喂食器喂食计划数据"
 action: tuya.get_feeder_meal_plan
 domain: tuya
 response: required
-description: "Retrieves the feeding schedule from a Tuya pet feeder."
+description: "从 Tuya 宠物喂食器中检索喂食计划。"
 related_actions:
   - tuya.set_feeder_meal_plan
 ---
 
-Use this action to read the feeding schedule from a Tuya pet feeder. A common use is to check the current schedule before you change it, so you can build the new plan on top of what is already there.
+使用此动作读取 Tuya 宠物喂食器的喂食计划。一个常见用途是在修改之前先查看当前计划，以便在现有计划的基础上构建新的计划。
 
 {% include actions/ui_header.md %}
 
-To get a feeder meal plan from an automation or a script:
+要在自动化或脚本中获取喂食器喂食计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Tuya: Get feeder meal plan data**.
-6. Set **Device** to the Tuya feeder you want to read.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Tuya: Get feeder meal plan data**。
+6. 将 **Device** 设置为您想要读取的 Tuya 喂食器。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Tuya feeder to read the meal plan from.
+  description: 要从中读取喂食计划的 Tuya 喂食器。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tuya.get_feeder_meal_plan`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `tuya.get_feeder_meal_plan`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -41,29 +41,29 @@ action: |
   response_variable: feeder_plan
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Tuya feeder to read the meal plan from.
+  description: 要从中读取喂食计划的 Tuya 喂食器。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the feeder's meal plan in a `meal_plan` field. The meal plan is a list of scheduled feedings, each with the following:
+此动作在 `meal_plan` 字段中返回喂食器的喂食计划。喂食计划是一个定时喂食列表，每项包含以下内容：
 
-- `days`: The days of the week the feeding runs on.
-- `time`: The time of day the feeding runs, in `HH:MM` format.
-- `portion`: The amount of food to dispense.
-- `enabled`: Whether the scheduled feeding is active.
+- `days`：喂食执行的星期几。
+- `time`：喂食执行的时间，格式为 `HH:MM`。
+- `portion`：出粮的分量。
+- `enabled`：该定时喂食是否处于启用状态。
 
-## Good to know
+## 注意事项
 
-- Only Tuya feeders that support meal plans work with this action. For other devices, the action reports that the meal plan is not supported.
+- 只有支持喂食计划的 Tuya 喂食器才能使用此动作。对于其他设备，此动作会报告不支持喂食计划。
 
 {% include actions/stuck.md %}
 

@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to use Pulseaudio loopback modules to build a flexible whole-home audio system.
+description: 关于如何使用 Pulseaudio 回环模块构建灵活的全屋音频系统的说明。
 ha_release: 0.16
 ha_domain: pulseaudio_loopback
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The goal behind this switch is to allow a very flexible whole home audio system based upon [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/).
+此开关的目标是基于 [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/) 实现一个非常灵活的全屋音频系统。
 
-For example, for a system with a 7.1 surround sound card, and 3 instances of [MPD](https://www.musicpd.org/) running, it is possible to quickly route the output of any MPD instance to any of the 8 possible (4 stereo) channels on the sound card, by loading/unloading a loopback module. This loading/unloading functionality is provided by this integration. When the switch is `on`, the loopback module is loaded. When the switch is `off`, the module is not loaded.
+例如，对于一个配备 7.1 环绕声声卡并运行 3 个 [MPD](https://www.musicpd.org/) 实例的系统，可以通过加载/卸载回环模块，快速将任意 MPD 实例的输出路由到声卡上 8 个可用（4 个立体声）通道中的任意一个。此加载/卸载功能由本集成提供。当开关为 `on` 时，回环模块被加载。当开关为 `off` 时，模块不被加载。
 
-The benefit of this approach is that this audio routing can occur without modifying the design-time configuration of MPD or PulseAudio.
+这种方法的优点在于，音频路由无需修改 MPD 或 PulseAudio 的设计时配置即可完成。
 
-This {% term integration %} uses a TCP connection to control a local or remote PulseAudio server. So there are no local dependencies.
+此{% term integration %}使用 TCP 连接来控制本地或远程的 PulseAudio 服务器，因此没有本地依赖。
 
-To enable this switch, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此开关，请将以下行添加到您的{% term "`configuration.yaml`" %}文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,30 +26,30 @@ switch:
 
 {% configuration %}
 sink_name:
-  description: The name of the Pulseaudio sink that will receive the audio.
+  description: 接收音频的 Pulseaudio sink 的名称。
   required: true
   type: string
 source_name:
-  description: The name of the Pulseaudio source that will supply the audio.
+  description: 提供音频的 Pulseaudio source 的名称。
   required: true
   type: string
 name:
-  description: Name of the switch.
+  description: 开关的名称。
   required: false
   default: paloopback
   type: string
 host:
-  description: The IP address or host name of the PulseAudio server.
+  description: PulseAudio 服务器的 IP 地址或主机名。
   required: false
   default: Use client configuration in /etc/pulse
   type: string
 port:
-  description: The port that Pulseaudio is listening on.
+  description: Pulseaudio 正在监听的端口。
   required: false
   default: 4713
   type: integer
 {% endconfiguration %}
 
 {% important %}
-This integration relies on raw TCP commands to PulseAudio. In order for PulseAudio to accept commands with this integration, `module-native-protocol-tcp auth-ip-acl=<homeassistant ip>` must be loaded on the PulseAudio server.
+此集成依赖向 PulseAudio 发送原始 TCP 命令。为了让 PulseAudio 接受此集成发送的命令，必须在 PulseAudio 服务器上加载 `module-native-protocol-tcp auth-ip-acl=<homeassistant ip>`。
 {% endimportant %}

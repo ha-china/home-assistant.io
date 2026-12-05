@@ -1,149 +1,149 @@
 ---
-description: Instructions on how to integrate OpenEVSE charging stations with Home Assistant.
+description: 将 OpenEVSE 充电桩与 Home Assistant 集成的说明。
 ha_release: 0.38
 ha_domain: openevse
 ---
 
-The **OpenEVSE** {% term integration %} connects your Home Assistant installation to an [OpenEVSE](https://www.openevse.com/) electric vehicle charging station that runs the OpenEVSE Wi-Fi firmware. The integration talks to the charger locally over your home network, so it works without an internet connection and without a cloud account.
+**OpenEVSE** {% term integration %} 可将您的 Home Assistant 安装连接到运行 OpenEVSE Wi-Fi 固件的 [OpenEVSE](https://www.openevse.com/) 电动汽车充电桩。该集成通过家庭网络在本地与充电桩通信，因此无需互联网连接，也无需云账户即可工作。
 
-Use the integration to monitor your <abbr title="electric vehicle">EV</abbr> charging sessions, track energy consumption for the [Energy dashboard](/home-energy-management), adjust the charging current, and react to charger state changes in automations.
+使用该集成可以监控您的 <abbr title="electric vehicle">EV</abbr> 充电会话、跟踪[能源仪表盘](/home-energy-management)的能耗、调整充电电流，并在自动化中对充电桩状态变化做出响应。
 
-## Use cases
+## 使用场景
 
-The OpenEVSE integration is useful in scenarios like the following:
+OpenEVSE 集成在以下场景中非常有用：
 
-- Track how much energy each charging session uses and feed it into the [Energy dashboard](/home-energy-management) to see your home’s EV charging costs over time.
-- Lower the charge rate during peak electricity hours and raise it again when off-peak rates start.
-- Match the charge rate to the surplus power your solar panels produce, so your car charges from clean energy whenever possible.
-- Get a notification when your car is plugged in, when charging starts or finishes, or when the charger reports a fault.
-- Pause charging when other large loads (such as an oven or heat pump) are running, to stay below the limit of your electrical service.
+- 跟踪每次充电会话消耗的电量，并将其输入[能源仪表盘](/home-energy-management)，以查看您家庭电动汽车充电成本随时间的变化。
+- 在用电高峰时段降低充电速率，在低谷电价开始时再调高。
+- 将充电速率与太阳能电池板产生的剩余电力相匹配，让您的汽车尽可能使用清洁能源充电。
+- 当汽车插入充电枪、充电开始或结束、或充电桩报告故障时收到通知。
+- 当其他大功率负载（如烤箱或热泵）运行时暂停充电，以保持在电力服务的限额之内。
 
-## Supported devices
+## 支持的设备
 
-This integration supports OpenEVSE charging stations that run the official [OpenEVSE Wi-Fi firmware](https://github.com/OpenEVSE/openevse_esp32_firmware) on either an ESP8266 or an ESP32 Wi-Fi module. The Wi-Fi module is what exposes the local HTTP API and WebSocket interface that this integration uses.
+该集成支持在 ESP8266 或 ESP32 Wi-Fi 模块上运行官方 [OpenEVSE Wi-Fi 固件](https://github.com/OpenEVSE/openevse_esp32_firmware)的 OpenEVSE 充电桩。Wi-Fi 模块提供了该集成所使用的本地 HTTP API 和 WebSocket 接口。
 
-The OpenEVSE Advanced Series chargers are known to work with this integration. If your charger runs the OpenEVSE Wi-Fi firmware and exposes the local web interface in a browser, it is expected to work with this integration.
+OpenEVSE Advanced 系列充电桩已知可与该集成配合使用。如果您的充电桩运行 OpenEVSE Wi-Fi 固件并能在浏览器中显示本地 Web 界面，则预计可与该集成配合使用。
 
-### Unsupported devices
+### 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- OpenEVSE chargers without the Wi-Fi module, since they have no network interface to communicate with.
-- Older OpenEVSE Wi-Fi firmware versions that do not expose the modern HTTP API. If the local web interface does not show energy totals or a status page, update the firmware first.
+- 没有 Wi-Fi 模块的 OpenEVSE 充电桩，因为它们没有可用于通信的网络接口。
+- 不提供现代 HTTP API 的旧版 OpenEVSE Wi-Fi 固件。如果本地 Web 界面不显示电量总计或状态页面，请先更新固件。
 
-## Prerequisites
+## 前提条件
 
-- The OpenEVSE charger is on the same network as Home Assistant.
+- OpenEVSE 充电桩与 Home Assistant 处于同一网络中。
 
 {% include integrations/config_flow.md %}
 
-In most cases, the charger is discovered automatically and shown as a newly discovered device. If automatic discovery does not find your charger, you can add it manually by entering its IP address or hostname.
+在大多数情况下，充电桩会被自动发现并显示为新发现的设备。如果自动发现未找到您的充电桩，您可以通过输入其 IP 地址或主机名手动添加。
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your OpenEVSE charger on your local network, for example `192.168.1.50` or `openevse.local`. This is the same address you use to open the OpenEVSE web interface in a browser."
+  description: "OpenEVSE 充电桩在本地网络中的 IP 地址或主机名，例如 `192.168.1.50` 或 `openevse.local`。这与您在浏览器中打开 OpenEVSE Web 界面所用的地址相同。"
 Username:
-  description: "The username for the OpenEVSE web interface. Only required if you have enabled authentication on the charger. Leave empty if you have not set a username."
+  description: "OpenEVSE Web 界面的用户名。仅当您在充电桩上启用了身份验证时才需要。如果未设置用户名，请留空。"
 Password:
-  description: "The password for the OpenEVSE web interface. Only required if you have enabled authentication on the charger. Leave empty if you have not set a password."
+  description: "OpenEVSE Web 界面的密码。仅当您在充电桩上启用了身份验证时才需要。如果未设置密码，请留空。"
 {% endconfiguration_basic %}
 
-If the credentials on the charger change later, Home Assistant prompts you to re-enter them through the reauthentication flow without removing and re-adding the integration.
+如果充电桩上的凭据日后发生更改，Home Assistant 会提示您通过重新身份验证流程重新输入凭据，而无需移除并重新添加集成。
 
-## Supported functionality
+## 支持的功能
 
-The integration adds a single device per charger to Home Assistant and exposes the following entities. Some entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to keep the device page tidy. You can enable them from the device page if you need them.
+该集成为每个充电桩在 Home Assistant 中添加一个设备，并提供以下实体。部分实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)以保持设备页面整洁。如有需要，您可以从设备页面启用它们。
 
-### Sensors
+### 传感器
 
-Charging and session information:
+充电与会话信息：
 
-- **Charging status**: The current state reported by the charger, such as `Not connected`, `Connected`, `Charging`, or `Sleeping`.
-- **Charge time elapsed**: How long the current charging session has been running.
-- **Usage this session**: Energy delivered to the vehicle during the current session.
-- **Total energy usage**: Lifetime energy delivered by the charger. Use this with the [Energy dashboard](/home-energy-management) to track EV charging consumption.
-- **Vehicle charge completion**: Estimated time at which charging will finish, when the vehicle reports this value.
+- **充电状态**：充电桩报告的当前状态，例如 `Not connected`、`Connected`、`Charging` 或 `Sleeping`。
+- **已充电时间**：当前充电会话已运行的时长。
+- **本次会话用量**：当前会话期间输送到车辆的电量。
+- **总用电量**：充电桩整个生命周期输送的电量。将其与[能源仪表盘](/home-energy-management)配合使用，以跟踪电动汽车充电消耗。
+- **车辆充电完成时间**：预计充电完成的时间（当车辆报告此值时）。
 
-Live electrical measurements:
+实时电气测量：
 
-- **Charging current**: Current that is currently flowing to the vehicle.
-- **Charging voltage**: Voltage measured at the charger.
-- **Charging power**: Real-time power delivered to the vehicle.
-- **Current power**: Instantaneous power reading from the charger.
-- **Current capacity**: The charging current the charger is configured to deliver.
-- **Current limit**: The hard maximum the charger will deliver. This is the limit you select with the **Charge rate** number entity.
+- **充电电流**：当前流向车辆的电流。
+- **充电电压**：在充电桩处测得的电压。
+- **充电功率**：实时输送到车辆的功率。
+- **当前功率**：充电桩的瞬时功率读数。
+- **当前容量**：充电桩配置的充电电流。
+- **电流限制**：充电桩可输送的硬性最大值。这是您通过 **Charge rate** 数字实体选择的限制。
 
-Energy totals across different time windows (disabled by default):
+不同时间窗口的电量总计（默认禁用）：
 
-- **Daily energy usage**
-- **Weekly energy usage**
-- **Monthly energy usage**
-- **Yearly energy usage**
+- **每日用电量**
+- **每周用电量**
+- **每月用电量**
+- **每年用电量**
 
-Temperatures from the charger’s onboard sensors:
+来自充电桩板载传感器的温度：
 
-- **Ambient temperature**
-- **IR temperature** (disabled by default)
-- **RTC temperature** (disabled by default)
-- **ESP temperature** (disabled by default)
+- **环境温度**
+- **IR 温度**（默认禁用）
+- **RTC 温度**（默认禁用）
+- **ESP 温度**（默认禁用）
 
-Vehicle information, when the connected vehicle reports it through the charger:
+车辆信息（当所连接的车辆通过充电桩报告时）：
 
-- **Vehicle state of charge**: The battery level reported by the car as a percentage.
-- **Vehicle range**: The remaining driving range reported by the car.
+- **车辆荷电状态**：汽车报告的电池电量百分比。
+- **车辆续航里程**：汽车报告的剩余行驶里程。
 
-Power shaper sensors, which are used when the charger limits power based on the rest of your home’s electrical load (disabled by default):
+功率调节器（Power shaper）传感器，当充电桩根据您家庭其他电气负载限制功率时使用（默认禁用）：
 
-- **Shaper live power**
-- **Shaper available current**
-- **Shaper maximum power**
+- **Shaper 实时功率**
+- **Shaper 可用电流**
+- **Shaper 最大功率**
 
-Diagnostic sensors that help with troubleshooting and that are disabled by default:
+用于故障排除的诊断传感器，默认禁用：
 
-- **Service level**: Whether the charger is operating in Level 1 (120V), Level 2 (240V), or automatic mode.
-- **Minimum amperage** and **Maximum amperage**: The current range the charger supports.
-- **Wi-Fi signal**: Signal strength of the charger’s Wi-Fi connection.
-- **GFCI trip count**, **No ground trip count**, **Stuck relay trip count**: Counters for safety events.
-- **Uptime** and **Free memory**: Information about the Wi-Fi module itself.
+- **服务级别**：充电桩是在 Level 1（120V）、Level 2（240V）还是自动模式下运行。
+- **最小电流**和**最大电流**：充电桩支持的电流范围。
+- **Wi-Fi 信号**：充电桩 Wi-Fi 连接的信号强度。
+- **GFCI 跳闸次数**、**无接地跳闸次数**、**继电器卡死跳闸次数**：安全事件计数器。
+- **运行时间**和**可用内存**：关于 Wi-Fi 模块本身的信息。
 
-### Binary sensors
+### 二进制传感器
 
-- **Vehicle connected**: On when a vehicle is plugged in to the charger.
-- **Station status**: On when the charging station is active and ready to deliver power, and off when disabled.
-- **Divert active**: On when the charger is in solar divert (eco) mode and is matching its output to available surplus power.
-- **Shaper active**: On when the power shaper is actively limiting the charge rate to stay below a household power limit.
-- **Limit active** (disabled by default): On when an energy, time, or session limit is currently being enforced.
-- **Ethernet connected** (disabled by default): On when the charger is using its wired Ethernet connection instead of Wi-Fi.
-- **MQTT connected** (disabled by default): On when the charger has an active MQTT connection.
+- **车辆已连接**：当车辆插入充电桩时开启。
+- **充电站状态**：当充电站处于活动状态并准备供电时开启，禁用时关闭。
+- **功率转移激活**：当充电桩处于太阳能转移（eco）模式并使其输出与可用剩余电力匹配时开启。
+- **Shaper 激活**：当功率调节器正在主动限制充电速率以保持在家庭用电限额以下时开启。
+- **限制激活**（默认禁用）：当能量、时间或会话限制当前正在执行时开启。
+- **以太网已连接**（默认禁用）：当充电桩使用有线以太网连接而非 Wi-Fi 时开启。
+- **MQTT 已连接**（默认禁用）：当充电桩具有活动的 MQTT 连接时开启。
 
-### Number
+### 数字（Number）
 
-- **Charge rate**: Sets the maximum current the charger will deliver, in amperes. The minimum and maximum follow the limits that the charger reports for itself, so you cannot set a value outside the safe range for your hardware.
+- **Charge rate**：设置充电桩可输送的最大电流，单位为安培。最小值和最大值遵循充电桩自行报告的限制，因此您无法设置超出硬件安全范围的值。
 
-### Buttons
+### 按钮
 
-- **Restart**: Restarts the charging module.
-- **Restart Wi-Fi**: Restarts the charger's Wi-Fi module. Use this if the charger drops off your network but is otherwise powered.
+- **Restart**：重启充电模块。
+- **Restart Wi-Fi**：重启充电桩的 Wi-Fi 模块。当充电桩从网络中掉线但其他方面仍正常供电时使用。
 
-### Switches
+### 开关
 
-- **Current shaper**: Enables or disables the power shaper feature to dynamically limit charging power based on whole-home electrical load.
-- **Manual override**: Toggles manual override on the charger to start or pause charging regardless of scheduled or automatic claim states.
-- **Solar PV divert**: Enables or disables solar divert (eco) mode to dynamically match charging output to surplus solar power generation.
+- **Current shaper**：启用或禁用功率调节器功能，根据全屋电气负载动态限制充电功率。
+- **Manual override**：切换充电桩上的手动覆盖，无论计划任务或自动声明状态如何，都可开始或暂停充电。
+- **Solar PV divert**：启用或禁用太阳能转移（eco）模式，动态使充电输出与剩余太阳能发电量匹配。
 
-Home Assistant only enables or disables solar divert mode. It does not send solar production or grid import/export data from other Home Assistant integrations to the charger. For solar divert to operate, configure the OpenEVSE firmware with a live solar generation or grid import/export feed. Refer to the [OpenEVSE solar divert documentation](https://github.com/OpenEVSE/openevse_esp32_firmware/blob/master/docs/user/solar-divert.md) for setup instructions.
+Home Assistant 仅启用或禁用太阳能转移模式。它不会将来自其他 Home Assistant 集成的太阳能发电或电网进口/出口数据发送到充电桩。要使太阳能转移功能运行，请在 OpenEVSE 固件中配置实时太阳能发电或电网进口/出口数据源。有关设置说明，请参阅 [OpenEVSE 太阳能转移文档](https://github.com/OpenEVSE/openevse_esp32_firmware/blob/master/docs/user/solar-divert.md)。
 
-### Select
+### 选择（Select）
 
-- **Override state**: Sets the manual override state on the charger. Options are **Auto** (clears the override), **Active** (forces charging to start), and **Disabled** (forces charging to pause). This entity requires OpenEVSE Wi-Fi firmware version 4.0.1 or later.
+- **Override state**：设置充电桩上的手动覆盖状态。选项包括 **Auto**（清除覆盖）、**Active**（强制开始充电）和 **Disabled**（强制暂停充电）。此实体需要 OpenEVSE Wi-Fi 固件 4.0.1 或更高版本。
 
 {% include integrations/actions.md %}
 
-## OpenEVSE automation examples
+## OpenEVSE 自动化示例
 
-### Automation: Notify when your car is plugged in
+### 自动化：汽车插入时通知
 
-This automation sends a notification whenever a vehicle is connected to the charger.
+每当有车辆连接到充电桩时，此自动化都会发送通知。
 
 {% example %}
 automation:
@@ -160,9 +160,9 @@ automation:
           message: "Your car is now connected to the charger."
 {% endexample %}
 
-### Automation: Lower the charge rate during peak hours
+### 自动化：高峰时段降低充电速率
 
-This automation reduces the charge rate to 10A between 5 PM and 9 PM, then returns it to 32A afterwards. Adjust the times and current values to match your electricity tariff and your charger’s limits.
+此自动化在下午 5 点到晚上 9 点之间将充电速率降低到 10A，之后恢复为 32A。请根据您的电价和充电桩的限制调整时间和电流值。
 
 {% example %}
 automation:
@@ -189,83 +189,83 @@ automation:
           value: 32
 {% endexample %}
 
-## Energy dashboard
+## 能源仪表盘
 
-Use the **Total energy usage** sensor as an individual device on the [Energy dashboard](/home-energy-management):
+将 **Total energy usage** 传感器作为单个设备添加到[能源仪表盘](/home-energy-management)：
 
-1. Go to {% my energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Under **Individual devices**, select **Add device**.
-3. Choose the **Total energy usage** sensor from your OpenEVSE charger.
+1. 转到 {% my energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在 **Individual devices** 下，选择 **Add device**。
+3. 从您的 OpenEVSE 充电桩中选择 **Total energy usage** 传感器。
 
-The dashboard then shows how much energy your car consumes compared to the rest of your home.
+仪表盘随后会显示您的汽车相对于家庭其他部分的能耗。
 
-## Data updates
+## 数据更新
 
-The OpenEVSE integration uses a push model. After it connects, it opens a WebSocket to the charger, and the charger sends new data as soon as a value changes. This means entity states reflect what the charger is doing within seconds, without waiting for a polling interval.
+OpenEVSE 集成使用推送模型。连接后，它会打开一个到充电桩的 WebSocket，一旦值发生变化，充电桩就会发送新数据。这意味着实体状态会在几秒钟内反映充电桩的运行情况，而无需等待轮询间隔。
 
-As a safety net, the integration also polls the charger every five minutes. This catches the rare case where the WebSocket connection drops without a clean disconnect, so the entities are refreshed on the next {% term polling poll %} even if the push channel is interrupted.
+作为安全保障，该集成还会每五分钟轮询一次充电桩。这可以捕获 WebSocket 连接在没有正常断开的情况下掉线的罕见情况，因此即使推送通道中断，实体也会在下一次 {% term polling poll %} 时刷新。
 
-You do not need to configure any update interval yourself.
+您无需自行配置任何更新间隔。
 
-## Known limitations
+## 已知限制
 
-- The integration manages a single OpenEVSE charger per config entry. If you have multiple chargers, add each one as a separate integration instance.
-- Only OpenEVSE chargers with the official Wi-Fi firmware are supported. Chargers reached only over MQTT, or third-party firmware variants, are not.
-- The **Vehicle state of charge** and **Vehicle range** sensors depend on the connected vehicle reporting this information through the charger. Many vehicles do not, in which case these sensors stay unavailable.
+- 该集成为每个配置条目管理一个 OpenEVSE 充电桩。如果您有多个充电桩，请将每个充电桩作为单独的集成实例添加。
+- 仅支持带有官方 Wi-Fi 固件的 OpenEVSE 充电桩。仅通过 MQTT 访问的充电桩或第三方固件变体不受支持。
+- **Vehicle state of charge** 和 **Vehicle range** 传感器依赖于所连接的车辆通过充电桩报告此信息。许多车辆不会报告，在这种情况下，这些传感器将保持不可用状态。
 
-## Troubleshooting
+## 故障排除
 
-### The charger is not discovered automatically
+### 充电桩未被自动发现
 
-Automatic discovery uses zeroconf (mDNS), which only works when Home Assistant and the charger are on the same network segment. If your charger is on a different VLAN or subnet, add it manually:
+自动发现使用 zeroconf（mDNS），它仅在 Home Assistant 和充电桩位于同一网段时才有效。如果您的充电桩位于不同的 VLAN 或子网中，请手动添加：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **Add integration** and search for **OpenEVSE**.
-3. Enter the charger’s IP address or hostname.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Add integration** 并搜索 **OpenEVSE**。
+3. 输入充电桩的 IP 地址或主机名。
 
-### Setup fails with "Failed to connect"
+### 设置失败，提示 "Failed to connect"
 
-This message means Home Assistant cannot reach the charger at the address you entered. To resolve it:
+此消息表示 Home Assistant 无法访问您输入的地址处的充电桩。要解决此问题：
 
-1. Open the charger’s web interface in a browser on the same network as Home Assistant. If the page does not load, the problem is between your network and the charger, not Home Assistant.
-2. Check the address you entered. Use the same value (IP address or `*.local` hostname) that loads the web interface.
-3. Make sure the charger’s Wi-Fi signal is strong enough. Move the charger closer to your access point or use the Ethernet port if your hardware has one.
-4. Confirm that no firewall on your network is blocking traffic between Home Assistant and the charger.
+1. 在与 Home Assistant 同一网络的浏览器中打开充电桩的 Web 界面。如果页面无法加载，问题出在您的网络与充电桩之间，而不是 Home Assistant。
+2. 检查您输入的地址。使用与加载 Web 界面相同的值（IP 地址或 `*.local` 主机名）。
+3. 确保充电桩的 Wi-Fi 信号足够强。将充电桩移近接入点，或者如果您的硬件有以太网端口，则使用以太网端口。
+4. 确认网络中没有防火墙阻止 Home Assistant 与充电桩之间的流量。
 
-### Setup fails with "Invalid authentication"
+### 设置失败，提示 "Invalid authentication"
 
-The charger has authentication enabled and the username or password you entered is incorrect. Re-enter the credentials you use to log in to the OpenEVSE web interface. If you have forgotten them, reset the credentials from the charger’s web interface.
+充电桩已启用身份验证，而您输入的用户名或密码不正确。请重新输入您用于登录 OpenEVSE Web 界面的凭据。如果忘记了凭据，请从充电桩的 Web 界面重置。
 
-### Home Assistant asks you to reauthenticate
+### Home Assistant 要求您重新进行身份验证
 
-If you change the username or password on the charger, Home Assistant detects the failed authentication and starts a reauthentication flow. Select **Reconfigure** on the integration’s notification and enter the new credentials. The integration reconnects without losing any of your existing entities or automations.
+如果您更改了充电桩上的用户名或密码，Home Assistant 会检测到身份验证失败并启动重新身份验证流程。在集成的通知上选择 **Reconfigure** 并输入新凭据。集成将重新连接，而不会丢失任何现有实体或自动化。
 
-### Entities show "Unavailable"
+### 实体显示 "Unavailable"
 
-If most entities go unavailable at the same time, the integration has lost contact with the charger. Check the following:
+如果大多数实体同时变为不可用，说明集成已与充电桩失去联系。请检查以下内容：
 
-1. The charger has power and its status LED is on.
-2. The charger’s web interface still loads in a browser.
-3. The charger has not picked up a new IP address from your router. Use a static IP or a DHCP reservation to avoid this.
+1. 充电桩有电源且其状态 LED 亮起。
+2. 充电桩的 Web 界面仍可在浏览器中加载。
+3. 充电桩没有从路由器获取新的 IP 地址。使用静态 IP 或 DHCP 保留来避免此问题。
 
-After the charger is reachable again, entities recover automatically on the next WebSocket message or {% term polling %} cycle.
+充电桩恢复可访问后，实体将在下一条 WebSocket 消息或 {% term polling %} 周期时自动恢复。
 
-### A specific sensor is always "Unavailable" or shows 0
+### 某个特定传感器始终 "Unavailable" 或显示 0
 
-Some sensors only report values when the charger has the matching hardware or the connected vehicle provides the data:
+某些传感器仅在充电桩具有相应硬件或所连接的车辆提供数据时才报告值：
 
-- Temperature sensors (**IR temperature**, **RTC temperature**, **Ambient temperature**) require the corresponding optional temperature probe to be installed.
-- **Vehicle state of charge**, **Vehicle range**, and **Vehicle charge completion** require a vehicle that exposes this data through the charger’s integration.
-- Power shaper sensors are only meaningful when the OpenEVSE power shaper feature is enabled in the charger’s configuration.
+- 温度传感器（**IR 温度**、**RTC 温度**、**环境温度**）需要安装相应的可选温度探头。
+- **Vehicle state of charge**、**Vehicle range** 和 **Vehicle charge completion** 需要车辆通过充电桩的集成提供此数据。
+- 功率调节器传感器仅在充电桩配置中启用了 OpenEVSE 功率调节器功能时才有意义。
 
-If you do not need a sensor, you can leave it disabled.
+如果您不需要某个传感器，可以将其保持禁用状态。
 
-### Charging current cannot be set above a certain value
+### 充电电流无法设置为超过某个值
 
-The **Charge rate** number entity is limited by the minimum and maximum amperage your charger reports. These values are set in the charger’s configuration and reflect the rating of your hardware and electrical installation. To raise the maximum, update the configuration in the OpenEVSE web interface, and only after confirming that your wiring and breaker support the higher current.
+**Charge rate** 数字实体受充电桩报告的最小和最大电流限制。这些值在充电桩的配置中设置，反映了您的硬件和电气安装的额定值。要提高最大值，请在 OpenEVSE Web 界面中更新配置，并且仅在确认您的布线和断路器支持更高电流之后进行。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

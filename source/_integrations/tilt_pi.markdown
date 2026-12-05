@@ -1,77 +1,66 @@
 ---
-description: Instructions on how to configure a Tilt Pi.
+description: 配置 Tilt Pi 的说明。
 ha_release: '2025.7'
 ha_domain: tilt_pi
 related:
   - url: https://tilthydrometer.com/collections/tilt-pi
-    title: Tilt Pi product page
+    title: Tilt Pi 产品页面
 ---
 
-The **Tilt Pi** {% term integration %} allows you to connect a Tilt Pi to Home Assistant to
-automatically discover Tilt Hydrometer devices.
+**Tilt Pi** {% term integration %} 集成允许您将 Tilt Pi 连接到 Home Assistant，以自动发现 Tilt Hydrometer 设备。
 
-The Tilt Pi is a Raspberry Pi-based device that can read data from Tilt
-Hydrometers and broadcast it over the network. The Tilt Pi can be used to
-monitor the fermentation of beer, wine, cider, and other beverages.
+Tilt Pi 是一款基于 Raspberry Pi 的设备，可以从 Tilt Hydrometer 读取数据并通过网络进行广播。Tilt Pi 可用于监测啤酒、葡萄酒、苹果酒及其他饮品的发酵过程。
 
-The benefit of the Tilt Pi is that it can be placed in a location with better
-reception than the Tilt Hydrometer itself, allowing for more reliable data
-collection.
+Tilt Pi 的优势在于，它可以放置在比 Tilt Hydrometer 本身信号接收更好的位置，从而实现更可靠的数据采集。
 
 {% note %}
-For instances where you only have a Tilt Hydrometer and not a Tilt Pi, consider
-using the [Tilt Hydrometer integration](/integrations/tilt_ble).
+如果您只有 Tilt Hydrometer 而没有 Tilt Pi，请考虑使用 [Tilt Hydrometer 集成](/integrations/tilt_ble)。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-1. Have a Raspberry Pi with the Tilt Pi software installed.
-2. Have a Tilt Hydrometer in range of the Tilt Pi.
-3. Have the IP address or hostname of the Tilt Pi.
+1. 拥有一台安装了 Tilt Pi 软件的 Raspberry Pi。
+2. 在 Tilt Pi 的信号范围内放置一个 Tilt Hydrometer。
+3. 知道 Tilt Pi 的 IP 地址或主机名。
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of the Tilt Pi."
+    description: "Tilt Pi 的主机名或 IP 地址。"
 Port:
-    description: "The port of the Tilt Pi. The default port is 1880."
+    description: "Tilt Pi 的端口。默认端口为 1880。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-After adding the integration, you can add the Tilt Pi device to your Home
-Assistant. If the Tilt Pi was found and there are Tilt Hydrometers in its range,
-then entities will be created for each Tilt Hydrometer.
+添加集成后，您可以将 Tilt Pi 设备添加到 Home Assistant 中。如果找到了 Tilt Pi，并且其信号范围内有 Tilt Hydrometer，则会为每个 Tilt Hydrometer 创建实体。
 
-You may then use these entities in automations, scripts, dashboards, and other
-integrations.
+然后，您可以在自动化、脚本、仪表盘和其他集成中使用这些实体。
 
-#### Sensors
+#### 传感器
 
-- **Tilt Hydrometer temperature**
-  - **Description**: Current temperature of the Tilt Hydrometer.
-  - **Entity name**: `tilt_<tilt-pi-color>_temperature`
+- **Tilt Hydrometer 温度**
+  - **描述**：Tilt Hydrometer 的当前温度。
+  - **实体名称**：`tilt_<tilt-pi-color>_temperature`
 
-- **Tilt Hydrometer gravity**
-  - **Description**: Current specific gravity of the Tilt Hydrometer.
-  - **Entity name**: `tilt_<tilt-pi-color>_gravity`
+- **Tilt Hydrometer 比重**
+  - **描述**：Tilt Hydrometer 的当前比重。
+  - **实体名称**：`tilt_<tilt-pi-color>_gravity`
 
-## Data updates
+## 数据更新
 
-The Tilt Pi integration {% term polling polls %} the Tilt Pi for data every 60 seconds. This
-interval is currently not configurable.
+Tilt Pi 集成每 60 秒{% term polling 轮询 %}一次 Tilt Pi 以获取数据。此间隔目前不可配置。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
 - [Tilt™ Pi v2 Bookworm May24](https://tilthydrometer.com/collections/tilt-pi/products/tilt-pi-v2-bookworm-may24-raspberry-pi-sd-card-image-download)
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are
-required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

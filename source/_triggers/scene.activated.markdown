@@ -1,30 +1,30 @@
 ---
-title: "Scene activated"
+title: "场景已激活"
 trigger: scene.activated
 domain: scene
-description: "Triggers when one or more scenes are activated."
+description: "在一个或多个场景被激活时触发。"
 ---
 
-Use this trigger when you want an automation to run every time a scene is activated. This is useful when activating a scene should also kick off follow-up actions, such as sending a notification, starting media playback, or adjusting devices that are not part of the scene itself.
+当你希望每次场景被激活时都运行某个自动化，可以使用此触发器。这在激活场景的同时还需要执行后续操作时非常有用，例如发送通知、开始媒体播放，或调整不属于该场景本身的设备。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or scene entity you want to monitor.
-5. From the triggers shown for that target, select **Scene activated**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择你想要监控的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你想要监控的区域、楼层、设备、标签或场景实体。
+5. 在该目标显示的触发器中，选择 **Scene activated**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `scene.activated`. A basic example looks like this:
+在 YAML 中，此触发器写作 `scene.activated`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -33,34 +33,34 @@ trigger: |
     entity_id: scene.movie_night
 {% endexample %}
 
-This reacts every time `scene.movie_night` is activated.
+每当 `scene.movie_night` 被激活时，它都会做出响应。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger reacts every time the scene is activated, including when you activate the same scene several times in a row.
-- A scene doesn't have an `on` or `off` state. Its state is the date and time when it was last activated. This trigger reacts when that time changes, including the first activation of a new scene.
-- Changes to `unavailable` or `unknown` do not count as scene activations.
-- If you only need to activate a scene from an automation, use the related [**Activate scene**](/actions/scene.turn_on/) action instead.
+- 此触发器在每次场景被激活时都会响应，包括连续多次激活同一场景的情况。
+- 场景没有 `on` 或 `off` 状态。它的状态是上次被激活的日期和时间。当该时间发生变化时，此触发器会响应，包括新场景的首次激活。
+- 变为 `unavailable` 或 `unknown` 不算作场景激活。
+- 如果你只需要在自动化中激活场景，请改用相关的 [**Activate scene**](/actions/scene.turn_on/) 动作。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: switch the TV to the movie source when the movie night scene is activated
+### 自动化：当电影之夜场景被激活时，将电视切换到电影信号源
 
-When you activate the movie night scene, this automation also switches the living room TV to the HDMI 1 input. This is useful when the TV isn't part of the scene, for example, because other scenes or people use the TV too.
+当你激活电影之夜场景时，此自动化还会将客厅电视切换到 HDMI 1 输入。当电视不属于该场景时（例如其他场景或其他人也会使用这台电视），这会非常有用。
 
-- **Trigger**: Scene activated
-  - **Target**: Movie night scene
-- **Action**: Select media player source
-  - **Target**: Living room TV
-  - **Source**: HDMI 1
+- **触发器**：Scene activated
+  - **目标**：电影之夜场景
+- **动作**：选择媒体播放器信号源
+  - **目标**：客厅电视
+  - **信号源**：HDMI 1
 
 {% details "YAML example for switching TV input with a scene" %}
 

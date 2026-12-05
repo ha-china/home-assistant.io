@@ -1,47 +1,47 @@
 ---
-title: "Valve closed"
+title: "阀门已关闭"
 trigger: valve.closed
 domain: valve
-description: "Triggers when one or more valves close."
+description: "当一个或多个阀门关闭时触发。"
 related_triggers:
   - valve.opened
 ---
 
-The **Valve closed** trigger fires after a valve {% term entity %} transitions to the closed state. Valve entities represent water, gas, or air valves in your home.
+**阀门已关闭**（Valve closed）触发器在阀门{% term entity %}转换为关闭状态后触发。阀门实体代表您家中的水、燃气或空气阀门。
 
-Use it to react the moment a valve is closed, whether it was closed manually, by a schedule, through an {% term automation %}, or by a voice command. For example, you can create an automation to log when irrigation ends, confirm that a gas valve has been shut off, or chain follow-up actions after a valve closes.
+使用它可以在阀门关闭的瞬间做出反应，无论是手动关闭、按计划关闭、通过{% term automation %}关闭，还是通过语音命令关闭。例如，您可以创建一个自动化来记录灌溉结束的时间、确认燃气阀门已关闭，或在阀门关闭后执行后续动作。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target**, pick the area your valve is in, such as your garden or utility room. You can also select a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the triggers shown for that target, select **Valve closed**.
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control how the trigger behaves when multiple valves are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the valve must stay closed before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择您要监控的对象。在 **By target** 下，选择阀门所在的区域，例如花园或设备间。您也可以选择设备、特定实体或标签，如[目标（Targets）](#targets)中所述。
+5. 从该目标显示的触发器中，选择 **Valve closed**。
+6. 在 **Trigger when** 下，选择 **Each**、**First** 或 **All**，以控制针对多个阀门时触发器的行为，如[行为（Behavior）](#behavior-with-multiple-targets)中所述。
+7. 在 **For at least** 下，设置阀门必须保持关闭多长时间后触发器才触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple valves are targeted, controls when the trigger fires:
+    当针对多个阀门时，控制触发器何时触发：
 
-    - **Each** (default) fires every time any targeted valve closes.
-    - **First** fires only when the first of a group closes.
-    - **All** fires only after every targeted valve is closed.
+    - **Each**（默认）：任何目标阀门每次关闭时都会触发。
+    - **First**：仅当组中第一个阀门关闭时触发。
+    - **All**：仅在所有目标阀门都关闭后触发。
   required: false
 For at least:
-  description: How long the valve must stay closed before the trigger fires. Default is 0 (fires immediately). Useful to ignore brief, momentary closures.
+  description: 阀门必须保持关闭多长时间后触发器才触发。默认为 0（立即触发）。可用于忽略短暂、瞬时的关闭。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `valve.closed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `valve.closed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -50,24 +50,24 @@ trigger: |
     entity_id: valve.garden_irrigation
 {% endexample %}
 
-This fires every time `valve.garden_irrigation` transitions to the **Closed** state.
+每当 `valve.garden_irrigation` 转换为 **Closed** 状态时都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple valves are targeted, controls when the trigger fires:
+    当针对多个阀门时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted valve closes.
-    - `first`: fires only when the first valve in the group closes.
-    - `all`: fires only after every targeted valve is closed.
+    - `each`：任何目标阀门每次关闭时都会触发。
+    - `first`：仅当组中第一个阀门关闭时触发。
+    - `all`：仅在所有目标阀门都关闭后触发。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the valve must stay closed before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the valve has stayed closed for 10 seconds, which helps ignore brief or accidental closures. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    阀门必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 仅在阀门保持关闭 10 秒后才触发，这有助于忽略短暂或意外的关闭。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长（Durations in automations and scripts）](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -77,29 +77,29 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger reacts when the valve reaches the **Closed** state. It does not react to the transitional **Closing** state while the valve is still moving. You can check the available states in [Valve states](/integrations/valve/#valve-states).
-- Valves that report position (0 to 100%) are considered closed only when their position reaches exactly 0.
-- Use the **For at least** option to avoid false alarms from brief or accidental closures, such as a momentary sensor glitch that causes a valve to flicker to closed and back.
-- This trigger works with any valve entity in Home Assistant, including water, gas, and air valves from integrations such as MQTT, Z-Wave, Zigbee, and ESPHome.
-- You can use this trigger to track your water consumption. Create an automation that records the elapsed time since it opened (using a helper or template sensor) and build a daily watering log when a valve closes. Awareness of actual usage is the first step towards reducing it.
-- Use this trigger to confirm gas valves are safely shut off. Create an automation that sends a confirmation notification when a gas valve closes, giving you peace of mind and a clear audit trail that no gas is flowing when the system is idle.
+- 此触发器在阀门达到 **Closed** 状态时做出反应。它不会对阀门仍在移动过程中的过渡状态 **Closing** 做出反应。您可以在[阀门状态（Valve states）](/integrations/valve/#valve-states)中查看可用状态。
+- 报告位置的阀门（0 到 100%）只有在其位置恰好达到 0 时才被视为已关闭。
+- 使用 **For at least** 选项可避免因短暂或意外关闭而产生的误报，例如传感器瞬时故障导致阀门短暂显示为关闭后又恢复。
+- 此触发器适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水、燃气和空气阀门。
+- 您可以使用此触发器来跟踪您的用水量。创建一个自动化，记录阀门自打开以来经过的时间（使用辅助元素或模板传感器），并在阀门关闭时建立每日浇水日志。了解实际用量是减少用量的第一步。
+- 使用此触发器确认燃气阀门已安全关闭。创建一个自动化，在燃气阀门关闭时发送确认通知，让您安心，并提供清晰的审计记录，证明系统空闲时没有燃气流动。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: Log total watering time and estimate water used
+### 自动化：记录总浇水时间并估算用水量
 
-A water-awareness automation that calculates how long the irrigation valve was open each time it closes, logs the result, and estimates the volume of water used. Over time, this record helps you identify patterns, spot waste, and set more efficient watering schedules.
+一个用水感知自动化，在灌溉阀门每次关闭时计算其打开的时长、记录结果并估算用水量。随着时间推移，这些记录可帮助您发现规律、找出浪费，并制定更高效的浇水计划。
 
-- **Trigger**: Valve closed
-  - **Target**: `valve.garden_irrigation`
-- **Action**: Define variables (configured in YAML editor only)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-- **Action**: Log activity
+- **触发器**：阀门已关闭
+  - **目标**：`valve.garden_irrigation`
+- **动作**：定义变量（仅在 YAML 编辑器中配置）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+- **动作**：记录活动
 
 {% details "YAML example for logging total watering time and estimated water use" %}
 

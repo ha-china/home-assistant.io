@@ -1,15 +1,15 @@
 ---
-title: "PM2.5 level changed"
+title: "PM2.5 浓度变化"
 trigger: air_quality.pm25_changed
 domain: air_quality
-description: "Triggers when one or more PM2.5 levels change."
+description: "当一个或多个 PM2.5 浓度发生变化时触发。"
 related_triggers:
   - air_quality.pm25_crossed_threshold
 ---
 
-The **PM2.5 level changed** trigger fires after the PM2.5 (particulate matter 2.5 micrometers or smaller) reading on one or more air quality sensors changes. PM2.5 is the most widely tracked particle size for indoor and outdoor air quality. Sources include cooking, candles, wildfires, traffic exhaust, and dust. These fine particles are small enough to reach deep into the lungs, making them especially relevant during wildfire season, allergy season, or anytime you want to keep tabs on what your family is breathing.
+**PM2.5 浓度变化**触发器在一个或多个空气质量传感器的 PM2.5（直径 2.5 微米或更小的颗粒物）读数发生变化后触发。PM2.5 是室内外空气质量监测中最广泛追踪的颗粒物尺寸。其来源包括烹饪、蜡烛、野火、交通尾气和灰尘。这些细小颗粒足以深入肺部，因此在野火季节、过敏季节，或任何你想关注家人呼吸空气质量的时刻，它都尤为重要。
 
-Imagine your windows closing automatically the moment outdoor particle levels jump during a nearby wildfire, keeping smoke outside where it belongs. Use this trigger to turn on an air purifier, close windows, or send an alert when your PM2.5 sensor reports a change. Use the threshold type to filter which changes matter to your automation.
+想象一下：当附近野火导致室外颗粒物浓度骤升时，你的窗户自动关闭，把烟雾挡在它该待的室外。使用此触发器，可以在 PM2.5 传感器报告变化时打开空气净化器、关闭窗户或发送提醒。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Imagine your windows closing automatically the moment outdoor particle levels ju
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm25_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm25_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,34 +40,34 @@ trigger: |
         number: 10
 {% endexample %}
 
-This fires whenever the living room PM2.5 sensor reading changes to a value above 10 μg/m³. To fire on any change, use `type: any` and leave out `value`.
+只要客厅 PM2.5 传感器的读数变化为高于 10 μg/m³ 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³" %}
 
 {% include triggers/targets.md entity_type="PM2.5 sensor" example="sensor.living_room_pm25" %}
 
-## Good to know
+## 背景知识
 
-- PM2.5 is the particle size most commonly referenced in air quality indexes worldwide. A threshold of 5 to 15 μg/m³ suits most home automations.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when PM2.5 crosses a specific concentration in one direction, use [PM2.5 level crossed threshold](/triggers/air_quality.pm25_crossed_threshold/) instead.
-- The threshold is in μg/m³. A sensor that reports PM2.5 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- PM2.5 是全球空气质量指数中最常引用的颗粒物尺寸。5 到 15 μg/m³ 的阈值适用于大多数家庭自动化场景。
+- 阈值类型控制哪些变化会触发触发器。使用**高于**或**低于**仅在新浓度高于或低于某个值时触发，使用**在范围内**仅在其位于某个范围内时触发，使用**在范围外**仅在其位于某个范围外时触发。使用**任何变化**则在每次变化时都触发。
+- 若只想在 PM2.5 沿某个方向越过特定浓度时作出反应，请改用 [PM2.5 浓度越过阈值](/triggers/air_quality.pm25_crossed_threshold/)。
+- 阈值单位为 μg/m³。以其他单位报告 PM2.5 的传感器永远不会匹配。如果你使用实体作为阈值，该实体也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: close windows during wildfire season
+### 自动化：野火季节关闭窗户
 
-When wildfire smoke rolls in, the last thing you want is to leave the windows open. This automation closes your motorized windows as soon as PM2.5 levels change to a value above 15 μg/m³, keeping smoke and fine particles outside where they belong.
+当野火烟雾袭来时，你最不希望的就是让窗户一直开着。这个自动化会在 PM2.5 浓度变化为高于 15 μg/m³ 的值时立即关闭你的电动窗户，把烟雾和细小颗粒挡在它们该待的室外。
 
-- **Trigger**: PM2.5 level changed
-- **Target**: Outdoor PM2.5 sensor
-- **Threshold type**: Above 15 μg/m³
-- **Action**: Close cover
+- **触发器**：PM2.5 浓度变化
+- **目标**：室外 PM2.5 传感器
+- **阈值类型**：高于 15 μg/m³
+- **动作**：关闭窗帘（cover）
 
 {% details "YAML example for closing windows on PM2.5 change" %}
 

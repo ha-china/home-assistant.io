@@ -1,21 +1,21 @@
 ---
-description: Show the ISS location and how many people are in space
+description: 显示国际空间站的位置以及太空中的人数
 ha_release: 0.36
 ha_domain: iss
 ---
 
-The **International Space Station (ISS)** {% term integration %} uses the
+**国际空间站（ISS）**{% term integration %}使用
 [Open Notify API](http://open-notify.org/Open-Notify-API/ISS-Location-Now/)
-to let you know where the station is.
+来告诉你空间站当前的位置。
 
-It will also tell you how many people are in space.
+它还会告诉你太空中目前有多少人。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
 
-If you enable "Show on map" in the options for this integration then the location attributes 
-are named `latitude` and `longitude`. The default name of the location attributes is
-`lat` and `long` to avoid showing them on the map.
+如果你在此集成的选项中启用“在地图上显示”，那么位置属性将被命名为
+`latitude` 和 `longitude`。位置属性的默认名称是
+`lat` 和 `long`，以避免在地图上显示它们。
 
 {% endnote %}

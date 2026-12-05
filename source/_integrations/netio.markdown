@@ -1,71 +1,71 @@
 ---
-description: Instructions on how to integrate Netio smart power sockets into Home Assistant.
+description: 将 Netio 智能电源插座集成到 Home Assistant 的说明。
 ha_release: 0.24
 ha_domain: netio
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Netio** {% term integration %} allows you to control and monitor [NETIO](https://www.netio-products.com/en/) smart power sockets, power strips, and power distribution units (PDUs). The device outputs are exposed as {% term switch %} entities in Home Assistant. Outputs with metering also provide {% term sensor %} entities.
+**Netio** {% term integration %} 集成允许你控制和监控 [NETIO](https://www.netio-products.com/en/) 智能电源插座、插排和电源分配单元（PDU）。设备输出在 Home Assistant 中以 {% term switch %} 实体的形式呈现。带计量功能的输出还会提供 {% term sensor %} 实体。
 
-The integration communicates with the device locally using the JSON version of the NETIO machine-to-machine (M2M) API, which is available on all current NETIO devices (such as PowerCable, PowerBox, PowerPDU, and PowerDIN) as well as on the older Netio4 family.
+该集成通过 NETIO 机器对机器（M2M）API 的 JSON 版本在本地与设备通信，该 API 在所有当前的 NETIO 设备（如 PowerCable、PowerBox、PowerPDU 和 PowerDIN）以及较旧的 Netio4 系列上均可用。
 
-## Prerequisites
+## 前提条件
 
-The JSON M2M API must be enabled on the device before setting up the integration:
+在设置集成之前，必须在设备上启用 JSON M2M API：
 
-1. Open the web interface of your NETIO device.
-2. Go to **Settings** > **M2M API Protocols** > **JSON API**.
-3. Enable the JSON API and create an account with **read-write** access.
-4. Take note of the username and password of this account; they are required when setting up the integration. Note that these credentials are separate from the credentials used to sign in to the web interface.
+1. 打开 NETIO 设备的网页界面。
+2. 前往 **Settings** > **M2M API Protocols** > **JSON API**。
+3. 启用 JSON API 并创建一个具有**读写**权限的账户。
+4. 记下该账户的用户名和密码；设置集成时需要用到它们。请注意，这些凭据与登录网页界面所用的凭据是分开的。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of your NETIO device.
+  description: 你的 NETIO 设备的主机名或 IP 地址。
 Port:
-  description: The port of the JSON API web server on the device.
+  description: 设备上 JSON API 网络服务器的端口。
 Username:
-  description: The username of the device account with read-write access to the JSON API.
+  description: 对 JSON API 具有读写权限的设备账户的用户名。
 Password:
-  description: The password of the device account.
+  description: 设备账户的密码。
 Uses an SSL certificate:
-  description: Connect to the device using HTTPS.
+  description: 使用 HTTPS 连接到设备。
 Verify SSL certificate:
-  description: Verify the SSL certificate of the device when using HTTPS.
+  description: 使用 HTTPS 时验证设备的 SSL 证书。
 {% endconfiguration_basic %}
 
-## Provided entities
+## 提供的实体
 
-The integration provides a switch entity for every output of the device, allowing you to switch the output on and off. The entities are named after the output names configured on the device.
+该集成为设备的每个输出提供一个开关实体，允许你打开和关闭输出。实体以设备上配置的输出名称命名。
 
-Not all NETIO devices provide metering: models such as the PowerCable 2Px, PowerBOX 3Px, or PowerPDU 4Px are switch-only and provide no sensor entities, and on some devices only some of the outputs are metered.
+并非所有 NETIO 设备都提供计量功能：例如 PowerCable 2Px、PowerBOX 3Px 或 PowerPDU 4Px 等型号仅支持开关，不提供传感器实体，而且在某些设备上只有部分输出具有计量功能。
 
-For metered outputs, the integration additionally provides sensor entities for the instantaneous load, current, and power factor, as well as energy counters. Which measurements are available depends on the device model and firmware. For example, older devices such as the PowerPDU 4C only provide the resettable **energy** counter.
+对于具有计量功能的输出，该集成还会为瞬时负载、电流和功率因数以及电能计数器提供传感器实体。可用的测量项取决于设备型号和固件。例如，较旧的设备（如 PowerPDU 4C）仅提供可重置的 **energy** 计数器。
 
-The **energy** sensor is the resettable counter, and the **total energy** sensor is the non-resettable counter. Both measure the energy consumed by the connected device. You can use either of them as individual device consumption in the [**Energy** dashboard](/docs/energy/individual-devices/).
+**energy** 传感器是可重置的计数器，而 **total energy** 传感器是不可重置的计数器。两者都测量所连接设备消耗的电能。你可以在[**能源**仪表盘](/docs/energy/individual-devices/)中将其中任一用作单个设备的用电量。
 
-The **reverse energy** and **total reverse energy** sensors measure energy flowing in the opposite direction. They are disabled by default. Don't use them as individual device consumption.
+**reverse energy** 和 **total reverse energy** 传感器测量反向流动的电能。它们默认处于禁用状态。不要将它们用作单个设备的用电量。
 
-## Data updates
+## 数据更新
 
-The integration polls the device every 30 seconds.
+该集成每 30 秒轮询一次设备。
 
-## Remove the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-The JSON API account can afterwards be removed from the device web interface.
+之后可以在设备网页界面中删除该 JSON API 账户。
 
-## Legacy YAML configuration (deprecated)
+## 旧版 YAML 配置（已弃用）
 
-The previous version of this integration used the Telnet-based (KSHELL) M2M API and was configured through YAML. This configuration method is deprecated and will be removed in Home Assistant 2027.3.0. Set up the integration through the UI as described above instead.
+此集成的先前版本使用基于 Telnet 的（KSHELL）M2M API，并通过 YAML 进行配置。此配置方法已被弃用，将在 Home Assistant 2027.3.0 中移除。请改为按照上述说明通过 UI 设置集成。
 
-Note that the older Koukaam NETIO-230x devices do not provide the JSON API and are only supported through the deprecated YAML configuration.
+请注意，较旧的 Koukaam NETIO-230x 设备不提供 JSON API，仅通过已弃用的 YAML 配置提供支持。
 
 {% details "Deprecated YAML configuration" %}
 
@@ -84,30 +84,30 @@ switch:
 
 {% configuration %}
 host:
-  description: "The IP address of your Netio plug, e.g., `http://192.168.1.32`."
+  description: "你的 Netio 插座的 IP 地址，例如 `http://192.168.1.32`。"
   required: true
   type: string
 port:
-  description: The port to communicate with the switch.
+  description: 与开关通信的端口。
   required: true
   default: 1234
   type: integer
 username:
-  description: The username for your plug.
+  description: 你的插座的用户名。
   required: true
   default: admin
   type: string
 password:
-  description: The password for your plug.
+  description: 你的插座的密码。
   required: true
   type: string
 outlets:
-  description: "List of all outlets. Consisting of a number and a name [No.]: [Name]."
+  description: "所有插孔的列表。由编号和名称组成 [No.]: [Name]。"
   required: false
   type: list
 {% endconfiguration %}
 
-To get pushed updates from the Netio devices, one can add this Lua code in the device interface as an action triggered on "Netio" "System variables updated" with an 'Always' schedule:
+要从 Netio 设备获取推送更新，可以在设备界面中添加以下 Lua 代码，作为由 "Netio" "System variables updated" 触发并使用 'Always' 计划的动作：
 
 ```lua
 -- this will send socket and consumption status updates via CGI

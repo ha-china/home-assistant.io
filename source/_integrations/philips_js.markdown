@@ -1,63 +1,63 @@
 ---
-description: Instructions on how to add Philips TVs to Home Assistant.
+description: 将 Philips 电视添加到 Home Assistant 的说明。
 ha_release: 0.34
 ha_domain: philips_js
 ---
 
-The **Philips TV** {% term integration %} allows you to control Philips TVs which expose the [jointSPACE](http://jointspace.sourceforge.net/) JSON-API.
+**Philips TV** {% term integration %} 集成允许您控制支持 [jointSPACE](http://jointspace.sourceforge.net/) JSON-API 的 Philips 电视。
 
 
-## Prerequisites
+## 前提条件
 
-Before adding the integration, it is worth checking if this integration works for you. As there are differences between TVs, you may need to try different addresses:
+在添加该集成之前，值得先检查一下此集成是否适用于您。由于电视之间存在差异，您可能需要尝试不同的地址：
 
-- Some TVs use `https://` and port 1926, other TVs use `http://` and port 1925.
+- 有些电视使用 `https://` 和端口 1926，其他电视则使用 `http://` 和端口 1925。
 
-### Check if this integration can be used
+### 检查是否可以使用此集成
 
-1. Check if your TV responds to one of the following combinations:
+1. 检查您的电视是否响应以下组合之一：
     - `http://IP_ADDRESS_OF_TV:1925/system`
     - `https://IP_ADDRESS_OF_TV:1926/system`
-2. If you get a response, then this integration can be used.
-   - In the response, you should also be able to see the version of the API the TV uses (`"api_version":{"Major":6...`).
-3. For older TVs, follow instructions on how to activate the API and if your model is supported [here](http://jointspace.sourceforge.net/download.html).
-   - Note that not all listed, jointSPACE-enabled devices will have JSON-interface running on port 1925.
-   - This is true at least for some models before year 2011.
-   - Also, note that version 6 of the API needs to be authenticated by a PIN code displayed on your TV.
+2. 如果您收到了响应，则可以使用此集成。
+   - 在响应中，您还应该能看到电视使用的 API 版本（`"api_version":{"Major":6...`）。
+3. 对于较旧的电视，请按照[此处](http://jointspace.sourceforge.net/download.html)的说明激活 API，并确认您的型号是否受支持。
+   - 请注意，并非所有列出的支持 jointSPACE 的设备都会在端口 1925 上运行 JSON 接口。
+   - 至少 2011 年之前的某些型号就是如此。
+   - 另外请注意，API 版本 6 需要使用电视上显示的 PIN 码进行身份验证。
 
 {% include integrations/config_flow.md %}
 
-### Features
+### 功能
 
-| Feature            | 1                | 5   | 6 (Android)        | 6 (Saphi)        |
+| 功能               | 1                | 5   | 6 (Android)        | 6 (Saphi)        |
 | ------------------ | ---------------- | --- | ------------------ | ---------------- |
-| Power On           | WOL / IR Blaster | ?   | Yes (if always on) | WOL / IR Blaster |
-| Volume Detect      | Yes              | ?   | Yes (not over CEC) | Yes              |
-| Volume Up/Down     | Yes              | ?   | Yes                | Yes              |
-| Volume Set         | Yes              | ?   | Yes                | Yes              |
-| Source Select      | Yes              | ?   | Yes                | No               |
-| Source Detect      | Yes              | ?   | No                 | No               |
-| Channel Select     | Yes              | ?   | Yes                | Yes              |
-| Channel Detect     | Yes              | ?   | Yes                | No               |
-| Channel Favorites  | No               | ?   | Yes                | Yes              |
-| Application Select | No               | ?   | Yes                | No               |
-| Application Detect | No               | ?   | Yes                | No               |
-| Browse URL         | No               | No  | No                 | No               |
-| Send Key           | No               | No  | No                 | Yes              |
-| Ambilight Control  | Yes              | ?   | Yes                | ?                |
-| Ambilight Styles   | No               | ?   | Yes                | Yes              |
-| Ambilight Measure  | No               | No  | No                 | No               |
+| 开机               | WOL / IR 发射器  | ?   | 是（如果始终开启） | WOL / IR 发射器  |
+| 音量检测           | 是               | ?   | 是（不支持 CEC）   | 是               |
+| 音量增大/减小      | 是               | ?   | 是                 | 是               |
+| 设置音量           | 是               | ?   | 是                 | 是               |
+| 信号源选择         | 是               | ?   | 是                 | 否               |
+| 信号源检测         | 是               | ?   | 否                 | 否               |
+| 频道选择           | 是               | ?   | 是                 | 是               |
+| 频道检测           | 是               | ?   | 是                 | 否               |
+| 收藏频道           | 否               | ?   | 是                 | 是               |
+| 应用选择           | 否               | ?   | 是                 | 否               |
+| 应用检测           | 否               | ?   | 是                 | 否               |
+| 浏览 URL           | 否               | 否  | 否                 | 否               |
+| 发送按键           | 否               | 否  | 否                 | 是               |
+| Ambilight 控制     | 是               | ?   | 是                 | ?                |
+| Ambilight 样式     | 否               | ?   | 是                 | 是               |
+| Ambilight 测量     | 否               | 否  | 否                 | 否               |
 
 
-### Turn on device
+### 打开设备
 
-The Philips TV does not always support turning on via the API. You can either turn it on via an IR blaster or on some models using Wake On LAN (WOL). To trigger this command from the entities, the integration exposes a `device trigger` that can be set up to execute when the `media_player` is asked to turn on.
+Philips TV 并不总是支持通过 API 开机。您可以通过红外（IR）发射器开机，某些型号也可以使用 Wake On LAN（WOL）开机。为了从实体触发此命令，该集成提供了一个 `device trigger`（设备触发器），可以将其设置为在 `media_player` 被要求开机时执行。
 
-### Remote
+### 遥控器
 
-The integration provides a remote entity for sending remote key presses directly to the TV. The following list of commands are available for use with the `remote.send_command` action.
+该集成提供了一个遥控器实体，用于直接向电视发送遥控按键。以下命令列表可用于 `remote.send_command` 动作。
 
-| Command          | Comment                                   |
+| 命令             | 备注                                      |
 | ---------------- | ----------------------------------------- |
 | Standby          |                                           |
 | CursorUp         |                                           |
@@ -79,7 +79,7 @@ The integration provides a remote entity for sending remote key presses directly
 | YellowColour     |                                           |
 | BlueColour       |                                           |
 | Play             |                                           |
-| PlayPause        | Mapped to same as Play on Android devices |
+| PlayPause        | 在 Android 设备上映射为与 Play 相同       |
 | Pause            |                                           |
 | FastForward      |                                           |
 | Stop             |                                           |
@@ -119,32 +119,31 @@ The integration provides a remote entity for sending remote key presses directly
 | Setup            |                                           |
 | WhiteColour      |                                           |
 | PowerOn          |                                           |
-| PowerOff         | Mapped to same as Standby on Android      |
+| PowerOff         | 在 Android 上映射为与 Standby 相同        |
 | Online           |                                           |
 | SmartTV          |                                           |
 | PhilipsMenu      |                                           |
 
 ### Ambilight
 
-The integration exposes a single light entity to control the mode of the ambilight on the TV. It allows setting a fixed background color or switching the TV to one of the lounge modes supported by the TV.
+该集成提供了一个灯光实体，用于控制电视上 Ambilight 的模式。它允许设置固定的背景颜色，或将电视切换到电视支持的某种休闲模式之一。
 
-When the light entity is turned on, it is controlling the ambilights, when it is turned off the TV is in control of the ambilight in its standard video-based fashion.
+当灯光实体开启时，它控制 Ambilight；当它关闭时，电视以其标准的基于视频的方式控制 Ambilight。
 
-Limits:
- - The integration does not expose current ambilight measured values since it would
-overload the event bus in Home Assistant.
- - There is no support to control the standard, non-expert, styles of the TV.
+限制：
+ - 该集成不公开当前 Ambilight 的测量值，因为这会使 Home Assistant 的事件总线过载。
+ - 不支持控制电视的标准（非专家）样式。
 
 #### Ambilight+Hue
 
-Some TV's allow you to sync the processed ambilight color data to your Philips Hue bridge. This will make your Hue lights sync with the TV ambilight without the need to purchase a Hue Play HDMI Sync Box.
-The integration exposes a "Ambilight+Hue" switch entity when your TV supports it which enables you to toggle this.
+某些电视允许您将处理后的 Ambilight 颜色数据同步到您的 Philips Hue bridge。这可以让您的 Hue 灯光与电视的 Ambilight 同步，而无需购买 Hue Play HDMI Sync Box。
+当您的电视支持此功能时，该集成会公开一个“Ambilight+Hue”开关实体，使您能够切换此功能。
 
 
-## Binary sensor
+## 二进制传感器
 
-Some newer OS versions support live TV recording functions via the API.
-For those TVs, this integration supports two entities:
+一些较新的 OS 版本支持通过 API 进行直播电视录制功能。
+对于这些电视，此集成支持两个实体：
 
-- New recording available
-- Recording ongoing
+- 有新录制可用
+- 录制进行中

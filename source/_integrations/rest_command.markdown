@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate REST commands into Home Assistant.
+description: 将 REST 命令集成到 Home Assistant 的说明。
 ha_release: 0.36
 ha_domain: rest_command
 ---
 
-This {% term integration %} can expose regular REST commands as actions. Actions can be called from a [script] or in [automation].
+此{% term integration %}可以将常规 REST 命令作为动作（action）公开。动作可以从[脚本]或[自动化]中调用。
 
 [script]: /integrations/script/
 [automation]: /getting-started/automation/
 
-To use this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要使用此{% term integration %}，请将以下几行添加到您的{% term "`configuration.yaml`" %}文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,61 +21,61 @@ rest_command:
 
 {% configuration %}
 service_name:
-  description: The name used to expose the action. E.g., in the above example, it would be 'rest_command.example_request'.
+  description: 用于公开动作的名称。例如，在上面的示例中，它将是 'rest_command.example_request'。
   required: true
   type: map
   keys:
     url:
-      description: The URL (supports template) for sending request.
+      description: 发送请求的 URL（支持模板）。
       required: true
       type: template
     method:
-      description: HTTP method to use (get, patch, post, put, or delete).
+      description: 要使用的 HTTP 方法（get、patch、post、put 或 delete）。
       required: false
       default: get
       type: string
     headers:
-      description: The headers for the requests.
+      description: 请求的标头。
       required: false
       type: map
     payload:
-      description: A string/template to send with request.
+      description: 随请求发送的字符串/模板。
       required: false
       type: template
     authentication:
-      description: Type of HTTP authentication. Either `basic` or `digest`.
+      description: HTTP 身份验证类型。可以是 `basic` 或 `digest`。
       required: false
       type: string
       default: basic
     username:
-      description: The username for HTTP authentication.
+      description: 用于 HTTP 身份验证的用户名。
       required: false
       type: string
     password:
-      description: The password for HTTP authentication.
+      description: 用于 HTTP 身份验证的密码。
       required: false
       type: string
     timeout:
-      description: Timeout for requests in seconds.
+      description: 请求的超时时间（秒）。
       required: false
       type: string
       default: 10
     content_type:
-      description: Content type for the request.
+      description: 请求的内容类型。
       required: false
       type: string
     verify_ssl:
-      description: Verify the SSL certificate of the endpoint.
+      description: 验证端点的 SSL 证书。
       required: false
       type: boolean
       default: true
     insecure_cipher:
-      description: Allow insecure ciphers for the request. This is useful for older servers/devices that do not support modern ciphers.
+      description: 允许请求使用不安全的加密算法。这对于不支持现代加密算法的旧服务器/设备很有用。
       required: false
       type: boolean
       default: false
     skip_url_encoding:
-      description: Skip internal URL canonicalization, which would have encoded the _host_ part by [IDNA](https://docs.aiohttp.org/en/stable/glossary.html#term-IDNA) codec and applied [requoting](https://docs.aiohttp.org/en/stable/glossary.html#term-requoting) to the _path_ and _query_ parts.
+      description: 跳过内部 URL 规范化，否则会对 _host_ 部分应用 [IDNA](https://docs.aiohttp.org/en/stable/glossary.html#term-IDNA) 编码，并对 _path_ 和 _query_ 部分应用[重新引用](https://docs.aiohttp.org/en/stable/glossary.html#term-requoting)。
       required: false
       type: boolean
       default: false
@@ -83,11 +83,11 @@ service_name:
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Basic example which uses PUT method and payload encoded as form data
+### 使用 PUT 方法和表单数据编码负载的基本示例
 
-This example implements 2 REST commands to add actions for the missing shuffle functionality of the iTunes integration.
+此示例实现了 2 个 REST 命令，为 iTunes 集成缺失的随机播放功能添加动作。
 
 ```yaml
 rest_command:
@@ -103,9 +103,9 @@ rest_command:
     payload: "mode=off"
 ```
 
-### Using digest authentication
+### 使用摘要（digest）身份验证
 
-This example shows how to use digest authentication with a REST command:
+此示例展示了如何在 REST 命令中使用摘要（digest）身份验证：
 
 ```yaml
 rest_command:
@@ -119,12 +119,12 @@ rest_command:
     content_type: "application/json"
 ```
 
-### Using REST command Response in automations
+### 在自动化中使用 REST 命令响应
 
-REST commands provide an action response in a dictionary containing `status` (containing the HTTP response code), `content` containing the response body as text or JSON and `headers` containing the response headers.
-This response can be accessed in automations using [`response_variable`](/docs/automation/action/#action-response-data).
+REST 命令以字典形式提供动作响应，其中包含 `status`（包含 HTTP 响应代码）、`content`（包含作为文本或 JSON 的响应主体）以及 `headers`（包含响应标头）。
+此响应可以在自动化中通过 [`response_variable`](/docs/automation/action/#action-response-data) 访问。
 
-The following example shows how the REST command response may be used in automations. In this case, checking the [Traefik API](https://doc.traefik.io/traefik/operations/api/) for errors.
+以下示例展示了如何在自动化中使用 REST 命令响应。在此例中，检查 [Traefik API](https://doc.traefik.io/traefik/operations/api/) 是否有错误。
 
 ```yaml
 # Create a ToDo notification based on file contents
@@ -169,11 +169,11 @@ rest_command:
     method: GET
 ```
 
-### Using templates to change the payload based on entities
+### 使用模板根据实体更改负载
 
-The commands can be dynamic, using templates to insert values of other entities. Actions support variables for doing things with templates.
+这些命令可以是动态的，使用模板插入其他实体的值。动作支持使用变量配合模板进行操作。
 
-This example uses [templates](/docs/templating/) for dynamic parameters.
+此示例使用[模板](/docs/templating/)实现动态参数。
 
 ```yaml
 # Example configuration.yaml entry
@@ -190,9 +190,9 @@ rest_command:
     verify_ssl: true
 ```
 
-### How to test your new REST command
+### 如何测试您的新 REST 命令
 
-Call the new action from [Tools](/docs/tools/dev-tools/) in the sidebar with some `data` like:
+在侧边栏的[工具](/docs/tools/dev-tools/)中调用新动作，并传入一些 `data`，例如：
 
 ```json
 {
@@ -201,7 +201,7 @@ Call the new action from [Tools](/docs/tools/dev-tools/) in the sidebar with som
 }
 ```
 
-### Using a REST command as an action in an automation
+### 在自动化中将 REST 命令用作动作
 
 ```yaml
 automation:

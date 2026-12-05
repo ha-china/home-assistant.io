@@ -1,41 +1,41 @@
 ---
-title: "Carbon monoxide detected"
+title: "检测到一氧化碳"
 trigger: air_quality.co_detected
 domain: air_quality
-description: "Triggers when one or more carbon monoxide sensors start detecting carbon monoxide."
+description: "当一个或多个一氧化碳传感器开始检测到一氧化碳时触发。"
 related_triggers:
   - air_quality.co_cleared
 ---
 
-The **Carbon monoxide detected** trigger fires the moment a carbon monoxide sensor {% term entity %} starts detecting carbon monoxide. Carbon monoxide is colorless and odorless, which makes it one of the most dangerous household hazards because you simply cannot sense it on your own. This trigger gives Home Assistant the ability to warn you immediately, whether your family is sleeping, the kids are playing downstairs, or you are away at work. Pair it with a loud siren and an urgent phone notification for the strongest possible safety net.
+**检测到一氧化碳**触发器会在一氧化碳传感器{% term entity %}开始检测到一氧化碳的那一刻触发。一氧化碳无色无味，这使它成为最危险的家庭隐患之一，因为您根本无法凭自身感官察觉。此触发器让 Home Assistant 能够立即向您发出警告，无论您的家人正在睡觉、孩子在楼下玩耍，还是您在外工作。将它与响亮的警报器以及紧急手机通知搭配使用，可构建最强大的安全防护网。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your CO sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Carbon monoxide detected**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, set how long the sensor must stay in the detected state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择您要监控的对象。在 **By target** 下（参见[目标](#targets)），选择您的一氧化碳传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择 **Carbon monoxide detected**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**，以控制多个传感器作为目标时触发器的行为。
+7. 在 **For at least** 下，设置传感器必须保持检测状态多久后触发器才会触发。保持为零则立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple sensors are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted sensor detects carbon monoxide, **First** to fire only when the first sensor in a group detects carbon monoxide, or **All** to fire only after every targeted sensor detects carbon monoxide.
+  description: 当多个传感器作为目标时，控制触发器何时触发。选择 **Each** 表示任何目标传感器检测到一氧化碳时都会触发，**First** 表示仅当组中第一个传感器检测到一氧化碳时触发，或 **All** 表示仅在所有目标传感器都检测到一氧化碳后才触发。
   required: false
   default: Each
 For at least:
-  description: How long the sensor must stay in the detected state before the trigger fires. Set to zero to fire immediately.
+  description: 传感器必须保持检测状态多久后触发器才会触发。设置为零则立即触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.co_detected`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.co_detected`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,20 +44,20 @@ trigger: |
     entity_id: binary_sensor.hallway_co
 {% endexample %}
 
-This fires every time `binary_sensor.hallway_co` transitions to the detected state.
+每当 `binary_sensor.hallway_co` 转换为检测状态时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls when the trigger fires. Accepts `each`, `first`, or `all`.
+    当多个传感器作为目标时，控制触发器何时触发。接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    Duration the state must hold before firing. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,27 +67,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好须知
 
-- The trigger only fires when a sensor transitions from a known, valid state. If a sensor comes back from being unavailable (`unavailable`) or having an unknown state (`unknown`), the trigger does not fire for that recovery.
-- Carbon monoxide is odorless and colorless, making automated alerts especially important. Pair this trigger with a loud notification or siren action for maximum safety.
-- To react to the opposite transition, use [Carbon monoxide cleared](/triggers/air_quality.co_cleared/).
+- 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
+- 一氧化碳无色无味，因此自动化警报尤为重要。将此触发器与响亮的通知或警报器动作搭配使用，以获得最大安全性。
+- 要对相反的转换做出反应，请使用[一氧化碳已清除](/triggers/air_quality.co_cleared/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: sound the alarm and alert the whole household
+### 自动化：拉响警报并通知全家人
 
-Imagine everyone in your home is fast asleep and carbon monoxide starts building up from a faulty furnace. This automation triggers every siren in the house and sends an urgent notification to your phone the instant any sensor picks up carbon monoxide. Those extra seconds of warning protect the people who matter most to you.
+想象一下，您家中所有人都已熟睡，而故障的炉子开始泄漏一氧化碳。此自动化会在任何传感器检测到一氧化碳的瞬间触发家中所有警报器，并向您的手机发送紧急通知。这几秒钟的提前预警，能保护对您最重要的人。
 
-- **Trigger**: Carbon monoxide detected
-  - **Target**: All CO sensors (by label)
-- **Action**: Turn on siren
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：检测到一氧化碳
+  - **目标**：所有一氧化碳传感器（按标签）
+- **动作**：打开警报器
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a carbon monoxide alarm" %}
+{% details "一氧化碳警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,17 +110,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: ventilate the garage automatically when CO builds up
+### 自动化：一氧化碳积聚时自动为车库通风
 
-A car left idling or a gas-powered tool running in the garage produces carbon monoxide that builds up fast in an enclosed space. This automation turns on the exhaust fan after a confirmed one-minute reading, helping clear the air before the situation becomes dangerous. You could also combine this with a notification so you know to check on what caused the buildup.
+在车库中怠速的汽车或运转的燃气工具会产生一氧化碳，并在封闭空间中快速积聚。此自动化会在确认持续一分钟的读数后打开排气扇，帮助在情况变得危险之前净化空气。您还可以将其与通知结合使用，以便了解需要检查导致积聚的原因。
 
-- **Trigger**: Carbon monoxide detected
-  - **Target**: Garage CO sensor
-  - **For at least**: 00:01:00
-- **Action**: Turn on fan
-  - **Target**: Garage exhaust fan
+- **触发器**：检测到一氧化碳
+  - **目标**：车库一氧化碳传感器
+  - **For at least**：00:01:00
+- **动作**：打开风扇
+  - **目标**：车库排气扇
 
-{% details "YAML example for ventilation on CO detection" %}
+{% details "检测到一氧化碳时通风的 YAML 示例" %}
 
 {% example %}
 automation: |

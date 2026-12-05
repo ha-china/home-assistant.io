@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to integrate the Innovation in Motion Slide covers with Home Assistant.
+description: 如何将 Innovation in Motion Slide 窗帘集成到 Home Assistant 的说明。
 ha_release: 2025.1
 ha_domain: slide_local
 ---
 
-The **Slide Local** {% term integration %} allows you to integrate your [Slide](https://slide.store/) devices in Home Assistant using the local API.
+**Slide Local** {% term integration %} 集成允许您通过本地 API 将 [Slide](https://slide.store/) 设备集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
-The integration should work with all Slide covers (API version 1 and 2).
+该集成应适用于所有 Slide 窗帘（API 版本 1 和 2）。
 
-## Prerequisites
+## 前提条件
 
-Before you can use the integration, you have to make sure the slide is configured for the local API. By default, the Slide connects to the cloud API, but it is possible to use the local API, too (only one of them can be active). To switch between the cloud and local API, do the following:
+在使用该集成之前，您必须确保 Slide 已配置为使用本地 API。默认情况下，Slide 连接到云端 API，但也可以使用本地 API（两者只能有一个处于活动状态）。要在云端 API 和本地 API 之间切换，请执行以下操作：
 
-    Press the reset button 2x
+    按两次重置按钮
 
-LED flashes 5x fast: cloud API disabled, local API enabled
-LED flashes 2x slow: local API disabled, cloud API enabled
+LED 快速闪烁 5 次：云端 API 已禁用，本地 API 已启用
+LED 缓慢闪烁 2 次：本地 API 已禁用，云端 API 已启用
 
 ![screenshot slide bottom](/images/integrations/slide_local/slide-bottom.png)
 
 {% include integrations/config_flow.md %}
 
-To set up the integration you need the following information:
+要设置该集成，您需要以下信息：
 
 {% configuration_basic %}
 hostname:
-  description: Hostname or IP of the slide device.
+  description: Slide 设备的主机名或 IP 地址。
 password:
-  description: The device code of your Slide (inside of your Slide or in the box, 8 characters). Only required for API 1, with API 2 you can fill in anything here.
+  description: 您的 Slide 设备码（位于 Slide 内部或包装盒中，8 个字符）。仅 API 1 需要填写，使用 API 2 时此处可随意填写。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Invert position:
-  description: Check the box, if your cover uses inverted positions for open and closed.
+  description: 如果您的窗帘使用反转的位置来表示打开和关闭，请勾选此框。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Cover
+### 窗帘（cover）
 
-Your slide device will appear as cover.
+您的 Slide 设备将显示为窗帘（cover）。
 
-### Button
+### 按钮
 
-You can start the calibration sequence for your slide by pushing on the Calibration button.
+您可以通过按下校准按钮来启动 Slide 的校准流程。
 
-### Switch
+### 开关
 
-You can enable/disable the Touch&Go functionality (open/close cover by a short pull on the cover) by using the TouchGo switch.
+您可以使用 TouchGo 开关来启用/禁用 Touch&Go 功能（通过短促拉动窗帘来打开/关闭窗帘）。
 
-## Data updates
+## 数据更新
 
-The integration fetches data from the device every 15 seconds.
+该集成每 15 秒从设备获取一次数据。
 
-## Known limitations
+## 已知限制
 
-The integration only provides connection with Slide devices via the local API. The cloud API is no longer available.
+该集成仅支持通过本地 API 连接 Slide 设备。云端 API 已不再可用。
 
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+按照以下步骤可以移除该集成：
 
 {% include integrations/remove_device_service.md %}

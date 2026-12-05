@@ -1,37 +1,37 @@
 ---
-title: "Fan reset filter"
+title: "风扇重置滤芯"
 action: xiaomi_miio.fan_reset_filter
 domain: xiaomi_miio
-description: "Resets the filter lifetime and usage of a Xiaomi air purifier."
+description: "重置小米空气净化器的滤芯寿命和使用时长。"
 related_actions:
   - xiaomi_miio.fan_set_extra_features
 ---
 
-The **Xiaomi Home: Fan reset filter** action resets the filter lifetime and usage counter of a Xiaomi air purifier. Use it after you replace the filter so the remaining filter life is reported correctly again.
+**Xiaomi Home: 风扇重置滤芯**动作会重置小米空气净化器的滤芯寿命和使用时长计数器。在更换滤芯后使用它，以便再次正确显示剩余滤芯寿命。
 
 {% include actions/ui_header.md %}
 
-To reset the filter from an automation or a script:
+要从自动化或脚本中重置滤芯：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Fan reset filter**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Xiaomi Home: 风扇重置滤芯**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Xiaomi air purifier to reset. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在用户界面中，使用 **Entity ID** 字段选择要重置的小米空气净化器。如果留空，该动作将应用于所有设备。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Xiaomi air purifier to reset the filter for. If you leave this empty, all of them are reset.
+  description: 要重置滤芯的小米空气净化器。如果留空，将重置所有设备。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.fan_reset_filter`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.fan_reset_filter`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,13 +40,13 @@ action: |
     entity_id: fan.air_purifier
 {% endexample %}
 
-This resets the filter counter for `fan.air_purifier`.
+这会重置 `fan.air_purifier` 的滤芯计数器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Xiaomi air purifier to reset the filter for. If you leave this out, all of them are reset.
+  description: 要重置滤芯的小米空气净化器。如果省略此项，将重置所有设备。
   required: false
   type: [string, list]
 {% endoptions_yaml %}

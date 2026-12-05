@@ -1,28 +1,28 @@
 ---
-description: Connect and control your LinkPlay media players using the LinkPlay integration
+description: 使用 LinkPlay 集成连接并控制您的 LinkPlay 媒体播放器
 ha_domain: linkplay
 ha_release: 2024.8
 ---
 
-The **LinkPlay** {% term integration %} for Home Assistant allows you to control various media players based on the LinkPlay protocol. The integration supports auto-discovery on your local network through [Zeroconf](/integrations/zeroconf).
+Home Assistant 的 **LinkPlay** {% term integration %} 允许您控制各种基于 LinkPlay 协议的媒体播放器。该集成支持通过 [Zeroconf](/integrations/zeroconf) 在本地网络上自动发现设备。
 
 {% include integrations/config_flow.md %}
 
-## Features
+## 功能
 
-### Media Player 
+### 媒体播放器
 
-The media player entity offers robust controls and playback features from the media player integration and provides additionally:
+媒体播放器实体（entity）提供来自媒体播放器集成的强大控制和播放功能，并额外提供：
 
-- **Preset playback**: Play LinkPlay presets configured on the device using the action `linkplay.play_preset`. 
-- **Multiroom**: Combine multiple LinkPlay devices in a multiroom. Use the actions `media_player.join` and `media_player.unjoin`. 
+- **预设播放**：使用动作 `linkplay.play_preset` 播放设备上配置的 LinkPlay 预设。
+- **多房间（Multiroom）**：将多个 LinkPlay 设备组合成多房间。使用动作 `media_player.join` 和 `media_player.unjoin`。
 
-### Buttons
+### 按钮
 
-The button entities provide some additional LinkPlay features available on the device:
+按钮实体提供设备上可用的一些额外 LinkPlay 功能：
 
-- **Time Sync**: Synchronize the device's internal clock with the current time in Home Assistant. 
-- **Restart Device**: Reboot the device, allowing for convenient troubleshooting and maintenance.
+- **时间同步**：将设备的内部时钟与 Home Assistant 中的当前时间同步。
+- **重启设备**：重启设备，便于故障排除和维护。
 
 
 {% include integrations/actions.md %}

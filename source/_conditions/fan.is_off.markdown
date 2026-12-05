@@ -1,41 +1,41 @@
 ---
-title: "Fan is off"
+title: "风扇已关闭"
 condition: fan.is_off
 domain: fan
-description: "Tests if one or more fans are off."
+description: "测试一个或多个风扇是否已关闭。"
 related_conditions:
   - fan.is_on
 ---
 
-The **Fan is off** condition is useful when an automation should continue only if a fan is not running. Use it to avoid repeated stop commands, prevent unnecessary noise at night, or start a fan only when it is currently off.
+**风扇已关闭**条件适用于自动化仅当风扇未运行时才应继续的场景。使用它可以避免重复发送停止命令、防止夜间产生不必要的噪音，或仅在风扇当前处于关闭状态时才启动风扇。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the fan you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Fan is off**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the fan must have been off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择你要检查的风扇。你也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的条件中，选择 **风扇已关闭**。
+6. 在 **条件通过如果** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置风扇必须已关闭多长时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple fans are targeted, controls whether **Any** targeted fan must be off or **All** targeted fans must be off.
+  description: 当定位多个风扇时，控制是 **任意** 目标风扇必须关闭，还是 **全部** 目标风扇必须关闭。
   required: false
 For at least:
-  description: How long the fan must have been off for the condition to pass.
+  description: 风扇必须已关闭多长时间，条件才会通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `fan.is_off`. A basic example looks like this:
+在 YAML 中，将此条件引用为 `fan.is_off`。基本示例如下：
 
 {% example %}
 condition: |
@@ -47,18 +47,18 @@ condition: |
     for: "00:30:00"
 {% endexample %}
 
-This passes when `fan.living_room` has been off for 30 minutes.
+当 `fan.living_room` 已关闭 30 分钟时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple fans are targeted, controls whether `any` or `all` targeted fans must be off.
+  description: 当定位多个风扇时，控制是 `any` 还是 `all` 目标风扇必须关闭。
   required: false
   type: string
   default: any
 for:
-  description: How long the fan must have been off for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 风扇必须已关闭多长时间，条件才会通过。接受时长字符串，如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,27 +68,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="fans" %}
-- To check for the opposite state, use [Fan is on](/conditions/fan.is_on/).
+- 要检查相反的状态，请使用[风扇已开启](/conditions/fan.is_on/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: start the bedroom fan only if it is currently off
+### 自动化：仅在卧室风扇当前关闭时启动它
 
-This avoids sending the same command again when a bedtime automation runs.
+这样可避免在就寝自动化运行时重复发送相同的命令。
 
-- **Trigger**: Time: 22:00
-- **Condition**: Fan is off
-- **Target**: Bedroom fan
-- **Condition passes if**: Any
-- **For at least**: 00:00:00
-- **Action**: Turn on fan
+- **触发器**：时间：22:00
+- **条件**：风扇已关闭
+- **目标**：卧室风扇
+- **条件通过如果**：任意
+- **至少持续**：00:00:00
+- **动作**：开启风扇
 
-{% details "YAML example for a bedtime fan start" %}
+{% details "就寝时启动风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -111,18 +111,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close the patio door only after the fan has been off
+### 自动化：仅在风扇已关闭后才关闭露台门
 
-If you use a whole-room fan in the evening, you may want to close the patio door only after the fan has been off for a while.
+如果你在晚上使用全屋风扇，你可能希望仅在风扇已关闭一段时间后才关闭露台门。
 
-- **Trigger**: Time: 23:00
-- **Condition**: Fan is off
-- **Target**: Living room fan
-- **Condition passes if**: Any
-- **For at least**: 00:15:00
-- **Action**: Close cover
+- **触发器**：时间：23:00
+- **条件**：风扇已关闭
+- **目标**：客厅风扇
+- **条件通过如果**：任意
+- **至少持续**：00:15:00
+- **动作**：关闭窗帘
 
-{% details "YAML example for closing a patio door cover" %}
+{% details "关闭露台门窗帘的 YAML 示例" %}
 
 {% example %}
 automation: |

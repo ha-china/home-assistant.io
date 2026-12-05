@@ -1,7 +1,7 @@
 ---
-title: "Match a regex pattern: regex_match"
+title: "匹配正则表达式模式：regex_match"
 function_name: "regex_match"
-description: "Tests if a string matches a regular expression pattern at the beginning."
+description: "测试字符串是否在开头匹配正则表达式模式。"
 available_as:
   - filter
 category: regex
@@ -16,9 +16,9 @@ related_functions:
   - match
 ---
 
-The `regex_match` template filter tests whether a string matches a regular expression (regex) pattern at the beginning of the string. A regular expression is a special text pattern that lets you describe what you are looking for, for example "any number" or "a word followed by a space". It returns `true` if the beginning of the string matches the pattern, and `false` otherwise.
+`regex_match` 模板过滤器测试字符串是否在字符串开头匹配正则表达式（regex）模式。正则表达式是一种特殊的文本模式，可以用来描述你要查找的内容，例如"任意数字"或"一个单词后跟一个空格"。如果字符串的开头匹配该模式，则返回 `true`，否则返回 `false`。
 
-This is useful when you need to check whether a sensor value, entity ID, or other text starts with a specific pattern. For example, you might want to verify that a sensor value looks like a valid IP address, check if an entity ID starts with a certain prefix, or validate that an input follows an expected format. Because it only checks from the start of the string, use [`regex_search`](/template-functions/regex_search/) if you need to find a pattern anywhere in the text.
+当你需要检查传感器数值、实体（entity）ID 或其他文本是否以特定模式开头时，这非常有用。例如，你可能想验证传感器数值是否看起来像有效的 IP 地址、检查实体 ID 是否以某个前缀开头，或者验证输入是否符合预期的格式。由于它只从字符串开头进行检查，如果需要在文本中的任意位置查找模式，请使用 [`regex_search`](/template-functions/regex_search/)。
 
 {% include template_functions/usage.md %}
 
@@ -38,47 +38,47 @@ regex_match(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to test against the regex pattern.
+    要针对正则表达式模式进行测试的字符串。
   required: true
   type: string
 find:
   description: >
-    The regular expression pattern to match at the beginning of the string.
+    要在字符串开头匹配的正则表达式模式。
   required: true
   type: string
 ignorecase:
   description: >
-    Set to `true` to make the match case-insensitive.
+    设置为 `true` 可使匹配不区分大小写。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Match vs search
+## match 与 search 的区别
 
-`regex_match` only checks if the pattern matches at the **beginning** of the string. If you need to find a pattern **anywhere** in the string, use [`regex_search`](/template-functions/regex_search/) instead.
+`regex_match` 只检查模式是否在字符串的**开头**匹配。如果需要在字符串的**任意位置**查找模式，请改用 [`regex_search`](/template-functions/regex_search/)。
 
 {% example %}
 template: |
   {{ "Room: Living Room" | regex_match("Living") }}
   {{ "Room: Living Room" | regex_search("Living") }}
-title: "match checks the start, search checks anywhere"
+title: "match 检查开头，search 检查任意位置"
 type: boolean
 output: |
   false
   true
 {% endexample %}
 
-## Case-insensitive matching
+## 不区分大小写的匹配
 
-Set `ignorecase` to `true` to match regardless of upper or lowercase letters.
+将 `ignorecase` 设置为 `true`，即可在匹配时忽略大小写。
 
 {% example %}
 template: '{{ "Light.living_room" | regex_match("light", ignorecase=true) }}'
@@ -86,18 +86,18 @@ type: boolean
 output: "true"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Only checks the start of the string. Use [`regex_search`](/template-functions/regex_search/) to match anywhere.
-- A literal dot (`.`) must be escaped as `\.` because `.` matches any character in regex.
+- 只检查字符串的开头。如需在任意位置匹配，请使用 [`regex_search`](/template-functions/regex_search/)。
+- 字面量点号（`.`）必须转义为 `\.`，因为在正则表达式中 `.` 匹配任意字符。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if an entity ID belongs to a domain
+### 检查实体 ID 是否属于某个域
 
-Verify that an entity ID starts with a specific domain prefix.
+验证实体 ID 是否以特定的域（domain）前缀开头。
 
 {% example %}
 template: |
@@ -109,9 +109,9 @@ type: string
 output: "This is a sensor entity"
 {% endexample %}
 
-### Validate a sensor value format
+### 验证传感器数值的格式
 
-Check if a sensor value looks like a valid number with optional decimal point.
+检查传感器数值是否看起来像带有可选小数点的有效数字。
 
 {% example %}
 template: '{{ states("sensor.temperature") | regex_match("^-?\\d+\\.?\\d*$") }}'

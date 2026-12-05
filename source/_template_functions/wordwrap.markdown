@@ -1,7 +1,7 @@
 ---
-title: "Wrap text at a line width: wordwrap"
+title: "按行宽换行文本：wordwrap"
 function_name: "wordwrap"
-description: "Wraps text at a given line width by inserting line breaks."
+description: "通过插入换行符，将文本按给定的行宽进行换行。"
 available_as:
   - filter
 category: strings
@@ -14,8 +14,8 @@ related_functions:
   - wordcount
 ---
 
-The `wordwrap` filter inserts line breaks into a string so that each line is no longer than the specified width. By default, it wraps at word boundaries so words are not split.
-This is useful when you need to format long text for display in contexts that do not automatically wrap, such as fixed-width notification templates or text-based displays. For example, you might wrap a long status message to a specific width for a text-only notification.
+`wordwrap` 过滤器会在字符串中插入换行符，使每一行的长度不超过指定的宽度。默认情况下，它会在单词边界处换行，因此单词不会被拆分。
+当您需要为不会自动换行的场景（例如固定宽度的通知模板或文本显示屏）格式化长文本时，这非常有用。例如，您可以将一条较长的状态消息换行到特定宽度，用于纯文本通知。
 
 {% include template_functions/usage.md %}
 
@@ -37,44 +37,44 @@ wordwrap(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to wrap.
+    要换行的字符串。
   required: true
   type: string
 width:
   description: >
-    The maximum number of characters per line. Defaults to `79`.
+    每行的最大字符数。默认为 `79`。
   required: false
   default: "79"
   type: integer
 break_long_words:
   description: >
-    If `true`, words longer than the width will be broken. If `false`, long words are kept intact and may exceed the width. Defaults to `true`.
+    如果为 `true`，超过宽度的单词将被拆分。如果为 `false`，长单词将保持完整，可能会超出宽度。默认为 `true`。
   required: false
   default: "true"
   type: boolean
 break_on_hyphens:
   description: >
-    If `true`, wrapping can occur at hyphens in compound words. Defaults to `true`.
+    如果为 `true`，可以在复合词中的连字符处换行。默认为 `true`。
   required: false
   default: "true"
   type: boolean
 wrapstring:
   description: >
-    The string to use for line breaks. Defaults to a newline character.
+    用于换行的字符串。默认为换行符。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Using a custom wrap string
+## 使用自定义换行字符串
 
-Use an HTML `<br>` tag instead of a newline for wrapping in HTML contexts.
+在 HTML 上下文中换行时，请使用 HTML `<br>` 标签代替换行符。
 
 {% example %}
 template: |
@@ -87,18 +87,18 @@ type: string
 output: "A long message that needs<br>wrapping for HTML<br>display"
 {% endexample %}
 
-## Good to know
+## 了解更多
 
-- Existing newlines in the input are preserved and treated as paragraph breaks.
-- With `break_long_words` set to `false`, words longer than the width stay intact on their own line, potentially exceeding the target width.
+- 输入中已有的换行符会被保留，并被视为段落分隔。
+- 当 `break_long_words` 设置为 `false` 时，超过宽度的单词会单独完整地保留在一行中，可能会超出目标宽度。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Format a notification for a text display
+### 为文本显示屏格式化通知
 
-Wrap a message so it fits within a fixed-width display.
+对消息进行换行，使其适应固定宽度的显示屏。
 
 {% example %}
 template: |

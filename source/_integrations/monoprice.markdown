@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate Monoprice 6-Zone Home Audio Controller into Home Assistant.
+description: 将 Monoprice 6-Zone Home Audio Controller 集成到 Home Assistant 的说明。
 ha_release: 0.56
 ha_domain: monoprice
 ---
 
-The **Monoprice 6-Zone Amplifier** {% term integration %} allows you to control [Monoprice 6-Zone Amplifier](https://www.monoprice.com/product?p_id=10761) using a serial connection.
+**Monoprice 6-Zone Amplifier** {% term integration %} 允许您通过串口连接控制 [Monoprice 6-Zone Amplifier](https://www.monoprice.com/product?p_id=10761)。
 
 {% include integrations/config_flow.md %}
 
 
-## Configuration notes
+## 配置说明
 
-If you are using an IP232 module instead of a direct serial connection, then use `socket://<host>:<port>` in the port setting.
-  
-Sources can also be later edited from the integration options (gear icon in the top right when selecting the integration). Note that editing sources will remove the snapshot you may have saved.
+如果您使用的是 IP232 模块而不是直接串口连接，请在端口设置中使用 `socket://<host>:<port>`。
 
-## Zone management
+音源之后也可以在集成选项中进行编辑（选择该集成时右上角的齿轮图标）。请注意，编辑音源将删除您可能已保存的快照。
 
-Devices and entities are created for each of the possible 18 zones, and can be enabled, disabled and renamed through regular Home Assistant methods.
-By default, the first 6 zones (11..16) are enabled, and there's an attempt to automatically detect the 12 extension zones (21..26, and 31..36) on the first run.
+## 区域管理
+
+系统会为所有可能的 18 个区域创建设备和实体，并可以通过常规的 Home Assistant 方法启用、禁用和重命名它们。
+默认情况下，前 6 个区域（11..16）处于启用状态，并且在首次运行时会尝试自动检测 12 个扩展区域（21..26 和 31..36）。
 
 {% include integrations/actions.md %}

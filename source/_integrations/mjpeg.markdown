@@ -1,47 +1,43 @@
 ---
-description: Instructions on how to integrate IP cameras within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 IP 摄像头的说明。
 ha_release: pre 0.7
 ha_domain: mjpeg
 ---
 
-The **MJPEG IP Camera** {% term integration %} allows you to integrate IP cameras which are
-capable to stream their video with MJPEG (Motion JPEG) into Home Assistant.
+**MJPEG IP Camera** {% term integration %} 集成允许您将支持以 MJPEG（Motion JPEG）流式传输视频的 IP 摄像头集成到 Home Assistant 中。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you will need to at least have the video streaming
-URL for your camera. If you don't know it, you could try to look it up
-in the [iSpy Camera Connection Database](https://www.ispyconnect.com/cameras).
+要使用此集成，您至少需要知道摄像头的视频流 URL。如果您不知道，可以尝试在 [iSpy Camera Connection Database](https://www.ispyconnect.com/cameras) 中查找。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 MJPEG URL:
-  description: The URL your camera serves the video on, e.g., `http://192.168.1.21:2112/`
+  description: 摄像头提供视频的 URL，例如 `http://192.168.1.21:2112/`
 Still Image URL:
-  description: The URL for thumbnail picture (if the camera support that).
+  description: 缩略图图片的 URL（如果摄像头支持该功能）。
 Username:
-  description: The username for accessing your camera.
+  description: 访问摄像头的用户名。
 Password:
-  description: The password for accessing your camera.
+  description: 访问摄像头的密码。
 Verify SSL:
-  description: Validate the SSL certificate for this camera.
+  description: 验证此摄像头的 SSL 证书。
 {% endconfiguration_basic %}
 
-This integration support both basic and digest authentication, which one to
-use is automatically detected when using a username and password.
+此集成同时支持基本认证（basic）和摘要认证（digest），当使用用户名和密码时会自动检测使用哪种方式。
 
-## Examples of MJPEG and still image URLs
+## MJPEG 和静态图片 URL 示例
 
 - Blue Iris Cameras / Blue Iris Server:
   - MJPEG URL: `http://IP:PORT/mjpg/CAMERASHORTNAME/video.mjpeg`
   - Still Image URL: `http://IP:PORT/image/CAMERASHORTNAME`
 
-- DCS-930L Wireless N Network Camera from D-Link:
+- D-Link DCS-930L Wireless N 网络摄像头:
   - MJPEG URL: `http://IP/video/mjpg.cgi`
   - Still Image URL: `http://IP/image.jpg`
 
-- DCS-933L Wireless N Network Camera from D-Link:
+- D-Link DCS-933L Wireless N 网络摄像头:
   - MJPEG URL: `http://IP:PORT/video/mjpg.cgi`
   - Still Image URL: `http://IP:PORT/image/jpeg.cgi`
 
@@ -49,6 +45,6 @@ use is automatically detected when using a username and password.
   - MJPEG URL: `http://IP/webcam/?action=stream`
   - Still Image URL: `http://IP/webcam/?action=snapshot`
 
-- Legacy Foscam / wanscam
-  - MJPEG URL: `http://IP:PORT/videostream.cgi` (add `?resolution=32` for 640x480 or `?resolution=8` for 320x240)
+- 旧版 Foscam / wanscam
+  - MJPEG URL: `http://IP:PORT/videostream.cgi`（640x480 分辨率请添加 `?resolution=32`，320x240 分辨率请添加 `?resolution=8`）
   - Still Image URL: `http://IP:PORT/snapshot.cgi`

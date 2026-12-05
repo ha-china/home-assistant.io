@@ -1,38 +1,38 @@
 ---
-title: "Finish timer"
+title: "完成计时器"
 action: timer_list.finish_timer
 domain: timer_list
-description: "Finishes a timer early."
+description: "提前结束一个计时器。"
 ---
 
-Use this action to end a countdown as if its remaining time had elapsed. It also applies to paused timers.
+使用此动作结束倒计时，就像其剩余时间已经耗尽一样。它也适用于已暂停的计时器。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Finish timer**.
-7. Enter the **Timer ID**.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 对于新的自动化，在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在自动化的 **Then do** 部分，或脚本的 **Sequence** 部分，选择 **Add action**。
+5. 选择要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择计时器列表。
+6. 在该目标显示的动作中，选择 **Finish timer**。
+7. 输入 **Timer ID**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Timer ID:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从 Create timer、Get timers 或计时器触发器获取。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.finish_timer` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.finish_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration. Replace `REPLACE_WITH_TIMER_ID` with an ID returned by [Get timers](/actions/timer_list.get_timers/).
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[Get timers](/actions/timer_list.get_timers/) 返回的 ID。
 
 {% example %}
 action: |
@@ -43,38 +43,38 @@ action: |
     timer_id: "REPLACE_WITH_TIMER_ID"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_id:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从 Create timer、Get timers 或计时器触发器获取。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Good to know
+## 了解更多
 
-- This action fires [Timer finished](/triggers/timer_list.timer_finished/) and keeps the timer as a finished item. The base integration does not provide a notification sound.
-- Available actions depend on the integration that provides the timer list.
-- The timer ID must exist in each targeted list. An unknown ID causes an error. Finished or canceled timers are unchanged.
+- 此动作会触发 [Timer finished](/triggers/timer_list.timer_finished/)，并将该计时器保留为已完成项。基础集成不提供通知声音。
+- 可用的动作取决于提供计时器列表的集成。
+- 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会发生变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own. A timer name must match exactly; if no timer matches, the item action is skipped.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。计时器名称必须完全匹配；如果没有匹配的计时器，则跳过该项动作。
 
-### Automation: finish a laundry timer when the dryer stops
+### 自动化：烘干机停止时完成洗衣计时器
 
-Finish active or paused timers named Laundry when your dryer reports that its cycle has stopped. This requires a binary sensor that is on while the dryer runs. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+当烘干机报告其运行周期已停止时，完成名为 Laundry 的活动或已暂停的计时器。这需要一个在烘干机运行时处于开启状态的二进制传感器。YAML 会从响应中选取当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Dryer running changes from `on` to `off`
-- **Action**: Get timers
-  - **Target**: `timer_list.laundry`
-  - **Status**: Active, Paused
-- For each returned timer named `Laundry`, use **Finish timer** with that item's timer ID.
+- **触发器**：Dryer running 从 `on` 变为 `off`
+- **动作**：Get timers
+  - **目标**：`timer_list.laundry`
+  - **状态**：Active、Paused
+- 对于每个返回的名为 `Laundry` 的计时器，使用该项的计时器 ID 执行 **Finish timer**。
 
 {% details "YAML for this automation" %}
 
@@ -109,15 +109,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: finish office timers at the end of the workday
+### 自动化：工作日结束时完成办公室计时器
 
-Finish all active and paused office timers at 18:00. Any automations using the Timer finished trigger can then react to each timer. The YAML selects current timer IDs from the response, so you do not need to save them in advance.
+在 18:00 完成所有活动及已暂停的办公室计时器。使用 Timer finished 触发器的任何自动化随后都可以对每个计时器做出反应。YAML 会从响应中选取当前的计时器 ID，因此你无需提前保存它们。
 
-- **Trigger**: Time, at 18:00
-- **Action**: Get timers
-  - **Target**: `timer_list.office`
-  - **Status**: Active, Paused
-- For each returned timer, use **Finish timer** with that item's timer ID.
+- **触发器**：时间，18:00
+- **动作**：Get timers
+  - **目标**：`timer_list.office`
+  - **状态**：Active、Paused
+- 对于每个返回的计时器，使用该项的计时器 ID 执行 **Finish timer**。
 
 {% details "YAML for this automation" %}
 

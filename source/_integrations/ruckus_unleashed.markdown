@@ -1,41 +1,39 @@
 ---
-description: Instructions on how to integrate your Ruckus Networks device into Home Assistant.
+description: 有关如何将 Ruckus Networks 设备集成到 Home Assistant 的说明。
 ha_release: 0.117
 ha_domain: ruckus_unleashed
 ---
 
-The **Ruckus** {% term integration %} allows you to connect to [Ruckus](https://www.ruckusnetworks.com/) access points.
+**Ruckus** {% term integration %} 允许您连接到 [Ruckus](https://www.ruckusnetworks.com/) 接入点。
 
-[Ruckus Unleashed](https://www.ruckusnetworks.com/products/network-control-and-management/controller-less/),
-[Ruckus ZoneDirector](https://support.ruckuswireless.com/products/73),
-[Ruckus SmartZone](https://www.ruckusnetworks.com/products/network-control-and-management/network-controllers/),
-and [Ruckus One](https://www.ruckusnetworks.com/products/network-control-and-management/cloud-managed/)
-access points are supported. Access points running Standalone/Solo firmware are not supported.
+支持 [Ruckus Unleashed](https://www.ruckusnetworks.com/products/network-control-and-management/controller-less/)、
+[Ruckus ZoneDirector](https://support.ruckuswireless.com/products/73)、
+[Ruckus SmartZone](https://www.ruckusnetworks.com/products/network-control-and-management/network-controllers/)
+和 [Ruckus One](https://www.ruckusnetworks.com/products/network-control-and-management/cloud-managed/)
+接入点。运行 Standalone/Solo 固件的接入点不受支持。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-- **Presence detection** - The platform will look at devices connected to the access point and will
-create a `device_tracker` for each discovered device.
+- **在线检测** - 该平台会查看连接到接入点的设备，并为每个发现的设备创建一个 `device_tracker`。
 
-## Prerequisites
+## 前提条件
 
-- **IP address / hostname**, **Username** and **Password** which you use to connect
-    to your Ruckus controller's web dashboard.
+- 用于连接 Ruckus 控制器 Web 仪表盘的 **IP 地址 / 主机名**、**用户名** 和 **密码**。
 
 ### Ruckus Unleashed
 
-You may enter the **IP address / hostname** of any access point as the Host.
-If you've configured an Unleashed Management Interface, then use this instead.
+您可以输入任意接入点的 **IP 地址 / 主机名** 作为主机。
+如果您已配置 Unleashed 管理接口，则应改用它。
 
 ### Ruckus One
 
-You'll need to use your Ruckus One dashboard to create an Application Token. Go to the bottom of the
-**Administration** > **Settings** screen and select the **Add Token** link. Choose any
-**Application Name**, for example `Home Assistant`. The **Token Scope** can be **Read Only**.
+您需要使用 Ruckus One 仪表盘创建一个应用令牌（Application Token）。前往
+**Administration** > **Settings** 屏幕底部，选择 **Add Token** 链接。可以随意填写
+**Application Name**，例如 `Home Assistant`。**Token Scope** 可以选择 **Read Only**。
 
-When Home Assistant prompts for Ruckus connection details, use the full URL of a Ruckus One
-dashboard page as the Host (such as `https://asia.ruckus.cloud/5dd1000334cc2a01fcf28a740a6c95cf/t/dashboard`),
-your Token **Client ID** as the Username & your Token **Shared Secret** as the Password.
+当 Home Assistant 提示输入 Ruckus 连接详情时，请使用 Ruckus One
+仪表盘页面的完整 URL 作为主机（例如 `https://asia.ruckus.cloud/5dd1000334cc2a01fcf28a740a6c95cf/t/dashboard`），
+使用令牌的 **Client ID** 作为用户名，令牌的 **Shared Secret** 作为密码。
 
 {% include integrations/config_flow.md %}
 
@@ -43,18 +41,16 @@ your Token **Client ID** as the Username & your Token **Shared Secret** as the P
 
 {% configuration_basic %}
 Clients to track:
-  description: "Select specific clients to track. If none are selected, all clients are tracked. Previously selected clients that are currently offline remain in the list."
+  description: "选择要跟踪的特定客户端。如果未选择任何客户端，则跟踪所有客户端。之前选择但当前处于离线状态的客户端仍会保留在列表中。"
 {% endconfiguration_basic %}
 
-## Known limitations
+## 已知限制
 
-You can filter which clients are tracked using the integration options. However, there is currently no way to filter by Venue or Zone, so this integration may not be suitable for large multi-venue SmartZone or Ruckus One networks.
+您可以通过集成选项筛选要跟踪的客户端。但是，目前无法按 Venue 或 Zone 进行筛选，因此该集成可能不适用于大型的多 Venue SmartZone 或 Ruckus One 网络。
 
-If you've configured your access points with an extended Client Inactivity Timeout, then this is how long
-you'll need to wait for devices to be detected as `not_home`.
+如果您为接入点配置了较长的客户端不活动超时时间（Client Inactivity Timeout），那么设备需要等待这么长时间才会被检测为 `not_home`。
 
-## Troubleshooting
+## 故障排除
 
-For this platform to work, the Ruckus controller or Unleashed AP will need to be accessible over HTTPS.
-If you are having trouble with Home Assistant not connecting, make sure the user you have specified
-can log in to the web dashboard and view AP, WLAN, and Client information.
+要使该平台正常工作，Ruckus 控制器或 Unleashed 接入点必须能够通过 HTTPS 访问。
+如果 Home Assistant 无法连接，请确保您指定的用户能够登录 Web 仪表盘并查看 AP、WLAN 和客户端信息。

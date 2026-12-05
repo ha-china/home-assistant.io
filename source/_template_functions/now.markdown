@@ -1,7 +1,7 @@
 ---
-title: "Current local date and time: now"
+title: "当前本地日期和时间：now"
 function_name: "now"
-description: "Returns the current date and time in your local time zone."
+description: "返回您所在本地时区的当前日期和时间。"
 available_as:
   - function
 category: datetime
@@ -15,9 +15,9 @@ related_functions:
   - time_since
 ---
 
-The `now` template function returns the current date and time in your local time zone. It gives you a full date and time object that you can use to make decisions, format for display, or calculate time differences.
+`now` 模板函数返回您所在本地时区的当前日期和时间。它为您提供一个完整的日期和时间对象，可用于做出决策、格式化显示或计算时间差。
 
-Many {% term automations %} and {% term templates %} need to know what time it is right now. You might want to send a different greeting in the morning versus the evening, only turn on lights after sunset, check if it's a weekday before triggering your work routine, or display how long ago something happened. `now()` is your starting point for all of these. From the result, you can pull out the current hour, minute, day, month, day of the week, and more. Using `now()` in a template also causes it to be re-evaluated at the start of every new minute, so time-dependent values stay up to date automatically.
+许多 {% term automations %} 和 {% term templates %} 需要知道现在是什么时间。您可能想在早上和晚上发送不同的问候语，只在日落后打开灯光，在触发工作例程前检查是否为工作日，或者显示某件事发生在多久之前。`now()` 是实现所有这些功能的起点。通过返回结果，您可以获取当前的小时、分钟、日、月、星期几等信息。在模板中使用 `now()` 还会使模板在每分钟开始时重新求值，因此与时间相关的值会自动保持最新。
 
 {% include template_functions/usage.md %}
 
@@ -33,9 +33,9 @@ output: "2024-03-15 14:30:00.123456+01:00"
 now() -> datetime
 ```
 
-## Working with the result
+## 处理返回结果
 
-`now()` returns a {% term datetime %} object. You can access individual components and format the output:
+`now()` 返回一个 {% term datetime %} 对象。您可以访问各个组成部分并格式化输出：
 
 {% example %}
 template: |
@@ -47,9 +47,9 @@ output: |
   Today is day 15 of month 3
 {% endexample %}
 
-### Formatting with strftime
+### 使用 strftime 进行格式化
 
-You can format the date and time in any way you like using Python's `strftime` method.
+您可以使用 Python 的 `strftime` 方法以任意方式格式化日期和时间。
 
 {% example %}
 template: '{{ now().strftime("%H:%M") }}'
@@ -63,19 +63,19 @@ type: string
 output: "Friday, March 15"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- Templates using `now()` re-evaluate once per minute, not continuously. Second-level precision in conditions won't react immediately.
-- The returned datetime is timezone-aware and uses the Home Assistant configured time zone. Use [`utcnow()`](/template-functions/utcnow/) when you need UTC.
-- `weekday()` returns 0 for Monday through 6 for Sunday, not starting at 1.
+- 使用 `now()` 的模板每分钟重新求值一次，而不是持续进行。条件中的秒级精度不会立即响应。
+- 返回的 datetime 带有时区信息，并使用 Home Assistant 中配置的时区。当您需要 UTC 时，请使用 [`utcnow()`](/template-functions/utcnow/)。
+- `weekday()` 返回 0 表示周一，到 6 表示周日，而不是从 1 开始。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if it's a weekday
+### 检查是否为工作日
 
-Use this in a {% term condition %} to only run {% term automations %} on weekdays. The `weekday()` method returns 0 for Monday through 6 for Sunday.
+在 {% term condition %} 中使用此功能，使 {% term automations %} 仅在工作日运行。`weekday()` 方法返回 0 表示周一，到 6 表示周日。
 
 {% example %}
 template: '{{ now().weekday() < 5 }}'
@@ -83,9 +83,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Only run between certain hours
+### 仅在特定时间段内运行
 
-Limit an {% term automation %} to only run during daytime hours.
+将 {% term automation %} 限制为仅在白天时段运行。
 
 {% example %}
 automation: |
@@ -95,9 +95,9 @@ automation: |
         {{ 8 <= now().hour < 22 }}
 {% endexample %}
 
-### Calculate seconds since an event
+### 计算自某个事件以来经过的秒数
 
-Find out how many seconds have passed since the front door last changed {% term state %}. Useful for checking if something happened recently.
+了解自前门 {% term state %} 上次变化以来已经过去了多少秒。可用于检查某件事是否最近发生过。
 
 {% example %}
 template: |

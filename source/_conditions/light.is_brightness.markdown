@@ -1,33 +1,33 @@
 ---
-title: "Light brightness"
+title: "灯光亮度"
 condition: light.is_brightness
 domain: light
-description: "Tests the brightness of one or more lights."
+description: "测试一个或多个灯的亮度。"
 related_conditions:
   - light.is_on
   - light.is_off
 ---
 
-The **Light brightness** condition passes when a light {% term entity %}'s brightness meets a threshold you set. You can check that the brightness is above, below, or within a specific range. Brightness is measured as a percentage of full brightness, from 0 to 100. Use it to gate an automation based on how bright the light currently is, not just whether it's on or off.
+当灯的{% term entity %}亮度达到您设置的阈值时，**灯光亮度**条件通过。您可以检查亮度是高于、低于还是在特定范围内。亮度以最大亮度的百分比来衡量，范围从 0 到 100。使用它可以根据灯当前的亮度（而不仅仅是开或关）来控制自动化。
 
-When you target more than one light, the condition's **Condition passes if** option controls how the check combines. You can require any targeted light's brightness to match, or demand that all of them do.
+当您以多个灯为目标时，条件的**条件通过条件**选项控制检查如何组合。您可以要求任意一个目标灯的亮度匹配，也可以要求所有灯都匹配。
 
 {% include conditions/ui_header.md %}
 
 {% include conditions/threshold_value_steps.md
-   title="Light brightness"
+   title="灯光亮度"
    sensor="light"
-   areas="living room or bedroom"
-   value_long="a fixed percentage directly, for example `50` for 50%" %}
+   areas="客厅或卧室"
+   value_long="直接输入固定百分比，例如 `50` 表示 50%" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include conditions/threshold_value_options_ui.md
-   value_short="a fixed percentage (0–100)" %}
+   value_short="固定百分比（0–100）" %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `light.is_brightness`. A basic example looks like this:
+在 YAML 中，此条件写作 `light.is_brightness`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -42,43 +42,43 @@ condition: |
     behavior: any
 {% endexample %}
 
-This passes when the living room light's brightness is above 50%.
+当客厅灯的亮度高于 50% 时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include conditions/threshold_value_options_yaml.md
    range_note="0–100"
-   number_final="a percentage value (0–100)"
+   number_final="一个百分比值（0–100）"
    threshold_required="true" %}
 
 {% include conditions/targets.md %}
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- A light that is off has no brightness value, so it never passes this condition, not even with **Below**. To check whether a light is off, use [Light is off](/conditions/light.is_off/) instead.
-- If you use an entity as the threshold, it must report its value in percent (`%`). An entity with a different unit, or no unit, is ignored and the condition does not pass.
+- 已关闭的灯没有亮度值，因此它永远不会通过此条件，即使使用**低于**也是如此。要检查灯是否已关闭，请改用[灯已关闭](/conditions/light.is_off/)。
+- 如果您使用实体作为阈值，它必须以百分比（`%`）为单位报告其值。单位不同或没有单位的实体将被忽略，条件不会通过。
 {% include conditions/unavailable_targets.md entities="lights" %}
-- Pair with [Light brightness crossed threshold](/triggers/light.brightness_crossed_threshold/) as a matching trigger when you need the automation to run the moment the brightness crosses that line.
+- 当您需要自动化在亮度越过该界限的瞬间运行时，可搭配[灯光亮度越过阈值](/triggers/light.brightness_crossed_threshold/)作为匹配的触发器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only start the movie scene if the room is dim enough
+### 自动化：仅当房间足够暗时才启动电影场景
 
-When the movie-night button is pressed, only start the movie scene if the living room light is dimmer than 40%. If the room is still bright, prompt for manual dimming first.
+当按下电影之夜按钮时，仅当客厅灯的亮度低于 40% 时才启动电影场景。如果房间仍然很亮，则先提示手动调暗。
 
-- **Trigger**: State changed: Movie night button pressed
-- **Condition**: Light brightness
-  - **Target**: Living room light
-  - **Threshold type**: Below 40%
-  - **Condition passes if**: Any
-- **Action**: Activate scene
-  - **Target**: Movie night
+- **触发器**：状态已更改：电影之夜按钮已按下
+- **条件**：灯光亮度
+  - **目标**：客厅灯
+  - **阈值类型**：低于 40%
+  - **条件通过条件**：任意
+- **动作**：激活场景
+  - **目标**：电影之夜
 
-{% details "YAML example for a dim-gated movie scene" %}
+{% details "调暗限制电影场景的 YAML 示例" %}
 
 {% example %}
 automation: |

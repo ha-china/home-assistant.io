@@ -1,94 +1,94 @@
 ---
-description: Instructions on how to integrate ScorpionTrack shared vehicle locations, speeds, and ignition states into Home Assistant.
+description: 介绍如何将 ScorpionTrack 共享的车辆位置、速度和点火状态集成到 Home Assistant 的说明。
 ha_release: 2026.8
 ha_domain: scorpiontrack
 ---
 
-The **ScorpionTrack** {% term integration %} lets Home Assistant follow the location, speed, and ignition state of vehicles that have been shared through a public ScorpionTrack shared-location link.
+**ScorpionTrack** {% term integration %}（集成）让 Home Assistant 能够跟踪通过 ScorpionTrack 公共共享位置链接分享的车辆的位置、速度和点火状态。
 
-This integration is intentionally focused on the share-link workflow. It does not use your private ScorpionTrack account credentials. Instead, it reads the shared vehicle feed exposed by ScorpionTrack and creates entities for location, speed, and ignition state from that data. The vehicle location appears on the Home Assistant map.
+此集成有意专注于共享链接的工作流程。它不使用您的 ScorpionTrack 私人账户凭据。相反，它读取 ScorpionTrack 暴露的共享车辆数据流，并根据这些数据创建位置、速度和点火状态的实体（entity）。车辆位置会显示在 Home Assistant 地图上。
 
-You can use the integration to:
+您可以使用此集成来：
 
-- Find your vehicle's last reported location on the map and check the **Last reported** sensor to see how recent that position is.
-- Use the vehicle tracker in a [zone automation](/docs/automation/trigger/#zone-trigger) to send a notification when the vehicle arrives at or leaves a location.
-- Receive a notification in Home Assistant when the vehicle's ignition turns on, using the example below.
+- 在地图上查找车辆最后报告的位置，并查看 **Last reported**（最后报告）传感器以了解该位置的时效性。
+- 在[地理区域自动化](/docs/automation/trigger/#zone-trigger)中使用车辆跟踪器，在车辆到达或离开某个位置时发送通知。
+- 使用下面的示例，在车辆点火开启时在 Home Assistant 中接收通知。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, you need:
+在设置此集成之前，您需要：
 
-- A valid ScorpionTrack shared-location link
-- At least one vehicle included in that share
+- 一个有效的 ScorpionTrack 共享位置链接
+- 该共享中至少包含一辆车辆
 
-## Create a share link
+## 创建共享链接
 
-Create the share in the ScorpionTrack customer portal:
+在 ScorpionTrack 客户门户中创建共享：
 
-1. Open the ScorpionTrack location share page at [app.scorpiontrack.com/customer/locationshare](https://app.scorpiontrack.com/customer/locationshare).
-2. Create a new shared-location entry.
-3. Add every vehicle you want Home Assistant to track.
-4. Choose a suitable expiry time for the share.
-5. Copy the generated share URL.
+1. 打开位于 [app.scorpiontrack.com/customer/locationshare](https://app.scorpiontrack.com/customer/locationshare) 的 ScorpionTrack 位置共享页面。
+2. 创建一个新的共享位置条目。
+3. 添加您希望 Home Assistant 跟踪的每一辆车辆。
+4. 为共享选择一个合适的过期时间。
+5. 复制生成的共享 URL。
 
-You can paste either the full shared-location URL or just the token from that URL.
+您可以粘贴完整的共享位置 URL，也可以只粘贴该 URL 中的令牌（token）。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Share URL or token:
-  description: "Paste the full ScorpionTrack shared-location URL or only the token from that URL."
+  description: "粘贴完整的 ScorpionTrack 共享位置 URL，或仅粘贴该 URL 中的令牌。"
 {% endconfiguration_basic %}
 
-## Reconfigure the share
+## 重新配置共享
 
-To check or update the link for an existing share:
+要检查或更新现有共享的链接：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **ScorpionTrack**, then select the three dots {% icon "mdi:dots-vertical" %} menu for the share.
-3. Select **Reconfigure** and enter the share URL or token.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **ScorpionTrack**，然后选择该共享的三点 {% icon "mdi:dots-vertical" %} 菜单。
+3. 选择 **Reconfigure**（重新配置），并输入共享 URL 或令牌。
 
-Home Assistant checks the link before saving it and reloads the existing integration entry. The link must identify the same share. To use a different share, add it as a new integration entry.
+Home Assistant 会在保存之前检查链接，并重新加载现有的集成条目。该链接必须指向同一个共享。要使用不同的共享，请将其添加为新的集成条目。
 
-Reconfiguration does not renew or restore a share in ScorpionTrack.
+重新配置不会在 ScorpionTrack 中续期或恢复共享。
 
-## Supported functionality
+## 支持的功能
 
-The **ScorpionTrack** integration creates one device for each vehicle included in the share. Each device provides:
+**ScorpionTrack** 集成为共享中包含的每辆车辆创建一个设备。每个设备提供：
 
-- A {% term "device tracker" %} entity that represents the vehicle on the Home Assistant map and in zone logic, using the latest GPS location reported through the ScorpionTrack share.
-- A **Speed** sensor entity that shows the latest vehicle speed reported through the share.
-- A **Last reported** diagnostic sensor entity that shows when the vehicle last reported its position through the share.
-- An **Ignition** binary sensor entity that shows the latest ignition state reported through the share.
-- A **Heading** sensor entity that shows the bearing of the latest shared position in degrees. It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- 一个 {% term "device tracker" %}（设备跟踪器）实体，使用通过 ScorpionTrack 共享报告的最新 GPS 位置，在 Home Assistant 地图和地理区域逻辑中表示该车辆。
+- 一个 **Speed**（速度）传感器实体，显示通过共享报告的最新车辆速度。
+- 一个 **Last reported**（最后报告）诊断传感器实体，显示车辆最后一次通过共享报告其位置的时间。
+- 一个 **Ignition**（点火）二进制传感器实体，显示通过共享报告的最新点火状态。
+- 一个 **Heading**（航向）传感器实体，以度为单位显示最新共享位置的方位角。它[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-The tracker name uses the vehicle registration when available, and otherwise falls back to the vehicle name from the ScorpionTrack share.
+跟踪器名称在可用时使用车辆注册号，否则回退使用 ScorpionTrack 共享中的车辆名称。
 
-The **Speed** sensor initially uses the unit selected for the ScorpionTrack share. You can choose a different display unit in the entity settings.
+**Speed**（速度）传感器最初使用为 ScorpionTrack 共享选择的单位。您可以在实体设置中选择不同的显示单位。
 
-## ScorpionTrack automation examples
+## ScorpionTrack 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the ignition turns on
+### 自动化：点火开启时通知
 
-This automation creates a [persistent notification](/integrations/persistent_notification/) in Home Assistant when your vehicle's **Ignition** sensor changes from **Off** to **On**.
+当您车辆的 **Ignition**（点火）传感器从 **Off**（关闭）变为 **On**（开启）时，此自动化会在 Home Assistant 中创建一个[持久通知](/integrations/persistent_notification/)。
 
-In the [automation editor](/docs/automation/editor/), use these settings:
+在[自动化编辑器](/docs/automation/editor/)中，使用以下设置：
 
-- **Trigger**: State changed
-  - **Entity**: Your vehicle's **Ignition** sensor
-  - **From**: Off
-  - **To**: On
-- **Action**: Create persistent notification
-  - **Title**: `Vehicle ignition`
-  - **Message**: `Your vehicle's ignition is on.`
+- **Trigger**（触发器）：状态改变
+  - **Entity**（实体）：您车辆的 **Ignition** 传感器
+  - **From**（从）：Off
+  - **To**（到）：On
+- **Action**（动作）：创建持久通知
+  - **Title**（标题）：`Vehicle ignition`
+  - **Message**（消息）：`Your vehicle's ignition is on.`
 
-Setting both **From** and **To** prevents a notification when the sensor changes from **Unknown** or **Unavailable** to **On**. Notifications depend on the [polling interval and updates to the shared feed](#data-updates), so they are not immediate. Changes that happen between updates can be missed.
+同时设置 **From** 和 **To** 可以防止当传感器从 **Unknown**（未知）或 **Unavailable**（不可用）变为 **On** 时发送通知。通知依赖于[轮询间隔和共享数据流的更新](#data-updates)，因此并非即时发送。在两次更新之间发生的变化可能会被错过。
 
 {% details "YAML example for an ignition notification" %}
 
-Replace `binary_sensor.vehicle_ignition` with your vehicle's **Ignition** entity ID.
+将 `binary_sensor.vehicle_ignition` 替换为您车辆的 **Ignition** 实体 ID。
 
 {% example %}
 automation: |
@@ -107,38 +107,38 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **ScorpionTrack** integration {% term polling polls %} ScorpionTrack every 2 minutes for the latest location, speed, and ignition state of each shared vehicle.
+**ScorpionTrack** 集成每 2 分钟{% term polling 轮询 %}一次 ScorpionTrack，以获取每辆共享车辆的最新位置、速度和点火状态。
 
-## Known limitations
+## 已知限制
 
-- This integration only supports ScorpionTrack shared-location links.
-- If the share expires or is revoked, the entities will become unavailable until a valid share is configured again.
-- The update speed is limited by the polling interval and by how often ScorpionTrack updates the shared feed itself.
+- 此集成仅支持 ScorpionTrack 共享位置链接。
+- 如果共享过期或被撤销，实体将变为不可用，直到再次配置有效的共享。
+- 更新速度受轮询间隔以及 ScorpionTrack 自身更新共享数据流频率的限制。
 
-## Troubleshooting
+## 故障排除
 
-### The integration says the share is invalid
+### 集成提示共享无效
 
-Make sure the shared-location link is still active in ScorpionTrack and that the token was copied correctly. If you pasted the full URL, verify that it is the actual share URL and not the customer portal page address.
+请确保共享位置链接在 ScorpionTrack 中仍然有效，并且令牌已正确复制。如果您粘贴的是完整 URL，请确认它是实际的共享 URL，而不是客户门户页面的地址。
 
-### No vehicles appear after setup
+### 设置后没有出现车辆
 
-Confirm that the ScorpionTrack share still includes vehicles and that the share has not expired. If you add vehicles to an existing share, Home Assistant creates their entities on the next successful update. You do not need to reload the integration.
+请确认 ScorpionTrack 共享中仍然包含车辆，并且共享尚未过期。如果您向现有共享中添加了车辆，Home Assistant 会在下一次成功更新时创建它们的实体。您无需重新加载集成。
 
-### Download diagnostics
+### 下载诊断信息
 
-If you report a problem, you can [download diagnostics](/integrations/diagnostics/) from the ScorpionTrack integration. The download uses the most recent cached data and does not make another request to ScorpionTrack. Share tokens, names, registrations, addresses, and coordinates are redacted. Review the file before sharing it.
+如果您要报告问题，可以从 ScorpionTrack 集成中[下载诊断信息](/integrations/diagnostics/)。下载使用最近缓存的数据，不会再次向 ScorpionTrack 发起请求。共享令牌、名称、注册号、地址和坐标都会被脱敏处理。请在分享文件之前先查看它。
 
-## Removing a vehicle
+## 移除车辆
 
-After a successful update confirms that a vehicle is no longer in the ScorpionTrack share, Home Assistant automatically removes its device and entities. Failed updates or missing location data do not remove a shared vehicle.
+在成功更新确认某辆车辆已不在 ScorpionTrack 共享中后，Home Assistant 会自动移除其设备和实体。更新失败或缺少位置数据不会移除共享车辆。
 
-If you add the vehicle back to the share, Home Assistant creates its device and entities on the next successful update. You do not need to reload the integration.
+如果您将车辆重新添加到共享中，Home Assistant 会在下一次成功更新时创建其设备和实体。您无需重新加载集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

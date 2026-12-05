@@ -1,86 +1,86 @@
 ---
-description: Instructions on how to integrate QNAP QSW within Home Assistant.
+description: 如何在 Home Assistant 中集成 QNAP QSW 的说明。
 ha_release: 2022.5
 ha_domain: qnap_qsw
 ---
 
-This {% term integration %} interacts with the local API of [QNAP QSW managed switches](https://www.qnap.com/en/product/series/qsw-managed-switches).
+此{% term integration %}与 [QNAP QSW 管理型交换机](https://www.qnap.com/en/product/series/qsw-managed-switches)的本地 API 交互。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "Device URL (usually http://IP)"
+  description: "设备 URL（通常为 http://IP）"
 Username:
-  description: "Username (usually admin)"
+  description: "用户名（通常为 admin）"
 Password:
-  description: "Password"
+  description: "密码"
 {% endconfiguration_basic %}
 
-## Binary sensors
+## 二进制传感器
 
-The following *binary sensors* are created:
+将创建以下*二进制传感器*：
 
-| Binary sensor       | Description                        |
+| 二进制传感器         | 描述                               |
 | :------------------ | :--------------------------------- |
-| anomaly             | Device anomaly.                    |
+| anomaly             | 设备异常。                         |
 
-The following *binary sensors* are created for each port (or LACP):
+将为每个端口（或 LACP）创建以下*二进制传感器*：
 
-| Binary sensor       | Description                        |
+| 二进制传感器         | 描述                               |
 | :------------------ | :--------------------------------- |
-| link                | Link status.                       |
+| link                | 链路状态。                         |
 
-## Buttons
+## 按钮
 
-The following *buttons* are created:
+将创建以下*按钮*：
 
-| Button              | Description                        |
+| 按钮                | 描述                               |
 | :------------------ | :--------------------------------- |
-| reboot              | Reboot device.                     |
+| reboot              | 重启设备。                         |
 
-## Sensors
+## 传感器
 
-The following *sensors* are created:
+将创建以下*传感器*：
 
-| Sensors             | Description                        |
+| 传感器              | 描述                               |
 | :------------------ | :--------------------------------- |
-| fan_1_speed         | Fan 1 Speed.                       |
-| fan_2_speed         | Fan 2 Speed.                       |
-| ports               | Number of used ports.              |
-| rx                  | Total RX bytes.                    |
-| rx_errors           | Total number of RX errors.         |
-| rx_speed            | Total RX speed.                    |
-| temperature         | Switch temperature.                |
-| tx                  | Total TX bytes.                    |
-| tx_speed            | Total TX speed.                    |
-| uptime              | Uptime seconds.                    |
+| fan_1_speed         | 风扇 1 速度。                      |
+| fan_2_speed         | 风扇 2 速度。                      |
+| ports               | 已使用端口数。                     |
+| rx                  | 总 RX 字节数。                     |
+| rx_errors           | RX 错误总数。                      |
+| rx_speed            | 总 RX 速度。                       |
+| temperature         | 交换机温度。                       |
+| tx                  | 总 TX 字节数。                     |
+| tx_speed            | 总 TX 速度。                       |
+| uptime              | 运行时间（秒）。                   |
 
-The following *sensors* are created for each port (or LACP):
+将为每个端口（或 LACP）创建以下*传感器*：
 
-| Sensors             | Description                        |
+| 传感器              | 描述                               |
 | :------------------ | :--------------------------------- |
-| link_speed          | Link speed.                        |
-| rx                  | RX bytes.                          |
-| rx_errors           | Number of RX errors.               |
-| rx_speed            | RX speed.                          |
-| tx                  | TX bytes.                          |
-| tx_speed            | TX speed.                          |
+| link_speed          | 链路速度。                         |
+| rx                  | RX 字节数。                        |
+| rx_errors           | RX 错误数。                        |
+| rx_speed            | RX 速度。                          |
+| tx                  | TX 字节数。                        |
+| tx_speed            | TX 速度。                          |
 
-## Update
+## 更新
 
-| Update              | Description                        |
+| 更新                | 描述                               |
 | :------------------ | :--------------------------------- |
-| firmware_update     | Firmware update status.            |
+| firmware_update     | 固件更新状态。                     |
 
-## Known limitations
+## 已知限制
 
-The QNAP QSW firmware allows only one authenticated session at a time. Because this integration maintains a persistent session to poll the switch, you cannot sign in to the switch's web management console (QSS) while the integration is active. Attempting to do so results in a "Duplicate login detected" error.
+QNAP QSW 固件一次只允许一个已认证的会话。由于此集成会维持一个持久会话来轮询交换机，因此在该集成处于活动状态时，您无法登录交换机的 Web 管理控制台（QSS）。尝试这样做会导致“检测到重复登录”错误。
 
-To access the switch's web console, temporarily disable the integration under {% my integrations title="**Settings** > **Devices & services**" %}, then re-enable it when you are done.
+要访问交换机的 Web 控制台，请在 {% my integrations title="**Settings** > **Devices & services**" %} 下暂时禁用该集成，完成后重新启用即可。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

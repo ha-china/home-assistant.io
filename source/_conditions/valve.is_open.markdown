@@ -1,43 +1,43 @@
 ---
-title: Valve is open
+title: 阀门已打开
 condition: valve.is_open
 domain: valve
-description: Tests if one or more valves are open.
+description: 测试一个或多个阀门是否处于打开状态。
 related_conditions:
   - valve.is_closed
 ---
 
-The **Valve is open** condition passes when a targeted valve {% term entity %} is currently open.
+当目标阀门 {% term entity %} 当前处于打开状态时，**阀门已打开**条件通过。
 
-Use it when you want an automation to continue only if a valve is actively letting water, gas, or air through. For example, create an automation to avoid sending a "start irrigation" action when the main water valve is already open, or gate a water-conservation alert on whether an irrigation valve is still running.
+当您希望自动化仅在阀门正在输送水、燃气或空气时才继续执行时，可以使用此条件。例如，创建一个自动化，避免在主水阀已经打开时发送"开始灌溉"动作，或者根据灌溉阀门是否仍在运行来控制节水提醒。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target**, pick the area the valve is in, like your garden or utility room. You can also select a floor, a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the conditions shown for that target, select **Valve is open**.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple valves are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the valve must have been open before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择您要检查的内容。在 **按目标** 下，选择阀门所在的区域，例如您的花园或设备间。您也可以选择楼层、设备、特定实体或标签，如 [目标](#targets) 中所述。
+5. 从该目标显示的条件中，选择 **阀门已打开**。
+6. 在 **条件通过条件** 下，选择 **任意** 或 **全部**，以控制当目标为多个阀门时检查的行为，如 [行为](#behavior-with-multiple-targets) 中所述。
+7. 在 **至少持续** 下，设置阀门必须已打开多长时间条件才通过。保持为零则立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
   description: >
-    When multiple valves are targeted, controls how results combine. Pick **Any** to pass if at least one targeted valve is open, or **All** to pass only when every targeted valve is open.
+    当目标为多个阀门时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标阀门打开即通过，或选择 **全部** 表示仅当所有目标阀门都打开时才通过。
 For at least:
   description: >
-    How long the valve must have been open before the condition passes. Set to zero to pass immediately. Useful to avoid acting on a valve that opened only momentarily.
+    阀门必须已打开多长时间条件才通过。设置为零则立即通过。有助于避免对仅短暂打开的阀门采取操作。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `valve.is_open`. A basic example looks like this:
+在 YAML 中，此条件写作 `valve.is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,22 @@ condition: |
     entity_id: valve.garden_irrigation
 {% endexample %}
 
-This passes when `valve.garden_irrigation` is currently open.
+当 `valve.garden_irrigation` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple valves are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多个阀门时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the valve must have been open before the condition passes.
-    Accepts a duration string like `00:05:00` for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    阀门必须已打开多长时间条件才通过。
+    接受时长字符串，例如 `00:05:00` 表示 5 分钟。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,29 +71,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This condition doesn't check the valve's state. It checks whether the valve reports that it is closed. So a valve that is **Opening** or **Closing** also passes, as long as it reports that it isn't fully closed. You can check the available states in [Valve states](/integrations/valve/#valve-states).
-- Valves reporting position (0 to 100%) are considered open as soon as their position is above 0. If you need to check for a fully open valve, combine this condition with a numeric state condition on the `current_position` attribute.
+- 此条件不会检查阀门的状态。它检查的是阀门是否报告自己已关闭。因此，处于 **正在打开** 或 **正在关闭** 状态的阀门也会通过，只要它报告自己尚未完全关闭。您可以在 [阀门状态](/integrations/valve/#valve-states) 中查看可用状态。
+- 报告位置（0 到 100%）的阀门，只要其位置大于 0 即被视为打开。如果您需要检查阀门是否完全打开，请将此条件与针对 `current_position` 属性的数值状态条件结合使用。
 {% include conditions/unavailable_targets.md entities="valves" %}
-- This condition works with any valve entity in Home Assistant, including water, gas, and air valves from integrations such as MQTT, Z-Wave, Zigbee, and ESPHome.
-- Use the **For at least** option to make your automation more robust against brief, incidental openings, such as a valve that flickered open during a restart.
+- 此条件适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水阀、燃气阀和空气阀。
+- 使用 **至少持续** 选项可以让您的自动化更能抵御短暂、偶然的打开，例如阀门在重启期间短暂打开的情况。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: skip irrigation if the main water valve is already open
+### 自动化：如果主水阀已打开则跳过灌溉
 
-A water-conservation guard that prevents a scheduled irrigation run from starting if the main supply valve is already open, avoiding double water flow and reducing unnecessary water use.
+一个节水保护机制，当主供水阀已经打开时，阻止计划中的灌溉运行启动，避免双重水流并减少不必要的用水。
 
-- **Trigger**: Time: at the scheduled irrigation start time (e.g. 06:00)
-- **Condition**: Valve is open
-  - **Target**: `valve.main_water_supply`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：在计划灌溉开始时间（例如 06:00）
+- **条件**：阀门已打开
+  - **目标**：`valve.main_water_supply`
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for skipping irrigation when the supply valve is already open" %}
+{% details "当供水阀已打开时跳过灌溉的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -118,20 +118,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the water pump if any irrigation valve has been open for too long
+### 自动化：如果任一灌溉阀门打开时间过长则关闭水泵
 
-This is a sustainability automation that protects against forgotten-open valves by shutting down the pump after a valve has been running longer than the expected watering window. It prevents overwatering and unnecessary energy use.
+这是一个可持续性自动化，通过在阀门运行时间超过预期浇水时间后关闭水泵，防止阀门被遗忘而一直打开。它可以防止过度浇水和不必要的能源消耗。
 
-- **Trigger**: Time pattern: every 5 minutes
-- **Condition**: Valve is open
-  - **Target**: Irrigation valves (by label)
-  - **For at least**: 00:30:00
-- **Action**: Turn off switch
-  - **Target**: Water pump
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 5 分钟
+- **条件**：阀门已打开
+  - **目标**：灌溉阀门（按标签）
+  - **至少持续**：00:30:00
+- **动作**：关闭开关
+  - **目标**：水泵
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for turning off the pump after a valve has been open too long" %}
+{% details "阀门打开时间过长后关闭水泵的 YAML 示例" %}
 
 {% example %}
 automation: |

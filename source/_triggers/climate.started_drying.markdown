@@ -1,49 +1,49 @@
 ---
-title: "Thermostat started drying"
+title: "恒温器开始除湿"
 trigger: climate.started_drying
 domain: climate
-description: "Triggers when one or more thermostats start drying."
+description: "当一个或多个恒温器开始除湿时触发。"
 related_triggers:
   - climate.started_heating
   - climate.started_cooling
   - climate.hvac_mode_changed
 ---
 
-The **Thermostat started drying** trigger fires after a thermostat {% term entity %} begins actively drying. This trigger monitors the `hvac_action` attribute rather than the HVAC mode. A thermostat can be set to **Dry** mode but still be idle if the current humidity already meets the target. The trigger only fires when the thermostat actually starts the drying process.
+**恒温器开始除湿**触发器在恒温器{% term entity %}开始主动除湿后触发。此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。恒温器可以被设置为**除湿（Dry）**模式，但如果当前湿度已达到目标值，它可能仍处于空闲状态。只有当恒温器真正开始除湿过程时，触发器才会触发。
 
-Use this trigger to react to the start of active drying, for example to close windows to prevent more humid air from entering or to turn on additional ventilation to help remove moisture.
+使用此触发器可以对主动除湿的开始做出反应，例如关闭窗户以防止更多潮湿空气进入，或打开额外的通风设备以帮助去除湿气。
 
 {% include triggers/ui_header.md %}
 
-To use **Thermostat started drying** in an automation:
+要在自动化中使用**恒温器开始除湿**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Thermostat started drying**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple thermostats are targeted.
-7. Under **For at least**, set how long the thermostat must stay in the drying state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当（When）**部分，选择**添加触发器**。
+4. 选择要监测的对象。在**按目标（By target）**下（参见[目标](#targets)），选择恒温器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**恒温器开始除湿**。
+6. 在**触发条件（Trigger when）**下（参见[行为](#behavior-with-multiple-targets)），选择**每个（Each）**、**第一个（First）**或**全部（All）**，以控制当目标为多个恒温器时触发器的行为。
+7. 在**至少持续（For at least）**下，设置恒温器必须保持除湿状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当目标为多个恒温器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted thermostat starts drying.
-    - **First**: fires only when the first of a group starts drying.
-    - **All**: fires only after every targeted thermostat is drying.
+    - **每个（Each）**（默认）：只要任意一个目标恒温器开始除湿就触发。
+    - **第一个（First）**：仅当一组中的第一个开始除湿时触发。
+    - **全部（All）**：仅在所有目标恒温器都在除湿后才触发。
   required: false
 For at least:
-  description: How long the thermostat must stay in the drying state before the trigger fires. Default is zero (fires immediately).
+  description: 恒温器必须保持除湿状态多长时间后触发器才触发。默认为零（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Thermostat started drying** is referred to as `climate.started_drying`. A basic example looks like this:
+在 YAML 中，**恒温器开始除湿**写作 `climate.started_drying`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -52,24 +52,24 @@ trigger: |
     entity_id: climate.living_room
 {% endexample %}
 
-This fires every time `climate.living_room` begins actively drying.
+每当 `climate.living_room` 开始主动除湿时，此触发器就会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当目标为多个恒温器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted thermostat starts drying.
-    - `first`: fires only when the first thermostat starts drying.
-    - `all`: fires only after every targeted thermostat is drying.
+    - `each`（默认）：只要任意一个目标恒温器开始除湿就触发。
+    - `first`：仅当第一个恒温器开始除湿时触发。
+    - `all`：仅在所有目标恒温器都在除湿后才触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the thermostat must stay in the drying state before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the thermostat has been drying for 10 seconds, which helps avoid false triggers from brief drying cycles. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器必须保持除湿状态多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在恒温器已除湿 10 秒后才触发，这有助于避免短暂的除湿周期导致的误触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,28 +79,28 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger monitors the `hvac_action` attribute, not the HVAC mode. The climate entity must be actively drying, not just set to a drying mode.
-- This trigger fires when `hvac_action` changes to **Drying**.
-- Use this trigger to react to actual drying activity rather than just the device being set to a drying mode.
-- Drying mode is typically used to reduce humidity without significantly changing the temperature.
+- 此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。气候实体必须正在主动除湿，而不仅仅是被设置为除湿模式。
+- 当 `hvac_action` 变为**除湿（Drying）**时，此触发器触发。
+- 使用此触发器可以对实际的除湿活动做出反应，而不仅仅是设备被设置为除湿模式。
+- 除湿模式通常用于降低湿度，而不会显著改变温度。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: close windows when first thermostat starts drying
+### 自动化：当第一个恒温器开始除湿时关闭窗户
 
-When the first thermostat in the living room area starts drying and continues for at least 30 seconds, close any motorized windows to prevent more humid air from entering and making the system work harder. The brief delay ensures the system has stabilized, and firing on the first thermostat avoids multiple window closures.
+当客厅区域的第一个恒温器开始除湿并持续至少 30 秒时，关闭所有电动窗户，以防止更多潮湿空气进入并增加系统负担。短暂的延迟可确保系统已稳定，而在第一个恒温器上触发可避免多次关闭窗户。
 
-- **Trigger**: Thermostat started drying
-  - **Target**: Living room area
-  - **Trigger when**: First
-  - **For at least**: 30 seconds
-- **Action**: Close cover
+- **触发器**：恒温器开始除湿
+  - **目标**：客厅区域
+  - **触发条件**：第一个（First）
+  - **至少持续**：30 秒
+- **动作**：关闭卷帘（cover）
 
-{% details "YAML example for closing windows when drying starts" %}
+{% details "开始除湿时关闭窗户的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -120,16 +120,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on fans when all thermostats are drying
+### 自动化：当所有恒温器都在除湿时打开风扇
 
-When all thermostats with drying capability have started drying, turn on ventilation fans to help remove moisture more quickly. This waits until every targeted thermostat is drying before activating the fans for maximum effectiveness.
+当所有具备除湿功能的恒温器都已开始除湿时，打开通风风扇以帮助更快地去除湿气。这会等到每个目标恒温器都在除湿后才启动风扇，以获得最佳效果。
 
-- **Trigger**: Thermostat started drying
-  - **Target**: Thermostats with drying (by label)
-  - **Trigger when**: All
-- **Action**: Turn on fan
+- **触发器**：恒温器开始除湿
+  - **目标**：具备除湿功能的恒温器（按标签）
+  - **触发条件**：全部（All）
+- **动作**：打开风扇
 
-{% details "YAML example for running fans when all thermostats dry" %}
+{% details "所有恒温器除湿时运行风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,28 +1,28 @@
 ---
-description: Instructions on how to integrate Linksys Smart Wi-Fi Router into Home Assistant.
+description: 将 Linksys Smart Wi-Fi 路由器集成到 Home Assistant 的说明。
 ha_release: 0.48
 ha_domain: linksys_smart
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Linksys Smart Wi-Fi** {% term integration %} offers presence detection by looking at connected devices to a Linksys Smart Wi-Fi based router.
+**Linksys Smart Wi-Fi** {% term integration %} 通过查看连接到基于 Linksys Smart Wi-Fi 的路由器上的设备来提供在线检测（presence detection）。
 
-Tested routers:
+已测试的路由器：
 
 - Linksys WRT3200ACM MU-MIMO Gigabit Wi-Fi Wireless Router
 - Linksys WRT1900ACS Dual-band Wi-Fi Router
 - Linksys EA6900 AC1900 Dual-Band Wi-Fi Router
 - Linksys EA8300 Max-Stream AC2200 Tri-Band Wi-Fi Router
 
-## Setup
+## 设置
 
-For this {% term integration %} to work correctly, it is necessary to disable the "Access via wireless" feature in the Local Management Access section of the router administration page. If "Access via wireless" is not disabled, a connectivity conflict arises because the Home Assistant integration is trying to pass userid and password, but the router is only expecting a password.
+要使此 {% term integration %} 正常工作，必须在路由器管理页面的本地管理访问（Local Management Access）部分禁用“通过无线访问（Access via wireless）”功能。如果未禁用“通过无线访问”，则会出现连接冲突，因为 Home Assistant 集成尝试传递用户 ID 和密码，但路由器只接受密码。
 
-## Configuration
+## 配置
 
-To use a Linksys Smart Wi-Fi Router in your Home Assistant installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的 Home Assistant 安装中使用 Linksys Smart Wi-Fi 路由器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -34,9 +34,9 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The hostname or IP address of your router, e.g., `192.168.1.1`.
+  description: 路由器的主机名或 IP 地址，例如 `192.168.1.1`。
   required: true
   type: string
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。

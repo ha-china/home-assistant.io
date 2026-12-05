@@ -1,39 +1,39 @@
 ---
-title: "Moon phase"
+title: "月相"
 condition: moon.is_phase
 domain: moon
-description: "Tests if the moon is in a specific phase."
+description: "测试月亮当前是否处于特定月相。"
 related_conditions:
   - moon.is_waxing
   - moon.is_waning
 ---
 
-The **Moon phase** condition passes when the moon is currently in the phase you choose, such as full moon or new moon. Home Assistant works the phase out from the date, so it needs no account, no internet connection, and no location.
+当月亮当前处于你选择的月相（例如满月或新月）时，**月相**条件通过。Home Assistant 根据日期计算月相，因此不需要账户、不需要互联网连接，也不需要位置信息。
 
-Use it to gate an automation on the lunar month, for example to only run a scene on the night of a full moon, or to skip a routine unless it is a new moon.
+可以用它根据农历月来控制自动化，例如只在满月当晚运行某个场景，或者除非是新月否则跳过某个例行任务。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Moon phase**.
-5. Under **Phase**, select the phase to test for.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**月相**。
+5. 在**月相**下，选择要测试的月相。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Phase:
   description: |
-    The moon phase the condition tests for. Select one of the eight phases, from **New moon** through **Full moon** to **Waning crescent**.
+    条件要测试的月相。从**新月**、**满月**到**残月**，八个相位中选择一个。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `moon.is_phase`. Set the phase to test for with the `phase` option:
+在 YAML 中，此条件写作 `moon.is_phase`。使用 `phase` 选项设置要测试的月相：
 
 {% example %}
 condition: |
@@ -42,42 +42,42 @@ condition: |
     phase: full_moon
 {% endexample %}
 
-This passes while the moon is a full moon.
+当月亮为满月时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 phase:
   description: >
-    The moon phase to test for. Accepts one of `new_moon`, `waxing_crescent`, `first_quarter`, `waxing_gibbous`, `full_moon`, `waning_gibbous`, `last_quarter`, or `waning_crescent`.
+    要测试的月相。接受 `new_moon`、`waxing_crescent`、`first_quarter`、`waxing_gibbous`、`full_moon`、`waning_gibbous`、`last_quarter` 或 `waning_crescent` 之一。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the moon phase, which is the same everywhere on Earth, so it does not depend on your [home location](/docs/configuration/basic/).
-- This is a point-in-time check. It reflects the phase at the moment the automation runs.
-- The phase is based on the date, so it changes at most once a day.
-- To test the direction the moon is heading rather than a single phase, use [Moon is waxing](/conditions/moon.is_waxing/) or [Moon is waning](/conditions/moon.is_waning/).
+- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/docs/configuration/basic/)。
+- 这是一个时间点检查。它反映的是自动化运行那一刻的月相。
+- 月相基于日期计算，因此每天最多变化一次。
+- 如果要测试月亮的盈亏趋势而不是单一月相，请使用[月亮渐盈](/conditions/moon.is_waxing/)或[月亮渐亏](/conditions/moon.is_waning/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: full moon garden lights
+### 自动化：满月花园灯
 
-When motion is detected in the garden after dark, turn on the garden lights, but only on the night of a full moon.
+天黑后在花园中检测到移动时，打开花园灯，但仅在满月当晚执行。
 
-- **Trigger**: State changed
-  - **Entity**: Garden motion binary sensor
-  - **To**: On
-- **Condition**: Moon phase
-  - **Phase**: Full moon
-- **Action**: Turn on light
-  - **Target**: Garden lights
+- **触发器**：状态改变
+  - **实体**：花园移动二进制传感器
+  - **到**：On
+- **条件**：月相
+  - **月相**：满月
+- **动作**：打开灯
+  - **目标**：花园灯
 
-{% details "YAML example for full moon garden lights" %}
+{% details "满月花园灯的 YAML 示例" %}
 
 {% example %}
 automation: |

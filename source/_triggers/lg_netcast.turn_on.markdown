@@ -1,38 +1,38 @@
 ---
-title: "Device is requested to turn on"
+title: "设备被请求打开"
 trigger: lg_netcast.turn_on
 domain: lg_netcast
-description: "Triggers when something requests an LG Netcast TV to turn on."
+description: "当有请求要求 LG Netcast 电视打开时触发。"
 related_triggers:
   - media_player.turned_on
 ---
 
-The **Device is requested to turn on** trigger fires when Home Assistant requests an LG Netcast TV to power on. Use it to react to that request and perform the actual turn-on action, such as sending a Wake-on-LAN packet or an HDMI-CEC command.
+当 Home Assistant 请求 LG Netcast 电视开机时，**设备被请求打开**触发器会触发。使用它来响应该请求并执行实际的打开动作，例如发送 Wake-on-LAN 数据包或 HDMI-CEC 命令。
 
-LG Netcast TVs cannot be turned on by Home Assistant directly. Instead, Home Assistant fires this trigger when something (an automation, a script, or the UI) calls the turn-on action for the device. You can then use an automation to carry out whichever method your TV supports, such as Wake-on-LAN.
+LG Netcast 电视无法由 Home Assistant 直接打开。相反，当有东西（自动化、脚本或用户界面）调用该设备的打开动作时，Home Assistant 会触发此触发器。然后，你可以使用自动化来执行电视所支持的任何打开方式，例如 Wake-on-LAN。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the **By type** tab. Under **Generic**, select **Device**.
-5. In the **Device** dropdown list, select your LG Netcast TV.
-6. In the **Trigger** dropdown list, select **Device is requested to turn on**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当…时**部分，选择**添加触发器**。
+4. 选择**按类型**标签页。在**通用**下，选择**设备**。
+5. 在**设备**下拉列表中，选择你的 LG Netcast 电视。
+6. 在**触发器**下拉列表中，选择**设备被请求打开**。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LG Netcast device to watch for a turn-on request.
+  description: 要监视打开请求的 LG Netcast 设备。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lg_netcast.turn_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lg_netcast.turn_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,46 +40,46 @@ trigger: |
   entity_id: media_player.lg_netcast_tv
 {% endexample %}
 
-This fires when something requests the LG Netcast TV to turn on.
+当有请求要求 LG Netcast 电视打开时，此触发器会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `lg_netcast.turn_on`.
+  description: 触发器类型。对于此触发器，使用 `lg_netcast.turn_on`。
   required: true
   type: string
 device_id:
-  description: One or more device IDs of LG Netcast devices to watch. At least one of `device_id` or `entity_id` must be set.
+  description: 要监视的一个或多个 LG Netcast 设备的设备 ID。`device_id` 和 `entity_id` 至少需要设置一个。
   required: false
   type: [string, list]
 entity_id:
-  description: One or more entity IDs of LG Netcast entities to watch. At least one of `device_id` or `entity_id` must be set.
+  description: 要监视的一个或多个 LG Netcast 实体的实体 ID。`device_id` 和 `entity_id` 至少需要设置一个。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- To turn on the TV from this trigger, add an action that can power on the TV, such as Wake-on-LAN or HDMI-CEC.
-- This trigger fires when Home Assistant _requests_ the TV to turn on, not when the TV reports that it turned on.
-- Both media player and remote entities for the same LG Netcast device share the same turn-on trigger.
-- If you want to react when the TV actually reports that it is on, use [Media player turned on](/triggers/media_player.turned_on/) instead.
+- 要从此触发器打开电视，请添加一个能够为电视开机的动作，例如 Wake-on-LAN 或 HDMI-CEC。
+- 此触发器在 Home Assistant _请求_电视打开时触发，而不是在电视报告已打开时触发。
+- 同一 LG Netcast 设备的媒体播放器实体和遥控器实体共享相同的打开触发器。
+- 如果你希望在电视实际报告已打开时作出响应，请改用[媒体播放器已打开](/triggers/media_player.turned_on/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the TV with Wake-on-LAN
+### 自动化：使用 Wake-on-LAN 打开电视
 
-When something requests the LG Netcast TV to turn on, send a Wake-on-LAN magic packet to power it on over the network.
+当有请求要求 LG Netcast 电视打开时，发送一个 Wake-on-LAN 魔术数据包，通过网络为其开机。
 
-- **Trigger**: Device is requested to turn on
-  - **Device**: Living room LG TV (`media_player.lg_netcast_tv`)
-- **Action**: Send magic packet
-  - **MAC address**: `AA:BB:CC:DD:EE:FF`
+- **触发器**：设备被请求打开
+  - **设备**：客厅 LG 电视（`media_player.lg_netcast_tv`）
+- **动作**：发送魔术数据包
+  - **MAC 地址**：`AA:BB:CC:DD:EE:FF`
 
-{% details "YAML example for turning on the TV with Wake-on-LAN" %}
+{% details "使用 Wake-on-LAN 打开电视的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -95,16 +95,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when the TV is requested to turn on
+### 自动化：当电视被请求打开时发送通知
 
-When something requests the LG Netcast TV to turn on, send a notification to your phone.
+当有请求要求 LG Netcast 电视打开时，向你的手机发送通知。
 
-- **Trigger**: Device is requested to turn on
-  - **Device**: Living room LG TV (`media_player.lg_netcast_tv`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：设备被请求打开
+  - **设备**：客厅 LG 电视（`media_player.lg_netcast_tv`）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for sending a notification when the TV is requested to turn on" %}
+{% details "当电视被请求打开时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

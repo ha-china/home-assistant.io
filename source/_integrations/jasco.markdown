@@ -1,6 +1,6 @@
 ---
 title: Jasco
-description: Connect and control your Jasco Z-Wave devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 Jasco Z-Wave 设备
 ha_release: '2022.11'
 ha_iot_class: Local Push
 ha_categories:

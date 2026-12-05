@@ -1,122 +1,122 @@
 ---
-description: Instructions on how to integrate your Solarman device with Home Assistant.
+description: 将您的 Solarman 设备与 Home Assistant 集成的说明。
 ha_release: 2026.4
 ha_domain: solarman
 ---
 
-The Solarman {% term integration %} enables direct local communication between Home Assistant and your [Solarman](https://www.solarmanpv.com/) devices. This solution provides real-time monitoring of energy production and consumption while enabling device control, all through secure local communication.
+Solarman {% term integration %} 支持 Home Assistant 与您的 [Solarman](https://www.solarmanpv.com/) 设备之间进行直接的本地通信。该方案通过安全的本地通信，提供对能源生产与消耗的实时监测，并支持设备控制。
 
-## Use cases
+## 使用场景
 
-- Monitor energy usage in real time.
-- Control devices remotely.
-- Automate schedules for your appliances.
+- 实时监测能源使用情况。
+- 远程控制设备。
+- 为您的电器自动化定时计划。
 
-## Supported devices
+## 支持的设备
 
-Currently, the integration supports the following devices:
+目前，该集成支持以下设备：
 
-- SP-2W-EU: Smart Plug for energy monitoring (power consumption, voltage, current) and remote outlet control.
-- P1-2W: P1 Meter Reader for monitoring operating status and consumption data of P1 meter.
-- MR1-D5-W/MR1-D5-WR: Smart Meter for bidirectional energy metering in residential and small commercial and industrial scenarios.
+- SP-2W-EU：用于能源监测（功耗、电压、电流）和远程插座控制的智能插头。
+- P1-2W：用于监测 P1 电表运行状态和用电数据的 P1 电表读取器。
+- MR1-D5-W/MR1-D5-WR：适用于住宅及小型商业和工业场景的双向电能计量智能电表。
 
-## Prerequisites
+## 前提条件
 
-1. Connect your Solarman device and Home Assistant to the same local network.
-2. Ensure the Solarman device is powered on and has acquired a network IP address. You can get the IP from the app or from your router.
-3. Enable the device's API through the app.
+1. 将您的 Solarman 设备和 Home Assistant 连接到同一本地网络。
+2. 确保 Solarman 设备已通电并获取了网络 IP 地址。您可以从应用程序或路由器中获取该 IP 地址。
+3. 通过应用程序启用设备的 API。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address of your device. You can find it in your router or in the app."
+  description: "您设备的 IP 地址。您可以在路由器或应用程序中找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The Solarman integration mainly provides sensors about what your device is measuring.
+Solarman 集成主要提供关于设备所测量数据的传感器。
 
 ### SP-2W-EU
 
-The SP-2W-EU provides the following sensors:
+SP-2W-EU 提供以下传感器：
 
-- Power (W)
-- Voltage (V)
-- Current (A)
-- Positive active energy (kWh)
-- Reverse active energy (kWh)
+- 功率（W）
+- 电压（V）
+- 电流（A）
+- 正向有功电能（kWh）
+- 反向有功电能（kWh）
 
 ### P1-2W
 
-The P1-2W provides the following sensors:
+P1-2W 提供以下传感器：
 
-- SN: serial number of the P1 meter
-- Device version: version of the P1 meter
-- Total actual energy low tariff (kWh)
-- Total actual energy normal tariff (kWh)
-- Total actual returned energy low tariff (kWh)
-- Total actual returned energy normal tariff (kWh)
-- AC phase-A current (A)
-- AC phase-B current (A)
-- AC phase-C current (A)
-- AC phase-A voltage (V)
-- AC phase-B voltage (V)
-- AC phase-C voltage (V)
-- Total actual power (kW)
-- Total actual returned power (kW)
-- Active power phase-A (kW)
-- Active power phase-B (kW)
-- Active power phase-C (kW)
-- Active returned power phase-A (kW)
-- Active returned power phase-B (kW)
-- Active returned power phase-C (kW)
-- Total gas consumption (m³)
+- SN：P1 电表的序列号
+- 设备版本：P1 电表的版本
+- 总实际电能 - 低费率（kWh）
+- 总实际电能 - 普通费率（kWh）
+- 总实际回馈电能 - 低费率（kWh）
+- 总实际回馈电能 - 普通费率（kWh）
+- AC A 相电流（A）
+- AC B 相电流（A）
+- AC C 相电流（A）
+- AC A 相电压（V）
+- AC B 相电压（V）
+- AC C 相电压（V）
+- 总实际功率（kW）
+- 总实际回馈功率（kW）
+- A 相有功功率（kW）
+- B 相有功功率（kW）
+- C 相有功功率（kW）
+- A 相有功回馈功率（kW）
+- B 相有功回馈功率（kW）
+- C 相有功回馈功率（kW）
+- 总燃气消耗量（m³）
 
 ### MR1-D5-W/MR1-D5-WR
 
-The MR1-D5-W/MR1-D5-WR provides the following sensors:
+MR1-D5-W/MR1-D5-WR 提供以下传感器：
 
-- SN: serial number of the meter
-- Voltage (V)
-- Current (A)
-- Active power (W)
-- Apparent power (W)
-- Reactive power (W)
-- Power factor: ratio of active to apparent power
-- Frequency (Hz)
-- Total actual energy (kWh)
-- Total actual returned energy (kWh)
+- SN：电表的序列号
+- 电压（V）
+- 电流（A）
+- 有功功率（W）
+- 视在功率（W）
+- 无功功率（W）
+- 功率因数：有功功率与视在功率之比
+- 频率（Hz）
+- 总实际电能（kWh）
+- 总实际回馈电能（kWh）
 
-## Solarman automation examples
+## Solarman 自动化示例
 
-### Automation: Notify when the voltage exceeds a threshold
+### 自动化：电压超过阈值时通知
 
-When the reading from a Solarman voltage sensor stays above your chosen threshold for 5 minutes, this blueprint creates a persistent notification. After importing the blueprint, select a voltage sensor with a unit of V and set your threshold.
+当 Solarman 电压传感器的读数在 5 分钟内持续高于您选择的阈值时，此蓝图会创建一条持久通知。导入蓝图后，请选择一个单位为 V 的电压传感器并设置您的阈值。
 
 {% blueprint_example blueprint="solarman/solarman_voltage_threshold_notification.yaml" %}
 
-## Data updates
+## 数据更新
 
-The **Solarman integration** {% term polling polls %} data from the device every 30 seconds.
+**Solarman 集成**每 30 秒{% term polling 轮询 %}一次设备数据。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide the ability to configure the devices, which can instead be done via the manufacturer's app.
+该集成不提供配置设备的功能，此项操作可以通过制造商的应用程序完成。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot add device or obtain data
+### 无法添加设备或获取数据
 
-1. Ensure the device is powered on and functioning normally.
-2. Confirm both the device and Home Assistant are connected to the same local network.
-3. Ensure the device's IP address is correct and hasn't changed.
-4. Check the device's settings in app to ensure that the API is enabled.
+1. 确保设备已通电且运行正常。
+2. 确认设备和 Home Assistant 都连接到同一本地网络。
+3. 确保设备的 IP 地址正确且未发生变化。
+4. 在应用程序中检查设备设置，确保 API 已启用。
 
-Check the Home Assistant logs for more information.
+查看 Home Assistant 日志以获取更多信息。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

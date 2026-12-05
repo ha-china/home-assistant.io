@@ -1,54 +1,52 @@
 ---
-description: Instructions on how to integrate IoTaWatt into Home Assistant.
+description: 如何将 IoTaWatt 集成到 Home Assistant 的说明。
 ha_release: 2021.9
 ha_domain: iotawatt
 ---
 
-Integration for the [IoTaWatt](https://www.iotawatt.com/) Open WiFi Electricity Monitor. It
-will collect data from the Current Transformer Clamps (Input CTs) and any Outputs that are defined on the IoTaWatt
-and create them as sensors in Home Assistant.
+用于 [IoTaWatt](https://www.iotawatt.com/) 开放式 WiFi 电力监测仪的集成。它将从电流互感器钳（输入 CT）以及在 IoTaWatt 上定义的任何输出中收集数据，并在 Home Assistant 中将它们创建为传感器。
 
 {% include integrations/config_flow.md %}
 
-## Energy management and sensor availability
+## 能源管理与传感器可用性
 
-You can use the energy sensors directly with the Home Assistant energy dashboard.
+你可以直接在 Home Assistant 能源仪表盘中使用这些能源传感器。
 
-IoTaWatt **Inputs** are available as sensors and are shown on the IoTaWatt device page in Home Assistant.
+IoTaWatt 的**输入**可作为传感器使用，并显示在 Home Assistant 的 IoTaWatt 设备页面上。
 
-Any **Outputs** you create within the IoTaWatt unit are also available as sensors for use in the energy dashboard and templates. However, they are not listed on the IoTaWatt device page because of the Home Assistant policy on unique naming. When you configure the energy dashboard or create a template or helper, start typing the name of a defined IoTaWatt output. Home Assistant suggests completing the sensor name.
+你在 IoTaWatt 设备中创建的任何**输出**也可作为传感器用于能源仪表盘和模板。但是，由于 Home Assistant 关于唯一命名的策略，它们不会列在 IoTaWatt 设备页面上。当你配置能源仪表盘或创建模板或辅助元素时，开始输入已定义的 IoTaWatt 输出的名称，Home Assistant 会建议补全传感器名称。
 
-## Energy production systems
+## 能源生产系统
 
-If you have an energy production system such as solar panels, follow these instructions:
+如果你有太阳能电池板等能源生产系统，请按照以下说明操作：
 
-### Configure IoTaWatt
+### 配置 IoTaWatt
 
-You will need to configure IoTaWatt output sensors for consumption, export, and production.
+你需要为消耗、输出和发电配置 IoTaWatt 输出传感器。
 
-For example:
+例如：
 
-| Name | Unit | Formula |
+| 名称 | 单位 | 公式 |
 | - | - | - |
 | MainsConsumption|Watts|`(Main_In_Red + Main_In_White + Main_In_Blue) max 0` |
 | MainsExport|Watts|`((Main_In_Red + Main_In_White + Main_In_Blue) min 0) abs` |
 | Solar|Watts|`((Solar_Red max 0) + (Solar_White max 0) + (Solar_Blue max 0))` |
 
-Replace `(Main_In_Red + Main_In_White + Main_In_Blue)` with the correct formula for your main feed.  
+将 `(Main_In_Red + Main_In_White + Main_In_Blue)` 替换为适合你的主进线的正确公式。
 
-#### Using a solar net system
+#### 使用太阳能净计量系统
 
-The IoTaWatt team recommends that the inputs for solar reads positive which can be achieved by either changing the orientation of the CT sensor or in the IoTaWatt's input settings, check `Reverse`.
+IoTaWatt 团队建议将太阳能输入的读数设为正值，这可以通过改变 CT 传感器的方向或在 IoTaWatt 的输入设置中勾选 `Reverse` 来实现。
 
-Replace `(Main_In_Red + Main_In_White + Main_In_Blue)` with `(Main_In_Red + Main_In_White + Main_In_Blue - Solar)`
+将 `(Main_In_Red + Main_In_White + Main_In_Blue)` 替换为 `(Main_In_Red + Main_In_White + Main_In_Blue - Solar)`
 
-If you have two solar sensors named `Solar1` and `Solar2` you would use:
+如果你有两个名为 `Solar1` 和 `Solar2` 的太阳能传感器，则应使用：
 `(Main_In_Red + Main_In_White + Main_In_Blue - Solar1 - Solar2)`
 
-### Configure Energy Management
+### 配置能源管理
 
-The IoTaWatt Outputs are available for use:
+IoTaWatt 的输出可供使用：
 
-In the Grid Consumption settings, select `MainsConsumption.wh`  
-In the Return to grid settings, select `MainsExport.wh`  
-In the Solar production settings, select `Solar.wh`
+在电网消耗设置中，选择 `MainsConsumption.wh`  
+在回馈电网设置中，选择 `MainsExport.wh`  
+在太阳能发电设置中，选择 `Solar.wh`

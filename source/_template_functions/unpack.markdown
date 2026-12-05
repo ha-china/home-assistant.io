@@ -1,7 +1,7 @@
 ---
-title: "Unpack bytes to value: unpack"
+title: "将字节解包为值：unpack"
 function_name: "unpack"
-description: "Unpacks bytes into a value using a Python struct format string."
+description: "使用 Python struct 格式字符串将字节解包为一个值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - base64_decode
 ---
 
-The `unpack` template function converts bytes into a native Python value using a struct format string. This is the reverse of [`pack`](/template-functions/pack/) and works like Python's `struct.unpack_from` function, extracting a single value from a byte sequence according to the specified format.
+`unpack` 模板函数使用 struct 格式字符串将字节转换为 Python 原生值。它是 [`pack`](/template-functions/pack/) 的反向操作，工作方式类似于 Python 的 `struct.unpack_from` 函数，根据指定的格式从字节序列中提取单个值。
 
-This function is primarily useful for IoT and low-level device communication. Many IoT {% term devices %} send data as raw bytes that need to be interpreted according to a specific format. For example, a Bluetooth {% term sensor %} might send temperature as a 16-bit big-endian integer, or an MQTT-connected microcontroller might report values in a packed binary format. The optional `offset` parameter lets you skip bytes at the beginning of the data, which is useful when the value you need is not at the start of the byte sequence. The format strings follow [Python's struct module syntax](https://docs.python.org/3/library/struct.html#format-characters).
+此函数主要用于物联网（IoT）和底层设备通信。许多物联网 {% term devices %} 以原始字节形式发送数据，需要根据特定格式进行解释。例如，蓝牙 {% term sensor %} 可能以 16 位大端整数形式发送温度，或者连接 MQTT 的微控制器可能以打包的二进制格式报告值。可选的 `offset` 参数允许您跳过数据开头的字节，这在您需要的值不在字节序列开头时非常有用。格式字符串遵循 [Python struct 模块语法](https://docs.python.org/3/library/struct.html#format-characters)。
 
 {% include template_functions/usage.md %}
 
@@ -42,32 +42,32 @@ unpack(
 ) -> Any | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The bytes object to unpack. Must contain enough bytes for the specified format string.
+    要解包的字节对象。必须包含足够的字节以满足指定的格式字符串。
   required: true
   type: string
 format_string:
   description: >
-    A Python struct format string that describes how to interpret the bytes. Common formats include `>H` (big-endian unsigned short), `<i` (little-endian signed int), `>f` (big-endian float). See the [Python struct documentation](https://docs.python.org/3/library/struct.html#format-characters) for all options.
+    一个 Python struct 格式字符串，描述如何解释这些字节。常见格式包括 `>H`（大端无符号短整型）、`<i`（小端有符号整型）、`>f`（大端浮点型）。所有选项请参阅 [Python struct 文档](https://docs.python.org/3/library/struct.html#format-characters)。
   required: true
   type: string
 offset:
   description: >
-    The number of bytes to skip from the beginning of the data before unpacking. Defaults to `0` (start at the beginning).
+    解包之前从数据开头跳过的字节数。默认为 `0`（从开头开始）。
   required: false
   default: "0"
   type: integer
 {% endfunction_parameters %}
 
-## Using an offset
+## 使用偏移量
 
-When the value you need is embedded within a larger byte sequence, use the `offset` parameter to skip to the right position.
+当您需要的值嵌入在较大的字节序列中时，可以使用 `offset` 参数跳转到正确的位置。
 
 {% example %}
 template: '{{ "000004d2" | from_hex | unpack(">H", offset=2) }}'
@@ -75,19 +75,19 @@ type: integer
 output: "1234"
 {% endexample %}
 
-## Good to know
+## 需要了解的事项
 
-- Only unpacks a single value. If your format string describes multiple fields, only the first is returned. Call `unpack` multiple times with different offsets when you need all of them.
-- The byte sequence must contain enough bytes for the format string starting at `offset`, otherwise the function returns `None`.
-- Format strings follow [Python's struct module syntax](https://docs.python.org/3/library/struct.html#format-characters), where `<` and `>` set little-endian or big-endian byte order.
+- 只解包单个值。如果您的格式字符串描述了多个字段，则只返回第一个。当您需要所有字段时，请使用不同的偏移量多次调用 `unpack`。
+- 字节序列从 `offset` 开始必须包含足够的字节以满足格式字符串，否则该函数返回 `None`。
+- 格式字符串遵循 [Python struct 模块语法](https://docs.python.org/3/library/struct.html#format-characters)，其中 `<` 和 `>` 设置小端或大端字节序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Decode a BLE sensor reading
+### 解码 BLE 传感器读数
 
-Decode a temperature value from a Bluetooth Low Energy sensor that sends data as base64-encoded big-endian bytes.
+从以 base64 编码的大端字节发送数据的低功耗蓝牙（Bluetooth Low Energy）传感器中解码温度值。
 
 {% example %}
 template: |
@@ -97,9 +97,9 @@ type: float
 output: "21.5"
 {% endexample %}
 
-### Decode a hex-encoded sensor value
+### 解码十六进制编码的传感器值
 
-Combine [`from_hex`](/template-functions/from_hex/) with `unpack` to decode a hex string containing a packed integer.
+将 [`from_hex`](/template-functions/from_hex/) 与 `unpack` 结合使用，解码包含打包整数的十六进制字符串。
 
 {% example %}
 template: '{{ "04d2" | from_hex | unpack(">H") }}'

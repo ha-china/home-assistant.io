@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to set up scripts to run on intents.
+description: 关于如何设置脚本以响应意图（intent）的说明。
 ha_release: '0.50'
 ha_domain: intent_script
 ---
 
-The **Intent Script** integration allows users to configure actions and responses to intents. Intents can be fired by any integration that supports it. Examples are [Alexa](/integrations/alexa/) (Amazon Echo) and [Dialogflow](/integrations/dialogflow/) (Google Assistant). Internally they can be fired by [custom sentences](/voice_control/custom_sentences_yaml/).
+**Intent Script** 集成允许用户配置针对意图的动作和响应。意图可以由任何支持该功能的集成触发。例如 [Alexa](/integrations/alexa/)（Amazon Echo）和 [Dialogflow](/integrations/dialogflow/)（Google Assistant）。在内部，它们也可以由[自定义句子](/voice_control/custom_sentences_yaml/)触发。
 
-If you are using intent script with LLMs and have parameters, make sure to mention the parameters and their types in the description.
+如果您在意图脚本中使用 LLM 并且带有参数，请确保在描述中提及这些参数及其类型。
 
 ```yaml
 # Example configuration.yaml entry
@@ -21,74 +21,73 @@ intent_script:
         message: Hello from an intent!
 ```
 
-Inside an intent we can define these variables:
+在一个意图中，我们可以定义以下变量：
 
 {% configuration %}
 intent:
-  description: Name of the intent. Multiple entries are possible.
+  description: 意图的名称。可以有多个条目。
   required: true
   type: map
   keys:
     description:
-      description: Description of the intent.
+      description: 意图的描述。
       required: false
       type: string
     platforms:
-      description: List of domains that the entity supports.
+      description: 实体支持的域名列表。
       required: false
       type: list
     action:
-      description: Defines an action to run to intents.
+      description: 定义要为意图运行的动作。
       required: false
       type: action
     async_action:
-      description: Set to True to have Home Assistant not wait for the script to finish before returning the intent response.
+      description: 设置为 True 可让 Home Assistant 在返回意图响应之前不等待脚本完成。
       required: false
       default: false
       type: boolean
     mode:
-      description: The [script mode](/docs/script/#script-modes) in which to run the intent script. Use this to define if the intent should be able to run multiple times in parallel.
+      description: 运行意图脚本所使用的[脚本模式](/docs/script/#script-modes)。使用此选项来定义意图是否可以多次并行运行。
       required: false
       default: single
       type: string
     card:
-      description: Card to display.
+      description: 要显示的卡片。
       required: false
       type: map
       keys:
         type:
-          description: Type of card to display.
+          description: 要显示的卡片类型。
           required: false
           default: simple
           type: string
         title:
-          description: Title of the card to display.
+          description: 要显示的卡片标题。
           required: true
           type: template
         content:
-          description: Contents of the card to display.
+          description: 要显示的卡片内容。
           required: true
           type: template
     speech:
-      description: Text or template to return.
+      description: 要返回的文本或模板。
       required: false
       type: map
       keys:
         type:
-          description: Type of speech.
+          description: 语音的类型。
           required: false
           default: plain
           type: string
         text:
-          description: Text to speech.
+          description: 要转为语音的文本。
           required: true
           type: template
 {% endconfiguration %}
 
-## Using the action response
+## 使用动作响应
 
-When using a `speech` template, data returned from the executed action are
-available in the `action_response` variable.
+当使用 `speech` 模板时，所执行动作返回的数据可以在 `action_response` 变量中使用。
 
 ```yaml
 conversation:

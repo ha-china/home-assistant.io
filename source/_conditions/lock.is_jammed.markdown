@@ -1,41 +1,41 @@
 ---
-title: "Lock is jammed"
+title: "锁被卡住"
 condition: lock.is_jammed
 domain: lock
-description: "Tests if one or more locks are jammed."
+description: "测试一个或多个锁是否被卡住。"
 related_conditions:
   - lock.is_locked
 ---
 
-The **Lock is jammed** condition helps you check whether a lock is currently stuck. Use it when you want an automation to react only while the problem is still present, like sending repeated reminders or turning on more light at the door.
+**锁被卡住**条件可帮助您检查锁当前是否被卡住。当您希望自动化仅在该问题仍然存在时才做出反应时使用它，例如发送重复提醒或在门口打开更多灯光。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Lock is jammed**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay jammed before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择您要检查的内容。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如您的前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**锁被卡住**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制针对多个锁时检查的行为方式。
+7. 在**至少持续**下，设置锁必须保持卡住多长时间条件才通过。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple locks are targeted, controls how results combine. Pick **Any** to pass if at least one targeted lock is jammed, or **All** to pass only when every targeted lock is jammed.
+  description: 当针对多个锁时，控制结果的组合方式。选择**任意**表示只要至少一个目标锁被卡住即通过，或选择**全部**表示只有所有目标锁都被卡住才通过。
   required: false
 For at least:
-  description: How long the lock must stay jammed before the condition passes.
+  description: 锁必须保持卡住多长时间条件才通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lock.is_jammed`. A basic example looks like this:
+在 YAML 中，此条件写作 `lock.is_jammed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,22 +44,21 @@ condition: |
     entity_id: lock.front_door
 {% endexample %}
 
-This passes when `lock.front_door` is currently jammed.
+当 `lock.front_door` 当前被卡住时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当针对多个锁时，控制结果的组合方式。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the lock must stay jammed before the condition passes. Accepts a
-    duration like `00:01:00` for one minute. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持卡住多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,29 +68,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 小贴士
 
 {% include conditions/unavailable_targets.md entities="locks" %}
-- Use **For at least** if you want to wait for a lasting problem instead of a brief status report.
-- To check for the normal secure state instead, use [Lock is locked](/conditions/lock.is_locked/).
+- 如果您想等待一个持续存在的问题而不是短暂的状态报告，请使用**至少持续**。
+- 若要检查正常的已上锁状态，请使用[锁已上锁](/conditions/lock.is_locked/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder if the front door lock is still jammed
+### 自动化：如果前门锁仍然被卡住，则发送提醒
 
-If a first alert was missed, a follow-up reminder can help you fix the problem before leaving the house unsecured. This automation checks every 10 minutes and sends a reminder while the front door lock is still jammed.
+如果错过了第一次警报，后续提醒可以帮助您在离开家之前解决问题，避免家中无人看管。此自动化每 10 分钟检查一次，并在前门锁仍然被卡住时发送提醒。
 
-- **Trigger**: Time pattern: Every 10 minutes
-- **Condition**: Lock is jammed
-  - **Target**: Front door lock
-  - **Condition passes if**: Any
-  - **For at least**: 00:01:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 10 分钟
+- **条件**：锁被卡住
+  - **目标**：前门锁
+  - **条件通过条件**：任意
+  - **至少持续**：00:01:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for repeated jammed lock reminders" %}
+{% details "重复提醒锁被卡住的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -117,20 +116,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the porch light while any outside door lock is jammed
+### 自动化：当任何室外门锁被卡住时，打开门廊灯
 
-Extra light can make it easier to see why a lock is stuck. This automation runs after sunset and turns on the porch light if any targeted outside lock has been jammed for at least 15 seconds.
+额外的灯光可以更容易地看清锁被卡住的原因。此自动化在日落后运行，如果任何目标室外锁已被卡住至少 15 秒，则打开门廊灯。
 
-- **Trigger**: Time pattern: Every 1 minute
-- **Condition**: Lock is jammed
-- **Target**: Outside door locks (by label)
-- **Condition passes if**: Any
-- **For at least**: 00:00:15
-- **Condition**: Sun is set
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：时间模式：每 1 分钟
+- **条件**：锁被卡住
+- **目标**：室外门锁（按标签）
+- **条件通过条件**：任意
+- **至少持续**：00:00:15
+- **条件**：太阳已落山
+- **动作**：打开灯
+  - **目标**：门廊灯
 
-{% details "YAML example for lighting an area while a lock is jammed" %}
+{% details "锁被卡住时点亮某个区域的 YAML 示例" %}
 
 {% example %}
 automation: |

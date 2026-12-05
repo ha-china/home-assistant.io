@@ -1,7 +1,7 @@
 ---
-title: "Human-readable duration: timedelta_string"
+title: "人类可读的时长：timedelta_string"
 function_name: "timedelta_string"
-description: "Returns a human-readable string representation of a timedelta duration."
+description: "返回 timedelta 时长的人类可读字符串表示。"
 available_as:
   - function
   - filter
@@ -17,11 +17,11 @@ related_functions:
   - relative_time  
 ---
 
-The `timedelta_string` template function converts a timedelta object into a human-readable string like "2 hours" or "1 day 30 minutes". Unlike [`time_since`](/template-functions/time_since/) and [`time_until`](/template-functions/time_until/), which compute the duration from the current time to a given datetime, `timedelta_string` works directly on an already-computed timedelta. This makes it useful when you've already calculated a duration from a subtraction or from a sensor, and just want to display it nicely.
+`timedelta_string` 模板函数将 timedelta 对象转换为人类可读的字符串，例如 "2 hours" 或 "1 day 30 minutes"。与 [`time_since`](/template-functions/time_since/) 和 [`time_until`](/template-functions/time_until/)（它们计算从当前时间到给定日期时间之间的时长）不同，`timedelta_string` 直接作用于已经计算好的 timedelta。当您已经通过减法运算或从传感器获得了时长，只想将其美观地显示出来时，这个函数就非常有用。
 
-Negative timedeltas are formatted using their absolute value.
+负的 timedelta 会使用其绝对值进行格式化。
 
-You can control the level of detail with the optional `precision` parameter, which determines how many time components (years, months, days, hours, minutes, seconds) to include.
+您可以使用可选的 `precision` 参数控制详细程度，该参数决定包含多少个时间组成部分（年、月、天、小时、分钟、秒）。
 
 {% include template_functions/usage.md %}
 
@@ -45,27 +45,27 @@ timedelta_string(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    A timedelta object to format as a human-readable string. If the value is not a timedelta, it is returned unmodified.
+    要格式化为人类可读字符串的 timedelta 对象。如果该值不是 timedelta，则原样返回。
   required: true
   type: timedelta
 precision:
   description: >
-    The number of time components to include in the output, from 1 to 6. A precision of 1 might return "2 hours", while a precision of 2 might return "2 hours 30 minutes". Use 0 to include all components. Higher precision gives more detail.
+    输出中包含的时间组成部分的数量，取值范围为 1 到 6。精度为 1 时可能返回 "2 hours"，而精度为 2 时可能返回 "2 hours 30 minutes"。使用 0 可包含所有组成部分。精度越高，细节越多。
   required: false
   default: "1"
   type: integer
 {% endfunction_parameters %}
 
-## Controlling precision
+## 控制精度
 
-By default, `timedelta_string` returns only the largest time component. Increase the precision to include more detail.
+默认情况下，`timedelta_string` 仅返回最大的时间组成部分。提高精度可以包含更多细节。
 
 {% example %}
 template: '{{ timedelta_string(timedelta(hours=2, minutes=30), 1) }}'
@@ -85,20 +85,20 @@ type: string
 output: "1 hour 54 minutes 33 seconds"
 {% endexample %}
 
-## Good to know
+## 需要了解的信息
 
-- If the input is not a timedelta, it is returned unmodified.
-- Negative timedeltas are formatted using their absolute value.
-- Durations shorter than one second return `"0 seconds"`.
-- If you want to go the other direction — display how long ago a datetime was, or how long until a future one — use [`time_since`](/template-functions/time_since/) or [`time_until`](/template-functions/time_until/) instead.
+- 如果输入不是 timedelta，则原样返回。
+- 负的 timedelta 会使用其绝对值进行格式化。
+- 短于一秒的时长返回 `"0 seconds"`。
+- 如果您想进行相反的操作——显示某个日期时间距今多久，或距离未来某个日期时间还有多久——请改用 [`time_since`](/template-functions/time_since/) 或 [`time_until`](/template-functions/time_until/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Show how long a door has been open
+### 显示门已打开多久
 
-Display the elapsed time between two state changes in an automation.
+在自动化中显示两次状态变化之间经过的时间。
 
 {% example %}
 template: |
@@ -108,9 +108,9 @@ type: string
 output: "Open for 15 minutes 30 seconds"
 {% endexample %}
 
-### Format a duration from a sensor
+### 格式化来自传感器的时长
 
-Some integrations expose durations as ISO 8601 strings. Parse and display them.
+一些集成以 ISO 8601 字符串的形式提供时长。解析并显示它们。
 
 {% example %}
 template: |

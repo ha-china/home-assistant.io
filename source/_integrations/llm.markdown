@@ -1,411 +1,409 @@
 ---
-description: Provides the AI tools that conversation agents and AI apps use to read information, control entities, and manage Home Assistant.
+description: 提供对话代理和 AI 应用用来读取信息、控制实体以及管理 Home Assistant 的 AI 工具。
 ha_categories:
   - ai_voice.ai_models
 ha_release: 2026.7
 ha_domain: llm
 ---
 
-The **<abbr title="Large Language Model">LLM</abbr>** {% term integration %} provides the {% term "AI tools" %} in Home Assistant. An AI tool is a function that {% term "conversation agents" %} and {% term "AI apps" %} can use to read information, control {% term entities %}, or manage Home Assistant. For example, with AI tools, a conversation agent can tell you the temperature in the living room, turn on your lights, or reload an integration that failed to set up.
+**<abbr title="Large Language Model">LLM</abbr>** {% term integration %} 集成提供 Home Assistant 中的 {% term "AI tools" %}。AI 工具是一种函数，{% term "conversation agents" %} 和 {% term "AI apps" %} 可以用它来读取信息、控制 {% term entities %} 或管理 Home Assistant。例如，借助 AI 工具，对话代理可以告诉您客厅的温度、打开您的灯，或重新加载一个设置失败的集成。
 
-The AI tools are grouped into [sets](#sets-of-ai-tools). You choose which sets each conversation agent can use, in its **AI tools** option. AI apps outside Home Assistant can use the same sets through the [Model Context Protocol](/integrations/mcp_server/) integration. For what you can ask AI to do with these tools, refer to [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/).
+AI 工具被分组为[集合](#sets-of-ai-tools)。您可以在对话代理的 **AI tools** 选项中选择它可以使用哪些集合。Home Assistant 之外的 AI 应用可以通过 [Model Context Protocol](/integrations/mcp_server/) 集成使用相同的集合。关于您可以要求 AI 用这些工具做什么，请参阅[使用 AI 配置 Home Assistant](/common-tasks/general/configuring-with-ai/)。
 
-The **LLM** integration is an internal system integration. It loads as part of the [default configuration](/integrations/default_config/). Every AI integration that adds a conversation agent loads it too. You can't add or remove it, and it has no options.
+**LLM** 集成是一个内部系统集成。它作为[默认配置](/integrations/default_config/)的一部分加载。每个添加对话代理的 AI 集成也会加载它。您无法添加或移除它，它也没有任何选项。
 
-## Sets of AI tools
+## AI 工具集合
 
-Each set contains related {% term "AI tools" %}. Home Assistant has two built-in sets:
+每个集合包含相关的 {% term "AI tools" %}。Home Assistant 有两个内置集合：
 
-- **Device control**: Reads and controls the {% term entities %} you expose to voice assistants. For example, it can check the bedroom temperature or turn off the kitchen light. Any user can use it.
-- **Home Assistant**: Looks into and manages Home Assistant itself. For example, it can read the logs, look up past sensor values, or reload an {% term integration %} that failed to set up. It can reach all of Home Assistant, not only exposed entities. Only administrators can use it.
+- **Device control**：读取和控制您向语音助手公开的 {% term entities %}。例如，它可以查看卧室温度或关闭厨房的灯。任何用户都可以使用它。
+- **Home Assistant**：查看和管理 Home Assistant 本身。例如，它可以读取日志、查询过去的传感器数值，或重新加载一个设置失败的 {% term integration %}。它可以访问整个 Home Assistant，而不仅仅是公开的实体。只有管理员可以使用它。
 
-On this page, the tools in the **Home Assistant** set are called the Home Assistant AI tools.
+在本页中，**Home Assistant** 集合中的工具被称为 Home Assistant AI 工具。
 
-Integrations can add more sets. For example, [KNX](/integrations/knx/) adds a **KNX** set, and the [Model Context Protocol Client](/integrations/mcp/) adds a set for each server that you connect.
+集成可以添加更多集合。例如，[KNX](/integrations/knx/) 添加了一个 **KNX** 集合，而 [Model Context Protocol Client](/integrations/mcp/) 会为您连接的每个服务器添加一个集合。
 
-You choose the sets in the **AI tools** option of each {% term "conversation agent" %}. For example, [Anthropic](/integrations/anthropic/), [Google Gemini](/integrations/google_generative_ai_conversation/), [Ollama](/integrations/ollama/), and [OpenAI](/integrations/openai_conversation/) have this option. A new conversation agent starts with **Device control** only. In Ollama, it starts with no sets.
-
-{% important %}
-**Risk of unintended device actions**
-
-The **Home Assistant** set of AI tools can control every entity and change Home Assistant itself. It doesn't ask you before it acts. It also isn't limited to the entities that you expose to voice assistants. If the conversation agent misunderstands a request, it can turn off {% term devices %} or change settings that you didn't intend to change.
-
-To avoid this:
-
-- Only select the **Home Assistant** set for a conversation agent that you use to manage Home Assistant.
-- For everyday voice control, use a separate {% term assistant %} whose conversation agent only uses **Device control**. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
-{% endimportant %}
-
-## What the Home Assistant AI tools can do
-
-The Home Assistant {% term "AI tools" %} can read the state of every entity, the status of your {% term integrations %}, your logs, and the history of your sensors. They can also read the configuration of your automations, scripts, scenes, and blueprints, and the traces of your automations and scripts. For the full list, refer to [List of Home Assistant AI tools](#list-of-home-assistant-ai-tools).
-
-Many of the Home Assistant AI tools only read. The AI tools that change things can do the following:
-
-- Perform any {% term action %} in Home Assistant, on any entity, device, or area. This includes entities that you didn't expose. For example, they can turn off a light, run a script, or restart Home Assistant.
-- Add and reload integrations and helpers. They can also change the options and the connection settings of an integration that is set up. In addition, they can add a service to an integration. For example, they can add a conversation agent to OpenAI.
-- Change the information about your home. For example, they can change the name, the location, the time zone, the unit system, and the Home Assistant URLs.
-- Fix repair issues, when Home Assistant offers a fix for them.
-- Create, change, and delete {% term areas %}, floors, and labels.
-- Change the settings of {% term devices %} and {% term entities %}. For example, they can rename, disable, or move a device or an entity to another area. They can also change the entity ID.
-- Remove entities that their integration no longer provides.
-- Change the settings of the **Energy** dashboard. For example, they can add a solar panel or remove a gas meter.
-
-Each entry in [List of Home Assistant AI tools](#list-of-home-assistant-ai-tools) says if the AI tool only reads or changes things.
+您可以在每个 {% term "conversation agent" %} 的 **AI tools** 选项中选择集合。例如，[Anthropic](/integrations/anthropic/)、[Google Gemini](/integrations/google_generative_ai_conversation/)、[Ollama](/integrations/ollama/) 和 [OpenAI](/integrations/openai_conversation/) 都有此选项。新的对话代理默认只启用 **Device control**。在 Ollama 中，它默认不启用任何集合。
 
 {% important %}
-**Risk of automations that stop working**
+**设备意外操作的风险**
 
-When an AI tool deletes an area, a floor, or a label, or changes an entity ID, your automations and scripts aren't updated. Automations, scripts, and voice commands that use them as a target stop working.
+**Home Assistant** AI 工具集合可以控制每个实体并更改 Home Assistant 本身。它在执行操作前不会询问您。它也不局限于您向语音助手公开的实体。如果对话代理误解了请求，它可能会关闭 {% term devices %} 或更改您无意更改的设置。
 
-To avoid this:
+为避免这种情况：
 
-- Before you ask the conversation agent to reorganize your home, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup).
-- Afterwards, update the automations and scripts that used the deleted area, floor, or label, or the old entity ID.
+- 仅为用于管理 Home Assistant 的对话代理选择 **Home Assistant** 集合。
+- 对于日常语音控制，请使用一个单独的 {% term assistant %}，其对话代理只使用 **Device control**。具体步骤请参阅[为 Home Assistant AI 工具设置单独的助手](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
 {% endimportant %}
 
-## Who can use the Home Assistant AI tools
+## Home Assistant AI 工具能做什么
 
-Only administrators can use the Home Assistant {% term "AI tools" %}. Home Assistant checks the user account that each request comes from. When you talk to a {% term "conversation agent" %} in {% term Assist %} in Home Assistant or in the {% term "Home Assistant Companion app" %}, the request comes from the user account that is signed in.
+Home Assistant {% term "AI tools" %} 可以读取每个实体的状态、您的 {% term integrations %} 的状态、您的日志以及传感器的历史记录。它们还可以读取您的自动化、脚本、场景和蓝图的配置，以及自动化和脚本的追踪记录。完整列表请参阅 [Home Assistant AI 工具列表](#list-of-home-assistant-ai-tools)。
 
-A {% term "voice satellite" %} isn't signed in to a user account. For example, [Home Assistant Voice Preview Edition](/voice-pe/) is a voice satellite. Its requests don't belong to any user. If its conversation agent has the **Home Assistant** set selected, every request from the voice satellite fails. This also stops **Device control** on that conversation agent. This means the voice satellite can't turn on a light either. Requests from users who aren't administrators fail the same way.
+许多 Home Assistant AI 工具只执行读取操作。会更改内容的 AI 工具可以执行以下操作：
 
-## Adding the Home Assistant AI tools to your conversation agent
+- 在 Home Assistant 中对任何实体、设备或区域执行任何 {% term action %}。这包括您未公开的实体。例如，它们可以关闭灯、运行脚本或重启 Home Assistant。
+- 添加和重新加载集成与辅助元素。它们还可以更改已设置集成的选项和连接设置。此外，它们可以为集成添加服务。例如，它们可以为 OpenAI 添加对话代理。
+- 更改您家的信息。例如，它们可以更改名称、位置、时区、单位系统和 Home Assistant URL。
+- 修复修复问题（当 Home Assistant 提供修复方案时）。
+- 创建、更改和删除 {% term areas %}、楼层和标签。
+- 更改 {% term devices %} 和 {% term entities %} 的设置。例如，它们可以重命名、禁用设备或实体，或将设备或实体移动到另一个区域。它们还可以更改实体 ID。
+- 移除其集成不再提供的实体。
+- 更改 **Energy** 仪表盘的设置。例如，它们可以添加太阳能电池板或移除燃气表。
 
-Use this procedure if only administrators use your {% term "conversation agent" %}. Afterwards, you can ask it why an {% term integration %} isn't working, or which errors are in the logs. The conversation agent then no longer works for {% term "voice satellites" %} or for users who aren't administrators. For details, refer to [Who can use the Home Assistant AI tools](#who-can-use-the-home-assistant-ai-tools).
+[Home Assistant AI 工具列表](#list-of-home-assistant-ai-tools)中的每个条目都会说明该 AI 工具是只读取还是会更改内容。
 
-Prerequisites:
+{% important %}
+**自动化停止工作的风险**
 
-- An administrator account in Home Assistant.
-- A conversation agent from an AI integration. For example, [OpenAI](/integrations/openai_conversation/) adds conversation agents.
+当 AI 工具删除区域、楼层或标签，或更改实体 ID 时，您的自动化和脚本不会随之更新。使用它们作为目标的自动化、脚本和语音命令将停止工作。
 
-To add the Home Assistant {% term "AI tools" %} to your conversation agent:
+为避免这种情况：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your AI integration.
-   - For example, select **OpenAI**.
-2. In the row of the conversation agent, select **Reconfigure conversation agent** {% icon "mdi:cog-outline" %}.
-   - The right row shows **Conversation agent** under the name. For example, OpenAI calls it **OpenAI Conversation**.
-   - Don't use the rows below it. They show its devices.
-   - Some integrations call this button **Configure**.
-3. Under **AI tools**, select **Home Assistant**.
-   - To keep controlling your devices, leave **Device control** selected.
-4. Select **Submit**. If the dialog shows more options, select **Submit** again.
-   - Result: The conversation agent can use the Home Assistant AI tools the next time you talk to it.
+- 在要求对话代理重新整理您的家之前，请先[创建备份](/common-tasks/general/backups/#creating-a-manual-backup)。
+- 之后，更新使用了被删除的区域、楼层、标签或旧实体 ID 的自动化和脚本。
+{% endimportant %}
 
-## Setting up a separate assistant for the Home Assistant AI tools
+## 谁可以使用 Home Assistant AI 工具
 
-Use this procedure if {% term "voice satellites" %} or users who aren't administrators use your {% term assistant %}. Your current assistant stays as it is for them. You get a second assistant that you can ask why an {% term integration %} isn't working. For details, refer to [Who can use the Home Assistant AI tools](#who-can-use-the-home-assistant-ai-tools).
+只有管理员可以使用 Home Assistant {% term "AI tools" %}。Home Assistant 会检查每个请求来自哪个用户账户。当您在 Home Assistant 的 {% term Assist %} 中或 {% term "Home Assistant Companion app" %} 中与 {% term "conversation agent" %} 对话时，请求来自当前登录的用户账户。
 
-Prerequisites:
+{% term "voice satellite" %} 不会登录到用户账户。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 就是一个语音卫星。它的请求不属于任何用户。如果其对话代理选择了 **Home Assistant** 集合，则来自语音卫星的每个请求都会失败。这也会使该对话代理上的 **Device control** 停止工作。这意味着语音卫星也无法打开灯。来自非管理员用户的请求也会以同样的方式失败。
 
-- An administrator account in Home Assistant.
-- An AI integration that adds conversation agents. For example, [OpenAI](/integrations/openai_conversation/) adds them.
+## 将 Home Assistant AI 工具添加到您的对话代理
 
-To set up a separate assistant for the Home Assistant AI tools:
+如果只有管理员使用您的 {% term "conversation agent" %}，请使用此流程。之后，您可以询问它为什么某个 {% term integration %} 无法工作，或日志中有哪些错误。此后，该对话代理将不再适用于 {% term "voice satellites" %} 或非管理员用户。详情请参阅[谁可以使用 Home Assistant AI 工具](#who-can-use-the-home-assistant-ai-tools)。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your AI integration.
-   - For example, select **OpenAI**.
-2. Select **Add conversation agent**.
-3. Under **Name**, enter a name for the new conversation agent.
-   - For example, enter `Home Assistant helper`.
-4. Under **AI tools**, select **Home Assistant**.
-   - To also control your devices with it, leave **Device control** selected.
-5. Select **Submit**. If the dialog shows more options, select **Submit** again.
-6. Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}, and select **Add assistant**.
-7. Enter a name for the assistant. Under **Conversation agent**, select the conversation agent that you just added.
-8. Select **Create**.
-9. To use the new assistant, open the Assist dialog. At the top, select the name of the current assistant, and then select the new assistant.
-   - Result: The new assistant can use the Home Assistant AI tools in the Assist dialog of Home Assistant and of the {% term "Home Assistant Companion app" %}. This works when you're signed in with an administrator account.
+前提条件：
 
-## Supported functionality
+- Home Assistant 中的管理员账户。
+- 来自 AI 集成的对话代理。例如，[OpenAI](/integrations/openai_conversation/) 会添加对话代理。
 
-### List of Home Assistant AI tools
+要将 Home Assistant {% term "AI tools" %} 添加到您的对话代理：
 
-You don't call these tools yourself. When you ask the {% term "conversation agent" %} something, it decides which tools to call. You can't select single tools. You give the conversation agent the entire set, as described in [Adding the Home Assistant AI tools to your conversation agent](#adding-the-home-assistant-ai-tools-to-your-conversation-agent).
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的 AI 集成。
+   - 例如，选择 **OpenAI**。
+2. 在对话代理所在的行中，选择 **Reconfigure conversation agent** {% icon "mdi:cog-outline" %}。
+   - 右侧行在名称下方显示 **Conversation agent**。例如，OpenAI 将其称为 **OpenAI Conversation**。
+   - 不要使用它下方的行。那些显示的是它的设备。
+   - 某些集成将此按钮称为 **Configure**。
+3. 在 **AI tools** 下，选择 **Home Assistant**。
+   - 要继续控制您的设备，请保持 **Device control** 处于选中状态。
+4. 选择 **Submit**。如果对话框显示更多选项，请再次选择 **Submit**。
+   - 结果：下次与对话代理对话时，它就可以使用 Home Assistant AI 工具了。
 
-The **Home Assistant** set of {% term "AI tools" %} contains the AI tools in the following sections. Each entry starts with the title of the tool, followed by its ID. The {% term Assist %} dialog shows the ID under **Show details**. Many tools do something that you can also do yourself in the UI, without a conversation agent. Where you can, the entry says how. For example, you can check what the conversation agent tells you.
+## 为 Home Assistant AI 工具设置单独的助手
 
-#### General AI tools
+如果 {% term "voice satellites" %} 或非管理员用户使用您的 {% term assistant %}，请使用此流程。您当前的助手对他们保持不变。您将获得第二个助手，可以询问它为什么某个 {% term integration %} 无法工作。详情请参阅[谁可以使用 Home Assistant AI 工具](#who-can-use-the-home-assistant-ai-tools)。
 
-- **Search Home Assistant** (`search__search`): Finds entities, devices, areas, floors, labels, automations, scripts, and scenes by name. It can also find disabled entities and devices. Only reads.
-  - To do this yourself: Use the [quick search](/docs/tools/quick-search/).
-- **Render template** (`homeassistant__render_template`): Renders a [template](/docs/templating/) and returns the result. Templates can read the state and attributes of all {% term entities %}. Only reads.
-  - To do this yourself: Use the **Template** tab, under {% my developer_template title="**Settings** > **Tools** > **Template**" %}.
-- **Get date and time** (`llm__GetDateTime`): Returns the current date and time. Both built-in sets of AI tools, **Device control** and **Home Assistant**, have this tool. Only reads.
-- **Search actions** (`homeassistant__search_actions`): Finds the {% term actions %} that Home Assistant can perform, with their targets and fields. Only reads.
-  - To do this yourself: Use the **Actions** tab, under {% my developer_services title="**Settings** > **Tools** > **Actions**" %}.
-- **Call action** (`homeassistant__call_action`): Performs an action, and returns its response if it has one. Changes things.
-  - To do this yourself: Use the **Actions** tab, under {% my developer_services title="**Settings** > **Tools** > **Actions**" %}.
-  - To see which actions the conversation agent performed: Go to **Settings** > **Tools** > **Action history**.
+前提条件：
 
-#### Integration AI tools
+- Home Assistant 中的管理员账户。
+- 一个会添加对话代理的 AI 集成。例如，[OpenAI](/integrations/openai_conversation/) 会添加它们。
 
-- **Search available integrations** (`config__search_integrations`): Searches the integrations and helpers that you can set up from the UI, including ones that you haven't added yet. It can filter by category. For example, it can list only helpers. Only reads.
-  - To do this yourself: Select **Add integration**, under {% my integrations title="**Settings** > **Devices & services**" %}.
-- **Get config entries** (`config__get_config_entries`): Lists the {% term integrations %} and helpers that are set up, with their status, such as loaded or failed to set up, and the reason for an error. It can filter by integration and by status. Some integrations add more than one service. Each service has its own button on the integration page. For example, [OpenAI](/integrations/openai_conversation/) has **Add conversation agent**. For these integrations, it also lists the services that you added. Only reads.
-  - To do this yourself: Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-- **Reload config entry** (`config__reload_config_entry`): Reloads an integration that is set up. For example, it helps after a temporary connection error. Changes things.
-  - To do this yourself: On the integration page, under {% my integrations title="**Settings** > **Devices & services**" %}, select **Menu** {% icon "mdi:dots-vertical" %} > **Reload** on the integration entry.
-- **Get config flows in progress** (`config__get_flows_in_progress`): Lists the flows that Home Assistant started by itself and that are waiting for you. For example, it lists devices that Home Assistant discovered, and integrations that ask you to sign in again. Only reads.
-  - To do this yourself: Go to {% my integrations title="**Settings** > **Devices & services**" %}. Discovered devices and integrations that need your attention are shown at the top.
-- **Start configuration flow** (`config__start_flow`): Starts to add an integration or a helper. It can also start to change the options of an integration that is set up, or its connection settings. For example, connection settings are a host name or a password. It can also add a service to an integration. For example, it can add a conversation agent to OpenAI. It can also change the settings of a service that you added. Changes things.
-  - To do this yourself: Under {% my integrations title="**Settings** > **Devices & services**" %}, select **Add integration**. To change an integration that is set up, open the integration page. To change the options, select **Configure** on the integration entry. To change the connection settings, select **Menu** {% icon "mdi:dots-vertical" %} > **Reconfigure**.
-- **Configure flow step** (`config__configure_flow`): Goes through the steps of a flow that **Start configuration flow** started, or of a flow that **Get config flows in progress** found. It fills in the fields of each step and selects options in menus. It can also cancel the flow. Changes things.
-  - To do this yourself: Fill in the dialog that opens when you add or change an integration.
+要为 Home Assistant AI 工具设置单独的助手：
 
-#### Area, floor, and label AI tools
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的 AI 集成。
+   - 例如，选择 **OpenAI**。
+2. 选择 **Add conversation agent**。
+3. 在 **Name** 下，为新对话代理输入一个名称。
+   - 例如，输入 `Home Assistant helper`。
+4. 在 **AI tools** 下，选择 **Home Assistant**。
+   - 如果也想用它控制您的设备，请保持 **Device control** 处于选中状态。
+5. 选择 **Submit**。如果对话框显示更多选项，请再次选择 **Submit**。
+6. 前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}，并选择 **Add assistant**。
+7. 为助手输入一个名称。在 **Conversation agent** 下，选择您刚刚添加的对话代理。
+8. 选择 **Create**。
+9. 要使用新助手，请打开 Assist 对话框。在顶部，选择当前助手的名称，然后选择新助手。
+   - 结果：新助手可以在 Home Assistant 和 {% term "Home Assistant Companion app" %} 的 Assist 对话框中使用 Home Assistant AI 工具。这需要您使用管理员账户登录才能生效。
 
-To find an area, a floor, or a label, the conversation agent first uses **Search Home Assistant**.
+## 支持的功能
 
-- **Get area settings** (`config__get_area_settings`): Returns the settings of an {% term area %}. These are the name, the aliases, the floor, the icon, the labels, and the sensors that show the temperature and humidity of the area. Only reads.
-  - To do this yourself: Refer to [Editing an area](/docs/organizing/areas/#editing-an-area).
-- **Create area** (`config__create_area`): Creates an area, with the same settings that **Get area settings** returns. Changes things.
-  - To do this yourself: Refer to [Creating an area](/docs/organizing/areas/#creating-an-area).
-- **Update area settings** (`config__update_area_settings`): Changes the settings of an area. It only changes the settings it's asked to change. Changes things.
-  - To do this yourself: Refer to [Editing an area](/docs/organizing/areas/#editing-an-area).
-- **Delete area** (`config__delete_area`): Deletes an area. Its devices and entities stay, without an area. Changes things.
-  - To do this yourself: Refer to [Deleting an area](/docs/organizing/areas/#deleting-an-area).
-- **Get floor settings** (`config__get_floor_settings`): Returns the settings of a [floor](/docs/organizing/floors/). These are the name, the aliases, the icon, and the level. The level is the number of the floor. For example, `0` is the ground floor, and `-1` is the floor below it. If the floor has no icon, the level sets its default icon. Only reads.
-  - To do this yourself: Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}. Next to the floor, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit floor**.
-- **Create floor** (`config__create_floor`): Creates a floor, with the same settings that **Get floor settings** returns. Changes things.
-  - To do this yourself: Refer to [Creating a floor](/docs/organizing/floors/#creating-a-floor).
-- **Update floor settings** (`config__update_floor_settings`): Changes the settings of a floor. It only changes the settings it's asked to change. Changes things.
-  - To do this yourself: Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}. Next to the floor, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit floor**.
-- **Delete floor** (`config__delete_floor`): Deletes a floor. Its areas stay, without a floor. Changes things.
-  - To do this yourself: Refer to [Deleting a floor](/docs/organizing/floors/#deleting-a-floor).
-- **Get label settings** (`config__get_label_settings`): Returns the settings of a [label](/docs/organizing/labels/). These are the name, the color, the icon, and the description. Only reads.
-  - To do this yourself: Go to {% my labels title="**Settings** > **Areas, labels & zones** > **Labels**" %}. The list shows your labels. For each label, it shows its color, icon, and description.
-- **Create label** (`config__create_label`): Creates a label, with the same settings that **Get label settings** returns. Changes things.
-  - To do this yourself: Refer to [Creating a label](/docs/organizing/labels/#creating-a-label).
-- **Update label settings** (`config__update_label_settings`): Changes the settings of a label. It only changes the settings it's asked to change. Changes things.
-  - To do this yourself: Go to {% my labels title="**Settings** > **Areas, labels & zones** > **Labels**" %}, and select the label.
-- **Delete label** (`config__delete_label`): Deletes a label. The label is removed from everything that has it. Changes things.
-  - To do this yourself: Refer to [Deleting a label](/docs/organizing/labels/#deleting-a-label).
+### Home Assistant AI 工具列表
 
-#### Device and entity AI tools
+您不会自己调用这些工具。当您向 {% term "conversation agent" %} 提问时，它会决定调用哪些工具。您无法选择单个工具。您将整个集合交给对话代理，如[将 Home Assistant AI 工具添加到您的对话代理](#adding-the-home-assistant-ai-tools-to-your-conversation-agent)中所述。
 
-To find a device or an entity, the conversation agent first uses **Search Home Assistant**.
+**Home Assistant** {% term "AI tools" %} 集合包含以下章节中的 AI 工具。每个条目以工具的标题开头，后跟其 ID。{% term Assist %} 对话框会在 **Show details** 下显示该 ID。许多工具执行的操作您也可以自己在 UI 中完成，无需对话代理。在可能的情况下，条目会说明如何操作。例如，您可以核对对话代理告诉您的内容。
 
-- **Get device settings** (`config__get_device_settings`): Returns the settings of a {% term device %}. These are the name from the integration, the name that you gave it, the area, the labels, and whether the device is disabled. It also returns the manufacturer and the model. A [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) has no manufacturer and model. For a child device, it also returns the ID of its parent device. Only reads.
-  - To do this yourself: Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %}, and select the device.
-- **Update device settings** (`config__update_device_settings`): Changes the name, the area, and the labels of a device. It can also disable or enable the device. A disabled device also disables its entities. It only changes the settings it's asked to change. Changes things.
-  - To do this yourself: Refer to [Renaming a device](/docs/configuration/customizing-entities/#renaming-a-device) and [Assigning a device or entity to an area](/docs/organizing/areas/#assigning-a-device-or-entity-to-an-area).
-- **Get entity settings** (`config__get_entity_settings`): Returns the settings of an {% term entity %}. These include the name, the icon, the area, the device class, the aliases, and the labels. They also show whether the entity is hidden or disabled. For a sensor, it also returns the unit and the number of decimals. Only reads.
-  - To do this yourself: Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity, and then select **Settings** {% icon "mdi:cog-outline" %}.
-- **Update entity settings** (`config__update_entity_settings`): Changes the name, the icon, the area, the device class, the aliases, and the labels of an entity. It can also hide or show, and disable or enable the entity. It can also change the entity ID. For a sensor, it can change the unit and the number of decimals. It only changes the settings it's asked to change. Changes things.
-  - If it changes the entity ID, automations and scripts that use the old entity ID aren't updated.
-  - If it enables an entity, Home Assistant reloads the integration to add the entity. Some integrations need a restart of Home Assistant instead.
-  - To do this yourself: Refer to [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity).
-- **Remove entity** (`config__remove_entity`): Removes an entity that its integration no longer provides. For example, the entity of a device that you removed. It can't remove an entity that the integration still provides. Changes things.
-  - To do this yourself: Under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, select the entity, and then select **Settings** {% icon "mdi:cog-outline" %} > **Delete**.
+#### 通用 AI 工具
 
-#### Automation, script, scene, blueprint, and trace AI tools
+- **Search Home Assistant** (`search__search`)：按名称查找实体、设备、区域、楼层、标签、自动化、脚本和场景。它还可以查找已禁用的实体和设备。只读取。
+  - 自己操作的方法：使用[快速搜索](/docs/tools/quick-search/)。
+- **Render template** (`homeassistant__render_template`)：渲染[模板](/docs/templating/)并返回结果。模板可以读取所有 {% term entities %} 的状态和属性。只读取。
+  - 自己操作的方法：使用 {% my developer_template title="**Settings** > **Tools** > **Template**" %} 下的 **Template** 标签页。
+- **Get date and time** (`llm__GetDateTime`)：返回当前日期和时间。**Device control** 和 **Home Assistant** 这两个内置 AI 工具集合都有此工具。只读取。
+- **Search actions** (`homeassistant__search_actions`)：查找 Home Assistant 可以执行的 {% term actions %}，包括其目标和字段。只读取。
+  - 自己操作的方法：使用 {% my developer_services title="**Settings** > **Tools** > **Actions**" %} 下的 **Actions** 标签页。
+- **Call action** (`homeassistant__call_action`)：执行一个动作，如果有响应则返回响应。会更改内容。
+  - 自己操作的方法：使用 {% my developer_services title="**Settings** > **Tools** > **Actions**" %} 下的 **Actions** 标签页。
+  - 查看对话代理执行了哪些动作：前往 **Settings** > **Tools** > **Action history**。
 
-These AI tools only read data. They can't change, run, or turn on or off your automations, scripts, and scenes.
+#### 集成 AI 工具
 
-- **List automations** (`automation__list_automations`): Lists your {% term automations %}, sorted by name. For each automation, it returns whether it's on or off, when it last triggered, and its description, area, category, and labels. An automation with an error in its configuration is unavailable. Only reads.
-  - To do this yourself: Go to {% my automations title="**Settings** > **Automations & scenes**" %}. The list shows your automations. For each automation, it shows when it last triggered and whether it's on or off.
-- **Get automation configuration** (`automation__get_config`): Returns the triggers, conditions, and actions of an automation. If the automation uses a [blueprint](/docs/automation/using_blueprints/), it returns which blueprint it uses and the inputs that you entered instead. To read the blueprint itself, the conversation agent uses **Get blueprint**. Only reads.
-  - To do this yourself: Refer to [Editing an automation in YAML](/docs/automation/editor/#editing-an-automation-in-yaml).
-- **List scripts** (`script__list_scripts`): Lists your {% term scripts %}, sorted by name. For each script, it returns whether it's running, when it last ran, and its description, area, category, and labels. A script with an error in its configuration is unavailable. Only reads.
-  - To do this yourself: Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}. The list shows your scripts.
-- **Get script configuration** (`script__get_config`): Returns the fields and the actions of a script. If the script uses a blueprint, it returns which blueprint it uses and the inputs that you entered instead. Only reads.
-  - To do this yourself: Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %}, and open the script. Then, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**.
-- **List scenes** (`scene__list_scenes`): Lists your {% term scenes %}, sorted by name. For each scene, it returns when it was last activated, and its area, category, and labels. Only reads.
-  - To do this yourself: Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}. The list shows your scenes. For each scene, it shows when it was last activated.
-- **Get scene configuration** (`scene__get_config`): Returns the state and the attributes that a scene sets on each entity. It only works for scenes that you created in Home Assistant, not for scenes that come from an integration. Only reads.
-  - To do this yourself: Refer to [Editing a scene in the YAML editor](/docs/scene/#editing-a-scene-in-the-yaml-editor).
-- **List blueprints** (`blueprint__list_blueprints`): Lists your blueprints, sorted by type and name. For each blueprint, it returns its type, such as automation or script, and its file path. The conversation agent uses both with **Get blueprint**. If the blueprint has them, it also returns its description, its author, and the address that you imported it from. For a blueprint that failed to load, it returns the error. Only reads.
-  - To do this yourself: Go to {% my blueprints title="**Settings** > **Automations & scenes** > **Blueprints**" %}. The list shows your blueprints. For each blueprint, it shows its type and file name.
-- **Get blueprint** (`blueprint__get_blueprint`): Returns the YAML of a blueprint. This includes its inputs, and the triggers, conditions, and actions that use them. Only reads.
-- **List traces** (`trace__list_traces`): Lists the stored traces of an automation or a script, newest first. For each trace, it returns when the run started and finished, how it ended, what triggered it, and any error. By default, Home Assistant keeps the last 5 traces. Only reads.
-  - Some triggers also store a trace when they notice a change but don't start the automation. In the UI, these traces are marked **Did not trigger**. The AI tool lists them too.
-  - An automation that you created in YAML needs an `id` for its traces to be stored. For details, refer to [Traces of automations created in YAML](/docs/automation/testing/#traces-of-automations-created-in-yaml).
-  - To do this yourself: Refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
-- **Get trace** (`trace__get_trace`): Returns each step of one run of an automation or a script, in the order they ran. For each step, it returns the result, any error, and the variables that changed. This helps to find out why an automation didn't do what you expected. Only reads.
-  - To do this yourself: Refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
+- **Search available integrations** (`config__search_integrations`)：搜索可以从 UI 设置的集成和辅助元素，包括您尚未添加的。它可以按类别筛选。例如，它可以只列出辅助元素。只读取。
+  - 自己操作的方法：在 {% my integrations title="**Settings** > **Devices & services**" %} 下选择 **Add integration**。
+- **Get config entries** (`config__get_config_entries`)：列出已设置的 {% term integrations %} 和辅助元素，包括它们的状态（如已加载或设置失败）以及错误原因。它可以按集成和状态筛选。某些集成会添加多个服务。每个服务在集成页面上都有自己的按钮。例如，[OpenAI](/integrations/openai_conversation/) 有 **Add conversation agent**。对于这些集成，它还会列出您添加的服务。只读取。
+  - 自己操作的方法：前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+- **Reload config entry** (`config__reload_config_entry`)：重新加载一个已设置的集成。例如，在出现临时连接错误后它会有帮助。会更改内容。
+  - 自己操作的方法：在 {% my integrations title="**Settings** > **Devices & services**" %} 下的集成页面上，在集成条目上选择 **Menu** {% icon "mdi:dots-vertical" %} > **Reload**。
+- **Get config flows in progress** (`config__get_flows_in_progress`)：列出 Home Assistant 自行启动并正在等待您的流程。例如，它列出 Home Assistant 发现的设备，以及要求您重新登录的集成。只读取。
+  - 自己操作的方法：前往 {% my integrations title="**Settings** > **Devices & services**" %}。发现的设备和需要您关注的集成会显示在顶部。
+- **Start configuration flow** (`config__start_flow`)：开始添加集成或辅助元素。它还可以开始更改已设置集成的选项或其连接设置。例如，连接设置可以是主机名或密码。它还可以为集成添加服务。例如，它可以为 OpenAI 添加对话代理。它还可以更改您添加的服务的设置。会更改内容。
+  - 自己操作的方法：在 {% my integrations title="**Settings** > **Devices & services**" %} 下，选择 **Add integration**。要更改已设置的集成，请打开集成页面。要更改选项，请在集成条目上选择 **Configure**。要更改连接设置，请选择 **Menu** {% icon "mdi:dots-vertical" %} > **Reconfigure**。
+- **Configure flow step** (`config__configure_flow`)：完成 **Start configuration flow** 启动的流程或 **Get config flows in progress** 发现的流程的各个步骤。它会填写每个步骤的字段并在菜单中选择选项。它还可以取消流程。会更改内容。
+  - 自己操作的方法：填写添加或更改集成时打开的对话框。
 
-#### System AI tools
+#### 区域、楼层和标签 AI 工具
 
-- **Get system info** (`system_health__get_system_info`): Returns the installation type, the CPU architecture, the time zone, and the versions of Home Assistant Core, the frontend, Python, the operating system, and the Supervisor. For example, you can use it to fill in a bug report. Only reads.
-  - To do this yourself: Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, select **Menu** {% icon "mdi:dots-vertical" %} > **System information**.
-- **Get installed apps** (`hassio__get_apps`): Lists your installed apps, with their version, whether an update is available, and whether they are running. It's only available on {% term "Home Assistant Operating System" %} and {% term "Home Assistant Supervised" %} installations. Only reads.
-  - To do this yourself: Go to {% my supervisor title="**Settings** > **Apps**" %}.
-- **Get core config** (`config__get_core_config`): Returns the information about your home. This includes the name, the location and elevation, the radius of the home zone, the time zone, the country, the currency, the language, and the unit system. It also returns the Home Assistant URLs. Only reads.
-  - To do this yourself: Go to {% my general title="**Settings** > **System** > **Home information**" %}. For the URLs, go to {% my network title="**Settings** > **System** > **Network**" %}.
-- **Update core config** (`config__update_core_config`): Changes the information about your home and the Home Assistant URLs. It only changes the settings it's asked to change. If it changes the unit system, the units of your sensors change too. Units that you set yourself stay the same. Changes things.
-  - To do this yourself: Go to {% my general title="**Settings** > **System** > **Home information**" %}. For the URLs, go to {% my network title="**Settings** > **System** > **Network**" %}.
-- **Get repair issues** (`repairs__get_issues`): Lists the issues that Home Assistant found, with their severity. For example, an issue can be a broken automation or a device with a problem. It also includes issues that you ignored, and shows which issues Home Assistant can fix. Only reads.
-  - To do this yourself: Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-- **Start repair fix flow** (`repairs__start_fix_flow`): Starts to fix a repair issue. It only works for issues that Home Assistant can fix. **Get repair issues** shows which ones these are. Changes things.
-  - Some fixes have a step that needs your browser. For example, you sign in to an account. When a fix reaches such a step, the AI tool cancels the fix. Fix these issues yourself under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-- **Configure repair fix flow step** (`repairs__configure_fix_flow`): Goes through the steps of a fix that **Start repair fix flow** started. It fills in the fields of each step and selects options in menus. It can also cancel the fix. Changes things.
-  - To do this yourself: Fill in the dialog that opens when you select the issue.
+要查找区域、楼层或标签，对话代理会先使用 **Search Home Assistant**。
 
-#### History and log AI tools
+- **Get area settings** (`config__get_area_settings`)：返回 {% term area %} 的设置。这些设置包括名称、别名、楼层、图标、标签，以及显示该区域温度和湿度的传感器。只读取。
+  - 自己操作的方法：参阅[编辑区域](/docs/organizing/areas/#editing-an-area)。
+- **Create area** (`config__create_area`)：创建一个区域，其设置与 **Get area settings** 返回的设置相同。会更改内容。
+  - 自己操作的方法：参阅[创建区域](/docs/organizing/areas/#creating-an-area)。
+- **Update area settings** (`config__update_area_settings`)：更改区域的设置。它只更改被要求更改的设置。会更改内容。
+  - 自己操作的方法：参阅[编辑区域](/docs/organizing/areas/#editing-an-area)。
+- **Delete area** (`config__delete_area`)：删除一个区域。其设备和实体会保留，但不再属于任何区域。会更改内容。
+  - 自己操作的方法：参阅[删除区域](/docs/organizing/areas/#deleting-an-area)。
+- **Get floor settings** (`config__get_floor_settings`)：返回[楼层](/docs/organizing/floors/)的设置。这些设置包括名称、别名、图标和层级。层级是楼层的编号。例如，`0` 是地面楼层，`-1` 是其下一层。如果楼层没有图标，层级将决定其默认图标。只读取。
+  - 自己操作的方法：前往 {% my areas title="**Settings** > **Areas, labels & zones**" %}。在楼层旁边，选择 **Menu** {% icon "mdi:dots-vertical" %} > **Edit floor**。
+- **Create floor** (`config__create_floor`)：创建一个楼层，其设置与 **Get floor settings** 返回的设置相同。会更改内容。
+  - 自己操作的方法：参阅[创建楼层](/docs/organizing/floors/#creating-a-floor)。
+- **Update floor settings** (`config__update_floor_settings`)：更改楼层的设置。它只更改被要求更改的设置。会更改内容。
+  - 自己操作的方法：前往 {% my areas title="**Settings** > **Areas, labels & zones**" %}。在楼层旁边，选择 **Menu** {% icon "mdi:dots-vertical" %} > **Edit floor**。
+- **Delete floor** (`config__delete_floor`)：删除一个楼层。其区域会保留，但不再属于任何楼层。会更改内容。
+  - 自己操作的方法：参阅[删除楼层](/docs/organizing/floors/#deleting-a-floor)。
+- **Get label settings** (`config__get_label_settings`)：返回[标签](/docs/organizing/labels/)的设置。这些设置包括名称、颜色、图标和描述。只读取。
+  - 自己操作的方法：前往 {% my labels title="**Settings** > **Areas, labels & zones** > **Labels**" %}。列表会显示您的标签。对于每个标签，它会显示其颜色、图标和描述。
+- **Create label** (`config__create_label`)：创建一个标签，其设置与 **Get label settings** 返回的设置相同。会更改内容。
+  - 自己操作的方法：参阅[创建标签](/docs/organizing/labels/#creating-a-label)。
+- **Update label settings** (`config__update_label_settings`)：更改标签的设置。它只更改被要求更改的设置。会更改内容。
+  - 自己操作的方法：前往 {% my labels title="**Settings** > **Areas, labels & zones** > **Labels**" %}，并选择该标签。
+- **Delete label** (`config__delete_label`)：删除一个标签。该标签会从所有带有它的对象中移除。会更改内容。
+  - 自己操作的方法：参阅[删除标签](/docs/organizing/labels/#deleting-a-label)。
 
-- **Search statistics** (`history__search_statistics`): Finds statistics by name, by the alias of the entity, or by ID. This includes statistics without an entity. It can filter by the type of unit, for example, energy or power. It can also filter by the type of statistic. For example, it can find only meters that count up, such as an energy meter, or only measurements, such as a temperature. For each statistic, it returns its ID, name, and unit. The conversation agent uses the ID with **Get history** or **Update energy preferences**. Only reads.
-  - To do this yourself: Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
-- **Get history** (`history__get_history`): Returns statistics, not individual state changes. For example, it can return the mean, minimum, and maximum temperature per 5 minutes or per hour. It works for entities with statistics, such as sensors with a state class. It also works for statistics that an integration adds without an entity. For example, the [Opower](/integrations/opower/) integration adds the energy use from your utility this way. Only reads.
-  - To do this yourself: Use the {% my history title="**History**" %} panel.
-- **Get system log entries** (`system_log__get_entries`): Returns recent errors and warnings from the system log. It doesn't include info or debug messages. It can filter by level and by integration. Only reads.
-  - To do this yourself: Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-- **Get logs** (`system_log__get_logs` or `hassio__get_logs`): Reads the full logs in a time window. This includes info and debug messages, if Home Assistant logs them. Values that look like credentials are masked. Only reads.
-  - On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Supervised" %} installations, the ID is `hassio__get_logs`. It also reads the logs of the Supervisor, the operating system, the DNS, audio, and multicast plugins, and your apps.
-  - On {% term "Home Assistant Container" %} installations, and on other installations without the Supervisor, the ID is `system_log__get_logs`. It only reads the Home Assistant log, and it needs the log file.
-  - To do this yourself: Under {% my logs title="**Settings** > **System** > **Logs**" %}, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**.
+#### 设备和实体 AI 工具
 
-#### Energy AI tools
+要查找设备或实体，对话代理会先使用 **Search Home Assistant**。
 
-- **Get energy preferences** (`energy__get_preferences`): Returns the settings of the [Energy dashboard](/docs/energy/). These are your grid connections, solar panels, home batteries, and gas and water meters. They also include the meter of your [home consumption](/docs/energy/home-consumption/), if you added one. It also returns the devices whose electricity, gas, or water use you track. Only reads.
-  - To do this yourself: Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-- **Update energy preferences** (`energy__update_preferences`): Changes the settings of the **Energy** dashboard. It replaces each list that it changes, such as the list of solar panels, with a new list. If the conversation agent leaves out an entry in that list, the entry is removed. Lists that it doesn't change stay the same. Afterwards, it returns the new settings, and any issues that Home Assistant found with them. Changes things.
-  - To do this yourself: Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+- **Get device settings** (`config__get_device_settings`)：返回 {% term device %} 的设置。这些设置包括来自集成的名称、您为它起的名称、区域、标签，以及设备是否被禁用。它还会返回制造商和型号。[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)没有制造商和型号。对于子设备，它还会返回其父设备的 ID。只读取。
+  - 自己操作的方法：前往 {% my devices title="**Settings** > **Devices & services** > **Devices**" %}，并选择该设备。
+- **Update device settings** (`config__update_device_settings`)：更改设备的名称、区域和标签。它还可以禁用或启用设备。禁用设备也会禁用其实体。它只更改被要求更改的设置。会更改内容。
+  - 自己操作的方法：参阅[重命名设备](/docs/configuration/customizing-entities/#renaming-a-device)和[将设备或实体分配到区域](/docs/organizing/areas/#assigning-a-device-or-entity-to-an-area)。
+- **Get entity settings** (`config__get_entity_settings`)：返回 {% term entity %} 的设置。这些设置包括名称、图标、区域、设备类别、别名和标签。它们还会显示实体是否被隐藏或禁用。对于传感器，它还会返回单位和保留的小数位数。只读取。
+  - 自己操作的方法：前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}，选择该实体，然后选择 **Settings** {% icon "mdi:cog-outline" %}。
+- **Update entity settings** (`config__update_entity_settings`)：更改实体的名称、图标、区域、设备类别、别名和标签。它还可以隐藏或显示实体，以及禁用或启用实体。它还可以更改实体 ID。对于传感器，它可以更改单位和保留的小数位数。它只更改被要求更改的设置。会更改内容。
+  - 如果它更改了实体 ID，使用旧实体 ID 的自动化和脚本不会随之更新。
+  - 如果它启用了一个实体，Home Assistant 会重新加载集成以添加该实体。某些集成则需要重启 Home Assistant。
+  - 自己操作的方法：参阅[更改实体的属性](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)。
+- **Remove entity** (`config__remove_entity`)：移除其集成不再提供的实体。例如，您已移除的设备的实体。它无法移除集成仍在提供的实体。会更改内容。
+  - 自己操作的方法：在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下，选择该实体，然后选择 **Settings** {% icon "mdi:cog-outline" %} > **Delete**。
+#### 自动化、脚本、场景、蓝图和跟踪的 AI 工具
 
-### List of Device control AI tools
+这些 AI 工具只读取数据。它们无法更改、运行或开关你的自动化、脚本和场景。
 
-The {% term "AI tools" %} in **Device control** depend on what you expose to voice assistants. Most AI tools only appear if you expose at least one {% term entity %} that they can control. For example, **Set light** only appears if you expose a light. The AI tools only reach the entities that you expose, unless the entry says otherwise. For how to expose entities, refer to [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/).
+- **列出自动化**（`automation__list_automations`）：按名称列出你的{% term automations %}。对于每个自动化，它会返回其是开启还是关闭、上次触发的时间，以及其描述、区域、分类和标签。配置中有错误的自动化不可用。仅读取。
+  - 自己操作：前往 {% my automations title="**设置** > **自动化与场景**" %}。列表会显示你的自动化。对于每个自动化，它会显示上次触发的时间以及是开启还是关闭。
+- **获取自动化配置**（`automation__get_config`）：返回一个自动化的触发器、条件和动作。如果该自动化使用[蓝图](/docs/automation/using_blueprints/)，它会返回所使用的蓝图以及你输入的输入项，而不是蓝图本身的内容。要读取蓝图本身，对话代理会使用**获取蓝图**。仅读取。
+  - 自己操作：请参阅[在 YAML 中编辑自动化](/docs/automation/editor/#editing-an-automation-in-yaml)。
+- **列出脚本**（`script__list_scripts`）：按名称列出你的{% term scripts %}。对于每个脚本，它会返回其是否正在运行、上次运行的时间，以及其描述、区域、分类和标签。配置中有错误的脚本不可用。仅读取。
+  - 自己操作：前往 {% my scripts title="**设置** > **自动化与场景** > **脚本**" %}。列表会显示你的脚本。
+- **获取脚本配置**（`script__get_config`）：返回一个脚本的字段和动作。如果该脚本使用蓝图，它会返回所使用的蓝图以及你输入的输入项。仅读取。
+  - 自己操作：前往 {% my scripts title="**设置** > **自动化与场景** > **脚本**" %}，打开该脚本。然后选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。
+- **列出场景**（`scene__list_scenes`）：按名称列出你的{% term scenes %}。对于每个场景，它会返回上次激活的时间，以及其区域、分类和标签。仅读取。
+  - 自己操作：前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}。列表会显示你的场景。对于每个场景，它会显示上次激活的时间。
+- **获取场景配置**（`scene__get_config`）：返回一个场景为每个实体设置的状态和属性。它只适用于你在 Home Assistant 中创建的场景，不适用于来自集成的场景。仅读取。
+  - 自己操作：请参阅[在 YAML 编辑器中编辑场景](/docs/scene/#editing-a-scene-in-the-yaml-editor)。
+- **列出蓝图**（`blueprint__list_blueprints`）：按类型和名称列出你的蓝图。对于每个蓝图，它会返回其类型（例如自动化或脚本）及其文件路径。对话代理会将这两者与**获取蓝图**一起使用。如果蓝图包含这些信息，它还会返回其描述、作者以及你导入它的来源地址。对于加载失败的蓝图，它会返回错误。仅读取。
+  - 自己操作：前往 {% my blueprints title="**设置** > **自动化与场景** > **蓝图**" %}。列表会显示你的蓝图。对于每个蓝图，它会显示其类型和文件名。
+- **获取蓝图**（`blueprint__get_blueprint`）：返回一个蓝图的 YAML。这包括其输入项，以及使用这些输入项的触发器、条件和动作。仅读取。
+- **列出跟踪**（`trace__list_traces`）：列出一个自动化或脚本存储的跟踪记录，最新的在前。对于每条跟踪，它会返回运行开始和结束的时间、结束方式、触发原因以及任何错误。默认情况下，Home Assistant 保留最近 5 条跟踪。仅读取。
+  - 某些触发器在检测到变化但未启动自动化时也会存储跟踪。在 UI 中，这些跟踪被标记为**未触发**。AI 工具也会列出它们。
+  - 你在 YAML 中创建的自动化需要一个 `id` 才能存储其跟踪。详情请参阅[在 YAML 中创建的自动化的跟踪](/docs/automation/testing/#traces-of-automations-created-in-yaml)。
+  - 自己操作：请参阅[查看自动化的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
+- **获取跟踪**（`trace__get_trace`）：按运行顺序返回一个自动化或脚本某次运行的每个步骤。对于每个步骤，它会返回结果、任何错误以及发生变化的变量。这有助于找出自动化为什么没有按预期执行。仅读取。
+  - 自己操作：请参阅[查看自动化的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 
-#### General AI tools
+#### 系统 AI 工具
 
-**Device control** has the following AI tools, no matter which entities you expose. {% term "AI apps" %} get all of them except **Schedule command**.
+- **获取系统信息**（`system_health__get_system_info`）：返回安装类型、CPU 架构、时区，以及 Home Assistant Core、前端、Python、操作系统和 Supervisor 的版本。例如，你可以用它来填写错误报告。仅读取。
+  - 自己操作：在 {% my repairs title="**设置** > **系统** > **修复**" %} 下，选择**菜单** {% icon "mdi:dots-vertical" %} > **系统信息**。
+- **获取已安装的应用**（`hassio__get_apps`）：列出你已安装的应用，包括其版本、是否有可用更新以及是否正在运行。它仅在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Supervised" %} 安装上可用。仅读取。
+  - 自己操作：前往 {% my supervisor title="**设置** > **应用**" %}。
+- **获取核心配置**（`config__get_core_config`）：返回关于你家的信息。这包括名称、位置和海拔、家庭地理位置区域的半径、时区、国家、货币、语言和单位系统。它还返回 Home Assistant 的 URL。仅读取。
+  - 自己操作：前往 {% my general title="**设置** > **系统** > **家庭信息**" %}。关于 URL，请前往 {% my network title="**设置** > **系统** > **网络**" %}。
+- **更新核心配置**（`config__update_core_config`）：更改关于你家的信息和 Home Assistant 的 URL。它只更改被要求更改的设置。如果它更改了单位系统，你的传感器的单位也会随之更改。你自己设置的单位保持不变。会更改内容。
+  - 自己操作：前往 {% my general title="**设置** > **系统** > **家庭信息**" %}。关于 URL，请前往 {% my network title="**设置** > **系统** > **网络**" %}。
+- **获取修复问题**（`repairs__get_issues`）：列出 Home Assistant 发现的问题及其严重程度。例如，问题可以是一个损坏的自动化或一个有问题的设备。它还包括你忽略的问题，并显示哪些问题 Home Assistant 可以修复。仅读取。
+  - 自己操作：前往 {% my repairs title="**设置** > **系统** > **修复**" %}。
+- **启动修复流程**（`repairs__start_fix_flow`）：开始修复一个修复问题。它只适用于 Home Assistant 可以修复的问题。**获取修复问题**会显示哪些是这些问题。会更改内容。
+  - 某些修复有一个需要你的浏览器的步骤。例如，你需要登录一个账户。当修复进行到这样的步骤时，AI 工具会取消修复。请自己在 {% my repairs title="**设置** > **系统** > **修复**" %} 下修复这些问题。
+- **配置修复流程步骤**（`repairs__configure_fix_flow`）：完成由**启动修复流程**启动的修复的各个步骤。它会填写每个步骤的字段并在菜单中选择选项。它也可以取消修复。会更改内容。
+  - 自己操作：填写选择该问题时打开的对话框。
 
-- **Get live context** (`homeassistant__GetLiveContext`): Returns the current state of the entities that you expose. For example, it can check if a light is on, or what the temperature in the living room is.
-- **Get date and time** (`llm__GetDateTime`): Returns the current date and time.
-- **Turn on** (`intent__HassTurnOn`): Turns on, opens, or presses an entity. For a lock, it locks it.
-- **Turn off** (`intent__HassTurnOff`): Turns off or closes an entity. For a lock, it unlocks it.
-- **Cancel all timers** (`intent__HassCancelAllTimers`): Cancels all [voice timers](/voice_control/builtin_sentences/#timers). It can also cancel only the voice timers in one area.
-- **Broadcast message** (`assist_satellite__broadcast`): Plays a message on your other {% term "voice satellites" %} that can play announcements. It also reaches voice satellites that you didn't expose. It can play the message in one area or on one floor only. For example, you can say *tell the kitchen that dinner is ready*.
-  - To learn which voice satellites get the message, refer to [Broadcasting](/voice_control/builtin_sentences/#broadcasting).
-- **Schedule command** (`intent__schedule_command`): Runs a command after a delay. For example, you can say *turn off the lights in the living room in 5 minutes*. It also works where voice timers aren't supported. For example, it works in the {% term Assist %} dialog in Home Assistant.
-  - When the delay ends, the {% term "conversation agent" %} runs the command in a new conversation. It doesn't remember the earlier conversation.
-  - Only conversation agents can use this tool. {% term "AI apps" %} can't.
+#### 历史和日志 AI 工具
 
-#### Voice timer AI tools
+- **搜索统计**（`history__search_statistics`）：按名称、实体的别名或 ID 查找统计信息。这包括没有实体的统计信息。它可以按单位类型过滤，例如能量或功率。它还可以按统计类型过滤。例如，它可以只查找递增计数的仪表（如电能表），或只查找测量值（如温度）。对于每个统计，它会返回其 ID、名称和单位。对话代理会将该 ID 与**获取历史**或**更新能源偏好**一起使用。仅读取。
+  - 自己操作：前往 {% my tools_statistics title="**设置** > **工具** > **统计**" %}。
+- **获取历史**（`history__get_history`）：返回统计信息，而不是单个状态变化。例如，它可以返回每 5 分钟或每小时的平均、最低和最高温度。它适用于有统计信息的实体，例如具有状态类别的传感器。它也适用于集成在没有实体的情况下添加的统计信息。例如，[Opower](/integrations/opower/) 集成就是这样添加你公用事业的能源使用情况的。仅读取。
+  - 自己操作：使用 {% my history title="**历史**" %} 面板。
+- **获取系统日志条目**（`system_log__get_entries`）：返回系统日志中最近的错误和警告。它不包括信息或调试消息。它可以按级别和集成过滤。仅读取。
+  - 自己操作：前往 {% my logs title="**设置** > **系统** > **日志**" %}。
+- **获取日志**（`system_log__get_logs` 或 `hassio__get_logs`）：读取一个时间窗口内的完整日志。这包括信息和调试消息（如果 Home Assistant 记录了它们）。看起来像凭据的值会被遮蔽。仅读取。
+  - 在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Supervised" %} 安装上，ID 是 `hassio__get_logs`。它还读取 Supervisor、操作系统、DNS、音频和多播插件的日志，以及你的应用的日志。
+  - 在 {% term "Home Assistant Container" %} 安装以及其他没有 Supervisor 的安装上，ID 是 `system_log__get_logs`。它只读取 Home Assistant 日志，并且需要日志文件。
+  - 自己操作：在 {% my logs title="**设置** > **系统** > **日志**" %} 下，选择**菜单** {% icon "mdi:dots-vertical" %} > **显示原始日志**。
 
-When you talk to a {% term "voice satellite" %} that supports voice timers, **Device control** also has the following AI tools. For example, [Home Assistant Voice Preview Edition](/voice-pe/) supports voice timers.
+#### 能源 AI 工具
 
-- **Start timer** (`intent__HassStartTimer`): Starts a voice timer.
-- **Cancel timer** (`intent__HassCancelTimer`): Cancels a voice timer.
-- **Add time to timer** (`intent__HassIncreaseTimer`): Adds time to a voice timer.
-- **Remove time from timer** (`intent__HassDecreaseTimer`): Removes time from a voice timer.
-- **Pause timer** (`intent__HassPauseTimer`): Pauses a voice timer.
-- **Resume timer** (`intent__HassUnpauseTimer`): Resumes a paused voice timer.
-- **Get timer status** (`intent__HassTimerStatus`): Returns how much time is left on your voice timers.
+- **获取能源偏好**（`energy__get_preferences`）：返回[能源仪表盘](/docs/energy/)的设置。这些是你的电网连接、太阳能电池板、家用电池以及燃气和水表。它们还包括你的[家庭用电](/docs/energy/home-consumption/)的仪表（如果你添加了一个）。它还返回你跟踪其电力、燃气或水使用情况的设备。仅读取。
+  - 自己操作：前往 {% my config_energy title="**设置** > **仪表盘** > **能源**" %}。
+- **更新能源偏好**（`energy__update_preferences`）：更改**能源**仪表盘的设置。它会用它更改的每个列表（例如太阳能电池板列表）替换为新列表。如果对话代理遗漏了该列表中的某一项，该项将被移除。它未更改的列表保持不变。之后，它会返回新的设置，以及 Home Assistant 在其中发现的任何问题。会更改内容。
+  - 自己操作：前往 {% my config_energy title="**设置** > **仪表盘** > **能源**" %}。
 
-#### AI tools per entity type
+### 设备控制 AI 工具列表
 
-When you expose at least one entity of the following types, **Device control** also has the AI tools for that type:
+**设备控制**中的{% term "AI tools" %}取决于你向语音助手公开了什么。大多数 AI 工具只有在你至少公开了一个它们可以控制的{% term entity %}时才会出现。例如，**设置灯光**只有在你公开了一个灯时才会出现。除非条目另有说明，否则 AI 工具只能访问你公开的实体。关于如何公开实体，请参阅[向语音助手公开实体](/voice_control/voice_remote_expose_devices/)。
 
-- Covers and valves:
-  - **Set position** (`intent__HassSetPosition`): Sets the position of a cover or valve. For example, it can open the blinds halfway.
-  - **Stop moving** (`intent__HassStopMoving`): Stops a cover or valve that is moving.
-- Lights:
-  - **Set light** (`light__HassLightSet`): Sets the brightness, the color, or the color temperature of a light.
-- Climate devices:
-  - **Set temperature** (`climate__HassClimateSetTemperature`): Sets the target temperature.
-- Fans:
-  - **Set fan speed** (`fan__HassFanSetSpeed`): Sets the speed of a fan, in percent.
-- Humidifiers:
-  - **Set humidity** (`humidifier__HassHumidifierSetpoint`): Sets the target humidity.
-  - **Set humidifier mode** (`humidifier__HassHumidifierMode`): Sets the mode of a humidifier.
-- Media players:
-  - **Pause media** (`media_player__HassMediaPause`) and **Resume media** (`media_player__HassMediaUnpause`): Pause and resume playback.
-  - **Next track** (`media_player__HassMediaNext`) and **Previous track** (`media_player__HassMediaPrevious`): Skip to the next item, or play the previous item again.
-  - **Set volume** (`media_player__HassSetVolume`): Sets the volume, in percent.
-  - **Change volume** (`media_player__HassSetVolumeRelative`): Turns the volume up or down.
-  - **Mute player** (`media_player__HassMediaPlayerMute`) and **Unmute player** (`media_player__HassMediaPlayerUnmute`): Mute and unmute a media player.
-  - **Search media** (`media_player__search_media`) and **Play media** (`media_player__play_media`): Search a media player for music or other media, and play the result. These AI tools only appear if one of the media players that you expose supports searching and playing media.
-- Vacuums:
-  - **Start vacuum** (`vacuum__HassVacuumStart`): Starts a vacuum.
-  - **Return vacuum to base** (`vacuum__HassVacuumReturnToBase`): Sends a vacuum back to its base.
-  - **Clean area** (`vacuum__HassVacuumCleanArea`): Tells a vacuum to clean one area. This only works if you mapped the segments of your vacuum to areas. For the steps, refer to [Mapping your vacuum areas to Home Assistant areas](/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas).
-- Lawn mowers:
-  - **Start mowing** (`lawn_mower__HassLawnMowerStartMowing`): Starts a lawn mower.
-  - **Dock lawn mower** (`lawn_mower__HassLawnMowerDock`): Sends a lawn mower back to its dock.
-- To-do lists:
-  - **Get to-do list items** (`todo__get_items`): Returns the items on a to-do list. By default, it only returns the items that aren't completed.
-  - **Add to-do list item** (`todo__HassListAddItem`): Adds an item to a to-do list.
-  - **Complete to-do list item** (`todo__HassListCompleteItem`): Marks an item on a to-do list as completed.
-  - **Remove to-do list item** (`todo__HassListRemoveItem`): Removes items from a to-do list.
-- Calendars:
-  - **Get calendar events** (`calendar__get_events`): Returns the events of a calendar for today or for the next 7 days.
+#### 通用 AI 工具
 
-#### AI tools from your scripts
+无论你公开哪些实体，**设备控制**都有以下 AI 工具。{% term "AI apps" %} 可以获得除**计划命令**之外的所有工具。
 
-Your own scripts can also become AI tools:
+- **获取实时上下文**（`homeassistant__GetLiveContext`）：返回你公开的实体的当前状态。例如，它可以检查灯是否开启，或客厅的温度是多少。
+- **获取日期和时间**（`llm__GetDateTime`）：返回当前日期和时间。
+- **打开**（`intent__HassTurnOn`）：打开、开启或按下一个实体。对于锁，它会将其上锁。
+- **关闭**（`intent__HassTurnOff`）：关闭或合上一个实体。对于锁，它会将其解锁。
+- **取消所有计时器**（`intent__HassCancelAllTimers`）：取消所有[语音计时器](/voice_control/builtin_sentences/#timers)。它也可以只取消一个区域内的语音计时器。
+- **广播消息**（`assist_satellite__broadcast`）：在你的其他可以播放公告的{% term "voice satellites" %}上播放一条消息。它也能到达你没有公开的语音卫星。它可以只在某个区域或某个楼层播放消息。例如，你可以说*告诉厨房晚饭准备好了*。
+  - 要了解哪些语音卫星会收到消息，请参阅[广播](/voice_control/builtin_sentences/#broadcasting)。
+- **计划命令**（`intent__schedule_command`）：在延迟后运行一个命令。例如，你可以说*5 分钟后关闭客厅的灯*。它也适用于不支持语音计时器的地方。例如，它适用于 Home Assistant 中的{% term Assist %}对话框。
+  - 当延迟结束时，{% term "conversation agent" %} 会在新的对话中运行该命令。它不会记住之前的对话。
+  - 只有对话代理可以使用此工具。{% term "AI apps" %} 不能。
 
-- Each {% term script %} that you expose becomes its own AI tool. Its ID starts with `script__`, followed by the script's ID. The script can also control entities that you didn't expose. For details, refer to [Exposing scripts to conversation agents that use AI](/voice_control/exposing_scripts_to_llms/).
-- Each [intent script](/integrations/intent_script/) becomes its own AI tool. Its ID starts with `intent_script__`, followed by the intent name. In the ID, characters other than letters and numbers become underscores. If an intent script only works for some types of entities, it only appears if you expose an entity of that type.
+#### 语音计时器 AI 工具
 
-## Known limitations
+当你与支持语音计时器的{% term "voice satellite" %}对话时，**设备控制**还具有以下 AI 工具。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 支持语音计时器。
 
-### Access to AI tools
+- **启动计时器**（`intent__HassStartTimer`）：启动一个语音计时器。
+- **取消计时器**（`intent__HassCancelTimer`）：取消一个语音计时器。
+- **增加计时器时间**（`intent__HassIncreaseTimer`）：为一个语音计时器增加时间。
+- **减少计时器时间**（`intent__HassDecreaseTimer`）：从一个语音计时器中减少时间。
+- **暂停计时器**（`intent__HassPauseTimer`）：暂停一个语音计时器。
+- **恢复计时器**（`intent__HassUnpauseTimer`）：恢复一个已暂停的语音计时器。
+- **获取计时器状态**（`intent__HassTimerStatus`）：返回你的语音计时器还剩多少时间。
 
-- Only administrators can use the Home Assistant {% term "AI tools" %}. Requests without an administrator account fail. For example, requests from a {% term "voice satellite" %} fail, and so do requests from users who aren't administrators. This also stops **Device control** on that {% term "conversation agent" %}, because the agent can't prepare any of its sets of AI tools.
-- The **Home Assistant Link** conversation agent of [Home Assistant Link](/integrations/cloud/) can't use the Home Assistant AI tools. It always uses **Device control**.
+#### 按实体类型划分的 AI 工具
 
-### Entity history
+当你至少公开了一个以下类型的实体时，**设备控制**还具有该类型的 AI 工具：
 
-- **Get history** returns statistics, not individual state changes. {% term Entities %} without statistics have no history for this tool. For example, a switch has no statistics, and neither does a sensor without a [state class](/integrations/sensor/#state-class). For how statistics work, refer to [Long-term statistics](/docs/configuration/long-term-statistics/).
+- 窗帘和阀门：
+  - **设置位置**（`intent__HassSetPosition`）：设置窗帘或阀门的位置。例如，它可以将百叶窗打开一半。
+  - **停止移动**（`intent__HassStopMoving`）：停止正在移动的窗帘或阀门。
+- 灯光：
+  - **设置灯光**（`light__HassLightSet`）：设置灯的亮度、颜色或色温。
+- 气候设备：
+  - **设置温度**（`climate__HassClimateSetTemperature`）：设置目标温度。
+- 风扇：
+  - **设置风扇速度**（`fan__HassFanSetSpeed`）：以百分比设置风扇的速度。
+- 加湿器：
+  - **设置湿度**（`humidifier__HassHumidifierSetpoint`）：设置目标湿度。
+  - **设置加湿器模式**（`humidifier__HassHumidifierMode`）：设置加湿器的模式。
+- 媒体播放器：
+  - **暂停媒体**（`media_player__HassMediaPause`）和**恢复媒体**（`media_player__HassMediaUnpause`）：暂停和恢复播放。
+  - **下一曲**（`media_player__HassMediaNext`）和**上一曲**（`media_player__HassMediaPrevious`）：跳到下一个项目，或重新播放上一个项目。
+  - **设置音量**（`media_player__HassSetVolume`）：以百分比设置音量。
+  - **调整音量**（`media_player__HassSetVolumeRelative`）：调高或调低音量。
+  - **静音播放器**（`media_player__HassMediaPlayerMute`）和**取消静音播放器**（`media_player__HassMediaPlayerUnmute`）：静音和取消静音媒体播放器。
+  - **搜索媒体**（`media_player__search_media`）和**播放媒体**（`media_player__play_media`）：在媒体播放器中搜索音乐或其他媒体，并播放结果。这些 AI 工具只有在你公开的其中一个媒体播放器支持搜索和播放媒体时才会出现。
+- 吸尘器：
+  - **启动吸尘器**（`vacuum__HassVacuumStart`）：启动吸尘器。
+  - **吸尘器返回基站**（`vacuum__HassVacuumReturnToBase`）：让吸尘器返回其基站。
+  - **清扫区域**（`vacuum__HassVacuumCleanArea`）：让吸尘器清扫一个区域。这只有在你将吸尘器的分区映射到区域后才有效。步骤请参阅[将吸尘器区域映射到 Home Assistant 区域](/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas)。
+- 割草机：
+  - **开始割草**（`lawn_mower__HassLawnMowerStartMowing`）：启动割草机。
+  - **割草机返回充电座**（`lawn_mower__HassLawnMowerDock`）：让割草机返回其充电座。
+- 待办事项列表：
+  - **获取待办事项列表项**（`todo__get_items`）：返回待办事项列表中的项目。默认情况下，它只返回未完成的项目。
+  - **添加待办事项列表项**（`todo__HassListAddItem`）：向待办事项列表添加一个项目。
+  - **完成待办事项列表项**（`todo__HassListCompleteItem`）：将待办事项列表中的一个项目标记为已完成。
+  - **移除待办事项列表项**（`todo__HassListRemoveItem`）：从待办事项列表中移除项目。
+- 日历：
+  - **获取日历事件**（`calendar__get_events`）：返回日历中今天或未来 7 天的事件。
 
-### Logs and credentials
+#### 来自你的脚本的 AI 工具
 
-- In {% term "Home Assistant Container" %} installations, and in other installations without the Supervisor, **Get logs** needs the Home Assistant log file. If Home Assistant doesn't write a log file, this tool isn't available. For example, the `HA_DISABLE_LOG_FILE` environment variable turns off the log file.
-- **Get logs** masks values that look like credentials, such as tokens, passwords, and API keys. It can't recognize every credential, so other secrets in your logs can still reach the AI provider.
+你自己的脚本也可以成为 AI 工具：
 
-### Scheduled commands
+- 你公开的每个{% term script %}都会成为它自己的 AI 工具。其 ID 以 `script__` 开头，后跟脚本的 ID。该脚本也可以控制你没有公开的实体。详情请参阅[向使用 AI 的对话代理公开脚本](/voice_control/exposing_scripts_to_llms/)。
+- 每个[意图脚本](/integrations/intent_script/)都会成为它自己的 AI 工具。其 ID 以 `intent_script__` 开头，后跟意图名称。在 ID 中，字母和数字以外的字符会变成下划线。如果意图脚本只适用于某些类型的实体，则只有在你公开了该类型的实体时它才会出现。
 
-- You can't cancel, pause, or change a scheduled command.
-- If Home Assistant restarts before the delay ends, the command doesn't run.
-- You don't hear the result. If the command fails, Home Assistant writes a warning to the [logs](/common-tasks/general/logs/).
+## 已知限制
+### 访问 AI 工具
 
-## Troubleshooting
+- 只有管理员才能使用 Home Assistant 的 {% term "AI tools" %}。没有管理员账户的请求会失败。例如，来自 {% term "voice satellite" %} 的请求会失败，来自非管理员用户的请求也会失败。这也会使该 {% term "conversation agent" %} 上的**设备控制**失效，因为该代理无法准备它的任何一组 AI 工具。
+- [Home Assistant Link](/integrations/cloud/) 的 **Home Assistant Link** 对话代理无法使用 Home Assistant AI 工具。它始终使用**设备控制**。
+
+### 实体历史
+
+- **获取历史**返回的是统计数据，而不是单个状态变化。没有统计数据的 {% term Entities %} 对此工具而言没有历史记录。例如，开关没有统计数据，没有[状态类别](/integrations/sensor/#state-class)的传感器也没有。有关统计数据的运作方式，请参阅[长期统计数据](/docs/configuration/long-term-statistics/)。
+
+### 日志和凭据
+
+- 在 {% term "Home Assistant Container" %} 安装以及其他没有 Supervisor 的安装中，**获取日志**需要 Home Assistant 日志文件。如果 Home Assistant 没有写入日志文件，则此工具不可用。例如，`HA_DISABLE_LOG_FILE` 环境变量会关闭日志文件。
+- **获取日志**会遮蔽看起来像凭据的值，例如令牌、密码和 API 密钥。它无法识别所有凭据，因此日志中的其他机密信息仍可能到达 AI 提供商。
+
+### 计划命令
+
+- 你无法取消、暂停或更改已计划的命令。
+- 如果 Home Assistant 在延迟结束前重启，该命令将不会运行。
+- 你听不到结果。如果命令失败，Home Assistant 会在[日志](/common-tasks/general/logs/)中写入一条警告。
+
+## 故障排除
 
 {% details "The conversation agent answers “Error preparing LLM API”" %}
 
-### Symptom: "Error preparing LLM API"
+### 症状："Error preparing LLM API"
 
-When you talk to a {% term "conversation agent" %}, it doesn't do what you asked. Instead, it answers "Error preparing LLM API".
+当你与 {% term "conversation agent" %} 对话时，它没有按你的要求执行，而是回答 "Error preparing LLM API"。
 
-#### Description
+#### 描述
 
-The conversation agent couldn't prepare its sets of {% term "AI tools" %}. This happens in the following situations:
+对话代理无法准备它的 {% term "AI tools" %} 组。这种情况发生在以下情形中：
 
-- The conversation agent has the Home Assistant AI tools, and the request doesn't come from an administrator. For example, it comes from a {% term "voice satellite" %}, or from a user who isn't an administrator. In this case, **Device control** doesn't work on this conversation agent either.
-- A set of AI tools that the conversation agent uses no longer exists. For example, you removed the {% term integration %} that added it.
+- 对话代理拥有 Home Assistant AI 工具，而请求并非来自管理员。例如，请求来自 {% term "voice satellite" %}，或来自非管理员用户。在这种情况下，此对话代理上的**设备控制**也无法工作。
+- 对话代理使用的某组 AI 工具已不存在。例如，你移除了添加它的 {% term integration %}。
 
-#### Resolution
+#### 解决方法
 
-The Home Assistant AI tools only work for administrators. You can't make them available to other users or to voice satellites. If a voice satellite or a user who isn't an administrator uses this conversation agent, remove the Home Assistant AI tools from it:
+Home Assistant AI 工具仅对管理员有效。你无法将它们提供给其他用户或语音卫星。如果语音卫星或非管理员用户使用此对话代理，请从中移除 Home Assistant AI 工具：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your AI integration.
-2. In the row of the conversation agent, select **Reconfigure conversation agent** {% icon "mdi:cog-outline" %}.
-   - In some integrations, this button is called **Configure**.
-3. Under **AI tools**, clear **Home Assistant**.
-   - To keep controlling your devices with this conversation agent, make sure **Device control** is selected.
-4. Select **Submit**. If the dialog shows more options, select **Submit** again.
-   - Result: The conversation agent controls your devices again, for everyone who uses it.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择你的 AI 集成。
+2. 在对话代理所在行，选择**重新配置对话代理** {% icon "mdi:cog-outline" %}。
+   - 在某些集成中，此按钮名为 **Configure**。
+3. 在 **AI tools** 下，清除 **Home Assistant**。
+   - 若要继续通过此对话代理控制你的设备，请确保已选中**设备控制**。
+4. 选择**提交**。如果对话框显示更多选项，请再次选择**提交**。
+   - 结果：对话代理再次控制你的设备，对所有使用它的用户均如此。
 
-To keep using the Home Assistant AI tools yourself, set up a separate assistant for them. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
+若要自己继续使用 Home Assistant AI 工具，请为它们设置一个单独的助手。具体步骤请参阅[为 Home Assistant AI 工具设置单独的助手](#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
 
-If you removed the integration that added a set of AI tools, open the settings of the conversation agent, as described in steps 1 and 2 above. Then, select **Submit**. If the dialog shows more options, select **Submit** again. The settings only show the sets of AI tools that still exist, so saving them removes the missing set.
+如果你移除了添加某组 AI 工具的集成，请按上文步骤 1 和 2 所述打开对话代理的设置。然后选择**提交**。如果对话框显示更多选项，请再次选择**提交**。设置中只显示仍然存在的 AI 工具组，因此保存设置会移除缺失的那组。
 
 {% enddetails %}
 
 {% details "Get history: “No statistics are recorded for this ID”" %}
 
-### Symptom: The conversation agent can't tell you the past values of an entity
+### 症状：对话代理无法告诉你实体的历史值
 
-You ask the {% term "conversation agent" %} about the past values of an {% term entity %}, and it can't answer. Under **Show details** in the {% term Assist %} dialog, the result of `history__get_history` says "No statistics are recorded for this ID."
+你向 {% term "conversation agent" %} 询问某个 {% term entity %} 的历史值，但它无法回答。在 {% term Assist %} 对话框的**显示详情**下，`history__get_history` 的结果显示 "No statistics are recorded for this ID."。
 
-#### Description
+#### 描述
 
-**Get history** only reads statistics, not individual state changes. An entity only has statistics if it measures something over time, such as a temperature sensor or an energy meter. Other entities have no statistics. For example, a switch has none. For how statistics work, refer to [Long-term statistics](/docs/configuration/long-term-statistics/).
+**获取历史**只读取统计数据，而不是单个状态变化。只有当实体随时间测量某些内容时（例如温度传感器或电表），它才有统计数据。其他实体没有统计数据。例如，开关就没有。有关统计数据的运作方式，请参阅[长期统计数据](/docs/configuration/long-term-statistics/)。
 
-#### Resolution
+#### 解决方法
 
-- To see the past states of the entity yourself, use the {% my history title="**History**" %} panel.
-- If the entity is a sensor that should have statistics, check for an issue under {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %}. For how to fix it, refer to [Fixing a statistics issue](/docs/tools/dev-tools/#fixing-a-statistics-issue).
+- 若要自己查看实体的历史状态，请使用 {% my history title="**History**" %} 面板。
+- 如果该实体是应该有统计数据的传感器，请在 {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %} 下检查是否存在问题。有关如何修复，请参阅[修复统计数据问题](/docs/tools/dev-tools/#fixing-a-statistics-issue)。
 
 {% enddetails %}

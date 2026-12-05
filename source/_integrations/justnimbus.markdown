@@ -1,30 +1,26 @@
 ---
-description: Instructions on how to configure the JustNimbus integration within Home Assistant
+description: 在 Home Assistant 中配置 JustNimbus 集成的说明
 ha_release: 2022.9
 ha_domain: justnimbus
 ---
 
-The **JustNimbus** {% term integration %} queries the JustNimbus API used by the JustNimbus web dashboard.
-This integration allows you to collect and save data to get a historical overview of your water bag
-usage.
+**JustNimbus** {% term integration %} 会查询 JustNimbus 网页仪表盘所使用的 JustNimbus API。
+该集成允许您收集并保存数据，以获取水袋（water bag）使用情况的历史概览。
 
-## Prerequisites
+## 前提条件
 
-To configure and use this integration, you need to have a
-[JustNimbus water bag](https://justnimbus.com/regenwatersysteem/) (Dutch), and
-you need to be subscribed for the web dashboard functionality. For this configuration, you need the
-client ID and ZIP code from the URL. For example: `https://dashboard.justnimbus.com/user/view.php?system=<client_id>&zip=<zip_code>`. For more help see [JustNimbus' help page](https://dashboard.justnimbus.com/user/view.php).
+要配置并使用此集成，您需要拥有一个 [JustNimbus 水袋](https://justnimbus.com/regenwatersysteem/)（荷兰语），并且需要订阅网页仪表盘功能。在此配置中，您需要从 URL 中获取客户端 ID 和邮政编码。例如：`https://dashboard.justnimbus.com/user/view.php?system=<client_id>&zip=<zip_code>`。如需更多帮助，请参阅 [JustNimbus 帮助页面](https://dashboard.justnimbus.com/user/view.php)。
 
 {% include integrations/config_flow.md %}
 
-## Sensor types
+## 传感器类型
 
-When configured, the integration will create seven sensors for each configured client ID:
+配置完成后，该集成将为每个已配置的客户端 ID 创建七个传感器：
 
-- Pump pressure, in `bar`
-- Pump type, `text`
-- Reservoir temperature, in `°C`
-- Reservoir content, in `L` (Liters)
-- Reservoir capacity, in `L` (Liters)
-- Water saved, in `L` (Liters)
-- Water used, in `L` (Liters)
+- 水泵压力，单位为 `bar`
+- 水泵类型，`text`
+- 蓄水箱温度，单位为 `°C`
+- 蓄水箱内容量，单位为 `L`（升）
+- 蓄水箱容量，单位为 `L`（升）
+- 节约用水量，单位为 `L`（升）
+- 用水量，单位为 `L`（升）

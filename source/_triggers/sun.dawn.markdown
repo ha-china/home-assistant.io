@@ -1,61 +1,61 @@
 ---
-title: "Dawn"
+title: "黎明"
 trigger: sun.dawn
 domain: sun
-description: "Triggers at dawn, when civil, nautical, or astronomical twilight begins."
+description: "在黎明时触发，即民用、航海或天文晨光始开始之时。"
 related_triggers:
   - sun.dusk
   - sun.sunrise
   - sun.elevation_crossed_threshold
 ---
 
-The **Dawn** trigger fires at dawn, the moment the morning twilight begins and the sky starts to brighten before the sun rises. You choose how dark "dawn" is with the twilight type: civil, nautical, or astronomical. Home Assistant calculates the exact time for every day from your [home location](/docs/configuration/basic/).
+**黎明**（Dawn）触发器在黎明时触发，即清晨晨光始开始、天空在日出前开始变亮的那一刻。您可以通过晨光类型选择"黎明"有多暗：民用、航海或天文。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)为每一天计算确切时间。
 
-Use it to start a gentle wake-up routine, raise blinds before the sun is up, or switch off lights that ran through the night, all timed to the first light rather than a fixed clock time.
+您可以用它来启动温和的唤醒流程、在太阳升起前升起百叶窗，或关闭整夜亮着的灯——一切都以第一缕晨光而非固定的时钟时间为准。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Dawn**.
-5. Under **Twilight type**, select **Civil**, **Nautical**, or **Astronomical** to choose how dark the start of dawn is.
-6. Optionally, set an offset to fire before or after dawn:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from dawn to fire, such as 30 minutes.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Dawn**。
+5. 在 **Twilight type** 下，选择 **Civil**、**Nautical** 或 **Astronomical**，以选择黎明开始时的暗度。
+6. 可选：设置偏移量，以便在黎明之前或之后触发：
+   - 在 **Offset** 下，选择 **Before** 或 **After**。
+   - 在 **Duration** 下，输入距离黎明多长时间触发，例如 30 分钟。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Twilight type:
   description: |
-    The phase of twilight that marks the start of dawn:
+    标志黎明开始的晨光阶段：
 
-    - **Civil**: the sun is 6° below the horizon. The brightest twilight, with enough light for most outdoor activities. This is the default.
-    - **Nautical**: the sun is 12° below the horizon. The horizon is still faintly visible at sea.
-    - **Astronomical**: the sun is 18° below the horizon. The sky is, for most purposes, fully dark.
+    - **Civil**（民用）：太阳位于地平线下 6°。最亮的晨光，光线足以进行大多数户外活动。这是默认值。
+    - **Nautical**（航海）：太阳位于地平线下 12°。在海上地平线仍隐约可见。
+    - **Astronomical**（天文）：太阳位于地平线下 18°。对大多数用途而言，天空已完全黑暗。
 Offset:
   description: |
-    Whether to fire before or after dawn:
+    是在黎明之前还是之后触发：
 
-    - **No offset**: fires exactly at dawn. This is the default.
-    - **Before**: fires the duration you enter before dawn.
-    - **After**: fires the duration you enter after dawn.
+    - **No offset**（无偏移）：恰好在黎明时触发。这是默认值。
+    - **Before**（之前）：在您输入的时长之前触发。
+    - **After**（之后）：在您输入的时长之后触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.dawn`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.dawn`。一个基本示例如下：
 
 {% example %}
 trigger: |
   trigger: sun.dawn
 {% endexample %}
 
-This fires at civil dawn every day. To pick a different twilight phase, add the `type` option:
+这会在每天的民用黎明时触发。要选择不同的晨光阶段，请添加 `type` 选项：
 
 {% example %}
 trigger: |
@@ -64,7 +64,7 @@ trigger: |
     type: astronomical
 {% endexample %}
 
-To fire a fixed amount of time before or after dawn, add the `offset` option. A negative offset fires before and a positive one after:
+要在黎明之前或之后的固定时间触发，请添加 `offset` 选项。负偏移在黎明之前触发，正偏移在黎明之后触发：
 
 {% example %}
 trigger: |
@@ -74,46 +74,46 @@ trigger: |
       minutes: 30
 {% endexample %}
 
-This fires 30 minutes after civil dawn every day.
+这会在每天的民用黎明之后 30 分钟触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 type:
   description: >
-    The phase of twilight that marks the start of dawn. Accepts `civil` (sun 6° below the horizon), `nautical` (12° below), or `astronomical` (18° below).
+    标志黎明开始的晨光阶段。接受 `civil`（太阳位于地平线下 6°）、`nautical`（地平线下 12°）或 `astronomical`（地平线下 18°）。
   required: false
   type: string
   default: civil
 offset:
   description: >
-    The length of time from dawn when the trigger fires. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before dawn. A positive value fires after.
+    触发器在距离黎明多长时间时触发。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）在黎明之前触发，正值在黎明之后触发。
   required: false
   type: time
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger does not use a target. It applies to the sun at your configured home location.
-- Dawn always happens before sunrise. Astronomical dawn is the earliest, then nautical, then civil, then [Sunrise](/triggers/sun.sunrise/).
-- The length of twilight changes through the year and with your latitude. Near the poles, a twilight phase can fail to occur on some days. When that happens, the trigger does not fire for that day.
-- For the matching moment in the evening, use [Dusk](/triggers/sun.dusk/).
+- 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
+- 黎明总是发生在日出之前。天文黎明最早，其次是航海黎明，然后是民用黎明，最后是[日出](/triggers/sun.sunrise/)。
+- 晨光的长度随年份和纬度而变化。在极地附近，某些晨光阶段可能在某些天不会出现。发生这种情况时，该触发器当天不会触发。
+- 如需傍晚对应的时刻，请使用[黄昏](/triggers/sun.dusk/)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the next dawn, or temporarily switch to a trigger you can control while you build the rest of the automation.
+此触发器没有可更改的目标实体。要测试它，请等待下一次黎明，或者在构建自动化的其余部分时，暂时切换到您可以控制的触发器。
 
 {% include triggers/more_examples.md %}
 
-### Automation: raise the bedroom blinds at dawn
+### 自动化：黎明时升起卧室百叶窗
 
-When civil dawn breaks, raise the bedroom blinds so the room wakes up with the morning light.
+当民用黎明来临时，升起卧室百叶窗，让房间随晨光苏醒。
 
-- **Trigger**: Dawn
-  - **Twilight type**: Civil
-- **Action**: Open cover
-  - **Target**: Bedroom blinds
+- **触发器**：Dawn
+  - **Twilight type**：Civil
+- **动作**：Open cover
+  - **Target**：Bedroom blinds
 
 {% details "YAML example for raising blinds at dawn" %}
 

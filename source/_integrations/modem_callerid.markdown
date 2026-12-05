@@ -1,31 +1,31 @@
 ---
-description: Instructions on how to integrate the Caller ID sensor into Home Assistant.
+description: 将来电显示（Caller ID）传感器集成到 Home Assistant 的说明。
 ha_release: '0.40'
 ha_domain: modem_callerid
 ---
 
-The **Phone Modem** {% term integration %} uses an available modem for collecting caller ID information. It requires a Hayes AT compatible modem that supports caller ID detection (via AT+VCID=1). Usually any modem that uses a CX93001 will support this.
+**电话调制解调器**（Phone Modem）{% term integration %} 使用可用的调制解调器来收集来电显示信息。它需要一个兼容 Hayes AT 且支持来电显示检测（通过 AT+VCID=1）的调制解调器。通常，任何使用 CX93001 的调制解调器都支持此功能。
 
-When a call is detected, the sensor changes to `ring`. Caller ID information is reported separately and may not yet be available while the sensor is in the `ring` state. Once caller ID information is received, the sensor changes to `callerid`, and the available information is exposed in the `cid_name`, `cid_number`, and `cid_time` attributes. The sensor returns to `idle` once ringing stops.
+当检测到来电时，传感器会变为 `ring`。来电显示信息会单独报告，在传感器处于 `ring` 状态时可能尚未可用。一旦接收到来电显示信息，传感器会变为 `callerid`，可用信息将通过 `cid_name`、`cid_number` 和 `cid_time` 属性公开。铃声停止后，传感器会恢复为 `idle`。
 
-Automations that use the caller's name or number should therefore trigger on the `callerid` state rather than `ring`.
+因此，使用来电者姓名或号码的自动化应在 `callerid` 状态而非 `ring` 状态上触发。
 
-This integration also offers a button to pick up and then hang up the call to properly reject it (via ATA and ATH).
+此集成还提供一个按钮，用于接听然后挂断电话，以正确拒接来电（通过 ATA 和 ATH）。
 
 {% include integrations/config_flow.md %}
 
-## Compatibility
+## 兼容性
 
-Reported models with this integration include that work:
+已报告可与此集成配合使用的型号包括：
 - [StarTech.com USB56KEMH2](https://www.startech.com/en-us/networking-io/usb56kemh2)
 - Zoom USB Modem Model 3095
 
-Devices that did not work:
+无法正常工作的设备：
 - [StarTech.com USB56KEM3](https://www.startech.com/en-us/networking-io/usb56kem3)
 
-## Examples
+## 示例
 
-An example automation:
+一个自动化示例：
 
 ```yaml
 automation:

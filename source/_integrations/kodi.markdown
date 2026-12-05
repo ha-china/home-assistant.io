@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate Kodi into Home Assistant.
+description: 将 Kodi 集成到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: kodi
 ---
 
-The **Kodi** {% term integration %} allows you to control a [Kodi](https://kodi.tv/) multimedia system from Home Assistant.
+**Kodi** {% term integration %} 集成允许您从 Home Assistant 控制 [Kodi](https://kodi.tv/) 多媒体系统。
 
-The preferred way to set up the Kodi platform is through discovery, which requires an enabled [web interface](https://kodi.wiki/view/Web_interface) on your Kodi installation.
+设置 Kodi 平台的首选方式是通过发现功能，这需要在您的 Kodi 安装中启用[网络界面](https://kodi.wiki/view/Web_interface)。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Media player](#configuration)
-- [Notifications](#notifications)
+- [媒体播放器](#configuration)
+- [通知](#notifications)
 
 {% include integrations/config_flow.md %}
 
-If you previously had Kodi configured through {% term "`configuration.yaml`" %}, it's advisable to remove it, and configure from the UI.
-If you do not remove it, your configuration will be imported with the following limitations:
-- Your turn on/off actions will not be imported. This functionality is now available through device triggers.
-- You may have duplicate entities.
-- Kodi must be on when Home Assistant is loading for the first time for the configuration to be imported.
+如果您之前通过 {% term "`configuration.yaml`" %} 配置了 Kodi，建议将其移除，并从用户界面进行配置。
+如果不移除，您的配置将被导入，但存在以下限制：
+- 您的打开/关闭动作将不会被导入。此功能现在可通过设备触发器使用。
+- 可能会出现重复的实体。
+- Home Assistant 首次加载时，Kodi 必须处于开启状态，配置才能被导入。
 
 {% include integrations/actions.md %}
-## Automation examples
+## 自动化示例
 
-### Turning Kodi on/off (media player action)
+### 打开/关闭 Kodi（媒体播放器动作）
 
-You can customize your turn on and off actions through automations. Simply use the relevant Kodi device triggers and your automation will be called to perform the `turn_on` or `turn_off` sequence; see the [Kodi turn on/off samples](#turning-kodi-onoff-examples) section for scripts that can be used.
+您可以通过自动化自定义打开和关闭动作。只需使用相关的 Kodi 设备触发器，您的自动化就会被调用以执行 `turn_on` 或 `turn_off` 序列；请参阅 [Kodi 打开/关闭示例](#turning-kodi-onoff-examples)部分，了解可使用的脚本。
 
-These automations can be configured through the UI (see [device trigger](/triggers/device/) for automations).  If you prefer YAML, you'll need to get the device ID from the UI automation editor. Automations would be of the form:
+这些自动化可以通过用户界面进行配置（参见[设备触发器](/triggers/device/)自动化）。如果您更喜欢 YAML，则需要从用户界面自动化编辑器中获取设备 ID。自动化的形式如下：
 
 ```yaml
 automation:
@@ -54,13 +54,13 @@ automation:
 ```
 
 
-### Turning Kodi on/off examples
+### 打开/关闭 Kodi 示例
 
-The following scripts can be used in automations for turning on/off your Kodi instance; see [Turning on/off](#turning-onoff).  You could also simply use these sequences directly in the automations without creating scripts.
+以下脚本可在自动化中用于打开/关闭您的 Kodi 实例；请参阅[打开/关闭](#turning-onoff)。您也可以直接在自动化中使用这些序列，而无需创建脚本。
 
-#### Turning on Kodi with Wake on LAN
+#### 使用 Wake on LAN 打开 Kodi
 
-With this configuration, when calling `media_player/turn_on` on the Kodi device, a _magic packet_ will be sent to the specified MAC address. To use this action, first you need to configure the [`wake_on_lan`](/integrations/wake_on_lan) integration in Home Assistant, which is achieved simply by adding `wake_on_lan:` to your {% term "`configuration.yaml`" %}.
+使用此配置，当在 Kodi 设备上调用 `media_player/turn_on` 时，将向指定的 MAC 地址发送一个_魔术数据包_。要使用此动作，首先需要在 Home Assistant 中配置 [`wake_on_lan`](/integrations/wake_on_lan) 集成，只需在您的 {% term "`configuration.yaml`" %} 中添加 `wake_on_lan:` 即可。
 
 ```yaml
 script:
@@ -72,11 +72,11 @@ script:
           broadcast_address: 192.168.255.255
 ```
 
-#### Turn off Kodi with API calls
+#### 通过 API 调用关闭 Kodi
 
-Here are the equivalent ways to configure each of the old options to turn off Kodi (`quit`, `hibernate`, `suspend`, `reboot`, or `shutdown`):
+以下是配置旧版关闭 Kodi 各选项（`quit`、`hibernate`、`suspend`、`reboot` 或 `shutdown`）的等效方法：
 
-- **Quit** method
+- **Quit** 方法
 
 ```yaml
 script:
@@ -89,7 +89,7 @@ script:
           method: Application.Quit
 ```
 
-- **Hibernate** method
+- **Hibernate** 方法
 
 ```yaml
 script:
@@ -102,7 +102,7 @@ script:
           method: System.Hibernate
 ```
 
-- **Suspend** method
+- **Suspend** 方法
 
 ```yaml
 script:
@@ -115,7 +115,7 @@ script:
           method: System.Suspend
 ```
 
-- **Reboot** method
+- **Reboot** 方法
 
 ```yaml
 script:
@@ -128,7 +128,7 @@ script:
           method: System.Reboot
 ```
 
-- **Shutdown** method
+- **Shutdown** 方法
 
 ```yaml
 script:
@@ -141,9 +141,9 @@ script:
           method: System.Shutdown
 ```
 
-#### Turn on and off the TV with the Kodi JSON-CEC app
+#### 使用 Kodi JSON-CEC 应用打开和关闭电视
 
-For Kodi devices running 24/7 attached to a CEC capable TV (OSMC / OpenElec and systems alike running in Rasperry Pi's, for example), this configuration enables the optimal way to turn on/off the attached TV from Home Assistant while Kodi is always active and ready:
+对于连接到支持 CEC 的电视并全天候运行的 Kodi 设备（例如在 Raspberry Pi 上运行的 OSMC / OpenElec 及类似系统），此配置实现了从 Home Assistant 打开/关闭所连接电视的最佳方式，同时 Kodi 始终保持活动并就绪：
 
 ```yaml
 script:
@@ -174,12 +174,12 @@ script:
 ```
 
 {% important %}
-This example and the following requires to have the [script.json-cec](https://github.com/joshjowen/script.json-cec) plugin installed on your Kodi player. It'll also expose the endpoints standby, toggle and activate without authentication on your Kodi player. Use this with caution.
+此示例及以下示例需要在您的 Kodi 播放器上安装 [script.json-cec](https://github.com/joshjowen/script.json-cec) 插件。它还会在您的 Kodi 播放器上暴露 standby、toggle 和 activate 端点，且无需身份验证。请谨慎使用。
 {% endimportant %}
 
-### Kodi action samples (media player actions)
+### Kodi 动作示例（媒体播放器动作）
 
-#### Simple script to turn on the PVR in some channel as a time function
+#### 作为时间函数在某个频道打开 PVR 的简单脚本
 
 ```yaml
 script:
@@ -212,7 +212,7 @@ script:
             {% endif %}
 ```
 
-#### Simple script to play a smart playlist
+#### 播放智能播放列表的简单脚本
 
 ```yaml
 script:
@@ -231,7 +231,7 @@ script:
           media_content_id: special://profile/playlists/video/feuerwehrmann_sam.xsp
 ```
 
-### Triggering a Kodi video library update (Kodi action)
+### 触发 Kodi 视频库更新（Kodi 动作）
 
 ```yaml
 script:
@@ -246,11 +246,11 @@ script:
           method: VideoLibrary.Scan
 ```
 
-## Notifications
+## 通知
 
-The `kodi` notifications platform allows you to send messages to your [Kodi](https://kodi.tv/) multimedia system from Home Assistant.
+`kodi` 通知平台允许您从 Home Assistant 向您的 [Kodi](https://kodi.tv/) 多媒体系统发送消息。
 
-To add Kodi to your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要将 Kodi 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -262,34 +262,34 @@ notify:
 
 {% configuration %}
 name:
-  description: Name displayed in the frontend. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 在前端显示的名称。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   type: string
 host:
-  description: The host name or address of the device that is running Kodi.
+  description: 运行 Kodi 的设备的主机名或地址。
   required: true
   type: string
 port:
-  description: The HTTP port number.
+  description: HTTP 端口号。
   required: false
   default: 8080
   type: integer
 proxy_ssl:
-  description: Connect to Kodi with HTTPS. Useful if Kodi is behind an SSL proxy.
+  description: 使用 HTTPS 连接 Kodi。当 Kodi 位于 SSL 代理之后时很有用。
   required: false
   default: "`false`"
   type: boolean
 username:
-  description: The XBMC/Kodi HTTP username.
+  description: XBMC/Kodi HTTP 用户名。
   required: false
   type: string
 password:
-  description: The XBMC/Kodi HTTP password.
+  description: XBMC/Kodi HTTP 密码。
   required: false
   type: string
 {% endconfiguration %}
 
-### Script example
+### 脚本示例
 
 ```yaml
 kodi_notification:
@@ -303,43 +303,43 @@ kodi_notification:
         icon: "warning"
 ```
 
-#### Message variables
+#### 消息变量
 
 {% configuration %}
 title:
-  description: Title that is displayed on the message.
+  description: 显示在消息上的标题。
   required: false
   type: string
 message:
-  description: Message to be displayed.
+  description: 要显示的消息。
   required: true
   type: string
 data:
-  description: Configure message properties
+  description: 配置消息属性
   required: false
   type: map
   keys:
     icon:
-      description: "Kodi comes with 3 default icons: `info`, `warning` and `error`, a URL to an image is also valid."
+      description: "Kodi 自带 3 个默认图标：`info`、`warning` 和 `error`，也可以使用指向图片的 URL。"
       required: false
       default: "`info`"
       type: string
     displaytime:
-      description: Length in milliseconds the message stays on screen.
+      description: 消息在屏幕上停留的时长（毫秒）。
       required: false
       default: "`10000` ms"
       type: integer
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-## Keypress events
+## 按键事件
 
-key presses of keyboards/remotes can be overwritten in Kodi and configured to send an event to Home Assistant, which can then be used in automations to, for instance, turn up/down the volume of a TV/receiver.
+键盘/遥控器的按键可以在 Kodi 中被覆盖，并配置为向 Home Assistant 发送事件，然后可在自动化中使用该事件，例如调高/调低电视/接收器的音量。
 
-A keypress can be overwritten in Kodi by using the [Kodi keymap XML](https://kodi.wiki/view/Keymap) or from within the Kodi GUI using the [Keymap Editor add-on](https://kodi.wiki/view/Add-on:Keymap_Editor).
+可以使用 [Kodi 按键映射 XML](https://kodi.wiki/view/Keymap) 或在 Kodi 图形界面中使用 [Keymap Editor 附加组件](https://kodi.wiki/view/Add-on:Keymap_Editor)来覆盖 Kodi 中的按键。
 
-An example of the Kodi keymap configuration using XML, which will overwrite the volume_up/volume_down buttons and instead send an event to Home Assistant:
+以下是一个使用 XML 的 Kodi 按键映射配置示例，它将覆盖 volume_up/volume_down 按钮，改为向 Home Assistant 发送事件：
 
 ```xml
 <keymap>
@@ -352,14 +352,14 @@ An example of the Kodi keymap configuration using XML, which will overwrite the 
 </keymap>
 ```
 
-The `"KodiLivingroom"` can be set to any value and will be present in the event data as the `"sender"`
-The `"OnKeyPress"` is needed to identify the event in Home Assistant, do not change this.
-The `{"key":"volume_up"}` can contain any JSON which will be present in the event data under the `"data"` key, normally this is used to identify which key was pressed.
+`"KodiLivingroom"` 可以设置为任意值，并将作为 `"sender"` 出现在事件数据中。
+`"OnKeyPress"` 用于在 Home Assistant 中识别事件，请勿更改。
+`{"key":"volume_up"}` 可以包含任意 JSON，它将出现在事件数据的 `"data"` 键下，通常用于识别按下了哪个键。
 
-For possible keyboard key names, see: https://kodi.wiki/view/List_of_keynames
-For other actions, see: https://kodi.wiki/view/Keymap#Keynames
+有关可能的键盘按键名称，请参阅：https://kodi.wiki/view/List_of_keynames
+有关其他动作，请参阅：https://kodi.wiki/view/Keymap#Keynames
 
-For the example above, when the volume up key is pressed, an event in Home Assistant will be fired that looks like this:
+对于上面的示例，当按下音量增大键时，Home Assistant 中将触发如下事件：
 ```yaml
 event_type: kodi_keypress
 data:
@@ -371,7 +371,7 @@ data:
     key: volume_up
 ```
 
-A example of a automation to turn up/down the volume of a receiver using the event:
+使用该事件调高/调低接收器音量的自动化示例：
 
 ```yaml
 alias: Kodi keypress

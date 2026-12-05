@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate Nettigo Air Monitor within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Nettigo Air Monitor 的说明。
 ha_release: 2021.6
 ha_domain: nam
 ---
 
-The **Nettigo Air Monitor** {% term integration %} allows you to read temperature, humidity, pressure, and air quality data from Nettigo Air Monitor devices. [Nettigo Air Monitor](https://air.nettigo.pl/?setlang=en) is a DIY air quality monitoring system with open source firmware, based on an open hardware project.
+**Nettigo Air Monitor** {% term integration %} 集成允许您从 Nettigo Air Monitor 设备读取温度、湿度、气压和空气质量数据。[Nettigo Air Monitor](https://air.nettigo.pl/?setlang=en) 是一个基于开源硬件项目、采用开源固件的 DIY 空气质量监测系统。
 
-## Use cases
+## 使用场景
 
-- Monitor the air quality and particulate matter levels around your home.
-- Get a notification when the air quality is poor.
-- Control your ventilation system or air purifier based on the air quality.
-- Show the temperature, humidity, and pressure measured by your device on your dashboard.
+- 监测您家周围的空气质量和颗粒物浓度。
+- 当空气质量较差时收到通知。
+- 根据空气质量控制您的通风系统或空气净化器。
+- 在仪表盘上显示设备测量的温度、湿度和气压。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported by the integration:
+该集成支持以下设备：
 
-- Nettigo Air Monitor devices running the Nettigo Air Monitor firmware.
-- Devices running the [Sensor.Community firmware](https://github.com/opendata-stuttgart/sensors-software) (formerly Luftdaten), which the Nettigo Air Monitor firmware is based on.
+- 运行 Nettigo Air Monitor 固件的 Nettigo Air Monitor 设备。
+- 运行 [Sensor.Community 固件](https://github.com/opendata-stuttgart/sensors-software)（前身为 Luftdaten）的设备，Nettigo Air Monitor 固件正是基于该固件开发的。
 
-The integration supports the following sensor modules:
+该集成支持以下传感器模块：
 
 - BH1750
 - BME280
@@ -35,91 +35,91 @@ The integration supports the following sensor modules:
 - SHT3X
 - SPS30
 
-## Prerequisites
+## 前提条件
 
-Make sure your device is powered on and connected to the same network as Home Assistant. If you enabled authentication in the web interface of the device, have the username and password ready.
+请确保您的设备已通电，并与 Home Assistant 连接到同一网络。如果您在设备的网页界面中启用了身份验证，请准备好用户名和密码。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of the Nettigo Air Monitor to control."
+    description: "要控制的 Nettigo Air Monitor 的主机名或 IP 地址。"
 Username:
-    description: "The username you set in the web interface of the device. You are only asked for it if the device has authentication enabled."
+    description: "您在设备网页界面中设置的用户名。仅当设备启用了身份验证时才会要求输入。"
 Password:
-    description: "The password you set in the web interface of the device. You are only asked for it if the device has authentication enabled."
+    description: "您在设备网页界面中设置的密码。仅当设备启用了身份验证时才会要求输入。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Nettigo Air Monitor** integration provides the following entities. Entity names start with the name of the sensor module, for example **BME280 temperature**. Only entities for the sensors your device reports are created, so which entities you get depends on the hardware and firmware configuration of your device.
+**Nettigo Air Monitor** 集成提供以下实体。实体名称以传感器模块的名称开头，例如 **BME280 temperature**。系统只会为设备报告的传感器创建实体，因此您获得哪些实体取决于设备的硬件和固件配置。
 
-### Sensors
+### 传感器
 
-- **Temperature**
-  - **Description**: Shows the temperature.
-  - **Available for sensors**: BME280, BMP180, BMP280, DHT22, DS18B20, HECA, SHT3X
-- **Humidity**
-  - **Description**: Shows the relative humidity in %.
-  - **Available for sensors**: BME280, DHT22, HECA, SHT3X
-- **Pressure**
-  - **Description**: Shows the atmospheric pressure.
-  - **Available for sensors**: BME280, BMP180, BMP280
-- **Illuminance**
-  - **Description**: Shows the illuminance in lx.
-  - **Available for sensors**: BH1750
-- **Carbon dioxide**
-  - **Description**: Shows the carbon dioxide concentration in ppm.
-  - **Available for sensors**: MH-Z14A
+- **Temperature（温度）**
+  - **描述**：显示温度。
+  - **可用传感器**：BME280、BMP180、BMP280、DHT22、DS18B20、HECA、SHT3X
+- **Humidity（湿度）**
+  - **描述**：以 % 显示相对湿度。
+  - **可用传感器**：BME280、DHT22、HECA、SHT3X
+- **Pressure（气压）**
+  - **描述**：显示大气压力。
+  - **可用传感器**：BME280、BMP180、BMP280
+- **Illuminance（照度）**
+  - **描述**：以 lx 显示照度。
+  - **可用传感器**：BH1750
+- **Carbon dioxide（二氧化碳）**
+  - **描述**：以 ppm 显示二氧化碳浓度。
+  - **可用传感器**：MH-Z14A
 - **PM1**
-  - **Description**: Shows the concentration of particulate matter smaller than 1 micrometer in µg/m³.
-  - **Available for sensors**: PMSx003, SPS30
+  - **描述**：以 µg/m³ 显示小于 1 微米的颗粒物浓度。
+  - **可用传感器**：PMSx003、SPS30
 - **PM2.5**
-  - **Description**: Shows the concentration of particulate matter smaller than 2.5 micrometers in µg/m³.
-  - **Available for sensors**: PMSx003, SDS011, SPS30
+  - **描述**：以 µg/m³ 显示小于 2.5 微米的颗粒物浓度。
+  - **可用传感器**：PMSx003、SDS011、SPS30
 - **PM4**
-  - **Description**: Shows the concentration of particulate matter smaller than 4 micrometers in µg/m³.
-  - **Available for sensors**: SPS30
+  - **描述**：以 µg/m³ 显示小于 4 微米的颗粒物浓度。
+  - **可用传感器**：SPS30
 - **PM10**
-  - **Description**: Shows the concentration of particulate matter smaller than 10 micrometers in µg/m³.
-  - **Available for sensors**: PMSx003, SDS011, SPS30
-- **Common air quality index**
-  - **Description**: Shows the numeric Common Air Quality Index (CAQI) value.
-  - **Available for sensors**: PMSx003, SDS011, SPS30
-- **Common air quality index level**
-  - **Description**: Shows the Common Air Quality Index level. The possible values are **Very low**, **Low**, **Medium**, **High**, and **Very high**.
-  - **Available for sensors**: PMSx003, SDS011, SPS30
-- **Signal strength**
-  - **Description**: Shows the signal strength of the Wi-Fi connection of the device in dBm.
-  - **Remarks**: Diagnostic entity. Disabled by default.
-- **Uptime**
-  - **Description**: Shows when the device was last started.
-  - **Remarks**: Diagnostic entity. Disabled by default.
+  - **描述**：以 µg/m³ 显示小于 10 微米的颗粒物浓度。
+  - **可用传感器**：PMSx003、SDS011、SPS30
+- **Common air quality index（通用空气质量指数）**
+  - **描述**：显示通用空气质量指数（CAQI）的数值。
+  - **可用传感器**：PMSx003、SDS011、SPS30
+- **Common air quality index level（通用空气质量指数等级）**
+  - **描述**：显示通用空气质量指数等级。可能的值为 **Very low（极低）**、**Low（低）**、**Medium（中）**、**High（高）** 和 **Very high（极高）**。
+  - **可用传感器**：PMSx003、SDS011、SPS30
+- **Signal strength（信号强度）**
+  - **描述**：以 dBm 显示设备 Wi-Fi 连接的信号强度。
+  - **备注**：诊断实体。默认禁用。
+- **Uptime（运行时间）**
+  - **描述**：显示设备上次启动的时间。
+  - **备注**：诊断实体。默认禁用。
 
-### Buttons
+### 按钮
 
-- **Restart**
-  - **Description**: Restarts the device.
+- **Restart（重启）**
+  - **描述**：重启设备。
 
-## Nettigo Air Monitor automation examples
+## Nettigo Air Monitor 自动化示例
 
-The following example shows how to use the integration in Home Assistant automations. It is just a starting point, and you can use it as inspiration to create your own automations.
+以下示例展示了如何在 Home Assistant 自动化中使用该集成。这只是一个起点，您可以以此为灵感创建自己的自动化。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the PM2.5 level is too high
+### 自动化：PM2.5 水平过高时通知
 
-This automation sends a notification to your mobile device when the PM2.5 level exceeds 25 µg/m³. Replace the entity ID in the example with the entity ID of your device's **PM2.5** sensor.
+当 PM2.5 水平超过 25 µg/m³ 时，此自动化会向您的移动设备发送通知。请将示例中的实体 ID 替换为您设备的 **PM2.5** 传感器的实体 ID。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: SDS011 PM2.5 (`sensor.nettigo_air_monitor_sds011_pm2_5`)
-  - **Above**: `25`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Title**: `High PM2.5 level alert`
-  - **Message**: A message with the current PM2.5 level
+- **触发器**：数值状态越过阈值
+  - **实体**：SDS011 PM2.5 (`sensor.nettigo_air_monitor_sds011_pm2_5`)
+  - **高于**：`25`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **标题**：`High PM2.5 level alert`
+  - **消息**：包含当前 PM2.5 水平的消息
 
-{% details "YAML example for notifying when the PM2.5 level is too high" %}
+{% details "PM2.5 水平过高时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -141,87 +141,87 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Nettigo Air Monitor** integration {% term polling polls %} data from the device every 4 minutes. The device is polled over your local network, and no cloud is involved.
+**Nettigo Air Monitor** 集成每 4 分钟从设备{% term polling 轮询 %}一次数据。设备通过您的本地网络进行轮询，不涉及任何云端。
 
-## Known limitations
+## 已知限制
 
-- Entities exist only for the sensor modules the device reports. To add or enable a sensor module, change the firmware configuration of the device. You cannot do this in Home Assistant.
+- 仅为设备报告的传感器模块创建实体。要添加或启用传感器模块，请更改设备的固件配置。您无法在 Home Assistant 中执行此操作。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Can't set up the device" %}
+{% details "无法设置设备" %}
 
-### Symptom: "Failed to connect"
+### 症状：“无法连接”
 
-When you try to set up the integration, Home Assistant shows the message "Failed to connect".
+当您尝试设置该集成时，Home Assistant 显示“无法连接”消息。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the device. The device may be powered off, the host may be wrong, or the device may not be on the same network as Home Assistant.
+Home Assistant 无法访问设备。设备可能已断电，主机地址可能错误，或者设备可能与 Home Assistant 不在同一网络中。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the device is powered on and connected to your Wi-Fi network.
-2. Check that the host name or IP address you entered is correct.
-3. Check that the device and Home Assistant are on the same network.
-4. Try again.
+1. 检查设备是否已通电并连接到您的 Wi-Fi 网络。
+2. 检查您输入的主机名或 IP 地址是否正确。
+3. 检查设备和 Home Assistant 是否在同一网络中。
+4. 重试。
 
-### Symptom: "The device is unsupported."
+### 症状：“设备不受支持。”
 
-When you try to set up the integration, Home Assistant shows the message "The device is unsupported."
+当您尝试设置该集成时，Home Assistant 显示“设备不受支持。”消息。
 
-#### Description
+#### 描述
 
-The firmware of the device does not provide the information the integration needs, such as the MAC address. This can happen with older firmware.
+设备的固件未提供集成所需的信息，例如 MAC 地址。这在较旧的固件上可能会发生。
 
-#### Resolution
+#### 解决方法
 
-1. Update the firmware of the device to the latest version.
-2. Try again.
-
-{% enddetails %}
-
-{% details "Authentication fails" %}
-
-### Symptom: "Invalid authentication"
-
-When you try to set up the integration, Home Assistant shows the message "Invalid authentication". Home Assistant also asks you to reauthenticate when the integration loads or when you press the **Restart** button, and the device no longer accepts the stored username and password, for example after you changed them in the web interface of the device.
-
-#### Description
-
-The username or password does not match the credentials configured in the web interface of the device.
-
-#### Resolution
-
-1. Enter the username and password configured in the web interface of the device.
-2. When Home Assistant asks for reauthentication, follow the prompt in **Settings** > **Devices & services**.
-3. If the reauthentication is unsuccessful, remove the integration entry and set it up again.
+1. 将设备固件更新到最新版本。
+2. 重试。
 
 {% enddetails %}
 
-{% details "The entities are unavailable" %}
+{% details "身份验证失败" %}
 
-### Symptom: The entities of the device become unavailable
+### 症状：“身份验证无效”
 
-The entities of the device show as unavailable, or {% my logs title="**Settings** > **System** > **Logs**" %} contains messages about errors retrieving data from the device.
+当您尝试设置该集成时，Home Assistant 显示“身份验证无效”消息。当集成加载或您按下 **Restart（重启）** 按钮时，如果设备不再接受存储的用户名和密码（例如您在设备网页界面中更改了它们之后），Home Assistant 也会要求您重新进行身份验证。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the device. The device may be powered off, have a Wi-Fi problem, or have received a new IP address.
+用户名或密码与设备网页界面中配置的凭据不匹配。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the device is powered on and connected to your network.
-2. If the IP address of the device changed, select the **Reconfigure** option of the integration entry and enter the new host. Enter the address of the same device. Home Assistant rejects the address of a different Nettigo Air Monitor.
-3. Wait for the next data update. The integration retries automatically every 4 minutes, and the entities become available again when the device responds.
-4. If the problem persists, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), download the {% term diagnostics %} data, and include both in your issue report.
+1. 输入在设备网页界面中配置的用户名和密码。
+2. 当 Home Assistant 要求重新进行身份验证时，按照 **Settings（设置）** > **Devices & services（设备与服务）** 中的提示操作。
+3. 如果重新身份验证不成功，请移除该集成条目并重新设置。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "实体不可用" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：设备的实体变为不可用
+
+设备的实体显示为不可用，或者 {% my logs title="**Settings** > **System** > **Logs**" %} 中包含有关从设备检索数据出错的消息。
+
+#### 描述
+
+Home Assistant 无法访问设备。设备可能已断电、存在 Wi-Fi 问题，或者获得了新的 IP 地址。
+
+#### 解决方法
+
+1. 检查设备是否已通电并连接到您的网络。
+2. 如果设备的 IP 地址发生了变化，请选择该集成条目的 **Reconfigure（重新配置）** 选项并输入新的主机地址。请输入同一设备的地址。Home Assistant 会拒绝其他 Nettigo Air Monitor 设备的地址。
+3. 等待下一次数据更新。集成每 4 分钟自动重试一次，当设备响应时，实体会重新变为可用。
+4. 如果问题仍然存在，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载 {% term diagnostics %} 诊断数据，并将两者一并包含在您的问题报告中。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

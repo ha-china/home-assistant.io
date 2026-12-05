@@ -1,42 +1,42 @@
 ---
-title: "Remove charge schedule"
+title: "移除充电计划"
 action: teslemetry.remove_charge_schedule
 domain: teslemetry
-description: "Removes a charging schedule from the vehicle."
+description: "从车辆中移除充电计划。"
 related_actions:
   - teslemetry.add_charge_schedule
   - teslemetry.remove_precondition_schedule
 ---
 
-The **Teslemetry: Remove charge schedule** action deletes a location-based charging schedule from your Tesla vehicle. You identify the schedule to remove by its schedule ID.
+**Teslemetry: Remove charge schedule**（移除充电计划）动作会从您的 Tesla 车辆中删除一个基于位置的充电计划。您可以通过计划 ID 来指定要移除的计划。
 
-Use it to clean up schedules you no longer need, for example removing a temporary holiday charging schedule once you're back home.
+您可以用它来清理不再需要的计划，例如回家后移除临时的假期充电计划。
 
 {% include actions/ui_header.md %}
 
-To remove a charge schedule from an automation or a script:
+要在自动化或脚本中移除充电计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Teslemetry: Remove charge schedule**.
-6. Select the **Vehicle**.
-7. Enter the **Schedule ID** to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Teslemetry: Remove charge schedule**。
+6. 选择 **Vehicle**。
+7. 输入要移除的 **Schedule ID**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to remove the schedule from.
+  description: 要从中移除计划的车辆。
 Schedule ID:
-  description: The ID of the schedule to remove.
+  description: 要移除的计划 ID。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `teslemetry.remove_charge_schedule`. A basic example looks like this:
+在 YAML 中，此动作引用为 `teslemetry.remove_charge_schedule`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,19 +46,19 @@ action: |
     id: 1
 {% endexample %}
 
-This removes the charging schedule with ID `1`.
+这将移除 ID 为 `1` 的充电计划。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the vehicle to remove the schedule from.
+    要从中移除计划的车辆 ID。
   required: true
   type: string
 id:
   description: >
-    The ID of the schedule to remove.
+    要移除的计划 ID。
   required: true
   type: integer
 {% endoptions_yaml %}

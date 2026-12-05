@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate Lunatone REST API devices with Home Assistant.
+description: 有关如何将 Lunatone REST API 设备与 Home Assistant 集成的说明。
 ha_release: 2025.11
 ha_domain: lunatone
 ---
 
-The **Lunatone** {% term integration %} is used to integrate with the devices of [Lunatone](https://www.lunatone.com) that offer a REST API. This allows you to use lights and sensors in Home Assistant that are connected to the DALI bus via your device.
+**Lunatone** {% term integration %} 用于与提供 REST API 的 [Lunatone](https://www.lunatone.com) 设备进行集成。这使您可以在 Home Assistant 中使用通过您的设备连接到 DALI 总线的灯具和传感器。
 
-## Supported devices
+## 支持的设备
 
-Right now the following devices are supported:
+目前支持以下设备：
 
 - [DALI-2 IoT Gateway](https://www.lunatone.com/produkt/dali-2-iot-gateway/)
 - [DALI-2 IoT4 Gateway](https://www.lunatone.com/produkt/dali-2-iot4-gateway/)
@@ -16,92 +16,91 @@ Right now the following devices are supported:
 - [DALI-2 Display 7''](https://www.lunatone.com/produkt/dali-2-display-7/)
 
 {% important %}
-Home Assistant automatic discovery requires device firmware version 1.17.1 or later. Manual setup is available with device firmware version 1.14.1 or later.
+Home Assistant 自动发现需要设备固件版本 1.17.1 或更高版本。手动设置支持设备固件版本 1.14.1 或更高版本。
 {% endimportant %}
 
-## Prerequisites
+## 前提条件
 
-Before setting up the Lunatone integration, ensure you have:
+在设置 Lunatone 集成之前，请确保您已具备：
 
-1. Your gateway device powered and connected to your network.
-2. The IP address or hostname of your device.
+1. 网关设备已通电并连接到您的网络。
+2. 您设备的 IP 地址或主机名。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-    description: "The URL to your gateway device. For example: `http://10.0.0.131`"
+    description: "您的网关设备的 URL。例如：`http://10.0.0.131`"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体（entity）
 
-The Lunatone integration provides the following entities.
+Lunatone 集成提供以下实体。
 
-#### Binary sensors
+#### 二进制传感器（binary sensor）
 
-- **DALI scan**
-  - **Description**: Shows whether a DALI scan is running.
-  - **Available for devices**: All
+- **DALI 扫描**
+  - **描述**：显示是否正在运行 DALI 扫描。
+  - **可用设备**：全部
 
-#### Lights
+#### 灯（light）
 
-- **Brightness**
-  - **Description**: Control the brightness of the light
-  - **Available for devices**: All
+- **亮度**
+  - **描述**：控制灯的亮度
+  - **可用设备**：全部
 
-- **Color Temperature**
-  - **Description**: Control the color temperature of the light
-  - **Available for devices**: Devices with firmware version 1.17.0 or later
+- **色温**
+  - **描述**：控制灯的色温
+  - **可用设备**：固件版本 1.17.0 或更高版本的设备
 
-- **RGB Color**
-  - **Description**: Control the RGB color of the light
-  - **Available for devices**: Devices with firmware version 1.17.0 or later
+- **RGB 颜色**
+  - **描述**：控制灯的 RGB 颜色
+  - **可用设备**：固件版本 1.17.0 或更高版本的设备
 
-- **RGBW Color**
-  - **Description**: Control the RGBW color of the light
-  - **Available for devices**: Devices with firmware version 1.17.0 or later
+- **RGBW 颜色**
+  - **描述**：控制灯的 RGBW 颜色
+  - **可用设备**：固件版本 1.17.0 或更高版本的设备
 
-#### Sensors
+#### 传感器（sensor）
 
-The following sensor entities are available from your Lunatone gateway and connected DALI devices..
+以下传感器实体可从您的 Lunatone 网关及所连接的 DALI 设备获取。
 
-- **Air quality index**
-  - **Description**: Shows the overall air quality index reported by the connected sensor device.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **空气质量指数**
+  - **描述**：显示所连接传感器设备报告的整体空气质量指数。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **Carbon dioxide**
-  - **Description**: Shows the measured carbon dioxide concentration.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **二氧化碳**
+  - **描述**：显示测得的二氧化碳浓度。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **DALI line status**
-  - **Description**: Shows the status of each DALI line. Possible states: `OK`, `Low bus power`, `Bus power failure`, `Charging`, `Not reachable`.
-  - **Available for devices**: All
+- **DALI 线路状态**
+  - **描述**：显示每条 DALI 线路的状态。可能的状态：`OK`、`Low bus power`、`Bus power failure`、`Charging`、`Not reachable`。
+  - **可用设备**：全部
 
-- **Humidity**
-  - **Description**: Shows the measured relative humidity.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **湿度**
+  - **描述**：显示测得的相对湿度。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **Illuminance**
-  - **Description**: Shows the measured ambient light level.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **照度**
+  - **描述**：显示测得的环境光照水平。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **Pressure**
-  - **Description**: Shows the measured air pressure.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **气压**
+  - **描述**：显示测得的气压。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **Temperature**
-  - **Description**: Shows the measured temperature.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **温度**
+  - **描述**：显示测得的温度。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-- **Volatile organic compounds**
-  - **Description**: Shows the measured level of volatile organic compounds.
-  - **Available for devices**: All but the basic variant of the DALI-2 Display 4''
+- **挥发性有机化合物**
+  - **描述**：显示测得的挥发性有机化合物水平。
+  - **可用设备**：除 DALI-2 Display 4'' 基础版以外的所有设备
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are
-required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

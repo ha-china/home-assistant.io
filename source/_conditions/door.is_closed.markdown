@@ -1,41 +1,41 @@
 ---
-title: "Door is closed"
+title: "门已关闭"
 condition: door.is_closed
 domain: door
-description: "Tests if one or more doors are closed."
+description: "测试一个或多个门是否已关闭。"
 related_conditions:
   - door.is_open
 ---
 
-The **Door is closed** condition passes when one or more targeted doors are currently closed. Use it when an automation should continue only after a door is shut.
+当目标的一个或多个门当前处于关闭状态时，**门已关闭**条件通过。当自动化只应在门关上之后才继续执行时，可以使用它。
 
-This condition is useful for safety checks and routines that depend on a closed door, like starting a robot vacuum only after the patio door is shut or arming the house only after every entry point is closed.
+此条件适用于安全检查和依赖门已关闭的日常流程，例如只有在露台门关上后才启动扫地机器人，或者只有在所有出入口都关闭后才对住宅布防。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Door is closed**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your door is in, like your entryway or hallway. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the door must have stayed closed before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **门已关闭**。
+5. 选择要检查的对象。在 **按目标** 下（参见[目标](#targets)），选择门所在的区域，例如入口或走廊。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入门必须保持关闭多长时间后条件才通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple doors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted door is closed, or **All** to pass only when every targeted door is closed.
+  description: 当目标为多个门时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标门已关闭即通过，或选择 **全部** 表示只有所有目标门都已关闭才通过。
 For at least:
-  description: How long the door must have stayed closed before the condition passes.
+  description: 门必须保持关闭多长时间后条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `door.is_closed`. A basic example looks like this:
+在 YAML 中，此条件写作 `door.is_closed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,20 +44,20 @@ condition: |
     entity_id: binary_sensor.front_door
 {% endexample %}
 
-This passes when `binary_sensor.front_door` is currently closed.
+当 `binary_sensor.front_door` 当前处于关闭状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple doors are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个门时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the door must have stayed closed before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    门必须保持关闭多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,25 +67,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The target must be a contact sensor or cover with the door device class.
-- Garage doors have their own condition. To check whether a garage door is closed, use [Garage door is closed](/conditions/garage_door.is_closed/).
+- 目标必须是带有门设备类别的门磁传感器或卷帘（cover）。
+- 车库门有自己的条件。要检查车库门是否已关闭，请使用[车库门已关闭](/conditions/garage_door.is_closed/)。
 {% include conditions/unavailable_targets.md entities="doors" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: start robot vacuum only after patio door has been closed for 10 minutes
+### 自动化：露台门关闭 10 分钟后才启动扫地机器人
 
-If pets go in and out through the patio door, you may not want the robot vacuum to start while that door is still being used. This automation waits for a scheduled time, then checks that the patio door has been closed for at least 10 minutes before starting the vacuum.
+如果宠物会通过露台门进出，你可能不希望在该门仍在使用时启动扫地机器人。此自动化会等待计划的时间，然后检查露台门是否已关闭至少 10 分钟，之后才启动扫地机器人。
 
-- **Trigger**: Time
-- **Condition**: Door is closed
-  - **Target**: Patio door
-  - **For at least**: 00:10:00
-- **Action**: Start vacuum cleaner
+- **触发器**：时间
+- **条件**：门已关闭
+  - **目标**：露台门
+  - **至少持续**：00:10:00
+- **动作**：启动吸尘器
 
 {% details "YAML example for delaying vacuum cleaning until the patio door is shut" %}
 
@@ -110,16 +110,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm the house at night only when every exterior door is closed
+### 自动化：仅在所有外门都关闭时才在夜间对住宅布防
 
-At bedtime, this automation arms the house only if the front door, back door, and patio door are all closed. That keeps you from arming the house while an entry point is still open.
+在就寝时间，此自动化只有在前门、后门和露台门全部关闭时才对住宅布防。这样可以避免在出入口仍然敞开时对住宅布防。
 
-- **Trigger**: Time
-- **Condition**: Door is closed
-- **Target**: Front door, back door, and patio door
-- **Condition passes if**: All
-- **Action**: Arm alarm away
-  - **Target**: Home alarm
+- **触发器**：时间
+- **条件**：门已关闭
+- **目标**：前门、后门和露台门
+- **条件通过条件**：全部
+- **动作**：外出模式布防警报
+  - **目标**：家庭警报
 
 {% details "YAML example for arming only after all doors are closed" %}
 

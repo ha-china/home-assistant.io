@@ -1,80 +1,80 @@
 ---
-description: Instructions on how to control OSRAM and LEDVANCE RGB lights using an infrared emitter.
+description: 使用红外发射器控制 OSRAM 和 LEDVANCE RGB 灯的说明。
 ha_release: '2026.10'
 ha_domain: osram_infrared
 related:
   - docs: /integrations/infrared/
-    title: Infrared integration
+    title: 红外集成
 ---
 
-The **OSRAM Infrared** {% term integration %} lets you control compatible OSRAM and LEDVANCE RGB lights using an infrared emitter previously configured in Home Assistant.
+**OSRAM Infrared** {% term integration %} 集成允许您使用之前在 Home Assistant 中配置好的红外发射器来控制兼容的 OSRAM 和 LEDVANCE RGB 灯。
 
-You can optionally select an infrared receiver during setup. When the receiver captures a supported command from the physical remote, the integration updates the light entity to reflect the remote's command. For example, pressing the off button on the physical remote updates the light entity to `off` in Home Assistant.
+您可以在设置过程中选择配置一个红外接收器。当接收器捕获到物理遥控器发送的受支持命令时，该集成会更新灯实体（entity）以反映遥控器的命令。例如，按下物理遥控器上的关闭按钮，Home Assistant 中的灯实体将更新为 `off` 状态。
 
-Because infrared is a one-way signal, Home Assistant cannot confirm whether the light received a command. The state shown in Home Assistant reflects the last sent value, not a confirmed reading from the light.
+由于红外是单向信号，Home Assistant 无法确认灯是否收到了命令。Home Assistant 中显示的状态反映的是最后发送的值，而不是从灯确认读取到的状态。
 
-## Supported devices
+## 支持的设备
 
-The integration supports OSRAM and LEDVANCE RGB lights that use the supported infrared remote command set. The supported remote has 24 buttons and includes controls for power, brightness, preset colors and effects and a mode button.
+该集成支持使用受支持红外遥控命令集的 OSRAM 和 LEDVANCE RGB 灯。受支持的遥控器有 24 个按钮，包括电源、亮度、预设颜色和效果的控制按钮，以及一个模式按钮。
 
-![Supported remote](/images/integrations/osram_infrared/supported_remote.png)
+![受支持的遥控器](/images/integrations/osram_infrared/supported_remote.png)
 
-## Prerequisites
+## 前提条件
 
-Before setting up the OSRAM Infrared integration, you need a working infrared emitter already set up in Home Assistant. The emitter must expose an [Infrared](/integrations/infrared/) entity and be positioned so that its infrared LED can reach the light.
+在设置 OSRAM Infrared 集成之前，您需要在 Home Assistant 中已经设置好一个可用的红外发射器。该发射器必须提供一个[红外（Infrared）](/integrations/infrared/)实体，并且其摆放位置需确保其红外 LED 能够照射到灯。
 
-You can optionally set up an infrared receiver. The receiver must also expose an [Infrared](/integrations/infrared/) entity and be positioned so that it can capture commands from the physical remote. A receiver improves state tracking when the physical remote is used, but it is not required to control the light from Home Assistant.
+您可以选择配置一个红外接收器。该接收器也必须提供一个[红外（Infrared）](/integrations/infrared/)实体，并且其摆放位置需确保能够捕获物理遥控器发出的命令。当使用物理遥控器时，接收器可以改善状态跟踪，但从 Home Assistant 控制灯并不需要它。
 
-For example, you can use an ESPHome device with an infrared LED for sending commands and an infrared receiver module for capturing commands from the physical remote.
+例如，您可以使用一个 ESPHome 设备，配备用于发送命令的红外 LED，以及用于捕获物理遥控器命令的红外接收器模块。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Infrared emitter:
-  description: The infrared emitter entity used to send commands to the OSRAM or LEDVANCE light. This must be an entity provided by a hardware integration, such as ESPHome, that has already been set up with an infrared emitter.
+  description: 用于向 OSRAM 或 LEDVANCE 灯发送命令的红外发射器实体。这必须是由硬件集成（如 ESPHome）提供的、且已经设置了红外发射器的实体。
 Infrared receiver:
-  description: The optional infrared receiver entity used to detect supported commands sent by the physical remote. This must be an entity provided by a hardware integration, such as ESPHome, that has already been set up with an infrared receiver.
+  description: 用于检测物理遥控器发送的受支持命令的可选红外接收器实体。这必须是由硬件集成（如 ESPHome）提供的、且已经设置了红外接收器的实体。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Light
+### 灯
 
-The integration creates a light entity with the following functionality:
+该集成会创建一个具有以下功能的灯实体：
 
-- Turn the light on and off.
-- Select a color from the color wheel. The requested color is mapped to the closest supported preset of the physical remote.
-- Select the **Flash**, **Strobe**, or **Smooth** effect.
+- 打开和关闭灯。
+- 从色轮中选择颜色。所请求的颜色会被映射到物理遥控器最接近的受支持预设。
+- 选择 **Flash**、**Strobe** 或 **Smooth** 效果。
 
-## Data updates
+## 数据更新
 
-The integration does not {% term polling poll %} the light. After sending a command, it updates the light entity to reflect the expected result.
+该集成不会{% term polling poll %}灯。发送命令后，它会更新灯实体以反映预期的结果。
 
-If you configure an infrared receiver, the integration also updates the assumed state when the receiver captures a supported command from the physical remote. Signals that do not match the supported OSRAM infrared protocol are ignored.
+如果您配置了红外接收器，当接收器捕获到物理遥控器发送的受支持命令时，该集成也会更新假定状态。与受支持的 OSRAM 红外协议不匹配的信号将被忽略。
 
-## Known limitations
+## 已知限制
 
-- Infrared communication does not provide confirmation that the light received a transmitted command. The reported state can differ from the actual state if a signal is missed.
-- Brightness control is currently not supported.
-- The color wheel maps colors to the discrete presets available on the physical remote. The selected color can therefore differ slightly from the requested color.
-- Commands sent with the physical remote update the Home Assistant state only when an infrared receiver is configured and successfully captures the signal.
+- 红外通信无法确认灯是否收到了发送的命令。如果信号丢失，报告的状态可能与实际状态不同。
+- 目前不支持亮度控制。
+- 色轮会将颜色映射到物理遥控器上可用的离散预设。因此，所选颜色可能与请求的颜色略有不同。
+- 只有在配置了红外接收器并成功捕获信号的情况下，使用物理遥控器发送的命令才会更新 Home Assistant 状态。
 
-## Troubleshooting
+## 故障排除
 
-### The integration cannot be set up
+### 无法设置该集成
 
-Make sure that an infrared emitter entity is already available in Home Assistant. The emitter is required during setup.
+请确保 Home Assistant 中已经存在红外发射器实体。设置过程中需要该发射器。
 
-### The light does not react to commands
+### 灯对命令没有反应
 
-Make sure that the infrared emitter is positioned within range and pointed toward the light. If the emitter is unavailable, verify the hardware integration that provides the infrared entity.
+请确保红外发射器位于有效范围内并朝向灯。如果发射器不可用，请检查提供红外实体的硬件集成。
 
-### Commands from the physical remote do not update the light state
+### 物理遥控器的命令不会更新灯的状态
 
-Make sure that you selected an infrared receiver during setup and that the receiver is positioned so that it can capture signals from the physical remote.
+请确保您在设置过程中选择了红外接收器，并且接收器的摆放位置能够捕获物理遥控器发出的信号。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. 
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

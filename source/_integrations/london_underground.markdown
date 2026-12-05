@@ -1,15 +1,15 @@
 ---
-description: Display the current status of London underground & overground lines within Home Assistant.
+description: 在 Home Assistant 中显示伦敦地铁及地上铁线路的当前状态。
 ha_release: 0.49
 ha_domain: london_underground
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **London Underground** {% term integration %} will display the status of London underground lines, as well as the overground lines and the DLR.
+**London Underground** {% term integration %} 集成将显示伦敦地铁线路的状态，以及地上铁（overground）线路和 DLR。
 
-There 20 possible values that the line can report:
+线路可能报告的状态有 20 种：
 - `Special Service`
 - `Closed`
 - `Suspended`
@@ -32,18 +32,18 @@ There 20 possible values that the line can report:
 - `Information`
 - `No Service`
 
-Each line also has an associated `Description` attribute which describes any issues in free text - this can be helpful for notifying users.
+每条线路还有一个关联的 `Description` 属性，以自由文本描述任何问题——这有助于向用户发送通知。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 line:
-    description: "A list of the lines to be monitored"
+    description: "要监控的线路列表"
 {% endconfiguration_basic %}
 
-### Automation example:
+### 自动化示例：
 
-This automation triggers when the status of the Victoria line changes to something significant, and just before commutes are likely to begin. To avoid spam, it only runs if the commuter is at home in the morning or away from home in the evening.
+此自动化在 Victoria 线的状态变为某个重要状态时触发，并且恰好在通勤时间开始之前。为避免骚扰，它仅在通勤者早上在家或晚上离家时运行。
 
 ```yaml
 alias: Notify Paulus if there are issues on the Victoria line
@@ -105,4 +105,4 @@ actions:
 
 ```
 
-Powered by TfL Open Data [TFL](https://api.tfl.gov.uk/).
+数据由 TfL Open Data [TFL](https://api.tfl.gov.uk/) 提供。

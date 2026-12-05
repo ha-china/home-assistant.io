@@ -1,48 +1,48 @@
 ---
-description: Instructions on how to set up your remotes with Home Assistant.
+description: 关于如何在 Home Assistant 中设置遥控器的说明。
 ha_release: 0.34
 ha_domain: remote
 ---
 
-The **Remote** {% term integration %} manages remote entities and lets you control devices through them.
+**Remote**（遥控器）{% term integration %} 管理遥控器实体（entity），并允许您通过它们控制设备。
 
-- Maintains a state for each of your remotes.
-- Provides actions to turn remotes on or off, toggle them, send commands, learn commands, and delete commands.
+- 为您的每个遥控器维护一个状态（state）。
+- 提供打开或关闭遥控器、切换它们、发送命令、学习命令以及删除命令的动作（action）。
 
 {% include integrations/building_block_integration.md %}
 
-## Remote states
+## 遥控器状态
 
-A remote entity can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+遥控器实体可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储该状态时的形式。如果您编写模板或在 YAML 中编辑自动化（automation），请使用存储的状态。
 
-- **On** (`on`): The remote is turned on.
-- **Off** (`off`): The remote is turned off.
+- **开启**（`on`）：遥控器已打开。
+- **关闭**（`off`）：遥控器已关闭。
 
-In addition, the entity can have the following states:
+此外，该实体还可以具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Remote automation examples
+## 遥控器自动化示例
 
-These examples show common ways to use remote actions in automations. The exact command names and devices depend on your remote integration.
+这些示例展示了在自动化中使用遥控器动作的常见方式。具体的命令名称和设备取决于您的遥控器集成。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a play command after the TV turns on
+### 自动化：电视打开后发送播放命令
 
-When the living room remote turns on, wait briefly and send a play command to the TV.
+当客厅遥控器打开时，稍等片刻，然后向电视发送播放命令。
 
-- **Trigger**: Remote turned on
-  - **Target**: Living room remote
-- **Action**: Send remote command
-  - **Target**: Living room remote
-  - **Device**: television
-  - **Command**: play
+- **触发器**：遥控器已打开
+  - **目标**：客厅遥控器
+- **动作**：发送遥控器命令
+  - **目标**：客厅遥控器
+  - **设备**：television
+  - **命令**：play
 
-{% details "YAML example for sending a play command" %}
+{% details "发送播放命令的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -63,16 +63,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start a saved activity at sunset
+### 自动化：日落时启动已保存的活动
 
-At sunset, start a saved evening activity on a remote that supports activities.
+在日落时，在支持活动的遥控器上启动已保存的晚间活动。
 
-- **Trigger**: Sunset
-- **Action**: Turn on via remote
-  - **Target**: Living room remote
-  - **Activity**: Evening TV
+- **触发器**：日落
+- **动作**：通过遥控器打开
+  - **目标**：客厅遥控器
+  - **活动**：Evening TV
 
-{% details "YAML example for starting an evening activity" %}
+{% details "启动晚间活动的 YAML 示例" %}
 
 {% example %}
 automation: |

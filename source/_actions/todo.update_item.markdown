@@ -1,54 +1,54 @@
 ---
-title: "Update to-do list item"
+title: "更新待办事项列表项"
 action: todo.update_item
 domain: todo
-description: "Updates an existing item on a to-do list."
+description: "更新待办事项列表上的现有项。"
 related_actions:
   - todo.get_items
   - todo.add_item
   - todo.remove_item
 ---
 
-Use this action to update an existing item on a to-do list, for example to rename it, mark it as completed, or change its due date.
+使用此动作更新待办事项列表上的现有项，例如重命名、标记为已完成，或更改截止日期。
 
 {% include actions/ui_header.md %}
 
-To update a to-do list item from an automation or a script:
+要从自动化或脚本中更新待办事项列表项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the to-do list with the item you want to update.
-6. From the actions shown for that target, select **Update to-do list item**.
-7. Set the **Item name or UID** of the item, and the values you want to change.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择包含要更新项的待办事项列表。
+6. 在该目标显示的动作中，选择 **Update to-do list item**。
+7. 设置该项的 **Item name or UID**，以及您想要更改的值。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Item name or UID:
-  description: The name of the item to update. If you have items with the same name, use the item's UID instead. You can find the UID with the [Get to-do list items](/actions/todo.get_items/) action.
+  description: 要更新的项的名称。如果有同名项，请改用该项的 UID。您可以通过[获取待办事项列表项](/actions/todo.get_items/)动作找到 UID。
 Rename item:
-  description: A new name for the item.
+  description: 该项的新名称。
   required: false
 Set status:
-  description: A new status for the item, either not completed or completed.
+  description: 该项的新状态，可以是未完成或已完成。
   required: false
 Due date:
-  description: The date the item is expected to be completed. Only available on to-do lists that support due dates.
+  description: 该项预计完成的日期。仅适用于支持截止日期的待办事项列表。
   required: false
 Due date and time:
-  description: The date and time the item is expected to be completed. Only available on to-do lists that support due dates and times.
+  description: 该项预计完成的日期和时间。仅适用于支持截止日期和时间的待办事项列表。
   required: false
 Description:
-  description: A longer description of the item than the name provides. Only available on to-do lists that support descriptions.
+  description: 比名称更详细的项描述。仅适用于支持描述的待办事项列表。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `todo.update_item`. A basic example looks like this:
+在 YAML 中，此动作写作 `todo.update_item`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,57 +60,57 @@ action: |
     status: completed
 {% endexample %}
 
-This marks the item named Submit income tax return as completed on `todo.personal_tasks`.
+这会将 `todo.personal_tasks` 上名为 Submit income tax return 的项标记为已完成。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 item:
-  description: The name of the item to update. If you have items with the same name, use the item's UID instead. You can find the UID with the `todo.get_items` action.
+  description: 要更新的项的名称。如果有同名项，请改用该项的 UID。您可以通过 `todo.get_items` 动作找到 UID。
   required: true
   type: string
 rename:
-  description: A new name for the item.
+  description: 该项的新名称。
   required: false
   type: string
 status:
-  description: A new status for the item, either needs_action or completed.
+  description: 该项的新状态，可以是 needs_action 或 completed。
   required: false
   type: string
 due_date:
-  description: The date the item is expected to be completed, such as 2024-04-10. Only on to-do lists that support due dates.
+  description: 该项预计完成的日期，例如 2024-04-10。仅适用于支持截止日期的待办事项列表。
   required: false
   type: string
 due_datetime:
-  description: The date and time the item is expected to be completed, such as 2024-04-10 23:00:00. Only on to-do lists that support due dates and times.
+  description: 该项预计完成的日期和时间，例如 2024-04-10 23:00:00。仅适用于支持截止日期和时间的待办事项列表。
   required: false
   type: string
 description:
-  description: A longer description of the item than the name provides. Only on to-do lists that support descriptions.
+  description: 比名称更详细的项描述。仅适用于支持描述的待办事项列表。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Set at least one of the fields you want to change, such as a new name or a new status.
-- You can set either a due date or a due date and time, but not both.
+- 至少设置一个您想要更改的字段，例如新名称或新状态。
+- 您可以设置截止日期或截止日期和时间，但不能同时设置两者。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: mark a daily task as done at the end of the day
+### 自动化：在一天结束时将每日任务标记为已完成
 
-At the end of the day, mark a recurring task on your checklist as completed.
+在一天结束时，将您清单上的循环任务标记为已完成。
 
-- **Trigger**: Time: 23:00
-- **Action**: Update to-do list item
-  - **Target**: Daily checklist
-  - **Item name or UID**: Check the mailbox
-  - **Set status**: completed
+- **触发器**：时间：23:00
+- **动作**：Update to-do list item
+  - **目标**：Daily checklist
+  - **Item name or UID**：Check the mailbox
+  - **Set status**：completed
 
 {% details "Show example YAML" %}
 

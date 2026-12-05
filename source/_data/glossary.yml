@@ -9,826 +9,453 @@
 # - aliases: A list of aliases for the term (optional)
 #
 - term: Action
-  definition: >-
-    An action makes Home Assistant do something, for example, turn on a light,
-    send a notification, or activate a scene. Automations and scripts run a
-    list of actions. A dashboard card can also perform an action when you tap
-    it. This is one of several [dashboard actions](/dashboards/actions/), next
-    to others like opening another dashboard. Events are different: an event
-    tells you that something happened.
-    For more information, refer to [events and
-    actions](/docs/configuration/events/#events-and-actions).
+  definition: 动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。仪表盘卡片也可以在您点击时执行动作。这是多种[仪表盘动作](/dashboards/actions/)之一，其他动作还包括打开另一个仪表盘等。事件则不同：事件告诉您某件事情发生了。更多信息请参阅[事件与动作](/docs/configuration/events/#events-and-actions)。
   aliases:
-    - actions
+  - actions
   link: /docs/automation/action/
-  excerpt: >-
-    An action makes Home Assistant do something, for example, turn on a light,
-    send a notification, or activate a scene. Automations and scripts run a
-    list of actions.
-
+  excerpt: 动作让 Home Assistant 执行某个操作，例如打开灯、发送通知或激活场景。自动化和脚本会运行一系列动作。
 - term: Actor
-  definition: |-
-    An entity that receives a control signal and performs an action in a system.
+  definition: 在系统中接收控制信号并执行动作的实体。
   aliases:
-    - actors
+  - actors
 - term: AI app
-  definition: >-
-    Third-party software that connects to Home Assistant through the Model Context Protocol integration.
-
-    An AI app can use the AI tools that you allow.
+  definition: "通过 Model Context Protocol 集成连接到 Home Assistant 的第三方软件。\nAI 应用可以使用您允许的 AI 工具。"
   aliases:
-    - AI apps
+  - AI apps
   link: /integrations/mcp_server/
 - term: AI tool
-  definition: >-
-    A function that conversation agents and AI apps can use to read information, control entities, or manage Home Assistant.
-
-    AI tools are grouped into sets. Each set provides different functionality. Some sets only work for administrators.
+  definition: "对话代理和 AI 应用可用来读取信息、控制实体或管理 Home Assistant 的功能。\nAI 工具按集合分组。每个集合提供不同的功能。有些集合仅对管理员可用。"
   aliases:
-    - AI tools
+  - AI tools
   link: /integrations/llm/
 - term: App
-  definition: >-
-    Apps, formerly known as add-ons, are additional standalone third-party software packages that can be
-    installed on Home Assistant OS. Most of these applications
-    can be integrated into Home Assistant using integrations. Examples of
-    apps are: an MQTT broker, database service, or a file server.
-  excerpt: >
-    Apps are additional standalone third-party software packages that can be
-    installed on Home Assistant OS.
+  definition: 应用（App），以前称为加载项（add-on），是可以安装在 Home Assistant OS 上的额外独立第三方软件包。这些应用大多可以通过集成接入 Home Assistant。应用的例子有：MQTT
+    代理、数据库服务或文件服务器。
+  excerpt: "应用是可以安装在 Home Assistant OS 上的额外独立第三方软件包。\n"
   aliases:
-    - apps
+  - apps
   link: /getting-started/concepts-terminology/#apps
 - term: Area
-  definition: >-
-    An area in Home Assistant is a [logical grouping](/docs/organizing/) of
-    devices and entities that represents a room or space in your home, such as
-    the living room, kitchen, or garage. Areas let you target a whole group of devices at
-    once, for example, turning off all the lights in the living room. They also
-    give voice assistants the context to understand commands
-    like "turn on the kitchen lights". Areas can be assigned to floors and used
-    in automations, scripts, and dashboard cards like the
-    [Area card](/dashboards/area/).
-  excerpt: >-
-    An area in Home Assistant is a [logical grouping](/docs/organizing/) of
-    devices and entities that represents a room or space in your home, such as
-    the living room, kitchen, or garage.
+  definition: Home Assistant 中的区域是设备和实体的[逻辑分组](/docs/organizing/)，代表您家中的一个房间或空间，例如客厅、厨房或车库。区域让您可以一次性对整组设备进行操作，例如关闭客厅的所有灯。它们还为语音助手提供上下文，以理解诸如“打开厨房的灯”之类的命令。区域可以分配给楼层，并用于自动化、脚本以及仪表盘卡片，例如[区域卡片](/dashboards/area/)。
+  excerpt: Home Assistant 中的区域是设备和实体的[逻辑分组](/docs/organizing/)，代表您家中的一个房间或空间，例如客厅、厨房或车库。
   aliases:
-    - areas
+  - areas
   link: /docs/organizing/areas/
 - term: Assist
-  definition: >-
-    The voice assistant built into Home Assistant.
-    
-    You can use Assist by talking or typing in the Home Assistant web interface and in the Home Assistant Companion app. You can also use it by talking through a voice satellite. You can set up several assistants, each with its own language and conversation agent.
+  definition: "Home Assistant 内置的语音助手。\n您可以通过在 Home Assistant 网页界面和 Home Assistant Companion 应用中说话或输入来使用 Assist。您也可以通过语音卫星设备进行对话来使用它。您可以设置多个助手，每个助手都有自己的语言和对话代理。"
   link: /voice_control/
 - term: Assistant
-  definition: >-
-    A configuration of Assist with its own name, language, and conversation agent.
-
-    An assistant can also use speech-to-text to understand spoken commands and text-to-speech to reply out loud.
+  definition: "Assist 的一种配置，拥有自己的名称、语言和对话代理。\n助手还可以使用语音转文本（speech-to-text）来理解口头命令，并使用文本转语音（text-to-speech）进行语音回复。"
   aliases:
-    - assistants
+  - assistants
 - term: Automation
-  definition: >-
-    Automations connect one or more triggers to one or more actions in a 'when
-    trigger then do action' fashion with additional optional conditions. For
-    example, an automation might connect the trigger 'sunset' to the action
-    'turn the lights on' but only if the condition 'someone is home' is met.
-    Pre-made automations for common use-cases are available via [the blueprints
-    feature](/docs/automation/using_blueprints/).
-  excerpt: >-
-    Automations in Home Assistant allow you to automatically respond to things
-    that happen in and around your home.
+  definition: 自动化以“当触发器发生时执行动作”的方式，将一个或多个触发器连接到一个或多个动作，并带有可选的附加条件。例如，一个自动化可以将触发器“日落”连接到动作“打开灯”，但仅当满足条件“有人在家”时才执行。针对常见用例的预制自动化可通过[蓝图功能](/docs/automation/using_blueprints/)获取。
+  excerpt: Home Assistant 中的自动化功能可让您自动响应家中及周围发生的事情。
   link: /docs/automation/
   aliases:
-    - automations
+  - automations
 - term: Backup
-  definition: >-
-    Home Assistant has built-in functionality to create files containing a copy
-    of your configuration. This can be used to restore your Home Assistant as
-    well as migrate to a new system. The backup feature is available for all
-    [installation types](/installation/#about-installation-types).
+  definition: Home Assistant 内置了创建包含配置副本文件的功能。这可用于恢复您的 Home Assistant 以及迁移到新系统。备份功能适用于所有[安装类型](/installation/#about-installation-types)。
   link: /common-tasks/general/backups/
   aliases:
-    - backups
+  - backups
 - term: Binary sensor
-  definition: >-
-    A binary sensor is an entity that reports one of two mutually exclusive states, on or off. The device class determines how those states are labeled in the UI. For example, open/closed for a door or detected/clear for motion.
+  definition: 二进制传感器是一种报告两个互斥状态（开或关）之一的实体。设备类别决定了这些状态在界面中的标注方式。例如，门显示为打开/关闭，运动显示为检测到/无异常。
   link: /integrations/binary_sensor
   aliases:
-    - binary_sensor
-    - binary_sensors
+  - binary_sensor
+  - binary_sensors
 - term: Blueprint
-  definition: >-
-    A blueprint is a [script](/getting-started/concepts-terminology/#scripts), [automation](/getting-started/concepts-terminology/#automation), or [template](/integrations/template/) entity configuration with certain parts
-    marked as configurable. This allows you to create multiple scripts,
-    automations, or template entities based on the same blueprint, with each having its own
-    configuration-specific settings. Blueprints are shared by the community on
-    the [blueprints
-    exchange](https://community.home-assistant.io/c/53) in
-    the forum.
+  definition: 蓝图是一种[脚本](/getting-started/concepts-terminology/#scripts)、[自动化](/getting-started/concepts-terminology/#automation)或[模板](/integrations/template/)实体配置，其中某些部分被标记为可配置。这使您可以基于同一蓝图创建多个脚本、自动化或模板实体，每个实体都有自己特定的配置设置。蓝图由社区在论坛的[蓝图交流区](https://community.home-assistant.io/c/53)分享。
   link: /docs/blueprint/
   aliases:
-    - blueprints
+  - blueprints
 - term: Button
-  definition: >-
-    A button entity works like a physical push button: you press it to make something happen, such as restarting a device or triggering an automation. A button has no `on` or `off` state, but it remembers when it was last pressed. This lets you see when it was last used and set time-based conditions, such as only running an automation if the button wasn't pressed in the last minute.
+  definition: 按钮实体就像一个物理按钮：按下它可以让某件事发生，例如重启设备或触发自动化。按钮没有 `on` 或 `off` 状态，但它会记住上次被按下的时间。这让你可以查看它上次被使用的时间，并设置基于时间的条件，例如仅在过去一分钟内未按下按钮时才运行自动化。
   link: /integrations/button
   aliases:
-    - buttons
+  - buttons
 - term: Calendar entity
-  definition: >-
-    A calendar entity represents a schedule of events coming from a local or external calendar source.
-    It can be used to trigger automations based on the start or end of an event, react to offsets (like 15 minutes before), or retrieve event details through services.
+  definition: 日历实体表示来自本地或外部日历源的事件日程。它可用于根据事件的开始或结束触发自动化、响应偏移量（例如提前 15 分钟），或通过服务获取事件详情。
   link: /integrations/calendar
   aliases:
-    - calendar
-    - calendars
+  - calendar
+  - calendars
 - term: Category
-  definition: >-
-    A category is an organization tool that allows [grouping](/docs/organizing/) items in a table.
-    Like labels, categories allow grouping irrespective of the items' physical
-    location. For example, on the automations page, you can create the
-    categories “Notifications” or “NFC tags” to view your automations grouped or
-    filtered. Categories are unique for each table. The automations page can
-    have different categories than the scene, scripts, or helpers settings page.
+  definition: 类别是一种组织工具，允许在表格中对项目进行[分组](/docs/organizing/)。与标签类似，类别允许不考虑项目的物理位置进行分组。例如，在自动化页面上，你可以创建“通知”或“NFC 标签”等类别，以分组或筛选的方式查看你的自动化。类别对于每个表格是唯一的。自动化页面的类别可以与场景、脚本或辅助元素设置页面的类别不同。
   aliases:
-    - categories
+  - categories
   link: /docs/organizing/categories/
 - term: Climate
-  definition: >-
-    The Climate entity allows you to control and monitor HVAC (heating,
-    ventilating, and air conditioning) devices and thermostats.
+  definition: 气候（Climate）实体允许你控制和监控 HVAC（供暖、通风和空调）设备以及恒温器。
   link: /integrations/climate
   aliases:
-    - climates
+  - climates
 - term: Cloud-independent
-  definition: >-
-    Home Assistant is cloud-independent, meaning it does not need an internet
-    connection or a vendor cloud account to keep your smart home running.
-    Devices that talk over local protocols such as Zigbee, Z-Wave, Matter,
-    Thread, and ESPHome continue to work even when the internet is down or a
-    manufacturer shuts down its cloud service. Optional cloud features, such as
-    [Home Assistant Link](https://www.nabucasa.com), can be added on top, but
-    the core of your smart home stays on your own hardware.
-  excerpt: >-
-    Cloud-independent means Home Assistant does not need an internet
-    connection or a vendor cloud account to keep your smart home running.
+  definition: Home Assistant 不依赖云端，这意味着它无需互联网连接或厂商云账户即可保持您的智能家居正常运行。使用 Zigbee、Z-Wave、Matter、Thread 和 ESPHome 等本地协议通信的设备，即使在断网或制造商关闭其云服务的情况下也能继续工作。可选的云功能（例如
+    [Home Assistant Link](https://www.nabucasa.com)）可以在其之上添加，但您智能家居的核心仍保留在您自己的硬件上。
+  excerpt: 不依赖云端意味着 Home Assistant 无需互联网连接或厂商云账户即可保持您的智能家居正常运行。
   aliases:
-    - cloud independent
+  - cloud independent
 - term: Commissioning
-  definition: >-
-    In the context of Matter devices, *commissioning* is the process of adding a
-    device to a Matter controller. It is the equivalent of pairing a device in
-    Zigbee or Z-Wave. Commissioning is done by scanning a QR code or entering a
-    code manually. The code is printed on the device or its packaging. The code
-    contains information about the device, such as its type, manufacturer, and
-    serial number. The controller uses this information to identify the device
-    and to download the required information to control the device. For example,
-    the controller downloads the device's capabilities, such as the supported
-    commands and the available attributes. The controller also downloads the
-    device's configuration, such as the device's name and location.
+  definition: 在 Matter 设备的语境中，*调试配网（commissioning）*是将设备添加到 Matter 控制器的过程。它相当于 Zigbee 或 Z-Wave 中的设备配对。调试配网通过扫描二维码或手动输入代码来完成。该代码印在设备或其包装上。代码包含设备的相关信息，例如其类型、制造商和序列号。控制器使用这些信息来识别设备，并下载控制该设备所需的信息。例如，控制器会下载设备的功能，如支持的命令和可用的属性。控制器还会下载设备的配置，例如设备的名称和位置。
   link: /integrations/matter/
   aliases:
-    - commission
-  excerpt: >
-    In the context of Matter devices, *commissioning* is the process of adding a
-    device to a Matter controller. It is the equivalent of pairing a device in
-    Zigbee or Z-Wave.
+  - commission
+  excerpt: "在 Matter 设备的语境中，*调试配网（commissioning）*是将设备添加到 Matter 控制器的过程。它相当于 Zigbee 或 Z-Wave 中的设备配对。\n"
 - term: Component
-  definition: >-
-    Better known as: Integrations. Integrations used to be known as components.
+  definition: 更广为人知的名称是：集成。集成以前被称为组件。
 - term: Condition
-  definition: >-
-    Conditions check whether something is true at that moment, for example,
-    whether a door is closed. You can use them in automations and scripts. If a
-    condition is not met, the actions that come after it in the same sequence do
-    not run. At the top level of an automation or script, this stops the
-    automation or script.
+  definition: 条件用于检查某一时刻某事是否为真，例如门是否已关闭。你可以在自动化和脚本中使用条件。如果条件不满足，则同一序列中位于其后的动作不会运行。在自动化或脚本的顶层，这会停止该自动化或脚本。
   link: /docs/automation/condition/
   aliases:
-    - conditions
+  - conditions
 - term: Configuration file
   aliases:
-    - configuration.yaml
-    - "`configuration.yaml`"
-  definition: >-
-    The configuration.yaml file is the main configuration file for Home Assistant. It lists the integrations to be loaded and their specific configurations. In some cases, the configuration needs to be edited manually directly in the configuration.yaml file. Most integrations can be configured in the UI.
+  - configuration.yaml
+  - '`configuration.yaml`'
+  definition: configuration.yaml 文件是 Home Assistant 的主配置文件。它列出了要加载的集成及其具体配置。在某些情况下，需要直接在 configuration.yaml 文件中手动编辑配置。大多数集成可以在
+    UI 中进行配置。
   link: /docs/configuration/
 - term: Conversation agent
-  definition: >-
-    Software that Home Assistant uses to understand a request and decide what to do. Home Assistant has a built-in conversation agent. Integrations can add others, including ones that use AI. Conversation agents that use AI can also use AI tools. Each assistant uses a conversation agent.
+  definition: Home Assistant 用来理解请求并决定做什么的软件。Home Assistant 内置了一个对话代理。集成可以添加其他对话代理，包括使用 AI 的对话代理。使用 AI 的对话代理还可以使用
+    AI 工具。每个助手都使用一个对话代理。
   aliases:
-    - conversation agents
+  - conversation agents
   link: /integrations/conversation/
 - term: Cover
-  definition: >-
-    Covers are devices such as blinds, garage doors, etc that can be opened and
-    closed and optionally set to a specific position.
+  definition: 卷帘（Cover）是指百叶窗、车库门等可以打开和关闭、并可选择设置到特定位置的设备。
   link: /integrations/cover
   aliases:
-    - covers
+  - covers
 - term: Custom integration
-  definition: >-
-    A custom integration is an integration that has been created by someone from the Home Assistant community and has been published for others to use at their own risk. You can install custom integrations from the Marketplace. Custom integrations are not supported by the Home Assistant project. They are not reviewed or tested by the Home Assistant development team and thus may negatively impact the stability of your Home Assistant instance. An example of a custom integration is the [Spook](https://spook.boo/) integration.
+  definition: 自定义集成（Custom integration）是由 Home Assistant 社区成员创建并发布供他人自行承担风险使用的集成。你可以从 Marketplace 安装自定义集成。自定义集成不受
+    Home Assistant 项目支持。它们未经 Home Assistant 开发团队审核或测试，因此可能会对你的 Home Assistant 实例的稳定性产生负面影响。自定义集成的一个例子是 [Spook](https://spook.boo/)
+    集成。
   aliases:
-    - custom integrations
+  - custom integrations
   link: /integrations/marketplace/
 - term: Customize
-  definition: >-
-    Customization allows you to overwrite the default parameters of your devices
-    in the configuration.
+  definition: 自定义（Customization）允许你在配置中覆盖设备的默认参数。
 - term: Device
-  definition: |-
-    A device is a model representing a physical or logical unit that contains
-    entities. **Example for a device as a physical unit** A smart plug named
-    'Coffee machine' which provides 2 entities: a `switch` entity to turn power
-    on or off ('Coffee machine power switch') and a `sensor` entity for power
-    monitoring ('Coffee machine power sensor'). **Example for a device as a
-    logical unit** An ecobee thermostat with 4 room sensors. This thermostat is
-    seen as 5 devices in Home Assistant: 1 device for the thermostat with 4
-    sensors, and 1 device for each room sensor. Each device can be in a
-    different area and may have more than one input or output within that area.
-    Devices have properties such as ID, manufacturer, name, model, hardware
-    version, firmware version, connections, etc.
-  excerpt: >
-    A device is a model representing a physical or logical unit that contains
-    entities.
+  definition: 设备（Device）是一个模型，表示包含实体的物理或逻辑单元。**作为物理单元的设备示例** 一个名为“咖啡机”的智能插座，提供 2 个实体：一个用于开关电源的 `switch` 实体（“咖啡机电源开关”）和一个用于电量监测的
+    `sensor` 实体（“咖啡机功率传感器”）。**作为逻辑单元的设备示例** 一个带有 4 个房间传感器的 ecobee 温控器。在 Home Assistant 中，该温控器被视为 5 个设备：1 个温控器设备（含
+    4 个传感器），以及每个房间传感器各 1 个设备。每个设备可以位于不同的区域，并且在该区域内可能有多个输入或输出。设备具有诸如 ID、制造商、名称、型号、硬件版本、固件版本、连接方式等属性。
+  excerpt: "设备是一种模型，表示包含实体的物理或逻辑单元。\n"
   aliases:
-    - devices
+  - devices
 - term: Device tracker
-  definition: >-
-    Device trackers are used to track the presence, or location, of a device.
+  definition: 设备跟踪器用于跟踪设备的存在状态或位置。
   link: /integrations/device_tracker
 - term: Diagnostics
-  definition: >-
-    The diagnostics integration provides a way to download diagnostic data from a device or integration for sharing in issue reports. Sharing diagnostics data when reporting an issue allows developers to diagnose and
-    fix your reported problem quicker.
+  definition: 诊断集成提供了一种从设备或集成下载诊断数据的方式，以便在问题报告中共享。在报告问题时共享诊断数据可以让开发者更快地诊断并修复您报告的问题。
   link: /integrations/diagnostics
 - term: Discovery
-  definition: >
-    Discovery is the automatic setup of zeroconf/mDNS and uPnP devices after
-    they are discovered.
+  definition: "发现是指在发现 zeroconf/mDNS 和 uPnP 设备后自动进行设置。\n"
 - term: Domain
-  definition: >-
-    Each integration in Home Assistant has a unique identifier: a domain. All of
-    the entities and actions available in Home Assistant are provided by
-    integrations and thus belong to such a domain. The first part of the entity
-    or action, before the `.` shows the domain they belong to. For example
-    `light.kitchen` is an entity in the `light` domain from the [light
-    integration](/integrations/light), while `hue.activate_scene` is the
-    `activate_scene` action for the `hue` domain which belongs to the [Hue
-    integration](/integrations/hue).
-  excerpt: >
-    Each integration in Home Assistant has a unique identifier: The domain. It
-    is often shown as the first part (before the dot) of entity IDs.
+  definition: Home Assistant 中的每个集成都有一个唯一标识符：域名（domain）。Home Assistant 中所有可用的实体和动作都由集成提供，因此都属于某个域名。实体或动作的第一部分（`.`
+    之前）显示它们所属的域名。例如 `light.kitchen` 是 [light 集成](/integrations/light) 的 `light` 域名下的一个实体，而 `hue.activate_scene`
+    是 `hue` 域名下的 `activate_scene` 动作，该域名属于 [Hue 集成](/integrations/hue)。
+  excerpt: "Home Assistant 中的每个集成都有一个唯一标识符：域名（domain）。它通常显示为实体 ID 的第一部分（点号之前）。\n"
   aliases:
-    - domains
+  - domains
 - term: Entity
-  definition: |-
-    An entity represents a sensor, actor, or function in Home Assistant.
-    Entities are used to monitor physical properties or to control other
-    entities. An entity is usually part of a device or a service. Entities have
-    states. **Example for entities as part of a device** A combined temperature
-    and humidity sensor device provides two sensor entities. One for temperature
-    (such as `sensor.temperature` with state `21.0` and unit `°C`) and one for
-    humidity (such as `sensor.humidity` with state `65.4` and unit `%`). **Example
-    for entities as part of a service** A weather service that provides 3
-    entities: wind speed, air pressure, and ozon level. **Example of an entity
-    used for control** A fan that is turned on when the temperature exceeds
-    30&nbsp;°C. There are standardized types of entities for common integrations
-    such as light, switch, camera, sensor, fan, or vacuum. Some entities are not
-    part of a device or service. Examples of standalone entities are automation,
-    script, scene entities, and helper entities (such as input helpers). Most
-    properties of entities are related to the state. Entities have optional
-    attributes such as friendly name, unit of measurement, and an icon or
-    picture that can be displayed in the frontend.
+  definition: "实体表示 Home Assistant 中的传感器、执行器或功能。\n实体用于监测物理属性或控制其他\n实体。实体通常是设备或服务的一部分。实体具有\n状态。**作为设备一部分的实体示例** 一个温湿度一体的传感器设备提供两个传感器实体。一个用于温度\n\
+    （例如 `sensor.temperature`，状态为 `21.0`，单位为 `°C`），另一个用于湿度\n（例如 `sensor.humidity`，状态为 `65.4`，单位为 `%`）。**作为服务一部分的实体示例**\
+    \ 一个天气服务提供 3\n个实体：风速、气压和臭氧水平。**用于控制的实体示例** 一个在温度超过\n30&nbsp;°C 时开启的风扇。对于常见集成（如灯、开关、摄像头、传感器、风扇或吸尘器），有标准化的实体类型。有些实体不属于设备或服务。独立实体的示例包括自动化、\n\
+    脚本、场景实体和辅助元素实体（如输入辅助元素）。实体的多数\n属性与状态相关。实体具有可选\n属性，例如友好名称、测量单位，以及可在前端显示的图标或图片。"
   link: /docs/configuration/entities_domains/
-  excerpt: >
-    An entity represents a sensor, actor, or function in Home Assistant.
-    Entities are used to monitor physical properties or to control other
-    entities. An entity is usually part of a device or a service.
+  excerpt: "实体表示 Home Assistant 中的传感器、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是设备或服务的一部分。\n"
   aliases:
-    - entities
+  - entities
 - term: Event
-  definition: >-
-    Every time something happens in Home Assistant, an event is fired. Different types of events are fired when, for example, an entity's state changes, an action such as `light.turn_on` is performed, or Home Assistant starts. All entities produce state change events. Every time the state or the attributes of an entity change, a state change event is produced. Events can be used to trigger automations. For example, you can trigger an automation to turn on a speaker in a room when a light in that room turns on.
+  definition: 每当 Home Assistant 中发生某些事情时，就会触发一个事件。例如，当实体的状态发生变化、执行诸如 `light.turn_on` 之类的动作，或 Home Assistant 启动时，都会触发不同类型的事件。所有实体都会产生状态变化事件。每当实体的状态或属性发生变化时，就会产生一个状态变化事件。事件可用于触发自动化。例如，当某个房间中的灯打开时，你可以触发自动化来打开该房间的扬声器。
   link: /docs/configuration/events/
   aliases:
-    - events
+  - events
 - term: Event entity
-  definition: >-
-    An event entity represents a momentary occurrence without a lasting state,
-    for example, when you press a doorbell or a button on a remote control.
-    Instead of a state such as on or off, the event entity keeps track of when
-    the last event was detected and its event type, such as a single press or a
-    long press.
+  definition: 事件实体表示一个没有持续状态的瞬时发生的事件，例如，当你按下门铃或遥控器上的按钮时。事件实体不保存诸如开或关之类的状态，而是记录最后一次检测到事件的时间及其事件类型，例如单击或长按。
   link: /integrations/event/
 - term: Floor
-  definition: >-
-    A floor in Home Assistant is a [logical grouping](/docs/organizing/) of areas that are meant to
-    match the physical floors in your home. Devices & entities are not assigned
-    to floors but to areas. A floor has properties such as: Floor ID, name,
-    aliases (for use in assistants), an icon, and a floor level. Some of these
-    properties are optional. The level number can be negative to reflect floors
-    below the basement. Floors can be used in automations and scripts as a
-    target for actions. For example, to turn off all the lights on the
-    downstairs floor when you go to bed.
-  excerpt: >-
-    A floor in Home Assistant is a [logical grouping](/docs/organizing/) of areas that are meant to
-    match the physical floors in your home. Devices & entities are not assigned
-    to floors but to areas. Floors can be used in automations and scripts as a
-    target for actions. For example, to turn off all the lights on the
-    downstairs floor when you go to bed.
+  definition: Home Assistant 中的楼层是对区域的[逻辑分组](/docs/organizing/)，用于对应你家中的实际楼层。设备与实体不分配给楼层，而是分配给区域。楼层具有以下属性：楼层 ID、名称、别名（供语音助手使用）、图标和楼层级别。其中一些属性是可选的。级别编号可以为负数，以表示地下室以下的楼层。楼层可以在自动化和脚本中用作动作的目标。例如，在你上床睡觉时关闭楼下所有灯。
+  excerpt: Home Assistant 中的楼层是对区域的[逻辑分组](/docs/organizing/)，用于对应你家中的实际楼层。设备与实体不分配给楼层，而是分配给区域。楼层可以在自动化和脚本中用作动作的目标。例如，在你上床睡觉时关闭楼下所有灯。
   aliases:
-    - floors
+  - floors
   link: /docs/organizing/floors/
 - term: Frontend
-  definition: >-
-    The frontend is a necessary component for the UI, it is also where you can
-    define your themes.
+  definition: 前端是用户界面的必要组件，也是你定义主题的地方。
   link: /integrations/frontend/
 - term: Group
-  definition: >-
-    Groups are a way to organize your entities into a single unit.
+  definition: 分组是将你的实体组织成单一单元的一种方式。
   link: /integrations/group/
   aliases:
-    - groups
+  - groups
 - term: Helper
-  definition: >-
-    A helper is a virtual entity you create inside Home Assistant. It is not backed by a physical device. Helpers store values, track state, or do calculations that your automations and dashboards need. Some helpers include toggles, number sliders, dropdown lists, text fields, date/time pickers, counters, timers, and schedules. Other helpers derive their value from other entities. For example, computing a minimum or maximum, tracking a trend, measuring utility consumption, or applying a filter. Depending on the type, you can create a helper in **Settings** > **Devices & services** > **Helpers** or with a YAML configuration. Helpers appear as regular entities and can be used in automations, conditions, dashboards, and templates.
-  excerpt: >-
-    A helper is a virtual entity you create inside Home Assistant. It is not backed by a physical device. Helpers store values, track state, or do calculations that your automations and dashboards need.
+  definition: 辅助元素是你在 Home Assistant 中创建的虚拟实体。它不由物理设备支持。辅助元素存储数值、跟踪状态，或执行你的自动化和仪表盘所需的计算。一些辅助元素包括开关、数字滑块、下拉列表、文本字段、日期/时间选择器、计数器、计时器和日程。其他辅助元素的值来自其他实体。例如，计算最小值或最大值、跟踪趋势、测量公用事业消耗，或应用过滤器。根据类型，你可以在
+    **设置** > **设备与服务** > **辅助元素** 中创建辅助元素，或通过 YAML 配置创建。辅助元素显示为普通实体，可用于自动化、条件、仪表盘和模板。
+  excerpt: 辅助元素是你在 Home Assistant 中创建的虚拟实体。它不由物理设备支持。辅助元素存储数值、跟踪状态，或执行你的自动化和仪表盘所需的计算。
   aliases:
-    - helpers
+  - helpers
   link: /docs/configuration/helpers/
 - term: HASS
-  definition: >-
-    HASS is an abbreviation for Home Assistant that was commonly used in the past.
-    This abbreviation is no longer actively used. It is recommended to use the full
-    name "Home Assistant" instead of abbreviations.
+  definition: HASS 是 Home Assistant 过去常用的缩写。该缩写现已不再被积极使用。建议使用全称 "Home Assistant" 而非缩写。
 - term: HassOS
-  definition: >-
-    Another name for Home Assistant Operating System
+  definition: Home Assistant Operating System 的另一个名称
   link: /hassio/installation/
 - term: Home Assistant Companion app
-  definition: >-
-    The official Home Assistant app for Android and Apple devices. On phones, tablets, and Macs, it shows your Home Assistant interface, like a browser does. It can also share data from your device's sensors with Home Assistant and receive notifications. The Home Assistant Companion app also works on smartwatches and in cars, with Android Auto, Android Automotive OS, or Apple CarPlay.
+  definition: 适用于 Android 和 Apple 设备的官方 Home Assistant 应用。在手机、平板电脑和 Mac 上，它像浏览器一样显示你的 Home Assistant 界面。它还可以将设备传感器的数据共享给
+    Home Assistant，并接收通知。Home Assistant Companion 应用还可在智能手表和汽车上使用，支持 Android Auto、Android Automotive OS 或 Apple
+    CarPlay。
   aliases:
-    - Companion app
-    - Companion apps
+  - Companion app
+  - Companion apps
   link: https://companion.home-assistant.io/
 - term: Home Assistant Container
-  definition: >-
-    Home Assistant Container is a standalone container-based installation of
-    Home Assistant Core. Any [OCI](https://opencontainers.org/) compatible
-    runtime can be used, but the documentation focus is on Docker.
+  definition: Home Assistant Container 是 Home Assistant Core 的独立基于容器的安装方式。可以使用任何 [OCI](https://opencontainers.org/)
+    兼容的运行时，但文档主要关注 Docker。
   link: /installation/#about-installation-types
 - term: Home Assistant Core
-  definition: >-
-    Home Assistant Core is the Python program at the heart of Home Assistant. It
-    is part of all installation types. It can be installed standalone (without Home Assistant
-    Supervisor) as a container using Docker (this is typically referred to as the Home Assistant
-    Container installation type). For development, Core can also be run using a Virtual
-    Environment (previously referred as the Home Assistant Core installation type.
-    For production setup, the [Home Assistant Core installation type is deprecated](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/).
-  excerpt: >-
-    Home Assistant Core is the Python program at the heart of Home Assistant. It
-    is part of all installation types. It can be installed standalone (without Home Assistant
-    Supervisor) as a container using Docker (this is typically referred to as the Home Assistant
-    Container installation type). For development, Core can also be run using a Virtual
-    Environment (previously referred as the Home Assistant Core installation type).
-    For production setup, the Home Assistant Core installation type is deprecated.
+  definition: Home Assistant Core 是 Home Assistant 核心的 Python 程序。它是所有安装类型的一部分。它可以独立安装（无需 Home Assistant Supervisor），使用
+    Docker 作为容器运行（这通常被称为 Home Assistant Container 安装类型）。在开发时，Core 也可以在虚拟环境中运行（以前称为 Home Assistant Core 安装类型）。对于生产环境部署，[Home
+    Assistant Core 安装类型已被弃用](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)。
+  excerpt: Home Assistant Core 是 Home Assistant 核心的 Python 程序。它是所有安装类型的一部分。它可以独立安装（无需 Home Assistant Supervisor），使用
+    Docker 作为容器运行（这通常被称为 Home Assistant Container 安装类型）。在开发时，Core 也可以在虚拟环境中运行（以前称为 Home Assistant Core 安装类型）。对于生产环境部署，Home
+    Assistant Core 安装类型已被弃用。
 - term: Home Assistant Supervised
-  definition: >-
-    The Home Assistant Supervised installation type is a full UI managed home automation ecosystem
-    that runs the Home Assistant Core program, the Home Assistant Supervisor and
-    apps. It comes pre-installed on Home Assistant OS, but can be installed
-    standalone on Debian Linux systems. It leverages Docker, which is managed by
-    the Home Assistant Supervisor. The
-    [Home Assistant Supervised installation type is deprecated](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/).
-  excerpt: >-
-    The Home Assistant Supervised installation type is a full UI managed home automation ecosystem
-    that runs the Home Assistant Core program, the Home Assistant Supervisor and
-    apps. It comes pre-installed on Home Assistant OS, but can be installed
-    standalone on Debian Linux systems. It leverages Docker, which is managed by
-    the Home Assistant Supervisor. The Home Assistant Supervised installation type is deprecated.
+  definition: Home Assistant Supervised 安装类型是一个由完整 UI 管理的家居自动化生态系统，它运行 Home Assistant Core 程序、Home Assistant Supervisor
+    和应用。它预装在 Home Assistant OS 上，但也可以独立安装在 Debian Linux 系统上。它使用 Docker，由 Home Assistant Supervisor 管理。[Home Assistant
+    Supervised 安装类型已被弃用](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)。
+  excerpt: Home Assistant Supervised 安装类型是一个由完整 UI 管理的家居自动化生态系统，它运行 Home Assistant Core 程序、Home Assistant Supervisor
+    和应用。它预装在 Home Assistant OS 上，但也可以独立安装在 Debian Linux 系统上。它使用 Docker，由 Home Assistant Supervisor 管理。Home Assistant
+    Supervised 安装类型已被弃用。
 - term: Home Assistant Supervisor
-  definition: >-
-    The Home Assistant Supervisor is a program that manages a Home Assistant
-    installation, taking care of installing and updating Home Assistant,
-    apps, itself, and, if used, updating the Home Assistant Operating System.
+  definition: Home Assistant Supervisor 是一个管理 Home Assistant 安装的程序，负责安装和更新 Home Assistant、应用程序、其自身，以及（如果使用的话）更新
+    Home Assistant 操作系统。
 - term: Home Assistant Operating System
-  definition: >-
-    Home Assistant OS, the Home Assistant Operating System, is an embedded,
-    minimalistic, operating system designed to run the Home Assistant ecosystem
-    on single board computers (like the Raspberry Pi) or Virtual Machines. It
-    includes Home Assistant Core, the Home Assistant Supervisor, and supports
-    apps. Home Assistant Supervisor keeps it up to date, removing the need
-    for you to manage an operating system. Home Assistant Operating System is
-    the recommended installation type for most users.
+  definition: Home Assistant OS，即 Home Assistant 操作系统，是一个嵌入式、精简的操作系统，旨在单板计算机（如 Raspberry Pi）或虚拟机上运行 Home Assistant
+    生态系统。它包含 Home Assistant Core 和 Home Assistant Supervisor，并支持应用程序。Home Assistant Supervisor 会使其保持最新，让您无需自行管理操作系统。对于大多数用户来说，Home
+    Assistant 操作系统是推荐的安装类型。
 - term: Host
-  definition: >-
-    A device that can communicate with other devices on a network. During setup
-    and configuration, an input requesting a **Host** typically refers to a
-    device's network address so that Home Assistant can attempt to connect to
-    it. This may be in the form of a hostname, URL, IP address or some other
-    type of network identifier. If you do not know the hostname or IP address of
-    a device, you can find it in your router's webinterface. For example, if
-    your device is connected wirelessly, somewhere there is a page listing all
-    the devices that are connected to your network. It depends on your router,
-    where exactly this page is. It could be under **Network** > **Wireless**.
-  excerpt: >-
-    A device that participates in your network. If asked for the host, enter
-    either the device's IP address or host name. If you don't know those, check
-    the list of hosts in your router.
+  definition: 一种可以在网络上与其他设备通信的设备。在设置和配置过程中，要求输入 **Host**（主机）的输入项通常指设备的网络地址，以便 Home Assistant 可以尝试连接到它。它可以是主机名、URL、IP
+    地址或其他类型的网络标识符。如果您不知道设备的主机名或 IP 地址，可以在路由器的网页界面中找到。例如，如果您的设备通过无线方式连接，路由器中会有一个页面列出所有连接到您网络的设备。该页面的具体位置取决于您的路由器，可能在
+    **Network**（网络）> **Wireless**（无线）下。
+  excerpt: 一种参与您网络的设备。如果要求输入主机，请输入设备的 IP 地址或主机名。如果您不知道这些信息，请查看路由器中的主机列表。
   link: https://en.wikipedia.org/wiki/Host_(network)
   aliases:
-    - hosts
+  - hosts
 - term: Image
-  definition: >-
-    The Image integration allows other integrations to display a static image.
+  definition: 图像集成允许其他集成显示静态图像。
   link: /integrations/image
   aliases:
-    - images
+  - images
 - term: Integration
-  definition: >-
-    Integrations connect and integrate Home Assistant with devices, services,
-    and more. They contain all the logic to handle vendor- and device-specific
-    implementations, such as authentication or specific protocols. The
-    integration brings such device-specific elements into Home Assistant in a
-    standardized way. For example, the [Hue](/integrations/hue) integration
-    integrates the Philips Hue bridge and its connected bulbs into Home
-    Assistant, making them available as Home Assistant light entities you can
-    control.
-  excerpt: >
-    Integrations connect and integrate Home Assistant with your devices,
-    services, and more.
+  definition: 集成将 Home Assistant 与设备、服务等连接和整合起来。它们包含处理厂商和设备特定实现的全部逻辑，例如身份验证或特定协议。集成以标准化的方式将这些设备特定的元素引入 Home Assistant。例如，[Hue](/integrations/hue)
+    集成将 Philips Hue 桥接器及其连接的灯泡整合到 Home Assistant 中，使它们成为你可以控制的 Home Assistant 灯光实体。
+  excerpt: "集成将 Home Assistant 与你的设备、服务等连接和整合起来。\n"
   link: /getting-started/concepts-terminology/#integrations
   aliases:
-    - integrations
+  - integrations
 - term: Intent
-  definition: >-
-    Intent is a term used with voice assistants. The intent is what Home
-    Assistant thinks you want it to do when it extracts a command from your
-    voice or text utterance. Currently, the following intents are supported out
-    of the box: HassTurnOn, HassTurnOff, HassGetState, and HassLightSet. These
-    intents allow you to turn things on or off, inquire about a state, or change
-    the brightness or color of a light.
-  excerpt: >
-    Intent is a term used with voice assistants. The intent is what Home
-    Assistant thinks you want it to do when it extracts a command from your
-    voice or text utterance.
+  definition: 意图（Intent）是与语音助手一起使用的术语。意图是 Home Assistant 从你的语音或文本话语中提取命令后，认为你想要它执行的操作。目前，开箱即支持以下意图：HassTurnOn、HassTurnOff、HassGetState
+    和 HassLightSet。这些意图允许你打开或关闭设备、查询状态，或更改灯光的亮度和颜色。
+  excerpt: "意图（Intent）是与语音助手一起使用的术语。当 Home Assistant 从您的语音或文本话语中提取命令时，意图就是它认为您想要它执行的操作。\n"
   link: https://contributors.home-assistant.io/core/internals/built-in-intents/
   aliases:
-    - Intents
+  - Intents
 - term: Label
-  definition: >-
-    Labels in Home Assistant allow [grouping](/docs/organizing/) elements irrespective of their
-    physical location or type. Labels can be assigned to areas, devices,
-    entities, automations, scenes, scripts, and helpers. Labels can be used in
-    automations and scripts as a target for actions. Labels can
-    also be used to filter data. For example, you can filter the list of devices
-    to show only devices with the label `heavy energy usage` or turn these
-    devices off when there is not a lot of solar energy available.
-  excerpt: >-
-    Labels in Home Assistant allow [grouping](/docs/organizing/) elements irrespective of their
-    physical location or type. Labels can be assigned to areas, devices,
-    entities, automations, scenes, scripts, and helpers. Labels can be used in
-    automations and scripts as a target for actions. Labels can
-    also be used to filter data.
+  definition: Home Assistant 中的标签允许[分组](/docs/organizing/)元素，而不受其物理位置或类型的限制。标签可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。标签可以在自动化和脚本中用作动作的目标。标签还可用于过滤数据。例如，您可以过滤设备列表，仅显示带有
+    `heavy energy usage` 标签的设备，或者在太阳能不足时关闭这些设备。
+  excerpt: Home Assistant 中的标签允许[分组](/docs/organizing/)元素，而不受其物理位置或类型的限制。标签可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。标签可以在自动化和脚本中用作动作的目标。标签还可用于过滤数据。
   aliases:
-    - labels
+  - labels
   link: /docs/organizing/labels/
 - term: Lovelace
-  definition: >-
-    Lovelace is the original code name of the UI that is now known as [Home
-    Assistant dashboards](/dashboards).
+  definition: Lovelace 是现在被称为 [Home Assistant 仪表盘](/dashboards)的用户界面的原始代号。
 - term: Light
-  definition: >-
-    A light has a brightness you can control, and optionally color temperature
-    or RGB color control.
+  definition: 灯具有可控制的亮度，还可以选择支持色温或 RGB 颜色控制。
   link: /integrations/light
   aliases:
-    - lights
+  - lights
 - term: Local control
-  definition: >-
-    Local control means Home Assistant talks to your devices directly over your
-    own network, without sending the commands through a vendor cloud first.
-    Local control makes your smart home faster, keeps your data on your own
-    hardware, and keeps things working when the internet is down. Many
-    integrations in Home Assistant use local control out of the box,
-    including those for Zigbee, Z-Wave, Matter, Thread, and ESPHome devices.
-  excerpt: >-
-    Local control means Home Assistant talks to your devices directly over your
-    own network, without going through a vendor cloud.
+  definition: 本地控制是指 Home Assistant 通过您自己的网络直接与设备通信，而无需先将命令发送到厂商的云端。本地控制让您的智能家居更快速，将数据保留在您自己的硬件上，并且在断网时仍能正常工作。Home
+    Assistant 中的许多集成开箱即用即支持本地控制，包括 Zigbee、Z-Wave、Matter、Thread 和 ESPHome 设备的集成。
+  excerpt: 本地控制是指 Home Assistant 通过您自己的网络直接与设备通信，而无需经过厂商的云端。
   aliases:
-    - locally controlled
+  - locally controlled
 - term: Matter
-  definition: >-
-    Matter is an open-source standard that defines how to control smart home
-    devices on a Wi-Fi or Thread network. The aim of the standard is to improve
-    security and to make devices interoperable across vendors, replacing
-    proprietary protocols for smart home ecosystems. Unlike other standards,
-    Matter allows joining the same device to multiple controllers. For example,
-    you can add a light to Google Home, Apple Home, and Home Assistant at the
-    same time. A bridge device can be used to connect devices running on other
-    smart home technologies such as Zigbee or Z-Wave.
-  excerpt: >
-    Matter is an open-source standard that defines how to control smart home
-    devices on a Wi-Fi or Thread network.
+  definition: Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控制智能家居设备。该标准旨在提高安全性，并使设备能够跨厂商互操作，取代智能家居生态系统的专有协议。与其他标准不同，Matter
+    允许将同一设备接入多个控制器。例如，您可以同时将一个灯添加到 Google Home、Apple Home 和 Home Assistant。桥接设备可用于连接运行其他智能家居技术（如 Zigbee 或 Z-Wave）的设备。
+  excerpt: "Matter 是一个开源标准，定义了如何在 Wi-Fi 或 Thread 网络上控制智能家居设备。\n"
   link: /integrations/matter
 - term: More info dialog
-  definition: >-
-    A dialog that shows information about a single entity. It opens when you
-    select an entity in a list of entities or on a dashboard. It shows the
-    state of the entity. Depending on the entity, it also shows controls, a
-    history graph, or both. The header shows the name of the entity, and its
-    area and device, if it has them.
-  excerpt: >-
-    A dialog that shows information about a single entity.
+  definition: 一个显示单个实体信息的对话框。当您在实体列表或仪表盘中选择一个实体时打开。它显示实体的状态。根据实体的不同，它还会显示控件、历史图表，或两者兼有。标题栏显示实体的名称，以及其所属的区域和设备（如果有的话）。
+  excerpt: 一个显示单个实体信息的对话框。
   aliases:
-    - more info dialogs
-    - more-info dialog
+  - more info dialogs
+  - more-info dialog
 - term: Notification
-  definition: >-
-    You can use notifications to send messages, pictures, and more, to devices.
+  definition: 您可以使用通知向设备发送消息、图片等内容。
   link: /integrations/#notifications
   aliases:
-    - notifications
+  - notifications
 - term: Package
-  definition: >
-    Packages allow you to bundle different component configurations together.
+  definition: "软件包允许你将不同的组件配置捆绑在一起。\n"
   link: /docs/configuration/packages/
   aliases:
-    - packages
+  - packages
 - term: Platform
-  definition: >-
-    Platforms are building blocks provided by some integrations to be used by
-    other integrations. For example, the [Light](/integrations/light)
-    integration provides the `light platform` that is utilized by all
-    integrations providing `light` entities, such as
-    [Hue](/integrations/hue).
-  excerpt: >
-    Platforms are building blocks provided by some integrations to be used by
-    other integrations.
+  definition: 平台是某些集成提供的构建模块，供其他集成使用。例如，[Light](/integrations/light) 集成提供了 `light platform`，所有提供 `light` 实体的集成都会使用它，例如
+    [Hue](/integrations/hue)。
+  excerpt: "平台是某些集成提供的构建模块，供其他集成使用。\n"
   link: /docs/configuration/platform_options/
   aliases:
-    - platforms
+  - platforms
 - term: Polling
-  definition: >-
-    Data polling is the process of querying a device or service at regular intervals to check for updates or retrieve data. By defining a custom polling interval, you can control how frequently your system checks for new data, which can help optimize performance and reduce unnecessary network traffic.
+  definition: 数据轮询是定期查询设备或服务以检查更新或获取数据的过程。通过定义自定义轮询间隔，你可以控制系统检查新数据的频率，这有助于优化性能并减少不必要的网络流量。
   link: /common-tasks/general/#defining-a-custom-polling-interval
   aliases:
-    - data polling
+  - data polling
 - term: Reload
-  definition: >-
-    Applies the changes made to the Home Assistant configuration files. Changes
-    are normally automatically updated. However, changes made outside of the
-    front end will not be reflected in Home Assistant and require a reload. To
-    reload, go to **Settings** > **System**, select the power icon in the
-    top-right corner, and then select **Quick reload**. To reload only some
-    parts, go to **Settings** > **Tools** > **YAML**.
+  definition: 应用对 Home Assistant 配置文件所做的更改。更改通常会自动更新。但是，在前端之外所做的更改不会反映到 Home Assistant 中，需要重新加载。要重新加载，请前往 **设置**
+    > **系统**，选择右上角的电源图标，然后选择 **快速重新加载**。若只需重新加载部分内容，请前往 **设置** > **工具** > **YAML**。
   link: /common-tasks/general/restarting/#reloading-the-yaml-configuration
-  excerpt: >
-    Applies the changes made to Home Assistant configuration files. Changes are
-    normally automatically updated. However, changes made outside of the front
-    end will not be reflected in Home Assistant and require a reload.
+  excerpt: "应用对 Home Assistant 配置文件所做的更改。更改通常会自动更新。但是，在前端之外所做的更改不会反映到 Home Assistant 中，需要重新加载。\n"
 - term: Scene
-  definition: >-
-    Scenes capture the states you want certain entities to be. For example, a
-    scene can specify that light A should be turned on and light B should be
-    bright red.
+  definition: 场景用于捕获您希望某些实体处于的状态。例如，一个场景可以指定灯 A 应该打开，而灯 B 应该是亮红色。
   link: /integrations/scene/
   aliases:
-    - scenes
-
+  - scenes
 - term: Script
-  definition: >-
-    A script is a saved list of steps that runs when you start it, for
-    example, from a dashboard, with Assist, or from an automation. Unlike an
-    automation, a script has no triggers, so it doesn't start by itself.
+  definition: 脚本是一组已保存的步骤列表，在您启动它时运行，例如从仪表盘、通过 Assist 或从自动化中启动。与自动化不同，脚本没有触发器，因此不会自行启动。
   link: /docs/script/
   aliases:
-    - scripts
+  - scripts
 - term: Sensor
-  definition: >-
-    Sensors return information about a thing, for instance the level of water in
-    a tank.
+  definition: 传感器返回关于某个事物的信息，例如水箱中的水位。
   link: /integrations/sensor/
   aliases:
-    - sensors
+  - sensors
 - term: Selector
-  definition: >-
-    Selectors are components for the user interface. Some selectors can, for
-    example, show a toggle button to turn something on or off, while another
-    select can filter a list of devices to show only devices that have
-    motion-sensing capabilities.
-  excerpt: >
-    Selectors are components for the user interface. Like toggle, dropdown, and
-    more.
+  definition: 选择器是用户界面的组件。例如，某些选择器可以显示一个开关按钮来打开或关闭某个东西，而另一些选择器可以过滤设备列表，只显示具有运动感应能力的设备。
+  excerpt: "选择器是用户界面的组件，例如开关、下拉菜单等。\n"
   link: /docs/blueprint/selectors/
   aliases:
-    - selectors
+  - selectors
 - term: Service
-  definition: |-
-    The term "service" in Home Assistant is used in the sense of an **information
-    service**. For example, the municipal waste management service that provides
-    entities for organic, paper, and packaging waste. In terms of functionality,
-    the information service is like a device. It is called *service* to avoid
-    confusion, as it does not come with a piece of hardware.
+  definition: Home Assistant 中的“服务”一词是在**信息服务**的意义上使用的。例如，市政垃圾管理服务会提供有机垃圾、纸张和包装垃圾的实体。在功能上，信息服务类似于设备。它被称为*服务*是为了避免混淆，因为它并不附带一块硬件。
   aliases:
-    - services
-
+  - services
 - term: Speech-to-text
-  definition: >-
-    Technology that turns spoken words into text. Assist uses speech-to-text when you talk to it. Integrations provide speech-to-text. Some run locally, and others run in the cloud.
+  definition: 将语音转换为文本的技术。Assist 在与你对话时使用语音转文本。集成提供语音转文本功能，有些在本地运行，有些在云端运行。
   aliases:
-    - STT
+  - STT
   link: /integrations/stt/
-
 - term: State
-  definition: |-
-    The state holds the information of interest of an entity. For example, if a
-    light is on or off, the current temperature, or the amount of energy used. The state
-    object stores 3 timestamps related to the state: `last_updated`, `last_changed`, and
-    `last_reported`. Each entity has exactly one state and the state only holds one value
-    at a time. However, entities can store attributes related to that state. For example,
-    the state of a light is _on_, and the related state attributes could be its
-    current brightness and color values. To start an automation when a state changes, use
-    the [**State changed** trigger](/triggers/state/). The current state can be used in conditions.
+  definition: 状态保存实体的相关信息。例如，灯是开还是关、当前温度或已使用的能量。状态对象存储与状态相关的 3 个时间戳：`last_updated`、`last_changed` 和 `last_reported`。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性。例如，灯的状态为
+    _on_，相关的状态属性可以是当前的亮度和颜色值。要在状态变化时启动自动化，请使用 [**状态变化**触发器](/triggers/state/)。当前状态可用于条件判断。
   link: /docs/configuration/state_object/
   aliases:
-    - states
-  excerpt: >
-    The state holds the information of interest of an entity, for example, if a
-    light is on or off. Each entity has exactly one state and the state only
-    holds one value at a time. However, entities can store attributes related to
-    that state such as brightness, color, or a unit of measurement.
+  - states
+  excerpt: "状态保存实体的相关信息，例如灯是开还是关。每个实体恰好有一个状态，且状态一次只保存一个值。不过，实体可以存储与该状态相关的属性，例如亮度、颜色或计量单位。\n"
 - term: State object
-  definition: >-
-    The state object is a record of the state and other data of an entity at a specific
-    moment. It holds the state, the attributes, the entity ID, three timestamps,
-    and the context. Other information about the entity, such as its device and
-    area, is not part of it. Templates, automations, and the frontend can access
-    the state object.
+  definition: 状态对象是实体在特定时刻的状态及其他数据的记录。它包含状态、属性、实体 ID、三个时间戳和上下文。关于实体的其他信息（如其设备和区域）不属于状态对象。模板、自动化和前端可以访问状态对象。
   link: /docs/configuration/state_object/
   aliases:
-    - state objects
+  - state objects
 - term: Switch
-  definition: >-
-    Switches are things that have two states you can select between, such as
-    turning on or off a socket.
+  definition: 开关是具有两种可选状态的设备，例如打开或关闭插座。
   link: /integrations/switch/
   aliases:
-    - switches
+  - switches
 - term: Template
-  definition: >-
-    A template is an automation definition that can include variables for the
-    action or data from the trigger values. This allows automations to generate
-    dynamic actions.
+  definition: 模板是一种自动化定义，可以包含用于动作的变量或来自触发器值的数据。这使自动化能够生成动态动作。
   link: /docs/automation/trigger-data/
   aliases:
-    - templates
-
+  - templates
 - term: Text-to-speech
-  definition: >-
-    Technology that turns text into spoken words. Assist uses text-to-speech to reply out loud. Home Assistant can also use it to make announcements on media players and voice satellites. Integrations provide text-to-speech. Some run locally, and others run in the cloud.
+  definition: 将文本转换为语音的技术。Assist 使用文本转语音进行语音回复。Home Assistant 也可以使用它在媒体播放器和语音卫星设备上进行播报。集成提供文本转语音功能。有些在本地运行，有些在云端运行。
   aliases:
-    - TTS
+  - TTS
   link: /integrations/tts/
-
 - term: Thread
-  definition: >-
-    Thread is a low-power mesh networking standard that is specifically designed
-    for smart home applications. It is a protocol that defines how devices
-    communicate. *Mesh* topology means that the devices can communicate with
-    each other directly, without going through a central controller first.
-    Thread uses the same radio frequency (RF) technology as Zigbee, but provides
-    IP connectivity similar to Wi-Fi. Unlike Zigbee, Thread does not specify how
-    to control devices. How Thread-enabled devices are controlled is specified
-    in a higher level protocol such as HomeKit or Matter.
+  definition: Thread 是一种专为智能家居应用设计的低功耗网状网络标准。它是一种定义设备如何通信的协议。*网状*拓扑意味着设备可以直接相互通信，而无需先经过中央控制器。Thread 使用与 Zigbee 相同的射频（RF）技术，但提供类似
+    Wi-Fi 的 IP 连接。与 Zigbee 不同，Thread 并不规定如何控制设备。支持 Thread 的设备如何受控由更高层级的协议（如 HomeKit 或 Matter）规定。
   link: /integrations/thread/
-  excerpt: >
-    Thread is a low-power mesh networking standard that is specifically designed
-    for smart home applications. It is a protocol that defines how devices
-    communicate.
+  excerpt: "Thread 是一种专为智能家居应用设计的低功耗网状网络标准。它是一种定义设备之间如何通信的协议。\n"
 - term: Thread border router
-  definition: >-
-    A Thread border router forwards data packets between your local network and
-    the Thread network. This enables smart home devices within a Thread network
-    to communicate with IPv6-capable devices in your local network. A Thread
-    border router is connected to your network either via Wi-Fi or Ethernet and
-    uses its radio frequency (RF) radio to communicate with the Thread mesh
-    network. In case of Matter, the data that is forwarded is encrypted.
-    Examples of Thread border routers are the Nest Hub (2nd gen), the HomePod
-    mini, and the Home Assistant Connect&nbsp;ZBT-2 together with the OpenThread Border
-    Router app.
+  definition: Thread 边界路由器在您的本地网络和 Thread 网络之间转发数据包。这使得 Thread 网络中的智能家居设备能够与本地网络中支持 IPv6 的设备进行通信。Thread 边界路由器通过
+    Wi-Fi 或以太网连接到您的网络，并使用其射频（RF）无线电与 Thread 网状网络通信。在 Matter 的情况下，转发的数据是加密的。Thread 边界路由器的示例包括 Nest Hub（第 2 代）、HomePod
+    mini，以及 Home Assistant Connect&nbsp;ZBT-2 配合 OpenThread Border Router 应用。
   link: /connectivity/thread/#about-thread-border-routers
   aliases:
-    - Thread border routers
+  - Thread border routers
 - term: Trigger
-  definition: >-
-    A trigger is the part of an automation that makes the automation start when
-    something specific happens, for example, when the sun sets, a door opens,
-    or a button is pressed.
+  definition: 触发器是自动化的一个组成部分，当特定事件发生时使自动化启动，例如，日落时、门打开时，或按钮被按下时。
   link: /docs/automation/trigger/
   aliases:
-    - triggers
-
+  - triggers
 - term: Update
-  definition: >-
-    An update entity is an entity that indicates if an update is available for a
-    device or service. This can be any update, be it a firmware update
-    for a device like a light bulb or router, or a software update for an app or a container.
-  excerpt: >
-    An update entity is an entity that indicates if an update is available for a
-    device or service.
+  definition: 更新实体是一种指示设备或服务是否有可用更新的实体。这可以是任何更新，无论是灯泡或路由器等设备的固件更新，还是应用或容器的软件更新。
+  excerpt: "更新实体是一种用于指示设备或服务是否有可用更新的实体。\n"
   link: /integrations/update
   aliases:
-    - updates
-
+  - updates
 - term: Valve
-  definition: >-
-    Valves are devices to control the flow of liquids and gases. All valves in
-    Home Assistant can be opened and closed. Some valves can also be set to a
-    specific position.
+  definition: 阀门是用于控制液体和气体流动的设备。Home Assistant 中的所有阀门都可以打开和关闭。有些阀门还可以设置到特定位置。
   link: /integrations/valve
-
 - term: Variables
-  definition: >-
-    Variables are used to store values in memory that can be processed for
-    example, in a script.
+  definition: 变量用于在内存中存储值，例如可以在脚本中进行处理。
   link: /building-blocks/variables/
 - term: Voice satellite
-  definition: >-
-    A standalone device with a microphone that you use to talk to Assist.
-
-    Some voice satellites also have a speaker to play Assist's replies. Unlike a browser or the Home Assistant Companion app, a voice satellite isn't signed in to a user account. This means Home Assistant can't tell who is speaking. Each voice satellite uses at least one assistant.
+  definition: "一种带有麦克风的独立设备，用于与 Assist 对话。\n有些语音卫星还配有扬声器，用于播放 Assist 的回复。与浏览器或 Home Assistant Companion 应用不同，语音卫星不会登录到用户账户。这意味着\
+    \ Home Assistant 无法分辨是谁在说话。每个语音卫星至少使用一个助手。"
   aliases:
-    - voice satellites
+  - voice satellites
 - term: YAML
-  definition: >-
-    YAML is a human-readable data serialization language. It is used to store and transmit data in a structured format. In Home Assistant, YAML is used for configuration, for example in the `configuration.yaml` or `automations.yaml` files.
+  definition: YAML 是一种人类可读的数据序列化语言。它用于以结构化格式存储和传输数据。在 Home Assistant 中，YAML 用于配置，例如在 `configuration.yaml` 或 `automations.yaml`
+    文件中。
   link: /docs/configuration/yaml/
 - term: Zone
-  definition: >-
-    Zones allow you to specify certain regions on a map. They enable zone presence-detection and can be used in automations. For example, to start the vacuum after you left home or start the heating at home when you leave the office.
+  definition: 区域（Zone）允许您在地图上指定特定区域。它们支持区域存在检测，并可用于自动化中。例如，在您离开家后启动吸尘器，或在离开办公室时启动家中的供暖。
   link: /integrations/zone/
   aliases:
-    - zones
+  - zones
 - term: Long-term statistics
-  definition: >-
-    Home Assistant keeps statistics for sensors that have a state class, such
-    as measurement, total, or total increasing. Every 5 minutes, it saves
-    short-term statistics, which are deleted after 10 days by default. Every
-    hour, it saves long-term statistics, which are never deleted
-    automatically. The Energy dashboard and statistics cards use them.
+  definition: Home Assistant 会为具有状态类别（如 measurement、total 或 total increasing）的传感器保存统计数据。每 5 分钟保存一次短期统计数据，默认在 10
+    天后删除。每小时保存一次长期统计数据，这些数据不会被自动删除。能源仪表盘和统计卡片会使用这些数据。
   link: /docs/configuration/long-term-statistics/
 - term: boolean
-  definition: >-
-    A value that is either true or false. Used for on/off states, yes/no conditions, and similar binary choices.
+  definition: 一种取值为 true 或 false 的值。用于开/关状态、是/否条件以及类似的二元选择。
   aliases:
-    - bool
+  - bool
 - term: float
-  definition: >-
-    A number that can have decimal places, like 21.5 or 3.14. Used for temperatures, percentages, and other measurements that need precision.
+  definition: 可以带有小数位的数字，例如 21.5 或 3.14。用于温度、百分比以及其他需要精度的测量值。
 - term: integer
-  definition: >-
-    A whole number without decimal places, like 1, 42, or -5. Used for counts, indices, and whole values.
+  definition: 没有小数位的整数，例如 1、42 或 -5。用于计数、索引和整数值。
   aliases:
-    - int
+  - int
 - term: string
-  definition: >-
-    A piece of text, like a name, message, or entity ID. In templates, wrap strings in quotes, like "living_room" or "lights are on".
+  definition: 一段文本，例如名称、消息或实体 ID。在模板中，字符串需要用引号包裹，例如 "living_room" 或 "lights are on"。
 - term: list
-  definition: >-
-    An ordered collection of values, like a list of entity IDs or a list of numbers. Written with square brackets in templates, for example [1, 2, 3].
+  definition: 一组有序的值，例如实体 ID 列表或数字列表。在模板中使用方括号书写，例如 [1, 2, 3]。
 - term: iterable
-  definition: >-
-    A sequence of values produced by filters like map, select, or selectattr. You can loop through it once. To reuse it or work with it as a list, apply `| list` at the end of the chain.
+  definition: 由 map、select 或 selectattr 等过滤器生成的一系列值。你只能遍历它一次。若要复用它或将其作为列表处理，可在链的末尾应用 `| list`。
 - term: datetime
-  definition: >-
-    A value representing a specific moment in time, including the date, time, and time zone. For example, 2026-04-05 14:30:00+00:00. Used for timestamps, scheduling, and time-based calculations.
+  definition: 表示特定时刻的值，包括日期、时间和时区。例如 2026-04-05 14:30:00+00:00。用于时间戳、调度和基于时间的计算。
 - term: any
-  definition: >-
-    A flexible type that can be a string, number, list, or any other type. Used when a function or filter works with multiple types, and the actual result depends on what you pass in.
-- term: "template function"
-  definition: >-
-    A template function is called by name with parentheses, like states("sensor.temperature") or now(). It takes input values as arguments and returns a result.
+  definition: 一种灵活的类型，可以是字符串、数字、列表或任何其他类型。当函数或过滤器可处理多种类型，且实际结果取决于传入内容时使用。
+- term: template function
+  definition: 模板函数通过名称加括号调用，例如 states("sensor.temperature") 或 now()。它以参数形式接收输入值并返回结果。
   link: /template-functions/
   aliases:
-    - function
-- term: "template filter"
-  definition: >-
-    A template filter transforms a value using the pipe (|) operator. It takes the value on the left and returns a modified result. For example, states("sensor.temperature") | float converts the state to a number.
+  - function
+- term: template filter
+  definition: 模板过滤器使用管道（|）运算符来转换值。它接收左侧的值并返回修改后的结果。例如，states("sensor.temperature") | float 将状态转换为数字。
   link: /template-functions/
   aliases:
-    - filter
-- term: "template test"
-  definition: >-
-    A template test checks a condition using the "is" keyword and returns true or false. For example, value is number checks if a value is a number.
+  - filter
+- term: template test
+  definition: 模板测试使用 "is" 关键字检查条件并返回 true 或 false。例如，value is number 检查一个值是否为数字。
   link: /template-functions/
   aliases:
-    - test
+  - test

@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate the Islamic Prayer Times integration within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Islamic Prayer Times 集成的说明。
 ha_release: 0.85
 ha_domain: islamic_prayer_times
 ---
 
-The **Islamic Prayer Times** {% term integration %} displays the various prayer times for Muslims as sensors.
+**Islamic Prayer Times**（伊斯兰祷告时间）{% term integration %} 以传感器（sensor）的形式显示穆斯林的各种祷告时间。
 
-This platform calculates prayer times using the following calculation methods:
+此平台使用以下计算方法计算祷告时间：
 
 - Shia Ithna-Ansari
 - Islamic Society of North America
@@ -26,39 +26,39 @@ This platform calculates prayer times using the following calculation methods:
 
 {% include integrations/config_flow.md %}
 
-## Integration Sensors
+## 集成传感器
 
-The following sensors are added by the integration:
+该集成会添加以下传感器：
 
 sensors:
-  - fajr: Show the fajr prayer time for today.
-  - sunrise: Show the sunrise for today which is the end of fajr prayer. This is a calculated field and may not necessarily be the same as the astronomical sunrise.
-  - dhuhr: Show the dhuhr prayer time for today.
-  - asr: Show the asr prayer time for today.
-  - maghrib: Show the maghrib prayer time for today.
-  - isha: Show the isha prayer time for today.
-  - midnight: Show the midnight for today which is the end of isha prayer. This is a calculated field and is not the same as 12AM.
+  - fajr: 显示今天的晨礼（fajr）祷告时间。
+  - sunrise: 显示今天的日出时间，即晨礼祷告的结束时间。这是一个计算字段，可能与天文日出时间不完全相同。
+  - dhuhr: 显示今天的晌礼（dhuhr）祷告时间。
+  - asr: 显示今天的晡礼（asr）祷告时间。
+  - maghrib: 显示今天的昏礼（maghrib）祷告时间。
+  - isha: 显示今天的宵礼（isha）祷告时间。
+  - midnight: 显示今天的午夜时间，即宵礼祷告的结束时间。这是一个计算字段，与凌晨 12 点不同。
 
-## Configuration
+## 配置
 
-### Prayer calculation method
+### 祷告计算方法
 
-Default: Islamic Society of North America
+默认值：Islamic Society of North America
 
-A prayer times calculation method. Methods identify various schools of thought about how to compute the timings. If not specified, it defaults to Islamic Society of North America.
+祷告时间的计算方法。不同方法代表关于如何计算时间的不同思想流派。如果未指定，默认为 Islamic Society of North America。
 
-### Latitude Adjustment Method
+### 纬度调整方法
 
-Default: Middle of the night 
+默认值：Middle of the night
 
-Method for adjusting times higher latitudes - for instance, if you are checking timings in the UK or Sweden.
+用于调整高纬度地区时间的方法——例如，如果您在英国或瑞典查询时间。
 
-### Midnight mode
+### 午夜模式
 
-Default: Standard (mid sunset to sunrise)
+默认值：Standard (mid sunset to sunrise)
 
-### School
+### 学派
 
-Default: Shafi
+默认值：Shafi
 
-Method for adjusting Asr time calculation, if not specified, it defaults to Shafi.
+用于调整晡礼（Asr）时间计算的方法，如果未指定，默认为 Shafi。

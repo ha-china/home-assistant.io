@@ -1,60 +1,60 @@
 ---
-title: "Z-Wave JS configuration parameter"
+title: "Z-Wave JS 配置参数"
 condition: zwave_js.config_parameter
 domain: zwave_js
-description: "Tests if a configuration parameter on one or more Z-Wave JS nodes has the given value."
+description: "测试一个或多个 Z-Wave JS 节点上的配置参数是否具有给定值。"
 related_conditions:
   - zwave_js.value
   - zwave_js.node_status
 ---
 
-The **Z-Wave JS configuration parameter** condition passes when a configuration parameter on the selected Z-Wave nodes has the value you specify. Configuration parameters are the device's own settings, such as an LED indicator mode or a motion sensitivity level, and most of them are not exposed as Home Assistant entities.
+当所选 Z-Wave 节点上的配置参数具有您指定的值时，**Z-Wave JS 配置参数**条件通过。配置参数是设备自身的设置，例如 LED 指示灯模式或移动侦测灵敏度级别，其中大多数并未作为 Home Assistant 实体（entity）暴露出来。
 
-This condition is useful when:
+此条件适用于以下情况：
 
-- You want to branch on a device setting that has no entity, such as a beeper or LED mode.
-- You want to confirm a parameter was actually applied before continuing.
-- You want to check a partial parameter that is packed into a bitmask.
+- 您想根据没有对应实体的设备设置进行分支，例如蜂鸣器或 LED 模式。
+- 您想在继续之前确认某个参数确实已应用。
+- 您想检查打包在位掩码（bitmask）中的部分参数。
 
 {% include conditions/ui_header.md %}
 
-To use **Z-Wave JS configuration parameter** in an automation:
+要在自动化（automation）中使用 **Z-Wave JS 配置参数**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Search for **Z-Wave JS configuration parameter** and select it.
-5. Under **Devices** (see [Selecting nodes](#selecting-nodes)), pick the Z-Wave devices whose nodes you want to check.
-6. Under **Parameter**, enter the parameter number.
-7. Under **Value**, enter the value to compare with.
-8. Optionally set **Bitmask** and **Endpoint**.
-9. Under **Condition passes if** (see [Behavior with multiple nodes](#behavior-with-multiple-nodes)), choose how multiple nodes should combine. The default is **Any**.
-10. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 搜索 **Z-Wave JS configuration parameter** 并选择它。
+5. 在 **Devices** 下（参见[选择节点](#selecting-nodes)），选择您要检查其节点的 Z-Wave 设备。
+6. 在 **Parameter** 下，输入参数编号。
+7. 在 **Value** 下，输入要比较的值。
+8. 可选地设置 **Bitmask** 和 **Endpoint**。
+9. 在 **Condition passes if** 下（参见[多节点时的行为](#behavior-with-multiple-nodes)），选择多个节点应如何组合。默认值为 **Any**。
+10. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Devices:
-  description: The Z-Wave devices whose nodes to test. Select one or more.
+  description: 要测试其节点的 Z-Wave 设备。选择一个或多个。
 Parameter:
-  description: The number of the configuration parameter.
+  description: 配置参数的编号。
 Value:
-  description: The value to compare with, either the raw value or its state label.
+  description: 要比较的值，可以是原始值或其状态标签。
 Bitmask:
-  description: Bitmask of a partial parameter, as a number or a hexadecimal string such as `0x1`, if the parameter is split into parts.
+  description: 部分参数的位掩码，以数字或十六进制字符串（如 `0x1`）表示，适用于参数被拆分为多个部分的情况。
 Endpoint:
-  description: The endpoint of the parameter. The default is `0`.
+  description: 参数的端点。默认值为 `0`。
 Condition passes if:
   description: |
-    When several nodes are selected, controls how results combine:
+    当选择了多个节点时，控制结果如何组合：
 
-    - **Any**: passes if at least one node matches (default).
-    - **All**: passes only when every node matches.
+    - **Any**：只要至少有一个节点匹配即通过（默认）。
+    - **All**：只有当所有节点都匹配时才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `zwave_js.config_parameter`. A basic example looks like this:
+在 YAML 中，此条件写作 `zwave_js.config_parameter`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -65,9 +65,9 @@ condition: |
     value: 255
 {% endexample %}
 
-This passes when parameter 3 on that node is `255`.
+当该节点上的参数 3 为 `255` 时，此条件通过。
 
-Parameters that expose named values can be compared by label instead of by number, and a partial parameter is selected with a bitmask:
+暴露命名值的参数可以按标签而不是按数字进行比较，部分参数则通过位掩码选择：
 
 {% example %}
 condition: |
@@ -88,73 +88,73 @@ condition: |
     value: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: One or more device IDs of the Z-Wave devices whose nodes to test.
+  description: 要测试其节点的 Z-Wave 设备的一个或多个设备 ID。
   required: true
   type: [string, list]
 parameter:
-  description: The number of the configuration parameter.
+  description: 配置参数的编号。
   required: true
   type: integer
 value:
-  description: The value to compare with, either the raw value or its state label.
+  description: 要比较的值，可以是原始值或其状态标签。
   required: true
   type: [string, integer, boolean, float]
 bitmask:
-  description: Bitmask of a partial parameter, as a number or a hexadecimal string such as `0x1`, if the parameter is split into parts.
+  description: 部分参数的位掩码，以数字或十六进制字符串（如 `0x1`）表示，适用于参数被拆分为多个部分的情况。
   required: false
   type: [string, integer]
 endpoint:
-  description: The endpoint of the parameter.
+  description: 参数的端点。
   required: false
   type: integer
   default: 0
 behavior:
   description: |
-    When several nodes are selected, controls how results combine:
+    当选择了多个节点时，控制结果如何组合：
 
-    - `any` (**Any** in the UI, default): passes if at least one node matches.
-    - `all` (**All** in the UI): passes only when every node matches.
+    - `any`（用户界面中的 **Any**，默认）：只要至少有一个节点匹配即通过。
+    - `all`（用户界面中的 **All**）：只有当所有节点都匹配时才通过。
   required: false
   type: string
   default: any
 {% endoptions_yaml %}
 
-## Selecting nodes
+## 选择节点
 
-A Z-Wave node is represented in Home Assistant as a device, so this condition selects nodes with a device picker rather than a target. Pick one or more Z-Wave devices, and the condition tests the node behind each one.
+Z-Wave 节点在 Home Assistant 中表示为一个设备（device），因此此条件使用设备选择器而不是目标（target）来选择节点。选择一个或多个 Z-Wave 设备，条件将测试每个设备背后的节点。
 
-## Behavior with multiple nodes
+## 多节点时的行为
 
-When you select more than one device, the **Condition passes if** option controls how the results combine:
+当您选择多个设备时，**Condition passes if** 选项控制结果如何组合：
 
-- **Any** (default): the condition passes if at least one node's parameter matches.
-- **All**: the condition passes only when every node's parameter matches.
+- **Any**（默认）：只要至少有一个节点的参数匹配，条件即通过。
+- **All**：只有当所有节点的参数都匹配时，条件才通过。
 
-## Good to know
+## 须知
 
-- Parameter numbers, their allowed values, and any bitmasks are specific to the device. Look them up in the device manual or on [Z-Wave JS Config DB](https://devices.zwave-js.io/).
-- A parameter with named values can be compared either by its raw number or by its label, for example `1` or `"Enable"`. The raw value written as a string, such as `"1"`, also matches.
-- The condition is rejected when it is saved if none of the selected nodes has the parameter at all, so a typo in the parameter number surfaces immediately rather than silently never passing.
-- A node that does have the parameter but with a different value simply does not match.
-- The condition does not pass when none of the selected devices resolve to a Z-Wave node. A device that no longer resolves counts as unresolved and makes **All** fail.
-- To change a parameter rather than test it, use the [`zwave_js.set_config_parameter`](/integrations/zwave_js/#action-zwave_jsset_config_parameter) action.
+- 参数编号、其允许的值以及任何位掩码都是特定于设备的。请在设备手册中或 [Z-Wave JS Config DB](https://devices.zwave-js.io/) 上查找。
+- 具有命名值的参数既可以按其原始数字比较，也可以按其标签比较，例如 `1` 或 `"Enable"`。以字符串形式书写的原始值（如 `"1"`）同样可以匹配。
+- 如果所有选定节点都没有该参数，则条件在保存时会被拒绝，因此参数编号中的拼写错误会立即显现，而不是默默地永远不通过。
+- 拥有该参数但值不同的节点只是不匹配。
+- 当所有选定设备都无法解析为 Z-Wave 节点时，条件不会通过。无法再解析的设备被视为未解析，并会导致 **All** 失败。
+- 要更改参数而不是测试它，请使用 [`zwave_js.set_config_parameter`](/integrations/zwave_js/#action-zwave_jsset_config_parameter) 动作（action）。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only run the nightly routine while the lock beeper is on
+### 自动化：仅在门锁蜂鸣器开启时运行夜间例程
 
-- **Trigger**: Time: 23:00
-- **Condition**: Z-Wave JS configuration parameter
-  - **Devices**: Front door lock
-  - **Parameter**: 3
-  - **Value**: Enable Beeper
-- **Action**: Send a notification message
+- **触发器（trigger）**：时间：23:00
+- **条件（condition）**：Z-Wave JS configuration parameter
+  - **Devices**：前门锁
+  - **Parameter**：3
+  - **Value**：Enable Beeper
+- **动作（action）**：发送通知消息
 
 {% details "YAML example for checking a configuration parameter" %}
 

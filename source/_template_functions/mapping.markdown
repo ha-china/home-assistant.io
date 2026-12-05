@@ -1,7 +1,7 @@
 ---
 title: "Test if mapping: mapping"
 function_name: "mapping"
-description: "Tests whether a value is a mapping (dictionary)."
+description: "测试一个值是否为映射（mapping，字典）。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-The `mapping` test checks whether a value is a mapping type, such as a Python dictionary. It returns `true` if the value supports key-value access and `false` for lists, strings, numbers, and other types.
+`mapping` 测试用于检查一个值是否为映射类型，例如 Python 字典。如果该值支持键值访问，则返回 `true`；对于列表、字符串、数字及其他类型则返回 `false`。
 
-This is useful when working with {% term entity %} attributes or parsed JSON data that might be either a dictionary or a list. For example, some API responses return a dictionary for a single result and a list for multiple results. Testing with `mapping` lets you handle both cases correctly in your template.
+在处理可能为字典或列表的 {% term entity %} 属性或解析后的 JSON 数据时，这非常有用。例如，某些 API 响应在单个结果时返回字典，在多个结果时返回列表。使用 `mapping` 进行测试可以让你在模板中正确处理这两种情况。
 
 {% include template_functions/usage.md %}
 
@@ -38,30 +38,30 @@ mapping(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可以提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value is a mapping (dictionary) type.
+    要测试的值。如果该值是映射（字典）类型，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- Only dictionary-like values pass. Lists, tuples, and strings do not, even though they may look similar.
-- Use this to guard key access: dictionary access on a non-mapping raises an error.
+- 只有类似字典的值才能通过测试。列表、元组和字符串即使看起来相似，也无法通过。
+- 使用此测试来保护键访问：对非映射类型进行字典访问会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various types
+### 检查各种类型
 
-Dictionaries are mappings, but lists and strings are not.
+字典是映射，但列表和字符串不是。
 
 {% example %}
 template: |
@@ -75,9 +75,9 @@ output: |
   false
 {% endexample %}
 
-### Handle parsed JSON data
+### 处理解析后的 JSON 数据
 
-When parsing JSON that could be a dictionary or a list, check the type before accessing keys.
+当解析的 JSON 可能是字典或列表时，请在访问键之前先检查类型。
 
 {% example %}
 template: |

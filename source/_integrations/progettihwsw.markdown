@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate the ProgettiHWSW remote relay boards into Home Assistant.
+description: 将 ProgettiHWSW 远程继电器板集成到 Home Assistant 的说明。
 ha_release: 0.115
 ha_domain: progettihwsw
 ---
 
-The **ProgettiHWSW Automation** {% term integration %} brings the automation experience with ProgettiHWSW boards to Home Assistant.
+**ProgettiHWSW Automation** {% term integration %} 将 ProgettiHWSW 板卡的自动化体验带入 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-## Binary sensor
+## 二进制传感器
 
-The `progettihwsw` binary sensor platform allows you to read the input values of a [ProgettiHWSW Board](http://www.progetti-hw-sw.it/).
+`progettihwsw` 二进制传感器平台允许您读取 [ProgettiHWSW Board](http://www.progetti-hw-sw.it/) 的输入值。
 
-The input numbers for sensors are shown on the board's enclosure and PCB.
+传感器的输入编号显示在板卡的外壳和 PCB 上。
 
-## Switch
+## 开关
 
-The `progettihwsw` switch platform allows you to control relays of a [ProgettiHWSW Board](http://www.progetti-hw-sw.it/).
+`progettihwsw` 开关平台允许您控制 [ProgettiHWSW Board](http://www.progetti-hw-sw.it/) 的继电器。
 
-For more information about the boards, visit [our website](http://www.progetti-hw-sw.it/).
+有关这些板卡的更多信息，请访问[我们的网站](http://www.progetti-hw-sw.it/)。
 
-### Troubleshooting
+### 故障排除
 
-There are no known errors with this integration yet. Feel free to submit them to us.
+此集成目前没有已知错误。欢迎随时向我们提交问题。

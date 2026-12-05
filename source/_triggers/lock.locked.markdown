@@ -1,41 +1,41 @@
 ---
-title: "Lock locked"
+title: "锁已上锁"
 trigger: lock.locked
 domain: lock
-description: "Triggers when one or more locks lock."
+description: "当一个或多个锁上锁时触发。"
 related_triggers:
   - lock.unlocked
 ---
 
-The **Lock locked** trigger helps you react when a lock reaches the locked state. Use it when you want Home Assistant to confirm that a door is secured before turning off lights, arming an alarm, or sending a status update.
+**锁已上锁**（Lock locked）触发器可帮助您在锁达到已上锁状态时做出响应。当您希望 Home Assistant 在关闭灯光、布防警报或发送状态更新之前确认门已锁好时，可以使用它。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Lock locked**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple locks are targeted.
-7. Under **For at least**, set how long the lock must stay locked before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择您要监控的对象。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**锁已上锁**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制针对多个锁时触发器的行为。
+7. 在**至少持续**下，设置锁必须保持上锁状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple locks are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted lock locks, **First** to fire only when the first targeted lock locks, or **All** to fire only after every targeted lock is locked.
+  description: 当针对多个锁时，控制触发器何时触发。选择**每个**可在任意目标锁上锁时每次都触发，选择**第一个**仅在第一个目标锁上锁时触发，或选择**全部**仅在所有目标锁都上锁后触发。
   required: false
 For at least:
-  description: How long the lock must stay locked before the trigger fires. Set to zero to fire immediately.
+  description: 锁必须保持上锁状态多长时间后触发器才触发。设置为零则立即触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `lock.locked`. A basic example looks like this:
+在 YAML 中，此触发器写作 `lock.locked`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -44,22 +44,22 @@ trigger: |
     entity_id: lock.front_door
 {% endexample %}
 
-This fires when `lock.front_door` changes to the locked state.
+当 `lock.front_door` 变为已上锁状态时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple locks are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当针对多个锁时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the lock must stay locked before the trigger fires. Accepts a
-    duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    锁必须保持上锁状态多长时间后触发器才触发。接受时长值，
+    例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,27 +69,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- The trigger fires only when a lock changes into the locked state from a known state. If a lock comes back from `unavailable` or `unknown`, that recovery does not fire this trigger.
-- Use **For at least** if you want to wait until the lock has stayed secure for a while before acting.
-- To react when a door is no longer secured, use [Lock unlocked](/triggers/lock.unlocked/).
+- 触发器仅在锁从已知状态变为已上锁状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
+- 如果您希望在锁保持安全状态一段时间后再执行操作，请使用**至少持续**。
+- 要在门不再锁好时做出响应，请使用[锁已解锁](/triggers/lock.unlocked/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the entry light after the front door locks
+### 自动化：前门上锁后关闭入口灯
 
-When you lock the front door after coming in, you may not need the bright entry light anymore. This automation waits 30 seconds after the door locks, then turns the light off.
+进门后锁上前门时，您可能不再需要明亮的入口灯了。此自动化在门上锁后等待 30 秒，然后关闭灯光。
 
-- **Trigger**: Lock locked
-- **Target**: Front door lock
-- **Trigger when**: Each
-- **For at least**: 00:00:30
-- **Action**: Turn off light
+- **触发器**：锁已上锁
+- **目标**：前门锁
+- **触发条件**：每个
+- **至少持续**：00:00:30
+- **动作**：关闭灯光
 
-{% details "YAML example for turning off the entry light" %}
+{% details "关闭入口灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -109,17 +109,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm the alarm when all the outside doors are locked
+### 自动化：所有外门上锁后布防警报
 
-If you want one final check before arming the house, wait until every outside door lock reports locked. This automation arms the alarm only after all targeted locks are secure.
+如果您希望在布防前进行最后一次检查，请等待每个外门锁都报告已上锁。此自动化仅在所有目标锁都安全后才布防警报。
 
-- **Trigger**: Lock locked
-- **Target**: Outside door locks (by label)
-- **Trigger when**: All
-- **For at least**: 00:00:00
-- **Action**: Arm alarm away
+- **触发器**：锁已上锁
+- **目标**：外门锁（按标签）
+- **触发条件**：全部
+- **至少持续**：00:00:00
+- **动作**：离家模式布防警报
 
-{% details "YAML example for arming the alarm after all locks are secure" %}
+{% details "所有锁安全后布防警报的 YAML 示例" %}
 
 {% example %}
 automation: |

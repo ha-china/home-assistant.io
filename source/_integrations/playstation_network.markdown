@@ -1,5 +1,5 @@
 ---
-description: Instructions on enabling PlayStation Network support for your Home Assistant
+description: 在 Home Assistant 中启用 PlayStation Network 支持的说明
 ha_release: 2025.7
 ha_domain: playstation_network
 related:
@@ -7,117 +7,117 @@ related:
     title: Playstation
 ---
 
-The **PlayStation Network** {% term integration %} enables you to seamlessly integrate information from your currently playing game in Home Assistant.
+**PlayStation Network** {% term integration %} 集成可让您将当前正在玩的游戏信息无缝集成到 Home Assistant 中。
 
-## About PlayStation Network
+## 关于 PlayStation Network
 
-PlayStation Network (PSN) is a digital media entertainment service provided by [Sony Interactive Entertainment](https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment). It allows users to enjoy a variety of gaming-related services such as purchasing games, downloading content, and connecting with other players.
+PlayStation Network（PSN）是由 [Sony Interactive Entertainment](https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment) 提供的数字媒体娱乐服务。它允许用户享受各种与游戏相关的服务，例如购买游戏、下载内容以及与其他玩家联机。
 
-## How you can use this integration
+## 如何使用此集成
 
-The **PlayStation Network** {% term integration %} lets you integrate information about your currently playing game into Home Assistant. You can display the game title and cover art in your Home Assistant dashboards.
+**PlayStation Network** {% term integration %} 集成可让您将当前正在玩的游戏信息集成到 Home Assistant 中。您可以在 Home Assistant 仪表盘上显示游戏标题和封面图。
 
-## Prerequisites
+## 前提条件
 
-- To set up the PlayStation Network integration, you must first have an active PlayStation Network account. You can register for an account at the [Official PlayStation® Site](https://playstation.com/).
-- During setup, Home Assistant asks for your NPSSO token. To retrieve it, sign in to [playstation.com](https://playstation.com/) in your browser, then open the [Sony NPSSO endpoint](https://ca.account.sony.com/api/v1/ssocookie) in the same browser. The page returns a JSON response containing the `npsso` value. Copy that value into the Home Assistant config flow. Treat the NPSSO token like a password: do not share it or publish it.
-- The NPSSO token is valid for two months. Once it expires, the integration will automatically prompt you to re-authenticate.
+- 要设置 PlayStation Network 集成，您必须首先拥有一个有效的 PlayStation Network 账户。您可以在 [PlayStation® 官方网站](https://playstation.com/) 注册账户。
+- 在设置过程中，Home Assistant 会要求您提供 NPSSO 令牌。要获取该令牌，请在浏览器中登录 [playstation.com](https://playstation.com/)，然后在同一浏览器中打开 [Sony NPSSO endpoint](https://ca.account.sony.com/api/v1/ssocookie)。该页面会返回一个包含 `npsso` 值的 JSON 响应。将该值复制到 Home Assistant 配置流程中。请像对待密码一样对待 NPSSO 令牌：不要分享或公开它。
+- NPSSO 令牌的有效期为两个月。一旦过期，集成将自动提示您重新进行身份验证。
 
 {% note %}
 
-After retrieving the NPSSO token, do not log out of the PlayStation website. Logging out will invalidate the token and re-authentication is required on the next Home Assistant reboot or after up to 7 days.
+获取 NPSSO 令牌后，请不要退出 PlayStation 网站。退出登录会使令牌失效，需要在 Home Assistant 下次重启时或最多 7 天后重新进行身份验证。
 
-It is recommended, especially if you have configured multiple PlayStation accounts in Home Assistant, to retrieve the token using an incognito or private browser window and close it afterward.
+建议（尤其是当您在 Home Assistant 中配置了多个 PlayStation 账户时）使用无痕或隐私浏览器窗口获取令牌，并在之后关闭该窗口。
 
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-### Log in to PlayStation Network
+### 登录 PlayStation Network
 
 {% configuration_basic %}
 "NPSSO Token":
-  description: "Supply your NPSSO token after successfully logging into the PlayStationNetwork in your browser."
+  description: "在浏览器中成功登录 PlayStationNetwork 后，提供您的 NPSSO 令牌。"
   required: true
   type: string
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Media players
+### 媒体播放器
 
-- **PlayStation Console**: One Media Player will be created for any [supported PlayStation console](#supported-devices) you have connected to the PlayStation Network. The artwork and title of the currently playing game will be populated.
+- **PlayStation 主机**：对于您连接到 PlayStation Network 的每台[受支持的 PlayStation 主机](#supported-devices)，都会创建一个媒体播放器。当前正在玩的游戏的封面图和标题将会被填充。
 
-### Sensors
+### 传感器
 
-- **Online ID**: Shows your PlayStation Network ID and current profile picture.
-- **Trophy level**: Displays your current PlayStation trophy level.
-- **Next Level**: Shows your progress toward the next PlayStation trophy level as a percentage.
-- **Platinum trophies**: Shows the total number of Platinum trophies you’ve earned. These are awarded for unlocking all other trophies in a game.
-- **Gold trophies**: Displays your total count of Gold trophies, earned for major achievements within games.
-- **Silver trophies**: Indicates the number of Silver trophies you've collected, typically for mid-level accomplishments.
-- **Bronze trophies**: Shows how many Bronze trophies you've earned, usually for basic or early-game achievements.
-- **Last online**: Displays the time when you were last seen online.
-- **Online status**: Indicates your current availability on the PlayStation Network. Status options include *Online*, *Offline*, *Away*, and *Online on PS App*.
-- **Now playing**: Shows the title of the game you are currently playing.
+- **Online ID**：显示您的 PlayStation Network ID 和当前头像。
+- **Trophy level**：显示您当前的 PlayStation 奖杯等级。
+- **Next Level**：以百分比显示您距离下一个 PlayStation 奖杯等级的进度。
+- **Platinum trophies**：显示您获得的白金奖杯总数。白金奖杯是在游戏中解锁所有其他奖杯后获得的。
+- **Gold trophies**：显示您获得的金奖杯总数，金奖杯是因游戏中的重大成就而获得的。
+- **Silver trophies**：显示您收集的银奖杯数量，通常对应中等程度的成就。
+- **Bronze trophies**：显示您获得的铜奖杯数量，通常对应基础或游戏早期的成就。
+- **Last online**：显示您最后一次在线的时间。
+- **Online status**：指示您当前在 PlayStation Network 上的可用状态。状态选项包括 *Online*（在线）、*Offline*（离线）、*Away*（离开）和 *Online on PS App*（在 PS App 上在线）。
+- **Now playing**：显示您当前正在玩的游戏的标题。
   
-### Binary sensors
+### 二进制传感器
 
-- **Subscribed to PlayStation Plus**: Indicates if you have an active PlayStation Plus membership.
+- **Subscribed to PlayStation Plus**：指示您是否拥有有效的 PlayStation Plus 会员资格。
 
-### Image
+### 图像
 
-- **Avatar**: Displays your current avatar.
-- **Share profile**: Generates a QR code with a shareable link to your profile.
-- **Now playing**: Displays the current game title image if you are playing a game.
+- **Avatar**：显示您当前的头像。
+- **Share profile**：生成一个包含您个人资料分享链接的二维码。
+- **Now playing**：如果您正在玩游戏，则显示当前游戏标题的图像。
 
-### Notifiers
+### 通知器
 
-The **PlayStation Network** integration creates a notify entity for every friend in your friend list and for each group you are a member of.  
-You can send messages to a friend or group using the `notify.send_message` {% term action %}.
+**PlayStation Network** 集成会为您的好友列表中的每位好友以及您所在的每个群组创建一个 notify 实体（entity）。
+您可以使用 `notify.send_message` {% term action %} 动作向好友或群组发送消息。
 
-For more information on using notifications, refer to the [Getting Started with Automation](/getting-started/automation/) page.
+有关使用通知的更多信息，请参阅[自动化入门](/getting-started/automation/)页面。
 
-## Track online status of friends
+## 跟踪好友的在线状态
 
-The **PlayStation Network integration** allows tracking the online status of your friends. To add a friend, go to {% my integration domain="playstation_network" title="**Settings** > **Devices & services** > **PlayStation Network**" %} and select **{% icon "mdi:plus" %} Add friend**.
+**PlayStation Network 集成**允许跟踪您好友的在线状态。要添加好友，请前往 {% my integration domain="playstation_network" title="**Settings** > **Devices & services** > **PlayStation Network**" %} 并选择 **{% icon "mdi:plus" %} Add friend**。
 
-After adding a friend, a new device will be created with the following entities:
+添加好友后，将创建一个包含以下实体（entity）的新设备：
 
-### Sensor
+### 传感器
 
-- **Online ID**: Shows the friend's PlayStation Network ID with their current profile picture.
-- **Online status**: Indicates the friend's current availability on the PlayStation Network.
-- **Last online**: Displays the time the friend was last seen online.
-- **Now playing**: Shows the title of the game the friend is currently playing.
-- **Trophy level**: Your friend's current PlayStation trophy level.
-- **Next Level**: Your friend's progress towards the next PlayStation trophy level.
-- **Platinum, gold, silver, and bronze trophies**: The total number of trophies your friend has earned.
+- **Online ID**：显示好友的 PlayStation Network ID 及其当前头像。
+- **Online status**：指示好友当前在 PlayStation Network 上的可用状态。
+- **Last online**：显示好友最后一次在线的时间。
+- **Now playing**：显示好友当前正在玩的游戏的标题。
+- **Trophy level**：好友当前的 PlayStation 奖杯等级。
+- **Next Level**：好友距离下一个 PlayStation 奖杯等级的进度。
+- **Platinum, gold, silver, and bronze trophies**：好友获得的白金、金、银、铜奖杯总数。
 
-### Image
+### 图像
 
-- **Avatar**: Displays the friend's current avatar.
-- **Now playing**: Displays the current game title image if the friend is playing a game.
+- **Avatar**：显示好友当前的头像。
+- **Now playing**：如果好友正在玩游戏，则显示当前游戏标题的图像。
 
-## Data updates
+## 数据更新
 
-This integration retrieves data from the PlayStation Network every 30 seconds to ensure timely updates.
+此集成每 30 秒从 PlayStation Network 获取一次数据，以确保及时更新。
 
-Friend status updates occur every 180 seconds. If more than 20 friends are configured, the update interval will be gradually increased to avoid exceeding API rate limits.
+好友状态更新每 180 秒进行一次。如果配置的好友超过 20 个，更新间隔将逐渐增加，以避免超出 API 速率限制。
 
-## Known limitations
+## 已知限制
 
-PlayStation Network imposes a rate limit of 300 requests per 15 minutes.
+PlayStation Network 的速率限制为每 15 分钟 300 次请求。
 
-This integration makes 3 requests per data update (every 30 seconds). This presently is well under the rate limit, but leaves room to add additional requests as the integration develops.
+此集成在每次数据更新（每 30 秒）时发出 3 次请求。目前这远低于速率限制，但随着集成的发展，仍留有添加更多请求的空间。
 
-Please keep these limits in mind to avoid exceeding the PlayStation Network request allowance.
+请牢记这些限制，以避免超出 PlayStation Network 的请求配额。
 
-The Active state for each device is only reported via the API for the last used device. For example, if you start playing a game on your PS4 and without powering down, launch a game on your PS5, the API will only report your PS5 status.
+每台设备的 Active 状态仅通过 API 报告最后使用的设备。例如，如果您在 PS4 上开始玩游戏，然后在不关机的情况下在 PS5 上启动游戏，API 将仅报告您的 PS5 状态。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知受此集成支持：
 
 - PlayStation 5
 - PlayStation 4
@@ -125,19 +125,19 @@ The following devices are known to be supported by the integration:
 - PlayStation Vita
 - PlayStation PC
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受此集成支持：
 
 - PlayStation Portable
-- Other PlayStation system variants (PlayStation TV) or older systems that do not support the PlayStation Network
+- 其他 PlayStation 系统变体（PlayStation TV）或不支持 PlayStation Network 的旧系统
 
-## Use cases
+## 使用场景
 
-You can display your currently playing game as artwork on your dashboard.
+您可以在仪表盘上以封面图的形式显示您当前正在玩的游戏。
 
-## Remove integration
+## 移除集成
 
-This integration can be removed by following these steps:
+此集成可以通过以下步骤移除：
 
 {% include integrations/remove_device_service.md %}

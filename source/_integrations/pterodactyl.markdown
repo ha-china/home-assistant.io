@@ -1,93 +1,93 @@
 ---
-description: Instructions on how to integrate a Pterodactyl server into Home Assistant.
+description: 将 Pterodactyl 服务器集成到 Home Assistant 的说明。
 ha_release: 2025.4
 ha_domain: pterodactyl
 ---
 
-[Pterodactyl](https://www.pterodactyl.io) is a game server management panel designed to simplify the administration of game servers. It offers a user-friendly interface  which allows users to manage multiple game servers from a single dashboard, supporting popular games like Minecraft. Its key features include an intuitive web-based control panel, automated server installation, real-time server monitoring, scheduled backups and more. Each game server runs in an isolated Docker container, ensuring security and stability.
+[Pterodactyl](https://www.pterodactyl.io) 是一个游戏服务器管理面板，旨在简化游戏服务器的管理。它提供了用户友好的界面，允许用户通过单个仪表盘管理多个游戏服务器，支持 Minecraft 等热门游戏。其主要功能包括直观的基于 Web 的控制面板、自动化服务器安装、实时服务器监控、计划备份等。每个游戏服务器都运行在隔离的 Docker 容器中，确保安全性和稳定性。
 
-The Pterodactyl {% term integration %} allows you to monitor and control the game servers on your Pterodactyl server from Home Assistant.
+Pterodactyl {% term integration %}（集成）允许您从 Home Assistant 监控和控制 Pterodactyl 服务器上的游戏服务器。
 
-## Use cases
+## 使用场景
 
-- Check whether your game servers are running.
-- Track resource usage such as CPU, memory and disk over time.
-- Start, stop, or restart your game servers.
+- 检查您的游戏服务器是否正在运行。
+- 跟踪 CPU、内存和磁盘等资源使用情况随时间的变化。
+- 启动、停止或重启您的游戏服务器。
 
-## Prerequisites
+## 前提条件
 
-To access your Pterodactyl server, an account API key is required. Follow these steps to create a new one:
+要访问您的 Pterodactyl 服务器，需要一个账户 API 密钥。请按照以下步骤创建一个新的密钥：
 
-1. Access your **Pterodactyl Panel** and log in with your user account.
-2. From the main dashboard, select your **username** or **profile icon** in the top-right corner, then select **API Credentials**.
-3. Enter a **Description** to identify the key (for example, `Home Assistant`).
-4. Optionally, specify **Allowed IPs** to restrict where the key can be used (leave blank to allow all IPs).
-5. Select **Create**. The panel generates and displays your new account API key.
-6. Copy the **account API key** immediately and store it securely. You won’t be able to view it again after leaving the page.
+1. 访问您的 **Pterodactyl Panel** 并使用您的用户账户登录。
+2. 在主仪表盘中，选择右上角的您的**用户名**或**个人资料图标**，然后选择 **API Credentials**。
+3. 输入一个**描述**以标识该密钥（例如，`Home Assistant`）。
+4. 可选：指定**允许的 IP** 以限制该密钥的使用范围（留空表示允许所有 IP）。
+5. 选择 **Create**。面板将生成并显示您的新账户 API 密钥。
+6. 立即复制**账户 API 密钥**并妥善保存。离开该页面后您将无法再次查看它。
 
 {% important %}
-Pterodactyl has two different types of API keys: Account and Application. Application API keys are not supported, an account API key as described above is required instead.
+Pterodactyl 有两种不同类型的 API 密钥：账户（Account）密钥和应用程序（Application）密钥。不支持应用程序 API 密钥，需要使用如上所述的账户 API 密钥。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
-During setup, you will be prompted to enter the **URL** and the **account API key** of the server.
+在设置过程中，系统会提示您输入服务器的 **URL** 和**账户 API 密钥**。
 
 {% configuration_basic %}
 URL:
-    description: "The URL of your Pterodactyl server, including the protocol (`http://` or `https://`) and optionally the port number. Example: `http://192.168.0.123:8080`"
+    description: "您的 Pterodactyl 服务器的 URL，包括协议（`http://` 或 `https://`）以及可选的端口号。例如：`http://192.168.0.123:8080`"
 Account API key:
-    description: "The account API key for accessing your Pterodactyl server (see prerequisites)."
+    description: "用于访问您的 Pterodactyl 服务器的账户 API 密钥（参见前提条件）。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-This integration provides the following entities for each game server of your Pterodactyl server.
+此集成为您的 Pterodactyl 服务器上的每个游戏服务器提供以下实体（entity）。
 
-### Binary sensors
+### 二进制传感器
 
-- Status: `Running` or `Not running`
-- Suspended: `On` or `Off`
+- 状态：`Running` 或 `Not running`
+- 已暂停：`On` 或 `Off`
 
-### Buttons
+### 按钮
 
-- Start server
-- Stop server
-- Restart server
+- 启动服务器
+- 停止服务器
+- 重启服务器
 
-The following button is provided as well, but [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity):
+还提供以下按钮，但[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
-- Force stop server
+- 强制停止服务器
 
 {% warning %}
-Using **force stop** will terminate the server immediately and may lead to game server file corruption.
+使用**强制停止**将立即终止服务器，并可能导致游戏服务器文件损坏。
 {% endwarning %}
 
 {% note %}
-All buttons are unavailable when the server is suspended.
+当服务器被暂停时，所有按钮均不可用。
 {% endnote %}
 
-### Sensors
+### 传感器
 
-- CPU utilization
-- Memory usage
-- Disk usage
-- Uptime
+- CPU 利用率
+- 内存使用量
+- 磁盘使用量
+- 运行时间
 
-The following sensors are provided as well, but disabled by default:
+还提供以下传感器，但默认禁用：
 
-- CPU limit
-- Memory limit
-- Disk limit
-- Network inbound
-- Network outbound
+- CPU 限制
+- 内存限制
+- 磁盘限制
+- 网络入站
+- 网络出站
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} each game server on your Pterodactyl server every 60 seconds. If a request for one game server fails, entities for all game servers become unavailable until a refresh succeeds.
+此集成每 60 秒{% term polling polls %}（轮询）一次您的 Pterodactyl 服务器上的每个游戏服务器。如果对某个游戏服务器的请求失败，所有游戏服务器的实体都将变为不可用，直到刷新成功。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

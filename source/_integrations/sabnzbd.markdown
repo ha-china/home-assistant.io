@@ -1,74 +1,74 @@
 ---
-description: Instructions on how to integrate SABnzbd with Home Assistant.
+description: 将 SABnzbd 与 Home Assistant 集成的说明。
 ha_release: 0.7
 ha_domain: sabnzbd
 ---
 
-The **SABnzbd** {% term integration %} allows you to monitor and control your downloads with [SABnzbd](https://sabnzbd.org) from within Home Assistant and set up automations based on download status and activity.
+**SABnzbd** {% term integration %} 允许您在 Home Assistant 中通过 [SABnzbd](https://sabnzbd.org) 监控和控制您的下载，并根据下载状态和活动设置自动化。
 
-SABnzbd is a popular newsgroup binary downloader that automates the downloading, verification, repairing, and extraction of files from Usenet. With this integration, you can create smart home automations that respond to your download activity, monitor disk space, and control your downloads remotely.
+SABnzbd 是一款流行的新闻组二进制下载器，可自动完成从 Usenet 下载、校验、修复和解压文件的过程。通过此集成，您可以创建响应下载活动的智能家居自动化、监控磁盘空间，以及远程控制您的下载。
 
-## Use cases
+## 使用场景
 
-Here are some practical ways you can use the SABnzbd integration:
+以下是使用 SABnzbd 集成的一些实用方式：
 
-- Download completion notifications: Get notified on your phone or smart display when downloads finish.
-- Bandwidth management: Automatically pause downloads during peak internet usage hours or when streaming services are active.
-- Disk space monitoring: Set up alerts when your download drive is running low on space.
-- Smart scheduling: Automatically start downloads during off-peak hours when internet is faster or cheaper.
-- Home theater integration: Pause downloads when movie night starts to ensure smooth streaming.
-- Security monitoring: Get alerted if SABnzbd goes offline or becomes unreachable.
+- 下载完成通知：下载完成时在手机或智能显示屏上收到通知。
+- 带宽管理：在网络使用高峰时段或流媒体服务运行时自动暂停下载。
+- 磁盘空间监控：当下载驱动器空间不足时设置提醒。
+- 智能调度：在网络更快或更便宜的非高峰时段自动开始下载。
+- 家庭影院集成：电影之夜开始时暂停下载，以确保流畅播放。
+- 安全监控：当 SABnzbd 离线或无法访问时收到警报。
 
-## Prerequisites
+## 前提条件
 
-You need to grab your API key from your SABnzbd instance to configure this integration:
+您需要从 SABnzbd 实例中获取 API 密钥来配置此集成：
 
-1. Navigate to your SABnzbd web interface.
-2. Select *Config** {% icon "mdi:settings" %}, then **General**.
-3. Copy your API key under **Security**.
+1. 进入您的 SABnzbd 网页界面。
+2. 选择 *Config** {% icon "mdi:settings" %}，然后选择 **General**。
+3. 在 **Security** 下复制您的 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-    description: "The full URL, including port, of your SABnzbd server. Example: `http://localhost:8080` or `http://a02368d7-sabnzbd:8080`, if you are using the SABnzbd app for Home Assistant."
+    description: "SABnzbd 服务器的完整 URL（包括端口）。例如：`http://localhost:8080`，如果您使用的是 Home Assistant 的 SABnzbd 应用，则为 `http://a02368d7-sabnzbd:8080`。"
 API key:
-    description: "The API key of your SABnzbd server. You can find this in the SABnzbd web interface under **Config** {% icon "mdi:settings" %} (top right) > **General** > **Security**."
+    description: "SABnzbd 服务器的 API 密钥。您可以在 SABnzbd 网页界面的 **Config** {% icon "mdi:settings" %}（右上角）> **General** > **Security** 下找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensors
+### 二进制传感器（binary sensor）
 
-- **Warnings**: Indicates if SABnzbd has any warnings (for example, disk space low, download errors)
+- **Warnings**：指示 SABnzbd 是否有任何警告（例如，磁盘空间不足、下载错误）
 
-### Buttons
+### 按钮（button）
 
-- **Pause**: Pause all downloads
-- **Resume**: Resume paused downloads
+- **Pause**：暂停所有下载
+- **Resume**：恢复已暂停的下载
 
-### Sensors
+### 传感器（sensor）
 
-This integration creates the following sensors to monitor your SABnzbd instance:
+此集成创建以下传感器来监控您的 SABnzbd 实例：
 
-- **Status**: The current status of SABnzbd (such as Idle, Downloading, or Paused)
-- **Speed**: The current download speed in MB/s
-- **Queue**: The total size of the download queue in GB
-- **Left**: The remaining size of the download queue in GB
-- **Disk**: The total disk size at SABnzbd's download location in GB
-- **Disk free**: The available disk space at SABnzbd's download location in GB
-- **Queue count**: The number of items in the download queue
-- **Total**: Total GB downloaded since SABnzbd was last restarted
+- **Status**：SABnzbd 的当前状态（例如 Idle、Downloading 或 Paused）
+- **Speed**：当前下载速度（MB/s）
+- **Queue**：下载队列的总大小（GB）
+- **Left**：下载队列的剩余大小（GB）
+- **Disk**：SABnzbd 下载位置的总磁盘大小（GB）
+- **Disk free**：SABnzbd 下载位置的可用磁盘空间（GB）
+- **Queue count**：下载队列中的项目数量
+- **Total**：自 SABnzbd 上次重启以来下载的总 GB 数
 
-### Numbers
+### 数字（number）
 
-- **Speed limit**: Set the download speed limit (as a percentage of your configured maximum speed).
+- **Speed limit**：设置下载速度限制（以配置的最大速度的百分比表示）。
 
-## Examples
+## 示例
 
-### Basic download monitoring automation
+### 基本下载监控自动化
 
-This automation sends a notification when a download completes:
+当下载完成时，此自动化会发送通知：
 
 ```yaml
 - alias: "SABnzbd download complete"
@@ -86,9 +86,9 @@ This automation sends a notification when a download completes:
         message: "SABnzbd has finished downloading and extracting files"
 ```
 
-### Disk space warning
+### 磁盘空间警告
 
-Get notified when your download drive is running low on space:
+当您的下载驱动器空间不足时收到通知：
 
 ```yaml
 - alias: "SABnzbd low disk space warning"
@@ -107,9 +107,9 @@ Get notified when your download drive is running low on space:
           priority: high
 ```
 
-### Bandwidth management during streaming
+### 流媒体播放期间的带宽管理
 
-Automatically pause downloads when your media players are active:
+当您的媒体播放器处于活动状态时自动暂停下载：
 
 ```yaml
 - alias: "Pause downloads during movie time"
@@ -147,9 +147,9 @@ Automatically pause downloads when your media players are active:
         entity_id: button.sabnzbd_resume
 ```
 
-### Smart scheduling with speed limits
+### 带速度限制的智能调度
 
-Reduce download speed during peak hours and increase it during off-peak hours:
+在高峰时段降低下载速度，并在非高峰时段提高速度：
 
 ```yaml
 - alias: "SABnzbd peak hours speed limit"
@@ -175,9 +175,9 @@ Reduce download speed during peak hours and increase it during off-peak hours:
         value: 100
 ```
 
-### Dashboard card example
+### 仪表盘卡片示例
 
-Create a comprehensive SABnzbd monitoring card for your dashboard:
+为您的仪表盘创建一个全面的 SABnzbd 监控卡片：
 
 ```yaml
 type: entities
@@ -203,31 +203,31 @@ entities:
     name: Speed limit
 ```
 
-## Data updates
+## 数据更新
 
-The SABnzbd integration {% term polling polls %} data from your SABnzbd server every 30 seconds by default. This provides near real-time updates of download progress, queue status, and system information without putting excessive load on your SABnzbd instance.
+SABnzbd 集成默认每 30 秒{% term polling 轮询 %}一次来自 SABnzbd 服务器的数据。这可以近乎实时地更新下载进度、队列状态和系统信息，同时不会给您的 SABnzbd 实例带来过多负载。
 
-## Troubleshooting
+## 故障排除
 
-### SABnzbd not found or unreachable
+### 找不到 SABnzbd 或无法访问
 
-1. Verify SABnzbd is running: Check that SABnzbd is running and accessible via its web interface.
-2. Check the URL: Ensure you're using the correct URL format including the port (typically `http://localhost:8080`).
-3. Test API key: Verify your API key is correct by comparing it in the SABnzbd web interface.
-4. Network connectivity: If SABnzbd is on another device, ensure Home Assistant can reach it over the network
-5. Firewall settings: Check that your firewall allows connections to SABnzbd's port.
-6. Enable debug logging: Temporarily enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) for the SABnzbd integration to get more detailed error messages.
+1. 验证 SABnzbd 正在运行：检查 SABnzbd 是否正在运行，并可通过其网页界面访问。
+2. 检查 URL：确保您使用的 URL 格式正确，包括端口（通常为 `http://localhost:8080`）。
+3. 测试 API 密钥：通过在 SABnzbd 网页界面中进行比对，验证您的 API 密钥是否正确。
+4. 网络连接：如果 SABnzbd 位于另一台设备上，请确保 Home Assistant 可以通过网络访问它
+5. 防火墙设置：检查您的防火墙是否允许连接到 SABnzbd 的端口。
+6. 启用调试日志：临时为 SABnzbd 集成启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以获取更详细的错误信息。
 
-### SABnzbd app-specific issues
+### SABnzbd 应用特定问题
 
-If you're using the SABnzbd app for Home Assistant (formerly known as add-on):
+如果您使用的是 Home Assistant 的 SABnzbd 应用（以前称为附加组件（add-on））：
 
-1. Use internal URL: Use `http://a02368d7-sabnzbd:8080` instead of `localhost`.
-2. Check app logs: Review the SABnzbd app logs for any error messages.
-3. App configuration: Ensure the app is properly configured and started.
+1. 使用内部 URL：使用 `http://a02368d7-sabnzbd:8080` 而不是 `localhost`。
+2. 检查应用日志：查看 SABnzbd 应用日志中是否有任何错误信息。
+3. 应用配置：确保应用已正确配置并启动。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

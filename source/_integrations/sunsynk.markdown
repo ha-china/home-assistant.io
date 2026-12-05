@@ -1,111 +1,111 @@
 ---
-description: Instructions on how to integrate Sunsynk inverters within Home Assistant.
+description: 如何在 Home Assistant 中集成 Sunsynk 逆变器的说明。
 ha_release: '2026.10'
 ha_domain: sunsynk
 ---
 
-The **Sunsynk** {% term integration %} gets data from the [Sunsynk](https://www.sunsynk.org) cloud and shows it in Home Assistant.
+**Sunsynk** {% term integration %} 集成从 [Sunsynk](https://www.sunsynk.org) 云获取数据并显示在 Home Assistant 中。
 
-Sunsynk makes hybrid solar inverters and batteries. The inverter sends its data to the Sunsynk cloud. You can see this data in the Sunsynk Connect app and on the [Sunsynk Connect](https://sunsynk.net) website. This integration reads the same data.
+Sunsynk 生产混合太阳能逆变器和电池。逆变器将其数据发送到 Sunsynk 云。您可以在 Sunsynk Connect 应用程序和 [Sunsynk Connect](https://sunsynk.net) 网站上查看这些数据。本集成读取的是相同的数据。
 
-## Prerequisites
+## 前提条件
 
-- A Sunsynk inverter that is connected to the Sunsynk cloud with a Wi-Fi or Ethernet data logger.
-- A Sunsynk Connect account. Use the same email address and password that you use in the Sunsynk Connect app.
+- 一台通过 Wi-Fi 或以太网数据记录器连接到 Sunsynk 云的 Sunsynk 逆变器。
+- 一个 Sunsynk Connect 账户。请使用与 Sunsynk Connect 应用程序中相同的电子邮件地址和密码。
 
-Home Assistant can find the Sunsynk data logger on your network. The data logger has the hostname `e-linter`. When it is found, Home Assistant shows a **Sunsynk** discovery card. Select **Add** and enter your account details. You can also add the integration by hand.
+Home Assistant 可以在您的网络上找到 Sunsynk 数据记录器。该数据记录器的主机名为 `e-linter`。找到后，Home Assistant 会显示一张 **Sunsynk** 发现卡片。选择 **添加** 并输入您的账户信息。您也可以手动添加该集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: The email address of your Sunsynk Connect account.
+  description: 您的 Sunsynk Connect 账户的电子邮件地址。
 Password:
-  description: The password of your Sunsynk Connect account.
+  description: 您的 Sunsynk Connect 账户的密码。
 {% endconfiguration_basic %}
 
-The integration adds all inverters of the account. Each inverter is a device in Home Assistant, named **Inverter** and the serial number, or the alias you set in Sunsynk Connect. A battery is a second device, linked to its inverter, named **Battery** and the serial number of the inverter. If you do not want an inverter, you can disable the device.
+该集成会添加账户中的所有逆变器。每台逆变器都是 Home Assistant 中的一个设备，名称为 **Inverter** 加上序列号，或您在 Sunsynk Connect 中设置的别名。电池是第二个设备，与其逆变器关联，名称为 **Battery** 加上逆变器的序列号。如果您不想要某台逆变器，可以禁用该设备。
 
-## Supported devices
+## 支持的设备
 
-The integration supports all Sunsynk inverters that send data to the Sunsynk cloud.
+该集成支持所有向 Sunsynk 云发送数据的 Sunsynk 逆变器。
 
-## Supported functionality
+## 支持的功能
 
-The integration creates the sensors below for each inverter. The sensors are read-only.
+该集成为每台逆变器创建以下传感器。这些传感器为只读。
 
-### Solar
+### 太阳能
 
-- **Solar power** (W): The power that the solar panels produce now.
-- **Solar energy today** (kWh): The energy that the solar panels produced today.
-- **Solar energy total** (kWh): The energy that the solar panels produced since installation.
+- **Solar power**（W）：太阳能电池板当前产生的功率。
+- **Solar energy today**（kWh）：太阳能电池板今天产生的电能。
+- **Solar energy total**（kWh）：太阳能电池板自安装以来产生的总电能。
 
-### Grid
+### 电网
 
-- **Grid power** (W): The power that flows between the grid and the inverter now. The sign is the same as in the Sunsynk Connect app.
-- **Grid import today** (kWh): The energy that came from the grid today.
-- **Grid import total** (kWh): The energy that came from the grid since installation.
-- **Grid export today** (kWh): The energy that went to the grid today.
-- **Grid export total** (kWh): The energy that went to the grid since installation.
-- **Grid frequency** (Hz): The frequency of the grid. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Grid power**（W）：当前在电网与逆变器之间流动的功率。符号与 Sunsynk Connect 应用程序中相同。
+- **Grid import today**（kWh）：今天从电网获取的电能。
+- **Grid import total**（kWh）：自安装以来从电网获取的总电能。
+- **Grid export today**（kWh）：今天输送到电网的电能。
+- **Grid export total**（kWh）：自安装以来输送到电网的总电能。
+- **Grid frequency**（Hz）：电网频率。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Battery
+### 电池
 
-The battery is a separate device in Home Assistant. It is linked to its inverter. The integration creates it only when the inverter reports a connected battery. If you add a battery later, reload the integration. The Sunsynk cloud reports one set of values for all battery packs of an inverter.
+电池在 Home Assistant 中是一个独立的设备，与其逆变器关联。仅当逆变器报告已连接电池时，集成才会创建它。如果您之后添加了电池，请重新加载该集成。Sunsynk 云为逆变器的所有电池组报告一组数值。
 
-- **Power** (W): The power that flows between the battery and the inverter now. The sign is the same as in the Sunsynk Connect app.
-- **State of charge** (%): The charge level of the battery.
-- **Charge today** (kWh): The energy that went into the battery today.
-- **Charge total** (kWh): The energy that went into the battery since installation.
-- **Discharge today** (kWh): The energy that came out of the battery today.
-- **Discharge total** (kWh): The energy that came out of the battery since installation.
-- **Voltage** (V), **Current** (A) and **Temperature** (°C): These sensors are disabled by default.
+- **Power**（W）：当前在电池与逆变器之间流动的功率。符号与 Sunsynk Connect 应用程序中相同。
+- **State of charge**（%）：电池的电量水平。
+- **Charge today**（kWh）：今天充入电池的电能。
+- **Charge total**（kWh）：自安装以来充入电池的总电能。
+- **Discharge today**（kWh）：今天从电池放出的电能。
+- **Discharge total**（kWh）：自安装以来从电池放出的总电能。
+- **Voltage**（V）、**Current**（A）和 **Temperature**（°C）：这些传感器默认禁用。
 
-### Load
+### 负载
 
-- **Load power** (W): The power that your home uses now.
-- **Load energy today** (kWh): The energy that your home used today.
-- **Load energy total** (kWh): The energy that your home used since installation.
+- **Load power**（W）：您的家庭当前使用的功率。
+- **Load energy today**（kWh）：您的家庭今天使用的电能。
+- **Load energy total**（kWh）：您的家庭自安装以来使用的总电能。
 
-## Data updates
+## 数据更新
 
-The integration polls the Sunsynk cloud every 5 minutes. Each inverter polls on its own. If the cloud does not answer for one inverter, only the entities of that inverter become unavailable.
+该集成每 5 分钟轮询一次 Sunsynk 云。每台逆变器独立轮询。如果某台逆变器的云没有响应，则只有该逆变器的实体会变为不可用。
 
-The inverter sends new data to the cloud every 5 minutes, so a shorter interval does not give newer data. To read the data of one inverter now, use the `homeassistant.update_entity` action on one of its entities.
+逆变器每 5 分钟向云发送一次新数据，因此更短的轮询间隔不会获得更新的数据。要立即读取某台逆变器的数据，请对其中的一个实体使用 `homeassistant.update_entity` 动作。
 
-## Actions
+## 动作
 
-This integration does not provide additional actions.
+此集成不提供额外的动作。
 
-## Sunsynk automation examples
+## Sunsynk 自动化示例
 
-The sensors of this integration are useful in the energy dashboard and in automations.
-Here are a few ideas to get you started.
+此集成的传感器在能源仪表盘和自动化中非常有用。
+以下是一些入门示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Energy dashboard
+### 能源仪表盘
 
-Use these sensors in the [energy dashboard](/docs/energy/):
+在[能源仪表盘](/docs/energy/)中使用这些传感器：
 
-| Energy dashboard setting         | Sensor                  |
+| 能源仪表盘设置                   | 传感器                   |
 | -------------------------------- | ----------------------- |
-| Grid consumption                 | Grid import total       |
-| Return to grid                   | Grid export total       |
-| Solar production                 | Solar energy total      |
-| Energy going into the battery    | Battery: Charge total    |
-| Energy coming out of the battery | Battery: Discharge total |
+| 电网消耗                         | Grid import total       |
+| 回馈电网                         | Grid export total       |
+| 太阳能产量                       | Solar energy total      |
+| 充入电池的电能                   | Battery: Charge total    |
+| 从电池放出的电能                 | Battery: Discharge total |
 
-### Automation: Notify when the battery is low
+### 自动化：电池电量低时通知
 
-Send a notification when the battery state of charge drops below 20%.
+当电池电量低于 20% 时发送通知。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Battery 1234567890 state of charge
-  - **Below**: `20`
-- **Action**: Send a notification
+- **触发器**：数值状态越过阈值
+  - **实体**：Battery 1234567890 state of charge
+  - **低于**：`20`
+- **动作**：发送通知
 
-{% details "YAML example for a low battery notification" %}
+{% details "电池电量低通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -122,14 +122,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Use excess solar power
+### 自动化：利用多余太阳能
 
-Turn on a water heater when the solar panels produce more than 3 kW for 10 minutes. Turn it off again when solar power drops below 1 kW.
+当太阳能电池板产生超过 3 kW 的功率持续 10 分钟时，打开热水器。当太阳能功率降至 1 kW 以下时，再次关闭它。
 
-- **Trigger**: Numeric state: Solar power above 3000 for 10 minutes
-- **Action**: Turn on the water heater switch
+- **触发器**：数值状态：Solar power 高于 3000 持续 10 分钟
+- **动作**：打开热水器开关
 
-{% details "YAML example for using excess solar power" %}
+{% details "利用多余太阳能的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -155,28 +155,28 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- The integration reads data only. It cannot change settings on the inverter.
-- The data comes from the Sunsynk cloud. If the inverter loses its internet connection, the data does not update.
-- Sunsynk limits the number of API requests. Do not use the same account in other tools that poll the API often.
+- 该集成仅读取数据。它无法更改逆变器上的设置。
+- 数据来自 Sunsynk 云。如果逆变器失去互联网连接，数据将不会更新。
+- Sunsynk 限制了 API 请求的数量。请勿在其他频繁轮询 API 的工具中使用同一账户。
 
-## Troubleshooting
+## 故障排除
 
-### The integration cannot connect
+### 集成无法连接
 
-Make sure that Home Assistant has an internet connection and that [Sunsynk Connect](https://sunsynk.net) is online.
+请确保 Home Assistant 具有互联网连接，并且 [Sunsynk Connect](https://sunsynk.net) 处于在线状态。
 
-### The password is no longer valid
+### 密码不再有效
 
-If you change the password of your Sunsynk Connect account, the integration cannot log in and its entities become unavailable. Remove the integration and add it again with the new password.
+如果您更改了 Sunsynk Connect 账户的密码，集成将无法登录，其实体会变为不可用。请移除该集成，然后使用新密码重新添加。
 
-### The values do not match the Sunsynk Connect app
+### 数值与 Sunsynk Connect 应用程序不一致
 
-The integration and the app read the same data from the cloud. A small difference is possible because the integration polls every 5 minutes.
+集成和应用程序从云读取相同的数据。由于集成每 5 分钟轮询一次，可能会存在细微差异。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,58 +1,58 @@
 ---
-description: Instructions on how to integrate a RoonLabs multi room player into Home Assistant.
+description: 将 RoonLabs 多房间播放器集成到 Home Assistant 的说明。
 ha_release: 0.115
 ha_domain: roon
 ---
 
-The **Roon** {% term integration %} allows you to control [RoonLabs](https://roonlabs.com/) music players from Home Assistant.
+**Roon** {% term integration %}（集成）允许您从 Home Assistant 控制 [RoonLabs](https://roonlabs.com/) 音乐播放器。
 
-This integration uses Roon Core, a Roon application that runs on a machine on your network. Via Roon Core, Home Assistant can control all the Roon music players on your network.
+此集成使用 Roon Core，这是一个运行在您网络中某台机器上的 Roon 应用程序。通过 Roon Core，Home Assistant 可以控制您网络中的所有 Roon 音乐播放器。
 
-## Configuration
+## 配置
 
-1. From the Home Assistant front-end, go to {% my integrations title="**Settings** > **Devices & services**" %}. Select the **Roon** integration. Then, select **Configure**.
-2. Home Assistant will then try to find your Roon Core - if it is successful it will display `Authorize HomeAssistant in Roon`. Select **Submit** and skip to step 4.
-3. If your Roon Core is not automatically found, enter the `Hostname` or `IP address` for the Roon Core machine when requested and select **Submit**.
-4. Home Assistant will then contact your Roon Core and ask to be authorized. You will need to enable this extension in the Room Application. Go to **Settings** and then **Extensions**. There, you will see an entry for Home Assistant with a button next to it. Select **Enable**.
-5. Roon core will then provide Home Assistant with the details of your media players.
-6. In Home Assistant you can then pick an area for each of your music players, and add them to Home Assistant.
+1. 在 Home Assistant 前端中，前往 {% my integrations title="**Settings** > **Devices & services**" %}。选择 **Roon** 集成。然后选择 **Configure**。
+2. Home Assistant 随后会尝试查找您的 Roon Core——如果成功，它将显示 `Authorize HomeAssistant in Roon`。选择 **Submit** 并跳到第 4 步。
+3. 如果未自动找到您的 Roon Core，请在提示时输入 Roon Core 机器的 `Hostname` 或 `IP address`，然后选择 **Submit**。
+4. Home Assistant 随后会联系您的 Roon Core 并请求授权。您需要在 Roon 应用程序中启用此扩展。前往 **Settings**，然后前往 **Extensions**。在那里，您会看到 Home Assistant 的条目及其旁边的按钮。选择 **Enable**。
+5. Roon Core 随后会向 Home Assistant 提供您的媒体播放器的详细信息。
+6. 在 Home Assistant 中，您可以为每个音乐播放器选择一个区域（area），并将它们添加到 Home Assistant。
 
-## Playing media
+## 播放媒体
 
-The [`media_player.play_media`](/actions/media_player.play_media/) action plays media on a Roon player. Roon uses a path based on the Roon browser hierarchy to specify which media to play. You can find this by using the media browser, or by following the examples below. If Roon can't follow the path, you will find an error in the log that shows which part of the path Roon could not follow, and the possibilities at that point.
+[`media_player.play_media`](/actions/media_player.play_media/) 动作可在 Roon 播放器上播放媒体。Roon 使用基于 Roon 浏览器层级的路径来指定要播放的媒体。您可以通过媒体浏览器找到该路径，或参考下面的示例。如果 Roon 无法跟随该路径，您会在日志中看到一个错误，显示 Roon 无法跟随路径的哪一部分，以及该位置可能的选项。
 
-Target the media player you want to control, then provide the following data:
+指定您要控制的媒体播放器，然后提供以下数据：
 
-- `media_content_id` (required): A path to specify the media you want to play. See the examples below.
-- `media_content_type` (required): Only `music` is supported.
+- `media_content_id`（必需）：用于指定要播放媒体的路径。请参阅下面的示例。
+- `media_content_type`（必需）：仅支持 `music`。
 
-For example, to play the album Harvest by Neil Young, set `media_content_id` to `Library/Artists/Neil Young/Harvest`. To play BBC Radio 4, set `media_content_id` to `My Live Radio/BBC Radio 4`.
+例如，要播放 Neil Young 的专辑 Harvest，请将 `media_content_id` 设置为 `Library/Artists/Neil Young/Harvest`。要播放 BBC Radio 4，请将 `media_content_id` 设置为 `My Live Radio/BBC Radio 4`。
 
 {% include integrations/actions.md %}
 
-## Roon endpoint volume control via Home Assistant
+## 通过 Home Assistant 控制 Roon 终端音量
 
-For media players that are not fully integrated into roon, it is possible to use Home Assistant to implement a volume control action. This allows the native Roon apps to change the volume of an endpoint via automation in Home Assistant.
+对于未完全集成到 Roon 中的媒体播放器，可以使用 Home Assistant 来实现音量控制动作。这允许原生 Roon 应用程序通过 Home Assistant 中的自动化来更改终端设备的音量。
 
-For example if you have an amplifier where the volume can be controlled by Home Assistant (perhaps via an integration, or using an IR Blaster) you can have the roon apps use these to change volume.
+例如，如果您有一台功放，其音量可以由 Home Assistant 控制（也许通过某个集成，或使用红外发射器），您可以让 Roon 应用程序使用这些方式来更改音量。
 
-### Configuration in Roon
+### 在 Roon 中进行配置
 
-The first step is to tell Roon to use Home Assistant to make volume changes. You do this in the roon app. First select the zone you wish to control; click on the cog item to enter Zone Setup, and then select Device Setup.
+第一步是告诉 Roon 使用 Home Assistant 来进行音量更改。您可以在 Roon 应用程序中完成此操作。首先选择您要控制的区域（zone）；点击齿轮图标进入 Zone Setup，然后选择 Device Setup。
 
-![Roon volume options](/images/integrations/roon/roon_volume_options.png)
+![Roon 音量选项](/images/integrations/roon/roon_volume_options.png)
 
-One of the options shown is Volume Control. Alongside the normal roon options (such as DSP Volume) you will see a series of options called Home Assistant: *Zone Name*. Choose the option that matches the zone you are configuring.
+显示的选项之一是 Volume Control。在常规 Roon 选项（例如 DSP Volume）旁边，您会看到一系列名为 Home Assistant: *Zone Name* 的选项。选择与您正在配置的区域相匹配的选项。
 
-The Roon volume control will now show plus and minus buttons rather than a volume control slider.
+此时，Roon 音量控制将显示加号和减号按钮，而不是音量滑块。
 
-### Automation in Home Assistant
+### 在 Home Assistant 中进行自动化
 
-Clicking on the plus and minus buttons in Roon can now trigger an automation in the volume control entity matching the media_player in Home Assistant.
+现在，点击 Roon 中的加号和减号按钮可以触发 Home Assistant 中与该 media_player 匹配的音量控制实体（entity）的自动化。
 
-In this autimation you can use Home Assistant actions to provide `volume_up` and `volume_down`.
+在此自动化中，您可以使用 Home Assistant 动作来提供 `volume_up` 和 `volume_down`。
 
-Here is an example automation using an IR blaster to control `media_player_study`
+以下是一个使用红外发射器控制 `media_player_study` 的自动化示例：
 
 ```yaml
 alias: "Roon Study Volume"

@@ -1,44 +1,44 @@
 ---
-description: Instructions on how to integrate OpenSky Network into Home Assistant.
+description: 将 OpenSky Network 集成到 Home Assistant 的说明。
 ha_release: 0.43
 ha_domain: opensky
 ---
 
-The **OpenSky** {% term integration %} allows one to track overhead flights in a given region. It uses crowd-sourced data from the [OpenSky Network](https://opensky-network.org/) public API. It will also fire Home Assistant events when flights enter and exit the defined region.
+**OpenSky** {% term integration %} 集成可用于跟踪指定区域内的上空航班。它使用来自 [OpenSky Network](https://opensky-network.org/) 公共 API 的众包数据。当航班进入或离开所定义的区域时，它还会触发 Home Assistant 事件。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 location:
-  description: The location and radius in meters of the area to track. Defaulted with the home's location.
+  description: 要跟踪的区域位置及以米为单位的半径。默认为家庭位置。
 altitude:
-  description: The maximum altitude in meters in which the planes are tracked. No input (or 0) means all planes in the area are tracked.
+  description: 跟踪飞机的最大高度（以米为单位）。不输入（或输入 0）表示跟踪该区域内的所有飞机。
 {% endconfiguration_basic %}
 
-## Authentication
+## 身份验证
 
-By default, polling is done every 15 minutes not to hit the API limit.
-More API requests are allowed as authenticated users.
-You can add your credentials after setting up the integration.
+默认情况下，为避免达到 API 限制，每 15 分钟轮询一次。
+经过身份验证的用户可以进行更多 API 请求。
+您可以在设置集成后添加您的凭据。
 
-## Events
+## 事件
 
-- **opensky_entry**: Fired when a flight enters the region.
-- **opensky_exit**: Fired when a flight exits the region.
+- **opensky_entry**：当航班进入该区域时触发。
+- **opensky_exit**：当航班离开该区域时触发。
 
-Both events have two attributes in common:
+这两个事件都有两个共同的属性：
 
-- **sensor**: Name of `opensky` sensor that fired the event.
-- **callsign**: Callsign of the flight.
+- **sensor**：触发事件的 `opensky` 传感器的名称。
+- **callsign**：航班的呼号。
 
-**opensky_entry** has 4 additional attributes:
+**opensky_entry** 还有 4 个额外的属性：
 
-- **altitude**: Altitude of the flight in meters.
-- **latitude**: Latitude of the flight in decimal.
-- **longitude**: Longitude of the flight in decimal.
-- **icao24**: The ICAO 24-bit address of the aircraft's transponder.
+- **altitude**：航班的高度（以米为单位）。
+- **latitude**：航班的纬度（十进制）。
+- **longitude**：航班的经度（十进制）。
+- **icao24**：飞机应答机的 ICAO 24 位地址。
 
-To receive notifications of the entering flights using the [Home Assistant Companion App](https://companion.home-assistant.io/), add the following lines to your {% term "`configuration.yaml`" %} file:
+要使用 [Home Assistant Companion App](https://companion.home-assistant.io/) 接收进入航班的通知，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 automation:
@@ -54,7 +54,7 @@ automation:
           message: "Flight entry of {{ trigger.event.data.callsign }}"
 ```
 
-One can also get a direct link to the OpenSky website to see the flight using the icao24 identification:
+您还可以使用 icao24 标识获取 OpenSky 网站的直接链接，以查看该航班：
 
 ```yaml
 automation:

@@ -1,7 +1,7 @@
 ---
-title: "Join loop iterations: joiner"
+title: "连接循环迭代：joiner"
 function_name: "joiner"
-description: "Creates a helper that joins loop iterations with a separator, returning an empty string on the first call."
+description: "创建一个辅助元素，用分隔符连接循环迭代，首次调用时返回空字符串。"
 available_as:
   - function
 category: functional
@@ -13,9 +13,9 @@ related_functions:
   - range
 ---
 
-The `joiner` template function creates a small helper object for joining items in a loop with a separator. When you call the joiner, it returns an empty string the first time and the separator string on every subsequent call. This avoids the common problem of getting a leading or trailing separator when building a delimited string in a loop.
+`joiner` 模板函数会创建一个小型辅助对象，用于在循环中用分隔符连接各项。当你调用 joiner 时，它第一次返回空字符串，之后的每次调用都返回分隔符字符串。这避免了在循环中构建带分隔符的字符串时常见的开头或结尾多出分隔符的问题。
 
-This provides an alternative to the [`join`](/template-functions/join/) filter when you need more control over how items are separated. For example, if you are conditionally including items in a loop, the [`join`](/template-functions/join/) filter may not work cleanly because it operates on a full list. A `joiner` only emits the separator between items that are actually rendered.
+当你需要对各项之间的分隔方式进行更多控制时，这为 [`join`](/template-functions/join/) 过滤器提供了一种替代方案。例如，如果你在循环中有条件地包含某些项，[`join`](/template-functions/join/) 过滤器可能无法正常工作，因为它作用于完整列表。而 `joiner` 只会在实际渲染的项之间输出分隔符。
 
 {% include template_functions/usage.md %}
 
@@ -37,32 +37,32 @@ joiner(
 ) -> Joiner
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 separator:
   description: >
-    The string to insert between items. Defaults to `", "`.
+    插入到各项之间的字符串。默认为 `", "`。
   required: false
   default: '", "'
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 良好实践
 
-- The first call returns an empty string, so you can place it before each item without worrying about a leading separator.
-- The default separator is `", "` with a trailing space.
-- A fresh `joiner()` must be created per loop. Reusing one across loops keeps counting from where it left off.
+- 第一次调用返回空字符串，因此你可以把它放在每一项之前，而不用担心开头出现分隔符。
+- 默认分隔符是 `", "`，带有一个尾随空格。
+- 每个循环都必须创建一个新的 `joiner()`。跨循环复用同一个会从上次停止的地方继续计数。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Conditionally join active sensors
+### 有条件地连接处于活动状态的传感器
 
-Build a string of only the sensors that are on, properly separated.
+构建一个仅包含处于开启状态的传感器的字符串，并正确分隔。
 
 {% example %}
 template: |

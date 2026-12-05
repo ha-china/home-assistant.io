@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Bose SoundTouch devices into Home Assistant.
+description: 将 Bose SoundTouch 设备集成到 Home Assistant 的说明。
 ha_release: 0.34
 ha_domain: soundtouch
 ---
 
-The **Bose SoundTouch** {% term integration %} allows you to control your [Bose SoundTouch](https://www.soundtouch.com/) speakers from Home Assistant.
+**Bose SoundTouch** {% term integration %} 集成允许您从 Home Assistant 控制 [Bose SoundTouch](https://www.soundtouch.com/) 扬声器。
 
 {% include integrations/config_flow.md %}
 
-## Playing media
+## 播放媒体
 
-You can switch between one of your 6 pre-configured presets using ```media_player.play_media```
+您可以使用 ```media_player.play_media``` 在 6 个预配置的预设之间切换
 
 ```yaml
 # Play media preset
@@ -22,7 +22,7 @@ You can switch between one of your 6 pre-configured presets using ```media_playe
     media_content_type: PLAYLIST
 ```
 
-You can also play HTTP (not HTTPS) URLs:
+您还可以播放 HTTP（非 HTTPS）URL：
 
 ```yaml
 # Play media URL
@@ -34,10 +34,10 @@ You can also play HTTP (not HTTPS) URLs:
     media_content_type: MUSIC
 ```
 
-### Text-to-speech services
+### 文本转语音服务
 
-You can use TTS services like [Google text-to-speech](/integrations/google_translate) or [Amazon Polly](/integrations/amazon_polly) only if your Home Assistant is configured in HTTP and not HTTPS (current device limitation, a firmware upgrade is planned).
+只有当您的 Home Assistant 配置为 HTTP 而非 HTTPS 时，才能使用 [Google 文本转语音](/integrations/google_translate) 或 [Amazon Polly](/integrations/amazon_polly) 等 TTS 服务（这是当前设备的限制，固件升级已在计划中）。
 
-A workaround if you want to publish your Home Assistant installation on Internet in SSL is to configure an HTTPS Web Server as a reverse proxy ([NGINX](/docs/ecosystem/nginx/) for example) and let your Home Assistant configuration in HTTP on your local network. The SoundTouch devices will be available to access the TTS files in HTTP in local and your configuration will be in HTTPS on the Internet.
+如果您想以 SSL 方式将 Home Assistant 安装发布到互联网上，一种变通方法是将 HTTPS Web 服务器配置为反向代理（例如 [NGINX](/docs/ecosystem/nginx/)），并让您的 Home Assistant 配置在本地网络中保持 HTTP。这样，SoundTouch 设备将能够在本地通过 HTTP 访问 TTS 文件，而您的配置在互联网上则是 HTTPS。
 
 {% include integrations/actions.md %}

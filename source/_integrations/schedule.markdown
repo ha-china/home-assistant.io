@@ -1,57 +1,57 @@
 ---
-description: Instructions on how to make a weekly schedule in Home Assistant.
+description: 关于如何在 Home Assistant 中创建每周时间表的说明。
 ha_release: 2022.9
 ha_domain: schedule
 ---
 
-The **Schedule** {% term integration %} lets you create a weekly schedule {% term entity %} in Home Assistant from time blocks with defined start and end times. The schedule is active when a time block starts and becomes inactive when it ends, so you can use it as a trigger or condition in automations and scripts.
+**时间表（Schedule）**{% term integration %} 集成允许您在 Home Assistant 中根据定义了开始和结束时间的时间块，创建每周时间表{% term entity %}实体。当时间块开始时，时间表处于活动状态，当时间块结束时则变为非活动状态，因此您可以将其用作自动化和脚本中的触发器或条件。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Name:
-  description: Friendly name of the schedule.
+  description: 时间表的友好名称。
 Icon:
-  description: Icon to display in the frontend for this schedule.
+  description: 在前端为该时间表显示的图标。
 Schedule blocks:
   description: >
-    Press and drag to select time blocks for each day of the week.
-    It is not possible to create overlapping time blocks on the same day.
+    按住并拖动以选择一周中每天的时间块。
+    同一天内无法创建重叠的时间块。
 {% endconfiguration_basic %}
 
-After creating schedule blocks, you can press a block to edit the details.
+创建时间块后，您可以按住某个时间块来编辑其详细信息。
 
 {% configuration_basic %}
 Start:
   required: true
   type: time
-  description: The start time to mark the schedule as active/on.
+  description: 将时间表标记为活动/开启的开始时间。
 End:
   required: true
   type: time
-  description: The end time to mark as inactive/off again.
+  description: 将时间表再次标记为非活动/关闭的结束时间。
 Additional data:
   required: false
   type: map
-  description: A mapping of attribute names to values, which will be added to the entity's attributes when the block is active.
+  description: 属性名称到值的映射，当时间块处于活动状态时，这些属性将被添加到实体的属性中。
 {% endconfiguration_basic %}
 
-### Adding additional data
+### 添加附加数据
 
-Adding the following as `Additional data` will show `brightness` and `color_temp` as {% term entity %} attributes when the block is active:
+添加以下内容作为 `Additional data`，当时间块处于活动状态时，将显示 `brightness` 和 `color_temp` 作为{% term entity %}实体属性：
 
 ```yaml
 brightness: 100
 color_temp: 4000
 ```
 
-## YAML configuration
+## YAML 配置
 
-Alternatively, you can configure and set up this integration manually via YAML. To enable the **Schedule** integration in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+或者，您也可以通过 YAML 手动配置和设置此集成。要在您的安装中启用**时间表**集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 
 {% note %}
 
-The `data` field follows the same logic as described above in *Adding additional data*.
+`data` 字段遵循与上文*添加附加数据*中所述相同的逻辑。
 
 {% endnote %}
 
@@ -86,91 +86,91 @@ schedule:
 
 {% configuration %}
 schedule:
-  description: Alias for the schedule. Multiple entries are allowed.
+  description: 时间表的别名。允许多个条目。
   required: true
   type: map
   keys:
     name:
-      description: Friendly name of the schedule.
+      description: 时间表的友好名称。
       required: true
       type: string
     icon:
-      description: Icon to display in the frontend for this schedule.
+      description: 在前端为该时间表显示的图标。
       required: false
       type: icon
     "monday|tuesday|wednesday|thursday|friday|saturday|sunday":
-      description: A schedule for each day of the week.
+      description: 一周中每天的时间表。
       required: false
       type: list
       default: []
       keys:
         from:
-          description: The start time to mark the schedule as active/on.
+          description: 将时间表标记为活动/开启的开始时间。
           required: true
           type: time
         to:
-          description: The end time to mark as inactive/off again.
+          description: 将时间表再次标记为非活动/关闭的结束时间。
           required: true
           type: time
         data:
-          description: A mapping of attribute names to values, which will be added to the entity's attributes when the block is active.
+          description: 属性名称到值的映射，当时间块处于活动状态时，这些属性将被添加到实体的属性中。
           required: false
           type: map
           default: {}
 {% endconfiguration %}
 
-## Attributes
+## 属性
 
-A schedule entity exports state attributes that can be useful in automations and templates.
+时间表实体导出的状态属性在自动化和模板中非常有用。
 
-- `next_event`: A datetime object containing the next time the schedule is going to change state.
-- `key_1`, `key_2`, ...: The mapping values from **Additional data** or `data` settings of a time block when that block is active.
+- `next_event`：一个日期时间对象，包含时间表下一次改变状态的时间。
+- `key_1`、`key_2` 等：当时间块处于活动状态时，来自该时间块的**附加数据**或 `data` 设置的映射值。
 
-## Behavior at block boundaries
+## 时间块边界处的行为
 
-Time blocks use an inclusive start and an exclusive end. A block from `09:00` to `12:00` is active from `09:00:00.000` up to but not including `12:00:00.000`.
+时间块使用包含开始时间、不包含结束时间的规则。从 `09:00` 到 `12:00` 的时间块在 `09:00:00.000` 至 `12:00:00.000`（不包含）期间处于活动状态。
 
-When two time blocks on the same day touch (for example, one block from `07:00` to `10:00` and another from `10:00` to `12:00`), the schedule transitions cleanly from one to the other:
+当同一天的两个时间块相接时（例如，一个时间块从 `07:00` 到 `10:00`，另一个从 `10:00` 到 `12:00`），时间表会从一个平稳地过渡到另一个：
 
-- The schedule's state stays `on` across the boundary. It does not briefly flip to `off` between two touching blocks.
-- The `data` attributes are replaced with the new block's data at the moment of the transition.
-- An automation triggering on the state changing to `off` does not fire at a boundary between two touching blocks.
-- A **Schedule block started** trigger fires when each new block starts, including at a boundary between two touching blocks.
-- A **Schedule block ended** trigger does not fire at a boundary between two touching blocks because the schedule does not become inactive (`off`).
-- An automation triggering on an attribute change (for example, a new setpoint) fires once, with the new block's data.
+- 时间表的状态在边界处保持为 `on`。它不会在两个相接的时间块之间短暂切换为 `off`。
+- `data` 属性在过渡时刻被替换为新时间块的数据。
+- 以状态变为 `off` 为触发条件的自动化不会在两个相接时间块的边界处触发。
+- **时间表块已开始**触发器会在每个新时间块开始时触发，包括在两个相接时间块的边界处。
+- **时间表块已结束**触发器不会在两个相接时间块的边界处触发，因为时间表不会变为非活动状态（`off`）。
+- 以属性变化为触发条件的自动化（例如，新的设定值）会触发一次，并使用新时间块的数据。
 
-Overlapping time blocks on the same day are not allowed and are rejected during configuration validation.
+同一天的重叠时间块是不允许的，会在配置验证期间被拒绝。
 
-A time block cannot cross midnight. To keep a schedule active across midnight, create two touching blocks on consecutive days. For example, for a schedule from `22:00` to `05:00`:
+时间块不能跨越午夜。要让时间表跨越午夜保持活动状态，请在连续的两天内创建两个相接的时间块。例如，对于从 `22:00` 到 `05:00` 的时间表：
 
-1. Create a block from `22:00` to `24:00` on the first day.
-2. Create a block from `00:00` to `05:00` on the following day.
+1. 在第一天创建一个从 `22:00` 到 `24:00` 的时间块。
+2. 在第二天创建一个从 `00:00` 到 `05:00` 的时间块。
 
-The schedule stays `on` across midnight when these blocks touch.
+当这些时间块相接时，时间表会跨越午夜保持 `on` 状态。
 
-## Copying a schedule
+## 复制时间表
 
-To create a new schedule based on one you set up in the UI, duplicate it:
+要基于您在 UI 中设置的时间表创建新时间表，可以复制它：
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
-2. Next to the schedule, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Duplicate**.
-3. Change the name and the time blocks as needed.
-4. Select **Create**.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}。
+2. 在时间表旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**复制**。
+3. 根据需要更改名称和时间块。
+4. 选择**创建**。
 
-Schedules set up in YAML can't be duplicated. To copy one, read its time blocks with the [**Get schedule**](/actions/schedule.get_schedule/) action:
+在 YAML 中设置的时间表无法复制。要复制一个时间表，请使用[**获取时间表**](/actions/schedule.get_schedule/)动作读取其时间块：
 
-1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
-2. Search for and select **Get schedule**, then select **Add target** and select the schedule.
-3. Select **Perform action**.
-4. Copy the time blocks under **Response** into a `schedule:` section in your {% term "`configuration.yaml`" %} file, then run the [**Reload schedules**](/actions/schedule.reload) action.
+1. 前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}。
+2. 搜索并选择**获取时间表**，然后选择**添加目标**并选择该时间表。
+3. 选择**执行动作**。
+4. 将**响应**下的时间块复制到 {% term "`configuration.yaml`" %} 文件的 `schedule:` 部分中，然后运行[**重新加载时间表**](/actions/schedule.reload)动作。
 
 {% note %}
-Schedules created in YAML can't be edited in the UI. To edit them, change the YAML and reload the schedules.
+在 YAML 中创建的时间表无法在 UI 中编辑。要编辑它们，请更改 YAML 并重新加载时间表。
 {% endnote %}
 
-### YAML example
+### YAML 示例
 
-This example shows the response of `schedule.vacuum_robot` and the new schedule using that response. You can then change the time blocks of the new schedule as needed.
+此示例展示了 `schedule.vacuum_robot` 的响应以及使用该响应的新时间表。然后，您可以根据需要更改新时间表的时间块。
 
 ```yaml
 schedule.vacuum_robot:
@@ -210,23 +210,23 @@ schedule:
 
 {% include integrations/actions.md %}
 
-## Schedule automation examples
+## 时间表自动化示例
 
-You can use a schedule to decide when an automation should start, or to check whether a routine is currently active.
-Here are two examples you can adapt to your own schedules.
+您可以使用时间表来决定自动化何时启动，或检查某个例程当前是否处于活动状态。
+以下是两个可以适配您自己时间表的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn on the porch light when the evening schedule starts
+### 自动化：当晚间时间表开始时打开门廊灯
 
-If you use a schedule to define when your porch light should be active, you can start the light automatically when that schedule block begins.
+如果您使用时间表来定义门廊灯何时应处于活动状态，则可以在该时间表块开始时自动打开灯光。
 
-- **Trigger**: Schedule block started
-  - **Target**: Evening porch light schedule
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：时间表块已开始
+  - **目标**：晚间门廊灯时间表
+- **动作**：打开灯
+  - **目标**：门廊灯
 
-{% details "YAML example for turning on the porch light when the evening schedule starts" %}
+{% details "当晚间时间表开始时打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -243,18 +243,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start the robot vacuum only when both quiet-time schedules are off
+### 自动化：仅在两个安静时间表都关闭时启动机器人吸尘器
 
-If you use schedules to keep certain times interruption-free, you can start your robot vacuum only when both of those schedules are no longer active.
+如果您使用时间表来保持某些时间段不受打扰，则可以仅在两个时间表都不再处于活动状态时才启动机器人吸尘器。
 
-- **Trigger**: Time: 14:00
-- **Condition**: Schedule is off
-  - **Target**: Quiet time schedule, Meeting schedule
-  - **Condition passes if**: All
-- **Action**: Start vacuum cleaner
-  - **Target**: Living room vacuum
+- **触发器**：时间：14:00
+- **条件**：时间表处于关闭状态
+  - **目标**：安静时间时间表、会议时间表
+  - **条件通过条件**：全部
+- **动作**：启动吸尘器
+  - **目标**：客厅吸尘器
 
-{% details "YAML example for starting the robot vacuum when both quiet-time schedules are off" %}
+{% details "当两个安静时间表都关闭时启动机器人吸尘器的 YAML 示例" %}
 
 {% example %}
 automation: |

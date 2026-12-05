@@ -1,60 +1,60 @@
 ---
-title: "Sun is up"
+title: "太阳已升起"
 condition: sun.is_up
 domain: sun
-description: "Tests if the sun is up."
+description: "测试太阳是否已升起。"
 related_conditions:
   - sun.is_set
   - sun.is_morning_twilight
   - sun.elevation
 ---
 
-The **Sun is up** condition passes when the sun is above the horizon at your location. Home Assistant works this out from your [home location](/docs/configuration/basic/), so it stays accurate as sunrise and sunset shift through the seasons.
+当太阳在您所在位置的地平线之上时，**太阳已升起**条件通过。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算，因此随着季节变化导致日出日落时间改变时，它依然保持准确。
 
-Use it to gate an automation so it only runs during daylight, like skipping the porch light when the sun is already up, or only watering the garden after the sun has risen.
+您可以用它来限制自动化，使其仅在白天运行，例如在太阳已经升起时跳过门廊灯，或者只在太阳升起后才给花园浇水。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Sun is up**.
-5. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **And if** 部分，选择 **Add condition**。
+4. 在搜索框中搜索并选择 **Sun is up**。
+5. 选择 **Save**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_up`. It has no options:
+在 YAML 中，此条件写作 `sun.is_up`。它没有任何选项：
 
 {% example %}
 condition: |
   condition: sun.is_up
 {% endexample %}
 
-This passes while the sun is above the horizon.
+只要太阳位于地平线之上，此条件即通过。
 
-## Good to know
+## 良好实践
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- "Up" uses the same horizon definition as sunrise and sunset, so the condition flips at exactly those moments. For the opposite check, use [Sun is set](/conditions/sun.is_set/).
-- This is a point-in-time check. It reflects whether the sun is up at the moment the automation runs, not whether it rose or set.
+- 此条件不使用目标。它检查的是您所配置家庭位置的太阳状态。
+- "升起"使用与日出和日落相同的地平线定义，因此条件恰好在那些时刻切换。如需相反的检查，请使用[太阳已落下](/conditions/sun.is_set/)。
+- 这是一个时间点检查。它反映的是自动化运行那一刻太阳是否升起，而不是它是否已经升起或落下。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only turn on the porch light after dark
+### 自动化：天黑后才打开门廊灯
 
-When motion is detected at the front door, turn on the porch light, but only when the sun is down.
+当前门检测到移动时，打开门廊灯，但仅在太阳落下后执行。
 
-- **Trigger**: State changed
-  - **Entity**: Front door motion sensor
-  - **To**: Detected
-- **Condition**: Not
-  - **Condition**: Sun is up
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：状态改变
+  - **实体**：前门移动传感器
+  - **到**：Detected
+- **条件**：Not
+  - **条件**：太阳已升起
+- **动作**：打开灯
+  - **目标**：门廊灯
 
 {% details "YAML example for motion lighting only after dark" %}
 

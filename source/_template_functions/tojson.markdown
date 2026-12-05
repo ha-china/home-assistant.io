@@ -1,7 +1,7 @@
 ---
-title: "Serialize to JSON: tojson"
+title: "序列化为 JSON：tojson"
 function_name: "tojson"
-description: "Serializes a value to a JSON-formatted string."
+description: "将值序列化为 JSON 格式的字符串。"
 available_as:
   - filter
 category: type
@@ -13,9 +13,9 @@ related_functions:
   - from_json
 ---
 
-The `tojson` filter converts a value (like a dictionary, list, string, or number) into a JSON-formatted string. This is the standard `tojson` filter from Jinja. It accepts an optional `indent` parameter to pretty-print the output with indentation.
+`tojson` 过滤器将值（如字典、列表、字符串或数字）转换为 JSON 格式的字符串。这是 Jinja 的标准 `tojson` 过滤器。它接受一个可选的 `indent` 参数，用于以缩进方式美化输出。
 
-This filter is useful when you need to produce JSON output for external services or for debugging. If you need more control over the output, use the [`to_json`](/template-functions/to_json/) filter instead. It offers additional options, such as keeping special characters as they are.
+当您需要为外部服务生成 JSON 输出或进行调试时，此过滤器非常有用。如果您需要对输出进行更多控制，请改用 [`to_json`](/template-functions/to_json/) 过滤器。它提供了额外的选项，例如保留特殊字符原样不变。
 
 {% include template_functions/usage.md %}
 
@@ -33,27 +33,27 @@ value | tojson(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 indent:
   description: >
-    Number of spaces to use for indentation when pretty-printing. When set to `none` (the default), the output is compact with no extra whitespace.
+    美化输出时用于缩进的空格数。设置为 `none`（默认值）时，输出为紧凑格式，没有额外的空白。
   required: false
   default: "none"
   type: integer
 {% endfunction_parameters %}
 
-## Pretty-printed output
+## 美化输出
 
-Use the `indent` parameter to format the JSON with indentation for readability.
+使用 `indent` 参数以缩进方式格式化 JSON，提高可读性。
 
 {% example %}
 template: |
   {{ {"name": "Living Room", "temperature": 21.5} | tojson(indent=2) }}
-title: Pretty-print with 2-space indent
+title: 使用 2 空格缩进进行美化输出
 type: string
 output: |
   {
@@ -62,21 +62,21 @@ output: |
   }
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- The default output includes a space after each comma and colon, unlike [`to_json`](/template-functions/to_json/), which produces a compact string.
-- The keys of a dictionary are always sorted alphabetically.
-- Some characters are escaped: `<`, `>`, `&`, and `'` become `\u003c`, `\u003e`, `\u0026`, and `\u0027`. This makes the output safe to place in HTML text, in a `<script>` element, or in an HTML attribute with single quotes. Double quotes aren't escaped, so don't place the output in an attribute with double quotes.
-- Characters outside the ASCII range are escaped too. For example, `°C` becomes `\u00b0C`. To keep these characters as they are, use [`to_json`](/template-functions/to_json/).
-- Date and time values and state objects can't be converted. They cause an error.
+- 默认输出中每个逗号和冒号后都有一个空格，这与 [`to_json`](/template-functions/to_json/) 不同，后者生成紧凑的字符串。
+- 字典的键总是按字母顺序排序。
+- 某些字符会被转义：`<`、`>`、`&` 和 `'` 会变成 `\u003c`、`\u003e`、`\u0026` 和 `\u0027`。这使得输出可以安全地放置在 HTML 文本、`<script>` 元素或使用单引号的 HTML 属性中。双引号不会被转义，因此不要将输出放置在使用双引号的属性中。
+- ASCII 范围之外的字符也会被转义。例如，`°C` 会变成 `\u00b0C`。要保留这些字符原样不变，请使用 [`to_json`](/template-functions/to_json/)。
+- 日期和时间值以及状态对象无法被转换，否则会导致错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Send a JSON payload via MQTT
+### 通过 MQTT 发送 JSON 载荷
 
-Build a dictionary from {% term sensor %} values and serialize it for an MQTT publish action.
+从{% term sensor %}的值构建一个字典，并将其序列化以用于 MQTT 发布动作。
 
 {% example %}
 action: |
@@ -93,9 +93,9 @@ action: |
           }}
 {% endexample %}
 
-### Serialize a list
+### 序列化列表
 
-Convert a list of values to a JSON array string.
+将值列表转换为 JSON 数组字符串。
 
 {% example %}
 template: '{{ ["on", "off", "on"] | tojson }}'

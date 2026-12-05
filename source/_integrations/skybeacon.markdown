@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate MiFlora BLE plant sensor with Home Assistant.
+description: 将 MiFlora BLE 植物传感器与 Home Assistant 集成的说明。
 ha_release: 0.37
 ha_domain: skybeacon
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Skybeacon** {% term integration %} supports [CR2477](https://cnsky9.en.alibaba.com/)-powered [iBeacon](https://en.wikipedia.org/wiki/IBeacon)/eddystone sensors that come with temperature/sensor module.
+**Skybeacon** {% term integration %} 支持由 [CR2477](https://cnsky9.en.alibaba.com/) 供电、带有温度/传感器模块的 [iBeacon](https://en.wikipedia.org/wiki/IBeacon)/eddystone 传感器。
 
-## Configuration
+## 配置
 
-To use your Skybeacon {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 Skybeacon {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,21 +26,21 @@ sensor:
 
 {% configuration %}
 mac:
-  description: "The MAC address of your sensor. You can find this be running `hcitool lescan` from command line."
+  description: "传感器的 MAC 地址。您可以通过在命令行运行 `hcitool lescan` 来找到它。"
   required: true
   type: string
 name:
-  description: The name of the Skybeacon sensor.
+  description: Skybeacon 传感器的名称。
   required: false
   type: string
   default: Skybeacon
 monitored_conditions:
-  description: The parameters that should be monitored.
+  description: 需要监测的参数。
   required: false
   type: list
   keys:
     temperature:
-      description: Temperature at the sensor's location.
+      description: 传感器所在位置的温度。
     humidity:
-      description: Humidity at the sensor's location.
+      description: 传感器所在位置的湿度。
 {% endconfiguration %}

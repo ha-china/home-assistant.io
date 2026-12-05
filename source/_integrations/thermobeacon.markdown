@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate ThermoBeacon devices into Home Assistant.
+description: 将 ThermoBeacon 设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: thermobeacon
 ---
 
-Integrates [ThermoBeacon](http://www.seven-like.com/) devices into Home Assistant.
+将 [ThermoBeacon](http://www.seven-like.com/) 设备集成到 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
 - SensorBlue WS03
 - SensorBlue WS07
 - SensorBlue WS08
 
-The ThermoBeacon integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，ThermoBeacon 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}

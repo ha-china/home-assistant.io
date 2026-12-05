@@ -1,47 +1,47 @@
 ---
-description: Instructions on how to use Cisco Meraki networks for presence detection in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 Cisco Meraki 网络进行在场检测的说明。
 ha_release: '0.60'
 ha_domain: meraki
 related:
   - url: https://dashboard.meraki.com/
     title: Meraki Dashboard
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Meraki** {% term integration %} connects Home Assistant to [Cisco Meraki](https://meraki.cisco.com/) networks through the [Meraki Dashboard API](https://developer.cisco.com/meraki/api-v1/). It tracks whether the clients of your networks, such as phones and laptops on Wi-Fi or computers on a Meraki switch, are connected.
+**Meraki** {% term integration %} 通过 [Meraki Dashboard API](https://developer.cisco.com/meraki/api-v1/) 将 Home Assistant 连接到 [Cisco Meraki](https://meraki.cisco.com/) 网络。它会跟踪您网络中的客户端（例如 Wi-Fi 上的手机和笔记本电脑，或 Meraki 交换机上的计算机）是否已连接。
 
-An older way of presence detection through the Meraki CMX location service is set up in YAML; see [Presence detection with the CMX location service](#presence-detection-with-the-cmx-location-service).
+通过 Meraki CMX 位置服务进行在场检测的旧方式通过 YAML 设置；请参阅[使用 CMX 位置服务进行在场检测](#presence-detection-with-the-cmx-location-service)。
 
-## Use case
+## 使用场景
 
-- Know who is home: a phone that connects to your Wi-Fi marks its owner as home.
-- Notice when a wired device, such as a NAS, drops off the network.
+- 知道谁在家：连接到您 Wi-Fi 的手机会将其主人标记为在家。
+- 注意有线设备（例如 NAS）何时从网络中掉线。
 
-## Prerequisites
+## 前提条件
 
-The integration needs a Meraki Dashboard API key with access to your organization. In the Meraki Dashboard, enable API access for the organization and create an API key, as described in Meraki's [authorization guide](https://developer.cisco.com/meraki/api-v1/authorization/). A key of an administrator with read-only access is enough.
+该集成需要一个有权访问您组织的 Meraki Dashboard API 密钥。在 Meraki Dashboard 中，为组织启用 API 访问并创建 API 密钥，如 Meraki 的[授权指南](https://developer.cisco.com/meraki/api-v1/authorization/)所述。具有只读权限的管理员密钥即可。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "Your Meraki Dashboard API key."
+  description: "您的 Meraki Dashboard API 密钥。"
 Organization:
-  description: "The Meraki organization to add. This step is only shown when the API key has access to several organizations. To add more than one organization, add the integration again for each."
+  description: "要添加的 Meraki 组织。仅当 API 密钥有权访问多个组织时才会显示此步骤。要添加多个组织，请为每个组织再次添加该集成。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Device trackers
+### 设备跟踪器
 
-- **Clients**: A tracker for each Wi-Fi or wired client seen in the organization's networks in the last hour. It is home while Meraki reports the client online, and shows the client's IP address, MAC address and hostname.
+- **客户端**：为过去一小时内组织的网络中出现的每个 Wi-Fi 或有线客户端提供一个跟踪器。当 Meraki 报告该客户端在线时，它显示为在家，并显示该客户端的 IP 地址、MAC 地址和主机名。
 
-Each client gets its own device, named after the client and identified by its MAC address. Like other network-based trackers, new trackers are disabled until you enable them for the clients you want to follow.
+每个客户端都有自己的设备，以客户端命名并通过其 MAC 地址标识。与其他基于网络的跟踪器一样，新跟踪器默认处于禁用状态，直到您为想要跟踪的客户端启用它们。
 
-## Automation example
+## 自动化示例
 
-### Turn off the lights when everyone has left
+### 当所有人都离开时关灯
 
 {% details "Example YAML configuration" %}
 
@@ -69,66 +69,66 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration polls the Meraki Dashboard API every minute: one request for the organization's networks, plus one for the clients of each network. With a few networks, this stays well within Meraki's rate limit of 10 requests per second per organization.
+该集成每分钟轮询一次 Meraki Dashboard API：一次请求获取组织的网络，另外为每个网络的客户端各发送一次请求。网络数量不多时，这完全在 Meraki 每秒每组织 10 次请求的速率限制之内。
 
-A client that connects shows as home within about a minute. Meraki only marks a client offline after about five minutes without traffic, so a phone that leaves, or turns off its Wi-Fi, shows as away about five to six minutes later. Keep this in mind for automations that react to someone leaving.
+连接的客户端会在大约一分钟内显示为在家。Meraki 只在客户端约五分钟没有流量后才将其标记为离线，因此离开或关闭 Wi-Fi 的手机会在大约五到六分钟后显示为离开。对于响应有人离开的自动化，请记住这一点。
 
-## Known limitations
+## 已知限制
 
-- Each organization is added as a separate entry. The same API key can be used for several organizations.
-- The Dashboard API does not provide a client's position, so unlike the CMX presence detection, the trackers don't show devices on the map. They only tell whether a device is home.
-- Bluetooth devices are not tracked yet. The CMX presence detection still covers them.
+- 每个组织都作为单独的条目添加。同一个 API 密钥可用于多个组织。
+- Dashboard API 不提供客户端的位置，因此与 CMX 在场检测不同，这些跟踪器不会在地图上显示设备。它们只告知设备是否在家。
+- 蓝牙设备尚未被跟踪。CMX 在场检测仍然支持它们。
 
-## Troubleshooting
+## 故障排除
 
-### The API key is not accepted
+### API 密钥不被接受
 
-- Make sure API access is enabled for the organization in the Meraki Dashboard.
-- Make sure the API key belongs to an administrator of the organization you want to add.
+- 确保已在 Meraki Dashboard 中为组织启用 API 访问。
+- 确保 API 密钥属于您要添加的组织的管理员。
 
-### The integration fails to set up after it worked before
+### 集成在之前正常工作后设置失败
 
-The API key was revoked, or its administrator lost access to the organization. Create a new API key in the Meraki Dashboard for an administrator who has access to the organization, or restore the administrator's access first. Then remove the integration and add it again with the new key.
+API 密钥已被撤销，或其管理员失去了对该组织的访问权限。在 Meraki Dashboard 中为有权访问该组织的管理员创建新的 API 密钥，或先恢复该管理员的访问权限。然后移除该集成，并使用新密钥重新添加。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-The CMX presence detection described below is set up in YAML and is removed by removing its configuration from your {% term "`configuration.yaml`" %} file.
+下文描述的 CMX 在场检测通过 YAML 设置，通过从您的 {% term "`configuration.yaml`" %} 文件中移除其配置来移除。
 
-## Presence detection with the CMX location service
+## 使用 CMX 位置服务进行在场检测
 
 {% important %}
-Presence detection with the CMX location service is deprecated and will stop working in Home Assistant 2027.5. To switch to the integration set up in the UI:
+使用 CMX 位置服务进行在场检测已被弃用，并将在 Home Assistant 2027.5 中停止工作。要切换到在 UI 中设置的集成：
 
-1. Remove the `meraki` platform from the `device_tracker` section of your {% term "`configuration.yaml`" %} file, and the devices it tracked from your `known_devices.yaml` file.
-2. Restart Home Assistant.
-3. Add the Meraki integration in the UI with a Meraki Dashboard API key, as described above.
-4. Enable the trackers of the devices you want to follow, as they start disabled, and update automations and scripts that used the old trackers.
+1. 从 {% term "`configuration.yaml`" %} 文件的 `device_tracker` 部分中移除 `meraki` 平台，并从您的 `known_devices.yaml` 文件中移除它跟踪的设备。
+2. 重启 Home Assistant。
+3. 使用 Meraki Dashboard API 密钥在 UI 中添加 Meraki 集成，如上所述。
+4. 启用您想要跟踪的设备的跟踪器，因为它们默认处于禁用状态，并更新使用旧跟踪器的自动化和脚本。
 
-The integration tracks whether Wi-Fi and wired clients are connected, without their position on the map. Bluetooth devices are not tracked yet.
+该集成跟踪 Wi-Fi 和有线客户端是否已连接，但不提供它们在地图上的位置。蓝牙设备尚未被跟踪。
 {% endimportant %}
 
-Use your Meraki AP as device tracker. Note that Meraki will see all devices, not only connected to the network. This requires Home Assistant to be reachable from the internet, as Meraki sends the data to it.
+将您的 Meraki AP 用作设备跟踪器。请注意，Meraki 会看到所有设备，而不仅仅是连接到网络的设备。这要求 Home Assistant 可以从互联网访问，因为 Meraki 会将数据发送给它。
 
-### Prerequisites
+### 前提条件
 
-1. Go to Network-wide/General page, and find the Location and scanning section.
-2. Make sure analytics and Scanning API are both enabled.
-3. Make note of the Validator string, which will be used in the `device_tracker` configuration.
-4. Click **Add a Post URL**:
-   1. Set the Post URL to `https://YOUR_HOSTNAME/api/meraki`
-   2. Set the Secret to a randomly generated string, and make note of it for the `device_tracker` configuration.
-   3. Make sure the API Version is set to `2.0`.
-   4. Hit **Save** in the bottom right of the page.
+1. 转到 Network-wide/General 页面，找到 Location and scanning 部分。
+2. 确保分析和 Scanning API 均已启用。
+3. 记下 Validator 字符串，它将用于 `device_tracker` 配置。
+4. 点击 **Add a Post URL**：
+   1. 将 Post URL 设置为 `https://YOUR_HOSTNAME/api/meraki`
+   2. 将 Secret 设置为随机生成的字符串，并记下它以用于 `device_tracker` 配置。
+   3. 确保 API Version 设置为 `2.0`。
+   4. 点击页面右下角的 **Save**。
 
-### Configuration
+### 配置
 
-After you configure access to the Meraki CMX API, add the following to your {% term "`configuration.yaml`" %} file.
+配置好对 Meraki CMX API 的访问后，将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -141,11 +141,11 @@ device_tracker:
 
 {% configuration %}
   secret:
-    description: Secret code added in Meraki.
+    description: 在 Meraki 中添加的密钥代码。
     required: true
     type: string
   validator:
-    description: Validation string from Meraki.
+    description: 来自 Meraki 的验证字符串。
     required: true
     type: string
 {% endconfiguration %}

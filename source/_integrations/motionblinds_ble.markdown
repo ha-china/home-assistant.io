@@ -1,49 +1,49 @@
 ---
-description: Instructions on how to integrate Motionblinds Bluetooth motors into Home Assistant.
+description: 有关如何将 Motionblinds 蓝牙电机集成到 Home Assistant 的说明。
 ha_release: 2024.4
 ha_domain: motionblinds_ble
 ---
 
-This {% term integration %} adds support for [Motionblinds](https://motionblinds.com/) Bluetooth motors. Want to motorize your existing blinds? This can be done with Motionblinds motor CMD-03. Made-to-measure window coverings with Motionblinds are available through a worldwide reseller network.
-Beware that this integration does not work with Eve Motionblinds motors. Eve Motionblinds can be added to Home Assistant using the [HomeKit Device](/integrations/homekit_controller/) integration or the [Matter](/integrations/matter/) integration.
+此{% term integration %}为 [Motionblinds](https://motionblinds.com/) 蓝牙电机提供支持。想为您现有的窗帘加装电机？可以使用 Motionblinds 电机 CMD-03 来实现。配备 Motionblinds 的定制窗帘可通过全球经销商网络购买。
+请注意，此集成不适用于 Eve Motionblinds 电机。Eve Motionblinds 可以通过 [HomeKit Device](/integrations/homekit_controller/) 集成或 [Matter](/integrations/matter/) 集成添加到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-## Setup
+## 设置
 
-During the setup of a Motionblinds Bluetooth motor, you will be asked what kind of blind you have. There are 8 different blind types:
+在设置 Motionblinds 蓝牙电机时，系统会询问您拥有哪种类型的窗帘。共有 8 种不同的窗帘类型：
 
-- **Roller blind**: can change position and speed.
-- **Honeycomb blind**: can change position and speed.
-- **Roman blind**: can change position and speed.
-- **Venetian blind**: can change position, tilt, and speed.
-- **Venetian blind (tilt-only)**: can change tilt and speed.
-- **Double Roller blind**: can change position, tilt, and speed.
-- **Curtain blind**: can change position. May need to be calibrated if the end positions are lost, which can be done by using the open/close cover button or the set cover position slider. This will trigger a calibration which will first make the curtain find the end positions after which it will run to the position as indicated by the command that was given.
-- **Vertical blind**: can change position and tilt. May need to be calibrated if the end positions are lost, which must be done using the Motionblinds Bluetooth app.
+- **卷帘（Roller blind）**：可以改变位置和速度。
+- **蜂巢帘（Honeycomb blind）**：可以改变位置和速度。
+- **罗马帘（Roman blind）**：可以改变位置和速度。
+- **百叶帘（Venetian blind）**：可以改变位置、叶片角度和速度。
+- **百叶帘（仅调角度）**：可以改变叶片角度和速度。
+- **双层卷帘（Double Roller blind）**：可以改变位置、叶片角度和速度。
+- **开合帘（Curtain blind）**：可以改变位置。如果丢失了端点位置，可能需要校准，可以通过使用打开/关闭窗帘按钮或设置窗帘位置的滑块来完成。这将触发一次校准，窗帘会先找到端点位置，然后运行到所下达指令指定的位置。
+- **垂直帘（Vertical blind）**：可以改变位置和叶片角度。如果丢失了端点位置，可能需要校准，必须使用 Motionblinds 蓝牙应用来完成。
 
-## Entities
+## 实体
 
-The following entities are available for a Motionblinds Bluetooth device:
+Motionblinds 蓝牙设备提供以下实体：
 
-- [Cover](/integrations/cover/) entity: depending on the blind that was chosen during the setup, this entity has a slider that makes it possible to change position and tilt, and buttons that allow you to open the blind, close the blind, tilt it open, tilt it closed and stop it.
-- [Button](/integrations/button/) entities:
-  -  Connect button: allows you to connect to the blind.
-  -  Disconnect button: allows you to disconnect the blind.
-  -  Favorite button: allows you to move the blind to the favorite position.
-- [Select](/integrations/select/) entities:
-  -  Speed select: allows you to change the speed of the motor to low, medium, or high. Available for all blinds except curtain blinds and vertical blinds.
-- [Sensor](/integrations/sensor/) entities:
-  -  Battery sensor: shows the battery percentage. The icon also reflects whether the motor is currently charging and/or whether the motor is wired and, therefore, does not have a battery.
-  -  Calibration sensor: shows whether the blind is still calibrated. The motor can move to an uncalibrated state when it has been moved to a different position while not powered. This sensor is available for curtain blinds and vertical blinds, as these can be moved while not powered.
-  -  Connection sensor: shows whether the blind is connected, disconnected, connecting, or disconnecting.
-  -  Signal strength sensor: shows the signal strength in dBm.
+- [Cover](/integrations/cover/) 实体：根据设置时选择的窗帘类型，此实体包含一个滑块，可用于改变位置和叶片角度，以及用于打开窗帘、关闭窗帘、调开叶片、调闭叶片和停止的按钮。
+- [Button](/integrations/button/) 实体：
+  -  连接按钮：允许您连接到窗帘。
+  -  断开连接按钮：允许您断开与窗帘的连接。
+  -  收藏按钮：允许您将窗帘移动到收藏位置。
+- [Select](/integrations/select/) 实体：
+  -  速度选择：允许您将电机速度更改为低、中或高。除开合帘和垂直帘外，所有窗帘均可用。
+- [Sensor](/integrations/sensor/) 实体：
+  -  电池传感器：显示电池电量百分比。图标还会反映电机当前是否正在充电，以及电机是否为有线供电（因此没有电池）。
+  -  校准传感器：显示窗帘是否仍处于已校准状态。当电机在断电状态下被移动到其他位置时，可能会进入未校准状态。此传感器适用于开合帘和垂直帘，因为它们可以在断电状态下被移动。
+  -  连接传感器：显示窗帘是已连接、已断开、正在连接还是正在断开连接。
+  -  信号强度传感器：以 dBm 显示信号强度。
 
-## Actions
+## 动作
 
-Since Motionblinds Bluetooth motors require a Bluetooth connection to control them, Home Assistant does not get automatic updates of the motor's state by default. Therefore, you can use the [homeassistant.update_entity](/actions/homeassistant.update_entity/) action on any entity belonging to a Motionblinds Bluetooth device, which will connect to your Motionblinds Bluetooth motor and update the state of all entities belonging to that device. However, be aware that doing so may impact battery life.
+由于 Motionblinds 蓝牙电机需要蓝牙连接才能控制，Home Assistant 默认不会自动获取电机的状态更新。因此，您可以对属于 Motionblinds 蓝牙设备的任何实体使用 [homeassistant.update_entity](/actions/homeassistant.update_entity/) 动作，它将连接到您的 Motionblinds 蓝牙电机并更新属于该设备的所有实体的状态。但请注意，这样做可能会影响电池续航时间。
 
-This can also be automated using a YAML automation. For instance, the following automation connects to your Motionblind every 24 hours to update its state in Home Assistant:
+这也可以通过 YAML 自动化来实现。例如，以下自动化每 24 小时连接一次您的 Motionblinds，以更新其在 Home Assistant 中的状态：
 
 ```yaml
 alias: "Motionblinds Bluetooth polling automation"

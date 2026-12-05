@@ -1,15 +1,15 @@
 ---
-title: "Nitrogen dioxide level changed"
+title: "二氧化氮水平变化"
 trigger: air_quality.no2_changed
 domain: air_quality
-description: "Triggers when one or more nitrogen dioxide levels change."
+description: "当一个或多个二氧化氮水平发生变化时触发。"
 related_triggers:
   - air_quality.no2_crossed_threshold
 ---
 
-The **Nitrogen dioxide level changed** trigger fires after the nitrogen dioxide (NO2) reading on one or more air quality sensors changes. Nitrogen dioxide is a reddish-brown gas with a sharp odor, produced mainly by traffic, power plants, and gas stoves. It irritates the airways and contributes to smog and acid rain. Indoors, your gas stove is often the biggest source. Every time you fire up a burner, NO2 levels in the kitchen rise.
+**二氧化氮水平变化**触发器在一个或多个空气质量传感器的二氧化氮（NO2）读数发生变化后触发。二氧化氮是一种带有刺激性气味的红棕色气体，主要由交通、发电厂和燃气灶产生。它会刺激呼吸道，并导致烟雾和酸雨。在室内，燃气灶往往是最大的来源。每次你点燃灶具时，厨房里的 NO2 水平都会升高。
 
-Imagine your range hood turning on automatically when you start cooking, clearing combustion byproducts before they spread through the house. Use this trigger to start ventilation, close windows facing a busy road, or send a health alert. Use the threshold type to filter which changes matter to your automation.
+想象一下，当你开始做饭时，抽油烟机自动开启，在燃烧副产物扩散到整个房屋之前将其清除。使用此触发器来启动通风、关闭面向繁忙道路的窗户，或发送健康提醒。使用阈值类型来筛选哪些变化对你的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -22,7 +22,7 @@ Imagine your range hood turning on automatically when you start cooking, clearin
    unit_label="concentration unit"
    unit_options="ppb, ppm, or μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level"
@@ -32,7 +32,7 @@ Imagine your range hood turning on automatically when you start cooking, clearin
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.no2_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.no2_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -47,9 +47,9 @@ trigger: |
         unit_of_measurement: "ppb"
 {% endexample %}
 
-This fires whenever the street-side NO2 sensor reading changes to a value above 10 ppb. To fire on any change, use `type: any` and leave out `value`.
+只要临街一侧的 NO2 传感器读数变化为高于 10 ppb 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal number"
@@ -62,24 +62,24 @@ This fires whenever the street-side NO2 sensor reading changes to a value above 
 
 {% include triggers/targets.md entity_type="nitrogen dioxide sensor" example="sensor.living_room_nitrogen_dioxide" %}
 
-## Good to know
+## 背景知识
 
-- Indoor gas stoves and heaters are common sources of NO2 inside the home. A kitchen NO2 sensor combined with this trigger helps you automate range hood ventilation.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when NO2 crosses a specific concentration in one direction, use [Nitrogen dioxide level crossed threshold](/triggers/air_quality.no2_crossed_threshold/) instead.
+- 室内的燃气灶和取暖器是家中 NO2 的常见来源。将厨房 NO2 传感器与此触发器结合使用，可以帮助你自动化抽油烟机通风。
+- 阈值类型控制哪些变化会触发该触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其处于某个范围内时触发，使用 **Outside range**（在范围外）仅在其超出某个范围时触发。使用 **Any change**（任何变化）则在每次变化时都触发。
+- 若只想在 NO2 朝某个方向越过特定浓度时作出反应，请改用 [二氧化氮水平越过阈值](/triggers/air_quality.no2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the range hood when cooking produces NO2
+### 自动化：做饭产生 NO2 时打开抽油烟机
 
-Every time you fire up the gas stove, NO2 levels in the kitchen rise. This automation turns on the range hood as soon as the kitchen NO2 level changes to a value above 15 ppb, clearing combustion byproducts before they spread through the house.
+每次你点燃燃气灶时，厨房里的 NO2 水平都会升高。此自动化会在厨房 NO2 水平变化为高于 15 ppb 的值时立即打开抽油烟机，在燃烧副产物扩散到整个房屋之前将其清除。
 
-- **Trigger**: Nitrogen dioxide level changed
-  - **Target**: Kitchen NO2 sensor
-  - **Threshold type**: Above 15 ppb
-- **Action**: Turn on switch
+- **触发器**：二氧化氮水平变化
+  - **目标**：厨房 NO2 传感器
+  - **阈值类型**：高于 15 ppb
+- **动作**：打开开关
 
 {% details "YAML example for NO2-driven range hood" %}
 

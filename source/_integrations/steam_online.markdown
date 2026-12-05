@@ -1,116 +1,116 @@
 ---
-description: Instructions on how to set up Steam in Home Assistant.
+description: 在 Home Assistant 中设置 Steam 的说明。
 ha_release: 0.14
 ha_domain: steam_online
 ---
 
-The **Steam** {% term integration %} will allow you to track the online status of public [Steam](https://steamcommunity.com) accounts.
+**Steam** {% term integration %} 集成（integration）可用于跟踪公开的 [Steam](https://steamcommunity.com) 账户的在线状态。
 
 {% include integrations/config_flow.md %}
 
 {% important %}
-Steam has a friends list privacy feature that interferes with easily adding sensors to track friends' activities. Setting the friends list to Public during initial setup will allow the integration to see them for easy adding. It is **not** necessary to keep the friends list Public.
+Steam 有一个好友列表隐私功能，会干扰轻松添加用于跟踪好友动态的传感器。在初始设置时将好友列表设为“公开”，可以让集成看到这些好友，从而方便添加。**无需**一直保持好友列表为公开。
 
-Go to your profile, select "Edit Profile", "Privacy Settings".
+前往你的个人资料，选择“编辑个人资料”、“隐私设置”。
 {% endimportant %}
 
 <p class='img'>
   <img src='/images/screenshots/steam_privacy_settings.png' />
 </p>
 
-## Setup
+## 设置
 
-You need a [free API key](https://steamcommunity.com/dev/apikey) to use the platform. The domain name appears to not have any effect, but it's recommended to set this to your Home Assistant domain name. If you wish to avoid the proprietary Steam mobile application (needed because API key creation requires Steam Guard Mobile Authenticator), you can temporarily enroll in Steam Guard in the app, create an API key, then unregister Steam Guard again. The new API key will continue to function.
+你需要一个[免费的 API 密钥](https://steamcommunity.com/dev/apikey)才能使用该平台。域名似乎没有任何影响，但建议将其设置为你的 Home Assistant 域名。如果你希望避免使用 Steam 官方移动应用（因为创建 API 密钥需要 Steam Guard 移动验证器），你可以先在应用中临时启用 Steam Guard，创建 API 密钥，然后再注销 Steam Guard。新创建的 API 密钥将继续有效。
 
-To find an account's 64-bit SteamID:
+要查找账户的 64 位 SteamID：
 
-1. Open Steam.
-2. Open the dropdown menu labeled with your username.
-3. Select **Account details**.
-   - Your **Steam ID** is displayed just below the label **Your-Account-Name Account**.
+1. 打开 Steam。
+2. 打开以你的用户名标注的下拉菜单。
+3. 选择**账户详情**。
+   - 你的 **Steam ID** 会显示在 **Your-Account-Name Account** 标签的正下方。
 
-## Supported functionality
+## 支持的功能
 
-The **Steam** integration provides the following entities.
+**Steam** 集成提供以下实体（entity）。
 
-### Sensors
+### 传感器
 
-- **Primary sensor**
-  - **Name**: The Steam profile name of the account.
-  - **Description**: Represents the account's current presence status.
-  - **Available states**:
-    - Online
-    - Offline
-    - Away
-    - Busy
-    - Snooze
-    - Looking to play
-    - Looking to trade
-  - **Attributes**:
-    - **Account created**: The date and time when the Steam account was created.
-    - **Real name**: The user's real name, if provided on their Steam profile.
+- **主传感器**
+  - **名称**：该账户的 Steam 个人资料名称。
+  - **描述**：表示该账户当前的在线状态。
+  - **可用状态**：
+    - 在线
+    - 离线
+    - 离开
+    - 忙碌
+    - 小憩
+    - 寻找游戏
+    - 寻找交易
+  - **属性**：
+    - **账户创建时间**：Steam 账户创建的日期和时间。
+    - **真实姓名**：用户的真实姓名（如果其 Steam 个人资料中提供了）。
 
-- **Last online**
-  - **Description**: The date and time the Steam user was last seen online.
+- **最后在线时间**
+  - **描述**：Steam 用户最后一次在线的日期和时间。
 
-- **Level**
-  - **Description**: The current Steam level of the user.
+- **等级**
+  - **描述**：用户当前的 Steam 等级。
 
-- **Now playing**
-  - **Description**: The title of the game the user is currently playing.
-  - **Attributes**:
-    - **Steam App ID**: The Steam App ID of the currently played game.
+- **正在游玩**
+  - **描述**：用户当前正在游玩的游戏名称。
+  - **属性**：
+    - **Steam App ID**：当前游玩游戏的 Steam App ID。
 
-### Images
+### 图片
 
-Image entities provide artwork for the Steam account or the game the account is currently playing. Game-related image entities are only available while a game is actively being played.
+图片实体提供 Steam 账户的头像图片，或该账户当前正在游玩的游戏的相关图片。与游戏相关的图片实体仅在该游戏正在游玩时可用。
 
-- **App icon**
-  - **Description**: The game's application icon.
-  - **Image size**: 32 × 32 px.
-  - **Remarks**: Entity [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **应用图标**
+  - **描述**：游戏的应用程序图标。
+  - **图片尺寸**：32 × 32 像素。
+  - **备注**：该实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-- **Avatar**
-  - **Description**: The Steam user's profile avatar.
-  - **Image size**: 184 × 184 px.
-  - **Remarks**: Entity disabled by default.
+- **头像**
+  - **描述**：Steam 用户的个人资料头像。
+  - **图片尺寸**：184 × 184 像素。
+  - **备注**：该实体默认禁用。
 
-- **Header capsule**
-  - **Description**: The game's header artwork as displayed on its Steam store page.
-  - **Image size**: 460 × 215 px.
+- **页眉胶囊图**
+  - **描述**：游戏在其 Steam 商店页面上显示的页眉图片。
+  - **图片尺寸**：460 × 215 像素。
 
-- **Library capsule**
-  - **Description**: The game's vertical library artwork used in the Steam library.
-  - **Image size**: 600 × 900 px.
+- **库胶囊图**
+  - **描述**：游戏在 Steam 库中使用的竖版库图片。
+  - **图片尺寸**：600 × 900 像素。
 
-- **Library hero capsule**
-  - **Description**: The game's wide hero artwork displayed at the top of the Steam library page.
-  - **Image size**: 1920 × 620 px.
+- **库主视觉胶囊图**
+  - **描述**：游戏在 Steam 库页面顶部显示的宽幅主视觉图片。
+  - **图片尺寸**：1920 × 620 像素。
 
-- **Library logo**
-  - **Description**: The transparent logo displayed on top of the library hero artwork.
-  - **Image size**: Varies by game.
+- **库标志**
+  - **描述**：显示在库主视觉图片上方的透明标志。
+  - **图片尺寸**：因游戏而异。
 
-- **Main capsule**
-  - **Description**: The game's main capsule artwork used throughout the Steam store.
-  - **Image size**: 616 × 353 px.
+- **主胶囊图**
+  - **描述**：游戏在 Steam 商店各处使用的主胶囊图片。
+  - **图片尺寸**：616 × 353 像素。
 
-- **Page background**
-  - **Description**: The background artwork used on the game's Steam store page.
-  - **Image size**: 1438 × 810 px.
+- **页面背景**
+  - **描述**：游戏 Steam 商店页面使用的背景图片。
+  - **图片尺寸**：1438 × 810 像素。
 
-- **Small capsule**
-  - **Description**: The game's small capsule artwork used in lists and search results.
-  - **Image size**: 231 × 87 px.
-  - **Remarks**: Entity disabled by default.
+- **小胶囊图**
+  - **描述**：游戏在列表和搜索结果中使用的小胶囊图片。
+  - **图片尺寸**：231 × 87 像素。
+  - **备注**：该实体默认禁用。
 
-- **Vertical capsule**
-  - **Description**: The game's vertical store capsule artwork.
-  - **Image size**: 374 × 448 px or 748 × 896 px.
+- **竖版胶囊图**
+  - **描述**：游戏的竖版商店胶囊图片。
+  - **图片尺寸**：374 × 448 像素或 748 × 896 像素。
 
-## Examples
+## 示例
 
-If you want to add the accounts to a group for example you will have to use:
+例如，如果你想将这些账户添加到一个分组中，你需要使用：
 
 ```yaml
 # Example configuration.yaml entry

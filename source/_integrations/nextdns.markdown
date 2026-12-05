@@ -1,357 +1,357 @@
 ---
-description: Instructions on how to integrate NextDNS within Home Assistant.
+description: 如何在 Home Assistant 中集成 NextDNS 的说明。
 ha_release: 2022.8
 ha_domain: nextdns
 ---
 
-The **NextDNS** {% term integration %} is used to integrate with [NextDNS](https://nextdns.io), a DNS service that protects you from security threats, blocks advertisements and trackers on websites and in apps, and provides a safe and supervised internet for kids on all devices and on all networks. The integration lets you monitor NextDNS statistics and control its configuration.
+**NextDNS** {% term integration %} 集成用于与 [NextDNS](https://nextdns.io) 集成。NextDNS 是一项 DNS 服务，可保护您免受安全威胁，阻止网站和应用中的广告与跟踪器，并在所有设备和所有网络上为儿童提供安全且受监管的互联网。该集成让您可以监控 NextDNS 统计数据并控制其配置。
 
-You can use it to:
+您可以用它来：
 
-- Monitor DNS queries from your local network or individual devices.
-- Track DNS query protocols to understand connection security.
-- Manage children's screen time by scheduling access to social media, games, and streaming services.
+- 监控来自本地网络或单个设备的 DNS 查询。
+- 跟踪 DNS 查询协议，以了解连接的安全性。
+- 通过安排社交媒体、游戏和流媒体服务的访问时间，管理儿童的屏幕使用时间。
 
-## Prerequisites
+## 前提条件
 
-1. Sign in to your [NextDNS account](https://my.nextdns.io/account).
-2. Copy the API key shown on the account page.
+1. 登录您的 [NextDNS 账户](https://my.nextdns.io/account)。
+2. 复制账户页面上显示的 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API Key:
-    description: "The API key for your NextDNS account."
+    description: "您的 NextDNS 账户的 API 密钥。"
 Profile:
-    description: "The NextDNS configuration profile you want to integrate."
+    description: "您想要集成的 NextDNS 配置文件。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **NextDNS** integration provides the following entities.
+**NextDNS** 集成提供以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-- **Device connection status**
-  - **Description**: Indicates whether the Home Assistant server is using NextDNS for DNS queries
-- **Device profile connection status**
-  - **Description**: Indicates whether the Home Assistant server uses the configured NextDNS profile for DNS queries
+- **设备连接状态**
+  - **描述**：指示 Home Assistant 服务器是否正在使用 NextDNS 进行 DNS 查询
+- **设备配置文件连接状态**
+  - **描述**：指示 Home Assistant 服务器是否使用所配置的 NextDNS 配置文件进行 DNS 查询
 
-### Buttons
+### 按钮
 
-- **Clear logs**
-  - **Description**: Triggers clearing DNS query logs on NextDNS servers
+- **清除日志**
+  - **描述**：触发清除 NextDNS 服务器上的 DNS 查询日志
 
-### Sensors
+### 传感器
 
-- **DNS queries**
-  - **Description**: Shows the total number of DNS queries
-- **DNS queries blocked**
-  - **Description**: Shows the number of blocked DNS queries
-- **DNS queries blocked ratio**
-  - **Description**: Shows the percentage of blocked DNS queries
-- **DNS-over-HTTP/3 queries**
-  - **Description**: Shows the number of DNS queries via DNS-over-HTTP/3
-  - **Remarks**: This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
-- **DNS-over-HTTP/3 queries ratio**
-  - **Description**: Shows the percentage of DNS queries via DNS-over-HTTP/3
-  - **Remarks**: This entity is disabled by default
-- **DNS-over-HTTPS queries**
-  - **Description**: Shows the number of DNS queries via DNS-over-HTTPS
-  - **Remarks**: This entity is disabled by default
-- **DNS-over-HTTPS queries ratio**
-  - **Description**: Shows the percentage of DNS queries via DNS-over-HTTPS
-  - **Remarks**: This entity is disabled by default
-- **DNS-over-QUIC queries**
-  - **Description**: Shows the number of DNS queries via DNS-over-QUIC
-  - **Remarks**: This entity is disabled by default
-- **DNS-over-QUIC queries ratio**
-  - **Description**: Shows the percentage of DNS queries via DNS-over-QUIC
-- **DNS-over-TLS queries**
-  - **Description**: Shows the number of DNS queries via DNS-over-TLS
-  - **Remarks**: This entity is disabled by default
-- **DNS-over-TLS queries ratio**
-  - **Description**: Shows the percentage of DNS queries via DNS-over-TLS
-  - **Remarks**: This entity is disabled by default
-- **TCP queries**
-  - **Description**: Shows the number of DNS queries via TCP
-  - **Remarks**: This entity is disabled by default
-- **TCP queries ratio**
-  - **Description**: Shows the percentage of DNS queries via TCP
-  - **Remarks**: This entity is disabled by default
-- **UDP queries**
-  - **Description**: Shows the number of DNS queries via UDP
-  - **Remarks**: This entity is disabled by default
-- **UDP queries ratio**
-  - **Description**: Shows the percentage of DNS queries via UDP
-  - **Remarks**: This entity is disabled by default
-- **Encrypted queries**
-  - **Description**: Shows the number of encrypted DNS queries
-  - **Remarks**: This entity is disabled by default
-- **Encrypted queries ratio**
-  - **Description**: Shows the percentage of encrypted DNS queries
-  - **Remarks**: This entity is disabled by default
-- **Unencrypted queries**
-  - **Description**: Shows the number of unencrypted DNS queries
-  - **Remarks**: This entity is disabled by default
-- **IPv4 queries**
-  - **Description**: Shows the number of DNS queries via IPv4
-  - **Remarks**: This entity is disabled by default
-- **IPv6 queries**
-  - **Description**: Shows the number of DNS queries via IPv6
-  - **Remarks**: This entity is disabled by default
-- **IPv6 queries ratio**
-  - **Description**: Shows the percentage of DNS queries via IPv6
-  - **Remarks**: This entity is disabled by default
-- **DNSSEC validated queries**
-  - **Description**: Shows the number of DNS queries validated by DNSSEC
-  - **Remarks**: This entity is disabled by default
-- **DNSSEC validated queries ratio**
-  - **Description**: Shows the percentage of DNS queries validated by DNSSEC
-  - **Remarks**: This entity is disabled by default
-- **DNSSEC not validated queries**
-  - **Description**: Shows the number of DNS queries not validated by DNSSEC
-  - **Remarks**: This entity is disabled by default
-- **DNS queries relayed**
-  - **Description**: Shows the number of relayed DNS queries
+- **DNS 查询**
+  - **描述**：显示 DNS 查询总数
+- **被阻止的 DNS 查询**
+  - **描述**：显示被阻止的 DNS 查询数量
+- **被阻止的 DNS 查询比例**
+  - **描述**：显示被阻止的 DNS 查询百分比
+- **DNS-over-HTTP/3 查询**
+  - **描述**：显示通过 DNS-over-HTTP/3 进行的 DNS 查询数量
+  - **备注**：此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+- **DNS-over-HTTP/3 查询比例**
+  - **描述**：显示通过 DNS-over-HTTP/3 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **DNS-over-HTTPS 查询**
+  - **描述**：显示通过 DNS-over-HTTPS 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **DNS-over-HTTPS 查询比例**
+  - **描述**：显示通过 DNS-over-HTTPS 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **DNS-over-QUIC 查询**
+  - **描述**：显示通过 DNS-over-QUIC 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **DNS-over-QUIC 查询比例**
+  - **描述**：显示通过 DNS-over-QUIC 进行的 DNS 查询百分比
+- **DNS-over-TLS 查询**
+  - **描述**：显示通过 DNS-over-TLS 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **DNS-over-TLS 查询比例**
+  - **描述**：显示通过 DNS-over-TLS 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **TCP 查询**
+  - **描述**：显示通过 TCP 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **TCP 查询比例**
+  - **描述**：显示通过 TCP 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **UDP 查询**
+  - **描述**：显示通过 UDP 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **UDP 查询比例**
+  - **描述**：显示通过 UDP 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **加密查询**
+  - **描述**：显示加密 DNS 查询的数量
+  - **备注**：此实体默认禁用
+- **加密查询比例**
+  - **描述**：显示加密 DNS 查询的百分比
+  - **备注**：此实体默认禁用
+- **未加密查询**
+  - **描述**：显示未加密 DNS 查询的数量
+  - **备注**：此实体默认禁用
+- **IPv4 查询**
+  - **描述**：显示通过 IPv4 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **IPv6 查询**
+  - **描述**：显示通过 IPv6 进行的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **IPv6 查询比例**
+  - **描述**：显示通过 IPv6 进行的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **DNSSEC 验证查询**
+  - **描述**：显示通过 DNSSEC 验证的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **DNSSEC 验证查询比例**
+  - **描述**：显示通过 DNSSEC 验证的 DNS 查询百分比
+  - **备注**：此实体默认禁用
+- **DNSSEC 未验证查询**
+  - **描述**：显示未通过 DNSSEC 验证的 DNS 查询数量
+  - **备注**：此实体默认禁用
+- **中继的 DNS 查询**
+  - **描述**：显示中继的 DNS 查询数量
 
-### Switches
+### 开关
 
-- **AI-Driven threat detection**
-  - **Description**: Controls AI-driven threat detection
-- **Allow affiliate & tracking links**
-  - **Description**: Controls affiliate and tracking links
-- **Anonymized EDNS client subnet**
-  - **Description**: Controls anonymized EDNS client subnet
-- **Bypass age verification**
-  - **Description**: Controls bypass of age verification pages
-- **CNAME flattening**
-  - **Description**: Controls CNAME flattening
-- **Cryptojacking protection**
-  - **Description**: Controls cryptojacking protection
-- **Domain generation algorithms protection**
-  - **Description**: Controls protection against domain generation algorithms
-- **DNS data exfiltration protection**
-  - **Description**: Controls protection against data exfiltration over DNS
-- **DNS payload delivery protection**
-  - **Description**: Controls protection against malware payload delivery over DNS
-- **DNS rebinding protection**
-  - **Description**: Controls DNS rebinding protection
-- **Google safe browsing**
-  - **Description**: Controls Google Safe Browsing protection
-- **IDN homograph attacks protection**
-  - **Description**: Controls protection against IDN homograph attacks
-- **Logs**
-  - **Description**: Controls log collection
-- **Force SafeSearch**
-  - **Description**: Controls SafeSearch enforcement
-- **Typosquatting protection**
-  - **Description**: Controls protection against typosquatting domains
+- **AI 驱动的威胁检测**
+  - **描述**：控制 AI 驱动的威胁检测
+- **允许联盟营销和跟踪链接**
+  - **描述**：控制联盟营销和跟踪链接
+- **匿名化 EDNS 客户端子网**
+  - **描述**：控制匿名化 EDNS 客户端子网
+- **绕过年龄验证**
+  - **描述**：控制是否绕过年龄验证页面
+- **CNAME 扁平化**
+  - **描述**：控制 CNAME 扁平化
+- **加密货币挖矿保护**
+  - **描述**：控制加密货币挖矿保护
+- **域名生成算法保护**
+  - **描述**：控制针对域名生成算法的保护
+- **DNS 数据渗出保护**
+  - **描述**：控制针对通过 DNS 进行数据渗出的保护
+- **DNS 载荷投递保护**
+  - **描述**：控制针对通过 DNS 投递恶意软件载荷的保护
+- **DNS 重绑定保护**
+  - **描述**：控制 DNS 重绑定保护
+- **Google 安全浏览**
+  - **描述**：控制 Google 安全浏览保护
+- **IDN 同形异义字攻击保护**
+  - **描述**：控制针对 IDN 同形异义字攻击的保护
+- **日志**
+  - **描述**：控制日志收集
+- **强制安全搜索**
+  - **描述**：控制是否强制执行安全搜索
+- **域名抢注保护**
+  - **描述**：控制针对域名抢注的保护
 - **Web3**
-  - **Description**: Controls access to Web3 and crypto domains
-- **Force YouTube restricted mode**
-  - **Description**: Controls YouTube Restricted Mode enforcement
-- **Block newly active domains**
-  - **Description**: Controls blocking of newly active domains
-- **Block newly registered domains**
-  - **Description**: Controls blocking of newly registered domains
-- **Block algorithmically generated domains**
-  - **Description**: Controls blocking of algorithmically generated domains
-- **Block bypass methods**
-  - **Description**: Controls blocking of filter bypass methods
-- **Block child sexual abuse material**
-  - **Description**: Controls blocking of child sexual abuse material
-- **Block data-drop services**
-  - **Description**: Controls blocking of data-drop services
-- **Block decentralized web gateways**
-  - **Description**: Controls blocking of decentralized web gateways
-- **Block dynamic DNS hostnames**
-  - **Description**: Controls blocking of dynamic DNS hostnames
-- **Block disguised third-party trackers**
-  - **Description**: Controls blocking of disguised third-party trackers
-- **Block fast-flux networks**
-  - **Description**: Controls blocking of fast-flux networks
-- **Block free hosting domains**
-  - **Description**: Controls blocking of free hosting domains
-- **Block high-risk TLDs**
-  - **Description**: Controls blocking of high-risk top-level domains
-- **Block page**
-  - **Description**: Controls the display of the blocking page
-- **Block online gaming**
-  - **Description**: Controls blocking of online gaming
-- **Block parked domains**
-  - **Description**: Controls blocking of parked domains
-- **Block piracy**
-  - **Description**: Controls blocking of piracy websites
-  - **Remarks**: This entity is disabled by default
-- **Block porn**
-  - **Description**: Controls blocking of pornographic content
-  - **Remarks**: This entity is disabled by default
-- **Block residential hosting**
-  - **Description**: Controls blocking of residential hosting
-- **Block rotating ad domains**
-  - **Description**: Controls blocking of advertisements that hide behind constantly changing domains; NextDNS identifies the advertising infrastructure behind new domains, so it can block them before popular blocklists catch up
-- **Block social networks**
-  - **Description**: Controls blocking of social networks
-  - **Remarks**: This entity is disabled by default
-- **Block tunneling endpoints**
-  - **Description**: Controls blocking of tunneling endpoints
-- **Block untrusted certificates**
-  - **Description**: Controls blocking of domains that use untrusted certificates
-- **Block video streaming**
-  - **Description**: Controls blocking of video streaming websites
-  - **Remarks**: This entity is disabled by default
-- **Block dating**
-  - **Description**: Controls blocking of dating websites
-  - **Remarks**: This entity is disabled by default
-- **Block gambling**
-  - **Description**: Controls blocking of gambling websites
-  - **Remarks**: This entity is disabled by default
-- **Block 9GAG**
-  - **Description**: Controls 9GAG access
-  - **Remarks**: This entity is disabled by default
-- **Block Amazon**
-  - **Description**: Controls Amazon access
-  - **Remarks**: This entity is disabled by default
-- **Block BeReal**
-  - **Description**: Controls BeReal access
-  - **Remarks**: This entity is disabled by default
-- **Block Blizzard**
-  - **Description**: Controls Blizzard access
-  - **Remarks**: This entity is disabled by default
-- **Block ChatGPT**
-  - **Description**: Controls ChatGPT access
-  - **Remarks**: This entity is disabled by default
-- **Block Dailymotion**
-  - **Description**: Controls Dailymotion access
-  - **Remarks**: This entity is disabled by default
-- **Block Discord**
-  - **Description**: Controls Discord access
-  - **Remarks**: This entity is disabled by default
-- **Block Disney Plus**
-  - **Description**: Controls Disney Plus access
-  - **Remarks**: This entity is disabled by default
-- **Block eBay**
-  - **Description**: Controls eBay access
-  - **Remarks**: This entity is disabled by default
-- **Block Facebook**
-  - **Description**: Controls Facebook access
-  - **Remarks**: This entity is disabled by default
-- **Block Fortnite**
-  - **Description**: Controls Fortnite access
-  - **Remarks**: This entity is disabled by default
-- **Block Google Chat**
-  - **Description**: Controls Google Chat access
-  - **Remarks**: This entity is disabled by default
-- **Block HBO Max**
-  - **Description**: Controls HBO Max access
-  - **Remarks**: This entity is disabled by default
-- **Block Hulu**
-  - **Description**: Controls Hulu access
-  - **Remarks**: This entity is disabled by default
-- **Block Imgur**
-  - **Description**: Controls Imgur access
-  - **Remarks**: This entity is disabled by default
-- **Block Instagram**
-  - **Description**: Controls Instagram access
-  - **Remarks**: This entity is disabled by default
-- **Block League of Legends**
-  - **Description**: Controls League of Legends access
-  - **Remarks**: This entity is disabled by default
-- **Block Mastodon**
-  - **Description**: Controls Mastodon access
-  - **Remarks**: This entity is disabled by default
-- **Block Messenger**
-  - **Description**: Controls Facebook Messenger access
-  - **Remarks**: This entity is disabled by default
-- **Block Minecraft**
-  - **Description**: Controls Minecraft access
-  - **Remarks**: This entity is disabled by default
-- **Block Netflix**
-  - **Description**: Controls Netflix access
-  - **Remarks**: This entity is disabled by default
-- **Block Pinterest**
-  - **Description**: Controls Pinterest access
-  - **Remarks**: This entity is disabled by default
-- **Block PlayStation Network**
-  - **Description**: Controls PlayStation Network access
-  - **Remarks**: This entity is disabled by default
-- **Block Prime Video**
-  - **Description**: Controls Prime Video access
-  - **Remarks**: This entity is disabled by default
-- **Block Reddit**
-  - **Description**: Controls Reddit access
-  - **Remarks**: This entity is disabled by default
-- **Block Roblox**
-  - **Description**: Controls Roblox access
-  - **Remarks**: This entity is disabled by default
-- **Block Signal**
-  - **Description**: Controls Signal access
-  - **Remarks**: This entity is disabled by default
-- **Block Skype**
-  - **Description**: Controls Skype access
-  - **Remarks**: This entity is disabled by default
-- **Block Snapchat**
-  - **Description**: Controls Snapchat access
-  - **Remarks**: This entity is disabled by default
-- **Block Spotify**
-  - **Description**: Controls Spotify access
-  - **Remarks**: This entity is disabled by default
-- **Block Steam**
-  - **Description**: Controls Steam access
-  - **Remarks**: This entity is disabled by default
-- **Block Telegram**
-  - **Description**: Controls Telegram access
-  - **Remarks**: This entity is disabled by default
-- **Block TikTok**
-  - **Description**: Controls TikTok access
-  - **Remarks**: This entity is disabled by default
-- **Block Tinder**
-  - **Description**: Controls Tinder access
-  - **Remarks**: This entity is disabled by default
-- **Block Tumblr**
-  - **Description**: Controls Tumblr access
-  - **Remarks**: This entity is disabled by default
-- **Block Twitch**
-  - **Description**: Controls Twitch access
-  - **Remarks**: This entity is disabled by default
-- **Block X (formerly Twitter)**
-  - **Description**: Controls X (formerly Twitter) access
-  - **Remarks**: This entity is disabled by default
-- **Block Vimeo**
-  - **Description**: Controls Vimeo access
-  - **Remarks**: This entity is disabled by default
-- **Block VK**
-  - **Description**: Controls VK access
-  - **Remarks**: This entity is disabled by default
-- **Block WhatsApp**
-  - **Description**: Controls WhatsApp access
-  - **Remarks**: This entity is disabled by default
-- **Block Xbox Network**
-  - **Description**: Controls Xbox Network access
-  - **Remarks**: This entity is disabled by default
-- **Block YouTube**
-  - **Description**: Controls YouTube access
-  - **Remarks**: This entity is disabled by default
-- **Block Zoom**
-  - **Description**: Controls Zoom access
-  - **Remarks**: This entity is disabled by default
+  - **描述**：控制对 Web3 和加密货币域名的访问
+- **强制 YouTube 受限模式**
+  - **描述**：控制是否强制执行 YouTube 受限模式
+- **阻止新活跃域名**
+  - **描述**：控制对新活跃域名的阻止
+- **阻止新注册域名**
+  - **描述**：控制对新注册域名的阻止
+- **阻止算法生成的域名**
+  - **描述**：控制对算法生成域名的阻止
+- **阻止绕过方法**
+  - **描述**：控制对过滤器绕过方法的阻止
+- **阻止儿童性虐待材料**
+  - **描述**：控制对儿童性虐待材料的阻止
+- **阻止数据丢弃服务**
+  - **描述**：控制对数据丢弃服务的阻止
+- **阻止去中心化 Web 网关**
+  - **描述**：控制对去中心化 Web 网关的阻止
+- **阻止动态 DNS 主机名**
+  - **描述**：控制对动态 DNS 主机名的阻止
+- **阻止伪装的第三方跟踪器**
+  - **描述**：控制对伪装的第三方跟踪器的阻止
+- **阻止 fast-flux 网络**
+  - **描述**：控制对 fast-flux 网络的阻止
+- **阻止免费托管域名**
+  - **描述**：控制对免费托管域名的阻止
+- **阻止高风险顶级域名**
+  - **描述**：控制对高风险顶级域名的阻止
+- **阻止页面**
+  - **描述**：控制阻止页面的显示
+- **阻止在线游戏**
+  - **描述**：控制对在线游戏的阻止
+- **阻止停放域名**
+  - **描述**：控制对停放域名的阻止
+- **阻止盗版**
+  - **描述**：控制对盗版网站的阻止
+  - **备注**：此实体默认禁用
+- **阻止色情内容**
+  - **描述**：控制对色情内容的阻止
+  - **备注**：此实体默认禁用
+- **阻止住宅托管**
+  - **描述**：控制对住宅托管的阻止
+- **阻止轮换广告域名**
+  - **描述**：控制对隐藏在不断变化域名背后的广告的阻止；NextDNS 会识别新域名背后的广告基础设施，从而在热门阻止列表更新之前将其阻止
+- **阻止社交网络**
+  - **描述**：控制对社交网络的阻止
+  - **备注**：此实体默认禁用
+- **阻止隧道端点**
+  - **描述**：控制对隧道端点的阻止
+- **阻止不受信任的证书**
+  - **描述**：控制对使用不受信任证书的域名的阻止
+- **阻止视频流媒体**
+  - **描述**：控制对视频流媒体网站的阻止
+  - **备注**：此实体默认禁用
+- **阻止约会网站**
+  - **描述**：控制对约会网站的阻止
+  - **备注**：此实体默认禁用
+- **阻止赌博网站**
+  - **描述**：控制对赌博网站的阻止
+  - **备注**：此实体默认禁用
+- **阻止 9GAG**
+  - **描述**：控制对 9GAG 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Amazon**
+  - **描述**：控制对 Amazon 的访问
+  - **备注**：此实体默认禁用
+- **阻止 BeReal**
+  - **描述**：控制对 BeReal 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Blizzard**
+  - **描述**：控制对 Blizzard 的访问
+  - **备注**：此实体默认禁用
+- **阻止 ChatGPT**
+  - **描述**：控制对 ChatGPT 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Dailymotion**
+  - **描述**：控制对 Dailymotion 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Discord**
+  - **描述**：控制对 Discord 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Disney Plus**
+  - **描述**：控制对 Disney Plus 的访问
+  - **备注**：此实体默认禁用
+- **阻止 eBay**
+  - **描述**：控制对 eBay 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Facebook**
+  - **描述**：控制对 Facebook 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Fortnite**
+  - **描述**：控制对 Fortnite 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Google Chat**
+  - **描述**：控制对 Google Chat 的访问
+  - **备注**：此实体默认禁用
+- **阻止 HBO Max**
+  - **描述**：控制对 HBO Max 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Hulu**
+  - **描述**：控制对 Hulu 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Imgur**
+  - **描述**：控制对 Imgur 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Instagram**
+  - **描述**：控制对 Instagram 的访问
+  - **备注**：此实体默认禁用
+- **阻止 League of Legends**
+  - **描述**：控制对 League of Legends 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Mastodon**
+  - **描述**：控制对 Mastodon 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Messenger**
+  - **描述**：控制对 Facebook Messenger 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Minecraft**
+  - **描述**：控制对 Minecraft 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Netflix**
+  - **描述**：控制对 Netflix 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Pinterest**
+  - **描述**：控制对 Pinterest 的访问
+  - **备注**：此实体默认禁用
+- **阻止 PlayStation Network**
+  - **描述**：控制对 PlayStation Network 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Prime Video**
+  - **描述**：控制对 Prime Video 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Reddit**
+  - **描述**：控制对 Reddit 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Roblox**
+  - **描述**：控制对 Roblox 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Signal**
+  - **描述**：控制对 Signal 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Skype**
+  - **描述**：控制对 Skype 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Snapchat**
+  - **描述**：控制对 Snapchat 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Spotify**
+  - **描述**：控制对 Spotify 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Steam**
+  - **描述**：控制对 Steam 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Telegram**
+  - **描述**：控制对 Telegram 的访问
+  - **备注**：此实体默认禁用
+- **阻止 TikTok**
+  - **描述**：控制对 TikTok 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Tinder**
+  - **描述**：控制对 Tinder 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Tumblr**
+  - **描述**：控制对 Tumblr 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Twitch**
+  - **描述**：控制对 Twitch 的访问
+  - **备注**：此实体默认禁用
+- **阻止 X（原 Twitter）**
+  - **描述**：控制对 X（原 Twitter）的访问
+  - **备注**：此实体默认禁用
+- **阻止 Vimeo**
+  - **描述**：控制对 Vimeo 的访问
+  - **备注**：此实体默认禁用
+- **阻止 VK**
+  - **描述**：控制对 VK 的访问
+  - **备注**：此实体默认禁用
+- **阻止 WhatsApp**
+  - **描述**：控制对 WhatsApp 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Xbox Network**
+  - **描述**：控制对 Xbox Network 的访问
+  - **备注**：此实体默认禁用
+- **阻止 YouTube**
+  - **描述**：控制对 YouTube 的访问
+  - **备注**：此实体默认禁用
+- **阻止 Zoom**
+  - **描述**：控制对 Zoom 的访问
+  - **备注**：此实体默认禁用
 
-## NextDNS automation examples
+## NextDNS 自动化示例
 
-Here are a few ideas to get you started.
+以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Block social media for kids in the evening
+### 自动化：晚上为儿童阻止社交媒体
 
-This automation turns on the **Block social networks** switch of the kids profile every evening.
+此自动化会在每天晚上打开儿童配置文件的**阻止社交网络**开关。
 
-- **Trigger**: Time: 20:00
-- **Action**: Turn on switch
-  - **Target**: Block social networks (`switch.kids_block_social_networks`)
+- **触发器**：时间：20:00
+- **动作**：打开开关
+  - **目标**：阻止社交网络（`switch.kids_block_social_networks`）
 
-{% details "YAML example for blocking social media in the evening" %}
+{% details "晚上阻止社交媒体的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -367,15 +367,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Unblock social media for kids after school
+### 自动化：放学后为儿童解除社交媒体阻止
 
-This automation turns off the **Block social networks** switch of the kids profile after school.
+此自动化会在放学后关闭儿童配置文件的**阻止社交网络**开关。
 
-- **Trigger**: Time: 16:00
-- **Action**: Turn off switch
-  - **Target**: Block social networks (`switch.kids_block_social_networks`)
+- **触发器**：时间：16:00
+- **动作**：关闭开关
+  - **目标**：阻止社交网络（`switch.kids_block_social_networks`）
 
-{% details "YAML example for unblocking social media after school" %}
+{% details "放学后解除社交媒体阻止的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -391,20 +391,20 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **NextDNS** integration {% term polling polls %} data from the NextDNS API by default:
+**NextDNS** 集成默认通过{% term polling 轮询 %}从 NextDNS API 获取数据：
 
-- Every 5 minutes for connection status
-- Every 10 minutes for analytics
-- Every minute for settings
+- 连接状态：每 5 分钟一次
+- 分析数据：每 10 分钟一次
+- 设置：每分钟一次
 
-## Known limitations
+## 已知限制
 
-There are no known limitations.
+没有已知的限制。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

@@ -1,54 +1,54 @@
 ---
-title: "Device"
+title: "设备"
 condition: device
 domain: device_automation
-description: "Tests a condition that a device provides, such as whether a light is on."
+description: "检查设备所提供的某个条件，例如某个灯是否亮着。"
 related_conditions:
   - state
   - numeric_state
 ---
 
-The **Device** condition checks something that a {% term device %} provides. You select a device, and then select one of the conditions it offers. For example, you can check whether the garage door is open, or whether the alarm is armed.
+**设备**条件会检查 {% term device %} 所提供的某项内容。你先选择一个设备，然后选择它提供的某个条件。例如，你可以检查车库门是否打开，或者警报是否已布防。
 
-The conditions you can select depend on the device and its {% term integration %}. For example, a light usually offers **Living room light is on** and **Living room light is off**. A sensor can offer a check on its value, and a cover can offer **Garage door is open**. Not every device offers conditions.
+你可以选择哪些条件，取决于设备及其 {% term integration %}。例如，灯通常会提供 **客厅灯已打开** 和 **客厅灯已关闭**。传感器可以提供对其数值的检查，而窗帘可以提供 **车库门已打开**。并非所有设备都提供条件。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select **By type**. Under **Generic**, select **Device**.
-   - You can also search for **Device**.
-5. Under **Device**, select the device you want to check.
-6. Under **Condition**, select what you want to check.
-   - Some conditions show more options, such as **Duration**, **Above**, or **Below**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择 **按类型**。在 **通用** 下，选择 **设备**。
+   - 你也可以搜索 **设备**。
+5. 在 **设备** 下，选择你要检查的设备。
+6. 在 **条件** 下，选择你要检查的内容。
+   - 某些条件会显示更多选项，例如 **持续时间**、**高于** 或 **低于**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The device to check.
+  description: 要检查的设备。
   required: true
 Condition:
-  description: What to check on the device. The list shows the conditions that this device offers, such as **Garage door is open**.
+  description: 要在设备上检查的内容。列表会显示此设备提供的条件，例如 **车库门已打开**。
   required: true
 Duration:
-  description: Only for some conditions, such as whether a light is on or off. The condition only passes if the device has been in that state for at least this long.
+  description: 仅适用于某些条件，例如灯是打开还是关闭。只有当设备至少在这段时间内一直处于该状态时，条件才会通过。
   required: false
 Above:
-  description: Only for some conditions, such as a sensor value. The condition passes if the value is above this number.
+  description: 仅适用于某些条件，例如传感器数值。如果数值高于此数字，条件就会通过。
   required: false
 Below:
-  description: Only for some conditions, such as a sensor value. The condition passes if the value is below this number.
+  description: 仅适用于某些条件，例如传感器数值。如果数值低于此数字，条件就会通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, use `condition: device`. A device condition refers to the device and the entity by their internal IDs, not by their names. The easiest way to get the YAML is to create the condition in the editor first. Then, on the condition, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**. A basic example looks like this:
+在 YAML 中，使用 `condition: device`。设备条件通过内部 ID 而不是名称来引用设备和实体。获取 YAML 最简单的方法是先在编辑器中创建该条件。然后在该条件上，选择 **菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -59,61 +59,61 @@ condition: |
   type: is_open
 {% endexample %}
 
-This passes when the garage door is open.
+当车库门打开时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
-In YAML, the options have different names. **Device** becomes `device_id`. The **Condition** you select becomes `domain`, `type`, and, for most conditions, `entity_id`. Some condition types accept more options, such as `for`, `above`, or `below`. These match the extra options in the UI.
+在 YAML 中，这些选项的名称不同。**设备** 变为 `device_id`。你选择的 **条件** 会变为 `domain`、`type`，并且对大多数条件还会变为 `entity_id`。某些条件类型接受更多选项，例如 `for`、`above` 或 `below`。这些选项对应 UI 中的额外选项。
 
 {% options_yaml %}
 condition:
-  description: The condition type. For this condition, use `device`.
+  description: 条件类型。对于此条件，请使用 `device`。
   required: true
   type: string
 device_id:
-  description: The ID of the device to check.
+  description: 要检查的设备的 ID。
   required: true
   type: string
 domain:
-  description: The integration or entity domain that provides the condition, such as `light`, `cover`, or `sensor`.
+  description: 提供此条件的集成或实体域，例如 `light`、`cover` 或 `sensor`。
   required: true
   type: string
 type:
-  description: What to check, such as `is_on`, `is_off`, or `is_open`. The available types depend on the domain.
+  description: 要检查的内容，例如 `is_on`、`is_off` 或 `is_open`。可用的类型取决于域。
   required: true
   type: string
 entity_id:
-  description: The entity of the device to check. The editor writes the ID from the entity registry. An entity ID, such as `cover.garage_door`, also works. Most conditions need it.
+  description: 要检查的设备实体。编辑器会写入来自实体注册表的 ID。实体 ID（例如 `cover.garage_door`）也可以使用。大多数条件都需要它。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- When you create the condition in the editor, it uses internal IDs. It keeps working if you rename the device or change the entity ID. After you change an entity ID, restart Home Assistant or reload your automations, so the condition picks up the new entity ID.
-- If you write an entity ID, such as `cover.garage_door`, in YAML, update the condition when that entity ID changes.
-- If you remove the device or its entity, for example, because you replaced the device, the automation stops working. After the next restart or reload, {% my repairs title="**Settings** > **System** > **Repairs**" %} shows that the automation failed to set up. The error is `Unknown device` or `Unknown entity`, with the ID.
-- For a removed device, the editor shows **Editor not available for unknown device**. To fix the automation, delete the condition and add it again with the new device.
-- If the entity is unavailable or unknown, the condition doesn't pass. For example, a check whether a light is on or a cover is open fails.
-- The [State](/conditions/state/) and [Numeric state](/conditions/numeric_state/) conditions check an entity directly. In YAML, they are easier to read and to share, because they use the entity ID.
+- 当你在编辑器中创建该条件时，它会使用内部 ID。如果你重命名设备或更改实体 ID，它仍会继续工作。更改实体 ID 后，请重启 Home Assistant 或重新加载你的自动化，以便该条件获取新的实体 ID。
+- 如果你在 YAML 中写入了实体 ID（例如 `cover.garage_door`），那么当该实体 ID 发生变化时，请更新该条件。
+- 如果你移除了设备或其实体（例如因为你更换了设备），自动化就会停止工作。在下一次重启或重新加载之后，{% my repairs title="**Settings** > **System** > **Repairs**" %} 会显示该自动化设置失败。错误为 `Unknown device` 或 `Unknown entity`，并会附带 ID。
+- 对于已移除的设备，编辑器会显示 **未知设备的编辑器不可用**。要修复自动化，请删除该条件，然后用新设备重新添加。
+- 如果实体不可用或未知，条件不会通过。例如，检查灯是否打开或窗帘是否打开会失败。
+- [状态](/conditions/state/) 和 [数值状态](/conditions/numeric_state/) 条件会直接检查实体。在 YAML 中，它们更易于阅读和分享，因为它们使用实体 ID。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: get a reminder when the garage door is still open
+### 自动化：车库门仍然打开时收到提醒
 
-At 22:00, this automation sends a notification, but only if the garage door is open.
+在 22:00，此自动化会发送通知，但仅当车库门打开时才会发送。
 
-- **Trigger**: Time
-  - **At time**: 22:00:00
-- **Condition**: Device
-  - **Device**: Garage door
-  - **Condition**: Garage door is open
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **时间**：22:00:00
+- **条件**：设备
+  - **设备**：车库门
+  - **条件**：车库门已打开
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a garage door reminder" %}
+{% details "车库门提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -137,20 +137,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: get a notification when a door opens while you're away
+### 自动化：你外出时门被打开，则收到通知
 
-When the back door opens, this automation sends a notification, but only if the alarm is armed away.
+当后门打开时，此自动化会发送通知，但仅当警报已设为离家布防时才会发送。
 
-- **Trigger**: State changed
-  - **Entity**: Back door (`binary_sensor.back_door`)
-  - **To**: Open
-- **Condition**: Device
-  - **Device**: Home alarm
-  - **Condition**: Home alarm is armed away
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态变化
+  - **实体**：后门（`binary_sensor.back_door`）
+  - **变为**：打开
+- **条件**：设备
+  - **设备**：家庭警报
+  - **条件**：家庭警报已离家布防
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a notification about the back door" %}
+{% details "关于后门通知的 YAML 示例" %}
 
 {% example %}
 automation: |

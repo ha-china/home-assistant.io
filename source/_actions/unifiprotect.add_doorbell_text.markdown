@@ -1,41 +1,41 @@
 ---
-title: Add doorbell text
+title: 添加门铃文本
 action: unifiprotect.add_doorbell_text
 domain: unifiprotect
-description: "Adds a custom message that can be shown on a UniFi Protect doorbell."
+description: "添加一条可显示在 UniFi Protect 门铃上的自定义消息。"
 related_actions:
   - unifiprotect.remove_doorbell_text
 ---
 
-With this action, you can add a custom message to the list of texts available on your UniFi Protect doorbells. Once added, you can select the message on the doorbell so visitors see it on the screen.
+通过此动作，您可以向 UniFi Protect 门铃的可用文本列表中添加自定义消息。添加后，您可以在门铃上选择该消息，访客便能在屏幕上看到它。
 
-Messages must be shorter than 30 characters.
+消息长度必须少于 30 个字符。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Protect: Add doorbell text**.
-6. Select a device from the UniFi Protect instance you want to change.
-7. In the **Custom message** field, enter the text to add.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **UniFi Protect: 添加门铃文本**。
+6. 从您要更改的 UniFi Protect 实例中选择一个设备。
+7. 在**自定义消息**字段中，输入要添加的文本。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 UniFi Protect NVR:
-  description: Any device from the UniFi Protect instance you want to change. This matters when you have more than one Protect instance.
-Custom message:
-  description: The custom message to add. Must be shorter than 30 characters.
+  description: 来自您要更改的 UniFi Protect 实例的任意设备。当您有多个 Protect 实例时，此项很重要。
+自定义消息:
+  description: 要添加的自定义消息。长度必须少于 30 个字符。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.add_doorbell_text`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifiprotect.add_doorbell_text`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,39 +45,39 @@ action: |
     message: "Come in"
 {% endexample %}
 
-This adds the message "Come in" to the doorbell text options for that UniFi Protect instance.
+这会将消息 "Come in" 添加到该 UniFi Protect 实例的门铃文本选项中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of any device from the UniFi Protect instance you want to change.
+  description: 来自您要更改的 UniFi Protect 实例的任意设备的 ID。
   required: true
   type: string
 message:
-  description: The custom message to add. Must be shorter than 30 characters.
+  description: 要添加的自定义消息。长度必须少于 30 个字符。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The message is added to the list of available texts. You still select which message to show on the doorbell separately.
-- Because the action targets the whole UniFi Protect instance, you only need to pick any one device from that instance.
+- 该消息会被添加到可用文本列表中。您仍需单独选择在门铃上显示哪条消息。
+- 由于此动作作用于整个 UniFi Protect 实例，您只需从该实例中选择任意一个设备即可。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: show a welcome message when you leave for work
+### 自动化：上班出门时显示欢迎消息
 
-Add a friendly doorbell message in the morning so deliveries see it while you are out.
+在早上添加一条友好的门铃消息，以便您外出时快递员能看到它。
 
-- **Trigger**: Time
-  - **At time**: `08:00`
-- **Action**: UniFi Protect: Add doorbell text
+- **触发器**：时间
+  - **时间**：`08:00`
+- **动作**：UniFi Protect: 添加门铃文本
 
-{% details "YAML example for adding a doorbell message on a schedule" %}
+{% details "按计划添加门铃消息的 YAML 示例" %}
 
 {% example %}
 automation: |

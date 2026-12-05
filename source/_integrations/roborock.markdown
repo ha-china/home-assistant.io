@@ -1,455 +1,441 @@
 ---
-description: Instructions on how to integrate Roborock vacuums into Home Assistant
+description: 如何将 Roborock 扫地机器人集成到 Home Assistant 的说明
 ha_release: 2023.5
 ha_domain: roborock
 ---
 
-The **Roborock** {% term integration %} allows you to connect your [Roborock](https://us.roborock.com/pages/robot-vacuum-cleaner) robotic vacuums to your Home Assistant. Roborock vacuums are
-intelligent home cleaning robots and, depending on the specific device, may have features
-like mopping capabilities, laser navigation, and options for changing cleaning
-performance or location in the home. This integration enables you to control and
-monitor your Roborock vacuum directly from Home Assistant.
+**Roborock** {% term integration %} 允许您将 [Roborock](https://us.roborock.com/pages/robot-vacuum-cleaner) 扫地机器人连接到 Home Assistant。Roborock 扫地机器人是智能家用清洁机器人，根据具体设备的不同，可能具备拖地功能、激光导航，以及更改清洁性能或家中位置等选项。此集成使您可以直接从 Home Assistant 控制和监控您的 Roborock 扫地机器人。
 
-The integration also allows for automation and integration with other smart home
-devices. For example, you could send a notification when the vacuum is stuck, or
-pause the vacuum when a media player starts playing music.
+该集成还支持自动化以及与其他智能家居设备的集成。例如，您可以在扫地机器人被困时发送通知，或在媒体播放器开始播放音乐时暂停扫地机器人。
 
-## Supported devices
+## 支持的设备
 
-This integration communicates with devices paired to the official Roborock app. While it was originally developed for robot vacuums, it also supports other smart home appliances in the Roborock ecosystem. 
+此集成与已配对到官方 Roborock 应用的设备通信。虽然它最初是为扫地机器人开发的，但它也支持 Roborock 生态系统中的其他智能家居设备。
 
-### Robot vacuums (local polling with cloud fallback)
+### 扫地机器人（本地轮询，云端回退）
 
-Most robotic vacuums use a hybrid communication model. Home Assistant uses local communication for commands and polling but relies on the cloud for setup and fallback control.
+大多数扫地机器人使用混合通信模式。Home Assistant 使用本地通信进行命令和轮询，但在设置和回退控制方面依赖云端。
 
-- **S, QV, Qrevo, and Saros series:** Fully supported.
-- **Q-Series:** Compatibility varies. While many Q-series models are supported, newer variants may have a different protocol that may fail to connect properly. If your model is unsupported, it may feature partial local control using the native [Matter](/integrations/matter/) integration.
+- **S、QV、Qrevo 和 Saros 系列：** 完全支持。
+- **Q 系列：** 兼容性不一。虽然许多 Q 系列型号受支持，但较新的型号可能使用不同的协议，可能无法正常连接。如果您的型号不受支持，它可能通过原生 [Matter](/integrations/matter/) 集成提供部分本地控制。
 
-### Non-vacuum appliances (cloud-dependent)
+### 非扫地机器人设备（依赖云端）
 
-Non-vacuum products paired with the Roborock app communicate strictly by using an outbound MQTT connection. These devices do **not** support local communication with Home Assistant and are entirely cloud-dependent:
+与 Roborock 应用配对的非扫地机器人产品严格通过出站 MQTT 连接进行通信。这些设备**不**支持与 Home Assistant 的本地通信，完全依赖云端：
 
-- **Roborock wet/dry vacuums (Dyad Series):** Currently exposes a select number of telemetry and cleaning sensors.
-- **Roborock Zeo One (smart washer/dryer):** Exposes cycle states, remaining times, and specific appliance entities.
+- **Roborock 洗地机（Dyad 系列）：** 目前仅公开少量遥测和清洁传感器。
+- **Roborock Zeo One（智能洗衣机/烘干机）：** 公开洗涤周期状态、剩余时间以及特定的设备实体。
 
-## Prerequisites
+## 前提条件
 
-1. Download the Roborock App for iOS or Android.
-2. Create an account and log in.
-3. Add your Roborock device to the Roborock App (for example, by scanning a QR code).
+1. 下载适用于 iOS 或 Android 的 Roborock 应用。
+2. 创建账户并登录。
+3. 将您的 Roborock 设备添加到 Roborock 应用（例如，通过扫描二维码）。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email address:
-    description: "The email address used to sign in to the Roborock app. A verification code will be sent to this email address when adding the Roborock integration."
+    description: "用于登录 Roborock 应用的电子邮件地址。添加 Roborock 集成时，验证码将发送到此电子邮件地址。"
 Roborock server Region:
-    description: "The region that your Roborock account was created in. Leave this set to **Auto** unless you are having issues. See troubleshooting steps below."
+    description: "您的 Roborock 账户创建时所在的区域。除非遇到问题，否则请保持设置为 **Auto**。请参阅下方的故障排除步骤。"
 Verification code:
-    description: "The verification code that is sent to your email address when adding the Roborock integration."
+    description: "添加 Roborock 集成时发送到您电子邮件地址的验证码。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
-The integration can be configured to specify which Roborock App features are drawn
-on the map.
+可以配置此集成，以指定在地图上绘制哪些 Roborock 应用功能。
 
 {% configuration_basic %}
 Charger:
-  description: Show the charger on the map.
+  description: 在地图上显示充电座。
 Cleaned area:
-  description: Show the area cleaned on the map.
+  description: 在地图上显示已清洁的区域。
 Go-to path:
-  description: Show the go-to path on the map.
+  description: 在地图上显示前往路径。
 Ignored obstacles:
-  description: Show ignored obstacles on the map.
+  description: 在地图上显示已忽略的障碍物。
 Ignored obstacles with photo:
-  description: Show ignored obstacles with photos on the map.
+  description: 在地图上显示带照片的已忽略障碍物。
 Mop path:
-  description: Show the mop path on the map.
+  description: 在地图上显示拖地路径。
 No carpet zones:
-  description: Show the no carpet zones on the map.
+  description: 在地图上显示禁用地毯区域。
 No-go zones:
-  description: Show the no-go zones on the map
+  description: 在地图上显示禁区
 No mopping zones:
-  description: Show the no-mop zones on the map.
+  description: 在地图上显示禁拖区域。
 Obstacles:
-  description: Show obstacles on the map.
+  description: 在地图上显示障碍物。
 Obstacles with photo:
-  description: Show obstacles with photos on the map.
+  description: 在地图上显示带照片的障碍物。
 Path:
-  description: Show the path on the map.
+  description: 在地图上显示路径。
 Predicted path:
-  description: Show the predicted path on the map.
+  description: 在地图上显示预测路径。
 Vacuum position:
-  description: Show the vacuum position on the map.
+  description: 在地图上显示扫地机器人位置。
 Virtual walls:
-  description: Show virtual walls on the map.
+  description: 在地图上显示虚拟墙。
 Zones:
-  description: Show zones on the map.
+  description: 在地图上显示区域。
 Show background:
-  description: Show a blue background behind the map instead of a transparent background.
+  description: 在地图后面显示蓝色背景，而不是透明背景。
 Show walls:
-  description: Show the walls on the map.
+  description: 在地图上显示墙壁。
 Show rooms:
-  description: Show the rooms on the map.
+  description: 在地图上显示房间。
 {% endconfiguration_basic %}
 
-## Data Updates
+## 数据更新
 
-This integration uses both local and cloud {% term polling %} and also receives
-cloud push events using MQTT. Local communication is preferred when possible.
-Map data and routines are always fetched through the cloud, and Dyad and Zeo devices are cloud only.
+此集成同时使用本地和云端 {% term polling %}，并通过 MQTT 接收云端推送事件。在可能的情况下优先使用本地通信。地图数据和例程始终通过云端获取，Dyad 和 Zeo 设备仅支持云端。
 
-The integration will automatically discover your Roborock devices using the cloud APIs and get
-the needed information to communicate locally with them, if supported. Please ensure your Home Assistant
-instance can communicate with the local IP of your device. We recommend setting a static IP
-for your Roborock Vacuum to help prevent future issues. The device communicates on port 58867.
-Depending on your firewall, you may need to allow communication from Home Assistant to your vacuum on that port.
+此集成将使用云端 API 自动发现您的 Roborock 设备，并在支持的情况下获取与它们进行本地通信所需的信息。请确保您的 Home Assistant 实例能够与设备的本地 IP 通信。我们建议为您的 Roborock 扫地机器人设置静态 IP，以帮助避免将来出现问题。该设备通过端口 58867 通信。根据您的防火墙设置，您可能需要允许 Home Assistant 在该端口上与您的扫地机器人通信。
 
 
-## Supported functionality
+## 支持的功能
 
-Roborock devices have a variety of features that are supported on some devices but not on others. Only entities that your device supports will be added to your integration.
+Roborock 设备具有多种功能，其中一些功能在某些设备上受支持，而在其他设备上则不受支持。只有您的设备支持的实体才会添加到您的集成中。
 
-### Robovac devices
+### 扫地机器人设备
 
 #### Vacuum
 
-The vacuum entity holds the ability to control most things the vacuum can do, such as start a clean, return to the dock, or set the fan speed.
+Vacuum（吸尘器）实体能够控制扫地机器人可以执行的大多数操作，例如开始清洁、返回充电座或设置风速。
 
 #### Image
 
 - **Map**
-  - **Description**: Displays a live map of your Roborock vacuum's cleaning area.
+  - **Description**：显示您的 Roborock 扫地机器人清洁区域的实时地图。
 
 #### Select
 
 - **Mop mode**
-  - **Description**: Describes how to mop the floor. On some firmware, it is called 'mop route'.
+  - **Description**：描述如何拖地。在某些固件上，它被称为“拖地路线”。
 
 - **Mop intensity**
-  - **Description**: How hard you would like your vacuum to mop.
+  - **Description**：您希望扫地机器人拖地的力度。
 
 - **Selected map**
-  - **Description**: Choose the map that is loaded on the vacuum.
+  - **Description**：选择加载到扫地机器人上的地图。
 
 - **Cleaning cycles**
-  - **Description**: Sets how many times the vacuum cleans each area (1x or 2x).
-  - **Availability**: For Q7 series vacuums.
+  - **Description**：设置扫地机器人清洁每个区域的次数（1 次或 2 次）。
+  - **Availability**：适用于 Q7 系列扫地机器人。
 
 - **Empty mode**
-  - **Description**: You can set the "empty mode" setting including Max, Light, Balanced, and Smart.
-  - **Availability**: For vacuum equipped with an auto-empty dock
+  - **Description**：您可以设置“集尘模式”设置，包括 Max、Light、Balanced 和 Smart。
+  - **Availability**：适用于配备自动集尘充电座的扫地机器人。
 
 #### Binary sensor
 
 - **Charging**
-  - **Description**: States if the vacuum is currently charging or not.
+  - **Description**：指示扫地机器人当前是否正在充电。
 
 - **Cleaning**
-  - **Description**: States if the vacuum is currently cleaning or not. This is on when the robot is actively moving around or when the robot returns to the dock when the battery is low but a clean is still active and will resume later.
+  - **Description**：指示扫地机器人当前是否正在清洁。当机器人正在主动移动时，或当机器人电量低但清洁仍在进行中并将在稍后恢复而返回充电座时，此状态为开启。
 
 - **Mop attached**
-  - **Description**: States if the mop is currently attached.
+  - **Description**：指示当前是否安装了拖布。
 
 - **Mop drying status**
-  - **Description**: Only available on docks with drying capabilities. Indicates whether the mop is currently being dried.
+  - **Description**：仅在具有烘干功能的充电座上可用。指示拖布当前是否正在烘干。
 
 - **Water box attached**
-  - **Description**: States if the water box is currently attached.
+  - **Description**：指示当前是否安装了水箱。
 
 - **Water shortage**
-  - **Description**: States if the water box is low on water - 'Ok' if it has not detected a water shortage.
+  - **Description**：指示水箱是否缺水 - 如果未检测到缺水，则为“Ok”。
 
 - **Cleaning fluid**
-  - **Description**: Only available on docks with cleaning fluid capabilities - States if the dock is low on cleaning fluid, or the cleaning fluid container is not installed.
+  - **Description**：仅在具有清洁液功能的充电座上可用 - 指示充电座是否缺少清洁液，或清洁液容器未安装。
 
 - **Clean water box**
-  - **Description**: Only available on docks with water tanks built-in. States if the dock is out of clean water, or if the clean water box is not installed.
+  - **Description**：仅在内置清水箱的充电座上可用。指示充电座是否已无清水，或清水箱未安装。
 
 - **Dirty water box**
-  - **Description**: Only available on docks with dirty water tanks built-in. States if the dirty water tank is full, or if the dirty water box is not installed.
+  - **Description**：仅在内置污水箱的充电座上可用。指示污水箱是否已满，或污水箱未安装。
 
 
 #### Sensor
 
 - **Cleaning area**
-  - **Description**: How much area the vacuum has cleaned in its current run. If the vacuum is not currently cleaning, how much area it has cleaned during its last run.
+  - **Description**：扫地机器人在当前运行中已清洁的面积。如果扫地机器人当前未在清洁，则为上次运行中清洁的面积。
 
 - **Cleaning time**
-  - **Description**: How long the vacuum has been cleaning for. If the vacuum is not currently cleaning, how long it cleaned for in its last run.
+  - **Description**：扫地机器人已清洁的时长。如果扫地机器人当前未在清洁，则为上次运行中清洁的时长。
 
 - **Cleaning progress**
-  - **Description**: Only available on some newer devices - what percent of the current cleaning is completed.
+  - **Description**：仅在部分较新的设备上可用 - 当前清洁已完成的百分比。
 
 - **Dock error**
-  - **Description**: Only available on the non-basic docks - The current error of the vacuum or 'Ok' if none exists.
+  - **Description**：仅在非基础充电座上可用 - 扫地机器人或充电座的当前错误，如果没有错误则为“Ok”。
 
 - **Main brush time left**
-  - **Description**: How much time is left before Roborock recommends you replace your main brush.
+  - **Description**：距离 Roborock 建议您更换主刷还剩多少时间。
 
 - **Mop drying remaining time**
-  - **Description**: Only available on the non-basic docks - How much time is left until the mop is dry and ready to continue cleaning.
+  - **Description**：仅在非基础充电座上可用 - 距离拖布烘干完成并可以继续清洁还剩多少时间。
 
 - **Side brush time left**
-  - **Description**: How much time is left before Roborock recommends you replace your side brush.
+  - **Description**：距离 Roborock 建议您更换边刷还剩多少时间。
 
 - **Filter time left**
-  - **Description**: How much time is left before Roborock recommends you replace your vacuum's air filter.
+  - **Description**：距离 Roborock 建议您更换扫地机器人的空气滤网还剩多少时间。
 
 - **Maintenance brush time left**
-  - **Description**: How much time is left before Roborock recommends you replace your dock's maintenance brush.
+  - **Description**：距离 Roborock 建议您更换充电座的维护刷还剩多少时间。
 
 - **Strainer time left**
-  - **Description**: How much time is left before Roborock recommends you replace your dock's strainer. This can refer to the water filter or the cleaning tray depending on your device.
+  - **Description**：距离 Roborock 建议您更换充电座的滤网还剩多少时间。根据您的设备，这可能指水过滤器或清洁托盘。
 
 - **Status**
-  - **Description**: The current status of your vacuum. This typically describes the action that is currently being run. For example, 'spot_cleaning' or 'docking'.
+  - **Description**：扫地机器人的当前状态。这通常描述当前正在执行的操作。例如，“spot_cleaning”或“docking”。
 
 - **Last clean begin**
-  - **Description**: the last time that your vacuum started cleaning.
+  - **Description**：您的扫地机器人上次开始清洁的时间。
 
 - **Last clean end**
-  - **Description**: The last time that your vacuum finished cleaning.
+  - **Description**：您的扫地机器人上次完成清洁的时间。
 
 - **Total cleaning time**
-  - **Description**: The lifetime cleaning duration of your vacuum.
+  - **Description**：您的扫地机器人的累计清洁时长。
 
 - **Total cleaning area**
-  - **Description**: The lifetime cleaning area of your vacuum.
+  - **Description**：您的扫地机器人的累计清洁面积。
 
 - **Total cleaning count**
-  - **Description**: The lifetime cleaning count of your vacuum.
+  - **Description**：您的扫地机器人的累计清洁次数。
 
 - **Vacuum error**
-  - **Description**: The current error with your vacuum, if there is one.
+  - **Description**：您的扫地机器人的当前错误（如果存在）。
 
 #### Time
 
 - **Do not disturb begin**
-  - **Description**: When _Do not disturb_ is enabled, the vacuum does not run or speak after this point.
+  - **Description**：启用_勿扰模式_后，扫地机器人在此时间点之后不会运行或发出语音。
 
 - **Do not disturb end**
-  - **Description**: When _Do not disturb_ is enabled, the vacuum does not run or speak before this point.
+  - **Description**：启用_勿扰模式_后，扫地机器人在此时间点之前不会运行或发出语音。
 
 #### Switch
 
 - **Child lock**
-  - **Description**: This disables the buttons on the vacuum. Nothing happens when the buttons are pushed.
+  - **Description**：这将禁用扫地机器人上的按钮。按下按钮时不会发生任何操作。
 
 - **Status indicator light**
-  - **Description**: This is the LED on the top of your vacuum. The color changes depending on the status of your vacuum.
+  - **Description**：这是扫地机器人顶部的 LED 灯。颜色会根据扫地机器人的状态而变化。
 
 - **Do not disturb**
-  - **Description**: This enables _Do not disturb_ during the time frame you have set in the app or on the time entity. When _Do not disturb_ is enabled, the vacuum does not run or speak.
+  - **Description**：这将在您在应用或时间实体中设置的时间段内启用_勿扰模式_。启用_勿扰模式_后，扫地机器人不会运行或发出语音。
 
 - **Dust emptying**
-  - **Description**: Only available on docks that support automatic dust collection. States if the dock is currently emptying the vacuum's dust bin, and lets you start or stop emptying.
+  - **Description**：仅在支持自动集尘的充电座上可用。指示充电座当前是否正在清空扫地机器人的集尘盒，并允许您开始或停止集尘。
 
 - **Mop washing**
-  - **Description**: Only available on docks with mop washing capabilities. States if the mop is currently being washed, and lets you start or stop washing.
+  - **Description**：仅在具有洗拖布功能的充电座上可用。指示拖布当前是否正在清洗，并允许您开始或停止清洗。
 
 - **Mop drying**
-  - **Description**: Only available on docks with mop drying capabilities. States if the mop is currently being dried, and lets you start or stop drying.
+  - **Description**：仅在具有烘干拖布功能的充电座上可用。指示拖布当前是否正在烘干，并允许您开始或停止烘干。
 
 #### Number
 
 - **Volume**
-  - **Description**: This allows you to control the volume of the robot's voice. For example, when it states "Starting cleaning". This allows you to set the volume to 0%, while the app limits it to 20%.
+  - **Description**：这允许您控制机器人的语音音量。例如，当它说“开始清洁”时。这允许您将音量设置为 0%，而应用将其限制为 20%。
 
 #### Button
 
 - **Resolve dock error**
-  - **Availability**: Enabled by default on supported docks that provide a **Dock error** sensor.
-  - **Description**: After fixing the cause of a dock error, such as refilling an empty clean water tank, press this button to acknowledge the current dock error. Home Assistant then refreshes the dock status. If no dock error is reported, pressing the button shows an error and sends no command. Whether an interrupted cleaning job resumes depends on the device. The button only acknowledges dock errors.
+  - **Availability**：在提供 **Dock error** 传感器的受支持充电座上默认启用。
+  - **Description**：在解决充电座错误的原因（例如，为空的清水箱加水）后，按下此按钮以确认当前的充电座错误。然后 Home Assistant 会刷新充电座状态。如果没有报告充电座错误，按下该按钮会显示错误且不发送任何命令。中断的清洁任务是否会恢复取决于设备。该按钮仅用于确认充电座错误。
 
-The following maintenance buttons allow you to reset the various maintenance items on your vacuum. Pressing a maintenance button cannot be undone. For this reason, the maintenance buttons are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) to make sure they are not pressed unintentionally.
+以下维护按钮允许您重置扫地机器人上的各种维护项目。按下维护按钮后无法撤销。因此，维护按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以确保不会被意外按下。
 
 - **Reset sensor consumable**
-  - **Description**: The sensors on your vacuum are expected to be cleaned after 30 hours of use.
+  - **Description**：扫地机器人上的传感器预计在使用 30 小时后进行清洁。
 
 - **Reset side brush consumable**
-  - **Description**: The side brush is expected to be replaced every 200 hours.
+  - **Description**：边刷预计每 200 小时更换一次。
 
 - **Reset main brush consumable**
-  - **Description**: The main brush/ roller is expected to be replaced every 300 hours.
+  - **Description**：主刷/滚刷预计每 300 小时更换一次。
 
 - **Reset air filter**
-  - **Description**: The air filter is expected to be replaced every 150 hours.
+  - **Description**：空气滤网预计每 150 小时更换一次。
 
-In addition, some vacuums allow routines to be set up in the app. For each of those routines, a button entity will be created, allowing you to trigger it.
+此外，一些扫地机器人允许在应用中设置例程。对于每个这样的例程，都会创建一个按钮实体，允许您触发它。
 
-### Dyad devices
+### Dyad 设备
 
-Roborock wet/dry vacuums currently expose some entities through an MQTT connection - it is currently cloud dependent.
+Roborock 洗地机目前通过 MQTT 连接公开一些实体 - 目前依赖云端。
 
 #### Sensor
 
 - **Status**
-  - **Description**: The current status of your vacuum. This typically describes the action that is currently being run. For example, 'drying' or 'charging'.
+  - **Description**：您的扫地机器人的当前状态。这通常描述当前正在执行的操作。例如，“drying”或“charging”。
 
 - **Battery**
-  - **Description**: The current charge of your device.
+  - **Description**：您设备的当前电量。
 
 - **Filter time left**
-  - **Description**: how long until Roborock recommends cleaning/replacing your filter.
+  - **Description**：距离 Roborock 建议清洁/更换您的滤网还有多长时间。
 
 - **Brush time left**
-  - **Description**: how long until Roborock recommends cleaning/replacing your brush.
+  - **Description**：距离 Roborock 建议清洁/更换您的刷子还有多长时间。
 
 - **Error**
-  - **Description**: the current error of the device - if one exists - "None" otherwise.
+  - **Description**：设备的当前错误（如果存在），否则为“None”。
 
 - **Total cleaning time**
-  - **Description**: how long you have cleaned with your wet/dry vacuum.
+  - **Description**：您使用洗地机清洁的总时长。
 
 
-### Zeo Entities
+### Zeo 实体
 
-Roborock Zeo One currently exposes some entities through an MQTT connection - it is currently cloud dependent.
+Roborock Zeo One 目前通过 MQTT 连接公开一些实体 - 目前依赖云端。
 
 #### Sensor
 
 - **State**
-  - **Description**: The current state of your washing machine. For example, 'washing' or 'rinsing'.
+  - **Description**：您的洗衣机的当前状态。例如，“washing”或“rinsing”。
 
 - **Countdown**
-  - **Description**: Countdown for how long until the machine starts.
+  - **Description**：距离机器启动的倒计时。
 
 - **Washing left**
-  - **Description**: The amount of time until your machine is done washing.
+  - **Description**：距离您的洗衣机完成洗涤的剩余时间。
 
 - **Error**
-  - **Description**: The current error of the Zeo, if one exists.
+  - **Description**：Zeo 的当前错误（如果存在）。
 
 {% include integrations/actions.md %}
 
-## Removing the integration
-
-This integration follows standard integration removal. No extra steps are required.
+## 移除集成
+本集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
 
-## FAQ
+## 常见问题
 
-### Can I use the Mi home app with this integration?
-No. This integration requires information from your Roborock app to set up and uses Roborock's protocols to communicate with your device. You must have your vacuum synced to the Roborock app.
+### 我可以在此集成的同时使用 Mi Home 应用吗？
+不可以。此集成需要来自 Roborock 应用的信息才能完成设置，并使用 Roborock 的协议与您的设备通信。您必须已将扫地机器人同步到 Roborock 应用。
 
-### Can I block internet access for this device?
+### 我可以屏蔽此设备的互联网访问吗？
 
-No. When the vacuum is disconnected from the internet, it blocks its local API until it can reach the Roborock servers. However, when connected by using Matter, the vacuum can work fully offline, but the controls and sensors are limited.
+不可以。当扫地机器人断开互联网连接时，它会阻止其本地 API，直到能够连接到 Roborock 服务器。不过，当通过 Matter 连接时，扫地机器人可以完全离线工作，但控制和传感器功能会受到限制。
 
-### What devices are supported?
-If you can add your device to the Roborock app - it is supported. However, some older vacuums like the Roborock S5 must be connected using the Mi Home app and can be set up in Home Assistant through the [Xiaomi Miio](/integrations/xiaomi_miio/) integration.
+### 支持哪些设备？
+如果您能将设备添加到 Roborock 应用中，那么它就是受支持的。不过，一些较旧的扫地机器人（如 Roborock S5）必须通过 Mi Home 应用连接，并可通过 [Xiaomi Miio](/integrations/xiaomi_miio/) 集成在 Home Assistant 中设置。
 
-### What features will you support?
-We are working on adding a lot of features to the core integration. We have reverse-engineered over [100 commands](https://python-roborock.readthedocs.io/en/latest/api_commands.html). The documentation is currently very bare-bones, and we are looking for users to help us make it more complete. The following are some of the functionalities we plan to add to Home Assistant Core. We ask that you are patient with us as we add them.
-- Dock controls
-- Manual vacuum remote control
-- Viewing the camera
+### 你们将支持哪些功能？
+我们正在努力为核心集成添加大量功能。我们已经逆向工程了超过 [100 个命令](https://python-roborock.readthedocs.io/en/latest/api_commands.html)。目前文档还非常简陋，我们正在寻找用户帮助我们使其更加完善。以下是我们计划添加到 Home Assistant Core 的一些功能。在添加这些功能的过程中，恳请您耐心等待。
+- 基座控制
+- 手动遥控扫地机器人
+- 查看摄像头画面
 
-### How can I clean a specific room?
+### 如何清洁特定房间？
 
-1. Go to the vacuum entity of your Roborock device.
-2. Select the gear icon button.
-3. Select **Map vacuum segments to areas**.
-4. Map the Roborock areas to your Home Assistant areas and select **Save**.
-5. Go back to the vacuum entity and select **Cleaning by area**.
-6. Select your areas and select **Clean**.
+1. 前往您的 Roborock 设备的扫地机器人实体。
+2. 选择齿轮图标按钮。
+3. 选择**将扫地机器人房间映射到区域**。
+4. 将 Roborock 房间映射到您的 Home Assistant 区域，并选择**保存**。
+5. 返回扫地机器人实体，选择**按区域清扫**。
+6. 选择您的区域，然后选择**清扫**。
 
 {% note %}
-Roborock vacuums do not support cleaning in a specific room order.
+Roborock 扫地机器人不支持按特定房间顺序进行清扫。
 {% endnote %}
 
-To clean rooms more than once, see [Automation: clean rooms more than once](#automation-clean-rooms-more-than-once).
+要多次清洁房间，请参阅[自动化：多次清洁房间](#automation-clean-rooms-more-than-once)。
 
-## Known limitations
+## 已知限制
 
-### The vacuum supports polling only
+### 扫地机器人仅支持轮询
 
-The Roborock integration polls your robot vacuum every 30 seconds with no push-based updates from the vacuum itself. The app also polls the robot vacuum approximately every 2 seconds. This means that push-based updates are not possible. If you want pushed based updates from your robot vacuum you can connect it using Matter, however only a few entities are supported.
+Roborock 集成每 30 秒轮询一次您的扫地机器人，扫地机器人本身不提供基于推送的更新。应用也大约每 2 秒轮询一次扫地机器人。这意味着无法实现基于推送的更新。如果您希望从扫地机器人获得基于推送的更新，可以通过 Matter 连接它，但仅支持少数实体。
 
-### The vacuum requires cloud access
+### 扫地机器人需要访问云端
 
-Despite this integration's IoT class being local polling, cloud access is required for it to work just like any other cloud based integration.
+尽管此集成的 IoT 类别为本地轮询，但与其他基于云的集成一样，它需要访问云端才能工作。
 
-### Area cleaning has no option for the number of passes
+### 区域清扫无法设置清扫次数
 
-The [Clean area with vacuum cleaner](/actions/vacuum.clean_area/) action and **Cleaning by area** do not let you choose how many times the vacuum cleans each room. To clean rooms more than once, send the `app_segment_clean` command with its `repeat` option instead. See [Automation: clean rooms more than once](#automation-clean-rooms-more-than-once).
+[使用扫地机器人清洁区域](/actions/vacuum.clean_area/)动作和**按区域清扫**无法让您选择扫地机器人清洁每个房间的次数。要多次清洁房间，请改为发送带有 `repeat` 选项的 `app_segment_clean` 命令。请参阅[自动化：多次清洁房间](#automation-clean-rooms-more-than-once)。
 
-### Rate limiting on the cloud API
+### 云端 API 的速率限制
 
-The Roborock cloud allows a certain number of requests to its cloud, until it decides to ban your IP address. To counter this, there is rate limiting built into the Python package that this integration is built on. This is to try to help prevent your instance from overwhelming the Roborock servers and resulting in any kind of IP ban.
+Roborock 云端允许一定数量的请求，超过后它会决定封禁您的 IP 地址。为了应对这一点，此集成所基于的 Python 包中内置了速率限制。这是为了尽量防止您的实例对 Roborock 服务器造成过大压力，从而导致任何形式的 IP 封禁。
 
-#### Causes
+#### 原因
 
-If your vacuum runs out of battery, hibernates or shutsdown, then Home Assistant may contact the cloud API. If you have a script that automatically reloads the integration if it goes unavailable, then you are frequently reloading and that causes rate limits.
+如果您的扫地机器人电量耗尽、进入休眠或关机，Home Assistant 可能会联系云端 API。如果您有一个脚本在集成不可用时自动重新加载它，那么您会频繁重新加载，这会导致触发速率限制。
 
-Home Assistant actions like [`get vacuum current position`](#action-get-vacuum-current-position) use the cloud API and may trigger a rate limit if used frequently
+Home Assistant 中诸如 [`get vacuum current position`](#action-get-vacuum-current-position) 之类的动作会使用云端 API，如果频繁使用可能会触发速率限制。
 
-#### Symptoms
+#### 症状
 
-Home Assistant will notify you about this as a **repair issue** unless if you decide to ignore it, and will give information about rate limiting in your logs. After enough polls the rate limiting will kick in and will stop polling the cloud which will cause all the entities to go unavailable.
+除非您选择忽略，否则 Home Assistant 会以**修复问题**的形式通知您，并在日志中提供有关速率限制的信息。在足够多的轮询之后，速率限制将生效并停止轮询云端，这将导致所有实体变为不可用。
 
-For info on how to fix [this](#the-integration-tells-me-it-cannot-reach-my-vacuum-and-is-using-the-cloud-api-and-that-this-is-not-supported-or-i-am-having-any-networking-issues)
+有关如何修复[此问题](#the-integration-tells-me-it-cannot-reach-my-vacuum-and-is-using-the-cloud-api-and-that-this-is-not-supported-or-i-am-having-any-networking-issues)的信息
 
-## Troubleshooting
+## 故障排除
 
-### I get a invalid or no user agreement error - but nothing shows up in my app
+### 我收到无效或没有用户协议的错误 - 但我的应用中什么也没显示
 
-Roborock servers require accepting a user agreement before using the API, which may block Home Assistant during setup. Additionally, the Roborock may ask you to re-enter the user agreement, even if you have entered it before. To allow Home Assistant to use the Roborock API, you need to take the following steps:
-1. Open your Roborock app.
-2. Open **Profile** > **About Us** > **User Agreement & Privacy Policy**.
-3. Hit **Revoke authorization**.
-4. Log back in and accept the policy.
-5. Reload the Roborock integration!
+Roborock 服务器要求在使用 API 之前接受用户协议，这可能会在设置过程中阻止 Home Assistant。此外，即使您之前已经接受过，Roborock 也可能要求您重新输入用户协议。要让 Home Assistant 使用 Roborock API，您需要执行以下步骤：
+1. 打开您的 Roborock 应用。
+2. 打开**个人资料** > **关于我们** > **用户协议与隐私政策**。
+3. 点击**撤销授权**。
+4. 重新登录并接受该协议。
+5. 重新加载 Roborock 集成！
 
-### The integration tells me it cannot reach my vacuum and is using the cloud API and that this is not supported or I am having any networking issues
+### 集成告诉我无法连接到我的扫地机器人，正在使用云端 API，且这不受支持，或者我遇到了网络问题
 
-Info about the causes and symptoms of [this issue](#rate-limiting-on-the-cloud-api)
+有关[此问题](#rate-limiting-on-the-cloud-api)的原因和症状的信息
 
-The steps needed to fix this issue are specific to your networking setup. Here are some general troubleshooting steps:
+解决此问题所需的步骤取决于您的网络设置。以下是一些通用的故障排除步骤：
 
-1. Ensure your vacuum has outbound access via port 8883 (MQTT) to communicate with the cloud servers.
-2. Ensure your vacuum is allowed to communicate directly with your Home Assistant instance's internal IP address over TCP 58867 and UDP 58866.
-3. If you use a network-wide ad or DNS-blockers (such as Pi-hole, AdGuard Home, or NextDNS), ensure that your Roborock vacuum's IP address is entirely exempted from filtering. Overly aggressive ad-blocking lists can inadvertently break the local handshake protocol, forcing Home Assistant to connect to it over the cloud.
-4. Roborock vacuums heavily rely on stable local handshakes. It is recommended to log into your router's admin interface and assign a Static IP / DHCP reservation to your vacuum to prevent connection drops when DHCP leases renew.
-5. Check your router's webpage. If the device is losing connection, you need to focus on increasing your Wi-Fi network's performance.
-   If you cannot log into your router's webpage, in the Roborock app, go to **Settings** > **Product Info** > **Wi-Fi Name**, and you should see its signal strength.
+1. 确保您的扫地机器人可以通过端口 8883（MQTT）进行出站访问，以便与云端服务器通信。
+2. 确保允许您的扫地机器人通过 TCP 58867 和 UDP 58866 直接与 Home Assistant 实例的内部 IP 地址通信。
+3. 如果您使用全网范围的广告或 DNS 拦截器（如 Pi-hole、AdGuard Home 或 NextDNS），请确保将 Roborock 扫地机器人的 IP 地址完全排除在过滤之外。过于激进的广告拦截列表可能会无意中破坏本地握手协议，迫使 Home Assistant 通过云端连接到它。
+4. Roborock 扫地机器人非常依赖稳定的本地握手。建议登录路由器的管理界面，为您的扫地机器人分配静态 IP / DHCP 保留，以防止在 DHCP 租约续订时连接中断。
+5. 检查路由器的网页。如果设备正在失去连接，您需要专注于提高 Wi-Fi 网络的性能。
+   如果您无法登录路由器的网页，可以在 Roborock 应用中，前往**设置** > **产品信息** > **Wi-Fi 名称**，您应该能看到其信号强度。
 
-### My Device goes unavailable for a short period of time randomly - how can I fix this?
+### 我的设备会随机短暂地变为不可用 - 我该如何解决这个问题？
 
-The vacuum randomly disconnects from the internet for about one minute and automatically reconnects. This causes the integration to go unavailable until the vacuum is reachable again. This is not an issue with the integration but rather the integration is reacting to the device's status.
+扫地机器人会随机断开互联网连接约一分钟，然后自动重新连接。这会导致集成变为不可用，直到扫地机器人重新可访问。这不是集成的问题，而是集成在对设备的状态做出反应。
 
-### The integration tells me no devices were found even though I have devices on my account.
+### 尽管我的账户中有设备，但集成告诉我没有找到任何设备。
 
-Some devices are not supported yet as they use a different protocol than other devices. Make sure you are on the latest version of Home Assistant.
+某些设备尚不受支持，因为它们使用与其他设备不同的协议。请确保您使用的是最新版本的 Home Assistant。
 
-### When I try to add the integration - it says my region is incorrect
+### 当我尝试添加集成时 - 它说我的地区不正确
 
-We recommend using the "Auto" setting for your region. If that doesn't work because you have accounts in multiple regions, try the following steps:
+我们建议为您的地区使用"Auto"设置。如果因为您在多个地区拥有账户而无法使用，请尝试以下步骤：
 
-1. If you ever accidentally created a Roborock account in the wrong Roborock server region, delete it using the Roborock App.
-2. The Roborock server region for your account may not always be associated with your actual country. While setting up the integration, you may select the Roborock server region that you want to sign in with, with four available options: US, EU, RU, or CN, and you may need to try a different region than the one you expect. Most users outside of Russia or China are in the US and EU Roborock server regions.
-3. The "Region" that is shown in the app is actually the country your account is registered to. It does not always match the region the integration is looking for.
+1. 如果您曾在错误的 Roborock 服务器地区意外创建了 Roborock 账户，请使用 Roborock 应用将其删除。
+2. 您账户的 Roborock 服务器地区可能并不总是与您实际所在的国家/地区相关联。在设置集成时，您可以选择要登录的 Roborock 服务器地区，有四个可用选项：US、EU、RU 或 CN，您可能需要尝试与预期不同的地区。大多数位于俄罗斯或中国以外的用户都在 US 和 EU Roborock 服务器地区。
+3. 应用中显示的"Region"实际上是您的账户注册所在的国家/地区。它并不总是与集成所寻找的地区相匹配。
 
-## Roborock integration automations
+## Roborock 集成自动化
 
-The Roborock integration allows for direct control of your vacuum, but its true potential is unlocked when connected to the broader Home Assistant ecosystem.
+Roborock 集成允许直接控制您的扫地机器人，但只有连接到更广泛的 Home Assistant 生态系统时，它的真正潜力才能得到释放。
 
-### Automation: clean when leaving the house
+### 自动化：离家时清扫
 
-Instead of scheduling your vacuum to run at a fixed time when you might be home or on a work call, you can trigger a full clean automatically the moment your alarm system is armed to "Away."
+与其将扫地机器人安排在您可能在家或正在开工作会议的固定时间运行，不如在您的警报系统布防为"离家"的那一刻自动触发全面清扫。
 
 {% warning %}
-Running a robot vacuum while your alarm system is armed can falsely trigger motion sensors (PIRs) and cause accidental alarms. Only use this automation if your motion sensors are pet-immune, positioned out of the vacuum's path, or if you can reliably verify your home's security remotely (e.g., via security cameras) to confirm if a burglary is occurring before emergency services are dispatched.
+在警报系统布防时运行扫地机器人可能会误触发运动传感器（PIR）并导致意外警报。仅当您的运动传感器对宠物免疫、位于扫地机器人的路径之外，或者您能够可靠地远程验证家庭安全（例如，通过安防摄像头）以在紧急服务出动之前确认是否真的发生入室盗窃时，才使用此自动化。
 {% endwarning %}
 
-- **Trigger**: `alarm_control_panel.home_alarm` gets set to `"armed_away"`.
-- **Conditions**: `vacuum.roborock_s8` is `"docked"`.
-- **Actions**: `vacuum.start` to start the robot vacuum to clean the house while everyone is away.
+- **触发器**：`alarm_control_panel.home_alarm` 被设置为 `"armed_away"`。
+- **条件**：`vacuum.roborock_s8` 为 `"docked"`。
+- **动作**：`vacuum.start` 启动扫地机器人，在所有人离家时清扫房屋。
 
 {% details "YAML example for cleaning the house after the alarm is set to armed away" %}
 
@@ -473,13 +459,13 @@ mode: single
 
 {% enddetails %}
 
-### Automation: post-cooking kitchen cleanup
+### 自动化：烹饪后的厨房清洁
 
-Cooking often leaves crumbs or spills near the stove. You can automate your Roborock to head straight to the kitchen to tidy up when your smart stove or oven is turned off.
+烹饪常常会在炉灶附近留下碎屑或溢出物。您可以自动化您的 Roborock，当您的智能炉灶或烤箱关闭时，让它直接前往厨房进行清理。
 
-- **Trigger**: `switch.smart_hob_power` gets switched to `"off"` for a minute.
-- **Conditions**: `vacuum.roborock_s8` is `"docked"`.
-- **Actions**: `vacuum.clean_area` with `cleaning_area_id: kitchen` to start the robot vacuum to clean kitchen after cooking is done.
+- **触发器**：`switch.smart_hob_power` 切换到 `"off"` 并持续一分钟。
+- **条件**：`vacuum.roborock_s8` 为 `"docked"`。
+- **动作**：`vacuum.clean_area` 并设置 `cleaning_area_id: kitchen`，在烹饪完成后启动扫地机器人清洁厨房。
 
 {% details "YAML example for cleaning the kitchen after the hob is turned off for a minute" %}
 
@@ -508,18 +494,18 @@ action:
 
 {% enddetails %}
 
-### Automation: clean rooms more than once
+### 自动化：多次清洁房间
 
-Send the vacuum to clean some rooms three times every day at 10:00. To find the ID numbers of your rooms, use the [Get maps](/actions/roborock.get_maps/) action.
+让扫地机器人每天 10:00 清洁某些房间三次。要查找房间的 ID 编号，请使用[获取地图](/actions/roborock.get_maps/)动作。
 
-- **Trigger**: Time
-  - **At time**: `10:00:00`
-- **Action**: Send command to vacuum cleaner
-  - **Target**: Your Roborock vacuum
-  - **Command**: `app_segment_clean`
-  - **Parameters**: A list with one item. Enter it in YAML mode, as shown in the example. The item has two keys:
-    - `segments`: The ID numbers of the rooms to clean.
-    - `repeat`: The number of passes, from 1 to 3.
+- **触发器**：时间
+  - **时间**：`10:00:00`
+- **动作**：向扫地机器人发送命令
+  - **目标**：您的 Roborock 扫地机器人
+  - **命令**：`app_segment_clean`
+  - **参数**：包含一个条目的列表。以 YAML 模式输入，如示例所示。该条目有两个键：
+    - `segments`：要清洁的房间的 ID 编号。
+    - `repeat`：清扫次数，从 1 到 3。
 
 {% details "YAML example for cleaning two rooms three times" %}
 

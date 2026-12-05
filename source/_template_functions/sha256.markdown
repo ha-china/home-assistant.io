@@ -1,7 +1,7 @@
 ---
-title: "SHA256 hash: sha256"
+title: "SHA256 哈希：sha256"
 function_name: "sha256"
-description: "Calculates the SHA256 hash of a string."
+description: "计算字符串的 SHA256 哈希值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - sha512
 ---
 
-The `sha256` template function calculates the SHA256 hash of a string and returns the result as a hexadecimal string. SHA256 produces a 256-bit (64-character hex) hash value and is part of the SHA-2 family of cryptographic hash functions.
+`sha256` 模板函数计算字符串的 SHA256 哈希值，并以十六进制字符串的形式返回结果。SHA256 生成 256 位（64 个十六进制字符）的哈希值，是 SHA-2 加密哈希函数家族的一员。
 
-This is a good general-purpose hash function suitable for generating secure identifiers, verifying data integrity, or creating unique keys. SHA256 is widely used and considered secure for most applications. For an even longer hash, use [`sha512`](/template-functions/sha512/). For shorter (but less secure) hashes, see [`md5`](/template-functions/md5/) or [`sha1`](/template-functions/sha1/).
+这是一个用途广泛的通用哈希函数，适合用于生成安全标识符、验证数据完整性或创建唯一键。SHA256 被广泛使用，并且在大多数应用场景中被认为是安全的。如需更长的哈希，请使用 [`sha512`](/template-functions/sha512/)。如需更短（但安全性较低）的哈希，请参阅 [`md5`](/template-functions/md5/) 或 [`sha1`](/template-functions/sha1/)。
 
 {% include template_functions/usage.md %}
 
@@ -40,30 +40,30 @@ sha256(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to hash. The string is encoded to UTF-8 before hashing.
+    要进行哈希计算的字符串。该字符串在哈希计算前会被编码为 UTF-8。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- The result is always a 64-character lowercase hexadecimal string.
-- The input is encoded as UTF-8 before hashing. Identical strings always produce the same hash.
+- 结果始终是一个 64 个字符的小写十六进制字符串。
+- 输入在哈希计算前会被编码为 UTF-8。相同的字符串总是产生相同的哈希值。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Create a verification hash
+### 创建校验哈希
 
-Generate a hash to verify that a message has not been tampered with.
+生成一个哈希值，用于验证消息是否被篡改。
 
 {% example %}
 template: '{{ sha256("important_data_" ~ states("sensor.temperature")) }}'

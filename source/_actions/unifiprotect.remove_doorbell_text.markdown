@@ -1,39 +1,39 @@
 ---
-title: Remove doorbell text
+title: 移除门铃文本
 action: unifiprotect.remove_doorbell_text
 domain: unifiprotect
-description: "Removes a custom message from a UniFi Protect doorbell."
+description: "从 UniFi Protect 门铃中移除自定义消息。"
 related_actions:
   - unifiprotect.add_doorbell_text
 ---
 
-With this action, you can remove a custom message from the list of texts available on your UniFi Protect doorbells. Use it to clean up messages you added earlier and no longer need.
+通过此动作，您可以从 UniFi Protect 门铃的可用文本列表中移除自定义消息。使用它可以清理您之前添加且不再需要的消息。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Protect: Remove doorbell text**.
-6. Select a device from the UniFi Protect instance you want to change.
-7. In the **Custom message** field, enter the exact text you want to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **UniFi Protect: Remove doorbell text**。
+6. 从您要更改的 UniFi Protect 实例中选择一个设备。
+7. 在**自定义消息**字段中，输入您要移除的确切文本。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 UniFi Protect NVR:
-  description: Any device from the UniFi Protect instance you want to change. This matters when you have more than one Protect instance.
-Custom message:
-  description: The existing custom message to remove. It must match the message exactly.
+  description: 来自您要更改的 UniFi Protect 实例的任意设备。当您有多个 Protect 实例时，这一点很重要。
+自定义消息:
+  description: 要移除的现有自定义消息。必须与该消息完全匹配。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.remove_doorbell_text`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifiprotect.remove_doorbell_text`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,39 +43,39 @@ action: |
     message: "Come in"
 {% endexample %}
 
-This removes the message "Come in" from the doorbell text options for that UniFi Protect instance.
+这将从该 UniFi Protect 实例的门铃文本选项中移除消息 "Come in"。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of any device from the UniFi Protect instance you want to change.
+  description: 来自您要更改的 UniFi Protect 实例的任意设备的 ID。
   required: true
   type: string
 message:
-  description: The existing custom message to remove. It must match the message exactly.
+  description: 要移除的现有自定义消息。必须与该消息完全匹配。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The message you provide must match an existing doorbell text exactly, otherwise nothing is removed.
-- Because the action targets the whole UniFi Protect instance, you only need to pick any one device from that instance.
+- 您提供的消息必须与现有的门铃文本完全匹配，否则不会移除任何内容。
+- 由于此动作针对整个 UniFi Protect 实例，您只需从该实例中选择任意一个设备即可。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: remove a temporary message at the end of the day
+### 自动化：在一天结束时移除临时消息
 
-Pair this with [Add doorbell text](/actions/unifiprotect.add_doorbell_text/) to show a message during the day and remove it in the evening.
+将此动作与[添加门铃文本](/actions/unifiprotect.add_doorbell_text/)配合使用，在白天显示一条消息，并在晚上将其移除。
 
-- **Trigger**: Time
-  - **At time**: `18:00`
-- **Action**: UniFi Protect: Remove doorbell text
+- **触发器**：时间
+  - **在时间**：`18:00`
+- **动作**：UniFi Protect: Remove doorbell text
 
-{% details "YAML example for removing a doorbell message on a schedule" %}
+{% details "按计划移除门铃消息的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,59 +1,59 @@
 ---
-title: "Invoke a Command Class API on a node"
+title: "在节点上调用命令类（Command Class）API"
 action: zwave_js.invoke_cc_api
 domain: zwave_js
-description: "Calls a Command Class API directly on a Z-Wave node."
+description: "直接在 Z-Wave 节点上调用命令类 API。"
 related_actions:
   - zwave_js.set_value
 ---
 
-Use this action to call a Command Class API directly on a Z-Wave node. In most cases the [Set a value](/actions/zwave_js.set_value/) action does what you need, but some command classes have API methods that can't be reached that way.
+使用此动作可以直接在 Z-Wave 节点上调用命令类 API。在大多数情况下，[设置值](/actions/zwave_js.set_value/)动作就能满足需求，但某些命令类包含无法通过该方式访问的 API 方法。
 
-Correctly using this action requires specific knowledge of Z-Wave, such as the Z-Wave Command Class numbers and the Z-Wave JS CC API method names. Refer to the [Z-Wave JS Command Class documentation](https://zwave-js.github.io/node-zwave-js/#/api/CCs/index) for the available APIs and their arguments.
+正确使用此动作需要具备 Z-Wave 方面的专业知识，例如 Z-Wave 命令类编号和 Z-Wave JS CC API 方法名称。请参阅 [Z-Wave JS 命令类文档](https://zwave-js.github.io/node-zwave-js/#/api/CCs/index)了解可用的 API 及其参数。
 
-You can target the action at one or more entities, devices, or areas. At least one of those must be provided.
+您可以将此动作指向一个或多个实体、设备或区域。至少需要提供其中一项。
 
 {% include actions/ui_header.md %}
 
-To invoke a Command Class API from an automation or a script:
+要从自动化或脚本中调用命令类 API：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Invoke a Command Class API on a node**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Command class**, **Method name**, and **Parameters**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当...时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在动作列表中，搜索并选择 **Z-Wave: 在节点上调用命令类 API**。
+6. 选择要作为目标的 Z-Wave 实体、设备或区域，然后设置 **命令类**、**方法名称** 和 **参数**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要作为目标的区域。该区域内的所有 Z-Wave 设备和实体都会成为目标。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要作为目标的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要作为目标的实体。
   required: false
 Command class:
-  description: The ID of the command class you want to issue a command to.
+  description: 您要向其发出命令的命令类的 ID。
   required: true
 Endpoint:
-  description: The endpoint to call the API on. When set, it is used for all targeted nodes. When not set, the root endpoint (0) is used for devices and areas, and the primary value endpoint is used for each entity.
+  description: 调用 API 的端点。设置后，将用于所有目标节点。未设置时，设备和区域使用根端点（0），每个实体使用主值端点。
   required: false
 Method name:
-  description: The name of the API method to call.
+  description: 要调用的 API 方法的名称。
   required: true
 Parameters:
-  description: A list of parameters to pass to the API method.
+  description: 传递给 API 方法的参数列表。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.invoke_cc_api`. A basic example looks like this:
+在 YAML 中，此动作写作 `zwave_js.invoke_cc_api`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -66,43 +66,43 @@ action: |
     parameters: [1, 1]
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted. At least one of entity_id, device_id, or area_id is required.
+  description: 要作为目标的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会成为目标。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要作为目标的设备 ID 或设备 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要作为目标的实体 ID 或实体 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 command_class:
-  description: The ID of the command class you want to issue a command to.
+  description: 您要向其发出命令的命令类的 ID。
   required: true
   type: integer
 endpoint:
-  description: The endpoint to call the API on. When set, it is used for all targeted nodes. When not set, the root endpoint (0) is used for devices and areas, and the primary value endpoint is used for each entity.
+  description: 调用 API 的端点。设置后，将用于所有目标节点。未设置时，设备和区域使用根端点（0），每个实体使用主值端点。
   required: false
   type: integer
 method_name:
-  description: The name of the API method to call.
+  description: 要调用的 API 方法的名称。
   required: true
   type: string
 parameters:
-  description: A list of parameters to pass to the API method.
+  description: 传递给 API 方法的参数列表。
   required: true
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 温馨提示
 
-- You must target at least one entity, device, or area.
-- Refer to the [Z-Wave JS Command Class documentation](https://zwave-js.github.io/node-zwave-js/#/api/CCs/index) for the available methods and parameters.
+- 您必须至少指定一个实体、设备或区域作为目标。
+- 请参阅 [Z-Wave JS 命令类文档](https://zwave-js.github.io/node-zwave-js/#/api/CCs/index)了解可用的方法和参数。
 
 {% include actions/stuck.md %}
 

@@ -1,67 +1,67 @@
 ---
-title: "Moisture content crossed threshold"
+title: "湿度含量越过阈值"
 trigger: moisture.crossed_threshold
 domain: moisture
-description: "Triggers when one or more moisture content values cross a threshold."
+description: "当一个或多个湿度含量值越过阈值时触发。"
 related_triggers:
   - moisture.changed
   - moisture.detected
   - moisture.cleared
 ---
 
-The **Moisture content crossed threshold** trigger fires when a moisture reading crosses into a zone you define. A soil sensor dipping below a "water me" level, a sensor entering a healthy range after watering, or a reading escaping that range are all supported.
+**湿度含量越过阈值**（Moisture content crossed threshold）触发器在湿度读数越过您定义的区域时触发。土壤传感器低于"该浇水了"的水平、浇水后传感器进入健康范围、或读数脱离该范围，这些情况都受支持。
 
-Use **Moisture content crossed threshold** to automate watering, alert you when a plant or material drifts out of its target range, or coordinate devices that respond to specific moisture levels.
+使用**湿度含量越过阈值**来自动化浇水、在植物或材料偏离目标范围时提醒您，或协调响应特定湿度水平的设备。
 
 {% include triggers/ui_header.md %}
 
-To use **Moisture content crossed threshold** in an automation:
+要在自动化中使用**湿度含量越过阈值**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the moisture sensor (for example, a soil moisture probe). You can also select an area, a device, or a label.
-5. From the triggers shown for that target, select **Moisture content crossed threshold**.
-6. Under **Threshold type**, configure the zone the reading must cross for the trigger to fire:
-   - Select **Above** or **Below** and enter a value to fire when the reading crosses that level.
-   - Select **In range** and enter a lower and upper bound to fire when the reading enters the range from outside.
-   - Select **Outside range** and enter a lower and upper bound to fire when the reading leaves the range (crosses past either bound).
-   - For each option, you can enter a fixed percentage (0–100%), pick a sensor entity, or a [number helper](/integrations/input_number/) entity as the threshold.
-     - If you don't have a number helper, you can create one by selecting **Create a new number helper**.
-7. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple entities are targeted.
-8. Under **For at least**, set how long the reading must stay past the threshold before the trigger fires. Leave it at zero to fire immediately.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择湿度传感器（例如土壤湿度探头）。您也可以选择区域、设备或标签。
+5. 在该目标显示的触发器中，选择**湿度含量越过阈值**。
+6. 在**阈值类型**下，配置读数必须越过的区域才能触发触发器：
+   - 选择**高于**或**低于**并输入一个值，在读数越过该水平时触发。
+   - 选择**在范围内**并输入下限和上限，在读数从外部进入该范围时触发。
+   - 选择**在范围外**并输入下限和上限，在读数离开该范围（越过任一边界）时触发。
+   - 对于每个选项，您可以输入固定百分比（0–100%）、选择一个传感器实体，或选择一个[数字辅助元素](/integrations/input_number/)实体作为阈值。
+     - 如果您没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
+7. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个实体被指定为目标时触发器的行为。
+8. 在**至少持续**下，设置读数必须超过阈值多长时间后触发器才触发。保持为零则立即触发。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which threshold crossings fire the trigger:
+    控制哪些阈值越过会触发触发器：
 
-    - **Above** (exclusive): fires when the reading crosses to strictly above the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **Below** (exclusive): fires when the reading crosses to strictly below the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **In range** (inclusive): fires when the reading crosses into the range. A reading equal to either bound is considered inside the range.
-    - **Outside range** (exclusive): fires when the reading crosses out of the range. A reading equal to either bound is still considered inside the range.
+    - **高于**（不含边界）：当读数越过到严格高于阈值时触发。读数等于阈值不算越过。
+    - **低于**（不含边界）：当读数越过到严格低于阈值时触发。读数等于阈值不算越过。
+    - **在范围内**（含边界）：当读数越过进入该范围时触发。读数等于任一边界都视为在范围内。
+    - **在范围外**（不含边界）：当读数越过离开该范围时触发。读数等于任一边界仍视为在范围内。
 
-    For each mode you can enter a fixed percentage (0–100%) or reference a sensor entity or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，您可以输入固定百分比（0–100%），或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
 Trigger when:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当多个实体被指定为目标时，控制触发器何时触发：
 
-    - **Each**: fires every time any targeted entity crosses the threshold.
-    - **First**: fires only on the first crossing.
-    - **All**: fires only after every targeted entity crosses the threshold.
+    - **每个**：任何目标实体每次越过阈值时都触发。
+    - **第一个**：仅在第一次越过时触发。
+    - **全部**：仅在所有目标实体都越过阈值后触发。
 
-    This corresponds to the `behavior` field in YAML. Default is **Each**.
+    这对应于 YAML 中的 `behavior` 字段。默认为**每个**。
   required: false
 For at least:
-  description: How long the reading must remain past the threshold before the trigger fires. Useful to avoid triggering on brief fluctuations. For example, set it to `00:05:00` to fire only after the reading has stayed past the threshold for 5 minutes. Default is `0` (fires immediately).
+  description: 读数必须超过阈值多长时间后触发器才触发。有助于避免因短暂波动而触发。例如，设置为 `00:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Moisture content crossed threshold** is referred to as `moisture.crossed_threshold`. A basic example looks like this:
+在 YAML 中，**湿度含量越过阈值**被称为 `moisture.crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -75,9 +75,9 @@ trigger: |
         number: 30
 {% endexample %}
 
-This fires when the tomato soil moisture sensor crosses below 30%.
+当番茄土壤湿度传感器越过低于 30% 时触发。
 
-To fire when the reading enters a healthy range:
+要在读数进入健康范围时触发：
 
 {% example %}
 trigger: |
@@ -96,7 +96,7 @@ trigger: |
     behavior: each
 {% endexample %}
 
-To use a number helper as a dynamic threshold that you can adjust without editing the automation:
+要使用数字辅助元素作为动态阈值（无需编辑自动化即可调整）：
 
 {% example %}
 trigger: |
@@ -111,34 +111,34 @@ trigger: |
     behavior: first
 {% endexample %}
 
-This fires when the first plant sensor with the `plant_sensors` label crosses below the threshold set in the number helper.
+当带有 `plant_sensors` 标签的第一个植物传感器越过低于数字辅助元素中设置的阈值时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines the threshold crossing that fires the trigger:
+    定义触发触发器的阈值越过的映射：
 
-    - `type: above` (exclusive): Sets a minimum. Fires when the reading crosses to strictly above `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: below` (exclusive): Sets a maximum. Fires when the reading crosses to strictly below `value`. A reading equal to `value` does not trigger a crossing. Provide `value` with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): Defines a range. Fires when the reading crosses into the range. A reading equal to either bound is inside the range. Provide `value_min` and `value_max`, each with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
-    - `type: outside` (exclusive): Defines an outside-range. Fires when the reading crosses out of the range. A reading equal to either bound is still inside the range. Provide `value_min` and `value_max`, each with a `number` key (for a literal percentage 0–100) or an `entity` key (for an `input_number`, `number`, or `sensor` entity).
+    - `type: above`（不含边界）：设置一个最小值。当读数越过到严格高于 `value` 时触发。读数等于 `value` 不算越过。为 `value` 提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: below`（不含边界）：设置一个最大值。当读数越过到严格低于 `value` 时触发。读数等于 `value` 不算越过。为 `value` 提供 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（含边界）：定义一个范围。当读数越过进入该范围时触发。读数等于任一边界都视为在范围内。提供 `value_min` 和 `value_max`，每个都使用 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
+    - `type: outside`（不含边界）：定义一个范围外区域。当读数越过离开该范围时触发。读数等于任一边界仍视为在范围内。提供 `value_min` 和 `value_max`，每个都使用 `number` 键（字面百分比 0–100）或 `entity` 键（`input_number`、`number` 或 `sensor` 实体）。
   required: true
   type: map
 behavior:
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当多个实体被指定为目标时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted entity crosses the threshold.
-    - `first`: fires only on the first threshold crossing.
-    - `all`: fires only after every targeted entity crosses the threshold.
+    - `each`（默认）：任何目标实体每次越过阈值时都触发。
+    - `first`：仅在第一次越过阈值时触发。
+    - `all`：仅在所有目标实体都越过阈值后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the reading must remain past the threshold before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the reading has stayed past the threshold for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -148,27 +148,27 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 良好须知
 
-- This trigger works with sensors that have the **moisture** device class, such as soil moisture probes. For wet/dry leak sensors, use [Moisture detected](/triggers/moisture.detected/) or [Moisture cleared](/triggers/moisture.cleared/) instead.
-- If you use an entity as the threshold, it must use `%` as its unit. If it has a different unit, or no unit, the trigger doesn't react.
-- A crossing only fires once per direction. The reading must leave the zone and come back before it can fire again.
-- To react on every change instead of only on crossings, use [Moisture content changed](/triggers/moisture.changed/).
+- 此触发器适用于具有**湿度**（moisture）设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/triggers/moisture.detected/)或[湿度消除](/triggers/moisture.cleared/)。
+- 如果您使用实体作为阈值，其实体必须使用 `%` 作为单位。如果单位不同或没有单位，触发器不会响应。
+- 每个方向上的越过只触发一次。读数必须离开该区域并再次返回后才能再次触发。
+- 要对每次变化都做出响应而不仅是在越过时，请使用[湿度含量变化](/triggers/moisture.changed/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: remind you to water a plant when soil moisture drops
+### 自动化：当土壤湿度下降时提醒您给植物浇水
 
-When a plant's soil moisture crosses below 30% and stays there for 30 minutes, send a reminder notification.
+当植物的土壤湿度越过低于 30% 并保持 30 分钟时，发送提醒通知。
 
-- **Trigger**: Moisture content crossed threshold
-  - **Target**: Tomato soil moisture sensor
-  - **Threshold type**: Below 30%
-  - **For at least**: 00:30:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：湿度含量越过阈值
+  - **目标**：番茄土壤湿度传感器
+  - **阈值类型**：低于 30%
+  - **至少持续**：00:30:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a watering reminder" %}
 

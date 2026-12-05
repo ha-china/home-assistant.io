@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to integrate Onkyo and some Pioneer receivers into Home Assistant.
+description: 将 Onkyo 和部分 Pioneer 功放集成到 Home Assistant 的说明。
 ha_domain: onkyo
 ha_release: 0.17
 ---
 
-The **Onkyo** {% term integration %} allows you to control [Onkyo](https://www.onkyo.com) and [Integra](http://www.integrahometheater.com) (from 2011 onward) and also [Pioneer](https://www.pioneerelectronics.com) (from 2016 onward) receivers using Home Assistant.
-Please be aware that you need to enable "Network Standby" for this integration to work with your hardware.
+**Onkyo** {% term integration %} 集成允许您使用 Home Assistant 控制 [Onkyo](https://www.onkyo.com) 和 [Integra](http://www.integrahometheater.com)（2011 年及以后）以及 [Pioneer](https://www.pioneerelectronics.com)（2016 年及以后）的功放。
+请注意，您需要启用“Network Standby”（网络待机），此集成才能与您的硬件配合使用。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: Hostname or IP address of the device, for example:`192.168.1.2`.
+  description: 设备的主机名或 IP 地址，例如：`192.168.1.2`。
 Volume Resolution:
-  description: Number of steps it takes for the receiver to go from the lowest to the highest possible volume. Possible values are 50, 80, 100, 200. For older Onkyo receivers, this typically is 80; newer Onkyo receivers use 200.
+  description: 功放从最低音量到最高音量所需的步数。可选值为 50、80、100、200。对于较旧的 Onkyo 功放，通常为 80；较新的 Onkyo 功放使用 200。
 Input sources:
-  description: List of input sources supported by the receiver.
+  description: 功放支持的输入源列表。
 Listening modes:
-  description: List of listening modes supported by the receiver.
+  description: 功放支持的聆听模式列表。
 {% endconfiguration_basic %}
 
-The above settings can also be adjusted later. To change **Host** or **Volume Resolution**, select the three dots {% icon "mdi:dots-vertical" %} menu on the integration entry and select **Reconfigure**.
+上述设置也可以在之后进行调整。要更改 **Host** 或 **Volume Resolution**，请在该集成条目上选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**（重新配置）。
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Max Volume:
-  description: Maximum volume limit as a percentage. Often the maximum volume of the receiver is far too loud. Setting this will set Home Assistant's 100% volume to be this setting on the amp, that is, if you set this to 50%, when you set Home Assistant to be 100%, then your receiver will be set to 50% of its maximum volume.
+  description: 以百分比表示的最大音量限制。功放的最大音量通常过大。设置此项后，Home Assistant 的 100% 音量将对应功放上的此设置值，也就是说，如果您将其设置为 50%，当您在 Home Assistant 中将音量设置为 100% 时，功放将被设置为其最大音量的 50%。
 Input sources:
-  description: Mappings of input sources to their names.
+  description: 输入源与其名称的映射。
 Listening modes:
-  description: Mappings of listening modes to their names.
+  description: 聆听模式与其名称的映射。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Zones
+### 区域（Zone）
 
-If your receiver has a second or third zone available, they are displayed as additional media players with functionality similar to the main zone.
+如果您的功放具有第二个或第三个区域（zone），它们将作为额外的媒体播放器显示，其功能与主区域类似。
 
-### Channel muting switches
+### 声道静音开关
 
-If your receiver supports channel muting, the integration creates a switch for each speaker channel. Turning a switch on mutes that channel, and turning it off unmutes it. This lets you mute individual channels independently of the main volume.
+如果您的功放支持声道静音，该集成会为每个扬声器声道创建一个开关。打开开关会使该声道静音，关闭开关则取消静音。这使您可以独立于主音量单独静音各个声道。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Play a radio preset
+### 播放电台预设
 
-You can use the `media_player.play_media` action in a script to play a radio station by its preset number. This does not work for NET radio.
+您可以在脚本中使用 `media_player.play_media` 动作，通过预设编号播放电台。这不适用于 NET 电台。
 
 ```yaml
 # Example play_media script
@@ -68,38 +68,38 @@ script:
           media_content_id: "1"
 ```
 
-## Supported devices
+## 支持的设备
 
-Network receivers from Onkyo and Integra are supported starting with models from the year 2011. Pioneer network receivers are supported starting with models from 2016.
+从 2011 年的型号开始支持 Onkyo 和 Integra 的网络功放。从 2016 年的型号开始支持 Pioneer 的网络功放。
 
-## Troubleshooting
+## 故障排除
 
 {% details "The receiver disconnects repeatedly" %}
 
-### Symptom: The receiver disconnects from Home Assistant repeatedly
+### 症状：功放反复与 Home Assistant 断开连接
 
-The logs may show `Disconnect detected` with an `IncompleteReadError` from `aioonkyo.receiver`.
+日志中可能会显示来自 `aioonkyo.receiver` 的 `Disconnect detected` 和 `IncompleteReadError`。
 
-#### Description
+#### 描述
 
-Some receivers, including the TX-RZ30, allow only one eISCP connection per host.
-When another program on the Home Assistant host opens a connection to the receiver, the receiver can close the integration's existing connection.
-Programs on other computers in your network are not affected and can stay connected at the same time.
+某些功放（包括 TX-RZ30）每个主机只允许一个 eISCP 连接。
+当 Home Assistant 主机上的另一个程序打开与功放的连接时，功放可能会关闭该集成已有的连接。
+网络中其他计算机上的程序不受影响，可以同时保持连接。
 
-#### Resolution
+#### 解决方法
 
-1. Check for other programs on the Home Assistant host that connect to the receiver on TCP port `60128`. These can include custom integrations, `shell_command` or `command_line` scripts, and apps or containers using host networking.
-2. Stop or disable those additional connections and use the Onkyo integration to control the receiver.
-3. Check whether the receiver stays connected and the disconnect warnings stop. If they continue, check the receiver's network connection and power cycle it.
+1. 检查 Home Assistant 主机上是否有其他程序通过 TCP 端口 `60128` 连接到功放。这些可能包括自定义集成、`shell_command` 或 `command_line` 脚本，以及使用主机网络的应用或容器。
+2. 停止或禁用这些额外的连接，并使用 Onkyo 集成来控制功放。
+3. 检查功放是否保持连接，断开连接的警告是否停止。如果问题仍然存在，请检查功放的网络连接并重新上电。
 
 {% enddetails %}
 
-### No entities created
+### 未创建实体
 
-Restart your receiver (power cycle).
+重新启动您的功放（重新上电）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

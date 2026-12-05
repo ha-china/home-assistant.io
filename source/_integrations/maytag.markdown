@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Maytag devices using the Whirlpool Appliances integration
+description: 使用 Whirlpool Appliances 集成连接并控制您的 Maytag 设备
 ha_release: '2022.10'
 ha_domain: maytag
 ---

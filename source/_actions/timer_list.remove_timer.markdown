@@ -1,38 +1,38 @@
 ---
-title: "Remove timer"
+title: "移除计时器"
 action: timer_list.remove_timer
 domain: timer_list
-description: "Removes a timer from a list."
+description: "从列表中移除一个计时器。"
 ---
 
-Use this action to delete a timer from its list, including an archived timer you no longer need.
+使用此动作从其列表中删除一个计时器，包括不再需要的已归档计时器。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/) that supports this action.
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. For a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer list.
-6. From the actions shown for that target, select **Remove timer**.
-7. Enter the **Timer ID**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 对于新的自动化，在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在自动化的 **Then do** 部分或脚本的 **Sequence** 部分，选择 **Add action**。
+5. 选择要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择计时器列表。
+6. 在该目标显示的动作中，选择 **Remove timer**。
+7. 输入 **Timer ID**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Timer ID:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从 Create timer、Get timers 或计时器触发器获取。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-Use `timer_list.remove_timer` as the `action` value. Put the list selection under `target` and the fields below under `data`.
+使用 `timer_list.remove_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-Replace `timer_list.kitchen` with a list supplied by your integration. Replace `REPLACE_WITH_TIMER_ID` with an ID returned by [Get timers](/actions/timer_list.get_timers/).
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器（Get timers）](/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -43,41 +43,41 @@ action: |
     timer_id: "REPLACE_WITH_TIMER_ID"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_id:
-  description: The ID of the timer within the targeted list. Obtain it from Create timer, Get timers, or a timer trigger.
+  description: 目标列表中计时器的 ID。可从 Create timer、Get timers 或计时器触发器获取。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="timer list" %}
 
-## Good to know
+## 了解更多
 
-- You can remove a timer in any status. Removing an active timer does not finish or cancel it, so it fires neither the finished trigger nor the cancellation trigger.
-- Available actions depend on the integration that provides the timer list.
-- The timer ID must exist in each targeted list. An unknown ID causes an error.
+- 你可以移除处于任何状态的计时器。移除活动中的计时器不会完成或取消它，因此它既不会触发完成触发器，也不会触发取消触发器。
+- 可用的动作取决于提供计时器列表的集成。
+- 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own. A timer name must match exactly; if no timer matches, the item action is skipped.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。计时器名称必须完全匹配；如果没有匹配的计时器，则跳过该项动作。
 
-### Automation: remove a tea timer after it finishes
+### 自动化：茶计时器完成后将其移除
 
-Remove a finished timer named Tea immediately. Other timers remain archived. Only use this if you do not need to keep the tea timer history.
+立即移除名为 Tea 的已完成计时器。其他计时器保持归档状态。仅当你不需要保留茶计时器的历史记录时才使用此方法。
 
-- **Trigger**: Timer finished
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-- **Condition**: Template, timer name equals `Tea`
-- **Action**: Remove timer
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-  - **Timer ID**: The ID from the trigger
+- **触发器**：计时器完成
+  - **目标**：厨房计时器（`timer_list.kitchen`）
+- **条件**：模板，计时器名称等于 `Tea`
+- **动作**：移除计时器
+  - **目标**：厨房计时器（`timer_list.kitchen`）
+  - **Timer ID**：来自触发器的 ID
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |
@@ -100,17 +100,17 @@ automation: |
 
 <!-- textlint-disable terminology -->
 
-### Automation: clear archived timers each evening
+### 自动化：每晚清除已归档的计时器
 
-At 23:00, remove all finished and canceled timers from the kitchen list. Active and paused timers stay in the list.
+在 23:00，从厨房列表中移除所有已完成和已取消的计时器。活动中和已暂停的计时器保留在列表中。
 
-- **Trigger**: Time, at 23:00
-- **Action**: Get timers
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-  - **Status**: Finished and canceled
-- For each returned timer, use **Remove timer** with its timer ID.
+- **触发器**：时间，在 23:00
+- **动作**：获取计时器
+  - **目标**：厨房计时器（`timer_list.kitchen`）
+  - **状态**：已完成和已取消
+- 对于每个返回的计时器，使用其计时器 ID 执行 **Remove timer**。
 
-{% details "YAML for this automation" %}
+{% details "此自动化的 YAML" %}
 
 {% example %}
 automation: |

@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate Mopeka devices into Home Assistant.
+description: 将 Mopeka 设备集成到 Home Assistant 的说明。
 ha_release: 2023.2
 ha_domain: mopeka
 ---
 
-Integrates [Mopeka](https://www.mopekaiot.com/) devices into Home Assistant.
+将 [Mopeka](https://www.mopekaiot.com/) 设备集成到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-The Mopeka integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [蓝牙](/integrations/bluetooth) 集成启用并正常工作，Mopeka 集成将自动发现设备。
 
-When setting up or changing options for a device, a medium, the substance the sensor measures, such as propane, can be chosen. The sensor needs to use the type of medium to adjust the coefficients used in the ultrasonic sensor calculations.
+在设置或更改设备选项时，可以选择介质（medium），即传感器所测量的物质，例如丙烷。传感器需要使用介质类型来调整超声波传感器计算中使用的系数。
 
-## Supported Mediums
+## 支持的介质
 
-- Propane (default)
-- Air (for unpressurized top-down sensors like water tanks)
-- Fresh Water (for bottom-up sensors)
-- Waste Water
-- Live Well
-- Black Water
-- Raw Water
-- Gasoline
-- Diesel
-- LNG
-- Oil
-- Hydraulic Oil
+- 丙烷（默认）
+- 空气（用于如水箱等非加压的顶部向下传感器）
+- 淡水（用于底部向上传感器）
+- 废水
+- 活水舱
+- 黑水
+- 原水
+- 汽油
+- 柴油
+- LNG（液化天然气）
+- 油
+- 液压油
 
-## Supported devices
+## 支持的设备
 
 - [Pro Plus](https://www.mopekaiot.com/product/mopeka-pro-plus-sensor) (M1015)
 - [Pro Check](https://www.mopekaiot.com/product/mopeka-pro-check-sensor-aluminum-lpg-cylinders-w-collar) (M1017)

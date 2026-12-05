@@ -1,6 +1,6 @@
 ---
 title: SenseCAP
-description: Monitor SenseCAP sensors over LoRaWAN.
+description: 通过 LoRaWAN 监控 SenseCAP 传感器。
 ha_categories:
   - sensors
 ha_release: 2026.11
@@ -15,51 +15,51 @@ ha_platforms:
 ha_integration_type: hub
 ---
 
-The **SenseCAP** {% term integration %} adds [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) sensors from your [LoRaWAN](/integrations/lorawan/) connections.
+**SenseCAP** {% term integration %} 集成会添加来自 [LoRaWAN](/integrations/lorawan/) 连接的 [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) 传感器。
 
-## Supported devices
+## 支持的设备
 
-- **S2101**: Temperature, relative humidity
-- **S2102**: Illuminance
-- **S2103**: Temperature, relative humidity, carbon dioxide
-- **S2104**: Soil temperature, soil moisture
-- **S2105**: Soil temperature, soil moisture, electrical conductivity
-- **S2106**: Temperature, pH
-- **S2107**: Temperature from three probes
-- **S2120**: Temperature, relative humidity, illuminance, UV index, atmospheric pressure, wind speed, wind direction, wind gust, rainfall intensity, accumulated rainfall
+- **S2101**：温度、相对湿度
+- **S2102**：照度
+- **S2103**：温度、相对湿度、二氧化碳
+- **S2104**：土壤温度、土壤湿度
+- **S2105**：土壤温度、土壤湿度、电导率
+- **S2106**：温度、pH 值
+- **S2107**：来自三个探头的温度
+- **S2120**：温度、相对湿度、照度、紫外线指数、大气压强、风速、风向、阵风、降雨强度、累计降雨量
 
-Every model also has a **Battery** sensor, shown under **Diagnostic** on the device page. S2106 and S2107 require ChirpStack catalog identities.
+每个型号还有一个**电池**传感器，显示在设备页面的**诊断**下。S2106 和 S2107 需要 ChirpStack 目录标识。
 
-## Prerequisites
+## 前提条件
 
-Set up a LoRaWAN connection integration, such as [ChirpStack](/integrations/chirpstack/), and select the applications containing your sensors. The connection must be available and include at least one supported sensor before you can add SenseCAP.
+设置一个 LoRaWAN 连接集成，例如 [ChirpStack](/integrations/chirpstack/)，并选择包含您传感器的应用程序。在添加 SenseCAP 之前，该连接必须可用，并且至少包含一个受支持的传感器。
 
-Devices need a recognized SenseCAP manufacturer and model in the server's device catalog. For ChirpStack, use a device profile linked to the matching model in the global device catalog.
+设备需要在服务器的设备目录中具有可识别的 SenseCAP 制造商和型号。对于 ChirpStack，请使用链接到全局设备目录中匹配型号的设备配置文件。
 
 {% include integrations/config_flow.md %}
 
-Confirm the discovered SenseCAP integration, or add it manually. One entry includes SenseCAP devices from all your LoRaWAN connections.
+确认发现的 SenseCAP 集成，或手动添加它。一个条目包含来自您所有 LoRaWAN 连接的 SenseCAP 设备。
 
-## Data updates
+## 数据更新
 
-Readings update when a device sends an uplink. Sensors show **Unknown** until their first reading after Home Assistant starts. If a LoRaWAN connection is lost, its sensors become unavailable until the connection recovers.
+当设备发送上行数据时，读数会更新。在 Home Assistant 启动后的首次读数之前，传感器会显示**未知**。如果 LoRaWAN 连接丢失，其传感器将变为不可用，直到连接恢复。
 
-The **Battery** sensor uses the LoRaWAN device-status battery percentage when available, otherwise the battery percentage in SenseCAP uplinks. It shows **Unknown** until a battery report arrives.
+**电池**传感器在可用时使用 LoRaWAN 设备状态电池百分比，否则使用 SenseCAP 上行数据中的电池百分比。在收到电池报告之前，它会显示**未知**。
 
-Home Assistant updates its device list when a connection integration reports additions or removals.
+当连接集成报告添加或移除时，Home Assistant 会更新其设备列表。
 
-## Troubleshooting
+## 故障排除
 
-### A sensor does not appear
+### 传感器未出现
 
-Check that the device is listed under [Supported devices](#supported-devices), belongs to a selected application, and uses a recognized catalog identity. Confirm the SenseCAP integration in {% my integrations title="**Settings** > **Devices & services**" %}.
+检查设备是否列在[支持的设备](#supported-devices)下、是否属于所选应用程序，以及是否使用可识别的目录标识。在 {% my integrations title="**Settings** > **Devices & services**" %} 中确认 SenseCAP 集成。
 
-### Readings are unknown or unavailable
+### 读数未知或不可用
 
-For **Unknown** readings, check that uplinks appear in your LoRaWAN server and wait for the device's next transmission. For **Unavailable** sensors, check the connection integration and its credentials.
+对于**未知**读数，请检查上行数据是否出现在您的 LoRaWAN 服务器中，并等待设备的下一次传输。对于**不可用**的传感器，请检查连接集成及其凭据。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-Removing SenseCAP removes its devices and entities from Home Assistant. Your LoRaWAN connections remain configured.
+移除 SenseCAP 会将其设备和实体从 Home Assistant 中移除。您的 LoRaWAN 连接将保持配置状态。

@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate Melissa Climate into Home Assistant.
+description: 将 Melissa Climate 集成到 Home Assistant 的说明。
 ha_release: 0.63
 ha_domain: melissa
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Melissa** {% term integration %} is the main integration to connect to a [Melissa Climate](https://seemelissa.com/) A/C control.
+**Melissa** {% term integration %} 是连接 [Melissa Climate](https://seemelissa.com/) 空调控制的主要集成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Climate
+- Climate（空调）
 
-The climate platform will be automatically configured if Melissa integration is configured.
+如果配置了 Melissa 集成，climate 平台将自动进行配置。
 
-## Configuration
+## 配置
 
-To set the Melissa {% term integration %} up, add the following information to your {% term "`configuration.yaml`" %} file.
+要设置 Melissa {% term integration %}，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,11 +29,11 @@ melissa:
 
 {% configuration %}
   username:
-    description: The username for accessing your Melissa account.
+    description: 访问您的 Melissa 账户所需的用户名。
     required: true
     type: string
   password:
-    description: The password for accessing your Melissa account.
+    description: 访问您的 Melissa 账户所需的密码。
     required: true
     type: string
 {% endconfiguration %}

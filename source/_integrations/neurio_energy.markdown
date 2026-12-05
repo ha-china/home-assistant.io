@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Neurio within Home Assistant.
+description: 将 Neurio 集成到 Home Assistant 的说明。
 ha_release: 0.14
 ha_domain: neurio_energy
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Integrate your [Neurio](https://neur.io/) meter information into Home Assistant. To get an API key and secret, log in to your [Neurio account](https://my.neur.io/#settings/applications/register) and register an application. Note the Homepage URL and Callback URL are optional.
+将您的 [Neurio](https://neur.io/) 电表信息集成到 Home Assistant 中。要获取 API 密钥和密钥（secret），请登录您的 [Neurio 账户](https://my.neur.io/#settings/applications/register) 并注册一个应用程序。请注意，主页 URL 和回调 URL 是可选的。
 
-To enable this {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用此 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,31 +21,31 @@ sensor:
     sensor_id: "SENSOR_ID"
 ```
 
-Four sensors will be created with the following names:
+将会创建四个传感器，名称如下：
 
-### Consumption
+### 用电
 
-- **Energy Usage**: Current active power usage in Watts. Updated every 10 seconds.
-- **Daily Energy Usage**: Daily power usage in kWh. Updated every 2.5 minutes.
+- **Energy Usage**：当前有功功率使用量，单位为瓦特。每 10 秒更新一次。
+- **Daily Energy Usage**：每日用电量，单位为千瓦时。每 2.5 分钟更新一次。
 
-### Production
+### 发电
 
-- **Energy Production**: Current solar/generation power in Watts. Updated every 10 seconds.
-- **Daily Energy Production**: Daily solar/generation in kWh. Updated every 2.5 minutes.
+- **Energy Production**：当前太阳能/发电功率，单位为瓦特。每 10 秒更新一次。
+- **Daily Energy Production**：每日太阳能/发电量，单位为千瓦时。每 2.5 分钟更新一次。
 
-The production sensors are useful for monitoring solar panels or other energy generation sources connected to your Neurio meter.
+发电传感器可用于监测连接到您的 Neurio 电表的太阳能电池板或其他发电来源。
 
 {% configuration %}
 api_key:
-  description: The API key for your account/application.
+  description: 您的账户/应用程序的 API 密钥。
   required: true
   type: string
 api_secret:
-  description: The API secret for your account/application.
+  description: 您的账户/应用程序的 API 密钥（secret）。
   required: true
   type: string
 sensor_id:
-  description: "The sensor ID, a hex number as shown on the [PWRView webpage](https://mypwrview.generac.com/#settings/sensors), e.g., `0x0000XXXXXXXXXXXX`."
+  description: "传感器 ID，是一个十六进制数字，显示在 [PWRView 网页](https://mypwrview.generac.com/#settings/sensors) 上，例如 `0x0000XXXXXXXXXXXX`。"
   required: true
   type: string
 {% endconfiguration %}

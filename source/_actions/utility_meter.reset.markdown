@@ -1,37 +1,37 @@
 ---
-title: "Reset"
+title: "重置"
 action: utility_meter.reset
 domain: utility_meter
-description: "Resets all counters of a utility meter back to zero."
+description: "将公用事业仪表的所有计数器重置为零。"
 related_actions:
   - utility_meter.calibrate
 ---
 
-Use this action to reset a utility meter. All sensors tracking tariffs for that meter are set back to zero, and the previous value is stored so you can still compare against it. This is handy when you want to start a fresh billing period on demand, for example at the start of a new contract.
+使用此操作可以重置公用事业仪表（utility meter）。跟踪该仪表各费率的所有传感器都会被重置为零，并且之前的数值会被保存下来，以便您仍然可以与之进行比较。当您想按需开始一个新的计费周期时，这非常方便，例如在新合同开始时。
 
 {% note %}
-This action targets the meter's tariff select entity, which only exists when you have configured tariffs for the meter.
+此操作针对的是仪表的费率选择实体（select entity），只有当您为该仪表配置了费率时，该实体才会存在。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To reset a utility meter from an automation or a script:
+要从自动化或脚本中重置公用事业仪表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the utility meter you want to reset.
-6. From the actions shown for that target, under **Utility Meter**, select **Reset**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要重置的公用事业仪表。
+6. 在该目标显示的动作中，在 **Utility Meter** 下，选择 **Reset**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此操作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `utility_meter.reset`. A basic example looks like this:
+在 YAML 中，此操作写作 `utility_meter.reset`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,9 +42,9 @@ action: |
 
 {% include actions/targets.md domain="select" %}
 
-## Good to know
+## 相关信息
 
-- Resetting stores the previous meter value in an attribute, so you can still compare the last period against the new one.
+- 重置时，之前的仪表数值会存储在一个属性（attribute）中，因此您仍然可以将上一个周期与新周期进行比较。
 
 {% include actions/stuck.md %}
 

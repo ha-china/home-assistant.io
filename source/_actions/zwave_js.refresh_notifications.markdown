@@ -1,51 +1,51 @@
 ---
-title: "Refresh notifications on a node"
+title: "刷新节点上的通知"
 action: zwave_js.refresh_notifications
 domain: zwave_js
-description: "Refreshes notifications on a Z-Wave node that supports the Notification Command Class."
+description: "刷新支持 Notification Command Class 的 Z-Wave 节点上的通知。"
 ---
 
-Use this action to refresh the notifications of a given type on a Z-Wave device that supports the Notification Command Class. This is handy when you want to make sure Home Assistant has the device's latest notification state.
+使用此动作刷新支持 Notification Command Class 的 Z-Wave 设备上指定类型的通知。当您想确保 Home Assistant 拥有该设备的最新通知状态时，此功能非常实用。
 
-Correctly using this action requires specific knowledge of Z-Wave, such as the notification type and event numbers from the Z-Wave specification.
+正确使用此动作需要具备 Z-Wave 的专业知识，例如 Z-Wave 规范中的通知类型和事件编号。
 
-You can target the action at one or more entities, devices, or areas. At least one of those must be provided.
+您可以将此动作指向一个或多个实体、设备或区域。必须至少提供其中一项。
 
 {% include actions/ui_header.md %}
 
-To refresh notifications from an automation or a script:
+要在自动化或脚本中刷新通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Z-Wave: Refresh notifications on a node**.
-6. Select the Z-Wave entities, devices, or areas to target, then set the **Notification Type**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中搜索并选择 **Z-Wave: Refresh notifications on a node**。
+6. 选择要指向的 Z-Wave 实体、设备或区域，然后设置 **Notification Type**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Area ID(s):
-  description: The area, or areas, to target. All Z-Wave devices and entities in the area are targeted.
+  description: 要指向的区域。该区域内的所有 Z-Wave 设备和实体都会被指向。
   required: false
 Device ID(s):
-  description: The device, or devices, to target.
+  description: 要指向的设备。
   required: false
 Entity ID(s):
-  description: The entity, or entities, to target.
+  description: 要指向的实体。
   required: false
 Notification Type:
-  description: The notification type number as defined in the Z-Wave specification.
+  description: Z-Wave 规范中定义的通知类型编号。
   required: true
 Notification Event:
-  description: The notification event number as defined in the Z-Wave specification.
+  description: Z-Wave 规范中定义的通知事件编号。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.refresh_notifications`. A basic example looks like this:
+在 YAML 中，此动作引用为 `zwave_js.refresh_notifications`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,35 +56,35 @@ action: |
     notification_type: 6
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 area_id:
-  description: The area ID, or list of area IDs, to target. All Z-Wave devices and entities in the area are targeted. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的区域 ID 或区域 ID 列表。该区域内的所有 Z-Wave 设备和实体都会被指向。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 device_id:
-  description: The device ID, or list of device IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的设备 ID 或设备 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 entity_id:
-  description: The entity ID, or list of entity IDs, to target. At least one of entity_id, device_id, or area_id is required.
+  description: 要指向的实体 ID 或实体 ID 列表。entity_id、device_id 或 area_id 中至少需要提供一个。
   required: false
   type: [string, list]
 notification_type:
-  description: The notification type number as defined in the Z-Wave specification.
+  description: Z-Wave 规范中定义的通知类型编号。
   required: true
   type: integer
 notification_event:
-  description: The notification event number as defined in the Z-Wave specification.
+  description: Z-Wave 规范中定义的通知事件编号。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 相关知识
 
-- You must target at least one entity, device, or area.
-- The device must support the Notification Command Class.
+- 您必须至少指向一个实体、设备或区域。
+- 设备必须支持 Notification Command Class。
 
 {% include actions/stuck.md %}
 

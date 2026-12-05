@@ -1,37 +1,37 @@
 ---
-description: Instructions on how to set up Seerr with Home Assistant.
+description: 有关如何将 Seerr 与 Home Assistant 配置的说明。
 ha_release: 2025.2
 ha_domain: overseerr
 ---
 
-Seerr is a service that allows you to manage media requests and to integrate these media requests with Plex, Jellyfin, Radarr, and Sonarr. The **Seerr** {% term integration %} allows you to integrate your [Seerr](https://seerr.dev/) instance. The integration is backward compatible with [Overseerr](https://github.com/sct/overseerr).
+Seerr 是一项允许您管理媒体请求，并将这些媒体请求与 Plex、Jellyfin、Radarr 和 Sonarr 集成的服务。**Seerr** {% term integration %} 允许您集成您的 [Seerr](https://seerr.dev/) 实例。该集成向后兼容 [Overseerr](https://github.com/sct/overseerr)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-    description: "The URL of your Seerr instance."
+    description: "您的 Seerr 实例的 URL。"
     required: true
     type: string
 API key:
-    description: "The API key of your Seerr instance, which can be found in the Seerr settings."
+    description: "您的 Seerr 实例的 API 密钥，可以在 Seerr 设置中找到。"
     required: true
     type: string
 {% endconfiguration_basic %}
 
-## Supported versions
+## 支持的版本
 
-The latest version of Seerr is supported by this integration.
+本集成支持最新版本的 Seerr。
 
-## Supported functionality
+## 支持的功能
 
-The Seerr integration provides a couple of entities to Home Assistant.
-Below is an overview of these entities.
+Seerr 集成为 Home Assistant 提供了若干实体（entity）。
+以下是这些实体的概览。
 
-### Events
+### 事件
 
-Seerr provides an event entity for updates around media.
-The possible events that this entity has are:
+Seerr 提供了一个用于媒体相关更新的事件（event）实体。
+该实体可能的事件有：
  - `pending`
  - `approved`
  - `available`
@@ -39,42 +39,42 @@ The possible events that this entity has are:
  - `declined`
  - `auto_approved`
 
-Relevant data about the request is stored in the attributes.
+与请求相关的数据存储在属性中。
 
-### Sensors
+### 传感器
 
-The integration provides statistics for both requests and issues stored in Seerr.
+该集成为存储在 Seerr 中的请求和问题提供统计数据。
 
-#### Request sensors
+#### 请求传感器
 
-There are sensors for:
- - Total requests
- - Movie requests
- - TV requests
- - Pending requests
- - Declined requests
- - Processing requests
- - Available requests
+包括以下传感器：
+ - 总请求数
+ - 电影请求数
+ - 电视请求数
+ - 待处理请求数
+ - 已拒绝请求数
+ - 处理中请求数
+ - 可用请求数
 
-#### Issue sensors
+#### 问题传感器
 
-There are sensors for:
- - Total issues
- - Open issues
- - Closed issues
- - Video issues
- - Audio issues
- - Subtitle issues
+包括以下传感器：
+ - 总问题数
+ - 打开的问题数
+ - 已关闭的问题数
+ - 视频问题数
+ - 音频问题数
+ - 字幕问题数
 
 {% include integrations/actions.md %}
 
-## Use cases
+## 使用场景
 
-The integration can be used to build automations to help and notify you of new media requests and issues.
+该集成可用于构建自动化（automation），以帮助您接收新媒体请求和问题的通知。
 
-## Example automations
+## 自动化示例
 
-{% details "Send me a push notification on a new request" %}
+{% details "有新请求时向我发送推送通知" %}
 
 ```yaml
 alias: "Overseerr push notification"
@@ -103,7 +103,7 @@ actions:
 ```
 {% enddetails %}
 
-{% details "Send notification when open issues exceed threshold" %}
+{% details "当打开的问题数超过阈值时发送通知" %}
 
 ```yaml
 alias: "Notify when too many open issues"
@@ -124,7 +124,7 @@ actions:
 ```
 {% enddetails %}
 
-{% details "Track audio issues trend with statistics sensor" %}
+{% details "使用统计传感器跟踪音频问题趋势" %}
 
 ```yaml
 alias: "Monitor audio issue trends"
@@ -140,7 +140,7 @@ sensor:
 ```
 {% enddetails %}
 
-{% details "Alert when video issues spike" %}
+{% details "当视频问题激增时发出警报" %}
 
 ```yaml
 alias: "Video issues spike alert"
@@ -161,7 +161,7 @@ actions:
 ```
 {% enddetails %}
 
-{% details "Daily issue report" %}
+{% details "每日问题报告" %}
 
 ```yaml
 alias: "Daily Overseerr issue summary"
@@ -189,7 +189,7 @@ actions:
 ```
 {% enddetails %}
 
-{% details "Create dashboard badge for subtitle issues" %}
+{% details "为字幕问题创建仪表盘徽章" %}
 
 ```yaml
 type: entity
@@ -199,30 +199,30 @@ icon: mdi:subtitles
 ```
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-When loading the integration, it will try to configure the webhook in Seerr to give updates to Home Assistant.
-This makes the integration a push-based integration.
+在加载集成时，它会尝试在 Seerr 中配置 webhook，以便向 Home Assistant 提供更新。
+这使该集成成为一种基于推送的集成。
 
-When the integration receives an update about the requests, it updates the statistics to make sure they are up to date.
-In addition, the integration checks for updates every 5 minutes.
+当集成收到有关请求的更新时，它会更新统计数据以确保其保持最新。
+此外，该集成每 5 分钟检查一次更新。
 
-## Known limitations
+## 已知限制
 
-There are a few known limitations for using the integration:
-- Seerr is only capable of having one webhook set up at a time.
-This means you can only have one Home Assistant instance connected to your Seerr instance at a time.
-- The integration is not able to function with <abbr title="cross-site request forgery">CSRF</abbr> protection turned on. In Overseer, go to **Settings** and turn off the **CSRF Protection**.
+使用该集成存在一些已知的限制：
+- Seerr 同一时间只能设置一个 webhook。
+这意味着同一时间您只能将一个 Home Assistant 实例连接到您的 Seerr 实例。
+- 该集成无法在开启 <abbr title="cross-site request forgery">CSRF</abbr> 保护的情况下正常工作。请在 Overseerr 中前往 **Settings**（设置）并关闭 **CSRF Protection**（CSRF 保护）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Troubleshooting
+## 故障排除
 
-{% details "Failed to register Seerr webhook" %}
+{% details "注册 Seerr webhook 失败" %}
 
-Make sure your Seerr instance can reach your Home Assistant instance.
+请确保您的 Seerr 实例能够访问您的 Home Assistant 实例。
 {% enddetails %}

@@ -1,32 +1,32 @@
 ---
-title: "Satellite is listening"
+title: "卫星正在监听"
 condition: assist_satellite.is_listening
 domain: assist_satellite
-description: "Tests if one or more Assist satellites are listening for a voice command."
+description: "测试一个或多个 Assist 卫星是否正在监听语音命令。"
 related_conditions:
   - assist_satellite.is_idle
   - assist_satellite.is_processing
   - assist_satellite.is_responding
 ---
 
-The **Satellite is listening** condition passes when a targeted Assist satellite {% term entity %} is currently in the listening state, which means that the wake word has been detected and the satellite has opened its microphone to capture the voice command.
+当目标 Assist 卫星{% term entity %}当前处于监听状态时，**卫星正在监听**条件通过，这表示已检测到唤醒词，并且卫星已打开麦克风以采集语音命令。
 
-Use it when you want an automation to continue only if a satellite is actively capturing audio input. For example, confirm that a satellite is already listening before triggering a follow-up visual cue, or gate a scene change on whether any satellite in the room is mid-capture to avoid disrupting the voice interaction.
+当你希望自动化仅在卫星正在主动采集音频输入时才继续执行时，可以使用此条件。例如，在触发后续视觉提示之前确认卫星已经在监听，或者根据房间内是否有任何卫星正在采集中来决定是否切换场景，以避免打断语音交互。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target**, pick the area the satellite is in, like your living room or kitchen. You can also select a floor, a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the conditions shown for that target, select **Satellite is listening**.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the satellite must have been listening before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择你要检查的内容。在 **按目标** 下，选择卫星所在的区域，例如客厅或厨房。你也可以选择楼层、设备、特定实体或标签，如[目标](#targets)中所述。
+5. 从该目标显示的条件中，选择 **卫星正在监听**。
+6. 在 **条件通过如果** 下，选择 **任意** 或 **全部**，以控制当目标为多个卫星时检查的行为方式，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在 **至少持续** 下，设置卫星必须监听多长时间后条件才通过。将其保留为零可立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
@@ -39,7 +39,7 @@ For at least:
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `assist_satellite.is_listening`. A basic example looks like this:
+在 YAML 中，将此条件称为 `assist_satellite.is_listening`。一个基本示例如下所示：
 
 {% example %}
 condition: |
@@ -48,9 +48,9 @@ condition: |
     entity_id: assist_satellite.living_room
 {% endexample %}
 
-This passes when `assist_satellite.living_room` is currently listening for a voice command.
+当 `assist_satellite.living_room` 当前正在监听语音命令时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
@@ -73,28 +73,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The **Listening** state is active from the moment the wake word is confirmed until the satellite finishes capturing the voice command and hands it to the pipeline. This window is typically two to five seconds long.
-- Because the listening window is short, the **For at least** option should only be set to small values, a few seconds at most. A duration longer than the typical capture window will prevent this condition from ever passing under normal use.
+- **监听**状态从唤醒词确认的那一刻起处于活动状态，直到卫星完成语音命令的采集并将其交给流水线为止。此窗口通常为两到五秒。
+- 由于监听窗口很短，**至少持续**选项只应设置为较小的值，最多几秒钟。如果持续时间长于典型的采集窗口，在正常使用情况下此条件将永远不会通过。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- To check another pipeline state, use [Satellite is idle](/conditions/assist_satellite.is_idle/), [Satellite is processing](/conditions/assist_satellite.is_processing/), or [Satellite is responding](/conditions/assist_satellite.is_responding/).
+- 要检查其他流水线状态，请使用[卫星空闲](/conditions/assist_satellite.is_idle/)、[卫星正在处理](/conditions/assist_satellite.is_processing/)或[卫星正在响应](/conditions/assist_satellite.is_responding/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: pause media playback only if a satellite in the room is already listening
+### 自动化：仅当房间内的卫星已经在监听时暂停媒体播放
 
-This automation pauses a media player only when a satellite in the same area has already started listening, ensuring media is not paused unnecessarily when the satellite is idle and no voice interaction is taking place.
+此自动化仅当同一区域内的卫星已经开始监听时才暂停媒体播放器，确保当卫星空闲且没有语音交互进行时不会不必要地暂停媒体。
 
-- **Trigger**: State changed, when any media player in the living room changes to `playing`
-- **Condition**: Satellite is listening
-  - **Target**: Assist satellite of living room
-- **Action**: Pause media
-  - **Target**: Living room speaker
+- **触发器**：状态变化，当客厅内任何媒体播放器变为 `playing` 时
+- **条件**：卫星正在监听
+  - **目标**：客厅的 Assist 卫星
+- **动作**：暂停媒体
+  - **目标**：客厅音箱
 
-{% details "YAML example for pausing media only when the living room satellite is already listening" %}
+{% details "仅当客厅卫星已经在监听时暂停媒体的 YAML 示例" %}
 
 {% example %}
 automation: |

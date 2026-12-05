@@ -1,7 +1,7 @@
 ---
-title: "Serialize to JSON: to_json"
+title: "序列化为 JSON：to_json"
 function_name: "to_json"
-description: "Serializes a value to a JSON string."
+description: "将一个值序列化为 JSON 字符串。"
 available_as:
   - filter
 category: collection
@@ -13,9 +13,9 @@ related_functions:
   - combine
 ---
 
-The `to_json` filter converts a Python object (like a dictionary, list, string, or number) into a JSON-formatted string. This is the opposite of [`from_json`](/template-functions/from_json/), which parses a JSON string back into an object.
+`to_json` 过滤器将 Python 对象（如字典、列表、字符串或数字）转换为 JSON 格式的字符串。它与 [`from_json`](/template-functions/from_json/) 相反，后者是将 JSON 字符串解析回对象。
 
-This is essential when you need to send structured data to external services. Many integrations like MQTT, REST, and webhooks expect JSON-formatted payloads. For example, you might build a dictionary with sensor data and convert it to JSON for an MQTT publish, or format a payload for a REST API call. The optional parameters let you control the output format: `pretty_print` adds indentation for readability, `sort_keys` orders the keys alphabetically, and `ensure_ascii` escapes non-ASCII characters.
+当您需要向外部服务发送结构化数据时，这至关重要。许多集成（如 MQTT、REST 和 webhook）都期望接收 JSON 格式的负载。例如，您可以用传感器数据构建一个字典，并将其转换为 JSON 以便通过 MQTT 发布，或者为 REST API 调用格式化负载。可选参数让您可以控制输出格式：`pretty_print` 添加缩进以提高可读性，`sort_keys` 按字母顺序排列键，`ensure_ascii` 转义非 ASCII 字符。
 
 {% include template_functions/usage.md %}
 
@@ -35,34 +35,34 @@ value | to_json(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 ensure_ascii:
   description: >
-    If `true`, all non-ASCII characters are escaped in the output. Defaults to `false`, which allows Unicode characters to pass through unchanged.
+    如果为 `true`，输出中的所有非 ASCII 字符都会被转义。默认为 `false`，即允许 Unicode 字符原样通过。
   required: false
   default: "false"
   type: boolean
 pretty_print:
   description: >
-    If `true`, the output is formatted with indentation for readability. Useful for debugging or displaying structured data.
+    如果为 `true`，输出将以缩进格式化以提高可读性。适用于调试或展示结构化数据。
   required: false
   default: "false"
   type: boolean
 sort_keys:
   description: >
-    If `true`, dictionary keys are sorted alphabetically in the output.
+    如果为 `true`，字典键将在输出中按字母顺序排序。
   required: false
   default: "false"
   type: boolean
 {% endfunction_parameters %}
 
-## Pretty-printed output
+## 格式化缩进的输出
 
-Use `pretty_print` to format the JSON with indentation, making it easier to read in logs or on dashboards.
+使用 `pretty_print` 以缩进格式化 JSON，使其在日志或仪表盘中更易于阅读。
 
 {% example %}
 template: |
@@ -78,19 +78,19 @@ output: |
   }
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- The output has no spaces between keys and values by default, which is ideal for MQTT or API payloads but less readable. Turn on `pretty_print` for debugging.
-- Values that are not JSON-serializable (like datetime objects) raise an error. Convert them to strings or numbers first.
-- Dictionary keys are preserved in their original order unless you set `sort_keys=true`.
+- 默认情况下，输出中键和值之间没有空格，这非常适合 MQTT 或 API 负载，但可读性较差。调试时可开启 `pretty_print`。
+- 无法进行 JSON 序列化的值（如 datetime 对象）会引发错误。请先将它们转换为字符串或数字。
+- 除非设置 `sort_keys=true`，否则字典键将保持其原始顺序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Publish sensor data via MQTT
+### 通过 MQTT 发布传感器数据
 
-Build a JSON payload from sensor values and publish it to an MQTT topic.
+根据传感器数值构建 JSON 负载，并将其发布到 MQTT 主题。
 
 {% example %}
 action: |
@@ -108,9 +108,9 @@ action: |
           }}
 {% endexample %}
 
-### Send data to a REST API
+### 向 REST API 发送数据
 
-Format a dictionary as JSON for a RESTful notification or webhook.
+将字典格式化为 JSON，用于 RESTful 通知或 webhook。
 
 {% example %}
 action: |
@@ -127,9 +127,9 @@ action: |
           }}
 {% endexample %}
 
-### Sort keys for consistent output
+### 排序键以获得一致的输出
 
-Use `sort_keys` when you need deterministic output, for example when comparing JSON strings.
+当您需要确定性的输出时，请使用 `sort_keys`，例如在比较 JSON 字符串时。
 
 {% example %}
 template: '{{ {"z": 1, "a": 2, "m": 3} | to_json(sort_keys=true) }}'

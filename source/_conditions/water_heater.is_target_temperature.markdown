@@ -1,55 +1,55 @@
 ---
-title: "Water heater target temperature"
+title: "热水器目标温度"
 condition: water_heater.is_target_temperature
 domain: water_heater
-description: "Tests the temperature setpoint of one or more water heaters."
+description: "测试一个或多个热水器的温度设定值。"
 related_conditions:
   - water_heater.is_on
   - water_heater.is_off
   - water_heater.is_operation_mode
 ---
 
-The **Water heater target temperature** condition passes when a water heater {% term entity %}'s target temperature setting meets a threshold you define. The target temperature is the setpoint you want the water heater to maintain, not the current measured water temperature. Use it when you want an automation to run only if the setpoint is already above, below, inside, or outside a range.
+当热水器（water heater）{% term entity %} 的目标温度设置满足你定义的阈值时，**热水器目标温度**条件通过。目标温度是你希望热水器维持的设定值，而不是当前测得的水温。当你希望自动化仅在某设定值已高于、低于、处于或超出某个范围时运行，可以使用此条件。
 
-When you target more than one water heater, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted water heater to meet the threshold, or demand that all of them do.
+当你针对多个热水器时，条件的**条件通过条件**选项控制检查结果的组合方式。你可以要求任意一个目标热水器满足阈值，也可以要求所有热水器都满足。
 
 {% include conditions/ui_header.md %}
 
-To use **Water heater target temperature** in an automation:
+要在自动化中使用**热水器目标温度**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your water heater is in, or select a device, a specific entity, a floor, or a label.
-5. From the conditions shown for that target, select **Water heater target temperature**.
-6. Under **Threshold type**, choose which setpoints should pass the condition:
-   - Select **Above** or **Below** to compare the setpoint with one threshold.
-   - Select **In range** or **Outside range** to compare the setpoint with a lower and upper threshold.
-   - You can use a fixed number or select a temperature sensor, a temperature number entity, or a [number helper](/integrations/input_number/) as the threshold.
-7. Under **Unit**, select the temperature unit to use for the comparison when you enter a number.
-8. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-9. Under **For at least**, enter how long the setpoint must stay at the threshold before the condition passes.
-10. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择热水器所在的区域，或选择设备、特定实体、楼层或标签。
+5. 从该目标显示的条件中，选择**热水器目标温度**。
+6. 在**阈值类型**下，选择哪些设定值应通过该条件：
+   - 选择**高于**或**低于**以将设定值与一个阈值进行比较。
+   - 选择**在范围内**或**在范围外**以将设定值与下限和上限进行比较。
+   - 你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
+7. 在**单位**下，选择输入数字时用于比较的温度单位。
+8. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+9. 在**至少持续**下，输入设定值必须保持在阈值多长时间后条件才通过。
+10. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    The target temperature setpoint has to meet this threshold for the condition to pass. **Above** and **Below** are exclusive: a setpoint equal to the threshold does not pass. **In range** includes both bounds: a setpoint equal to either bound passes. **Outside range** excludes both bounds: a setpoint equal to either bound does not pass. Default is **Above**.
+    目标温度设定值必须满足此阈值，条件才能通过。**高于**和**低于**是排他的：等于阈值的设定值不会通过。**在范围内**包含两个边界：等于任一边界的设定值都会通过。**在范围外**排除两个边界：等于任一边界的设定值不会通过。默认为**高于**。
 
-    You can use a fixed number or select a temperature sensor, a temperature number entity, or a [number helper](/integrations/input_number/) as the threshold.
+    你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
 Unit:
-  description: The temperature unit to use for threshold comparison. Accepts `°C`, `°F`, or `K`. Required when using numerical thresholds (not required when using entity references).
+  description: 用于阈值比较的温度单位。接受 `°C`、`°F` 或 `K`。使用数字阈值时必填（使用实体引用时不需要）。
 Condition passes if:
-  description: When multiple water heaters are targeted, controls how results combine. Pick **Any** to pass if at least one targeted water heater meets the threshold, or **All** to pass only when every targeted water heater does. Default is **Any**.
+  description: 当针对多个热水器时，控制结果的组合方式。选择**任意**表示只要至少一个目标热水器满足阈值即通过，或选择**全部**表示只有所有目标热水器都满足时才通过。默认为**任意**。
 For at least:
-  description: How long the setpoint must have continuously met the threshold before the condition passes. Default is `0` (passes immediately).
+  description: 设定值必须持续满足阈值多长时间后条件才通过。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Water heater target temperature** is referred to as `water_heater.is_target_temperature`. A basic example looks like this:
+在 YAML 中，**热水器目标温度**被称为 `water_heater.is_target_temperature`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -64,9 +64,9 @@ condition: |
         unit_of_measurement: "°C"
 {% endexample %}
 
-This passes when the target temperature of `water_heater.utility_room` is above 55°C.
+当 `water_heater.utility_room` 的目标温度高于 55°C 时，此条件通过。
 
-To check whether the setpoint stays inside a preferred range:
+要检查设定值是否保持在首选范围内：
 
 {% example %}
 condition: |
@@ -82,32 +82,32 @@ condition: |
         entity: input_number.water_heater_max_target
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    The target temperature setpoint has to meet this threshold for the condition to pass:
+    目标温度设定值必须满足此阈值，条件才能通过：
 
-    - `type: above` (exclusive): Sets a minimum. The setpoint must be strictly above the threshold to pass.
-    - `type: below` (exclusive): Sets a maximum. The setpoint must be strictly below the threshold to pass.
-    - `type: between` (inclusive): Defines a range. The setpoint must be between the two bounds, or equal to one of them, to pass.
-    - `type: outside` (exclusive): Defines an outside-range. The setpoint must be beyond either bound to pass.
+    - `type: above`（排他）：设置一个最小值。设定值必须严格高于阈值才能通过。
+    - `type: below`（排他）：设置一个最大值。设定值必须严格低于阈值才能通过。
+    - `type: between`（包含）：定义一个范围。设定值必须介于两个边界之间或等于其中一个边界才能通过。
+    - `type: outside`（排他）：定义一个范围外区间。设定值必须超出任一边界才能通过。
 
-    For `type: above` and `type: below`, use `value` with either `number` and `unit_of_measurement`, or `entity`. For `type: between` and `type: outside`, use `value_min` and `value_max`, each with either `number` and `unit_of_measurement`, or `entity`.
+    对于 `type: above` 和 `type: below`，使用 `value`，并搭配 `number` 和 `unit_of_measurement`，或 `entity`。对于 `type: between` 和 `type: outside`，使用 `value_min` 和 `value_max`，每个都搭配 `number` 和 `unit_of_measurement`，或 `entity`。
 
-    When using an `entity`, its current reading is used as the threshold at the moment the condition is evaluated. Home Assistant converts the value from the entity's unit. If the entity has no unit, or a unit that Home Assistant can't convert, the condition doesn't pass.
+    使用 `entity` 时，在条件求值的时刻，该实体的当前读数将用作阈值。Home Assistant 会将值从实体的单位进行转换。如果实体没有单位，或其单位 Home Assistant 无法转换，则条件不通过。
   required: true
   type: map
 behavior:
   description: >
-    When multiple water heaters are targeted, controls how results combine. Accepts `all` or `any`.
+    当针对多个热水器时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the setpoint must have continuously met the threshold before the condition passes. Accepts a duration string in `HH:MM:SS` format. For example, `00:10:00` waits 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    设定值必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:10:00` 表示等待 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -117,27 +117,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target water heater entity must expose a target temperature attribute.
-- Threshold entities must provide temperature values. Supported threshold sources are temperature sensors, temperature number entities, and input number helpers.
-- This condition checks the target temperature setpoint, not the current measured water temperature.
+- 目标热水器实体必须公开目标温度属性。
+- 阈值实体必须提供温度值。支持的阈值来源包括温度传感器、温度数字实体和数字输入辅助元素。
+- 此条件检查的是目标温度设定值，而不是当前测得的水温。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- To check the current measured temperature instead of the setpoint, use [Temperature value](/conditions/temperature.is_value/).
+- 要检查当前测得的温度而不是设定值，请使用[温度值](/conditions/temperature.is_value/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: enable away mode only when the target temperature is already low
+### 自动化：仅当目标温度已经较低时启用离家模式
 
-When you leave home, enable away mode only if the water heater target temperature is already below your normal daytime setting.
+当你离开家时，仅当热水器目标温度已经低于你正常的白天设置时，才启用离家模式。
 
-- **Trigger**: State changed: Person changes to not_home
-- **Condition**: Water heater target temperature
-  - **Target**: Utility room water heater
-  - **Threshold type**: Below (50°C)
-- **Action**: Set water heater away mode
+- **触发器**：状态改变：Person 变为 not_home
+- **条件**：热水器目标温度
+  - **目标**：设备间热水器
+  - **阈值类型**：低于（50°C）
+- **动作**：设置热水器离家模式
 
 {% details "YAML example for enabling away mode from a lower setpoint" %}
 
@@ -168,17 +168,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify when the target temperature stays outside the preferred range
+### 自动化：当目标温度持续超出首选范围时发送通知
 
-Every hour, check whether the target temperature has stayed outside the preferred range for 10 minutes. If it has, send a notification.
+每小时检查一次目标温度是否已持续超出首选范围 10 分钟。如果是，则发送通知。
 
-- **Trigger**: Time pattern: Every hour
-- **Condition**: Water heater target temperature
-  - **Target**: Utility room water heater
-  - **Threshold type**: Outside range (50-55°C)
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每小时
+- **条件**：热水器目标温度
+  - **目标**：设备间热水器
+  - **阈值类型**：在范围外（50-55°C）
+  - **至少持续**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a target temperature reminder" %}
 

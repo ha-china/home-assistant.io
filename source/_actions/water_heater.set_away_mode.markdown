@@ -1,8 +1,8 @@
 ---
-title: "Set water heater away mode"
+title: "设置热水器离家模式"
 action: water_heater.set_away_mode
 domain: water_heater
-description: "Turns away mode on or off for a water heater."
+description: "打开或关闭热水器的离家模式。"
 related_actions:
   - water_heater.set_temperature
   - water_heater.set_operation_mode
@@ -10,31 +10,31 @@ related_actions:
   - water_heater.turn_off
 ---
 
-Use this action to turn away mode on or off for a water heater, for example to save energy while you are away from home.
+使用此动作打开或关闭热水器的离家模式，例如在您离家时节省能源。
 
 {% include actions/ui_header.md %}
 
-To set away mode from an automation or a script:
+要在自动化或脚本中设置离家模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to set.
-6. From the actions shown for that target, select **Set water heater away mode**.
-7. Turn **Away mode** on or off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要设置的热水器。
+6. 在该目标显示的动作中，选择 **设置热水器离家模式**。
+7. 打开或关闭 **离家模式**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Away mode:
-  description: Turn away mode on or off.
+  description: 打开或关闭离家模式。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `water_heater.set_away_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `water_heater.set_away_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,13 +45,13 @@ action: |
     away_mode: true
 {% endexample %}
 
-This turns away mode on for `water_heater.demo`.
+这会为 `water_heater.demo` 打开离家模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 away_mode:
-  description: Turn away mode on or off. Use `true` to enable away mode or `false` to disable it.
+  description: 打开或关闭离家模式。使用 `true` 启用离家模式，或使用 `false` 禁用它。
   required: true
   type: boolean
   default: false
@@ -59,24 +59,24 @@ away_mode:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 需要了解的信息
 
-- This action only works with water heater entities that support away mode.
+- 此动作仅适用于支持离家模式的热水器实体（entity）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: enable away mode when everyone leaves
+### 自动化：当所有人离开时启用离家模式
 
-Turn on away mode for a water heater when the last person leaves home.
+当最后一个人离开家时，为热水器打开离家模式。
 
-- **Trigger**: State changed: Person changes to not_home
-- **Action**: Set water heater away mode
-  - **Target**: Utility room water heater
-  - **Away mode**: on
+- **触发器**：状态改变：Person 变为 not_home
+- **动作**：设置热水器离家模式
+  - **目标**：设备间热水器
+  - **离家模式**：开
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

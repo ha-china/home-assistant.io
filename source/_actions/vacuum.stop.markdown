@@ -1,23 +1,23 @@
 ---
-title: "Stop vacuum cleaner"
+title: "停止吸尘器"
 action: vacuum.stop
 domain: vacuum
-description: "Stops the current activity of a vacuum."
+description: "停止吸尘器当前的活动。"
 ---
 
-The **Stop vacuum cleaner** action immediately stops the vacuum's current activity (cleaning, returning to dock, spot clean, etc.).
+**停止吸尘器**动作会立即停止吸尘器当前的活动（清扫、返回基座、定点清扫等）。
 
-Use it when you want the robot to stop right away instead of pausing or returning to the dock, like during an unexpected spill, a pet accident, or another situation where you need it out of the area immediately.
+当你希望机器人立即停止而不是暂停或返回基座时，可以使用此动作，例如发生意外洒漏、宠物事故，或其他需要机器人立即离开该区域的情况。
 
 {% include actions/ui_header.md %}
 
-To use this action from an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Create or edit an automation.
-3. Add an action and search for **Stop vacuum cleaner**.
-4. Select the target vacuum, area, or group.
-5. Save your automation.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 创建或编辑一个自动化。
+3. 添加一个动作并搜索 **停止吸尘器**。
+4. 选择目标吸尘器、区域或分组。
+5. 保存你的自动化。
 
 {% include actions/yaml_header.md %}
 
@@ -28,11 +28,11 @@ action: |
     entity_id: vacuum.upstairs
 {% endexample %}
 
-This stops `vacuum.upstairs`.
+这会停止 `vacuum.upstairs`。
 
-`entity_id` is optional. Omitting it stops all connected vacuums.
+`entity_id` 是可选的。省略它将停止所有已连接的吸尘器。
 
-### Options in YAML
+### YAML 选项
 
 {% options_yaml %}
 target:
@@ -43,23 +43,23 @@ target:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works for vacuums that are currently active or returning.
+- 此动作仅对当前正在工作或正在返回基座的吸尘器有效。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop the vacuum if a leak is detected
+### 自动化：检测到漏水时停止吸尘器
 
-If a leak sensor activates in the kitchen, this automation stops the vacuum immediately so it does not drive through water.
+如果厨房中的漏水传感器被触发，此自动化会立即停止吸尘器，以免它驶过积水。
 
-- **Trigger**: State changed
-  - **Entity**: Kitchen leak sensor
-  - **To**: Wet
-- **Action**: Stop vacuum cleaner
-  - **Target**: Downstairs vacuum
+- **触发器**：状态改变
+  - **实体**：厨房漏水传感器
+  - **到**：潮湿
+- **动作**：停止吸尘器
+  - **目标**：楼下的吸尘器
 
 {% details "YAML example for stopping a vacuum on leak detection" %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Get entities for an integration: integration_entities"
+title: "获取某个集成的实体：integration_entities"
 function_name: "integration_entities"
-description: "Returns a list of entity IDs tied to an integration or config entry."
+description: "返回与某个集成或配置条目关联的实体 ID 列表。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - states
 ---
 
-The `integration_entities` template function returns a list of {% term entity %} IDs that belong to a specific {% term integration %} or config entry. You can pass either a domain name (like `hue`) to get all entities for that integration, or a config entry title (like `Living Room Hue Bridge`) to narrow it down to a specific instance.
+`integration_entities` 模板函数返回属于特定 {% term integration %} 或配置条目的 {% term entity %} ID 列表。你可以传入域（domain）名称（例如 `hue`）来获取该集成的所有实体，或者传入配置条目标题（例如 `Living Room Hue Bridge`）来缩小到特定实例。
 
-This is especially useful when you have multiple instances of the same integration and need to work with entities from only one of them. For example, if you have two Hue bridges, you can get the entities for each one separately by using their config entry titles. You can also use this to count how many entities an integration has created, or to check the state of all entities that belong to a particular integration at once.
+当同一个集成有多个实例，而你只需要处理其中一个实例的实体时，这尤其有用。例如，如果你有两个 Hue 网桥，可以通过各自的配置条目标题分别获取每个网桥的实体。你也可以用它来统计某个集成创建了多少个实体，或者一次性检查属于某个特定集成的所有实体的状态。
 
 {% include template_functions/usage.md %}
 
@@ -51,31 +51,31 @@ integration_entities(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 entry_name:
   description: >
-    The integration domain name (for example, `hue`) or config entry title (for example, `Living Room Hue Bridge`). When a config entry title matches, only entities from that specific config entry are returned. Otherwise, all entities for the domain are returned.
+    集成域名（例如 `hue`）或配置条目标题（例如 `Living Room Hue Bridge`）。当匹配到配置条目标题时，仅返回该特定配置条目的实体。否则，返回该域的所有实体。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- A domain name returns entities from every config entry of that integration. Use a config entry title to narrow down to one instance.
-- Config entry title matches take precedence over domain matches, so a title that looks like a domain name is matched first as a title.
-- Returns an empty list when nothing matches, rather than raising an error.
+- 域名会返回该集成每个配置条目的实体。使用配置条目标题可缩小到一个实例。
+- 配置条目标题匹配优先于域名匹配，因此看起来像域名的标题会先作为标题进行匹配。
+- 在没有匹配项时返回空列表，而不是引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count entities for an integration
+### 统计某个集成的实体数量
 
-Find out how many entities a specific {% term integration %} has registered.
+了解某个特定 {% term integration %} 注册了多少个实体。
 
 {% example %}
 template: '{{ integration_entities("zwave_js") | count }}'
@@ -83,9 +83,9 @@ type: integer
 output: "42"
 {% endexample %}
 
-### Check if any entity from an integration is unavailable
+### 检查某个集成中是否有任何实体不可用
 
-Loop through all entities from an integration and check if any are in the `unavailable` state.
+遍历某个集成的所有实体，检查是否有任何实体处于 `unavailable` 状态。
 
 {% example %}
 template: |
@@ -99,9 +99,9 @@ type: boolean
 output: "false"
 {% endexample %}
 
-### Get entities from a specific config entry
+### 获取特定配置条目的实体
 
-When you have multiple instances of the same integration, use the config entry title to get entities for only one of them.
+当同一个集成有多个实例时，使用配置条目标题仅获取其中一个实例的实体。
 
 {% example %}
 template: '{{ integration_entities("Living Room Hue Bridge") }}'

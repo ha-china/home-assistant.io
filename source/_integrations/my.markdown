@@ -1,5 +1,5 @@
 ---
-description: Support for the my.home-assistant.io redirect service.
+description: 支持my.home-assistant.io重定向服务。
 ha_release: 2021.3
 ha_domain: my
 related:
@@ -7,37 +7,37 @@ related:
     title: My links
 ---
 
-The **My Home Assistant** {% term integration %} adds support for the [My Home Assistant](https://my.home-assistant.io) redirect service. The service lets a link from outside Home Assistant, such as a link in this documentation, open a specific page inside your own Home Assistant instance without needing to know its hostname or IP address.
+**My Home Assistant** {% term integration %} 集成为 [My Home Assistant](https://my.home-assistant.io) 重定向服务提供支持。该服务允许来自 Home Assistant 外部的链接（例如本文档中的链接）打开您自己的 Home Assistant 实例中的特定页面，而无需知道其主机名或 IP 地址。
 
-For example, when the documentation says "go to {% my integrations title="**Settings** > **Devices & services**" %}", selecting that link opens the **Devices & services** page in the Home Assistant instance you selected or saved in your browser.
+例如，当文档中说“前往 {% my integrations title="**Settings** > **Devices & services**" %}”时，选择该链接会在您选择或保存在浏览器中的 Home Assistant 实例中打开 **Devices & services** 页面。
 
-## Use cases
+## 使用场景
 
-- **Documentation links**: open a specific Home Assistant page straight from this documentation, for example, to jump directly to adding an integration or opening the logs.
-- **Blog posts and release notes**: follow a link from a blog post or release announcement to the right place in your own Home Assistant.
-- **Third-party tools and integrations**: let external applications deep-link into Home Assistant without having to know or store your instance URL.
+- **文档链接**：直接从本文档打开特定的 Home Assistant 页面，例如直接跳转到添加集成（integration）或打开日志。
+- **博客文章和发布说明**：从博客文章或发布公告中的链接跳转到您自己的 Home Assistant 中的相应位置。
+- **第三方工具和集成**：让外部应用程序深度链接到 Home Assistant，而无需知道或存储您的实例 URL。
 
-## How it works
+## 工作原理
 
-My Home Assistant is a redirect service hosted at [my.home-assistant.io](https://my.home-assistant.io). When you select a My link, the service asks your browser which Home Assistant instance you want to open. Your instance URL is stored locally in your browser and is never sent to any external service, not even to the My Home Assistant service itself. Once you have chosen your instance, subsequent My links open directly without asking again.
+My Home Assistant 是一项托管在 [my.home-assistant.io](https://my.home-assistant.io) 的重定向服务。当您选择一个 My 链接时，该服务会询问您的浏览器要打开哪个 Home Assistant 实例。您的实例 URL 仅存储在您的浏览器本地，绝不会发送到任何外部服务，甚至不会发送到 My Home Assistant 服务本身。一旦您选择了实例，后续的 My 链接将直接打开，无需再次询问。
 
-This integration registers a hidden panel in Home Assistant that handles the incoming redirect from the My Home Assistant service and takes you to the right page.
+该集成在 Home Assistant 中注册了一个隐藏面板，用于处理来自 My Home Assistant 服务的传入重定向，并将您带到正确的页面。
 
 {% tip %}
-My Home Assistant is designed with privacy in mind. Your Home Assistant instance URL stays in your browser and is not sent to the My Home Assistant service.
+My Home Assistant 的设计充分考虑了隐私。您的 Home Assistant 实例 URL 保留在您的浏览器中，不会发送到 My Home Assistant 服务。
 {% endtip %}
 
-For more information, see the [My Home Assistant FAQ](https://my.home-assistant.io/faq/).
+更多信息请参阅 [My Home Assistant FAQ](https://my.home-assistant.io/faq/)。
 
-## Configuration
+## 配置
 
-This integration is enabled by default as part of [`default_config`](/integrations/default_config/), so no setup is required. If you have removed the `default_config:` line from your {% term "`configuration.yaml`" %} file, you can enable this integration manually:
+该集成默认作为 [`default_config`](/integrations/default_config/) 的一部分启用，因此无需进行设置。如果您已从 {% term "`configuration.yaml`" %} 文件中删除了 `default_config:` 行，可以手动启用该集成：
 
 ```yaml
 # Example configuration.yaml entry
 my:
 ```
 
-## Creating your own My links
+## 创建您自己的 My 链接
 
-You can create your own My links to share with others. Visit [my.home-assistant.io/create-link](https://my.home-assistant.io/create-link/) to browse the available redirects and generate a link you can copy and share.
+您可以创建自己的 My 链接与他人分享。访问 [my.home-assistant.io/create-link](https://my.home-assistant.io/create-link/) 浏览可用的重定向并生成可复制和分享的链接。

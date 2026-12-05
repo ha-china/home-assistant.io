@@ -1,38 +1,38 @@
 ---
-title: "Set humidity"
+title: "设置湿度"
 action: wemo.set_humidity
 domain: wemo
-description: "Sets the target humidity on a WeMo humidifier."
+description: "设置 WeMo 加湿器的目标湿度。"
 related_actions:
   - wemo.reset_filter_life
 ---
 
-Use this action to set the target relative humidity on a Belkin WeMo (Holmes) Smart Humidifier.
+使用此动作在 Belkin WeMo (Holmes) 智能加湿器上设置目标相对湿度。
 
 {% include actions/ui_header.md %}
 
-To set the target humidity from an automation or a script:
+要在自动化或脚本中设置目标湿度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to control.
-6. From the actions shown for that target, under **Belkin WeMo**, select **Set humidity**.
-7. Set **Target humidity** to the relative humidity you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的加湿器。
+6. 在该目标显示的动作中，在 **Belkin WeMo** 下，选择 **Set humidity**。
+7. 将 **Target humidity** 设置为您想要的相对湿度。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Target humidity:
-  description: The target relative humidity as a percentage. The value is rounded down and mapped to one of the humidity settings the WeMo humidifier supports (45, 50, 55, 60, or 100).
+  description: 以百分比表示的目标相对湿度。该值会向下取整并映射到 WeMo 加湿器支持的湿度设置之一（45、50、55、60 或 100）。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wemo.set_humidity`. A basic example looks like this:
+在 YAML 中，此动作写作 `wemo.set_humidity`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,22 +43,22 @@ action: |
     target_humidity: 55
 {% endexample %}
 
-This sets the target humidity of `fan.bedroom_humidifier` to 55%.
+这会将 `fan.bedroom_humidifier` 的目标湿度设置为 55%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target_humidity:
-  description: The target relative humidity as a percentage. The value is rounded down and mapped to one of the humidity settings the WeMo humidifier supports (45, 50, 55, 60, or 100).
+  description: 以百分比表示的目标相对湿度。该值会向下取整并映射到 WeMo 加湿器支持的湿度设置之一（45、50、55、60 或 100）。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="fan" %}
 
-## Good to know
+## 了解更多
 
-- The WeMo humidifier only supports the humidity settings 45, 50, 55, 60, and 100. Any other value you set is rounded down to the nearest supported setting.
+- WeMo 加湿器仅支持 45、50、55、60 和 100 这些湿度设置。您设置的任何其他值都会向下取整到最接近的受支持设置。
 
 {% include actions/try_it.md %}
 

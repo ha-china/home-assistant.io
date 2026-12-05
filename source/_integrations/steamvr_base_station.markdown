@@ -1,75 +1,75 @@
 ---
-description: Instructions on how to control Valve Index base stations with Home Assistant over Bluetooth.
+description: 通过蓝牙使用 Home Assistant 控制 Valve Index 基站的说明。
 ha_release: '2026.11'
 ha_domain: steamvr_base_station
 ---
 
-The **SteamVR Base Station** {% term integration %} lets you control Valve Index base stations over Bluetooth Low Energy.
+**SteamVR Base Station** {% term integration %} 集成可让您通过低功耗蓝牙（Bluetooth Low Energy）控制 Valve Index 基站。
 
-## Use cases
+## 使用场景
 
-- Put the base stations to sleep at night or when nobody is home, so their motors and lasers don't keep running.
-- Wake the base stations when your gaming PC turns on, so they are ready when you put on the headset.
-- See at a glance whether a base station is on, booting, in standby, or asleep.
+- 在夜间或家中无人时让基站进入睡眠，避免其电机和激光持续运行。
+- 当您的游戏电脑开机时唤醒基站，以便您戴上头显时它们已准备就绪。
+- 一目了然地查看基站是开启、启动中、待机还是睡眠状态。
 
-## Supported devices
+## 支持的设备
 
-- SteamVR Base Station 2.0, as used with the Valve Index
+- SteamVR Base Station 2.0，即与 Valve Index 配套使用的基站
 
-## Unsupported devices
+## 不支持的设备
 
-- SteamVR Base Station 1.0, as used with the original HTC Vive
+- SteamVR Base Station 1.0，即与初代 HTC Vive 配套使用的基站
 
-## Prerequisites
+## 前提条件
 
-- A [Bluetooth](/integrations/bluetooth/) adapter or [ESPHome](/integrations/esphome/) Bluetooth proxy that supports active connections.
+- 一个支持主动连接的 [Bluetooth](/integrations/bluetooth/) 适配器或 [ESPHome](/integrations/esphome/) 蓝牙代理。
 
 {% include integrations/config_flow.md %}
 
-Base stations in range are discovered automatically.
+范围内的基站会被自动发现。
 
 {% configuration_basic %}
 Device:
-  description: "Select the base station to add. Its name (LHB-…) is printed on the back of the station."
+  description: "选择要添加的基站。其名称（LHB-…）印在基站背面。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensor
+### 二进制传感器
 
-- **Problem**: On when the station reports a fault.
+- **Problem（问题）**：当基站报告故障时开启。
 
-### Button
+### 按钮
 
-- **Identify**: Blinks the station's LED white for about 20 seconds, to tell stations apart.
+- **Identify（识别）**：让基站的 LED 闪烁白光约 20 秒，以便区分各个基站。
 
-### Selects
+### 选择器
 
-- **Power mode**: Switches the station on, to standby, or to sleep. From standby it is back on in about a second, from sleep in about 11 seconds. Standby is hidden on firmware that lacks it.
-- **Channel**: The station's tracking channel, from 1 to 16. SteamVR normally assigns channels itself, so only change it to fix a conflict. Disabled by default.
+- **Power mode（电源模式）**：将基站切换为开启、待机或睡眠。从待机状态约 1 秒即可恢复开启，从睡眠状态约需 11 秒。在不支持待机的固件上，待机选项会被隐藏。
+- **Channel（信道）**：基站的追踪信道，范围为 1 到 16。SteamVR 通常会自行分配信道，因此仅在需要解决冲突时才更改。默认禁用。
 
-### Sensors
+### 传感器
 
-- **Power state**: Whether the station is on, booting, in standby, or sleeping.
-- **Signal strength**: The Bluetooth signal strength of the station's last broadcast, in dBm. Disabled by default.
+- **Power state（电源状态）**：基站是开启、启动中、待机还是睡眠。
+- **Signal strength（信号强度）**：基站最近一次广播的蓝牙信号强度，单位为 dBm。默认禁用。
 
-### Switch
+### 开关
 
-Each base station has a switch named after the station. Turn it on to wake the station. Turn it off to put it to sleep, which stops its motors and lasers.
+每个基站都有一个以该基站命名的开关。打开开关可唤醒基站。关闭开关可让基站进入睡眠，从而停止其电机和激光。
 
-## SteamVR Base Station automation examples
+## SteamVR Base Station 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Put the base stations to sleep at night
+### 自动化：夜间让基站进入睡眠
 
-Make sure the base stations are asleep at night, even if you forgot to turn them off.
+确保基站在夜间处于睡眠状态，即使您忘记关闭它们。
 
-- **Trigger**: Time: 01:00:00
-- **Action**: Turn off switch
-  - **Target**: Your base stations
+- **触发器**：时间：01:00:00
+- **动作**：关闭开关
+  - **目标**：您的基站
 
-{% details "YAML example for putting the base stations to sleep at night" %}
+{% details "夜间让基站进入睡眠的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -87,28 +87,28 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The base stations broadcast their power state and channel over Bluetooth, so Home Assistant updates the entities without {% term polling %}. Connections are opened briefly to read device information during setup and when the integration loads, and to send commands.
+基站通过蓝牙广播其电源状态和信道，因此 Home Assistant 无需 {% term polling %} 即可更新实体。在设置期间、集成加载时以及发送命令时，会短暂建立连接以读取设备信息。
 
-## Known limitations
+## 已知限制
 
-- Each command opens a short Bluetooth connection, so commands are not instant. The Bluetooth adapter or proxy needs a free connection slot, or the command fails.
-- A base station takes about 11 seconds to come back on from sleep. If you need the stations ready right away, use standby instead, which takes about a second.
+- 每条命令都会建立一个短暂的蓝牙连接，因此命令并非即时生效。蓝牙适配器或代理需要有空闲的连接槽位，否则命令会失败。
+- 基站从睡眠状态恢复开启约需 11 秒。如果您需要基站立即就绪，请改用待机模式，待机模式约需 1 秒。
 
-## Troubleshooting
+## 故障排除
 
-### Symptom: setup or a command fails with a connection error
+### 症状：设置或命令因连接错误而失败
 
-#### Resolution
+#### 解决方法
 
-Make sure the base station is within range of a Bluetooth adapter or proxy with a free connection slot, then try again.
+确保基站位于具有空闲连接槽位的蓝牙适配器或代理的范围内，然后重试。
 
-## Diagnostics
+## 诊断
 
-The diagnostics download includes the station's device information, its last known state, and the raw data of its last Bluetooth broadcast, which can help developers reproduce issues without access to the hardware. The station name, serial number, and Bluetooth address are redacted.
-Attach the downloaded file when reporting an issue. For more information, see [Download diagnostics](/docs/configuration/troubleshooting/#download-diagnostics).
+诊断下载内容包括基站的设备信息、其最近已知的状态，以及其最近一次蓝牙广播的原始数据，这可以帮助开发者在无法接触硬件的情况下重现问题。基站名称、序列号和蓝牙地址会被脱敏处理。
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

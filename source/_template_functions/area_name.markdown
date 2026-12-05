@@ -1,7 +1,7 @@
 ---
-title: "Get area name: area_name"
+title: "获取区域名称：area_name"
 function_name: "area_name"
-description: "Returns the name of an area from its ID, entity ID, or device ID."
+description: "根据区域 ID、实体 ID 或设备 ID 返回区域名称。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - areas
 ---
 
-The `area_name` template function returns the name of an {% term area %}, as shown in the UI. You can give it an area ID, an {% term entity %} ID, or a {% term device %} ID, and it tells you the name of the area it belongs to.
+`area_name` 模板函数返回 {% term area %} 的名称，与界面中显示的一致。你可以传入区域 ID、{% term entity %} ID 或 {% term device %} ID，它会告诉你该区域所属的名称。
 
-This is especially useful for building dynamic messages and {% term notifications %}. Instead of showing a technical area ID like `living_room`, you can show the actual name _"Living Room"_ that you (or whoever receives the message) recognize. For example, when motion is detected, your notification can say _"Motion detected in the Living Room"_ by looking up the area name of the {% term sensor %} that triggered.
+这在构建动态消息和 {% term notifications %} 时特别有用。与其显示像 `living_room` 这样的技术性区域 ID，你可以显示你（或接收消息的人）能识别的实际名称 _"Living Room"_。例如，当检测到运动时，你的通知可以通过查找触发 {% term sensor %} 所属的区域名称，显示 _"Motion detected in the Living Room"_。
 
 {% include template_functions/usage.md %}
 
@@ -41,31 +41,31 @@ area_name(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以向此函数提供以下参数。
 
 {% function_parameters %}
 lookup_value:
   description: >
-    The area ID, entity ID, or device ID to look up. Returns the name of the area, or `None` if no matching area is found.
+    要查找的区域 ID、实体 ID 或设备 ID。返回区域名称，如果未找到匹配的区域则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Returns `None` when the lookup value does not match an area, entity, or device.
-- When an entity or device has no area assigned, the result is `None`.
-- The name reflects the current name of the area, so renaming an area updates the output immediately.
+- 当查找值未匹配到区域、实体或设备时，返回 `None`。
+- 当实体或设备未分配区域时，结果为 `None`。
+- 名称反映区域的当前名称，因此重命名区域会立即更新输出。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get the area name from an entity
+### 从实体获取区域名称
 
-Find out which room a sensor is in by passing its entity ID.
+通过传入传感器的实体 ID，找出它所在的房间。
 
 {% example %}
 template: '{{ area_name("sensor.living_room_temperature") }}'
@@ -73,9 +73,9 @@ type: string
 output: "Living Room"
 {% endexample %}
 
-### Use in a notification with the trigger area
+### 在通知中使用触发区域
 
-A very common pattern: when a sensor triggers an {% term automation %}, include the room name in the notification. This works with any {% term trigger %} that provides `trigger.entity_id`, such as state or motion triggers.
+一个非常常见的模式：当传感器触发 {% term automation %} 时，在通知中包含房间名称。这适用于任何提供 `trigger.entity_id` 的 {% term trigger %}，例如状态或运动触发器。
 
 {% example %}
 action: |
@@ -88,9 +88,9 @@ action: |
           Motion detected in {{ area_name(trigger.entity_id) }}
 {% endexample %}
 
-### List all area names
+### 列出所有区域名称
 
-Loop through all areas and display their names.
+遍历所有区域并显示它们的名称。
 
 {% example %}
 template: |
@@ -105,9 +105,9 @@ output: |
   Hallway
 {% endexample %}
 
-### List rooms with open windows
+### 列出窗户打开的卧室
 
-A common use case: build a message listing which rooms have open windows or doors. This uses `area_name` as a filter to convert each open sensor's entity ID into a room name, then removes duplicates.
+一个常见的用例：构建一条消息，列出哪些房间的窗户或门是打开的。这里使用 `area_name` 作为筛选器，将每个打开的传感器的实体 ID 转换为房间名称，然后去重。
 
 {% example %}
 template: |

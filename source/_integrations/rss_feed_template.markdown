@@ -1,12 +1,12 @@
 ---
-description: Use this integration to generate RSS feeds showing your latest data.
+description: 使用此集成生成显示最新数据的 RSS 订阅源。
 ha_release: 0.44
 ha_domain: rss_feed_template
 ---
 
-The **RSS feed template** {% term integration %} can export any information from Home Assistant as a static RSS feed. This can be used to display that information on many types of devices using an RSS reader. While native apps for Home Assistant are not widely available, native RSS readers exist for almost any platform.
+**RSS feed template** {% term integration %} 集成可以将 Home Assistant 中的任何信息导出为静态 RSS 订阅源。这可以用于通过 RSS 阅读器在多种类型的设备上显示这些信息。虽然 Home Assistant 的原生应用并不常见，但几乎任何平台都有原生 RSS 阅读器。
 
-For example, on Android, the app "Simple RSS Widget" can be used to display temperatures on the home screen.
+例如，在 Android 上，可以使用 "Simple RSS Widget" 应用在主屏幕上显示温度。
 
 ```yaml
 # Example configuration.yaml entry
@@ -23,29 +23,29 @@ rss_feed_template:
 
 {% configuration %}
 requires_api_password:
-  description: If true and an API password is set, the password must be passed via '?api_password=...' parameter.
+  description: 如果为 true 且设置了 API 密码，则必须通过 '?api_password=...' 参数传递密码。
   required: false
   default: true
   type: boolean
 feed_id:
-  description: "The key is used as the ID of the feed. The feed can be accessed at /api/rss_template/feed_id (example: 'garden')."
+  description: "该键用作订阅源的 ID。订阅源可通过 /api/rss_template/feed_id 访问（例如：'garden'）。"
   required: true
   type: string
 title:
-  description: The title of the feed, which is parsed as [template](/docs/templating/).
+  description: 订阅源的标题，将作为[模板](/docs/templating/)解析。
   required: false
   type: template
 items:
-  description: A list of feed items.
+  description: 订阅源条目的列表。
   required: true
   type: list
   keys:
     title:
-      description: The title of the item, which is parsed as [template](/docs/templating/).
+      description: 条目的标题，将作为[模板](/docs/templating/)解析。
       required: false
       type: template
     description:
-      description: The description of the item, which is parsed as [template](/docs/templating/).
+      description: 条目的描述，将作为[模板](/docs/templating/)解析。
       required: false
       type: template
 {% endconfiguration %}

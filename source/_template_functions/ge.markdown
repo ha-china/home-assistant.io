@@ -1,7 +1,7 @@
 ---
-title: "Test greater than or equal: ge"
+title: "测试大于或等于：ge"
 function_name: "ge"
-description: "Tests if a value is greater than or equal to another. Also known as >=."
+description: "测试一个值是否大于或等于另一个值。也称为 >=。"
 available_as:
   - test
 aliases:
@@ -18,9 +18,9 @@ related_functions:
   - ne
 ---
 
-The `ge` test checks whether a value is greater than or equal to another value. It is also available under the alias `>=`. When used with `is`, it reads naturally: `value is ge(other)`.
+`ge` 测试用于检查一个值是否大于或等于另一个值。它也可以通过别名 `>=` 使用。与 `is` 搭配使用时，读起来很自然：`value is ge(other)`。
 
-While you can always use `>=` directly in conditions, the `ge` test is essential when working with [`selectattr`](/template-functions/selectattr/), [`select`](/template-functions/select/), and similar filters that require a test name as a string. This lets you filter collections by comparing attribute values to a minimum threshold without writing explicit loops.
+虽然你始终可以在条件中直接使用 `>=`，但在配合 [`selectattr`](/template-functions/selectattr/)、[`select`](/template-functions/select/) 以及类似需要以字符串形式指定测试名称的过滤器时，`ge` 测试是必不可少的。这让你能够通过将属性值与最小阈值进行比较来筛选集合，而无需编写显式的循环。
 
 {% include template_functions/usage.md %}
 
@@ -42,31 +42,31 @@ ge(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. This is the left-hand side of the comparison.
+    要测试的值。这是比较的左侧。
   required: true
   type: any
 other:
   description: >
-    The value to compare against.
+    用于比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Aliases
+## 别名
 
-This test can also be used as:
-- `>=` - Only as the name of the test in [`select`](/template-functions/select/) or [`selectattr`](/template-functions/selectattr/), such as `select(">=", 25)`. `value is >=(other)` doesn't work.
+此测试也可以用作：
+- `>=` - 仅可作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中的测试名称使用，例如 `select(">=", 25)`。`value is >=(other)` 不可用。
 
-## Using with selectattr
+## 与 selectattr 配合使用
 
-Filter entities whose attributes meet or exceed a minimum value.
+筛选属性达到或超过最小值的实体。
 
 {% example %}
 template: |
@@ -81,19 +81,19 @@ type: list
 output: "['Phone', 'Tablet']"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- Entity states are always strings, so comparing a state with this test compares text, not numbers. For example, `"9"` and `"unavailable"` both count as greater than `"25"`. Compare a numeric attribute instead, or convert the state with [`float`](/template-functions/float/) first.
-- If an entity doesn't have the attribute, or its value is `None`, the comparison raises an error. To skip those entities, add [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/) first, as in the example above.
-- Comparisons between incompatible types (a number and a string, for instance) raise an error.
+- 实体状态始终是字符串，因此用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被算作大于 `"25"`。请改为比较数值属性，或先用 [`float`](/template-functions/float/) 转换状态。
+- 如果实体没有该属性，或者其值为 `None`，比较会引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/)，如上面的示例所示。
+- 不兼容类型之间的比较（例如数字和字符串）会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Find values at or above a minimum
+### 查找达到或超过最小值的值
 
-Use [`select`](/template-functions/select/) to find all numbers at or above a threshold.
+使用 [`select`](/template-functions/select/) 查找所有达到或超过阈值的数字。
 
 {% example %}
 template: '{{ [10, 25, 30, 15, 40] | select("ge", 25) | list }}'

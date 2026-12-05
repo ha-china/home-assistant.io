@@ -1,41 +1,41 @@
 ---
-title: "Switch is on"
+title: "开关处于开启状态"
 condition: switch.is_on
 domain: switch
-description: "Tests if one or more switches are on."
+description: "测试一个或多个开关是否处于开启状态。"
 related_conditions:
   - switch.is_off
 ---
 
-The **Switch is on** condition is useful when an automation should continue only if a switch is already activated. Use it to avoid duplicate actions, confirm a power plug is supplying power before doing something else, or branch your automation based on whether a switch is currently in use.
+当自动化（automation）只应在某个开关已经开启时才继续执行时，**开关处于开启状态**条件非常有用。可以用它来避免重复执行动作、在执行其他操作前确认电源插头正在供电，或根据开关当前是否正在使用来对自动化进行分支。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the switch you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Switch is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the switch must have been on.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择要检查的开关。你也可以选择一个区域、楼层、设备或标签。
+5. 在为该目标显示的条件中，选择 **开关处于开启状态**。
+6. 在 **条件满足条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置开关必须已开启多长时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple switches are targeted, controls whether **Any** targeted switch must be on or **All** targeted switches must be on.
+  description: 当目标为多个开关时，控制是**任意**一个目标开关必须开启，还是**所有**目标开关都必须开启。
   required: false
 For at least:
-  description: How long the switch must have been on for the condition to pass. The default is `0` (no minimum duration).
+  description: 开关必须已开启多长时间条件才能满足。默认为 `0`（无最短持续时间要求）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `switch.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `switch.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,18 +44,18 @@ condition: |
     entity_id: switch.coffee_machine
 {% endexample %}
 
-This passes when `switch.coffee_machine` is on.
+当 `switch.coffee_machine` 处于开启状态时，此条件满足。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple switches are targeted, controls whether `any` or `all` targeted switches must be on.
+  description: 当目标为多个开关时，控制是 `any`（任意）还是 `all`（所有）目标开关必须开启。
   required: false
   type: string
   default: any
 for:
-  description: How long the switch must have been on for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 开关必须已开启多长时间条件才能满足。接受持续时间字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,25 +65,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- You can use switch entities and [toggle helpers](/integrations/input_boolean/) (`input_boolean`) as [targets](/docs/automation/targets/).
+- 你可以使用开关实体和[开关辅助元素（toggle helper）](/integrations/input_boolean/)（`input_boolean`）作为[目标](/docs/automation/targets/)。
 {% include conditions/unavailable_targets.md entities="switches" %}
-- To check for the opposite state, use [Switch is off](/conditions/switch.is_off/).
+- 要检查相反的状态，请使用[开关处于关闭状态](/conditions/switch.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: warn when leaving home with the iron still on
+### 自动化：离家时熨斗仍开启则发出警告
 
-When you leave home, this automation checks whether the iron's power plug is still on and sends a notification so you can switch it off remotely.
+当你离开家时，此自动化会检查熨斗的电源插头是否仍然开启，并发送通知，以便你可以远程将其关闭。
 
-- **Trigger**: State changed: Person leaves home
-- **Condition**: Switch is on
-  - **Target**: Iron power plug
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变：人员离开家
+- **条件**：开关处于开启状态
+  - **目标**：熨斗电源插头
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for an iron-left-on warning" %}
 

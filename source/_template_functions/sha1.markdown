@@ -1,7 +1,7 @@
 ---
-title: "SHA1 hash: sha1"
+title: "SHA1 哈希：sha1"
 function_name: "sha1"
-description: "Calculates the SHA1 hash of a string."
+description: "计算字符串的 SHA1 哈希值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - sha512
 ---
 
-The `sha1` template function calculates the SHA1 hash of a string and returns the result as a hexadecimal string. SHA1 produces a 160-bit (40-character hex) hash value from any input string.
+`sha1` 模板函数计算字符串的 SHA1 哈希值，并以十六进制字符串的形式返回结果。SHA1 可以从任意输入字符串生成一个 160 位（40 个十六进制字符）的哈希值。
 
-This is useful when you need a longer hash than MD5 for generating identifiers or checksums. SHA1 provides a 40-character hex output compared to MD5's 32 characters. Like MD5, it is not recommended for security-sensitive purposes. For cryptographic use cases, prefer [`sha256`](/template-functions/sha256/) or [`sha512`](/template-functions/sha512/).
+当您需要比 MD5 更长的哈希值来生成标识符或校验和时，这会很有用。与 MD5 的 32 个字符相比，SHA1 提供 40 个字符的十六进制输出。与 MD5 一样，不建议将其用于安全敏感的用途。对于加密相关的使用场景，请优先使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
 
 {% include template_functions/usage.md %}
 
@@ -40,30 +40,30 @@ sha1(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The string to hash. The string is encoded to UTF-8 before hashing.
+    要进行哈希计算的字符串。该字符串在哈希计算前会被编码为 UTF-8。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 背景知识
 
-- SHA1 is no longer considered secure for cryptographic use. Prefer [`sha256`](/template-functions/sha256/) or [`sha512`](/template-functions/sha512/) for anything sensitive.
-- The result is always a 40-character lowercase hexadecimal string.
+- SHA1 已不再被认为适用于加密用途。对于任何敏感内容，请优先使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
+- 结果始终是一个 40 个字符的小写十六进制字符串。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Generate a unique identifier
+### 生成唯一标识符
 
-Create a consistent identifier from a combination of entity ID and date.
+根据实体（entity）ID 和日期的组合创建一个一致的标识符。
 
 {% example %}
 template: '{{ sha1("sensor.temperature_" ~ now().date() | string) }}'

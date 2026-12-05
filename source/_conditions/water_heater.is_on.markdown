@@ -1,42 +1,42 @@
 ---
-title: "Water heater is on"
+title: "热水器已开启"
 condition: water_heater.is_on
 domain: water_heater
-description: "Tests if one or more water heaters are on."
+description: "测试一个或多个热水器是否已开启。"
 related_conditions:
   - water_heater.is_off
   - water_heater.is_operation_mode
 ---
 
-The **Water heater is on** condition passes when a water heater {% term entity %} is currently on. Use it to gate an automation so it runs only when a specific water heater, or every targeted water heater, is already heating or ready to heat.
+当热水器（water heater）{% term entity %} 当前处于开启状态时，**热水器已开启**条件通过。使用它来控制自动化，使其仅在特定热水器或所有目标热水器已经在加热或准备加热时运行。
 
-When you target more than one water heater, the condition's **Condition passes if** option controls how the check combines results. You can require any targeted water heater to be on, or demand that all of them are.
+当您以多个热水器为目标时，条件的**条件通过条件**选项控制检查结果的组合方式。您可以要求任意一个目标热水器处于开启状态，也可以要求所有热水器都处于开启状态。
 
 {% include conditions/ui_header.md %}
 
-To use **Water heater is on** in an automation:
+要在自动化中使用**热水器已开启**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your water heater is in, or select a device, a specific entity, a floor, or a label.
-5. From the conditions shown for that target, select **Water heater is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the water heater must stay on before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择您要检查的内容。在**按目标**下（参见[目标](#targets)），选择热水器所在的区域，或选择设备、特定实体、楼层或标签。
+5. 从该目标显示的条件中，选择**热水器已开启**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+7. 在**至少持续**下，输入条件通过前热水器必须保持开启的时长。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple water heaters are targeted, controls how results combine. Pick **Any** to pass if at least one targeted water heater is on, or **All** to pass only when every targeted water heater is on. Default is **Any**.
+  description: 当以多个热水器为目标时，控制结果的组合方式。选择**任意**表示只要至少一个目标热水器处于开启状态即通过，或选择**全部**表示仅当所有目标热水器都处于开启状态时才通过。默认为**任意**。
 For at least:
-  description: How long the water heater must stay on before the condition passes. Default is `0` (passes immediately).
+  description: 条件通过前热水器必须保持开启的时长。默认为 `0`（立即通过）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, **Water heater is on** is referred to as `water_heater.is_on`. A basic example looks like this:
+在 YAML 中，**热水器已开启**表示为 `water_heater.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -45,9 +45,9 @@ condition: |
     entity_id: water_heater.utility_room
 {% endexample %}
 
-This passes when `water_heater.utility_room` is currently on.
+当 `water_heater.utility_room` 当前处于开启状态时，此条件通过。
 
-To require all targeted water heaters to stay on for 5 minutes:
+要要求所有目标热水器保持开启 5 分钟：
 
 {% example %}
 condition: |
@@ -59,18 +59,18 @@ condition: |
     for: "00:05:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple water heaters are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个热水器为目标时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the water heater must stay on before the condition passes. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` waits 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前热水器必须保持开启的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,26 +80,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- This condition checks whether the water heater is on, regardless of which operation mode it is using.
+- 此条件检查热水器是否处于开启状态，无论它使用哪种运行模式。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- To react when the water heater turns on instead of checking its current state, use [Water heater turned on](/triggers/water_heater.turned_on/).
+- 要在热水器开启时做出反应，而不是检查其当前状态，请使用[热水器已开启](/triggers/water_heater.turned_on/)触发器。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: raise the target temperature only when the water heater is on
+### 自动化：仅当热水器开启时提高目标温度
 
-When overnight rates begin, raise the target temperature, but only if the water heater is already on.
+当夜间优惠电价开始时，提高目标温度，但仅当热水器已经开启时才执行。
 
-- **Trigger**: State changed: Utility rate changes to low
-- **Condition**: Water heater is on
-  - **Target**: Utility room water heater
-- **Action**: Set water heater target temperature
+- **触发器**：状态改变：电价变为低谷
+- **条件**：热水器已开启
+  - **目标**：设备间热水器
+- **动作**：设置热水器目标温度
 
-{% details "YAML example for setting temperature only when on" %}
+{% details "仅在开启时设置温度的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -122,19 +122,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify when all basement water heaters are back on
+### 自动化：当所有地下室热水器重新开启时发送通知
 
-Every 30 minutes, check whether all targeted basement water heaters have stayed on for 5 minutes. If they have, send a notification.
+每 30 分钟检查一次，所有目标地下室热水器是否已保持开启 5 分钟。如果是，则发送通知。
 
-- **Trigger**: Time pattern: Every 30 minutes
-- **Condition**: Water heater is on
-  - **Target**: Basement water heaters
-  - **Condition passes if**: All
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 30 分钟
+- **条件**：热水器已开启
+  - **目标**：地下室热水器
+  - **条件通过条件**：全部
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an all-on check" %}
+{% details "全部开启检查的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,42 +1,42 @@
 ---
-title: "Set cover position and tilt"
+title: "设置窗帘位置和倾斜角度"
 action: wmspro.set_cover_position_and_tilt
 domain: wmspro
-description: "Moves the cover and tilt to the target position simultaneously, preventing cancellation of individual movements."
+description: "同时移动窗帘和倾斜角度至目标位置，避免单个动作被取消。"
 since: "2026.8"
 ---
 
-The **WMS WebControl pro: Set cover position and tilt** action moves a cover to a target position and tilt in a single command. Because both values are sent together, the individual actions will not cancel each other out on the WMS radio channel.
+**WMS WebControl pro: 设置窗帘位置和倾斜角度**动作通过单条命令将窗帘移动到目标位置和倾斜角度。由于两个值是一起发送的，各个动作不会在 WMS 无线信道上相互取消。
 
-This action is available only for covers that support setting both position and tilt, and that accept the combined command. If your cover does not support it, the action returns an error.
+此动作仅适用于同时支持设置位置和倾斜角度、并且接受组合命令的窗帘。如果您的窗帘不支持，该动作将返回错误。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the cover you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, under **WMS WebControl pro**, select **Set cover position and tilt**.
-7. Under **Position** and **Tilt position**, set the values you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在创建自动化，请在**当**部分添加触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择您要控制的窗帘。您也可以选择区域、楼层、设备或标签。
+6. 在该目标显示的动作中，在 **WMS WebControl pro** 下，选择**设置窗帘位置和倾斜角度**。
+7. 在**位置**和**倾斜位置**下，设置您想要的值。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Position:
-  description: Target vertical position, from 0 to 100 percent. 0 means closed, 100 means fully open.
+  description: 目标垂直位置，范围为 0 到 100 百分比。0 表示关闭，100 表示完全打开。
   required: true
 Tilt position:
-  description: Target tilt position, from 0 to 100 percent.
+  description: 目标倾斜位置，范围为 0 到 100 百分比。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wmspro.set_cover_position_and_tilt`. A basic example looks like this:
+在 YAML 中，此动作写作 `wmspro.set_cover_position_and_tilt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,17 +48,17 @@ action: |
     tilt_position: 20
 {% endexample %}
 
-This moves `cover.living_room_blind` to 50% open with the slats tilted to 20% in one continuous movement.
+这会将 `cover.living_room_blind` 在一次连续移动中打开至 50%，并将百叶叶片倾斜至 20%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 position:
-  description: Target vertical position, from 0 to 100 percent. 0 means closed, 100 means fully open.
+  description: 目标垂直位置，范围为 0 到 100 百分比。0 表示关闭，100 表示完全打开。
   required: true
   type: integer
 tilt_position:
-  description: Target tilt position, from 0 to 100 percent.
+  description: 目标倾斜位置，范围为 0 到 100 百分比。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -69,20 +69,20 @@ tilt_position:
 
 {% include actions/more_examples.md %}
 
-### Automation: tilt the blinds against the afternoon sun
+### 自动化：在午后阳光下倾斜百叶窗
 
-When the afternoon sun starts shining in, you can lower the blinds part way and tilt the slats to block the glare while keeping some light, all in one smooth move.
+当午后阳光开始照进室内时，您可以将百叶窗降下一部分并倾斜叶片以阻挡眩光，同时保留一些光线，所有这些都在一次流畅的动作中完成。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Sun
-  - **Attribute**: Elevation
-  - **Below**: `25`
-- **Action**: WMS WebControl pro: Set cover position and tilt
-  - **Target**: Living room blind
-  - **Position**: `60`%
-  - **Tilt position**: `30`%
+- **触发器**：数值状态越过阈值
+  - **实体**：太阳
+  - **属性**：Elevation
+  - **低于**：`25`
+- **动作**：WMS WebControl pro: 设置窗帘位置和倾斜角度
+  - **目标**：客厅百叶窗
+  - **位置**：`60`%
+  - **倾斜位置**：`30`%
 
-{% details "YAML example for tilting the blinds against the sun" %}
+{% details "在阳光下倾斜百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |

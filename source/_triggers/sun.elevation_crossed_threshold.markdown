@@ -1,54 +1,54 @@
 ---
-title: "Sun elevation crossed threshold"
+title: "太阳高度角越过阈值"
 trigger: sun.elevation_crossed_threshold
 domain: sun
-description: "Triggers when the sun's elevation crosses a threshold you set."
+description: "当太阳高度角越过你设定的阈值时触发。"
 related_triggers:
   - sun.elevation_changed
   - sun.sunrise
   - sun.sunset
 ---
 
-The **Sun elevation crossed threshold** trigger fires when the sun's elevation crosses an angle you define. Elevation is the angle between the sun and the horizon: 0° is right at the horizon, positive values are above it, and negative values are below it. The sun climbs to its highest elevation at solar noon and reaches its lowest below the horizon at solar midnight.
+**太阳高度角越过阈值**（Sun elevation crossed threshold）触发器在太阳高度角越过你定义的角度时触发。高度角是太阳与地平线之间的角度：0° 正好在地平线上，正值在地平线之上，负值在地平线之下。太阳在正午达到最高高度角，在子夜达到地平线以下的最低点。
 
-Because elevation tracks the real position of the sun, it adapts to the seasons in a way a fixed sunset offset cannot. Use it to turn on lights as the sun gets low, close blinds against a low winter sun, or run solar-aware automations that respond to how high the sun actually is.
+由于高度角跟踪的是太阳的真实位置，它能随季节自适应，这是固定的日落偏移量无法做到的。可以用它在太阳变低时开灯、在冬季低角度阳光照射时关闭百叶窗，或运行能响应太阳实际高度的太阳能感知自动化。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Sun elevation crossed threshold**.
-5. Under **Threshold type**, configure which crossing fires the trigger:
-   - Select **Above** or **Below** and enter an angle in degrees to fire when the elevation crosses that angle.
-   - Select **In range** and enter a lower and upper angle to fire when the elevation crosses into that range.
-   - Select **Outside range** and enter a lower and upper angle to fire when the elevation crosses out of that range.
-   - For each option, you can enter a fixed angle in degrees, or reference a sensor entity or a [number helper](/integrations/input_number/) entity that holds the angle.
-6. Optionally, under **For at least**, enter how long the elevation must stay past the threshold before the trigger fires.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当…时** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **太阳高度角越过阈值**。
+5. 在 **阈值类型** 下，配置哪种越限会触发触发器：
+   - 选择 **高于** 或 **低于** 并输入以度为单位的角度，当高度角越过该角度时触发。
+   - 选择 **在范围内** 并输入下限和上限角度，当高度角进入该范围时触发。
+   - 选择 **在范围外** 并输入下限和上限角度，当高度角离开该范围时触发。
+   - 对于每个选项，你可以输入固定的角度值（以度为单位），或引用一个传感器实体（sensor entity）或保存该角度的[数字辅助元素](/integrations/input_number/)实体。
+6. 可选地，在 **至少持续** 下，输入高度角必须保持越过阈值多长时间后触发器才触发。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Threshold type:
   description: |
-    Controls which threshold crossing fires the trigger. Angles are in degrees, where 0° is the horizon, positive is above, and negative is below.
+    控制哪种越限会触发触发器。角度以度为单位，0° 为地平线，正值在上方，负值在下方。
 
-    - **Above** (exclusive): fires when the elevation crosses to strictly above the angle.
-    - **Below** (exclusive): fires when the elevation crosses to strictly below the angle.
-    - **In range** (inclusive): fires when the elevation crosses into the range.
-    - **Outside range** (exclusive): fires when the elevation crosses out of the range.
+    - **高于**（不含边界）：当高度角越过并严格高于该角度时触发。
+    - **低于**（不含边界）：当高度角越过并严格低于该角度时触发。
+    - **在范围内**（含边界）：当高度角进入该范围时触发。
+    - **在范围外**（不含边界）：当高度角离开该范围时触发。
 
-    For each mode you can enter a fixed angle in degrees, or reference a sensor entity or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，你可以输入固定的角度值（以度为单位），或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
 For at least:
-  description: How long the elevation must stay past the threshold before the trigger fires. Useful to avoid firing on brief fluctuations. For example, set it to `0:05:00` to fire only after the elevation has stayed past the threshold for 5 minutes. Default is `0` (fires immediately).
+  description: 高度角必须保持越过阈值多长时间后触发器才触发。有助于避免因短暂波动而触发。例如，设置为 `0:05:00` 表示只有当高度角保持越过阈值 5 分钟后才触发。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.elevation_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.elevation_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -60,59 +60,59 @@ trigger: |
         number: 4
 {% endexample %}
 
-This fires when the sun drops below 4° of elevation, a common stand-in for "it's getting dark." To fire when the sun climbs above an angle instead, use `type: above`.
+这会在太阳高度角降到 4° 以下时触发，这是"天快黑了"的常用替代方式。若要在太阳升到某个角度之上时触发，请使用 `type: above`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 threshold:
   description: |
-    A mapping that defines the elevation crossing that fires the trigger. Angles are in degrees.
+    一个映射，定义触发触发器的高度角越限方式。角度以度为单位。
 
-    - `type: above` (exclusive): Fires when the elevation crosses to strictly above `value`. Provide `value` with a `number` key (a fixed angle in degrees) or an `entity` key (an `input_number`, `number`, or `sensor` entity).
-    - `type: below` (exclusive): Fires when the elevation crosses to strictly below `value`. Provide `value` with a `number` key (a fixed angle in degrees) or an `entity` key (an `input_number`, `number`, or `sensor` entity).
-    - `type: between` (inclusive): Fires when the elevation crosses into the range. Provide `value_min` and `value_max`, each with a `number` key (a fixed angle in degrees) or an `entity` key.
-    - `type: outside` (exclusive): Fires when the elevation crosses out of the range. Provide `value_min` and `value_max`, each with a `number` key (a fixed angle in degrees) or an `entity` key.
+    - `type: above`（不含边界）：当高度角越过并严格高于 `value` 时触发。`value` 需提供 `number` 键（固定的角度值，以度为单位）或 `entity` 键（一个 `input_number`、`number` 或 `sensor` 实体）。
+    - `type: below`（不含边界）：当高度角越过并严格低于 `value` 时触发。`value` 需提供 `number` 键（固定的角度值，以度为单位）或 `entity` 键（一个 `input_number`、`number` 或 `sensor` 实体）。
+    - `type: between`（含边界）：当高度角进入该范围时触发。需提供 `value_min` 和 `value_max`，各自使用 `number` 键（固定的角度值，以度为单位）或 `entity` 键。
+    - `type: outside`（不含边界）：当高度角离开该范围时触发。需提供 `value_min` 和 `value_max`，各自使用 `number` 键（固定的角度值，以度为单位）或 `entity` 键。
   required: true
   type: map
 for:
   description: >
-    How long the elevation must stay past the threshold before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` fires only after the elevation has stayed past the threshold for 5 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    高度角必须保持越过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示只有当高度角保持越过阈值 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 良好须知
 
-- This trigger does not use a target. It always watches the sun at your configured home location.
-- The trigger fires only on the crossing moment. Once the elevation is above your threshold, it does not fire again until the elevation drops back below it and then crosses up again.
-- A threshold around 0° corresponds roughly to sunrise and sunset. Negative angles like -6° correspond to civil twilight. Use [Dawn](/triggers/sun.dawn/) and [Dusk](/triggers/sun.dusk/) if you prefer to work with named twilight phases instead of raw angles.
-- The maximum elevation the sun reaches depends on your latitude and the time of year, so pick threshold angles that the sun actually reaches at your location.
-- The threshold can be a decimal number, such as `-4.5`. In the editor, the field expects whole numbers, so set a decimal threshold in YAML.
-- Home Assistant updates the sun's elevation at intervals, and rounds it to 2 decimals. The trigger reacts at the first update after the elevation crosses the threshold. A threshold with more decimals doesn't make the trigger react at a more precise time.
-  - Every 2 minutes when the sun is close to the horizon, from civil twilight up to an elevation of 10°
-  - Every 4 minutes during the rest of the day and in nautical twilight
-  - Every 8 minutes in astronomical twilight
-  - Every 20 minutes at night
-- To react to every elevation change rather than a single crossing, use [Sun elevation changed](/triggers/sun.elevation_changed/).
+- 此触发器不使用目标。它始终监视你配置的家庭所在位置的太阳。
+- 触发器只在越限的那一刻触发。一旦高度角高于你的阈值，它不会再次触发，直到高度角回落到阈值以下并再次向上越过。
+- 0° 附近的阈值大致对应日出和日落。像 -6° 这样的负角度对应民用晨昏蒙影。如果你更愿意使用命名的晨昏阶段而不是原始角度，可以使用 [黎明](/triggers/sun.dawn/) 和 [黄昏](/triggers/sun.dusk/)。
+- 太阳能达到的最大高度角取决于你的纬度和一年中的时间，因此请选择太阳在你的位置实际能达到的阈值角度。
+- 阈值可以是小数，例如 `-4.5`。在编辑器中，该字段只接受整数，因此请在 YAML 中设置小数阈值。
+- Home Assistant 按一定间隔更新太阳高度角，并将其四舍五入到 2 位小数。触发器在高度角越过阈值后的第一次更新时作出反应。使用更多小数位的阈值不会让触发器在更精确的时间作出反应。
+  - 当太阳接近地平线时，从民用晨昏蒙影到高度角 10°，每 2 分钟一次
+  - 一天中的其余时间和航海晨昏蒙影期间，每 4 分钟一次
+  - 天文晨昏蒙影期间，每 8 分钟一次
+  - 夜间，每 20 分钟一次
+- 若要对每次高度角变化而不是单次越限作出反应，请使用 [太阳高度角变化](/triggers/sun.elevation_changed/)。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the sun to cross your threshold, or temporarily set the threshold to an angle the sun is about to pass.
+对于此触发器，没有可更改的目标实体。要测试它，可以等待太阳越过你的阈值，或临时将阈值设置为太阳即将经过的角度。
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on lights when the sun gets low
+### 自动化：太阳变低时开灯
 
-When the sun drops below 4° of elevation, turn on the living room lights. This tracks the real position of the sun, so it stays sensible through every season.
+当太阳高度角降到 4° 以下时，打开客厅的灯。这跟踪的是太阳的真实位置，因此在每个季节都保持合理。
 
-- **Trigger**: Sun elevation crossed threshold
-  - **Threshold type**: Below (4°)
-- **Action**: Turn on light
-  - **Target**: Living room lights
+- **触发器**：太阳高度角越过阈值
+  - **阈值类型**：低于（4°）
+- **动作**：打开灯
+  - **目标**：客厅的灯
 
-{% details "YAML example for turning on lights when the sun is low" %}
+{% details "太阳较低时开灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -132,17 +132,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close blinds against a low winter sun
+### 自动化：冬季低角度阳光时关闭百叶窗
 
-When the sun sits low in the sky, between 0° and 15° of elevation, close the west-facing blinds to keep the low glare out. The **For at least** delay avoids reacting to brief readings.
+当太阳在天空中的位置较低时，即高度角在 0° 到 15° 之间，关闭朝西的百叶窗以阻挡低角度的眩光。**至少持续**延迟可避免对短暂读数作出反应。
 
-- **Trigger**: Sun elevation crossed threshold
-  - **Threshold type**: In range (0-15°)
-  - **For at least**: 2 minutes
-- **Action**: Close cover
-  - **Target**: West-facing blinds
+- **触发器**：太阳高度角越过阈值
+  - **阈值类型**：在范围内（0-15°）
+  - **至少持续**：2 分钟
+- **动作**：关闭窗帘
+  - **目标**：朝西的百叶窗
 
-{% details "YAML example for blinds against a low sun" %}
+{% details "低角度阳光时关闭百叶窗的 YAML 示例" %}
 
 {% example %}
 automation: |

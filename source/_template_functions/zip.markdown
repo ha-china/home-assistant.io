@@ -1,7 +1,7 @@
 ---
-title: "Combine iterables: zip"
+title: "组合可迭代对象：zip"
 function_name: "zip"
-description: "Zips multiple iterables together into a list of tuples, pairing elements by position."
+description: "将多个可迭代对象按位置配对，压缩成一个元组列表。"
 available_as:
   - function
 category: functional
@@ -12,9 +12,9 @@ related_functions:
   - combine
 ---
 
-The `zip` template function combines two or more lists (or other collections) element by element, producing a list of tuples where each tuple contains one item from each input list. It works just like Python's built-in `zip()` function. If the lists are different lengths, the result is truncated to the length of the shortest list.
+`zip` 模板函数将两个或多个列表（或其他集合）逐个元素地组合起来，生成一个元组列表，其中每个元组包含来自每个输入列表的一个元素。它的行为与 Python 内置的 `zip()` 函数完全相同。如果列表长度不同，结果将被截断为最短列表的长度。
 
-This is useful when you have related data in separate lists that you need to pair up. For example, you might have a list of room names and a list of temperature readings, and you want to combine them so each room is paired with its temperature. Or you might want to iterate over two lists in parallel to build a formatted output.
+当你在不同的列表中拥有需要配对的相关数据时，这会非常有用。例如，你可能有一个房间名称列表和一个温度读数列表，希望将它们组合起来，使每个房间与其温度配对。或者你可能想并行遍历两个列表以构建格式化的输出。
 
 {% include template_functions/usage.md %}
 
@@ -32,21 +32,21 @@ zip(
 ) -> list[tuple]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 iterables:
   description: >
-    Two or more iterables to zip together. Each iterable contributes one element per tuple in the result.
+    两个或多个要压缩在一起的可迭代对象。每个可迭代对象为结果中的每个元组贡献一个元素。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Pairing related data
+## 配对相关数据
 
-When you have data split across multiple lists, `zip` brings them together.
+当数据分散在多个列表中时，`zip` 可以将它们组合在一起。
 
 {% example %}
 template: |
@@ -55,7 +55,7 @@ template: |
   {% for room, temp in zip(rooms, temps) %}
     {{ room }}: {{ temp }}°C
   {% endfor %}
-title: Pair rooms with temperatures
+title: 将房间与温度配对
 type: string
 output: |
   Living room: 21.5°C
@@ -63,29 +63,29 @@ output: |
   Kitchen: 22.3°C
 {% endexample %}
 
-## Unequal length lists
+## 长度不等的列表
 
-When lists have different lengths, `zip` stops at the shortest one.
+当列表长度不同时，`zip` 会在最短的列表处停止。
 
 {% example %}
 template: '{{ zip([1, 2, 3], ["a", "b"]) | list }}'
-title: Shorter list wins
+title: 较短的列表优先
 type: list
 output: "[(1, 'a'), (2, 'b')]"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Returns an iterator. Pipe the result through [`list`](/template-functions/list/) if you need to reuse it or display it directly.
-- Input lists of different lengths are silently truncated to the shortest. Extra items from the longer lists are dropped without warning.
+- 返回一个迭代器。如果需要复用结果或直接显示，请将结果通过 [`list`](/template-functions/list/) 进行管道处理。
+- 长度不同的输入列表会被静默截断为最短的长度。较长列表中多余的元素将被丢弃，且不会发出警告。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Build a formatted summary
+### 构建格式化的摘要
 
-Combine entity names with their states to create a summary string.
+将实体（entity）名称与其状态组合起来，创建一个摘要字符串。
 
 {% example %}
 template: |

@@ -1,7 +1,7 @@
 ---
-title: "Slice a list into sub-lists: slice"
+title: "将列表切分为子列表：slice"
 function_name: "slice"
-description: "Slices a list into a specified number of sub-lists of roughly equal size."
+description: "将一个列表切分为指定数量的、大小大致相等的子列表。"
 available_as:
   - filter
 category: collection
@@ -14,9 +14,9 @@ related_functions:
   - flatten
 ---
 
-The `slice` filter divides a list into a specified number of sub-lists of approximately equal size. If the items do not divide evenly, the earlier sub-lists will have one more item than the later ones. You can optionally provide a fill value to pad the shorter sub-lists.
+`slice` 过滤器将一个列表切分为指定数量的、大小大致相等的子列表。如果元素无法整除，靠前的子列表会比靠后的子列表多一个元素。你可以选择提供一个填充值来补齐较短的子列表。
 
-This is useful when you need to distribute items evenly across a fixed number of groups. For example, you might want to split a list of {% term entities %} into columns for display, distribute tasks across multiple workers, or divide a collection into a set number of pages. Note that `slice` differs from [`batch`](/template-functions/batch/): [`batch`](/template-functions/batch/) creates groups of a fixed size, while `slice` creates a fixed number of groups.
+当你需要将元素均匀分配到固定数量的组中时，这非常有用。例如，你可能想将一列{% term 实体 %}拆分为多列以便显示、将任务分配给多个工作进程，或者将一个集合划分为固定数量的页面。请注意，`slice` 与 [`batch`](/template-functions/batch/) 不同：[`batch`](/template-functions/batch/) 创建固定大小的组，而 `slice` 创建固定数量的组。
 
 {% include template_functions/usage.md %}
 
@@ -36,31 +36,31 @@ slice(
 ) -> list[list]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+以下参数可以提供给此过滤器。
 
 {% function_parameters %}
 value:
   description: >
-    The list to slice into sub-lists.
+    要切分为子列表的列表。
   required: true
   type: list
 slices:
   description: >
-    The number of sub-lists to create.
+    要创建的子列表数量。
   required: true
   type: integer
 fill_with:
   description: >
-    A value to use for padding the shorter sub-lists so they all have the same length. If not provided, sub-lists may have different lengths.
+    用于填充较短子列表的值，使它们具有相同的长度。如果未提供，子列表的长度可能不同。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Padding with fill_with
+## 使用 fill_with 填充
 
-Use the `fill_with` parameter so all sub-lists have the same number of items.
+使用 `fill_with` 参数使所有子列表具有相同数量的元素。
 
 {% example %}
 template: '{{ [1, 2, 3, 4, 5] | slice(3, "-") | list }}'
@@ -68,19 +68,19 @@ type: list
 output: '[[1, 2], [3, 4], [5, "-"]]'
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- You specify the number of sub-lists, not the size of each one. Use [`batch`](/template-functions/batch/) when you want a fixed size per group.
-- Returns a generator, so add [`| list`](/template-functions/list/) before iterating twice.
-- Earlier sub-lists get the extra items when the count does not divide evenly.
+- 你指定的是子列表的数量，而不是每个子列表的大小。如果想要每组固定大小，请使用 [`batch`](/template-functions/batch/)。
+- 返回值是一个生成器，因此如果需要迭代两次，请先添加 [`| list`](/template-functions/list/)。
+- 当数量无法整除时，靠前的子列表会获得多余的元素。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distribute entities across columns
+### 将实体分配到多列
 
-Split a list of entities into three columns for a balanced display.
+将实体列表拆分为三列，以实现均衡显示。
 
 {% example %}
 template: |
@@ -97,9 +97,9 @@ output: |
   Column 3: light.bathroom
 {% endexample %}
 
-### Split items into two halves
+### 将元素分成两半
 
-Divide a list into two roughly equal parts.
+将一个列表分成大致相等的两部分。
 
 {% example %}
 template: |

@@ -1,53 +1,53 @@
 ---
-title: "Sunset"
+title: "日落"
 trigger: sun.sunset
 domain: sun
-description: "Triggers when the sun sets."
+description: "在太阳落下时触发。"
 related_triggers:
   - sun.sunrise
   - sun.dusk
   - sun.elevation_crossed_threshold
 ---
 
-The **Sunset** trigger fires the moment the sun sets below the horizon at your location. Home Assistant calculates the exact time for every day of the year from your [home location](/docs/configuration/basic/), so the trigger stays accurate as sunset shifts through the seasons.
+**日落**（Sunset）触发器在太阳于您所在位置落下地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算出一年中每一天的准确时间，因此随着季节变化导致日落时间改变时，该触发器依然保持准确。
 
-Use it to turn on lights, close blinds, or arm an evening routine the moment the day ends.
+您可以用它在一天结束时打开灯光、关闭百叶窗，或启动晚间例程。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Sunset**.
-5. Optionally, set an offset to fire before or after sunset:
-   - Under **Offset**, select **Before** or **After**.
-   - Under **Duration**, enter how far from sunset to fire, such as 30 minutes.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Sunset**。
+5. 可选：设置偏移量，以便在日落之前或之后触发：
+   - 在 **Offset** 下，选择 **Before** 或 **After**。
+   - 在 **Duration** 下，输入距离日落多长时间触发，例如 30 分钟。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Offset:
   description: |
-    Whether to fire before or after sunset:
+    是在日落之前还是之后触发：
 
-    - **No offset**: fires exactly at sunset. This is the default.
-    - **Before**: fires the duration you enter before sunset.
-    - **After**: fires the duration you enter after sunset.
+    - **No offset**：恰好在日落时触发。这是默认值。
+    - **Before**：在日落前您输入的时长触发。
+    - **After**：在日落后您输入的时长触发。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `sun.sunset`. A basic example looks like this:
+在 YAML 中，此触发器写作 `sun.sunset`。一个基本示例如下：
 
 {% example %}
 trigger: |
   trigger: sun.sunset
 {% endexample %}
 
-This fires every day, the moment the sun sets below the horizon. To fire a fixed amount of time before or after sunset, add the `offset` option. A negative offset fires before and a positive one after:
+这会在每天太阳落下地平线的那一刻触发。要在日落前或日落后固定的时间触发，请添加 `offset` 选项。负值在日落前触发，正值在日落后触发：
 
 {% example %}
 trigger: |
@@ -57,39 +57,39 @@ trigger: |
       minutes: -30
 {% endexample %}
 
-This fires 30 minutes before sunset every day.
+这会在每天日落前 30 分钟触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The length of time from sunset when the trigger fires. Accepts a time period mapping in `hours`, `minutes`, `seconds`, and `days`. Also accepts a duration string in `HH:MM:SS` format. A negative value, such as `minutes: -30` or `"-00:30:00"`, fires before sunset. A positive value fires after.
+    距离日落多长时间触发。接受以 `hours`、`minutes`、`seconds` 和 `days` 表示的时间段映射。也接受 `HH:MM:SS` 格式的时长字符串。负值（例如 `minutes: -30` 或 `"-00:30:00"`）在日落前触发，正值在日落后触发。
   required: false
   type: time
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger does not use a target. It applies to the sun at your configured home location.
-- To fire a fixed amount of time before or after sunset, set the **Offset** option. For light-based timing that adapts to the seasons, use [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) instead.
-- To react to the last light after sunset, use [Dusk](/triggers/sun.dusk/). To react when the sun comes up, use [Sunrise](/triggers/sun.sunrise/).
-- The **Sun** entity can change to **Below horizon** a few minutes after this trigger fires. To check whether the sun has set, use the [Sun is set](/conditions/sun.is_set/) condition instead. Without an offset, it changes at the same moment as this trigger.
+- 此触发器不使用目标。它应用于您配置的家庭位置处的太阳。
+- 要在日落前或日落后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/)。
+- 要在日落后天色渐暗时做出反应，请使用 [Dusk](/triggers/sun.dusk/)。要在太阳升起时做出反应，请使用 [Sunrise](/triggers/sun.sunrise/)。
+- **太阳**实体可能会在此触发器触发几分钟后才变为 **Below horizon**。要检查太阳是否已落下，请改用 [Sun is set](/conditions/sun.is_set/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, wait for the next sunset, or temporarily switch to a trigger you can control while you build the rest of the automation.
+此触发器没有可更改的目标实体。要测试它，请等待下一次日落，或者在构建自动化的其余部分时，暂时切换到您可以控制的触发器。
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the porch light at sunset
+### 自动化：日落时打开门廊灯
 
-When the sun sets, turn on the porch light so the entrance stays lit through the evening.
+当太阳落下时，打开门廊灯，使入口在整个晚上保持照明。
 
-- **Trigger**: Sunset
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：日落
+- **动作**：打开灯
+  - **目标**：门廊灯
 
 {% details "YAML example for turning on a light at sunset" %}
 

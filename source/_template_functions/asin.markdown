@@ -1,7 +1,7 @@
 ---
-title: "Arc sine (inverse sine): asin"
+title: "反正弦（逆正弦）：asin"
 function_name: "asin"
-description: "Returns the arc sine (inverse sine) of a value, in radians."
+description: "返回某个值的反正弦（逆正弦），单位为弧度。"
 available_as:
   - function
   - filter
@@ -16,9 +16,9 @@ related_functions:
   - atan2
 ---
 
-The `asin` template function returns the arc sine (inverse sine) of a value. The result is in radians, in the range [-pi/2, pi/2]. The input must be between -1 and 1.
+`asin` 模板函数返回某个值的反正弦（逆正弦）。结果以弧度为单位，范围为 [-pi/2, pi/2]。输入必须介于 -1 和 1 之间。
 
-This is useful when you need to convert a ratio back into an angle. For example, given a normalized {% term sensor %} reading you could recover the original angle used to produce it.
+当你需要将比值转换回角度时，这很有用。例如，给定一个归一化的 {% term sensor %} 读数，你可以还原出生成该读数所用的原始角度。
 
 {% include template_functions/usage.md %}
 
@@ -42,35 +42,35 @@ asin(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to calculate the arc sine of. Must be numeric and between -1 and 1.
+    要计算反正弦的值。必须是数值，且介于 -1 和 1 之间。
   required: true
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is out of range or not numeric. If you leave out `default` and the calculation fails, `asin` raises an error and the template fails.
+    如果计算失败时要返回的值，例如 `0`。例如，当输入超出范围或不是数值时，计算会失败。如果省略 `default` 且计算失败，`asin` 会引发错误，模板也会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Inputs outside the range -1 to 1 raise an error unless you supply a default.
-- The result is in radians. Multiply by `180 / pi` to convert to degrees.
+- 超出 -1 到 1 范围的输入会引发错误，除非提供默认值。
+- 结果是弧度。乘以 `180 / pi` 可转换为度。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Using a default value
+### 使用默认值
 
-If the input might be out of range or non-numeric, provide a default to avoid errors. This keeps your {% term template %} from breaking when a {% term sensor %} is temporarily unavailable.
+如果输入可能超出范围或不是数值，请提供默认值以避免错误。这样当 {% term sensor %} 暂时不可用时，可以避免你的 {% term template %} 出错。
 
 {% example %}
 template: '{{ asin(states("sensor.ratio"), default=0) }}'
@@ -78,9 +78,9 @@ type: float
 output: "0"
 {% endexample %}
 
-### Convert arc sine to degrees
+### 将反正弦转换为度
 
-Convert the result from radians to degrees to make it more readable.
+将结果从弧度转换为度，使其更易读。
 
 {% example %}
 template: '{{ (asin(0.5) * 180 / pi) | round(1) }}'

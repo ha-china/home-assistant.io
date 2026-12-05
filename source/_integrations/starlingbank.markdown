@@ -1,41 +1,41 @@
 ---
-description: How to integrate your Starling Bank account within Home Assistant.
+description: 如何在 Home Assistant 中集成您的 Starling Bank 账户。
 ha_release: 0.79
 ha_domain: starlingbank
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Starling Bank** {% term integration %} allows you to monitor your account balance data as sensors in Home Assistant.
+**Starling Bank** {% term integration %} 集成允许您在 Home Assistant 中以传感器的形式监控您的账户余额数据。
 
-- Turn off the lights when money's tight?
-- Play a song when you reach a savings goal?
-- Sound an alarm if you go into your overdraft?
+- 钱不够用时关灯？
+- 达到储蓄目标时播放一首歌？
+- 透支时发出警报？
 
-You can find more information about Starling Bank at [their website](https://www.starlingbank.com/). Information on their API can be found on their [developers site](https://developer.starlingbank.com/).
+您可以在[他们的网站](https://www.starlingbank.com/)上找到更多关于 Starling Bank 的信息。关于其 API 的信息可以在他们的[开发者网站](https://developer.starlingbank.com/)上找到。
 
-## Access token
+## 访问令牌
 
-Once you have your own Starling bank account you will need to sign up for a Starling developer account [here](https://developer.starlingbank.com/signup). You won't need to do any development but you will need to get a "Personal Access Token" that will allow the integration to access your account balance.
+一旦您拥有了自己的 Starling 银行账户，您需要在[这里](https://developer.starlingbank.com/signup)注册一个 Starling 开发者账户。您不需要进行任何开发，但需要获取一个“个人访问令牌”（Personal Access Token），以便集成访问您的账户余额。
 
 {% note %}
-You control what access is granted using this token. This integration only needs very basic access (see below).
+您可以控制此令牌授予的访问权限。此集成只需要非常基础的访问权限（见下文）。
 {% endnote %}
 
-Once you've signed up:
+注册完成后：
 
-1. Connect your personal Starling Bank account to your developer account. Head to [Personal Access Page](https://developer.starlingbank.com/personal) of your developer account.
-2. Follow the instructions to generate the QR code to scan within the Starling mobile app to authorize and link your bank account to the developer account.
-3. Head to the [Personal Access Section](https://developer.starlingbank.com/personal/token) of your developer account.
-4. Click "Create Token".
-5. Give your token a name, e.g., "Home Assistant".
-6. Tick the permissions "account:read" and "balance:read". The others you can leave un-ticked.
-7. Click "Create" and make a note of the newly created token, you will need this for your Home Assistant configuration.
+1. 将您的个人 Starling Bank 账户连接到您的开发者账户。前往您开发者账户的 [Personal Access Page](https://developer.starlingbank.com/personal)。
+2. 按照说明生成二维码，并在 Starling 手机应用中扫描，以授权并将您的银行账户关联到开发者账户。
+3. 前往您开发者账户的 [Personal Access Section](https://developer.starlingbank.com/personal/token)。
+4. 点击“Create Token”。
+5. 为您的令牌命名，例如“Home Assistant”。
+6. 勾选“account:read”和“balance:read”权限。其他权限可以不勾选。
+7. 点击“Create”并记下新创建的令牌，您在 Home Assistant 配置中会用到它。
 
-## Configuration
+## 配置
 
-To add Starling account balance sensors to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中添加 Starling 账户余额传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 ```yaml
 # Example configuration.yaml entry
@@ -47,31 +47,31 @@ sensor:
 
 {% configuration %}
 accounts:
-  description: A list of Starling accounts. Allows you to monitor multiple Starling accounts.
+  description: Starling 账户列表。允许您监控多个 Starling 账户。
   required: true
   type: list
 name:
-  description: A friendly name for your account.
+  description: 账户的友好名称。
   required: false
   type: string
   default: Starling
 sandbox:
-  description: For test purposes. Set to true if you are using an access token for a sandbox Starling account.
+  description: 用于测试目的。如果您使用的是沙盒（sandbox）Starling 账户的访问令牌，请设置为 true。
   required: false
   default: false
   type: boolean
 access_token:
-  description: Your personal access token.
+  description: 您的个人访问令牌。
   required: true
   type: string
 balance_types:
-  description: Choose to monitor your cleared or effective balance (or both).
+  description: 选择监控您的已清算余额（cleared balance）或有效余额（effective balance）（或两者）。
   required: false
   type: list
-  default: Both balance types will be monitored.
+  default: 两种余额类型都将被监控。
   keys:
     cleared_balance:
-      description: Excludes outstanding transactions.
+      description: 不包括未完成的交易。
     effective_balance:
-      description: Includes outstanding transactions.
+      description: 包括未完成的交易。
 {% endconfiguration %}

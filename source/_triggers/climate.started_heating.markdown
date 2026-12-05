@@ -1,49 +1,49 @@
 ---
-title: "Thermostat started heating"
+title: "恒温器开始制热"
 trigger: climate.started_heating
 domain: climate
-description: "Triggers when one or more thermostats start heating."
+description: "当一个或多个恒温器开始制热时触发。"
 related_triggers:
   - climate.started_cooling
   - climate.started_drying
   - climate.hvac_mode_changed
 ---
 
-The **Thermostat started heating** trigger fires after a thermostat {% term entity %} begins actively heating. This trigger monitors the `hvac_action` attribute rather than the HVAC mode. A thermostat can be set to **Heat** mode but still be idle if the current temperature already meets the target. The trigger only fires when the thermostat actually starts producing heat.
+**恒温器开始制热**触发器在恒温器{% term entity %}开始主动制热后触发。此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。恒温器可以被设置为**制热**模式，但如果当前温度已达到目标温度，它可能仍处于空闲状态。只有当恒温器真正开始产生热量时，触发器才会触发。
 
-Use this trigger to react to the start of active heating, for example to turn on a fan to distribute warm air or to close window coverings to retain heat.
+使用此触发器可以对主动制热的开始做出反应，例如打开风扇来分配暖空气，或关闭窗帘以保持热量。
 
 {% include triggers/ui_header.md %}
 
-To use **Thermostat started heating** in an automation:
+要在自动化中使用**恒温器开始制热**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your thermostat is in (like your bedroom or living room). You can also select a device, a specific entity, or a label.
-5. From the triggers shown for that target, select **Thermostat started heating**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple thermostats are targeted.
-7. Under **For at least**, set how long the thermostat must stay in the heating state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 选择要监控的对象。在**按目标**下（参见[目标](#targets)），选择恒温器所在的区域（例如卧室或客厅）。你也可以选择设备、特定实体或标签。
+5. 从该目标显示的触发器中，选择**恒温器开始制热**。
+6. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制当目标为多个恒温器时触发器的行为。
+7. 在**至少持续**下，设置恒温器必须保持制热状态多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当目标为多个恒温器时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted thermostat starts heating.
-    - **First**: fires only when the first of a group starts heating.
-    - **All**: fires only after every targeted thermostat is heating.
+    - **每个**（默认）：任何一个目标恒温器开始制热时都会触发。
+    - **第一个**：仅当一组中的第一个开始制热时触发。
+    - **全部**：仅在所有目标恒温器都在制热后才触发。
   required: false
 For at least:
-  description: How long the thermostat must stay in the heating state before the trigger fires. Default is zero (fires immediately).
+  description: 恒温器必须保持制热状态多长时间后触发器才触发。默认为零（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Thermostat started heating** is referred to as `climate.started_heating`. A basic example looks like this:
+在 YAML 中，**恒温器开始制热**写作 `climate.started_heating`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -52,24 +52,24 @@ trigger: |
     entity_id: climate.living_room
 {% endexample %}
 
-This fires every time `climate.living_room` begins actively heating.
+每当 `climate.living_room` 开始主动制热时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple thermostats are targeted, controls when the trigger fires:
+    当目标为多个恒温器时，控制触发器何时触发：
 
-    - `each` (default): fires every time any targeted thermostat starts heating.
-    - `first`: fires only when the first thermostat starts heating.
-    - `all`: fires only after every targeted thermostat is heating.
+    - `each`（默认）：任何一个目标恒温器开始制热时都会触发。
+    - `first`：仅当第一个恒温器开始制热时触发。
+    - `all`：仅在所有目标恒温器都在制热后才触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the thermostat must stay in the heating state before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:00:10` fires only after the thermostat has been heating for 10 seconds, which helps avoid false triggers from brief heating cycles. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    恒温器必须保持制热状态多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在恒温器已制热 10 秒后才触发，这有助于避免短暂制热周期导致的误触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,25 +79,25 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The trigger monitors the `hvac_action` attribute, not the HVAC mode. The climate entity must be actively producing heat, not just set to a heating mode.
-- This trigger fires when `hvac_action` changes to **Heating**.
-- Use this trigger to react to actual heating activity rather than just the device being set to a heating mode.
+- 此触发器监测的是 `hvac_action` 属性，而不是 HVAC 模式。气候实体必须正在主动产生热量，而不仅仅是被设置为制热模式。
+- 当 `hvac_action` 变为**制热中**时，此触发器会触发。
+- 使用此触发器可以对实际的制热活动做出反应，而不仅仅是设备被设置为制热模式。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: close blinds when first thermostat starts heating
+### 自动化：当第一个恒温器开始制热时关闭窗帘
 
-When the first thermostat in the living room area starts heating and continues heating for at least 2 minutes, close all blinds to help retain heat and improve efficiency. The delay prevents the blinds from closing during brief heating cycles, and triggering on the first thermostat avoids multiple blind closures.
+当客厅区域的第一个恒温器开始制热并持续制热至少 2 分钟时，关闭所有窗帘以帮助保持热量并提高效率。延迟可防止窗帘在短暂制热周期内关闭，而以第一个恒温器为触发条件可避免多次关闭窗帘。
 
-- **Trigger**: Thermostat started heating
-  - **Target**: Living room area
-  - **Trigger when**: First
-  - **For at least**: 2 minutes
-- **Action**: Close cover
+- **触发器**：恒温器开始制热
+  - **目标**：客厅区域
+  - **触发条件**：第一个
+  - **至少持续**：2 分钟
+- **动作**：关闭窗帘（cover）
 
 {% details "YAML example for closing blinds when heating starts" %}
 
@@ -119,14 +119,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on fans when all thermostats are heating
+### 自动化：当所有恒温器都在制热时打开风扇
 
-When all thermostats in the bedroom area start heating, turn on ceiling fans on low speed to help distribute the warm air throughout the rooms. Waiting for all thermostats ensures the entire area is being heated before activating air circulation.
+当卧室区域的所有恒温器都开始制热时，以低速打开吊扇，帮助将暖空气分配到整个房间。等待所有恒温器制热可确保整个区域都在被加热后再启动空气循环。
 
-- **Trigger**: Thermostat started heating
-  - **Target**: Bedroom area
-  - **Trigger when**: All
-- **Action**: Turn on fan
+- **触发器**：恒温器开始制热
+  - **目标**：卧室区域
+  - **触发条件**：全部
+- **动作**：打开风扇
 
 {% details "YAML example for running fans when all thermostats heat" %}
 

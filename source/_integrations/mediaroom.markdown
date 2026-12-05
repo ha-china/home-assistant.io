@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Mediaroom Set-Top Boxes into Home Assistant.
+description: 将 Mediaroom 机顶盒集成到 Home Assistant 的说明。
 ha_release: 0.63
 ha_domain: mediaroom
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Mediaroom** {% term integration %} allows you to control a [Mediaroom](https://en.wikipedia.org/wiki/Ericsson_Mediaroom) Set-Top Box (STB) from Home Assistant.
+**Mediaroom** {% term integration %} 集成允许您从 Home Assistant 控制 [Mediaroom](https://en.wikipedia.org/wiki/Ericsson_Mediaroom) 机顶盒（STB）。
 
-To add a Mediaroom STB to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Mediaroom 机顶盒添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -20,38 +20,38 @@ media_player:
 
 {% configuration %}
   host:
-    description: The hostname or IP address of the device.
+    description: 设备的主机名或 IP 地址。
     required: false
     type: string
-    default: Tries to discovery your device.
+    default: 尝试自动发现您的设备。
   name:
-    description: The name of the device used in the frontend.
+    description: 在前端中显示的设备名称。
     required: false
     type: string
     default: Mediaroom STB
   optimistic:
-    description: In case the integration cannot determine the status of the box, consider the box always ON.
+    description: 如果集成无法确定机顶盒的状态，则视为机顶盒始终开启。
     required: false
     type: boolean
     default: false
 {% endconfiguration %}
 
-Notice that all parameters are optional, and discovery should configure everything for you.
+请注意，所有参数都是可选的，自动发现应该会为您完成所有配置。
 
-#### Using the Mediaroom integration
+#### 使用 Mediaroom 集成
 
-The integration has been developed for Portuguese TV operators currently using the Mediaroom platform, but should also work in other deployments in which the STB can be controlled remotely through a socket on port 8082.
+该集成是为目前使用 Mediaroom 平台的葡萄牙电视运营商开发的，但也应该适用于其他可以通过 8082 端口上的套接字远程控制机顶盒的部署环境。
 
-In most cases (single STB) you just need to set up the *platform* and discovery will do the rest.
+在大多数情况下（单个机顶盒），您只需设置 *platform*，自动发现会完成其余工作。
 
-If the STB is on the same network segment as Home Assistant, it can determine whether the device is turned on or off. Without this, the integration will fail to determine the Set-top box status, and you are required to add the *optimistic* configuration variable.
+如果机顶盒与 Home Assistant 处于同一网段，它可以确定设备是开启还是关闭状态。否则，集成将无法确定机顶盒的状态，您需要添加 *optimistic* 配置变量。
 
-## Examples
+## 示例
 
 
-### Example scripts
+### 脚本示例
 
-The `play_media` function can be used in scripts to change channels:
+`play_media` 函数可以在脚本中用于切换频道：
 
 ```yaml
 # Example play_media script to change channel
@@ -66,7 +66,7 @@ change_channel:
         media_content_type: "channel"
 ```
 
-The `play_media` function can also be used to trigger actions on the set-up-box such opening the videoclub:
+`play_media` 函数还可以用于在机顶盒上触发操作，例如打开视频俱乐部：
 
 ```yaml
 # Example play_media script to trigger an action
@@ -81,9 +81,9 @@ press_button:
         media_content_type: "mediaroom"
 ```
 
-Check [here](https://github.com/dgomes/pymediaroom) for the list of possible media_content_id's
+请查看[这里](https://github.com/dgomes/pymediaroom)了解可能的 media_content_id 列表。
 
-### Example configuration with 2 STB
+### 包含 2 个机顶盒的配置示例
 
 ```yaml
 # Example configuration.yaml entry for 2 STB

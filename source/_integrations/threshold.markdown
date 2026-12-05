@@ -1,33 +1,31 @@
 ---
-description: Instructions on how to integrate threshold binary sensors into Home Assistant.
+description: 将阈值二进制传感器集成到 Home Assistant 的说明。
 ha_release: 0.34
 ha_domain: threshold
 ---
 
-The **Threshold** {% term integration %} observes the state of another sensor. If the value is below or higher than the given threshold, then the state of the threshold sensor is changed. It also supports a range if both the upper and lower limits are given.
+**Threshold** {% term integration %}（集成）会观察另一个传感器的状态。如果数值低于或高于给定的阈值，阈值传感器的状态就会改变。如果同时给出了上限和下限，它还支持一个范围。
 
-If the sensor is configured with no hysteresis and the sensor value is equal to the threshold, the sensor is turned off since it is not upper or lower with respect to the threshold.
+如果传感器配置为没有滞后（hysteresis），并且传感器数值等于阈值，则传感器会被关闭，因为相对于阈值它既不高于也不低于。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have. You can change it again later.
+  description: 传感器应使用的名称。之后可以再次更改。
 Input sensor:
-  description: The entity providing numeric readings to apply the threshold on.
+  description: 提供数值读数以应用阈值的实体。
 Hysteresis:
-  description: The distance the observed value must be from the threshold before the state is changed.
+  description: 观察到的数值必须与阈值相距的距离，状态才会改变。
 Lower limit:
-  description: The lower threshold which the observed value is compared against.
+  description: 观察到的数值所比较的下限阈值。
 Upper limit:
-  description: The upper threshold which the observed value is compared against.
+  description: 观察到的数值所比较的上限阈值。
 {% endconfiguration_basic %}
 
 ## YAML configuration
 
-Alternatively, this integration can be configured and set up manually via YAML
-instead. To enable the Integration sensor in your installation, add the
-following to your {% term "`configuration.yaml`" %} file:
+或者，也可以通过 YAML 手动配置和设置此集成。要在你的安装中启用 Integration 传感器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -39,56 +37,56 @@ binary_sensor:
 
 {% configuration %}
 entity_id:
-  description: "The entity to monitor. Only [sensors](/integrations/sensor/) are supported."
+  description: "要监控的实体。仅支持[传感器](/integrations/sensor/)。"
   required: true
   type: string
 device_class:
-  description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 lower:
-  description: The lower threshold which the observed value is compared against.
+  description: 观察到的数值所比较的下限阈值。
   required: false
   type: float
 upper:
-  description: The upper threshold which the observed value is compared against.
+  description: 观察到的数值所比较的上限阈值。
   required: false
   type: float
 hysteresis:
-  description: The distance the observed value must be from the threshold before the state is changed.
+  description: 观察到的数值必须与阈值相距的距离，状态才会改变。
   required: false
   type: float
   default: 0.0
 name:
-  description:  Name of the sensor to use in the frontend.
+  description:  在前端使用的传感器名称。
   required: false
   type: string
   default: Threshold
 {% endconfiguration %}
 
-## Matrix of state change behavior
+## 状态变化行为矩阵
 
-### Sensor value rising
+### 传感器数值上升
 
-| Set           | Turns on when           | Turns off when          |
+| 设置          | 打开条件                | 关闭条件                |
 | ------------- | ----------------------- | ----------------------- |
-| only upper    | sensor > (upper + hyst) | never                   |
-| only lower    | never                   | sensor > (lower + hyst) |
-| upper & lower | sensor > (lower + hyst) | sensor > (upper + hyst) |
+| 仅上限        | sensor > (upper + hyst) | 从不                    |
+| 仅下限        | 从不                    | sensor > (lower + hyst) |
+| 上限和下限    | sensor > (lower + hyst) | sensor > (upper + hyst) |
 
-### Sensor value falling
+### 传感器数值下降
 
-| Set           | Turns on when           | Turns off when          |
+| 设置          | 打开条件                | 关闭条件                |
 | ------------- | ----------------------- | ----------------------- |
-| only upper    | never                   | sensor < (upper - hyst) |
-| only lower    | sensor < (lower - hyst) | never                   |
-| upper & lower | sensor < (upper - hyst) | sensor < (lower - hyst) |
+| 仅上限        | 从不                    | sensor < (upper - hyst) |
+| 仅下限        | sensor < (lower - hyst) | 从不                    |
+| 上限和下限    | sensor < (upper - hyst) | sensor < (lower - hyst) |
 
-## Examples
+## 示例
 
-### Is the temperature rising or falling
+### 温度是上升还是下降
 
-The hysteresis parameter can be used in this use-case to avoid frequent state changes around the maximum or the minimum of a temperature curve. We also have to use the [derivative sensor](/integrations/derivative/) for this use-case:
+在此用例中，可以使用滞后参数来避免温度曲线在最大值或最小值附近频繁的状态变化。在此用例中我们还需要使用[导数传感器](/integrations/derivative/)：
 
 ```yaml
 sensor:  

@@ -1,41 +1,41 @@
 ---
-title: "Remote is on"
+title: "遥控器已开启"
 condition: remote.is_on
 domain: remote
-description: "Tests if one or more remotes are on."
+description: "测试一个或多个遥控器是否已开启。"
 related_conditions:
   - remote.is_off
 ---
 
-The **Remote is on** condition passes when a remote {% term entity %} is currently on. Use it to gate an automation so it only runs when a specific remote (or every targeted remote) is already active.
+当遥控器（remote）{% term entity %} 当前处于开启状态时，**遥控器已开启**条件通过。使用它可以限制自动化，使其仅在特定遥控器（或所有目标遥控器）已经处于活动状态时才运行。
 
-When you target more than one remote, the condition's **behavior** option controls how the check combines results. You can require any targeted remote to be on, or demand that all of them are.
+当您指定多个遥控器时，该条件的**行为**选项控制检查结果如何组合。您可以要求任意一个目标遥控器处于开启状态，也可以要求所有遥控器都处于开启状态。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the remote you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Remote is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the remote must have been on.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择您要检查的内容。在**按目标**下（参见[目标](#targets)），选择您要检查的遥控器。您也可以选择区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择**遥控器已开启**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
+7. 在**至少持续**下，设置遥控器必须已开启多长时间。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple remotes are targeted, controls how results combine. Pick **Any** to pass if at least one targeted remote is on, or **All** to pass only when every targeted remote is on.
+  description: 当指定了多个遥控器时，控制结果如何组合。选择**任意**表示只要至少一个目标遥控器开启即通过，或选择**全部**表示只有所有目标遥控器都开启才通过。
 For at least:
-  description: How long the remote must have been on for the condition to pass. Default is zero (no minimum duration).
+  description: 条件通过前遥控器必须已开启的时长。默认为零（无最短时长要求）。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `remote.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `remote.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,20 +44,20 @@ condition: |
     entity_id: remote.living_room
 {% endexample %}
 
-This passes when the living room remote is currently on.
+当客厅遥控器当前处于开启状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple remotes are targeted, controls how results combine. Accepts `all` or `any`.
+    当指定了多个遥控器时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: |
-    How long the remote must have been on for the condition to pass. Accepts a duration string in `HH:MM:SS` format. For example, `00:05:00` requires the remote to have been on for at least five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前遥控器必须已开启的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求遥控器已开启至少五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,26 +67,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="remotes" %}
-- To gate an automation on a remote being off instead, use [Remote is off](/conditions/remote.is_off/).
-- Pair with the [Remote turned on](/triggers/remote.turned_on/) trigger to react only when a transition to on happens.
+- 若要改为在遥控器关闭时限制自动化，请使用[遥控器已关闭](/conditions/remote.is_off/)。
+- 与[遥控器已开启](/triggers/remote.turned_on/)触发器配合使用，仅在发生开启状态转换时作出反应。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: only send a media command when the living room remote is on
+### 自动化：仅在客厅遥控器开启时发送媒体命令
 
-When you press a button on a dashboard, only forward a media command if the living room remote is currently on so the command does not get lost.
+当您按下仪表盘上的按钮时，仅在客厅遥控器当前处于开启状态时才转发媒体命令，以免命令丢失。
 
-- **Trigger**: State changed: Dashboard button pressed
-- **Condition**: Remote is on
-  - **Target**: Living room remote
-- **Action**: Send remote command
+- **触发器**：状态已更改：仪表盘按钮被按下
+- **条件**：遥控器已开启
+  - **目标**：客厅遥控器
+- **动作**：发送遥控器命令
 
-{% details "YAML example for a guarded media command" %}
+{% details "受保护的媒体命令的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -108,19 +108,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: warn at bedtime if a remote is still on
+### 自动化：就寝时如果遥控器仍开启则发出警告
 
-At bedtime, send a phone notification if any remote in the house has been on for at least 10 minutes.
+就寝时，如果家中任何遥控器已开启至少 10 分钟，则发送手机通知。
 
-- **Trigger**: Time: 23:00
-- **Condition**: Remote is on
-  - **Target**: All remotes (by label)
-  - **Condition passes if**: Any
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：23:00
+- **条件**：遥控器已开启
+  - **目标**：所有遥控器（按标签）
+  - **条件通过条件**：任意
+  - **至少持续**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a bedtime remote reminder" %}
+{% details "就寝遥控器提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

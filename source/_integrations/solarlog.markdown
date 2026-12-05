@@ -1,108 +1,108 @@
 ---
-description: Instructions on how to integrate Solar-Log sensors within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Solar-Log 传感器的说明。
 ha_release: 0.101
 ha_domain: solarlog
 ---
 
-The **Solar-Log** {% term integration %} uses the open JSON interface on [Solar-Log PV monitoring systems](https://www.solar-log.com/) to get details from your Solar-Log device and integrate these into your Home Assistant installation. With the integration you may monitor the solar power production and power consumption as tracked with your Solar-Log device.
+**Solar-Log** {% term integration %} 集成使用 [Solar-Log 光伏监控系统](https://www.solar-log.com/) 上的开放 JSON 接口，从您的 Solar-Log 设备获取详细信息，并将其集成到您的 Home Assistant 安装中。通过该集成，您可以监控 Solar-Log 设备所记录的太阳能发电量和用电量。
 
-## Supported devices
+## 支持的设备
 
-The integration should work with all Solar-Log devices with [firmware 3.x](#known-limitations).
+该集成应适用于所有运行 [3.x 固件](#known-limitations) 的 Solar-Log 设备。
 
-## Prerequisites
+## 前提条件
 
-Before you can use the integration, you either need the password of the Solar-Log user or you must activate the open JSON interface on your Solar-Log device. 
-- To activate the JSON interface on your Solar-Log device, on the device, go to the Configuration | System | Access control menu.
-- When activating the interface, a red warning triangle with security information and risks is displayed. For security reasons, it is recommended to activate password protection and use the integration with the respective password.
+在使用该集成之前，您需要 Solar-Log 用户的密码，或者必须在您的 Solar-Log 设备上启用开放 JSON 接口。
+- 要在 Solar-Log 设备上启用 JSON 接口，请在设备上进入 Configuration | System | Access control 菜单。
+- 启用该接口时，会显示一个带有安全信息和风险的红色警告三角形。出于安全原因，建议启用密码保护，并使用相应密码配合该集成。
 
-The `solarlog` integration uses the default host address "http://solar-log" if you don't specify a host. If your device isn't accessible on this address, use its IP Address instead.
+如果您未指定主机地址，`solarlog` 集成将使用默认主机地址 "http://solar-log"。如果您的设备无法通过该地址访问，请改用其 IP 地址。
 
 {% important %}
-If password protection for the general user is deactivated, the open JSON interface is activated by default. For security reasons, it is recommended to activate the user's password.
-The open JSON interface only exposes a limited amount of data. Even if the open JSON interface has been activated, without the user's password, only limited data is available in the integration [see available sensors](#sensors). For [full functionality](#additional-data), you either need the user's password or the user password should be deactivated (not recommended).
+如果普通用户的密码保护已停用，则开放 JSON 接口默认处于启用状态。出于安全原因，建议启用用户密码。
+开放 JSON 接口仅暴露有限的数据。即使开放 JSON 接口已启用，在没有用户密码的情况下，集成中也只能获取有限的数据 [参见可用传感器](#sensors)。要获得 [完整功能](#additional-data)，您需要用户密码，或者应停用用户密码（不推荐）。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
-To set up the integration you need the following information:
+要设置该集成，您需要以下信息：
 
 {% configuration_basic %}
 Name:
-  description: "The name for your Solar-Log device in Home Assistant. This will also be uses as prefix for the entity names."
+  description: "您的 Solar-Log 设备在 Home Assistant 中的名称。这也将用作实体名称的前缀。"
 Host:
-  description: "The URL or IP address of your Solar-Log."
+  description: "您的 Solar-Log 的 URL 或 IP 地址。"
 User password available:
-  description: "Check the box, if you have the password for the Solar-Log user to securely access [all data](#additional-data)."
+  description: "如果您拥有 Solar-Log 用户的密码以安全访问 [所有数据](#additional-data)，请勾选此复选框。"
 Password:
-  description: "Password for the Solar-Log user. Will only be asked for in a second step, if in the first step the checkbox has been selected."
+  description: "Solar-Log 用户的密码。只有在第一步中勾选了复选框时，才会在第二步中要求输入。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration has no additional configuration options.
+该集成没有额外的配置选项。
 
-## Supported functionality
-### Sensors
+## 支持的功能
+### 传感器
 
-The following sensors are available via the open JSON interface:
+通过开放 JSON 接口可以使用以下传感器：
 
-| name                  | Unit   | Description   |
+| name                  | 单位   | 描述   |
 |-----------------------|--------|:-------------------------------------------|
-| last_update           |        | Time of latest data update.                |
-| power_ac              | W      | Total output PAC from all of the inverters and meters in inverter mode. |
-| power_dc              | W      | Total output PAC from all of the inverters. |
-| voltage_ac            | V      | Average voltage AC from the inverter. |
-| voltage_dc            | V      | Average voltage DC from the inverter |
-| yield_day             | kWh    | Total yield for the day from all of the inverters |
-| yield_yesterday       | kWh    | Total yield for the previous day from all of the inverters. |
-| yield_month           | kWh    | Total yield for the month from all of the inverters. |
-| yield_year            | kWh    | Total yield for the year from all of the inverters. |
-| yield_total           | kWh    | Total yield from all of the inverters. |
-| consumption_ac        | kWh    | Current total consumption AC from all of the consumption meters. |
-| consumption_day       | kWh    | Total consumption for the day from all of the consumption meters. |
-| consumption_yesterday | kWh    | Total consumption for the previous day from all of the consumption meters. |
-| consumption_month     | kWh    | Total consumption for the month from all of the consumption meters. |
-| consumption_year      | kWh    | Total consumption for the year from all of the consumption meters. |
-| consumption_total     | kWh    | Accumulated total consumption from all consumption meters. |
-| installed_peak_power  | W      | Installed solar peak power. |
-| alternator_loss       | W      | Altenator loss (equals to power_dc - power_ac) |
-| capacity              | %      | Capacity (equals to power_dc / total power) |
-| efficiency            | %      | Efficiency (equals to power_ac / power_dc) |
-| power_available       | W      | Available power (equals to power_ac - consumption_ac) | 
-| usage                 | %      | Usage (equals to consumption_ac / power_ac) |
+| last_update           |        | 最近一次数据更新的时间。                |
+| power_ac              | W      | 所有逆变器和处于逆变器模式的电表的总输出 PAC。 |
+| power_dc              | W      | 所有逆变器的总输出 PAC。 |
+| voltage_ac            | V      | 逆变器的平均交流电压。 |
+| voltage_dc            | V      | 逆变器的平均直流电压 |
+| yield_day             | kWh    | 当天所有逆变器的总发电量 |
+| yield_yesterday       | kWh    | 前一天所有逆变器的总发电量。 |
+| yield_month           | kWh    | 本月所有逆变器的总发电量。 |
+| yield_year            | kWh    | 今年所有逆变器的总发电量。 |
+| yield_total           | kWh    | 所有逆变器的累计总发电量。 |
+| consumption_ac        | kWh    | 所有用电电表的当前总交流用电量。 |
+| consumption_day       | kWh    | 当天所有用电电表的总用电量。 |
+| consumption_yesterday | kWh    | 前一天所有用电电表的总用电量。 |
+| consumption_month     | kWh    | 本月所有用电电表的总用电量。 |
+| consumption_year      | kWh    | 今年所有用电电表的总用电量。 |
+| consumption_total     | kWh    | 所有用电电表的累计总用电量。 |
+| installed_peak_power  | W      | 已安装的太阳能峰值功率。 |
+| alternator_loss       | W      | 交流转换损耗（等于 power_dc - power_ac） |
+| capacity              | %      | 容量（等于 power_dc / 总功率） |
+| efficiency            | %      | 效率（等于 power_ac / power_dc） |
+| power_available       | W      | 可用功率（等于 power_ac - consumption_ac） | 
+| usage                 | %      | 使用率（等于 consumption_ac / power_ac） |
 
 {% note %}
-The solarlog integration is using the solarlog_cli pypi package to get the data from your Solar-Log device. The last five sensors are not reported by your Solar-Log device directly, but are computed by the library.
+solarlog 集成使用 solarlog_cli pypi 包从您的 Solar-Log 设备获取数据。最后五个传感器并非由您的 Solar-Log 设备直接报告，而是由该库计算得出。
 {% endnote %}
 
-### Additional data
+### 附加数据
 
 {% important %}
-The additional data is only accessible if the user's password is available (or password protection is deactivated). Obviously, deactivating password protection is a security risk and should only be done in specific circumstances. In any event, you do this at your own risk.
+只有在拥有用户密码（或密码保护已停用）的情况下才能访问附加数据。显然，停用密码保护存在安全风险，只应在特定情况下进行。无论如何，您需自行承担风险。
 {% endimportant %}
 
-The following additional sensor becomes available:
+以下附加传感器将变为可用：
 
-| Name                  | Unit   | Description   |
+| Name                  | 单位   | 描述   |
 |-----------------------|--------|:-------------------------------------------|
-| charge_level          | %      | Current charge level of battery.*          |
-| charging_power        | W      | Current power charging battery.*           |
-| discharging_power     | W      | Current power discharging battery.*        |
-| self_consumption_year | kWh    | Annual self-consumed solar power.          |
+| charge_level          | %      | 电池的当前充电电量。*          |
+| charging_power        | W      | 当前为电池充电的功率。*        |
+| discharging_power     | W      | 当前电池放电的功率。*        |
+| self_consumption_year | kWh    | 年度自用太阳能电量。          |
 
-*Only available, if battery connected to solarlog.
+*仅在电池连接到 solarlog 时可用。
 
-In addition, information from devices connected to the Solar-Log device becomes available. The following additional sensors become available (all values are per inverter/device):
+此外，连接到 Solar-Log 设备的设备信息也将变为可用。以下附加传感器将变为可用（所有值均针对每个逆变器/设备）：
 
-| Name                  | Unit   | Description   |
+| Name                  | 单位   | 描述   |
 |-----------------------|--------|:-------------------------------------------|
-| current_power         | W      | Current power provided/used by the device. |
-| consumption_year      | kWh    | Total energy provided/used by the device.  |
+| current_power         | W      | 设备当前提供/使用的功率。 |
+| consumption_year      | kWh    | 设备提供/使用的总能量。  |
 
-### Additional template sensor
+### 附加模板传感器
 
-In case you would like to get additional calculated sensors such as the amount of excess solar power available or the energy returned to the grid, you can use the [template platform](/integrations/template/).
+如果您想获得额外的计算传感器，例如可用的太阳能剩余电量或回馈到电网的电量，可以使用 [template 平台](/integrations/template/)。
 
 ```yaml
 # Example configuration.yaml entry for sensor template platform
@@ -112,21 +112,21 @@ template:
       state: "{{ states('sensor.solarlog_consumption_year') | float(0) - states('sensor.self_consumption_year') | float(0) }}"
 ```
 
-## Data updates
+## 数据更新
 
-The integration fetches data from the device every minute.
+该集成每分钟从设备获取一次数据。
 
-## Actions
+## 动作
 
-The integration provides no additional actions.
+该集成不提供额外的动作。
 
-## Known limitations
+## 已知限制
 
-The integration only provides the (limited) data exposed by means of the JSON interface. This also entails that the values for the self-consumption are rounded to full kWh.
-Firmware versions below 3.x are not supported, as they do not expose the JSON interface. Please contact the Solar-Log support if you need assistance with updating the firmware of your Solar-Log device.
+该集成仅提供通过 JSON 接口暴露的（有限的）数据。这也意味着自用电量的数值会四舍五入到整 kWh。
+不支持低于 3.x 的固件版本，因为它们不提供 JSON 接口。如果您在更新 Solar-Log 设备固件时需要帮助，请联系 Solar-Log 支持。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+按照以下步骤可以移除此集成：
 
 {% include integrations/remove_device_service.md %}

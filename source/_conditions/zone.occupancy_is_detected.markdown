@@ -1,41 +1,41 @@
 ---
-title: "Zone occupancy is detected"
+title: "检测到地理区域有人"
 condition: zone.occupancy_is_detected
 domain: zone
-description: "Tests if one or more zones are occupied."
+description: "测试一个或多个地理区域是否有人。"
 related_conditions:
   - zone.occupancy_is_not_detected
   - zone.in_zone
 ---
 
-The **Zone occupancy is detected** condition passes when the selected zone is occupied. Use it to make an automation continue only if at least one person is in a zone.
+当所选地理区域有人时，**检测到地理区域有人**条件通过。使用它可以让自动化仅在某地理区域内至少有一个人时才继续执行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Zone occupancy is detected**.
-5. Under **Zone**, select the zone to check.
-6. Under **For at least**, you can set how long the zone must have been occupied before the condition passes. Leave it at zero for the condition to pass immediately.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **检测到地理区域有人**。
+5. 在 **地理区域** 下，选择要检查的地理区域。
+6. 在 **至少持续** 下，你可以设置该地理区域必须已有人多长时间条件才通过。保持为零则条件立即通过。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
 For at least:
-  description: How long the zone must have been occupied before the condition passes. The default is zero, which passes immediately.
+  description: 该地理区域必须已有人多长时间条件才通过。默认为零，即立即通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `zone.occupancy_is_detected`. A basic example looks like this:
+在 YAML 中，此条件写作 `zone.occupancy_is_detected`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,46 +44,46 @@ condition: |
     zone: zone.home
 {% endexample %}
 
-This passes when `zone.home` is occupied.
+当 `zone.home` 有人时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
   type: string
 for:
-  description: How long the zone must have been occupied before the condition passes. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 该地理区域必须已有人多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A zone is occupied when its state is a number of `1` or higher.
-- If the zone state is `unknown` or `unavailable`, the condition does not pass.
-- To check the opposite state, use [Zone occupancy is not detected](/conditions/zone.occupancy_is_not_detected/).
+- 当地理区域的状态为数字 `1` 或更高时，表示该区域有人。
+- 如果地理区域状态为 `unknown` 或 `unavailable`，条件不通过。
+- 要检查相反的状态，请使用[未检测到地理区域有人](/conditions/zone.occupancy_is_not_detected/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the entry light only if someone is home
+### 自动化：仅当有人在家时打开入口灯
 
-When the front door contact sensor turns on after sunset, this automation turns on the entry light only if the home zone is occupied.
+当日落之后前门门磁传感器打开时，此自动化仅在家地理区域有人时才打开入口灯。
 
-- **Trigger**: State changed
-  - **Target**: Front door contact sensor (`binary_sensor.front_door`)
-  - **To**: On
-- **Condition**: Zone occupancy is detected
-  - **Zone**: Home (`zone.home`)
-- **Condition**: Sun is set
-- **Action**: Turn on light
-  - **Target**: Entry light (`light.entry`)
+- **触发器**：状态改变
+  - **目标**：前门门磁传感器（`binary_sensor.front_door`）
+  - **到**：On
+- **条件**：检测到地理区域有人
+  - **地理区域**：Home（`zone.home`）
+- **条件**：太阳已落山
+- **动作**：打开灯
+  - **目标**：入口灯（`light.entry`）
 
-{% details "YAML example for turning on the entry light only if someone is home" %}
+{% details "仅当有人在家时打开入口灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,18 +105,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a message if the office is occupied after hours
+### 自动化：下班后如果办公室有人则发送消息
 
-At 18:00, this automation sends a notification if the office zone is occupied.
+在 18:00，如果办公室地理区域有人，此自动化会发送通知。
 
-- **Trigger**: Time
-  - **At time**: `18:00`
-- **Condition**: Zone occupancy is detected
-  - **Zone**: Office (`zone.office`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **在时间**：`18:00`
+- **条件**：检测到地理区域有人
+  - **地理区域**：Office（`zone.office`）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for an after-hours office occupancy notification" %}
+{% details "下班后办公室有人通知的 YAML 示例" %}
 
 {% example %}
 automation: |

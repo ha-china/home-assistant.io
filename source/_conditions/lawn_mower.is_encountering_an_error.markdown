@@ -1,38 +1,38 @@
 ---
-title: "Lawn mower is encountering an error"
+title: "割草机遇到错误"
 condition: lawn_mower.is_encountering_an_error
 domain: lawn_mower
-description: "Tests if one or more lawn mowers are encountering an error."
+description: "测试一个或多个割草机是否遇到错误。"
 ---
 
-The **Lawn mower is encountering an error** condition passes when one or more targeted mowers are currently in an error state.
-Use it when you want an automation to continue only while the problem is still active, like when you send repeated reminders or keep a warning light on.
+当一台或多台目标割草机当前处于错误状态时，**割草机遇到错误**条件通过。
+当你希望自动化仅在问题仍然存在时才继续运行时，请使用它，例如在你发送重复提醒或保持警示灯亮起时。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Lawn mower is encountering an error**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area where your mower is used. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the mower must stay in the error state before the condition passes. Leave it at zero to check the current state only.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **如果** 部分中，选择 **添加条件**。
+4. 在搜索框中，搜索并选择 **割草机遇到错误**。
+5. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择你的割草机所在区域。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过如果** 下（参见[多个目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置割草机在条件通过之前必须保持在错误状态的时间。将其保留为零以仅检查当前状态。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple lawn mowers are targeted, controls how results combine. Pick **Any** to pass if at least one targeted mower is in an error state, or **All** to pass only when every targeted mower is in an error state.
+  description: 当以多台割草机为目标时，控制结果如何合并。选择 **任意** 以在至少一台目标割草机处于错误状态时通过，或选择 **全部** 以仅在每台目标割草机都处于错误状态时通过。
 For at least:
-  description: How long the mower must stay in the error state before the condition passes. Leave it at zero to check the current state only.
+  description: 割草机在条件通过之前必须保持在错误状态的时间。将其保留为零以仅检查当前状态。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `lawn_mower.is_encountering_an_error`. A basic example looks like this:
+在 YAML 中，将此条件称为 `lawn_mower.is_encountering_an_error`。一个基本示例如下所示：
 
 {% example %}
 condition: |
@@ -41,22 +41,22 @@ condition: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This passes when `lawn_mower.backyard` is currently in the error state.
+当 `lawn_mower.backyard` 当前处于错误状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple lawn mowers are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当以多台割草机为目标时，控制结果如何合并。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the mower must stay in the error state before the condition
-    passes. Accepts a duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    割草机在条件通过之前必须保持在错误状态的时间。
+    接受诸如 `00:05:00` 的时长，表示五分钟。有关所有接受的格式列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,27 +66,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- Use **For at least** if you want to avoid acting on a short error that clears by itself.
+- 如果你想避免对自行清除的短暂错误采取行动，请使用 **至少持续**。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: Send a reminder every 15 minutes while the error remains
+### 自动化：在错误持续期间每 15 分钟发送一次提醒
 
-If the mower is still stuck after the first alert, send a follow-up reminder so the problem does not get forgotten.
+如果割草机在首次警报后仍然卡住，请发送后续提醒，以免问题被遗忘。
 
-- **Trigger**: Time pattern: Every 15 minutes
-- **Condition**: Lawn mower is encountering an error
-  - **Target**: Backyard mower
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每 15 分钟
+- **条件**：割草机遇到错误
+  - **目标**：后院割草机
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for repeated error reminders" %}
+{% details "重复错误提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -112,18 +112,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Keep the porch light on while the error is active
+### 自动化：在错误处于活动状态时保持门廊灯亮起
 
-If you are checking the mower after dark, this automation keeps the porch light on while the mower is still reporting a problem.
+如果你在天黑后检查割草机，此自动化会在割草机仍在报告问题时保持门廊灯亮起。
 
-- **Trigger**: Time pattern: Every 10 minutes
-- **Condition**: Lawn mower is encountering an error
-  - **Target**: Backyard mower
-  - **For at least**: 00:00:30
-- **Condition**: Sun is set
-- **Action**: Turn on light
+- **触发器**：时间模式：每 10 分钟
+- **条件**：割草机遇到错误
+  - **目标**：后院割草机
+  - **至少持续**：00:00:30
+- **条件**：太阳已落山
+- **动作**：打开灯
 
-{% details "YAML example for keeping the porch light on" %}
+{% details "保持门廊灯亮起的 YAML 示例" %}
 
 {% example %}
 automation: |

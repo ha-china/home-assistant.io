@@ -1,48 +1,48 @@
 ---
-title: "Add to-do list item"
+title: "添加待办列表项"
 action: todo.add_item
 domain: todo
-description: "Adds a new item to a to-do list."
+description: "向待办列表添加一个新项目。"
 related_actions:
   - todo.get_items
   - todo.update_item
   - todo.remove_item
 ---
 
-Use this action to add a new item to a to-do list, for example to add something to your shopping list from an automation.
+使用此动作向待办列表添加一个新项目，例如通过自动化将某项内容添加到您的购物清单中。
 
 {% include actions/ui_header.md %}
 
-To add a to-do list item from an automation or a script:
+要通过自动化或脚本添加待办列表项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the to-do list you want to add to.
-6. From the actions shown for that target, select **Add to-do list item**.
-7. Set the **Item name** and any other options you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要添加到的待办列表。
+6. 在该目标显示的动作中，选择 **Add to-do list item**。
+7. 设置 **Item name** 以及您想要的任何其他选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Item name:
-  description: The name of the to-do item.
+  description: 待办项目的名称。
 Due date:
-  description: The date the item is expected to be completed. Only available on to-do lists that support due dates.
+  description: 预期完成该项目的日期。仅适用于支持截止日期的待办列表。
   required: false
 Due date and time:
-  description: The date and time the item is expected to be completed. Only available on to-do lists that support due dates and times.
+  description: 预期完成该项目的日期和时间。仅适用于支持截止日期和时间的待办列表。
   required: false
 Description:
-  description: A longer description of the item than the name provides. Only available on to-do lists that support descriptions.
+  description: 比名称更详细的项目描述。仅适用于支持描述的待办列表。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `todo.add_item`. A basic example looks like this:
+在 YAML 中，此动作引用为 `todo.add_item`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,49 +55,49 @@ action: |
     description: "Collect all the documents and submit the final return."
 {% endexample %}
 
-This adds an item with a due date and a description to `todo.personal_tasks`.
+这会向 `todo.personal_tasks` 添加一个带有截止日期和描述的项目。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 item:
-  description: The name of the to-do item.
+  description: 待办项目的名称。
   required: true
   type: string
 due_date:
-  description: The date the item is expected to be completed, such as 2024-04-10. Only on to-do lists that support due dates.
+  description: 预期完成该项目的日期，例如 2024-04-10。仅适用于支持截止日期的待办列表。
   required: false
   type: string
 due_datetime:
-  description: The date and time the item is expected to be completed, such as 2024-04-10 23:00:00. Only on to-do lists that support due dates and times.
+  description: 预期完成该项目的日期和时间，例如 2024-04-10 23:00:00。仅适用于支持截止日期和时间的待办列表。
   required: false
   type: string
 description:
-  description: A longer description of the item than the name provides. Only on to-do lists that support descriptions.
+  description: 比名称更详细的项目描述。仅适用于支持描述的待办列表。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 温馨提示
 
-- You can set either a due date or a due date and time, but not both.
+- 您可以设置截止日期或截止日期和时间，但不能同时设置两者。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: add a reminder to your list when you leave work
+### 自动化：离开公司时向您的列表添加提醒
 
-When you leave work, add a reminder to pick up groceries to your shopping list.
+当您离开公司时，向您的购物清单添加一个购买食品杂货的提醒。
 
-- **Trigger**: Zone left
-  - **Target**: Me
-  - **Zone**: Work
-- **Action**: Add to-do list item
-  - **Target**: Shopping list
-  - **Item name**: Pick up groceries
+- **触发器**：离开地理位�置区域（Zone left）
+  - **目标**：我
+  - **地理位置区域**：公司
+- **动作**：添加待办列表项
+  - **目标**：购物清单
+  - **项目名称**：购买食品杂货
 
 {% details "Show example YAML" %}
 

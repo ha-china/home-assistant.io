@@ -1,7 +1,7 @@
 ---
-title: "Filter items by test: select"
+title: "按测试筛选条目：select"
 function_name: "select"
-description: "Filters a list, keeping only items that pass a given test."
+description: "筛选列表，仅保留通过给定测试的条目。"
 available_as:
   - filter
 category: collection
@@ -15,9 +15,9 @@ related_functions:
   - map
 ---
 
-The `select` filter iterates over a list and keeps only the items that pass a given test. Each item is tested individually, and only those for which the test returns true are included in the result.
+`select` 过滤器遍历一个列表，仅保留通过给定测试的条目。每个条目都会被单独测试，只有测试返回 true 的条目才会包含在结果中。
 
-This is one of the most powerful filters for working with lists of values in Home Assistant templates. You can use it to filter numeric values (keep only those above a threshold), filter strings (keep only those matching a pattern), or apply any of the built-in tests. It works on the items themselves; to filter by an attribute of each item, use [`selectattr`](/template-functions/selectattr/) instead. The `select` filter is commonly combined with [`map`](/template-functions/map/) to first extract values, then filter them.
+这是在 Home Assistant 模板中处理值列表时最强大的过滤器之一。你可以用它来筛选数值（仅保留高于某个阈值的值）、筛选字符串（仅保留匹配某个模式的字符串），或应用任何内置测试。它作用于条目本身；若要按每个条目的属性进行筛选，请改用 [`selectattr`](/template-functions/selectattr/)。`select` 过滤器通常与 [`map`](/template-functions/map/) 结合使用，先提取值，再进行筛选。
 
 {% include template_functions/usage.md %}
 
@@ -36,26 +36,26 @@ select(
 ) -> iterable
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The list of items to filter.
+    要筛选的条目列表。
   required: true
   type: list
 args:
   description: >
-    The test name as a string, optionally followed by arguments for the test. If no test is provided, items are tested for truthiness. Common tests include `equalto`, `greaterthan`, `lessthan`, [`string`](/template-functions/string/), `number`, [`contains`](/template-functions/contains/), [`is_state`](/template-functions/is_state/), and [`is_number`](/template-functions/is_number/).
+    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则测试条目的真值性。常见测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/template-functions/string/)、`number`、[`contains`](/template-functions/contains/)、[`is_state`](/template-functions/is_state/) 和 [`is_number`](/template-functions/is_number/)。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Filter by truthiness
+## 按真值性筛选
 
-When no test is specified, `select` keeps items that are truthy (not `false`, `0`, `none`, or empty).
+当未指定测试时，`select` 保留为真值（truthy）的条目（即不是 `false`、`0`、`none` 或空值）。
 
 {% example %}
 template: '{{ [0, 1, "", "hello", none, true] | select | list }}'
@@ -63,9 +63,9 @@ type: list
 output: "[1, 'hello', True]"
 {% endexample %}
 
-## Common tests
+## 常见测试
 
-### Greater than / less than
+### 大于 / 小于
 
 {% example %}
 template: |
@@ -74,22 +74,22 @@ template: |
     | select("greaterthan", 20)
     | list
   }}
-title: Temperatures above 20
+title: 高于 20 的温度
 type: list
 output: "[21.3, 25.0, 22.1]"
 {% endexample %}
 
-### Equal to
+### 等于
 
 {% example %}
 template: |
   {{ ["on", "off", "on", "off", "on"] | select("equalto", "on") | list }}
-title: Keep only "on" values
+title: 仅保留 "on" 值
 type: list
 output: "['on', 'on', 'on']"
 {% endexample %}
 
-### Contains
+### 包含
 
 {% example %}
 template: |
@@ -98,24 +98,24 @@ template: |
     | select("contains", "rain")
     | list
   }}
-title: Weather conditions with rain
+title: 有雨的天气状况
 type: list
 output: "['light rain', 'heavy rain']"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Returns an iterable, not a list. Add [`| list`](/template-functions/list/) before using it with [`length`](/template-functions/length/), [`first`](/template-functions/first/), or looping twice.
-- Without a test, truthy items are kept. Zero, empty string, and `None` are dropped because they are falsy.
-- To filter by an attribute of each item, use [`selectattr`](/template-functions/selectattr/) instead.
+- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或进行两次循环之前，请先添加 [`| list`](/template-functions/list/)。
+- 未指定测试时，保留真值条目。零、空字符串和 `None` 会被丢弃，因为它们是假值（falsy）。
+- 若要按每个条目的属性进行筛选，请改用 [`selectattr`](/template-functions/selectattr/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Filter numeric values from sensor data
+### 从传感器数据中筛选数值
 
-After extracting state values, keep only those that are valid numbers.
+提取状态值后，仅保留有效的数字。
 
 {% example %}
 template: |
@@ -130,9 +130,9 @@ type: list
 output: "[21.5, 19.8, 22.3]"
 {% endexample %}
 
-### Find temperatures above a threshold
+### 查找高于阈值的温度
 
-Extract values, convert to float, and filter for those above a target.
+提取值，转换为浮点数，并筛选出高于目标值的那些。
 
 {% example %}
 template: |
@@ -147,9 +147,9 @@ type: list
 output: "[21.5, 22.3]"
 {% endexample %}
 
-### Count values matching a condition
+### 统计匹配条件的值
 
-Combine `select` with [`list`](/template-functions/list/) and [`length`](/template-functions/length/) to count matching items.
+将 `select` 与 [`list`](/template-functions/list/) 和 [`length`](/template-functions/length/) 结合使用，以统计匹配的条目数量。
 
 {% example %}
 template: |
@@ -160,7 +160,7 @@ template: |
     | list
     | length
   }}
-title: Number of open doors
+title: 打开的门的数量
 type: integer
 output: "2"
 {% endexample %}

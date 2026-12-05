@@ -1,48 +1,48 @@
 ---
-title: "Upload files"
+title: "上传文件"
 action: webdav.upload
 domain: webdav
 response: optional
-description: "Uploads one or more files to a WebDAV server."
+description: "将一个或多个文件上传到 WebDAV 服务器。"
 ---
 
-Use this action to upload one or more files from Home Assistant to your WebDAV server, for example to keep a copy of your camera snapshots.
+使用此动作将一个或多个文件从 Home Assistant 上传到您的 WebDAV 服务器，例如保存摄像头快照的副本。
 
-The destination folder is relative to the URL you configured for the integration, not to the backup path. It is created if it does not exist yet. Files that already exist at the destination are overwritten.
+目标文件夹是相对于您为该集成（integration）配置的 URL 的路径，而不是相对于备份路径。如果该文件夹尚不存在，则会自动创建。目标位置已存在的文件将被覆盖。
 
-Home Assistant can only upload files from folders it can read. By default, these are your media folders and the `www` folder in your configuration folder. Files in the `www` folder can be opened by anyone who can reach your Home Assistant without signing in. Store private files, like camera snapshots, in a media folder. To upload files from another folder, add it to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in your `configuration.yaml` file.
+Home Assistant 只能上传其可读取文件夹中的文件。默认情况下，这些文件夹包括您的媒体文件夹和配置文件夹中的 `www` 文件夹。`www` 文件夹中的文件可以被任何能够访问您的 Home Assistant 的人在未登录的情况下打开。请将私密文件（如摄像头快照）存储在媒体文件夹中。要从其他文件夹上传文件，请将其添加到 `configuration.yaml` 文件中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
 
 {% include actions/ui_header.md %}
 
-To upload files from an automation or a script:
+要从自动化（automation）或脚本（script）中上传文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **WebDAV: Upload files**.
-6. Select the WebDAV server in **Config entry ID**, enter the **Filenames** to upload, and the **Destination folder**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **WebDAV: Upload files**。
+6. 在 **Config entry ID** 中选择 WebDAV 服务器，输入要上传的 **Filenames** 以及 **Destination folder**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry ID:
-  description: The WebDAV server to upload the files to.
+  description: 要将文件上传到的 WebDAV 服务器。
   required: true
 Filenames:
-  description: One or more paths to the files you want to upload.
+  description: 要上传的文件的一个或多个路径。
   required: true
 Destination folder:
-  description: The folder on the WebDAV server, relative to the configured URL, to upload the files to. It is created if it does not exist.
+  description: WebDAV 服务器上用于上传文件的目标文件夹，相对于已配置的 URL。如果该文件夹不存在，则会自动创建。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `webdav.upload`. A basic example looks like this:
+在 YAML 中，此动作称为 `webdav.upload`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,65 +53,63 @@ action: |
     destination_folder: Snapshots/2025
 {% endexample %}
 
-This uploads a single file to the `Snapshots/2025` folder on your WebDAV server.
+这会将单个文件上传到 WebDAV 服务器上的 `Snapshots/2025` 文件夹。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The WebDAV server to upload the files to.
+    要将文件上传到的 WebDAV 服务器。
   required: true
   type: string
 filename:
   description: >
-    One or more paths to the files you want to upload. Each file must be in
-    a folder that Home Assistant is allowed to read: the `www` folder in your
-    configuration folder, a media folder, or a folder listed in
-    `allowlist_external_dirs`. Wildcards (glob patterns) are supported, so you
-    can upload several files at once. When you use a wildcard, the folder part
-    before the first wildcard must be an allowed folder.
+    要上传的文件的一个或多个路径。每个文件必须位于 Home Assistant
+    有权读取的文件夹中：配置文件夹中的 `www` 文件夹、媒体文件夹，或
+    `allowlist_external_dirs` 中列出的文件夹。支持通配符（glob 模式），因此
+    您可以一次上传多个文件。使用通配符时，第一个通配符之前的文件夹部分
+    必须是允许的文件夹。
   required: true
   type: [string, list]
 destination_folder:
   description: >
-    The folder on the WebDAV server to upload the files to, relative to the
-    URL configured for the integration. Subfolders are supported, and the
-    folder is created if it does not exist. Use `/` to upload to the root.
-    The path cannot contain `..`.
+    WebDAV 服务器上用于上传文件的目标文件夹，相对于为该集成配置的
+    URL。支持子文件夹，如果文件夹不存在则会自动创建。使用 `/` 可上传到根目录。
+    路径中不能包含 `..`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When you provide a response variable, the action returns a `files` list. Each entry has a `path` with the full path of the uploaded file on the WebDAV server.
+当您提供响应变量时，该动作会返回一个 `files` 列表。每个条目都包含一个 `path`，即上传文件在 WebDAV 服务器上的完整路径。
 
-## Good to know
+## 其他须知
 
-- Only administrators can run this action.
-- Every file must end up at a different path on the server. If two files are uploaded to the same path, for example, two files with the same name from different folders, the action stops with an error and uploads nothing.
+- 只有管理员才能运行此动作。
+- 每个文件在服务器上必须位于不同的路径。如果两个文件被上传到同一路径，例如来自不同文件夹但名称相同的两个文件，该动作将报错停止，且不会上传任何文件。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: upload a snapshot when motion is detected
+### 自动化：检测到移动时上传快照
 
-When motion is detected at the front door, take a snapshot and upload it to your WebDAV server, so you have a copy even if Home Assistant is offline. The snapshot uses the same filename each time, so each upload replaces the previous one on the server.
+当前门检测到移动时，拍摄快照并将其上传到您的 WebDAV 服务器，这样即使 Home Assistant 离线，您也有一份副本。快照每次使用相同的文件名，因此每次上传都会替换服务器上的上一个快照。
 
-- **Trigger**: State changed
-  - **Entity**: Front door motion sensor
-  - **To**: Detected
-- **Action**: Take camera snapshot
-  - **Target**: Front door camera
-  - **Filename**: `/media/snapshots/front_door.jpg`
-- **Action**: Upload files
-  - **Config entry**: Your WebDAV server
-  - **Filenames**: `/config/www/snapshots/front_door.jpg`
-  - **Destination folder**: `Snapshots`
+- **触发器**：状态改变
+  - **实体**：前门移动传感器
+  - **To**：Detected
+- **动作**：Take camera snapshot
+  - **目标**：前门摄像头
+  - **Filename**：`/media/snapshots/front_door.jpg`
+- **动作**：Upload files
+  - **Config entry**：您的 WebDAV 服务器
+  - **Filenames**：`/config/www/snapshots/front_door.jpg`
+  - **Destination folder**：`Snapshots`
 
 {% details "YAML example for uploading a snapshot on motion" %}
 
@@ -137,16 +135,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Upload all snapshots every night
+### 自动化：每晚上传所有快照
 
-Every night, upload all snapshots from the `snapshots` folder to your WebDAV server. The wildcard picks up every JPG file in the folder, so you don't need to list each file.
+每晚将 `snapshots` 文件夹中的所有快照上传到您的 WebDAV 服务器。通配符会匹配文件夹中的每个 JPG 文件，因此您无需逐个列出文件。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Action**: Upload files
-  - **Config entry**: Your WebDAV server
-  - **Filenames**: `/config/www/snapshots/*.jpg`
-  - **Destination folder**: `Snapshots/Archive`
+- **触发器**：时间
+  - **At time**：`23:00`
+- **动作**：Upload files
+  - **Config entry**：您的 WebDAV 服务器
+  - **Filenames**：`/config/www/snapshots/*.jpg`
+  - **Destination folder**：`Snapshots/Archive`
 
 {% details "YAML example for uploading all snapshots every night" %}
 
@@ -166,9 +164,9 @@ automation: |
 
 {% enddetails %}
 
-### Upload multiple files
+### 上传多个文件
 
-You can upload several files at once by passing a list of paths.
+您可以通过传入路径列表来一次上传多个文件。
 
 {% details "Upload multiple files" %}
 
@@ -185,18 +183,18 @@ action: |
 
 {% enddetails %}
 
-### Upload files using wildcards
+### 使用通配符上传文件
 
-The `filename` option supports wildcards (glob patterns), so you can upload several files without listing each one:
+`filename` 选项支持通配符（glob 模式），因此您无需逐个列出文件即可上传多个文件：
 
-- `*` matches any number of characters within a single folder level. For example, `/media/snapshots/*.jpg` uploads every JPG file in the `snapshots` folder.
-- `**` matches folders recursively. For example, `/media/snapshots/**/*.jpg` uploads every JPG file in the `snapshots` folder and all of its subfolders.
-- `?` matches a single character.
-- `[` starts a character range, such as `[0-9]`.
+- `*` 匹配单个文件夹层级内的任意数量字符。例如，`/media/snapshots/*.jpg` 会上传 `snapshots` 文件夹中的每个 JPG 文件。
+- `**` 递归匹配文件夹。例如，`/media/snapshots/**/*.jpg` 会上传 `snapshots` 文件夹及其所有子文件夹中的每个 JPG 文件。
+- `?` 匹配单个字符。
+- `[` 开始一个字符范围，例如 `[0-9]`。
 
-When a wildcard matches files in subfolders, those subfolders are recreated inside the `destination_folder` on the WebDAV server, preserving the original structure.
+当通配符匹配到子文件夹中的文件时，这些子文件夹会在 WebDAV 服务器上的 `destination_folder` 中重新创建，并保留原始结构。
 
-If a wildcard pattern does not match any files, the action fails with an error listing the patterns that had no matches. The characters `*`, `?`, and `[` are treated as wildcards, unless a file with that exact name exists. In that case, the file is uploaded as is.
+如果通配符模式未匹配到任何文件，该动作将失败并报错，列出没有匹配项的模式。字符 `*`、`?` 和 `[` 会被视为通配符，除非存在具有该确切名称的文件。在这种情况下，该文件将按原样上传。
 
 {% details "Upload files using a wildcard" %}
 

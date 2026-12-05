@@ -1,15 +1,15 @@
 ---
-description: How to add a TED5000 to Home Assistant.
+description: 如何将 TED5000 添加到 Home Assistant。
 ha_release: '0.30'
 ha_domain: ted5000
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **The Energy Detective TED5000** {% term integration %} monitors electricity consumption/production by connecting to the [TED](https://www.theenergydetective.com/) gateway, itself connected to one or several Measuring Transmitting Units (MTU). The platform creates up to two sensors per MTU, one for Wattage the other for Voltage.
+**The Energy Detective TED5000** {% term integration %} 集成通过连接到 [TED](https://www.theenergydetective.com/) 网关来监测用电量/发电量，该网关本身连接到一个或多个测量传输单元（MTU）。该平台为每个 MTU 创建最多两个传感器，一个用于功率（瓦特），另一个用于电压（伏特）。
 
-If you want to enable the ted5000 {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+如果要启用 ted5000 {% term integration %} 集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下行。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,22 +21,22 @@ sensor:
 
 {% configuration %}
 host:
-  description: The IP address of your ted gateway.
+  description: 您的 ted 网关的 IP 地址。
   required: true
   type: string
 port:
-  description: The port of your ted gateway.
+  description: 您的 ted 网关的端口。
   required: false
   type: integer
   default: 80
 name:
-  description: Name of the ted gateway.
+  description: ted 网关的名称。
   required: false
   type: string
   default: ted
 {% endconfiguration %}
 
-For each plugged MTU, using an index starting at 1, the platform creates 2 sensors:
+对于每个已接入的 MTU，使用从 1 开始的索引，该平台会创建 2 个传感器：
 
 ```yaml
 sensor.<name>_mtu<MTU id>_power

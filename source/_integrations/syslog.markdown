@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to add syslog notifications to Home Assistant.
+description: 关于如何向 Home Assistant 添加 syslog 通知的说明。
 ha_release: pre 0.7
 ha_domain: syslog
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Syslog** {% term integration %} allows you to deliver notifications from Home Assistant to the local syslog.
+**Syslog** {% term integration %} 集成允许您将 Home Assistant 的通知发送到本地 syslog。
 
-To enable syslog notifications in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 syslog 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,28 +21,28 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 facility:
-  description: Facility according to RFC 3164 (https://tools.ietf.org/html/rfc3164). Check the table below for entries.
+  description: 根据 RFC 3164 (https://tools.ietf.org/html/rfc3164) 的 facility。请查看下表中的条目。
   required: false
   default: syslog
   type: string
 option:
-  description: Log option. Check the table below for entries.
+  description: 日志选项。请查看下表中的条目。
   required: false
   default: pid
   type: string
 priority:
-  description: "Priority of the messages: `5` (emergency), `4` (alert), `3` (critical), `2` (error), `1` (warning), `0` (notice), `-1` (info), or `-2` (debug)."
+  description: "消息的优先级：`5`（紧急）、`4`（警报）、`3`（严重）、`2`（错误）、`1`（警告）、`0`（注意）、`-1`（信息）或 `-2`（调试）。"
   required: false
   default: -1
   type: integer
 {% endconfiguration %}
 
-The table contains values to use in your `configuration.yaml` file.
+该表包含可在您的 `configuration.yaml` 文件中使用的值。
 
 | facility | option | priority |
 | :------- | :----- | :------- |
@@ -65,6 +65,6 @@ The table contains values to use in your `configuration.yaml` file.
 | local6   |        |          |
 | local7   |        |          |
 
-For details about facility, option, and priority please consult the [wikipedia article](https://en.wikipedia.org/wiki/Syslog) and [RFC 3164](https://tools.ietf.org/html/rfc3164).
+有关 facility、option 和 priority 的详细信息，请参阅[维基百科文章](https://en.wikipedia.org/wiki/Syslog)和 [RFC 3164](https://tools.ietf.org/html/rfc3164)。
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

@@ -1,33 +1,33 @@
 ---
-title: "Light brightness changed"
+title: "灯光亮度变化"
 trigger: light.brightness_changed
 domain: light
-description: "Triggers when the brightness of one or more lights changes."
+description: "当一个或多个灯的亮度发生变化时触发。"
 related_triggers:
   - light.brightness_crossed_threshold
   - light.turned_on
 ---
 
-The **Light brightness changed** trigger fires after the brightness of a light {% term entity %} changes. Use it to react to dimming, like adjusting a fan speed as you brighten the room, or logging changes to a dashboard graph. Brightness is measured as a percentage of full brightness, from 0 to 100.
+**灯光亮度变化**触发器在灯的{% term entity %}亮度发生变化后触发。您可以用它来响应调光操作，例如在调亮房间时调整风扇速度，或将变化记录到仪表盘图表中。亮度以最大亮度的百分比来衡量，范围从 0 到 100。
 
-The threshold type controls where the new brightness must land for the trigger to fire. You can require the new brightness to be above a level, below a level, within a range, or outside a range. You can also select **Any change** to fire on every change.
+阈值类型决定了新亮度必须落在哪个范围内触发器才会触发。您可以要求新亮度高于某个值、低于某个值、在某个范围内，或在某个范围之外。您也可以选择**任何变化**，以便在每次变化时都触发。
 
 {% include triggers/ui_header.md %}
 
 {% include triggers/threshold_changed_steps.md
-   title="Light brightness changed"
+   title="灯光亮度变化"
    sensor="light"
-   areas="living room or bedroom"
-   unit_phrase_ui="a fixed percentage (0–100%)" %}
+   areas="客厅或卧室"
+   unit_phrase_ui="固定百分比（0–100%）" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
-   unit_phrase_ui="a fixed percentage (0–100%)" %}
+   unit_phrase_ui="固定百分比（0–100%）" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `light.brightness_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `light.brightness_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -41,38 +41,38 @@ trigger: |
         number: 10
 {% endexample %}
 
-This fires whenever the living room light's brightness changes to a value above 10%. To fire on any change, use `type: any` and leave out `value`.
+只要客厅灯的亮度变化到高于 10% 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
-   unit_phrase_yaml="literal percentage 0–100" %}
+   unit_phrase_yaml="字面百分比 0–100" %}
 
 {% include triggers/targets.md %}
 
-## Good to know
+## 背景知识
 
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new brightness is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- To react only when brightness first crosses a specific level, use [Light brightness crossed threshold](/triggers/light.brightness_crossed_threshold/) instead.
-- A light that is off has no brightness value, so turning a light off does not fire the trigger. Turning a light on does fire the trigger if the new brightness matches the threshold.
-- If you use an entity as the threshold, it must report its value in percent (`%`). An entity with a different unit, or no unit, is ignored and the trigger does not fire.
+- 阈值类型决定了哪些变化会触发触发器。使用**高于**或**低于**仅在亮度高于或低于某个值时触发，使用**在范围内**仅在亮度位于某个范围内时触发，使用**在范围外**仅在亮度位于某个范围之外时触发。使用**任何变化**可在每次变化时触发。
+- 若只想在亮度首次越过某个特定值时作出反应，请改用[灯光亮度越过阈值](/triggers/light.brightness_crossed_threshold/)。
+- 已关闭的灯没有亮度值，因此关闭灯不会触发该触发器。如果新亮度符合阈值条件，打开灯则会触发该触发器。
+- 如果您使用实体作为阈值，它必须以百分比（`%`）为单位报告其值。单位不同或没有单位的实体将被忽略，触发器不会触发。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: sync a ceiling fan speed to the ceiling light
+### 自动化：将吊扇速度与吸顶灯同步
 
-When you dim the ceiling light below 10%, slow the fan down too. A classic "scene mood" automation that keeps the room coordinated.
+当您将吸顶灯调暗到 10% 以下时，同时降低风扇速度。这是一个经典的"场景氛围"自动化，让房间保持协调一致。
 
-- **Trigger**: Light brightness changed
-  - **Target**: Living room ceiling light
-  - **Threshold type**: Below 10%
-- **Action**: Set fan speed
-  - **Target**: Living room fan
-  - **Percentage**: `20`%
+- **触发器**：灯光亮度变化
+  - **目标**：客厅吸顶灯
+  - **阈值类型**：低于 10%
+- **动作**：设置风扇速度
+  - **目标**：客厅风扇
+  - **百分比**：`20`%
 
-{% details "YAML example for a ceiling-light-linked fan" %}
+{% details "吸顶灯联动风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

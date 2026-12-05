@@ -1,7 +1,7 @@
 ---
-title: "Get all labels: labels"
+title: "获取所有标签：labels"
 function_name: "labels"
-description: "Returns a list of all label IDs, or the labels assigned to a specific entity, device, or area."
+description: "返回所有标签 ID 的列表，或分配给特定实体、设备或区域的标签。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - label_entities
 ---
 
-The `labels` template function returns a list of all {% term label %} IDs in your Home Assistant instance when called without an argument. When called with an {% term entity %} ID, {% term device %} ID, or {% term area %} ID, it returns only the labels assigned to that specific item.
+`labels` 模板函数在不带参数调用时，返回 Home Assistant 实例中所有{% term label %} ID 的列表。当传入{% term entity %} ID、{% term device %} ID 或{% term area %} ID 调用时，它只返回分配给该特定项目的标签。
 
-Labels are tags you can assign to entities, devices, and areas for organization. This function is useful when you want to work with your labels programmatically. For example, you could list all labels in your system, check which labels are applied to a particular sensor, or build {% term automations %} that act on items based on their label assignments. Since labels can be added or removed at any time, using `labels()` ensures your {% term templates %} always reflect your current setup.
+标签是您可以分配给实体、设备和区域用于组织的标记。当您想以编程方式处理标签时，此函数非常有用。例如，您可以列出系统中的所有标签、检查某个特定传感器应用了哪些标签，或者根据标签分配构建{% term automations %}。由于标签可以随时添加或删除，使用 `labels()` 可确保您的{% term templates %}始终反映当前的设置。
 
 {% include template_functions/usage.md %}
 
@@ -53,31 +53,31 @@ labels(
 ) -> list[str]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 lookup_value:
   description: >
-    An entity ID, device ID, or area ID to look up. When provided, only the labels assigned to that item are returned. When omitted, all label IDs are returned.
+    要查找的实体 ID、设备 ID 或区域 ID。提供时，仅返回分配给该项目的标签。省略时，返回所有标签 ID。
   required: false
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Without an argument, returns all label IDs. With an ID, returns only labels assigned to that specific entity, device, or area.
-- Labels on a device or area do not roll up into the labels of their entities.
-- Returns an empty list when the lookup value does not match or has no labels.
+- 不带参数时，返回所有标签 ID。传入 ID 时，仅返回分配给该特定实体、设备或区域的标签。
+- 设备或区域上的标签不会向上汇总到其实体的标签中。
+- 当查找值不匹配或没有标签时，返回空列表。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Count how many labels you have
+### 统计您有多少个标签
 
-A convenient way to see how many labels are defined in your Home Assistant instance.
+查看 Home Assistant 实例中定义了多少个标签的便捷方法。
 
 {% example %}
 template: '{{ labels() | count }}'
@@ -85,9 +85,9 @@ type: integer
 output: "3"
 {% endexample %}
 
-### Get labels for a specific entity
+### 获取特定实体的标签
 
-Find out which labels have been assigned to a particular entity.
+了解某个特定实体被分配了哪些标签。
 
 {% example %}
 template: '{{ labels("sensor.living_room_temperature") }}'
@@ -99,9 +99,9 @@ output: |
   ]
 {% endexample %}
 
-### Get labels for an area
+### 获取某个区域的标签
 
-Check which labels are assigned to a specific area by passing its area ID.
+通过传入区域 ID，检查某个特定区域被分配了哪些标签。
 
 {% example %}
 template: '{{ labels("living_room") }}'
@@ -112,9 +112,9 @@ output: |
   ]
 {% endexample %}
 
-### Check if an entity has a specific label
+### 检查实体是否具有特定标签
 
-Determine whether a particular label has been applied to an entity.
+确定某个特定标签是否已应用于实体。
 
 {% example %}
 template: '{{ "critical" in labels("sensor.living_room_temperature") }}'

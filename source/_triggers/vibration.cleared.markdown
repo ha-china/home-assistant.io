@@ -1,48 +1,48 @@
 ---
-title: "Vibration cleared"
+title: "振动清除"
 trigger: vibration.cleared
 domain: vibration
-description: "Triggers when one or more vibration sensors stop detecting vibration."
+description: "当一个或多个振动传感器停止检测到振动时触发。"
 related_triggers:
   - vibration.detected
 ---
 
-The **Vibration cleared** trigger fires when one or more vibration sensors stop detecting vibration.
+当**振动清除**（Vibration cleared）触发器在一个或多个振动传感器停止检测到振动时触发。
 
-Use it to automate actions when something stops shaking or moving, such as sending a notification when a washing machine finishes its cycle, or when a running appliance goes quiet. Use a single sensor for one object and a group of sensors to cover several at once.
+使用它可以在某物停止晃动或移动时自动执行动作，例如在洗衣机完成洗涤程序时发送通知，或当正在运行的电器安静下来时收到提醒。可以为单个对象使用一个传感器，也可以使用一组传感器同时覆盖多个对象。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Vibration cleared**.
-5. Select **Add target** (see [Targets](#targets)) and pick the vibration sensor that you want to watch. You can also select an area, a floor, a device, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All** to control how the trigger behaves when multiple sensors are targeted.
-7. Under **For at least**, you can set how long the sensor must stay without detecting vibration before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**（When）部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**振动清除**。
+5. 选择**添加目标**（参见[目标](#targets)），然后选择要监视的振动传感器。你也可以选择区域、楼层、设备或标签。
+6. 在**触发条件**（Trigger when）下（参见[行为](#behavior-with-multiple-targets)），选择**每个**（Each）、**首个**（First）或**全部**（All），以控制多个传感器作为目标时触发器的行为。
+7. 在**至少持续**（For at least）下，你可以设置传感器必须保持未检测到振动多长时间后触发器才触发。保持为零则立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple vibration sensors are targeted, controls when the trigger fires:
+    当多个振动传感器作为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted sensor stops detecting vibration.
-    - **First**: fires only when the first sensor stops detecting vibration.
-    - **All**: fires only after every targeted sensor stops detecting vibration.
+    - **每个**（Each）（默认）：任何目标传感器停止检测到振动时都会触发。
+    - **首个**（First）：仅在第一个传感器停止检测到振动时触发。
+    - **全部**（All）：仅在所有目标传感器都停止检测到振动后触发。
   required: false
 For at least:
-  description: How long the sensor or sensors must stay without detecting vibration before the trigger fires. The default is `0` hours, `00` minutes and `00` seconds (fires immediately).
+  description: 传感器必须保持未检测到振动多长时间后触发器才触发。默认为 `0` 小时、`00` 分钟和 `00` 秒（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `vibration.cleared`. A basic example looks like this:
+在 YAML 中，此触发器写作 `vibration.cleared`。基本示例如下：
 
 {% example %}
 trigger: |
@@ -54,24 +54,24 @@ trigger: |
       minutes: 5
 {% endexample %}
 
-This fires 5 minutes after the sensor entity `binary_sensor.washing_machine_vibration` stops detecting vibration.
+这会在传感器实体 `binary_sensor.washing_machine_vibration` 停止检测到振动 5 分钟后触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple vibration sensors are targeted, controls when the trigger fires:
+    当多个振动传感器作为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted sensor stops detecting vibration.
-    - `first`: fires only when the first sensor stops detecting vibration.
-    - `all`: fires only after every targeted sensor stops detecting vibration.
+    - `each`：任何目标传感器停止检测到振动时都会触发。
+    - `first`：仅在第一个传感器停止检测到振动时触发。
+    - `all`：仅在所有目标传感器都停止检测到振动后触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the sensor or sensors must stay without detecting vibration before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    传感器必须保持未检测到振动多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -81,24 +81,24 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- A washing machine or dryer often pauses between stages of its cycle. Set **For at least** to a few minutes to avoid a false "finished" notification during those pauses.
-- Pair this trigger with [Vibration detected](/triggers/vibration.detected/) to track both when a machine starts and when it stops.
+- 洗衣机或烘干机在洗涤程序的各个阶段之间常常会暂停。将**至少持续**设置为几分钟，以避免在这些暂停期间收到错误的"已完成"通知。
+- 将此触发器与[振动检测](/triggers/vibration.detected/)配合使用，可以同时跟踪机器何时开始和何时停止。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: notify when the washing machine finishes
+### 自动化：洗衣机完成时发送通知
 
-When the washing machine's vibration sensor stops detecting vibration for 5 minutes, this automation sends a notification that the laundry is done.
+当洗衣机的振动传感器连续 5 分钟未检测到振动时，此自动化会发送一条通知，告知洗衣已完成。
 
-- **Trigger**: Vibration cleared
-  - **Target**: Washing machine vibration sensor
-  - **For at least**: 00:05:00
-- **Action**: Send a notification message
-  - **Target**: My device (`notify.my_device`)
+- **触发器**：振动清除
+  - **目标**：洗衣机振动传感器
+  - **至少持续**：00:05:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a laundry-done notification" %}
 

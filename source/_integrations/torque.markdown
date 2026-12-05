@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to integrate Torque sensors into Home Assistant.
+description: 将 Torque 传感器集成到 Home Assistant 的说明。
 ha_release: '0.10'
 ha_domain: torque
 ---
 
-The **Torque** {% term integration %} will allow you to monitor [Torque](https://torque-bhp.com/) data relayed from a Bluetooth OBD2 stick via the Torque mobile application.
+**Torque** {% term integration %} 集成允许您通过 Torque 移动应用程序监控从蓝牙 OBD2 适配器中继的 [Torque](https://torque-bhp.com/) 数据。
 
-## Setup
+## 设置
 
-To use Torque sensors with your installation, you must configure both the Torque mobile application and Home Assistant.
+要在您的安装中使用 Torque 传感器，您必须同时配置 Torque 移动应用程序和 Home Assistant。
 
-### Torque application
+### Torque 应用程序
 
-In **Settings** > **Data Logging & Upload**:
+在 **Settings** > **Data Logging & Upload** 中：
 
-Under the **Logging Preferences** header:
+在 **Logging Preferences** 标题下：
 
-- Touch **Select what to log**, activate the menu in the upper right, and select **Add PID to log**.
-- Select items of interest.
+- 点击 **Select what to log**，激活右上角的菜单，然后选择 **Add PID to log**。
+- 选择您感兴趣的条目。
 
-Under the **Realtime Web Upload** header:
+在 **Realtime Web Upload** 标题下：
 
-- Check **Upload to web-server**.
-- Enter `https://HOST/api/torque` or `https://@/HOST:PORT/api/torque` as the **Web-server URL**, where `HOST` and `PORT` are your externally accessible Home Assistant HTTP host. To use a Bearer Token, this has to be [SSL/TLS](/docs/ecosystem/certificates/).
-- Enable **Send HTTPS: Bearer Token**  (available since Torque Pro 1.12.46)
-- Paste a Long-Lived Access Token from any Home Assistant user in **Set Bearer Token** field.
-- Enter an email address in **User Email Address** (this can be any non empty string you like). 
-- Optionally set the **Web Logging Interval**. The 2-second default may quickly fill up the Home Assistant history database.
+- 勾选 **Upload to web-server**。
+- 在 **Web-server URL** 中输入 `https://HOST/api/torque` 或 `https://@/HOST:PORT/api/torque`，其中 `HOST` 和 `PORT` 是您可从外部访问的 Home Assistant HTTP 主机。要使用 Bearer Token，必须启用 [SSL/TLS](/docs/ecosystem/certificates/)。
+- 启用 **Send HTTPS: Bearer Token**（自 Torque Pro 1.12.46 起可用）
+- 将任意 Home Assistant 用户的长期访问令牌（Long-Lived Access Token）粘贴到 **Set Bearer Token** 字段中。
+- 在 **User Email Address** 中输入一个电子邮件地址（可以是任何您喜欢的非空字符串）。
+- 可选：设置 **Web Logging Interval**。默认的 2 秒可能会很快填满 Home Assistant 的历史数据库。
 
-### Configuration
+### 配置
 
-Add the following to your {% term "`configuration.yaml`" %} file:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -41,12 +41,12 @@ sensor:
 
 {% configuration %}
 name:
-  description: Vehicle name (your choice).
+  description: 车辆名称（由您选择）。
   required: false
   default: vehicle
   type: string
 email:
-  description: Value from the Email address field configured in Torque application. Doesn't have to be in email syntax.
+  description: 在 Torque 应用程序中配置的 Email address 字段的值。不必符合电子邮件格式。
   required: true
   type: string
 {% endconfiguration %}

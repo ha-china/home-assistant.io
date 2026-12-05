@@ -1,40 +1,36 @@
 ---
-description: Instructions on how to configure OPNsense integration
+description: 如何配置 OPNsense 集成的说明
 ha_release: 0.105
 ha_domain: opnsense
 ---
 
-[OPNsense](https://opnsense.org/) is an open source FreeBSD based firewall
-and routing platform. There is currently support for the following device types
-within Home Assistant:
+[OPNsense](https://opnsense.org/) 是一个基于 FreeBSD 的开源防火墙和路由平台。Home Assistant 目前支持以下设备类型：
 
-- [Presence detection](#presence-detection)
+- [设备存在检测](#presence-detection)
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "The full URL for the router API. For example, `https://router.local:443/api`"
+  description: "路由器 API 的完整 URL。例如，`https://router.local:443/api`"
 API key:
-  description: "The API key."
+  description: "API 密钥。"
 API secret:
-  description: "The secret that pairs with your API key and is required for authentication."
+  description: "与您的 API 密钥配对并用于身份验证的密钥。"
 Verify SSL:
-  description: "Whether to verify the router's SSL certificate. Keep this enabled unless your router uses a self-signed certificate in a trusted environment. Disabling certificate verification reduces security, because Home Assistant can no longer confirm that it is connecting to the correct router."
+  description: "是否验证路由器的 SSL 证书。除非您的路由器在可信环境中使用自签名证书，否则请保持启用。禁用证书验证会降低安全性，因为 Home Assistant 将无法再确认其连接的是正确的路由器。"
 Tracker interfaces:
-  description: "Optionally restrict the interfaces used for device scanning."
+  description: "可选择限制用于设备扫描的接口。"
 {% endconfiguration_basic %}
 
-The API key and API secret values are acquired from your OPNsense
-router using the web interface. For more information on this procedure, refer
-to the OPNsense [documentation](https://docs.opnsense.org/development/how-tos/api.html#creating-keys).
+API 密钥和 API 密钥值需要通过 Web 界面从您的 OPNsense 路由器获取。有关此过程的更多信息，请参阅 OPNsense [文档](https://docs.opnsense.org/development/how-tos/api.html#creating-keys)。
 
-The API user requires the following privileges:
+API 用户需要以下权限：
 
 - GUI Name: Diagnostics: ARP Table
 - GUI Name: Status: Interfaces
 - GUI Name: System: Firmware
 
-## Presence detection
+## 设备存在检测
 
-This platform allows you to detect presence by looking at devices connected to an OPNsense router.
+此平台通过查看连接到 OPNsense 路由器的设备来检测设备存在。

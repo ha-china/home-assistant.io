@@ -1,208 +1,208 @@
 ---
-description: Instructions on how to integrate 1-Wire sensors and switches into Home Assistant using owserver.
+description: 关于如何使用 owserver 将 1-Wire 传感器和开关集成到 Home Assistant 的说明。
 ha_release: 0.12
 ha_domain: onewire
 ---
 
-The **1-Wire** {% term integration %} brings devices on a 1-Wire bus into Home Assistant. 1-Wire is a low-cost bus that is popular for DIY projects. A single pair of wires can connect many temperature sensors, counters, and input/output chips.
+**1-Wire** {% term integration %} 集成将 1-Wire 总线上的设备接入 Home Assistant。1-Wire 是一种低成本总线，在 DIY 项目中非常流行。一对双绞线即可连接多个温度传感器、计数器和输入/输出芯片。
 
-The integration connects to an [owserver](https://owfs.org/) instance, which talks to your 1-Wire adapter. For example, you can:
+该集成连接到一个 [owserver](https://owfs.org/) 实例，由它与您的 1-Wire 适配器通信。例如，您可以：
 
-- Monitor the temperature of rooms, freezers, aquariums, or heating pipes with DS18B20 sensors.
-- Count pulses from water, gas, or electricity meters with a DS2423 counter.
-- Switch relays and read contacts with DS2408 or DS2413 input/output chips.
-- Measure humidity, pressure, or light with multisensors.
+- 使用 DS18B20 传感器监测房间、冰柜、鱼缸或供暖管道的温度。
+- 使用 DS2423 计数器统计水表、燃气表或电表的脉冲。
+- 使用 DS2408 或 DS2413 输入/输出芯片控制继电器并读取触点状态。
+- 使用多合一传感器测量湿度、气压或光照。
 
-Every 1-Wire device has a globally unique ID. The first two characters are the device family, which tells the integration what kind of device it is. For example, `28.FF5C68521604` is a DS18B20 temperature sensor (family `28`).
+每个 1-Wire 设备都有一个全局唯一的 ID。前两个字符是设备系列（family），集成据此判断设备类型。例如，`28.FF5C68521604` 是一个 DS18B20 温度传感器（系列 `28`）。
 
-## Supported devices
+## 支持的设备
 
-The following device families are supported:
+支持以下设备系列：
 
-- **`05`**: [DS2405](https://datasheets.maximintegrated.com/en/ds/DS2405.pdf) addressable switch
-- **`10`**: [DS18S20](https://www.maximintegrated.com/en/products/sensors/DS18S20.html) temperature sensor
-- **`12`**: [DS2406](https://datasheets.maximintegrated.com/en/ds/DS2406.pdf) dual addressable switch, also used in the TAI-8570 pressure sensor
-- **`1D`**: [DS2423](https://datasheets.maximintegrated.com/en/ds/DS2423.pdf) dual counter
-- **`1F`**: [DS2409](https://datasheets.maximintegrated.com/en/ds/DS2409.pdf) coupler for bus branching, which creates a device without entities
-- **`20`**: [DS2450](https://datasheets.maximintegrated.com/en/ds/DS2450.pdf) quad analog-to-digital converter
-- **`22`**: [DS1822](https://datasheets.maximintegrated.com/en/ds/DS1822.pdf) temperature sensor
-- **`26`** and **`A6`**: [DS2438](https://datasheets.maximintegrated.com/en/ds/DS2438.pdf) smart battery monitor, often used as a multisensor
-- **`28`**: [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf) temperature sensor
-- **`29`**: [DS2408](https://datasheets.maximintegrated.com/en/ds/DS2408.pdf) 8-channel addressable switch
-- **`30`**: [DS2760](https://pdfserv.maximintegrated.com/en/ds/DS2760.pdf) battery monitor, often used with a type K thermocouple
-- **`3A`**: [DS2413](https://datasheets.maximintegrated.com/en/ds/DS2413.pdf) dual-channel addressable switch
-- **`3B`**: [DS1825](https://datasheets.maximintegrated.com/en/ds/DS1825.pdf) temperature sensor
-- **`42`**: [DS28EA00](https://datasheets.maximintegrated.com/en/ds/DS28EA00.pdf) temperature sensor
-- **`7E`**: [Embedded Data Systems](https://www.embeddeddatasystems.com/assets/images/supportFiles/manuals/EN-UserMan%20%20OW-ENV%20Sensor%20v13.pdf) multisensors: EDS0065 (temperature and humidity), EDS0066 (temperature and pressure), and EDS0068 (temperature, humidity, pressure, and light)
-- **`EF`**: Hobby Boards temperature and humidity sensor, moisture meter, and hub
+- **`05`**：[DS2405](https://datasheets.maximintegrated.com/en/ds/DS2405.pdf) 可寻址开关
+- **`10`**：[DS18S20](https://www.maximintegrated.com/en/products/sensors/DS18S20.html) 温度传感器
+- **`12`**：[DS2406](https://datasheets.maximintegrated.com/en/ds/DS2406.pdf) 双路可寻址开关，也用于 TAI-8570 气压传感器
+- **`1D`**：[DS2423](https://datasheets.maximintegrated.com/en/ds/DS2423.pdf) 双路计数器
+- **`1F`**：[DS2409](https://datasheets.maximintegrated.com/en/ds/DS2409.pdf) 总线分支耦合器，会创建一个没有实体的设备
+- **`20`**：[DS2450](https://datasheets.maximintegrated.com/en/ds/DS2450.pdf) 四路模数转换器
+- **`22`**：[DS1822](https://datasheets.maximintegrated.com/en/ds/DS1822.pdf) 温度传感器
+- **`26`** 和 **`A6`**：[DS2438](https://datasheets.maximintegrated.com/en/ds/DS2438.pdf) 智能电池监测器，常用作多合一传感器
+- **`28`**：[DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf) 温度传感器
+- **`29`**：[DS2408](https://datasheets.maximintegrated.com/en/ds/DS2408.pdf) 8 通道可寻址开关
+- **`30`**：[DS2760](https://pdfserv.maximintegrated.com/en/ds/DS2760.pdf) 电池监测器，常与 K 型热电偶搭配使用
+- **`3A`**：[DS2413](https://datasheets.maximintegrated.com/en/ds/DS2413.pdf) 双通道可寻址开关
+- **`3B`**：[DS1825](https://datasheets.maximintegrated.com/en/ds/DS1825.pdf) 温度传感器
+- **`42`**：[DS28EA00](https://datasheets.maximintegrated.com/en/ds/DS28EA00.pdf) 温度传感器
+- **`7E`**：[Embedded Data Systems](https://www.embeddeddatasystems.com/assets/images/supportFiles/manuals/EN-UserMan%20%20OW-ENV%20Sensor%20v13.pdf) 多合一传感器：EDS0065（温度和湿度）、EDS0066（温度和气压）以及 EDS0068（温度、湿度、气压和光照）
+- **`EF`**：Hobby Boards 温湿度传感器、土壤湿度计和集线器
 
-Devices with family `01` (ID chips) and `81` (adapter ID chips) are recognized, but they do not provide any entities.
+系列为 `01`（ID 芯片）和 `81`（适配器 ID 芯片）的设备会被识别，但它们不提供任何实体。
 
-### Multisensors based on DS2438 and DS2760
+### 基于 DS2438 和 DS2760 的多合一传感器
 
-The DS2438 and DS2760 are often used as general-purpose measurement chips. By adding standard components, they can measure humidity, pressure, light, or thermocouple temperatures. owserver provides ready-made conversions for these setups, and the integration reads them:
+DS2438 和 DS2760 常被用作通用测量芯片。通过添加标准组件，它们可以测量湿度、气压、光照或热电偶温度。owserver 为这些配置提供了现成的转换，集成会读取这些转换结果：
 
-- **Humidity**: with a compatible Honeywell (HIH3600, HIH4000, HIH5030) or Humirel (HTM1735) sensor on a DS2438
-- **Pressure**: with a B1-R1-A barometer on a DS2438
-- **Illuminance**: with an S3-R1-A light sensor on a DS2438
-- **Thermocouple temperature**: with a type K thermocouple on a DS2760
+- **湿度**：在 DS2438 上连接兼容的 Honeywell（HIH3600、HIH4000、HIH5030）或 Humirel（HTM1735）传感器
+- **气压**：在 DS2438 上连接 B1-R1-A 气压计
+- **照度**：在 DS2438 上连接 S3-R1-A 光照传感器
+- **热电偶温度**：在 DS2760 上连接 K 型热电偶
 
-The raw measurements of these chips are also available as separate entities. For more details, refer to the owfs documentation for the [DS2438](https://owfs.org/index_php_page_ds2438.html) and the [DS2760](https://owfs.org/index_php_page_ds2760.html).
+这些芯片的原始测量值也可以作为单独的实体获取。更多详情，请参阅 [DS2438](https://owfs.org/index_php_page_ds2438.html) 和 [DS2760](https://owfs.org/index_php_page_ds2760.html) 的 owfs 文档。
 
-The TAI-8570 from AAG Electronica combines a DS2406 with a barometer and a temperature sensor. The integration can read its pressure and temperature.
+AAG Electronica 的 TAI-8570 将 DS2406 与气压计和温度传感器组合在一起。集成可以读取其气压和温度。
 
-Hobby Boards sold DIY 1-Wire boards. The company is no longer active, but the integration still supports its temperature and humidity sensor, moisture meter, and hub.
+Hobby Boards 曾销售 DIY 1-Wire 板卡。该公司已不再运营，但集成仍然支持其温湿度传感器、土壤湿度计和集线器。
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- Device families and types that are not listed under [Supported devices](#supported-devices). The integration ignores them and writes a warning to the log.
-- 1-Wire devices that are not available through owserver, such as sensors connected directly to the GPIO pins of a Raspberry Pi without owserver.
+- 未在[支持的设备](#supported-devices)中列出的设备系列和类型。集成会忽略它们，并在日志中写入警告。
+- 无法通过 owserver 访问的 1-Wire 设备，例如未通过 owserver 而直接连接到 Raspberry Pi GPIO 引脚的传感器。
 
-## Prerequisites
+## 前提条件
 
-- A 1-Wire adapter, such as a USB, serial, or I2C adapter, with your devices connected to it.
-- An owserver instance that can access the adapter. owserver is part of the [owfs 1-Wire file system](https://owfs.org/). You can run it on the same machine as Home Assistant or on another machine on your network. If you use {% term "Home Assistant Operating System" %}, you can install owserver as a community {% term app %}.
-- The hostname or IP address and the port of owserver. The default port is `4304`.
+- 一个 1-Wire 适配器，例如 USB、串口或 I2C 适配器，并将您的设备连接到其上。
+- 一个可以访问该适配器的 owserver 实例。owserver 是 [owfs 1-Wire 文件系统](https://owfs.org/)的一部分。您可以在与 Home Assistant 相同的机器上运行它，也可以在网络上另一台机器上运行。如果您使用 {% term "Home Assistant Operating System" %}，可以将 owserver 作为社区 {% term app %} 安装。
+- owserver 的主机名或 IP 地址以及端口。默认端口为 `4304`。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant can discover owserver automatically, either when it announces itself on your network or when it runs as an {% term app %}. In that case, confirm the setup when Home Assistant asks for it.
+Home Assistant 可以自动发现 owserver，无论是在它向网络广播自身时，还是当它作为 {% term app %} 运行时。在这种情况下，当 Home Assistant 询问时确认设置即可。
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your owserver instance. The default is `localhost`."
+  description: "您的 owserver 实例的主机名或 IP 地址。默认为 `localhost`。"
 Port:
-  description: "The port of your owserver instance. The default is `4304`."
+  description: "您的 owserver 实例的端口。默认为 `4304`。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-You can change the precision that the integration uses to read DS18B20 temperature sensors (family `28`). Lower precision makes the sensor respond faster, but less accurately. The selected precision is visible in the `device_file` attribute of the **Temperature** entity, for example `/28.FF5C68521604/temperature11`.
+您可以更改集成读取 DS18B20 温度传感器（系列 `28`）时使用的精度。较低的精度使传感器响应更快，但准确性较低。所选精度显示在**温度**实体的 `device_file` 属性中，例如 `/28.FF5C68521604/temperature11`。
 
-This option only changes how Home Assistant reads the sensor. To change the resolution stored in the sensor itself, use the **Temperature resolution** select entity instead.
+此选项仅更改 Home Assistant 读取传感器的方式。要更改存储在传感器本身的分辨率，请改用**温度分辨率**选择实体。
 
-To change the options, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **1-Wire**, and then select the cogwheel {% icon "mdi:cog-outline" %} on the entry. Home Assistant reloads the integration after you save the options.
+要更改选项，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **1-Wire**，然后选择该条目上的齿轮图标 {% icon "mdi:cog-outline" %}。保存选项后，Home Assistant 会重新加载该集成。
 
 {% configuration_basic %}
 Reset all device customizations:
-  description: "Resets the options of all devices to their default values."
+  description: "将所有设备的选项重置为默认值。"
 Customize specific devices:
-  description: "Select the DS18B20 sensors you want to configure. Home Assistant then asks for the **Sensor precision** of each selected sensor. If no DS18B20 sensors are connected, Home Assistant shows that no configurable devices were found."
+  description: "选择您要配置的 DS18B20 传感器。随后 Home Assistant 会询问每个所选传感器的**传感器精度**。如果没有连接 DS18B20 传感器，Home Assistant 会显示未找到可配置的设备。"
 Sensor precision:
-  description: "The precision of the temperature reading: **Default**, **9 Bits**, **10 Bits**, **11 Bits**, or **12 Bits**. The default is **Default**, which uses the precision stored in the sensor."
+  description: "温度读数的精度：**默认**、**9 位**、**10 位**、**11 位**或 **12 位**。默认为**默认**，即使用存储在传感器中的精度。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates one device for each 1-Wire device it finds on the bus. Devices connected to a DS2409 coupler are linked to that coupler. Each entity has a `device_file` attribute with the path of the value in owserver, for example `/28.FF5C68521604/temperature`.
+集成会为它在总线上找到的每个 1-Wire 设备创建一个设备。连接到 DS2409 耦合器的设备会与该耦合器关联。每个实体都有一个 `device_file` 属性，包含该值在 owserver 中的路径，例如 `/28.FF5C68521604/temperature`。
 
-Many entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), so that the integration does not read unnecessary data from the bus. You can turn them on from the device page.
+许多实体[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，这样集成就不会从总线读取不必要的数据。您可以在设备页面上启用它们。
 
-### Binary sensors
+### 二元传感器
 
-All binary sensors are disabled by default.
+所有二元传感器默认处于禁用状态。
 
-- **Sensed**, **Sensed A**/**B**, and **Sensed 0**–**7**
-  - **Description**: The state of an input channel
-  - **Available for**: DS2405 (`05`), DS2406 (`12`), DS2408 (`29`), and DS2413 (`3A`)
+- **Sensed**、**Sensed A**/**B** 和 **Sensed 0**–**7**
+  - **描述**：输入通道的状态
+  - **适用于**：DS2405（`05`）、DS2406（`12`）、DS2408（`29`）和 DS2413（`3A`）
 - **Hub short on branch 0**–**3**
-  - **Description**: Whether a short circuit is detected on a hub branch
-  - **Available for**: Hobby Boards hub (`EF`)
+  - **描述**：集线器分支上是否检测到短路
+  - **适用于**：Hobby Boards 集线器（`EF`）
 
-### Selects
+### 选择器
 
-- **Temperature resolution**
-  - **Description**: The resolution stored in the temperature sensor
-  - **Options**: 9 bits (0.5°C, fastest, up to 93.75ms), 10 bits (0.25°C, up to 187.5ms), 11 bits (0.125°C, up to 375ms), 12 bits (0.0625°C, slowest, up to 750ms)
-  - **Available for**: DS18B20 (`28`)
-  - **Remarks**: This entity is disabled by default
+- **温度分辨率**
+  - **描述**：存储在温度传感器中的分辨率
+  - **选项**：9 位（0.5°C，最快，最长 93.75ms）、10 位（0.25°C，最长 187.5ms）、11 位（0.125°C，最长 375ms）、12 位（0.0625°C，最慢，最长 750ms）
+  - **适用于**：DS18B20（`28`）
+  - **备注**：此实体默认处于禁用状态
 
-### Sensors
+### 传感器
 
-- **Temperature**
-  - **Description**: The measured temperature
-  - **Available for**: Temperature sensors (`10`, `22`, `28`, `3B`, `42`), DS2406 with TAI-8570 (`12`), DS2438 (`26`, `A6`), DS2760 (`30`), Embedded Data Systems (`7E`), and Hobby Boards temperature and humidity sensor (`EF`)
-  - **Remarks**: Disabled by default for the TAI-8570
-- **Humidity**
-  - **Description**: The measured relative humidity
-  - **Available for**: DS2438 (`26`, `A6`), Embedded Data Systems EDS0065 and EDS0068 (`7E`), and Hobby Boards temperature and humidity sensor (`EF`)
-  - **Remarks**: Disabled by default for the DS2438
-- **HIH3600 humidity**, **HIH4000 humidity**, **HIH5030 humidity**, and **HTM1735 humidity**
-  - **Description**: The relative humidity, converted for the humidity sensor connected to the DS2438
-  - **Available for**: DS2438 (`26`, `A6`)
-  - **Remarks**: These entities are disabled by default
-- **Raw humidity**
-  - **Description**: The relative humidity before correction
-  - **Available for**: Hobby Boards temperature and humidity sensor (`EF`)
-- **Pressure**
-  - **Description**: The measured air pressure, in mbar
-  - **Available for**: DS2406 with TAI-8570 (`12`), DS2438 with B1-R1-A (`26`, `A6`), and Embedded Data Systems EDS0066 and EDS0068 (`7E`)
-  - **Remarks**: Disabled by default for the DS2406 and the DS2438
-- **Illuminance**
-  - **Description**: The measured light level, in lx
-  - **Available for**: DS2438 with S3-R1-A (`26`, `A6`) and Embedded Data Systems EDS0068 (`7E`)
-  - **Remarks**: Disabled by default for the DS2438
-- **Counter A**/**B**
-  - **Description**: The pulse count of each counter input
-  - **Available for**: DS2423 (`1D`)
-- **Voltage A**–**D** and **Latest voltage A**–**D**
-  - **Description**: The voltage of each input
-  - **Available for**: DS2450 (`20`)
-  - **Remarks**: **Voltage** starts a new conversion, while **Latest voltage** reads the last converted value. The **Latest voltage** entities are disabled by default
-- **VAD voltage**, **VDD voltage**, and **VIS voltage difference**
-  - **Description**: The raw voltages measured by the DS2438
-  - **Available for**: DS2438 (`26`, `A6`)
-  - **Remarks**: These entities are disabled by default
-- **Voltage**, **VIS voltage gradient**, and **Thermocouple K temperature**
-  - **Description**: The raw voltages measured by the DS2760, and the temperature of a connected type K thermocouple
-  - **Available for**: DS2760 (`30`)
-  - **Remarks**: These entities are disabled by default
-- **Moisture 0**–**3** or **Wetness 0**–**3**
-  - **Description**: The soil moisture, in cbar, or the leaf wetness, in %, of each channel, depending on the sensor type configured for the channel
-  - **Available for**: Hobby Boards moisture meter (`EF`)
-  - **Remarks**: After you change the sensor type of a channel with the **Leaf sensor** or **Moisture sensor** switch, reload the integration to get the matching entity
+- **温度**
+  - **描述**：测得的温度
+  - **适用于**：温度传感器（`10`、`22`、`28`、`3B`、`42`）、带 TAI-8570 的 DS2406（`12`）、DS2438（`26`、`A6`）、DS2760（`30`）、Embedded Data Systems（`7E`）以及 Hobby Boards 温湿度传感器（`EF`）
+  - **备注**：对于 TAI-8570 默认处于禁用状态
+- **湿度**
+  - **描述**：测得的相对湿度
+  - **适用于**：DS2438（`26`、`A6`）、Embedded Data Systems EDS0065 和 EDS0068（`7E`）以及 Hobby Boards 温湿度传感器（`EF`）
+  - **备注**：对于 DS2438 默认处于禁用状态
+- **HIH3600 湿度**、**HIH4000 湿度**、**HIH5030 湿度**和 **HTM1735 湿度**
+  - **描述**：相对湿度，针对连接到 DS2438 的湿度传感器进行了换算
+  - **适用于**：DS2438（`26`、`A6`）
+  - **备注**：这些实体默认处于禁用状态
+- **原始湿度**
+  - **描述**：修正前的相对湿度
+  - **适用于**：Hobby Boards 温湿度传感器（`EF`）
+- **气压**
+  - **描述**：测得的气压，单位为 mbar
+  - **适用于**：带 TAI-8570 的 DS2406（`12`）、带 B1-R1-A 的 DS2438（`26`、`A6`）以及 Embedded Data Systems EDS0066 和 EDS0068（`7E`）
+  - **备注**：对于 DS2406 和 DS2438 默认处于禁用状态
+- **照度**
+  - **描述**：测得的光照强度，单位为 lx
+  - **适用于**：带 S3-R1-A 的 DS2438（`26`、`A6`）以及 Embedded Data Systems EDS0068（`7E`）
+  - **备注**：对于 DS2438 默认处于禁用状态
+- **计数器 A**/**B**
+  - **描述**：每个计数器输入的脉冲计数
+  - **适用于**：DS2423（`1D`）
+- **电压 A**–**D** 和 **最新电压 A**–**D**
+  - **描述**：每个输入的电压
+  - **适用于**：DS2450（`20`）
+  - **备注**：**电压**会启动一次新的转换，而**最新电压**读取上一次转换的值。**最新电压**实体默认处于禁用状态
+- **VAD 电压**、**VDD 电压**和 **VIS 电压差**
+  - **描述**：DS2438 测得的原始电压
+  - **适用于**：DS2438（`26`、`A6`）
+  - **备注**：这些实体默认处于禁用状态
+- **电压**、**VIS 电压梯度**和**热电偶 K 温度**
+  - **描述**：DS2760 测得的原始电压，以及所连接 K 型热电偶的温度
+  - **适用于**：DS2760（`30`）
+  - **备注**：这些实体默认处于禁用状态
+- **湿度 0**–**3** 或 **湿润度 0**–**3**
+  - **描述**：每个通道的土壤湿度（单位为 cbar）或叶片湿润度（单位为 %），取决于为该通道配置的传感器类型
+  - **适用于**：Hobby Boards 土壤湿度计（`EF`）
+  - **备注**：使用**叶片传感器**或**湿度传感器**开关更改通道的传感器类型后，请重新加载集成以获取对应的实体
 
-### Switches
+### 开关
 
-All switches are disabled by default.
+所有开关默认处于禁用状态。
 
-- **Programmed input-output**, **Programmed input-output A**/**B**, and **Programmed input-output 0**–**7**
-  - **Description**: Turns an output channel on or off
-  - **Available for**: DS2405 (`05`), DS2406 (`12`), DS2408 (`29`), and DS2413 (`3A`)
-- **Latch A**/**B** and **Latch 0**–**7**
-  - **Description**: The activity latch of an input channel, which records whether the input changed
-  - **Available for**: DS2406 (`12`) and DS2408 (`29`)
-- **Current A/D control**
-  - **Description**: Turns the current measurement of the DS2438 on or off
-  - **Available for**: DS2438 (`26`, `A6`)
-- **Hub branch 0**–**3**
-  - **Description**: Turns a hub branch on or off
-  - **Available for**: Hobby Boards hub (`EF`)
-- **Leaf sensor 0**–**3** and **Moisture sensor 0**–**3**
-  - **Description**: Sets the sensor type of each channel to leaf wetness or soil moisture
-  - **Available for**: Hobby Boards moisture meter (`EF`)
+- **可编程输入输出**、**可编程输入输出 A**/**B** 和**可编程输入输出 0**–**7**
+  - **描述**：打开或关闭输出通道
+  - **适用于**：DS2405（`05`）、DS2406（`12`）、DS2408（`29`）和 DS2413（`3A`）
+- **锁存器 A**/**B** 和**锁存器 0**–**7**
+  - **描述**：输入通道的活动锁存器，记录输入是否发生变化
+  - **适用于**：DS2406（`12`）和 DS2408（`29`）
+- **电流 A/D 控制**
+  - **描述**：打开或关闭 DS2438 的电流测量
+  - **适用于**：DS2438（`26`、`A6`）
+- **集线器分支 0**–**3**
+  - **描述**：打开或关闭集线器分支
+  - **适用于**：Hobby Boards 集线器（`EF`）
+- **叶片传感器 0**–**3** 和**湿度传感器 0**–**3**
+  - **描述**：将每个通道的传感器类型设置为叶片湿润度或土壤湿度
+  - **适用于**：Hobby Boards 土壤湿度计（`EF`）
 
-## 1-Wire automation examples
+## 1-Wire 自动化示例
 
-1-Wire sensors and switches are often used to monitor and control things around the house.
-Here are some ideas to get you started.
+1-Wire 传感器和开关常用于监测和控制家中的各种事物。
+以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified when the freezer gets too warm
+### 自动化：冰柜温度过高时收到通知
 
-Use a DS18B20 temperature sensor in your freezer to send a notification to your phone when the temperature rises above -10°C for 10 minutes. Replace the entity IDs in the example with the entity IDs of your sensor and phone.
+在冰柜中使用 DS18B20 温度传感器，当温度超过 -10°C 持续 10 分钟时向手机发送通知。请将示例中的实体 ID 替换为您的传感器和手机的实体 ID。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Your freezer's **Temperature** sensor
-  - **Above**: `-10`
-  - **For at least**: 10 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：数值状态越过阈值
+  - **实体**：您冰柜的**温度**传感器
+  - **高于**：`-10`
+  - **持续至少**：10 分钟
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for notifying when the freezer gets too warm" %}
+{% details "冰柜温度过高时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -223,17 +223,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn on a heater relay when the greenhouse gets cold
+### 自动化：温室变冷时打开加热器继电器
 
-Use a temperature sensor and a relay connected to an output of a DS2413 to protect plants from frost. This example turns on the relay when the temperature drops below 5°C. The **Programmed input-output** switches are disabled by default, so enable the one you use first. Replace the entity IDs in the example with the entity IDs of your sensor and switch.
+使用温度传感器和连接到 DS2413 输出的继电器来保护植物免受霜冻。此示例在温度降至 5°C 以下时打开继电器。**可编程输入输出**开关默认处于禁用状态，因此请先启用您使用的那个。请将示例中的实体 ID 替换为您的传感器和开关的实体 ID。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Your greenhouse **Temperature** sensor
-  - **Below**: `5`
-- **Action**: Turn on switch
-  - **Target**: Your relay's **Programmed input-output A** switch
+- **触发器**：数值状态越过阈值
+  - **实体**：您温室的**温度**传感器
+  - **低于**：`5`
+- **动作**：打开开关
+  - **目标**：您继电器的**可编程输入输出 A** 开关
 
-{% details "YAML example for turning on a heater relay when the greenhouse gets cold" %}
+{% details "温室变冷时打开加热器继电器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -250,117 +250,117 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **1-Wire** integration {% term polling polls %} each entity every 30 seconds.
+**1-Wire** 集成每 30 秒{% term polling 轮询 %}一次每个实体。
 
-The integration also scans the bus for new devices every 5 minutes. New devices and their entities are added automatically, so you do not need to reload the integration after you connect a new sensor. On DS2409 couplers, the integration searches both the `main` and the `aux` branches.
+该集成还会每 5 分钟扫描一次总线以查找新设备。新设备及其实体会自动添加，因此连接新传感器后无需重新加载集成。在 DS2409 耦合器上，集成会同时搜索 `main` 和 `aux` 两个分支。
 
-## Known limitations
+## 已知限制
 
-- The integration only connects to owserver. It cannot read 1-Wire devices directly from an adapter or from the GPIO pins of a Raspberry Pi.
-- Bus branching is only supported with DS2409 couplers.
-- Only DS18B20 temperature sensors have configuration options.
-- Devices that you disconnect from the bus are not removed automatically, because a device that is temporarily unreachable looks the same as a removed one. To remove a device you no longer use, see [Removing a device you no longer use](#removing-a-device-you-no-longer-use).
-- When you connect a new device, it can take up to 5 minutes before it appears in Home Assistant.
-- On the Hobby Boards moisture meter, a change of sensor type only takes effect after you reload the integration.
+- 该集成仅连接到 owserver。它无法直接从适配器或 Raspberry Pi 的 GPIO 引脚读取 1-Wire 设备。
+- 总线分支仅支持使用 DS2409 耦合器。
+- 只有 DS18B20 温度传感器具有配置选项。
+- 您从总线上断开的设备不会被自动移除，因为暂时无法访问的设备与已移除的设备看起来是一样的。要移除不再使用的设备，请参阅[移除不再使用的设备](#removing-a-device-you-no-longer-use)。
+- 连接新设备后，最多可能需要 5 分钟才会出现在 Home Assistant 中。
+- 在 Hobby Boards 土壤湿度计上，传感器类型的更改只有在重新加载集成后才会生效。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Home Assistant cannot connect to owserver" %}
+{% details "Home Assistant 无法连接到 owserver" %}
 
-### Symptom: Setup fails with a connection error
+### 症状：设置失败并出现连接错误
 
-When you set up the integration, you get an error that Home Assistant failed to connect. Or, after setup, the integration shows **Error communicating with the 1-Wire server** followed by the host and port.
+设置集成时，您会收到 Home Assistant 连接失败的错误。或者，设置完成后，集成显示**与 1-Wire 服务器通信出错**，后跟主机和端口。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach owserver at the host and port you entered.
+Home Assistant 无法访问您输入的主机和端口上的 owserver。
 
-#### Resolution
+#### 解决方法
 
-If owserver is not reachable when Home Assistant starts, the integration retries automatically.
+如果 Home Assistant 启动时 owserver 不可访问，集成会自动重试。
 
-1. Check that owserver is running and that it can access your 1-Wire adapter.
-2. Check the host and port. The default port is `4304`.
-3. If owserver runs on another machine, check that it accepts connections from your network and not only from `localhost`.
-4. If owserver moved to another address, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **1-Wire**, then the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**. Enter the new host and port.
-
-{% enddetails %}
-
-{% details "A device on the bus does not appear" %}
-
-### Symptom: A connected device is missing in Home Assistant
-
-A device is connected to the bus, but Home Assistant does not show it.
-
-#### Description
-
-The integration only adds devices from the [supported device families](#supported-devices), and it scans for new devices every 5 minutes. The device might also not be visible to owserver.
-
-#### Resolution
-
-1. Wait 5 minutes for the next scan.
-2. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and look for a message that the integration ignores an unknown device family or type.
-3. Check that the device appears in owserver, for example with the `owdir` command or in the owhttpd web interface.
-4. Check the wiring of the device.
+1. 检查 owserver 是否正在运行，以及它是否可以访问您的 1-Wire 适配器。
+2. 检查主机和端口。默认端口为 `4304`。
+3. 如果 owserver 运行在另一台机器上，请检查它是否接受来自您网络的连接，而不仅仅是来自 `localhost`。
+4. 如果 owserver 的地址发生了变化，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **1-Wire**，然后选择条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择**重新配置**。输入新的主机和端口。
 
 {% enddetails %}
 
-{% details "Some entities are missing" %}
+{% details "总线上的设备未出现" %}
 
-### Symptom: A device has fewer entities than listed on this page
+### 症状：已连接的设备在 Home Assistant 中缺失
 
-A device appears in Home Assistant, but some of its entities are missing.
+设备已连接到总线，但 Home Assistant 未显示它。
 
-#### Description
+#### 描述
 
-Many entities are disabled by default, including all binary sensors and switches. Some entities only exist when the matching hardware is connected, such as the TAI-8570 sensors.
+集成只会添加[支持的设备系列](#supported-devices)中的设备，并且每 5 分钟扫描一次新设备。该设备也可能对 owserver 不可见。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **1-Wire**.
-2. Select the device.
-3. Select **+N disabled entities**, where N is the number of disabled entities.
-4. Select the entity, then select the cogwheel {% icon "mdi:cog-outline" %}.
-5. Turn on **Enabled**, and select **Update**.
-
-{% enddetails %}
-
-{% details "An entity is unavailable" %}
-
-### Symptom: An entity shows as unavailable
-
-An entity shows as **Unavailable**, and {% my logs title="**Settings** > **System** > **Logs**" %} contains a message about an error fetching data.
-
-#### Description
-
-Home Assistant could not read the value from owserver. This usually happens when the device lost its connection to the bus.
-
-#### Resolution
-
-1. Check the wiring and the power of the device.
-2. Check that the device still appears in owserver.
-
-The entity recovers automatically on the next successful reading.
+1. 等待 5 分钟以进行下一次扫描。
+2. 前往 {% my logs title="**设置** > **系统** > **日志**" %}，查找集成忽略未知设备系列或类型的消息。
+3. 检查该设备是否出现在 owserver 中，例如使用 `owdir` 命令或在 owhttpd 网页界面中查看。
+4. 检查设备的接线。
 
 {% enddetails %}
 
-{% details "A DS18B20 reports 85°C" %}
+{% details "部分实体缺失" %}
 
-### Symptom: A DS18B20 temperature sensor reports 85°C
+### 症状：设备的实体数量少于本页所列
 
-A DS18B20 temperature sensor suddenly reports 85°C, even though the real temperature is different.
+设备出现在 Home Assistant 中，但它的部分实体缺失。
 
-#### Description
+#### 描述
 
-85°C is the power-on value of the DS18B20. The sensor reports it when it loses power during a measurement, for example because of a wiring problem or when it uses parasitic power. There is no way to distinguish a real 85°C reading from an incorrect one.
+许多实体默认处于禁用状态，包括所有二元传感器和开关。某些实体只有在连接了相应硬件时才存在，例如 TAI-8570 传感器。
 
-#### Resolution
+#### 解决方法
 
-1. Check the wiring of the sensor.
-2. If possible, power the sensor with a separate supply wire instead of parasitic power.
-3. If the problem remains, you can create a template sensor {% term helper %} that filters out the value. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, create a [template sensor](/integrations/template/), and use a state template such as:
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %} 并选择 **1-Wire**。
+2. 选择该设备。
+3. 选择 **+N 个已禁用的实体**，其中 N 是已禁用实体的数量。
+4. 选择该实体，然后选择齿轮图标 {% icon "mdi:cog-outline" %}。
+5. 打开**已启用**，并选择**更新**。
+
+{% enddetails %}
+
+{% details "实体不可用" %}
+
+### 症状：实体显示为不可用
+
+实体显示为**不可用**，并且 {% my logs title="**设置** > **系统** > **日志**" %} 中包含一条关于获取数据出错的消息。
+
+#### 描述
+
+Home Assistant 无法从 owserver 读取该值。这通常发生在设备与总线的连接丢失时。
+
+#### 解决方法
+
+1. 检查设备的接线和供电。
+2. 检查该设备是否仍出现在 owserver 中。
+
+实体会在下一次成功读取时自动恢复。
+
+{% enddetails %}
+
+{% details "DS18B20 报告 85°C" %}
+
+### 症状：DS18B20 温度传感器报告 85°C
+
+DS18B20 温度传感器突然报告 85°C，尽管实际温度并非如此。
+
+#### 描述
+
+85°C 是 DS18B20 的上电默认值。当传感器在测量过程中断电时会报告该值，例如由于接线问题或使用寄生供电时。无法区分真实的 85°C 读数和错误的读数。
+
+#### 解决方法
+
+1. 检查传感器的接线。
+2. 如果可能，请使用单独的供电线为传感器供电，而不是寄生供电。
+3. 如果问题仍然存在，您可以创建一个模板传感器 {% term helper %} 来过滤该值。前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，创建一个[模板传感器](/integrations/template/)，并使用如下状态模板：
 
    {% raw %}
 
@@ -376,19 +376,19 @@ A DS18B20 temperature sensor suddenly reports 85°C, even though the real temper
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-### Removing a device you no longer use
+### 移除不再使用的设备
 
-The integration does not remove devices that you disconnect from the bus. To remove one:
+集成不会移除您从总线上断开的设备。要移除设备：
 
-1. Disconnect the device from the bus.
-2. Wait up to 5 minutes, until the next scan of the bus.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **1-Wire**.
-4. Select the device, then select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
+1. 将设备从总线上断开。
+2. 等待最多 5 分钟，直到下一次总线扫描。
+3. 前往 {% my integrations title="**设置** > **设备与服务**" %} 并选择 **1-Wire**。
+4. 选择该设备，然后选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择**删除**。
 
-You can only delete a device that the integration no longer finds on the bus. If you connect the device again later, it is added again on the next scan.
+您只能删除集成在总线上不再找到的设备。如果您之后重新连接该设备，它会在下一次扫描时再次被添加。

@@ -1,7 +1,7 @@
 ---
-title: "Test if callable: callable"
+title: "测试是否可调用：callable"
 function_name: "callable"
-description: "Tests whether a value is callable (a function or method)."
+description: "测试一个值是否可调用（即函数或方法）。"
 available_as:
   - test
 category: type
@@ -13,9 +13,9 @@ related_functions:
   - typeof
 ---
 
-The `callable` test checks whether a value is callable, meaning it can be invoked as a function. It returns `true` for functions, methods, and other callable objects, and `false` for regular values like strings, numbers, and lists.
+`callable` 测试用于检查一个值是否可调用，也就是能否作为函数被调用。对于函数、方法以及其他可调用对象，它返回 `true`；对于字符串、数字和列表等普通值，它返回 `false`。
 
-In typical Home Assistant template usage, you rarely need to check if something is callable. However, this test can be useful in templates where you work with template macros or need to verify that a value is a function before attempting to call it.
+在典型的 Home Assistant 模板用法中，你很少需要检查某个东西是否可调用。不过，当你使用模板宏，或者需要在尝试调用某个值之前确认它是一个函数时，这个测试会很有用。
 
 {% include template_functions/usage.md %}
 
@@ -36,29 +36,29 @@ callable(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+可以向此测试提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. Returns `true` if the value can be called as a function.
+    要测试的值。如果该值能作为函数调用，则返回 `true`。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Most template values are not callable. This test is primarily useful when working with macros wrapped via [`as_function`](/template-functions/as_function/).
+- 大多数模板值都不是可调用的。这个测试主要在处理通过 [`as_function`](/template-functions/as_function/) 包装的宏时有用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various values
+### 检查各种值
 
-Functions are callable, but regular values are not.
+函数是可调用的，但普通值不是。
 
 {% example %}
 template: |

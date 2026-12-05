@@ -1,231 +1,230 @@
 ---
-description: Instructions on how to integrate LCN components with Home Assistant.
+description: 将 LCN 组件与 Home Assistant 集成的说明。
 ha_release: 0.85
 ha_domain: lcn
 ---
 
-The **LCN** {% term integration %} for Home Assistant allows you to connect to [LCN](https://www.lcn.eu/) hardware devices.
+Home Assistant 的 **LCN** {% term integration %}（集成）允许您连接到 [LCN](https://www.lcn.eu/) 硬件设备。
 
-## Prerequisites
+## 前提条件
 
-- The integration requires one unused license of the coupling software LCN-PCHK (version >2.8) and an LCN hardware coupler.
-- Alternatively, an LCN-VISU or LCN-PKE coupler can be used which offers at least two PCHK licenses.
-With this setup, sending and receiving commands to and from LCN modules is possible.
+- 该集成需要一个未使用的 LCN-PCHK 耦合软件许可证（版本 >2.8）以及一个 LCN 硬件耦合器。
+- 或者，也可以使用提供至少两个 PCHK 许可证的 LCN-VISU 或 LCN-PKE 耦合器。
+通过这种设置，可以向 LCN 模块发送命令以及从 LCN 模块接收命令。
 
-The `lcn` integration allows connections to more than one hardware coupler. For each coupler, a new integration entry needs to be created.
+`lcn` 集成允许连接到多个硬件耦合器。对于每个耦合器，都需要创建一个新的集成条目。
 
 {% include integrations/config_flow.md %}
 
-To set up the integration, you need to provide the following information:
+要设置该集成，您需要提供以下信息：
 
 {% configuration_basic %}
 Name:
-  description: "Name to identify the integration entry"
+  description: "用于标识集成条目的名称"
 IP address:
-  description: "IP address or hostname of the PCHK server"
+  description: "PCHK 服务器的 IP 地址或主机名"
 Port:
-  description: "Port used by the PCHK server"
+  description: "PCHK 服务器使用的端口"
 Username:
-  description: "Username for authorization on the PCHK server"
+  description: "在 PCHK 服务器上进行授权的用户名"
 Password:
-  description: "Password for authorization on the PCHK server"
+  description: "在 PCHK 服务器上进行授权的密码"
 Segment coupler scan attempts:
-  description: "Number of attempts to find a segment coupler in your installation. Increase this number, if not all segment couplers are identified correctly. If no segment coupler is in your installation, leave this number at 0."
+  description: "在您的安装中查找段耦合器的尝试次数。如果并非所有段耦合器都能被正确识别，请增加此数字。如果您的安装中没有段耦合器，请将此数字保持为 0。"
 Dimming mode:
-  description: "The number of steps used for dimming outputs of all LCN modules. This setting is system-specific and depends on the capabilities of the installed LCN modules."
+  description: "用于所有 LCN 模块输出调光的步数。此设置取决于系统，并取决于所安装 LCN 模块的功能。"
 Request acknowledgement from modules:
-  description: "LCN modules can transmit a confirmation message for received commands. Commands are resent if this confirmation is not received. However, the activation of acknowledgements increases the bus traffic, which can lead to message losses if there are many modules in the installation."
+  description: "LCN 模块可以为接收到的命令发送确认消息。如果未收到此确认，命令将被重新发送。但是，启用确认会增加总线流量，如果安装中有许多模块，可能会导致消息丢失。"
 {% endconfiguration_basic %}
 
-## Supported device types
+## 支持的设备类型
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Climate](#climate)
-- [Cover](#cover)
-- [Light](#light)
-- [Scene](#scene)
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [气候](#climate)
+- [卷帘](#cover)
+- [灯](#light)
+- [场景](#scene)
+- [传感器](#sensor)
+- [开关](#switch)
 
 {% note %}
-The implemented platforms do not cover the whole functionality of the LCN system.
-Therefore the `lcn` integration offers a variety of [events](#events), [device triggers](#device-triggers) and [actions](#actions).
-They are ideal to be used in automation scripts or for the `template` platforms.
+已实现的平台并未涵盖 LCN 系统的全部功能。
+因此，`lcn` 集成提供了多种[事件](#events)、[设备触发器](#device-triggers)和[动作](#actions)。
+它们非常适合在自动化脚本中使用，或用于 `template` 平台。
 {% endnote %}
 
 
-## Setting up devices and entities
+## 设置设备和实体
 
-The `lcn` hardware modules and groups are represented by Home Assistant *devices*. The periphery of each `lcn` module is represented by Home Assistant *entities*. Peripheries are, for example, the output ports, relays, and variables of a module. Refer to the description of each [platform](#platforms) to learn about which entity should be used for which periphery.
+`lcn` 硬件模块和组由 Home Assistant *设备*表示。每个 `lcn` 模块的外围设备由 Home Assistant *实体*表示。外围设备例如是模块的输出端口、继电器和变量。请参阅每个[平台](#platforms)的说明，以了解哪个外围设备应使用哪个实体。
 
-The configuration of the `lcn` devices and entities is completely done using a web user interface (configuration panel).
+`lcn` 设备和实体的配置完全通过 Web 用户界面（配置面板）完成。
 
-Once the integration is added to Home Assistant, you can access the `lcn` configuration panel by selecting the **Configure** button next to the respective integration entry on the [LCN integration page](https://my.home-assistant.io/redirect/integration/?domain=lcn).
+将该集成添加到 Home Assistant 后，您可以在 [LCN 集成页面](https://my.home-assistant.io/redirect/integration/?domain=lcn)上选择相应集成条目旁边的**配置**按钮来访问 `lcn` 配置面板。
 
-![Integration configuration](/images/integrations/lcn/lcn_integration_configuration.png)
+![集成配置](/images/integrations/lcn/lcn_integration_configuration.png)
 
-## Configuration panel
+## 配置面板
 
-From the LCN Configuration Panel, you can configure your LCN modules, groups, and entities within Home Assistant.
+在 LCN 配置面板中，您可以在 Home Assistant 内配置您的 LCN 模块、组和实体。
 
-![LCN Configuration Panel](/images/integrations/lcn/lcn_device_page.png)
+![LCN 配置面板](/images/integrations/lcn/lcn_device_page.png)
 
-### Configuring devices
+### 配置设备
 
-You can add and remove modules and groups directly from the configuration panel. Once added, they will appear in Home Assistant as devices, which can be used to trigger [specific actions](#actions) within scripts or automations. For examples, refer to [Actions in automations and scripts](/docs/automation/action/).
+您可以直接从配置面板添加和删除模块和组。添加后，它们将作为设备出现在 Home Assistant 中，可用于在脚本或自动化中触发[特定动作](#actions)。有关示例，请参阅[自动化和脚本中的动作](/docs/automation/action/)。
 
-The **Modules / Groups** tab provides an overview of your configured LCN modules and groups, showing their name, ID, and segment ID. The LCN Configuration Panel attempts to derive names from the LCN modules; if a module has no name or is part of a group, a standard name is assigned.
+**模块 / 组**选项卡提供已配置的 LCN 模块和组的概览，显示它们的名称、ID 和段 ID。LCN 配置面板会尝试从 LCN 模块派生名称；如果模块没有名称或属于某个组，则会分配一个标准名称。
 
-#### Scanning modules
+#### 扫描模块
 
-To initiate a scan for LCN modules on the bus, in the top-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Scan Modules**.
-- **Result**: This process polls each module for its name and serial number.
-- When all module responses have been received, they will be listed in the device list.
-- Scanning modules may take several seconds. The pop-up dialog will close automatically once the process is complete.
+要启动对总线上 LCN 模块的扫描，请在右上角选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**扫描模块**。
+- **结果**：此过程会轮询每个模块的名称和序列号。
+- 当收到所有模块的响应后，它们将列在设备列表中。
+- 扫描模块可能需要几秒钟。过程完成后，弹出对话框将自动关闭。
 
-#### Adding devices
+#### 添加设备
 
-If module scanning fails or a module is unavailable on the bus, you can manually add it. Groups can also be created manually.
+如果模块扫描失败或模块在总线上不可用，您可以手动添加它。组也可以手动创建。
 
-1. To add a module or group manually, select the **Create Module/Group** button.
-2. Select whether you want to add a module or group and enter the desired `segment id` and module/group `id`.
+1. 要手动添加模块或组，请选择**创建模块/组**按钮。
+2. 选择您要添加模块还是组，并输入所需的 `segment id` 和模块/组 `id`。
 
-    ![Create module/group dialog](/images/integrations/lcn/lcn_create_device.png)
-3. To add the new device, select **Create**.
+    ![创建模块/组对话框](/images/integrations/lcn/lcn_create_device.png)
+3. 要添加新设备，请选择**创建**。
 
-#### Deleting devices
+#### 删除设备
 
-To delete a single device, select the trash can icon next to it.
-- **Result**: This will remove the device from the device list and from Home Assistant, including any associated entities.
+要删除单个设备，请选择其旁边的垃圾桶图标。
+- **结果**：这将从设备列表和 Home Assistant 中删除该设备，包括所有关联的实体。
 
-To delete multiple devices at once, enable selection mode. Select the desired entries, then, in the top-right corner, select  **Delete Selected**.
+要一次删除多个设备，请启用选择模式。选择所需的条目，然后在右上角选择**删除所选**。
 
-### Configuring entities
+### 配置实体
 
-Entities configured for all devices are listed on the **Entities** tab.
+为所有设备配置的实体列在**实体**选项卡中。
 
-To view entities for a specific device (module or group), in the **Modules / Groups** tab, select the device entry.
-  - **Result**: The **Entities** tab opens, showing entities of the selected device.
-  - To apply custom filters, enable the filter option.
+要查看特定设备（模块或组）的实体，请在**模块 / 组**选项卡中选择该设备条目。
+  - **结果**：将打开**实体**选项卡，显示所选设备的实体。
+  - 要应用自定义过滤器，请启用过滤选项。
 
-  ![Create module/group dialog](/images/integrations/lcn/lcn_entities_page.png)
+  ![创建模块/组对话框](/images/integrations/lcn/lcn_entities_page.png)
 
-#### Adding entities
+#### 添加实体
 
-1. To create a new entity, select **Create Entity**.
-2. From the dropdown menu, select the module or group for which to create the entity.
-    - If a single module or group filter is applied, it will be pre-selected.
+1. 要创建新实体，请选择**创建实体**。
+2. 从下拉菜单中，选择要为其创建实体的模块或组。
+    - 如果应用了单个模块或组过滤器，它将被预先选中。
 
-      ![Create entity dialog](/images/integrations/lcn/lcn_create_entity.png)
-3. Choose the domain (platform) for the entity and enter a name.
-    - You can change this name later within the Home Assistant entity settings.
-4. Depending on the selected domain, additional options will be shown. To add the entity to the list and to Home Assistant, enter the required information and select **Create** .
+      ![创建实体对话框](/images/integrations/lcn/lcn_create_entity.png)
+3. 为实体选择域（平台）并输入名称。
+    - 您稍后可以在 Home Assistant 实体设置中更改此名称。
+4. 根据所选的域，将显示其他选项。要将实体添加到列表和 Home Assistant，请输入所需信息并选择**创建**。
 
-#### Deleting entities
+#### 删除实体
 
-To delete a single entity, select the trash can icon next to it.
-- **Result**: This removes the entity from the list and from Home Assistant.
+要删除单个实体，请选择其旁边的垃圾桶图标。
+- **结果**：这将从列表和 Home Assistant 中删除该实体。
 
-To delete multiple entities, enable selection mode, select the desired entries, and select **Delete Selected** in the upper right.
+要删除多个实体，请启用选择模式，选择所需的条目，然后在右上角选择**删除所选**。
 
-#### Displaying entity properties
+#### 显示实体属性
 
-Once an entity is created, you can view and configure its properties.
+创建实体后，您可以查看和配置其属性。
 
-Select the entity in the entity list.
-  - This opens the Home Assistant dialog for entity properties, allowing you to configure the entity as you would from the general Home Assistant entity configuration panel.
+在实体列表中选择该实体。
+  - 这将打开 Home Assistant 实体属性对话框，允许您像在通用 Home Assistant 实体配置面板中那样配置实体。
 
-## Platforms
+## 平台
 
-### Binary sensor
+### 二进制传感器
 
-The `lcn` binary sensor platform allows the monitoring of the following [LCN](https://www.lcn.eu/) binary data sources:
+`lcn` 二进制传感器平台允许监控以下 [LCN](https://www.lcn.eu/) 二进制数据源：
 
-- Binary hardware sensors
+- 二进制硬件传感器
 
-The binary sensor can be used in automation scripts or in conjunction with `template` platforms.
+二进制传感器可用于自动化脚本中，或与 `template` 平台结合使用。
 
-### Climate
+### 气候
 
-The `lcn` climate platform allows the control of the [LCN](https://www.lcn.eu/) climate regulators.
-This platform depends on the correct configuration of the module's regulators, which has to be done in the LCN-PRO programming software.
-You need to specify at least the variable for the current temperature and a setpoint variable for the target temperature.
-If the control is set lockable, the regulator can be turned on/off.
+`lcn` 气候平台允许控制 [LCN](https://www.lcn.eu/) 气候调节器。
+此平台依赖于模块调节器的正确配置，这必须在 LCN-PRO 编程软件中完成。
+您至少需要指定当前温度的变量和目标温度的设定点变量。
+如果控制设置为可锁定，则可以打开/关闭调节器。
 
 {% tip %}
-If you intend to leave the regulation to Home Assistant, you should consider using the [Generic Thermostat](/integrations/generic_thermostat/) in conjunction with [LCN Sensor](#sensor) and [LCN Switch](#switch).
+如果您打算将调节工作交给 Home Assistant，您应该考虑将[通用恒温器](/integrations/generic_thermostat/)与 [LCN 传感器](#sensor)和 [LCN 开关](#switch)结合使用。
 {% endtip %}
 
-### Cover
+### 卷帘
 
-The `lcn` cover platform allows the control of [LCN](https://www.lcn.eu/) relays and output ports which have been configured as motor controllers.
-Refer to the [motors table](#motors) to learn about which motor uses which module periphery.
+`lcn` 卷帘平台允许控制已配置为电机控制器的 [LCN](https://www.lcn.eu/) 继电器和输出端口。
+请参阅[电机表](#motors)以了解哪个电机使用哪个模块外围设备。
 
-Only for the module with firmware earlier than 190C:<br>
-The configuration allows the optional definition of reverse time. This is the time which is waited during the switching of the motor currents.
-The reverse time should only be defined when using the module's output ports for driving the cover. For all other configuration, the reverse time has to be defined in the LCN Pro software.
-For the reverse time, you may choose one of the following constants: `RT70` (70ms), `RT600` (600ms), `RT1200` (1,2s).
-
-{% important %}
-If you are using the module's output ports for motor control, ensure that you have configured the output ports as motor controllers in the LCN Pro software!
-Otherwise, the output ports are not mutually interlocked and you run the risk of destroying the motor.
-{% endimportant %}
-
-### Light
-
-The `lcn` light platform allows the control of the following [LCN](https://www.lcn.eu/) ports:
-
-- (Dimmable) output ports
-- Relays
-
-### Scene
-
-The `lcn` scene platform allows the activation of previously programmed [LCN](https://www.lcn.eu/) scenes.
-
-### Sensor
-
-The `lcn` sensor platform allows the monitoring of the following [LCN](https://www.lcn.eu/) data sources:
-
-- Variables
-- Regulator setpoints
-- Thresholds
-- S0 inputs
-- LED states
-- Logic operation states
-
-The sensor can be used in automation scripts or in conjunction with `template` platforms.
+仅适用于固件版本早于 190C 的模块：<br>
+配置允许可选地定义反向时间。这是在切换电机电流期间等待的时间。
+仅在使用模块的输出端口驱动卷帘时才应定义反向时间。对于所有其他配置，反向时间必须在 LCN Pro 软件中定义。
+对于反向时间，您可以选择以下常量之一：`RT70`（70ms）、`RT600`（600ms）、`RT1200`（1.2s）。
 
 {% important %}
-Ensure that the LCN module is configured properly to provide the requested value.
-Otherwise, the module might show unexpected behavior or return error messages.
+如果您使用模块的输出端口进行电机控制，请确保您已在 LCN Pro 软件中将输出端口配置为电机控制器！
+否则，输出端口之间不会相互联锁，您将面临损坏电机的风险。
 {% endimportant %}
 
-### Switch
+### 灯
 
-The `lcn` switch platform allows the control of the following [LCN](https://www.lcn.eu/) ports:
+`lcn` 灯平台允许控制以下 [LCN](https://www.lcn.eu/) 端口：
 
-- Output ports
-- Relays
-- Lock state of regulators
-- Lock state of keys
+- （可调光的）输出端口
+- 继电器
 
-## Additional features
+### 场景
 
-### Transponder, fingerprint sensor and code lock
+`lcn` 场景平台允许激活之前编程的 [LCN](https://www.lcn.eu/) 场景。
 
-To use LCN transponders, fingerprint sensors or code locks ensure that the corresponding module's I-port property
-is enabled in the LCN-PRO software and properly configured.
-LCN transponders, fingerprints and code locks are identified by a six value hexadecimal code (e.g. *123abc*).
-If a code is received a corresponding event ([transponder event](#event-lcn_transponder), [fingerprint event](#event-lcn_fingerprint), [codelock event](#event-lcn_codelock))
-is fired and can be used to trigger an automation.
-Alternatively, you can use the corresponding [device triggers](#device-triggers).
+### 传感器
 
-Example:
+`lcn` 传感器平台允许监控以下 [LCN](https://www.lcn.eu/) 数据源：
 
-This example shows how the `event_data` can be extracted and used in a condition using Home Assistant's templating engine.
-Trigger on a transponder event and ensure that the received code is in the given list:
+- 变量
+- 调节器设定点
+- 阈值
+- S0 输入
+- LED 状态
+- 逻辑运算状态
+
+传感器可用于自动化脚本中，或与 `template` 平台结合使用。
+
+{% important %}
+请确保 LCN 模块已正确配置以提供所请求的值。
+否则，模块可能会表现出意外行为或返回错误消息。
+{% endimportant %}
+
+### 开关
+
+`lcn` 开关平台允许控制以下 [LCN](https://www.lcn.eu/) 端口：
+
+- 输出端口
+- 继电器
+- 调节器的锁定状态
+- 按键的锁定状态
+
+## 附加功能
+
+### 应答器、指纹传感器和密码锁
+
+要使用 LCN 应答器、指纹传感器或密码锁，请确保在 LCN-PRO 软件中启用并正确配置相应模块的 I-port 属性。
+LCN 应答器、指纹和密码锁由一个六位十六进制代码标识（例如 *123abc*）。
+如果接收到代码，将触发相应的事件（[应答器事件](#event-lcn_transponder)、[指纹事件](#event-lcn_fingerprint)、[密码锁事件](#event-lcn_codelock)），
+并可用于触发自动化。
+或者，您可以使用相应的[设备触发器](#device-triggers)。
+
+示例：
+
+此示例展示了如何使用 Home Assistant 的模板引擎提取 `event_data` 并在条件中使用。
+在应答器事件上触发，并确保接收到的代码在给定列表中：
 
 ```yaml
 automation:
@@ -237,76 +236,70 @@ automation:
     ...
 ```
 
-Further examples can be found in the [event section](#events).
+更多示例可以在[事件部分](#events)中找到。
 
-### Remote control
+### 遥控器
 
-To use LCN remote controls (e.g., LCN-RT or LCN-RT16) ensure that the corresponding module's I-port property
-is enabled in the LCN-PRO software and its behavior is properly configured as "IR access control".
-With this configuration each remote control is identified by a six value hexadecimal code (e.g. *123abc*).
-If a command from a remote control is received a corresponding event ([transponder event](#event-lcn_transponder))
-is fired and can be used to trigger an automation. Along with the transmitted code, the pressed key and the key action
-are transmitted.
-Alternatively, you can use the corresponding [device triggers](#device-triggers).
+要使用 LCN 遥控器（例如 LCN-RT 或 LCN-RT16），请确保在 LCN-PRO 软件中启用相应模块的 I-port 属性，并将其行为正确配置为“IR access control”（红外访问控制）。
+在此配置下，每个遥控器都由一个六位十六进制代码标识（例如 *123abc*）。
+如果接收到来自遥控器的命令，将触发相应的事件（[应答器事件](#event-lcn_transponder)），
+并可用于触发自动化。除了发送的代码外，还会传输按下的按键和按键动作。
+或者，您可以使用相应的[设备触发器](#device-triggers)。
 
-Examples can be found in the [event section](#events).
+示例可以在[事件部分](#events)中找到。
 
-### LCN commands addressed to PCHK host (Home Assistant)
+### 发送给 PCHK 主机（Home Assistant）的 LCN 命令
 
-A LCN module can not only be programmed to send commands to other modules/groups but also to the PCHK host configured
-in the LCN integration. These commands are directly passed to Home Assistant and can be evaluated. Only the *send keys*
-(former) command is supported.
+LCN 模块不仅可以被编程为向其他模块/组发送命令，还可以向 LCN 集成中配置的 PCHK 主机发送命令。这些命令会直接传递给 Home Assistant 并可以进行评估。仅支持 *send keys*（旧版）命令。
 
-Within LCN-PRO program the *send keys* command (only "A-C former command" is supported) to a key. For the target address
-manually enter the PCHK host id (default: 4). Select the keys and key actions as desired.
+在 LCN-PRO 中，将 *send keys* 命令（仅支持“A-C former command”）编程到某个按键上。对于目标地址，
+手动输入 PCHK 主机 id（默认：4）。根据需要选择按键和按键动作。
 
-When a *send keys* command is received, the LCN integration will fire a [send keys event](#event-lcn_send_keys) for each
-key configured. These events can be used to trigger an automation.
-Alternatively, you can use the corresponding [device triggers](#device-triggers).
+当接收到 *send keys* 命令时，LCN 集成将为每个配置的按键触发一个 [send keys 事件](#event-lcn_send_keys)。
+这些事件可用于触发自动化。
+或者，您可以使用相应的[设备触发器](#device-triggers)。
 
-Examples can be found in the [event section](#events).
+示例可以在[事件部分](#events)中找到。
 
 {% note %}
-Only commands sent from physical buttons of a module are evaluated. The "Test command" button in the LCN-PRO software
-is not evaluated and therefore cannot be used for testing purposes.
+仅评估从模块的物理按键发送的命令。LCN-PRO 软件中的“Test command”按钮不会被评估，因此不能用于测试目的。
 {% endnote %}
 
-## Events
+## 事件
 
-There are several functionalities of the LCN system which are not exposed as regular entities by the integration, but as events.
-Examples are button presses from remote controls (transmitters), transponder findings, fingerprint sensors and so called *send keys* events.
+LCN 系统中有一些功能并未由该集成为常规实体公开，而是作为事件公开。
+例如遥控器（发射器）的按键按下、应答器检测、指纹传感器以及所谓的 *send keys* 事件。
 
 {% tip %}
-If you find it difficult to deal with events in scripted automations, you can also use [device triggers](#device-triggers)
-which offer automation design via the UI.
+如果您觉得在脚本化自动化中处理事件很困难，您也可以使用[设备触发器](#device-triggers)，
+它可以通过 UI 进行自动化设计。
 {% endtip %}
 
-All events have some common attributes in their `event_data` which identify the sending LCN hardware module (e.g., the module the transponder is connected to):
+所有事件在其 `event_data` 中都有一些共同的属性，用于标识发送的 LCN 硬件模块（例如，应答器所连接的模块）：
 
-| Event payload | Description                      | Values |
+| 事件负载 | 描述 | 值 |
 | ------------- | -------------------------------- | ------ |
-| `device_id`   | Internal device id of LCN module | string |
-| `segment_id`  | Module's segment id              | 5..128 |
-| `module_id`   | Module id                        | 5..254 |
+| `device_id`   | LCN 模块的内部设备 id | string |
+| `segment_id`  | 模块的段 id | 5..128 |
+| `module_id`   | 模块 id | 5..254 |
 
-In addition, every event has its own special attributes which are described below.
-All special attributes are optional and can be used as supplementary filters.
+此外，每个事件都有其自己的特殊属性，如下所述。
+所有特殊属性都是可选的，可以用作补充过滤器。
 
-### Event: `lcn_transmitter`
+### 事件：`lcn_transmitter`
 
-The `lcn_transmitter` event is fired if a LCN remote control command is received.
+如果接收到 LCN 遥控器命令，将触发 `lcn_transmitter` 事件。
 
-| Special payload | Description      | Values                 |
+| 特殊负载 | 描述 | 值 |
 | --------------- | ---------------- | ---------------------- |
-| `code`          | Transmitter code | string (6 hex values)  |
-| `level`         | Key level        | 0..4                   |
-| `key`           | Key              | 0..4                   |
-| `action`        | Key action       | `hit`, `make`, `break` |
+| `code`          | 发射器代码 | string（6 个十六进制值） |
+| `level`         | 按键层级 | 0..4 |
+| `key`           | 按键 | 0..4 |
+| `action`        | 按键动作 | `hit`、`make`、`break` |
 
-Example:
+示例：
 
-The trigger will fire if any key on the remote control with code *123abc* is `hit` as long as the
-receiver hardware is connected to module 7 in segment 0.
+只要接收硬件连接到段 0 中的模块 7，当代码为 *123abc* 的遥控器上的任何按键被 `hit` 时，触发器就会触发。
 
 ```yaml
 automation:
@@ -320,18 +313,17 @@ automation:
         action: hit
 ```
 
-### Event: `lcn_transponder`
+### 事件：`lcn_transponder`
 
-The `lcn_transponder` event is fired if a LCN transponder command is received.
+如果接收到 LCN 应答器命令，将触发 `lcn_transponder` 事件。
 
-| Special payload | Description      | Values                |
+| 特殊负载 | 描述 | 值 |
 | --------------- | ---------------- | --------------------- |
-| `code`          | Transponder code | string (6 hex values) |
+| `code`          | 应答器代码 | string（6 个十六进制值） |
 
-Example:
+示例：
 
-The trigger will fire if the transponder with code *123abc* was detected at
-any hardware module.
+只要在任何硬件模块上检测到代码为 *123abc* 的应答器，触发器就会触发。
 
 ```yaml
 automation:
@@ -342,18 +334,17 @@ automation:
         code: 123abc
 ```
 
-### Event: `lcn_fingerprint`
+### 事件：`lcn_fingerprint`
 
-The `lcn_fingerprint` event is fired if a LCN fingerprint command is received.
+如果接收到 LCN 指纹命令，将触发 `lcn_fingerprint` 事件。
 
-| Special payload | Description      | Values                |
+| 特殊负载 | 描述 | 值 |
 | --------------- | ---------------- | --------------------- |
-| `code`          | Fingerprint code | string (6 hex values) |
+| `code`          | 指纹代码 | string（6 个十六进制值） |
 
-Example:
+示例：
 
-The trigger will fire if the fingerprint with code *123abc* was detected at
-any hardware module.
+只要在任何硬件模块上检测到代码为 *123abc* 的指纹，触发器就会触发。
 
 ```yaml
 automation:
@@ -364,18 +355,17 @@ automation:
         code: 123abc
 ```
 
-### Event: `lcn_codelock`
+### 事件：`lcn_codelock`
 
-The `lcn_codelock` event is fired if a LCN code lock command is received.
+如果接收到 LCN 密码锁命令，将触发 `lcn_codelock` 事件。
 
-| Special payload | Description    | Values                |
+| 特殊负载 | 描述 | 值 |
 | --------------- | -------------- | --------------------- |
-| `code`          | Code lock code | string (6 hex values) |
+| `code`          | 密码锁代码 | string（6 个十六进制值） |
 
-Example:
+示例：
 
-The trigger will fire if the code lock with code *123abc* was activated at
-any hardware module.
+只要在任何硬件模块上激活了代码为 *123abc* 的密码锁，触发器就会触发。
 
 ```yaml
 automation:
@@ -386,19 +376,18 @@ automation:
         code: 123abc
 ```
 
-### Event: `lcn_send_keys`
+### 事件：`lcn_send_keys`
 
-The `lcn_send_keys` event is fired if the PCHK host receives a *send keys* command.
+如果 PCHK 主机接收到 *send keys* 命令，将触发 `lcn_send_keys` 事件。
 
-| Special payload | Description | Values                 |
+| 特殊负载 | 描述 | 值 |
 | --------------- | ----------- | ---------------------- |
-| `key`           | LCN Key     | a1..c8                 |
-| `action`        | Key action  | `hit`, `make`, `break` |
+| `key`           | LCN 按键 | a1..c8 |
+| `action`        | 按键动作 | `hit`、`make`、`break` |
 
-Example:
+示例：
 
-The trigger will fire if the PCHK host receives a command that issues a `hit` of
-key `a1`.
+只要 PCHK 主机接收到对按键 `a1` 发出 `hit` 的命令，触发器就会触发。
 
 ```yaml
 automation:
@@ -410,18 +399,17 @@ automation:
         action: hit
 ```
 
-## Device triggers
+## 设备触发器
 
-To simplify using events in automations the LCN integration exposes them as device triggers.
-Those device triggers can be selected from the automation editor within Home Assistant.
+为了简化在自动化中使用事件，LCN 集成将它们公开为设备触发器。
+这些设备触发器可以在 Home Assistant 的自动化编辑器中选择。
 
-After creating a new automation select *Device* as trigger type and search for the module which is
-supposed to cause the event in the device list. You may select the trigger type and configure its
-attributes. If an attribute is optional it is considered as a supplementary filter for the trigger.
-For an explanation of the attributes refer to the corresponding [events](#events).
+创建新自动化后，选择*设备*作为触发器类型，并在设备列表中搜索预计会引发该事件的模块。您可以选择触发器类型并配置其
+属性。如果某个属性是可选的，它将被视为触发器的补充过滤器。
+有关属性的说明，请参阅相应的[事件](#events)。
 
 {% tip %}
-LCN actions are addressed to a device through its `device_id`. A simple way to obtain the `device_id` for an LCN module in automations and scripts is to use a template with the [`device_id()` function](/template-functions/#device). This lets you find the `device_id` from the module name as shown in the frontend or configured in the LCN-PRO software.
+LCN 动作通过其 `device_id` 寻址到设备。在自动化和脚本中获取 LCN 模块 `device_id` 的一种简单方法是使用带有 [`device_id()` 函数](/template-functions/#device)的模板。这使您可以从在前端显示或在 LCN-PRO 软件中配置的模块名称中找到 `device_id`。
 
 ```yaml
 action: lcn.pck
@@ -434,61 +422,61 @@ data:
 
 {% include integrations/actions.md %}
 
-## LCN constants
+## LCN 常量
 
-The [actions](#list-of-actions) use several predefined constants as parameters.
+[动作](#list-of-actions)使用多个预定义常量作为参数。
 
-### Ports
+### 端口
 
-| Constant       | Values                                                                                                         |
+| 常量 | 值 |
 | -------------- | -------------------------------------------------------------------------------------------------------------- |
-| OUTPUT_PORT    | `output1`, `output2`, `output3`, `output4`                                                                     |
+| OUTPUT_PORT    | `output1`、`output2`、`output3`、`output4`                                                                     |
 
-### Motors
+### 电机
 
-The motor values specify which hardware relay or outputs configuration will be used:
+电机值指定将使用哪种硬件继电器或输出配置：
 
-|  Motor   | Relay on/off | Relay up/down |
+|  电机   | 继电器开/关 | 继电器上/下 |
 | :------: | :----------: | :-----------: |
 | `motor1` |   `relay1`   |   `relay2`    |
 | `motor2` |   `relay3`   |   `relay4`    |
 | `motor3` |   `relay5`   |   `relay6`    |
 | `motor4` |   `relay7`   |   `relay8`    |
 
-|   Motor   | Output up | Output down |
+|   电机   | 输出上 | 输出下 |
 | :-------: | :-------: | :---------: |
 | `outputs` | `output1` |  `output2`  |
 
-### Variables and units
+### 变量和单位
 
-| Constant     | Values                                                                                                                                                                          |
+| 常量 | 值 |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VARIABLE     | `var1`, `var2`, `var3`, `var4`, `var5`, `var6`, `var7`, `var8`, `var9`, `var10`, `var11`, `var12`, `tvar`, `r1var`, `r2var`                                                     |
-| SETPOINT     | `r1varsetpoint`, `r2varsetpoint`                                                                                                                                                |
-| THRESHOLD    | `thrs1`, `thrs2`, `thrs3`, `thrs4`, `thrs5`, `thrs2_1`, `thrs2_2`, `thrs2_3`, `thrs2_4`, `thrs3_1`, `thrs3_2`, `thrs3_3`, `thrs3_4`, `thrs4_1`, `thrs4_2`, `thrs4_3`, `thrs4_4` |
-| VAR_UNIT     | `native`, `°C`, `°K`, `°F`, `lux_t`, `lux_i`, `m/s`, `%`, `ppm`, `volt`, `ampere`, `degree`                                                                                     |
-| TIME_UNIT    | `seconds`, `minutes`, `hours`, `days`                                                                                                                                           |
+| VARIABLE     | `var1`、`var2`、`var3`、`var4`、`var5`、`var6`、`var7`、`var8`、`var9`、`var10`、`var11`、`var12`、`tvar`、`r1var`、`r2var`                                                     |
+| SETPOINT     | `r1varsetpoint`、`r2varsetpoint`                                                                                                                                                |
+| THRESHOLD    | `thrs1`、`thrs2`、`thrs3`、`thrs4`、`thrs5`、`thrs2_1`、`thrs2_2`、`thrs2_3`、`thrs2_4`、`thrs3_1`、`thrs3_2`、`thrs3_3`、`thrs3_4`、`thrs4_1`、`thrs4_2`、`thrs4_3`、`thrs4_4` |
+| VAR_UNIT     | `native`、`°C`、`°K`、`°F`、`lux_t`、`lux_i`、`m/s`、`%`、`ppm`、`volt`、`ampere`、`degree`                                                                                     |
+| TIME_UNIT    | `seconds`、`minutes`、`hours`、`days`                                                                                                                                           |
 
-### States
+### 状态
 
-| Constant      | Values                             |
+| 常量 | 值 |
 | ------------- | ---------------------------------- |
-| LED_STATE     | `on`, `off`, `blink`, `flicker`    |
-| KEY_STATE     | `hit`, `make`, `break`, `dontsend` |
+| LED_STATE     | `on`、`off`、`blink`、`flicker`    |
+| KEY_STATE     | `hit`、`make`、`break`、`dontsend` |
 
-### Keys
+### 按键
 
-Whenever a key has to be provided, it is defined by a joint string consisting of the table identifier (`a`, `b`, `c`, `d`) and the corresponding key number.
-Examples: `a1`, `a5`, `d8`.
+每当需要提供按键时，它由一个由表标识符（`a`、`b`、`c`、`d`）和相应按键编号组成的联合字符串定义。
+示例：`a1`、`a5`、`d8`。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}
 
 {% warning %}
 
-Removing the integration will delete all device and entity configuration done via the UI panel.
+移除集成将删除通过 UI 面板完成的所有设备和实体配置。
 
 {% endwarning %}

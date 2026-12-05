@@ -1,62 +1,62 @@
 ---
-title: "It is polar night"
+title: "极夜"
 condition: sun.is_polar_night
 domain: sun
-description: "Tests if it is polar night."
+description: "测试当前是否为极夜。"
 related_conditions:
   - sun.is_midnight_sun
   - sun.is_night
   - sun.is_set
 ---
 
-The **It is polar night** condition passes during the polar night, the part of the year at high latitudes when the sun stays below the horizon for a full 24 hours and never rises. Home Assistant works this out from your [home location](/docs/configuration/basic/).
+**极夜**条件在极夜期间通过。极夜是高纬度地区一年中太阳连续 24 小时保持在地平线以下、从不升起的时段。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一情况。
 
-Use it to adapt automations that normally rely on the sun coming up. For example, run a daylight lamp through the dark season, or keep indoor lights on during the day when the sun never rises.
+您可以用它来调整那些通常依赖日出的自动化。例如，在黑暗的季节运行一盏日光灯，或者在太阳从不升起的白天保持室内灯光开启。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **It is polar night**.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**极夜**。
+5. 选择**保存**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_polar_night`. It has no options:
+在 YAML 中，此条件写作 `sun.is_polar_night`。它没有任何选项：
 
 {% example %}
 condition: |
   condition: sun.is_polar_night
 {% endexample %}
 
-This passes only while the sun stays below the horizon around the clock.
+仅当太阳全天候保持在地平线以下时，此条件才会通过。
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- The polar night only happens at high latitudes, roughly above the polar circles, during the local winter. Away from the poles, this condition never passes.
-- This condition follows the sun's daily high, at solar noon: it passes while that midday high stays below the horizon, and turns off at the solar noon when the high rises above it again. On a full polar-night day the sun never crosses the horizon, so [Sunrise](/triggers/sun.sunrise/) and [Sunset](/triggers/sun.sunset/) do not fire and [Sun is up](/conditions/sun.is_up/) does not pass.
-- On the day the polar night ends, the sun can briefly clear the horizon around midday before the condition turns off at solar noon. Even during the polar night, there can still be twilight around midday when the sun is just below the horizon.
-- For the opposite time of year, when the sun stays above the horizon all day, use [It is midnight sun](/conditions/sun.is_midnight_sun/).
+- 此条件不使用目标。它会检查您所配置家庭位置的太阳状态。
+- 极夜只发生在高纬度地区（大致在极圈以上）的当地冬季。远离极地的地区，此条件永远不会通过。
+- 此条件以太阳正午的每日最高点为准：当正午最高点仍低于地平线时条件通过，并在最高点再次升出地平线的那个太阳正午关闭。在完整的极夜日，太阳不会越过地平线，因此[日出](/triggers/sun.sunrise/)和[日落](/triggers/sun.sunset/)不会触发，[太阳已升起](/conditions/sun.is_up/)也不会通过。
+- 在极夜结束的那一天，太阳可能会在正午前后短暂越过地平线，而条件要到太阳正午才关闭。即使在极夜期间，当太阳恰好位于地平线附近时，正午前后仍可能有晨昏蒙影。
+- 对于一年中相反的时段，即太阳全天保持在地平线以上时，请使用[极昼](/conditions/sun.is_midnight_sun/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: run a daylight lamp during the polar night
+### 自动化：在极夜期间运行日光灯
 
-When morning comes during the polar night, turn on a bright daylight lamp so the room has some light even though the sun does not rise.
+在极夜期间早晨到来时，打开一盏明亮的日光灯，即使太阳不升起，房间也能有一些光亮。
 
-- **Trigger**: Time
-  - **At time**: `8:00:00` AM
-- **Condition**: It is polar night
-- **Action**: Turn on light
-  - **Target**: Daylight lamp
+- **触发器**：时间
+  - **在时间**：`8:00:00` AM
+- **条件**：极夜
+- **动作**：打开灯
+  - **目标**：日光灯
 
-{% details "YAML example for a daylight lamp during the polar night" %}
+{% details "极夜期间日光灯的 YAML 示例" %}
 
 {% example %}
 automation: |

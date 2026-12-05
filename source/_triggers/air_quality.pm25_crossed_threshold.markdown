@@ -1,15 +1,15 @@
 ---
-title: "PM2.5 level crossed threshold"
+title: "PM2.5 浓度越过阈值"
 trigger: air_quality.pm25_crossed_threshold
 domain: air_quality
-description: "Triggers when one or more PM2.5 levels cross a threshold."
+description: "当一个或多个 PM2.5 浓度越过阈值时触发。"
 related_triggers:
   - air_quality.pm25_changed
 ---
 
-The **PM2.5 level crossed threshold** trigger fires when the PM2.5 (particulate matter 2.5 micrometers or smaller) reading on one or more air quality sensors crosses a specific level. PM2.5 is one of the most widely tracked air quality metrics because these fine particles travel deep into the lungs and affect your health. When PM2.5 rises above 25 μg/m³, air quality is already poor enough to bother sensitive groups, including children and anyone with asthma or allergies.
+当一台或多台空气质量传感器上的 PM2.5（直径 2.5 微米或更小的颗粒物）读数越过特定数值时，**PM2.5 浓度越过阈值**触发器就会触发。PM2.5 是最受广泛关注的空气质量指标之一，因为这些细小颗粒会深入肺部并影响健康。当 PM2.5 超过 25 μg/m³ 时，空气质量已经差到足以困扰敏感人群，包括儿童以及患有哮喘或过敏的人。
 
-Have your air purifier start the second PM2.5 rises above the safe limit, or close your windows automatically when wildfire smoke pushes outdoor readings into unhealthy territory. You also get a notification on your phone so you always know what is happening, whether you are at home or away. This trigger helps your home react to air quality changes faster than you ever could on your own.
+让空气净化器在 PM2.5 一超过安全限值时就启动，或者在野火烟雾将室外读数推入不健康区间时自动关闭窗户。你还会在手机上收到通知，因此无论在家还是外出，都能随时了解情况。这个触发器能让你的家比你亲自操作更快地对空气质量变化做出反应。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Have your air purifier start the second PM2.5 rises above the safe limit, or clo
    areas="living room or bedroom"
    unit_phrase_ui="a fixed level in μg/m³" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_crossed_options_ui.md
    unit_phrase_ui="a fixed level in μg/m³" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.pm25_crossed_threshold`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.pm25_crossed_threshold`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,9 +40,9 @@ trigger: |
         number: 35
 {% endexample %}
 
-This fires when the outdoor PM2.5 sensor reading rises above 35 μg/m³.
+当室外 PM2.5 传感器读数升至 35 μg/m³ 以上时触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_crossed_options_yaml.md
    unit_phrase_yaml="literal value in μg/m³"
@@ -52,26 +52,26 @@ This fires when the outdoor PM2.5 sensor reading rises above 35 μg/m³.
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 背景知识
 
-- The threshold type sets the direction. With **Above**, the trigger fires when the level rises above the threshold. With **Below**, it fires when the level drops below it.
-- The WHO guideline for 24-hour average PM2.5 exposure is 15 μg/m³. Many people use a threshold between 25 and 50 μg/m³ for automations depending on their sensitivity and local conditions.
-- Pair this trigger with [PM2.5 level changed](/triggers/air_quality.pm25_changed/) if you want to react to every change of the level instead.
-- The threshold is in μg/m³. A sensor that reports PM2.5 in another unit never matches. If you use an entity as the threshold, it must also report μg/m³.
+- 阈值类型决定方向。选择**高于**时，当浓度升至阈值以上时触发。选择**低于**时，当浓度降至阈值以下时触发。
+- WHO 关于 24 小时平均 PM2.5 暴露的指导值为 15 μg/m³。许多人会根据自身敏感程度和当地情况，在自动化中使用 25 到 50 μg/m³ 之间的阈值。
+- 如果你想对浓度的每一次变化都做出反应，可以将此触发器与 [PM2.5 浓度变化](/triggers/air_quality.pm25_changed/)配合使用。
+- 阈值单位为 μg/m³。以其他单位报告 PM2.5 的传感器永远无法匹配。如果你使用实体作为阈值，它也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: close windows when outdoor pollution rises
+### 自动化：室外污染上升时关闭窗户
 
-Wildfire smoke, traffic exhaust, and smog all push PM2.5 to unhealthy levels. This automation closes your smart windows the moment outdoor PM2.5 rises above 35 μg/m³, sealing your home off from pollution before it drifts inside.
+野火烟雾、汽车尾气和雾霾都会将 PM2.5 推高至不健康的水平。这个自动化会在室外 PM2.5 升至 35 μg/m³ 以上的那一刻关闭你的智能窗户，在污染物飘进屋内之前将家与污染隔绝。
 
-- **Trigger**: PM2.5 level crossed threshold
-- **Target**: Outdoor PM2.5 sensor
-- **Threshold type**: Above 35 μg/m³
-- **Trigger when**: Each
-- **Action**: Close cover (windows)
+- **触发器**：PM2.5 浓度越过阈值
+- **目标**：室外 PM2.5 传感器
+- **阈值类型**：高于 35 μg/m³
+- **触发时机**：每次
+- **动作**：关闭窗帘（窗户）
 
 {% details "YAML example for closing windows on high PM2.5" %}
 

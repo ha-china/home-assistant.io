@@ -1,41 +1,41 @@
 ---
-title: "Get lock user code"
+title: "获取门锁用户码"
 action: zwave_js.get_lock_usercode
 domain: zwave_js
 response: required
-description: "Gets user codes from a Z-Wave lock."
+description: "从 Z-Wave 门锁获取用户码。"
 related_actions:
   - zwave_js.set_lock_usercode
   - zwave_js.clear_lock_usercode
 ---
 
-Use this action to read the user codes from a Z-Wave lock. You can query a single code slot or retrieve all code slots at once, for example to check which slots are in use before assigning a new code.
+使用此动作读取 Z-Wave 门锁的用户码。您可以查询单个码槽，或一次性获取所有码槽，例如在分配新码之前检查哪些码槽正在使用中。
 
 {% include actions/ui_header.md %}
 
-To get lock user codes from an automation or a script:
+要在自动化或脚本中获取门锁用户码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the locks to read.
-6. From the actions shown for that target, under **Z-Wave**, select **Get lock user code**.
-7. Optionally set a **Code slot** to read a single slot.
-8. In the **Response variable** field, enter a name to store the result, for example, `codes`.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择要读取的门锁。
+6. 在该目标显示的动作中，在 **Z-Wave** 下，选择 **Get lock user code**。
+7. 可选：设置一个 **Code slot** 以读取单个码槽。
+8. 在 **Response variable** 字段中，输入一个名称来存储结果，例如 `codes`。
+9. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Code slot:
-  description: The code slot to read. When not set, all code slots are returned.
+  description: 要读取的码槽。未设置时，将返回所有码槽。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.get_lock_usercode`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `zwave_js.get_lock_usercode`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -45,27 +45,27 @@ action: |
   response_variable: codes
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code_slot:
-  description: The code slot to read. When not set, all code slots are returned.
+  description: 要读取的码槽。未设置时，将返回所有码槽。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is keyed by code slot. Each slot includes the following fields:
+响应以码槽为键。每个码槽包含以下字段：
 
-- `usercode`: The user code stored in the slot. Empty when the slot is not in use.
-- `in_use`: Whether the slot currently holds a code.
+- `usercode`：存储在该码槽中的用户码。码槽未使用时为空。
+- `in_use`：该码槽当前是否存有码。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 "1":
@@ -76,9 +76,9 @@ A shortened example of the response looks like this:
   in_use: false
 ```
 
-## Good to know
+## 注意事项
 
-- Query a single slot with a code slot, or leave it out to read every slot at once.
+- 通过码槽查询单个码槽，或省略它以一次性读取所有码槽。
 
 {% include actions/try_it.md %}
 

@@ -1,36 +1,36 @@
 ---
-title: "Gas detected"
+title: "检测到气体"
 condition: air_quality.is_gas_detected
 domain: air_quality
-description: "Tests if one or more gas sensors are detecting gas."
+description: "测试一个或多个气体传感器是否正在检测到气体。"
 related_conditions:
   - air_quality.is_gas_cleared
 ---
 
-The **Gas detected** condition passes when one or more gas sensors are actively detecting gas. Gas sensors watch for combustible or toxic gases in the air, helping protect your home from leaks and hazardous buildups. Add this condition to your automation so it only takes action while a gas hazard is still present, for example keeping the kitchen exhaust fan running for as long as the sensor reports gas, or making sure an emergency notification goes out only when the threat is real and ongoing.
+当有一个或多个气体传感器正在主动检测到气体时，**检测到气体**条件通过。气体传感器监测空气中的可燃气体或有毒气体，帮助保护您的家免受泄漏和危险积聚的侵害。将此条件添加到自动化中，使其仅在气体危险仍然存在时才执行动作，例如在传感器报告有气体期间保持厨房排风扇运行，或确保仅在威胁真实且持续时才发送紧急通知。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your gas sensor is in (like your kitchen or garage). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Gas detected**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple sensors are targeted.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（请参阅[目标](#targets)），选择气体传感器所在的区域（例如厨房或车库）。您也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **检测到气体**。
+6. 在 **条件满足时** 下（请参阅[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制当以多个传感器为目标时检查的行为方式。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple sensors are targeted, controls how results combine. Pick **Any** to pass if at least one targeted sensor detects gas, or **All** to pass only when every targeted sensor detects gas.
+条件满足时:
+  description: 当以多个传感器为目标时，控制结果如何合并。选择 **任意** 可在至少一个目标传感器检测到气体时通过，或选择 **全部** 仅在每个目标传感器都检测到气体时通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `air_quality.is_gas_detected`. A basic example looks like this:
+在 YAML 中，将此条件称为 `air_quality.is_gas_detected`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -39,14 +39,14 @@ condition: |
     entity_id: binary_sensor.kitchen_gas
 {% endexample %}
 
-This passes when the kitchen gas sensor is currently detecting gas.
+当厨房气体传感器当前检测到气体时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple sensors are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个传感器为目标时，控制结果如何合并。接受 `all` 或 `any`。
   required: true
   type: string
   default: any
@@ -56,26 +56,26 @@ behavior:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- To check whether gas is no longer detected, use [Gas cleared](/conditions/air_quality.is_gas_cleared/).
+- 要检查是否不再检测到气体，请使用[气体已清除](/conditions/air_quality.is_gas_cleared/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: alert when you arrive home and gas is detected
+### 自动化：到家时检测到气体时发出警报
 
-If a gas leak started while you were away, you want to know the moment you pull into the driveway. This automation triggers when you arrive home and checks whether the kitchen gas sensor is still detecting gas. If it is, you get an urgent notification before you even open the front door so you know to stay outside and call for help.
+如果在外出期间发生了气体泄漏，您希望在驶入车道的那一刻就知道。此自动化在您到家时触发，并检查厨房气体传感器是否仍在检测到气体。如果是，您甚至在打开前门之前就会收到紧急通知，以便知道要待在室外并寻求帮助。
 
-- **Trigger**: Zone entered
-  - **Target**: Frenck
-  - **Zone**: Home
-- **Condition**: Gas detected
-  - **Target**: Kitchen gas sensor
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：进入地理位置区域
+  - **目标**：Frenck
+  - **地理位置区域**：家
+- **条件**：检测到气体
+  - **目标**：厨房气体传感器
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for a gas alert on arrival home" %}
 

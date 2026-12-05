@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate mFi within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 mFi 的说明。
 ha_release: 0.13
 ha_domain: mfi
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [传感器](#sensor)
+- [开关](#switch)
 
-## Sensor
+## 传感器
 
-The `mfi` sensor {% term integration %} to allow you to monitor [mFi mPort interface and sensors](https://www.ubnt.com/mfi/mport/).
+`mfi` 传感器 {% term integration %} 允许您监控 [mFi mPort 接口和传感器](https://www.ubnt.com/mfi/mport/)。
 
-To add this {% term integration %} to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将此 {% term integration %} 添加到您的安装中，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,39 +30,39 @@ sensor:
 
 {% configuration %}
 host:
-  description: The IP address or hostname of your mFi controller.
+  description: mFi 控制器的 IP 地址或主机名。
   required: true
   type: string
 port:
-  description: The port of your mFi controller.
+  description: mFi 控制器的端口。
   required: false
   default: 6080 (6443 for TLS)
   type: integer
 username:
-  description: The mFi admin username.
+  description: mFi 管理员用户名。
   required: true
   type: string
 password:
-  description: The mFi admin user's password.
+  description: mFi 管理员用户的密码。
   required: true
   type: string
 ssl:
-  description: If `true`, use SSL/TLS to contact the mFi controller.
+  description: 如果为 `true`，则使用 SSL/TLS 连接 mFi 控制器。
   required: false
   default: true
   type: boolean
 verify_ssl:
-  description: Set this to `false` if your mFi controller has a self-signed certificate.
+  description: 如果您的 mFi 控制器使用自签名证书，请将此项设置为 `false`。
   required: false
   default: true
   type: boolean
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-The `mfi` switch platform to allow you to control [mFi Controllable Power Outlets](https://www.ubnt.com/mfi/mpower/).
+`mfi` 开关平台允许您控制 [mFi 可控电源插座](https://www.ubnt.com/mfi/mpower/)。
 
-To add this platform to your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要将此平台添加到您的安装中，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -75,29 +75,29 @@ switch:
 
 {% configuration %}
 host:
-  description: The IP address or hostname of your mFi controller.
+  description: mFi 控制器的 IP 地址或主机名。
   required: true
   type: string
 port:
-  description: The port of your mFi controller.
+  description: mFi 控制器的端口。
   required: false
   default: 6443
   type: integer
 username:
-  description: The mFi admin username.
+  description: mFi 管理员用户名。
   required: true
   type: string
 password:
-  description: The mFi admin password.
+  description: mFi 管理员密码。
   required: true
   type: string
 ssl:
-  description: If `true`, use SSL/TLS to contact the mFi controller.
+  description: 如果为 `true`，则使用 SSL/TLS 连接 mFi 控制器。
   required: false
   default: true
   type: boolean
 verify_ssl:
-  description: Set this to `false` if your mFi controller has a self-signed certificate.
+  description: 如果您的 mFi 控制器使用自签名证书，请将此项设置为 `false`。
   required: false
   default: true
   type: boolean

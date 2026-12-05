@@ -1,41 +1,41 @@
 ---
-title: "TV turn on requested"
+title: "请求打开电视"
 trigger: webostv.turn_on
 domain: webostv
-description: "Triggers when one or more LG webOS TVs are requested to turn on."
+description: "当一台或多台 LG webOS 电视被请求打开时触发。"
 related_triggers:
   - media_player.turned_on
 ---
 
-The **TV turn on requested** trigger fires when Home Assistant requests an LG webOS TV to power on. Use it to react to that request and carry out the actual turn-on step, such as sending a Wake-on-LAN packet or an HDMI-CEC command.
+**请求打开电视**触发器（trigger）会在 Home Assistant 请求 LG webOS 电视开机时触发。使用它来响应该请求并执行实际的开启步骤，例如发送 Wake-on-LAN 数据包或 HDMI-CEC 命令。
 
-LG webOS TVs cannot be powered on by the integration itself. Instead, Home Assistant fires this trigger when something (an automation, a script, or the UI) calls the turn-on action for the TV. You then use an automation to run whichever method your TV supports. Without such an automation, the TV appears as unavailable while it is off.
+LG webOS 电视无法由集成（integration）本身直接开机。相反，当有内容（自动化、脚本或用户界面）调用电视的开启动作时，Home Assistant 会触发此触发器。然后，您可以使用自动化来运行电视所支持的任意开启方式。如果没有这样的自动化，电视在关闭状态下会显示为不可用。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for **TV turn on requested** and select it.
-5. Under **Devices**, **Entities**, or both, select the LG webOS TVs you want to monitor.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当…时** 部分，选择 **添加触发器**。
+4. 搜索 **请求打开电视** 并选择它。
+5. 在 **设备**、**实体** 或两者中，选择您要监控的 LG webOS 电视。
+6. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-Select at least one device or entity.
+至少选择一个设备或实体。
 
 {% options_ui %}
 Devices:
-  description: The LG webOS TVs to monitor. At least one of `device_id` or `entity_id` must be set.
+  description: 要监控的 LG webOS 电视。必须至少设置 `device_id` 或 `entity_id` 之一。
 Entities:
-  description: The LG webOS TV media players to monitor. At least one of `device_id` or `entity_id` must be set.
+  description: 要监控的 LG webOS 电视媒体播放器。必须至少设置 `device_id` 或 `entity_id` 之一。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `webostv.turn_on`. A basic example looks like this:
+在 YAML 中，此触发器写作 `webostv.turn_on`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -43,47 +43,47 @@ trigger: |
   entity_id: media_player.lg_webos_tv
 {% endexample %}
 
-This fires every time Home Assistant requests `media_player.lg_webos_tv` to turn on.
+每当 Home Assistant 请求 `media_player.lg_webos_tv` 开机时，都会触发此触发器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `webostv.turn_on`.
+  description: 触发器类型。对于此触发器，请使用 `webostv.turn_on`。
   required: true
   type: string
 device_id:
-  description: One or more device IDs of LG webOS TVs to monitor. At least one of `device_id` or `entity_id` must be set.
+  description: 要监控的 LG webOS 电视的一个或多个设备 ID。必须至少设置 `device_id` 或 `entity_id` 之一。
   required: false
   type: [string, list]
 entity_id:
-  description: One or more entity IDs of LG webOS TV media players to monitor. At least one of `device_id` or `entity_id` must be set.
+  description: 要监控的 LG webOS 电视媒体播放器的一个或多个实体 ID。必须至少设置 `device_id` 或 `entity_id` 之一。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This trigger fires when Home Assistant _requests_ the TV to turn on, not when the TV reports that it turned on. To react to the TV actually reporting that it is on, use [Media player turned on](/triggers/media_player.turned_on/) instead.
-- To turn on the TV from this trigger, add an action that can power it on, such as [Wake-on-LAN](/integrations/wake_on_lan/) or [HDMI-CEC](/integrations/hdmi_cec/).
-- For Wake-on-LAN, enable **LG Connect Apps** in the TV's **Network** settings, or **Mobile App** in the **General** settings on older models. The exact setting name varies by model and webOS version.
-- Wake-on-LAN works best when the TV is connected to your network with Ethernet, and usually only works when Home Assistant is on the same network as the TV.
-- On the TV's device page, the same trigger is listed as **Device is requested to turn on**. It works the same way.
+- 此触发器在 Home Assistant _请求_ 电视开机时触发，而不是在电视报告已开机时触发。若要响应电视实际报告已开机，请改用 [媒体播放器已开启](/triggers/media_player.turned_on/)。
+- 要从此触发器开启电视，请添加一个能够为其供电开机的动作，例如 [Wake-on-LAN](/integrations/wake_on_lan/) 或 [HDMI-CEC](/integrations/hdmi_cec/)。
+- 对于 Wake-on-LAN，请在电视的 **网络** 设置中启用 **LG Connect Apps**，或在较旧型号的 **常规** 设置中启用 **Mobile App**。具体设置名称因型号和 webOS 版本而异。
+- 当电视通过以太网连接到您的网络时，Wake-on-LAN 效果最佳，并且通常仅在 Home Assistant 与电视处于同一网络时才能工作。
+- 在电视的设备页面上，此触发器显示为 **设备被请求开启**。其工作方式相同。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn on the TV with Wake-on-LAN
+### 自动化：使用 Wake-on-LAN 开启电视
 
-When something requests the LG webOS TV to turn on, send a Wake-on-LAN magic packet to power it on over the network. Set up the [Wake-on-LAN integration](/integrations/wake_on_lan/) before using this example.
+当有内容请求 LG webOS 电视开机时，发送一个 Wake-on-LAN 魔术数据包以通过网络为其开机。使用此示例前，请先设置 [Wake-on-LAN 集成](/integrations/wake_on_lan/)。
 
-- **Trigger**: TV turn on requested
-  - **Entities**: Living room LG TV (`media_player.lg_webos_tv`)
-- **Action**: Send magic packet
-  - **MAC address**: `AA:BB:CC:DD:EE:FF`
+- **触发器**：请求打开电视
+  - **实体**：客厅 LG 电视（`media_player.lg_webos_tv`）
+- **动作**：发送魔术数据包
+  - **MAC 地址**：`AA:BB:CC:DD:EE:FF`
 
-{% details "YAML example for turning on the TV with Wake-on-LAN" %}
+{% details "使用 Wake-on-LAN 开启电视的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -99,16 +99,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when the TV is requested to turn on
+### 自动化：当电视被请求开启时发送通知
 
-When something requests the LG webOS TV to turn on, send a notification to your phone.
+当有内容请求 LG webOS 电视开机时，向您的手机发送通知。
 
-- **Trigger**: TV turn on requested
-  - **Entities**: Living room LG TV (`media_player.lg_webos_tv`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：请求打开电视
+  - **实体**：客厅 LG 电视（`media_player.lg_webos_tv`）
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for sending a notification when the TV is requested to turn on" %}
+{% details "当电视被请求开启时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

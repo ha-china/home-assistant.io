@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Osram Lightify into Home Assistant.
+description: 将 Osram Lightify 集成到 Home Assistant 的说明。
 ha_release: 0.21
 ha_domain: osramlightify
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Osramlightify** {% term integration %} allows you to integrate your [Osram Lightify](https://www.osram.com/cb/lightify/index.jsp) into Home Assistant.
+**Osramlightify** {% term integration %} 允许您将 [Osram Lightify](https://www.osram.com/cb/lightify/index.jsp) 集成到 Home Assistant 中。
 
-To enable the {% term integration %}, add it to your {% term "`configuration.yaml`" %} file.
+要启用该 {% term integration %}，请将其添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,57 +21,56 @@ light:
 
 {% configuration %}
 host:
-  description: "IP address of the Osram Lightify bridge, e.g., `192.168.1.50`."
+  description: "Osram Lightify 网桥的 IP 地址，例如 `192.168.1.50`。"
   required: true
   type: string
 allow_lightify_nodes:
-  description: (true/false) If `true` then import individual lights, if `false` then skip them.
+  description: (true/false) 如果为 `true` 则导入单个灯具，如果为 `false` 则跳过它们。
   required: false
   default: true
   type: boolean
 allow_lightify_sensors:
-  description: (true/false) If `true` then import contact and motion sensors, if `false` then skip them. Takes effect only if `allow_lightify_nodes` is `true`.
+  description: (true/false) 如果为 `true` 则导入门窗和运动传感器，如果为 `false` 则跳过它们。仅在 `allow_lightify_nodes` 为 `true` 时生效。
   required: false
   default: true
   type: boolean
 allow_lightify_switches:
-  description: (true/false) If `true` then import switches, if `false` then skip them. Takes effect only if `allow_lightify_nodes` is `true`.
+  description: (true/false) 如果为 `true` 则导入开关，如果为 `false` 则跳过它们。仅在 `allow_lightify_nodes` 为 `true` 时生效。
   required: false
   default: true
   type: boolean
 allow_lightify_groups:
-  description: (true/false) If `true` then import groups, if `false` then skip them.
+  description: (true/false) 如果为 `true` 则导入分组，如果为 `false` 则跳过它们。
   required: false
   default: true
   type: boolean
 interval_lightify_status:
-  description: Minimum interval in seconds between querying light status (for both individual lights and groups).
+  description: 查询灯具状态（包括单个灯具和分组）之间的最小间隔（秒）。
   required: false
   default: 5
   type: integer
 interval_lightify_conf:
-  description: Minimum interval in seconds between querying groups and scenes configuration.
+  description: 查询分组和场景配置之间的最小间隔（秒）。
   required: false
   default: 3600
   type: integer
 {% endconfiguration %}
 
-At the moment there is not much functionality for Osram Lightify switches and sensors.
-The only thing that you can do out of the box is to track whether they are available or not.
-Also for sensors a list of raw values is exposed as `sensor_values` attribute, and you can use them
-in automations, if you know what particular values mean for your sensor.
+目前 Osram Lightify 的开关和传感器功能还不多。
+开箱即用时，您唯一能做的就是跟踪它们是否可用。
+此外，传感器会以 `sensor_values` 属性的形式公开一组原始值，如果您知道这些特定值对您的传感器意味着什么，
+就可以在自动化中使用它们。
 
-It is suggested to make [scan_interval](/docs/configuration/platform_options/#scan-interval)
-(30 seconds by default) less or equal to `interval_lightify_status`, otherwise the latter won't work
-as expected. Shorter `scan_interval` may improve synchronization speed between individual lights and
-groups. For example, if you turn on a group, all its lights may be updated to `on` immediately,
-without querying the bridge.
+建议将 [scan_interval](/docs/configuration/platform_options/#scan-interval)
+（默认为 30 秒）设置为小于或等于 `interval_lightify_status`，否则后者将无法按预期工作。
+较短的 `scan_interval` 可以提高单个灯具与分组之间的同步速度。
+例如，如果您打开一个分组，其所有灯具可能会立即更新为 `on` 状态，而无需查询网桥。
 
-To update all light statuses, only one query to the bridge is actually needed.
+更新所有灯具状态实际上只需要向网桥发送一次查询。
 
-If a group has associated scenes, they will be imported as light effects and visible in `Effect`
-dropdown on UI. You can apply a scene by clicking an item from the dropdown or by calling
-`light.turn_on` action:
+如果某个分组关联了场景，这些场景将作为灯光效果导入，并显示在 UI 的 `Effect`
+下拉菜单中。您可以通过点击下拉菜单中的选项或调用
+`light.turn_on` 动作来应用场景：
 
 ```yaml
   - action: light.turn_on

@@ -1,7 +1,7 @@
 ---
-title: "Convert to tuple: tuple"
+title: "转换为元组：tuple"
 function_name: "tuple"
-description: "Converts an iterable to a tuple."
+description: "将可迭代对象转换为元组。"
 available_as:
   - function
 category: collection
@@ -13,9 +13,9 @@ related_functions:
   - flatten
 ---
 
-The `tuple` template function converts a collection (like a list) into a tuple. A tuple is similar to a list but is immutable, meaning its contents cannot be changed after creation. This can be useful when you need a hashable, fixed sequence of values.
+`tuple` 模板函数将集合（例如列表）转换为元组。元组与列表类似，但它是不可变的，也就是说其内容在创建后无法更改。当你需要一个可哈希、固定的值序列时，这会很有用。
 
-Tuples are useful in specific situations where you need an immutable sequence. For example, some template operations or comparisons work better with tuples, and tuples can be used as dictionary keys because they are hashable (unlike lists). In most day-to-day Home Assistant {% term templates %}, lists work fine, but `tuple` is available when you need this specific data type.
+元组在需要不可变序列的特定场景中很有用。例如，某些模板操作或比较在元组上效果更好，而且元组可以用作字典的键，因为它们是可哈希的（列表则不行）。在大多数日常 Home Assistant {% term templates %} 中，列表就足够了，但当你需要这种特定数据类型时，可以使用 `tuple`。
 
 {% include template_functions/usage.md %}
 
@@ -33,30 +33,30 @@ tuple(
 ) -> tuple
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The collection to convert to a tuple. Can be a list, set, or any other collection.
+    要转换为元组的集合。可以是列表、集合或其他任何集合。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 需要了解的内容
 
-- Tuples are immutable. Once created, you cannot append to or modify them. Use a list if you need to change items later.
-- Most Home Assistant template work does not need tuples. Reach for them when you need a hashable value to use as a dictionary key or set member.
+- 元组是不可变的。一旦创建，就无法追加或修改其中的内容。如果之后需要更改元素，请使用列表。
+- 大多数 Home Assistant 模板工作并不需要元组。只有当你需要一个可哈希的值用作字典键或集合成员时，才使用元组。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Convert a list of coordinates to a tuple
+### 将坐标列表转换为元组
 
-Create a fixed coordinate pair from a list.
+从列表创建一个固定的坐标对。
 
 {% example %}
 template: '{{ tuple([52.5, 13.4]) }}'
@@ -64,9 +64,9 @@ type: tuple
 output: "(52.5, 13.4)"
 {% endexample %}
 
-### Use a tuple for comparison
+### 使用元组进行比较
 
-Tuples can be compared directly, which is useful for checking if a set of values matches an expected combination.
+元组可以直接进行比较，这在检查一组值是否与预期组合匹配时非常有用。
 
 {% example %}
 template: '{{ tuple([1, 2, 3]) == tuple([1, 2, 3]) }}'

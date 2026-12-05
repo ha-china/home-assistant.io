@@ -1,41 +1,41 @@
 ---
-title: "Fan is on"
+title: "风扇已开启"
 condition: fan.is_on
 domain: fan
-description: "Tests if one or more fans are on."
+description: "测试一个或多个风扇是否处于开启状态。"
 related_conditions:
   - fan.is_off
 ---
 
-The **Fan is on** condition is useful when an automation should continue only if a fan is already running. Use it to avoid duplicate actions, wait for ventilation before doing something else, or branch your automation based on whether a room already has airflow.
+**风扇已开启**条件适用于仅当风扇已经在运行时自动化才应继续的场景。可使用它来避免重复动作、在通风之后再执行其他操作，或根据房间是否已有空气流通来分支自动化。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the fan you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Fan is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the fan must have been on.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（参见 [目标](#targets)），选择要检查的风扇。你也可以选择区域、楼层、设备或标签。
+5. 从该目标显示的条件中，选择 **风扇已开启**。
+6. 在 **条件通过如果** 下（参见 [行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置风扇必须已开启多长时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple fans are targeted, controls whether **Any** targeted fan must be on or **All** targeted fans must be on.
+  description: 当指定多个风扇为目标时，控制是 **任意** 目标风扇必须开启，还是 **全部** 目标风扇必须开启。
   required: false
 For at least:
-  description: How long the fan must have been on for the condition to pass.
+  description: 风扇必须已开启多长时间，条件才通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `fan.is_on`. A basic example looks like this:
+在 YAML 中，将此条件称为 `fan.is_on`。基本示例如下：
 
 {% example %}
 condition: |
@@ -47,18 +47,18 @@ condition: |
     for: "00:15:00"
 {% endexample %}
 
-This passes when `fan.office` has been on for 15 minutes.
+当 `fan.office` 已开启 15 分钟时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple fans are targeted, controls whether `any` or `all` targeted fans must be on.
+  description: 当指定多个风扇为目标时，控制是 `any` 还是 `all` 目标风扇必须开启。
   required: false
   type: string
   default: any
 for:
-  description: How long the fan must have been on for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 风扇必须已开启多长时间，条件才通过。接受如 `00:05:00` 表示五分钟的时长字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,28 +68,28 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="fans" %}
-- To check for the opposite state, use [Fan is off](/conditions/fan.is_off/).
+- 要检查相反状态，请使用 [风扇已关闭](/conditions/fan.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a reminder if a window opens while the fan is running
+### 自动化：当风扇运行时窗户打开则发送提醒
 
-If a window opens while the bedroom fan is running, you may want a reminder so you can decide whether to keep using the fan.
+如果卧室风扇运行时窗户打开，你可能希望收到提醒，以便决定是否继续使用风扇。
 
-- **Trigger**: State changed: Window changes to open
-- **Condition**: Fan is on
-  - **Target**: Bedroom fan
-  - **Condition passes if**: Any
-  - **For at least**: 00:00:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态变化：窗户变为打开
+- **条件**：风扇已开启
+  - **目标**：卧室风扇
+  - **条件通过如果**：任意
+  - **至少持续**：00:00:00
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a window and fan reminder" %}
+{% details "窗户与风扇提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -115,20 +115,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lower the blinds only after the office fan has been running
+### 自动化：仅在办公室风扇已运行后才降下百叶窗
 
-If the office is already warm enough for the fan to be running, you can also lower the blinds when the sun gets strong.
+如果办公室已经热到风扇开启的程度，你可以在阳光变强时也降下百叶窗。
 
-- **Trigger**: State changed
-  - **Entity**: Sun
-  - **To**: Above horizon
-- **Condition**: Fan is on
-- **Target**: Office fan
-- **Condition passes if**: Any
-- **For at least**: 00:10:00
-- **Action**: Close cover
+- **触发器**：状态变化
+  - **实体**：太阳
+  - **变为**：在地平线上方
+- **条件**：风扇已开启
+- **目标**：办公室风扇
+- **条件通过如果**：任意
+- **至少持续**：00:10:00
+- **动作**：关闭窗帘
 
-{% details "YAML example for an office shade routine" %}
+{% details "办公室遮阳例程的 YAML 示例" %}
 
 {% example %}
 automation: |

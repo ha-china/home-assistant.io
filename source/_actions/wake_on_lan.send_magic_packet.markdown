@@ -1,42 +1,42 @@
 ---
-title: "Send magic packet"
+title: "发送魔术封包"
 action: wake_on_lan.send_magic_packet
 domain: wake_on_lan
-description: "Sends a magic packet to wake up a device with Wake-on-LAN capabilities."
+description: "发送魔术封包，以唤醒支持 Wake-on-LAN 功能的设备。"
 ---
 
-Use this action to send a _magic packet_ to wake up a device by using [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN), for example to turn on a computer from an automation.
+使用此动作通过 [Wake-on-LAN](https://en.wikipedia.org/wiki/Wake-on-LAN) 发送_魔术封包_来唤醒设备，例如在自动化中打开一台计算机。
 
 {% include actions/ui_header.md %}
 
-To send a magic packet from an automation or a script:
+要从自动化或脚本发送魔术封包：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Wake on LAN: Send magic packet**.
-6. Enter the **MAC address** of the device you want to wake up, and fill in any other options you want to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Wake on LAN: Send magic packet**。
+6. 输入要唤醒的设备的 **MAC 地址**，并根据需要填写其他选项。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You enter the device's MAC address through the **MAC address** option instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。您需要通过 **MAC 地址** 选项输入设备的 MAC 地址。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 MAC address:
-  description: The MAC address of the device to wake up.
+  description: 要唤醒的设备的 MAC 地址。
 SecureOn password:
-  description: The SecureOn password, in 6-byte hexadecimal format, to append to the magic packet. For example, `00:aa:22:bb:33:cc`.
+  description: 要附加到魔术封包的 SecureOn 密码，采用 6 字节十六进制格式。例如，`00:aa:22:bb:33:cc`。
 Broadcast address:
-  description: The IP address to send the magic packet to. Defaults to `255.255.255.255` and is normally not changed.
+  description: 发送魔术封包的目标 IP 地址。默认为 `255.255.255.255`，通常无需更改。
 Broadcast port:
-  description: The port to send the magic packet to. Defaults to `9` and is normally not changed.
+  description: 发送魔术封包的目标端口。默认为 `9`，通常无需更改。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `wake_on_lan.send_magic_packet`. A basic example looks like this:
+在 YAML 中，此动作引用为 `wake_on_lan.send_magic_packet`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,32 +45,32 @@ action: |
     mac: "00:40:13:ed:f1:32"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mac:
-  description: The MAC address of the device to wake up.
+  description: 要唤醒的设备的 MAC 地址。
   required: true
   type: string
 secureon_password:
-  description: The SecureOn password, in 6-byte hexadecimal format, to append to the magic packet. For example, `00:aa:22:bb:33:cc`.
+  description: 要附加到魔术封包的 SecureOn 密码，采用 6 字节十六进制格式。例如，`00:aa:22:bb:33:cc`。
   required: false
   type: string
 broadcast_address:
-  description: The IP address to send the magic packet to. Normally not changed.
+  description: 发送魔术封包的目标 IP 地址。通常无需更改。
   required: false
   type: string
   default: "255.255.255.255"
 broadcast_port:
-  description: The port to send the magic packet to. Normally not changed.
+  description: 发送魔术封包的目标端口。通常无需更改。
   required: false
   type: integer
   default: 9
 {% endoptions_yaml %}
 
-## Good to know
+## 值得了解
 
-- This usually only works if the target device is connected to the same network. Routing the magic packet to a different subnet requires special configuration on your router, or may not be possible. The router feature that does this is often named "IP Helper", but not all routers support it.
+- 这通常只在目标设备连接到同一网络时才有效。将魔术封包路由到不同的子网需要在路由器上进行特殊配置，或者可能无法实现。实现此功能的路由器特性通常命名为 "IP Helper"，但并非所有路由器都支持它。
 
 {% include actions/try_it.md %}
 

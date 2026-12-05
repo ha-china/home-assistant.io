@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to add Ituran to Home Assistant.
+description: 将 Ituran 添加到 Home Assistant 的说明。
 ha_release: '2025.1'
 ha_domain: ituran
 ---
 
-The **Ituran** {% term integration %} allows you to retrieve information from your Ituran-equipped vehicle using the [Ituran APP service](https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort). It pulls information from the Ituran web service regarding the vehicle's location.
+**Ituran** {% term integration %}（集成）允许您通过 [Ituran APP 服务](https://www.ituran.co.il/ituranfront/comfort-services-2/ituran-app-comfort)从配备 Ituran 的车辆中获取信息。它会从 Ituran 网络服务中获取有关车辆位置的信息。
 
-## Prerequisites
+## 前提条件
 
-You must have an Ituran account for use with the Ituran APP ([Android](https://play.google.com/store/apps/details?id=com.ituran.forall)/[iOS](https://apps.apple.com/app/id1227756834)). All devices that work with the app, should work with this integration as well.
+您必须拥有一个用于 Ituran APP（[Android](https://play.google.com/store/apps/details?id=com.ituran.forall)/[iOS](https://apps.apple.com/app/id1227756834)）的 Ituran 账户。所有支持该应用的设备，也应支持此集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 ID or passport number:
-  description: Your government ID or passport number used to sign-up with Ituran.
+  description: 您在 Ituran 注册时使用的政府身份证号或护照号。
 Mobile phone number:
-  description: The mobile phone number used to sign-up with Ituran. A one-time-password will be sent to this number.
+  description: 您在 Ituran 注册时使用的手机号码。一次性密码将发送到此号码。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The information is pulled every 5 minutes from the Ituran web service; however, the data is updated at intervals determined by Ituran based on whether the vehicle is stationary or not.
+信息每 5 分钟从 Ituran 网络服务中获取一次；但是，数据更新的间隔由 Ituran 根据车辆是否静止来决定。
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensor
+### 二进制传感器
 
-The Ituran {% term integration %} exposes the following binary sensors for each registered vehicle:
+Ituran {% term integration %}（集成）为每辆注册的车辆公开以下二进制传感器：
 
-- **Charging** - Only for EV's. The charging state of the vehicle
+- **充电** - 仅适用于电动车。车辆的充电状态
 
-### Device tracker
+### 设备追踪器
 
-The Ituran {% term integration %} will track the location of each vehicle registered to your account.
+Ituran {% term integration %}（集成）将追踪您账户中注册的每辆车的位置。
 
-### Sensor
+### 传感器
 
-The Ituran {% term integration %} also exposes the following sensors for each registered vehicle:
+Ituran {% term integration %}（集成）还为每辆注册的车辆公开以下传感器：
 
-- **Address** - The address that corresponds with the vehicle's location, as determined by Ituran
-- **Battery level** - Only for EV's. The battery level (%) of the vehicle
-- **Battery voltage** - The measured voltage (V) of the car battery. If not supported by the installation, the value will be set to `-1`
-- **Heading** - The direction (0-359°) that the vehicle is pointing to
-- **Last update from vehicle** - The time from when the vehicle last published its information to the Ituran cloud
-- **Mileage** - The distance (km) the vehicle has traveled
-- **Remaining range** - The distance (km) the vehicle can travel until the battery is depleted
-- **Speed** - The current speed (km/h) of the vehicle
+- **地址** - 与车辆位置对应的地址，由 Ituran 确定
+- **电池电量** - 仅适用于电动车。车辆的电池电量（%）
+- **电池电压** - 汽车电池的测量电压（V）。如果安装不支持，该值将被设置为 `-1`
+- **朝向** - 车辆所指的方向（0-359°）
+- **车辆最后更新时间** - 车辆上次向 Ituran 云端发布其信息的时间
+- **里程** - 车辆已行驶的距离（km）
+- **剩余续航** - 车辆在电池耗尽前可行驶的距离（km）
+- **速度** - 车辆的当前速度（km/h）
 
-## Known limitations
+## 已知限制
 
-- While this integration is configured with your account, you won't be able to use the official app, as only one connection at a time is supported
-  - As a workaround, it's possible to add another user from the app, with a different ID and mobile phone number that will be dedicated for Home Assistant use.
-- The vehicle's heading value is unreliable when it's not in motion
-- The mileage value is not read from the vehicle's odometer but is calculated from GPS, which may result in slight variations from the actual odometer reading
+- 当此集成配置到您的账户后，您将无法使用官方应用，因为一次只支持一个连接
+  - 作为变通方法，可以在应用中添加另一个用户，使用专门用于 Home Assistant 的不同身份证号和手机号码。
+- 车辆静止时，其朝向值不可靠
+- 里程值并非从车辆里程表读取，而是通过 GPS 计算得出，因此可能与实际里程表读数略有差异
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

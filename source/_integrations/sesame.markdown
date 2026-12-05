@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to integrate Sesame by CANDY HOUSE into Home Assistant.
+description: 将 CANDY HOUSE 的 Sesame 集成到 Home Assistant 的说明。
 ha_release: 0.47
 ha_domain: sesame
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Sesame Smart Lock** {% term integration %} allows you to control your [Sesame](https://candyhouse.co/) smart locks made by CANDY HOUSE, Inc.
+**Sesame 智能门锁**{% term integration %}（集成）允许您控制由 CANDY HOUSE, Inc. 制造的 [Sesame](https://candyhouse.co/) 智能门锁。
 
-## Sesame Smart Lock Versions
+## Sesame 智能门锁版本
 
-The integration documented here should only be used with the original Sesame Lock.
+本文档介绍的集成仅适用于原始版 Sesame 门锁。
 
-Sesame Smart Lock version 5 and Hub version 3 were released in 2025 and can be integrated with Home Assistant via the Matter integration instead.
+Sesame 智能门锁第 5 版和 Hub 第 3 版于 2025 年发布，可以通过 Matter 集成与 Home Assistant 集成。
 
-## Configuration
+## 配置
 
-Your Sesame needs to be paired with a standalone [Wi-Fi Access Point](https://candyhouse.co/collections/frontpage/products/wi-fi-access-point) purchased separately.
+您的 Sesame 需要与单独购买的独立 [Wi-Fi Access Point](https://candyhouse.co/collections/frontpage/products/wi-fi-access-point) 配对。
 
-You will also need to generate an API key from [my.candyhouse.co](https://my.candyhouse.co/#/credentials).
+您还需要在 [my.candyhouse.co](https://my.candyhouse.co/#/credentials) 上生成一个 API 密钥。
 
-Once you have remote access enabled using one of the above AND the Integration - cloud option enabled on the Sesame app for that lock settings, add the following to your {% term "`configuration.yaml`" %} file.
+一旦您使用上述任一方式启用了远程访问，并且在 Sesame 应用中为该门锁的设置启用了 Integration - cloud 选项，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -33,7 +33,7 @@ lock:
 
 {% configuration %}
 api_key:
-  description: The API key for your Sesame account.
+  description: 您的 Sesame 账户的 API 密钥。
   required: true
   type: string
 {% endconfiguration %}

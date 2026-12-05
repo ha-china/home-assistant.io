@@ -1,94 +1,94 @@
 ---
-description: Instructions on how to integrate Ollama
+description: 有关如何集成 Ollama 的说明
 ha_release: 2024.4
 ha_domain: ollama
 related:
   - docs: /docs/templating/
-    title: Home Assistant Templating
+    title: Home Assistant 模板
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 向语音助手公开实体
   - docs: /triggers/conversation/
-    title: Sentence trigger
+    title: 句子触发器
 ---
 
-The **Ollama** {% term integration %} lets you run AI locally, on your own hardware. [Ollama](https://ollama.com/) is a server that runs AI models on a computer in your home, instead of in a cloud service. The integration connects Home Assistant to your Ollama server and adds {% term "conversation agents" %} and AI tasks that use its models.
+**Ollama** {% term integration %} 集成让您可以在自己的硬件上本地运行 AI。[Ollama](https://ollama.com/) 是一台在您家中的计算机上运行 AI 模型的服务器，而不是在云服务中运行。该集成将 Home Assistant 连接到您的 Ollama 服务器，并添加使用其模型的 {% term "conversation agents" %}（对话代理）和 AI 任务。
 
-- A conversation agent lets you talk to the model with {% term Assist %}. With the **Device control** set of {% term "AI tools" %}, it can also give you information about your devices and control them. It can only reach the {% term entities %} that you [expose](/voice_control/voice_remote_expose_devices/) to Assist.
-- An [AI task](/integrations/ai_task/) lets your automations and scripts use the model to generate data. For example, it can return the data in a structure that you define. If your model supports images, it can also describe a camera image. AI tasks only accept images as attachments.
+- 对话代理让您可以通过 {% term Assist %} 与模型对话。使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），它还可以为您提供设备信息并控制设备。它只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 Assist 的 {% term entities %}（实体）。
+- [AI 任务](/integrations/ai_task/) 让您的自动化和脚本使用模型生成数据。例如，它可以以您定义的结构返回数据。如果您的模型支持图像，它还可以描述摄像头图像。AI 任务仅接受图像作为附件。
 
-When you talk to an Ollama conversation agent through an {% term assistant %}, Home Assistant first checks your [sentence triggers](/triggers/conversation/). If one of them matches, the sentence trigger answers, and the conversation agent doesn't get the sentence. Sentence triggers don't run when you call the conversation agent directly, for example with the `conversation.process` action. They also don't run when you answer a follow-up question from the conversation agent.
+当您通过 {% term assistant %}（助手）与 Ollama 对话代理对话时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，它们也不会运行。
 
-## Prerequisites
+## 前提条件
 
-1. Install the Ollama server on a computer in your network. This computer runs the AI models. Ollama is available for macOS, Linux, and Windows. For the steps, refer to the [Ollama download instructions](https://ollama.com/download).
-2. Make the Ollama server accessible over your network, so that Home Assistant can reach it. For the steps, refer to [How can I expose Ollama on my network?](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-expose-ollama-on-my-network) in the Ollama FAQ.
+1. 在您网络中的一台计算机上安装 Ollama 服务器。这台计算机将运行 AI 模型。Ollama 适用于 macOS、Linux 和 Windows。具体步骤请参阅 [Ollama 下载说明](https://ollama.com/download)。
+2. 使 Ollama 服务器可以通过您的网络访问，以便 Home Assistant 能够连接到它。具体步骤请参阅 Ollama FAQ 中的 [如何在我的网络上公开 Ollama？](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-expose-ollama-on-my-network)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: The URL of your Ollama server, such as `http://192.168.1.10:11434`.
+  description: 您的 Ollama 服务器的 URL，例如 `http://192.168.1.10:11434`。
 API key:
-  description: The API key for your Ollama server. Leave it empty if your Ollama server doesn't require authentication.
+  description: 您的 Ollama 服务器的 API 密钥。如果您的 Ollama 服务器不需要身份验证，请留空。
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration adds {% term "conversation agents" %} and AI tasks as separate entries on the integration page. When you set up the integration, it doesn't add any of them yet.
+该集成在集成页面上将 {% term "conversation agents" %}（对话代理）和 AI 任务作为单独的条目添加。设置集成时，它还不会添加其中任何一项。
 
-- To add one, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Ollama**, and then select **Add conversation agent** or **Add AI task**.
-- To change one later, select **Reconfigure conversation agent** or **Reconfigure AI task** {% icon "mdi:cog-outline" %} in its row.
+- 要添加一项，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Ollama**，然后选择 **添加对话代理** 或 **添加 AI 任务**。
+- 要在之后更改某一项，请在其所在行中选择 **重新配置对话代理** 或 **重新配置 AI 任务** {% icon "mdi:cog-outline" %}。
 
-If the model isn't on your Ollama server yet, Home Assistant downloads it when you save the conversation agent or AI task. The **Downloading model** screen shows that the download is in progress. Depending on the size of the model, this can take a long time.
+如果该模型尚未在您的 Ollama 服务器上，Home Assistant 会在您保存对话代理或 AI 任务时下载它。**正在下载模型** 屏幕显示下载正在进行中。根据模型的大小，这可能需要很长时间。
 
-Conversation agents and AI tasks have the following options. **Instructions** and **AI tools** are only available for conversation agents.
+对话代理和 AI 任务具有以下选项。**指令** 和 **AI 工具** 仅适用于对话代理。
 
 {% configuration_basic %}
 Name:
-  description: The name of the conversation agent or AI task. You set it when you add it. To change it later, select the three dots {% icon "mdi:dots-vertical" %} menu in its row, and then select **Rename**. The default is `Ollama Conversation` for a conversation agent and `Ollama AI Task` for an AI task.
+  description: 对话代理或 AI 任务的名称。您在添加时设置它。要在之后更改，请在其所在行中选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **重命名**。对话代理的默认名称为 `Ollama Conversation`，AI 任务的默认名称为 `Ollama AI Task`。
 Model:
-  description: The [Ollama model](https://ollama.com/library) to use. The list shows the models that are already on your Ollama server first, marked **(downloaded)**, followed by other models from the Ollama library. You can also enter the name and tag of any other model. The default is `qwen3:4b-instruct`.
+  description: 要使用的 [Ollama 模型](https://ollama.com/library)。列表首先显示已经在您的 Ollama 服务器上的模型，标记为 **（已下载）**，然后是来自 Ollama 库的其他模型。您也可以输入任何其他模型的名称和标签。默认值为 `qwen3:4b-instruct`。
 Instructions:
-  description: Instructions for the AI on how it should respond to your requests. It is written using [Home Assistant Templating](/docs/templating/). Only available for conversation agents.
+  description: 关于 AI 应如何响应您的请求的指令。它使用 [Home Assistant 模板](/docs/templating/) 编写。仅适用于对话代理。
 AI tools:
-  description: "**Device control** only reaches the entities that you [expose](/voice_control/voice_remote_expose_devices/) to Assist. **Home Assistant** reaches everything, and it only works for administrators, not for voice satellites. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Only models that support [tools](https://ollama.com/search?c=tools) can use AI tools. For details, refer to [Setting up an Ollama assistant with Device control](#setting-up-an-ollama-assistant-with-device-control). Only available for conversation agents."
+  description: "**设备控制** 只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 Assist 的实体。**Home Assistant** 可以访问所有内容，但它仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。只有支持[工具](https://ollama.com/search?c=tools)的模型才能使用 AI 工具。详情请参阅[设置带有设备控制的 Ollama 助手](#setting-up-an-ollama-assistant-with-device-control)。仅适用于对话代理。"
 Context window size:
-  description: The number of tokens that the model can take as input. For a conversation agent with **Device control**, this includes your exposed entities. The default is 8192, and the minimum is 2048. A larger value supports homes with more exposed entities. A smaller value uses less memory on your Ollama server. Choose a value that your model supports.
+  description: 模型可以接受的输入 token 数量。对于带有 **设备控制** 的对话代理，这包括您公开的实体。默认值为 8192，最小值为 2048。较大的值支持拥有更多公开实体的家庭。较小的值在您的 Ollama 服务器上使用更少的内存。请选择您的模型支持的值。
 Max history messages:
-  description: The maximum number of messages to keep for each conversation. Older messages are dropped. The default is 20. Enter 0 to keep all messages.
+  description: 每个对话保留的最大消息数。较旧的消息将被丢弃。默认值为 20。输入 0 可保留所有消息。
 Keep alive:
-  description: The number of seconds that Ollama keeps the model in memory after a message. Enter -1 to keep it in memory, or 0 to unload it right away. The default is -1.
+  description: Ollama 在一条消息之后将模型保留在内存中的秒数。输入 -1 可将其保留在内存中，或输入 0 可立即卸载。默认值为 -1。
 Think before responding:
-  description: If turned on, the model thinks about its answer before it responds. This takes longer, but it can give better answers. Not all models support thinking. For a conversation agent, select **Show details** in the Assist dialog to see what the model thought. Turned off by default.
+  description: 如果开启，模型会在响应之前思考其答案。这需要更长时间，但可以给出更好的答案。并非所有模型都支持思考。对于对话代理，请在 Assist 对话框中选择 **显示详情** 以查看模型的思考内容。默认关闭。
 {% endconfiguration_basic %}
 
-## Setting up an Ollama assistant with Device control
+## 设置带有设备控制的 Ollama 助手
 
-With the **Device control** set of {% term "AI tools" %}, an Ollama {% term "conversation agent" %} can control your devices, tell you their state, and run your exposed {% term scripts %}. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). It can only reach the {% term entities %} that you [expose](/voice_control/voice_remote_expose_devices/) to {% term Assist %}.
+使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），Ollama {% term "conversation agent" %}（对话代理）可以控制您的设备、告诉您它们的状态，并运行您公开的 {% term scripts %}（脚本）。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。它只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 {% term Assist %} 的 {% term entities %}（实体）。
 
-Prerequisites:
+前提条件：
 
-- An administrator account in Home Assistant.
-- The Ollama integration is set up.
-- The entities that you want to control are [exposed to Assist](/voice_control/voice_remote_expose_devices/). Models that run on your own hardware are often smaller than the models of cloud services, and smaller models are more likely to make mistakes. So only expose the entities that you want the assistant to use. For details, refer to [Expose (the minimum) entities](/voice_control/best_practices/#expose-the-minimum-entities).
+- Home Assistant 中的管理员账户。
+- 已设置 Ollama 集成。
+- 您想要控制的实体已[公开给 Assist](/voice_control/voice_remote_expose_devices/)。在您自己的硬件上运行的模型通常比云服务的模型小，而较小的模型更容易出错。因此，只公开您希望助手使用的实体。详情请参阅[公开（最少数量的）实体](/voice_control/best_practices/#expose-the-minimum-entities)。
 
-To set up an Ollama assistant with Device control:
+要设置带有设备控制的 Ollama 助手：
 
-1. Add a conversation agent for your devices. For the steps, refer to [Configuration options](#configuration-options).
-   - Enter a **Name**. For example, enter `Ollama devices`.
-   - Under **Model**, select a model that supports tools. Only these models can use AI tools. For a list, refer to [models with tools](https://ollama.com/search?c=tools) in the Ollama library.
-   - Under **AI tools**, select **Device control**.
-2. Optional: some smaller models don't chat as well when AI tools are selected. If your model is one of them, add a second conversation agent for chatting, in the same way.
-   - Enter a **Name**. For example, enter `Ollama chat`.
-   - Under **Model**, select the same model.
-   - Under **AI tools**, clear all sets of AI tools.
-3. Create an {% term assistant %} for each conversation agent. For the steps, refer to [Creating an assistant with an AI personality](/voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality).
-   - Under **Conversation agent**, select `Ollama devices`, or `Ollama chat` for the second assistant.
-4. On a dashboard, in the top-right corner, select **Assist** {% icon "mdi:comment-processing-outline" %}.
-   - On a narrow screen, it's under **Menu** {% icon "mdi:dots-vertical" %}. On a computer, you can also press <kbd>A</kbd>.
-5. At the top of the dialog, select the name of the assistant, and choose the assistant that uses `Ollama devices`.
-   - To chat, choose the assistant that uses `Ollama chat` instead.
-   - The Assist dialog remembers the assistant that you chose last.
-   - To make this assistant the default, set it as preferred: go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}, select the three dots {% icon "mdi:dots-vertical" %} menu of the assistant on the **Assist** card, and then select **Set as preferred** {% icon "mdi:star" %}. Voice satellites that use the preferred assistant then use it too. The Assist dialog uses it when you haven't chosen an assistant yet.
-6. Ask the assistant about one of your exposed entities. For example, ask `Is the kitchen light on?`
-   - Result: The assistant answers with the state of the entity.
+1. 为您的设备添加一个对话代理。具体步骤请参阅[配置选项](#configuration-options)。
+   - 输入一个 **名称**。例如，输入 `Ollama devices`。
+   - 在 **模型** 下，选择一个支持工具的模型。只有这些模型才能使用 AI 工具。有关列表，请参阅 Ollama 库中的[支持工具的模型](https://ollama.com/search?c=tools)。
+   - 在 **AI 工具** 下，选择 **设备控制**。
+2. 可选：一些较小的模型在选择 AI 工具时对话效果不佳。如果您的模型属于这种情况，请以相同的方式添加第二个用于聊天的对话代理。
+   - 输入一个 **名称**。例如，输入 `Ollama chat`。
+   - 在 **模型** 下，选择相同的模型。
+   - 在 **AI 工具** 下，清除所有 AI 工具集。
+3. 为每个对话代理创建一个 {% term assistant %}（助手）。具体步骤请参阅[创建具有 AI 个性的助手](/voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality)。
+   - 在 **对话代理** 下，选择 `Ollama devices`，第二个助手则选择 `Ollama chat`。
+4. 在仪表盘上，在右上角选择 **Assist** {% icon "mdi:comment-processing-outline" %}。
+   - 在窄屏幕上，它位于 **菜单** {% icon "mdi:dots-vertical" %} 下。在计算机上，您也可以按 <kbd>A</kbd>。
+5. 在对话框顶部，选择助手的名称，并选择使用 `Ollama devices` 的助手。
+   - 要聊天，请改为选择使用 `Ollama chat` 的助手。
+   - Assist 对话框会记住您上次选择的助手。
+   - 要将此助手设为默认，请将其设置为首选：前往 {% my voice_assistants title="**设置** > **语音助手**" %}，在 **Assist** 卡片上选择助手的三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **设为首选** {% icon "mdi:star" %}。使用首选助手的语音卫星设备随后也会使用它。当您尚未选择助手时，Assist 对话框会使用它。
+6. 向助手询问您某个公开的实体。例如，询问 `厨房的灯开着吗？`
+   - 结果：助手会以该实体的状态回答。

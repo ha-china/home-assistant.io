@@ -1,7 +1,7 @@
 ---
-title: "Create a dictionary: dict"
+title: "创建字典：dict"
 function_name: "dict"
-description: "Creates a dictionary from keyword arguments."
+description: "从关键字参数创建字典。"
 available_as:
   - function
 category: functional
@@ -14,9 +14,9 @@ related_functions:
   - from_json
 ---
 
-The `dict` template function creates a dictionary (also known as a mapping) from keyword arguments. Each keyword becomes a key in the dictionary, and its value becomes the corresponding value. This is equivalent to Python's `dict()` constructor and provides a clean way to create dictionaries inline in your templates.
+`dict` 模板函数从关键字参数创建一个字典（也称为映射）。每个关键字成为字典中的一个键，其值成为对应的值。这等同于 Python 的 `dict()` 构造函数，并提供了一种在模板中内联创建字典的简洁方式。
 
-This is useful when you need to build a dictionary on the fly, for example when constructing data payloads for {% term actions %}, passing structured data to scripts, or creating lookup tables. While you can also create dictionaries using the `{"key": "value"}` literal syntax, the `dict()` function can be easier to read when you have many keys or want to avoid quoting key names.
+当您需要即时构建字典时，这非常有用，例如在为{% term actions %}构造数据负载、向脚本传递结构化数据，或创建查找表时。虽然您也可以使用 `{"key": "value"}` 字面量语法创建字典，但当您有很多键或想避免给键名加引号时，`dict()` 函数可能更易于阅读。
 
 {% include template_functions/usage.md %}
 
@@ -34,30 +34,30 @@ dict(
 ) -> dict
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 kwargs:
   description: >
-    Any number of keyword arguments. Each keyword becomes a key in the resulting dictionary, and its argument becomes the corresponding value.
+    任意数量的关键字参数。每个关键字成为结果字典中的一个键，其参数值成为对应的值。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 谨记
 
-- Only accepts keyword arguments. Keys that contain spaces, dashes, or reserved words cannot be created with this function. Use literal syntax `{"my key": value}` instead.
-- Keys are always strings, even though they look like identifiers in the call.
+- 仅接受关键字参数。包含空格、连字符或保留字的键无法使用此函数创建。请改用字面量语法 `{"my key": value}`。
+- 键始终是字符串，即使它们在调用中看起来像标识符。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Build action data
+### 构建动作数据
 
-Create a dictionary to pass as data to an {% term action %} call.
+创建一个字典，作为数据传递给{% term action %}调用。
 
 {% example %}
 action: |
@@ -73,9 +73,9 @@ action: |
         }}
 {% endexample %}
 
-### Create a lookup table
+### 创建查找表
 
-Build a mapping from keys to values for quick lookups.
+构建一个从键到值的映射，用于快速查找。
 
 {% example %}
 template: |

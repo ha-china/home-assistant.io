@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate Radio Thermostat (3M Filtrete) thermostats within Home Assistant.
+description: 在 Home Assistant 中集成 Radio Thermostat（3M Filtrete）温控器的说明。
 ha_release: 0.7.6
 ha_domain: radiotherm
 ---
 
-The **Radio Thermostat** {% term integration %} lets you control a thermostat from [Radio Thermostat](https://www.radiothermostat.com/) or [3M Filtrete](https://www.filtrete.com/). Your thermostat must have the Wi-Fi module installed and connected to your network.
+**Radio Thermostat** {% term integration %}（集成）可让您控制来自 [Radio Thermostat](https://www.radiothermostat.com/) 或 [3M Filtrete](https://www.filtrete.com/) 的温控器。您的温控器必须已安装 Wi-Fi 模块并连接到您的网络。
 
 {% include integrations/config_flow.md %}
 
-## Time synchronization
+## 时间同步
 
-The integration will automatically sync the time when it is loaded if the device is not currently in hold mode, as syncing the time will disable hold mode.
+当集成加载时，如果设备当前不处于保持模式（hold mode），集成会自动同步时间，因为同步时间会禁用保持模式。
 
-## Hold mode
+## 保持模式
 
-If you want temperature settings from Home Assistant to override a thermostat schedule on the thermostat itself, hold mode can be enabled with the hold mode switch.
+如果您希望来自 Home Assistant 的温度设置覆盖温控器本身的温控计划，可以通过保持模式开关启用保持模式。
 
-## Known working devices
+## 已知可正常工作的设备
 
 - CT30 v1.75
 - CT30 v1.92
@@ -25,10 +25,10 @@ If you want temperature settings from Home Assistant to override a thermostat sc
 - CT50 V1.09
 - CT50 V1.88
 - CT50 V1.92
-- CT50 V1.94 (also known as Filtrete 3M50)
+- CT50 V1.94（也称为 Filtrete 3M50）
 - CT80 Rev B1 V1.00
 - CT80 Rev B2 V1.00
 - CT80 Rev B2 V1.03
 - CT80 Rev B2 V1.09
 
-New models that are derivatives of the CT30 or CT80 should be detected automatically and basic functionality should work.
+CT30 或 CT80 衍生的新型号应会被自动检测到，并且基本功能应可正常使用。

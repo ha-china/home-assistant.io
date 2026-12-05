@@ -1,45 +1,45 @@
 ---
-title: "Satellite is responding"
+title: "卫星正在响应"
 condition: assist_satellite.is_responding
 domain: assist_satellite
-description: "Tests if one or more Assist satellites are playing back a response."
+description: "测试一个或多个 Assist 卫星是否正在播放响应。"
 related_conditions:
   - assist_satellite.is_idle
   - assist_satellite.is_listening
   - assist_satellite.is_processing
 ---
 
-The **Satellite is responding** condition passes when a targeted Assist satellite {% term entity %} is currently in the responding state, which means that the satellite is actively playing back a text-to-speech response to the user.
+当目标 Assist 卫星{% term entity %}当前处于响应状态时，**卫星正在响应**条件通过，这意味着该卫星正在主动为用户播放文本转语音响应。
 
-Use it when you want an automation to continue only if a satellite is currently speaking. For example, keep the volume of background music lowered as long as the satellite is responding, block a new announcement from overlapping with a response already in progress, or detect satellites that have been stuck in the responding state for too long, that can be a sign of a TTS or network issue that is preventing the pipeline from completing and returning to idle.
+当你希望自动化仅在卫星当前正在说话时才继续执行时，可以使用该条件。例如，在卫星响应期间保持背景音乐的音量降低、阻止新的播报与正在进行的响应重叠，或检测长时间卡在响应状态的卫星——这可能是 TTS 或网络问题导致管线无法完成并返回空闲状态的征兆。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target**, pick the area the satellite is in, like your living room or kitchen. You can also select a floor, a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the conditions shown for that target, select **Satellite is responding**.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the satellite must have been responding before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分中，选择 **添加条件**。
+4. 选择你想要检查的内容。在 **按目标** 下，选择卫星所在的区域，例如客厅或厨房。你还可以选择楼层、设备、特定实体或标签，如[目标](#targets)中所述。
+5. 从该目标显示的条件中，选择 **卫星正在响应**。
+6. 在 **条件通过如果** 下，选择 **任意** 或 **全部**，以控制当目标为多个卫星时检查的行为方式，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在 **至少持续** 下，设置条件通过前卫星必须处于响应状态多长时间。保留为零则立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Condition passes if:
+条件通过如果:
   description: >
-    When multiple satellites are targeted, controls how results combine. Pick **Any** to pass if at least one targeted satellite is responding, or **All** to pass only when every targeted satellite is responding.
-For at least:
+    当目标为多个卫星时，控制结果的合并方式。选择 **任意** 表示只要至少有一个目标卫星正在响应即通过，选择 **全部** 表示只有当所有目标卫星都在响应时才通过。
+至少持续:
   description: >
-    How long the satellite must have been in the responding state before the condition passes. Set to zero to pass immediately. Use a longer value to detect satellites stuck in the responding state due to a TTS or network error.
+    条件通过前卫星必须处于响应状态多长时间。设置为零则立即通过。使用更长的值可检测因 TTS 或网络错误而卡在响应状态的卫星。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `assist_satellite.is_responding`. A basic example looks like this:
+在 YAML 中，将此条件称为 `assist_satellite.is_responding`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -48,22 +48,22 @@ condition: |
     entity_id: assist_satellite.living_room
 {% endexample %}
 
-This passes when `assist_satellite.living_room` is currently playing back a response.
+当 `assist_satellite.living_room` 当前正在播放响应时，该条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple satellites are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多个卫星时，控制结果的合并方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the satellite must have been in the responding state before the condition passes.
-    Accepts a duration string like `00:00:30` for 30 seconds. Useful to detect a satellite stuck in the responding state. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    条件通过前卫星必须处于响应状态的持续时间。
+    接受类似 `00:00:30` 的持续时间字符串，表示 30 秒。可用于检测卡在响应状态的卫星。有关所有接受的格式列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,29 +73,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 注意事项
 
-- Use the **For at least** option with a value longer than your longest expected TTS response (for example, `00:00:30`) to detect satellites that are stuck. This is a reliable way to build a self-healing automation that force-resets the satellite when it does not recover on its own.
-- Prefer local TTS engines such as Piper to minimize response latency and eliminate cloud-dependent failure modes that can cause satellites to get stuck in this state.
+- 将 **至少持续** 选项设置为长于你预期的最长 TTS 响应的值（例如 `00:00:30`），以检测卡住的卫星。这是一种可靠的方法，可构建自愈自动化：当卫星无法自行恢复时强制重置它。
+- 优先使用本地 TTS 引擎（如 Piper），以尽量降低响应延迟，并消除可能导致卫星卡在此状态的依赖云的故障模式。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- To check another pipeline state, use [Satellite is idle](/conditions/assist_satellite.is_idle/), [Satellite is listening](/conditions/assist_satellite.is_listening/), or [Satellite is processing](/conditions/assist_satellite.is_processing/).
+- 要检查其他管线状态，请使用[卫星空闲](/conditions/assist_satellite.is_idle/)、[卫星正在聆听](/conditions/assist_satellite.is_listening/)或[卫星正在处理](/conditions/assist_satellite.is_processing/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: send a notification if a satellite has been responding for too long
+### 自动化：当卫星响应时间过长时发送通知
 
-This is a self-healing automation that checks every minute whether any satellite has been stuck in the responding state for more than 30 seconds. If so, it sends a notification. This avoids leaving a satellite in a broken state that silently wastes resources, as the satellite's speaker might remain active, its pipeline might hold a cloud connection open, and future wake words will not be detected until it returns to idle.
+这是一个自愈自动化，每分钟检查一次是否有任何卫星卡在响应状态超过 30 秒。如果有，则发送通知。这可以避免让卫星处于悄无声息浪费资源的故障状态，因为卫星的扬声器可能仍处于活动状态、其管线可能保持云连接打开，并且在它返回空闲状态之前，后续的唤醒词将无法被检测到。
 
-- **Trigger**: Time pattern: every minute
-- **Condition**: Satellite is responding
-  - **Target**: All Assist satellites (by label)
-  - **For at least**: 00:00:30
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式：每分钟
+- **条件**：卫星正在响应
+  - **目标**：所有 Assist 卫星（按标签）
+  - **至少持续**：00:00:30
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for detecting a satellite stuck in the responding state" %}
+{% details "用于检测卡在响应状态的卫星的 YAML 示例" %}
 
 {% example %}
 automation: |

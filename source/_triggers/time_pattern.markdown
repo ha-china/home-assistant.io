@@ -1,41 +1,41 @@
 ---
-title: "Time pattern"
+title: "时间模式"
 trigger: time_pattern
 domain: homeassistant
-description: "Triggers periodically at a defined interval."
+description: "按定义的时间间隔周期性触发。"
 related_triggers:
   - time
   - homeassistant
 ---
 
-The **Time pattern** trigger is useful when you want an automation to run on a repeating schedule. Use it when a fixed time is not enough, like every 5 minutes, at the top of every hour, or every day at 15 minutes past the hour.
+当你希望自动化按重复的时间表运行时，**时间模式**（Time pattern）触发器非常有用。当固定时间不够用时可以使用它，例如每 5 分钟一次、每小时整点一次，或每天每小时的第 15 分钟一次。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select the type of trigger to add.
-5. Select **Time pattern**.
-6. Enter values for **Hours**, **Minutes**, or **Seconds**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当**（When）部分，选择 **添加触发器**。
+4. 选择要添加的触发器类型。
+5. 选择 **时间模式**。
+6. 输入 **小时**、**分钟** 或 **秒** 的值。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Hours:
-  description: Optional hour pattern.
+  description: 可选的小时模式。
 Minutes:
-  description: Optional minute pattern.
+  description: 可选的分钟模式。
 Seconds:
-  description: Optional second pattern.
+  description: 可选的秒模式。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, use `trigger: time_pattern`. A basic example looks like this:
+在 YAML 中，使用 `trigger: time_pattern`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -43,51 +43,51 @@ trigger: |
   minutes: "/5"
 {% endexample %}
 
-This runs every 5 minutes.
+这将每 5 分钟运行一次。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 trigger:
-  description: The trigger type. For this trigger, use `time_pattern`.
+  description: 触发器类型。对于此触发器，使用 `time_pattern`。
   required: true
   type: string
 hours:
-  description: Optional hour pattern.
+  description: 可选的小时模式。
   required: false
   type: string
 minutes:
-  description: Optional minute pattern.
+  description: 可选的分钟模式。
   required: false
   type: string
 seconds:
-  description: Optional second pattern.
+  description: 可选的秒模式。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Use `*` to match any value.
-- Use `/n` to match values divisible by `n`, like `/5` for every 5 minutes.
-- Leading zeros work. For example, `"05"` and `5` both match minute 5.
-- If you set `hours` without `minutes`, Home Assistant uses minute `0`. If you set `minutes` without `seconds`, Home Assistant uses second `0`.
+- 使用 `*` 匹配任意值。
+- 使用 `/n` 匹配能被 `n` 整除的值，例如 `/5` 表示每 5 分钟。
+- 支持前导零。例如，`"05"` 和 `5` 都匹配第 5 分钟。
+- 如果设置了 `hours` 而未设置 `minutes`，Home Assistant 将使用第 `0` 分钟。如果设置了 `minutes` 而未设置 `seconds`，Home Assistant 将使用第 `0` 秒。
 
 {% include triggers/try_it.md %}
 
-For this trigger, there is no target entity to change. To test it, set `minutes: "/1"` so the automation runs every minute.
+此触发器没有可更改的目标实体。要测试它，请设置 `minutes: "/1"`，这样自动化将每分钟运行一次。
 
 {% include triggers/more_examples.md %}
 
-### Automation: refresh an entity every 15 minutes
+### 自动化：每 15 分钟刷新一个实体
 
-If you want a regular refresh, this automation updates an entity every 15 minutes.
+如果你需要定期刷新，此自动化会每 15 分钟更新一个实体。
 
-- **Trigger**: Time pattern
-  - **Minutes**: `/15`
-- **Action**: Update entity
+- **触发器**：时间模式
+  - **分钟**：`/15`
+- **动作**：更新实体
 
-{% details "YAML example for a 15-minute entity refresh" %}
+{% details "每 15 分钟刷新实体的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -103,16 +103,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a reminder at 15 minutes past every hour
+### 自动化：每小时第 15 分钟发送提醒
 
-If you want a repeating reminder during the day, this automation sends a message at 15 minutes past every hour.
+如果你需要在白天重复提醒，此自动化会在每小时第 15 分钟发送一条消息。
 
-- **Trigger**: Time pattern
-  - **Minutes**: `15`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式
+  - **分钟**：`15`
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for an hourly reminder" %}
+{% details "每小时提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

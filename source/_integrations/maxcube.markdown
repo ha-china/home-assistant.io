@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate eQ-3 MAX! components with Home Assistant via eQ-3 MAX! Cube.
+description: 通过 eQ-3 MAX! Cube 将 eQ-3 MAX! 组件与 Home Assistant 集成的说明。
 ha_release: '0.40'
 ha_domain: maxcube
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **eQ-3 MAX!** {% term integration %} for Home Assistant allows you to connect eQ-3 MAX! components via the eQ-3 MAX! Cube. The components connects to the eQ-3 MAX! Cube via TCP and automatically makes all supported integrations available in Home Assistant. The name for each device is created by concatenating the MAX! room and device names.
+Home Assistant 的 **eQ-3 MAX!** {% term integration %}（集成）允许您通过 eQ-3 MAX! Cube 连接 eQ-3 MAX! 组件。这些组件通过 TCP 连接到 eQ-3 MAX! Cube，并自动将所有支持的集成在 Home Assistant 中可用。每个设备的名称由 MAX! 房间名称和设备名称拼接而成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor
-- Climate
+- 二进制传感器
+- 温控器
 
-Limitations:
+限制：
 
-- Configuring weekly schedules is not possible.
-- Implementation is based on the reverse engineered [MAX! protocol](https://github.com/Bouni/max-cube-protocol).
+- 无法配置每周计划。
+- 实现基于逆向工程的 [MAX! 协议](https://github.com/Bouni/max-cube-protocol)。
 
-Supported Devices:
+支持的设备：
 
-- MAX! Radiator Thermostat (tested)
-- MAX! Radiator Thermostat+
-- MAX! Window Sensor (tested)
-- MAX! Wall Thermostat (tested)
+- MAX! 暖气片恒温器（已测试）
+- MAX! 暖气片恒温器+
+- MAX! 门窗传感器（已测试）
+- MAX! 墙面恒温器（已测试）
 
-### One gateway
+### 单个网关
 
-A `maxcube` section must be present in the {% term "`configuration.yaml`" %} file and contain the following options as required:
+{% term "`configuration.yaml`" %} 文件中必须包含 `maxcube` 部分，并根据需要包含以下选项：
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,7 +38,7 @@ maxcube:
     - host: 192.168.0.20
 ```
 
-### Multiple gateways
+### 多个网关
 
 ```yaml
 # Example configuration.yaml entry
@@ -52,23 +52,23 @@ maxcube:
 
 {% configuration %}
   host:
-    description: The IP address of the eQ-3 MAX! Cube to use.
+    description: 要使用的 eQ-3 MAX! Cube 的 IP 地址。
     required: true
     type: string
   port:
-    description: The UDP port number.
+    description: UDP 端口号。
     required: false
     type: integer
     default: 62910
   scan_interval:
-    description: The update interval in seconds
+    description: 更新间隔（秒）
     required: false
     type: integer
     default: 300
 {% endconfiguration %}
 
-### Problems connecting or setting up 
+### 连接或设置问题
 
-Due to the connection limits of the eQ-3 MAX! Cube, Home Assistant will not be able to connect to the gateway if another application is still connected. It may result in timeout errors like _Error: timed out You will need to restart Home Assistant after fixing._ and  _The following integrations and platforms could not be set up: maxcube Please check your configuration._
+由于 eQ-3 MAX! Cube 的连接数限制，如果其他应用程序仍处于连接状态，Home Assistant 将无法连接到网关。这可能导致超时错误，例如 _Error: timed out You will need to restart Home Assistant after fixing._ 和 _The following integrations and platforms could not be set up: maxcube Please check your configuration._
 
-To prevent these issues, ensure all other applications connecting to the gateway are closed, e.g., the mobile app or the MAX! desktop app (On Windows machines, close from the status bar, it keeps running when you close the browser window).
+为避免这些问题，请确保关闭所有其他连接到网关的应用程序，例如手机应用或 MAX! 桌面应用（在 Windows 电脑上，请从状态栏关闭，因为关闭浏览器窗口后它仍在后台运行）。

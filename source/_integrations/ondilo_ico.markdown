@@ -1,28 +1,28 @@
 ---
-description: Instructions on how to configure Ondilo ICO integration.
+description: 有关如何配置 Ondilo ICO 集成的说明。
 ha_release: 2021.2
 ha_domain: ondilo_ico
 ---
 
-ICO by [Ondilo](https://ondilo.com/en/) is a small connected device that you simply drop into the pool or spa. ICO continuously analyzes the water quality of your pool/spa and notifies you via its application. ICO provides personalized recommendations so that you use the right products in the right proportions at the right time.
+[Ondilo](https://ondilo.com/en/) 的 ICO 是一个小型联网设备，只需将其放入泳池或水疗池中即可。ICO 会持续分析您泳池/水疗池的水质，并通过其应用程序通知您。ICO 提供个性化建议，让您在合适的时间以合适的比例使用合适的产品。
 
-There is currently support for the following information within Home Assistant:
+目前 Home Assistant 支持以下信息：
 
-- Water Temperature
-- Oxydo Reduction Potential (ORP/Redox)
+- 水温
+- 氧化还原电位（ORP/Redox）
 - pH
-- TDS (Total Dissolved Solids) or Salt
-- Battery
+- TDS（总溶解固体）或盐度
+- 电池
 - RSSI
 
-Sensors will be created for all those data.
+系统将为上述所有数据创建传感器实体。
 
-## Prerequisites
+## 前提条件
 
-- Password from the **Ondilo mobile app**.
-   - The password used to log in to the Ondilo website usually does not work for the Home Assistant/API authentication, as it is not linked to the API.
+- **Ondilo 移动应用**的密码。
+   - 用于登录 Ondilo 网站的密码通常无法用于 Home Assistant/API 身份验证，因为它未与 API 关联。
 {% include integrations/config_flow.md %}
 
-## Known limitations
+## 已知限制
 
-- Recommendations are not yet supported.
+- 尚不支持建议功能。

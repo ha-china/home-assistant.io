@@ -1,19 +1,19 @@
 ---
-description: Instructions on integrating Ring.com devices with Home Assistant.
+description: 将 Ring.com 设备与 Home Assistant 集成的说明。
 ha_release: 0.42
 ha_domain: ring
 ---
 
-The **Ring** {% term integration %} allows you to control your [Ring.com](https://ring.com/) doorbell, stick up cam, chime, and intercom devices in Home Assistant.
+**Ring** {% term integration %} 集成允许您在 Home Assistant 中控制您的 [Ring.com](https://ring.com/) 门铃、摄像头、门铃提示器和可视对讲设备。
 
-## How you can use this integration
+## 您可以用这个集成做什么
 
-The Ring integration lets you do many things, such as switching devices on and off based on schedules or events, viewing live camera feeds, and controlling device configurations manually or via automations.
+Ring 集成让您可以做很多事情，例如根据日程或事件开关设备、查看实时摄像头画面，以及手动或通过自动化控制设备配置。
 
-## Prerequisites
+## 前提条件
 
-You need to provision your newly purchased devices via the Ring application, which will require creating a Ring account at [Ring.com](https://ring.com/) or via the official application.
-After that, you will use your Ring account credentials to log on to the Ring cloud in Home Assistant.
+您需要通过 Ring 应用程序配置您新购买的设备，这需要在 [Ring.com](https://ring.com/) 或通过官方应用程序创建一个 Ring 账户。
+之后，您将使用您的 Ring 账户凭据登录 Home Assistant 中的 Ring 云端。
 
 {% include integrations/config_flow.md %}
 
@@ -21,166 +21,166 @@ After that, you will use your Ring account credentials to log on to the Ring clo
 
 Username:
   description: |
-    Your Ring account username.
+    您的 Ring 账户用户名。
 Password:
   description: |
-    Your Ring account password.
+    您的 Ring 账户密码。
 2fa:
   description: |
-    Account verification code via the method selected in your Ring account settings.
+    通过您 Ring 账户设置中所选方式获取的账户验证码。
 
 {% endconfiguration_basic %}
 
-## Supported devices
+## 支持的设备
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- **Doorbells**: Doorbell, Doorbell 2, Doorbell 3, Doorbell 3 Plus, Doorbell 4, Doorbell Pro, Doorbell Pro 2, Doorbell Elite, Doorbell Wired, Battery Doorbell, Doorbell (2nd Gen), Peephole Cam
-- **Stickup cams**: Floodlight Cam, Floodlight Cam Pro, Floodlight Cam Plus, Indoor Cam, Indoor Cam (2nd Gen), Spotlight Cam Battery, Spotlight Cam Wired, Spotlight Cam Plus, Spotlight Cam Pro, Stick Up Cam, Stick Up Battery, Stick Up Wired, Stick Up Cam (3rd Gen)
-- **Chimes**: Chime, Chime Pro
-- **Intercoms**: Intercom
+- **门铃**：Doorbell、Doorbell 2、Doorbell 3、Doorbell 3 Plus、Doorbell 4、Doorbell Pro、Doorbell Pro 2、Doorbell Elite、Doorbell Wired、Battery Doorbell、Doorbell (2nd Gen)、Peephole Cam
+- **摄像头**：Floodlight Cam、Floodlight Cam Pro、Floodlight Cam Plus、Indoor Cam、Indoor Cam (2nd Gen)、Spotlight Cam Battery、Spotlight Cam Wired、Spotlight Cam Plus、Spotlight Cam Pro、Stick Up Cam、Stick Up Battery、Stick Up Wired、Stick Up Cam (3rd Gen)
+- **门铃提示器**：Chime、Chime Pro
+- **可视对讲**：Intercom
 
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensor
+### 二进制传感器
 
-The binary sensor switches off and on when motion, doorbell rings, and intercom unlock events occur.
+当发生移动、门铃响铃和可视对讲解锁事件时，二进制传感器会关闭和开启。
 
-The binary sensor is being replaced with the event entity, and you should migrate any automations to the event entity by release 2025.4.0.
+二进制传感器正在被事件实体取代，您应在 2025.4.0 版本之前将所有自动化迁移到事件实体。
 
-### Button
+### 按钮
 
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the button platform. Currently, it supports intercom to open the door.
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用按钮平台。目前，它支持通过可视对讲开门。
 
-### Camera
+### 摄像头
 
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the camera platform.
-Currently, it supports doorbells and stickup cameras.
-Two camera entities are provided: `live_view` and `last_recording`.
-`last_recording` is disabled by default.
-
-{% important %}
-Downloading and playing Ring video from the `last_recording` camera will require a Ring Protect plan.
-{% endimportant %}
-
-#### Two-way audio
-
-If your Ring doorbell or camera supports two-way talk in the Ring app, you can talk through it from the live view camera entity in Home Assistant. For the steps, refer to [Talking through a camera](/integrations/camera/#talking-through-a-camera).
-
-Two-way audio has the following requirements:
-
-- The **Two-way audio** preview feature is enabled in {% my labs title="**Settings** > **System** > **Labs**" %}. For more information, see [Home Assistant Labs](/integrations/labs/).
-- You use the `live_view` camera entity. The `last_recording` camera entity doesn't support two-way audio.
-- Home Assistant is opened over HTTPS, because browsers only allow microphone access over a secure connection. The Home Assistant app on iPhone or iPad, version 2026.10.3 or later, and on Android, version 2026.12.1 or later, also supports two-way audio over HTTP.
-
-### Event
-
-The event entity captures events like doorbell rings, motion alerts, and intercom unlocking.
-
-### Sensor
-
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the sensor platform. Currently, it supports battery level, Wi-Fi signal, and the last recording timestamp for subscribed video devices.
-
-The `last_recording` timestamp sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). When enabled, it shows when Ring created the latest ready recording. Its state is `unknown` until Home Assistant retrieves recording history.
-
-The volume sensors are being replaced with the number entity, which allows setting the volume. You should migrate any automations using the volume sensors to the number entity by release 2025.4.0.
-
-### Siren
-
-- Adds a siren entity for every camera that supports a siren. Note the siren will only turn on for 30 seconds before automatically turning off.
-- Adds a siren entity for chimes to play the test sound.
-
-### Switch
-
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the switch platform.
-
-- Motion detection - Switches motion detection on and off for cameras.
-- In-home chime - Switches on and off a mechanical or digital chime connected to a ring doorbell.
-
-### Light
-
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the light platform. This will add a light for every camera that supports a light (such as a floodlight).
-
-### Number
-
-Once you have enabled the [Ring integration](/integrations/ring), you can start using the number platform.
-Currently, it supports showing and setting the volume of the doorbell/chime ring, intercom voice volume, and intercom microphone volume.
-
-## Data updates
-
-The Ring cloud API is {% term polling polled %} for data updates every 60 seconds. When you make changes through Home Assistant (for example by switching motion detection on), the device's state is updated immediately rather than waiting for the next  {% term polling poll %}.
-The Ring integration does not connect locally to devices, all communication goes via the cloud.
-
-## Known limitations
-
-### Last recording
-
-To view the last recording entity you will need a Ring subscription.
-
-### Multiple alerts
-
-Some device models send two alerts for a single doorbell ring event.
-The integration will provide a workaround for this in a future release.
-
-## Troubleshooting
-
-### Realtime event stability
-
-Home Assistant requires outbound TCP access to port 5228 to connect to Ring's real-time event service.
-Ensure your firewall and network configuration allow this connection.
-
-Below are steps to follow if realtime events are not working.
-
-#### Step 1
-
-Issues with Ring alerts may be caused by having too many authenticated devices on your Ring account. Before version 2023.12.0, the Home Assistant Ring integration would register a new entry in `Authorized Client Devices` in the `Control Center` at [ring.com](https://account.ring.com/account/control-center/authorized-devices) on every restart.
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用摄像头平台。
+目前，它支持门铃和摄像头。
+提供两个摄像头实体：`live_view` 和 `last_recording`。
+`last_recording` 默认处于禁用状态。
 
 {% important %}
-When cleaning up devices:
+从 `last_recording` 摄像头下载和播放 Ring 视频需要 Ring Protect 套餐。
+{% endimportant %}
 
-1. Only delete entries that start with `ring-doorbell:HomeAssistant` or `Python`.
-2. Do NOT delete entries for your phones or other Ring apps.
-3. If there are too many devices to delete individually, you can use the **Remove all devices** option, but you'll need to re-authorize all your devices afterward.
+#### 双向音频
+
+如果您的 Ring 门铃或摄像头在 Ring 应用中支持双向通话，您可以在 Home Assistant 中通过实时查看摄像头实体进行通话。具体步骤请参阅[通过摄像头通话](/integrations/camera/#talking-through-a-camera)。
+
+双向音频有以下要求：
+
+- 在 {% my labs title="**Settings** > **System** > **Labs**" %} 中启用了**双向音频**预览功能。更多信息请参阅 [Home Assistant Labs](/integrations/labs/)。
+- 您使用的是 `live_view` 摄像头实体。`last_recording` 摄像头实体不支持双向音频。
+- Home Assistant 需通过 HTTPS 打开，因为浏览器只允许通过安全连接访问麦克风。iPhone 或 iPad 上的 Home Assistant 应用（2026.10.3 或更高版本）以及 Android 上的应用（2026.12.1 或更高版本）也支持通过 HTTP 进行双向音频。
+
+### 事件
+
+事件实体捕获诸如门铃响铃、移动警报和可视对讲解锁等事件。
+
+### 传感器
+
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用传感器平台。目前，它支持已订阅视频设备的电池电量、Wi-Fi 信号和最近录制时间戳。
+
+`last_recording` 时间戳传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。启用后，它会显示 Ring 创建最新可用录制的时间。在 Home Assistant 获取录制历史之前，其状态为 `unknown`。
+
+音量传感器正在被数字实体取代，后者允许设置音量。您应在 2025.4.0 版本之前将所有使用音量传感器的自动化迁移到数字实体。
+
+### 警报器
+
+- 为每个支持警报器的摄像头添加一个警报器实体。注意，警报器只会开启 30 秒，然后自动关闭。
+- 为门铃提示器添加一个警报器实体，用于播放测试声音。
+
+### 开关
+
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用开关平台。
+
+- 移动侦测 - 开启和关闭摄像头的移动侦测。
+- 家内门铃提示 - 开启和关闭连接到 Ring 门铃的机械或数字门铃提示器。
+
+### 灯
+
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用灯平台。这将为每个支持灯的摄像头（例如泛光灯）添加一个灯。
+
+### 数字
+
+启用 [Ring 集成](/integrations/ring)后，您就可以开始使用数字平台。
+目前，它支持显示和设置门铃/门铃提示器响铃音量、可视对讲语音音量和可视对讲麦克风音量。
+
+## 数据更新
+
+Ring 云端 API 每 60 秒{% term polling polled %}一次以获取数据更新。当您通过 Home Assistant 进行更改（例如开启移动侦测）时，设备的状态会立即更新，而无需等待下一次{% term polling poll %}。
+Ring 集成不会本地连接设备，所有通信都通过云端进行。
+
+## 已知限制
+
+### 最近录制
+
+要查看最近录制实体，您需要 Ring 订阅。
+
+### 多重警报
+
+某些设备型号会为单次门铃响铃事件发送两个警报。
+该集成将在未来版本中为此提供解决方案。
+
+## 故障排除
+
+### 实时事件稳定性
+
+Home Assistant 需要出站 TCP 访问端口 5228 才能连接到 Ring 的实时事件服务。
+请确保您的防火墙和网络配置允许此连接。
+
+如果实时事件无法正常工作，请按照以下步骤操作。
+
+#### 步骤 1
+
+Ring 警报的问题可能是由于您的 Ring 账户上经过身份验证的设备过多。在 2023.12.0 版本之前，Home Assistant Ring 集成在每次重启时都会在 [ring.com](https://account.ring.com/account/control-center/authorized-devices) 的 `Control Center` 中的 `Authorized Client Devices` 注册一个新条目。
+
+{% important %}
+清理设备时：
+
+1. 只删除以 `ring-doorbell:HomeAssistant` 或 `Python` 开头的条目。
+2. 请勿删除您的手机或其他 Ring 应用的条目。
+3. 如果设备太多而无法逐个删除，您可以使用**Remove all devices**选项，但之后您需要重新授权所有设备。
 
 {% endimportant %}
 
-#### Step 2
+#### 步骤 2
 
-If you're still experiencing issues after Step 1, try generating a new unique ID for the Home Assistant Ring integration instance.
-To do this, select the three dots {% icon "mdi:dots-vertical" %} menu on the integration entry and select the **Reconfigure** option.
-Do not try this step before clearing down all the excess `Authorized Client Devices` as per Step 1, or it will simply invalidate the reconfigured entry.
+如果在步骤 1 之后您仍然遇到问题，请尝试为 Home Assistant Ring 集成实例生成一个新的唯一 ID。
+为此，请在集成条目上选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**重新配置**选项。
+在按照步骤 1 清除所有多余的 `Authorized Client Devices` 之前，请不要尝试此步骤，否则它只会使重新配置的条目失效。
 
-#### Step 3
+#### 步骤 3
 
-If alerts are still not working after Steps 1 and 2, try toggling the Motion Warning setting:
+如果在步骤 1 和 2 之后警报仍然无法正常工作，请尝试切换移动警告设置：
 
-1. Go to [ring.com](https://ring.com) and sign in.
-2. Select your device.
-3. Navigate to **Device Settings**.
-4. Find the **Motion Warning** toggle.
-5. Turn it off and wait for 30 seconds.
-6. Turn it back on.
+1. 访问 [ring.com](https://ring.com) 并登录。
+2. 选择您的设备。
+3. 导航到**Device Settings**。
+4. 找到**Motion Warning**开关。
+5. 将其关闭并等待 30 秒。
+6. 重新将其开启。
 
-This has successfully restored alerts for many users.
+这已成功为许多用户恢复了警报。
 
-## Examples
+## 示例
 
-### Automation ideas
+### 自动化创意
 
-- Turn on motion detection for internal cameras when you leave home (with geofencing) and turn off when you get home.
-- Start a live feed on a device when the doorbell rings.
-- Turn up the volume on a digital chime when you are in the garden.
+- 当您离开家时（通过地理围栏）开启室内摄像头的移动侦测，回家时关闭。
+- 当门铃响铃时在设备上启动实时画面。
+- 当您在花园里时调高数字门铃提示器的音量。
 
-### Setting up doorbell alerts
+### 设置门铃警报
 
-You can set an automation up in the Home Assistant UI.
+您可以在 Home Assistant 用户界面中设置自动化。
 
-1. Find the correct **event** entity under **Entity triggers**.
-2. For **From** choose the setting **Any state (ignoring attribute changes)**.
-3. Then add a **Send notification** action under **Notifications**.
+1. 在**实体触发器**下找到正确的**事件**实体。
+2. 对于**从**，选择**任意状态（忽略属性变化）**设置。
+3. 然后在**通知**下添加一个**发送通知**动作。
 
-This will result in yaml similar to the following:
+这将产生类似于以下内容的 yaml：
 
 ```yaml
 alias: Doorbell alerts
@@ -200,17 +200,17 @@ actions:
 mode: single
 ```
 
-### Saving the videos captured by your Ring Door Bell
+### 保存 Ring 门铃捕获的视频
 
-You can save locally the latest video captured by your Ring Door Bell using the [downloader](/integrations/downloader) along with either an [automation](/integrations/automation) or [python_script](/integrations/python_script).
-First, enable the [downloader](/integrations/downloader) integration in your configuration by adding the following to your `configuration.yaml`.
+您可以使用 [downloader](/integrations/downloader) 以及 [automation](/integrations/automation) 或 [python_script](/integrations/python_script) 在本地保存 Ring 门铃捕获的最新视频。
+首先，通过将以下内容添加到您的 `configuration.yaml` 中，在您的配置中启用 [downloader](/integrations/downloader) 集成。
 
 ```yaml
 downloader:
   download_dir: downloads
 ```
 
-Then you can use the following automation, with the entities from your system, which will save the video file under `<config>/downloads/<camera_name>/<camera_name>.mp4`:
+然后，您可以使用以下自动化（使用您系统中的实体），它将视频文件保存在 `<config>/downloads/<camera_name>/<camera_name>.mp4` 下：
 
 ```yaml
 automation:
@@ -233,7 +233,7 @@ automation:
       filename: "{{state_attr('camera.front_door_last_recording', 'friendly_name')}}.mp4"
 ```
 
-You may consider some modifications in the subdirectory and the filename to suit your needs. For example, you can add the date and the time and extension to the downloaded file:
+您可以考虑对子目录和文件名进行一些修改以满足您的需求。例如，您可以为下载的文件添加日期、时间和扩展名：
 
 ```yaml
     data:
@@ -242,15 +242,15 @@ You may consider some modifications in the subdirectory and the filename to suit
       filename: "{{ now().strftime('%Y-%m-%d-at-%H-%M-%S') }}.mp4"
 ```
 
-the above modification will save the video file under `<config>/downloads/<camera_name>/YYYY-MM/YYYY-MM-DD-at-HH-MM-SS.mp4`. You can change the date according to your localization format.
+上述修改会将视频文件保存在 `<config>/downloads/<camera_name>/YYYY-MM/YYYY-MM-DD-at-HH-MM-SS.mp4` 下。您可以根据您的本地化格式更改日期。
 
-If you want to use `python_script`, enable it your {% term "`configuration.yaml`" %} file first:
+如果您想使用 `python_script`，请先在您的 {% term "`configuration.yaml`" %} 文件中启用它：
 
 ```yaml
 python_script:
 ```
 
-You can then use the following `python_script` to save the video file:
+然后，您可以使用以下 `python_script` 保存视频文件：
 
 ```python
 # obtain ring doorbell camera object
@@ -270,8 +270,8 @@ data = {
 hass.services.call("downloader", "download_file", data)
 ```
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

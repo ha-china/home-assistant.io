@@ -1,7 +1,7 @@
 ---
-title: "Create a mutable namespace: namespace"
+title: "创建可变命名空间：namespace"
 function_name: "namespace"
-description: "Creates a mutable namespace object for storing variables across loop scopes in templates."
+description: "创建一个可变的命名空间对象，用于在模板中的循环作用域之间存储变量。"
 available_as:
   - function
 category: functional
@@ -13,9 +13,9 @@ related_functions:
   - iif
 ---
 
-When you try to count something inside a `for` loop or track a running total, you quickly hit a wall: variables changed inside the loop do not survive outside of it. The `namespace` template function solves this. It creates a special object whose attributes you can modify from any scope, so your counter, total, or tracker keeps its value after the loop ends.
+当你尝试在 `for` 循环内计数或跟踪一个累计值时，很快就会遇到障碍：在循环内修改的变量在循环外无法保留。`namespace` 模板函数解决了这个问题。它创建一个特殊对象，其属性可以在任何作用域中修改，因此你的计数器、累计值或跟踪器在循环结束后仍能保留其值。
 
-This is one of the most important functions to understand when writing Home Assistant templates that involve loops. Without `namespace`, you cannot accumulate a total, track a maximum, or build a result inside a `for` loop and use it afterward. You create a namespace with initial values like `namespace(count=0, total=0)`, then modify its attributes with `{% set ns.count = ns.count + 1 %}` inside the loop. The changes persist after the loop ends.
+这是编写涉及循环的 Home Assistant 模板时最重要的函数之一。没有 `namespace`，你就无法在 `for` 循环内累计总数、跟踪最大值或构建结果并在之后使用。你可以用初始值创建命名空间，例如 `namespace(count=0, total=0)`，然后在循环内使用 `{% set ns.count = ns.count + 1 %}` 修改其属性。这些更改在循环结束后依然保留。
 
 {% include template_functions/usage.md %}
 
@@ -38,21 +38,21 @@ namespace(
 ) -> Namespace
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 kwargs:
   description: >
-    Any number of keyword arguments that become attributes on the namespace object. For example, `namespace(total=0, name="")` creates a namespace with a `total` attribute set to `0` and a `name` attribute set to an empty string.
+    任意数量的关键字参数，它们将成为命名空间对象上的属性。例如，`namespace(total=0, name="")` 会创建一个命名空间，其中 `total` 属性设置为 `0`，`name` 属性设置为空字符串。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Why namespace is needed
+## 为什么需要 namespace
 
-Without a namespace, variables set inside a loop do not persist outside the loop. This is a common source of confusion.
+如果没有命名空间，在循环内设置的变量不会在循环外保留。这是一个常见的困惑来源。
 
 {% example %}
 template: |
@@ -62,7 +62,7 @@ template: |
     {% set count = count + 1 %}
   {% endfor %}
   {{ count }}
-title: Without namespace (broken)
+title: 不使用 namespace（无法正常工作）
 type: integer
 output: "0"
 {% endexample %}
@@ -75,23 +75,23 @@ template: |
     {% set ns.count = ns.count + 1 %}
   {% endfor %}
   {{ ns.count }}
-title: With namespace (correct)
+title: 使用 namespace（正确）
 type: integer
 output: "3"
 {% endexample %}
 
-## Good to know
+## 需要了解的内容
 
-- Without a namespace, a `{% set %}` inside a loop does not persist outside of it. This is the main reason to reach for this function.
-- Access attributes with dot notation (`ns.count`), and update them with `{% set ns.count = ... %}`.
+- 如果没有命名空间，循环内的 `{% set %}` 不会在循环外保留。这是使用此函数的主要原因。
+- 使用点号表示法访问属性（`ns.count`），并使用 `{% set ns.count = ... %}` 更新它们。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Sum energy consumption across entities
+### 累计多个实体的能耗
 
-Accumulate a total from multiple {% term sensors %} inside a loop.
+在循环内累计多个 {% term sensors %} 的总量。
 
 {% example %}
 template: |
@@ -106,9 +106,9 @@ type: string
 output: "47.3 kWh"
 {% endexample %}
 
-### Find the hottest room
+### 找出最热的房间
 
-Track the maximum temperature and which room it belongs to.
+跟踪最高温度及其所属的房间。
 
 {% example %}
 template: |
@@ -126,9 +126,9 @@ type: string
 output: "Kitchen: 23.5°C"
 {% endexample %}
 
-### Build a comma-separated list of active lights
+### 构建已开启灯具的逗号分隔列表
 
-Collect names of lights that are on into a single string.
+将已开启的灯具名称收集到一个字符串中。
 
 {% example %}
 template: |
@@ -141,9 +141,9 @@ type: string
 output: "Living Room, Kitchen, Hallway"
 {% endexample %}
 
-### Count entities matching a condition
+### 统计符合条件的实体数量
 
-Count how many doors are currently open using a namespace counter.
+使用命名空间计数器统计当前有多少扇门处于打开状态。
 
 {% example %}
 template: |

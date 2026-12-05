@@ -1,7 +1,7 @@
 ---
-title: "Get translated attribute value: state_attr_translated"
+title: "获取翻译后的属性值：state_attr_translated"
 function_name: "state_attr_translated"
-description: "Returns the translated value of a specific attribute from an entity's state."
+description: "返回实体（entity）状态中特定属性的翻译后的值。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - states
 ---
 
-The `state_attr_translated` template function returns the value of an {% term entity %}'s attribute translated into your configured language. While [`state_attr`](/template-functions/state_attr/) returns the raw attribute value, this function returns the localized version shown in the interface.
+`state_attr_translated` 模板函数返回 {% term entity %} 的属性值，并翻译为您配置的语言。[`state_attr`](/template-functions/state_attr/) 返回原始属性值，而此函数返回界面中显示的本地化版本。
 
-This is useful when you display attribute values that have been translated by {% term integrations %}, such as HVAC modes, fan modes, or preset names. For example, if your Home Assistant is set to French, `state_attr_translated("climate.living_room", "hvac_action")` might return _"Chauffage"_ instead of `heating`.
+当您显示由 {% term integrations %} 翻译过的属性值时，这非常有用，例如 HVAC 模式、风扇模式或预设名称。例如，如果您的 Home Assistant 设置为法语，`state_attr_translated("climate.living_room", "hvac_action")` 可能会返回 _"Chauffage"_ 而不是 `heating`。
 
 {% include template_functions/usage.md %}
 
@@ -41,36 +41,36 @@ state_attr_translated(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 entity_id:
-  description: The entity ID to get the translated attribute from.
+  description: 要获取翻译后属性的实体 ID。
   required: true
   type: string
 attribute:
   description: >
-    The name of the attribute to retrieve. Returns the translated value if a translation is available, otherwise returns the raw value. Returns `None` if the entity or attribute does not exist.
+    要检索的属性名称。如果有可用的翻译，则返回翻译后的值，否则返回原始值。如果实体或属性不存在，则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- Returns `None` when the entity or attribute does not exist. A badly formed entity ID causes an error.
-- Only attributes that integrations provide translations for are localized. If your language has no translation, the English text is used. If no translation exists at all, you get the raw value.
-- Only text values are translated. Numbers, lists, and other values are returned unchanged.
-- The output uses the language configured in Home Assistant under **Settings** > **System** > **General**. The language in your user profile has no effect.
+- 当实体或属性不存在时返回 `None`。格式错误的实体 ID 会导致错误。
+- 只有集成（integration）提供翻译的属性才会被本地化。如果您的语言没有翻译，则使用英文文本。如果完全没有翻译，则返回原始值。
+- 只有文本值会被翻译。数字、列表和其他值将原样返回。
+- 输出使用 Home Assistant 中 **设置** > **系统** > **常规** 下配置的语言。用户配置文件中的语言设置不会生效。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Show the translated HVAC action
+### 显示翻译后的 HVAC 动作
 
-Display the current action of a climate {% term entity %} in your language.
+以您的语言显示温控（climate）{% term entity %} 的当前动作。
 
 {% example %}
 template: |
@@ -80,9 +80,9 @@ type: string
 output: "The heater is currently: Heating"
 {% endexample %}
 
-### Show the translated fan mode
+### 显示翻译后的风扇模式
 
-Show a media player's or climate device's mode in a friendly, localized way.
+以友好的本地化方式显示媒体播放器或温控设备的模式。
 
 {% example %}
 template: 'Fan mode: {{ state_attr_translated("climate.bedroom", "fan_mode") }}'
@@ -90,9 +90,9 @@ type: string
 output: "Fan mode: Auto"
 {% endexample %}
 
-### Build a localized status message
+### 构建本地化的状态消息
 
-Combine the translated state with the translated attribute to build a status line in your language.
+将翻译后的状态与翻译后的属性相结合，以您的语言构建状态行。
 
 {% example %}
 template: |

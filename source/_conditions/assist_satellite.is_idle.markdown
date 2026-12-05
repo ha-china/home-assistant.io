@@ -1,32 +1,32 @@
 ---
-title: "Satellite is idle"
+title: "卫星空闲"
 condition: assist_satellite.is_idle
 domain: assist_satellite
-description: "Tests if one or more Assist satellites are idle."
+description: "测试一个或多个 Assist 卫星是否空闲。"
 related_conditions:
   - assist_satellite.is_listening
   - assist_satellite.is_processing
   - assist_satellite.is_responding
 ---
 
-The **Satellite is idle** condition passes when a targeted Assist satellite {% term entity %} is currently in the idle state, which means that the satellite has finished any active voice pipeline run and is waiting quietly for the next wake word.
+当目标 Assist 卫星 {% term entity %} 当前处于空闲状态时，**卫星空闲**条件通过。这意味着该卫星已结束任何正在进行的语音管道运行，正在安静地等待下一个唤醒词。
 
-Use it when you want an automation to continue only if the satellite is not currently busy with a voice interaction. For example, gate an announcement so it is only delivered when the satellite is not already mid-conversation, confirm all satellites are idle before running a scheduled pipeline test, or allow a follow-up action to proceed only after a previous voice session has fully completed.
+当您希望自动化仅在卫星当前没有忙于语音交互时才继续运行时，可以使用此条件。例如，您可以对一条播报进行门控，使其仅在卫星尚未处于对话中时才传达；在运行计划管道测试之前确认所有卫星均空闲；或仅在上一次语音会话完全结束后才允许后续动作继续。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target**, pick the area the satellite is in, like your living room or kitchen. You can also select a floor, a device, a specific entity, or a label, as described in [Targets](#targets).
-5. From the conditions shown for that target, select **Satellite is idle**.
-6. Under **Condition passes if**, pick **Any** or **All** to control how the check behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, set how long the satellite must have been idle before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **And if** 部分，选择 **添加条件**。
+4. 选择您要检查的对象。在 **按目标** 下，选择卫星所在的区域，例如客厅或厨房。您也可以选择楼层、设备、特定实体或标签，如[目标](#targets)中所述。
+5. 从该目标显示的条件中，选择 **卫星空闲**。
+6. 在 **条件通过如果** 下，选择 **任意** 或 **全部**，以控制当目标为多个卫星时该检查的行为，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在 **至少持续** 下，设置条件通过前卫星必须保持空闲的时长。保留为零以立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
@@ -41,7 +41,7 @@ For at least:
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `assist_satellite.is_idle`. A basic example looks like this:
+在 YAML 中，将此条件称为 `assist_satellite.is_idle`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -50,9 +50,9 @@ condition: |
     entity_id: assist_satellite.living_room
 {% endexample %}
 
-This passes when `assist_satellite.living_room` is currently idle.
+当 `assist_satellite.living_room` 当前空闲时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
@@ -75,29 +75,29 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- A satellite without a configured wake word engine remains in the **Idle** state permanently until a pipeline is triggered externally. In that case, this condition will always pass.
+- 未配置唤醒词引擎的卫星将永久保持 **空闲** 状态，直到管道被外部触发。在这种情况下，此条件将始终通过。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- Use the **For at least** option to add a short delay, for example 5 seconds, before acting. This avoids race conditions where an action fires before the satellite has fully settled after a pipeline run.
-- To check another pipeline state, use [Satellite is listening](/conditions/assist_satellite.is_listening/), [Satellite is processing](/conditions/assist_satellite.is_processing/), or [Satellite is responding](/conditions/assist_satellite.is_responding/).
+- 使用 **至少持续** 选项可在执行前添加短暂延迟，例如 5 秒。这可避免在管道运行后卫星尚未完全稳定时动作就触发的竞态条件。
+- 要检查其他管道状态，请使用[卫星正在聆听](/conditions/assist_satellite.is_listening/)、[卫星正在处理](/conditions/assist_satellite.is_processing/)或[卫星正在响应](/conditions/assist_satellite.is_responding/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: gate an energy-saving announcement so it is only delivered when all satellites are idle
+### 自动化：对节能播报进行门控，使其仅在所有卫星空闲时才传达
 
-This automation delivers a daily energy-saving tip only when every satellite in the home is confirmed idle. It avoids interrupting an active voice session, which would require you to repeat the command, wasting a full pipeline run of compute and network resources.
+此自动化仅当家中每个卫星均确认空闲时才传达每日节能提示。它可避免打断正在进行的语音会话，否则您需要重复命令，浪费一次完整的管道运行计算和网络资源。
 
-- **Trigger**: Time: 20:00
-- **Condition**: Satellite is idle
-  - **Target**: All Assist satellites (by label)
-  - **Condition passes if**: All
-- **Action**: Announce on satellite
-  - **Target**: All Assist satellites (by label)
+- **触发器**：时间：20:00
+- **条件**：卫星空闲
+  - **目标**：所有 Assist 卫星（按标签）
+  - **条件通过如果**：全部
+- **动作**：在卫星上播报
+  - **目标**：所有 Assist 卫星（按标签）
 
-{% details "YAML example for delivering an energy-saving announcement only when all satellites are idle" %}
+{% details "仅在所有卫星空闲时才传达节能播报的 YAML 示例" %}
 
 {% example %}
 automation: |

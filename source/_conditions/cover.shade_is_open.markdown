@@ -1,43 +1,43 @@
 ---
-title: "Shade is open"
+title: "遮阳帘已打开"
 condition: cover.shade_is_open
 domain: cover
-description: "Tests if one or more shades are open."
+description: "测试一个或多个遮阳帘是否处于打开状态。"
 related_conditions:
   - cover.shade_is_closed
 ---
 
-The **Shade is open** condition passes when one or more targeted shades are currently open. Use it when an automation should continue only if a shade is still open at the moment the automation runs.
+当目标中的一个或多个遮阳帘当前处于打开状态时，**遮阳帘已打开**条件通过。当自动化只有在执行时遮阳帘仍处于打开状态才应继续时，可以使用此条件。
 
-This condition is useful for reminders, lighting checks, and routines that depend on whether a shade is open.
+此条件适用于提醒、灯光检查以及依赖遮阳帘是否打开的日常流程。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Shade is open**.
-5. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your shade is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, enter how long the shade must have stayed open before the condition passes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **遮阳帘已打开**。
+5. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择遮阳帘所在的区域，例如客厅或卧室。你也可以选择楼层、设备、特定实体或标签。
+6. 在 **条件通过条件** 下（参见[多目标时的行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，输入遮阳帘必须保持打开多长时间后条件才会通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple shades are targeted, controls how results combine. Pick **Any** to pass if at least one targeted shade is open, or **All** to pass only when every targeted shade is open. The default is **Any**.
+条件通过条件:
+  description: 当目标为多个遮阳帘时，控制结果的组合方式。选择 **任意** 表示只要至少有一个目标遮阳帘处于打开状态即通过，选择 **全部** 表示仅当所有目标遮阳帘都处于打开状态时才通过。默认为 **任意**。
   required: false
-For at least:
-  description: How long the shade must have stayed open before the condition passes. The default is `0` (passes immediately).
+至少持续:
+  description: 遮阳帘必须保持打开多长时间后条件才会通过。默认为 `0`（立即通过）。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `cover.shade_is_open`. A basic example looks like this:
+在 YAML 中，此条件称为 `cover.shade_is_open`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -46,22 +46,22 @@ condition: |
     entity_id: cover.bedroom_shade
 {% endexample %}
 
-This passes when `cover.bedroom_shade` is currently open.
+当 `cover.bedroom_shade` 当前处于打开状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple shades are targeted, controls how results combine. Accepts
-    `all` or `any`.
+    当目标为多个遮阳帘时，控制结果的组合方式。接受
+    `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the shade must have stayed open before the condition
-    passes. Accepts a duration like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    遮阳帘必须保持打开多长时间后条件才会通过。接受诸如
+    `00:05:00`（五分钟）的时长。有关所有可接受的格式，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,25 +71,25 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
-- The target must be a cover entity with the shade device class.
+- 目标必须是具有遮阳帘设备类别的 cover 实体。
 {% include conditions/unavailable_targets.md entities="shades" %}
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: close the shade at sunset if it is still open
+### 自动化：日落时如果遮阳帘仍处于打开状态则将其关闭
 
-At sunset, this automation checks whether the shade is still open. If it is, Home Assistant closes it for the night.
+在日落时，此自动化检查遮阳帘是否仍处于打开状态。如果是，Home Assistant 会将其关闭以过夜。
 
-- **Trigger**: Sunset
-- **Condition**: Shade is open
-  - **Target**: Bedroom shade
-- **Action**: Close cover
+- **触发器**：日落
+- **条件**：遮阳帘已打开
+  - **目标**：卧室遮阳帘
+- **动作**：关闭窗帘
 
-{% details "YAML example for closing the shade at sunset" %}
+{% details "在日落时关闭遮阳帘的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -108,19 +108,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the shade is still open when you leave home
+### 自动化：离家时如果遮阳帘仍处于打开状态则通知你
 
-When you leave home, this automation checks whether the shade is still open. If it is, Home Assistant sends a reminder so you can close it.
+当你离家时，此自动化检查遮阳帘是否仍处于打开状态。如果是，Home Assistant 会发送提醒，以便你将其关闭。
 
-- **Trigger**: Zone left
-  - **Target**: Morgan
-  - **Zone**: Home
-- **Condition**: Shade is open
-  - **Target**: Bedroom shade
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：离开区域
+  - **目标**：Morgan
+  - **区域**：家
+- **条件**：遮阳帘已打开
+  - **目标**：卧室遮阳帘
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for checking the shade when you leave home" %}
+{% details "离家时检查遮阳帘的 YAML 示例" %}
 
 {% example %}
 automation: |

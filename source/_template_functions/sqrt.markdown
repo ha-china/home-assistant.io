@@ -1,7 +1,7 @@
 ---
-title: "Square root: sqrt"
+title: "平方根：sqrt"
 function_name: "sqrt"
-description: "Returns the square root of a value."
+description: "返回一个值的平方根。"
 available_as:
   - function
   - filter
@@ -15,9 +15,9 @@ related_functions:
   - pi
 ---
 
-The `sqrt` template function returns the square root of a value. It wraps Python's `math.sqrt`, so the input must be a non-negative number.
+`sqrt` 模板函数返回一个值的平方根。它封装了 Python 的 `math.sqrt`，因此输入必须是非负数。
 
-This is useful for distance calculations, root-mean-square computations, or any {% term template %} where you need to take the square root of a {% term sensor %} value. For example, you could calculate the Euclidean distance between two points or convert power readings.
+这对于距离计算、均方根计算，或者任何需要对 {% term sensor %} 值求平方根的 {% term template %} 都很有用。例如，你可以计算两点之间的欧几里得距离，或者转换功率读数。
 
 {% include template_functions/usage.md %}
 
@@ -41,26 +41,26 @@ sqrt(
 ) -> float
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to calculate the square root of. Must be a non-negative number.
+    要计算平方根的值。必须是非负数。
   required: true
   type: float
 default:
   description: >
-    The value to return if the calculation fails, such as `0`. For example, the calculation fails if the input is negative or not numeric. If you leave out `default` and the calculation fails, `sqrt` raises an error and the template fails.
+    计算失败时返回的值，例如 `0`。例如，当输入为负数或非数值时，计算会失败。如果省略 `default` 且计算失败，`sqrt` 将抛出错误，模板也会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Using a default value
+## 使用默认值
 
-If the input value might be negative or non-numeric, provide a default to avoid errors. This keeps your {% term template %} from breaking when a sensor is temporarily unavailable.
+如果输入值可能是负数或非数值，请提供默认值以避免错误。这样可以在传感器暂时不可用时，防止你的 {% term template %} 出错。
 
 {% example %}
 template: |
@@ -69,18 +69,18 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Negative inputs raise an error unless you supply a default.
-- The result is always a float, even when the input is a perfect square.
+- 负数输入会抛出错误，除非你提供了默认值。
+- 结果始终是浮点数，即使输入是完全平方数。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Distance calculation
+### 距离计算
 
-Calculate the straight-line distance between two points using the Pythagorean theorem.
+使用勾股定理计算两点之间的直线距离。
 
 {% example %}
 template: |

@@ -3,371 +3,370 @@ ha_release: 2023.2
 ha_domain: thread
 related:
   - docs: /connectivity/thread/
-    title: About Thread
+    title: 关于 Thread
   - docs: /integrations/matter/
     title: Matter
   - docs: /integrations/homekit_controller/
     title: HomeKit
   - docs: /integrations/matter/#adding-a-matter-device-to-home-assistant
-    title: Adding a Matter device to Home Assistant
+    title: 将 Matter 设备添加到 Home Assistant
   - docs: /integrations/homekit_controller/#adding-a-homekit-device-through-thread
-    title: Adding an Apple HomeKit device through Thread
+    title: 通过 Thread 添加 Apple HomeKit 设备
   - url: https://support.nabucasa.com/hc/sections/26122472719517
-    title: Enabling Thread on Connect ZBT-1
+    title: 在 Connect ZBT-1 上启用 Thread
   - url: https://support.nabucasa.com/hc/sections/31260019451421
-    title: Enabling Thread on Connect ZBT-2
+    title: 在 Connect ZBT-2 上启用 Thread
   - url: https://support.nabucasa.com/hc/articles/25742476767517
-    title: Enabling Thread on Yellow
+    title: 在 Yellow 上启用 Thread
 ---
 
-The **Thread** {% term integration %} helps you track the different Thread networks in your home and manage the Thread network credentials (similar to a Wi-Fi password).
+**Thread** {% term integration %} 集成可帮助您跟踪家中的不同 Thread 网络，并管理 Thread 网络凭据（类似于 Wi-Fi 密码）。
 
-This page documents the **Thread** integration. To learn more about Thread, refer to [Thread](/connectivity/thread/).
+本页面介绍 **Thread** 集成。要了解更多关于 Thread 的信息，请参阅 [Thread](/connectivity/thread/)。
 
-You do not need to install this integration. The Thread integration shows up automatically when Home Assistant detects a [border router](/connectivity/thread/#about-thread-border-routers).
+您无需安装此集成。当 Home Assistant 检测到[边界路由器](/connectivity/thread/#about-thread-border-routers)时，Thread 集成会自动显示。
 
-## Turning Home Assistant into a Thread border router
+## 将 Home Assistant 变成 Thread 边界路由器
 
-Follow these steps if you want to turn Home Assistant into a Thread border router using the Thread radio of Yellow, Connect&nbsp;ZBT-1, [Connect&nbsp;ZBT-2](/connect/zbt-2/), or another compatible radio.
+如果您想使用 Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 或其他兼容无线设备的 Thread 无线电，将 Home Assistant 变成 Thread 边界路由器，请按照以下步骤操作。
 
-To find out if you already have Thread networks:
+要查看您是否已有 Thread 网络：
 
-1. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - If **Thread** is not listed under **Settings** > **Connectivity**, {% my config_flow_start domain="thread" title="add the Thread integration" %} first.
-     - If the link does not work, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Add integration**, and search for **Thread**.
-2. Check if you see any Thread networks.
-   - If you do not have any Thread networks yet, the panel shows **You don't have a preferred network yet.** under **Preferred network**, and no **Other networks**. Follow [Case 1: Make Home Assistant your first Thread network](#case-1-making-home-assistant-your-first-thread-network).
-   - If you have existing networks, they are listed under **Preferred network** or **Other networks**. Follow [Case 2: Create a Home Assistant border router when there is an existing network](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network).
+1. 前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+   - 如果 **设置** > **连接** 下没有列出 **Thread**，请先 {% my config_flow_start domain="thread" title="添加 Thread 集成" %}。
+     - 如果链接无法使用，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **添加集成**，然后搜索 **Thread**。
+2. 检查是否能看到任何 Thread 网络。
+   - 如果您还没有任何 Thread 网络，面板会在 **首选网络** 下显示 **您还没有首选网络。**，并且没有 **其他网络**。请按照 [情况 1：让 Home Assistant 成为您第一个 Thread 网络](#case-1-making-home-assistant-your-first-thread-network) 操作。
+   - 如果您已有网络，它们会列在 **首选网络** 或 **其他网络** 下。请按照 [情况 2：在已有网络的情况下创建 Home Assistant 边界路由器](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network) 操作。
 
-### Case 1: Making Home Assistant your first Thread network
+### 情况 1：让 Home Assistant 成为您第一个 Thread 网络
 
-Follow these steps if you want to turn Home Assistant into a Thread border router using the Thread radio of Yellow, Connect&nbsp;ZBT-1, Connect&nbsp;ZBT-2, or another compatible radio and you do not have any third-party Thread networks present yet. This will automatically create a new Thread network with the name `ha-thread-xxxx`. The last four digits are a network-specific identifier (PAN ID).
+如果您想使用 Yellow、Connect&nbsp;ZBT-1、Connect&nbsp;ZBT-2 或其他兼容无线设备的 Thread 无线电，将 Home Assistant 变成 Thread 边界路由器，并且目前还没有任何第三方 Thread 网络，请按照以下步骤操作。这将自动创建一个名为 `ha-thread-xxxx` 的新 Thread 网络。最后四位数字是网络专属标识符（PAN ID）。
 
-#### Prerequisites
+#### 前提条件
 
-- Device with a Thread-capable radio, such as Home Assistant Yellow, Connect&nbsp;ZBT-1, [Connect&nbsp;ZBT-2](/connect/zbt-2/), or another compatible radio
-- Android phone or iPhone
-- No third-party Thread networks present
+- 带有支持 Thread 的无线电的设备，例如 Home Assistant Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 或其他兼容无线电
+- Android 手机或 iPhone
+- 没有第三方 Thread 网络
 
-#### To make Home Assistant your first Thread network
+#### 让 Home Assistant 成为您第一个 Thread 网络的步骤
 
-1. To enable Thread support on your Home Assistant Yellow, Connect&nbsp;ZBT-1, or [Connect&nbsp;ZBT-2](/connect/zbt-2/), you need to install the **OpenThread Border Router** app. Follow the corresponding procedure:
-   - [Enable Thread on Home Assistant Connect ZBT-2](https://support.nabucasa.com/hc/sections/31260019451421).
-   - [Enable Thread on Home Assistant Connect ZBT-1](https://support.nabucasa.com/hc/sections/26122472719517).
-   - [Enable Thread on Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25742476767517).
-   - [Adding a Thread adapter to Home Assistant](#adding-a-third-party-thread-adapter-to-home-assistant).
+1. 要在 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/connect/zbt-2/) 上启用 Thread 支持，您需要安装 **OpenThread Border Router** 应用。请按照对应的操作流程：
+   - [在 Home Assistant Connect ZBT-2 上启用 Thread](https://support.nabucasa.com/hc/sections/31260019451421)。
+   - [在 Home Assistant Connect ZBT-1 上启用 Thread](https://support.nabucasa.com/hc/sections/26122472719517)。
+   - [在 Home Assistant Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517)。
+   - [向 Home Assistant 添加 Thread 适配器](#adding-a-third-party-thread-adapter-to-home-assistant)。
 
-2. Make sure the Home Assistant Thread network is defined as preferred network.
-   - This should happen automatically, but check to be sure.
-   - Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - You should see the Home Assistant logo under **Preferred network**.
+2. 确保 Home Assistant Thread 网络已被定义为首选网络。
+   - 这应该会自动完成，但请检查确认。
+   - 前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+   - 您应该在 **首选网络** 下看到 Home Assistant 标志。
 
      ![image](/images/integrations/thread/thread-preferred-network-ha-only.png)
 
-3. Before you can add Matter-based Thread devices, your phone needs to know the credentials of your newly created Thread network.
-   - To share the credentials with your Android phone, open the Home Assistant Companion app.
-     - In the Companion app, go to **Settings** > **Companion app** > **Troubleshooting**, then select **Sync Thread credentials**.
-     - Follow the instructions on screen.
-     - **Result**: You see the message **Added network from Home Assistant to this device**.
-   - To share the credentials with your iPhone, open the Home Assistant Companion app and sign in with a Home Assistant administrator account.
-     - In the Home Assistant sidebar, go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-     - **Connectivity** is only visible to administrators.
-     - At the bottom of the preferred network box, select **Send credentials to phone**.
-4. To add Matter-based Thread devices, follow the steps on [Adding a matter device to Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant).
+3. 在添加基于 Matter 的 Thread 设备之前，您的手机需要知道新建 Thread 网络的凭据。
+   - 要与 Android 手机共享凭据，请打开 Home Assistant Companion 应用。
+     - 在 Companion 应用中，前往 **设置** > **Companion 应用** > **故障排除**，然后选择 **同步 Thread 凭据**。
+     - 按照屏幕上的说明操作。
+     - **结果**：您会看到 **已将网络从 Home Assistant 添加到此设备** 的消息。
+   - 要与 iPhone 共享凭据，请打开 Home Assistant Companion 应用并使用 Home Assistant 管理员账户登录。
+     - 在 Home Assistant 侧边栏中，前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+     - **连接** 仅对管理员可见。
+     - 在首选网络框的底部，选择 **将凭据发送到手机**。
+4. 要添加基于 Matter 的 Thread 设备，请按照 [将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 中的步骤操作。
 
-### Case 2: Creating a Home Assistant border router when there is an existing network
+### 情况 2：在已有网络的情况下创建 Home Assistant 边界路由器
 
-Follow these steps if you want to turn Home Assistant into a Thread border router using the Thread radio of Yellow, Connect&nbsp;ZBT-1, or another compatible radio but you already have third-party Thread networks present. These steps will join the Home Assistant Thread border router with the existing Thread network.
+如果您想使用 Yellow、Connect&nbsp;ZBT-1 或其他兼容无线电的 Thread 无线电，将 Home Assistant 变成 Thread 边界路由器，但您已经有第三方 Thread 网络，请按照以下步骤操作。这些步骤会将 Home Assistant Thread 边界路由器加入现有的 Thread 网络。
 
-If you have both Google and Apple Thread networks present, decide which one you would like add the Home Assistant border router to.
+如果您同时拥有 Google 和 Apple 的 Thread 网络，请决定要将 Home Assistant 边界路由器加入哪一个。
 
-#### Prerequisites
+#### 前提条件
 
-- Device with a Thread-capable radio, such as Home Assistant Yellow, Connect&nbsp;ZBT-1, Connect&nbsp;ZBT-2, or another compatible radio
-- Third-party Thread network listed
-- Android phone if you have a Google Thread network, iPhone if you have an Apple Thread network
+- 带有支持 Thread 的无线电的设备，例如 Home Assistant Yellow、Connect&nbsp;ZBT-1、Connect&nbsp;ZBT-2 或其他兼容无线电
+- 已列出第三方 Thread 网络
+- 如果您有 Google Thread 网络，则需要 Android 手机；如果您有 Apple Thread 网络，则需要 iPhone
 
-#### To create a Home Assistant border router when there is an existing network
+#### 在已有网络的情况下创建 Home Assistant 边界路由器的步骤
 
-Note: the steps and images here show the process with a Google Thread network. But the process is very similar if you have an Apple Thread network with an iPhone.
+注意：此处的步骤和图片展示的是使用 Google Thread 网络的过程。但如果您使用 iPhone 和 Apple Thread 网络，过程也非常相似。
 
-1. Make sure you have an Android/iPhone phone and your phone is in the same Wi-Fi network as your Google border router.
-2. First you need to import the Thread credentials of your Google thread network.
-   - In the Companion app, go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - Select **Send credentials to Home Assistant**.
-     - **Result**: On Android, you see the message **Imported credential**.
-3. Refresh the screen.
-   - The network's card should now show **Network information**, indicating that Home Assistant now has the credentials of that network.
-4. Select **Make preferred network**.
-   - **Result**: The selected network now shows as the preferred network.
+1. 确保您有一部 Android/iPhone 手机，并且手机与您的 Google 边界路由器处于同一个 Wi-Fi 网络。
+2. 首先，您需要导入 Google Thread 网络的 Thread 凭据。
+   - 在 Companion 应用中，前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+   - 选择 **将凭据发送到 Home Assistant**。
+     - **结果**：在 Android 上，您会看到 **已导入凭据** 的消息。
+3. 刷新屏幕。
+   - 该网络的卡片现在应显示 **网络信息**，表明 Home Assistant 已拥有该网络的凭据。
+4. 选择 **设为首选网络**。
+   - **结果**：所选网络现在显示为首选网络。
 
    ![image](/images/integrations/thread/thread-google-br.png)
 
-5. To enable Thread support, you need to install the **OpenThread Border Router** app. Follow the corresponding procedure:
-   - [Enable Thread on Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25742476767517).
-   - [Enable Thread on Home Assistant Connect ZBT-1](https://support.nabucasa.com/hc/sections/26122472719517).
-   - [Enable Thread on Home Assistant Connect ZBT-2](https://support.nabucasa.com/hc/sections/31260019451421).
-   - [Adding a Thread adapter to Home Assistant](#adding-a-third-party-thread-adapter-to-home-assistant).
-   - **Result**: The network now shows as the preferred network, joined with the third-party network.
-     - The OpenThread border router only joins the preferred network if it does not have a Thread network yet. If your adapter uses multiprotocol, the preferred network also needs to use the same channel. Otherwise, the border router creates a new Thread network.
+5. 要启用 Thread 支持，您需要安装 **OpenThread Border Router** 应用。请按照对应的操作流程：
+   - [在 Home Assistant Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517)。
+   - [在 Home Assistant Connect ZBT-1 上启用 Thread](https://support.nabucasa.com/hc/sections/26122472719517)。
+   - [在 Home Assistant Connect ZBT-2 上启用 Thread](https://support.nabucasa.com/hc/sections/31260019451421)。
+   - [向 Home Assistant 添加 Thread 适配器](#adding-a-third-party-thread-adapter-to-home-assistant)。
+   - **结果**：该网络现在显示为首选网络，并已加入第三方网络。
+     - OpenThread 边界路由器只有在还没有 Thread 网络时才会加入首选网络。如果您的适配器使用多协议模式，首选网络也需要使用相同的信道。否则，边界路由器会创建一个新的 Thread 网络。
 
    ![image](/images/integrations/thread/thread-ha-preferred.png)
-   - 🎉 You successfully created a Home Assistant Thread network and joined it with a pre-existing third-party network.
+   - 🎉 您已成功创建 Home Assistant Thread 网络并将其加入已有的第三方网络。
 
-## Adding a third-party Thread adapter to Home Assistant
+## 向 Home Assistant 添加第三方 Thread 适配器
 
-Follow these steps if you want to set up a third-party Thread adapter.
+如果您想设置第三方 Thread 适配器，请按照以下步骤操作。
 
-If you have a Home Assistant Thread adapter, follow the corresponding instructions instead:
+如果您拥有的是 Home Assistant Thread 适配器，请改为按照对应的说明操作：
 
-- [Enable Thread on Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25742476767517).
-- [Enable Thread on Home Assistant Connect ZBT-1](https://support.nabucasa.com/hc/sections/26122472719517).
-- [Enable Thread on Home Assistant Connect ZBT-2](https://support.nabucasa.com/hc/sections/31260019451421).
+- [在 Home Assistant Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517)。
+- [在 Home Assistant Connect ZBT-1 上启用 Thread](https://support.nabucasa.com/hc/sections/26122472719517)。
+- [在 Home Assistant Connect ZBT-2 上启用 Thread](https://support.nabucasa.com/hc/sections/31260019451421)。
 
-### Prerequisites
+### 前提条件
 
-- [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system) installed on your smart home hub. For example:
-  - On a Home Assistant Green, where Home Assistant OS is preinstalled
-  - On a Home Assistant Yellow or on a Raspberry Pi
-- Latest updates installed
-- A new Thread adapter and a USB extension cable
-  - If your adapter supports multiple protocols:
-    - They might have another firmware installed by default (Zigbee, for example).
-    - Check their documentation and install the OpenThread firmware on the adapter.
-    - Check their documentation and take a note of the baudrate.
+- 智能家居集线器上已安装 [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system)。例如：
+  - 在预装了 Home Assistant OS 的 Home Assistant Green 上
+  - 在 Home Assistant Yellow 或 Raspberry Pi 上
+- 已安装最新更新
+- 一个新的 Thread 适配器和一根 USB 延长线
+  - 如果您的适配器支持多种协议：
+    - 它们可能默认安装了其他固件（例如 Zigbee）。
+    - 请查看其文档，并在适配器上安装 OpenThread 固件。
+    - 请查看其文档，并记下波特率。
 
-### To add a Thread adapter to the OpenThread Border Router app
+### 将 Thread 适配器添加到 OpenThread Border Router 应用
 
-1. Install the **OpenThread Border Router** app.
-   - Go to {% my supervisor_addon title="**Settings** > **Apps** > **OpenThread Border Router**" addon="core_openthread_border_router" %} and select **Install**.
-2. Plug the adapter into the extension cable and plug it into the Home Assistant hub.
-3. Go to {% my supervisor_addon title="**Settings** > **Apps** > **OpenThread Border Router**" addon="core_openthread_border_router" %} and select the **Configuration** tab.
-4. Under **Device**, select your adapter.
-5. Under **Baudrate**, select the baudrate that is specified in the documentation of your adapter.
-   - If you can't find the baudrate, keep the default `460800` or contact the manufacturer's support.
-   - **Save** your changes.
-   - Troubleshooting:
-     - Check the logs.
-     - If the app crashes or fails to communicate with the Thread integration: Toggle the **Hardware flow control** option and try again.
-6. Start the app (or restart it if it is already running). Wait until it has started, then check the logs.
-   - Home Assistant then adds the **OpenThread Border Router** integration automatically.
-7. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - **Result**: You should now see your OpenThread border router.
-   - If you already have a preferred network and the new adapter does not have a Thread network yet, the border router joins your preferred network. If your adapter uses multiprotocol, the preferred network also needs to use the same channel.
-   - Otherwise, the border router creates a new Thread network named `ha-thread-xxxx`. If you did not have a preferred network yet, and Home Assistant does not find any other border router on that network, the new network becomes your preferred network.
-   - Troubleshooting: If you don't see the network there, go back to the app configuration and adjust your settings, if needed, and try again.
+1. 安装 **OpenThread Border Router** 应用。
+   - 前往 {% my supervisor_addon title="**设置** > **应用** > **OpenThread Border Router**" addon="core_openthread_border_router" %} 并选择 **安装**。
+2. 将适配器插入延长线，然后将其插入 Home Assistant 集线器。
+3. 前往 {% my supervisor_addon title="**设置** > **应用** > **OpenThread Border Router**" addon="core_openthread_border_router" %} 并选择 **配置** 选项卡。
+4. 在 **设备** 下，选择您的适配器。
+5. 在 **波特率** 下，选择适配器文档中指定的波特率。
+   - 如果找不到波特率，请保留默认值 `460800` 或联系制造商的支持部门。
+   - **保存** 您的更改。
+   - 故障排除：
+     - 检查日志。
+     - 如果应用崩溃或无法与 Thread 集成通信：切换 **硬件流控制** 选项并重试。
+6. 启动应用（如果已在运行则重启）。等待其启动完成，然后检查日志。
+   - Home Assistant 随后会自动添加 **OpenThread Border Router** 集成。
+7. 前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+   - **结果**：您现在应该能看到您的 OpenThread 边界路由器。
+   - 如果您已有首选网络，而新适配器还没有 Thread 网络，边界路由器会加入您的首选网络。如果您的适配器使用多协议模式，首选网络也需要使用相同的信道。
+   - 否则，边界路由器会创建一个名为 `ha-thread-xxxx` 的新 Thread 网络。如果您还没有首选网络，并且 Home Assistant 在该网络上未找到其他边界路由器，则新网络将成为您的首选网络。
+   - 故障排除：如果在那里看不到该网络，请返回应用配置，根据需要调整设置，然后重试。
 
-## Migrating a Thread network to a new adapter
+## 将 Thread 网络迁移到新适配器
 
-Follow these steps if you already have a Thread adapter running but want to switch to a new adapter.
+如果您已经有一个正在运行的 Thread 适配器，但想更换为新适配器，请按照以下步骤操作。
 
-If you want to migrate to a Home Assistant Connect ZBT-2, follow the steps in the [Home Assistant Connect ZBT-2 documentation](https://support.nabucasa.com/hc/articles/32087461954589).
+如果您想迁移到 Home Assistant Connect ZBT-2，请按照 [Home Assistant Connect ZBT-2 文档](https://support.nabucasa.com/hc/articles/32087461954589) 中的步骤操作。
 
-### Prerequisites
+### 前提条件
 
-- [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system) installed on your smart home hub. For example:
-  - On a Home Assistant Green, where Home Assistant OS is preinstalled
-  - On a Home Assistant Yellow or on a Raspberry Pi
-- Existing Thread adapter connected to your Home Assistant hub
-- Latest updates installed
-- A new Thread adapter and a USB extension cable
-  - If your adapter supports multiple protocols:
-    - They might have another firmware installed by default (Zigbee, for example).
-    - Check their documentation and install the OpenThread firmware on the adapter.
-    - Check their documentation and take a note of the baudrate.
-- Thread devices
+- 智能家居集线器上已安装 [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system)。例如：
+  - 在预装了 Home Assistant OS 的 Home Assistant Green 上
+  - 在 Home Assistant Yellow 或 Raspberry Pi 上
+- 已有 Thread 适配器连接到您的 Home Assistant 集线器
+- 已安装最新更新
+- 一个新的 Thread 适配器和一根 USB 延长线
+  - 如果您的适配器支持多种协议：
+    - 它们可能默认安装了其他固件（例如 Zigbee）。
+    - 请查看其文档，并在适配器上安装 OpenThread 固件。
+    - 请查看其文档，并记下波特率。
+- Thread 设备
 
-### To migrate an existing Thread network to a new adapter
+### 将现有 Thread 网络迁移到新适配器的步骤
 
-1. Plug the new adapter into the extension cable and plug it into the Home Assistant hub.
-2. Go to {% my supervisor_addon title="**Settings** > **Apps** > **OpenThread Border Router**" addon="core_openthread_border_router" %} and select the **Configuration** tab.
-3. Under **Device**, select your new adapter.
-4. Under **Baudrate**, select the baudrate that is specified in the documentation of your adapter.
-   - If you can't find the baudrate, try `460800`, which is the default, or contact the manufacturer's support.
-   - **Save** your changes.
-   - Troubleshooting:
-     - Check the logs.
-     - If the app crashes or fails to communicate with the Thread integration: Toggle the **Hardware flow control** option and try again.
-5. Restart the app and check the logs.
-   - **Info**: Your Thread network is managed by Home Assistant. It is not stored on the adapter. Migrating the adapter means that Home Assistant will start to use your new adapter's radio instead of the old one.
-   - When the app starts, it migrates the OTBR settings for the new adapter. In the logs, you see **Migrating OTBR settings if needed...**.
-6. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - **Result**: You should now see that the Thread network is still there.
-   - Troubleshooting: If you don't see the network there, go back to the app configuration and adjust your settings, if needed, and try again.
-7. If you no longer want to use the old adapter, you can unplug it now.
+1. 将新适配器插入延长线，然后将其插入 Home Assistant 集线器。
+2. 前往 {% my supervisor_addon title="**设置** > **应用** > **OpenThread Border Router**" addon="core_openthread_border_router" %} 并选择 **配置** 选项卡。
+3. 在 **设备** 下，选择您的新适配器。
+4. 在 **波特率** 下，选择适配器文档中指定的波特率。
+   - 如果找不到波特率，请尝试默认值 `460800`，或联系制造商的支持部门。
+   - **保存** 您的更改。
+   - 故障排除：
+     - 检查日志。
+     - 如果应用崩溃或无法与 Thread 集成通信：切换 **硬件流控制** 选项并重试。
+5. 重启应用并检查日志。
+   - **信息**：您的 Thread 网络由 Home Assistant 管理，并不存储在适配器上。迁移适配器意味着 Home Assistant 将开始使用新适配器的无线电，而不是旧的。
+   - 应用启动时，会为新适配器迁移 OTBR 设置。在日志中，您会看到 **Migrating OTBR settings if needed...**。
+6. 前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
+   - **结果**：您现在应该能看到 Thread 网络仍然存在。
+   - 故障排除：如果在那里看不到该网络，请返回应用配置，根据需要调整设置，然后重试。
+7. 如果您不再需要使用旧适配器，现在可以将其拔下。
 
-## Understanding the Thread configuration page
+## 了解 Thread 配置页面
+本节介绍为什么您可能会在 Thread 配置页面上看到多个网络，以及这对您的网络意味着什么。
 
-This section explains why you might see multiple networks on the Thread configuration page and what this means for your network.
+### 关于不同的 Thread 网络
 
-### About different Thread networks
-
-Today, each vendor forms their own Thread network when you start using their products. This means you can end up having a Home Assistant, an Apple, and a Google Thread network in your home. The Thread configuration panel lists all Thread border routers and groups them by the Thread network.
+如今，每个厂商在您开始使用其产品时都会组建自己的 Thread 网络。这意味着您家中可能同时存在 Home Assistant、Apple 和 Google 的 Thread 网络。Thread 配置面板会列出所有 Thread 边界路由器，并按 Thread 网络对它们进行分组。
 
 <p class='img'><img width="400" src='/images/integrations/thread/thread-no-3rd-party-credentials.png'>
-The Thread configuration page shows three vendor-specific Thread networks.
+Thread 配置页面显示了三个特定于厂商的 Thread 网络。
 </p>
 
-These are all separate networks using different credentials. This means devices can't roam between the Thread networks.
+这些都是使用不同凭证的独立网络。这意味着设备无法在 Thread 网络之间漫游。
 
-A **Network information** row on a network's card indicates that Home Assistant has the credentials for that network. Select it to see the network's details, like its channel and PAN ID. In this case, only the credentials of the `home-assistant` network are known.
+网络卡片上的 **Network information** 行表示 Home Assistant 拥有该网络的凭证。选择它可查看网络的详细信息，例如其信道和 PAN ID。在这种情况下，只有 `home-assistant` 网络的凭证是已知的。
 
-Home Assistant discovers all Thread border routers in your network because they send mDNS/DNS-SD announcements. These local announcements don't contain the network credentials. That's why you see the network there, but not the credentials.
+Home Assistant 会发现您网络中的所有 Thread 边界路由器，因为它们会发送 mDNS/DNS-SD 通告。这些本地通告不包含网络凭证。这就是为什么您能在那里看到网络，却看不到凭证的原因。
 
-#### About the preferred network
+#### 关于首选网络
 
-The intention of the **Preferred network** in Home Assistant is that it will be used as the default network when adding Thread⁻based devices.
+Home Assistant 中 **Preferred network**（首选网络）的用意是在添加基于 Thread 的设备时将其用作默认网络。
 
 {% note %}
-The **preferred network** function isn't completely implemented yet. In particular, when adding {% term Matter %} devices through the companion apps, the preferred network of the mobile device is being used.
+**首选网络**功能尚未完全实现。特别是，通过伴侣应用（companion app）添加 {% term Matter %} 设备时，使用的是移动设备的首选网络。
 {% endnote %}
 
-#### Making a network your preferred network
+#### 将某个网络设为您的首选网络
 
-You can only set a Thread network as preferred if the credentials are known.
+只有在凭证已知的情况下，您才能将某个 Thread 网络设为首选网络。
 
-1. To import Thread credentials, you need your Android or iOS companion app.
-   - The Android app sends the preferred Thread network of your phone.
-   - The iOS app sends the preferred Thread network of your iPhone, and any other Thread networks that the app can access.
-2. On your companion app, go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-   - At the bottom of the page, you should see a **Send credentials to Home Assistant** button.
-   - Select it, then refresh the screen.
+1. 要导入 Thread 凭证，您需要 Android 或 iOS 伴侣应用。
+   - Android 应用会发送您手机的首选 Thread 网络。
+   - iOS 应用会发送您 iPhone 的首选 Thread 网络，以及该应用可以访问的任何其他 Thread 网络。
+2. 在您的伴侣应用中，前往 {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}。
+   - 在页面底部，您应该会看到一个 **Send credentials to Home Assistant** 按钮。
+   - 选择它，然后刷新屏幕。
 
-   - Importing the credentials allows a Google- or Apple-created Thread network to be the preferred network of Home Assistant.
+   - 导入凭证后，由 Google 或 Apple 创建的 Thread 网络就可以成为 Home Assistant 的首选网络。
    <img width="400" src='/images/integrations/thread/thread-preferred-network.png'>
-3. If the **Make preferred network** button is shown, select it.
-   - For more information, refer to the section on [combining Thread networks](#combining-thread-networks).
+3. 如果显示了 **Make preferred network** 按钮，请选择它。
+   - 有关更多信息，请参阅[合并 Thread 网络](#combining-thread-networks)一节。
 
-### Combining Thread networks
+### 合并 Thread 网络
 
-Having multiple <abbr title="Thread border routers">TBRs</abbr> from different vendors can result in separate networks using different credentials. This prevents devices from roaming between the Thread networks. In theory, it would be better to join all Thread networks into a single network to increase the size of the mesh network. A dense mesh network should lead to better <abbr title="radio frequency">RF</abbr> coverage and better link quality, which lowers transmission latencies, making communication faster.
+拥有来自不同厂商的多个 <abbr title="Thread border routers">TBR</abbr> 可能会导致使用不同凭证的独立网络。这会阻止设备在 Thread 网络之间漫游。理论上，将所有 Thread 网络合并为一个网络会更好，以扩大网状网络的规模。密集的网状网络应能带来更好的 <abbr title="radio frequency">RF</abbr> 覆盖和更好的链路质量，从而降低传输延迟，使通信更快。
 
-A new Home Assistant border router can join an existing Thread network from another vendor. For the steps, refer to [Case 2: Creating a Home Assistant border router when there is an existing network](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network).
+新的 Home Assistant 边界路由器可以加入来自其他厂商的现有 Thread 网络。具体步骤请参阅[情形 2：在已有网络的情况下创建 Home Assistant 边界路由器](#case-2-creating-a-home-assistant-border-router-when-there-is-an-existing-network)。
 
-## Troubleshooting
+## 故障排除
 
-This section helps you resolve common issues with Thread networks and device commissioning.
+本节帮助您解决 Thread 网络和设备调试（commissioning）中的常见问题。
 
-### IPv6 is not working
+### IPv6 无法工作
 
-#### Symptom: "IPv6 routing/forwarding is not enabled" warning in the OTBR app logs, or Thread devices join the network but cannot be reached
+#### 症状：OTBR 应用日志中出现“IPv6 routing/forwarding is not enabled”警告，或 Thread 设备加入了网络但无法访问
 
-Thread is an IPv6-only protocol. For Thread devices to communicate with Home Assistant and other devices on your network, your Home Assistant system must have working IPv6 connectivity. In setups that route traffic between networks, IPv6 forwarding must also be enabled on the system acting as the router. If any required layer is missing IPv6 support, Thread devices may join the mesh but fail to communicate beyond it.
+Thread 是仅支持 IPv6 的协议。要让 Thread 设备与 Home Assistant 以及您网络中的其他设备通信，您的 Home Assistant 系统必须具备可用的 IPv6 连接。在在网络之间路由流量的设置中，充当路由器的系统还必须启用 IPv6 转发。如果任何必需的层级缺少 IPv6 支持，Thread 设备可能会加入网状网络，但无法与其外部通信。
 
-##### Layers to check
+##### 需要检查的层级
 
-Every setup should have these basics in place:
+每种设置都应具备以下基础条件：
 
-- **Home Assistant host** — the system where Home Assistant runs must have working IPv6 connectivity
-- **Network router** — the device that manages traffic on your local network must support IPv6 routing for your network
+- **Home Assistant 主机** — 运行 Home Assistant 的系统必须具备可用的 IPv6 连接
+- **网络路由器** — 管理本地网络流量的设备必须支持您网络的 IPv6 路由
 
-Depending on how Home Assistant is deployed, there may be additional layers to check:
+根据 Home Assistant 的部署方式，可能还有其他需要检查的层级：
 
-- **Hypervisor host** — if Home Assistant runs inside a virtual machine, like Proxmox, ESXi, or VirtualBox, make sure the virtual NIC connected to the Home Assistant VM has IPv6 connectivity. In bridged setups, the hypervisor usually does not need IPv6 forwarding. If the hypervisor is routing traffic, IPv6 forwarding may be required there
-- **Docker daemon** — if Home Assistant runs as a container, Docker may need IPv6 enabled in its configuration
-- **Host operating system** — if Home Assistant runs as a container on Linux, the host OS may need IPv6 forwarding enabled at the kernel level when it is routing container traffic
+- **虚拟化管理程序主机** — 如果 Home Assistant 运行在虚拟机中，例如 Proxmox、ESXi 或 VirtualBox，请确保连接到 Home Assistant 虚拟机的虚拟网卡具有 IPv6 连接。在桥接设置中，虚拟化管理程序通常不需要 IPv6 转发。如果虚拟化管理程序在路由流量，则可能需要在那里启用 IPv6 转发
+- **Docker 守护进程** — 如果 Home Assistant 作为容器运行，Docker 可能需要在其配置中启用 IPv6
+- **主机操作系统** — 如果 Home Assistant 作为容器在 Linux 上运行，当主机在路由容器流量时，主机操作系统可能需要在内核级别启用 IPv6 转发
 
 {% note %}
-The warning in the OTBR app logs only detects whether IPv6 forwarding is enabled on the Home Assistant host itself. Issues at the hypervisor, Docker, host OS, virtual network, or router layer will not trigger this warning but can still prevent Thread devices from communicating.
+OTBR 应用日志中的警告只能检测 Home Assistant 主机本身是否启用了 IPv6 转发。虚拟化管理程序、Docker、主机操作系统、虚拟网络或路由器层级的问题不会触发此警告，但仍可能阻止 Thread 设备通信。
 {% endnote %}
 
 ##### Home Assistant Operating System
 
-IPv6 may not be enabled in Docker on your Home Assistant OS installation. There is currently no UI option for this setting — it must be changed from the command line. To check and enable it:
+您的 Home Assistant OS 安装中，Docker 可能未启用 IPv6。目前此设置没有 UI 选项——必须通过命令行更改。要检查并启用它：
 
-1. Open the **Terminal & SSH** app (or any equivalent terminal app).
-2. Check the current setting:
+1. 打开 **Terminal & SSH** 应用（或任何等效的终端应用）。
+2. 检查当前设置：
 
    ```text
    ha docker info
    ```
 
-   If `enable_ipv6` shows `null` or `false`, enable it:
+   如果 `enable_ipv6` 显示为 `null` 或 `false`，请启用它：
 
    ```text
    ha docker options --enable-ipv6=true
    ```
 
-3. Reboot the Home Assistant host for the change to take effect:
+3. 重新启动 Home Assistant 主机以使更改生效：
 
    ```text
    ha host reboot
    ```
 
-If Home Assistant OS is running inside a virtual machine, make sure the VM has IPv6 connectivity. If the hypervisor is routing traffic (rather than bridging), IPv6 forwarding may also need to be enabled. Refer to your hypervisor's documentation for instructions.
+如果 Home Assistant OS 运行在虚拟机中，请确保该虚拟机具有 IPv6 连接。如果虚拟化管理程序在路由流量（而非桥接），则可能还需要启用 IPv6 转发。有关说明，请参阅您的虚拟化管理程序的文档。
 
 ##### Home Assistant Container
 
-If you are running Home Assistant Container, there are two additional layers to check on the machine that hosts the container:
+如果您运行的是 Home Assistant Container，则在托管容器的机器上还有两个额外的层级需要检查：
 
-- **Docker daemon** — IPv6 must be enabled in the Docker daemon configuration. Refer to the [Docker documentation on enabling IPv6](https://docs.docker.com/config/daemon/ipv6/) for instructions.
-- **Host operating system** — the Linux host needs IPv6 forwarding enabled at the kernel level. Refer to your distribution's documentation for instructions on enabling IPv6 forwarding.
+- **Docker 守护进程** — 必须在 Docker 守护进程配置中启用 IPv6。有关说明，请参阅[关于启用 IPv6 的 Docker 文档](https://docs.docker.com/config/daemon/ipv6/)。
+- **主机操作系统** — Linux 主机需要在内核级别启用 IPv6 转发。有关启用 IPv6 转发的说明，请参阅您发行版的文档。
 
-If the host machine is itself a virtual machine, make sure the VM has IPv6 connectivity. If the hypervisor is routing traffic (rather than bridging), IPv6 forwarding may also need to be enabled. Refer to your hypervisor's documentation for instructions.
+如果主机本身就是虚拟机，请确保该虚拟机具有 IPv6 连接。如果虚拟化管理程序在路由流量（而非桥接），则可能还需要启用 IPv6 转发。有关说明，请参阅您的虚拟化管理程序的文档。
 
-##### Network router
+##### 网络路由器
 
-Your network router needs IPv6 forwarding enabled so that IPv6 traffic can flow between your local network and the Thread mesh. Refer to your router's documentation for details on enabling IPv6 support and forwarding.
+您的网络路由器需要启用 IPv6 转发，以便 IPv6 流量可以在您的本地网络和 Thread 网状网络之间流动。有关启用 IPv6 支持和转发的详细信息，请参阅您的路由器文档。
 
-### Changing the Thread channel
+### 更改 Thread 信道
 
-#### Symptom: frequent pairing failures or poor device communication
+#### 症状：频繁配对失败或设备通信不佳
 
-If you experience frequent pairing failures or devices that drop off the network, the Thread channel may be suffering from interference.
+如果您遇到频繁的配对失败或设备掉线，Thread 信道可能正受到干扰。
 
-##### Description
+##### 描述
 
-Thread uses the IEEE 802.15.4 radio standard, which operates in the 2.4 GHz band, the same band used by Wi-Fi and Bluetooth. Thread channels 11 through 24 can overlap with 2.4 GHz Wi-Fi, including common Wi-Fi channels like 1, 6, and 11. This overlap can cause interference that prevents the Thread radio from transmitting successfully.
+Thread 使用 IEEE 802.15.4 无线电标准，该标准工作在 2.4 GHz 频段，与 Wi-Fi 和蓝牙使用的频段相同。Thread 信道 11 到 24 可能与 2.4 GHz Wi-Fi 重叠，包括常见的 Wi-Fi 信道 1、6 和 11。这种重叠可能导致干扰，使 Thread 无线电无法成功传输。
 
-A sign of interference in the OTBR app logs is repeated `ChannelAccessFailure` errors. This means the radio attempted to send a frame but the channel was too busy, even after multiple retries.
+OTBR 应用日志中出现干扰的一个迹象是反复出现 `ChannelAccessFailure` 错误。这意味着无线电尝试发送帧，但信道过于繁忙，即使经过多次重试也是如此。
 
-Thread channel 26 is the least likely to experience Wi-Fi interference. Channel 25 can also help reduce interference, but it may still partially overlap with some Wi-Fi configurations, depending on channel width. Channel 26 is a common recommendation for environments with heavy Wi-Fi traffic.
+Thread 信道 26 最不容易受到 Wi-Fi 干扰。信道 25 也有助于减少干扰，但根据信道宽度，它可能仍与某些 Wi-Fi 配置部分重叠。对于 Wi-Fi 流量繁重的环境，通常推荐使用信道 26。
 
-##### Resolution
+##### 解决方法
 
-You can change the Thread channel through the Thread integration in Home Assistant.
+您可以通过 Home Assistant 中的 Thread 集成更改 Thread 信道。
 
 {% note %}
-**Risk of Thread devices becoming unavailable after a channel change**
+**信道更改后 Thread 设备可能变为不可用的风险**
 
-Some Thread devices might not move to the new channel automatically. You might need to add them to your Thread network again before they show up in Home Assistant. If the new channel is busy, your Thread devices can also become unavailable from time to time. You can only undo the change by changing the channel again.
+某些 Thread 设备可能不会自动切换到新信道。在它们出现在 Home Assistant 中之前，您可能需要将它们重新添加到您的 Thread 网络。如果新信道繁忙，您的 Thread 设备也可能不时变为不可用。您只能通过再次更改信道来撤销更改。
 
-To avoid this:
+为避免这种情况：
 
-- Change the channel before you add Thread devices, if possible.
+- 如果可能，请在添加 Thread 设备之前更改信道。
 
 {% endnote %}
 
-1. Go to {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}.
-2. Next to your OpenThread border router, select **Overflow menu** {% icon "mdi:dots-vertical" %}, then **Change channel**.
-3. Enter your desired channel (for example, **26**), and select **Change channel**.
-4. After you confirm the change, the network will continue to operate normally on the current channel. The border router schedules the switch for approximately five minutes later so that all devices on the mesh can learn about the new channel and switch simultaneously. During this waiting period, nothing will appear to have changed. This is expected. Do not restart the border router or make additional changes while the switch is pending.
-5. After the switch, check your Thread devices. If a device does not come back, add it to your Thread network again.
+1. 前往 {% my config_thread title="**Settings** > **Connectivity** > **Thread**" %}。
+2. 在您的 OpenThread 边界路由器旁边，选择 **Overflow menu** {% icon "mdi:dots-vertical" %}，然后选择 **Change channel**。
+3. 输入您想要的信道（例如 **26**），然后选择 **Change channel**。
+4. 确认更改后，网络将继续在当前信道上正常运行。边界路由器会将切换安排在大约五分钟后进行，以便网状网络上的所有设备都能获知新信道并同时切换。在此等待期间，似乎什么都没有变化。这是正常现象。在切换待处理期间，请勿重新启动边界路由器或进行其他更改。
+5. 切换完成后，检查您的 Thread 设备。如果某个设备没有恢复，请将其重新添加到您的 Thread 网络。
 
-### Pairing a Thread device fails
+### Thread 设备配对失败
 
-#### Symptom: the device is in pairing mode, but commissioning does not complete
+#### 症状：设备处于配对模式，但调试（commissioning）未完成
 
-You are trying to add a Thread device through the Home Assistant Companion app, but the process fails or times out.
+您正在尝试通过 Home Assistant 伴侣应用添加 Thread 设备，但该过程失败或超时。
 
-##### Description
+##### 描述
 
-Pairing a Thread device involves multiple steps that happen automatically: your phone connects to the device over Bluetooth Low Energy (BLE), shares the Thread network credentials, and then the device joins the Thread mesh and gets commissioned into Home Assistant. A failure at any of these steps can cause pairing to fail.
+配对 Thread 设备涉及多个自动执行的步骤：您的手机通过低功耗蓝牙（BLE）连接到设备，共享 Thread 网络凭证，然后设备加入 Thread 网状网络并被调试（commissioned）到 Home Assistant 中。这些步骤中的任何一步失败都可能导致配对失败。
 
-##### Resolution
+##### 解决方法
 
-First, make sure you have followed all the prerequisites for adding a Matter device, including phone setup and Bluetooth requirements. Refer to the [adding a Matter device to Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) procedure for the full checklist.
+首先，请确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。完整清单请参阅[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 流程。
 
-If pairing still fails after verifying the prerequisites, check the following:
+如果在验证前提条件后配对仍然失败，请检查以下各项：
 
-- **The device is still in pairing mode.** Most devices only stay in pairing mode for a limited time. If it expires, reset the device to pairing mode and try again.
-- **Restart your phone.** If commissioning fails or stalls, a full restart of your phone can clear stale Bluetooth state or stale Thread routes and often resolves the issue.
-- **Mesh Wi-Fi access points are not blocking multicast.** Some mesh Wi-Fi systems aggressively filter multicast traffic on Wi-Fi. This can prevent your phone from discovering the border router via mDNS. If you suspect this, check your mesh system's settings for options related to multicast, IGMP snooping, or mDNS.
-- **Your container platform has a limited kernel.** If you are running Home Assistant as a container on a NAS or similar device, the host kernel may be missing the IPv6 routing support that Thread requires. Thread border routers announce routes to the host, and if the kernel cannot process these announcements, Thread devices cannot be reached — even after pairing appears to succeed. The most reliable solution is to migrate to a platform with a fully capable kernel, such as a dedicated device running [Home Assistant Operating System](/installation/) or a virtual machine running a standard Linux distribution. For technical details, see the [Matter Server OS requirements](https://github.com/home-assistant-libs/python-matter-server/blob/main/docs/os_requirements.md).
+- **设备仍处于配对模式。** 大多数设备只在配对模式下保持有限的时间。如果超时，请将设备重置为配对模式并重试。
+- **重启您的手机。** 如果调试失败或停滞，完全重启手机可以清除过期的蓝牙状态或过期的 Thread 路由，通常可以解决该问题。
+- **网状 Wi-Fi 接入点未阻止组播。** 某些网状 Wi-Fi 系统会积极过滤 Wi-Fi 上的组播流量。这可能会阻止您的手机通过 mDNS 发现边界路由器。如果您怀疑是这种情况，请检查您的网状系统设置中与组播、IGMP 侦听或 mDNS 相关的选项。
+- **您的容器平台内核功能有限。** 如果您在 NAS 或类似设备上将 Home Assistant 作为容器运行，主机内核可能缺少 Thread 所需的 IPv6 路由支持。Thread 边界路由器会向主机通告路由，如果内核无法处理这些通告，则无法访问 Thread 设备——即使配对似乎已成功。最可靠的解决方案是迁移到具有功能完备内核的平台，例如运行 [Home Assistant Operating System](/installation/) 的专用设备，或运行标准 Linux 发行版的虚拟机。有关技术细节，请参阅 [Matter Server OS 要求](https://github.com/home-assistant-libs/python-matter-server/blob/main/docs/os_requirements.md)。
 
-### Understanding OTBR log messages
+### 了解 OTBR 日志消息
 
-The OpenThread Border Router app logs can contain messages that look alarming but are often normal behavior. Here is what some of the most common messages mean.
+OpenThread 边界路由器应用日志中可能包含一些看起来令人担忧但通常是正常行为的消息。以下是一些最常见消息的含义。
 
 #### ChannelAccessFailure
 
@@ -375,9 +374,9 @@ The OpenThread Border Router app logs can contain messages that look alarming bu
 Handle transmit done failed: ChannelAccessFailure
 ```
 
-This means the radio tried to transmit but the channel was too busy. The radio performs a "clear channel assessment" before sending, and if it detects other traffic, it backs off and retries. After 16 failed attempts, it reports this error.
+这意味着无线电尝试传输，但信道过于繁忙。无线电在发送前会执行“空闲信道评估”，如果检测到其他流量，它会退避并重试。在 16 次尝试失败后，它会报告此错误。
 
-Occasional `ChannelAccessFailure` messages are normal, especially on channels that overlap with Wi-Fi. If you see them frequently (multiple times per minute), consider [changing the Thread channel](#changing-the-thread-channel) to one with less interference, such as channel 25 or 26.
+偶尔出现 `ChannelAccessFailure` 消息是正常的，尤其是在与 Wi-Fi 重叠的信道上。如果您频繁看到它们（每分钟多次），请考虑[更改 Thread 信道](#changing-the-thread-channel)为干扰较小的信道，例如信道 25 或 26。
 
 #### NoAck
 
@@ -385,15 +384,15 @@ Occasional `ChannelAccessFailure` messages are normal, especially on channels th
 Failed to send IPv6 UDP msg... error:NoAck
 ```
 
-This means the border router sent a message to a device, but the device did not acknowledge it. For battery-powered devices (known as Sleepy End Devices), this is expected. These devices turn off their radio most of the time to conserve battery and only wake up periodically to check for messages. The border router queues messages and delivers them when the device wakes up.
+这意味着边界路由器向某个设备发送了消息，但该设备没有确认。对于电池供电的设备（称为休眠终端设备，Sleepy End Device），这是正常现象。这些设备大部分时间关闭无线电以节省电量，只定期唤醒以检查消息。边界路由器会将消息排队，并在设备唤醒时投递。
 
-If you see `NoAck` errors for a device that should be powered on and responsive, the device may be out of range or experiencing a hardware issue.
+如果您看到某个本应通电且可响应的设备出现 `NoAck` 错误，则该设备可能超出范围或存在硬件问题。
 
-#### mDNSPlatformSendUDP errors
+#### mDNSPlatformSendUDP 错误
 
 ```text
 mDNSPlatformSendUDP got error 99
 (Cannot assign requested address)
 ```
 
-These errors typically appear for Docker virtual network interfaces (`veth` devices) and are cosmetic. The mDNS responder inside the OTBR container tries to send multicast on all network interfaces, including internal Docker bridge interfaces that cannot send multicast. These errors do not affect the border router's ability to advertise on your actual network.
+这些错误通常出现在 Docker 虚拟网络接口（`veth` 设备）上，属于表面性问题。OTBR 容器内的 mDNS 响应器会尝试在所有网络接口上发送组播，包括无法发送组播的 Docker 内部桥接接口。这些错误不会影响边界路由器在您实际网络上进行通告的能力。

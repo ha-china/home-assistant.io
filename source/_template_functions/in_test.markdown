@@ -1,7 +1,7 @@
 ---
-title: "Test if in sequence: in"
+title: "测试是否在序列中：in"
 function_name: "in"
-description: "Tests whether a value is contained in a sequence."
+description: "测试某个值是否包含在序列中。"
 available_as:
   - test
 category: type
@@ -15,9 +15,9 @@ related_functions:
   - select
 ---
 
-The `in` test checks whether a value is contained in a given sequence (list, tuple, or string). It returns `true` if the value is found and `false` otherwise. Use `value is in(sequence)` to perform the check.
+`in` 测试检查某个值是否包含在给定序列（列表、元组或字符串）中。如果找到该值则返回 `true`，否则返回 `false`。使用 `value is in(sequence)` 执行检查。
 
-This test is useful when you want to check if an {% term entity %} state matches one of several possible values, or when filtering collections. While you can use Python's `in` operator directly in conditions (`if state in ["on", "off"]`), the `in` test can be used with filters like [`select`](/template-functions/select/) and [`reject`](/template-functions/reject/) that expect a test name.
+当你想要检查某个 {% term entity %} 的状态是否匹配多个可能值之一，或筛选集合时，此测试很有用。虽然你可以在条件中直接使用 Python 的 `in` 运算符（`if state in ["on", "off"]`），但 `in` 测试可用于期望测试名称的过滤器，例如 [`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/)。
 
 {% include template_functions/usage.md %}
 
@@ -39,36 +39,36 @@ in(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The value to search for in the sequence.
+    要在序列中搜索的值。
   required: true
   type: any
 seq:
   description: >
-    The sequence (list, tuple, or string) to search in.
+    要在其中搜索的序列（列表、元组或字符串）。
   required: true
   type: list
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- String membership is case-sensitive. `"ON" is in(["on", "off"])` is `false`.
-- On a string, this checks for substring presence rather than whole-word matching.
-- Unlike Python's `in` operator, this is a Jinja test, so it works as a filter argument in [`select`](/template-functions/select/) and [`reject`](/template-functions/reject/).
+- 字符串成员判断区分大小写。`"ON" is in(["on", "off"])` 为 `false`。
+- 对于字符串，这会检查子字符串是否存在，而不是进行整词匹配。
+- 与 Python 的 `in` 运算符不同，这是一个 Jinja 测试，因此它可作为 [`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 中的过滤器参数使用。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check if state is one of several values
+### 检查状态是否为多个值之一
 
-Verify that a {% term sensor %} state matches an expected set of values.
+验证某个 {% term sensor %} 的状态是否匹配预期的一组值。
 
 {% example %}
 template: |
@@ -82,9 +82,9 @@ type: string
 output: "Climate is active: heat"
 {% endexample %}
 
-### Check for substring in a string
+### 检查字符串中的子字符串
 
-The `in` test also works with strings, checking for substring membership.
+`in` 测试也适用于字符串，会检查子字符串成员关系。
 
 {% example %}
 template: '{{ "error" is in("Connection error occurred") }}'

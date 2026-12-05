@@ -1,21 +1,21 @@
 ---
-description: Integrate Switcher devices.
+description: 集成 Switcher 设备。
 ha_release: 0.93
 ha_domain: switcher_kis
 ---
 
-The **Switcher** {% term integration %} allows you to control your [Switcher devices](https://www.switcher.co.il/) locally, without a cloud connection.
+**Switcher** {% term integration %} 集成允许您在本地控制 [Switcher 设备](https://www.switcher.co.il/)，无需云连接。
 
-Use it to bring your water heater, plugs, shutters, lights, and air conditioner into Home Assistant. For example, you can heat water before you wake up, close the shutters at sunset, cool the bedroom before bedtime, or track how much power your water heater uses.
+使用它可以将您的热水器、插座、卷帘、灯光和空调接入 Home Assistant。例如，您可以在醒来前加热水、在日落时关闭卷帘、在睡前为卧室降温，或跟踪热水器的用电量。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
 - Switcher Power Plug
-- Switcher Touch (from firmware 1.51)
-- Switcher V2 (Espressif chipset - from firmware 3.21)
-- Switcher V2 (Qualcomm chipset - from firmware 72.32)
+- Switcher Touch（固件 1.51 及以上）
+- Switcher V2（Espressif 芯片组 - 固件 3.21 及以上）
+- Switcher V2（Qualcomm 芯片组 - 固件 72.32 及以上）
 - Switcher V4
 - Switcher Mini
 - Switcher Breeze
@@ -30,11 +30,11 @@ The following devices are known to be supported by the integration:
 - Switcher Light SL03
 - Switcher Heater
 
-## Prerequisites
+## 前提条件
 
-Before the integration can find a device, you need to connect it to your network using the Switcher app.
+在集成能够发现设备之前，您需要使用 Switcher 应用将其连接到您的网络。
 
-To enhance security, certain Switcher devices require a token for operation. The following devices require a token:
+为了增强安全性，某些 Switcher 设备需要令牌（token）才能运行。以下设备需要令牌：
 
 - Switcher Runner S11
 - Switcher Runner S12
@@ -45,83 +45,83 @@ To enhance security, certain Switcher devices require a token for operation. The
 - Switcher Light SL03
 - Switcher Heater
 
-To integrate your token-based Switcher devices with Home Assistant, you'll need the following information:
+要将基于令牌的 Switcher 设备与 Home Assistant 集成，您需要以下信息：
 
-- **The username of your Switcher Account**: To find the username, open the Switcher app.
-- **Local control key token**: To find the local control key token, browse to the
-  [Switcher GetKey API][token], enter your Switcher account username (which is an email address), and press
-  **Send Me The Code**.
+- **您的 Switcher 账户用户名**：要找到用户名，请打开 Switcher 应用。
+- **本地控制密钥令牌**：要找到本地控制密钥令牌，请访问
+  [Switcher GetKey API][token]，输入您的 Switcher 账户用户名（即电子邮件地址），然后按下
+  **Send Me The Code**。
 
-  The token will be sent to you by email. It will look something like this: `zvVvd7JxtN7CgvkD1Psujw==`
+  令牌将通过电子邮件发送给您。它看起来类似于这样：`zvVvd7JxtN7CgvkD1Psujw==`
 
 [token]: https://switcher.co.il/GetKey/
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-The entities the integration creates depend on the type of Switcher device.
+该集成创建的实体取决于 Switcher 设备的类型。
 
-### Buttons
+### 按钮
 
-For Switcher Breeze the integration provides the following buttons:
+对于 Switcher Breeze，该集成提供以下按钮：
 
-- For devices that are also controlled in other ways or often go out of sync with Switcher Breeze, there are **Assume on** and **Assume off** buttons. Use them to tell Switcher Breeze if your device is currently running or not, without sending a new command to the device.
-- For devices that do not support swing status for the vertical swing, the integration provides separate **Vertical swing on** and **Vertical swing off** buttons.
+- 对于还会通过其他方式控制、或经常与 Switcher Breeze 状态不同步的设备，有 **Assume on** 和 **Assume off** 按钮。使用它们可以告诉 Switcher Breeze 您的设备当前是否正在运行，而无需向设备发送新命令。
+- 对于不支持垂直摆风状态的设备，该集成提供单独的 **Vertical swing on** 和 **Vertical swing off** 按钮。
 
-### Climate
+### 空调（Climate）
 
-For Switcher Breeze, the integration provides a {% term climate %} entity to control the air conditioner connected to the Switcher Breeze. The Switcher Breeze controls the air conditioner with infrared commands, using the remote you selected for the air conditioner in the Switcher app. The available options depend on what that remote supports:
+对于 Switcher Breeze，该集成提供一个 {% term climate %} 实体来控制连接到 Switcher Breeze 的空调。Switcher Breeze 使用红外命令控制空调，使用的是您在 Switcher 应用中为空调选择的遥控器。可用选项取决于该遥控器支持的功能：
 
-- **HVAC mode**: **Off**, plus the modes the remote supports: **Cool**, **Heat**, **Fan only**, **Dry**, and **Heat/Cool** (the auto mode of the air conditioner).
-- **Target temperature**: Set in whole degrees Celsius, within the range the remote supports. Available only in modes that support temperature control.
-- **Fan mode**: **Low**, **Medium**, **High**, and **Auto**, if the remote supports fan levels in the current mode.
-- **Swing mode**: **Vertical** or **Off**, if the remote supports turning the vertical swing on and off with one command. For remotes that use separate commands, use the **Vertical swing on** and **Vertical swing off** buttons instead.
-- **Current temperature**: The room temperature measured by the Switcher Breeze.
+- **HVAC 模式**：**Off**，以及遥控器支持的模式：**Cool**、**Heat**、**Fan only**、**Dry** 和 **Heat/Cool**（空调的自动模式）。
+- **目标温度**：以整摄氏度设置，在遥控器支持的范围内。仅在支持温度控制的模式下可用。
+- **风扇模式**：**Low**、**Medium**、**High** 和 **Auto**（如果遥控器在当前模式下支持风扇档位）。
+- **摆风模式**：**Vertical** 或 **Off**（如果遥控器支持用一条命令开启和关闭垂直摆风）。对于使用单独命令的遥控器，请改用 **Vertical swing on** 和 **Vertical swing off** 按钮。
+- **当前温度**：由 Switcher Breeze 测量的室温。
 
-### Covers
+### 卷帘（Covers）
 
-For Switcher cover control devices (Switcher Runner, Switcher Runner Mini, Switcher Runner S11, Switcher Runner S12) the integration allows you to control its covers open/close state, set specific covers position and get information about the cover direction (UP/DOWN/STOP).
+对于 Switcher 卷帘控制设备（Switcher Runner、Switcher Runner Mini、Switcher Runner S11、Switcher Runner S12），该集成允许您控制其卷帘的开/关状态、设置特定的卷帘位置，并获取卷帘方向（UP/DOWN/STOP）的信息。
 
-### Lights
+### 灯光（Lights）
 
-For Switcher light control devices (Switcher Runner S11, Switcher Runner S12, and Switcher Lights), the integration allows you to control its lights on/off state.
+对于 Switcher 灯光控制设备（Switcher Runner S11、Switcher Runner S12 和 Switcher Lights），该集成允许您控制其灯光的开/关状态。
 
-### Sensors
+### 传感器
 
-For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater), the integration provides the following sensors:
+对于 Switcher 电源控制设备（Switcher Power Plug、Switcher Touch、Switcher V2/V4、Switcher Mini、Switcher Heater），该集成提供以下传感器：
 
-- **Shutdown time**: The date and time when the device will turn off, either by auto shutdown or by a timer. The sensor is **Unknown** when no timer is running. Not available for Switcher Power Plug.
-- **Auto-off**: The auto shutdown time limit configured on the device, shown in minutes by default. This sensor is disabled by default. Not available for Switcher Power Plug.
-- **Electric current**: The electric current in amperes, for example 12.5 A.
-- **Power consumption**: The power consumption in watts, for example 2756 W.
+- **Shutdown time**（关闭时间）：设备将关闭的日期和时间，无论是自动关闭还是定时器关闭。当没有定时器运行时，该传感器为 **Unknown**。Switcher Power Plug 不提供此功能。
+- **Auto-off**（自动关闭）：设备上配置的自动关闭时间限制，默认以分钟显示。此传感器默认禁用。Switcher Power Plug 不提供此功能。
+- **Electric current**（电流）：以安培为单位的电流，例如 12.5 A。
+- **Power consumption**（功耗）：以瓦特为单位的功耗，例如 2756 W。
 
-For Switcher Breeze, the integration provides the following sensor:
+对于 Switcher Breeze，该集成提供以下传感器：
 
-- **Current temperature**: The current temperature in degrees Celsius, for example 25.0 °C.
+- **Current temperature**（当前温度）：以摄氏度为单位的当前温度，例如 25.0 °C。
 
-### Switches
+### 开关（Switches）
 
-For Switcher power control devices (Switcher Power Plug, Switcher Touch, Switcher V2/V4, Switcher Mini, Switcher Heater), the integration provides a switch to turn the device on and off.
+对于 Switcher 电源控制设备（Switcher Power Plug、Switcher Touch、Switcher V2/V4、Switcher Mini、Switcher Heater），该集成提供一个开关来打开和关闭设备。
 
-For Switcher cover control devices (Switcher Runner, Switcher Runner Mini, Switcher Runner S11, Switcher Runner S12), the integration allows you to control its child lock state; ON means locked, and OFF means unlocked.
+对于 Switcher 卷帘控制设备（Switcher Runner、Switcher Runner Mini、Switcher Runner S11、Switcher Runner S12），该集成允许您控制其童锁状态；ON 表示锁定，OFF 表示解锁。
 
 {% include integrations/actions.md %}
 
-## Switcher automation examples
+## Switcher 自动化示例
 
-Switcher devices work well with automations. Here are a few ideas to get you started.
+Switcher 设备与自动化配合良好。以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Heat water before you wake up
+### 自动化：在您醒来前加热水
 
-Have hot water ready in the morning, without leaving the water heater on all night. On weekdays at 6:00, this automation turns on the water heater for 45 minutes. The water heater then turns itself off.
+在早晨准备好热水，而无需整夜开启热水器。在工作日的 6:00，此自动化会打开热水器 45 分钟。之后热水器会自行关闭。
 
-- **Trigger**: Time: at 06:00 on weekdays
-- **Action**: Turn on with timer
-  - **Target**: Water heater (`switch.switcher_kis_boiler`)
-  - **Timer**: 45
+- **触发器**：时间：在工作日的 06:00
+- **动作**：使用定时器打开
+  - **目标**：热水器（`switch.switcher_kis_boiler`）
+  - **定时器**：45
 
 {% details "YAML example for heating water before you wake up" %}
 
@@ -147,13 +147,13 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Close the shutters at sunset
+### 自动化：在日落时关闭卷帘
 
-Close the shutters when the sun goes down.
+在太阳下山时关闭卷帘。
 
-- **Trigger**: Sun: at sunset
-- **Action**: Close cover
-  - **Target**: Living room shutter (`cover.living_room_shutter`)
+- **触发器**：太阳：在日落时
+- **动作**：关闭卷帘
+  - **目标**：客厅卷帘（`cover.living_room_shutter`）
 
 {% details "YAML example for closing the shutters at sunset" %}
 
@@ -171,15 +171,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Cool the bedroom before bedtime
+### 自动化：在睡前为卧室降温
 
-Start cooling the bedroom before you go to bed. Every day at 21:30, this automation sets the air conditioner to cool to 24 °C.
+在您上床睡觉前开始为卧室降温。每天 21:30，此自动化会将空调设置为制冷至 24 °C。
 
-- **Trigger**: Time: at 21:30
-- **Action**: Set thermostat target temperature
-  - **Target**: Bedroom air conditioner (`climate.bedroom_air_conditioner`)
-  - **Temperature**: 24
-  - **HVAC mode**: Cool
+- **触发器**：时间：在 21:30
+- **动作**：设置恒温器目标温度
+  - **目标**：卧室空调（`climate.bedroom_air_conditioner`）
+  - **温度**：24
+  - **HVAC 模式**：Cool
 
 {% details "YAML example for cooling the bedroom before bedtime" %}
 
@@ -200,22 +200,22 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Keep the air conditioner state in sync using a power sensor
+### 自动化：使用功率传感器保持空调状态同步
 
-If the Switcher Breeze misses a command from the air conditioner's own remote, the state in Home Assistant can go out of sync. If you measure the power use of the air conditioner, for example with a smart plug or an energy meter, you can use it to correct the state automatically. When the power use rises, this automation presses the **Assume on** button. When the power use drops, it presses the **Assume off** button. These buttons only update the state in Home Assistant and do not send a command to the air conditioner.
+如果 Switcher Breeze 错过了来自空调自带遥控器的命令，Home Assistant 中的状态可能会失去同步。如果您测量空调的用电量，例如使用智能插座或电能表，您可以用它来自动纠正状态。当用电量上升时，此自动化会按下 **Assume on** 按钮。当用电量下降时，它会按下 **Assume off** 按钮。这些按钮仅更新 Home Assistant 中的状态，不会向空调发送命令。
 
-Adjust the power thresholds to match your air conditioner. Choose a turn-off threshold below the power the air conditioner uses when only the fan is running, so the state does not change while the air conditioner pauses cooling.
+调整功率阈值以匹配您的空调。选择一个低于空调仅风扇运行时功率的关闭阈值，这样在空调暂停制冷时状态就不会改变。
 
-- **Triggers**:
-  - Numeric state: Air conditioner power above 30 W for 2 minutes, with the trigger ID `on`
-  - Numeric state: Air conditioner power below 10 W for 5 minutes, with the trigger ID `off`
-- **Action**: Choose
-  - **Option 1**: Triggered by `on`
-    - **Action**: Press button
-      - **Target**: Bedroom air conditioner Assume on (`button.bedroom_air_conditioner_assume_on`)
-  - **Option 2**: Triggered by `off`
-    - **Action**: Press button
-      - **Target**: Bedroom air conditioner Assume off (`button.bedroom_air_conditioner_assume_off`)
+- **触发器**：
+  - 数值状态：空调功率高于 30 W 持续 2 分钟，触发器 ID 为 `on`
+  - 数值状态：空调功率低于 10 W 持续 5 分钟，触发器 ID 为 `off`
+- **动作**：选择
+  - **选项 1**：由 `on` 触发
+    - **动作**：按下按钮
+      - **目标**：卧室空调 Assume on（`button.bedroom_air_conditioner_assume_on`）
+  - **选项 2**：由 `off` 触发
+    - **动作**：按下按钮
+      - **目标**：卧室空调 Assume off（`button.bedroom_air_conditioner_assume_off`）
 
 {% details "YAML example for keeping the air conditioner state in sync" %}
 
@@ -255,11 +255,11 @@ automation: |
 
 {% enddetails %}
 
-### Show the remaining time as a countdown
+### 将剩余时间显示为倒计时
 
-The **Shutdown time** sensor shows when the device will turn off. If you prefer a countdown in `HH:MM:SS` format, you can create a [template sensor](/integrations/template/) based on the **Shutdown time** sensor. The example below updates every 5 seconds and shows `00:00:00` when no timer is running. Replace `sensor.water_heater_shutdown_time` with the entity ID of your **Shutdown time** sensor.
+**Shutdown time** 传感器显示设备将何时关闭。如果您更喜欢 `HH:MM:SS` 格式的倒计时，可以基于 **Shutdown time** 传感器创建一个[模板传感器](/integrations/template/)。下面的示例每 5 秒更新一次，并在没有定时器运行时显示 `00:00:00`。请将 `sensor.water_heater_shutdown_time` 替换为您 **Shutdown time** 传感器的实体 ID。
 
-Add the following to your {% term "`configuration.yaml`" %}:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 中：
 
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
@@ -284,41 +284,41 @@ template:
           {{ '%02d:%02d:%02d' % (s // 3600, s % 3600 // 60, s % 60) }}
 ```
 
-## Data updates
+## 数据更新
 
-Switcher devices push their state to Home Assistant. Each device broadcasts its current status on the local network every few seconds, and the integration updates the entities as soon as a broadcast is received. There is no polling.
+Switcher 设备会将其状态推送到 Home Assistant。每个设备每隔几秒就会在本地网络上广播其当前状态，集成在收到广播后立即更新实体。没有轮询。
 
-If Home Assistant does not receive a broadcast from a device for 30 seconds, the device's entities are marked as unavailable. They become available again as soon as the next broadcast is received.
+如果 Home Assistant 在 30 秒内未收到来自设备的广播，该设备的实体将被标记为不可用。一旦收到下一个广播，它们就会再次变为可用。
 
-## Known limitations
+## 已知限制
 
-- The integration relies on broadcasts from the Switcher devices, so Home Assistant and the devices need to be on the same local network. If they are on different networks, like separate VLANs or subnets, you need to forward the broadcast traffic between them. For details, see [Devices are not discovered or become unavailable](#devices-are-not-discovered-or-become-unavailable).
-- The Switcher Breeze picks up commands from the air conditioner's own remote to keep its state up to date. If it misses a command, for example because the remote was not pointed toward it, the state in Home Assistant can go out of sync. Use the **Assume on** and **Assume off** buttons to correct it. To correct it automatically, see [Keep the air conditioner state in sync using a power sensor](#automation-keep-the-air-conditioner-state-in-sync-using-a-power-sensor).
-- The Switcher Breeze climate entity is only created if the integration supports the air conditioner remote selected in the Switcher app. If the remote is not supported, a warning is logged and no climate entity is created.
-- The **Set auto-off** and **Turn on with timer** actions, and the **Shutdown time** and **Auto-off** sensors, are not available for the Switcher Power Plug.
-- Switcher lights can only be turned on and off. Brightness and color control are not supported.
-- The integration does not support changing device settings that are only available in the Switcher app, like schedules.
+- 该集成依赖于来自 Switcher 设备的广播，因此 Home Assistant 和设备需要位于同一本地网络上。如果它们位于不同的网络（如不同的 VLAN 或子网），您需要在它们之间转发广播流量。详情请参阅[设备未被发现或变为不可用](#devices-are-not-discovered-or-become-unavailable)。
+- Switcher Breeze 会接收来自空调自带遥控器的命令以保持其状态最新。如果它错过了某个命令，例如因为遥控器没有对准它，Home Assistant 中的状态可能会失去同步。使用 **Assume on** 和 **Assume off** 按钮来纠正它。要自动纠正，请参阅[使用功率传感器保持空调状态同步](#automation-keep-the-air-conditioner-state-in-sync-using-a-power-sensor)。
+- 只有当集成支持在 Switcher 应用中选择的空调遥控器时，才会创建 Switcher Breeze 的空调（climate）实体。如果不支持该遥控器，则会记录一条警告，并且不会创建空调实体。
+- **Set auto-off** 和 **Turn on with timer** 动作，以及 **Shutdown time** 和 **Auto-off** 传感器，不适用于 Switcher Power Plug。
+- Switcher 灯光只能打开和关闭。不支持亮度和颜色控制。
+- 该集成不支持更改仅在 Switcher 应用中可用的设备设置，例如定时计划。
 
-## Troubleshooting
+## 故障排除
 
-### Devices are not discovered or become unavailable
+### 设备未被发现或变为不可用
 
-The integration discovers devices and receives their state from UDP broadcasts sent by the devices on the local network, and sends commands to the devices over TCP.
+该集成通过设备在本地网络上发送的 UDP 广播来发现设备并接收其状态，并通过 TCP 向设备发送命令。
 
-- Make sure the device is connected to your network using the Switcher app.
-- Make sure the Home Assistant host's firewall allows incoming traffic on UDP ports 10002, 10003, 20002 & 20003 and outgoing connections to the Switcher device(s) on TCP ports 9957 & 10000.
-- Broadcasts do not cross network boundaries. If Home Assistant and the Switcher device(s) are not on the same network (for example, on different VLANs or subnets), you need to forward the broadcast traffic between the two networks.
+- 确保设备已使用 Switcher 应用连接到您的网络。
+- 确保 Home Assistant 主机的防火墙允许 UDP 端口 10002、10003、20002 和 20003 上的传入流量，以及到 TCP 端口 9957 和 10000 上 Switcher 设备的传出连接。
+- 广播不会跨越网络边界。如果 Home Assistant 和 Switcher 设备不在同一网络上（例如，在不同的 VLAN 或子网上），您需要在两个网络之间转发广播流量。
 
-### Unable to control the device
+### 无法控制设备
 
-If you completed the integration setup but are still unable to control the device, make sure your device's firmware is up-to-date.
+如果您已完成集成设置但仍无法控制设备，请确保您设备的固件是最新的。
 
-### Home Assistant asks to re-authenticate
+### Home Assistant 要求重新认证
 
-When a device that requires a token is discovered and no token is configured, Home Assistant asks you to re-authenticate the integration. Enter your Switcher account username and the local control key token, as described in the [prerequisites](#prerequisites).
+当发现需要令牌的设备且未配置令牌时，Home Assistant 会要求您重新认证该集成。请按照[前提条件](#prerequisites)中的说明，输入您的 Switcher 账户用户名和本地控制密钥令牌。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

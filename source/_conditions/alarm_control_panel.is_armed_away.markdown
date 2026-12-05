@@ -1,40 +1,40 @@
 ---
-title: "Alarm is armed away"
+title: "警报已设为离家布防"
 condition: alarm_control_panel.is_armed_away
 domain: alarm_control_panel
-description: "Tests if one or more alarms are armed in away mode."
+description: "检查一个或多个警报是否处于离家模式布防状态。"
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed
 ---
 
-The **Alarm is armed away** condition passes when one or more alarm control panel {% term entities %} are armed in away mode. Use it to stop automations that make no sense in an empty house, like skipping thermostat schedules, holding back welcome-home lighting, or pausing the robot vacuum. On the flip side, use it to _enable_ away-only automations, like dropping the heating to a setback temperature to save energy while nobody is home.
+当有一个或多个警报控制面板{% term entities %}处于离家模式布防状态时，**警报已设为离家布防**条件通过。可以用它来阻止在空无一人的房屋中毫无意义的自动化，例如跳过温控器日程、暂缓回家照明，或暂停扫地机器人。反过来，也可以用它来_启用_仅在离家时运行的自动化，例如在无人在家时将暖气调低到节能温度以节省能源。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Alarm is armed away**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must have been in this state before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分中，选择 **添加条件**。
+4. 选择你想要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择你的警报面板所在的区域（例如你的走廊或玄关）。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择 **警报已设为离家布防**。
+6. 在 **条件通过如果** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**，以控制当以多个警报面板为目标时检查的行为方式。
+7. 在 **持续至少** 下，设置警报必须处于此状态多长时间后条件才通过。将其保留为零即可立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple alarm panels are targeted, controls how results combine. Pick **Any** to pass if at least one targeted alarm is armed away, or **All** to pass only when every targeted alarm is armed away.
+  description: 当以多个警报面板为目标时，控制结果如何组合。选择 **任意** 表示只要至少有一个目标警报处于离家布防状态即通过，选择 **全部** 表示仅当所有目标警报都处于离家布防状态时才通过。
 For at least:
-  description: How long the alarm must have been armed in away mode before the condition passes. Set to zero to pass immediately.
+  description: 警报必须处于离家模式布防状态多长时间后条件才通过。设置为零即可立即通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `alarm_control_panel.is_armed_away`. A basic example looks like this:
+在 YAML 中，将此条件称为 `alarm_control_panel.is_armed_away`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -43,20 +43,20 @@ condition: |
     entity_id: alarm_control_panel.hallway
 {% endexample %}
 
-This passes when the hallway alarm panel is currently armed in away mode.
+当走廊警报面板当前处于离家模式布防状态时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls how results combine. Accepts `all` or `any`.
+    当以多个警报面板为目标时，控制结果如何组合。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the alarm must have been armed in away mode before the condition passes. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    警报必须处于离家模式布防状态多长时间后条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,31 +66,31 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 须知
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- If you want to check whether the alarm is armed in any mode (not just away), use [Alarm is armed](/conditions/alarm_control_panel.is_armed/).
-- To check the opposite state, use [Alarm is disarmed](/conditions/alarm_control_panel.is_disarmed/).
+- 如果你想检查警报是否处于任意模式的布防状态（而不仅是离家模式），请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: lower the thermostat when a water leak is detected and nobody is home
+### 自动化：检测到漏水且无人在家时调低温控器
 
-When a water leak sensor detects a leak, turn the thermostat down to prevent further damage, but only if the alarm is armed in away mode. If someone is home, they should handle it themselves.
+当漏水传感器检测到漏水时，将温控器调低以防止进一步损坏，但仅在警报处于离家模式布防状态时执行。如果有人在家，应由他们自行处理。
 
-- **Trigger**: State changed
-  - **Entity**: Water leak sensor
-  - **To**: On
-- **Condition**: Alarm is armed away
-- **Target**: Hallway alarm panel
-- **Condition passes if**: Any
-- **Action**: Set thermostat target temperature
-  - **Target**: Thermostat
-  - **Temperature**: `15`
+- **触发器**：状态变化
+  - **实体**：漏水传感器
+  - **变为**：开启
+- **条件**：警报已设为离家布防
+- **目标**：走廊警报面板
+- **条件通过如果**：任意
+- **动作**：设置温控器目标温度
+  - **目标**：温控器
+  - **温度**：`15`
 
-{% details "YAML example for lowering the thermostat on a leak when away" %}
+{% details "离家时因漏水调低温控器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -115,18 +115,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: skip the thermostat schedule while nobody is home
+### 自动化：无人在家时跳过温控器日程
 
-Your thermostat normally follows a comfort schedule throughout the day. When the alarm is armed away, there is no reason to heat or cool an empty house. This automation checks the away state before applying the scheduled temperature, saving energy until someone comes home.
+你的温控器通常全天遵循舒适日程。当警报处于离家布防状态时，没有必要对空无一人的房屋进行加热或制冷。此自动化在应用日程温度之前检查离家状态，在有人回家之前节省能源。
 
-- **Trigger**: Time: 07:00 (morning schedule)
-- **Condition**: Not
-  - **Condition**: Alarm is armed away
-    - **Target**: Home alarm
-- **Action**: Set thermostat target temperature
-  - **Target temperature**: `21`°C
+- **触发器**：时间：07:00（早晨日程）
+- **条件**：非
+  - **条件**：警报已设为离家布防
+    - **目标**：家庭警报
+- **动作**：设置温控器目标温度
+  - **目标温度**：`21`°C
 
-{% details "YAML example for skipping the thermostat schedule when away" %}
+{% details "离家时跳过温控器日程的 YAML 示例" %}
 
 {% example %}
 automation: |

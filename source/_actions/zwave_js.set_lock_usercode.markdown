@@ -1,44 +1,44 @@
 ---
-title: "Set lock user code"
+title: "设置门锁用户码"
 action: zwave_js.set_lock_usercode
 domain: zwave_js
-description: "Sets a user code in a code slot on a Z-Wave lock."
+description: "在 Z-Wave 门锁的码槽中设置用户码。"
 related_actions:
   - zwave_js.clear_lock_usercode
   - zwave_js.get_lock_usercode
 ---
 
-Use this action to set a user code in a specific code slot on a Z-Wave lock, for example to give a guest or cleaner their own PIN. Valid user codes are at least 4 digits.
+使用此动作在 Z-Wave 门锁的指定码槽中设置用户码，例如为访客或保洁人员提供专属 PIN 码。有效的用户码至少为 4 位数字。
 
-For locks that support multiple credentials per user, consider the newer [Set user](/actions/zwave_js.set_user/) and [Set credential](/actions/zwave_js.set_credential/) actions instead.
+对于支持每个用户拥有多个凭据的门锁，建议改用更新的[设置用户](/actions/zwave_js.set_user/)和[设置凭据](/actions/zwave_js.set_credential/)动作。
 
 {% include actions/ui_header.md %}
 
-To set a lock user code from an automation or a script:
+要从自动化或脚本中设置门锁用户码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the locks to set the code on.
-6. From the actions shown for that target, under **Z-Wave**, select **Set lock user code**.
-7. Set the **Code slot** and **Code**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择要设置用户码的门锁。
+6. 在该目标显示的动作中，在 **Z-Wave** 下，选择 **Set lock user code**。
+7. 设置 **Code slot** 和 **Code**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Code slot:
-  description: The code slot to set the user code in.
+  description: 要设置用户码的码槽。
   required: true
 Code:
-  description: The user code to set in the slot.
+  description: 要在码槽中设置的用户码。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `zwave_js.set_lock_usercode`. A basic example looks like this:
+在 YAML 中，此动作写作 `zwave_js.set_lock_usercode`。基本示例如下：
 
 {% example %}
 action: |
@@ -50,25 +50,25 @@ action: |
     usercode: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code_slot:
-  description: The code slot to set the user code in.
+  description: 要设置用户码的码槽。
   required: true
   type: integer
 usercode:
-  description: The user code to set in the slot.
+  description: 要在码槽中设置的用户码。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 了解更多
 
-- Valid user codes are at least 4 digits.
-- Quote the user code in YAML, for example `"0123"`, to preserve leading zeros.
+- 有效的用户码至少为 4 位数字。
+- 在 YAML 中为用户码加引号，例如 `"0123"`，以保留前导零。
 
 {% include actions/stuck.md %}
 

@@ -1,7 +1,7 @@
 ---
-title: "Test greater than: gt"
+title: "大于测试：gt"
 function_name: "gt"
-description: "Tests if a value is greater than another. Also known as greaterthan or >."
+description: "测试一个值是否大于另一个值。也称为 greaterthan 或 >。"
 available_as:
   - test
 aliases:
@@ -19,9 +19,9 @@ related_functions:
   - ne
 ---
 
-The `gt` test checks whether a value is strictly greater than another value. It is also available under the aliases `greaterthan` and `>`. When used with `is`, it reads naturally: `value is gt(other)`.
+`gt` 测试用于检查一个值是否严格大于另一个值。它也可以通过别名 `greaterthan` 和 `>` 使用。与 `is` 搭配使用时，读起来很自然：`value is gt(other)`。
 
-While you can always use `>` directly in conditions, the `gt` test is essential when working with [`selectattr`](/template-functions/selectattr/), [`select`](/template-functions/select/), and similar filters that require a test name as a string. This lets you filter collections by comparing attribute values without writing explicit loops.
+虽然你总是可以在条件中直接使用 `>`，但在使用 [`selectattr`](/template-functions/selectattr/)、[`select`](/template-functions/select/) 以及其他需要以字符串形式传入测试名称的类似过滤器时，`gt` 测试是必不可少的。这让你无需编写显式循环即可通过比较属性值来过滤集合。
 
 {% include template_functions/usage.md %}
 
@@ -43,32 +43,32 @@ gt(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可以提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to test. This is the left-hand side of the comparison.
+    要测试的值。这是比较的左侧。
   required: true
   type: any
 other:
   description: >
-    The value to compare against.
+    要与之比较的值。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Aliases
+## 别名
 
-This test can also be used as:
+此测试还可以用作：
 - `greaterthan` - `value is greaterthan(other)`
-- `>` - Only as the name of the test in [`select`](/template-functions/select/) or [`selectattr`](/template-functions/selectattr/), such as `select(">", 25)`. `value is >(other)` doesn't work.
+- `>` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中测试的名称，例如 `select(">", 25)`。`value is >(other)` 无法使用。
 
-## Using with selectattr
+## 与 selectattr 一起使用
 
-Filter entities whose numeric attributes exceed a threshold.
+筛选数值属性超过阈值的实体。
 
 {% example %}
 template: |
@@ -78,24 +78,24 @@ template: |
     | selectattr("attributes.battery_level", "gt", 25)
     | map(attribute="name") | list
   }}
-title: Devices with more than 25% battery
+title: 电量超过 25% 的设备
 type: list
 output: "['Phone', 'Tablet']"
 {% endexample %}
 
-## Good to know
+## 需要知道的事项
 
-- Entity states are always strings, so comparing a state with this test compares text, not numbers. For example, `"9"` and `"unavailable"` both count as greater than `"25"`. Compare a numeric attribute instead, or convert the state with [`float`](/template-functions/float/) first.
-- If an entity doesn't have the attribute, or its value is `None`, the comparison raises an error. To skip those entities, add [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/) first, as in the example above.
-- This is strict. A value equal to the threshold does not pass. Use [`ge`](/template-functions/ge/) for greater-or-equal.
+- 实体（entity）状态始终是字符串，因此使用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被视为大于 `"25"`。请改为比较数值属性，或先使用 [`float`](/template-functions/float/) 转换状态。
+- 如果实体没有该属性，或其值为 `None`，比较将引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/)，如上面的示例所示。
+- 这是严格比较。等于阈值的值不会通过。如需大于或等于，请使用 [`ge`](/template-functions/ge/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Filter values above a threshold
+### 筛选超过阈值的值
 
-Use [`select`](/template-functions/select/) to find numbers exceeding a limit.
+使用 [`select`](/template-functions/select/) 查找超过限制的数字。
 
 {% example %}
 template: '{{ [10, 25, 30, 15, 40] | select("gt", 20) | list }}'

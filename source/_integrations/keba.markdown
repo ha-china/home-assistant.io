@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to set up your Keba charging station with Home Assistant.
+description: 将 Keba 充电桩与 Home Assistant 配合使用的设置说明。
 ha_release: 0.98
 ha_domain: keba
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Keba Charging Station** {% term integration %} integrates your Keba P30/P20 charging station/BMW Wallbox into your Home Assistant instance using the UDP Smart Home Interface ([manual](https://www.ifix-solar.shop/wp-content/uploads/shop/Dokumente/KEBA/KeContact_P20_P30_UDP_ProgrGuide_en.pdf)). Keba P40 charging stations are not yet supported as they use a different protocol. The fetching interval to the charging station is set to 5 seconds, same as in the official mobile app. To use the integration, enable the UDP Smart Home Interface by adjusting the DIP switches within the charging station according to the [installation manual](https://www.keba.com/file/downloads/e-mobility/KeContact_KCP20_30_ih_en.pdf).
+**Keba 充电桩**{% term integration %}集成通过 UDP Smart Home Interface（[手册](https://www.ifix-solar.shop/wp-content/uploads/shop/Dokumente/KEBA/KeContact_P20_P30_UDP_ProgrGuide_en.pdf)）将您的 Keba P30/P20 充电桩/BMW Wallbox 集成到您的 Home Assistant 实例中。Keba P40 充电桩暂不支持，因为它们使用不同的协议。获取充电桩数据的间隔设置为 5 秒，与官方移动应用相同。要使用该集成，请根据[安装手册](https://www.keba.com/file/downloads/e-mobility/KeContact_KCP20_30_ih_en.pdf)调整充电桩内的 DIP 开关以启用 UDP Smart Home Interface。
 
-This {% term integration %} provides the following platforms:
+此{% term integration %}集成提供以下平台：
 
-- Binary sensors: Online state, plug state, charging state and failsafe mode state.
-- Lock: Authorization (like with the RFID card).
-- Sensors: current set by the user, target energy set by the user, charging power, charged energy of the current session and total energy charged.
-- Actions: authorize, deauthorize, set energy target, set the maximum allowed current and manually update the states. More details can be found in the [actions](#list-of-actions) section.
-- Notify: Show a text on chargers with a built-in LED display.
+- 二进制传感器：在线状态、插头状态、充电状态和 failsafe 模式状态。
+- 锁：授权（类似于使用 RFID 卡）。
+- 传感器：用户设置的电流、用户设置的目标电量、充电功率、当前会话的已充电量以及总充电量。
+- 动作：授权、取消授权、设置目标电量、设置最大允许电流以及手动更新状态。更多详情请参阅[动作](#list-of-actions)部分。
+- 通知：在带有内置 LED 显示屏的充电桩上显示文本。
 
-## Configuration
+## 配置
 
-To enable this integration in your installation, add at least the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用此集成，请至少将以下内容添加到您的{% term "`configuration.yaml`" %}文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -35,36 +35,36 @@ keba:
   type: map
   keys:
     host:
-      description: Keba host.
+      description: Keba 主机。
       required: true
       type: string
     rfid:
-      description: RFID tag used for authorization.
+      description: 用于授权的 RFID 标签。
       required: false
       type: string
       default: "00845500"
     failsafe:
-      description: Enable failsafe mode at Home Assistant startup.
+      description: 在 Home Assistant 启动时启用 failsafe 模式。
       required: false
       type: boolean
       default: false
     failsafe_timeout:
-      description: Timeout of the failsafe mode in seconds. Allowed values are between 10 seconds and 600 seconds (this parameter is only used if failsafe mode is enabled). Make sure to call the `keba.set_curr` action regularly within this timeout period!
+      description: failsafe 模式的超时时间（秒）。允许的值介于 10 秒和 600 秒之间（仅在启用 failsafe 模式时使用此参数）。请确保在此超时时间内定期调用 `keba.set_curr` 动作！
       required: false
       type: integer
       default: 30
     failsafe_fallback:
-      description: Fallback current of the failsafe mode in A. Allowed values are between 6 Ampere and 63 Ampere. 0 Ampere disables the running charging process completely (this parameter is only used if failsafe mode is enabled).
+      description: failsafe 模式的回退电流（A）。允许的值介于 6 安培和 63 安培之间。0 安培将完全禁用正在进行的充电过程（仅在启用 failsafe 模式时使用此参数）。
       required: false
       type: integer
       default: 6
     failsafe_persist:
-      description: Saving the failsafe configuration to internal EEPROM of the Keba charging station. 1 means save it, 0 means do only keep this configuration until the next restart of the charging station (this parameter is only used if failsafe mode is enabled).
+      description: 将 failsafe 配置保存到 Keba 充电桩的内部 EEPROM。1 表示保存，0 表示仅在充电桩下次重启前保留此配置（仅在启用 failsafe 模式时使用此参数）。
       required: false
       type: integer
       default: 0
     refresh_interval:
-      description: Refresh interval to fetch new data from the charging station. 5 seconds (same as in the official app) is recommended.
+      description: 从充电桩获取新数据的刷新间隔。建议使用 5 秒（与官方应用相同）。
       required: false
       type: integer
       default: 5
@@ -73,14 +73,14 @@ keba:
 {% include integrations/actions.md %}
 
 {% caution %}
-Using these actions changes the state of your charging station. Use them with care.
+使用这些动作会改变充电桩的状态。请谨慎使用。
 {% endcaution %}
 
-## Notifications
+## 通知
 
-Some Keba chargers are equipped with an LED text display. The notification platform may be used to display text on this display. To enable this, add the following to your {% term "`configuration.yaml`" %} file:
+某些 Keba 充电桩配备了 LED 文本显示屏。通知平台可用于在此显示屏上显示文本。要启用此功能，请将以下内容添加到您的{% term "`configuration.yaml`" %}文件中：
 
-### Configuration
+### 配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -91,19 +91,19 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: "`notify`"
   type: string
 {% endconfiguration %}
 
-### Usage
+### 用法
 
-The use of the notify action is [described here](/integrations/notify/).
+notify 动作的使用方法[在此描述](/integrations/notify/)。
 
-The `message` part of the event payload is shown on the display. Scrolling is performed if needed. A maximum of 23 characters can be shown.
+事件负载中的 `message` 部分会显示在显示屏上。如有需要会进行滚动显示。最多可显示 23 个字符。
 
-The optional `data` part may contain specifications of the message duration. `min_time` is the minimum time in seconds the text will be shown if another message is requested. `max_time` is the maximum time to display the message when nothing else is requested. By default, the message is shown a minimum of 2 seconds and a maximum of 10 seconds.
+可选的 `data` 部分可以包含消息显示时长的设置。`min_time` 是在请求另一条消息时文本显示的最短时间（秒）。`max_time` 是在没有其他请求时显示消息的最长时间。默认情况下，消息最少显示 2 秒，最多显示 10 秒。
 
 ```yaml
 message: "Welcome home"
@@ -112,6 +112,6 @@ data:
   max_time: 10
 ```
 
-## Disclaimer
+## 免责声明
 
-This software is not affiliated with or endorsed by Keba.
+本软件与 Keba 无关联，也未获得 Keba 的认可。

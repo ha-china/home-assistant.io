@@ -1,43 +1,43 @@
 ---
-title: "Schedule is on"
+title: "日程处于开启状态"
 condition: schedule.is_on
 domain: schedule
-description: "Tests if one or more schedule blocks are currently active."
+description: "测试一个或多个日程块当前是否处于活动状态。"
 related_conditions:
   - schedule.is_off
 ---
 
-The **Schedule is on** condition is useful when an automation should continue only while a schedule block is active. Use it to limit automations to certain times, or to check whether a routine is currently in effect before doing something.
+当自动化应仅在日程块处于活动状态时才继续运行时，**日程处于开启状态**条件非常有用。可以使用它将自动化限制在特定时间段内，或者在执行某些操作之前检查某个例程当前是否生效。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the schedule you want to check. You can also select an area, a floor, a device, or a label.
-5. From the conditions shown for that target, select **Schedule is on**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the schedule block must have been active.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择要检查的日程。你也可以选择一个区域、楼层、设备或标签。
+5. 在该目标显示的条件中，选择 **日程处于开启状态**。
+6. 在 **条件满足条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置日程块必须已处于活动状态的时长。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple schedules are targeted, controls whether **Any** targeted schedule must be active or **All** targeted schedules must be active.
+  description: 当目标为多个日程时，控制是 **任意** 一个目标日程处于活动状态，还是 **全部** 目标日程都处于活动状态时条件才满足。
   required: false
   default: Any
 For at least:
-  description: How long the schedule block must have been active for the condition to pass.
+  description: 日程块必须已处于活动状态的时长，条件才会满足。
   required: false
   default: 00:00:00
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `schedule.is_on`. A basic example looks like this:
+在 YAML 中，此条件写作 `schedule.is_on`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -48,18 +48,18 @@ condition: |
     for: "00:30:00"
 {% endexample %}
 
-This passes when `schedule.evening_routine` has been active for 30 minutes.
+当 `schedule.evening_routine` 已处于活动状态 30 分钟时，此条件满足。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
-  description: When multiple schedules are targeted, controls whether `any` or `all` targeted schedules must be active.
+  description: 当目标为多个日程时，控制是 `any`（任意）还是 `all`（全部）目标日程必须处于活动状态。
   required: false
   type: string
   default: any
 for:
-  description: How long the schedule block must have been active for the condition to pass. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 日程块必须已处于活动状态的时长，条件才会满足。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,27 +69,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
 {% include conditions/unavailable_targets.md entities="schedules" %}
-- If you use **For at least**, the schedule must stay active for the entire time.
-- To check for the opposite state, use [Schedule is off](/conditions/schedule.is_off/).
+- 如果使用 **至少持续**，日程必须在整段时间内保持活动状态。
+- 要检查相反的状态，请使用[日程处于关闭状态](/conditions/schedule.is_off/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: turn on the hallway light when motion is detected during the night schedule
+### 自动化：在夜间日程期间检测到移动时打开走廊灯
 
-If you only want a motion-based automation at certain times, you can use a schedule to decide when it is allowed to run.
+如果你只想在特定时间段内运行基于移动的自动化，可以使用日程来决定它何时允许运行。
 
-- **Trigger**: State changed: Motion detected
-- **Condition**: Schedule is on
-  - **Target**: Night hallway schedule
-- **Action**: Turn on light
-  - **Target**: Hallway light
+- **触发器**：状态改变：检测到移动
+- **条件**：日程处于开启状态
+  - **目标**：夜间走廊日程
+- **动作**：打开灯
+  - **目标**：走廊灯
 
-{% details "YAML example for turning on the hallway light during the night schedule" %}
+{% details "在夜间日程期间打开走廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,18 +110,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the coffee machine only after the morning schedule has been active for 20 minutes
+### 自动化：仅在早晨日程已处于活动状态 20 分钟后打开咖啡机
 
-If you want a little delay at the start of your morning routine, you can check whether the schedule has already been active for a while.
+如果你希望早晨例程开始时有一点延迟，可以检查日程是否已经处于活动状态一段时间。
 
-- **Trigger**: Time: 06:50
-- **Condition**: Schedule is on
-  - **Target**: Morning kitchen schedule
-  - **For at least**: 00:20:00
-- **Action**: Turn on switch
-  - **Target**: Coffee machine plug
+- **触发器**：时间：06:50
+- **条件**：日程处于开启状态
+  - **目标**：早晨厨房日程
+  - **至少持续**：00:20:00
+- **动作**：打开开关
+  - **目标**：咖啡机插座
 
-{% details "YAML example for turning on the coffee machine after the morning schedule has been active for 20 minutes" %}
+{% details "在早晨日程已处于活动状态 20 分钟后打开咖啡机的 YAML 示例" %}
 
 {% example %}
 automation: |

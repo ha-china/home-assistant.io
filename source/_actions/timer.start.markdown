@@ -1,8 +1,8 @@
 ---
-title: "Start timer"
+title: "启动计时器"
 action: timer.start
 domain: timer
-description: "Starts a timer, or restarts it with a new duration."
+description: "启动一个计时器，或以新的时长重新启动它。"
 related_actions:
   - timer.pause
   - timer.cancel
@@ -10,32 +10,32 @@ related_actions:
   - timer.change
 ---
 
-Use this action to start a timer, or to restart one with a new duration. If you don't give a duration, the timer restarts with its configured value, or continues a paused timer with the time that was left. This is the action you use to begin counting down, for example to start a cooking timer or to resume one you paused earlier.
+使用此动作来启动一个计时器，或以新的时长重新启动它。如果您不提供时长，计时器将以其配置的值重新启动，或者已暂停的计时器将以剩余时间继续。这是您用来开始倒计时的动作，例如启动烹饪计时器，或恢复之前暂停的计时器。
 
 {% include actions/ui_header.md %}
 
-To start a timer from an automation or a script:
+要从自动化或脚本中启动计时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the timer you want to start.
-6. From the actions shown for that target, under **Timer**, select **Start timer**.
-7. Optionally, set a **Duration** for how long the timer should count down before it finishes.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要启动的计时器。
+6. 在该目标显示的动作中，在 **Timer** 下，选择 **Start timer**。
+7. 可选地，设置一个 **Duration**，即计时器在结束前应倒计时的时长。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the timer counts down before it finishes, as a number of seconds or in `HH:MM:SS` format. If omitted, the timer uses its configured duration or the remaining time of a paused timer.
+  description: 计时器在结束前倒计时的时长，以秒数或 `HH:MM:SS` 格式表示。如果省略，计时器将使用其配置的时长，或已暂停计时器的剩余时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `timer.start`. A basic example looks like this:
+在 YAML 中，此动作写作 `timer.start`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,21 +46,21 @@ action: |
     duration: "00:05:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
-  description: How long the timer counts down before it finishes, as a number of seconds or in `HH:MM:SS` format. If omitted, the timer uses its configured duration or the remaining time of a paused timer.
+  description: 计时器在结束前倒计时的时长，以秒数或 `HH:MM:SS` 格式表示。如果省略，计时器将使用其配置的时长，或已暂停计时器的剩余时间。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="timer" %}
 
-## Good to know
+## 值得了解
 
-- To resume a paused timer, start it again without a duration. It continues with the time that was left.
-- When you start a running timer with a new duration, that duration applies until the timer finishes or is canceled, after which it resets to its configured value.
+- 要恢复已暂停的计时器，请不带时长再次启动它。它将以剩余时间继续。
+- 当您以新的时长启动一个正在运行的计时器时，该时长将一直生效，直到计时器结束或被取消，之后它会重置为其配置的值。
 
 {% include actions/stuck.md %}
 

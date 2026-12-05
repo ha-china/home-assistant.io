@@ -1,69 +1,69 @@
 ---
-description: Instructions on how to integrate SimpliSafe into Home Assistant.
+description: 将 SimpliSafe 集成到 Home Assistant 的说明。
 ha_release: 0.81
 ha_domain: simplisafe
 ---
 
-The **SimpliSafe** {% term integration %} integrates [SimpliSafe home security](https://simplisafe.com) (V2 and V3) systems into Home Assistant. Multiple SimpliSafe accounts can be accommodated.
+**SimpliSafe** {% term integration %} 可将 [SimpliSafe 家庭安防](https://simplisafe.com)（V2 和 V3）系统集成到 Home Assistant 中。支持多个 SimpliSafe 账户。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-- **Alarm control panel**: reports on the current alarm status and can be used to arm and disarm the system.
-- **CO detector**: reports on the carbon monoxide sensor status*.
-- **Camera**: reports motion.
-- **Doorbell**: reports detection.
-- **Entry sensor**: reports on the current entry sensor status*.
-- **Freeze sensor**: reports on the freeze sensor temperature*.
-- **Glass Break Sensor**: reports on the glass breakage sensor status*.
-- **Lock**: reports on `Door Locks` and can be used to lock and unlock a lock.
-- **Motion Sensor**: reports on motion detected*.
-- **Siren**: reports on the siren status*.
-- **Smoke Detector**: reports on the smoke sensor status*.
-- **Smoke+CO Detector**: reports on the smoke and carbon monoxide sensor status*.
-- **Water Sensor**: reports on water sensor status*.
+- **警报控制面板**：报告当前警报状态，可用于布防和撤防系统。
+- **一氧化碳探测器**：报告一氧化碳传感器状态*。
+- **摄像头**：报告移动侦测。
+- **门铃**：报告检测事件。
+- **入口传感器**：报告当前入口传感器状态*。
+- **防冻传感器**：报告防冻传感器温度*。
+- **玻璃破碎传感器**：报告玻璃破碎传感器状态*。
+- **锁**：报告 `Door Locks`，可用于上锁和解锁。
+- **移动传感器**：报告检测到的移动*。
+- **警笛**：报告警笛状态*。
+- **烟雾探测器**：报告烟雾传感器状态*。
+- **烟雾+一氧化碳探测器**：报告烟雾和一氧化碳传感器状态*。
+- **水浸传感器**：报告水浸传感器状态*。
 
-\* Sensor status is only available for SimpliSafe V3 systems and is updated once every 30 seconds, so information displayed in Home Assistant may be delayed. For cases where the default {% term polling %} interval of 30 seconds is too long for automations, enabling a secret alert in the SimpliSafe app will let Home Assistant automatically set the status to triggered for binary sensor devices that have secret alerts. However, due to the way SimpliSafe implements secret alerts, you can only receive push notifications when devices are triggered, not when they are cleared.
+\* 传感器状态仅适用于 SimpliSafe V3 系统，并且每 30 秒更新一次，因此 Home Assistant 中显示的信息可能会有延迟。如果默认的 30 秒 {% term polling %} 间隔对于自动化来说太长，可以在 SimpliSafe 应用中启用秘密警报（secret alert），这样 Home Assistant 会自动将启用了秘密警报的二进制传感器设备的状态设置为已触发。不过，由于 SimpliSafe 实现秘密警报的方式，您只能在设备被触发时收到推送通知，而无法在警报解除时收到通知。
 
-## SimpliSafe Plans
+## SimpliSafe 套餐
 
-SimpliSafe offers several [monitoring plans](https://support.simplisafe.com/articles/alarm-events-monitoring/what-are-the-service-plan-options/6344794a013ba90af0bce6a4). All plans (including the free plan) should work with this integration.  
+SimpliSafe 提供多种[监控套餐](https://support.simplisafe.com/articles/alarm-events-monitoring/what-are-the-service-plan-options/6344794a013ba90af0bce6a4)。所有套餐（包括免费套餐）都应能与此集成配合使用。
 
 {% include integrations/config_flow.md %}
 
-## Getting an Authorization Code
+## 获取授权码
 
 {% important %}
-You must have multi-factor authentication (MFA) enabled on your SimpliSafe account for the below instructions to work. Without MFA enabled, you will never receive the correct authorization code!
+您的 SimpliSafe 账户必须启用多因素认证（MFA），以下说明才能生效。如果未启用 MFA，您将永远无法收到正确的授权码！
 {% endimportant %}
 
-SimpliSafe authenticates users via its web app. Due to technical limitations, there is a manual step when adding the integration. For in-depth guidance, refer to step 6 of [the `simplisafe-python` documentation on authentication](https://simplisafe-python.readthedocs.io/en/latest/usage.html#authentication).
+SimpliSafe 通过其网页应用对用户进行身份验证。由于技术限制，添加该集成时需要手动执行一个步骤。有关详细指导，请参阅 [the `simplisafe-python` documentation on authentication](https://simplisafe-python.readthedocs.io/en/latest/usage.html#authentication) 中的第 6 步。
 
 {% include integrations/actions.md %}
 
-## System events
+## 系统事件
 
-Each SimpliSafe system provides a system event {% term entity %} that captures events from your security system with the following attributes:
+每个 SimpliSafe 系统都提供一个系统事件 {% term entity %}，用于捕获来自您的安防系统的事件，并具有以下属性：
 
-- `event_type`, always one of the following:
-  - **Automatic test** (`automatic_test`)
-  - **Device test** (`device_test`)
-  - **Secret alert triggered** (`secret_alert_triggered`)
-  - **Sensor paired and named** (`sensor_paired_and_named`)
-  - **User initiated test** (`user_initiated_test`).
-- `changed_by`: The PIN that triggered the event (if applicable).
-- `info`: A human-friendly string describing the event in more detail.
-- `sensor_name`: The sensor that triggered the event (if applicable).
-- `sensor_serial`: The serial number of the sensor that triggered the event (if applicable).
-- `sensor_type`: The type of sensor that triggered the event (if applicable).
+- `event_type`，始终为以下之一：
+  - **自动测试**（`automatic_test`）
+  - **设备测试**（`device_test`）
+  - **秘密警报触发**（`secret_alert_triggered`）
+  - **传感器配对并命名**（`sensor_paired_and_named`）
+  - **用户发起的测试**（`user_initiated_test`）。
+- `changed_by`：触发该事件的 PIN 码（如适用）。
+- `info`：以更详细方式描述事件的人类可读字符串。
+- `sensor_name`：触发该事件的传感器（如适用）。
+- `sensor_serial`：触发该事件的传感器的序列号（如适用）。
+- `sensor_type`：触发该事件的传感器的类型（如适用）。
 
-### Automation example: detecting secret alert events
+### 自动化示例：检测秘密警报事件
 
-Home Assistant already uses SimpliSafe secret alerts as triggers to turn on binary sensors. However, if you want to manually listen for them or adapt this example to listen for another type of system event, you can do the following:
+Home Assistant 已经使用 SimpliSafe 秘密警报作为触发器来开启二进制传感器。但是，如果您想手动监听这些事件，或者调整此示例以监听其他类型的系统事件，可以执行以下操作：
 
-1. Enable the secret alert for the device in the SimpliSafe App.
-2. Make a note of the serial number of the device.
-    - You can see it in the top-left corner of the page where you set the alert.
-3. Use the **Event received** trigger on your system event entity, with a condition to match the sensor serial:
+1. 在 SimpliSafe 应用中为该设备启用秘密警报。
+2. 记下该设备的序列号。
+    - 您可以在设置警报的页面左上角看到它。
+3. 在您的系统事件实体上使用 **Event received** 触发器，并添加一个条件来匹配传感器序列号：
 
   ```yaml
   triggers:
@@ -79,11 +79,11 @@ Home Assistant already uses SimpliSafe secret alerts as triggers to turn on bina
   ```
 
 
-## Camera events
+## 摄像头事件
 
-Each supported SimpliSafe camera (reports `camera_motion_detected`) and doorbell (reports `doorbell_detected`) also provides its own event {% term entity %}.
+每个受支持的 SimpliSafe 摄像头（报告 `camera_motion_detected`）和门铃（报告 `doorbell_detected`）也提供自己的事件 {% term entity %}。
 
-### Automation example: doorbell notification
+### 自动化示例：门铃通知
 
 {% example %}
 automation: |
@@ -101,25 +101,19 @@ automation: |
 {% endexample %}
 
 
-## `SIMPLISAFE_NOTIFICATION` events
+## `SIMPLISAFE_NOTIFICATION` 事件
 
-`SIMPLISAFE_NOTIFICATION` events represent system notifications that would appear in the
-messages section of the SimpliSafe web and mobile apps. When received, they come with
-event data that contains the following keys:
+`SIMPLISAFE_NOTIFICATION` 事件代表会出现在 SimpliSafe 网页和移动应用消息部分中的系统通知。收到时，它们会附带包含以下键的事件数据：
 
-- `category`: The notification category (e.g., `error`)
-- `code`: The SimpliSafe code for the notification
-- `message`: The actual text of the notification
-- `timestamp`: The UTC timestamp of the notification
+- `category`：通知类别（例如 `error`）
+- `code`：该通知的 SimpliSafe 代码
+- `message`：通知的实际文本
+- `timestamp`：通知的 UTC 时间戳
 
-Note that when Home Assistant restarts, `SIMPLISAFE_NOTIFICATION` events will fire once
-again for any notifications still active in the SimpliSafe web and mobile apps. To
-prevent this, either (a) clear them in the web/mobile app or (b) use the
-`clear_notifications` button provided by the alarm control panel.
+请注意，当 Home Assistant 重启时，对于 SimpliSafe 网页和移动应用中仍处于活动状态的任何通知，`SIMPLISAFE_NOTIFICATION` 事件将再次触发。为避免这种情况，可以 (a) 在网页/移动应用中清除它们，或者 (b) 使用警报控制面板提供的 `clear_notifications` 按钮。
 
-## Removing the integration
+## 移除集成
 
-The SimpliSafe integration follows the standard integration removal process - no additional steps are required.
+SimpliSafe 集成遵循标准的集成移除流程——无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}
-

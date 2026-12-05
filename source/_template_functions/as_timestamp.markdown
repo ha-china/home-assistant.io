@@ -1,7 +1,7 @@
 ---
-title: "Convert to UNIX timestamp: as_timestamp"
+title: "转换为 UNIX 时间戳：as_timestamp"
 function_name: "as_timestamp"
-description: "Converts a datetime object or string to a UNIX timestamp."
+description: "将日期时间对象或字符串转换为 UNIX 时间戳。"
 available_as:
   - function
   - filter
@@ -18,9 +18,9 @@ related_functions:
   - timestamp_utc
 ---
 
-The `as_timestamp` template function converts a {% term datetime %} object or a date/time string into a UNIX timestamp. The result is a floating-point number representing the number of seconds since January 1, 1970 (the UNIX epoch).
+`as_timestamp` 模板函数会将 {% term datetime %} 对象或日期/时间字符串转换为 UNIX 时间戳。结果是一个浮点数，表示自 1970 年 1 月 1 日（UNIX 纪元）以来经过的秒数。
 
-UNIX timestamps are useful when you need to perform arithmetic with dates and times, since they are plain numbers that can be added, subtracted, and compared. For example, you can subtract two timestamps to find the number of seconds between two events, or add a number of seconds to find a future time. Many external services and APIs also expect timestamps in this format. You can convert the result back to a readable date using [`timestamp_custom`](/template-functions/timestamp_custom/), [`timestamp_local`](/template-functions/timestamp_local/), or [`as_datetime`](/template-functions/as_datetime/).
+当你需要对日期和时间进行算术运算时，UNIX 时间戳很有用，因为它们是普通数字，可以相加、相减和比较。例如，你可以将两个时间戳相减，以求出两个事件之间相隔的秒数，或者加上若干秒来求出未来的时间。许多外部服务和 API 也期望使用这种格式的时间戳。你可以使用 [`timestamp_custom`](/template-functions/timestamp_custom/)、[`timestamp_local`](/template-functions/timestamp_local/) 或 [`as_datetime`](/template-functions/as_datetime/) 将结果转换回可读的日期。
 
 {% include template_functions/usage.md %}
 
@@ -44,26 +44,26 @@ as_timestamp(
 ) -> float | Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可提供给此函数。
 
 {% function_parameters %}
 value:
   description: >
-    The datetime object or date/time string to convert. Strings must be in a recognized date/time format (for example, ISO 8601).
+    要转换的日期时间对象或日期/时间字符串。字符串必须采用可识别的日期/时间格式（例如 ISO 8601）。
   required: true
   type: [string, datetime]
 default:
   description: >
-    The value to return if the conversion fails, such as `0`. If you leave out `default` and the conversion fails, `as_timestamp` raises an error and the template fails.
+    转换失败时要返回的值，例如 `0`。如果省略 `default` 且转换失败，`as_timestamp` 会引发错误，模板会失败。
   required: false
   type: any
 {% endfunction_parameters %}
 
-## Converting the current time
+## 转换当前时间
 
-You can convert [`now`](/template-functions/now/) or [`utcnow`](/template-functions/utcnow/) to get the current UNIX timestamp.
+你可以转换 [`now`](/template-functions/now/) 或 [`utcnow`](/template-functions/utcnow/) 来获取当前 UNIX 时间戳。
 
 {% example %}
 template: '{{ as_timestamp(now()) }}'
@@ -71,9 +71,9 @@ type: float
 output: "1710510600.0"
 {% endexample %}
 
-## Using a default value
+## 使用默认值
 
-If the input might be invalid, provide a default to avoid errors.
+如果输入可能无效，请提供默认值以避免错误。
 
 {% example %}
 template: '{{ as_timestamp("not a date", default=0) }}'
@@ -81,19 +81,19 @@ type: float
 output: "0"
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- The result is a UNIX timestamp in seconds (a float), not milliseconds.
-- Without a default, unparseable strings raise an error.
-- Subtracting two timestamps gives a duration in seconds, which can be compared directly with numeric thresholds.
+- 结果是表示秒数的 UNIX 时间戳（浮点数），而不是毫秒。
+- 如果没有默认值，无法解析的字符串会引发错误。
+- 两个时间戳相减会得到一个以秒为单位的持续时间，可以直接与数值阈值进行比较。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Seconds since an entity last changed
+### 实体上次更改后的秒数
 
-Calculate how many seconds have passed since a sensor last changed {% term state %}.
+计算自传感器的 {% term state %} 上次更改以来已经过去了多少秒。
 
 {% example %}
 template: |
@@ -106,9 +106,9 @@ type: integer
 output: "3847"
 {% endexample %}
 
-### Check if something happened in the last 5 minutes
+### 检查某事是否在过去 5 分钟内发生
 
-Determine whether the front door opened in the last 300 seconds.
+判断前门是否在过去 300 秒内打开过。
 
 {% example %}
 template: |
@@ -121,9 +121,9 @@ type: boolean
 output: "true"
 {% endexample %}
 
-### Format a timestamp for display
+### 格式化时间戳以供显示
 
-Convert a datetime string to a UNIX timestamp and then format it using [`timestamp_custom`](/template-functions/timestamp_custom/).
+将日期时间字符串转换为 UNIX 时间戳，然后使用 [`timestamp_custom`](/template-functions/timestamp_custom/) 对其进行格式化。
 
 {% example %}
 template: |

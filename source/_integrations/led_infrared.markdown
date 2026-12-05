@@ -1,20 +1,20 @@
 ---
-description: Integration to control LED infrared lights using an infrared emitter and to receive commands from a remote using an infrared receiver.
+description: 通过红外发射器控制 LED 红外灯，并通过红外接收器接收遥控器命令的集成。
 ha_release: 2026.8
 ha_domain: led_infrared
 ---
 
-The **LED Infrared** {% term integration %} lets you control lights with any infrared emitter that has been previously configured in Home Assistant. It can also receive commands from a remote when you have an infrared receiver set up, allowing you to use the remote to trigger automations in Home Assistant.
+**LED Infrared** {% term integration %}（集成）可让您控制任何之前已在 Home Assistant 中配置好的红外发射器所对应的灯。如果您还配置了红外接收器，它也可以接收来自遥控器的命令，从而让您使用遥控器在 Home Assistant 中触发自动化。
 
-Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the light, but there is no feedback channel to confirm the current state of the light. The integration therefore uses assumed states.
+由于该集成通过红外通信，它以单向、即发即忘的方式工作：命令会发送到灯，但没有反馈通道来确认灯的当前状态。因此该集成使用假定状态。
 
-## How you can use the integration
+## 如何使用该集成
 
-After setup, you can control your LED device from Home Assistant with the created light entity. Use it to turn the light on or off, adjust brightness, and select supported effects. If you configured an infrared receiver, the event entity lets you trigger automations from your remote control.
+设置完成后，您可以通过创建的灯实体从 Home Assistant 控制 LED 设备。使用它可以打开或关闭灯、调节亮度以及选择支持的效果。如果您配置了红外接收器，事件实体可让您通过遥控器触发自动化。
 
-## Supported devices
+## 支持的设备
 
-This integration supports many branded and unbranded LED bulbs, lamps, and LED strip controllers that use generic infrared remotes. If your device uses one of the remote controls listed below, it may be compatible with this integration.
+该集成支持许多使用通用红外遥控器的品牌和非品牌 LED 灯泡、灯具和 LED 灯带控制器。如果您的设备使用下面列出的遥控器之一，则它可能与此集成兼容。
 
 {% details "44-key remote" %}
 
@@ -52,168 +52,168 @@ This integration supports many branded and unbranded LED bulbs, lamps, and LED s
 
 {% enddetails %}
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-For example, you can use an ESPHome device with an IR LED pointed at your lights.
+例如，您可以使用一个 ESPHome 设备，将其红外 LED 对准您的灯。
 
 {% include integrations/config_flow.md %}
 
-Select the device type that matches your remote control, then select an infrared emitter.
+选择与您的遥控器匹配的设备类型，然后选择一个红外发射器。
 
 {% configuration_basic %}
 Device type:
-  description: The type of remote control used for the LED light bulb, lamp, or controller.
+  description: LED 灯泡、灯具或控制器所使用的遥控器类型。
 Infrared emitter:
-  description: The infrared emitter entity to use for sending commands to your device. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
+  description: 用于向您的设备发送命令的红外发射器实体。这必须是由硬件集成（例如 ESPHome）提供的、且已设置好红外发射器的实体。
 Infrared receiver:
-  description: The infrared receiver entity to use for receiving commands from your remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver.
+  description: 用于接收遥控器命令的红外接收器实体。这必须是由硬件集成（例如 ESPHome）提供的、且已设置好红外接收器的实体。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **LED Infrared** integration provides the following entities.
+**LED Infrared** 集成提供以下实体。
 
-### Lights
+### 灯
 
-A light entity is created when an infrared emitter is configured.
+配置红外发射器后会创建一个灯实体。
 
-- **Light**
-  - **Description**: Represents the LED device and allows it to be controlled using infrared (IR) commands.
-  - **Supported features**: Turn on, turn off, and select effects.
-  - **Available effects**: Depend on the capabilities of the configured IR remote.
+- **灯**
+  - **描述**：表示 LED 设备，并允许使用红外（IR）命令对其进行控制。
+  - **支持的功能**：打开、关闭以及选择效果。
+  - **可用效果**：取决于所配置红外遥控器的功能。
 
-### Buttons
+### 按钮
 
-- **Brightness up**
-  - **Description**: Increases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+- **亮度增加**
+  - **描述**：将灯的亮度提高一档。
+  - **适用于**：10 键遥控器、13 键遥控器、21 键遥控器、24 键遥控器、40 键遥控器、44 键遥控器
 
-- **Brightness down**
-  - **Description**: Decreases the brightness of the light by one step.
-  - **Available for**: 10-key remote, 13-key remote, 21-key remote, 24-key remote, 40-key remote, 44-key remote
+- **亮度降低**
+  - **描述**：将灯的亮度降低一档。
+  - **适用于**：10 键遥控器、13 键遥控器、21 键遥控器、24 键遥控器、40 键遥控器、44 键遥控器
 
-- **Timer**
-  - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
-  - **Available for**: 13-key remote
+- **定时器**
+  - **描述**：启用定时器，在重复的 24 小时周期内，灯亮 6 小时、灭 18 小时。
+  - **适用于**：13 键遥控器
 
-- **Timer 2h**
-  - **Description**: Enables the timer, turning the light on for 2 hours and off for 22 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+- **定时器 2h**
+  - **描述**：启用定时器，在重复的 24 小时周期内，灯亮 2 小时、灭 22 小时。
+  - **适用于**：10 键遥控器
 
-- **Timer 4h**
-  - **Description**: Enables the timer, turning the light on for 4 hours and off for 20 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+- **定时器 4h**
+  - **描述**：启用定时器，在重复的 24 小时周期内，灯亮 4 小时、灭 20 小时。
+  - **适用于**：10 键遥控器
 
-- **Timer 6h**
-  - **Description**: Enables the timer, turning the light on for 6 hours and off for 18 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+- **定时器 6h**
+  - **描述**：启用定时器，在重复的 24 小时周期内，灯亮 6 小时、灭 18 小时。
+  - **适用于**：10 键遥控器
 
-- **Timer 8h**
-  - **Description**: Enables the timer, turning the light on for 8 hours and off for 16 hours in a repeating 24-hour cycle.
-  - **Available for**: 10-key remote
+- **定时器 8h**
+  - **描述**：启用定时器，在重复的 24 小时周期内，灯亮 8 小时、灭 16 小时。
+  - **适用于**：10 键遥控器
 
-- **Quick**
-  - **Description**: Increases the speed of the currently selected dynamic effect.
-  - **Available for**: 40-key remote, 44-key remote
+- **加速**
+  - **描述**：提高当前所选动态效果的速度。
+  - **适用于**：40 键遥控器、44 键遥控器
 
-- **Slow**
-  - **Description**: Decreases the speed of the currently selected dynamic effect.
-  - **Available for**: 40-key remote, 44-key remote
+- **减速**
+  - **描述**：降低当前所选动态效果的速度。
+  - **适用于**：40 键遥控器、44 键遥控器
 
-- **White brightness up**
-  - **Description**: Increases the brightness of the dedicated white LEDs by one step.
-  - **Available for**: 40-key remote
+- **白色亮度增加**
+  - **描述**：将专用白色 LED 的亮度提高一档。
+  - **适用于**：40 键遥控器
 
-- **White brightness down**
-  - **Description**: Decreases the brightness of the dedicated white LEDs by one step.
-  - **Available for**: 40-key remote
+- **白色亮度降低**
+  - **描述**：将专用白色 LED 的亮度降低一档。
+  - **适用于**：40 键遥控器
 
-- **White on**
-  - **Description**: Turns on the dedicated white LEDs without affecting the RGB LEDs.
-  - **Available for**: 40-key remote
+- **白色开**
+  - **描述**：打开专用白色 LED，而不影响 RGB LED。
+  - **适用于**：40 键遥控器
 
-- **White off**
-  - **Description**: Turns off the dedicated white LEDs without affecting the RGB LEDs.
-  - **Available for**: 40-key remote
+- **白色关**
+  - **描述**：关闭专用白色 LED，而不影响 RGB LED。
+  - **适用于**：40 键遥控器
 
-- **White brightness 25%**
-  - **Description**: Sets the dedicated white LEDs to 25% brightness.
-  - **Available for**: 40-key remote
+- **白色亮度 25%**
+  - **描述**：将专用白色 LED 的亮度设置为 25%。
+  - **适用于**：40 键遥控器
 
-- **White brightness 50%**
-  - **Description**: Sets the dedicated white LEDs to 50% brightness.
-  - **Available for**: 40-key remote
+- **白色亮度 50%**
+  - **描述**：将专用白色 LED 的亮度设置为 50%。
+  - **适用于**：40 键遥控器
 
-- **White brightness 75%**
-  - **Description**: Sets the dedicated white LEDs to 75% brightness.
-  - **Available for**: 40-key remote
+- **白色亮度 75%**
+  - **描述**：将专用白色 LED 的亮度设置为 75%。
+  - **适用于**：40 键遥控器
 
-- **White brightness 100%**
-  - **Description**: Sets the dedicated white LEDs to 100% brightness.
-  - **Available for**: 40-key remote
+- **白色亮度 100%**
+  - **描述**：将专用白色 LED 的亮度设置为 100%。
+  - **适用于**：40 键遥控器
 
-- **Red up**
-  - **Description**: Increases the intensity of the red color channel by one step.
-  - **Available for**: 44-key remote
+- **红色增加**
+  - **描述**：将红色颜色通道的强度提高一档。
+  - **适用于**：44 键遥控器
 
-- **Red down**
-  - **Description**: Decreases the intensity of the red color channel by one step.
-  - **Available for**: 44-key remote
+- **红色降低**
+  - **描述**：将红色颜色通道的强度降低一档。
+  - **适用于**：44 键遥控器
 
-- **Green up**
-  - **Description**: Increases the intensity of the green color channel by one step.
-  - **Available for**: 44-key remote
+- **绿色增加**
+  - **描述**：将绿色颜色通道的强度提高一档。
+  - **适用于**：44 键遥控器
 
-- **Green down**
-  - **Description**: Decreases the intensity of the green color channel by one step.
-  - **Available for**: 44-key remote
+- **绿色降低**
+  - **描述**：将绿色颜色通道的强度降低一档。
+  - **适用于**：44 键遥控器
 
-- **Blue up**
-  - **Description**: Increases the intensity of the blue color channel by one step.
-  - **Available for**: 44-key remote
+- **蓝色增加**
+  - **描述**：将蓝色颜色通道的强度提高一档。
+  - **适用于**：44 键遥控器
 
-- **Blue down**
-  - **Description**: Decreases the intensity of the blue color channel by one step.
-  - **Available for**: 44-key remote
+- **蓝色降低**
+  - **描述**：将蓝色颜色通道的强度降低一档。
+  - **适用于**：44 键遥控器
 
-- **Speed up**
-  - **Description**: Increases the playback speed of the active effect.
-  - **Available for**: 21-key remote
+- **速度增加**
+  - **描述**：提高当前活动效果的播放速度。
+  - **适用于**：21 键遥控器
 
-- **Speed down**
-  - **Description**: Decreases the playback speed of the active effect.
-  - **Available for**: 21-key remote
+- **速度降低**
+  - **描述**：降低当前活动效果的播放速度。
+  - **适用于**：21 键遥控器
 
-- **Mode up**
-  - **Description**: Switches to the next effect.
-  - **Available for**: 21-key remote
+- **模式增加**
+  - **描述**：切换到下一个效果。
+  - **适用于**：21 键遥控器
 
-- **Mode down**
-  - **Description**: Switches to the previous effect.
-  - **Available for**: 21-key remote
+- **模式降低**
+  - **描述**：切换到上一个效果。
+  - **适用于**：21 键遥控器
 
-### Events
+### 事件
 
-An event entity is created when an infrared receiver is configured. It fires an event each time a remote command is received, so you can use the remote to trigger automations in Home Assistant.
+配置红外接收器后会创建一个事件实体。每次接收到遥控器命令时它都会触发一个事件，因此您可以使用遥控器在 Home Assistant 中触发自动化。
 
-- **Received command**
-  - **Description**: Fires when a command from the remote is decoded from the infrared receiver. The fired event type matches the button pressed on the remote.
-  - **Event types**: Depend on the capabilities of the configured IR remote.
-  - **Remarks**: Only commands supported by the configured remote are processed. Signals from other remotes are ignored.
+- **接收到的命令**
+  - **描述**：当从红外接收器解码出遥控器命令时触发。触发的事件类型与遥控器上按下的按钮相对应。
+  - **事件类型**：取决于所配置红外遥控器的功能。
+  - **备注**：仅处理所配置遥控器支持的命令。来自其他遥控器的信号将被忽略。
 
-## LED Infrared automation examples
+## LED Infrared 自动化示例
 
-The following example demonstrates how to automate an LED Infrared device. For additional automation examples, refer to the light platform [actions reference](/integrations/light/#list-of-actions).
+以下示例演示了如何自动化 LED Infrared 设备。有关更多自动化示例，请参阅灯平台的[动作参考](/integrations/light/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turning on the LED strip at night
+### 自动化：夜间打开 LED 灯带
 
-- **Trigger**: Sunset
-- **Condition**: Optional condition if needed
-- **Action**: Turn on light
+- **触发器**：日落
+- **条件**：可选条件（如需要）
+- **动作**：打开灯
 
 {% details "YAML example for turning on LED strip at night" %}
 
@@ -230,22 +230,22 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-The integration uses assumed state, meaning Home Assistant cannot read the actual state of the light (for example, whether it is on or off, or what the current brightness is).
+该集成使用假定状态，这意味着 Home Assistant 无法读取灯的实际状态（例如，它是开还是关，或者当前亮度是多少）。
 
-## Troubleshooting
+## 故障排除
 
-If your LED Infrared setup is not working as expected, first make sure the infrared emitter and receiver entities are available in Home Assistant and that your infrared hardware is placed correctly. If you are using an infrared receiver, verify that your remote is sending signals that Home Assistant can detect.
+如果您的 LED Infrared 设置未按预期工作，请首先确保红外发射器和接收器实体在 Home Assistant 中可用，并且您的红外硬件放置位置正确。如果您使用的是红外接收器，请验证您的遥控器是否正在发送 Home Assistant 可以检测到的信号。
 
-Some remotes can use overlapping infrared codes with other devices, which may cause the same code to be interpreted for different functions. If you notice unexpected behavior, try isolating the remote or checking whether another infrared device is using similar codes.
+某些遥控器可能与其他设备使用重叠的红外代码，这可能导致相同的代码被解释为不同的功能。如果您注意到异常行为，请尝试隔离该遥控器，或检查是否有其他红外设备正在使用类似的代码。
 
-For additional troubleshooting steps and guidance, see the [infrared troubleshooting](/connectivity/infrared/#troubleshooting) section.
+有关其他故障排除步骤和指导，请参阅[红外故障排除](/connectivity/infrared/#troubleshooting)部分。
 
-If you need to report an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), then reload the integration. Reproduce the issue, disable debug logging, and attach the automatically downloaded debug log to your report.
+如果您需要报告问题，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题后，禁用调试日志记录，并将自动下载的调试日志附加到您的报告中。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+该集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

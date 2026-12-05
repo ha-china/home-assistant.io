@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate Meteoclimatic within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Meteoclimatic 的说明。
 ha_release: 2021.6
 ha_domain: meteoclimatic
 ---
 
-The **Meteoclimatic** {% term integration %} uses the [Meteoclimatic](https://www.meteoclimatic.net/) web service as a source for meteorological data for your location. The location is based on the Meteoclimatic station code (e.g., `ESCAT4300000043206B`) and the weather data reported is based on the capabilities of each station.
+**Meteoclimatic** {% term integration %} 集成使用 [Meteoclimatic](https://www.meteoclimatic.net/) 网络服务作为您所在位置的气象数据来源。位置基于 Meteoclimatic 气象站代码（例如：`ESCAT4300000043206B`），报告的天气数据取决于每个气象站的能力。
 
-There is currently support for the following platforms within Home Assistant:
+Home Assistant 目前支持以下平台：
 
-- Weather
-- [Sensor](#sensor)
+- 天气
+- [传感器](#sensor)
 
-It displays the current weather along with individual sensors that include daily maximum and minimum values.
+它显示当前天气，以及包含每日最大值和最小值的各个传感器。
 
 {% include integrations/config_flow.md %}
 
-## Sensor
+## 传感器
 
-This integration provides the following sensors:
+此集成提供以下传感器：
 
-|Name|Description|
+|名称|描述|
 |----|-----------|
-|Daily Max Humidity|Maximum humidity for the past 24 hours in %|
-|Daily Max Pressure|Maximum pressure for the past 24 hours in hPa|
-|Daily Max Temperature|Maximum temperature for the past 24 hours in °C|
-|Daily Max Wind Speed|Maximum wind speed for the past 24 hours in km/h|
-|Daily Min Humidity|Minimum humidity for the past 24 hours in %|
-|Daily Min Pressure|Minimum pressure for the past 24 hours in hPa|
-|Daily Min Temperature|Minimum temperature for the past 24 hours in °C|
-|Daily Precipitation|Precipitation cumulation for past 24 hours in mm|
-|Humidity|The current humidity in %|
-|Pressure|The current pressure in hPa|
-|Temperature|The current temperature in °C|
-|Wind Bearing|The current wind bearing in °|
-|Wind Speed|The current wind speed in km/h|
+|每日最大湿度|过去 24 小时内的最大湿度（%）|
+|每日最大气压|过去 24 小时内的最大气压（hPa）|
+|每日最高温度|过去 24 小时内的最高温度（°C）|
+|每日最大风速|过去 24 小时内的最大风速（km/h）|
+|每日最小湿度|过去 24 小时内的最小湿度（%）|
+|每日最小气压|过去 24 小时内的最小气压（hPa）|
+|每日最低温度|过去 24 小时内的最低温度（°C）|
+|每日降水量|过去 24 小时内的累计降水量（mm）|
+|湿度|当前湿度（%）|
+|气压|当前气压（hPa）|
+|温度|当前温度（°C）|
+|风向|当前风向（°）|
+|风速|当前风速（km/h）|
 
-Warning: As not all weather stations have the same capabilities, some sensors might not be available for certain weather stations. Sensors are only added if data is available and provided by Meteoclimatic.
+警告：由于并非所有气象站都具有相同的能力，某些传感器可能不适用于某些气象站。只有在 Meteoclimatic 提供数据可用时，才会添加相应的传感器。

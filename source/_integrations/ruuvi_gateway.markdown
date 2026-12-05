@@ -1,21 +1,16 @@
 ---
-description: Support for Ruuvi Gateway devices acting as BLE remote scanners.
+description: 支持将 Ruuvi Gateway 设备作为 BLE 远程扫描器使用。
 ha_release: '2023.2'
 ha_domain: ruuvi_gateway
 ---
 
-Integrates [Ruuvi Gateway](https://ruuvi.com/gateway/) devices as
-polling BLE remote scanners [via the `/history` endpoint][poll].
+将 [Ruuvi Gateway](https://ruuvi.com/gateway/) 设备集成为通过轮询方式的 BLE 远程扫描器[经由 `/history` 端点][poll]。
 
-## Setup
+## 设置
 
-Make sure to [enable Bearer Token authentication][poll] on the Ruuvi Gateway device
-(and take note of the token).
+请确保在 Ruuvi Gateway 设备上[启用 Bearer Token 身份验证][poll]（并记下该令牌）。
 
-You may also wish to enable scanning for _all_ BLE beacons (not just RuuviTags);
-be sure to set the "Use Ruuvi Cloud or/and a custom server and configure more settings"
-option on the Cloud Options setup page, and when you get to the "Bluetooth Scanning" page,
-select "All (including third party beacons)".
+您可能还希望扫描_所有_ BLE 信标（而不仅仅是 RuuviTag）；请务必在 Cloud Options 设置页面中选择“Use Ruuvi Cloud or/and a custom server and configure more settings”选项，并在进入“Bluetooth Scanning”页面时，选择“All (including third party beacons)”。
 
 {% include integrations/config_flow.md %}
 

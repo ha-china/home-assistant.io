@@ -1,48 +1,48 @@
 ---
-title: "Water heater turned off"
+title: "热水器已关闭"
 trigger: water_heater.turned_off
 domain: water_heater
-description: "Triggers when one or more water heaters turn off."
+description: "当一个或多个热水器关闭时触发。"
 related_triggers:
   - water_heater.turned_on
   - water_heater.operation_mode_changed
 ---
 
-The **Water heater turned off** trigger fires when a water heater {% term entity %} changes to the off state. Use it when you want to react as soon as hot water heating is stopped, like pausing a recirculation pump or sending a notification if the water heater turns off unexpectedly.
+**热水器已关闭**（Water heater turned off）触发器在热水器{% term entity %}变为关闭状态时触发。当你想在热水加热停止时立即做出反应时可以使用它，例如暂停循环泵，或在热水器意外关闭时发送通知。
 
-When you target more than one water heater, the **Trigger when** option controls whether the automation runs for each water heater that turns off, only for the first one, or only after all targeted water heaters are off.
+当你针对多个热水器时，**Trigger when** 选项控制自动化是为每个关闭的热水器运行、仅为第一个运行，还是仅在所有目标热水器都关闭后运行。
 
 {% include triggers/ui_header.md %}
 
-To use **Water heater turned off** in an automation:
+要在自动化中使用**热水器已关闭**：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your water heater is in, or select a device, a specific entity, a floor, or a label.
-5. From the triggers shown for that target, select **Water heater turned off**.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the water heater must stay off before the trigger fires.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择你要监控的对象。在 **By target** 下（参见[目标](#targets)），选择热水器所在的区域，或选择设备、特定实体、楼层或标签。
+5. 从该目标显示的触发器中，选择 **Water heater turned off**。
+6. 在 **Trigger when** 下（参见[行为](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
+7. 在 **For at least** 下，输入触发器触发前热水器必须保持关闭状态的时长。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple water heaters are targeted, controls when the trigger fires:
+    当针对多个热水器时，控制触发器何时触发：
 
-    - **Each** (default): Fire every time any targeted water heater turns off.
-    - **First**: Fire only when the first targeted water heater turns off.
-    - **All**: Fire only after all targeted water heaters are off.
+    - **Each**（默认）：每当任一目标热水器关闭时触发。
+    - **First**：仅在第一个目标热水器关闭时触发。
+    - **All**：仅在所有目标热水器都关闭后触发。
   required: false
 For at least:
-  description: How long the water heater must stay off before the trigger fires. Default is `0` (fires immediately).
+  description: 触发器触发前热水器必须保持关闭状态的时长。默认为 `0`（立即触发）。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, **Water heater turned off** is referred to as `water_heater.turned_off`. A basic example looks like this:
+在 YAML 中，**热水器已关闭**被称为 `water_heater.turned_off`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -51,9 +51,9 @@ trigger: |
     entity_id: water_heater.utility_room
 {% endexample %}
 
-This fires when `water_heater.utility_room` turns off.
+当 `water_heater.utility_room` 关闭时触发。
 
-To wait for all targeted water heaters to stay off:
+要等待所有目标热水器保持关闭状态：
 
 {% example %}
 trigger: |
@@ -65,22 +65,22 @@ trigger: |
     for: "00:15:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple water heaters are targeted, controls when the trigger fires:
+    当针对多个热水器时，控制触发器何时触发：
 
-    - `each` (default): Fires every time any targeted water heater turns off.
-    - `first`: Fires only when the first targeted water heater turns off.
-    - `all`: Fires only after all targeted water heaters are off.
+    - `each`（默认）：每当任一目标热水器关闭时触发。
+    - `first`：仅在第一个目标热水器关闭时触发。
+    - `all`：仅在所有目标热水器都关闭后触发。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the water heater must stay off before the trigger fires. Accepts a duration string in `HH:MM:SS` format. For example, `00:15:00` waits 15 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    触发器触发前热水器必须保持关闭状态的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:15:00` 表示等待 15 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,23 +90,23 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- This trigger fires when the water heater enters the off state. It does not fire for operation mode changes unless the new state is actually off.
-- `unavailable` and `unknown` do not count as off for this trigger.
-- To react when the water heater turns back on, use [Water heater turned on](/triggers/water_heater.turned_on/).
+- 此触发器在热水器进入关闭状态时触发。除非新状态确实是关闭，否则不会因运行模式更改而触发。
+- `unavailable` 和 `unknown` 不算作此触发器的关闭状态。
+- 要在热水器重新开启时做出反应，请使用[热水器已开启](/triggers/water_heater.turned_on/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the recirculation pump when the water heater turns off
+### 自动化：热水器关闭时关闭循环泵
 
-When the water heater turns off, stop the recirculation pump so it does not keep running unnecessarily.
+当热水器关闭时，停止循环泵，以免其不必要地继续运行。
 
-- **Trigger**: Water heater turned off
-  - **Target**: Utility room water heater
-- **Action**: Turn off switch
+- **触发器**：热水器已关闭
+  - **目标**：设备间的热水器
+- **动作**：关闭开关
 
 {% details "YAML example for stopping the recirculation pump" %}
 
@@ -125,16 +125,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: alert if all vacation water heaters stay off
+### 自动化：所有度假热水器保持关闭时发出警报
 
-When every targeted water heater stays off for 15 minutes, send a notification so you can confirm that the vacation setup is still intentional.
+当每个目标热水器保持关闭 15 分钟时，发送通知，以便你确认度假设置仍然是有意为之。
 
-- **Trigger**: Water heater turned off
-  - **Target**: Vacation water heaters
-  - **Trigger when**: All
-  - **For at least**: 00:15:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：热水器已关闭
+  - **目标**：度假热水器
+  - **Trigger when**：All
+  - **For at least**：00:15:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for an off-state alert" %}
 

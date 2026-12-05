@@ -1,34 +1,34 @@
 ---
-title: "Timer cancelled"
+title: "计时器已取消"
 trigger: timer_list.timer_cancelled
 domain: timer_list
-description: "Triggers when a timer is canceled."
+description: "在计时器被取消时触发。"
 ---
 
-Use this trigger to react when a timer is canceled without finishing. The timer remains available as an archived item.
+使用此触发器在计时器未完成即被取消时作出响应。该计时器仍作为已归档项目保留。
 
 {% include triggers/ui_header.md %}
 
-Prerequisites: An integration must provide a [timer list entity](/integrations/timer_list/).
+前提条件：必须有一个集成提供[计时器列表实体（entity）](/integrations/timer_list/)。
 
 <!-- textlint-disable terminology -->
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Select what you want to monitor. Under **By target** (see [Targets](#targets)), select the timer list you want to watch.
-5. From the triggers shown for that target, select **Timer cancelled**.
-6. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 选择要监控的对象。在 **By target** 下（参见[目标](#targets)），选择要监视的计时器列表。
+5. 从该目标显示的触发器中，选择 **Timer cancelled**。
+6. 选择 **Save**。
 
 <!-- textlint-enable terminology -->
 
-### Options in the UI
+### 界面中的选项
 
-This trigger has no additional options beyond the target.
+除目标之外，此触发器没有其他附加选项。
 
 {% include triggers/yaml_header.md %}
 
-Use `timer_list.timer_cancelled` as the `trigger` value. Set `target` to the timer list entities, devices, areas, floors, or labels to monitor.
+使用 `timer_list.timer_cancelled` 作为 `trigger` 值。将 `target` 设置为要监控的计时器列表实体、设备、区域、楼层或标签。
 
 {% example %}
 trigger: |
@@ -37,47 +37,47 @@ trigger: |
     entity_id: timer_list.kitchen
 {% endexample %}
 
-Replace `timer_list.kitchen` with a list supplied by your integration.
+将 `timer_list.kitchen` 替换为你的集成提供的列表。
 
-### Options in YAML
+### YAML 中的选项
 
-This trigger has no additional YAML options beyond the target.
+除目标之外，此触发器没有其他 YAML 选项。
 
 {% include triggers/targets.md entity_type="timer list" custom_trigger_variables="true" %}
 
-### Trigger variables
+### 触发器变量
 
-When the trigger fires, it provides:
+当触发器触发时，它会提供：
 
-- `trigger.entity_id`: The entity ID of the timer list.
-- `trigger.timer`: The complete [timer details](/integrations/timer_list/#timer-details) for the item that changed.
+- `trigger.entity_id`：计时器列表的实体 ID。
+- `trigger.timer`：发生变化的项目的完整[计时器详情](/integrations/timer_list/#timer-details)。
 
-For data shared by all triggers, refer to [Trigger data in templates](/docs/automation/trigger-data/#properties-of-all-triggers).
+有关所有触发器共享的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
 
-## Good to know
+## 了解更多
 
-- Canceling a timer does not fire [Timer finished](/triggers/timer_list.timer_finished/). Removing a timer is a separate operation and does not fire this trigger.
-- The trigger responds to every matching timer in the targeted lists. It has no timer ID or name filter. Use a template condition with `trigger.timer.timer_id` or `trigger.timer.name` to restrict an automation to one timer.
-- Changes to the entity's `unavailable` or `unknown` state do not fire this item trigger.
+- 取消计时器不会触发[计时器完成](/triggers/timer_list.timer_finished/)。移除计时器是单独的操作，不会触发此触发器。
+- 该触发器会对目标列表中的每个匹配计时器作出响应。它没有计时器 ID 或名称过滤器。请使用带有 `trigger.timer.timer_id` 或 `trigger.timer.name` 的模板条件，将自动化限制为单个计时器。
+- 实体的 `unavailable` 或 `unknown` 状态变化不会触发此项目触发器。
 
 {% include triggers/try_it.md %}
 
-For this trigger, perform the corresponding timer operation on the selected list. Changing the list's state alone does not produce a timer event.
+对于此触发器，请在所选列表上执行相应的计时器操作。仅更改列表的状态不会产生计时器事件。
 
 <!-- textlint-disable terminology -->
 
 {% include triggers/more_examples.md %}
 
-These examples require timer lists supplied by another integration. Replace the entity IDs with your own.
+这些示例需要由其他集成提供的计时器列表。请将实体 ID 替换为你自己的。
 
-### Automation: notify when a kitchen timer is canceled
+### 自动化：厨房计时器被取消时发送通知
 
-Send a message to your notification entity for each matching timer event. Replace `notify.my_device` with your notification entity.
+为每个匹配的计时器事件向你的通知实体发送消息。将 `notify.my_device` 替换为你的通知实体。
 
-- **Trigger**: Timer cancelled
-  - **Target**: Kitchen timers (`timer_list.kitchen`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：Timer cancelled
+  - **目标**：厨房计时器（`timer_list.kitchen`）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML for this automation" %}
 
@@ -98,15 +98,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off a work-session indicator
+### 自动化：关闭工作时段指示灯
 
-Turn off a desk indicator light when a timer named Work session is canceled. This requires a light entity that you use as the indicator.
+当名为 Work session 的计时器被取消时，关闭桌面指示灯。这需要一个用作指示灯的灯实体。
 
-- **Trigger**: Timer cancelled
-  - **Target**: Office timers (`timer_list.office`)
-- **Condition**: Template, timer name equals `Work session`
-- **Action**: Turn off light
-  - **Target**: Desk indicator (`light.desk_indicator`)
+- **触发器**：Timer cancelled
+  - **目标**：办公室计时器（`timer_list.office`）
+- **条件**：模板，计时器名称等于 `Work session`
+- **动作**：关闭灯
+  - **目标**：桌面指示灯（`light.desk_indicator`）
 
 {% details "YAML for this automation" %}
 

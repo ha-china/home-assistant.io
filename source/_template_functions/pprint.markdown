@@ -1,7 +1,7 @@
 ---
-title: "Pretty-print a value: pprint"
+title: "美化输出值：pprint"
 function_name: "pprint"
-description: "Pretty-prints a value in a readable format, useful for debugging templates."
+description: "以易读的格式美化输出值，便于调试模板。"
 available_as:
   - filter
 category: strings
@@ -13,8 +13,8 @@ related_functions:
   - typeof
 ---
 
-The `pprint` filter formats a value in a human-readable way, making it easier to inspect complex data structures like dictionaries and lists.
-This is primarily useful for debugging templates. It helps you understand the structure of data returned by a {% term sensor %} or another template function. If the value is longer than 80 characters, `pprint` spreads it over several lines where it can, for example, between the items of a list or a dictionary. Shorter values stay on one line. A long string without spaces also stays on one line.
+`pprint` 过滤器以人类可读的方式格式化值，便于检查字典和列表等复杂数据结构。
+这主要用于调试模板。它可以帮助你理解由 {% term sensor %} 或其他模板函数返回的数据结构。如果值超过 80 个字符，`pprint` 会在可能的地方（例如列表或字典的条目之间）将其分成多行。较短的值保持在一行。不含空格的长字符串也会保持在一行。
 
 {% include template_functions/usage.md %}
 
@@ -32,30 +32,30 @@ pprint(
 ) -> str
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The value to pretty-print. Works with any data type including dictionaries, lists, strings, and numbers.
+    要美化输出的值。适用于任何数据类型，包括字典、列表、字符串和数字。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 了解更多
 
-- The output is intended for debugging. For structured data you plan to use elsewhere, use [`to_json`](/template-functions/to_json/).
-- The keys of a dictionary are sorted alphabetically.
+- 输出结果仅用于调试。对于打算在其他地方使用的结构化数据，请使用 [`to_json`](/template-functions/to_json/)。
+- 字典的键会按字母顺序排序。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Inspect entity attributes
+### 检查实体属性
 
-View all attributes of an entity in a readable format for debugging.
+以易读的格式查看实体的所有属性，便于调试。
 
 {% example %}
 template: '{{ state_attr("climate.living_room", "hvac_modes") | pprint }}'
@@ -63,9 +63,9 @@ type: string
 output: "['off', 'heat', 'cool', 'auto']"
 {% endexample %}
 
-### Debug a complex data structure
+### 调试复杂数据结构
 
-Pretty-print a nested dictionary to understand its structure.
+美化输出嵌套字典以了解其结构。
 
 {% example %}
 template: |

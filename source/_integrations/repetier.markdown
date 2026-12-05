@@ -1,17 +1,17 @@
 ---
-description: Instructions how to add Repetier-Server sensors to Home Assistant.
+description: 将 Repetier-Server 传感器添加到 Home Assistant 的说明。
 ha_release: 0.94
 ha_domain: repetier
 ---
 
-[Repetier-Server](https://www.repetier-server.com/) is a 3D printer/CNC server, able to control multiple devices on the same server.
-This integration handles the main integration to the server.
+[Repetier-Server](https://www.repetier-server.com/) 是一个 3D 打印机/CNC 服务器，能够在同一台服务器上控制多台设备。
+此集成负责与服务器的主要集成。
 
-There is currently support for the following device types within Home Assistant:
+目前在 Home Assistant 中支持以下设备类型：
 
-- Sensor
+- 传感器（sensor）
 
-## Configuration
+## 配置
 
 ```yaml
 repetier:
@@ -21,50 +21,50 @@ repetier:
 
 {% configuration %}
 repetier:
-  description: Repetier integration
+  description: Repetier 集成
   type: list
   required: true
   keys:
     host:
-      description: The host IP or hostname of your Repetier-Server.
+      description: Repetier-Server 的主机 IP 或主机名。
       required: true
       type: string
     api_key:
-      description: API-key for the user used to connect to Repetier-Server
+      description: 用于连接 Repetier-Server 的用户的 API 密钥
       required: true
       type: string
     port:
-      description: The port used to connect to the host
+      description: 用于连接主机的端口
       required: false
       type: integer
       default: 3344
     sensors:
-      description: Configuration for the sensors.
+      description: 传感器的配置。
       required: false
       type: map
       keys:
         monitored_conditions:
-          description: The sensors to activate.
+          description: 要启用的传感器。
           type: list
           default: all
           keys:
             "current_state":
-              description: Text of current state.
+              description: 当前状态的文本。
             "extruder_temperature":
-              description: Temperatures of all available extruders. These will be displayed as `printer_name_extruder_N`.
+              description: 所有可用挤出机的温度。这些将显示为 `printer_name_extruder_N`。
             "bed_temperature":
-              description: Temperatures of all available heated beds. These will be displayed as `printer_name_bed_N`.
+              description: 所有可用加热床的温度。这些将显示为 `printer_name_bed_N`。
             "chamber_temperature":
-              description: Temperatures of all available heated chambers. These will be displayed as `printer_name_chamber_N`.
+              description: 所有可用加热腔室的温度。这些将显示为 `printer_name_chamber_N`。
             "current_job":
-              description: Returns percentage done of current job in state, and current job information as attributes.
+              description: 在状态中返回当前任务的完成百分比，并将当前任务信息作为属性返回。
             "job_start":
-              description: Start timestamp of job start.
+              description: 任务开始的时间戳。
             "job_end":
-              description: Estimated job end timestamp.
+              description: 预计的任务结束时间戳。
 {% endconfiguration %}
 
-Example with multiple Repetier Servers:
+多个 Repetier 服务器的示例：
 
 ```yaml
 repetier:
@@ -79,7 +79,7 @@ repetier:
     port: 3344
 ```
 
-If the Repetier-Server host is equipped with a web camera it is possible to add this as well.
+如果 Repetier-Server 主机配备了网络摄像头，也可以将其添加进来。
 
 ```yaml
 camera:
@@ -89,12 +89,12 @@ camera:
     mjpeg_url: http://YOUR_REPETIER_HOST_IP:8080/?action=stream
 ```
 
-### Retrieve API-key
+### 获取 API 密钥
 
-To generate the needed API-key do the following:
+要生成所需的 API 密钥，请执行以下操作：
 
-- Go to your Repetier Server web-console
-- Push the settings icon (the gear icon)
-- Select User Profiles.
-- Create a new user, deselect all options and click Create User.
-- Edit the newly created user and take note of the API-key for this user, that's the one to use in the Home Assistant Settings
+- 进入 Repetier Server 网页控制台
+- 点击设置图标（齿轮图标）
+- 选择 User Profiles（用户配置文件）。
+- 创建一个新用户，取消勾选所有选项，然后点击 Create User（创建用户）。
+- 编辑新创建的用户，记下该用户的 API 密钥，这就是在 Home Assistant 设置中要使用的密钥。

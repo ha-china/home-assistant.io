@@ -1,7 +1,7 @@
 ---
-title: "Cycle through values: cycler"
+title: "循环取值：cycler"
 function_name: "cycler"
-description: "Creates an object that cycles through a list of values. Useful for alternating between values in a loop."
+description: "创建一个可在值列表之间循环的对象。适用于在循环中交替使用不同的值。"
 available_as:
   - function
 category: functional
@@ -13,9 +13,9 @@ related_functions:
   - joiner
 ---
 
-The `cycler` template function creates an object that cycles through a sequence of values. You initialize it with the values you want to cycle through, then call `.next()` each iteration to advance to the next value. The `.current` property holds the current value, and the `.reset()` method returns to the beginning.
+`cycler` 模板函数会创建一个对象，该对象可在一系列值之间循环。你先用想要循环的值初始化它，然后在每次迭代时调用 `.next()` 前进到下一个值。`.current` 属性保存当前值，`.reset()` 方法则回到开头。
 
-This can be handy when you need to alternate between values in a loop. For example, you could alternate between two labels, rotate through a set of icons, or cycle through status indicators. While less commonly used in typical Home Assistant templates, it can simplify patterns where you need repeating sequences.
+当你需要在循环中交替使用不同的值时，这会很方便。例如，你可以在两个标签之间交替、轮换一组图标，或在多个状态指示器之间循环。虽然在典型的 Home Assistant 模板中不太常用，但它可以简化需要重复序列的模式。
 
 {% include template_functions/usage.md %}
 
@@ -41,31 +41,31 @@ cycler(
 ) -> Cycler
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+以下参数可提供给此函数。
 
 {% function_parameters %}
 items:
   description: >
-    Two or more values to cycle through. The cycler advances to the next value each time `.next()` is called and wraps around when it reaches the end.
+    两个或更多用于循环的值。每次调用 `.next()` 时，cycler 会前进到下一个值，并在到达末尾后回绕到开头。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Needs at least two values. Calling it with one item or none raises an error.
-- `.current` peeks at the current value without advancing; `.next()` moves to the next one.
-- The cycler is tied to the template run. A fresh call to the template starts from the first value again.
+- 至少需要两个值。只传入一个值或不传入任何值都会引发错误。
+- `.current` 会查看当前值而不前进；`.next()` 则移动到下一个值。
+- cycler 与模板的运行绑定。再次调用模板时会重新从第一个值开始。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Alternate labels in a list
+### 在列表中交替标签
 
-Cycle through labels while iterating over items.
+在遍历项目时循环使用标签。
 
 {% example %}
 template: |

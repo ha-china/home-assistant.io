@@ -1,15 +1,15 @@
 ---
-title: "Carbon dioxide level changed"
+title: "二氧化碳浓度变化"
 trigger: air_quality.co2_changed
 domain: air_quality
-description: "Triggers when one or more carbon dioxide levels change."
+description: "当一个或多个二氧化碳浓度发生变化时触发。"
 related_triggers:
   - air_quality.co2_crossed_threshold
 ---
 
-The **Carbon dioxide level changed** trigger fires after the carbon dioxide (CO2) reading on one or more air quality sensors changes. Carbon dioxide builds up naturally in occupied rooms from breathing, cooking, and heating. A bedroom with the door closed overnight or a packed meeting room after lunch are classic spots where CO2 creeps up without anyone noticing. Rising CO2 is one of the clearest signs that a space needs fresh air.
+**二氧化碳浓度变化**（Carbon dioxide level changed）触发器在一个或多个空气质量传感器的二氧化碳（CO2）读数发生变化后触发。二氧化碳会在有人的房间中因呼吸、烹饪和取暖而自然积聚。夜间关着门的卧室或午餐后挤满人的会议室，都是 CO2 在无人察觉的情况下悄然升高的典型场所。CO2 升高是空间需要新鲜空气的最明显信号之一。
 
-Imagine your bedroom ventilation fan spinning up automatically in the middle of the night because CO2 climbed while you slept, so you wake up feeling refreshed instead of groggy. Use this trigger to automate ventilation, log indoor air quality trends, or remind household members to open a window when CO2 rises. Use the threshold type to filter which changes matter to your automation.
+想象一下，你的卧室通风扇在深夜自动启动，因为睡觉时 CO2 升高了，这样你醒来时神清气爽，而不是昏昏沉沉。使用此触发器可以实现通风自动化、记录室内空气质量趋势，或在 CO2 升高时提醒家人开窗。使用阈值类型可以筛选哪些变化对你的自动化有意义。
 
 {% include triggers/ui_header.md %}
 
@@ -19,14 +19,14 @@ Imagine your bedroom ventilation fan spinning up automatically in the middle of 
    areas="bedroom or office"
    unit_phrase_ui="a fixed level in ppm" %}
 
-### Options in the UI
+### 用户界面中的选项
 
 {% include triggers/threshold_changed_options_ui.md
    unit_phrase_ui="a fixed level in ppm" %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `air_quality.co2_changed`. A basic example looks like this:
+在 YAML 中，此触发器写作 `air_quality.co2_changed`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -40,34 +40,34 @@ trigger: |
         number: 1000
 {% endexample %}
 
-This fires whenever the bedroom CO2 sensor reading changes to a value above 1000 ppm. To fire on any change, use `type: any` and leave out `value`.
+只要卧室 CO2 传感器的读数变化为高于 1000 ppm 的值，就会触发。若要在任何变化时触发，请使用 `type: any` 并省略 `value`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% include triggers/threshold_changed_options_yaml.md
    unit_phrase_yaml="literal value in ppm" %}
 
 {% include triggers/targets.md entity_type="carbon dioxide sensor" example="sensor.living_room_co2" %}
 
-## Good to know
+## 须知
 
-- Indoor CO2 levels typically range from about 400 ppm (well-ventilated) to over 1,000 ppm (stuffy room). A threshold around 800 to 1,000 ppm works well for most ventilation automations.
-- The threshold type controls which changes fire the trigger. Use **Above** or **Below** to fire only when the new level is above or below a value, **In range** to fire only when it's inside a range, and **Outside range** to fire only when it's outside a range. Use **Any change** to fire on every change.
-- The threshold is in ppm. A sensor that reports CO2 in another unit never matches. If you use an entity as the threshold, it must also report ppm.
-- To react only when CO2 crosses a specific level in one direction, use [Carbon dioxide level crossed threshold](/triggers/air_quality.co2_crossed_threshold/) instead.
+- 室内 CO2 浓度通常在约 400 ppm（通风良好）到超过 1,000 ppm（闷热的房间）之间。对于大多数通风自动化，800 到 1,000 ppm 左右的阈值效果较好。
+- 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新浓度高于或低于某个值时触发，使用 **In range**（在范围内）仅在浓度位于某个范围内时触发，使用 **Outside range**（在范围外）仅在浓度位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
+- 阈值单位为 ppm。以其他单位报告 CO2 的传感器永远不会匹配。如果你使用实体（entity）作为阈值，它也必须以 ppm 为单位。
+- 若只想在 CO2 沿某个方向越过特定浓度时作出反应，请改用 [二氧化碳浓度越过阈值](/triggers/air_quality.co2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: ventilate when bedroom CO2 rises
+### 自动化：卧室 CO2 升高时通风
 
-Sleeping in a closed bedroom builds up CO2 overnight, leaving you groggy in the morning. This automation turns on the bedroom ventilation fan whenever the CO2 level changes to a value above 1000 ppm, keeping the air fresh so you wake up feeling rested.
+在关闭的卧室中睡觉会让 CO2 在夜间积聚，让你早晨昏昏沉沉。此自动化会在 CO2 浓度变化为高于 1000 ppm 的值时打开卧室通风扇，保持空气清新，让你醒来时精神饱满。
 
-- **Trigger**: Carbon dioxide level changed
-- **Target**: Bedroom CO2 sensor
-- **Threshold type**: Above 1000 ppm
-- **Action**: Turn on fan
+- **触发器**：二氧化碳浓度变化
+- **目标**：卧室 CO2 传感器
+- **阈值类型**：高于 1000 ppm
+- **动作**：打开风扇
 
 {% details "YAML example for CO2-based bedroom ventilation" %}
 

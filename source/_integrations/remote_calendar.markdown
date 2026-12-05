@@ -1,65 +1,65 @@
 ---
-description: Instructions on how to use remote calendars in Home Assistant.
+description: 在 Home Assistant 中使用远程日历的说明。
 ha_release: 2025.4
 ha_domain: remote_calendar
 ---
 
-The **Remote calendar** {% term integration %} allows you to read a calendar in Home Assistant for powering automations.
+**Remote calendar** {% term integration %} 集成允许您在 Home Assistant 中读取日历，以驱动自动化。
 
-## Known limitations
+## 已知限制
 
-The integration supports HTTP Basic Authentication but does not provide the ability to connect to a resource that requires other special headers.
+该集成支持 HTTP Basic Authentication，但无法连接到需要其他特殊标头的资源。
 
-## Installation instructions
+## 安装说明
 
 {% include integrations/config_flow.md %}
 
-Please provide the following information to the config flow.
+请在配置流程中提供以下信息。
 
 {% configuration_basic %}
 Calendar Name:
-    description: "A name for your calendar, you can choose a name you want.
-    Example: `Home Assistant Events`"
+    description: "日历的名称，您可以随意选择一个名称。
+    例如：`Home Assistant Events`"
 Calendar URL:
-    description: "The URL of the remote calendar. Example: `https://calendar.google.com/calendar/ical/p07n98go11onamd08d0kmq6jhs%40group.calendar.google.com/public/basic.ics`"
+    description: "远程日历的 URL。例如：`https://calendar.google.com/calendar/ical/p07n98go11onamd08d0kmq6jhs%40group.calendar.google.com/public/basic.ics`"
 Verify SSL certificate:
-  description: "Enable SSL certificate verification when connecting via HTTPS."
+  description: "通过 HTTPS 连接时启用 SSL 证书验证。"
 {% endconfiguration_basic %}
 
-If the calendar URL requires authentication, you will be prompted for a username and password in an additional setup step.
+如果日历 URL 需要身份验证，系统将在额外的设置步骤中提示您输入用户名和密码。
 
 {% configuration_basic %}
 Username:
-    description: "The username for HTTP Basic Authentication."
+    description: "用于 HTTP Basic Authentication 的用户名。"
 Password:
-    description: "The password for HTTP Basic Authentication."
+    description: "用于 HTTP Basic Authentication 的密码。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-At the start of the integration, we fetch data from the remote. If the update fails, the integration tries again to fetch the data. After that, the update interval of the calendar is set to every 24 hours.
+在集成启动时，我们会从远程获取数据。如果更新失败，集成会再次尝试获取数据。之后，日历的更新间隔设置为每 24 小时一次。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
-## Supported functionality
+## 支持的功能
 
-The integration only supports reading a calendar. A calendar entity has a state and attributes that represent the next upcoming event (only). All the events of the calendar can be displayed in the Calendar dashboard.
+该集成仅支持读取日历。日历实体（entity）具有表示下一个即将发生的事件（仅限一个）的状态和属性。日历的所有事件都可以显示在日历仪表盘（dashboard）中。
 
-### Canceled events
+### 已取消的事件
 
-A calendar can keep a canceled event instead of deleting it. Home Assistant leaves it out: it doesn't appear in the calendar, doesn't change the state of the calendar entity, and doesn't trigger [calendar automations](/integrations/calendar/#automation).
+日历可以保留已取消的事件而不是将其删除。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/integrations/calendar/#automation)。
 
-## Calendar Event Automations
+## 日历事件自动化
 
-Individual Calendar *Events* are what powers automations such as:
+单个日历*事件*可以驱动如下自动化：
 
-- Notify me *12 hours before* the *start* of the event named *Garbage collection*.
+- 在名为*垃圾回收*的事件*开始**前 12 小时*通知我。
 
-See [Calendar Automations](/integrations/calendar#automation) for an overview, and read more about [Calendar Trigger Variables](/docs/automation/trigger-data/#calendar-triggers) for the available information you can use in a condition or action such as the event `summary`, `description`, `location` and more.
+请参阅[日历自动化](/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

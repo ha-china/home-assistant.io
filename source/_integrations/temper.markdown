@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate TEMPer sensors into Home Assistant.
+description: 将 TEMPer 传感器集成到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: temper
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-This **TEMPer** {% term integration %} allows you to get the current temperature from a TEMPer device.
+这个 **TEMPer** {% term integration %} 允许您从 TEMPer 设备获取当前温度。
 
-## Configuration
+## 配置
 
-To use your TEMPer {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 TEMPer {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,29 +22,29 @@ sensor:
 
 {% configuration %}
 offset:
-  description: The offset to fix reported vales.
+  description: 用于修正报告值的偏移量。
   required: false
   type: integer
   default: o
 scale:
-  description: The scale for the sensor.
+  description: 传感器的比例系数。
   required: false
   type: integer
   default: 1
 name:
-  description: The name to use when displaying this sensor.
+  description: 显示此传感器时使用的名称。
   required: false
   type: string
   default: Unnamed Device
 {% endconfiguration %}
 
-Since some of these sensors consistently show higher temperatures the scale and offset values can be used to fine-tune your sensor.
-The calculation follows the formula `scale * sensor value + offset`.
+由于其中一些传感器显示的温度持续偏高，可以使用 scale 和 offset 的值来微调您的传感器。
+计算遵循公式 `scale * sensor value + offset`。
 
-The TEMPer sensors can only be accessed as root by default. To fix the USB permissions on your system create the file `/etc/udev/rules.d/99-tempsensor.rules` and add the following line to it:
+默认情况下，TEMPer 传感器只能以 root 身份访问。要在您的系统上修复 USB 权限，请创建文件 `/etc/udev/rules.d/99-tempsensor.rules` 并将以下行添加到其中：
 
 ```text
 SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="7401", MODE="666"
 ```
 
-After that re-plug the device and restart Home Assistant.
+之后重新插拔设备并重启 Home Assistant。

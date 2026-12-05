@@ -1,43 +1,43 @@
 ---
-title: "Curtain opened"
+title: "窗帘已打开"
 trigger: cover.curtain_opened
 domain: cover
-description: "Triggers when one or more curtains open."
+description: "当一扇或多扇窗帘打开时触发。"
 related_triggers:
   - cover.curtain_closed
 ---
 
-The **Curtain opened** trigger fires when a targeted curtain changes to open. Use it when you want Home Assistant to react as soon as a curtain opens.
+当目标窗帘变为打开状态时，**窗帘已打开**触发器（trigger）会被触发。当你希望 Home Assistant 在窗帘一打开就立即做出反应时，可以使用它。
 
-This trigger is useful for lighting, notifications, and routines that should run as soon as a curtain opens.
+此触发器适用于照明、通知，以及需要在窗帘打开后立即运行的日常任务。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化（automation）中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Curtain opened**.
-5. Select what you want to monitor. Under **By target** (see [Targets](#targets)), pick the area your curtain is in, like your living room or bedroom. You can also select a floor, a device, a specific entity, or a label.
-6. Under **Trigger when** (see [Behavior](#behavior-with-multiple-targets)), pick **Each**, **First**, or **All**.
-7. Under **For at least**, enter how long the curtain must stay open before the trigger fires. Leave it at zero to fire right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个已有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **当...时** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **窗帘已打开**。
+5. 选择你要监控的对象。在 **按目标** 下（参见[目标](#targets)），选择窗帘所在的区域（area），例如客厅或卧室。你也可以选择楼层、设备、特定实体（entity）或标签（label）。
+6. 在 **触发条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **每个**、**第一个** 或 **全部**。
+7. 在 **至少持续** 下，输入窗帘必须保持打开多长时间后触发器才会触发。保持为零则立即触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
-  description: When multiple curtains are targeted, controls when the trigger fires. Pick **Each** to fire every time any targeted curtain opens, **First** to fire only when the first targeted curtain opens, or **All** to fire only after every targeted curtain is open. The default is **Each**.
+  description: 当目标为多扇窗帘时，控制触发器何时触发。选择 **每个** 表示任意一扇目标窗帘打开时都会触发，**第一个** 表示仅在第一扇目标窗帘打开时触发，**全部** 表示仅在所有目标窗帘都打开后触发。默认值为 **每个**。
   required: false
 For at least:
-  description: How long the curtain must stay open before the trigger fires. The default is `0` (fires immediately).
+  description: 窗帘必须保持打开多长时间后触发器才会触发。默认值为 `0`（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `cover.curtain_opened`. A basic example looks like this:
+在 YAML 中，此触发器写作 `cover.curtain_opened`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -46,22 +46,22 @@ trigger: |
     entity_id: cover.living_room_curtain
 {% endexample %}
 
-This fires when `cover.living_room_curtain` changes to open.
+当 `cover.living_room_curtain` 变为打开状态时，此触发器会被触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple curtains are targeted, controls when the trigger fires.
-    Accepts `each`, `first`, or `all`.
+    当目标为多扇窗帘时，控制触发器何时触发。
+    接受 `each`、`first` 或 `all`。
   required: false
   type: string
   default: each
 for:
   description: >
-    How long the curtain must stay open before the trigger fires.
-    Accepts a duration like `00:00:10` for 10 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    窗帘必须保持打开多长时间后触发器才会触发。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,26 +71,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- Use a cover entity with the curtain device class.
-- If a curtain comes back from **Unavailable** or **Unknown**, that recovery does not count as the opening.
-- The **For at least** option fires the automation only if the curtain stays open for the entire time you set.
+- 使用窗帘设备类（device class）的卷帘（cover）实体。
+- 如果窗帘从 **不可用** 或 **未知** 状态恢复，该恢复不算作打开。
+- **至少持续** 选项只有在窗帘在你设置的整个时间段内保持打开时，才会触发自动化。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: turn off the nearby light when the curtain opens after sunrise
+### 自动化：日出后窗帘打开时关闭附近的灯
 
-When daylight is enough for the room, this automation turns off a nearby light as soon as the curtain opens.
+当房间内的日光足够时，此自动化会在窗帘打开后立即关闭附近的灯。
 
-- **Trigger**: Curtain opened
-  - **Target**: Living room curtain
-- **Action**: Turn off light
-  - **Target**: Living room lamp
+- **触发器**：窗帘已打开
+  - **目标**：客厅窗帘
+- **动作**：关闭灯
+  - **目标**：客厅灯
 
-{% details "YAML example for turning off the nearby light when the curtain opens" %}
+{% details "窗帘打开时关闭附近灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,17 +110,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify you if the curtain opens while you are away
+### 自动化：你不在家时窗帘打开则通知你
 
-If the curtain changes while nobody is home, this automation sends a notification so you can check whether it was expected.
+如果家中无人时窗帘状态发生变化，此自动化会发送通知，以便你确认这是否在预期之内。
 
-- **Trigger**: Curtain opened
-  - **Target**: Living room curtain
-  - **For at least**: 00:00:10
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：窗帘已打开
+  - **目标**：客厅窗帘
+  - **至少持续**：00:00:10
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a notification when the curtain opens" %}
+{% details "窗帘打开时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

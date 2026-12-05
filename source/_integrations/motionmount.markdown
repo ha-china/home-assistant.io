@@ -1,98 +1,98 @@
 ---
-description: Instructions on how to integrate Vogel's MotionMount into Home Assistant.
+description: 将 Vogel's MotionMount 集成到 Home Assistant 的说明。
 ha_release: 2024.1
 ha_domain: motionmount
 ---
 
-The **Vogel's MotionMount** {% term integration %} allows you to control the position of your [TVM 7675 Pro](https://www.vogels.com/p/tvm-7675-pro-motorized-tv-wall-mount-black) SIGNATURE MotionMount from Vogel's.
+**Vogel's MotionMount** {% term integration %} 允许您控制来自 Vogel's 的 [TVM 7675 Pro](https://www.vogels.com/p/tvm-7675-pro-motorized-tv-wall-mount-black) SIGNATURE MotionMount 的位置。
 
-This integration uses the Ethernet (IP) connection of your MotionMount. It's not possible to connect using the RS-232 connection.
+此集成使用您的 MotionMount 的以太网（IP）连接。无法通过 RS-232 连接进行连接。
 
-It provides information about the current position of the mount and allows setting a new position.
+它提供有关支架当前位置的信息，并允许设置新位置。
 
-A use case would be to position the TV based on whether anyone is actively watching. The MotionMount provides an HDMI connection to monitor whether the TV is turned on and in response move it to a preset position or the last known position. However, if you also use the TV for background music, you probably don't want the MotionMount to extend. By using a presence sensor to check whether anyone is actually in front of the TV, you can ensure the MotionMount only extends when the TV is actively being watched.
+一个用例是根据是否有人在积极观看来调整电视的位置。MotionMount 提供一个 HDMI 连接来监测电视是否已打开，并据此将其移动到预设位置或上次已知位置。然而，如果您还使用电视播放背景音乐，您可能不希望 MotionMount 伸出。通过使用人体存在传感器检查是否真的有人在电视前，您可以确保 MotionMount 仅在电视被积极观看时才伸出。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: Hostname or IP address of the device, for example:`192.168.1.2`.
+  description: 设备的主机名或 IP 地址，例如：`192.168.1.2`。
 Port:
-  description: The TCP port of the device. Defaults to 23. Only change this when you're absolutely certain that it shouldn't be 23.
+  description: 设备的 TCP 端口。默认为 23。只有在您完全确定它不应该是 23 时才更改此设置。
 PIN:
-  description: The user level pincode, if configured on the device.
+  description: 用户级别的 PIN 码（如果已在设备上配置）。
 {% endconfiguration_basic %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Data updates
+## 数据更新
 
-The MotionMount pushes new data to the integration.
-The only exception is the presets. Changes to the presets are {% term polling polled %}, by default every 60 seconds.
+MotionMount 会将新数据推送到集成。
+唯一的例外是预设。对预设的更改通过 {% term polling polled %} 获取，默认每 60 秒一次。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide the ability to configure the MotionMount.
-All settings, including configuring presets, should be done via the MotionMount app.
+此集成不提供配置 MotionMount 的功能。
+所有设置（包括配置预设）都应通过 MotionMount 应用程序完成。
 
-Only IP connections are supported. Connection via RS-232 or Bluetooth Low Energy is not supported.
+仅支持 IP 连接。不支持通过 RS-232 或低功耗蓝牙（Bluetooth Low Energy）进行连接。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported:
+支持以下设备：
 
-- TVM 7675 Pro (SIGNATURE MotionMount with Pro extension)
+- TVM 7675 Pro（带 Pro 扩展的 SIGNATURE MotionMount）
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are *not* supported:
+*不*支持以下设备：
 
-- TVM 7675 (SIGNATURE MotionMount without Pro extension)
-- TVM 7355 (NEXT MotionMount)
+- TVM 7675（不带 Pro 扩展的 SIGNATURE MotionMount）
+- TVM 7355（NEXT MotionMount）
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-#### Sensors
+#### 传感器
 
-- **Moving**
-  - **Description**: Indicates whether the MotionMount is moving.
+- **Moving（移动中）**
+  - **描述**：指示 MotionMount 是否正在移动。
 
-- **Error Status**
-  - **Description**: The error status of the MotionMount.
-    - None: There is no error.
-    - Motor: There is a problem communicating with the motor.
-    - HDMI CEC: There is a problem communicating with the TV. Check the HDMI cable.
-    - Obstruction: The MotionMount detected an obstacle and stopped moving.
-    - TV Width Constraint: The MotionMount detected that the TV moved too close to the wall and stopped moving.
-    - Internal: There is an internal error. Refer to the MotionMount app for support.
+- **Error Status（错误状态）**
+  - **描述**：MotionMount 的错误状态。
+    - None（无）：没有错误。
+    - Motor（电机）：与电机通信出现问题。
+    - HDMI CEC：与电视通信出现问题。请检查 HDMI 线缆。
+    - Obstruction（障碍物）：MotionMount 检测到障碍物并停止移动。
+    - TV Width Constraint（电视宽度限制）：MotionMount 检测到电视移动得离墙壁太近并停止移动。
+    - Internal（内部）：存在内部错误。请参考 MotionMount 应用程序获取支持。
 
-#### Numbers
+#### 数字（Number）
 
-- **Extension**
-  - **Description**: The current extension of the MotionMount from the wall.
+- **Extension（伸出量）**
+  - **描述**：MotionMount 当前距离墙壁的伸出量。
 
-- **Turn**
-  - **Description**: The current rotation of the MotionMount.
+- **Turn（旋转）**
+  - **描述**：MotionMount 当前的旋转角度。
 
-#### Selects
+#### 选择（Select）
 
-- **Presets**
-  - **Description**: If the MotionMount is at a preset location, this shows the corresponding preset.
-        Any preset can be selected to move the MotionMount to this preset position.
+- **Presets（预设）**
+  - **描述**：如果 MotionMount 位于某个预设位置，则显示相应的预设。
+        可以选择任意预设，将 MotionMount 移动到该预设位置。
 
-## Troubleshooting
+## 故障排除
 
-### Can't connect to device
+### 无法连接到设备
 
-1. Make sure the device is powered on.
-2. Make sure the device is connected to the same network as Home Assistant.
-3. Make sure the IP address of the MotionMount is configured correctly.
-    - In case of doubt, perform a network reset by holding the reset button for approx. 5 seconds.
-      - **Result**: The LED will start to blink slowly. This indicates that the network configuration is being reset to use DHCP.
-      - **Important**: Don't hold the reset button for too long (approx. 10 s). Holding the button for 10 s or longer starts a factory reset. A factory reset is indicated by the LED blinking fast.
+1. 确保设备已通电。
+2. 确保设备与 Home Assistant 连接到同一网络。
+3. 确保 MotionMount 的 IP 地址配置正确。
+    - 如有疑问，请按住重置按钮约 5 秒钟以执行网络重置。
+      - **结果**：LED 将开始缓慢闪烁。这表明网络配置正在重置为使用 DHCP。
+      - **重要**：不要按住重置按钮太久（约 10 秒）。按住按钮 10 秒或更长时间将启动恢复出厂设置。恢复出厂设置时 LED 会快速闪烁。

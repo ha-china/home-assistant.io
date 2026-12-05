@@ -1,41 +1,41 @@
 ---
-title: "Zone occupancy is not detected"
+title: "地理区域（zone）未检测到有人占用"
 condition: zone.occupancy_is_not_detected
 domain: zone
-description: "Tests if one or more zones are unoccupied."
+description: "测试一个或多个地理区域是否无人。"
 related_conditions:
   - zone.occupancy_is_detected
   - zone.not_in_zone
 ---
 
-The **Zone occupancy is not detected** condition passes when the selected zone is empty. Use it to make an automation continue only if no person is in a zone.
+当所选地理区域为空时，**地理区域（zone）未检测到有人占用**条件通过。使用它可以让自动化仅在没有人在某个地理区域内时继续执行。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Zone occupancy is not detected**.
-5. Under **Zone**, select the zone to check.
-6. Under **For at least**, you can set how long the zone must have been empty before the condition passes. Leave it at zero for the condition to pass immediately.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 在搜索框中搜索并选择 **地理区域（zone）未检测到有人占用**。
+5. 在 **地理区域** 下，选择要检查的地理区域。
+6. 在 **至少持续** 下，你可以设置该地理区域必须已空置多长时间条件才通过。保持为零则条件立即通过。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
 For at least:
-  description: How long the zone must have been empty before the condition passes. The default is zero, which passes immediately.
+  description: 该地理区域必须已空置多长时间条件才通过。默认为零，即立即通过。
   required: false
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `zone.occupancy_is_not_detected`. A basic example looks like this:
+在 YAML 中，此条件写作 `zone.occupancy_is_not_detected`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -44,44 +44,44 @@ condition: |
     zone: zone.home
 {% endexample %}
 
-This passes when `zone.home` is empty.
+当 `zone.home` 为空时通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The zone to monitor.
+  description: 要监控的地理区域。
   required: true
   type: string
 for:
-  description: How long the zone must have been empty before the condition passes. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes, and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+  description: 该地理区域必须已空置多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A zone is empty when its state is `0`.
-- If the zone state is `unknown` or `unavailable`, the condition does not pass.
-- To check the opposite state, use [Zone occupancy is detected](/conditions/zone.occupancy_is_detected/).
+- 当地理区域的状态为 `0` 时，该区域为空。
+- 如果地理区域状态为 `unknown` 或 `unavailable`，条件不通过。
+- 要检查相反的状态，请使用[地理区域（zone）检测到有人占用](/conditions/zone.occupancy_is_detected/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: run the vacuum only when home is empty
+### 自动化：仅当家中无人时运行扫地机器人
 
-At 10:00, this automation starts the robot vacuum if the home zone is empty.
+在 10:00，如果家庭地理区域为空，此自动化启动机器人吸尘器。
 
-- **Trigger**: Time
-  - **At time**: `10:00`
-- **Condition**: Zone occupancy is not detected
-  - **Zone**: Home (`zone.home`)
-- **Action**: Start vacuum cleaner
-  - **Target**: Downstairs vacuum (`vacuum.downstairs`)
+- **触发器**：时间
+  - **时间**：`10:00`
+- **条件**：地理区域（zone）未检测到有人占用
+  - **地理区域**：Home（`zone.home`）
+- **动作**：启动吸尘器
+  - **目标**：楼下吸尘器（`vacuum.downstairs`）
 
-{% details "YAML example for running the vacuum only when home is empty" %}
+{% details "仅当家中无人时运行吸尘器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -101,17 +101,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the porch light if home is empty after sunrise
+### 自动化：日出后如果家中无人则关闭门廊灯
 
-At sunrise, this automation turns off the porch light if the home zone is empty.
+在日出时，如果家庭地理区域为空，此自动化关闭门廊灯。
 
-- **Trigger**: Sunrise
-- **Condition**: Zone occupancy is not detected
-  - **Zone**: Home (`zone.home`)
-- **Action**: Turn off light
-  - **Target**: Porch light (`light.porch`)
+- **触发器**：日出
+- **条件**：地理区域（zone）未检测到有人占用
+  - **地理区域**：Home（`zone.home`）
+- **动作**：关闭灯
+  - **目标**：门廊灯（`light.porch`）
 
-{% details "YAML example for turning off the porch light if home is empty" %}
+{% details "日出后如果家中无人则关闭门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |

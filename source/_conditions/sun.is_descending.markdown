@@ -1,59 +1,59 @@
 ---
-title: "Sun is descending"
+title: "太阳正在下沉"
 condition: sun.is_descending
 domain: sun
-description: "Tests if the sun is descending."
+description: "测试太阳是否正在下沉。"
 related_conditions:
   - sun.is_ascending
   - sun.is_set
   - sun.is_evening_twilight
 ---
 
-The **Sun is descending** condition passes while the sun is sinking. This happens during the half of the day between solar noon and solar midnight when the sun's elevation is decreasing. Home Assistant works this out from your [home location](/docs/configuration/basic/).
+**太阳正在下沉**条件在太阳下沉期间通过。这发生在太阳正午到太阳午夜之间的半天，此时太阳的高度角正在降低。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一点。
 
-Use it to tell afternoon and evening apart from the morning without picking a clock time. For example, run a routine only while the sun is on its way down, regardless of the season.
+使用它可以在不指定具体时间的情况下区分下午、傍晚与上午。例如，只在太阳下沉时运行某个例程，而与季节无关。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. From the search box, search for and select **Sun is descending**.
-5. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**And if**部分，选择**添加条件**。
+4. 在搜索框中搜索并选择**太阳正在下沉**。
+5. 选择**保存**。
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `sun.is_descending`. It has no options:
+在 YAML 中，此条件写作 `sun.is_descending`。它没有选项：
 
 {% example %}
 condition: |
   condition: sun.is_descending
 {% endexample %}
 
-This passes while the sun is sinking toward solar midnight.
+在太阳向太阳午夜下沉期间，此条件通过。
 
-## Good to know
+## 了解更多
 
-- This condition does not use a target. It checks the sun at your configured home location.
-- Descending covers the whole sinking half of the day, from solar noon down to solar midnight, including the hours after sunset. It is not limited to daylight. Combine it with [Sun is up](/conditions/sun.is_up/) if you only want the descending daytime hours.
-- For the opposite half of the day, use [Sun is ascending](/conditions/sun.is_ascending/).
+- 此条件不使用目标。它检查您配置的家庭位置的太阳状态。
+- 下沉涵盖一天中整个下沉的半段，从太阳正午到太阳午夜，包括日落后的时间。它不限于白天。如果您只想要下沉的白天时段，请与[太阳已升起](/conditions/sun.is_up/)结合使用。
+- 对于一天中相反的半段，请使用[太阳正在升起](/conditions/sun.is_ascending/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: lower the awning only in the afternoon
+### 自动化：仅在下午放下遮阳篷
 
-When the patio gets hot, lower the awning, but only while the sun is descending, so it reacts to the afternoon sun rather than a warm morning.
+当露台变热时放下遮阳篷，但仅在太阳下沉时执行，这样它响应的是下午的阳光而不是温暖的上午。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Patio temperature
-  - **Above**: `28`
-- **Condition**: Sun is descending
-- **Action**: Close cover
-  - **Target**: Patio awning
+- **触发器**：数值状态越过阈值
+  - **实体**：露台温度
+  - **高于**：`28`
+- **条件**：太阳正在下沉
+- **动作**：关闭遮罩
+  - **目标**：露台遮阳篷
 
 {% details "YAML example for afternoon-only awning" %}
 

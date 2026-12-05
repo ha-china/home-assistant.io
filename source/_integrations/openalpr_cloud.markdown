@@ -1,22 +1,20 @@
 ---
-description: Instructions on how to integrate licences plates with OpenALPR cloud into Home Assistant.
+description: 如何将 OpenALPR 云端的车牌识别集成到 Home Assistant 的说明。
 ha_release: 0.36
 ha_domain: openalpr_cloud
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The [OpenALPR](https://www.openalpr.com/) {% term integration %} for Home Assistant allows you
-to process license plates from a camera. This allows you to open a garage door
-or trigger any other [automation](/integrations/automation/) based on a license plate.
+Home Assistant 的 [OpenALPR](https://www.openalpr.com/) {% term integration %} 允许您处理摄像头拍摄的车牌。这使您可以根据车牌打开车库门或触发任何其他[自动化](/integrations/automation/)。
 
-For using the result inside an automation rule,
-take a look at the [integration](/integrations/image_processing/) page.
+要在自动化规则中使用识别结果，
+请查看[集成](/integrations/image_processing/)页面。
 
-### Configuration
+### 配置
 
-To enable the OPENALPR {% term integration %}, add it to your {% term "`configuration.yaml`" %} file.
+要启用 OPENALPR {% term integration %}，请将其添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,29 +29,29 @@ image_processing:
 
 {% configuration %}
 region:
-  description: Country or region. List of supported [values](https://github.com/openalpr/openalpr/tree/master/runtime_data/config).
+  description: 国家或地区。支持的[取值](https://github.com/openalpr/openalpr/tree/master/runtime_data/config)列表。
   required: true
   type: string
 api_key:
-  description: You need an API key from [OpenALPR Cloud](https://cloud.openalpr.com/).
+  description: 您需要来自 [OpenALPR Cloud](https://cloud.openalpr.com/) 的 API 密钥。
   required: true
   type: string
 confidence:
-  description: The minimum of confidence in percent to process with Home Assistant.
+  description: 交给 Home Assistant 处理所需的最低置信度百分比。
   required: false
   type: integer
   default: 80
 source:
-  description: List of image sources.
+  description: 图像来源列表。
   required: true
   type: list
   keys:
     entity_id:
-      description: A camera entity id to get picture from.
+      description: 用于获取图片的摄像头实体 ID。
       required: true
       type: string
     name:
-      description: This parameter allows you to override the name of your OpenALPR entity.
+      description: 此参数允许您覆盖 OpenALPR 实体的名称。
       required: false
       type: string
 {% endconfiguration %}

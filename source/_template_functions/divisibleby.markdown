@@ -1,7 +1,7 @@
 ---
-title: "Test if divisible by: divisibleby"
+title: "测试是否能被整除：divisibleby"
 function_name: "divisibleby"
-description: "Tests whether a number is divisible by another number."
+description: "测试一个数字是否能被另一个数字整除。"
 available_as:
   - test
 category: math
@@ -15,9 +15,9 @@ related_functions:
   - float
 ---
 
-The `divisibleby` test checks whether a number is evenly divisible by another number (the remainder is zero). It returns `true` if the division has no remainder and `false` otherwise. Use `value is divisibleby(num)` to perform the check.
+`divisibleby` 测试检查一个数字是否能被另一个数字整除（余数为零）。如果除法没有余数，则返回 `true`，否则返回 `false`。使用 `value is divisibleby(num)` 执行检查。
 
-This is useful for creating patterns in loops, such as applying different formatting to every third or fifth item. It can also be used with [`select`](/template-functions/select/) and [`reject`](/template-functions/reject/) to filter lists of numbers based on divisibility.
+这可用于在循环中创建模式，例如对每第三个或第五个项目应用不同的格式。它也可以与 [`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 一起使用，根据整除性过滤数字列表。
 
 {% include template_functions/usage.md %}
 
@@ -39,35 +39,35 @@ divisibleby(
 ) -> bool
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this test.
+以下参数可提供给此测试。
 
 {% function_parameters %}
 value:
   description: >
-    The number to test.
+    要测试的数字。
   required: true
   type: integer
 num:
   description: >
-    The divisor. The test checks if `value` divided by `num` has zero remainder.
+    除数。此测试检查 `value` 除以 `num` 的余数是否为零。
   required: true
   type: integer
 {% endfunction_parameters %}
 
-## Good to know
+## 须知
 
-- Both inputs must be integers. Floats raise an error unless converted with [`int`](/template-functions/int/) first.
-- Dividing by zero raises an error.
+- 两个输入都必须是整数。浮点数会引发错误，除非先用 [`int`](/template-functions/int/) 转换。
+- 除以零会引发错误。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check various values
+### 检查各种值
 
-Test whether numbers are divisible by a given divisor.
+测试数字是否能被给定除数整除。
 
 {% example %}
 template: |
@@ -81,9 +81,9 @@ output: |
   true
 {% endexample %}
 
-### Filter multiples from a list
+### 从列表中筛选倍数
 
-Use [`select`](/template-functions/select/) to find all numbers in a list that are multiples of a given number.
+使用 [`select`](/template-functions/select/) 找出列表中所有为给定数字倍数的数字。
 
 {% example %}
 template: '{{ range(1, 21) | select("divisibleby", 4) | list }}'
@@ -91,9 +91,9 @@ type: list
 output: "[4, 8, 12, 16, 20]"
 {% endexample %}
 
-### Apply alternating row styles in a loop
+### 在循环中应用交替行样式
 
-Use `divisibleby` to create a pattern every N iterations in a loop.
+使用 `divisibleby` 在循环中每 N 次迭代创建一个模式。
 
 {% example %}
 template: |

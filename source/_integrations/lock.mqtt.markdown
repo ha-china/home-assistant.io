@@ -1,24 +1,24 @@
 ---
-title: "MQTT Lock"
-description: "Instructions on how to integrate MQTT locks into Home Assistant."
+title: "MQTT 锁"
+description: "如何将 MQTT 锁集成到 Home Assistant 的说明。"
 ha_release: 0.15
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT Lock** {% term integration %} lets you control your MQTT enabled locks.
+**MQTT 锁**{% term integration %}集成让您可以控制支持 MQTT 的锁。
 
-## Configuration
+## 配置
 
-In an ideal scenario, the MQTT device will have a `state_topic` to publish state changes. If these messages are published with a `RETAIN` flag, the MQTT lock will receive an instant state update after subscription and will start with correct state. Otherwise, the initial state of the lock will be `false` / unlocked.
+在理想情况下，MQTT 设备会有一个 `state_topic` 用于发布状态变化。如果这些消息带有 `RETAIN` 标志发布，MQTT 锁将在订阅后立即收到状态更新，并以正确的状态启动。否则，锁的初始状态将为 `false` / 未上锁。
 
-When a `state_topic` is not available, the lock will work in optimistic mode. In this mode, the lock will immediately change state after every command. Otherwise, the lock will wait for state confirmation from the device (message from `state_topic`).
+当 `state_topic` 不可用时，锁将以乐观模式工作。在此模式下，锁会在每条命令后立即改变状态。否则，锁将等待来自设备的状态确认（来自 `state_topic` 的消息）。
 
-Optimistic mode can be forced, even if state topic is available. Try to enable it, if experiencing incorrect lock operation.
+即使状态主题可用，也可以强制启用乐观模式。如果遇到锁操作不正确的情况，请尝试启用它。
 
-It's mandatory for locks to support `lock` and `unlock`. A lock may optionally support `open`, (e.g. to open the bolt in addition to the latch), in this case, `payload_open` is required in the configuration. If the lock is in optimistic mode, it will change states to `unlocked` when handling the `open` command.
+锁必须支持 `lock` 和 `unlock`。锁可以选择支持 `open`（例如，除了锁舌之外还可以打开门闩），在这种情况下，配置中需要 `payload_open`。如果锁处于乐观模式，在处理 `open` 命令时会将状态更改为 `unlocked`。
 
-An MQTT lock can also report the intermediate states `unlocking`, `locking` or `jammed` if the motor reports a jammed state.
+如果电机报告卡住状态，MQTT 锁还可以报告中间状态 `unlocking`、`locking` 或 `jammed`。
 
 {% include integrations/mqtt_config_methods.md item="lock" platform="lock" subentry=true %}
 
@@ -31,221 +31,221 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。不得与 `availability` 一起使用。
   required: false
   type: string
 code_format:
-  description: A regular expression to validate a supplied code when it is set during the action to `open`, `lock` or `unlock` the MQTT lock.
+  description: 一个正则表达式，用于在执行 `open`、`lock` 或 `unlock` MQTT 锁的动作时验证所提供的代码。
   required: false
   type: string
 command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `command_topic`. The lock command template accepts the parameters `value` and `code`. The `value` parameter will contain the configured value for either `payload_open`, `payload_lock` or `payload_unlock`. The `code` parameter is set during the action to `open`, `lock` or `unlock` the MQTT lock and will be set `None` if no code was passed.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的载荷。锁命令模板接受 `value` 和 `code` 参数。`value` 参数将包含 `payload_open`、`payload_lock` 或 `payload_unlock` 的配置值。`code` 参数在执行 `open`、`lock` 或 `unlock` MQTT 锁的动作时设置，如果没有传递代码，则将设置为 `None`。
   required: false
   type: template
 command_topic:
-  description: The MQTT topic to publish commands to change the lock state.
+  description: 用于发布更改锁状态命令的 MQTT 主题。
   required: true
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `lock.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`lock.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的载荷的编码。设置为 `""` 可禁用对传入载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 group:
-  description: A list of unique IDs of the member lock entities. Set this if the lock entity represents a lock group.
+  description: 成员锁实体的唯一 ID 列表。如果锁实体代表一个锁组，则设置此项。
   required: false
   type: list 
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: 实体的[图标](/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制 Home Assistant 发送的排队或保留消息在代理上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 name:
-  description: The name of the lock. Can be set to `null` if only the device name is relevant.
+  description: 锁的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT Lock
 optimistic:
-  description: Flag that defines if lock works in optimistic mode.
+  description: 定义锁是否以乐观模式工作的标志。
   required: false
   type: boolean
   default: "`true` if no `state_topic` defined, else `false`."
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的载荷。
   required: false
   type: string
   default: online
 payload_lock:
-  description: The payload sent to the lock to lock it.
+  description: 发送给锁以将其上锁的载荷。
   required: false
   type: string
   default: LOCK
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的载荷。
   required: false
   type: string
   default: offline
 payload_unlock:
-  description: The payload sent to the lock to unlock it.
+  description: 发送给锁以将其解锁的载荷。
   required: false
   type: string
   default: UNLOCK
 payload_open:
-  description: The payload sent to the lock to open it.
+  description: 发送给锁以将其打开的载荷。
   required: false
   type: string
 payload_reset:
-  description: A special payload that resets the state to `unknown` when received on the `state_topic`.
+  description: 一个特殊的载荷，当在 `state_topic` 上收到时，会将状态重置为 `unknown`。
   required: false
   type: string
   default: '"None"'
 platform:
-  description: Must be `lock`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `lock`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: If the published message should have the retain flag on or not.
+  description: 发布的消息是否应带有保留标志。
   required: false
   type: boolean
   default: false
 state_jammed:
-  description: The payload sent to `state_topic` by the lock when it's jammed.
+  description: 锁卡住时发送到 `state_topic` 的载荷。
   required: false
   type: string
   default: JAMMED
 state_locked:
-  description: The payload sent to `state_topic` by the lock when it's locked.
+  description: 锁已上锁时发送到 `state_topic` 的载荷。
   required: false
   type: string
   default: LOCKED
 state_locking:
-  description: The payload sent to `state_topic` by the lock when it's locking.
+  description: 锁正在上锁时发送到 `state_topic` 的载荷。
   required: false
   type: string
   default: LOCKING
 state_topic:
-  description: The MQTT topic subscribed to receive state updates. It accepts states configured with `state_jammed`, `state_locked`, `state_unlocked`, `state_locking` or `state_unlocking`. A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: 用于接收状态更新的 MQTT 订阅主题。它接受使用 `state_jammed`、`state_locked`、`state_unlocked`、`state_locking` 或 `state_unlocking` 配置的状态。"None" 载荷会将状态重置为 `unknown`。空载荷将被忽略。
   required: false
   type: string
 state_unlocked:
-  description: The payload sent to `state_topic` by the lock when it's unlocked.
+  description: 锁已解锁时发送到 `state_topic` 的载荷。
   required: false
   type: string
   default: UNLOCKED
 state_unlocking:
-  description: The payload sent to `state_topic` by the lock when it's unlocking.
+  description: 锁正在解锁时发送到 `state_topic` 的载荷。
   required: false
   type: string
   default: UNLOCKING
 unique_id:
-   description: An ID that uniquely identifies this lock. If two locks have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+   description: 唯一标识此锁的 ID。如果两个锁具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时必需。
    required: false
    type: string
 value_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to extract a state value from the payload.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从载荷中提取状态值。
   required: false
   type: template
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，在您手动在其设置中将其设为可见之前，不会显示在仪表盘上。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
 {% important %}
-Make sure that your topics match exactly. `some-topic/` and `some-topic` are different topics.
+请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
 {% endimportant %}
 
-## Examples
+## 示例
 
-In this section you will find some real-life examples of how to use this lock.
+在本节中，您将找到一些如何使用此锁的实际示例。
 
-### Full configuration
+### 完整配置
 
-The example below shows a full configuration for an MQTT lock.
+下面的示例展示了 MQTT 锁的完整配置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -268,10 +268,9 @@ mqtt:
       retain: true
       value_template: "{{ value.x }}"
 ```
+请注意保留消息以保持状态，因为您不希望在重启某些东西时意外解锁您的门。
 
-Keep an eye on retaining messages to keep the state as you don't want to unlock your door by accident when you restart something.
-
-For a check you can use the command line tools `mosquitto_pub` shipped with `mosquitto` to send MQTT messages. This allows you to operate your lock manually:
+作为检查，您可以使用 `mosquitto` 附带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。这使您可以手动操作您的锁：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t home-assistant/frontdoor/set -m "LOCK"

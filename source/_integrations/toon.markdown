@@ -1,39 +1,35 @@
 ---
-description: Instructions on how to integrate Eneco Toon/Engie Electrabel Boxx/Viesgo within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Eneco Toon/Engie Electrabel Boxx/Viesgo 的说明。
 ha_release: 0.56
 ha_domain: toon
 ---
 
-The **Toon** {% term integration %} platform can be used to control your Quby Toon thermostat,
-which is currently being sold as:
+**Toon** {% term integration %} 平台可用于控制您的 Quby Toon 温控器，目前该产品以下列品牌销售：
 
 - Eneco Toon
 - Engie Electrabel Boxx
 - Viesgo Toon
 
-This integration adds a climate device for your Toon thermostat, some switches
-allowing you to control the program and holiday mode of the thermostats as well.
+此集成为您的 Toon 温控器添加一个气候（climate）设备，还提供一些开关，让您可以控制温控器的程序和度假模式。
 
-Sensors for energy, power and gas consumption, sensors for solar production and
-several binary sensors for things like boiler burner on/off, hot tap water and
-boiler health status.
+此外还提供能耗、电力和燃气用量的传感器、太阳能产电的传感器，以及多个二进制传感器，例如锅炉燃烧器开/关、生活热水和锅炉健康状态等。
 
-## Prerequisites
+## 前提条件
 
-- An active, paid Toon subscription with one of the supported providers (Eneco, Engie Electrabel, or Viesgo). The integration communicates with the Toon cloud service, which requires an active subscription.
-- A free Toon API developer account (see steps below).
+- 拥有受支持提供商（Eneco、Engie Electrabel 或 Viesgo）之一的有效付费 Toon 订阅。该集成与 Toon 云服务通信，需要有效的订阅。
+- 一个免费的 Toon API 开发者账户（参见以下步骤）。
 
-## Setting up a developer account
+## 设置开发者账户
 
-1. Visit the [Toon API developers website](https://developer.toon.eu/), and [sign in](https://developer.toon.eu/user/login). [Create an account](https://developer.toon.eu/user/register) if you don’t have one already.
-2. Open the "[My Apps](https://developer.toon.eu/user/me/apps)" page and click on "Add a new App" button on the top right.
-3. The "Add App" page shows a form with two fields:
-   - **App Name**: Can be anything you like, for example, "Home Assistant" will just do.
-   - **Callback URL**: `https://my.home-assistant.io/redirect/oauth`.
-4. Click on "Create App" to complete the creation process.
-5. Open the "[My Apps](https://developer.toon.eu/user/me/apps)" page again and click on the app that you've just created.
-6. You need the codes now shown: "Consumer Key" and "Consumer Secret".
-7. Add the following Toon configuration to your {% term "`configuration.yaml`" %} and restart Home Assistant.
+1. 访问 [Toon API 开发者网站](https://developer.toon.eu/)，并[登录](https://developer.toon.eu/user/login)。如果您还没有账户，请[创建一个账户](https://developer.toon.eu/user/register)。
+2. 打开“[My Apps](https://developer.toon.eu/user/me/apps)”页面，点击右上角的“Add a new App”按钮。
+3. “Add App”页面显示一个包含两个字段的表单：
+   - **App Name**：可以是任何您喜欢的名称，例如“Home Assistant”即可。
+   - **Callback URL**：`https://my.home-assistant.io/redirect/oauth`。
+4. 点击“Create App”完成创建过程。
+5. 再次打开“[My Apps](https://developer.toon.eu/user/me/apps)”页面，点击您刚刚创建的应用。
+6. 您需要记下此时显示的代码：“Consumer Key”和“Consumer Secret”。
+7. 将以下 Toon 配置添加到您的 {% term "`configuration.yaml`" %} 中，并重启 Home Assistant。
 
 ```yaml
 # Example configuration.yaml entry
@@ -44,11 +40,11 @@ toon:
 
 {% configuration %}
 client_id:
-  description: Toon API Consumer Key.
+  description: Toon API Consumer Key。
   required: true
   type: string
 client_secret:
-  description: Toon API Consumer Secret.
+  description: Toon API Consumer Secret。
   required: true
   type: string
 {% endconfiguration %}
@@ -57,46 +53,42 @@ client_secret:
 
 {% details "I have manually disabled My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the Callback URL
-instead.
+如果您的安装中没有 [My Home Assistant](/integrations/my)，
+您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为回调 URL。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`." 
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 {% enddetails %}
 
-## Binary sensor
+## 二进制传感器
 
-The Toon integration provides the following binary sensors:
+Toon 集成提供以下二进制传感器：
 
-- Boiler Burner (only with OpenTherm)
-- Boiler Heating* (only with OpenTherm)
+- Boiler Burner（仅限 OpenTherm）
+- Boiler Heating*（仅限 OpenTherm）
 - Boiler Module Connection*
-- Boiler Preheating* (only with OpenTherm)
-- Boiler Status (only with OpenTherm)
-- Hot Tap Water (only with OpenTherm)
-- OpenTherm Connection* (only with OpenTherm)
+- Boiler Preheating*（仅限 OpenTherm）
+- Boiler Status（仅限 OpenTherm）
+- Hot Tap Water（仅限 OpenTherm）
+- OpenTherm Connection*（仅限 OpenTherm）
 - Thermostat Program Override*
 
-Binary sensors marked with `*` are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), but can be enabled
-from the UI, by clicking on the device and enabling the specific entity.
+标记为 `*` 的二进制传感器[默认已禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 UI 中通过点击设备并启用特定实体来启用。
 
-## Climate
+## 气候
 
-The Toon climate platform allows you to interact with your Toon thermostat.
+Toon 气候平台允许您与 Toon 温控器交互。
 
-Home Assistant support the four Toon presets: `Comfort`, `Home`, `Away` and `Sleep`.
-It also supports setting the temperature manually.
+Home Assistant 支持 Toon 的四种预设模式：`Comfort`、`Home`、`Away` 和 `Sleep`。
+它还支持手动设置温度。
 
-Toon has no option to disable a preset. It will automatically unset
-when values of the thermostat are changed.
+Toon 没有禁用预设的选项。当温控器的值发生更改时，预设会自动取消。
 
-## Sensor
+## 传感器
 
-The Toon integration provides the following sensors:
+Toon 集成提供以下传感器：
 
 - Average Daily Energy Usage*
 - Average Daily Gas Usage*
@@ -104,39 +96,38 @@ The Toon integration provides the following sensors:
 - Average Gas Usage
 - Average Power Usage*
 - Average Water Usage*
-- Average Solar Power Production to Grid* (only with solar module)
-- Boiler Modulation Level* (only with OpenTherm)
+- Average Solar Power Production to Grid*（仅限太阳能模块）
+- Boiler Modulation Level*（仅限 OpenTherm）
 - Current Gas Usage
 - Current Power Usage
-- Current Power Usage Covered By Solar (only with solar module)
-- Current Solar Power Production (only with solar module)
+- Current Power Usage Covered By Solar（仅限太阳能模块）
+- Current Solar Power Production（仅限太阳能模块）
 - Current Water Usage*
 - Electricity Meter Feed IN Tariff 1*
 - Electricity Meter Feed IN Tariff 2*
 - Electricity Meter Feed OUT Tariff 1*
 - Electricity Meter Feed OUT Tariff 2*
 - Energy Cost Today
-- Energy Produced To Grid Today* (only with solar module)
-- Energy Usage From Grid Today* (only with solar module)
+- Energy Produced To Grid Today*（仅限太阳能模块）
+- Energy Usage From Grid Today*（仅限太阳能模块）
 - Energy Usage Today
 - Gas Cost Today
 - Gas Meter
 - Gas Usage Today
 - Humidity*
-- Max Solar Power Production Today (only with solar module)
-- Solar Energy Produced Today (only with solar module)
-- Solar Power Production to Grid (only with solar module)
+- Max Solar Power Production Today（仅限太阳能模块）
+- Solar Energy Produced Today（仅限太阳能模块）
+- Solar Power Production to Grid（仅限太阳能模块）
 - Temperature
 - Water Meter*
 - Water Usage Today*
 - Water Cost Today*
 
-Sensors marked with `*` are disabled by default, but can be enabled
-from the UI, by clicking on the device and enabling the specific entity.
+标记为 `*` 的传感器默认已禁用，但可以在 UI 中通过点击设备并启用特定实体来启用。
 
-## Switch
+## 开关
 
-The Toon integration provides the following switches:
+Toon 集成提供以下开关：
 
 - Thermostat Holiday Mode
 - Thermostat Program

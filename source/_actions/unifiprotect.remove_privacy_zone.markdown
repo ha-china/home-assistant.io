@@ -1,37 +1,37 @@
 ---
-title: Remove privacy zone
+title: 移除隐私区域
 action: unifiprotect.remove_privacy_zone
 domain: unifiprotect
-description: "Removes a privacy zone from a UniFi Protect camera."
+description: "从 UniFi Protect 摄像头中移除一个隐私区域。"
 ---
 
-With this action, you can remove a privacy zone from a UniFi Protect camera. Privacy zones block out parts of the camera view, and this action deletes one by name.
+通过此动作，您可以从 UniFi Protect 摄像头中移除一个隐私区域。隐私区域会遮挡摄像头画面的一部分，此动作可按名称删除其中一个。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **UniFi Protect: Remove privacy zone**.
-6. In the **Camera** field, select the camera you want to change.
-7. In the **Privacy zone** field, enter the name of the zone to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **UniFi Protect: Remove privacy zone**。
+6. 在**摄像头**字段中，选择您要修改的摄像头。
+7. 在**隐私区域**字段中，输入要移除的区域名称。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Camera:
-  description: The camera you want to remove the privacy zone from.
+  description: 您要从中移除隐私区域的摄像头。
 Privacy zone:
-  description: The name of the privacy zone to remove.
+  description: 要移除的隐私区域的名称。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `unifiprotect.remove_privacy_zone`. A basic example looks like this:
+在 YAML 中，此动作写作 `unifiprotect.remove_privacy_zone`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,37 +41,37 @@ action: |
     name: "Neighbor window"
 {% endexample %}
 
-This removes the privacy zone named "Neighbor window" from the selected camera.
+这将从所选摄像头中移除名为 "Neighbor window" 的隐私区域。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the camera you want to remove the privacy zone from.
+  description: 您要从中移除隐私区域的摄像头的 ID。
   required: true
   type: string
 name:
-  description: The name of the privacy zone to remove. It must match the zone name exactly.
+  description: 要移除的隐私区域的名称。必须与区域名称完全一致。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The zone name must match exactly. If no zone with that name exists on the camera, the action reports an error.
+- 区域名称必须完全匹配。如果摄像头上不存在该名称的区域，此动作将报告错误。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clear a privacy zone when you leave home
+### 自动化：离开家时清除隐私区域
 
-Remove a privacy zone so a camera can see your driveway while you are away.
+移除一个隐私区域，以便在您外出时摄像头可以看到您的车道。
 
-- **Trigger**: State changed
-  - **Entity**: Alex person
-  - **To**: Away
-- **Action**: UniFi Protect: Remove privacy zone
+- **触发器**：状态改变
+  - **实体**：Alex person
+  - **到**：Away
+- **动作**：UniFi Protect: Remove privacy zone
 
 {% details "YAML example for removing a privacy zone when away" %}
 

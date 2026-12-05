@@ -1,41 +1,41 @@
 ---
-title: "Switch set power price"
+title: "开关设置电价"
 action: xiaomi_miio.switch_set_power_price
 domain: xiaomi_miio
-description: "Sets the power price stored on a Xiaomi power strip."
+description: "设置存储在小米插线板上的电价。"
 related_actions:
   - xiaomi_miio.switch_set_power_mode
 ---
 
-The **Xiaomi Home: Switch set power price** action stores a power price on a Xiaomi power strip. The power strip uses this value to calculate energy cost.
+**Xiaomi Home: 开关设置电价** 动作会将电价存储到小米插线板上。插线板会使用该值来计算用电成本。
 
 {% include actions/ui_header.md %}
 
-To set the power price from an automation or a script:
+要在自动化或脚本中设置电价：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Xiaomi Home: Switch set power price**.
-6. Enter the power price value.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Xiaomi Home: 开关设置电价**。
+6. 输入电价数值。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, use the **Entity ID** field to choose which Xiaomi power strip to act on. If you leave it empty, the action applies to all of them.
+此动作不支持目标。在 UI 中，请使用 **实体 ID** 字段来选择要对哪个小米插线板执行操作。如果留空，该动作将应用于所有插线板。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity ID:
-  description: The Xiaomi power strip to act on. If you leave this empty, all of them are affected.
+  description: 要对其执行操作的小米插线板。如果留空，则会影响所有插线板。
 Price:
-  description: The power price to store on the power strip.
+  description: 要存储在插线板上的电价。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `xiaomi_miio.switch_set_power_price`. A basic example looks like this:
+在 YAML 中，此动作引用为 `xiaomi_miio.switch_set_power_price`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,24 +45,24 @@ action: |
     price: 0.25
 {% endexample %}
 
-This stores a power price of `0.25` on `switch.power_strip`.
+这会将电价 `0.25` 存储到 `switch.power_strip` 上。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The Xiaomi power strip to act on. If you leave this out, all of them are affected.
+  description: 要对其执行操作的小米插线板。如果省略此项，则会影响所有插线板。
   required: false
   type: [string, list]
 price:
-  description: The power price to store on the power strip.
+  description: 要存储在插线板上的电价。
   required: true
   type: float
 {% endoptions_yaml %}
 
-## Good to know
+## 温馨提示
 
-- The power price is sent in the `price` field. If you call this action from YAML, use `price`, as shown above.
+- 电价通过 `price` 字段发送。如果您从 YAML 调用此动作，请使用 `price`，如上所示。
 
 {% include actions/try_it.md %}
 

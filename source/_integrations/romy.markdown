@@ -1,12 +1,12 @@
 ---
-description: Integrate your ROMY vacuum robot with Home Assistant.
+description: 将您的 ROMY 扫地机器人与 Home Assistant 集成。
 ha_release: 2024.2
 ha_domain: romy
 ---
 
-The **ROMY** {% term integration %} allows you to control your [ROMY](https://www.romyrobot.com) vacuum robot.
+**ROMY** {% term integration %} 允许您控制您的 [ROMY](https://www.romyrobot.com) 扫地机器人。
 
-This integration currently supports the following models:
+此集成目前支持以下型号：
 
 - ROMY C5
 - ROMY L6 Performance
@@ -14,14 +14,14 @@ This integration currently supports the following models:
 
 {% include integrations/config_flow.md %}
 
-## List of actions
+## 动作列表
 
-ROMY provides a vacuum entity.
-To control it in automations or scripts, use the shared [vacuum actions](/integrations/vacuum/#list-of-actions) and select your ROMY vacuum as the target.
+ROMY 提供一个吸尘器实体（entity）。
+要在自动化或脚本中控制它，请使用通用的[吸尘器动作](/integrations/vacuum/#list-of-actions)，并选择您的 ROMY 吸尘器作为目标。
 
-On ROMY vacuums, the [Start cleaning](/actions/vacuum.start/) action starts or continues a cleaning run.
+在 ROMY 吸尘器上，[开始清扫](/actions/vacuum.start/)动作会启动或继续一次清扫运行。
 
-ROMY supports the following [fan speed](/actions/vacuum.set_fan_speed/) values:
+ROMY 支持以下[风速](/actions/vacuum.set_fan_speed/)值：
 
 - `default`
 - `auto`
@@ -31,33 +31,33 @@ ROMY supports the following [fan speed](/actions/vacuum.set_fan_speed/) values:
 - `silent`
 - `super_silent`
 
-## Integration entities
+## 集成实体
 
-The ROMY will add the following sensors.
+ROMY 将添加以下传感器。
 
-Binary Sensors:
+二进制传感器：
 
-- **Dustbin present**: True if dustbin is inserted.
-- **Robot docked**: True if the robot is docked.
-- **Watertank present**: True if watertank is mounted (only present for ROMY's with wet cleaning function).
-- **Watertank empty**: True if watertank is empty and water infill is required (only present for ROMY's with wet cleaning function).
+- **尘盒已安装**：如果尘盒已插入则为 True。
+- **机器人已停靠**：如果机器人已停靠则为 True。
+- **水箱已安装**：如果水箱已安装则为 True（仅适用于带湿式清洁功能的 ROMY）。
+- **水箱为空**：如果水箱为空且需要注水则为 True（仅适用于带湿式清洁功能的 ROMY）。
 
-Sensors:
+传感器：
 
-- **Battery Level**: The battery level in percent.
-- **RSSI**: Wi-Fi signal strength.
-- **Dustbin Dirt Level**: The raw dustbin dirt sensor value (not every ROMY has one).
-- **Total cleaning time**: How many hours the robot has spent cleaning in total.
-- **Total cleaning runs**: The total number of cleaning runs.
-- **Total cleaned area**: The total area in m² the robot has cleaned.
-- **Total distance driven**: The total distance in m the robot has driven.
+- **电池电量**：以百分比表示的电池电量。
+- **RSSI**：Wi-Fi 信号强度。
+- **尘盒脏污程度**：尘盒脏污传感器的原始数值（并非每台 ROMY 都有）。
+- **总清扫时间**：机器人累计清扫的小时数。
+- **总清扫次数**：清扫运行的总次数。
+- **总清扫面积**：机器人已清扫的总面积（m²）。
+- **总行驶距离**：机器人已行驶的总距离（m）。
 
-## Troubleshooting
+## 故障排除
 
-### Local HTTP interface password
+### 本地 HTTP 界面密码
 
-You have to enable the local interface first with a password. This is printed as QR Code on a label directly under the dust bin inside the robot.
+您必须先使用密码启用本地界面。该密码以二维码（QR Code）形式印在机器人内部尘盒正下方的标签上。
 
-### ROMY robot interface protocol
+### ROMY 机器人接口协议
 
-Is available as download under [romy-robot-interface-protocol](https://www.romyrobot.com/en-AT/romy-robot-interface-protocol)
+可从 [romy-robot-interface-protocol](https://www.romyrobot.com/en-AT/romy-robot-interface-protocol) 下载。

@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to integrate Netdata within Home Assistant.
+description: 将 Netdata 集成到 Home Assistant 中的说明。
 ha_release: 0.35
 ha_domain: netdata
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Netdata** {% term integration %} allows you to display information collected by [Netdata](https://www.netdata.cloud/).
+**Netdata** {% term integration %} 集成允许您显示由 [Netdata](https://www.netdata.cloud/) 收集的信息。
 
-## Prerequisites
+## 前提条件
 
-A running Netdata instance, accessible from your Home Assistant instance. For more information on setting up Netdata, [check out their documentation](https://learn.netdata.cloud/docs/).
+需要一个正在运行的 Netdata 实例，并且可以从您的 Home Assistant 实例访问它。有关设置 Netdata 的更多信息，请[查看其文档](https://learn.netdata.cloud/docs/)。
 
-## Setup
+## 设置
 
-Getting the details to configure the sensors is a bit tricky as Netdata uses different name for the `element:` value that is required. To get the value for the `data_group:` use Netdata's web interface. `1.` marks the name for the `data_group:`. `2.` are the names for the element to show in Home Assistant. The name that is shown can be different than the name under which the metrics are available.
+获取配置传感器所需的详细信息有点棘手，因为 Netdata 对所需的 `element:` 值使用了不同的名称。要获取 `data_group:` 的值，请使用 Netdata 的网页界面。`1.` 标记的是 `data_group:` 的名称。`2.` 是要在 Home Assistant 中显示的元素名称。显示的名称可能与指标可用的名称不同。
 
 <p class='img'>
   <img src='/images/integrations/netdata/details.png' />
 </p>
 
-To check if the `element:` name matches the name in the Netdata frontend, use `curl` with the IP address of your Netdata instance, its port and the `data_group`:
+要检查 `element:` 名称是否与 Netdata 前端中的名称匹配，请使用 `curl` 并带上您的 Netdata 实例的 IP 地址、端口以及 `data_group`：
 
 ```bash
 $ curl -X GET "http://[Netdata_Instance]:19999/api/v1/data?chart=[data_group]&points=2&options=jsonwrap"
@@ -35,10 +35,10 @@ $ curl -X GET "http://[Netdata_Instance]:19999/api/v1/data?chart=[data_group]&po
 [...]
 ```
 
-- `dimension_names`: Names shown in the frontend.
-- `dimension_ids`: Names to use for `element`.
+- `dimension_names`：前端中显示的名称。
+- `dimension_ids`：用于 `element` 的名称。
 
-Alternatively you can browse to the built in Netdata API in your browser `http://[Netdata_Instance]:19999/api/v1/allmetrics?format=json` and search for the `data_group` identified in the Netdata frontend. In the example JSON below the data group is "system.load".
+或者，您也可以在浏览器中访问内置的 Netdata API `http://[Netdata_Instance]:19999/api/v1/allmetrics?format=json`，并搜索在 Netdata 前端中识别出的 `data_group`。在下面的 JSON 示例中，数据组是 "system.load"。
 
 ```json
 	"system.load": {
@@ -63,12 +63,12 @@ Alternatively you can browse to the built in Netdata API in your browser `http:/
 	},
 ```
 
-Once the `data_group` "system.load" and the `element` "load15" have been identified from the JSON it can be configured in your {% term "`configuration.yaml`" %} file.
+一旦从 JSON 中识别出 `data_group` "system.load" 和 `element` "load15"，就可以在您的 {% term "`configuration.yaml`" %} 文件中进行配置了。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
-## Configuration
+## 配置
 
-Add the following to your {% term "`configuration.yaml`" %}.
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 中。
 
 ```yaml
 # Example configuration.yaml entry
@@ -82,51 +82,51 @@ sensor:
 
 {% configuration %}
 host:
-  description: The IP address or hostname of your Netdata instance.
+  description: Netdata 实例的 IP 地址或主机名。
   required: false
   type: string
   default: localhost
 port:
-  description: The port that the Netdata instance is running on.
+  description: Netdata 实例运行的端口。
   required: false
   type: integer
   default: 19999
 name:
-  description: Name of the monitored Netdata instance.
+  description: 被监控的 Netdata 实例的名称。
   required: false
   type: string
   default: Netdata
 resources:
-  description: List of details to monitor.
+  description: 要监控的详细信息列表。
   required: true
   type: map
   keys:
     name:
-      description: Name to use for the sensor in the frontend.
+      description: 在前端中用于该传感器的名称。
       required: true
       type: string
       keys:
         data_group:
-          description: "Name of the data group to monitor, e.g., `system.cpu`."
+          description: "要监控的数据组的名称，例如 `system.cpu`。"
           required: true
           type: string
         element:
-          description: The element of the group to monitor.
+          description: 要监控的组中的元素。
           required: true
           type: string
         icon:
-          description: Icon to use for the sensor.
+          description: 传感器使用的图标。
           required: false
           type: icon
           default: "mdi:desktop-classic"
         invert:
-          description: Invert the sensor values.
+          description: 反转传感器的值。
           required: false
           type: boolean
           default: false
 {% endconfiguration %}
 
-### Full example
+### 完整示例
 
 ```yaml
 # Example configuration.yaml entry

@@ -1,39 +1,39 @@
 ---
-title: "All to-do items completed"
+title: "所有待办事项已完成"
 condition: todo.all_completed
 domain: todo
-description: "Tests if all to-do items are completed in one or more to-do lists."
+description: "测试一个或多个待办列表中的所有待办事项是否都已完成。"
 related_conditions:
   - todo.incomplete
 ---
 
-The **All to-do items completed** condition helps you check whether a list is fully done before an automation continues. Use it when something should happen only after every item on a checklist is complete, like locking up for the night or sending a final reminder that the day is wrapped up.
+**所有待办事项已完成**（All to-do items completed）条件可帮助你在自动化继续之前检查某个列表是否已全部完成。当你希望只有在清单上的每一项都完成后才执行某些操作时，可以使用它，例如在夜间锁门，或发送一条当天工作已收尾的最终提醒。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the to-do list you want to check. You can also select an area, floor, device, entity, or label if that target resolves to one or more to-do lists.
-5. From the conditions shown for that target, select **All to-do items completed**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-7. Under **For at least**, set how long the list must stay complete before the condition passes. Leave it at zero to pass right away.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择你要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择你要检查的待办列表。如果某个区域、楼层、设备、实体或标签解析为一个或多个待办列表，你也可以选择它们。
+5. 在该目标显示的条件中，选择 **所有待办事项已完成**。
+6. 在 **条件通过条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+7. 在 **至少持续** 下，设置列表必须保持完成状态多长时间条件才通过。保持为零则立即通过。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Condition passes if:
-  description: When multiple to-do lists are targeted, controls how results combine. Pick **Any** to pass if at least one targeted list has no incomplete items, or **All** to pass only when every targeted list has no incomplete items.
+  description: 当目标为多个待办列表时，控制结果的组合方式。选择 **任意** 表示只要至少一个目标列表没有未完成项即通过，或选择 **全部** 表示只有当所有目标列表都没有未完成项时才通过。
 For at least:
-  description: How long the targeted to-do list must stay complete before the condition passes.
+  description: 目标待办列表必须保持完成状态多长时间条件才通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `todo.all_completed`. A basic example looks like this:
+在 YAML 中，此条件写作 `todo.all_completed`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -42,22 +42,22 @@ condition: |
     entity_id: todo.evening_checklist
 {% endexample %}
 
-This passes when `todo.evening_checklist` has no incomplete items left.
+当 `todo.evening_checklist` 没有剩余未完成项时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple to-do lists are targeted, controls how results combine.
-    Accepts `all` or `any`.
+    当目标为多个待办列表时，控制结果的组合方式。
+    接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    How long the to-do list must stay complete before the condition passes.
-    Accepts a duration like `00:10:00` for 10 minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    待办列表必须保持完成状态多长时间条件才通过。
+    接受时长值，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,26 +67,26 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 了解更多
 
-- A to-do list is considered complete when its state is `0`, which means there are no incomplete items left.
+- 当待办列表的状态为 `0` 时，即认为该列表已完成，这意味着没有剩余的未完成项。
 {% include conditions/unavailable_targets.md entities="to-do lists" %}
-- If you want to check whether a list still has a certain number of open items, use [Incomplete to-do items](/conditions/todo.incomplete/) instead.
+- 如果你想检查某个列表是否仍有特定数量的未完成项，请改用[未完成的待办事项](/conditions/todo.incomplete/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: lock the front door only when the evening checklist is done
+### 自动化：仅在晚间清单完成后才锁前门
 
-If you keep a checklist for the end of the day, this automation makes sure the front door locks only after everything on the list is finished.
+如果你为一天结束时保留一份清单，此自动化可确保只有当清单上的所有事项都完成后，前门才会锁上。
 
-- **Trigger**: Time: 22:00
-- **Condition**: All to-do items completed
-  - **Target**: Evening checklist
-- **Action**: Lock lock
+- **触发器**：时间：22:00
+- **条件**：所有待办事项已完成
+  - **目标**：晚间清单
+- **动作**：上锁锁具
 
-{% details "YAML example for locking the front door when the checklist is done" %}
+{% details "清单完成后锁前门的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -106,17 +106,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the kitchen light after the meal-prep list has stayed complete
+### 自动化：备餐列表保持完成五分钟后关闭厨房灯
 
-If you use a short checklist while cooking, this automation turns off a reminder light after the list has stayed complete for five minutes.
+如果你在做饭时使用一份简短的清单，此自动化会在该列表保持完成状态五分钟后关闭提醒灯。
 
-- **Trigger**: Time pattern: Every 5 minutes
-- **Condition**: All to-do items completed
-  - **Target**: Meal-prep checklist
-- **For at least**: 00:05:00
-- **Action**: Turn off light
+- **触发器**：时间模式：每 5 分钟
+- **条件**：所有待办事项已完成
+  - **目标**：备餐清单
+- **至少持续**：00:05:00
+- **动作**：关闭灯
 
-{% details "YAML example for turning off a reminder light after meal prep" %}
+{% details "备餐后关闭提醒灯的 YAML 示例" %}
 
 {% example %}
 automation: |
