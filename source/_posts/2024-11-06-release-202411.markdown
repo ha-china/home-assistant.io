@@ -12,34 +12,24 @@ categories:
   - Core
 og_image: /images/blog/2024-11/social.jpg
 ---
-
 <lite-youtube videoid="rmV4ijEaRtI" videotitle="Home Assistant 2024.11 Release Party"></lite-youtube>
 
-Home Assistant 2024.11! 🎉
+Home Assistant 2024.11！🎉
 
-It is November already, and we are closing in on the end of the year, but we are
-not slowing down!
+已经是十一月了，我们正在接近年底，但我们丝毫没有放慢脚步！
 
-Before we dive into what this release has to offer, I want to take a moment to
-thank everyone who has contributed to the Home Assistant project. You might
-have heard this already, but going to share it again:
+在深入了解本次发布的内容之前，我想花一点时间感谢所有为 Home Assistant 项目做出贡献的人。你可能已经听说过这个消息，但我们想再次分享：
 
-_**We are number one!** 🥇_
+_**我们是第一名！** 🥇_
 
-GitHub published its annual [Octoverse report], highlighting the platform's
-biggest trends and projects. It named Home Assistant 2024's largest open-source
-project, with over 21,000 contributors over the year. **That includes you! ❤️**
+GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋势和项目。它将 Home Assistant 评为 2024 年最大的开源项目，全年有超过 21,000 名贡献者。**这其中包括你！❤️**
 
-Continuing the festivities, this release is a big one! The new dashboarding
-system we have been working on all year is now out of its experimental phase
-and generally available! 🥳 Exciting, **everyone** can now create beautiful
-dashboards with ease!
+延续这份喜悦，本次发布内容非常丰富！我们一整年都在努力开发的新仪表盘系统现在已经脱离实验阶段，正式全面可用！🥳 令人兴奋的是，**每个人**现在都可以轻松创建精美的仪表盘了！
 
-To top it off, this release also supports faster and lower-latency camera
-streams using WebRTC, supported by the [Open Home Foundation].
-This is a huge improvement! 🎉
+更棒的是，本次发布还支持使用 WebRTC 实现更快、更低延迟的摄像头流，由 [Open Home Foundation] 提供支持。
+这是一项巨大的改进！🎉
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
@@ -48,44 +38,35 @@ Enjoy the release!
 
 <!--more-->
 
-- [Sections dashboard no longer experimental!](#sections-dashboard-no-longer-experimental)
-  - [Convert your old dashboards to sections view layout](#convert-your-old-dashboards-to-sections-view-layout)
-  - [Precise mode for card sizes](#precise-mode-for-card-sizes)
-- [Low latency cameras using WebRTC](#low-latency-cameras-using-webrtc)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Live logs](#live-logs)
-- [Voice](#voice)
-  - [Home Assistant intents improvements](#home-assistant-intents-improvements)
-  - [Join the Wake Word Collective](#join-the-wake-word-collective)
-- [Patch releases](#patch-releases)
-  - [2024.11.1 - November 8](#2024111---november-8)
-  - [2024.11.2 - November 15](#2024112---november-15)
-  - [2024.11.3 - November 22](#2024113---november-22)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [分区仪表盘不再是实验性功能！](#sections-dashboard-no-longer-experimental)
+  - [将旧仪表盘转换为分区视图布局](#convert-your-old-dashboards-to-sections-view-layout)
+  - [卡片尺寸的精确模式](#precise-mode-for-card-sizes)
+- [使用 WebRTC 的低延迟摄像头](#low-latency-cameras-using-webrtc)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [现在可以通过 UI 进行设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他值得注意的变更](#other-noteworthy-changes)
+  - [实时日志](#live-logs)
+- [语音](#voice)
+  - [Home Assistant intents 的改进](#home-assistant-intents-improvements)
+  - [加入唤醒词集体](#join-the-wake-word-collective)
+- [补丁版本](#patch-releases)
+  - [2024.11.1 - 11月8日](#2024111---november-8)
+  - [2024.11.2 - 11月15日](#2024112---november-15)
+  - [2024.11.3 - 11月22日](#2024113---november-22)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-## Sections dashboard no longer experimental!
+## 分区仪表盘不再是实验性功能！
 
-This release marks a big milestone in our pursuit of making dashboards easier to
-customize and use for everyone, aka [Project Grace]! The sections view layout,
-together with its drag-and-drop 🐲 capabilities and responsive design,
-is now **out of its experimental phase**, and ready for primetime! This means
-that, as of this release, you will get our awesome feature-rich and easy-to-use
-dashboard editing experience when you create a new dashboard. 🎉
+本次发布标志着我们在让仪表盘更易于所有人自定义和使用（即 [Project Grace]！）的道路上迈出了重要里程碑。分区视图布局及其拖放 🐲 功能和响应式设计，现在已**脱离实验阶段**，正式上线！这意味着，从本次发布开始，当你创建新仪表盘时，将获得我们功能丰富且易于使用的出色仪表盘编辑体验。🎉
 
-Over the past few months, we have worked hard to iterate and listen to your
-feedback to ensure that our new dashboard is easy to customize for both
-beginners and advanced users alike. We have added new capabilities such as
-[resizing cards], [visibility options], [wider sections], [new badges],
-and, most recently, adding [the new heading card].
+在过去几个月里，我们努力迭代并倾听您的反馈，以确保我们的新仪表盘对新手和高级用户都易于自定义。我们添加了新功能，例如[调整卡片大小]、[可见性选项]、[更宽的分区]、[新徽章]，以及最近添加的[新标题卡片]。
 
-To finish this journey, we are adding two more features to this release.
+为这段旅程画上句号，我们在本次发布中又添加了两个功能。
 
 [new badges]: /blog/2024/08/07/release-20248/
 [Project Grace]: /blog/2024/03/04/dashboard-chapter-1/
@@ -94,80 +75,48 @@ To finish this journey, we are adding two more features to this release.
 [visibility options]: /blog/2024/06/05/release-20246/
 [wider sections]: /blog/2024/09/04/release-20249/
 
-### Convert your old dashboards to sections view layout
+### 将旧仪表盘转换为分区视图布局
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/images/blog/2024-11/dashboard-conversion.png"/>Screenshots showing the conversion of a view in masonry into sections</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/images/blog/2024-11/dashboard-conversion.png"/>展示将 masonry 视图转换为分区的截图</p>
 
-This release includes a way to convert individual dashboard views from the old
-masonry view layout to the new sections view layout. When you change the view
-type to sections, you get a button to convert the view. All the cards of the
-old view are then copied and placed in an imported cards section in the new
-view, and you can then easily drag-and-drop them into the right sections.
+本次发布包含一种将单个仪表盘视图从旧的 masonry 视图布局转换为新的分区视图布局的方法。当你将视图类型更改为分区时，会出现一个转换视图的按钮。旧视图的所有卡片将被复制并放置在新视图的"导入的卡片"分区中，然后你可以轻松地将它们拖放到合适的分区中。
 
-Please note that cards placed within the imported cards section are only visible
-to users once moved to a section above the fold. This ensures that
-cards do not get accidentally shown in the wrong sections while you are still
-working on the dashboard.
+请注意，位于"导入的卡片"分区中的卡片只有在移动到首屏可见的分区后才会对用户可见。这确保了在你仍在编辑仪表盘时，卡片不会意外显示在错误的分区中。
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/imported-cards.png"/>Screenshot of the imported cards section</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/imported-cards.png"/>导入的卡片分区的截图</p>
 
-If you are not ready for the new layout yet, no worries! Your old dashboard view
-is kept when a new dashboard is created, giving an excellent way for masonry
-view veterans to try out sections while keeping all the hard work they have put
-into customizing their cards.
+如果你还没有准备好使用新布局，别担心！创建新仪表盘时会保留你的旧仪表盘视图，这为 masonry 视图的老用户提供了一种绝佳方式，可以在保留他们为自定义卡片所付出的所有心血的同时，尝试分区布局。
 
-Alternatively, you can move each card one-by-one from another view. All moved
-cards will also be temporarily placed in the imported cards section.
+或者，你可以从其他视图逐个移动卡片。所有移动的卡片也将临时放置在"导入的卡片"分区中。
 
-### Precise mode for card sizes
+### 卡片尺寸的精确模式
 
-<p class='img no-shadow'><img class="no-shadow" alt="Examples of cards using precise mode" src="/images/blog/2024-11/precise-mode-example.png" style="width: 60%;"/>Examples of cards using precise mode</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Examples of cards using precise mode" src="/images/blog/2024-11/precise-mode-example.png" style="width: 60%;"/>使用精确模式的卡片示例</p>
 
-If you love tinkering with your dashboards and fine-tuning card sizes with more
-precision, you now have even more control over the size of cards. In the layout
-options of a card you can now enable “Precise mode”, which will give you three
-times more options for the card widths!
+如果你喜欢折腾仪表盘并更精确地微调卡片尺寸，现在你对卡片大小有了更多控制。在卡片的布局选项中，你现在可以启用"精确模式"，这将为你提供三倍的卡片宽度选项！
 
-Precise mode is applied on a card-by-card level. While a normal section is
-divided into 4 columns, precise modes gives you 12 columns, which allows you
-to align 2, 3, 4, or 6 buttons side-by-side.
+精确模式是逐个卡片应用的。普通分区分为 4 列，而精确模式为你提供 12 列，这使你可以并排对齐 2、3、4 或 6 个按钮。
 
-## Low latency cameras using WebRTC
+## 使用 WebRTC 的低延迟摄像头
 
-Lots of effort has gone into this new and amazing feature for this release:
-**WebRTC**! 🎉
+本次发布为这个全新而惊艳的功能投入了大量精力：**WebRTC**！🎉
 
 <center><p class='no-shadow'><img class="no-shadow" alt="Logo of WebRTC" src="/images/blog/2024-11/webrtc-logo-horiz-retro.png" /></p></center>
 
-Not sure [what WebRTC is]? No worries! Let us try to explain. If you are
-watching a camera in Home Assistant, you might have noticed it is sometimes
-a bit slow and delayed. WebRTC support is going to change that!
+不确定 [WebRTC 是什么]？别担心！让我们来解释一下。如果你在 Home Assistant 中观看摄像头，你可能注意到它有时会有点慢且有延迟。WebRTC 支持将改变这一点！
 
-Camera streams will now try to use WebRTC whenever possible.
-[WebRTC is a standard] that makes a peer-to-peer connection for lower-latency
-audio and video streaming. You are probably using this technology a lot already,
-for example, when having an online video call. When you’re away from home,
-it will try to find the fastest and most direct path between your Home Assistant
-instance and the camera you are trying to view.
+摄像头流现在将尽可能使用 WebRTC。
+[WebRTC 是一项标准]，它建立点对点连接以实现更低延迟的音频和视频流。你可能已经在大量使用这项技术了，例如在进行在线视频通话时。当你不在家时，它会尝试在你的 Home Assistant 实例和你想查看的摄像头之间找到最快、最直接的路径。
 
-[The Open Home Foundation] will host the negotiating network infrastructure
-([STUN servers]) **for free for all Home Assistant users** and enable the
-capability to use WebRTC for peer-to-peer connections whenever possible. If you are using Home Assistant OS or our containers, after you update this will automatically work out of the box.
+[Open Home Foundation] 将**免费为所有 Home Assistant 用户提供**协商网络基础设施（[STUN 服务器]），并尽可能启用使用 WebRTC 进行点对点连接的功能。如果你使用的是 Home Assistant OS 或我们的容器，更新后这将自动开箱即用。
 
 <center><p class='no-shadow'><img class="no-shadow" alt="Logo of the Open Home Foundation" src="https://www.openhomefoundation.org/assets/images/logo/open-home-foundation.svg" style="width: 90%" /></p></center>
 
-Sometimes, a direct connection between the client (like your browser
-or mobile app) and the camera is not possible; in those situations, the camera
-stream needs to be relayed by an external server. [Home Assistant Link] (formerly known as Home Assistant Cloud) now
-provides this relay server ([TURN server]), and it's **included as one of the many benefits**
-available to all subscribers!
+有时，客户端（如你的浏览器或移动应用）与摄像头之间无法建立直接连接；在这种情况下，摄像头流需要由外部服务器中继。[Home Assistant Link]（前身为 Home Assistant Cloud）现在提供此中继服务器（[TURN 服务器]），并且它**作为众多权益之一包含在所有订阅者的服务中**！
 
-So, no matter where you are, you should always be able to watch your cameras
-via this low-latency technology. If, for whatever reason, WebRTC is not
-available, it will fall back to using the old method of streaming to ensure
-you can always see your camera feeds.
+因此，无论你身在何处，你都应该始终能够通过这种低延迟技术观看你的摄像头。如果由于某种原因 WebRTC 不可用，它将回退到使用旧的流传输方法，以确保你始终可以看到摄像头画面。
 
-So, after reading all of this, what changed? Well, camera feeds will do everything they did before, but will be faster, more responsive, and less delayed! 🎉
+那么，读完这些之后，有什么变化呢？嗯，摄像头画面将执行之前所有的功能，但会更快、响应更灵敏、延迟更低！🎉
 
 [Home Assistant Link]: /cloud/
 [STUN servers]: https://en.wikipedia.org/wiki/STUN
@@ -176,23 +125,20 @@ So, after reading all of this, what changed? Well, camera feeds will do everythi
 [WebRTC is a standard]: https://webrtc.org/
 [what WebRTC is]: https://en.wikipedia.org/wiki/WebRTC
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区不断推出新的 {% term integrations %} 以及对现有集成的改进！你们都很棒 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本次发布中的以下新集成：
 
-- **[LG ThinQ]**, added by [@LG-ThinQ-Integration]  
-  Integrate your LG ThinQ devices, such as air conditioners, refrigerators,
-  and washing machines. LG built and provided this integration! It's super nice
-  to see a manufacturer providing an integration for Home Assistant.
-- **[Husqvarna Automower BLE]**, added by [@alistair23]  
-  Integrate your Husqvarna lawnmower using Bluetooth.
-- **[Palazzetti]**, added by [@dotvav]  
-  Integrate your [Palazzetti pellet stove]; control the stove, fan speeds and get the current temperature.
+- **[LG ThinQ]**，由 [@LG-ThinQ-Integration] 添加  
+  集成你的 LG ThinQ 设备，例如空调、冰箱和洗衣机。这个集成由 LG 构建并提供！很高兴看到制造商为 Home Assistant 提供集成。
+- **[Husqvarna Automower BLE]**，由 [@alistair23] 添加  
+  通过蓝牙集成你的 Husqvarna 割草机。
+- **[Palazzetti]**，由 [@dotvav] 添加  
+  集成你的 [Palazzetti 颗粒炉]；控制炉子、风扇速度并获取当前温度。
 
 [@alistair23]: https://github.com/alistair23
 [@dotvav]: https://github.com/dotvav
@@ -202,38 +148,21 @@ We welcome the following new integrations in this release:
 [Palazzetti pellet stove]: https://palazzettigroup.com/
 [Palazzetti]: /integrations/palazzetti
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是对现有集成的一些值得注意的变更：
 
-- [@joostlek] has extended the [Spotify integration] with a whole bunch of new
-  sensors for the current song playing. You can now, for example, automate
-  putting your house into party mode 🎉 when the song playing is danceable
-  enough 😎 Awesome job!
-- The [LinkPlay integration] now has multiroom support! Group and ungroup your
-  devices to play music in sync or individually straight from Home Assistant.
-  Thanks [@silamon]!
-- Staying in the audio department, [@mj23000] added shuffle and repeat controls
-  to the [Bang & Olufsen integration]. Nice!
-- The [ViCare integration] now supports room sensors and hot water storage
-  sensors. Thanks for that [@CFenner]!
-- [@starkillerOG] added sensors to track the total number of installations and
-  integrations to the [Analytics Insights integration]. Nice!
-- The [Habitica integration] now supports sensors for gems, mystic hourglasses,
-  and calendars for to-dos and daily tasks. Thanks [@tr4nt0r]!
-- [@YogevBokobza] added support for the [Switcher Runner S12] to the
-  [Switcher integration]. Thanks for that!
-- The [Husqvarna Automower integration] keeps receiving love from [@Thomas55555].
-  This release adds work area and progress sensors. Nice!
-- [@bdraco] added support for the [SwitchBot Meter Pro] to the
-  [SwitchBot integration]. Thanks!
-- The [SwitchBot Cloud integration] now supports locks! Thanks [@miterion]!
-- A little more technical, but [@jbouwh] added support for
-  [MQTT device-based auto discovery]. This allows MQTT devices to be set up
-  and discovered once instead of separately for each entity; which is much
-  more efficient. Nice improvement!
+- [@joostlek] 为 [Spotify 集成] 扩展了一整套用于当前播放歌曲的新传感器。例如，你现在可以自动化：当播放的歌曲足够适合跳舞时 😎，让你的房子进入派对模式 🎉。干得漂亮！
+- [LinkPlay 集成] 现在支持多房间！直接从 Home Assistant 对你的设备进行分组和取消分组，以同步或单独播放音乐。感谢 [@silamon]！
+- 继续停留在音频领域，[@mj23000] 为 [Bang & Olufsen 集成] 添加了随机播放和重复播放控制。不错！
+- [ViCare 集成] 现在支持房间传感器和热水储存传感器。感谢 [@CFenner]！
+- [@starkillerOG] 为 [Analytics Insights 集成] 添加了跟踪安装和集成总数的传感器。不错！
+- [Habitica 集成] 现在支持宝石、神秘沙漏的传感器，以及待办事项和每日任务的日历。感谢 [@tr4nt0r]！
+- [@YogevBokobza] 为 [Switcher 集成] 添加了对 [Switcher Runner S12] 的支持。感谢！
+- [Husqvarna Automower 集成] 持续受到 [@Thomas55555] 的关爱。本次发布添加了工作区域和进度传感器。不错！
+- [@bdraco] 为 [SwitchBot 集成] 添加了对 [SwitchBot Meter Pro] 的支持。感谢！
+- [SwitchBot Cloud 集成] 现在支持锁！感谢 [@miterion]！
+- 稍微偏技术一点，[@jbouwh] 添加了对 [基于 MQTT 设备的自动发现] 的支持。这允许 MQTT 设备只需设置和发现一次，而不是为每个实体单独进行；这样效率高得多。很棒的改进！
 
 [@bdraco]: https://github.com/bdraco
 [@CFenner]: https://github.com/CFenner
@@ -260,18 +189,15 @@ changes to existing integrations:
 [Switcher Runner S12]: https://switcher.co.il/%D7%9E%D7%95%D7%A6%D7%A8/runner-lights-s12/
 [ViCare integration]: /integrations/vicare
 
-### Now available to set up from the UI
+### 现在可以通过 UI 进行设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 可以直接从 Home Assistant 用户界面进行设置，但有些只能通过 YAML 配置使用。我们正在持续将更多集成迁移到 UI，使每个人都能更轻松地进行设置和使用。
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[Local file]**, done by [@gjohansson-ST]
-- **[Onkyo]**, done by [@Nebula83]
-- **[Smarty]**, done by [@joostlek]
+- **[Local file]**，由 [@gjohansson-ST] 完成
+- **[Onkyo]**，由 [@Nebula83] 完成
+- **[Smarty]**，由 [@joostlek] 完成
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@joostlek]: https://github.com/joostlek
@@ -280,40 +206,24 @@ The following integrations are now available via the Home Assistant UI:
 [Onkyo]: /integrations/onkyo
 [Smarty]: /integrations/smarty
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integrations %} are also no longer available as
-of this release:
+以下 {% term integrations %} 也从本次发布起不再可用：
 
-- **Bloomsky**. Their service shut down.
-- **Google Domains**. The domain registration service by Google has been
-  shut down.
-- **Spider**. The service is no longer available.
+- **Bloomsky**。他们的服务已关闭。
+- **Google Domains**。Google 的域名注册服务已关闭。
+- **Spider**。该服务已不再可用。
 
-## Other noteworthy changes
+## 其他值得注意的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes:
+本次发布还有更多改进；以下是其他一些值得注意的变更：
 
-- [Image entities] now have a snapshot action, allowing you to save the current
-  image in the entity to a file. Nice [@NickM-27]!
-- [@Petro31] added [(limited) template] support to the "at" field of [time triggers].
-  This allows you to template the time of that trigger in, for example,
-  a blueprint automation.
-- [Nautical miles] (`nmi`) is now a valid distance unit. This means you can now
-  use this as a unit for your distance sensors. Thanks [@mib1185]!
-- [@tetele] added [blueprints for template entities]! This allows for easier
-  re-use and sharing of common blueprints for sets of templated entities.
-  This is an advanced feature and is only available using manual YAML
-  configuration.
-- [@MindFreeze] and [@matthiasdebaat] have improved the network settings user
-  interface. It is now easier to manage and configure your network settings,
-  including nicer handling of IP addresses, improved Wi-Fi configuration,
-  and better visibility on the URLs Home Assistant is using for your instance.
-- We now indicate if a custom integration is overriding a built-in integration.
-  This makes it easier to spot if a custom integration is taking over a
-  built-in integration while you are wondering why you didn't get the latest
-  features Home Assistant releases bring. Thanks, [@MindFreeze]!
+- [图像实体] 现在有一个快照动作，允许你将实体中的当前图像保存到文件中。不错，[@NickM-27]！
+- [@Petro31] 为 [时间触发器] 的 "at" 字段添加了[（受限的）模板]支持。这允许你在例如蓝图自动化中为该触发器的时间使用模板。
+- [海里](`nmi`)现在是有效的距离单位。这意味着你现在可以将其用作距离传感器的单位。感谢 [@mib1185]！
+- [@tetele] 添加了[模板实体的蓝图]！这使得针对一组模板实体的常用蓝图更易于重用和共享。这是一项高级功能，只能通过手动 YAML 配置使用。
+- [@MindFreeze] 和 [@matthiasdebaat] 改进了网络设置用户界面。现在管理和配置网络设置更加容易，包括更好的 IP 地址处理、改进的 Wi-Fi 配置，以及更清晰地查看 Home Assistant 为你的实例使用的 URL。
+- 我们现在会标示自定义集成是否正在覆盖内置集成。这使得当你疑惑为什么没有获得 Home Assistant 发布带来的最新功能时，更容易发现是否有自定义集成接管了内置集成。感谢，[@MindFreeze]！
 
 [(limited) template]: /docs/configuration/templating/#limited-templates
 [@matthiasdebaat]: https://github.com/matthiasdebaat
@@ -327,109 +237,83 @@ noteworthy changes:
 [Nautical miles]: https://en.wikipedia.org/wiki/Nautical_mile
 [time triggers]: /docs/automation/trigger/#time-trigger
 
-### Live logs
+### 实时日志
 
-Sometimes, if something does not work as expected, you might resort to a more technical
-tool for finding out what is going on: The logs.
+有时，如果某些功能没有按预期工作，你可能会求助于更技术性的工具来查明发生了什么：日志。
 
-Previously, if you looked at the logs of, for example, an add-on or the Home
-Assistant Supervisor, you would only see the last 100 log lines. You would
-have had to refresh the page to see new log entries.
+以前，如果你查看例如附加组件或 Home Assistant Supervisor 的日志，你只能看到最后 100 行日志。你必须刷新页面才能看到新的日志条目。
 
-Well, no more! As of this release, the logs are now **streaming live**! 🎉
+现在不用了！从本次发布开始，日志现在**实时流式传输**！🎉
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/streaming-live-logs.gif"/>Screen recording demonstrating logs showing up as they happen.</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/streaming-live-logs.gif"/>屏幕录制演示日志实时显示。</p>
 
-And not just that, you can scroll back in time to see previous log items.
-That's a pretty cool improvement. 😎
+不仅如此，你还可以回溯时间查看之前的日志条目。这是一个非常酷的改进。😎
 
-## Voice
+## 语音
 
-Last year, 2023, was the [Year of the Voice] for Home Assistant. And while this
-year isn't specifically dedicated to voice, everyone is still working hard
-towards the goal of letting users control their homes with their voice in
-their own language.
+去年，2023 年，是 Home Assistant 的[语音之年]。虽然今年并没有专门致力于语音，但每个人仍在为实现让用户用自己的语言通过语音控制家庭的目标而努力工作。
 
-As you might have heard through many community channels 🕵️‍♀️, we are working to
-make this a reality for everyone. We are hard at work getting our Home Assistant
-voice satellite hardware ready and available for selling and shipping! 🤗
+正如你可能通过许多社区渠道 🕵️‍♀️ 听到的那样，我们正在努力让这一目标成为每个人的现实。我们正在努力让我们的 Home Assistant 语音卫星硬件准备就绪，以便销售和发货！🤗
 
-Stay tuned for more information on that soon!
+敬请期待更多相关信息！
 
 [Year of the Voice]: /blog/2022/12/20/year-of-voice/
 
-### Home Assistant intents improvements
+### Home Assistant intents 的改进
+我们正在做的事情之一是 Home Assistant intents（意图）。这是一种让语音助手理解你说出的话语背后意图的方式，是本地语音助手非常关键的一部分。
 
-One of the things we are working on is the Home Assistant intents. This is a
-way for a voice assistant to understand the intention behind your spoken
-sentences. This is a very crucial part of a local voice assistant.
+在本次发布中，我们决定暂时将加拿大法语与法语对齐并合并。虽然我们理解这是一种独特的方言，但这样做是为了让加拿大法语用户获得更多的语音功能。
 
-In this release, we decided to align and combine Canadian French and French languages for the time being. Though we understand it is a unique dialect, this is about giving Canadian French users a lot more voice features.
+![截图展示本次发布前后加拿大法语的几条命令](/images/blog/2024-11/canadian-french-on-assist.png)
 
-![Screenshot showing a few commands in Canadian French before and after this release](/images/blog/2024-11/canadian-french-on-assist.png)
+这些意图由社区构建和维护，我们非常感谢他们的工作。例如，[@piitaya] 和 [@jlpouffier] 为引领上述法语意图付出了巨大努力。
 
-These intents are built and maintained by the community, and we are very
-grateful for their work. For example, [@piitaya] and [@jlpouffier] have made a
-great effort to lead the French language intents mentioned above.
-
-Nevertheless, we want to ensure everyone can use Home Assistant in their
-own language, **so we need your help**! Help the community by contributing to
-the intents for your language. You can find more information on how to do that
-in our [developer documentation].
+尽管如此，我们希望确保每个人都能用自己的语言使用 Home Assistant，**所以我们需要你的帮助**！通过为你的语言贡献意图来帮助社区。你可以在我们的[开发者文档]中找到更多相关信息。
 
 [@jlpouffier]: https://github.com/jlpouffier
 [@piitaya]: https://github.com/piitaya
 [developer documentation]: https://developers.home-assistant.io/docs/voice/intent-recognition/contributing
 
-### Join the Wake Word Collective
+### 加入唤醒词集体
 
-Another essential part of voice is the Wake Word! And this is where **everyone**,
-no matter your skill level, can help out with just a minute of your time!
+语音的另一个重要部分是唤醒词！而这正是**每个人**——无论你的技术水平如何——只需花上一分钟就能出力的地方！
 
-Wake words are the words you say to wake up your voice assistant. For example,
-_"Hey Google"_ or _"Alexa"_. As we are building our own voice assistant with
-our own wake words, we need to train our models to recognize these words,
-regardless of your accent, language, gender, or age.
+唤醒词是你用来唤醒语音助手的词语，例如_"Hey Google"_或_"Alexa"_。由于我们正在构建自己的语音助手并使用自己的唤醒词，我们需要训练模型来识别这些词语，无论你的口音、语言、性别或年龄如何。
 
-So, get your whole home involved 🏠! Take a minute to help us out by recording your voice
-saying the wake word. It is super easy, and you can do it right from your
-browser or mobile, no need to install anything!
+所以，让你全家人都参与进来 🏠！花一分钟时间，录下你说出唤醒词的声音来帮助我们。这非常简单，直接在浏览器或手机上就能完成，无需安装任何东西！
 
-[**Help us improve our wake words today! ❤️**](https://ohf-voice.github.io/wake-word-collective/)
+[**今天就帮助我们改进唤醒词吧！❤️**](https://ohf-voice.github.io/wake-word-collective/)
 
-You can read more about the Wake Word Collective in our
-[dedicated blog post](/blog/2024/10/24/wake-word-collective/).
+你可以在我们的[专门博客文章](/blog/2024/10/24/wake-word-collective/)中阅读更多关于唤醒词集体的内容。
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2024.11 in November.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在 11 月为 Home Assistant 2024.11 发布补丁版本。这些补丁版本只包含错误修复。我们的目标是每周五发布一个补丁版本。
 
-### 2024.11.1 - November 8
+### 2024.11.1 - 11 月 8 日
 
-- Bump intents to 2024.11.6 ([@synesthesiam] - [#129982])
-- Fix Trunks in Teslemetry and Tesla Fleet ([@Bre77] - [#129986])
-- Update sense energy library to 0.13.3 ([@kbickar] - [#129998])
-- Bump google-nest-sdm to 6.1.4 ([@allenporter] - [#130005])
-- Add missing placeholder description to twitch ([@epenet] - [#130013])
-- Bump agent-py to 0.0.24 ([@ispysoftware] - [#130018])
-- Don't create repairs asking user to remove duplicate ignored config entries ([@emontnemery] - [#130056])
-- Fix `KeyError` in nest integration when the old key format does not exist ([@allenporter] - [#130057])
-- Don't create repairs asking user to remove duplicate flipr config entries ([@emontnemery] - [#130058])
-- Add missing string to tedee plus test ([@zweckj] - [#130081])
-- Force int value on port in P1Monitor ([@klaasnicolaas] - [#130084])
-- Fix typo in insteon strings ([@KelvinDekker] - [#130085])
-- Update frontend to 20241106.1 ([@bramkragten] - [#130086])
-- Bump python-roborock to 2.7.2 ([@Lash-L] - [#130100])
-- Update frontend to 20241106.2 ([@bramkragten] - [#130128])
-- Fix issue when timestamp is None ([@shaiu] - [#130133])
-- Add go2rtc workaround for HA managed one until upstream fixes it ([@edenhaus] - [#130139])
-- Bump spotifyaio to 0.8.7 ([@joostlek] - [#130140])
-- Bump ha-ffmpeg to 3.2.2 ([@MartinHjelmare] - [#130142])
-- Fix volume_up not working in some cases in bluesound integration ([@LouisChrist] - [#130146])
-- Fix bugs in nest stream expiration handling ([@allenporter] - [#130150])
-- Refrase imap fetch service description string ([@jbouwh] - [#130152])
+- 将 intents 升级到 2024.11.6（[@synesthesiam] - [#129982]）
+- 修复 Teslemetry 和 Tesla Fleet 中的 Trunks（[@Bre77] - [#129986]）
+- 将 sense energy 库更新到 0.13.3（[@kbickar] - [#129998]）
+- 将 google-nest-sdm 升级到 6.1.4（[@allenporter] - [#130005]）
+- 为 twitch 添加缺失的占位符描述（[@epenet] - [#130013]）
+- 将 agent-py 升级到 0.0.24（[@ispysoftware] - [#130018]）
+- 不再创建要求用户移除重复已忽略配置条目的修复（[@emontnemery] - [#130056]）
+- 修复 nest 集成中旧密钥格式不存在时的 `KeyError`（[@allenporter] - [#130057]）
+- 不再创建要求用户移除重复 flipr 配置条目的修复（[@emontnemery] - [#130058]）
+- 为 tedee plus 测试添加缺失的字符串（[@zweckj] - [#130081]）
+- 在 P1Monitor 中对端口强制使用整数值（[@klaasnicolaas] - [#130084]）
+- 修复 insteon 字符串中的拼写错误（[@KelvinDekker] - [#130085]）
+- 将前端更新到 20241106.1（[@bramkragten] - [#130086]）
+- 将 python-roborock 升级到 2.7.2（[@Lash-L] - [#130100]）
+- 将前端更新到 20241106.2（[@bramkragten] - [#130128]）
+- 修复 timestamp 为 None 时的问题（[@shaiu] - [#130133]）
+- 为 HA 托管的 go2rtc 添加临时解决方案，直至上游修复（[@edenhaus] - [#130139]）
+- 将 spotifyaio 升级到 0.8.7（[@joostlek] - [#130140]）
+- 将 ha-ffmpeg 升级到 3.2.2（[@MartinHjelmare] - [#130142]）
+- 修复 bluesound 集成中 volume_up 在某些情况下不工作的问题（[@LouisChrist] - [#130146]）
+- 修复 nest 流过期处理中的错误（[@allenporter] - [#130150]）
+- 改写 imap fetch 服务描述字符串（[@jbouwh] - [#130152]）
 
 [@Bre77]: https://github.com/Bre77
 [@KelvinDekker]: https://github.com/KelvinDekker
@@ -474,78 +358,78 @@ release every Friday.
 [#130150]: https://github.com/home-assistant/core/pull/130150
 [#130152]: https://github.com/home-assistant/core/pull/130152
 
-### 2024.11.2 - November 15
+### 2024.11.2 - 11 月 15 日
 
-- Bump aiohttp to 3.10.11 ([@bdraco] - [#130483])
-- Fix RecursionError in Husqvarna Automower coordinator ([@Thomas55555] - [#123085])
-- Bump python-linkplay to v0.0.18 ([@silamon] - [#130159])
-- Allow dynamic max preset in linkplay play preset ([@silamon] - [#130160])
-- No longer thrown an error when device is offline in linkplay ([@silamon] - [#130161])
-- Fix translations in ollama ([@sheldonip] - [#130164])
-- Bump nice-go to 0.3.10 ([@IceBotYT] - [#130173])
-- Fix wording in Google Calendar create_event strings for consistency ([@maxshcherbina] - [#130183])
-- Fix uptime sensor for Vodafone Station ([@chemelli74] - [#130215])
-- Bump pyTibber ([@Danielhiversen] - [#130216])
-- Bump SoCo to 0.30.6 ([@jjlawren] - [#130223])
-- Bump google-nest-sdm to 6.1.5 ([@allenporter] - [#130229])
-- Rename "CO2 Signal" display name to Electricity Maps for consistency ([@corradio] - [#130242])
-- Update generic thermostat strings for clarity and accuracy ([@maxshcherbina] - [#130243])
-- Fix translation key for `done` response in conversation ([@mib1185] - [#130247])
-- Improve nest camera stream expiration to be defensive against errors ([@allenporter] - [#130265])
-- Add more f-series models to myuplink ([@astrandb] - [#130283])
-- Make Hydrawise poll non-critical data less frequently ([@dknowles2] - [#130289])
-- Ignore WebRTC candidates for nest cameras ([@allenporter] - [#130294])
-- Avoid Shelly data update during shutdown ([@chemelli74] - [#130301])
-- Fix Homekit error handling alarm state unknown or unavailable ([@gjohansson-ST] - [#130311])
-- Fix fan's warning TURN_ON, TURN_OFF ([@LG-ThinQ-Integration] - [#130327])
-- Bump python-linkplay to 0.0.20 ([@silamon] - [#130348])
-- Add seek support to LinkPlay ([@silamon] - [#130349])
-- Add Spotify and Tidal to playingmode mapping ([@silamon] - [#130351])
-- Disable brightness from devices with no display in Cambridge Audio ([@noahhusby] - [#130369])
-- Use f-strings in go2rtc code and test and do not use abbreviation ([@jbouwh] - [#130158])
-- Fix typo in go2rtc ([@jbouwh] - [#130165])
-- Go2rtc bump and set ffmpeg logs to debug ([@edenhaus] - [#130371])
-- Bump spotifyaio to 0.8.8 ([@joostlek] - [#130372])
-- Bump Tibber 0.30.8 ([@Danielhiversen] - [#130388])
-- Fix missing title placeholders in powerwall reauth ([@bdraco] - [#130389])
-- Bump ring library ring-doorbell to 0.9.9 ([@sdb9696] - [#129966])
-- Bump ring-doorbell to 0.9.12 ([@sdb9696] - [#130419])
-- Do not trigger events for updated ring events ([@sdb9696] - [#130430])
-- Add title to water heater component ([@joostlek] - [#130446])
-- Fix translation in statistics ([@gjohansson-ST] - [#130455])
-- Fix typo in file strings ([@KelvinDekker] - [#130465])
-- Bump aiowithings to 3.1.2 ([@joostlek] - [#130469])
-- Ensure ZHA setup works with container installs ([@puddly] - [#130470])
-- Fix legacy _attr_state handling in AlarmControlPanel ([@gjohansson-ST] - [#130479])
-- Bump reolink_aio to 0.11.0 ([@starkillerOG] - [#130481])
-- Fix translations in subaru ([@sheldonip] - [#130486])
-- Bump aioruckus to 0.42 ([@ms264556] - [#130487])
-- Bump go2rtc-client to 0.1.1 ([@edenhaus] - [#130498])
-- Bump aiowithings to 3.1.3 ([@joostlek] - [#130504])
-- Add go2rtc recommended version ([@edenhaus] - [#130508])
-- fix translation in srp_energy ([@briglx] - [#130540])
-- Fix non-thread-safe operation in powerview number ([@bdraco] - [#130557])
-- Bump ZHA dependencies ([@puddly] - [#130563])
-- Update uptime deviation for Vodafone Station ([@chemelli74] - [#130571])
-- Fixes webhook schema for different temp and volume units ([@JohNan] - [#130578])
-- Bump reolink-aio to 0.11.1 ([@starkillerOG] - [#130600])
-- Fix hassfest by adding go2rtc reqs ([@edenhaus] - [#130602])
-- Add missing translation string to smarty ([@epenet] - [#130624])
-- Bump sense-energy to 0.13.4 ([@kbickar] - [#130625])
-- Fix scene loading issue ([@alistairg] - [#130627])
-- Add missing translation string to hvv_departures ([@epenet] - [#130634])
-- Add missing translation string to lg_netcast ([@epenet] - [#130635])
-- Add missing translation string to philips_js ([@epenet] - [#130637])
-- Bump pyplaato to 0.0.19 ([@JohNan] - [#130641])
-- Remove dumping config entry to log in setup of roborock ([@jpbede] - [#130648])
-- Fix missing translations in vilfo ([@epenet] - [#130650])
-- Fix missing translations in utility_meter ([@epenet] - [#130652])
-- Fix missing translations in tradfri ([@epenet] - [#130654])
-- Fix missing translations in toon ([@epenet] - [#130655])
-- Fix missing translations in madvr ([@epenet] - [#130656])
-- Fix missing translations in generic ([@epenet] - [#130672])
-- Fix missing translations in onewire ([@epenet] - [#130673])
-- Bump python-smarttub to 0.0.38 ([@mdz] - [#130679])
+- 将 aiohttp 升级到 3.10.11（[@bdraco] - [#130483]）
+- 修复 Husqvarna Automower 协调器中的 RecursionError（[@Thomas55555] - [#123085]）
+- 将 python-linkplay 升级到 v0.0.18（[@silamon] - [#130159]）
+- 在 linkplay play preset 中允许动态最大预设数（[@silamon] - [#130160]）
+- linkplay 中设备离线时不再抛出错误（[@silamon] - [#130161]）
+- 修复 ollama 中的翻译（[@sheldonip] - [#130164]）
+- 将 nice-go 升级到 0.3.10（[@IceBotYT] - [#130173]）
+- 修复 Google Calendar create_event 字符串的措辞以保持一致性（[@maxshcherbina] - [#130183]）
+- 修复 Vodafone Station 的运行时间传感器（[@chemelli74] - [#130215]）
+- 升级 pyTibber（[@Danielhiversen] - [#130216]）
+- 将 SoCo 升级到 0.30.6（[@jjlawren] - [#130223]）
+- 将 google-nest-sdm 升级到 6.1.5（[@allenporter] - [#130229]）
+- 为保持一致性，将"CO2 Signal"显示名称重命名为 Electricity Maps（[@corradio] - [#130242]）
+- 更新通用温控器字符串以提高清晰度和准确性（[@maxshcherbina] - [#130243]）
+- 修复对话中 `done` 响应的翻译键（[@mib1185] - [#130247]）
+- 改进 nest 摄像头流过期处理，以防御性应对错误（[@allenporter] - [#130265]）
+- 为 myuplink 添加更多 f 系列型号（[@astrandb] - [#130283]）
+- 让 Hydrawise 以较低频率轮询非关键数据（[@dknowles2] - [#130289]）
+- 忽略 nest 摄像头的 WebRTC 候选（[@allenporter] - [#130294]）
+- 避免在关闭期间更新 Shelly 数据（[@chemelli74] - [#130301]）
+- 修复 Homekit 在警报状态未知或不可用时的错误处理（[@gjohansson-ST] - [#130311]）
+- 修复风扇的 TURN_ON、TURN_OFF 警告（[@LG-ThinQ-Integration] - [#130327]）
+- 将 python-linkplay 升级到 0.0.20（[@silamon] - [#130348]）
+- 为 LinkPlay 添加 seek 支持（[@silamon] - [#130349]）
+- 将 Spotify 和 Tidal 添加到 playingmode 映射（[@silamon] - [#130351]）
+- 在 Cambridge Audio 中禁用无显示屏设备的亮度（[@noahhusby] - [#130369]）
+- 在 go2rtc 代码和测试中使用 f-strings 且不使用缩写（[@jbouwh] - [#130158]）
+- 修复 go2rtc 中的拼写错误（[@jbouwh] - [#130165]）
+- 升级 Go2rtc 并将 ffmpeg 日志设为 debug（[@edenhaus] - [#130371]）
+- 将 spotifyaio 升级到 0.8.8（[@joostlek] - [#130372]）
+- 将 Tibber 升级到 0.30.8（[@Danielhiversen] - [#130388]）
+- 修复 powerwall 重新认证中缺失的标题占位符（[@bdraco] - [#130389]）
+- 将 ring 库 ring-doorbell 升级到 0.9.9（[@sdb9696] - [#129966]）
+- 将 ring-doorbell 升级到 0.9.12（[@sdb9696] - [#130419]）
+- 不为已更新的 ring 事件触发事件（[@sdb9696] - [#130430]）
+- 为热水器组件添加标题（[@joostlek] - [#130446]）
+- 修复 statistics 中的翻译（[@gjohansson-ST] - [#130455]）
+- 修复 file 字符串中的拼写错误（[@KelvinDekker] - [#130465]）
+- 将 aiowithings 升级到 3.1.2（[@joostlek] - [#130469]）
+- 确保 ZHA 设置在容器安装下正常工作（[@puddly] - [#130470]）
+- 修复 AlarmControlPanel 中旧式 _attr_state 处理（[@gjohansson-ST] - [#130479]）
+- 将 reolink_aio 升级到 0.11.0（[@starkillerOG] - [#130481]）
+- 修复 subaru 中的翻译（[@sheldonip] - [#130486]）
+- 将 aioruckus 升级到 0.42（[@ms264556] - [#130487]）
+- 将 go2rtc-client 升级到 0.1.1（[@edenhaus] - [#130498]）
+- 将 aiowithings 升级到 3.1.3（[@joostlek] - [#130504]）
+- 添加 go2rtc 推荐版本（[@edenhaus] - [#130508]）
+- 修复 srp_energy 中的翻译（[@briglx] - [#130540]）
+- 修复 powerview number 中非线程安全的操作（[@bdraco] - [#130557]）
+- 升级 ZHA 依赖（[@puddly] - [#130563]）
+- 更新 Vodafone Station 的运行时间偏差（[@chemelli74] - [#130571]）
+- 修复不同温度和音量单位的 webhook 模式（[@JohNan] - [#130578]）
+- 将 reolink-aio 升级到 0.11.1（[@starkillerOG] - [#130600]）
+- 通过添加 go2rtc 依赖修复 hassfest（[@edenhaus] - [#130602]）
+- 为 smarty 添加缺失的翻译字符串（[@epenet] - [#130624]）
+- 将 sense-energy 升级到 0.13.4（[@kbickar] - [#130625]）
+- 修复场景加载问题（[@alistairg] - [#130627]）
+- 为 hvv_departures 添加缺失的翻译字符串（[@epenet] - [#130634]）
+- 为 lg_netcast 添加缺失的翻译字符串（[@epenet] - [#130635]）
+- 为 philips_js 添加缺失的翻译字符串（[@epenet] - [#130637]）
+- 将 pyplaato 升级到 0.0.19（[@JohNan] - [#130641]）
+- 移除 roborock 设置时将配置条目转储到日志的操作（[@jpbede] - [#130648]）
+- 修复 vilfo 中缺失的翻译（[@epenet] - [#130650]）
+- 修复 utility_meter 中缺失的翻译（[@epenet] - [#130652]）
+- 修复 tradfri 中缺失的翻译（[@epenet] - [#130654]）
+- 修复 toon 中缺失的翻译（[@epenet] - [#130655]）
+- 修复 madvr 中缺失的翻译（[@epenet] - [#130656]）
+- 修复 generic 中缺失的翻译（[@epenet] - [#130672]）
+- 修复 onewire 中缺失的翻译（[@epenet] - [#130673]）
+- 将 python-smarttub 升级到 0.0.38（[@mdz] - [#130679]）
 
 [#123085]: https://github.com/home-assistant/core/pull/123085
 [#129966]: https://github.com/home-assistant/core/pull/129966
@@ -653,36 +537,36 @@ release every Friday.
 [@silamon]: https://github.com/silamon
 [@starkillerOG]: https://github.com/starkillerOG
 
-### 2024.11.3 - November 22
+### 2024.11.3 - 11 月 22 日
 
-- Prevent endless loop in recorder when using a filter and there are no more states to purge ([@davinkevin] - [#126149])
-- Fix and bump apsystems-ez1 to 2.4.0 ([@patman15] - [#130740])
-- Fix file uploads in MQTT config flow not processed in executor ([@jbouwh] - [#130746])
-- Update twentemilieu to 2.1.0 ([@frenck] - [#130752])
-- Fix unexpected stop of media playback via ffmpeg proxy for ESPhome devices ([@mib1185] - [#130788])
-- Bump homematicip to 1.1.3 ([@hahn-th] - [#130824])
-- UPB integration: Change unique ID from int to string. ([@gwww] - [#130832])
-- Reolink fix dev/entity id migration ([@starkillerOG] - [#130836])
-- Use default device sensors also for AirQ devices in Sensibo ([@gjohansson-ST] - [#130841])
-- Pass config_entry explicitly in rachio ([@epenet] - [#130865])
-- Bump bluetooth-adapters to 0.20.2 ([@bdraco] - [#130877])
-- Fixed Small Inaccuracy in Description String for myUplink ([@CharlesYuan02] - [#130900])
-- Unscape HTML Entities from RSS feeds ([@skgsergio] - [#130915])
-- Update elmax_api to v0.0.6.1 ([@ElmaxSrl] - [#130917])
-- Bump aioairq to 0.4.3 ([@Sibgatulin] - [#130963])
-- Strip whitespaces from host in ping config flow ([@jpbede] - [#130970])
-- Add more UI user-friendly description to six Supervisor actions ([@NoRi2909] - [#130971])
-- Add missing catholic category in workday ([@gjohansson-ST] - [#130983])
-- Bump holidays to 0.61 ([@gjohansson-ST] - [#130984])
-- Bump aioairzone to 0.9.6 ([@Noltari] - [#130559])
-- Update aioairzone to v0.9.7 ([@Noltari] - [#131033])
-- Replace "service" with "action" in zha:reconfigure_device ([@NoRi2909] - [#131111])
-- Fix typo in name of "Alarm arm home instant" action ([@NoRi2909] - [#131151])
-- Fix cast translation string ([@NoRi2909] - [#131156])
-- Fix typo in ESPHome repair text ([@jesserockz] - [#131200])
-- Reolink log fast poll errors once ([@starkillerOG] - [#131203])
-- Fix fibaro cover state is not always correct ([@rappenze] - [#131206])
-- Bump reolink_aio to 0.11.2 ([@starkillerOG] - [#131237])
+- 防止 recorder 在使用过滤器且没有更多状态可清除时陷入无限循环（[@davinkevin] - [#126149]）
+- 修复并将 apsystems-ez1 升级到 2.4.0（[@patman15] - [#130740]）
+- 修复 MQTT 配置流程中文件上传未在 executor 中处理的问题（[@jbouwh] - [#130746]）
+- 将 twentemilieu 更新到 2.1.0（[@frenck] - [#130752]）
+- 修复 ESPhome 设备通过 ffmpeg 代理的媒体播放意外停止的问题（[@mib1185] - [#130788]）
+- 将 homematicip 升级到 1.1.3（[@hahn-th] - [#130824]）
+- UPB 集成：将唯一 ID 从整数改为字符串。（[@gwww] - [#130832]）
+- Reolink 修复设备/实体 ID 迁移（[@starkillerOG] - [#130836]）
+- 在 Sensibo 中为 AirQ 设备也使用默认设备传感器（[@gjohansson-ST] - [#130841]）
+- 在 rachio 中显式传递 config_entry（[@epenet] - [#130865]）
+- 将 bluetooth-adapters 升级到 0.20.2（[@bdraco] - [#130877]）
+- 修复 myUplink 描述字符串中的小误差（[@CharlesYuan02] - [#130900]）
+- 从 RSS 订阅源中反转义 HTML 实体（[@skgsergio] - [#130915]）
+- 将 elmax_api 更新到 v0.0.6.1（[@ElmaxSrl] - [#130917]）
+- 将 aioairq 升级到 0.4.3（[@Sibgatulin] - [#130963]）
+- 在 ping 配置流程中去除主机中的空白字符（[@jpbede] - [#130970]）
+- 为六个 Supervisor 操作添加更友好的 UI 描述（[@NoRi2909] - [#130971]）
+- 在 workday 中添加缺失的天主教类别（[@gjohansson-ST] - [#130983]）
+- 将 holidays 升级到 0.61（[@gjohansson-ST] - [#130984]）
+- 将 aioairzone 升级到 0.9.6（[@Noltari] - [#130559]）
+- 将 aioairzone 更新到 v0.9.7（[@Noltari] - [#131033]）
+- 在 zha:reconfigure_device 中将"service"替换为"action"（[@NoRi2909] - [#131111]）
+- 修复"Alarm arm home instant"动作名称中的拼写错误（[@NoRi2909] - [#131151]）
+- 修复 cast 翻译字符串（[@NoRi2909] - [#131156]）
+- 修复 ESPHome 修复文本中的拼写错误（[@jesserockz] - [#131200]）
+- Reolink 对快速轮询错误只记录一次（[@starkillerOG] - [#131203]）
+- 修复 fibaro 窗帘状态不总是正确的问题（[@rappenze] - [#131206]）
+- 将 reolink_aio 升级到 0.11.2（[@starkillerOG] - [#131237]）
 
 [#126149]: https://github.com/home-assistant/core/pull/126149
 [#129970]: https://github.com/home-assistant/core/pull/129970
@@ -736,35 +620,24 @@ release every Friday.
 [@skgsergio]: https://github.com/skgsergio
 [@starkillerOG]: https://github.com/starkillerOG
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭（Open Home）的其他新闻。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+## 向后不兼容的变更
 
-## Backward-incompatible changes
+我们尽力避免对现有功能进行可能会意外影响您 Home Assistant 安装的更改。但遗憾的是，有时这不可避免。
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
-
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保将这些变更记录在案，以便让您的过渡尽可能轻松。本版本包含以下向后不兼容的变更：
 
 {% details "A. O. Smith" %}
 
-A. O. Smith now provides the hot water status as a percentage rather than low,
-medium, or high. The hot water status entity has been updated accordingly.
+A. O. Smith 现在以百分比而非低、中、高来提供热水状态。热水状态实体已相应更新。
 
 ([@bdr99] - [#127678]) ([documentation](/integrations/aosmith))
 
@@ -775,7 +648,7 @@ medium, or high. The hot water status entity has been updated accordingly.
 
 {% details "Google Calendar" %}
 
-Google Calendar events that are declined are now omitted from the calendar.
+已被拒绝的 Google 日历活动现在会从日历中省略。
 
 ([@joelhawksley] - [#128900]) ([documentation](/integrations/google))
 
@@ -786,13 +659,9 @@ Google Calendar events that are declined are now omitted from the calendar.
 
 {% details "HomeKit" %}
 
-Historically, many integrations implemented doorbells as binary sensors with a
-device class of occupancy. This design was replaced with the new event entities,
-which use a purpose-built device class of doorbell.
+过去，许多集成将门铃实现为设备类别为占用（occupancy）的二进制传感器。这一设计已被新的事件实体取代，后者使用专门构建的门铃（doorbell）设备类别。
 
-HomeKit will no longer automatically link binary sensors with device class
-occupancy as linked doorbell sensors. However, linked doorbell sensors can
-still be configured manually via YAML.
+HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门铃传感器。不过，仍可以通过 YAML 手动配置关联的门铃传感器。
 
 ([@bdraco] - [#127668]) ([documentation](/integrations/homekit))
 
@@ -803,8 +672,7 @@ still be configured manually via YAML.
 
 {% details "Litter-Robot" %}
 
-Previously, Litter-Robot could have an off state. This has now changed to
-`docked`, as `off` isn’t a valid state for vacuum entities.
+此前，Litter-Robot 可能处于 off 状态。现在已更改为 `docked`，因为 `off` 不是 vacuum 实体的有效状态。
 
 ([@gjohansson-ST] - [#128297]) ([documentation](/integrations/litterrobot))
 
@@ -815,9 +683,7 @@ Previously, Litter-Robot could have an off state. This has now changed to
 
 {% details "Netatmo" %}
 
-The preset modes of the thermostat have been renamed in order to support
-translations `Schedule`, `Frost guard`, and `Manual` have been renamed to
-`schedule`, `frost_guard`, and `manual`.
+为了支持翻译，恒温器的预设模式已重命名：`Schedule`、`Frost guard` 和 `Manual` 已重命名为 `schedule`、`frost_guard` 和 `manual`。
 
 ([@piitaya] - [#128890]) ([documentation](/integrations/netatmo))
 
@@ -828,12 +694,9 @@ translations `Schedule`, `Frost guard`, and `Manual` have been renamed to
 
 {% details "Tibber" %}
 
-The `tibber.get_prices` action has been adjusted to return datetimes as strings
-instead of raw datetime objects.
+`tibber.get_prices` 动作已调整为以字符串而非原始 datetime 对象的形式返回日期时间。
 
-Automations or template sensors using this may need to be modified with an
-`as_datetime` filter. See our [templating documentation](/docs/configuration/templating/#time)
-for more information on using these filters.
+使用此功能的自动化或模板传感器可能需要使用 `as_datetime` 过滤器进行修改。有关使用这些过滤器的更多信息，请参阅我们的[模板文档](/docs/configuration/templating/#time)。
 
 ([@functionpointer] - [#123901]) ([documentation](/integrations/tibber))
 
@@ -844,17 +707,12 @@ for more information on using these filters.
 
 {% details "Updates" %}
 
-State attributes of update entities have been changed:
+更新实体的状态属性已更改：
 
-- The `in_progress` state attribute is now always a `bool`, never an integer.
-- A new state attribute `update_percentage` has been added. The
-  `update_percentage` is a number between 0-100 if an update is in progress
-  and the entity supports reporting progress, or `None` if an update is not
-  in progress or an update is in progress but the entity does not support
-  reporting progress.
+- `in_progress` 状态属性现在始终为 `bool`，不再是整数。
+- 新增了状态属性 `update_percentage`。如果更新正在进行且实体支持报告进度，`update_percentage` 为 0-100 之间的数字；如果更新未进行，或更新正在进行但实体不支持报告进度，则为 `None`。
 
-Scripts, automations, custom frontend components, etc., which consume the
-`in_progress` state attribute of update entities, need to be updated accordingly.
+使用更新实体的 `in_progress` 状态属性的脚本、自动化、自定义前端组件等，需要相应更新。
 
 ([@emontnemery] - [#128877]) ([documentation](/integrations/update))
 
@@ -865,11 +723,7 @@ Scripts, automations, custom frontend components, etc., which consume the
 
 {% details "WMS WebControl pro" %}
 
-The open/closed state of awnings will be inverted so that the UI visualization
-and positioning match reality. This means open (100%) now refers to the awning
-being completely retracted, and closed (0%) now means the awning is fully
-expanded. This is not in line with industry terminology, but Home Assistant
-does not yet natively support awnings of type patio.
+遮阳篷的打开/关闭状态将被反转，以使 UI 可视化和位置与实际情况相符。这意味着打开（100%）现在指遮阳篷完全收起，关闭（0%）现在指遮阳篷完全展开。这不符合行业术语，但 Home Assistant 尚未原生支持庭院式（patio）遮阳篷。
 
 ([@mback2k] - [#128079]) ([documentation](/integrations/wmspro))
 
@@ -878,22 +732,19 @@ does not yet natively support awnings of type patio.
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，想了解适用于您的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得注意的内容：
 
-- [Changes to the UnitOfConductivity enum](https://developers.home-assistant.io/blog/2024/10/08/unit-of-conductivity-changes)
-- [Changes to the update entity](https://developers.home-assistant.io/blog/2024/10/31/update-entity-changes)
-- [Deprecating state constants for cover](https://developers.home-assistant.io/blog/2024/10/08/state-constants-cover-deprecation)
-- [Extend deprecation period of hass.helpers](https://developers.home-assistant.io/blog/2024/10/09/extend-deprecation-hass-helpers)
-- [New alarm control panel state property and state enum](https://developers.home-assistant.io/blog/2024/10/22/new-alarm-state-property)
-- [New helpers and best practises for reauth and reconfigure flows](https://developers.home-assistant.io/blog/2024/10/21/reauth-reconfigure-helpers)
-- [Reauth and reconfigure flows need to be linked to a config entry](https://developers.home-assistant.io/blog/2024/11/04/reauth-reconfigure-entry-id/)
-- [The core config class has been moved](https://developers.home-assistant.io/blog/2024/10/31/core-config-moved)
+- [UnitOfConductivity 枚举的变更](https://developers.home-assistant.io/blog/2024/10/08/unit-of-conductivity-changes)
+- [更新实体的变更](https://developers.home-assistant.io/blog/2024/10/31/update-entity-changes)
+- [弃用窗帘（cover）的状态常量](https://developers.home-assistant.io/blog/2024/10/08/state-constants-cover-deprecation)
+- [延长 hass.helpers 的弃用期](https://developers.home-assistant.io/blog/2024/10/09/extend-deprecation-hass-helpers)
+- [新增警报控制面板状态属性和状态枚举](https://developers.home-assistant.io/blog/2024/10/22/new-alarm-state-property)
+- [用于重新认证和重新配置流程的新辅助元素和最佳实践](https://developers.home-assistant.io/blog/2024/10/21/reauth-reconfigure-helpers)
+- [重新认证和重新配置流程需要与配置条目关联](https://developers.home-assistant.io/blog/2024/11/04/reauth-reconfigure-entry-id/)
+- [核心配置类已被移动](https://developers.home-assistant.io/blog/2024/10/31/core-config-moved)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2024.11](/changelogs/core-2024.11)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2024.11 完整更新日志](/changelogs/core-2024.11)

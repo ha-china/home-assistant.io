@@ -8,36 +8,34 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2023-01-20-android-auto/Companion.png
 ---
+![Companion 截图](/images/blog/2023-01-20-android-auto/Companion.png)
 
+大家好，今天我们想宣布 [Android Auto] 的开发工作已经开始。去年 12 月，Google [发布了] Android Auto 的更新，并终于开始接受 IoT 应用进入 Play 商店。正如你们所猜到的，团队希望立即添加相关功能。快来看看团队已经开始添加的即将推出的新功能吧！
 
-![Screenshot of Companion](/images/blog/2023-01-20-android-auto/Companion.png)
-
-Hey everyone today we would like to announce that development has begun on [Android Auto]. In December, Google has [released] an update to Android Auto and are finally accepting IoT apps into the Play Store. As you guessed the team wanted to get features added immediately. Check out the new upcoming features the team has already started to add!
-
-<i>These features are currently available in [our beta channel] and will be released to stable in the next 2 weeks.</i>
+<i>这些功能目前已在[我们的 Beta 渠道]中提供，并将在未来两周内发布到稳定版。</i>
 
 <lite-youtube videoid="Ngnd6vHb2VU" videotitle="Home Assistant Android Auto"></lite-youtube>
 
-![Screenshot inside car](/images/blog/2023-01-20-android-auto/android_auto_garage.jpg)
+![车内截图](/images/blog/2023-01-20-android-auto/android_auto_garage.jpg)
 
-Once you launch the app from your head unit you will have easy access to devices like your garage door, lights, locks and even scenes.
+从车载主机启动应用后，你就可以轻松访问车库门、灯光、门锁甚至场景等设备。
 
-![Screenshot of Domains](/images/blog/2023-01-20-android-auto/android_auto_domains.png)
+![域截图](/images/blog/2023-01-20-android-auto/android_auto_domains.png)
 
-Tapping on a category allows you to see its entities and their state (with instant updates!). There are also simple touch controls to do things like opening the garage door before heading out.
+点击某个类别即可查看其实体及状态（实时更新！）。此外还有简单的触控操作，例如出门前打开车库门。
 
-![Screenshot of Entity Control](/images/blog/2023-01-20-android-auto/android_auto_entity_control.png)
+![实体控制截图](/images/blog/2023-01-20-android-auto/android_auto_entity_control.png)
 
-In addition to selecting a domain you can also navigate to anything in Home Assistant that has a location, like persons, devices or sensors.
+除了选择域之外，你还可以导航到 Home Assistant 中任何具有位置的对象，例如人员、设备或传感器。
 
-![Screenshot of Navigation](/images/blog/2023-01-20-android-auto/android_auto_navigation.png)
+![导航截图](/images/blog/2023-01-20-android-auto/android_auto_navigation.png)
 
-We have also added a new [binary sensor] allowing you to automate when you are in the car and connected to the head unit. There is an additional attribute for the type of connection as well.
+我们还添加了一个新的[二进制传感器]，让你可以在身处车内并连接到车载主机时进行自动化。它还有一个额外的属性用于表示连接类型。
 
-![Screenshot of Sensor](/images/blog/2023-01-20-android-auto/android_auto_sensor.png)
+![传感器截图](/images/blog/2023-01-20-android-auto/android_auto_sensor.png)
 
 
-A big thank you to [Jbassett] and [jpelgrom] for their contributions to the new Android Auto app. We look forward to the continued improvements to this new experience.
+非常感谢 [Jbassett] 和 [jpelgrom] 对新 Android Auto 应用做出的贡献。我们期待这一全新体验能够持续改进。
 
 
 [JBassett]: https://github.com/JBassett

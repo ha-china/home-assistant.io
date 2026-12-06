@@ -9,102 +9,101 @@ comments: true
 categories: Assist
 og_image: /images/blog/2024-01-11-voice-assistant-contest/banner.png
 ---
-
 <p><img src='/images/blog/2024-01-11-voice-assistant-contest/banner.png' class='no-shadow' /></p>
 
-TL;DR: We are organizing a voice assistant contest between the 17th of January and the 10th of March. You can win some [Home Assistant Green](/green/), [Home Assistant SkyConnect](/skyconnect/), and a chance to be on a livestream with us to talk about your work.
+TL;DR：我们将于 1 月 17 日至 3 月 10 日举办语音助手大赛。你可以赢取 [Home Assistant Green](/green/)、[Home Assistant SkyConnect](/skyconnect/)，还有机会与我们一起参加直播，分享你的作品。
 
 <lite-youtube videoid="99lGuB4J-4o" videotitle="Voice Assistant Contest"></lite-youtube>
 
-2023 was the [Year of the Voice](/blog/2022/12/20/year-of-voice/). It was a yearly goal to **let users control Home Assistant in their own language**.
-We built some amazing things throughout the year, from a very powerful intent recognizer specifically optimized to run on a small computer like a Raspberry Pi 4, all the way to custom wake words created by our community.
+2023 年是[语音之年](/blog/2022/12/20/year-of-voice/)。我们的年度目标是**让用户用自己的语言控制 Home Assistant**。
+这一年里我们打造了许多令人惊叹的东西：从专门针对 Raspberry Pi 4 这类小型计算机优化、功能强大的意图识别器，到由我们社区创建的自定义唤醒词。
 
-In fact, we believe that what we built during the Year of the Voice allows almost anyone to build a voice assistant that embodies our Open Home values perfectly: Personalized, Private, and Sustainable.
-Every component of our voice assistants can be heavily customized to fit your language, your style and your needs, fully local options exist for each of them, and finally you can retrofit voice assistant into anything, even a [1970s Walkie Talkie](https://www.youtube.com/shorts/HqYbhk6vq9E) found in a flea market
+事实上，我们相信在语音之年间构建的成果，几乎能让任何人打造出一个完美体现我们开放之家（Open Home）价值观的语音助手：个性化、私密且可持续。
+我们语音助手的每个组件都可以深度定制，以适应你的语言、风格和需求，每个组件都有完全本地的方案，最后你还可以把语音助手改装进任何东西，甚至是从跳蚤市场淘来的[上世纪 70 年代的对讲机](https://www.youtube.com/shorts/HqYbhk6vq9E)。
 
-This is why, after spending a year building great things, we want to celebrate what our voice assistants can enable with the community: We’re launching a voice assistant contest, with great prizes to win!
+正因如此，在花了一年时间打造出这些好东西之后，我们想与社区一起庆祝语音助手所能实现的一切：我们将举办一场语音助手大赛，还有丰厚的奖品等你赢取！
 
 <!--more-->
-## Contest specifics
+## 大赛详情
 
-The contest will be held between Today (the **17th of January**) and the **10th of March**.
+大赛将从今天（**1 月 17 日**）持续到 **3 月 10 日**。
 
-We tried to be as inclusive as possible. The contest is not only about building voice assistant hardware, it is also about building voice experiences that can be used with any voice assistant (For example, [a blueprint that you can use to generate images from voice and cast them on your TV](https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fwww.home-assistant.io%2Fblueprints%2Fblog%2F2023-08%2Fcast_dall_e.yaml): “Show me a picture of an astronaut riding a unicorn!”)
+我们力求尽可能包容。大赛不仅仅是关于构建语音助手硬件，也包括构建可搭配任何语音助手使用的语音体验（例如，[一个可以从语音生成图像并投屏到电视上的蓝图](https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fwww.home-assistant.io%2Fblueprints%2Fblog%2F2023-08%2Fcast_dall_e.yaml)："给我看一张宇航员骑独角兽的图片！"）
 
-An entry in the contest can take any form: A video, a blog post, a website, an event, etc.
+参赛作品可以是任何形式：视频、博客文章、网站、活动等。
 
-The only requirement is for you to post on [this forum category](https://community.home-assistant.io/c/voice-assistant-contest/60), this is how you officially participate in the contest.
+唯一的要求是在[这个论坛版块](https://community.home-assistant.io/c/voice-assistant-contest/60)发帖，这就是正式参赛的方式。
 
-Winners will be announced on the **15th of March**.
+获奖者将于 **3 月 15 日**公布。
 
-A closing ceremony will take place on the **10th of April** in the form of a livestream. Winners will be invited!
+闭幕式将于 **4 月 10 日**以直播形式举行。获奖者将受邀参加！
 
 <p><img src='/images/blog/2024-01-11-voice-assistant-contest/contest_timeline.png' class='no-shadow' /></p>
 
-## Contest categories
+## 大赛类别
 
-You can participate in the contest in four different categories.
+你可以通过以下四个类别参加大赛。
 
-### Most creative satellite ideas
+### 最具创意的卫星点子
 
-We have all the ingredients to unleash creativity: Custom sentences, custom wake words, custom voices. This category is here to showcase your smartest ideas.
-We will be judging the creativity, uniqueness, and coherency of the whole package.
+我们拥有释放创造力的所有要素：自定义句子、自定义唤醒词、自定义语音。这个类别旨在展示你最聪明的点子。
+我们将评判整个作品包的创意性、独特性和连贯性。
 
-Example: [Piitaya’s](https://github.com/piitaya) moving and talking droid.
+示例：[Piitaya](https://github.com/piitaya) 的会移动、会说话的机器人。
 
 <lite-youtube videoid="vQ7Hmeume9g" videotitle="Wake word demonstration on ESPHome-based 3D printed droid in Home Assistant | Year of the Voice"></lite-youtube>
 
-### Best starting guides
+### 最佳入门指南
 
-Because our voice assistant can be heavily customized, starting can be daunting. This category showcases the easiest ways to create a voice assistant for a novice. From ordering parts, flashing the firmware, integrating it into Home Assistant, and using it.
-We will judge how easy the guide is to follow and how usable the final product is.
+由于我们的语音助手可以深度定制，入门可能会让人望而却步。这个类别旨在展示新手创建语音助手最简单的方法：从订购零件、烧录固件、集成到 Home Assistant，到使用它。
+我们将评判指南是否易于跟随，以及最终产品的可用性。
 
-Example: The amazingly complete guide to build a Wyoming Voice Assistant Satellite by YouTuber [FutureProofHome](https://www.youtube.com/@FutureProofHomes).
+示例：YouTuber [FutureProofHome](https://www.youtube.com/@FutureProofHomes) 制作的构建 Wyoming 语音助手卫星的极其完整的指南。
 
 <lite-youtube videoid="eTKgc0YDCwE" videotitle="Build the Wyoming Voice Satellite With ChatGPT and a Raspberry Pi To Replace Alexa & Google FOREVER!"></lite-youtube>
 
-### Best events organized, best group effort
+### 最佳活动组织、最佳团队协作
 
-Building privacy-focused technology only makes sense if we can get people to use it. Go to a hackerspace, invite some people, and build some voice assistants together!
-We will be judging the impact of the event (Size, outcome, topics discussed, etc)
+只有让人们使用注重隐私的技术，它才有意义。去黑客空间，邀请一些人，一起构建语音助手吧！
+我们将评判活动的影响力（规模、成果、讨论的话题等）。
 
-### Best voice experiences
+### 最佳语音体验
 
-This category is here for people who want to participate in the contest but not necessarily build a hardware product. This is all about creating the best experience using a voice assistant on Home Assistant.
-We support custom sentences, custom responses, and custom actions.
-Go crazy, be creative, and show us how to unlock the potential of our voice assistants.
-We will be judging how useful the experience is, how easy it is to integrate it, and of course, of fun it is.
+这个类别面向想参加大赛但不一定要构建硬件产品的人。它完全是关于在 Home Assistant 上使用语音助手创造最佳体验。
+我们支持自定义句子、自定义回复和自定义动作。
+放开手脚，发挥创意，向我们展示如何释放语音助手的潜力。
+我们将评判体验的实用性、集成的难易程度，当然还有它的趣味性。
 
-Example: [Play any music on any speaker in your home from a blueprint.](https://blog.jlpouffier.fr/chatgpt-powered-music-search-engine-on-a-local-voice-assistant/)
+示例：[通过蓝图在家中的任意音箱上播放任意音乐。](https://blog.jlpouffier.fr/chatgpt-powered-music-search-engine-on-a-local-voice-assistant/)
 
-## Contest prizes
+## 大赛奖品
 
-For each category, the winner will receive:
+每个类别的获胜者将获得：
 
-- A [Home Assistant Green](/green/)
-- A [Home Assistant SkyConnect](/skyconnect/)
-- A spot on the closing ceremony livestream to present his/her work on the 10th of April
+- 一台 [Home Assistant Green](/green/)
+- 一个 [Home Assistant SkyConnect](/skyconnect/)
+- 4 月 10 日闭幕式直播上的一个名额，展示他/她的作品
 
-Runners-up will receive a [Home Assistant SkyConnect](/skyconnect/).
+亚军将获得一个 [Home Assistant SkyConnect](/skyconnect/)。
 
-The community will also get a chance to vote for a favorite entry. The choice of the community will also receive the same prizes as a category winner (A [Home Assistant Green](/green/), A [Home Assistant SkyConnect](/skyconnect/), a spot on the livestream on the 10th of April).
+社区还将有机会投票选出最受欢迎的参赛作品。社区之选也将获得与类别获胜者相同的奖品（一台 [Home Assistant Green](/green/)、一个 [Home Assistant SkyConnect](/skyconnect/)，以及 4 月 10 日直播上的一个名额）。
 
-## How to get started
+## 如何开始
 
-- Watch the Voice Assistant Contest [launch live stream](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant), we did a recap of Year of the Voice and created a few voice assistants live with you.
-- Learn more about the different chapters of Year of the Voice [here](https://www.home-assistant.io/blog/2022/12/20/year-of-voice/).
-- Learn more about Wyoming Satellite in the [launch live stream](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant) and [here](https://github.com/rhasspy/wyoming-satellite).
-- Learn how to create a basic voice assistant within minutes for $13 [here](https://www.home-assistant.io/voice_control/thirteen-usd-voice-remote/).
-- Learn more about ESPHome-based voice assistant in the [launch live stream](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant) and [here](https://github.com/jlpouffier/voice-assistant-esphome-tutorial/tree/main).
-- Learn how to create custom wake words [here](https://www.home-assistant.io/voice_control/create_wake_word/).
-- Learn how to create custom sentences [here](https://www.home-assistant.io/voice_control/custom_sentences/).
+- 观看语音助手大赛的[启动直播](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant)，我们回顾了语音之年，并与大家一起现场创建了几个语音助手。
+- 在[这里](https://www.home-assistant.io/blog/2022/12/20/year-of-voice/)了解更多关于语音之年各个阶段的信息。
+- 在[启动直播](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant)和[这里](https://github.com/rhasspy/wyoming-satellite)了解更多关于 Wyoming Satellite 的信息。
+- 在[这里](https://www.home-assistant.io/voice_control/thirteen-usd-voice-remote/)学习如何用 13 美元在几分钟内创建一个基础语音助手。
+- 在[启动直播](https://www.youtube.com/watch?v=99lGuB4J-4o&ab_channel=HomeAssistant)和[这里](https://github.com/jlpouffier/voice-assistant-esphome-tutorial/tree/main)了解更多关于基于 ESPHome 的语音助手的信息。
+- 在[这里](https://www.home-assistant.io/voice_control/create_wake_word/)学习如何创建自定义唤醒词。
+- 在[这里](https://www.home-assistant.io/voice_control/custom_sentences/)学习如何创建自定义句子。
 
-## Thank you
+## 感谢
 
-Thank you to the Home Assistant community for subscribing to Home Assistant Link (formerly known as Home Assistant Cloud) to support Year of the Voice and the development of Home Assistant, ESPHome, and other projects in general.
+感谢 Home Assistant 社区订阅 Home Assistant Link（前身为 Home Assistant Cloud），以支持语音之年以及 Home Assistant、ESPHome 和其他项目的整体开发。
 
-We are looking forward to seeing what you will build and we are looking forward to having you on the livestream with us on the 10th of April.
+我们期待看到你将构建的作品，也期待在 4 月 10 日的直播中与你相聚。
 
-Head over to the [forum category](https://community.home-assistant.io/c/voice-assistant-contest/60) to see the progress of the contest.
+前往[论坛版块](https://community.home-assistant.io/c/voice-assistant-contest/60)查看大赛的进展。
 
-Have fun building, learning, and sharing.
+祝你构建、学习和分享愉快。

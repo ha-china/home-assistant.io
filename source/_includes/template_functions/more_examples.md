@@ -1,3 +1,3 @@
-## More examples
+## 更多示例
 
-Real scenarios where this function comes up in automations and templates. Copy any example and adapt it to your setup.
+在自动化和模板中会用到此功能的真实场景。复制任意示例，并根据你的设置进行调整。

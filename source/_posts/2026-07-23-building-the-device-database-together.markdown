@@ -10,5 +10,4 @@ categories: Announcements
 external_url: "https://www.openhomefoundation.org/blog/building-the-device-database-together/"
 external_source: "Open Home Foundation"
 ---
-
-Ever since we introduced the idea of a community-powered device database at State of the Open Home 2025, our goal has been clear: create a “Wikipedia of smart home devices” based on real-world usage. In February, we took the first step by inviting Home Assistant users to voluntarily share anonymized device data to help us build it.<!--more-->
+自我们在 State of the Open Home 2025 上提出由社区驱动的设备数据库这一构想以来，我们的目标一直很明确：基于真实使用情况打造一个"智能家居设备的维基百科"。今年二月，我们迈出了第一步，邀请 Home Assistant 用户自愿分享匿名化的设备数据，以帮助我们构建这个数据库。<!--more-->

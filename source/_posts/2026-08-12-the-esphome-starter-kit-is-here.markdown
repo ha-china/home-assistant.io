@@ -12,5 +12,4 @@ external_url: "https://esphome.io/blog/2026/08/12/the-esphome-starter-kit-is-her
 external_source: "ESPHome"
 og_image: "https://esphome.io/images/blog/the-esphome-starter-kit-is-here/og.png"
 ---
-
-Back in April during State of the Open Home 2026, we gave you a sneak peek of ESPHome’s very first official product… And after months of hard work alongside the community, the ESPHome Starter Kit is here! 🎉<!--more-->
+在今年四月的 State of the Open Home 2026 上，我们曾抢先展示了 ESPHome 的首款官方产品……经过与社区数月的共同努力，ESPHome Starter Kit 现已面世！🎉<!--more-->

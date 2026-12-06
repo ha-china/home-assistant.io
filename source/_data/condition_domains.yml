@@ -1,7 +1,7 @@
-# Labels and icons for the domains shown on the conditions reference at
-# /conditions/ and in the sidebar of each condition page. Domains that are not
-# listed fall back to the title of the matching integration page.
+# 在 /conditions/ 的条件参考页面以及每个条件页面的侧边栏中显示的域的标签和图标。
+# 未列出的域将回退到
+# 匹配的集成页面的标题。
 - key: homeassistant
-  label: General
+  label: 通用
   icon: simple-icons:homeassistant
-  description: Conditions that work with any entity, the time, or the trigger, not with one type of device only.
+  description: 适用于任何实体、时间或触发器的条件，而非仅适用于某一类型的设备。

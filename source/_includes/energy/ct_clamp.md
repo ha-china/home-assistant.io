@@ -1,9 +1,9 @@
-Current transformer (CT) clamp sensors measure your energy usage by looking at the current passing through an electrical wire. This makes it possible to calculate the energy usage. In Home Assistant we have support for off-the-shelf CT clamp sensors or you can build your own.
+电流互感器（CT）夹钳传感器通过检测流过电线的电流来测量您的能源使用情况，从而可以计算出能源使用量。在 Home Assistant 中，我们支持现成的 CT 夹钳传感器，您也可以自己动手制作。
 
-- The off-the-shelf solution that we advise is the [Shelly EM](https://www.shelly.com/products/shelly-em-50a-clamp-1?tracking=A7FsiPIfUWsFpnfKHa8SRyUYLXjr2hPq). The device has a local API, updates are pushed to Home Assistant and it has a high quality [integration](/integrations/shelly/).
-- You can build your own using ESPHome's [CT Clamp Current sensor](https://esphome.io/components/sensor/ct_clamp/) or energy meter sensors like the [ATM90E32](https://esphome.io/components/sensor/atm90e32/). For the DIY route, check out [this video by digiblur](https://www.youtube.com/watch?v=n2XZzciz0s4) to get started.
-- Using a Raspberry Pi, you can use a CT clamp HAT from LeChacal called [RPICT hats](https://lechacal.com/docs/RPICT/Raspberrypi_Current_and_Temperature_Sensor_Adaptor/). They can be stacked to expand the number of lines to monitor. They also provide Active, Apparent, and Reactive power and power factor for single-phase and three-phase installations. They integrate with Home Assistant using MQTT.
+- 我们推荐的现成解决方案是 [Shelly EM](https://www.shelly.com/products/shelly-em-50a-clamp-1?tracking=A7FsiPIfUWsFpnfKHa8SRyUYLXjr2hPq)。该设备具有本地 API，更新会推送到 Home Assistant，并且拥有高质量的[集成](/integrations/shelly/)。
+- 您可以使用 ESPHome 的 [CT Clamp Current sensor](https://esphome.io/components/sensor/ct_clamp/) 或诸如 [ATM90E32](https://esphome.io/components/sensor/atm90e32/) 之类的电能计量传感器来自行构建。如果想走 DIY 路线，请查看 [digiblur 的这个视频](https://www.youtube.com/watch?v=n2XZzciz0s4)以入门。
+- 使用 Raspberry Pi 时，您可以使用 LeChacal 推出的名为 [RPICT hats](https://lechacal.com/docs/RPICT/Raspberrypi_Current_and_Temperature_Sensor_Adaptor/) 的 CT 夹钳 HAT。它们可以堆叠使用，以扩展可监测的线路数量。它们还能为单相和三相装置提供有功功率、视在功率、无功功率以及功率因数。它们通过 MQTT 与 Home Assistant 集成。
 
-_Attention! Installing CT clamp sensor devices requires opening your electrical cabinet. This work should be done by someone familiar with electrical wiring and may require a licensed professional in some regions. Your qualified installer will know how to do this._
+_注意！安装 CT 夹钳传感器设备需要打开您的配电箱。这项工作应由熟悉电气线路的人员完成，在某些地区可能需要持证专业人员。您的合格安装人员会知道如何操作。_
 
-_Disclaimer: Some links in this section are affiliate links._
+_免责声明：本节中的部分链接为联盟营销链接。_

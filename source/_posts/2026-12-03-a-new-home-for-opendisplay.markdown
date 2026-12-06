@@ -12,7 +12,6 @@ external_url: "https://www.openhomefoundation.org/blog/a-new-home-for-opendispla
 external_source: "Open Home Foundation"
 og_image: /images/blog/2026-12-a-new-home-for-opendisplay/art.webp
 ---
+我们在开放之家基金会（Open&nbsp;Home&nbsp;Foundation）所做的一切，都离不开人们自愿贡献自己的时间、代码和资源，让智能家居变得对每个人都更好。我们为社区维护着 250 多个项目和标准，其中许多是由它们的创建者托付给我们的——而从今天起，又多了一个。
 
-Everything we do at the Open&nbsp;Home&nbsp;Foundation is made possible by people choosing to give their time, code, and resources freely to make smart homes better for everyone. We look after more than 250 projects and standards for the community, many entrusted to us by the people who built them — and as of today, there’s one more.
-
-We’re thrilled to announce that Jonas Niesner and Gabriel Lackermeier, the creators of OpenDisplay, have donated their open standard for wireless e-paper displays to the Open&nbsp;Home&nbsp;Foundation 🎉<!--more-->
+我们非常高兴地宣布，OpenDisplay 的创建者 Jonas Niesner 和 Gabriel Lackermeier 已将他们的无线电子墨水屏开放标准捐赠给开放之家基金会 🎉<!--more-->

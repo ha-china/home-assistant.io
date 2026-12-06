@@ -12,69 +12,67 @@ categories:
   - Core
 og_image: /images/blog/2023-10/social.png
 ---
-
 <a href='/integrations/#version/2023.10'><img src='/images/blog/2023-10/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.10! 🎉
+Home Assistant Core 2023.10！🎉
 
-October! 🎃 It means we've just celebrated our birthday; we are now 10 years old! 🎂 In case you've missed our
-[birthday YouTube stream](https://www.youtube.com/watch?v=EmLV6lJLzSU) with all the cool announcements, we've summed it all up in our [10 year Home Assistant blog post](/blog/2023/09/17/10-years-home-assistant/).
+十月！🎃 这意味着我们刚刚庆祝了生日；我们现在已经 10 岁了！🎂 如果你错过了我们
+[生日 YouTube 直播](https://www.youtube.com/watch?v=EmLV6lJLzSU)上的所有精彩公告，我们已在[Home Assistant 十周年博客文章](/blog/2023/09/17/10-years-home-assistant/)中做了总结。
 
-Even more exciting news, as this is [Home Assistant's year of the voice](/blog/2022/12/20/year-of-voice/): Chapter 4 of this endeavor has been announced and will be [streamed live on YouTube](https://www.youtube.com/watch?v=YzgYYkOrnhQ) on 12 October 2023, at 12:00 PDT / 21:00 CEST! Be sure to tune in! I've seen some early demos... All I'm going to say is: It is mind-blowing! 🤯
+更令人兴奋的消息是，今年是 [Home Assistant 的语音之年](/blog/2022/12/20/year-of-voice/)：这项工作的第四章已经宣布，将于 2023 年 10 月 12 日 12:00 PDT / 21:00 CEST 在 [YouTube 上直播](https://www.youtube.com/watch?v=YzgYYkOrnhQ)！请务必收看！我看过一些早期演示……我只想说：太震撼了！🤯
 
-As for this release, because of all of the above, it is a bit smaller than usual in terms of features. I promise that chapter 4 is going to make it all worth it. Yet, it contains tons of updates, bug fixes, and a couple of beautiful new features for the tile card! 🤩
+至于本次发布，由于上述种种原因，功能方面比平时略少一些。我保证第四章会让这一切都值得。不过，它仍然包含大量更新、错误修复，以及几个漂亮的磁贴卡片新功能！🤩
 
-Enjoy the release!
+享受本次发布吧！
 
 ../Frenck
 
 <!--more-->
 
-- [A beautiful updated logo!](#a-beautiful-updated-logo)
-- [Brand new My Home Assistant buttons](#brand-new-my-home-assistant-buttons)
-- [New tile card features for climate entities](#new-tile-card-features-for-climate-entities)
-- [Tile card feature select entities](#tile-card-feature-select-entities)
-- [Password managers and Home Assistant](#password-managers-and-home-assistant)
-- [Map entity marker options](#map-entity-marker-options)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2023.10.1 - October 6](#release-2023101---october-6)
-- [Release 2023.10.2 - October 12](#release-2023102---october-12)
-- [Release 2023.10.3 - October 13](#release-2023103---october-13)
-- [Release 2023.10.4 - October 21](#release-2023104---october-21)
-- [Release 2023.10.5 - October 22](#release-2023105---october-22)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [焕然一新的精美 Logo！](#a-beautiful-updated-logo)
+- [全新的 My Home Assistant 按钮](#brand-new-my-home-assistant-buttons)
+- [面向空调实体的磁贴卡片新功能](#new-tile-card-features-for-climate-entities)
+- [磁贴卡片的 select 实体功能](#tile-card-feature-select-entities)
+- [密码管理器与 Home Assistant](#password-managers-and-home-assistant)
+- [地图实体标记选项](#map-entity-marker-options)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以通过 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2023.10.1 版本 - 10 月 6 日](#release-2023101---october-6)
+- [2023.10.2 版本 - 10 月 12 日](#release-2023102---october-12)
+- [2023.10.3 版本 - 10 月 13 日](#release-2023103---october-13)
+- [2023.10.4 版本 - 10 月 21 日](#release-2023104---october-21)
+- [2023.10.5 版本 - 10 月 22 日](#release-2023105---october-22)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=-GDonruFfKc)
-4 October 2023, at 12:00 PDT / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=-GDonruFfKc)
+2023 年 10 月 4 日 12:00 PDT / 21:00 CEST！
 
 <lite-youtube videoid="-GDonruFfKc" videotitle="Home Assistant 2023.10 Release Party"></lite-youtube>
 
-## A beautiful updated logo!
+## 焕然一新的精美 Logo！
 
-In case you've missed it, we have refreshed the Home Assistant logo! 🤩
+如果你还没注意到，我们更新了 Home Assistant 的 Logo！🤩
 
 <img class='no-shadow' src='/images/blog/2023-09-ha10/home-assistant-logo-new.png' alt='The new Home Assistant logo on a gray background.'>
 
-This was done for the [10th anniversary of Home Assistant](/blog/2023/09/17/10-years-home-assistant/), and you can [read all about this iteration in this blog post](/blog/2023/09/17/a-refreshed-logo-for-home-assistant/). You will start seeing this logo in many more places in the upcoming weeks, but, it is already included this release!
+这是为[Home Assistant 十周年](/blog/2023/09/17/10-years-home-assistant/)而做的，你可以[在这篇博客文章中了解这次迭代的全部内容](/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)。在接下来的几周里，你会在更多地方看到这个新 Logo，而且它已经包含在本次发布中了！
 
 <img class='no-shadow' src='/images/blog/2023-10/home-assistant-about.png' alt='Screenshot showing the new logo showing on the about page in the Home Assistant interface.'>
 
-## Brand new My Home Assistant buttons
+## 全新的 My Home Assistant 按钮
 
-It is not just the logo that got a facelift; we have beautiful new buttons for [My Home Assistant] as well 🤩.
+不仅仅是 Logo 换了新装；我们还为 [My Home Assistant] 准备了漂亮的新按钮 🤩。
 
 <center>
 <a href="https://my.home-assistant.io" target="_blank"><img class='no-shadow' src='https://my.home-assistant.io/badges/homeassistant.svg' alt='My Home Assistant logo as a button'></a>
 </center><br />
 
-If you're unfamiliar with My Home Assistant, it's a free online tool that enables websites, documentation, chat platforms, and blogs to link to places on your Home Assistant server without knowing its address or being exposed to the internet. This ensures your privacy while still allowing a seamless experience.
+如果你不熟悉 My Home Assistant，它是一个免费的在线工具，让网站、文档、聊天平台和博客能够链接到你 Home Assistant 服务器上的位置，而无需知道其地址或暴露在互联网上。这既保护了你的隐私，又能带来无缝的体验。
 
-In our documentation, you'll find those buttons to, for example, add a new integration to your Home Assistant with a single click! Try it yourself! This button below will open up your Home Assistant's interface and show the integrations
-you have installed:
+在我们的文档中，你会看到这些按钮，例如，只需单击一下即可向你的 Home Assistant 添加新集成！亲自试试吧！下面的按钮会打开你的 Home Assistant 界面，并显示你已安装的集成：
 
 <center>
 
@@ -82,97 +80,71 @@ you have installed:
 
 </center>
 
-So, if you see these buttons showing up somewhere, you now know what they do! You can easily create your own buttons and links to share on the [create link] page.
+所以，如果你在某处看到这些按钮，现在你知道它们的作用了！你可以轻松创建自己的按钮和链接，并在[创建链接]页面上分享。
 
 [create link]: https://my.home-assistant.io/create-link/
 [My Home Assistant]: https://my.home-assistant.io
 
-## New tile card features for climate entities
+## 面向空调实体的磁贴卡片新功能
 
-In the last release, we added [lots of new features for the tile card](/blog/2023/09/06/release-20239/#lots-of-new-tile-features),
-including features specifically for controlling your climate devices. This release, we are adding even more!
+在上一个版本中，我们为磁贴卡片添加了[许多新功能](/blog/2023/09/06/release-20239/#lots-of-new-tile-features)，包括专门用于控制空调设备的功能。本次发布，我们添加了更多！
 
-[@Weissnix4711] contributed a feature that allows you to add buttons for the presets of your climate device to the tile card. Next, [@piitaya] took it a step further: You can now select which presets you want to show and if you want them in a dropdown list instead of a series of buttons.
+[@Weissnix4711] 贡献了一个功能，允许你将空调设备的预设按钮添加到磁贴卡片中。接着，[@piitaya] 更进一步：你现在可以选择要显示哪些预设，以及是否希望以下拉列表而非一系列按钮的形式显示。
 
 <img class='no-shadow' src='/images/blog/2023-10/tile-card-climate-presets.png' alt='Screenshot showing the new preset feature of the tile cards in both button and dropdown variants.'>
 
-The screenshot above shows the same tile card, but one with the buttons and one with the dropdown.
+上面的截图显示的是同一个磁贴卡片，一个是按钮形式，一个是下拉列表形式。
 
-In the options for this tile card feature, you'll be given the choice if you
-prefer to show icons or if you rather have a dropdown. You can also pick
-which presets you want to show/hide.
+在这个磁贴卡片功能的选项中，你可以选择是显示图标还是使用下拉列表。你还可以选择要显示/隐藏哪些预设。
 
 [@piitaya]: https://github.com/piitaya
 [@Weissnix4711]: https://github.com/Weissnix4711
 
-## Tile card feature select entities
+## 磁贴卡片的 select 实体功能
 
-But there is more goodness for the tile card. [@piitaya] also added the dropdown from above as a feature for the select entities, allowing you to select an option from a list of options.
+磁贴卡片还有更多好东西。[@piitaya] 还将上面的下拉列表添加为 select 实体的功能，让你可以从选项列表中选择一个选项。
 
 <img class='no-shadow' src='/images/blog/2023-10/tile-card-select.png' alt='Screenshot showing the select feature for the tile card in the Home Assistant interface.'>
 
-This feature can be used for any select entity but also your custom dropdown helpers! (also known as `input_select` entities).
+此功能可用于任何 select 实体，也可用于你的自定义下拉辅助元素！（也称为 `input_select` 实体）。
 
-## Password managers and Home Assistant
+## 密码管理器与 Home Assistant
 
-Using a password manager is arguably one of the best things you can do to
-improve your online security. But using them with Home Assistant, depending on
-which one you have been using, has been a bit of a pain.
+使用密码管理器可以说是提高在线安全性的最佳方法之一。但在 Home Assistant 中使用它们，取决于你使用的是哪一款，一直有点麻烦。
 
-If you've been using one of these password managers that had issues with
-Home Assistant, you'll be happy to know that this release fixes that!
-For example, 1Password now works!
+如果你一直在使用这些与 Home Assistant 存在问题的密码管理器之一，那么你会很高兴地知道本次发布修复了这个问题！例如，1Password 现在可以正常工作了！
 
 <img class='no-shadow' src='/images/blog/2023-10/home-assistant-works-with-1password.png' alt='Screenshot from the Home Assistant login screen, that show the use of 1Password'>
 
-## Map entity marker options
+## 地图实体标记选项
 
-The [map card](/dashboards/map/) received new options (thanks [@karwosts]!)
-for your entity markers that are shown on the map.
+[地图卡片](/dashboards/map/)为显示在地图上的实体标记添加了新选项（感谢 [@karwosts]！）。
 
-You can now choose if you want the entity name to be rendered on the map
-or the entity state, but you could also override the name altogether. You could,
-for example, show state values, instead of the name, for the entities providing
-gas prices, so you can see where the cheapest gas is.
+你现在可以选择是在地图上渲染实体名称还是实体状态，也可以完全覆盖名称。例如，对于提供油价的实体，你可以显示状态值而不是名称，这样你就能看到哪里油价最便宜。
 
 <center>
 <img class='no-shadow' src='/images/blog/2023-10/map-features-prices.png' alt='Screenshot of a map card showing gas prices on the map.'>
 </center><br />
 
-When centering the map, all entities on the map are taken into account.
-However, you can also exclude certain entities (for example,
-known outliers) that should not be considered when doing that.
+在地图居中时，会考虑地图上的所有实体。不过，你也可以排除某些实体（例如，已知的异常点），使其在居中时不被考虑。
 
-This is currently only available in the YAML configuration of the map card.
-See our [documentation for the map card](/dashboards/map/#label_mode) for
-more information.
+此功能目前仅在地图卡片的 YAML 配置中可用。更多信息请参阅我们的[地图卡片文档](/dashboards/map/#label_mode)。
 
 [@karwosts]: https://github.com/karwosts
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本次发布还有许多其他改进；以下是其他一些值得关注的变更：
 
-- If you are using [ESPHome], you will notice much smaller Home Assistant
-  backups when you have [the latest version] installed!
-- The [HomeKit Bridge] integration now supports media receivers! Thanks, [@bdraco]!
-- [@Lash-L] keeps extending the [Roborock] integration.
-  In this release, water and last cleaned sensors have been added. Sweet!
-- [Withings] received lots of love this release, thanks [@joostlek]! It is now
-  easier to set up and now also works with the [Home Assistant Link] (formerly known as Home Assistant Cloud) webhooks
-  for push updates!
-- [@allenporter] added calendar support to the [Rain Bird](/integrations/rainbird)
-  integration, allowing you to see your irrigation schedule in Home Assistant!
-  Nice!
-- The [System Bridge] integration now supports notifications! Thanks, [@timmo001]!
-- [@alexyao2015] added a button to [Life360] to trigger a poll to update the
-  location information. Cool!
-- The [picture entity card] now has a fit mode option to control how the image
-  fits into the card. This lets you decide if the image is clipped, fitted,
-  or stretched into the displayed card. Thanks [@karwosts]!
-- It's now easier than ever to collect [Z-Wave] logs for troubleshooting.
-  Just [enable debug logging](/integrations/zwave_js#how-do-i-access-the-z-wave-logs)!
+- 如果你正在使用 [ESPHome]，当你安装了[最新版本]后，你会发现 Home Assistant 的备份小了很多！
+- [HomeKit Bridge] 集成现在支持媒体接收器了！感谢 [@bdraco]！
+- [@Lash-L] 持续扩展 [Roborock] 集成。本次发布添加了水量和上次清洁传感器。太棒了！
+- [Withings] 在本次发布中得到了大量关爱，感谢 [@joostlek]！现在设置更容易了，而且现在还可以通过 [Home Assistant Link]（前身为 Home Assistant Cloud）的 webhook 进行推送更新！
+- [@allenporter] 为 [Rain Bird](/integrations/rainbird) 集成添加了日历支持，让你可以在 Home Assistant 中查看灌溉计划！不错！
+- [System Bridge] 集成现在支持通知了！感谢 [@timmo001]！
+- [@alexyao2015] 为 [Life360] 添加了一个按钮，用于触发轮询以更新位置信息。酷！
+- [图片实体卡片]现在有一个适应模式选项，用于控制图片如何适应卡片。这让你可以决定图片是被裁剪、适应还是拉伸到显示的卡片中。感谢 [@karwosts]！
+- 现在收集 [Z-Wave] 日志进行故障排查比以往任何时候都容易。只需[启用调试日志](/integrations/zwave_js#how-do-i-access-the-z-wave-logs)！
 
 [@alexyao2015]: https://github.com/alexyao2015
 [@allenporter]: https://github.com/allenporter
@@ -192,28 +164,28 @@ noteworthy changes this release:
 [Withings]: /integrations/withings
 [Z-Wave]: /integrations/zwave_js
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎以下新集成加入本次发布：
 
-- **[Apple WeatherKit]**, added by [@tjhorner]<br />
-  Track the weather using Apple's WeatherKit API.
-- **[Ecoforest]**, added by [@pjanuario]<br />
-  Monitor and control your Ecoforest fireplace.
-- **[IKEA IDÅSEN Desk]**, added by [@abmantis]<br />
-  Connect and control the height of your IKEA IDÅSEN motorized desk.
-- **[Medcom Bluetooth]**, added by [@elafargue]<br />
-  Integrates your Medcom radiation monitors.
-- **[Private BLE Device]**, added by [@Jc2k]<br />
-  Track your BLE devices that change their MAC address frequently.
-- **[SwitchBot Cloud]**, added by [@SeraphicRav]<br />
-  Control your SwitchBot devices using the SwitchBot Cloud API.
-- **[WeatherFlow]**, added by [@jeeftor]<br />
-  Integrate your WeatherFlow Tempest Weather System.
+- **[Apple WeatherKit]**，由 [@tjhorner] 添加<br />
+  使用 Apple 的 WeatherKit API 跟踪天气。
+- **[Ecoforest]**，由 [@pjanuario] 添加<br />
+  监控和控制你的 Ecoforest 壁炉。
+- **[IKEA IDÅSEN Desk]**，由 [@abmantis] 添加<br />
+  连接并控制你的 IKEA IDÅSEN 电动升降桌的高度。
+- **[Medcom Bluetooth]**，由 [@elafargue] 添加<br />
+  集成你的 Medcom 辐射监测仪。
+- **[Private BLE Device]**，由 [@Jc2k] 添加<br />
+  跟踪频繁更改 MAC 地址的 BLE 设备。
+- **[SwitchBot Cloud]**，由 [@SeraphicRav] 添加<br />
+  使用 SwitchBot Cloud API 控制你的 SwitchBot 设备。
+- **[WeatherFlow]**，由 [@jeeftor] 添加<br />
+  集成你的 WeatherFlow Tempest 气象系统。
 
-This release also has a new virtual integration. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. The following virtual integration has been added:
+本次发布还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。添加了以下虚拟集成：
 
-- **[Enmax Energy]** provided by [Opower]
+- **[Enmax Energy]**，由 [Opower] 提供
 
 [@abmantis]: https://github.com/abmantis
 [@elafargue]: https://github.com/elafargue
@@ -232,17 +204,17 @@ This release also has a new virtual integration. Virtual integrations are stubs 
 [SwitchBot Cloud]: /integrations/switchbot_cloud
 [WeatherFlow]: /integrations/weatherflow
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 进行设置：
 
-- **[AfterShip]**, done by [@joostlek]
-- **[Color extractor]**, done by [@joostlek]
-- **[Hunter Hydrawise]**, done by [@dknowles2]
-- **[NextBus]**, done by [@ViViDboarder]
-- **[Todoist]**, done by [@allenporter]
-- **[Twitch]**, done by [@joostlek]
-- **[World Air Quality Index (WAQI)]**, done by [@joostlek]
+- **[AfterShip]**，由 [@joostlek] 完成
+- **[Color extractor]**，由 [@joostlek] 完成
+- **[Hunter Hydrawise]**，由 [@dknowles2] 完成
+- **[NextBus]**，由 [@ViViDboarder] 完成
+- **[Todoist]**，由 [@allenporter] 完成
+- **[Twitch]**，由 [@joostlek] 完成
+- **[World Air Quality Index (WAQI)]**，由 [@joostlek] 完成
 
 [@allenporter]: https://github.com/allenporter
 [@dknowles2]: https://github.com/dknowles2
@@ -256,37 +228,37 @@ The following integrations are now available via the Home Assistant UI:
 [Twitch]: /integrations/twitch
 [World Air Quality Index (WAQI)]: /integrations/waqi
 
-## Release 2023.10.1 - October 6
+## 2023.10.1 版本 - 10 月 6 日
 
 - 2023.10.0 ([@frenck] - [#101386])
-- Fix ZHA device diagnostics error for unknown unsupported attributes ([@TheJulianJES] - [#101239])
-- Bump pyyardian to 1.1.1 ([@h3l1o5] - [#101363])
-- Fix Withings translations ([@joostlek] - [#101397])
-- Raise vol.Invalid for invalid mqtt device_tracker config ([@jbouwh] - [#101399])
-- Bump dbus-fast to 2.11.1 ([@bdraco] - [#101406])
-- Add translation for Tamper binary sensor ([@joostlek] - [#101416])
-- Add wake word cooldown to avoid duplicate wake-ups ([@synesthesiam] - [#101417])
-- Adjust WeatherFlow wind sensors to appropriately match native unit and library field ([@natekspencer] - [#101418])
-- Bump env_canada to v0.5.37 ([@michaeldavie] - [#101435])
-- Fix device_class.capitalize() in Point ([@fredrike] - [#101440])
-- SMA add missing entity descriptions ([@rklomp] - [#101462])
-- Fix Trafikverket Camera if no location data ([@gjohansson-ST] - [#101463])
-- Update frontend to 20231005.0 ([@piitaya] - [#101480])
-- Bump zeroconf to 0.115.2 ([@bdraco] - [#101482])
-- bump pywaze to 0.5.1 sets timeout to 60s ([@eifinger] - [#101487])
-- Fix caching of latest short term stats after insertion of external stats ([@bdraco] - [#101490])
-- Fix key error in config flow when duplicate stop names exist ([@ViViDboarder] - [#101491])
-- Fix bug in calendar state where alarms due to alarms not scheduled ([@allenporter] - [#101510])
-- Fix for rainbird unique id ([@allenporter] - [#101512])
-- Limit waze_travel_time to 0.5call/s over all entries ([@eifinger] - [#101514])
-- Use config flow in color extractor tests ([@joostlek] - [#101524])
-- Delete existing Withings cloudhook ([@joostlek] - [#101527])
-- Modbus, wrong length when reading strings ([@janiversen] - [#101529])
-- Update LoqedAPI to handle invalid transitions better ([@mikewoudenberg] - [#101534])
-- Cancel callbacks on Withings entry unload ([@joostlek] - [#101536])
-- Bump HAP-python to 4.8.0 ([@bdraco] - [#101538])
-- Add Withings webhooks after a slight delay ([@joostlek] - [#101542])
-- Only import color extractor when domain is in config ([@joostlek] - [#101522])
+- 修复 ZHA 设备诊断中未知不支持属性的报错 ([@TheJulianJES] - [#101239])
+- 将 pyyardian 升级到 1.1.1 ([@h3l1o5] - [#101363])
+- 修复 Withings 翻译 ([@joostlek] - [#101397])
+- 为无效的 mqtt device_tracker 配置抛出 vol.Invalid ([@jbouwh] - [#101399])
+- 将 dbus-fast 升级到 2.11.1 ([@bdraco] - [#101406])
+- 为 Tamper 二进制传感器添加翻译 ([@joostlek] - [#101416])
+- 添加唤醒词冷却时间以避免重复唤醒 ([@synesthesiam] - [#101417])
+- 调整 WeatherFlow 风速传感器以正确匹配原生单位和库字段 ([@natekspencer] - [#101418])
+- 将 env_canada 升级到 v0.5.37 ([@michaeldavie] - [#101435])
+- 修复 Point 中 device_class.capitalize() 的问题 ([@fredrike] - [#101440])
+- SMA 添加缺失的实体描述 ([@rklomp] - [#101462])
+- 修复无位置数据时的 Trafikverket Camera ([@gjohansson-ST] - [#101463])
+- 将前端更新到 20231005.0 ([@piitaya] - [#101480])
+- 将 zeroconf 升级到 0.115.2 ([@bdraco] - [#101482])
+- 将 pywaze 升级到 0.5.1，超时设置为 60 秒 ([@eifinger] - [#101487])
+- 修复插入外部统计数据后最新短期统计的缓存问题 ([@bdraco] - [#101490])
+- 修复存在重复站名时配置流程中的键错误 ([@ViViDboarder] - [#101491])
+- 修复日历状态中闹钟因闹钟未调度的问题 ([@allenporter] - [#101510])
+- 修复 rainbird 唯一 ID 的问题 ([@allenporter] - [#101512])
+- 将 waze_travel_time 限制为所有条目合计 0.5 次调用/秒 ([@eifinger] - [#101514])
+- 在 color extractor 测试中使用配置流程 ([@joostlek] - [#101524])
+- 删除现有的 Withings cloudhook ([@joostlek] - [#101527])
+- Modbus，读取字符串时长度错误 ([@janiversen] - [#101529])
+- 更新 LoqedAPI 以更好地处理无效转换 ([@mikewoudenberg] - [#101534])
+- 在 Withings 条目卸载时取消回调 ([@joostlek] - [#101536])
+- 将 HAP-python 升级到 4.8.0 ([@bdraco] - [#101538])
+- 稍作延迟后添加 Withings webhook ([@joostlek] - [#101542])
+- 仅当域名在配置中时才导入 color extractor ([@joostlek] - [#101522])
 
 [#101239]: https://github.com/home-assistant/core/pull/101239
 [#101363]: https://github.com/home-assistant/core/pull/101363
@@ -336,46 +308,46 @@ The following integrations are now available via the Home Assistant UI:
 [@rklomp]: https://github.com/rklomp
 [@synesthesiam]: https://github.com/synesthesiam
 
-## Release 2023.10.2 - October 12
+## 2023.10.2 版本 - 10 月 12 日
 
-The Mazda integration has been removed from Home Assistant. The library that Home Assistant uses to connect with their services [has been taken offline by Mazda](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md).
+Mazda 集成已从 Home Assistant 中移除。Home Assistant 用于连接其服务的库[已被 Mazda 下线](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md)。
 
-- Improve handling of roon media players with fixed and incremental volume ([@pavoni] - [#99819])
-- Auto-fix common key entry issues during WeatherKit config flow ([@tjhorner] - [#101504])
-- Improve Ikea Idasen config flow error messages ([@abmantis] - [#101567])
-- Update pyfronius to 0.7.2 ([@farmio] - [#101571])
-- Update ha-philipsjs to 3.1.1 ([@elupus] - [#101574])
-- Update aiohttp to 3.8.6 ([@cdce8p] - [#101590])
-- Additional fix for rainbird unique id ([@allenporter] - [#101599])
-- Fix compiling missing statistics losing rows ([@bdraco] - [#101616])
-- Bump systembridgeconnector to 3.8.4 ([@timmo001] - [#101621])
-- Update pylutron-caseta to 0.18.3 ([@mdonoughe] - [#101630])
-- Add additional calendar state alarm debugging ([@allenporter] - [#101631])
-- Abort config flow when invalid token is received ([@joostlek] - [#101642])
-- Fix mqtt sensor or binary_sensor state not saved after expiry ([@jbouwh] - [#101670])
-- Fix Slack type error for file upload ([@tkdrob] - [#101720])
-- Update eufylife-ble-client to 0.1.8 ([@bdr99] - [#101727])
-- Add google calendar required feature for create event service ([@allenporter] - [#101741])
-- Fix Airzone climate double setpoint ([@Noltari] - [#101744])
-- Bump screenlogicpy to 0.9.2 ([@dieselrabbit] - [#101746])
-- Fix typo in Ombi translation strings ([@Betacart] - [#101747])
-- Bump pyDuotecno to 2023.10.0 ([@Cereal2nd] - [#101754])
-- Subscribe to Withings webhooks outside of coordinator ([@joostlek] - [#101759])
-- Change BiDirectional Prefix ([@hesselonline] - [#101764])
-- Bump pyweatherflowudp to 1.4.5 ([@natekspencer] - [#101770])
-- Bump bimmer_connected to 0.14.1 ([@rikroe] - [#101789])
-- Bump env_canada to 0.6.0 ([@michaeldavie] - [#101798])
-- Await set value function in ScreenLogic number entities ([@dieselrabbit] - [#101802])
-- Update aioqsw to v0.3.5 ([@Noltari] - [#101809])
-- Dynamic wake word loading for Wyoming ([@synesthesiam] - [#101827])
-- Close existing UDP server for ESPHome voice assistant ([@synesthesiam] - [#101845])
-- Remove Mazda integration ([@bdr99] - [#101849])
-- Bump Python-MyQ to v3.1.13 ([@justinlindh] - [#101852])
-- Fix translation key in Plugwise ([@joostlek] - [#101862])
-- Fix SMA incorrect device class ([@rklomp] - [#101866])
-- Fix mysensors battery level attribute ([@MartinHjelmare] - [#101868])
-- Fix typo in remember the milk strings ([@Betacart] - [#101869])
-- Only reload Withings config entry on reauth ([@joostlek] - [#101638])
+- 改进对具有固定和增量音量的 roon 媒体播放器的处理 ([@pavoni] - [#99819])
+- 在 WeatherKit 配置流程中自动修复常见密钥输入问题 ([@tjhorner] - [#101504])
+- 改进 Ikea Idasen 配置流程的错误消息 ([@abmantis] - [#101567])
+- 将 pyfronius 更新到 0.7.2 ([@farmio] - [#101571])
+- 将 ha-philipsjs 更新到 3.1.1 ([@elupus] - [#101574])
+- 将 aiohttp 更新到 3.8.6 ([@cdce8p] - [#101590])
+- rainbird 唯一 ID 的额外修复 ([@allenporter] - [#101599])
+- 修复编译缺失统计数据时丢失行的问题 ([@bdraco] - [#101616])
+- 将 systembridgeconnector 升级到 3.8.4 ([@timmo001] - [#101621])
+- 将 pylutron-caseta 更新到 0.18.3 ([@mdonoughe] - [#101630])
+- 添加额外的日历状态闹钟调试 ([@allenporter] - [#101631])
+- 收到无效令牌时中止配置流程 ([@joostlek] - [#101642])
+- 修复 mqtt sensor 或 binary_sensor 状态在过期后未保存的问题 ([@jbouwh] - [#101670])
+- 修复 Slack 文件上传的类型错误 ([@tkdrob] - [#101720])
+- 将 eufylife-ble-client 更新到 0.1.8 ([@bdr99] - [#101727])
+- 为创建事件服务添加 Google 日历必需功能 ([@allenporter] - [#101741])
+- 修复 Airzone 空调双设定点问题 ([@Noltari] - [#101744])
+- 将 screenlogicpy 升级到 0.9.2 ([@dieselrabbit] - [#101746])
+- 修复 Ombi 翻译字符串中的拼写错误 ([@Betacart] - [#101747])
+- 将 pyDuotecno 升级到 2023.10.0 ([@Cereal2nd] - [#101754])
+- 在协调器之外订阅 Withings webhook ([@joostlek] - [#101759])
+- 更改 BiDirectional 前缀 ([@hesselonline] - [#101764])
+- 将 pyweatherflowudp 升级到 1.4.5 ([@natekspencer] - [#101770])
+- 将 bimmer_connected 升级到 0.14.1 ([@rikroe] - [#101789])
+- 将 env_canada 升级到 0.6.0 ([@michaeldavie] - [#101798])
+- 在 ScreenLogic 数字实体中等待设置值函数 ([@dieselrabbit] - [#101802])
+- 将 aioqsw 更新到 v0.3.5 ([@Noltari] - [#101809])
+- 为 Wyoming 动态加载唤醒词 ([@synesthesiam] - [#101827])
+- 关闭 ESPHome 语音助手的现有 UDP 服务器 ([@synesthesiam] - [#101845])
+- 移除 Mazda 集成 ([@bdr99] - [#101849])
+- 将 Python-MyQ 升级到 v3.1.13 ([@justinlindh] - [#101852])
+- 修复 Plugwise 中的翻译键 ([@joostlek] - [#101862])
+- 修复 SMA 错误的设备类别 ([@rklomp] - [#101866])
+- 修复 mysensors 电池电量属性 ([@MartinHjelmare] - [#101868])
+- 修复 remember the milk 字符串中的拼写错误 ([@Betacart] - [#101869])
+- 仅在重新认证时重新加载 Withings 配置条目 ([@joostlek] - [#101638])
 
 [#101386]: https://github.com/home-assistant/core/pull/101386
 [#101504]: https://github.com/home-assistant/core/pull/101504
@@ -443,13 +415,12 @@ The Mazda integration has been removed from Home Assistant. The library that Hom
 [@tjhorner]: https://github.com/tjhorner
 [@tkdrob]: https://github.com/tkdrob
 
-## Release 2023.10.3 - October 13
-
-- Downgrade aiohttp to 3.8.5 ([@frenck] - [#101913])
-- Add missing fan mode in Sensibo ([@gjohansson-ST] - [#101883])
-- Uncancel task when swallowing CancelledError ([@starkillerOG] - [#101884])
-- Bump reolink-aio to 0.7.11 ([@starkillerOG] - [#101886])
-- Fix implicit device name in wiz switch ([@bdraco] - [#101914])
+## 2023.10.3 版本 - 10 月 13 日
+- 将 aiohttp 降级到 3.8.5 ([@frenck] - [#101913])
+- 在 Sensibo 中添加缺失的风扇模式 ([@gjohansson-ST] - [#101883])
+- 在吞掉 CancelledError 时取消任务的取消状态 ([@starkillerOG] - [#101884])
+- 将 reolink-aio 升级到 0.7.11 ([@starkillerOG] - [#101886])
+- 修复 wiz 开关中隐式的设备名称 ([@bdraco] - [#101914])
 
 [#101386]: https://github.com/home-assistant/core/pull/101386
 [#101547]: https://github.com/home-assistant/core/pull/101547
@@ -464,42 +435,42 @@ The Mazda integration has been removed from Home Assistant. The library that Hom
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@starkillerOG]: https://github.com/starkillerOG
 
-## Release 2023.10.4 - October 21
+## 2023.10.4 版本 - 10 月 21 日
 
-- Fix Spotify media position update value ([@Archomeda] - [#100044])
-- Fix error handling on subscribe when mqtt is not initialized ([@jbouwh] - [#101832])
-- Bump aioesphomeapi to 17.1.4 ([@bdraco] - [#101897])
-- Bump aioesphomeapi to 17.1.5 ([@bdraco] - [#101916])
-- Fix Setpoint in Matter climate platform ([@goloveychuk] - [#101929])
-- Update zwave issue repair strings ([@raman325] - [#101940])
-- Bump screenlogicpy to v0.9.3 ([@dieselrabbit] - [#101957])
-- Bump pynina to 0.3.3 ([@DeerMaximum] - [#101960])
-- Fix google_maps same last_seen bug ([@pnbruckner] - [#101971])
-- Bump aioesphomeapi to 17.2.0 ([@bdraco] - [#101981])
-- Bump aioesphomeapi to 18.0.1 ([@bdraco] - [#102028])
-- Fix bug in calendar state transitions ([@allenporter] - [#102083])
-- Call disconnected callbacks from BT ESPHome client ([@abmantis] - [#102084])
-- Bump aioesphomeapi to 18.0.3 ([@bdraco] - [#102085])
-- Correct sensor state attribute and device class in Velbus sensors ([@Cereal2nd] - [#102099])
-- Bump velbusaio to 2023.10.0 ([@Cereal2nd] - [#102100])
-- Bump zha-quirks to 0.0.105 ([@TheJulianJES] - [#102113])
-- Fix UniFi client tracker entities being unavailable when away on restart ([@Kane610] - [#102125])
-- Send events for tts stream start/end ([@jesserockz] - [#102139])
-- Bump opower to 0.0.36 ([@tronikos] - [#102150])
-- Explicitly set entity name for VenstarSensor ([@dseven] - [#102158])
-- Don't warn about unknown pipeline events in ESPHome ([@synesthesiam] - [#102174])
-- Bump velbusaio to 2023.10.1 ([@Cereal2nd] - [#102178])
-- Bump aiowaqi to 2.1.0 ([@joostlek] - [#102209])
-- Handle timeouts on AEMET init ([@Noltari] - [#102289])
-- Bump pyduotecno to 2023.10.1 ([@Cereal2nd] - [#102344])
-- Bump ZHA dependencies ([@puddly] - [#102358])
-- Bump vehicle to 2.0.0 ([@joostlek] - [#102379])
-- Update aioairzone to v0.6.9 ([@Noltari] - [#102383])
-- Bump aioesphomeapi to 18.0.6 ([@bdraco] - [#102195])
-- Bump dbus-fast to 2.12.0 ([@bdraco] - [#102206])
-- Bump bluetooth-data-tools to 1.13.0 ([@bdraco] - [#102208])
-- Fix temperature setting for multi-setpoint z-wave device ([@kpine] - [#102395])
-- Bump aioesphomeapi to 18.0.7 ([@bdraco] - [#102399])
+- 修复 Spotify 媒体位置更新值 ([@Archomeda] - [#100044])
+- 修复 MQTT 未初始化时订阅的错误处理 ([@jbouwh] - [#101832])
+- 将 aioesphomeapi 升级到 17.1.4 ([@bdraco] - [#101897])
+- 将 aioesphomeapi 升级到 17.1.5 ([@bdraco] - [#101916])
+- 修复 Matter 空调平台中的设定点 ([@goloveychuk] - [#101929])
+- 更新 Z-Wave 问题的修复提示字符串 ([@raman325] - [#101940])
+- 将 screenlogicpy 升级到 v0.9.3 ([@dieselrabbit] - [#101957])
+- 将 pynina 升级到 0.3.3 ([@DeerMaximum] - [#101960])
+- 修复 google_maps 相同 last_seen 的错误 ([@pnbruckner] - [#101971])
+- 将 aioesphomeapi 升级到 17.2.0 ([@bdraco] - [#101981])
+- 将 aioesphomeapi 升级到 18.0.1 ([@bdraco] - [#102028])
+- 修复日历状态转换中的错误 ([@allenporter] - [#102083])
+- 从 BT ESPHome 客户端调用断开连接的回调 ([@abmantis] - [#102084])
+- 将 aioesphomeapi 升级到 18.0.3 ([@bdraco] - [#102085])
+- 修正 Velbus 传感器的传感器状态属性和设备类别 ([@Cereal2nd] - [#102099])
+- 将 velbusaio 升级到 2023.10.0 ([@Cereal2nd] - [#102100])
+- 将 zha-quirks 升级到 0.0.105 ([@TheJulianJES] - [#102113])
+- 修复 UniFi 客户端追踪器实体在重启后离开时不可用的问题 ([@Kane610] - [#102125])
+- 为 TTS 流的开始/结束发送事件 ([@jesserockz] - [#102139])
+- 将 opower 升级到 0.0.36 ([@tronikos] - [#102150])
+- 为 VenstarSensor 显式设置实体名称 ([@dseven] - [#102158])
+- 在 ESPHome 中不再对未知的管道事件发出警告 ([@synesthesiam] - [#102174])
+- 将 velbusaio 升级到 2023.10.1 ([@Cereal2nd] - [#102178])
+- 将 aiowaqi 升级到 2.1.0 ([@joostlek] - [#102209])
+- 处理 AEMET 初始化时的超时 ([@Noltari] - [#102289])
+- 将 pyduotecno 升级到 2023.10.1 ([@Cereal2nd] - [#102344])
+- 升级 ZHA 依赖项 ([@puddly] - [#102358])
+- 将 vehicle 升级到 2.0.0 ([@joostlek] - [#102379])
+- 将 aioairzone 更新到 v0.6.9 ([@Noltari] - [#102383])
+- 将 aioesphomeapi 升级到 18.0.6 ([@bdraco] - [#102195])
+- 将 dbus-fast 升级到 2.12.0 ([@bdraco] - [#102206])
+- 将 bluetooth-data-tools 升级到 1.13.0 ([@bdraco] - [#102208])
+- 修复多设定点 Z-Wave 设备的温度设置 ([@kpine] - [#102395])
+- 将 aioesphomeapi 升级到 18.0.7 ([@bdraco] - [#102399])
 
 [#100044]: https://github.com/home-assistant/core/pull/100044
 [#101386]: https://github.com/home-assistant/core/pull/101386
@@ -562,41 +533,33 @@ The Mazda integration has been removed from Home Assistant. The library that Hom
 [@synesthesiam]: https://github.com/synesthesiam
 [@tronikos]: https://github.com/tronikos
 
-## Release 2023.10.5 - October 22
+## 2023.10.5 版本 - 10 月 22 日
 
-- Downgrade ZHA dependency bellows ([@puddly] - [#102471])
-- Bump async-upnp-client to 0.36.2 ([@StevenLooman] - [#102472])
+- 降级 ZHA 依赖项 bellows ([@puddly] - [#102471])
+- 将 async-upnp-client 升级到 0.36.2 ([@StevenLooman] - [#102472])
 
 [#102471]: https://github.com/home-assistant/core/pull/102471
 [#102472]: https://github.com/home-assistant/core/pull/102472
 [@StevenLooman]: https://github.com/StevenLooman
 [@puddly]: https://github.com/puddly
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home 简报](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "HomeKit Bridge" %}
 
-The HomeKit integration now supports media player receivers. HomeKit expects
-receivers to be paired in accessory mode. Existing receivers paired in bridge
-mode should be re-added in [accessory mode](/integrations/homekit/#accessory-mode).
+HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以配件模式配对。以桥接模式配对的现有接收器应以[配件模式](/integrations/homekit/#accessory-mode)重新添加。
 
-([@bdraco] - [#100717]) ([documentation](/integrations/homekit))
+([@bdraco] - [#100717]) ([文档](/integrations/homekit))
 
 [@bdraco]: https://github.com/bdraco
 [#100717]: https://github.com/home-assistant/core/pull/100717
@@ -605,11 +568,9 @@ mode should be re-added in [accessory mode](/integrations/homekit/#accessory-mod
 
 {% details "Modbus" %}
 
-The `close_comm_on_error` configuration is no longer optional, sockets will
-always be closed on error. Therefore, the `close_comm_on_error` is now
-deprecated and will be removed in Home Assistant 2024.3.
+`close_comm_on_error` 配置不再是可选的，套接字在出错时将始终关闭。因此，`close_comm_on_error` 现已被弃用，并将在 Home Assistant 2024.3 中移除。
 
-([@janiversen] - [#99946]) ([documentation](/integrations/modbus))
+([@janiversen] - [#99946]) ([文档](/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#99946]: https://github.com/home-assistant/core/pull/99946
@@ -618,13 +579,11 @@ deprecated and will be removed in Home Assistant 2024.3.
 
 {% details "MQTT" %}
 
-An MQTT lock with a configured state topic will initialize with state
-`unknown` instead of state `unlocked` unless the lock is set to optimistic mode.
+配置了状态主题的 MQTT 锁将以状态 `unknown` 初始化，而不是状态 `unlocked`，除非该锁设置为乐观模式。
 
-MQTT locks set to optimistic mode will still be initialized with
-the `unlocked` state. You should check if your automations are affected.
+设置为乐观模式的 MQTT 锁仍将以 `unlocked` 状态初始化。您应检查您的自动化是否受到影响。
 
-([@jbouwh] - [#100943]) ([documentation](/integrations/mqtt))
+([@jbouwh] - [#100943]) ([文档](/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#100943]: https://github.com/home-assistant/core/pull/100943
@@ -633,13 +592,11 @@ the `unlocked` state. You should check if your automations are affected.
 
 {% details "NZBGet" %}
 
-The option to set a custom scan interval in NZBGet via the options UI has been
-removed. The update interval is now every 5 seconds.
+通过选项界面在 NZBGet 中设置自定义扫描间隔的选项已被移除。更新间隔现在为每 5 秒一次。
 
-If you want to restore the custom scan interval behavior,
-please see [the `homeassistant.update_entity` service](/common-tasks/general/#defining-a-custom-polling-interval).
+如果您想恢复自定义扫描间隔的行为，请参阅[the `homeassistant.update_entity` 服务](/common-tasks/general/#defining-a-custom-polling-interval)。
 
-([@joostlek] - [#98869]) ([documentation](/integrations/nzbget))
+([@joostlek] - [#98869]) ([文档](/integrations/nzbget))
 
 [@joostlek]: https://github.com/joostlek
 [#98869]: https://github.com/home-assistant/core/pull/98869
@@ -648,11 +605,9 @@ please see [the `homeassistant.update_entity` service](/common-tasks/general/#de
 
 {% details "OpenTherm Gateway" %}
 
-Some of the older binary sensors and sensors from the OpenTherm gateway have
-been deprecated since January 2021. They have now been removed. Please use
-the new binary sensors and sensors that have been created since.
+OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 月起已被弃用。它们现已被移除。请使用此后创建的新二进制传感器和传感器。
 
-([@joostlek] - [#99712]) ([documentation](/integrations/opentherm_gw))
+([@joostlek] - [#99712]) ([文档](/integrations/opentherm_gw))
 
 [@joostlek]: https://github.com/joostlek
 [#99712]: https://github.com/home-assistant/core/pull/99712
@@ -661,14 +616,11 @@ the new binary sensors and sensors that have been created since.
 
 {% details "Pentair ScreenLogic" %}
 
-Some entity names have changed. The integration will migrate old entities
-to new names/IDs. You may have to manually update old entities used
-in, for example, your dashboards.
+一些实体名称已更改。该集成会将旧实体迁移到新名称/ID。您可能需要手动更新在例如仪表盘中使用的旧实体。
 
-Invalid entities such as "Saturation Index" are removed
-if the required equipment is not configured.
+如果未配置所需的设备，则会移除诸如"Saturation Index"之类的无效实体。
 
-([@dieselrabbit] - [#92475]) ([documentation](/integrations/screenlogic))
+([@dieselrabbit] - [#92475]) ([文档](/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#92475]: https://github.com/home-assistant/core/pull/92475
@@ -677,11 +629,9 @@ if the required equipment is not configured.
 
 {% details "Supervisor" %}
 
-The default name given to backups created with the `hassio.full_backup`
-and `hassio.partial_backup` services are no longer the UTC date and time the
-backup was initiated. Instead, the local date and time are used for the name.
+使用 `hassio.full_backup` 和 `hassio.partial_backup` 服务创建的备份的默认名称不再是备份启动时的 UTC 日期和时间。而是使用本地日期和时间作为名称。
 
-([@jpbede] - [#100959]) ([documentation](/integrations/hassio))
+([@jpbede] - [#100959]) ([文档](/integrations/hassio))
 
 [@jpbede]: https://github.com/jpbede
 [#100959]: https://github.com/home-assistant/core/pull/100959
@@ -690,9 +640,9 @@ backup was initiated. Instead, the local date and time are used for the name.
 
 {% details "Twitch" %}
 
-Any existing app you have created in the [Twitch Developer Portal](https://dev.twitch.tv/console/apps/) to work with this integration must be updated to work with Home Assistant's UI authentication flow. Update the app's configuration to include `https://my.home-assistant.io/redirect/oauth` in its list of "OAuth Redirect URLs"
+您在 [Twitch Developer Portal](https://dev.twitch.tv/console/apps/) 中为使用此集成而创建的任何现有应用，都必须更新以支持 Home Assistant 的界面身份验证流程。请更新应用的配置，在其"OAuth Redirect URLs"列表中包含 `https://my.home-assistant.io/redirect/oauth`
 
-([@joostlek] - [issue#101414]) ([documentation](/integrations/twitch))
+([@joostlek] - [issue#101414]) ([文档](/integrations/twitch))
 
 [@joostlek]: https://github.com/joostlek
 [issue#101414]: https://github.com/home-assistant/core/issues/101414
@@ -701,35 +651,30 @@ Any existing app you have created in the [Twitch Developer Portal](https://dev.t
 
 {% details "Z-Wave" %}
 
-Multiple WebSocket commands have been renamed based on [this change in Z-Wave JS](https://zwave-js.github.io/node-zwave-js/#/getting-started/migrating-to-v12?id=renamed-network-heal-to-rebuild-routes).
+基于 [Z-Wave JS 中的此项变更](https://zwave-js.github.io/node-zwave-js/#/getting-started/migrating-to-v12?id=renamed-network-heal-to-rebuild-routes)，多个 WebSocket 命令已被重命名。
 
-With this release, you will need to update your zwave-js-server instance.
-You must use zwave-js-server `1.32.0` or greater (schema `32`).
+在此版本中，您需要更新您的 zwave-js-server 实例。您必须使用 zwave-js-server `1.32.0` 或更高版本（模式 `32`）。
 
-  - If you use the Z-Wave JS add-on, you need at least version `0.1.91`.
-  - If you use the Z-Wave JS UI add-on, you need at least version `2.0.0`.
-  - If you use the Z-Wave JS UI Docker container, you need at least version `9.0.0`.
-  - If you run your own Docker container or some other installation method,
-    you will need to update your zwave-js-server instance to at least `1.32.0`.
+  - 如果您使用 Z-Wave JS 附加组件，您至少需要版本 `0.1.91`。
+  - 如果您使用 Z-Wave JS UI 附加组件，您至少需要版本 `2.0.0`。
+  - 如果您使用 Z-Wave JS UI Docker 容器，您至少需要版本 `9.0.0`。
+  - 如果您运行自己的 Docker 容器或其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 `1.32.0`。
 
-([@raman325] - [#100833]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#100833]) ([文档](/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#100833]: https://github.com/home-assistant/core/pull/100833
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，想了解适用于您的集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得注意的内容：
 
-- [Home Assistant is participating in Hacktoberfest 2023!](https://developers.home-assistant.io/blog/2023/10/01/hacktoberfest-2023)
-- [New way of excluding state attributes from recording](https://developers.home-assistant.io/blog/2023/09/20/excluding-state-attributes-from-recording)
-- [The websocket command entity/source has been modified](https://developers.home-assistant.io/blog/2023/09/12/ws-entity-source-simplified/)
+- [Home Assistant 正在参与 Hacktoberfest 2023！](https://developers.home-assistant.io/blog/2023/10/01/hacktoberfest-2023)
+- [从记录中排除状态属性的新方法](https://developers.home-assistant.io/blog/2023/09/20/excluding-state-attributes-from-recording)
+- [WebSocket 命令 entity/source 已被修改](https://developers.home-assistant.io/blog/2023/09/12/ws-entity-source-simplified/)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.10](/changelogs/core-2023.10)
+当然，此版本中还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.10 的完整变更日志](/changelogs/core-2023.10)

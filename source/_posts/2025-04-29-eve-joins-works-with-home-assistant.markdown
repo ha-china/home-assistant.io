@@ -9,45 +9,44 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-04-eve/art.jpg
 ---
-
 <img src='/images/blog/2025-04-eve/art.jpg' style='border: 0;box-shadow: none;' alt="Eve and Home Assistant collaboration banner">
 
-We're thrilled to announce that [Eve](https://www.evehome.com/en) has joined the [Works with Home Assistant](https://works-with.home-assistant.io/) program! Eve is at the forefront of the Matter standard and has some great Matter devices focused on local control and privacy in the home. They're bringing a variety of devices to the program, including a couple of firsts!
+我们非常高兴地宣布，[Eve](https://www.evehome.com/en) 已加入 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划！Eve 站在 Matter 标准的前沿，拥有一些出色的 Matter 设备，专注于家庭本地控制和隐私保护。他们为该计划带来了多种设备，其中还包括几款"首次"产品！
 
-## Eve of a New Day for the Open Home
+## 开放家居新时代的黎明
 
-Eve, based in Germany and part of ABB, is known for making high-quality smart home devices. They've been an early proponent of Matter, as it really aligns with their philosophy of local and private control. In their own words, *"No Eve cloud, no registration and no tracking so your data won't get exposed. Local intelligence and direct communication between Eve devices and smartphones or hubs without cloud dependency."*<!--more-->
+Eve 总部位于德国，是 ABB 旗下公司，以制造高品质智能家居设备而闻名。他们是 Matter 的早期倡导者，因为 Matter 与其本地化和隐私控制的理念高度契合。用他们自己的话说：*"没有 Eve 云端，无需注册，也没有追踪，因此您的数据不会被泄露。Eve 设备与智能手机或集线器之间具备本地智能和直接通信，完全不依赖云端。"*<!--more-->
 
-Eve has had a wide range of devices Works with Home Assistant certified, all of which connect directly to Home Assistant via Matter. If you're not aware, Matter is an open smart home standard that allows for local control by directly connecting devices to Home Assistant, keeping your smart home data in your home. In case you missed it, Home Assistant is now [Matter Certified](/blog/2025/03/10/matter-certification/)!
+Eve 已有多款设备获得 Works with Home Assistant 认证，所有这些设备都通过 Matter 直接连接到 Home Assistant。如果您还不了解，Matter 是一个开放的智能家居标准，允许设备直接连接到 Home Assistant 实现本地控制，将您的智能家居数据保留在家中。顺便一提，Home Assistant 现已获得 [Matter 认证](/blog/2025/03/10/matter-certification/)！
 
-<p class="img"><img src='/images/blog/2025-04-eve/eve-weather.jpg' alt="Eve Weather"/>Built for outdoor weather sensing, Matter, and a cool segmented LCD display---sign me up</p>
+<p class="img"><img src='/images/blog/2025-04-eve/eve-weather.jpg' alt="Eve Weather"/>专为户外天气感应、Matter 和一块很酷的分段式 LCD 显示屏而打造——我必须入手</p>
 
-Matter can connect to devices over Ethernet and Wi-Fi networks, but it can also use [Thread](/integrations/thread/), which every Eve device being certified today uses. Thread devices can be directly connected to Home Assistant using a device like the [Connect ZBT-1](/connectzbt1), or can be connected to Home Assistant via an existing hub (Thread Border Router) you may already have from another [smart home ecosystem](/connectivity/thread/#google). Thread was designed around efficiency and is excellent for low-powered or battery-powered devices. Also, if your smart home balloons up to a hundred devices (or more 😅), you won't overwhelm your Wi-Fi router, as Thread operates independently.
+Matter 可以通过以太网和 Wi-Fi 网络连接设备，但也可以使用 [Thread](/integrations/thread/)，而今天获得认证的每一款 Eve 设备都使用了 Thread。Thread 设备可以使用 [Connect ZBT-1](/connectzbt1) 等设备直接连接到 Home Assistant，也可以通过您可能已经拥有的其他[智能家居生态系统](/connectivity/thread/#google)的现有集线器（Thread 边界路由器）连接到 Home Assistant。Thread 的设计以高效为核心，非常适合低功耗或电池供电的设备。此外，即使您的智能家居膨胀到一百台设备（或更多 😅），也不会让您的 Wi-Fi 路由器不堪重负，因为 Thread 是独立运行的。
 
-Eve isn't just a fan of Matter; they're actively shaping the standard. Their team is deeply involved with the development of Matter and the Connectivity Standards Alliance (CSA), and we were delighted to connect with them at the recent CSA meeting in Chicago. Their commitment runs so deep that Eve licenses its technology to help other manufacturers embrace Matter. In fact, fellow Works with Home Assistant partner [Motionblinds](/blog/2025/03/27/motionblinds-joins-wwha/) uses Eve's technology, proudly displaying "Powered by Eve" on their certified motors.
+Eve 不仅仅是 Matter 的拥护者，他们还在积极塑造这一标准。他们的团队深度参与 Matter 和连接标准联盟（CSA）的开发工作，我们也很高兴在最近于芝加哥举行的 CSA 会议上与他们进行了交流。他们的投入如此之深，以至于 Eve 将其技术授权给其他制造商，帮助他们拥抱 Matter。事实上，同为 Works with Home Assistant 合作伙伴的 [Motionblinds](/blog/2025/03/27/motionblinds-joins-wwha/) 就使用了 Eve 的技术，并在其认证电机上自豪地展示"Powered by Eve"字样。
 
 <div class="alert">
-    <p>"Eve and Home Assistant are the perfect match for a local-first, privacy-centric smart home. With Eve devices featuring Matter, Thread, and absolutely no cloud connection in combination with Home Assistant's extensive, local automation capabilities, now everybody can enjoy the smart home the way it was meant to be: with you in control." <em style="text-align: right; display: block;">-Jerome Gackel, CEO Eve Systems</em>
+    <p>"Eve 和 Home Assistant 是本地优先、以隐私为核心的智能家居的完美组合。Eve 设备具备 Matter、Thread 且完全不连接云端，再结合 Home Assistant 强大的本地自动化能力，现在每个人都能以智能家居本该有的方式享受它：由您掌控。" <em style="text-align: right; display: block;">——Eve Systems 首席执行官 Jerome Gackel</em>
 </div>
 
-## Certified Devices
+## 认证设备
 
-In case you didn't know, Works with Home Assistant differs from other certification programs as products are rigorously tested in-house to ensure they work seamlessly out of the box with Home Assistant. Any company joining also commits to providing long-term support and firmware updates while being a positive force in the Home Assistant community. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers funds this work.
+您可能不知道，Works with Home Assistant 与其他认证计划不同，产品会在内部经过严格测试，以确保它们开箱即用、与 Home Assistant 无缝协作。加入该计划的公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
 
-Eve has certified the following Matter-over-Thread enabled devices:
+Eve 已认证以下支持 Matter-over-Thread 的设备：
 
 {% include integrations/device_list.html brand="eve" %}
 
-## Eve-rything You Need
+## 您所需的一切，Eve 全都有
 
-It is amazing to have Eve in the Works with Home Assistant program, as we've been fans of their focus on privacy and local control for years. The list of devices they certified today is really comprehensive, and I dare say you could build a pretty well-rounded smart home just with their devices. There are even a couple of firsts for the program, including their smart radiator valve, outdoor weather sensor, outdoor outlet, and water-resistant motion sensor. Eve is continuously working on transitioning their complete smart home portfolio over to Matter, so if you spot a device that is not Matter-compatible yet - stay tuned.
+Eve 加入 Works with Home Assistant 计划令人欣喜，因为多年来我们一直是他们专注于隐私和本地控制的拥趸。他们今天认证的设备清单非常全面，我敢说，仅凭他们的设备就能打造一个相当完善的智能家居。其中甚至有几款是该计划的"首次"产品，包括他们的智能暖气阀、户外天气传感器、户外插座和防水运动传感器。Eve 正在持续将其完整的智能家居产品线过渡到 Matter，因此如果您发现某款设备尚不兼容 Matter——请持续关注。
 
-### FAQ on Works with Home Assistant
+### 关于 Works with Home Assistant 的常见问题
 
-- ***If I have a device that is not listed under 'Works with Home Assistant' does this mean it's not supported?*** No! It just means that it hasn't yet gone through testing with our team, either because the brand has not submitted it for testing, or because the device does not fit the program's requirements (ex. it's not an end-device or requires cloud connectivity). It may not be the same polished experience you would get from certified devices, but if you've been using the device for some time without issue, nothing will change. Our community is quite good at listing the devices they have confirmed to work on the integration page, so this is always worth double-checking if you're unsure. We may test it down the road, but it's up to the brand to choose what they submit for testing, so tell them what you want.
+- ***如果我有一款未列在"Works with Home Assistant"下的设备，这是否意味着它不受支持？*** 不！这只意味着它尚未经过我们团队的测试，可能是因为该品牌尚未提交测试，也可能是因为该设备不符合计划的要求（例如，它不是终端设备，或需要云端连接）。它的体验可能与认证设备有所不同，但如果您已经使用该设备一段时间且没有问题，一切都不会改变。我们的社区非常擅长在集成页面上列出他们确认可用的设备，因此如果您不确定，这总是值得再次确认的。我们以后可能会对其进行测试，但提交什么进行测试由品牌决定，所以请告诉他们您想要什么。
 
-- ***Ok, so what's the point of the Works with program?*** It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have full functionality within Home Assistant, operate locally without the need for cloud connectivity, and will continue to do so long-term. If you already own one of these devices, congrats! You're safe in the knowledge that the manufacturers are committed long-term to providing Home Assistant support.
+- ***那么，Works with 计划的意义是什么？*** 它突出展示了我们已知与 Home Assistant 配合良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须在 Home Assistant 中具备完整功能，无需云端连接即可本地运行，并将长期保持这种状态。如果您已经拥有其中一款设备，恭喜您！您可以放心，制造商已长期致力于提供 Home Assistant 支持。
 
-- ***How were these devices tested?*** All devices in this list were tested using a standard Home Assistant Green, with the Connect ZBT-1 as the radio for the Thread Border Router, and our [certified Matter Integration](/integrations/matter/).  If you have a different hardware configuration that works for you, then great. The above hardware is just what our team uses to ensure consistency across testing.
+- ***这些设备是如何测试的？*** 此列表中的所有设备均使用标准的 Home Assistant Green 进行测试，以 Connect ZBT-1 作为 Thread 边界路由器的无线电，并使用我们的[认证 Matter 集成](/integrations/matter/)。如果您有其他适合您的硬件配置，那也很好。上述硬件只是我们团队用来确保测试一致性的配置。
 
-- ***Will you be adding more Eve devices to the program?*** We are always interested in adding more devices. We're excited to be working closely with the Eve team and look forward to continuing to bring cool new devices to the program. If there are products you'd like to see certified, feel free to let us know!
+- ***你们会向该计划添加更多 Eve 设备吗？*** 我们始终乐于添加更多设备。我们很高兴能与 Eve 团队紧密合作，并期待继续为该计划带来酷炫的新设备。如果您希望看到某些产品获得认证，请随时告诉我们！

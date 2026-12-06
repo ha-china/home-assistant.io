@@ -12,289 +12,203 @@ categories:
 - Core
 og_image: /images/blog/2022-10/social.png
 ---
-
 <a href='/integrations/#version/2022.10'><img src='/images/blog/2022-10/social.png' style='border: 0;box-shadow: none;'></a>
 
-Happy October! October is always a special month for the project. It is the
-month everybody starts working on their home automations again, the month that
-Hacktoberfest brings in lots of new contributions and contributors to the
-project (👋 welcome!), and also this year: [the Month of "What the Heck?!"](/blog/2022/09/30/the-month-of-what-the-heck/).
+十月快乐！十月对这个项目来说总是一个特别的月份。这是大家重新开始折腾家庭自动化的月份，是 Hacktoberfest 为项目带来大量新贡献和贡献者的月份（👋 欢迎！），今年还有：["WTH（What the Heck?!）"之月](/blog/2022/09/30/the-month-of-what-the-heck/)。
 
-The Month of WTH already [looks very promising](https://community.home-assistant.io/c/what-the-heck/56),
-and many good and interesting issues, ideas, and suggestions to streamline
-have been proposed. Keep those topics and votes going ❤️.
+WTH 之月已经[看起来非常有希望](https://community.home-assistant.io/c/what-the-heck/56)，许多优秀且有趣的问题、想法和精简建议已被提出。请继续提交这些话题并投票 ❤️。
 
-Oh! And Home Assistant Core 2022.10! 🎉
+哦！还有 Home Assistant Core 2022.10！🎉
 
-Last month's release was a big one; this month's release mostly continues to
-improving on that. I guess it is no surprise that the biggest improvement can
-be found (once again) in Bluetooth! There is a lot more, though this release
-is a bit "all over the place", which is actually kinda nice.
+上个月的版本是一个大版本；这个月的版本主要是在此基础上继续改进。我想毫不意外的是，最大的改进（又一次）出现在蓝牙上！还有更多内容，虽然这个版本有点"遍地开花"，但这其实也挺不错的。
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-PS: I noticed the [Home Assistant SkyConnect is now available for pre-order](/skyconnect/) 🥳
+PS：我注意到 [Home Assistant SkyConnect 现已开放预购](/skyconnect/) 🥳
 
 <!--more-->
 
-- [Marcel van der Veldt joins Nabu Casa](#marcel-van-der-veldt-joins-nabu-casa)
-- [Active Bluetooth everywhere](#active-bluetooth-everywhere)
-- [Support for iBeacons](#support-for-ibeacons)
-- [Finding the right integration](#finding-the-right-integration)
-- [Subviews for dashboards](#subviews-for-dashboards)
-- [All dialogs restyled](#all-dialogs-restyled)
-- [Viewing YAML automations in the automation editor](#viewing-yaml-automations-in-the-automation-editor)
-- [Handling version numbers in templates](#handling-version-numbers-in-templates)
+- [Marcel van der Veldt 加入 Nabu Casa](#marcel-van-der-veldt-joins-nabu-casa)
+- [主动式蓝牙无处不在](#active-bluetooth-everywhere)
+- [支持 iBeacons](#support-for-ibeacons)
+- [找到合适的集成](#finding-the-right-integration)
+- [仪表盘的子视图](#subviews-for-dashboards)
+- [所有对话框重新设计样式](#all-dialogs-restyled)
+- [在自动化编辑器中查看 YAML 自动化](#viewing-yaml-automations-in-the-automation-editor)
+- [在模板中处理版本号](#handling-version-numbers-in-templates)
 - [Google Sheets](#google-sheets)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2022.10.1 - October 6](#release-2022101---october-6)
-- [Release 2022.10.2 - October 9](#release-2022102---october-9)
-- [Release 2022.10.3 - October 10](#release-2022103---october-10)
-- [Release 2022.10.4 - October 14](#release-2022104---october-14)
-- [Release 2022.10.5 - October 20](#release-2022105---october-20)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [其他值得注意的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2022.10.1 版本 - 10 月 6 日](#release-2022101---october-6)
+- [2022.10.2 版本 - 10 月 9 日](#release-2022102---october-9)
+- [2022.10.3 版本 - 10 月 10 日](#release-2022103---october-10)
+- [2022.10.4 版本 - 10 月 14 日](#release-2022104---october-14)
+- [2022.10.5 版本 - 10 月 20 日](#release-2022105---october-20)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=nlbwmnLi4Ms) today at 12:00 PDT / 21:00 CET!
+别忘了[参加今天太平洋时间 12:00 / 欧洲中部时间 21:00 在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=nlbwmnLi4Ms)！
 
 <lite-youtube videoid="nlbwmnLi4Ms" videotitle="Home Assistant 2022.10 Release Party"></lite-youtube>
 
 {% comment %}
 <!-- Replace the wrapper above with the following after the livestream...-->
 
-Missed our release party live stream on YouTube? Don't worry! You can watch
-the recording of it right here!
+错过了我们在 YouTube 上的发布派对直播？别担心！您可以在这里观看录像！
 
 <lite-youtube videoid="nlbwmnLi4Ms" videotitle="Home Assistant 2022.10 Release Party"></lite-youtube>
 
 {% endcomment %}
 
-## Marcel van der Veldt joins Nabu Casa
+## Marcel van der Veldt 加入 Nabu Casa
 
-We are excited to announce that [Marcel van der Veldt](https://github.com/marcelveldt)
-has joined [Nabu Casa](https://www.nabucasa.com/)!
+我们很高兴地宣布，[Marcel van der Veldt](https://github.com/marcelveldt) 已加入 [Nabu Casa](https://www.nabucasa.com/)！
 
-Marcel is known for his contributions to the [Z-Wave integration](/integrations/zwave_js),
-the rewrite of the [Hue integration](/integrations/hue), the
-[Music Assistant custom integration](https://github.com/music-assistant/hass-music-assistant),
-and many more!
+Marcel 因其对 [Z-Wave 集成](/integrations/zwave_js)、[Hue 集成](/integrations/hue)的重写、[Music Assistant 自定义集成](https://github.com/music-assistant/hass-music-assistant)以及更多项目的贡献而闻名！
 
-Marcel is going to be working on [Matter](https://csa-iot.org/all-solutions/matter/)
-support in Home Assistant. Just in case you missed it, Matter [is now officially
-available/released](https://twitter.com/balloob/status/1576421490106384385) 🎉.
+Marcel 将致力于 Home Assistant 中的 [Matter](https://csa-iot.org/all-solutions/matter/) 支持。万一您错过了，Matter [现已正式发布](https://twitter.com/balloob/status/1576421490106384385) 🎉。
 
-Welcome aboard Marcel!
+欢迎加入，Marcel！
 
-## Active Bluetooth everywhere
+## 主动式蓝牙无处不在
 
-Two releases back, we [introduced the Bluetooth integration](/blog/2022/08/03/release-20228/#first-class-bluetooth-support).
-The previous release we brought Bluetooth everywhere in your home by adding
-support for [Bluetooth Proxies](/blog/2022/09/07/release-20229/#bluetooth-everywhere).
-Let's not stop there!
+在两个版本之前，我们[推出了蓝牙集成](/blog/2022/08/03/release-20228/#first-class-bluetooth-support)。上一个版本中，我们通过添加对[蓝牙代理](/blog/2022/09/07/release-20229/#bluetooth-everywhere)的支持，让蓝牙覆盖到您家中的每个角落。让我们不止步于此！
 
-In this release, those proxies now support active Bluetooth connections! 🤯
+在这个版本中，这些代理现在支持主动式蓝牙连接了！🤯
 
-To explain this quickly: Previously, we could listen for Bluetooth devices
-and only receive data via the proxies (passive connection); now, we can actively
-set up a conversation with those devices and send data (active connection). This
-adds the capability to extend the range of Bluetooth devices that can be
-controlled 💙.
+简单解释一下：以前，我们只能通过代理监听蓝牙设备并仅接收数据（被动连接）；现在，我们可以主动与这些设备建立通信并发送数据（主动连接）。这增加了扩展可控制蓝牙设备范围的能力 💙。
 
 <img class="no-shadow" src='/images/blog/2022-09/bluetooth-proxy-overview.png' alt='Picture of a home showing how Bluetooth data is proxied via ESPHome devices to Home Assistant'><br>
 
-For this occasion, ESPHome will have an additional release, which adds this
-functionality. We have also updated our [Bluetooth proxy installer website](https://esphome.github.io/bluetooth-proxies/)
-to install with support for active connections.
+为此，ESPHome 将发布一个额外的版本，添加此功能。我们还更新了[蓝牙代理安装网站](https://esphome.github.io/bluetooth-proxies/)，以支持安装主动连接。
 
-So, you want to control that SwitchBot Bluetooth device on the other end of your
-home that seems out of reach? Now you can by installing a proxy on
-a simple ESP32 device.
+那么，您想控制家中另一端似乎超出范围的 SwitchBot 蓝牙设备吗？现在您可以通过在一个简单的 ESP32 设备上安装代理来实现。
 
-Oh! Bonus: the Bluetooth performance has been improved too! Especially local
-Bluetooth adapters should be quite a bit faster. 🚀
+哦！额外福利：蓝牙性能也得到了改进！尤其是本地蓝牙适配器应该会快不少。🚀
 
-## Support for iBeacons
+## 支持 iBeacons
 
-This release also adds support for iBeacons. These are Bluetooth-enabled devices
-that send out identifiers to announce their location. Home Assistant can
-now pick those up and show an approximate distance to such an iBeacon.
+此版本还增加了对 iBeacons 的支持。这些是支持蓝牙的设备，会发送标识符来宣告它们的位置。Home Assistant 现在可以接收这些信号，并显示与该 iBeacon 的大致距离。
 
-iBeacons can open up a lot of awesome use cases for automations. For example,
-you could attach an iBeacon to your car, so you'll know the car is at home. Or,
-on the trash can and use it to determine if the garbage is still sitting in the
-garage on pick-up day and send out a notification.
+iBeacons 可以为自动化开辟许多精彩的用例。例如，您可以在汽车上贴一个 iBeacon，这样您就知道车在家。或者，把它放在垃圾桶上，用它来确定在收垃圾的日子里垃圾是否还放在车库里，并发送通知。
 
-[Read more about iBeacons in our documentation](/integrations/ibeacon).
+[在我们的文档中阅读有关 iBeacons 的更多信息](/integrations/ibeacon)。
 
-## Finding the right integration
+## 找到合适的集成
 
-Recently we [introduced "Supported brands"](/blog/2022/08/03/release-20228/#finding-the-integration-supporting-your-device),
-allowing you to find integrations available under different brandings.
-Now, we are taking it a step further streamlining the experience of adding new
-devices or services.
+最近我们[推出了"受支持的品牌"](/blog/2022/08/03/release-20228/#finding-the-integration-supporting-your-device)，让您可以找到以不同品牌名称提供的集成。现在，我们更进一步，简化添加新设备或服务的体验。
 
-For some brands of devices, we have multiple integrations available.
-For example, we have a lot of "Google" integrations. Some brands provide devices
-that can work via Zigbee or their matching hub, meaning you'd have a choice
-of integrating their hub or using the devices directly via Zigbee
-(e.g., using [ZHA](/integrations/zha)).
+对于某些品牌的设备，我们有多个可用的集成。例如，我们有很多"Google"集成。有些品牌提供的设备可以通过 Zigbee 或其配套的集线器工作，这意味着您可以选择集成它们的集线器，或直接通过 Zigbee 使用设备（例如，使用 [ZHA](/integrations/zha)）。
 
-To make it more clear on the choices available, you can now categorize
-integrations by brand. Home Assistant will show the options available
-for that specific brand. For example, the "Google" brand:
+为了让可用的选择更加清晰，您现在可以按品牌对集成进行分类。Home Assistant 将显示该特定品牌可用的选项。例如，"Google"品牌：
 
 <img class="no-shadow" src='/images/blog/2022-10/add-integration.png' alt='Screenshots showing adding an integration by the Google brands. Once you select Google, you will be offered all Google integrations'><br>
 
-This way, you no longer have to "find out" how your device could be integrated.
-We now show if an integration uses "the cloud" or not, so you are aware upfront.
+这样，您不再需要"摸索"您的设备可以如何集成。我们现在会显示集成是否使用"云端"，让您提前了解。
 
-We often get questions about YAML-only integrations that cannot be found in the
-user interface. While we love them to be available via the UI, we can
-understand not finding them at all can be confusing.
+我们经常收到关于仅支持 YAML 的集成在用户界面中找不到的问题。虽然我们希望它们能通过 UI 使用，但我们理解完全找不到它们可能会令人困惑。
 
-To help with that, we now show **all** integrations when adding a new
-integration, including those only available via YAML. While they cannot be
-set up via the user interface, we now do provide links to the documentation
-with the instructions on how to set it up.
+为了解决这个问题，我们在添加新集成时现在会显示**所有**集成，包括那些仅可通过 YAML 使用的集成。虽然它们无法通过用户界面设置，但我们现在确实提供了指向文档的链接，其中包含如何设置的说明。
 
-## Subviews for dashboards
+## 仪表盘的子视图
 
-This might be one of the coolest and most impactful features that has been
-added to our Dashboards lately: Subviews!
+这可能是最近添加到我们仪表盘中最酷、影响最大的功能之一：子视图（Subviews）！
 
-Each view on a dashboard can now be marked as being a "Subview":
+仪表盘上的每个视图现在都可以被标记为"子视图"：
 
 <img class="no-shadow" src='/images/blog/2022-10/subview-toggle.png' alt='Screenshot showing the new subview toggle in the view options'><br>
 
-Subviews won't show up in the navigation bar of your dashboard, meaning
-you can only navigate to them by using, for example, a navigation action on
-a button.
+子视图不会显示在仪表盘的导航栏中，这意味着您只能通过例如按钮上的导航动作来导航到它们。
 
-When you navigate to a subview, the subview itself will not show the Dashboard
-navigation bar. Instead, it will show a back button to the previous view
-you came from.
+当您导航到子视图时，子视图本身不会显示仪表盘导航栏。相反，它会显示一个返回按钮，指向您来自的上一个视图。
 
 <p class='img'>
 <img class="no-shadow" src='/images/blog/2022-10/subview-navigation.gif' alt='Screen recording showing a Kitchen subview in action'>
-Screen recording showing a Kitchen subview in action.
+屏幕录制，展示厨房子视图的实际效果。
 </p>
 
-This allows for creating cool navigation concepts that are particularly helpful
-on a mobile or tablet device.
+这允许创建很酷的导航概念，在移动设备或平板电脑上特别有用。
 
-## All dialogs restyled
+## 所有对话框重新设计样式
 
-All dialogs that are shown in the Home Assistant have been slightly updated.
+Home Assistant 中显示的所有对话框都进行了小幅更新。
 
-Most notably: The dialogs are now rounder on the edges, and the action buttons
-have been styled and named more consistently. It brings Home Assistant closer
-to version 3 of the Material Design that Home Assistant follows.
+最显著的是：对话框的边缘现在更圆润，操作按钮的样式和命名也更加一致。这使 Home Assistant 更接近其遵循的 Material Design 第 3 版。
 
 <img class="no-shadow" src='/images/blog/2022-10/new-dialogs.png' alt='Screenshot showing one of the restyled dialogs.'><br>
 
-## Viewing YAML automations in the automation editor
+## 在自动化编辑器中查看 YAML 自动化
 
-In the last release, we revamped our automation editor, and we are very
-happy to read how many of you loved these changes ❤️
+在上一个版本中，我们改版了自动化编辑器，我们非常高兴看到你们中有这么多人喜欢这些变化 ❤️
 
-However, if you manage your automations manually in YAML, you'd always be
-served an error message when trying to open an automation in the UI. Not very
-helpful, right?
+但是，如果您在 YAML 中手动管理自动化，尝试在 UI 中打开自动化时总是会收到错误消息。这不太有用，对吧？
 
-This has been improved! You can now open **any** automation (or script) in the
-UI. This lets you view your automation, providing a quick glance at its
-workings.
+这一点已经改进了！您现在可以在 UI 中打开**任何**自动化（或脚本）。这让您可以查看您的自动化，快速了解其工作原理。
 
 <img class="no-shadow" src='/images/blog/2022-10/yaml-automation-editor.png' alt='Screenshot showing an YAML automation as read-only in the automation editor.'><br>
 
-Besides, as a bonus, if you have considered moving your automation to the UI,
-you can now view and experience how it would look/work for those automations
-and import them into the UI with the click of a button in the top right.
+此外，作为额外福利，如果您曾考虑将自动化迁移到 UI，您现在可以查看并体验这些自动化在 UI 中的外观/工作方式，只需点击右上角的按钮即可将它们导入 UI。
 
-## Handling version numbers in templates
+## 在模板中处理版本号
 
-A new `version()` template function/filter has been added, allowing you to do
-awesome things with version numbers in templates.
+新增了一个 `version()` 模板函数/过滤器，让您可以在模板中对版本号做很棒的事情。
 
-It allows for getting information about a version number, comparing version
-numbers, and even checking the difference between two versions.
+它允许获取有关版本号的信息、比较版本号，甚至检查两个版本之间的差异。
 
 {% raw %}
 
 - `{{ version("2022.10.0") > "2022.9.7" }}`  
-  Returns true, as `2022.10.0` is newer.
+  返回 true，因为 `2022.10.0` 更新。
 
 - `{{ (version("2022.10.1") - "2022.10.0").patch }}`  
-  Returns true, as the patch number of the version changed.
+  返回 true，因为版本的补丁号发生了变化。
 
 - `{{ (version("2022.10.1") - "2022.10.0").minor }}`  
-  Returns false, as there is just a patch difference.
+  返回 false，因为只有补丁差异。
 
 - `{{ version("2022.10.0b0").beta }}`  
-  Return true, as this is a beta version.
+  返回 true，因为这是一个 beta 版本。
 
 {% endraw %}
 
-`version()` can be helpful when building automations or Blueprints for
-[update](/integrations/update) entities. You could, for example, easier
-decide to automatically upgrade or send more detailed notification messages
-in case a patch version is available.
+`version()` 在为[更新](/integrations/update)实体构建自动化或蓝图时非常有用。例如，您可以更轻松地决定自动升级，或者在有补丁版本可用时发送更详细的通知消息。
 
 ## Google Sheets
 
-This release introduces a new way to export data from Home Assistant:
-**[Google Sheets]**.
+此版本引入了一种从 Home Assistant 导出数据的新方式：**[Google Sheets]**。
 
-With this integration, you can add new rows to a Google Sheet document
-from a service call, allowing you to export data from automations for
-further processing, visualization, or insights.
+通过此集成，您可以通过服务调用向 Google Sheet 文档添加新行，从而从自动化中导出数据，以便进一步处理、可视化或分析。
 
 <p class='img'>
 <img class="no-shadow" src='/images/blog/2022-10/google-sheets.png' alt='Screenshots exporting energy data to Google Sheets from Home Assistant'>
-Export anything you like to a sheet in Google Sheets, like your energy usage.
+将您喜欢的任何内容导出到 Google Sheets 中的表格，例如您的能源使用情况。
 </p>
 
-Maybe you like to export your daily energy usage or keep track of the number
-of diapers you have used in your baby feeding diary spreadsheet.
+也许您想导出每日能源使用情况，或者在婴儿喂养日记电子表格中记录您使用过的尿布数量。
 
-The possibilities with this are endless.
+其可能性是无穷无尽的。
 
 [Google Sheets]: /integrations/google_sheets
 
-## Other noteworthy changes
+## 其他值得注意的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有更多精彩内容；以下是此版本中其他一些值得注意的变更：
 
-- The long-term statics card now uses the unit you have selected a sensor to
-  be in. So, if you've changed the sensor, it will now match! Also, more sensors
-  are now able to change/convert units. Thanks, [@emontnemery] and [@epenet]!
-- When removing integrations that use application credentials, we will now ask
-  if you want to clean up those credentials. Nice touch, [@allenporter]!
-- The [Netatmo] integration got lots of love! It now supports the Netatmo
-  Doorbell, modulating thermostats and now also supports devices from Legrand,
-  Bubendorff, BTicino and Smarther! Thank you [@cgtobi]!
-- If you have a Prusa printer, you can now use the [PrusaLink] integration
-  to control your print job using the new job control buttons available!
-  Thanks, [@balloob]!
-- [BTHome] now supports binary sensors! Thanks, [@Ernst79]!
-- The [HomeKit Controller] now supports [Thread] transport. Thanks, [@roysjosh]
-  and [@Jc2k]!
-- [forked-daapd] (OwnTone) now supports the media browser and can leverage
-  the Spotify integration. Thanks, [@uvjustin]!
-- The [Min/Max] helper now supports calculating the statistical range. For
-  example, helpful if you want to show the difference between the coolest and
-  warmest rooms. Thanks, [@jsherman256]!
-- [@holysoles] added unique ID support to the [Universal Media Player],
-  [@magic7s] added support for it to [OhmConnect]. Thanks!
-- [NETGEAR] now has a bunch of switches to control things like parental
-  controls, Wi-Fi availability, and access. Thanks, [@starkillerOG]!
+- 长期统计卡片现在使用您为传感器选择的单位。因此，如果您更改了传感器，它现在会匹配！此外，更多传感器现在能够更改/转换单位。感谢 [@emontnemery] 和 [@epenet]！
+- 在删除使用应用凭据的集成时，我们现在会询问您是否要清理这些凭据。很贴心的细节，[@allenporter]！
+- [Netatmo] 集成得到了大量关爱！它现在支持 Netatmo 门铃、调节型恒温器，现在还支持来自 Legrand、Bubendorff、BTicino 和 Smarther 的设备！感谢 [@cgtobi]！
+- 如果您有 Prusa 打印机，您现在可以使用 [PrusaLink] 集成，通过新提供的作业控制按钮来控制您的打印作业！感谢 [@balloob]！
+- [BTHome] 现在支持二进制传感器！感谢 [@Ernst79]！
+- [HomeKit Controller] 现在支持 [Thread] 传输。感谢 [@roysjosh] 和 [@Jc2k]！
+- [forked-daapd]（OwnTone）现在支持媒体浏览器，并可以利用 Spotify 集成。感谢 [@uvjustin]！
+- [Min/Max] 辅助元素现在支持计算统计范围。例如，如果您想显示最凉爽和最温暖房间之间的差异，这会很有用。感谢 [@jsherman256]！
+- [@holysoles] 为 [Universal Media Player] 添加了唯一 ID 支持，[@magic7s] 为 [OhmConnect] 添加了支持。谢谢！
+- [NETGEAR] 现在有一堆开关，可以控制家长控制、Wi-Fi 可用性和访问权限等。感谢 [@starkillerOG]！
 
 [@allenporter]: https://github.com/allenporter
 [@balloob]: https://github.com/balloob
@@ -320,19 +234,19 @@ noteworthy changes this release:
 [Thread]: https://en.wikipedia.org/wiki/Thread_(network_protocol)
 [Universal Media Player]: /integrations/universal
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- [Google Sheets], added by [@tkdrob]
-- [iBeacon Tracker], added by [@bdraco]
-- [Kegtron], added by [@Ernst79]
-- [Keymitt MicroBot Push], added by [@spycle]
-- [Lidarr], added by [@tkdrob]
-- [Nibe Heat Pump], added by [@elupus]
-- [Nobø Ecohub], added by [@oyvindwe]
-- [SwitchBee], added by [@jafar-atili]
-- [Tilt Hydrometer Bluetooth], added by [@apt-itude]
+- [Google Sheets]，由 [@tkdrob] 添加
+- [iBeacon Tracker]，由 [@bdraco] 添加
+- [Kegtron]，由 [@Ernst79] 添加
+- [Keymitt MicroBot Push]，由 [@spycle] 添加
+- [Lidarr]，由 [@tkdrob] 添加
+- [Nibe Heat Pump]，由 [@elupus] 添加
+- [Nobø Ecohub]，由 [@oyvindwe] 添加
+- [SwitchBee]，由 [@jafar-atili] 添加
+- [Tilt Hydrometer Bluetooth]，由 [@apt-itude] 添加
 
 [@apt-itude]: https://github.com/apt-itude
 [@bdraco]: https://github.com/bdraco
@@ -352,26 +266,26 @@ We welcome the following new integrations in this release:
 [SwitchBee]: /integrations/switchbee
 [Tilt Hydrometer Bluetooth]: /integrations/tilt_ble
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- [DSMR Reader], done by [@Glodenox]
-- [Radarr], done by [@tkdrob]
+- [DSMR Reader]，由 [@Glodenox] 完成
+- [Radarr]，由 [@tkdrob] 完成
 
 [@Glodenox]: https://github.com/Glodenox
 [@tkdrob]: https://github.com/tkdrob
 [DSMR Reader]: /integrations/dsmr_reader
 [Radarr]: /integrations/radarr
 
-## Release 2022.10.1 - October 6
+## 2022.10.1 版本 - 10 月 6 日
 
-- Simplify long term statistics by always supporting unit conversion ([@emontnemery] - [#79557]) ([sensor docs])
-- ZHA radio migration: reset the old adapter ([@puddly] - [#79663]) ([zha docs])
-- Fix bluetooth diagnostics on macos ([@bdraco] - [#79680]) ([bluetooth docs])
-- Bump btsmarthub_devicelist to 0.2.3 ([@typhoon2099] - [#79705]) ([bt_smarthub docs])
-- Correct how unit used for statistics is determined ([@emontnemery] - [#79725]) ([sensor docs])
-- Update frontend to 20221006.0 ([@bramkragten] - [#79745]) ([frontend docs])
+- 通过始终支持单位转换来简化长期统计 ([@emontnemery] - [#79557]) ([sensor docs])
+- ZHA 无线电迁移：重置旧适配器 ([@puddly] - [#79663]) ([zha docs])
+- 修复 macos 上的蓝牙诊断 ([@bdraco] - [#79680]) ([bluetooth docs])
+- 将 btsmarthub_devicelist 升级到 0.2.3 ([@typhoon2099] - [#79705]) ([bt_smarthub docs])
+- 修正用于统计的单位确定方式 ([@emontnemery] - [#79725]) ([sensor docs])
+- 将前端更新到 20221006.0 ([@bramkragten] - [#79745]) ([frontend docs])
 
 [#79557]: https://github.com/home-assistant/core/pull/79557
 [#79659]: https://github.com/home-assistant/core/pull/79659
@@ -392,24 +306,24 @@ The following integrations are now available via the Home Assistant UI:
 [sensor docs]: /integrations/sensor/
 [zha docs]: /integrations/zha/
 
-## Release 2022.10.2 - October 9
+## 2022.10.2 版本 - 10 月 9 日
 
 - 2022.10.0 ([@frenck] - [#79659])
 - 2022.10.1 ([@balloob] - [#79751]) ([zha docs]) ([frontend docs]) ([sensor docs]) ([bt_smarthub docs]) ([bluetooth docs])
-- Fix london_underground TUBE_LINES to match current API output ([@zhibek] - [#79410]) ([london_underground docs])
-- Process abbreviated availability options in mqtt discovery payload ([@bertmelis] - [#79712]) ([mqtt docs])
-- Show all valid heatpump selections ([@elupus] - [#79756]) ([nibe_heatpump docs])
-- Bump pydaikin version ([@fredrike] - [#79761]) ([daikin docs])
-- Fix Bluetooth failover when esphome device unexpectedly disconnects ([@bdraco] - [#79769]) ([esphome docs])
-- Fix state updating for crossfade switch on Sonos ([@jjlawren] - [#79776]) ([sonos docs])
-- Revert "Improve device_automation trigger validation" ([@emontnemery] - [#79778]) ([rfxtrx docs]) ([webostv docs]) ([device_automation docs])
-- Update pyoverkiz to 1.5.5 ([@cdce8p] - [#79798]) ([overkiz docs])
-- Fix realtime option for hvv_departures ([@lennart-k] - [#79799]) ([hvv_departures docs])
-- Fix keymitt_ble discovery ([@spycle] - [#79809]) ([keymitt_ble docs])
-- Fix POE control port_idx error in UniFi ([@Kane610] - [#79838]) ([unifi docs])
-- Update typing-extensions constraint to >=4.4.0 ([@cdce8p] - [#79860])
-- Bump ZHA dependencies ([@puddly] - [#79898]) ([zha docs])
-- Bump pyatmo to 7.1.1 ([@cgtobi] - [#79918]) ([netatmo docs])
+- 修复 london_underground 的 TUBE_LINES 以匹配当前 API 输出 ([@zhibek] - [#79410]) ([london_underground docs])
+- 在 mqtt 发现载荷中处理缩写的可用性选项 ([@bertmelis] - [#79712]) ([mqtt docs])
+- 显示所有有效的热泵选择 ([@elupus] - [#79756]) ([nibe_heatpump docs])
+- 升级 pydaikin 版本 ([@fredrike] - [#79761]) ([daikin docs])
+- 修复 esphome 设备意外断开连接时的蓝牙故障转移 ([@bdraco] - [#79769]) ([esphome docs])
+- 修复 Sonos 上交叉淡入淡出开关的状态更新 ([@jjlawren] - [#79776]) ([sonos docs])
+- 还原"改进 device_automation 触发器验证" ([@emontnemery] - [#79778]) ([rfxtrx docs]) ([webostv docs]) ([device_automation docs])
+- 将 pyoverkiz 更新到 1.5.5 ([@cdce8p] - [#79798]) ([overkiz docs])
+- 修复 hvv_departures 的实时选项 ([@lennart-k] - [#79799]) ([hvv_departures docs])
+- 修复 keymitt_ble 发现 ([@spycle] - [#79809]) ([keymitt_ble docs])
+- 修复 UniFi 中 POE 控制的 port_idx 错误 ([@Kane610] - [#79838]) ([unifi docs])
+- 将 typing-extensions 约束更新为 >=4.4.0 ([@cdce8p] - [#79860])
+- 升级 ZHA 依赖项 ([@puddly] - [#79898]) ([zha docs])
+- 将 pyatmo 升级到 7.1.1 ([@cgtobi] - [#79918]) ([netatmo docs])
 
 [#79410]: https://github.com/home-assistant/core/pull/79410
 [#79659]: https://github.com/home-assistant/core/pull/79659
@@ -462,19 +376,18 @@ The following integrations are now available via the Home Assistant UI:
 [webostv docs]: /integrations/webostv/
 [zha docs]: /integrations/zha/
 
-## Release 2022.10.3 - October 10
-
-- Bump pyhiveapi to 0.5.14 ([@KJonline] - [#79530]) ([hive docs]) (dependency)
-- Bump bluetooth-auto-recovery to 0.3.4 ([@bdraco] - [#79971]) ([bluetooth docs]) (dependency)
-- Bump pySwitchbot to 0.19.15 ([@bdraco] - [#79972]) ([switchbot docs]) (dependency)
-- Update to pygtfs 0.1.7 ([@molisani] - [#79975]) ([gtfs docs]) (dependency)
-- Update frontend to 20221010.0 ([@bramkragten] - [#79994]) ([frontend docs])
-- Remove system marker from Supervisor integration ([@frenck] - [#79997]) ([hassio docs])
-- Fix Eve Thermo always showing as heating in homekit_controller even when off ([@Jc2k] - [#80019]) ([homekit_controller docs])
-- Fix armed extra state attribute in fibaro entity ([@rappenze] - [#80034]) ([fibaro docs])
-- Bump aiounifi to v39 ([@Kane610] - [#80043]) ([unifi docs]) (dependency)
-- Fix Netatmo device trigger ([@cgtobi] - [#80047]) ([netatmo docs])
-- Bump ZHA dependencies ([@puddly] - [#80049]) ([zha docs]) (dependency)
+## 2022.10.3 版本 - 10 月 10 日
+- 将 pyhiveapi 升级到 0.5.14（[@KJonline] - [#79530]）（[hive docs]）（依赖项）
+- 将 bluetooth-auto-recovery 升级到 0.3.4（[@bdraco] - [#79971]）（[bluetooth docs]）（依赖项）
+- 将 pySwitchbot 升级到 0.19.15（[@bdraco] - [#79972]）（[switchbot docs]）（依赖项）
+- 更新到 pygtfs 0.1.7（[@molisani] - [#79975]）（[gtfs docs]）（依赖项）
+- 将前端更新到 20221010.0（[@bramkragten] - [#79994]）（[frontend docs]）
+- 从 Supervisor 集成中移除系统标记（[@frenck] - [#79997]）（[hassio docs]）
+- 修复 Eve Thermo 在 homekit_controller 中即使关闭时也始终显示为加热中的问题（[@Jc2k] - [#80019]）（[homekit_controller docs]）
+- 修复 fibaro 实体中布防的额外状态属性（[@rappenze] - [#80034]）（[fibaro docs]）
+- 将 aiounifi 升级到 v39（[@Kane610] - [#80043]）（[unifi docs]）（依赖项）
+- 修复 Netatmo 设备触发器（[@cgtobi] - [#80047]）（[netatmo docs]）
+- 升级 ZHA 依赖项（[@puddly] - [#80049]）（[zha docs]）（依赖项）
 
 [#79530]: https://github.com/home-assistant/core/pull/79530
 [#79659]: https://github.com/home-assistant/core/pull/79659
@@ -515,20 +428,20 @@ The following integrations are now available via the Home Assistant UI:
 [unifi docs]: /integrations/unifi/
 [zha docs]: /integrations/zha/
 
-## Release 2022.10.4 - October 14
+## 2022.10.4 版本 - 10 月 14 日
 
-- Fix state saving when sharing topics for MQTT entities ([@jbouwh] - [#79421]) ([mqtt docs])
-- Fix nobo_hub presenting temperature in zone with one decimal ([@oyvindwe] - [#79743]) ([nobo_hub docs])
-- Bump aioesphomeapi to 11.1.1 ([@jesserockz] - [#79762]) ([esphome docs])
-- Fix wallbox jwt issue ([@hesselonline] - [#79948]) ([wallbox docs])
-- Fix audio detection for IP4m-1041 Amcrest camera ([@flacjacket] - [#80066]) ([amcrest docs])
-- Fix set humidity in Tuya ([@frenck] - [#80132]) ([tuya docs])
-- Correct units for sensors in nibe heatpump ([@elupus] - [#80140]) ([nibe_heatpump docs])
-- Bump yalexs to 1.2.6 ([@bdraco] - [#80142]) ([august docs])
-- Fix incorrect deprecation year for conversion utils ([@gjohansson-ST] - [#80195])
-- Fix nexia permanent hold when cool and heat temps are within 2 degrees ([@bdraco] - [#80297]) ([nexia docs])
-- Bump HAP-python to fix pairing with iOS 16 ([@bdraco] - [#80301]) ([homekit docs])
-- Bump total_connect_client to 2022.10 ([@austinmroczek] - [#80331]) ([totalconnect docs])
+- 修复 MQTT 实体共享主题时的状态保存问题（[@jbouwh] - [#79421]）（[mqtt docs]）
+- 修复 nobo_hub 在区域中温度显示一位小数的问题（[@oyvindwe] - [#79743]）（[nobo_hub docs]）
+- 将 aioesphomeapi 升级到 11.1.1（[@jesserockz] - [#79762]）（[esphome docs]）
+- 修复 wallbox 的 JWT 问题（[@hesselonline] - [#79948]）（[wallbox docs]）
+- 修复 IP4m-1041 Amcrest 摄像头的音频检测（[@flacjacket] - [#80066]）（[amcrest docs]）
+- 修复 Tuya 中设置湿度的问题（[@frenck] - [#80132]）（[tuya docs]）
+- 修正 nibe 热泵中传感器的单位（[@elupus] - [#80140]）（[nibe_heatpump docs]）
+- 将 yalexs 升级到 1.2.6（[@bdraco] - [#80142]）（[august docs]）
+- 修复转换工具中错误的弃用年份（[@gjohansson-ST] - [#80195]）
+- 修复制冷和制热温度相差 2 度以内时 nexia 的永久保持问题（[@bdraco] - [#80297]）（[nexia docs]）
+- 升级 HAP-python 以修复与 iOS 16 的配对问题（[@bdraco] - [#80301]）（[homekit docs]）
+- 将 total_connect_client 升级到 2022.10（[@austinmroczek] - [#80331]）（[totalconnect docs]）
 
 [#79421]: https://github.com/home-assistant/core/pull/79421
 [#79659]: https://github.com/home-assistant/core/pull/79659
@@ -574,26 +487,26 @@ The following integrations are now available via the Home Assistant UI:
 [wallbox docs]: /integrations/wallbox/
 [zha docs]: /integrations/zha/
 
-## Release 2022.10.5 - October 20
+## 2022.10.5 版本 - 10 月 20 日
 
-- Handle ReadTimeout during wolflink setup ([@jjedelsky] - [#78135]) ([wolflink docs])
-- Bump plugwise to v0.21.4 ([@bouwew] - [#79831]) ([plugwise docs])
-- Fix Intellifire UDP timeout ([@jeeftor] - [#80204]) ([intellifire docs])
-- Fix solaredge missing data value ([@rozie] - [#80321]) ([solaredge docs])
-- Fix Shelly EM negative power factor ([@thecode] - [#80348]) ([shelly docs])
-- Fix updating Amcrest binary sensors ([@flacjacket] - [#80365]) ([amcrest docs])
-- Fix stream recorder with orientation transforms ([@uvjustin] - [#80370]) ([stream docs])
-- Skip webostv trigger validation before the domain is setup ([@dn0sar] - [#80372]) ([webostv docs])
-- Fix "Unknown power_off command" for Samsung H6410 ([@definitio] - [#80386]) ([samsungtv docs])
-- Handle TimeoutError during HKC setup attempts ([@bdraco] - [#80399]) ([homekit_controller docs])
-- Bump aiohomekit to 2.0.2 ([@bdraco] - [#80402]) ([homekit_controller docs])
-- Bump ZHA quirks to 0.0.83 ([@dmulcahey] - [#80489]) ([zha docs])
-- Don't add RainMachine restriction switches if underlying data is missing ([@bachya] - [#80502]) ([rainmachine docs])
-- Add missed write state request for MQTT cover ([@jbouwh] - [#80540]) ([mqtt docs])
-- Save last target temperature in Shelly climate platform ([@bieniu] - [#80561]) ([shelly docs])
-- Bump bluetooth-auto-recovery to 0.3.6 ([@bdraco] - [#80643]) ([bluetooth docs])
-- Pin uamqp==1.6.0 ([@frenck] - [#80678])
-- Fix bluetooth calls from automations in esphome ([@bdraco] - [#80683]) ([esphome docs]) ([bluetooth docs])
+- 处理 wolflink 设置期间的 ReadTimeout（[@jjedelsky] - [#78135]）（[wolflink docs]）
+- 将 plugwise 升级到 v0.21.4（[@bouwew] - [#79831]）（[plugwise docs]）
+- 修复 Intellifire 的 UDP 超时（[@jeeftor] - [#80204]）（[intellifire docs]）
+- 修复 solaredge 缺失数据值的问题（[@rozie] - [#80321]）（[solaredge docs]）
+- 修复 Shelly EM 负功率因数的问题（[@thecode] - [#80348]）（[shelly docs]）
+- 修复 Amcrest 二进制传感器的更新问题（[@flacjacket] - [#80365]）（[amcrest docs]）
+- 修复带方向变换的流录制（[@uvjustin] - [#80370]）（[stream docs]）
+- 在域设置完成前跳过 webostv 的触发器验证（[@dn0sar] - [#80372]）（[webostv docs]）
+- 修复 Samsung H6410 的"Unknown power_off command"问题（[@definitio] - [#80386]）（[samsungtv docs]）
+- 处理 HKC 设置尝试期间的 TimeoutError（[@bdraco] - [#80399]）（[homekit_controller docs]）
+- 将 aiohomekit 升级到 2.0.2（[@bdraco] - [#80402]）（[homekit_controller docs]）
+- 将 ZHA quirks 升级到 0.0.83（[@dmulcahey] - [#80489]）（[zha docs]）
+- 如果底层数据缺失，则不添加 RainMachine 限制开关（[@bachya] - [#80502]）（[rainmachine docs]）
+- 为 MQTT 窗帘添加遗漏的写入状态请求（[@jbouwh] - [#80540]）（[mqtt docs]）
+- 在 Shelly 空调平台中保存最后的目标温度（[@bieniu] - [#80561]）（[shelly docs]）
+- 将 bluetooth-auto-recovery 升级到 0.3.6（[@bdraco] - [#80643]）（[bluetooth docs]）
+- 固定 uamqp==1.6.0（[@frenck] - [#80678]）
+- 修复 esphome 中来自自动化的蓝牙调用（[@bdraco] - [#80683]）（[esphome docs]）（[bluetooth docs]）
 
 [#78135]: https://github.com/home-assistant/core/pull/78135
 [#79659]: https://github.com/home-assistant/core/pull/79659
@@ -656,40 +569,32 @@ The following integrations are now available via the Home Assistant UI:
 [wolflink docs]: /integrations/wolflink/
 [zha docs]: /integrations/zha/
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+以下是本次版本中按主题或集成列出的破坏性变更。点击其中一项可阅读有关该特定项目破坏性变更的更多信息。
 
 {% details "Bayesian" %}
 
-`prob_given_false` is now a required configuration variable. Previously it had a default value of `1 - prob_given_true`; this didn't really have any mathematical basis and so has been removed. You can use this documentation to calculate what it should be, or to restore your previous functionality, set it to `1 - prob_given_true`.
+`prob_given_false` 现在是必需的配置变量。此前它的默认值为 `1 - prob_given_true`；这并没有什么数学依据，因此已被移除。你可以使用此文档来计算它应该是多少，或者要恢复之前的功能，可以将其设置为 `1 - prob_given_true`。
 
-The logic of Bayesian sensors has been significantly corrected. Previously the configs given in the examples above would not have worked as expected. For example, if the device `device_tracker.paulus` was `home`, this would not have updated the probability that `Paulus Home` was on. This is because Bayesian ignored observations that were false, even though that *should* update our probabilities. 
+贝叶斯传感器的逻辑已得到大幅修正。此前，上面示例中给出的配置无法按预期工作。例如，如果设备 `device_tracker.paulus` 为 `home`，则不会更新 `Paulus Home` 处于开启状态的概率。这是因为贝叶斯忽略了为假的观测值，尽管这些观测值*本应*更新我们的概率。
 
-Because of this, many users will have had to use either of two workarounds:
+因此，许多用户不得不使用以下两种变通方法之一：
 
-1. Providing additional observations that evaluate to `True` when the other evaluates to `False`, effectively mirroring it. This forced Bayesian to take into account a negative observation.
-2. Tweaking `prior`, `threshold`, and even sometimes `prob_given_true` and `prob_given_false` to get the desired functionality, often with the help of a community-provided spreadsheet for iterative testing.
+1. 提供额外的观测值，使其在另一个观测值为 `False` 时取值为 `True`，从而有效地镜像它。这迫使贝叶斯将负面观测考虑在内。
+2. 调整 `prior`、`threshold`，有时甚至调整 `prob_given_true` 和 `prob_given_false`，以获得所需的功能，这通常需要借助社区提供的电子表格进行迭代测试。
 
-To solve (1), all you need do is delete the mirrored entry as shown below:
+要解决（1），你只需删除如下所示的镜像条目：
 
 ```yaml
 # Example of a mirrored entry used a workaround
@@ -721,9 +626,9 @@ binary_sensor:
         to_state: "off" # line no longer needed - delete
 ```
 
-To solve (2), you need to re-estimate your probabilities using this documentation - this will likely result in better performance in the long term.
+要解决（2），你需要使用此文档重新估算你的概率——从长远来看，这可能会带来更好的性能。
 
-A hacky and *not recommended* workaround to restore your previous functionality would be to put in a mirrored entry for each observation where `prob_given_false` is equal to `prob_given_true`. This will induce the same behavior as before - the negative, counterfactual observation is essentially ignored. Be warned - this may break or cause errors in future versions and will not work for `template` or `numeric_state` observations. For templates, instead, make them return `None` where they would have returned `False` to induce Bayesian to ignore them.
+一个临时且*不推荐*的恢复之前功能的变通方法，是为每个 `prob_given_false` 等于 `prob_given_true` 的观测值添加一个镜像条目。这会引发与之前相同的行为——负面的、反事实的观测值实际上被忽略了。请注意——这可能会在未来的版本中导致故障或错误，并且不适用于 `template` 或 `numeric_state` 观测值。对于模板，应让它们在原本返回 `False` 的地方返回 `None`，以使贝叶斯忽略它们。
 
 ```yaml
 binary_sensor:
@@ -744,7 +649,7 @@ binary_sensor:
         to_state: "off" # not recommended
 ```
 
-([@HarvsG] - [#67631]) ([documentation](/integrations/bayesian))
+（[@HarvsG] - [#67631]）（[文档](/integrations/bayesian)）
 
 [@HarvsG]: https://github.com/HarvsG
 [#67631]: https://github.com/home-assistant/core/pull/67631
@@ -753,10 +658,9 @@ binary_sensor:
 
 {% details "Bluesound" %}
 
-When the player is grouped and isn't master, the state no longer reports as
-"grouped" but instead reports as "idle".
+当播放器已分组且不是主机时，状态不再报告为"grouped"，而是报告为"idle"。
 
-([@epenet] - [#78096]) ([documentation](/integrations/bluesound))
+（[@epenet] - [#78096]）（[文档](/integrations/bluesound)）
 
 [@epenet]: https://github.com/epenet
 [#78096]: https://github.com/home-assistant/core/pull/78096
@@ -765,11 +669,9 @@ When the player is grouped and isn't master, the state no longer reports as
 
 {% details "Elexa Guardian" %}
 
-The previously deprecated `guardian.reboot` and
-`guardian.reset_valve_diagnostics` services have been removed and replaced
-by button entities on the guardian valve controller device.
+之前已弃用的 `guardian.reboot` 和 `guardian.reset_valve_diagnostics` 服务已被移除，并由 guardian 阀门控制器设备上的按钮实体取代。
 
-([@bachya] - [#78663]) ([documentation](/integrations/guardian))
+（[@bachya] - [#78663]）（[文档](/integrations/guardian)）
 
 [@bachya]: https://github.com/bachya
 [#78663]: https://github.com/home-assistant/core/pull/78663
@@ -778,10 +680,9 @@ by button entities on the guardian valve controller device.
 
 {% details "Frontier Silicon" %}
 
-When the player is loading, the state no longer reports as "opening",
-but instead reports as "buffering".
+当播放器正在加载时，状态不再报告为"opening"，而是报告为"buffering"。
 
-([@epenet] - [#78101]) ([documentation](/integrations/frontier_silicon))
+（[@epenet] - [#78101]）（[文档](/integrations/frontier_silicon)）
 
 [@epenet]: https://github.com/epenet
 [#78101]: https://github.com/home-assistant/core/pull/78101
@@ -790,14 +691,11 @@ but instead reports as "buffering".
 
 {% details "HERE Travel Time" %}
 
-The previously deprecated YAML configuration of the HERE Travel Time
-integration has been removed.
+HERE Travel Time 集成之前已弃用的 YAML 配置已被移除。
 
-HERE Travel Time is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files
+HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-([@eifinger] - [#77959]) ([documentation](/integrations/here_travel_time))
+（[@eifinger] - [#77959]）（[文档](/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#77959]: https://github.com/home-assistant/core/pull/77959
@@ -806,13 +704,11 @@ removed from your YAML configuration files
 
 {% details "HomeKit Controller" %}
 
-When the player is not active, the state no longer reports as "problem",
-but instead reports as "off".
+当播放器未激活时，状态不再报告为"problem"，而是报告为"off"。
 
-When the player is active, but the state doesn't match known states,
-the state no longer reports as "ok" but instead reports as "on".
+当播放器已激活，但状态与已知状态不匹配时，状态不再报告为"ok"，而是报告为"on"。
 
-([@epenet] - [#78105]) ([documentation](/integrations/homekit_controller))
+（[@epenet] - [#78105]）（[文档](/integrations/homekit_controller)）
 
 [@epenet]: https://github.com/epenet
 [#78105]: https://github.com/home-assistant/core/pull/78105
@@ -821,17 +717,11 @@ the state no longer reports as "ok" but instead reports as "on".
 
 {% details "Radarr" %}
 
-Some backward-incompatible changes have been made in disabling the Movies count sensor out
-of caution. This sensor can cause problems with massive databases.
-If you still wish to use it, you may do so.
+出于谨慎考虑，我们进行了一些不向后兼容的变更，禁用了 Movies 计数传感器。该传感器可能会在大型数据库中引发问题。如果你仍希望使用它，可以继续使用。
 
-Movie names are no longer included as attributes in the movies sensor. Upcoming
-has been removed. It is being modernized as calendar items should be.
-Diskspace is now split into different sensors, one for each folder.
-Status and commands have been removed as they don't appear to have real
-value for automations.
+电影名称不再作为属性包含在 movies 传感器中。Upcoming 已被移除。它正在被现代化，因为日历项本应如此。Diskspace 现在被拆分为不同的传感器，每个文件夹一个。Status 和 commands 已被移除，因为它们似乎对自动化没有实际价值。
 
-([@tkdrob] - [#78965]) ([documentation](/integrations/radarr))
+（[@tkdrob] - [#78965]）（[文档](/integrations/radarr)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#78965]: https://github.com/home-assistant/core/pull/78965
@@ -840,13 +730,11 @@ value for automations.
 
 {% details "Supervisor" %}
 
-In Home Assistant 2022.4, the binary sensors for showing an update from the
-Supervisor integration were deprecated in favor of
-[update entities](/integrations/hassio/#update-entities).
+在 Home Assistant 2022.4 中，用于显示 Supervisor 集成更新的二进制传感器已被弃用，由[更新实体](/integrations/hassio/#update-entities)取代。
 
-These binary sensors for showing an update have now been removed.
+这些用于显示更新的二进制传感器现已被移除。
 
-([@ludeeus] - [#60677]) ([documentation](/integrations/hassio))
+（[@ludeeus] - [#60677]）（[文档](/integrations/hassio)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#60677]: https://github.com/home-assistant/core/pull/60677
@@ -855,12 +743,11 @@ These binary sensors for showing an update have now been removed.
 
 {% details "Synology DSM" %}
 
-In Home Assistant 2022.4 the binary sensor of Synology DSM for showing an
-update was deprecated in favor of the newer update entity.
+在 Home Assistant 2022.4 中，Synology DSM 用于显示更新的二进制传感器已被弃用，由较新的更新实体取代。
 
-This binary sensor for showing an update has now been removed.
+这个用于显示更新的二进制传感器现已被移除。
 
-([@mib1185] - [#79509]) ([documentation](/integrations/synology_dsm))
+（[@mib1185] - [#79509]）（[文档](/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#79509]: https://github.com/home-assistant/core/pull/79509
@@ -869,18 +756,12 @@ This binary sensor for showing an update has now been removed.
 
 {% details "Workday" %}
 
-Due to changes in the upstream library, the following is no longer supported by
-the Workday integration:
-- UK subdivisions (Wales, Scotland, England...) can no longer be provided as
-  values to the `country` configuration key. They are still available for use as
-  values to the `province` setting.
-- `IsleOfMan` is no longer a recognized province of the UK,
-  use the `IM` code for the `country` instead.
-- The extended Portuguese holiday set (`PortugalExt`) is no longer available
-  as a separate country; instead you should use the country code `PT` and
-  the province `Ext`.
+由于上游库的变更，Workday 集成不再支持以下内容：
+- 英国的次级区划（威尔士、苏格兰、英格兰等）不能再作为 `country` 配置键的值提供。它们仍可用作 `province` 设置的值。
+- `IsleOfMan` 不再是英国认可的省份，请为 `country` 使用 `IM` 代码。
+- 扩展的葡萄牙节假日集(`PortugalExt`)不再作为单独的国家提供；相反，你应使用国家代码 `PT` 和省份 `Ext`。
 
-([@TomBrien] - [#78832]) ([documentation](/integrations/workday))
+（[@TomBrien] - [#78832]）（[文档](/integrations/workday)）
 
 [@TomBrien]: https://github.com/TomBrien
 [#78832]: https://github.com/home-assistant/core/pull/78832
@@ -889,62 +770,53 @@ the Workday integration:
 
 {% details "Z-Wave" %}
 
-You must use `zwave-js-server` 1.24.0 or greater (schema 24).
+你必须使用 `zwave-js-server` 1.24.0 或更高版本（schema 24）。
 
-With this release, you will need to update your `zwave-js-server` instance.
+在此版本中，你需要更新你的 `zwave-js-server` 实例。
 
-- If you use the `Z-Wave JS` addon, you need to have at least version 0.1.74.
-- If you use the `Z-Wave JS UI` addon, you need to have at least version 1.1.0.
-- If you use the `Z-Wave JS UI` Docker container, you need to have at least version 8.1.0.
-- If you run your own Docker container, or some other installation method, you will need to update your `zwave-js-server` instance to at least 1.24.0.
+- 如果你使用 `Z-Wave JS` 附加组件，你需要至少 0.1.74 版本。
+- 如果你使用 `Z-Wave JS UI` 附加组件，你需要至少 1.1.0 版本。
+- 如果你使用 `Z-Wave JS UI` Docker 容器，你需要至少 8.1.0 版本。
+- 如果你运行自己的 Docker 容器或其他安装方式，你需要将你的 `zwave-js-server` 实例更新到至少 1.24.0。
 
-([@raman325] - [#79342]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#79342]）（[文档](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#79342]: https://github.com/home-assistant/core/pull/79342
 
 ---
 
-The fan speed levels of Leviton ZW4SF fan controllers are now mapped correctly
-to corresponding percentage levels in Home Assistant.
+Leviton ZW4SF 风扇控制器的风扇速度级别现在已正确映射到 Home Assistant 中相应的百分比级别。
 
-This may change which fan speed is selected at certain percentages.
-You should adjust any automations and scripts that target these devices
-as needed.
+这可能会改变某些百分比下选择的风扇速度。你应该根据需要调整任何针对这些设备的自动化和脚本。
 
-([@mkowalchuk] - [#60677]) ([documentation](/integrations/zwave_js))
+（[@mkowalchuk] - [#60677]）（[文档](/integrations/zwave_js)）
 
 [@mkowalchuk]: https://github.com/mkowalchuk
 [#60677]: https://github.com/home-assistant/core/pull/60677
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解你的集成可用的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次版本中最值得注意的内容：
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-- [Bluetooth async_track_unavailable API changes](https://developers.home-assistant.io/blog/2022/09/16/bluetooth-unavailable-api-changes)
-- [Calendar Data Model improvements and deprecations](https://developers.home-assistant.io/blog/2022/04/18/calendar-data-model/)
-- [Deprecating media player constants](https://developers.home-assistant.io/blog/2022/09/06/media-player-repeat-mode-deprecation)
-- [Deprecating unit conversion utilities](https://developers.home-assistant.io/blog/2022/09/28/deprecate-conversion-utilities/)
-- [Long term statistics now tracks the source entity's unit](https://developers.home-assistant.io/blog/2022/09/29/statistics_refactoring)
-- [New sensor device classes](https://developers.home-assistant.io/blog/2022/09/28/new_sensor_device_classes)
-- [The issue registry has been moved to homeassistant.helpers](https://developers.home-assistant.io/blog/2022/08/25/issue_registry_moved_to_helpers)
+- [Bluetooth async_track_unavailable API 变更](https://developers.home-assistant.io/blog/2022/09/16/bluetooth-unavailable-api-changes)
+- [日历数据模型的改进与弃用](https://developers.home-assistant.io/blog/2022/04/18/calendar-data-model/)
+- [弃用媒体播放器常量](https://developers.home-assistant.io/blog/2022/09/06/media-player-repeat-mode-deprecation)
+- [弃用单位转换工具](https://developers.home-assistant.io/blog/2022/09/28/deprecate-conversion-utilities/)
+- [长期统计数据现在会跟踪源实体的单位](https://developers.home-assistant.io/blog/2022/09/29/statistics_refactoring)
+- [新的传感器设备类别](https://developers.home-assistant.io/blog/2022/09/28/new_sensor_device_classes)
+- [问题注册表已移至 homeassistant.helpers](https://developers.home-assistant.io/blog/2022/08/25/issue_registry_moved_to_helpers)
 
-## Farewell to the following
+## 告别以下内容
+以下集成自本版本起也不再可用：
 
-The following integrations are also no longer available as of this release:
+- **Ambee**，因为已无法获取供个人使用的 API 密钥。
+- **Climacell** 已被 [Tomorrow.io](/integrations/tomorrowio) 取代。
+- **Flu Near You**，该资源已不再可用，导致该集成无法继续工作。
+- **U.S. Citizenship and Immigration Services (USCIS)**，该集成依赖于网页抓取，而这已不再被允许。
 
-- **Ambee** as it became impossible to get API keys for private use.
-- **Climacell** has been replaced by [Tomorrow.io](/integrations/tomorrowio).
-- **Flu Near You** the resource is no longer available, causing the integration
-  no longer to work.
-- **U.S. Citizenship and Immigration Services (USCIS)** the integration relied
-  on webscraping, which is no longer allowed.
+## 所有变更
 
-## All changes
-
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2022.10](/changelogs/core-2022.10)
+当然，本版本还包含更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2022.10 完整更新日志](/changelogs/core-2022.10)

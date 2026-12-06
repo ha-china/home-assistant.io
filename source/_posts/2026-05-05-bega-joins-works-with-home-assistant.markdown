@@ -9,83 +9,82 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-05-bega/art.webp
 ---
-
 <img src="/images/blog/2026-05-bega/art.webp" alt="BEGA joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
-How do you more or less double the number of Works with Home Assistant-certified devices available to our community? Have <a href="https://www.bega.com/en/" target="_blank" rel="noopener">BEGA</a> join the program! This German firm has spent more than 75 years designing a wide range of architectural lighting that sets the industry standard: and now they're bringing that expertise to your smart home.<!--more-->
+如何让社区可用的 Works with Home Assistant 认证设备数量几乎翻倍？让 <a href="https://www.bega.com/en/" target="_blank" rel="noopener">BEGA</a> 加入该计划！这家德国公司在建筑设计照明领域深耕超过 75 年，其产品树立了行业标准：如今，他们正把这份专业经验带入你的智能家居。<!--more-->
 
-## Bright BEGA-nnings
+## 光明的 BEGA 开端
 
-If you haven't heard of BEGA before, you may have admired their work without realizing it. That's because they produce the kind of beautifully engineered fixtures you see gracing the facades of fancy hotels, elegant public buildings, and stylish modern homes worldwide. They're probably better known for this kind of work than for smart home tech, which is precisely what makes their joining the Works with Home Assistant program so exciting.
+如果你之前没听说过 BEGA，也许你曾欣赏过他们的作品却浑然不觉。因为他们生产的正是那种工程精良、设计优美的灯具，装点着世界各地豪华酒店、优雅的公共建筑和时尚现代住宅的外立面。他们在这一领域可能比在智能家居技术方面更为知名，而这恰恰是他们加入 Works with Home Assistant 计划如此令人兴奋的原因。
 
-Because BEGA aren't just dipping a toe in: they're bringing what's almost certainly the largest single addition of certified devices we've ever had in one go: enough to very nearly double the number of certified products in the program! And it's not just the volume that impresses. <a href="https://www.bega.com/en/products/light-control/bega-smart/" target="_blank" rel="noopener">BEGA Smart</a> – their Zigbee-powered smart lighting system – is flexible, expandable, and designed to work entirely offline, with no internet connection required.
+因为 BEGA 不只是浅尝辄止：他们带来了几乎可以肯定是有史以来单次加入认证设备数量最多的一批：足以让该计划中的认证产品数量几乎翻倍！而且令人印象深刻的不仅是数量。<a href="https://www.bega.com/en/products/light-control/bega-smart/" target="_blank" rel="noopener">BEGA Smart</a>——他们基于 Zigbee 的智能照明系统——灵活、可扩展，并且设计为完全离线运行，无需互联网连接。
 
 <p class='img'>
 <img src="/images/blog/2026-05-bega/image2.webp" alt="BEGA: putting the smart into smart home lighting.">
-BEGA: putting the smart into smart home lighting.
+BEGA：为智能家居照明注入智慧。
 </p>
 
 <div class="alert">
-<p>"With BEGA Smart, we aim to combine high-quality architectural lighting with intelligent control. Integrating with Home Assistant allows us to bring our lighting solutions into an open and flexible smart home ecosystem that many of our customers already value. By doing so, we enhance comfort, safety, and energy efficiency while enabling new ways to experience light. We're excited to support the community and be part of this ecosystem."</p>
-<em style="text-align: right; display: block;">- Heinrich Gantenbrink, Managing Partner at BEGA</em>
+<p>"通过 BEGA Smart，我们致力于将高品质的建筑照明与智能控制相结合。与 Home Assistant 集成使我们能够将照明解决方案带入一个开放且灵活的智能家居生态系统，而这一生态系统早已受到众多客户的青睐。如此一来，我们在提升舒适性、安全性和能效的同时，也为体验光的方式开辟了新的可能。我们很高兴能够支持社区，并成为这个生态的一部分。"</p>
+<em style="text-align: right; display: block;">- Heinrich Gantenbrink，BEGA 管理合伙人</em>
 </div>
 
-## Beyond beautiful design
+## 不止于精美设计
 
-BEGA's premium positioning isn't only about aesthetics. Their commitment to repairability also aligns well with the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>&rsquo;s sustainability principles. Rather than treating a luminaire as a disposable unit, BEGA designs the majority of their components to be replaceable. Crack a glass panel? You can order that specific spare via their website's search function and replace it, rather than throwing out the whole fixture.
+BEGA 的高端定位不仅仅体现在美学上。他们对可维修性的承诺也与 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 的可持续性原则高度契合。BEGA 并不把灯具当作一次性产品，而是将其大部分组件设计为可更换的。玻璃面板碎了？你可以通过他们网站的搜索功能订购那个特定的备件并自行更换，而不必扔掉整盏灯具。
 
-This also makes BEGA an interesting choice if you're thinking about illuminating your outdoor spaces. We have relatively few outdoor lighting options in the program, and BEGA fills that gap in style – just in time if you're looking to get your garden or terrace ready for summer 😎.
+如果你正在考虑为户外空间照明，这也让 BEGA 成为一个有趣的选择。该计划中的户外照明选项相对较少，而 BEGA 恰好以时尚的方式填补了这一空白——如果你正想让花园或露台为夏天做好准备，那正是时候 😎。
 
-## Let there (Zig)bee light
+## 让（Zig）bee 之光闪耀
 
-We mentioned BEGA Smart runs on Zigbee, but if that's new to you, here's what it means. Zigbee is basically a short-range wireless communication standard: like Wi-Fi, but designed specifically for smart home devices. Unlike Wi-Fi however, it's an open standard, so isn't run by one specific company, and connects directly to Home Assistant without needing a router or internet connection. It's also a mesh protocol, which means the more devices you add to your network, the stronger and more reliable it gets – handy for lighting that's spread across your home and garden.
+我们提到过 BEGA Smart 基于 Zigbee 运行，但如果这对你来说还很陌生，下面解释一下它的含义。Zigbee 本质上是一种短距离无线通信标准：类似 Wi-Fi，但专为智能家居设备设计。不过与 Wi-Fi 不同的是，它是一个开放标准，不由某一家特定公司掌控，并且可以直接连接到 Home Assistant，无需路由器或互联网连接。它还是一种网状协议，这意味着你添加到网络中的设备越多，网络就越强大、越可靠——对于分布在家中和花园各处的照明来说非常实用。
 
-And on that subject, if you want to dim the patio lights from your sofa, or check they're off while you're away, <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a> (formerly known as Home Assistant Cloud) can help – providing secure remote access wherever you are (your subscription helps fund the Works with Home Assistant program too!).
+说到这个话题，如果你想窝在沙发上调暗露台的灯光，或者在外出时确认它们已经关闭，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a>（前身为 Home Assistant Cloud）可以帮到你——无论身在何处都能提供安全的远程访问（你的订阅也在为 Works with Home Assistant 计划提供资金支持！）。
 
 <p class='img'>
 <img src="/images/blog/2026-05-bega/image3.webp" alt="The path to enlightenment, with BEGA devices.">
-The path to enlightenment, with BEGA devices.
+通往启迪之路，与 BEGA 设备同行。
 </p>
 
-## Devices
+## 设备
 
-As with every Works with Home Assistant partner, our in-house team has thoroughly tested BEGA's devices to make sure they meet our core requirements: local control, privacy, and long-term sustainability.
+与每一位 Works with Home Assistant 合作伙伴一样，我们的内部团队对 BEGA 的设备进行了全面测试，以确保它们满足我们的核心要求：本地控制、隐私保护和长期可持续性。
 
-Because the list of certified BEGA devices is so long, we've included a condensed list below (there's not enough room for them all here without subjecting you to a loooonnnnnng scroll! 😄). Bear in mind, when you browse BEGA's website, look for devices marked as <a href="https://www.bega.com/en/products/light-control/bega-smart/" target="_blank" rel="noopener">BEGA Smart</a>. This tells you the item is Zigbee enabled and Works with Home Assistant certified. Worth knowing, since each luminaire also comes in other variants, such as DALI or non-smart versions, which are *not certified* under the program.
+由于获得认证的 BEGA 设备清单非常长，我们在下面提供了一个精简列表（如果全部列出，恐怕会让你经历一次超——长的滚动！😄）。请记住，浏览 BEGA 网站时，请寻找标记为 <a href="https://www.bega.com/en/products/light-control/bega-smart/" target="_blank" rel="noopener">BEGA Smart</a> 的设备。这表示该产品支持 Zigbee，并已通过 Works with Home Assistant 认证。这一点值得了解，因为每款灯具还有其他变体，例如 DALI 或非智能版本，这些*并未通过该计划认证*。
 
-BEGA Smart covers a swathe of indoor and outdoor luminaires, with wall or ceiling mounted options, as well as freestanding garden path lighting to illuminate those balmy summer evenings.
+BEGA Smart 涵盖了大量室内和室外灯具，包括壁装和吸顶选项，以及用于照亮那些温暖夏夜的独立式花园路径照明。
 
-- BEGA Smart Outdoor Ceiling luminaire (two variants)
-- BEGA Smart Indoor Ceiling luminaire (nine variants)
-- BEGA Smart Wall Outdoor Luminaire (10 variants)
-- BEGA Smart Outdoor Garden and pathway luminaire (79 variants)
-- BEGA Smart Indoor Ceiling and wall luminaire (two variants)
-- BEGA Smart Indoor table lamp (three variants)
-- BEGA Smart Outdoor Ceiling and wall luminaire (35 variants)
-- BEGA Smart Outdoor PRIMA wall luminaire (eight variants)
-- BEGA Smart Outdoor PRIMA ceiling and wall luminaire (eight variants)
-- BEGA Smart Outdoor PRIMA ceiling mounted downlight (eight variants)
+- BEGA Smart 户外吸顶灯具（两种变体）
+- BEGA Smart 室内吸顶灯具（九种变体）
+- BEGA Smart 户外壁灯（10 种变体）
+- BEGA Smart 户外花园和路径灯具（79 种变体）
+- BEGA Smart 室内吸顶和壁装灯具（两种变体）
+- BEGA Smart 室内台灯（三种变体）
+- BEGA Smart 户外吸顶和壁装灯具（35 种变体）
+- BEGA Smart 户外 PRIMA 壁灯（八种变体）
+- BEGA Smart 户外 PRIMA 吸顶和壁装灯具（八种变体）
+- BEGA Smart 户外 PRIMA 吸顶筒灯（八种变体）
 
-For the full list of certified BEGA devices, see our <a href="https://works-with.home-assistant.io/certified-products/?brand=BEGA" target="_blank" rel="noopener">filtered device list</a>.
+完整的认证 BEGA 设备列表，请查看我们的 <a href="https://works-with.home-assistant.io/certified-products/?brand=BEGA" target="_blank" rel="noopener">筛选后的设备列表</a>。
 
-## Dazzled by choice
+## 选择多得令人眼花缭乱
 
-With BEGA on board, Home Assistant users have more choice than ever when it comes to quality lighting, inside and out. Ready to explore the full range? Head over to our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">certified device list</a> to be illuminated about everything that's been approved from BEGA and beyond. The future of your smart home is looking bright 💡.
+随着 BEGA 的加入，Home Assistant 用户在室内外优质照明方面拥有了前所未有的更多选择。准备好探索完整产品系列了吗？前往我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，了解 BEGA 及其他品牌所有已获批准的产品。你智能家居的未来一片光明 💡。
 
-## FAQs
+## 常见问题
 
-**If I have a device that is not listed under "Works with Home Assistant" does this mean it's not supported?**
+**如果我有一台未列在"Works with Home Assistant"下的设备，这是否意味着它不受支持？**
 
-No! It just means that it hasn't gone through a testing schedule with our team or doesn't fit the requirements of the program. It might function perfectly well but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don't currently test under the program.
+不是！这只意味着它尚未与我们的团队进行测试排期，或者不符合该计划的要求。它可能运行得非常好，只是会在稍后加入测试排期；也可能它使用的是我们目前在该计划中尚未测试的其他连接类型。
 
-**OK, so what's the point of the Works with program?**
+**那么，Works with 计划的意义是什么？**
 
-It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have the functionality you would expect within Home Assistant, operate locally without the need for cloud and that they will continue to do so long-term.
+它突出展示了我们已知能与 Home Assistant 良好协作的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须具备你在 Home Assistant 中所期望的功能，能够在无需云端的情况下本地运行，并且能够长期保持这一状态。
 
-**How were these devices tested?**
+**这些设备是如何测试的？**
 
-All devices in this list were tested using a standard [Home Assistant Green Hub](/green/) with the [Home Assistant Connect ZBT-2](/connect/zbt-2/) and with our [Zigbee integration (ZHA)](/integrations/zha/). If you have another hub/antenna setup/integration that's not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+此列表中的所有设备均使用标准的 [Home Assistant Green Hub](/green/) 搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/) 以及我们的 [Zigbee 集成（ZHA）](/integrations/zha/)进行测试。如果你使用的是其他集线器/天线设置/集成，那也没问题，但我们以这些设备为测试基准，因为它们是我们团队在本生态系统中进行认证的最有效方式。
 
-**Will you be adding more BEGA devices to the program?**
+**你们会向该计划添加更多 BEGA 设备吗？**
 
-Why not! We're thrilled to foster a close relationship with the team at BEGA to work together on any upcoming releases or add in further products that are not yet listed here.
+为什么不呢！我们非常高兴能与 BEGA 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的更多产品。

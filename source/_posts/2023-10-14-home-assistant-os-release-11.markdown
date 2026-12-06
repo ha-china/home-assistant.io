@@ -9,48 +9,48 @@ comments: true
 categories:
   - Announcements
 ---
-With Home Assistant OS 11, there is no big or flashy feature to highlight. Rather, there are a lot of small improvements and little gems. The increased use of Bluetooth has uncovered quite some issues on Home Assistant OS; some of which we are still working on. One of the main issues in Home Assistant OS 10 was caused by a bug in the processing of Bluetooth advertisements in the Linux kernel’s Bluetooth stack itself. With the help of our community, we managed to reproduce, pinpoint, and provide the necessary hints to the Bluetooth developers. This led to a fix in the Bluetooth stack not only for Home Assistant OS and Supervised users but for the Linux community in general 🎉 (see issue https://github.com/home-assistant/operating-system/issues/2535 for details).
+Home Assistant OS 11 没有什么重大或炫目的功能可以重点介绍。相反，它包含许多小的改进和亮点。蓝牙使用量的增加暴露了 Home Assistant OS 中的不少问题，其中一些我们仍在处理中。Home Assistant OS 10 的主要问题之一是由 Linux 内核蓝牙协议栈本身在处理蓝牙广播时的一个 bug 引起的。在社区的帮助下，我们成功复现并定位了该问题，并向蓝牙开发者提供了必要的线索。这不仅为 Home Assistant OS 和 Supervised 用户，也为整个 Linux 社区带来了蓝牙协议栈的修复 🎉（详见 issue https://github.com/home-assistant/operating-system/issues/2535）。
 
-We’ve also worked on the landing page which is bundled with Home Assistant OS 11. The landing page is visible to the user when starting a fresh installation of Home Assistant OS for the first time. It features the same new look as the Home Assistant Core onboarding flow, and tracks issues during the bootstrapping phase, automatically displaying errors if they occur during that critical setup phase.
+我们还改进了随 Home Assistant OS 11 一起提供的着陆页。当用户首次启动全新安装的 Home Assistant OS 时，会看到这个着陆页。它采用了与 Home Assistant Core 引导流程相同的新外观，并在引导阶段跟踪问题，如果在这个关键的设置阶段出现错误，会自动显示。
 
 <img src='/images/blog/2023-10-14-home-assistant-os-11/home-assistant-os-11-landing-page.png' alt='Screenshot of the new Home Assistant landing page'>
 
-The new landing page shipped with Home Assistant OS 11
+Home Assistant OS 11 附带的新着陆页
 
-This month we at Nabu Casa got a new addition to the Home Assistant OS team: With [Jan Čermák](https://github.com/sairon) joining, we will have more bandwidth to implement new features as well as to tackle issues reported by our community. Welcome Jan!
+本月，我们 Nabu Casa 的 Home Assistant OS 团队迎来了一位新成员：随着 [Jan Čermák](https://github.com/sairon) 的加入，我们将有更多精力来实现新功能，并处理社区报告的问题。欢迎 Jan！
 
-And finally: Home Assistant OS 11 will be pre-installed in the next batch of Home Assistant Green 🎉
+最后：Home Assistant OS 11 将预装在下一批 Home Assistant Green 中 🎉
 
-Enjoy the latest version of Home Assistant OS!
+尽情享受最新版本的 Home Assistant OS 吧！
 
 Stefan
 
 <!--more-->
 
-- [Linux' preemptible kernel configuration](#linux-preemptible-kernel-configuration)
-- [VM filesystem freeze is being relayed to Home Assistant](#vm-filesystem-freeze-is-being-relayed-to-home-assistant)
-- [Docker and containerd upgrades](#docker-and-containerd-upgrades)
-- [More Highlights in Home Assistant OS 11](#more-highlights-in-home-assistant-os-11)
+- [Linux 的可抢占内核配置](#linux-preemptible-kernel-configuration)
+- [VM 文件系统冻结会被转发给 Home Assistant](#vm-filesystem-freeze-is-being-relayed-to-home-assistant)
+- [Docker 和 containerd 升级](#docker-and-containerd-upgrades)
+- [Home Assistant OS 11 的更多亮点](#more-highlights-in-home-assistant-os-11)
 
 
-## Linux' preemptible kernel configuration
-We've applied Linux's preemptible kernel configuration across the board. The result is lower latencies even on busy systems (for example due to slow I/O operations), making your smart home even more responsive.
+## Linux 的可抢占内核配置
+我们全面采用了 Linux 的可抢占内核配置。其结果是，即使在繁忙的系统上（例如由于缓慢的 I/O 操作），延迟也会更低，使您的智能家居响应更加迅速。
 
-## VM filesystem freeze is being relayed to Home Assistant
-VM filesystem freeze (as triggered by VM snapshots) is a neat feature for more advanced setups based on Proxmox (or other KVM based VMs).
-Today, Home Assistant's recorder integration uses a database underneath (by default this is SQLite). When  Home Assistant takes a backup, the Supervisor notifies the database engine before copying the database files (currently, this is implemented for SQLite and MariaDB). So far, this didn't work for VM filesystem freezes With that notification, the database engine can take the necessary steps to ensure that the database files are in a consistent state before the backup takes place.
-However, when creating a snapshot using the VM snapshot feature, the database doesn’t know about this, and the snapshot can end up with an inconsistent state of the database. On snapshot restore, the database may or may not be able to recover from that inconsistent state. This can lead to partial or even complete data loss of the recorder data.
-With Home Assistant OS 11, on Proxmox/KVM-based VMs, when using the snapshot feature, the file system freeze is now relayed to Home Assistant. Home Assistant then uses the same notification mechanism as backups are using. This ensures that VM snapshots are always coherent, making sure rollbacks of your smart home systems are reliable.
+## VM 文件系统冻结会被转发给 Home Assistant
+VM 文件系统冻结（由 VM 快照触发）对于基于 Proxmox（或其他基于 KVM 的 VM）的更高级设置来说是一个非常实用的功能。
+如今，Home Assistant 的 recorder 集成底层使用一个数据库（默认为 SQLite）。当 Home Assistant 进行备份时，Supervisor 会在复制数据库文件之前通知数据库引擎（目前，这已针对 SQLite 和 MariaDB 实现）。到目前为止，这对 VM 文件系统冻结并不起作用。有了该通知，数据库引擎可以采取必要的步骤，确保在备份发生之前数据库文件处于一致状态。
+然而，在使用 VM 快照功能创建快照时，数据库并不知道这一点，快照最终可能会包含不一致的数据库状态。在恢复快照时，数据库可能能够也可能无法从该不一致状态中恢复。这可能导致 recorder 数据部分甚至全部丢失。
+在 Home Assistant OS 11 中，在基于 Proxmox/KVM 的 VM 上使用快照功能时，文件系统冻结现在会被转发给 Home Assistant。Home Assistant 随后会使用与备份相同的通知机制。这确保了 VM 快照始终是一致的，使您的智能家居系统的回滚更加可靠。
 
-## Docker and containerd Upgrades
+## Docker 和 containerd 升级
 
-In this release, Home Assistant OS has adopted the latest versions of Docker (v24.0.6) and containerd (v1.7.6), ensuring better performance and container management. We’ve also improved the containerd configuration to drop unnecessary components. With this, containerd uses less CPU and memory resources, ensuring better overall performance.
+在此版本中，Home Assistant OS 采用了最新版本的 Docker（v24.0.6）和 containerd（v1.7.6），确保更好的性能和容器管理。我们还改进了 containerd 配置，移除了不必要的组件。这样，containerd 使用的 CPU 和内存资源更少，确保整体性能更好。
 
-## More Highlights in Home Assistant OS 11
+## Home Assistant OS 11 的更多亮点
 
-- **Consistent network interface naming**: On Arm-based boards, network names are now enumerated based on the device tree. This means that the first Ethernet device will no longer be named eth0 but end0. The same network configuration used previously is automatically applied to the network interface with the new name.
-**This can be a breaking change ⚠️**: If you use the name of the Ethernet interface in custom scripts or automation, you'll have to adjust to the new name (as shown in the network settings)!
-- **Bluetooth improvements**: Updating to a newer version of BlueZ, fix for the Bluetooth LE advertisement stall bug, and optimizing Bluetooth device cache management.
-- **Improved kernel configuration**: Our improved kernel configuration aims to improve Docker's overlayfs performance, making container operations smoother.
-- **Support for LED control on Home Assistant Green**: The three LEDs on the front of Home Assistant Green can now be controlled through hardware settings.
-- **Adjusted development workflow** (my personal favorite, but I might be biased 😉): Our adjusted development workflow allows for more incremental changes and incorporates more automations. This will make it easier for developers to work on and improve Home Assistant OS.
+- **一致的网络接口命名**：在基于 Arm 的开发板上，网络名称现在基于设备树进行枚举。这意味着第一个以太网设备将不再命名为 eth0，而是命名为 end0。之前使用的相同网络配置会自动应用到具有新名称的网络接口上。
+**这可能是一个破坏性变更 ⚠️**：如果您在自定义脚本或自动化中使用了以太网接口的名称，您将需要调整为新名称（如网络设置中所示）！
+- **蓝牙改进**：更新到较新版本的 BlueZ，修复蓝牙 LE 广播停滞 bug，并优化蓝牙设备缓存管理。
+- **改进的内核配置**：我们改进的内核配置旨在提升 Docker 的 overlayfs 性能，使容器操作更加流畅。
+- **支持 Home Assistant Green 上的 LED 控制**：Home Assistant Green 正面的三个 LED 现在可以通过硬件设置进行控制。
+- **调整后的开发工作流程**（我个人最喜欢的，不过我可能有偏见 😉）：我们调整后的开发工作流程支持更多增量变更，并融入了更多自动化。这将使开发者更容易开发和改进 Home Assistant OS。

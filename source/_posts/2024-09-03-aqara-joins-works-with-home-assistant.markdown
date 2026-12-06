@@ -11,26 +11,26 @@ og_image: /images/blog/2024-09-aqara-wwha/art.jpg
 ---
 <img src='/images/blog/2024-09-aqara-wwha/art.jpg' style='border: 0;box-shadow: none;' alt="Aqara joins Works with Home Assistant">
 
-We're excited to announce that Aqara is bringing several of their devices to our [Works with Home Assistant](https://partner.home-assistant.io/) program. We know that Aqara is a brand that many in the community like to recommend for its solid options for Zigbee and Matter.
+我们很高兴地宣布，Aqara 将把多款设备加入我们的 [Works with Home Assistant](https://partner.home-assistant.io/) 认证计划。我们知道，Aqara 是社区中许多人乐于推荐的品牌，因为它在 Zigbee 和 Matter 方面提供了可靠的选择。
 
-This will be the first partner to join since [our recent update to the program](/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/), meaning it is the first to join certifying specific devices, making it much easier to see what will give you the best experience in Home Assistant. It will also be the first partner to use our "Works via Matter with Home Assistant" badge, giving some great options to use with Home Assistant's [industry-leading Matter support](https://www.matteralpha.com/news/new-home-assistant-update-matter-1-3-ai-automation).
+这是自[我们最近更新该计划](/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/)以来首个加入的合作伙伴，意味着它是第一个加入"对特定设备进行认证"的合作伙伴，让你更容易看出哪些设备能在 Home Assistant 中带来最佳体验。它也将是首个使用我们"Works via Matter with Home Assistant"徽章的合作伙伴，为配合 Home Assistant [业界领先的 Matter 支持](https://www.matteralpha.com/news/new-home-assistant-update-matter-1-3-ai-automation)提供了一些出色的选择。
 
 <!--more-->
 
-## Matter materializes
+## Matter 落地成真
 
-Aqara has been an early adopter of Matter, and many of its new products support the standard, which is great for [connecting to Home Assistant](/blog/2024/01/25/matter-livestream-blog/). Matter allows for local control by directly connecting devices to Home Assistant, keeping your smart home data in your home. Matter is a completely local IP-based protocol that leverages your existing Ethernet and Wi-Fi networks, but it can also use [Thread](/integrations/thread/), which many Aqara devices take advantage of. Thread devices can be directly connected to Home Assistant using a [Connect ZBT-1](/connectzbt1), or can be connected to Home Assistant via an existing hub (Thread Border Router) you may already have from another [smart home ecosystem](/connectivity/thread/#google), including the Aqara Hub M3.
+Aqara 是 Matter 的早期采用者，其许多新产品都支持该标准，这对于[连接到 Home Assistant](/blog/2024/01/25/matter-livestream-blog/) 来说非常棒。Matter 允许通过将设备直接连接到 Home Assistant 来实现本地控制，让你的智能家居数据保留在家中。Matter 是一个完全基于本地 IP 的协议，利用你现有的以太网和 Wi-Fi 网络，但它也可以使用 [Thread](/integrations/thread/)，许多 Aqara 设备都利用了这一点。Thread 设备可以使用 [Connect ZBT-1](/connectzbt1) 直接连接到 Home Assistant，也可以通过你可能已经拥有的其他[智能家居生态系统](/connectivity/thread/#google)的现有集线器（Thread 边界路由器）连接到 Home Assistant，包括 Aqara Hub M3。
 
-One superpower of Matter compared to other standards is being able to control these devices with multiple different ecosystems simultaneously. For instance, an Aqara lock could be unlocked with a Home Assistant automation and then locked with a voice command directed to an Apple Homepod.
+与其他标准相比，Matter 的一大超能力是能够同时通过多个不同的生态系统控制这些设备。例如，Aqara 门锁可以通过 Home Assistant 自动化解锁，然后通过向 Apple Homepod 发出的语音指令上锁。
 
-## Devices joining the program
+## 加入该计划的设备
 
-Aqara has had the following three devices Works with Home Assistant certified. All of which can be directly connected to Home Assistant without an account.
+Aqara 已有以下三款设备通过 Works with Home Assistant 认证。所有这些设备都可以在无需账户的情况下直接连接到 Home Assistant。
 
 {% include integrations/device_list.html brand="aqara" %}
 
-If you have some Aqara products that are not listed above, rest assured that they will continue to work as they always have. The program is a way to clearly indicate which devices provide the best experience with Home Assistant. We've ensured this by testing these devices' compatibility ourselves. We also get assurances from the brand that they will provide responsive support and maintenance, while being a positive brand in the Home Assistant community.
+如果你有一些未在上述列表中的 Aqara 产品，请放心，它们将继续像以往一样正常工作。该计划旨在明确标示哪些设备能为 Home Assistant 提供最佳体验。我们通过亲自测试这些设备的兼容性来确保这一点。我们还获得了品牌的保证，他们将提供及时的支持和维护，同时在 Home Assistant 社区中做一个积极的品牌。
 
-Works with Home Assistant is now run by the non-profit [Open Home Foundation](https://www.openhomefoundation.org/), which means it is not a profit-making endeavor. It is about encouraging brands to go above and beyond in the Home Assistant community, and we're excited to have Aqara join.
+Works with Home Assistant 现在由非营利组织 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，这意味着它不是一个盈利性项目。它的目的是鼓励品牌在 Home Assistant 社区中超越常规、做得更多，我们很高兴 Aqara 能够加入。
 
-When shopping for devices to connect to your home, we recommend first looking at our Works with Home Assistant partner's products. These products always prioritize long-term support and local control.
+在为你的家选购设备时，我们建议首先查看我们的 Works with Home Assistant 合作伙伴的产品。这些产品始终优先考虑长期支持和本地控制。

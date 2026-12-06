@@ -9,62 +9,61 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-04-ubisys/art.webp
 ---
-
 <img src="/images/blog/2026-04-ubisys/art.webp" alt="ubisys joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
-We're thrilled to welcome <a href="https://www.ubisys.de/en/main-page/" target="_blank" rel="noopener">ubisys</a> to Works with Home Assistant! This German company has been dedicated to smart home automation for more than 20 years, and offers a range of Zigbee devices designed to help you retrofit your home. If retrofitting is conjuring up images of avocado bathrooms 🥑 and artexed ceilings, fear not -- it just means upgrading what you already have, rather than ripping it out and starting again. Better for your home, and the planet 🌍.<!--more-->
+我们非常高兴地欢迎 <a href="https://www.ubisys.de/en/main-page/" target="_blank" rel="noopener">ubisys</a> 加入 Works with Home Assistant！这家德国公司二十多年来一直专注于智能家居自动化，提供一系列 Zigbee 设备，帮助您对住宅进行改造升级。如果"改造"让您联想到牛油果绿浴室 🥑 和浮雕天花板，别担心——它只是指升级您现有的设施，而不是全部拆除重来。这对您的家和地球 🌍 都更好。<!--more-->
 
-## Here today, here tomorrow
+## 今天在此，明天仍在
 
-Founded in Düsseldorf in 2005, ubisys build devices that last. They back their hardware with a five-year warranty and software updates for the long term, meaning the device you buy today won't end up obsolete in a few years' time -- in fact, they're still shipping feature updates for hardware designed in 2010! That kind of longevity aligns closely with the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation's own sustainability principle</a>, and is just one reason why they're such a great (retro)fit for the program! Zigbee is another...
+ubisys 于 2005 年在杜塞尔多夫成立，他们打造的设备经久耐用。他们为硬件提供五年保修和长期软件更新，这意味着您今天购买的设备不会在几年后就被淘汰——事实上，他们仍在为 2010 年设计的硬件推送功能更新！这种持久性与 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation 的可持续发展原则</a> 高度契合，也正是他们非常适合（改造）加入该计划的原因之一！Zigbee 则是另一个原因……
 
-## Zigbee to the bone
+## 彻头彻尾的 Zigbee
 
-If you're scratching your head at the mention of Zigbee, allow me to explain: it's a wireless standard that lets smart home devices communicate with each other, regardless of who made them. Unlike WiFi, it's a mesh network, meaning Zigbee devices "talk" to each other, as well as to a central hub (like your Home Assistant setup), strengthening the connection across your whole home. It runs entirely locally, with no cloud dependency, and is optimized for long battery life.
+如果您对 Zigbee 这个词感到困惑，请允许我解释：它是一种无线标准，让智能家居设备之间可以相互通信，无论它们由谁制造。与 WiFi 不同，它是一种网状网络，这意味着 Zigbee 设备之间可以相互"对话"，也可以与中央集线器（比如您的 Home Assistant 系统）通信，从而增强整个家庭的连接。它完全在本地运行，不依赖云端，并针对长电池续航进行了优化。
 
-For retrofit devices that need to just get on with their jobs in the background, these qualities really count, and explains why ubisys refer to Zigbee as the backbone of everything they build. And they don't just use the standard, they help shape it: ubisys are active members of the <a href="https://csa-iot.org/" target="_blank" rel="noopener">Connectivity Standards Alliance</a> (the organization responsible for maintaining and developing Zigbee), sitting on working groups and committees at the highest level -- helping improve the standard for the benefit of the whole community. This commitment to open standards runs through everything ubisys do:
+对于那些只需在后台默默完成工作的改造设备来说，这些特性至关重要，这也解释了为什么 ubisys 将 Zigbee 称为他们所打造一切产品的骨干。他们不仅使用这一标准，还参与塑造它：ubisys 是 <a href="https://csa-iot.org/" target="_blank" rel="noopener">Connectivity Standards Alliance</a>（负责维护和发展 Zigbee 的组织）的活跃成员，在最高级别的工作组和委员会中任职——帮助改进标准，造福整个社区。这种对开放标准的承诺贯穿于 ubisys 的一切工作中：
 
 <div class="alert">
-<p>"We are convinced the future of smart homes lies in openness and robust interoperability. This partnership is a testament to that shared vision, and represents a significant step in deepening our integration with Home Assistant -- helping empower the most vibrant, tight-knit community in the smart home space. This community is the true engine of innovation. By achieving this certification, we're ensuring our devices integrate more seamlessly than ever into Home Assistant's robust ecosystem, providing the reliability and performance this community expects and deserves. We look forward to supporting the brilliant, custom solutions they will build."</p>
-<em style="text-align: right; display: block;">- Dr.-Ing Arasch Honarbacht, Founder & Engineering Lead</em>
+<p>"我们坚信，智能家居的未来在于开放性和强大的互操作性。这次合作证明了我们共同的愿景，也是深化我们与 Home Assistant 集成的重要一步——助力赋能智能家居领域最具活力、最紧密团结的社区。这个社区才是真正的创新引擎。通过获得这项认证，我们确保我们的设备比以往任何时候都更无缝地集成到 Home Assistant 强大的生态系统中，提供这个社区所期待并应得的可靠性和性能。我们期待着支持他们将构建的精彩定制方案。"</p>
+<em style="text-align: right; display: block;">- Dr.-Ing Arasch Honarbacht，创始人兼工程负责人</em>
 </div>
 
-## Devices
+## 设备
 
-Every device in the Works with Home Assistant program is put through its paces by our in-house team before it earns certification, so when you see the badge, you know it works. But that's not all: every partner must also commit to providing long-term support and firmware updates, and engaging with our community -- all things we're confident ubisys will deliver, for the reasons outlined above! 👆
+Works with Home Assistant 计划中的每款设备在获得认证之前，都会经过我们内部团队的全面测试，所以当您看到徽章时，就知道它确实可用。不仅如此：每位合作伙伴还必须承诺提供长期支持和固件更新，并积极参与我们的社区——基于上述原因，我们相信 ubisys 都能做到！👆
 
-These are the first Works with Home Assistant-certified Zigbee devices designed to fit behind your existing wall fixtures. Together they cover switch and scene control, energy monitoring, and heating:
+这些是首批获得 Works with Home Assistant 认证、可安装在您现有墙面装置之后的 Zigbee 设备。它们共同涵盖开关和场景控制、能耗监测以及供暖功能：
 
 {% include integrations/device_list.html brand="ubisys" %}
 
-It's important to note that the actuators and control unit involve mains electricity, so _must_ be installed by a qualified electrician: check <a href="https://www.ubisys.de/en/support/manuals-catalogs/" target="_blank" rel="noopener">the ubisys website</a> for guidance. The H1 is more straightforward, since it simply clips onto your existing radiator valve and runs on AA batteries.
+需要注意的是，执行器和控制单元涉及市电，因此_必须_由合格的电工安装：请查看 <a href="https://www.ubisys.de/en/support/manuals-catalogs/" target="_blank" rel="noopener">ubisys 网站</a> 获取指导。H1 则更简单，它只需夹在您现有的散热器阀门上，并使用 AA 电池供电。
 
-## Ready to retrofit?
+## 准备好改造了吗？
 
-To use these devices with Home Assistant, you need a [Zigbee adapter](/connect/zbt-2) (a USB dongle that allows everything to communicate), and to enable Home Assistant's built-in [Zigbee Home Automation (ZHA)](/integrations/zha/) integration, which takes care of the rest. ZHA is supported by the Open Home Foundation, with full-time developers dedicated to working on it and helping certify new Works with Home Assistant Zigbee devices.
+要在 Home Assistant 中使用这些设备，您需要一个 [Zigbee 适配器](/connect/zbt-2)（一种让所有设备相互通信的 USB 加密狗），并启用 Home Assistant 内置的 [Zigbee Home Automation (ZHA)](/integrations/zha/) 集成，其余的事情就交给它处理。ZHA 由 Open Home Foundation 支持，有全职开发人员专门负责开发，并帮助认证新的 Works with Home Assistant Zigbee 设备。
 
-If you'd like to support this work, a <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link subscription</a> (formerly known as Home Assistant Cloud) helps fund ZHA and the wider Open Home Foundation mission -- all while giving you secure, remote access to your smart home.
+如果您想支持这项工作，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link 订阅</a>（前身为 Home Assistant Cloud）可以帮助资助 ZHA 以及 Open Home Foundation 更广泛的使命——同时还能让您安全地远程访问您的智能家居。
 
-We hope ubisys's inclusion in the program means more Home Assistant users can upgrade their smart homes without starting from scratch -- and with our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">certified device list</a> growing all the time, there's never been more ways to build the way you want. We look forward to seeing what you get up to! 👀
+我们希望 ubisys 加入该计划意味着更多 Home Assistant 用户可以升级他们的智能家居，而无需从头开始——随着我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a> 不断增长，按照您想要的方式构建智能家居的选择从未如此丰富。我们期待看到您的成果！👀
 
-## Frequently asked questions
+## 常见问题
 
-**If I have a device that is not listed under Works with Home Assistant, does this mean it's not supported?**
+**如果我有一款设备未列入 Works with Home Assistant，这是否意味着它不受支持？**
 
-No! It just means that it hasn't gone through a testing schedule with our team or doesn't fit the requirements of the program. It might function perfectly well, but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don't currently test under the program.
+不是！这只意味着它尚未经过我们团队的测试流程，或者不符合该计划的要求。它可能运行得非常好，只是稍后才会加入测试流程，或者它可能通过我们目前未在该计划中测试的其他连接类型工作。
 
-**OK, so what's the point of the Works with program?**
+**那么，Works with 计划的意义是什么？**
 
-It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have the functionality you would expect within Home Assistant, operate locally without the need for cloud, and that they will continue to do so long-term.
+它突出展示了我们已知与 Home Assistant 配合良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须具备您在 Home Assistant 中所期望的功能，在无需云端的情况下本地运行，并且将长期保持这种状态。
 
-**How were these devices tested?**
+**这些设备是如何测试的？**
 
-All devices in this list were tested using a standard [Home Assistant Green](/green/) as a hub with the [Home Assistant Connect ZBT-2](/connect/zbt-2/), and with ZHA, our [Zigbee integration](/integrations/zha/). If you have another hub/adapter set-up/integration that's not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/integrations/zha/) ZHA 进行测试。如果您使用其他集线器/适配器设置/集成也没有问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
 
-**Will you be adding more ubisys devices to the program?**
+**你们会向该计划添加更多 ubisys 设备吗？**
 
-Why not! We're thrilled to foster a close relationship with the team at ubisys to work together on any upcoming releases or add in further products that are not yet listed here.
+为什么不呢！我们非常高兴能与 ubisys 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的其他产品。
 
-**Where can I see what other devices have been certified?**
+**我在哪里可以查看其他已认证的设备？**
 
-You can find every Works with Home Assistant device on our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">certified device list</a>. All products included have been rigorously tested by our team, and are built with privacy and local control at their core by partners committed to long-term support. We also flag which regions they are available in, and any known limitations on the list so you can make a fully informed decision before you buy.
+您可以在我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a> 中找到所有 Works with Home Assistant 设备。所有收录的产品都经过我们团队的严格测试，由致力于长期支持的合作伙伴打造，并以隐私和本地控制为核心。我们还在列表中标注了它们的销售区域以及任何已知的限制，以便您在购买前做出充分知情的决定。

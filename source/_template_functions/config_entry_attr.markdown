@@ -14,10 +14,9 @@ related_functions:
   - integration_entities
   - state_attr
 ---
+`config_entry_attr` 模板函数根据配置条目 ID 从配置条目中返回特定属性。您可以检索 `domain`、`title`、`state`、`source`、`disabled_by` 和 `pref_disable_polling` 等属性。如果配置条目不存在，则返回 `None`。
 
-The `config_entry_attr` template function returns a specific attribute from a config entry, identified by its config entry ID. You can retrieve attributes like `domain`, `title`, `state`, `source`, `disabled_by`, and `pref_disable_polling`. It returns `None` if the config entry does not exist.
-
-This is useful for inspecting the configuration behind your {% term entities %}. For example, you might want to check if a config entry is still loaded and working, find out which {% term integration %} domain it belongs to, or display the title of the config entry in a {% term notification %}. Combined with [`config_entry_id`](/template-functions/config_entry_id/), you can trace any entity back to its config entry and read details about it.
+这对于检查 {% term entities %} 背后的配置非常有用。例如，您可能想检查某个配置条目是否仍已加载并正常工作、查明它属于哪个 {% term integration %} 域，或者在 {% term notification %} 中显示配置条目的标题。结合 [`config_entry_id`](/template-functions/config_entry_id/)，您可以将任何实体追溯到其配置条目，并读取有关它的详细信息。
 
 {% include template_functions/usage.md %}
 
@@ -41,48 +40,48 @@ config_entry_attr(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 config_entry_id:
   description: >
-    The config entry ID to look up. You can get this from [`config_entry_id`](/template-functions/config_entry_id/).
+    要查找的配置条目 ID。您可以从 [`config_entry_id`](/template-functions/config_entry_id/) 获取该 ID。
   required: true
   type: string
 attr_name:
   description: >
-    The attribute to retrieve. Must be one of: `domain`, `title`, `state`, `source`, `disabled_by`, or `pref_disable_polling`.
+    要检索的属性。必须是以下之一：`domain`、`title`、`state`、`source`、`disabled_by` 或 `pref_disable_polling`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Available attributes
+## 可用属性
 
-The following attributes can be retrieved from a config entry:
+可以从配置条目中检索以下属性：
 
-- `domain`: The integration domain (for example, `hue`, `zwave_js`).
-- `title`: The user-defined title of the config entry.
-- `state`: The current state of the config entry (for example, `loaded`, `setup_error`, `not_loaded`).
-- `source`: How the config entry was created (for example, `user`, `discovery`).
-- `disabled_by`: Why the config entry is disabled, or `None` if it is not disabled.
-- `pref_disable_polling`: Whether polling has been disabled for this config entry.
+- `domain`：集成域（例如 `hue`、`zwave_js`）。
+- `title`：配置条目的用户自定义标题。
+- `state`：配置条目的当前状态（例如 `loaded`、`setup_error`、`not_loaded`）。
+- `source`：配置条目的创建方式（例如 `user`、`discovery`）。
+- `disabled_by`：配置条目被禁用的原因，如果未禁用则为 `None`。
+- `pref_disable_polling`：是否已为此配置条目禁用轮询。
 
-## Good to know
+## 注意事项
 
-- Returns `None` when the config entry does not exist.
-- Only the fixed attribute names listed above are allowed. Any other attribute name causes the error **Invalid config entry attribute**, even if the config entry doesn't exist.
-- The config entry ID must be text. If it's `None`, the template fails with the error **Must provide a config entry ID**. This happens, for example, when you pass the result of [`config_entry_id`](/template-functions/config_entry_id/) for an entity that you set up in YAML, because that entity has no config entry.
-- The input is the config entry ID, not an entity ID. Resolve from an entity with [`config_entry_id`](/template-functions/config_entry_id/) first.
+- 当配置条目不存在时，返回 `None`。
+- 仅允许使用上面列出的固定属性名称。任何其他属性名称都会导致错误**无效的配置条目属性**，即使该配置条目不存在也是如此。
+- 配置条目 ID 必须是文本。如果它是 `None`，模板将失败并出现错误**必须提供配置条目 ID**。例如，当您为在 YAML 中设置的实体传入 [`config_entry_id`](/template-functions/config_entry_id/) 的结果时，就会发生这种情况，因为该实体没有配置条目。
+- 输入的是配置条目 ID，而不是实体 ID。请先使用 [`config_entry_id`](/template-functions/config_entry_id/) 从实体进行解析。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Check the state of a config entry from an entity
+### 从实体检查配置条目的状态
 
-Look up the config entry behind an entity and check its state to see if the integration is running.
+查找实体背后的配置条目并检查其状态，以查看集成是否正在运行。
 
 {% example %}
 template: |
@@ -92,9 +91,9 @@ type: string
 output: "loaded"
 {% endexample %}
 
-### Get the integration domain for an entity
+### 获取实体的集成域
 
-Find out which integration is responsible for a specific entity.
+查明哪个集成负责特定实体。
 
 {% example %}
 template: |
@@ -104,9 +103,9 @@ type: string
 output: "shelly"
 {% endexample %}
 
-### Check if a config entry was discovered automatically
+### 检查配置条目是否为自动发现
 
-Determine whether a config entry was set up manually or discovered automatically.
+确定配置条目是手动设置的，还是自动发现的。
 
 {% example %}
 template: |

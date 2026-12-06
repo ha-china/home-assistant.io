@@ -1,16 +1,16 @@
-## Function signature
+## 函数签名
 
-The signature is a technical summary of this template function. It shows the name of the function, the values (called parameters) it accepts, and what type of data each parameter expects (for example, a piece of text or a number).
+签名是该模板函数的技术摘要。它显示了函数的名称、它接受的值（称为参数），以及每个参数期望的数据类型（例如一段文本或一个数字）。
 
-Function parameters that have a `=` with a value after them are optional. If you leave them out, the default value shown is used automatically.
+带有 `=` 且其后跟有值的函数参数是可选的。如果省略这些参数，将自动使用所示的默认值。
 
-Function parameters without a `=` are usually required. A few optional parameters have no default value, so the signature shows them without a `=` as well. To check whether a parameter is required, look at the parameter list below the signature. Each parameter is marked as **Required** or **Optional**.
+不带 `=` 的函数参数通常是必需的。少数可选参数没有默认值，因此签名中它们同样不带 `=`。要确认某个参数是否为必需参数，请查看签名下方的参数列表。每个参数都标记为 **Required**（必需）或 **Optional**（可选）。
 
-The most common optional parameter without a default value is `default`. The `default` parameter sets the value a function returns when the function can't produce a result, for example, when `float` gets text that isn't a number. If you leave out `default`, there is no fallback value, so most functions raise an error and the template fails. The parameter list of each function says what happens. If you set `default`, the function returns your value instead.
+最常见的没有默认值的可选参数是 `default`。`default` 参数用于设置函数无法产生结果时返回的值，例如，当 `float` 收到的文本不是数字时。如果省略 `default`，就没有回退值，因此大多数函数会引发错误，模板也会失败。每个函数的参数列表会说明具体会发生什么。如果设置了 `default`，函数将改为返回你设置的值。
 
 {% details "How to read a signature" %}
 
-Here is the signature of the `round` filter as an example:
+下面以 `round` 过滤器的签名为例：
 
 ```text
 round(
@@ -21,30 +21,30 @@ round(
 ) -> float | int | Any
 ```
 
-- `round` is the name of the function.
-- Between the parentheses are the parameters. Each parameter has a name, followed by a colon and the type of value the parameter expects. The type only tells you what kind of value to pass. For `default: Any`, you pass a value of any type, such as `0` or `"unknown"`, not the word `Any`.
-- `= 0` and `= "common"` are default values. You can leave out `precision` and `method`, and `round` uses these default values.
-- `default` has no `=`, but the parameter list marks `default` as optional. If you leave out `default` and `round` gets a value that isn't a number, `round` raises an error.
-- `->` shows the type of value the function returns.
-- Inside a signature, `|` means "or". This function returns a decimal number, a whole number, or the value you passed as `default`.
+- `round` 是函数的名称。
+- 括号内是参数。每个参数都有一个名称，其后是冒号和该参数期望的值类型。类型只是告诉你应传递哪种值。对于 `default: Any`，你传递的是任意类型的值，例如 `0` 或 `"unknown"`，而不是 `Any` 这个词。
+- `= 0` 和 `= "common"` 是默认值。你可以省略 `precision` 和 `method`，`round` 会使用这些默认值。
+- `default` 没有 `=`，但参数列表将 `default` 标记为可选。如果省略 `default`，且 `round` 收到的值不是数字，`round` 会引发错误。
+- `->` 显示函数返回值的类型。
+- 在签名中，`|` 表示"或"。该函数返回一个小数、一个整数，或你作为 `default` 传递的值。
 
-`round` is a filter, so the first parameter, `value`, is the value before the `|`. For example, {% raw %}`{{ 3.14159 | round(2) }}`{% endraw %} returns `3.14`.
+`round` 是一个过滤器，因此第一个参数 `value` 就是 `|` 之前的值。例如，{% raw %}`{{ 3.14159 | round(2) }}`{% endraw %} 返回 `3.14`。
 
-The types you'll see most often:
+你会最常看到的类型：
 
-- `str`: text, such as `"hello"`
-- `int`: a whole number, such as `5`
-- `float`: a decimal number, such as `3.14`
-- `bool`: `true` or `false`
-- `list`: a list of values, such as `[1, 2, 3]`. `list[str]` is a list of texts.
-- `dict`: a set of keys and values, such as `{"name": "Kitchen"}`
-- `datetime` and `timedelta`: a date and time, and a duration. For details, refer to [Dates and times](/docs/templating/dates-and-times/).
-- `None`: no value
-- `Any`: any type of value
+- `str`：文本，例如 `"hello"`
+- `int`：整数，例如 `5`
+- `float`：小数，例如 `3.14`
+- `bool`：`true` 或 `false`
+- `list`：值列表，例如 `[1, 2, 3]`。`list[str]` 是一个文本列表。
+- `dict`：键值对的集合，例如 `{"name": "Kitchen"}`
+- `datetime` 和 `timedelta`：日期和时间，以及持续时间。详情请参阅[日期和时间](/docs/templating/dates-and-times/)。
+- `None`：无值
+- `Any`：任意类型的值
 
-Some signatures use special forms:
+有些签名使用特殊形式：
 
-- `*args` means you can pass any number of values, separated by commas. For example, `average(1, 2, 3)`.
-- `value | name(...)` means the function is a filter. The value before the `|` is passed to the filter as its first parameter. Some filter signatures, like the `round` example, show this value as the first parameter between the parentheses instead.
+- `*args` 表示你可以传递任意数量的值，以逗号分隔。例如，`average(1, 2, 3)`。
+- `value | name(...)` 表示该函数是一个过滤器。`|` 之前的值会作为第一个参数传递给该过滤器。有些过滤器的签名（例如 `round` 的示例）则将该值显示为括号内的第一个参数。
 
 {% enddetails %}

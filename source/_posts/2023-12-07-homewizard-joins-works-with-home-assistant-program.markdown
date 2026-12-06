@@ -9,24 +9,23 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2023-12-homewizard/homewizard-wwha-og.png
 ---
-
-We’re delighted to announce that HomeWizard has joined the Works with Home Assistant program under the *‘Works Locally With Home Assistant’* badge and is committed to ensuring their products work well in Home Assistant. This Dutch company creates Wi-Fi devices that give households insight into their electricity, water, and gas consumption. They want to make people aware of their energy consumption and help them save on energy - not just because it’s good for their wallet, but also good for the world. A mission that matches our [Open Home values](/blog/2021/12/23/the-open-home/) perfectly. They will also be the first company to use our updated Works with Home Assistant badge, featuring the new Home Assistant logo!
+我们非常高兴地宣布，HomeWizard 已加入 Works with Home Assistant 计划，获得 *"Works Locally With Home Assistant"* 徽章，并致力于确保其产品在 Home Assistant 中良好运行。这家荷兰公司生产 Wi-Fi 设备，让家庭了解自己的电力、水和燃气消耗情况。他们希望提高人们对能源消耗的认识，并帮助他们节省能源——这不仅对钱包有益，也对世界有益。这一使命与我们的[开放之家价值观](/blog/2021/12/23/the-open-home/)完美契合。他们还将成为首家使用我们更新的 Works with Home Assistant 徽章的公司，该徽章采用了全新的 Home Assistant 标志！
 
 ![HomeWizard works locally with Home Assistant](/images/blog/2023-12-homewizard/homewizard-wwha.png)
 
 <!--more-->
-HomeWizard’s journey to becoming a partner started with an engineer working on their energy meters, who developed a custom Home Assistant integration in his spare time. This custom integration grew and became part of Home Assistant core in release 2022.2, and its popularity with HomeWizard customers has led to HomeWizard adopting it and becoming an official partner today!
+HomeWizard 成为合作伙伴的历程始于一位从事电表研发的工程师，他在业余时间开发了一个自定义 Home Assistant 集成。这个自定义集成不断发展，并在 2022.2 版本中成为 Home Assistant 核心的一部分，其在 HomeWizard 客户中的受欢迎程度促使 HomeWizard 采纳了它，并于今天成为官方合作伙伴！
 
-As a result, the [HomeWizard Energy integration](/integrations/homewizard/) has been developed by listening to the Home Assistant community. Features like a local API in their products and the ability to disable cloud communication were added in response. Currently, the integration supports the following products:
+因此，[HomeWizard Energy 集成](/integrations/homewizard/)是在倾听 Home Assistant 社区意见的基础上开发的。其产品中的本地 API 以及禁用云通信的功能等特性都是据此添加的。目前，该集成支持以下产品：
 
-Wi-Fi P1 Meter (model: HWE-P1): Sensors for power import/export, energy consumption (single or three phases), information about your smart meter, and gas.
+Wi-Fi P1 Meter（型号：HWE-P1）：用于电力输入/输出、能耗（单相或三相）、智能电表信息以及燃气的传感器。
 
-Wi-Fi Energy Socket (model: HWE-SKT): Sensors for power import/export, energy consumption, and switches for controlling the outlet.
+Wi-Fi Energy Socket（型号：HWE-SKT）：用于电力输入/输出和能耗的传感器，以及用于控制插座的开关。
 
-Wi-Fi Watermeter (model: HWE-WTR): Sensors for active and total water usage.
+Wi-Fi Watermeter（型号：HWE-WTR）：用于当前和累计用水量的传感器。
 
-Wi-Fi kWh Meter (models: SDM230-wifi, SDM630-wifi): Sensors for power import/export and energy consumption. 
+Wi-Fi kWh Meter（型号：SDM230-wifi、SDM630-wifi）：用于电力输入/输出和能耗的传感器。
 
-While HomeWizard is a Dutch company, their products work in many countries. For example, the P1 Meter works on [most modern meters that have a P1 port](https://helpdesk.homewizard.com/en/articles/5935311-is-my-smart-meter-compatible), the Water meter on [analog water meters with Itron, Elster, or Sensus mounting holes](https://helpdesk.homewizard.com/en/articles/6287701-is-my-analog-watermeter-compatible), and the kWh Meters can be mounted on DIN rails. All of them can be purchased from [HomeWizard’s webshop](https://www.homewizard.com/shop/).
+虽然 HomeWizard 是一家荷兰公司，但其产品在许多国家都能使用。例如，P1 Meter 适用于[大多数带有 P1 端口的现代电表](https://helpdesk.homewizard.com/en/articles/5935311-is-my-smart-meter-compatible)，水表适用于[带有 Itron、Elster 或 Sensus 安装孔的模拟水表](https://helpdesk.homewizard.com/en/articles/6287701-is-my-analog-watermeter-compatible)，而 kWh Meter 可以安装在 DIN 导轨上。所有产品均可在 [HomeWizard 网上商店](https://www.homewizard.com/shop/)购买。
 
-We’re very excited about this news, and we love the journey that the HomeWizard integration has taken from one engineer’s hobby to an official partnership. Check out [our original announcement](/blog/2022/07/12/partner-program/) for more information about the Works with Home Assistant partner program.
+我们对这一消息感到非常兴奋，我们也喜爱 HomeWizard 集成从一位工程师的业余爱好发展为官方合作伙伴的历程。请查看[我们的原始公告](/blog/2022/07/12/partner-program/)，了解有关 Works with Home Assistant 合作伙伴计划的更多信息。

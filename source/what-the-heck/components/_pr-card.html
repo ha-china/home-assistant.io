@@ -1,14 +1,12 @@
 {%- comment -%}
-  One pull request as a card in the sea of pull requests. It is a link to the
-  pull request on GitHub. Pass `pr` (one of the pull requests in
-  site.data.wth_stats.prs), `order` (its place in the list, newest first) and
-  `decoy` (true for the copies that only fill the lane and loop it). A decoy is
-  not a second link for keyboards or screen readers: it is taken out of the tab
-  order here, and its list is hidden from screen readers in _pull-requests.html.
+  一个拉取请求，以卡片的形式呈现在拉取请求的海洋之中。它是指向 GitHub 上该拉取
+  请求的链接。传入 `pr`（site.data.wth_stats.prs 中的某个拉取请求）、`order`
+  （它在列表中的位置，最新的排在最前）以及 `decoy`（对于仅用来填满轨道并使其循
+  环的副本，设为 true）。诱饵并不是为键盘或屏幕阅读器准备的第二个链接：它在这里
+  被移出了 Tab 键顺序，并且其列表在 _pull-requests.html 中已对屏幕阅读器隐藏。
 
-  The title is escaped, and the link and the picture are only used when they
-  point at github.com and its avatar host, as `rake wth_stats_data` already
-  checked.
+  标题经过了转义，而且只有当链接和图片指向 github.com 及其头像主机时才会被使
+  用，正如 `rake wth_stats_data` 已经检查过的那样。
 {%- endcomment -%}
 {%- assign pr = include.pr -%}
 {%- assign link_start = pr.url | slice: 0, 19 -%}

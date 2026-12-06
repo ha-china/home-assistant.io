@@ -1,3 +1,3 @@
-## Try it yourself
+## 亲自试一试
 
-Ready to test this? Open {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, search for this action, fill in the fields, and select **Perform action**. You see what happens on your actual {% term entities %} without writing a line of YAML.
+准备好测试了吗？打开 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，搜索此动作，填写各字段，然后选择 **执行动作**。无需编写一行 YAML，即可看到您的实际 {% term entities %} 上会发生什么。

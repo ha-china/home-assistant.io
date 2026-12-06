@@ -12,28 +12,27 @@ categories:
   - Core
 og_image: /images/blog/2026-11/social.png
 ---
-
 <lite-youtube videoid="Ra_XPySIpmI" videotitle="Home Assistant 2026.11 Release Party"></lite-youtube>
 
-Home Assistant 2026.11! 🎉
+Home Assistant 2026.11！🎉
 
-This is the biggest release we've ever shipped, by far. It's ridiculously large. 🤯 A huge shout-out to everyone who helped make it happen, thank you! ❤️
+这是我们有史以来发布的最大版本，规模大得离谱。🤯 非常感谢所有帮助实现这一目标的人，谢谢你们！❤️
 
-For years, HACS, the Home Assistant Community Store, has been the place to find custom integrations, dashboard cards, and themes made by the community. Starting with this release, it's built right into Home Assistant as the new [Marketplace](#welcome-to-the-marketplace). I've been working on bringing it over myself, and my goal was simple: if you use HACS today, it should feel like only the name changed. Everything you installed stays installed and keeps getting updates. And if you never tried HACS because installing it felt like a hurdle, that hurdle is gone: it's simply there, under **Settings**, on every installation type. 🛍️
+多年来，HACS（Home Assistant Community Store）一直是寻找社区制作的自定义集成、仪表盘卡片和主题的地方。从本版本开始，它作为新的[市场（Marketplace）](#welcome-to-the-marketplace)直接内置到 Home Assistant 中。我一直在亲自负责将它迁移过来，我的目标很简单：如果你现在正在使用 HACS，应该感觉只是名字变了而已。你安装的所有内容都保持安装状态并继续获得更新。而如果你因为安装 HACS 感觉像是一道门槛而从未尝试过，那么这道门槛已经消失了：它就在那里，位于**设置**之下，适用于所有安装类型。🛍️
 
-None of this would exist without [@ludeeus], who started HACS and donated it to the Open Home Foundation, and all the maintainers and developers who built that ecosystem over the years. 🙏 And this is just the first version of what a marketplace for Home Assistant could become.
+如果没有 [@ludeeus]（他创建了 HACS 并将其捐赠给 Open Home Foundation），以及多年来构建该生态系统的所有维护者和开发者，这一切都不会存在。🙏 而这只是 Home Assistant 市场未来可能成为的样子的第一个版本。
 
-You know by now I'm an automation person, so I'm also very happy you can finally [exclude items from a target](#exclude-items-from-a-target). Turn on all the lights downstairs, except the one in the kitchen? Done. And it stays smart: add another light to the kitchen next month, and it's left out too. 🧠
+你们都知道我是搞自动化的，所以我也非常高兴你们终于可以[从目标中排除项目](#exclude-items-from-a-target)了。打开楼下所有的灯，除了厨房那一盏？搞定。而且它依然保持智能：下个月在厨房再添加一盏灯，它也会被排除在外。🧠
 
-Then there's naming. More than four years in the making, [entity naming](#name-it-once-home-assistant-adds-the-context) got a complete rethink: you name a thing once, and Home Assistant adds the context where it helps. Fair warning: this is a backward-incompatible change, and some names on your dashboards will look different after updating. The full story is in [its own blog post](/blog/2026/11/03/naming-things-in-home-assistant/).
+还有命名。经过四年多的酝酿，[实体命名](#name-it-once-home-assistant-adds-the-context)得到了彻底的重新设计：你只需为某个东西命名一次，Home Assistant 就会在有帮助的地方添加上下文。提前提醒：这是一个不向后兼容的更改，更新后仪表盘上的一些名称看起来会不一样。完整的故事在[它自己的博客文章](/blog/2026/11/03/naming-things-in-home-assistant/)中。
 
-There's more: [Matter cameras you can talk back through](#cameras-matter), [LoRaWAN support](#reach-the-far-corners-with-lorawan), [sections that fill themselves](#sections-that-fill-themselves), [backups on local drives](#store-backups-and-media-on-local-drives), a bunch of new ways to find out [why something happened](#why-did-that-happen), and 38 new integrations! 🚀
+还有更多内容：[可以双向对话的 Matter 摄像头](#cameras-matter)、[LoRaWAN 支持](#reach-the-far-corners-with-lorawan)、[自动填充的分区](#sections-that-fill-themselves)、[本地驱动器上的备份](#store-backups-and-media-on-local-drives)、一堆找出[某件事为什么发生](#why-did-that-happen)的新方法，以及 38 个新集成！🚀
 
-Two more things before you dive in. November is the Month of "What the Heck?!" again, and this year it's about everyone who lives in your home, including the people who didn't set it up. Does your partner, kid, or housemate get annoyed by something in Home Assistant? Have them [share it on the forum](https://community.home-assistant.io/c/month-of-what-the-heck/64)! You can read all about it in [the announcement](/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/). 🗣️
+在你深入了解之前，还有两件事。十一月又是"这是怎么回事？！"月，今年它关注的是住在你家里的每一个人，包括那些没有进行设置的人。你的伴侣、孩子或室友是否被 Home Assistant 中的某些东西惹恼了？让他们[在论坛上分享](https://community.home-assistant.io/c/month-of-what-the-heck/64)吧！你可以在[公告](/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/)中阅读所有相关内容。🗣️
 
-And this Saturday, November 7, is Community Day! There are [97 meetups around the world](https://luma.com/communityday2026), in more than 30 countries, so there's a good chance there's one near you. This is your last chance to sign up. I'll be at the [meetup in Enschede](https://luma.com/openhome-7e9g) myself, and I hope to see some of you there. 👋
+本周六，11 月 7 日，是社区日！全球有 [97 场聚会](https://luma.com/communityday2026)，分布在 30 多个国家，所以很有可能你附近就有一场。这是报名的最后机会。我本人会参加[恩斯赫德的聚会](https://luma.com/openhome-7e9g)，希望能在那里见到你们中的一些人。👋
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
@@ -41,141 +40,141 @@ Enjoy the release!
 
 <!--more-->
 
-- [Welcome to the Marketplace](#welcome-to-the-marketplace)
-  - [Browse and install](#browse-and-install)
-  - [Custom repositories](#custom-repositories)
-  - [Where your downloads come from](#where-your-downloads-come-from)
-  - [Thank you, HACS](#thank-you-hacs)
-- [Exclude items from a target](#exclude-items-from-a-target)
-- [Copy and paste dashboard sections](#copy-and-paste-dashboard-sections)
-- [Sections that fill themselves](#sections-that-fill-themselves)
-- [New cards and badges](#new-cards-and-badges)
-  - [Alert card, now without YAML](#alert-card-now-without-yaml)
-- [Color control on light tiles](#color-control-on-light-tiles)
-- [Name it once, Home Assistant adds the context](#name-it-once-home-assistant-adds-the-context)
-- [Forms that ask only what they need](#forms-that-ask-only-what-they-need)
-- [From power to energy in one step](#from-power-to-energy-in-one-step)
-- [Why did that happen?](#why-did-that-happen)
-  - [See what triggered it](#see-what-triggered-it)
-  - [Follow a trace into the script it called](#follow-a-trace-into-the-script-it-called)
-  - [Live logs for each integration](#live-logs-for-each-integration)
-  - [Remove bad readings from your history](#remove-bad-readings-from-your-history)
-  - [Zoom in on a chart](#zoom-in-on-a-chart)
-  - [Every action, on the record](#every-action-on-the-record)
-- [Cameras Matter](#cameras-matter)
-  - [Matter cameras](#matter-cameras)
-  - [Talk back through your cameras](#talk-back-through-your-cameras)
-- [Store backups and media on local drives](#store-backups-and-media-on-local-drives)
-- [Reach the far corners with LoRaWAN](#reach-the-far-corners-with-lorawan)
-- [Batteryless switches with Zigbee Green Power](#batteryless-switches-with-zigbee-green-power)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Your AI assistant can help troubleshoot](#your-ai-assistant-can-help-troubleshoot)
-- [Patch releases](#patch-releases)
-  - [2026.11.1 - November 9](#2026111---november-9)
-  - [2026.11.2 - November 16](#2026112---november-16)
-  - [2026.11.3 - November 23](#2026113---november-23)
-- [Need help? Join the community](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [欢迎来到市场](#welcome-to-the-marketplace)
+  - [浏览和安装](#browse-and-install)
+  - [自定义存储库](#custom-repositories)
+  - [你的下载来自哪里](#where-your-downloads-come-from)
+  - [谢谢你，HACS](#thank-you-hacs)
+- [从目标中排除项目](#exclude-items-from-a-target)
+- [复制和粘贴仪表盘分区](#copy-and-paste-dashboard-sections)
+- [自动填充的分区](#sections-that-fill-themselves)
+- [新卡片和徽章](#new-cards-and-badges)
+  - [警报卡片，现在无需 YAML](#alert-card-now-without-yaml)
+- [灯光磁贴上的颜色控制](#color-control-on-light-tiles)
+- [只需命名一次，Home Assistant 添加上下文](#name-it-once-home-assistant-adds-the-context)
+- [只询问必要内容的表单](#forms-that-ask-only-what-they-need)
+- [从功率到能量一步到位](#from-power-to-energy-in-one-step)
+- [为什么会发生那件事？](#why-did-that-happen)
+  - [查看是什么触发了它](#see-what-triggered-it)
+  - [沿着追踪进入它调用的脚本](#follow-a-trace-into-the-script-it-called)
+  - [每个集成的实时日志](#live-logs-for-each-integration)
+  - [从历史记录中移除错误读数](#remove-bad-readings-from-your-history)
+  - [放大图表](#zoom-in-on-a-chart)
+  - [每个动作都有记录](#every-action-on-the-record)
+- [摄像头 Matter](#cameras-matter)
+  - [Matter 摄像头](#matter-cameras)
+  - [通过摄像头进行对话](#talk-back-through-your-cameras)
+- [将备份和媒体存储在本地驱动器上](#store-backups-and-media-on-local-drives)
+- [用 LoRaWAN 触达遥远角落](#reach-the-far-corners-with-lorawan)
+- [使用 Zigbee Green Power 的无电池开关](#batteryless-switches-with-zigbee-green-power)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量评级成就](#integration-quality-scale-achievements)
+  - [现在可以从 UI 设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+  - [你的 AI 助手可以帮助排查故障](#your-ai-assistant-can-help-troubleshoot)
+- [补丁版本](#patch-releases)
+  - [2026.11.1 - 11 月 9 日](#2026111---november-9)
+  - [2026.11.2 - 11 月 16 日](#2026112---november-16)
+  - [2026.11.3 - 11 月 23 日](#2026113---november-23)
+- [需要帮助？加入社区](#need-help-join-the-community)
+- [不向后兼容的更改](#backward-incompatible-changes)
+- [所有更改](#all-changes)
 
-_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@abb848], [@bramkragten], and [@piitaya] who helped write the release notes this release. Also, [@bieniu], [@KapJI], and [@Tommatheussen] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_
+_非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@abb848]、[@bramkragten] 和 [@piitaya]，他们帮助撰写了本版本的发布说明。还要感谢 [@bieniu]、[@KapJI] 和 [@Tommatheussen] 为调整其内容付出的努力。多亏了他们，这些发布说明才如此完善。❤️_
 
 [@abb848]: https://github.com/abb848
 [@bramkragten]: https://github.com/bramkragten
 [@frenck]: https://github.com/frenck
 
-## Welcome to the Marketplace
+## 欢迎来到市场
 
-For years, the community has built {% term "custom integrations" %}, dashboard cards, themes, and templates for Home Assistant. People found them through HACS, the Home Assistant Community Store. With this release, HACS becomes part of Home Assistant as the new [Marketplace](/integrations/marketplace/).
+多年来，社区一直在为 Home Assistant 构建 {% term "custom integrations" %}、仪表盘卡片、主题和模板。人们通过 HACS（Home Assistant Community Store）找到它们。在本版本中，HACS 作为新的[市场](/integrations/marketplace/)成为 Home Assistant 的一部分。
 
-The Marketplace brings the existing HACS experience into Home Assistant and the regular release process. It works with every installation type, including {% term "Home Assistant Container" %}, without manually downloading or unpacking files. Everything in the Marketplace is free, and that will not change.
+市场将现有的 HACS 体验带入 Home Assistant 和常规发布流程。它适用于所有安装类型，包括 {% term "Home Assistant Container" %}，无需手动下载或解压文件。市场中的所有内容都是免费的，这一点不会改变。
 
-### Browse and install
+### 浏览和安装
 
-You can find the Marketplace under **Settings** > **Marketplace**. It comes with Home Assistant, so there is nothing to set up. As an administrator, you can browse the catalog and install integrations, dashboard cards, themes, and templates. You do not need a GitHub account to install or update projects.
+你可以在**设置** > **市场**下找到市场。它随 Home Assistant 一起提供，因此无需任何设置。作为管理员，你可以浏览目录并安装集成、仪表盘卡片、主题和模板。你不需要 GitHub 账户即可安装或更新项目。
 
 <img src='/images/blog/2026-11/marketplace-settings.png' alt='Screenshot of the Home Assistant settings page, with a new Marketplace item between Apps and Dashboards, described as: Install integrations, dashboard cards, themes, and templates shared by the community.' class='no-shadow' />
 
-Installing a new {% term integration %} got shorter, too. In HACS, you downloaded it, restarted Home Assistant, went to **Devices & services**, and searched for it again to set it up. In the Marketplace, you select **Install**, and you land straight in its setup flow, without a restart. Updates still need a restart for now.
+安装新的 {% term integration %} 的流程也变短了。在 HACS 中，你需要下载它、重启 Home Assistant、前往**设备与服务**，然后再次搜索它来进行设置。在市场中，你只需选择**安装**，就会直接进入其设置流程，无需重启。目前更新仍然需要重启。
 
-The page of each project now shows more than its README: how often it was downloaded, its stars on GitHub, and the Home Assistant version it requires, so you know what you're getting into before you install.
+每个项目的页面现在显示的内容不止是 README：它的下载频率、它在 GitHub 上的星标数，以及它所需的 Home Assistant 版本，让你在安装之前就知道自己将面对什么。
 
 <img src='/images/blog/2026-11/marketplace-project.png' alt='Screenshot of the Marketplace page of the Spook integration, installed and ready to set up, with a notice that it is made by the community, and its required Home Assistant version, last change, downloads, stars on GitHub, and open issues.' class='no-shadow' />
 
-Every project you install gets an {% term update "update entity" %}, so updates show up under **Settings** > **Updates**, next to the updates of Home Assistant itself. After an update, a repair tells you when a restart is needed, and can restart Home Assistant for you.
+你安装的每个项目都会获得一个 {% term update "update entity" %}，因此更新会显示在**设置** > **更新**下，与 Home Assistant 本身的更新并列。更新后，修复功能会告诉你何时需要重启，并可以为你重启 Home Assistant。
 
-The first time you open the Marketplace, it shows a notice. Everything in the Marketplace is made by the community. It is not tested, audited, or supported by the Home Assistant project, and it runs inside your Home Assistant. Read the notice, select **I understand the risks and agree**, and you're in. Browsing works before that. Installing and updating does not.
+第一次打开市场时，它会显示一条通知。市场中的所有内容都由社区制作。它未经 Home Assistant 项目测试、审核或支持，并且它在你的 Home Assistant 内部运行。阅读通知，选择**我了解风险并同意**，你就可以进入了。在此之前可以浏览。安装和更新则不行。
 
 <img src='/images/blog/2026-11/marketplace-warning.png' alt='Screenshot of the Marketplace notice, titled Before you install from the Marketplace. It explains that anything you install can connect to the internet, share your data, or slow down Home Assistant, followed by three tips and an I understand the risks and agree checkbox.' class='no-shadow' />
 
-The Marketplace adds several improvements:
+市场增加了几项改进：
 
-- Group the **Browse** and **Installed** lists by status, type, or source. Home Assistant remembers your grouping.
-- Filter by source to distinguish the community catalog from custom repositories.
-- Select multiple repositories on the **Installed** tab and uninstall them at once.
-- Skipped updates no longer keep a repository at the top of the list or count in the update badge. A new release makes the update available again.
-- Search, filters, and sorting are saved in the URL, so you can share a link to a specific Marketplace view.
-- Integrations show their brand images before you install them.
+- 按 状态、类型或来源对**浏览**和**已安装**列表进行分组。Home Assistant 会记住你的分组方式。
+- 按来源筛选，以区分社区目录和自定义存储库。
+- 在**已安装**选项卡上选择多个存储库并一次性卸载它们。
+- 跳过的更新不再使存储库保持在列表顶部或计入更新徽章。新的发布会使更新再次可用。
+- 搜索、筛选和排序保存在 URL 中，因此你可以分享指向特定市场视图的链接。
+- 集成在安装之前会显示其品牌图片。
 
 <img src='/images/blog/2026-11/marketplace-group-by.png' alt='Screenshot of the Marketplace Browse tab, grouped by status into Installed and New, with the Group by menu open showing Status, Type, Source, and Don&#39;t group.' class='no-shadow' />
 
-### Custom repositories
+### 自定义存储库
 
-Not every project is in the catalog. To add one that is missing, select **Add from link** and enter its repository URL. The Marketplace then lists it with your other repositories.
+并非每个项目都在目录中。要添加缺失的项目，请选择**从链接添加**并输入其存储库 URL。然后市场会将其与其他存储库一起列出。
 
-The **Custom repositories** page lists repositories you added this way and lets you open or remove them. A repository stays in the list until you uninstall it.
+**自定义存储库**页面列出了你以这种方式添加的存储库，并允许你打开或移除它们。存储库会保留在列表中，直到你卸载它。
 
-Custom repositories require a GitHub connection. The Marketplace uses GitHub device sign-in, so you approve the connection on GitHub without entering your password in Home Assistant. The connection only reads public information and cannot access private repositories.
+自定义存储库需要 GitHub 连接。市场使用 GitHub 设备登录，因此你在 GitHub 上批准连接，而无需在 Home Assistant 中输入密码。该连接仅读取公开信息，无法访问私有存储库。
 
-### Where your downloads come from
+### 你的下载来自哪里
 
-By default, the Marketplace gets its catalog and everything you install from GitHub. Where GitHub cannot be reached, such as in mainland China, you can switch to the mirrors run by the Home Assistant China community. Go to **Settings** > **Marketplace**, select the three dots {% icon "mdi:dots-vertical" %} menu in the upper-right corner, and select **Download source**. If the Marketplace cannot reach the catalog and a mirror is available for your country, a repair suggests it.
+默认情况下，市场从 GitHub 获取其目录和你安装的所有内容。在无法访问 GitHub 的地方，例如中国大陆，你可以切换到 Home Assistant 中国社区运行的镜像。前往**设置** > **市场**，选择右上角的三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**下载来源**。如果市场无法访问目录，并且你的国家/地区有可用的镜像，修复功能会建议使用它。
 
-Everything the Marketplace downloads then goes through whoever runs that mirror, and through a third-party proxy whenever those mirrors cannot be reached: the catalog, and the code you install. Only pick a download source you trust. If you used the Chinese version of HACS, the Marketplace selects these mirrors for you when it migrates.
+市场下载的所有内容随后都会经过运行该镜像的人，并且在无法访问这些镜像时还会经过第三方代理：包括目录和你安装的代码。只选择你信任的下载来源。如果你使用的是中文版 HACS，市场在迁移时会为你选择这些镜像。
 
-Thanks, [@frenck]!
+谢谢，[@frenck]！
 
-### Thank you, HACS
+### 谢谢你，HACS
 
-HACS made this possible. [@ludeeus] founded it and donated it to the Open Home Foundation about a year and a half ago, which is what made bringing it into Home Assistant possible. Together with the HACS maintainers and the many developers publishing their projects, he built the ecosystem that the Marketplace now carries forward. Thank you. ❤️
+HACS 使这一切成为可能。[@ludeeus] 创建了它，并在大约一年半前将其捐赠给 Open Home Foundation，这正是使将其引入 Home Assistant 成为可能的原因。他与 HACS 维护者以及众多发布自己项目的开发者一起，构建了市场现在所继承的生态系统。谢谢。❤️
 
-If you use HACS today, there is nothing you need to do. Home Assistant migrates it when it starts after the update. Everything you installed stays installed and keeps receiving updates, your custom repositories and update entities carry over, and links and bookmarks that point to HACS now open the Marketplace.
+如果你现在正在使用 HACS，你无需做任何事情。Home Assistant 在更新后启动时会迁移它。你安装的所有内容都保持安装状态并继续接收更新，你的自定义存储库和更新实体会被保留，指向 HACS 的链接和书签现在会打开市场。
 
-The HACS installer stops at Home Assistant 2026.11, so a separate HACS installation is no longer possible on this version. The old HACS won't get new releases either: the Marketplace ships with every Home Assistant update. Everything you need to know about the move, for users and for publishers, is in the [Marketplace documentation](/integrations/marketplace/#coming-from-hacs).
+HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不再可能单独安装 HACS。旧的 HACS 也不会再获得新版本：市场随每次 Home Assistant 更新一起提供。关于此次迁移，用户和发布者需要了解的所有内容都在[市场文档](/integrations/marketplace/#coming-from-hacs)中。
 
-This is a starting point, and the first version of what a marketplace for Home Assistant could become. Got ideas? Share them in the Marketplace section of the [feature request discussions](https://github.com/orgs/home-assistant/discussions) on GitHub. Found a bug? Report it in the Home Assistant issue tracker, not in the HACS repository.
+这只是一个起点，是 Home Assistant 市场未来可能成为的样子的第一个版本。有想法吗？在 GitHub 上的[功能请求讨论](https://github.com/orgs/home-assistant/discussions)的市场部分分享它们。发现了错误？请在 Home Assistant 问题跟踪器中报告，而不是在 HACS 存储库中。
 
-## Exclude items from a target
+## 从目标中排除项目
 
-Targets are a great way to keep your {% term automations %} and {% term scripts %} up to date. Point one at an {% term area %}, a {% term floor %}, or a {% term label %}, and Home Assistant finds the matching {% term entities %} for you, including the ones you add later. There was just one catch: you couldn't leave one out. Turn on all the lights on the ground floor, except the one in the kitchen? Your only option was to list every light yourself, and lose everything that made the target smart in the first place.
+目标是让你的 {% term automations %} 和 {% term scripts %} 保持最新的好方法。将一个目标指向一个 {% term area %}、一个 {% term floor %} 或一个 {% term label %}，Home Assistant 会为你找到匹配的 {% term entities %}，包括你稍后添加的那些。只是有一个问题：你无法排除其中一个。打开一楼所有的灯，除了厨房那一盏？你唯一的选择是自己列出每一盏灯，从而失去了使目标智能的一切。
 
-You can now exclude entities, {% term devices %}, areas, floors, and labels from a target. In a {% term trigger %}, {% term condition %}, or {% term action %}, select **Exclude target** next to **Add target**, then choose what to leave out. You can also open a target's details, clear the checkboxes of the items to exclude, and select **Apply**.
+你现在可以从目标中排除实体、{% term devices %}、区域、楼层和标签。在 {% term trigger %}、{% term condition %} 或 {% term action %} 中，选择**添加目标**旁边的**排除目标**，然后选择要排除的内容。你还可以打开目标的详细信息，清除要排除项目的复选框，然后选择**应用**。
 
 <img src='/images/blog/2026-11/exclude-target-details.png' alt='Screenshot of the target details of the Ground floor, with checkboxes to include or exclude each area, device, and entity. The Laundry room and its ceiling light are struck through, and the light is marked as excluded by the Laundry room.' class='no-shadow' />
 
-Each exclusion is listed below the targets it takes entities out of, with the number of entities it removes. An exclusion that doesn't match anything has no effect, and is listed under **Exclusions with no effect**, where you can remove it.
+每个排除项都列在它从中移除实体的目标下方，并显示它移除的实体数量。不匹配任何内容的排除项没有效果，会列在**无效果的排除项**下，你可以在那里将其移除。
 
-And exclusions stay as smart as the targets they belong to. Home Assistant works them out every time the trigger, condition, or action runs. Exclude the kitchen, add another light to the kitchen next month, and that light is left out as well. No need to touch the automation again.
+而且排除项与它们所属的目标一样智能。每次触发器、条件或动作运行时，Home Assistant 都会重新计算它们。排除厨房，下个月在厨房再添加一盏灯，那盏灯也会被排除在外。无需再次修改自动化。
 
-This works in triggers, conditions, and actions, in both automations and scripts. If you write {% term YAML %}, add an `exclude` block to the `target`, with the same keys as the target itself. For all the details, including how old-style {% term groups %} behave, refer to [excluding targets](/docs/automation/targets/#excluding-targets).
+这适用于自动化和脚本中的触发器、条件和动作。如果你编写 {% term YAML %}，请在 `target` 中添加一个 `exclude` 块，其键与目标本身相同。有关所有详细信息，包括旧式 {% term groups %} 的行为方式，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
 
-Thanks, [@jpbede], [@emontnemery], and [@marcinbauer-ohf]! 🙏
+谢谢，[@jpbede]、[@emontnemery] 和 [@marcinbauer-ohf]！🙏
 
-The automation editor also has a few improvements:
+自动化编辑器还有一些改进：
 
-- **Replace a step**: Changed your mind about a {% term trigger %}, {% term condition %}, or {% term action %}? Select **Replace** in its menu to swap it for another one in the same place. Home Assistant keeps the settings the new item accepts, so you don't have to pick the target and fill in the options again. It works in the script editor as well. Thanks, [@nielsrowinbik]!
-- **Is not for the state trigger**: Set **From** or **To** to **Is not** to make a {% term trigger %} fire when the state changes to or from any value other than the one you select. No YAML is needed. Thanks, [@Skaronator]!
-- **Recently used**: The dialog for adding a trigger, condition, or action now starts with the ones you used recently, including your recently selected targets. Thanks, [@wendevlin]!
-- **People in the target picker**: When adding a trigger or condition, find **People** under **Other**, next to **Time** and **Sun**. This makes it easier to create a rule for when someone comes home. Thanks, [@marcinbauer-ohf]!
-- **Edit ID is back**: You can set the ID of a trigger from its menu again. Thanks, [@jpbede]!
-- **Edit in YAML for choose options**: Edit the options of a choose action in YAML, like other rows. Thanks, [@oneseventhree]!
-- **Undo after cutting**: If you cut a trigger, condition, or action by mistake, select **Undo** in the notification to restore it. Thanks, [@marcinbauer-ohf]!
+- **替换步骤**：对某个 {% term trigger %}、{% term condition %} 或 {% term action %} 改变主意了？在其菜单中选择**替换**，将其替换为同一位置的另一个。Home Assistant 会保留新项目接受的设置，因此你不必再次选择目标并填写选项。它在脚本编辑器中也可以使用。谢谢，[@nielsrowinbik]！
+- **状态触发器的"不是"**：将**从**或**到**设置为**不是**，使 {% term trigger %} 在状态更改为或从除你选择的值以外的任何值更改时触发。无需 YAML。谢谢，[@Skaronator]！
+- **最近使用**：添加触发器、条件或动作的对话框现在以你最近使用的项目开头，包括你最近选择的目标。谢谢，[@wendevlin]！
+- **目标选择器中的人员**：添加触发器或条件时，在**其他**下、**时间**和**太阳**旁边找到**人员**。这使得为某人回家时创建规则变得更容易。谢谢，[@marcinbauer-ohf]！
+- **编辑 ID 回归**：你可以再次从触发器的菜单中设置其 ID。谢谢，[@jpbede]！
+- **choose 选项的 YAML 编辑**：像其他行一样，在 YAML 中编辑 choose 动作的选项。谢谢，[@oneseventhree]！
+- **剪切后撤销**：如果你错误地剪切了触发器、条件或动作，请在通知中选择**撤销**以恢复它。谢谢，[@marcinbauer-ohf]！
 
 [@emontnemery]: https://github.com/emontnemery
 [@jce200]: https://github.com/jce200
@@ -189,334 +188,332 @@ The automation editor also has a few improvements:
 [@Skaronator]: https://github.com/Skaronator
 [@wendevlin]: https://github.com/wendevlin
 
-## Copy and paste dashboard sections
+## 复制和粘贴仪表盘分区
 
-In dashboard edit mode, you can copy or cut a section, then paste it after another section. You can move sections between views and dashboards without dragging them across the screen. Thanks, [@jce200]!
+在仪表盘编辑模式下，你可以复制或剪切一个分区，然后将其粘贴到另一个分区之后。你可以在视图和仪表盘之间移动分区，而无需在屏幕上拖动它们。谢谢，[@jce200]！
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/dashboard-section-copy-paste.png' alt='Screenshot of a dashboard in edit mode, with the menu of the Motion sensor section open showing Edit, Duplicate, Copy, Cut, Paste, and Delete, and Copy highlighted.'/>Copy, cut, and paste sections from the section menu.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/dashboard-section-copy-paste.png' alt='Screenshot of a dashboard in edit mode, with the menu of the Motion sensor section open showing Edit, Duplicate, Copy, Cut, Paste, and Delete, and Copy highlighted.'/>从分区菜单中复制、剪切和粘贴分区。</p>
 
-## Sections that fill themselves
+## 自动填充的分区
 
-A dashboard section is usually a list of cards you put together by hand. Add a new light to the living room, and you have to remember to add its card too. Automatic sections take care of that for you: they pick their cards themselves, and stay up to date when you add or remove {% term devices %} and {% term entities %}.
+仪表盘分区通常是你手动组合的卡片列表。在客厅添加一盏新灯，你必须记得也添加它的卡片。自动分区会为你处理这些：它们自己选择卡片，并在你添加或移除 {% term devices %} 和 {% term entities %} 时保持最新。
 
-When you create a section, Home Assistant now asks what you want: a manual section you fill card by card, an automatic section, or the section you just copied. Pick **Automatic section**, and you get the list of automatic sections, each with a live preview, so you see what you get before adding it.
+当你创建分区时，Home Assistant 现在会询问你想要什么：逐张卡片填充的手动分区、自动分区，还是你刚刚复制的分区。选择**自动分区**，你会看到自动分区列表，每个分区都有实时预览，让你在添加之前就能看到效果。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/automatic-section-picker.png' alt='Screenshot of the Choose an automatic section dialog, with live previews of the Common controls, Device, and Entities sections.'/>Pick an automatic section, and see what it looks like before adding it.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/automatic-section-picker.png' alt='Screenshot of the Choose an automatic section dialog, with live previews of the Common controls, Device, and Entities sections.'/>选择一个自动分区，并在添加之前查看它的样子。</p>
 
-**Common controls** shows the entities you use the most, just like on the **Overview** dashboard. Next to it, two automatic sections are new in this release. The **Device** section shows the entities of one {% term device %}, as tiles or in a single entities card, grouped by category, with the device name, its {% term area %}, and its battery level in the heading. The **Entities** section shows every {% term entity %} of the types you pick, like all your lights or all your batteries, in the areas, floors, devices, or labels you choose. Add a light to the ground floor, and it shows up in your ground floor lights section on its own. If you installed sections made by the community, they are listed too, under **Community sections**.
+**常用控制**显示你最常用的实体，就像**概览**仪表盘上一样。除此之外，本版本新增了两个自动分区。**设备**分区显示一个 {% term device %} 的实体，以磁贴或单个实体卡片的形式显示，按类别分组，标题中包含设备名称、其 {% term area %} 及其电池电量。**实体**分区显示你选择的类型中的每个 {% term entity %}，比如你所有的灯或所有的电池，位于你选择的区域、楼层、设备或标签中。在一楼添加一盏灯，它会自动出现在你的一楼灯光分区中。如果你安装了社区制作的分区，它们也会列在**社区分区**下。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/entities-section-editor.png' alt='Screenshot of the Entities section editor, set to show lights on the First floor, with the Key Light Mini excluded, next to a preview of the lights grouped by area.'/>Pick the types of entities and the targets, and the section shows every match.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/entities-section-editor.png' alt='Screenshot of the Entities section editor, set to show lights on the First floor, with the Key Light Mini excluded, next to a preview of the lights grouped by area.'/>选择实体类型和目标，分区会显示每个匹配项。</p>
 
-You can also start from the device. On its device page, select **Add to…** > **Add to a dashboard**, and pick a dashboard and a view. In a sections view, you get a **Device** section for that device. In other views, you get an **Entities** card, and you choose which categories of entities to include. This replaces the **Add to dashboard** buttons at the bottom of each list of entities on the device page.
+你也可以从设备开始。在其设备页面上，选择**添加到…** > **添加到仪表盘**，然后选择一个仪表盘和一个视图。在分区视图中，你会得到该设备的**设备**分区。在其他视图中，你会得到一个**实体**卡片，你可以选择要包含哪些类别的实体。这取代了设备页面上每个实体列表底部的**添加到仪表盘**按钮。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/device-add-to-dashboard.png' alt='Screenshot of the Add Air purifier to dialog on the device page, with Add to a dashboard at the top, above the options to create a trigger, condition, or action.'/>Add a device to a dashboard, straight from its device page.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/device-add-to-dashboard.png' alt='Screenshot of the Add Air purifier to dialog on the device page, with Add to a dashboard at the top, above the options to create a trigger, condition, or action.'/>直接从设备页面将设备添加到仪表盘。</p>
 
-If you want more control over an automatic section, select **Convert to manual section** in the section menu. The section keeps its cards, and you can edit, move, or remove each of them. In return, it no longer updates on its own, so Home Assistant asks you to confirm first.
+如果你想对自动分区有更多控制，请在分区菜单中选择**转换为手动分区**。该分区保留其卡片，你可以编辑、移动或移除每张卡片。作为代价，它不再自动更新，因此 Home Assistant 会要求你先确认。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/convert-to-manual-section.png' alt='Screenshot of the menu of an automatic Common controls section in edit mode, with Convert to manual section highlighted below Edit, followed by Duplicate, Copy, Cut, Paste, and Delete.'/>Convert an automatic section to edit its cards one by one.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/convert-to-manual-section.png' alt='Screenshot of the menu of an automatic Common controls section in edit mode, with Convert to manual section highlighted below Edit, followed by Duplicate, Copy, Cut, Paste, and Delete.'/>转换自动分区以逐张编辑其卡片。</p>
 
-Thanks, [@piitaya]!
+谢谢，[@piitaya]！
 
-## New cards and badges
+## 新卡片和徽章
+新的**日期**卡片显示当前日期。**警报**徽章以可脉冲闪烁的彩色背景显示 {% term entity %} 的状态。**传感器**卡片可以设置颜色，同时为图标和图表着色。对于目标温度控制，您可以选择按钮或滑块。添加卡片或徽章时，粘贴栏可让您添加已复制的项目。
 
-The new **Date** card shows the current date. The **Alert** badge shows an {% term entity %}'s state on a colored background that can pulse. The **Sensor** card takes a color, which tints both its icon and its graph. For target temperature controls, you can choose buttons or a slider. When adding a card or badge, a paste bar lets you add a copied item.
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/date-card.png' alt='Screenshot of a dashboard with three Date cards, each showing the current date in a different format: Wednesday 28 October 2026, Wednesday, October 28, and 10/28/2026 below the word Today.'/>以您喜欢的格式显示当前日期。</p>
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/date-card.png' alt='Screenshot of a dashboard with three Date cards, each showing the current date in a different format: Wednesday 28 October 2026, Wednesday, October 28, and 10/28/2026 below the word Today.'/>Show the current date in the format you like.</p>
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/target-temperature-buttons-slider.png' alt='Screenshot of two tile cards for the Downstairs thermostat: one with minus and plus buttons around 21.5 °C, and one with a slider to set the target temperature.'/>为目标温度控制选择按钮或滑块。</p>
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/target-temperature-buttons-slider.png' alt='Screenshot of two tile cards for the Downstairs thermostat: one with minus and plus buttons around 21.5 °C, and one with a slider to set the target temperature.'/>Choose buttons or a slider for target temperature controls.</p>
+感谢 [@Lackmake]、[@pcan08]、[@timmo001]、[@piitaya] 和 [@wendevlin]。
 
-Thanks to [@Lackmake], [@pcan08], [@timmo001], [@piitaya], and [@wendevlin].
+### 警报卡片，现在无需 YAML
 
-### Alert card, now without YAML
+警报卡片现在有了可视化编辑器。您可以为警报和解除状态分别设置颜色，而无需编辑 {% term YAML %}。感谢 [@timmo001]！
 
-The Alert card now has a visual editor. You can set separate colors for alert and clear states without editing {% term YAML %}. Thanks, [@timmo001]!
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/alert-card-visual-editor.png' alt='Screenshot of the Alert card visual editor for the Back door lock, with a green clear color, a red alert color, and a Pulse toggle, next to a preview of the card in green.'/>在可视化编辑器中为警报和解除状态分别设置颜色。</p>
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/alert-card-visual-editor.png' alt='Screenshot of the Alert card visual editor for the Back door lock, with a green clear color, a red alert color, and a Pulse toggle, next to a preview of the card in green.'/>Set separate colors for alert and clear states in the visual editor.</p>
+## 灯光磁贴上的颜色控制
 
-## Color control on light tiles
+灯光磁贴现在有一个用于设置色相的颜色条，并带有可选的饱和度滑块。当 {% term light %} 关闭时，颜色控件会淡出，灯光 {% term group %} 的成员会在其更多信息对话框中显示颜色控件。感谢 [@piitaya]！
 
-Light tiles now have a color strip for setting hue, with an optional saturation slider. The color controls fade when the {% term light %} is off, and members of a light {% term group %} show the color control in their more-info dialog. Thanks, [@piitaya]!
+<p class='img'><img class='no-shadow' src='/images/blog/2026-11/light-tile-color.png' alt='Screenshot of three light tiles, Ambilight, Hue Play 2, and Hue Play 1, each with a hue color strip. The wide Hue Play 1 tile also has a small saturation slider.'/>从灯光磁贴调整色相和饱和度。</p>
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/light-tile-color.png' alt='Screenshot of three light tiles, Ambilight, Hue Play 2, and Hue Play 1, each with a hue color strip. The wide Hue Play 1 tile also has a small saturation slider.'/>Adjust hue and saturation from a light tile.</p>
+## 只需命名一次，Home Assistant 自动添加上下文
 
-## Name it once, Home Assistant adds the context
+只需为事物命名一次，Home Assistant 就会确保它在各处都合理。这就是从本版本开始 {% term entities %} 命名方式背后的理念，而这个理念的酝酿已超过四年。您为实体取一个自己的名字，比如"温度"。Home Assistant 知道它属于哪个 {% term device %}，以及该设备位于哪个 {% term area %}，因此它可以在有帮助的地方添加这些上下文。默认情况下，使用的是设备名称："卧室"中"恒温器"的"温度"会显示为"恒温器温度"。如果您想要更多信息，卡片还可以添加区域，例如"卧室恒温器温度"。
 
-Name a thing once, and Home Assistant makes sure it makes sense everywhere. That is the idea behind how {% term entities %} are named from this release on, and it has been more than four years in the making. You give an entity its own name, like "Temperature". Home Assistant knows which {% term device %} it belongs to, and in which {% term area %} that device lives, so it can add that context where it helps. By default, that is the name of the device: the "Temperature" of a "Thermostat" in the "Bedroom" shows up as "Thermostat Temperature". Where you want more, a card can add the area too, like "Bedroom Thermostat Temperature".
+命名多年来一直是社区讨论的话题，诸如"你如何为设备命名？"和"实体的命名策略？"之类的帖子，都在寻找一种能让不断增长的智能家居保持清晰可读的系统。
 
-Naming has been a topic in the community for years, with threads like "How do you name your devices?" and "Naming strategies for entities?", all looking for a system that keeps a growing home readable.
+是时候放下这些系统了。您不应该需要一套策略来理解 Home Assistant 中的信息。Home Assistant 应该在您需要的时刻为您提供所需的上下文。现在您重命名设备，其上的每个实体都会随之更新。您重命名过的实体和从未改动过的实体，都以相同的方式获得上下文。
 
-It's time to let those systems go. You shouldn't need a strategy to make sense of the information in Home Assistant. Home Assistant should give you the context you need, at the moment you need it. Now you rename the device, and every entity on it follows. Entities you renamed, and entities you never touched, get their context the same way.
+您可以在仪表盘、设置、活动和日志簿、语音助手设置以及应用程序中看到这一点。无论您在哪里查看，都是相同的名称、相同的结构。
 
-You see this in dashboards, settings, the activity and logbook, the voice assistant settings, and the apps. The same name, in the same structure, everywhere you look.
+有几点需要了解：
 
-A few things to know:
+- **重命名实体**只会重命名该实体。如果您想更改设备的名称，请重命名设备。如果某个实体代表其设备的主要功能，请在其设置中开启**设备的主要实体**，它就会以设备的名称和区域来显示。
+- **具有多个部分的设备**（例如插线板）现在会为每个部分生成一个 {% term device %}，每个部分都有自己的名称和 {% term area %}。这些称为子设备。子设备会继承其父设备的区域，直到您为它单独设置区域。各个集成正在逐步迁移到这种方式，从 Tuya 的多通道开关开始。
+- **您自己设置的名称会被保留。** Home Assistant 会迁移您设置的名称。如果实体的显示名称发生变化，旧名称仍会作为语音助手的别名保留。例如，"打开吸顶灯"仍然有效。
+- **模板：** `friendly_name` 属性计划弃用。请使用 [`entity_name()`](/template-functions/entity_name/)、[`device_name()`](/template-functions/device_name/) 和 [`area_name()`](/template-functions/area_name/) 来构建您需要的名称。
 
-- **Renaming an entity** only renames the entity. If you want to change the name of the device, rename the device. If an entity represents the main function of its device, turn on **Main entity of the device** in its settings, and it goes by the name and the area of the device.
-- **Devices with multiple parts**, like a power strip, now get a {% term device %} per part, each with its own name and {% term area %}. These are called child devices. A child device inherits the area of its parent, until you give it one of its own. Integrations are moving to them one by one, starting with the multi-channel switches in Tuya.
-- **Your own names are kept.** Home Assistant migrates names you set. If an entity's displayed name changes, the old name remains an alias for voice assistants. For example, "turn on the ceiling light" continues to work.
-- **Templates:** The `friendly_name` attribute is planned for deprecation. Use [`entity_name()`](/template-functions/entity_name/), [`device_name()`](/template-functions/device_name/), and [`area_name()`](/template-functions/area_name/) to build the name you need.
+不变的是：实体 ID。您的 {% term automations %}、{% term scripts %} 和仪表盘将继续正常工作。
 
-What doesn't change: entity IDs. Your {% term automations %}, {% term scripts %}, and dashboards keep working.
+我们坦率地说明一点：这是一项向后不兼容的更改。更新后，一些名称看起来会有所不同，您在仪表盘上最容易注意到这一点。没有名称的卡片、徽章和行现在会显示设备名称后跟实体名称，而不是友好名称。让它们变短很简单：重命名设备或实体，为代表设备的实体开启**设备的主要实体**，或者在卡片上设置名称。详情请参阅下方的[向后不兼容更改](#backward-incompatible-changes)。
 
-We are upfront about one thing: this is a backward-incompatible change. Some names look different after the update, and you notice that most on your dashboards. Cards, badges, and rows without a name now show the device name followed by the entity name, instead of the friendly name. Making them shorter is quick: rename the device or the entity, turn on **Main entity of the device** for the entity that represents the device, or set a name on the card. The details are in the [backward-incompatible changes](#backward-incompatible-changes) below.
+这只是简短版本。[关于实体命名的单独博客文章](/blog/2026/11/03/naming-things-in-home-assistant/)讲述了完整的故事。
 
-This is the short version. [A separate blog post](/blog/2026/11/03/naming-things-in-home-assistant/) about entity naming tells the full story.
+这个项目历时四年多，一路上许多人为此付出了努力。感谢所有帮助实现这一目标的人！🙏
 
-This project ran for more than four years, and many people worked on it along the way. Thank you to everyone who helped make this happen! 🙏
+## 只询问必要内容的表单
 
-## Forms that ask only what they need
+设置 {% term integration %} 有时意味着要略过与您的选择毫无关系的选项。现在，一个字段可以只在另一个字段具有特定值时才出现，因此表单只询问相关内容，而省略其余部分。字段隐藏时，它不是必填项，其值也不会被保存。
 
-Setting up an {% term integration %} sometimes meant reading past options that had nothing to do with your choices. A field can now appear only when another field has a certain value, so a form asks what is relevant and leaves out the rest. While a field is hidden, it isn't required, and its value isn't saved.
+您已经可以在 AI 对话代理的集成中看到这一点，您很少触及的设置会保持隐藏，直到您需要它们。
 
-You can already see it in the integrations for AI conversation agents, where the settings you rarely touch stay out of the way until you ask for them.
+同样的机制也适用于 {% term blueprint %}。一个输入项或整组输入项可以依赖于您之前给出的答案，因此蓝图只询问仍然适用的内容。
 
-The same works for a {% term blueprint %}. An input, or a whole group of inputs, can depend on the answers you gave earlier, so a blueprint only asks what still applies.
+感谢 [@piitaya]！
 
-Thanks, [@piitaya]!
+## 从功率到能量一步到位
 
-## From power to energy in one step
+能量仪表盘使用千瓦时为单位的能量，但许多 {% term devices %} 只报告以瓦为单位的功率。这样的设备无法直接添加：您必须先设置一个随时间累加功率的 {% term sensor %}，然后再回来添加该设备。
 
-The Energy dashboard works with energy in kilowatt-hours, but plenty of {% term devices %} only report power in watts. A device like that could not be added directly: first you had to set up a {% term sensor %} that adds the power up over time, then come back and add the device.
+Home Assistant 现在可以主动为您完成这一步。添加一个只有功率传感器的独立设备、太阳能电池板或家庭用电，当您保存时，Home Assistant 会主动提供从它派生能量传感器的选项，或者复用您之前从同一传感器派生的能量传感器。燃气和水的工作方式相同：选择一个报告流量的传感器，Home Assistant 会主动提供从中派生总量的选项。
 
-Home Assistant now offers to do that for you. Add an individual device, a solar panel, or your home consumption with only a power sensor, and when you save, Home Assistant offers to derive the energy sensor from it, or to reuse one you derived from the same sensor earlier. Gas and water work the same way: pick a sensor that reports a flow rate, and Home Assistant offers to derive the total from it.
+感谢 [@MindFreeze]！
 
-Thanks, [@MindFreeze]!
+## 为什么会发生那件事？
 
-## Why did that happen?
+一盏灯亮了，却没有人碰过它。或者某个 {% term automation %} 做了您没有预料到的事情。弄清楚原因是与智能家居相伴生活的一部分，因此本版本增加了几种更快找到答案的方法。
 
-A light turned on, and nobody touched it. Or an {% term automation %} did something you didn't expect. Finding out why is part of living with a smart home, so this release adds a handful of ways to find the answer faster.
+### 查看是什么触发了它
 
-### See what triggered it
+**活动**面板新增了**触发者**筛选器。使用它可以只显示某人做了什么、您的 {% term automations %} 或 {% term scripts %} 做了什么，或者某个 {% term integration %}（如 HomeKit 或 Google Assistant）做了什么。不属于某个人的账户（例如 Node-RED 使用的账户）被归为集成。没有已知原因的条目列在**其他**之下。
 
-The **Activity** panel has a new **Triggered by** filter. Use it to show only what a person did, what your {% term automations %} or {% term scripts %} did, or what an {% term integration %} did, like HomeKit or Google Assistant. Accounts that don't belong to a person, like the one used by Node-RED, count as integrations. Entries without a known cause are listed under **Other**.
+感谢 [@piitaya]！
 
-Thanks, [@piitaya]!
+### 跟踪到它调用的脚本
 
-### Follow a trace into the script it called
-
-When an {% term automation %} or {% term script %} runs another script, or triggers an automation, the step in its trace now has a **View trace of** link to exactly that run. Before, you had to find the right run yourself, by timestamp. It works from automation to script, script to script, and automation to automation, for each iteration of a repeat, and for a script that starts itself. The link shows up in the step details and in the trace timeline. The page also keeps the run you are looking at in its address, so going back in your browser takes you back to the previous run.
+当某个 {% term automation %} 或 {% term script %} 运行另一个脚本或触发自动化时，其跟踪中的该步骤现在有一个**查看跟踪**链接，指向确切的那次运行。以前，您必须自己根据时间戳找到正确的运行。它适用于从自动化到脚本、脚本到脚本、自动化到自动化，适用于重复的每次迭代，也适用于自我启动的脚本。该链接显示在步骤详情和跟踪时间线中。该页面还会在地址中保留您正在查看的运行，因此在浏览器中返回上一页会回到上一次运行。
 
 <img src='/images/blog/2026-11/trace-link.png' alt='Screenshot of the trace of the Good night script, with the step details of an action that runs the Turn off downstairs lights script, and a link: View trace of Turn off downstairs lights.' class='no-shadow' />
 
-Thanks, [@Xyolyp]!
+感谢 [@Xyolyp]！
 
-### Live logs for each integration
+### 每个集成的实时日志
 
-While debug logging is enabled for an {% term integration %}, the banner on its page now has a **Show logs** button, next to **Disable**. It opens a dialog with only the log lines of that integration, including the libraries it uses: first what it logged since Home Assistant started, then new lines as they come in. You can search, turn line wrapping on or off, and download what you captured. Handy while you're trying to reproduce an issue, without digging through the full log.
+当某个 {% term integration %} 启用了调试日志时，其页面上的横幅现在在**禁用**旁边有一个**显示日志**按钮。它会打开一个对话框，只显示该集成的日志行，包括它使用的库：先是 Home Assistant 启动以来它记录的内容，然后是新产生的日志行。您可以搜索、开启或关闭自动换行，并下载捕获的内容。在尝试重现问题时非常方便，无需翻阅完整日志。
 
-The logs page under {% my logs title="**Settings** > **System** > **Logs**" %} got a filter as well. Select one or more integrations, and the errors list and the raw logs only show their lines. Your search, your filter, and the raw view are kept in the address, so you can bookmark a filtered view or share a link to it. Searching the raw logs now shows each match with three lines around it, the way a diff does, and a button reveals the lines in between. When an {% term app %} update fails, opening its logs takes you straight to the lines of that app.
+{% my logs title="**Settings** > **System** > **Logs**" %} 下的日志页面也增加了筛选器。选择一个或多个集成，错误列表和原始日志就只显示它们的日志行。您的搜索、筛选器和原始视图都会保留在地址中，因此您可以收藏筛选后的视图或分享其链接。搜索原始日志现在会像 diff 一样显示每个匹配项及其前后三行，并有一个按钮可以展开中间的行。当某个 {% term app %} 更新失败时，打开其日志会直接跳转到该应用的日志行。
 
-Thanks, [@erwindouna] and [@timmo001]!
+感谢 [@erwindouna] 和 [@timmo001]！
 
-### Remove bad readings from your history
+### 从历史记录中删除错误读数
 
-One bad measurement can ruin the graph of a {% term sensor %}. {% term "long-term statistics" "Statistics" %} of values like temperature can't be adjusted, so the only fix was to delete the whole statistic and lose its history. Now you can delete just a time range. In **Settings** > **Tools** > **Statistics**, select the delete option of a statistic, pick the time range, and the dialog previews the data before you delete anything. Everything outside that range stays.
+一个错误的测量值可能会毁掉 {% term sensor %} 的图表。像温度这类值的 {% term "long-term statistics" "Statistics" %} 无法调整，因此唯一的解决办法是删除整个统计数据并丢失其历史记录。现在您可以只删除一个时间范围。在**设置** > **工具** > **统计**中，选择某个统计数据的删除选项，选定时间范围，对话框会在您删除任何内容之前预览数据。该范围之外的所有内容都会保留。
 
 <img src='/images/blog/2026-11/statistics-delete-range.png' alt='Screenshot of the dialog to delete statistics in a time range for Living room temperature, with a start and end date picker and a graph of the statistics in that range.' class='no-shadow' />
 
-Thanks, [@balloob]!
+感谢 [@balloob]！
 
-### Zoom in on a chart
+### 放大图表
 
-Charts that plot values over time now zoom with a plain drag: drag across the part you want to see, and the chart follows. A slim slider appears underneath to move or resize the range, and scrolling sideways pans along. On the history page, one zoom bar drives every chart at once, so you can line up what happened across several {% term entities %}.
+绘制随时间变化的数值的图表现在支持简单的拖拽缩放：在您想查看的部分上拖动，图表就会随之缩放。图表下方会出现一个细长的滑块，用于移动或调整范围大小，横向滚动则可以平移。在历史记录页面上，一个缩放条可以同时驱动所有图表，因此您可以对照查看多个 {% term entities %} 上发生的事情。
 
-Thanks, [@MindFreeze]!
+感谢 [@MindFreeze]！
 
-### Every action, on the record
+### 每个动作都有记录
 
-**Settings** > **Tools** has a new **Action history** tab. It lists the {% term actions %} that were called in Home Assistant, with the action, its targets, what caused it, and when. You can search the list and pick a time range. Select an action to see its details: the cause, the user, the context ID, and the data it was called with. Copy that data as {% term YAML %} with one button, and when there is a trace, **View trace** opens it.
+**设置** > **工具**新增了**动作历史**标签页。它列出了在 Home Assistant 中调用过的 {% term actions %}，包括动作、其目标、触发原因和时间。您可以搜索列表并选择时间范围。选择一个动作可查看其详情：原因、用户、上下文 ID 以及调用时使用的数据。一键即可将该数据复制为 {% term YAML %}，如果有跟踪记录，**查看跟踪**会将其打开。
 
 <img src='/images/blog/2026-11/action-history.png' alt='Screenshot of the Action history tab in Tools, with the details of a Turn on light action open: its time, its cause, the user Paul, its context ID, and the data it was called with, above a Perform again button.' class='no-shadow' />
 
-The details of an entry in **Activity** got better too. When an {% term automation %} calls {% term scripts %}, each run now links to its own trace. Before, they all opened the same one.
+**活动**中条目的详情也得到了改进。当某个 {% term automation %} 调用 {% term scripts %} 时，每次运行现在都会链接到自己的跟踪。以前，它们都打开同一个跟踪。
 
-Thanks, [@joostlek] and [@Xyolyp]!
+感谢 [@joostlek] 和 [@Xyolyp]！
 
 [@erwindouna]: https://github.com/erwindouna
 [@joostlek]: https://github.com/joostlek
 [@timmo001]: https://github.com/timmo001
 [@Xyolyp]: https://github.com/Xyolyp
 
-## Cameras Matter
+## 摄像头支持 Matter
 
-{% term Matter %} keeps growing up. With Matter 1.5, cameras are part of the standard, and Home Assistant now supports them. And while we were at it, cameras got a voice.
+{% term Matter %} 不断成长。随着 Matter 1.5 的发布，摄像头成为标准的一部分，Home Assistant 现在支持它们。而且顺便，摄像头也获得了语音功能。
 
-### Matter cameras
+### Matter 摄像头
 
-The [Matter](/integrations/matter/) integration now supports Matter 1.5 cameras. A Matter camera shows up as a camera in Home Assistant, with live video and snapshots. The live video is streamed with <abbr title="Web Real-Time Communication">WebRTC</abbr>, directly between your browser and the camera. The camera {% term entity %} mirrors the state of the camera, including whether its privacy mode is on.
+[Matter](/integrations/matter/) 集成现在支持 Matter 1.5 摄像头。Matter 摄像头在 Home Assistant 中显示为摄像头，支持实时视频和快照。实时视频通过 <abbr title="Web Real-Time Communication">WebRTC</abbr> 在您的浏览器和摄像头之间直接传输。摄像头 {% term entity %} 会反映摄像头的状态，包括其隐私模式是否开启。
 
-Matter cameras need a Matter server that is recent enough to support them. Home Assistant only discovers cameras when the connected server does.
+Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有当所连接的服务器支持时，Home Assistant 才会发现摄像头。
 
-Thanks, [@arturpragacz]!
+感谢 [@arturpragacz]！
 
-### Talk back through your cameras
+### 通过摄像头对话
 
-Cameras can talk now, too. A new Labs preview feature, **Two-way audio**, adds a talk button to the live stream, so you can talk to whoever is near your camera or doorbell. Turn it on in {% my labs title="**Settings** > **System** > **Labs**" %}.
+摄像头现在也可以说话了。新的实验室预览功能**双向音频**在实时流中添加了一个对话按钮，这样您就可以与摄像头或门铃附近的人交谈。在 {% my labs title="**Settings** > **System** > **Labs**" %} 中开启它。
 
-The talk button appears for cameras that support two-way audio, and whose {% term integration %} has added support for it. In this release, that is Matter cameras and [Reolink](/integrations/reolink/). A Reolink camera needs to use <abbr title="Real-Time Streaming Protocol">RTSP</abbr>, because <abbr title="Real-Time Messaging Protocol">RTMP</abbr> and <abbr title="Flash Video">FLV</abbr> can't carry audio back to the camera.
+对话按钮会出现在支持双向音频且其 {% term integration %} 已添加相应支持的摄像头上。在本版本中，这包括 Matter 摄像头和 [Reolink](/integrations/reolink/)。Reolink 摄像头需要使用 <abbr title="Real-Time Streaming Protocol">RTSP</abbr>，因为 <abbr title="Real-Time Messaging Protocol">RTMP</abbr> 和 <abbr title="Flash Video">FLV</abbr> 无法将音频传回摄像头。
 
-Browsers only allow microphone access over a secure connection, so for now two-way audio works when you open Home Assistant over <abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr>. We're working on bringing it to the Home Assistant apps over <abbr title="Hypertext Transfer Protocol">HTTP</abbr> as well.
+浏览器只允许通过安全连接访问麦克风，因此目前双向音频仅在通过 <abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr> 打开 Home Assistant 时可用。我们正在努力使其也能通过 <abbr title="Hypertext Transfer Protocol">HTTP</abbr> 在 Home Assistant 应用中使用。
 
-Thanks, [@starkillerOG]! And thanks to [@sdb9696] for the earlier work this builds on.
+感谢 [@starkillerOG]！也感谢 [@sdb9696] 之前奠定的基础工作。
 
 [@sdb9696]: https://github.com/sdb9696
 [@starkillerOG]: https://github.com/starkillerOG
 
-## Store backups and media on local drives
+## 将备份和媒体存储在本地磁盘上
 
-{% term backups "Backups" %} and media take up a lot of space, and the best place for them is often not the drive Home Assistant runs on. Besides network storage, you can now add an internal drive or a USB drive. Go to {% my storage title="**Settings** > **System** > **Storage**" %}, select **Add storage**, and select **Local disk** as the type. Use it for backups, media, or shared files, just like network storage. Home Assistant remembers the disk by its file system identifier, so it keeps working after a restart or when the device name changes, and a repair tells you if the disk is disconnected. The disk needs to be formatted already. For the supported file systems and all the details, refer to the [local disk storage documentation](/common-tasks/os/#local-disk-storage).
+{% term backups "Backups" %} 和媒体会占用大量空间，而它们最合适的存放位置往往不是 Home Assistant 运行所在的磁盘。除了网络存储之外，您现在可以添加内部磁盘或 USB 磁盘。前往 {% my storage title="**Settings** > **System** > **Storage**" %}，选择**添加存储**，然后选择**本地磁盘**作为类型。它可以像网络存储一样用于备份、媒体或共享文件。Home Assistant 通过文件系统标识符记住磁盘，因此在重启或设备名称更改后它仍能继续工作，并且当磁盘断开连接时会有修复提示。磁盘需要已经完成格式化。有关支持的文件系统和所有细节，请参阅[本地磁盘存储文档](/common-tasks/os/#local-disk-storage)。
 
-Backups got a few more improvements. Restoring no longer makes a temporary copy of the whole backup first, which saves free space and time, especially for backups on network storage. The progress bar on the backup page now fills as the backup uploads, and Dropbox, Azure Storage, SFTP Storage, Synology DSM, and Backblaze B2 now report their upload progress too. And the new **Last successful automatic backup size** {% term sensor %} lets you keep an eye on how big your automatic backups are, so you can get notified when they suddenly grow or shrink.
+备份还有几项改进。恢复不再先制作整个备份的临时副本，这节省了可用空间和时间，对于网络存储上的备份尤其如此。备份页面上的进度条现在会随着备份上传而填充，Dropbox、Azure Storage、SFTP Storage、Synology DSM 和 Backblaze B2 现在也会报告其上传进度。新的**上次成功自动备份大小** {% term sensor %} 让您可以留意自动备份的大小，以便在它们突然变大或变小时收到通知。
 
-Thanks, [@MindFreeze], [@agners], [@KapJI], and [@erwindouna]!
+感谢 [@MindFreeze]、[@agners]、[@KapJI] 和 [@erwindouna]！
 
 [@agners]: https://github.com/agners
 [@KapJI]: https://github.com/KapJI
 [@MindFreeze]: https://github.com/MindFreeze
 
-## Reach the far corners with LoRaWAN
+## 用 LoRaWAN 连接偏远角落
 
-<abbr title="Long Range Wide Area Network">LoRaWAN</abbr> is a long-range, low-power wireless protocol, often used for battery-powered sensors in places your Wi-Fi never reaches, like a garden, a shed, or a field. Home Assistant now speaks it. Connect your LoRaWAN network server, [ChirpStack](/integrations/chirpstack/) or [The Things Network](/integrations/thethingsnetwork_lorawan/), and Home Assistant offers the matching device {% term integration %}, like [SenseCAP](/integrations/sensecap_lorawan/), when a supported device shows up.
+<abbr title="Long Range Wide Area Network">LoRaWAN</abbr> 是一种远距离、低功耗的无线协议，常用于 Wi-Fi 无法覆盖之处的电池供电传感器，例如花园、棚屋或田野。Home Assistant 现在支持它。连接您的 LoRaWAN 网络服务器 [ChirpStack](/integrations/chirpstack/) 或 [The Things Network](/integrations/thethingsnetwork_lorawan/)，当出现受支持的设备时，Home Assistant 会提供匹配的设备 {% term integration %}，例如 [SenseCAP](/integrations/sensecap_lorawan/)。
 
-All of it comes together in a new **LoRaWAN** page in **Settings** > **Connectivity**. It shows your connections and how many {% term devices %} each has, and a table of all your devices that you can search and filter by connection. A map shows how your network hangs together: which gateways receive which devices, and which devices no gateway has seen. On the page of a device, you find its radio details, like signal strength, the last time it reported in, and its battery. A device that Home Assistant doesn't support yet still shows up, with a note on what is missing. And when you want to add a new device, Home Assistant takes you straight to the management console of its connection.
+所有这些汇聚在**设置** > **连接**中新增的 **LoRaWAN** 页面。它显示您的连接以及每个连接有多少 {% term devices %}，还有一个可按连接搜索和筛选的所有设备表格。地图显示您的网络是如何连接的：哪些网关接收哪些设备，以及哪些设备没有被任何网关看到。在设备页面上，您可以找到其无线电详情，例如信号强度、上次报告时间和电池电量。Home Assistant 尚不支持的设备也会显示出来，并注明缺少什么。当您想添加新设备时，Home Assistant 会直接带您前往其连接的管理控制台。
 
 <img src='/images/blog/2026-11/lorawan-page.png' alt='Screenshot of the LoRaWAN page, showing 2 connections and 6 devices, with links to the devices and connections, a Show map button, and an Add device button.' class='no-shadow' />
 
 <img src='/images/blog/2026-11/lorawan-network.png' alt='Screenshot of the LoRaWAN network map, with two connections, Home ChirpStack and The Things Network, linked to their gateways and the devices each gateway receives. A dotted line marks a new soil sensor that no gateway has observed.' class='no-shadow' />
 
-Thanks, [@balloob]!
+感谢 [@balloob]！
 
-## Batteryless switches with Zigbee Green Power
+## 使用 Zigbee Green Power 的无电池开关
 
-[Zigbee Home Automation](/integrations/zha/) now supports Zigbee Green Power. Green Power {% term devices %} run without a battery: a wall switch powered by the energy of your press, or a sensor that lives off the light in the room. Friends of Hue switches are the best-known example. Until now, Home Assistant passed them by.
+[Zigbee Home Automation](/integrations/zha/) 现在支持 Zigbee Green Power。Green Power {% term devices %} 无需电池即可运行：由您按压产生的能量供电的墙壁开关，或依靠房间光线供电的传感器。Friends of Hue 开关是最著名的例子。直到现在，Home Assistant 一直忽略它们。
 
-They work differently from other Zigbee devices, and the interface follows along. A Green Power device lists its **Source ID** with its network details, and the options that don't apply to it, like reconfiguring it or managing its clusters, are left out. In the network visualization it shows up without a line to a parent, because a Green Power device doesn't have one.
+它们的工作方式与其他 Zigbee 设备不同，界面也随之调整。Green Power 设备会在其网络详情中列出其**源 ID**，而不适用于它的选项（例如重新配置或管理其集群）则被省略。在网络可视化中，它显示时没有连接到父设备的线，因为 Green Power 设备没有父设备。
 
-Thanks, [@puddly]!
+感谢 [@puddly]！
 
 [@puddly]: https://github.com/puddly
 
-## Integrations
+## 集成
+感谢我们的社区紧跟新的 {% term integrations %} 以及对现有集成的改进！你们都太棒了 🥰
 
-Thanks to our community for keeping pace with the new {% term integrations %} and improvements to existing ones! You're all awesome 🥰
+### 新集成
 
-### New integrations
+欢迎本版本中新增的以下集成：
 
-We welcome the following new integrations in this release:
+- **[A Better Routeplanner]**，由 [@mtandersson] 添加  
+  将您 A Better Routeplanner（ABRP）账户中的车辆引入 Home Assistant。每辆车都会获得电量状态、续航里程、电池温度、里程表和充电状态的传感器。使用您的 ABRP 账户登录。
 
-- **[A Better Routeplanner]**, added by [@mtandersson]  
-  Bring the vehicles in your A Better Routeplanner (ABRP) account into Home Assistant. Each vehicle gets sensors for its state of charge, range, battery temperature, odometer, and charging state. Sign in with your ABRP account.
+- **[aerosmart]**，由 [@kayloehmann] 添加  
+  通过 TCP 网关或串口连接，基于 Modbus 监控 aerosmart 通风和热泵装置。无需厂商应用或云服务。Home Assistant 读取运行数值、滤芯信息和控制器状态。
 
-- **[aerosmart]**, added by [@kayloehmann]  
-  Monitor an aerosmart ventilation and heat-pump installation over Modbus, through a TCP gateway or a serial connection. No vendor app or cloud service is needed. Home Assistant reads operating values, filter information, and controller status.
+- **[Alpha Bidet Infrared]**，由 [@eseverson] 添加  
+  使用已在 Home Assistant 中设置好的红外发射器控制 Alpha Bidet 智能马桶盖。启动或停止清洗、运行烘干，并设置水压、喷嘴位置和温度。红外是单向的，因此该集成无法确认智能马桶盖的状态。
 
-- **[Alpha Bidet Infrared]**, added by [@eseverson]  
-  Control an Alpha Bidet seat with an infrared transmitter already set up in Home Assistant. Start or stop a wash, run the dryer, and set water pressure, nozzle position, and temperatures. Infrared is one-way, so the integration cannot confirm the bidet's state.
+- **[AnyList]**，由 [@BookCatKid] 添加  
+  将您的 [AnyList](https://www.anylist.com/) 购物清单引入 Home Assistant。每个清单都会变成一个待办事项列表。可以从仪表盘或 {% term automation %} 中添加、编辑和勾选项目。AnyList 应用中的更改也会显示在 Home Assistant 中。
 
-- **[AnyList]**, added by [@BookCatKid]  
-  Bring your [AnyList](https://www.anylist.com/) shopping lists into Home Assistant. Each list becomes a to-do list. Add, edit, and check off items from a dashboard or an {% term automation %}. Changes in the AnyList app also appear in Home Assistant.
+- **[BLUETTI Modbus]**，由 [@chpego] 添加  
+  使用内置的 Modbus TCP 接口通过网络连接 [BLUETTI](https://www.bluettipower.com/) 便携电站。无需账户、API 密钥或云连接，因此即使互联网连接中断，读数仍会继续。
 
-- **[BLUETTI Modbus]**, added by [@chpego]  
-  Connect a [BLUETTI](https://www.bluettipower.com/) power station over your network using its built-in Modbus TCP interface. No account, API key, or cloud connection is needed, so readings continue if your internet connection is down.
+- **[Bosch Smart Camera]**，由 [@mosandlt] 添加  
+  连接您的 Bosch SingleKey ID 账户以使用 [Bosch Smart Home](https://www.bosch-smarthome.com/) 摄像头，例如 Eyes Outdoor 和 360° Indoor 摄像头。此首个版本建立账户连接，摄像头本身将在后续版本中推出。
 
-- **[Bosch Smart Camera]**, added by [@mosandlt]  
-  Connect your Bosch SingleKey ID account to use [Bosch Smart Home](https://www.bosch-smarthome.com/) cameras, such as the Eyes Outdoor and the 360° Indoor camera. This first version sets up the account connection, and the cameras themselves follow in a later release.
+- **[ChirpStack]**，由 [@balloobbot] 添加  
+  将您的 [ChirpStack](https://www.chirpstack.io/) LoRaWAN 网络服务器连接到 Home Assistant。选择一个租户及其应用，使受支持的设备可用。
 
-- **[ChirpStack]**, added by [@balloobbot]  
-  Connect your [ChirpStack](https://www.chirpstack.io/) LoRaWAN network server to Home Assistant. Select a tenant and its applications to make supported devices available.
+- **[Debug console]**，由 [@frenck] 添加  
+  在 Home Assistant 中运行 Python 代码，类似于浏览器的开发者控制台。此集成面向需要检查 Home Assistant 和集成内部结构的开发者，不适合日常使用。由于它拥有完全访问权限，请在您的 {% term "`configuration.yaml`" %} 文件中启用它。只有管理员可以使用它，并且 Home Assistant 会先显示警告。
 
-- **[Debug console]**, added by [@frenck]  
-  Run Python code inside Home Assistant, similar to a browser's developer console. This integration is for developers who need to inspect Home Assistant and integration internals, not for everyday use. Because it has full access, enable it in your {% term "`configuration.yaml`" %} file. Only administrators can use it, and Home Assistant shows a warning first.
+- **[ecosmart]**，由 [@Daryn-L] 添加  
+  从 [ecosmart](https://www.ecosmart.co.nz/) 获取每半小时的批发电价，这是一家将现货价格传递给客户的新西兰零售商。利用这些价格将用电转移到更便宜的时段。
 
-- **[ecosmart]**, added by [@Daryn-L]  
-  Get half-hourly wholesale electricity prices from [ecosmart](https://www.ecosmart.co.nz/), a New Zealand retailer that passes spot prices on to customers. Use the prices to shift consumption to cheaper periods.
+- **[ENGIE Belgium]**，由 [@DaanVervacke] 添加，以 🥈 银牌质量发布  
+  追踪您 [ENGIE Belgium](https://www.engie.be) 合同的电价和天然气价格。使用动态电价时，您还可以获得比利时 EPEX 日前批发价格，帮助您选择何时运行电器。
 
-- **[ENGIE Belgium]**, added by [@DaanVervacke], launching at 🥈 silver quality  
-  Track electricity and gas prices for your [ENGIE Belgium](https://www.engie.be) contracts. With a dynamic tariff, you also get Belgian EPEX day-ahead wholesale prices to help you choose when to run appliances.
+- **[Flic]**，由 [@alhia] 和 [@joostlek] 添加  
+  通过蓝牙直接将 Flic 2、Flic Duo 和 Flic Twist 按钮与 Home Assistant 配对，无需账户。每次按下都会显示为一个事件，您可以在 {% term automations %} 中使用。Flic Twist 还会报告其旋转的程度。
 
-- **[Flic]**, added by [@alhia] and [@joostlek]  
-  Pair Flic 2, Flic Duo, and Flic Twist buttons with Home Assistant directly over Bluetooth, without an account. Each push shows up as an event you can use in {% term automations %}. The Flic Twist also reports how far it is turned.
+- **[Foreca]**，由 [@EetuPelkonen] 添加  
+  从 [Foreca](https://business.foreca.com) 获取全球各地的天气预报。对于非商业用途，您可以选择免费的 Foreca Weather API Freemium 密钥或其高级套餐之一。
 
-- **[Foreca]**, added by [@EetuPelkonen]  
-  Get weather forecasts for locations worldwide from [Foreca](https://business.foreca.com). For noncommercial use, you can choose a free Foreca Weather API Freemium key or one of its premium packages.
+- **[Grandstream Home]**，由 [@wtxu-gs] 添加  
+  从 Home Assistant 监控 Grandstream GDS372x 和 GSC356X 门禁系统。Home Assistant 会在您的本地网络上发现它们。
 
-- **[Grandstream Home]**, added by [@wtxu-gs]  
-  Monitor Grandstream GDS372x and GSC356X door access systems from Home Assistant. Home Assistant discovers them on your local network.
+- **[Hase iQ]**，由 [@bbayszczak] 添加  
+  监控带有 iQ 监控功能的 HASE 木柴炉的燃烧阶段、炉膛温度、升温进度和燃烧性能。Home Assistant 通过您的本地网络读取炉子数据，无需厂商应用或云服务。当需要添加木柴时，您可以收到 {% term notification %}。该集成是只读的，因此无法打开或关闭炉子。
 
-- **[Hase iQ]**, added by [@bbayszczak]  
-  Monitor the combustion phase, firebox temperature, heat-up progress, and combustion performance of a HASE wood stove with iQ monitoring. Home Assistant reads the stove over your local network, without the vendor app or a cloud service. You can get a {% term notification %} when it is time to add wood. The integration is read-only, so it cannot turn the stove on or off.
+- **[HAVEN IAQ]**，由 [@krhtzoa] 添加，以 🥈 银牌质量发布  
+  通过本地网络连接 [HAVEN IAQ](https://haveniaq.com/) 房间空气监测器和中央空气监测器。Home Assistant 会发现它们，并提供室内空气质量和气流测量数据。
 
-- **[HAVEN IAQ]**, added by [@krhtzoa], launching at 🥈 silver quality  
-  Connect [HAVEN IAQ](https://haveniaq.com/) Room Air Monitors and Central Air Monitors over your local network. Home Assistant discovers them and provides indoor air quality and airflow measurements.
+- **[Helty Flow Cloud]**，由 [@ebaschiera] 添加  
+  通过 Helty Home 应用管理的较新控制面板，控制 [Helty Flow](https://www.heltyair.com/) 热回收新风机组。该面板通过制造商的云连接，因此该集成使用您的 Helty Home 账户。配备较旧面板的机组继续使用 Helty Flow 集成。
 
-- **[Helty Flow Cloud]**, added by [@ebaschiera]  
-  Control [Helty Flow](https://www.heltyair.com/) heat-recovery ventilation units with the newer control panel, which is managed through the Helty Home app. The panel connects through the manufacturer's cloud, so the integration uses your Helty Home account. Units with the older panel continue to use the Helty Flow integration.
+- **[HP Printer]**，由 [@chemelli74] 添加  
+  通过本地网络监控 [HP](https://www.hp.com/) 打印机，无需云账户。查看其状态、墨水或碳粉余量，以及打印、扫描、复印和传真的页数。在墨盒用尽之前收到通知。
 
-- **[HP Printer]**, added by [@chemelli74]  
-  Monitor an [HP](https://www.hp.com/) printer over your local network without a cloud account. See its status, ink or toner levels, and page counts for printing, scanning, copying, and faxing. Get a notification before a cartridge runs out.
+- **[Hydro-Québec Peak Events]**，由 [@Beat-YT] 添加  
+  追踪魁北克电力公司 [Hydro-Québec](https://www.hydroquebec.com/) 宣布的冬季高峰用电事件（_événements de pointe_）。在事件开始前预热您的家，并在事件期间调低恒温器。该集成使用公开数据，因此无需账户。
 
-- **[Hydro-Québec Peak Events]**, added by [@Beat-YT]  
-  Track winter peak demand events (_événements de pointe_) announced by [Hydro-Québec](https://www.hydroquebec.com/), Québec's electricity utility. Preheat your home before an event and lower the thermostat while it runs. The integration uses public data, so no account is needed.
+- **[KACO RS485]**，由 [@g4bri3lDev] 添加，以 🥈 银牌质量发布  
+  通过 RS485 串行总线读取 [KACO new energy](https://kaco-newenergy.com/) Powador xi 太阳能逆变器。这些逆变器没有网络端口。最多 32 台逆变器可以共享一条总线，其发电量会显示在[能源仪表盘](/docs/energy/)上。
 
-- **[KACO RS485]**, added by [@g4bri3lDev], launching at 🥈 silver quality  
-  Read [KACO new energy](https://kaco-newenergy.com/) Powador xi solar inverters over their RS485 serial bus. These inverters have no network port. Up to 32 inverters can share one bus, and their production appears on the [Energy dashboard](/docs/energy/).
+- **[LibreSync]**，由 [@drsound] 添加  
+  通过本地网络控制基于 Libre Wireless LibreSync 平台构建的音频集线器，例如 Platin Stereo Hub。查看正在播放的内容及其来源，并从仪表盘或 {% term automation %} 调节音量。无需账户或云连接。
 
-- **[LibreSync]**, added by [@drsound]  
-  Control audio hubs built on the Libre Wireless LibreSync platform over your local network, such as the Platin Stereo Hub. See what is playing and from which source, and change the volume from a dashboard or an {% term automation %}. No account or cloud connection is needed.
+- **[LoRaWAN]**，由 [@balloobbot] 添加  
+  将 LoRaWAN 网络服务器集成（如 ChirpStack 和 The Things Network）与受支持的设备集成（如 SenseCAP）连接起来。
 
-- **[LoRaWAN]**, added by [@balloobbot]  
-  Connect LoRaWAN network server integrations, such as ChirpStack and The Things Network, with supported device integrations, such as SenseCAP.
+- **[Marantz RS-232]**，由 [@balloobbot] 添加  
+  通过 RS-232 串行端口控制 [Marantz](https://www.marantz.com/) 接收机，支持 {% term "local control" %} 和状态更新。在电影之夜的 {% term scene %} 中设置输入源和音量，或在睡前将某个区域置于待机状态。该集成支持使用 2007 年 Marantz 协议的接收机，已在 SR7002 上测试。
 
-- **[Marantz RS-232]**, added by [@balloobbot]  
-  Control a [Marantz](https://www.marantz.com/) receiver through its RS-232 serial port, with {% term "local control" %} and state updates. Set the input and volume in a movie-night {% term scene %}, or put a zone in standby at bedtime. The integration supports receivers that use the 2007 Marantz protocol, tested with the SR7002.
+- **[Marketplace]**，由 [@frenck] 添加  
+  查找并安装社区创建的集成、仪表盘卡片、主题和模板，并获取已安装项目的更新。管理员可以在 **设置** > **Marketplace** 下打开它。社区项目未经 Home Assistant 项目测试、审核或支持。安装项目前请阅读相关说明。
 
-- **[Marketplace]**, added by [@frenck]  
-  Find and install community-created integrations, dashboard cards, themes, and templates, and get updates for installed projects. Administrators can open it under **Settings** > **Marketplace**. Community projects are not tested, audited, or supported by the Home Assistant project. Read the notice before installing a project.
+- **[Mijn Farmad Apotheek]**，由 [@DaanVervacke] 添加  
+  使用您的 [Mijn Farmad Apotheek](https://procura.farmad.be/) 账户搜索药店的药品目录并订购药品以供自取。该服务被法兰德斯地区 1,000 多家药店使用。该集成提供两个 {% term actions %}：搜索和订购。
 
-- **[Mijn Farmad Apotheek]**, added by [@DaanVervacke]  
-  Search your pharmacy's catalog and order medication for pickup using your [Mijn Farmad Apotheek](https://procura.farmad.be/) account. The service is used by more than 1,000 pharmacies in Flanders. The integration provides two {% term actions %}: search and order.
+- **[Nature Remo]**，由 [@tnj] 添加  
+  通过 Nature 云连接 [Nature](https://nature.global/) Remo 智能遥控器。每个 Remo 都会报告其所在房间的温度和湿度。Remo E 还会报告从电网输入和输出到电网的电量，用于[能源仪表盘](/docs/energy/)。
 
-- **[Nature Remo]**, added by [@tnj]  
-  Connect [Nature](https://nature.global/) Remo smart remote controllers through the Nature cloud. Each Remo reports the temperature and humidity of its room. A Remo E also reports energy imported from and exported to the grid for the [Energy dashboard](/docs/energy/).
+- **[OKOK Scale]**，由 [@rrooggiieerr] 添加，以 🏆 白金牌质量发布  
+  连接可与 [OKOK·International](https://okokapp.com/) 应用配合使用的蓝牙体重秤。在仪表盘上绘制您的体重曲线，并在 {% term automations %} 中使用每次新的测量数据。该集成不依赖 OKOK 云应用。
 
-- **[OKOK Scale]**, added by [@rrooggiieerr], launching at 🏆 platinum quality  
-  Connect a Bluetooth scale that works with the [OKOK·International](https://okokapp.com/) app. Chart your weight on a dashboard and use each new measurement in {% term automations %}. The integration does not depend on the OKOK cloud app.
+- **[Philips Infrared]**，由 [@javitonino] 添加  
+  使用已在 Home Assistant 中设置好的红外发射器控制 [Philips](https://www.philips.com/) 电视。打开或关闭电视、调节音量以及切换频道。红外是单向的，因此该集成无法确认电视的状态。如果您的电视已连接到网络，[Philips TV](/integrations/philips_js/) 集成可以读取其状态。
 
-- **[Philips Infrared]**, added by [@javitonino]  
-  Control a [Philips](https://www.philips.com/) TV with an infrared emitter already set up in Home Assistant. Turn the TV on or off, change the volume, and switch channels. Infrared is one-way, so the integration cannot confirm the TV's state. If your TV is on your network, the [Philips TV](/integrations/philips_js/) integration can read its state.
+- **[RainbowMiner]**，由 [@El1t3Mult1pl3x0r] 添加  
+  监控 [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner)，这是一个开源的加密货币挖矿程序，可自动在算法、矿池和币种之间切换。Home Assistant 读取其本地 API，因此您可以关注挖矿状态、收益和功耗。
 
-- **[RainbowMiner]**, added by [@El1t3Mult1pl3x0r]  
-  Monitor [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner), an open-source cryptocurrency mining program that switches between algorithms, pools, and coins on its own. Home Assistant reads its local API, so you can follow the mining status, earnings, and power consumption.
+- **[Seafile]**，由 [@erwindouna] 添加  
+  连接您自己的 [Seafile](https://www.seafile.com/) 文件同步和共享服务器。查看您所选资料库的大小、文件数量和最后更改时间，并将您的 {% term backups %} 存储在服务器上。
 
-- **[Seafile]**, added by [@erwindouna]  
-  Connect your own [Seafile](https://www.seafile.com/) file sync and share server. See the size, number of files, and last change of the libraries you pick, and store your {% term backups %} on the server.
+- **[SenseCAP]**，由 [@balloob] 添加  
+  从您的 LoRaWAN 连接中添加受支持的 [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) 传感器。根据型号不同，Home Assistant 提供温度、湿度、照度、二氧化碳、土壤和天气读数，以及电池电量。
 
-- **[SenseCAP]**, added by [@balloob]  
-  Add supported [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) sensors from your LoRaWAN connections. Depending on the model, Home Assistant provides temperature, humidity, illuminance, carbon dioxide, soil, and weather readings, plus battery level.
+- **[SilverCrest Infrared]**，由 [@tr4nt0r] 添加  
+  使用已在 Home Assistant 中设置好的红外发射器控制 SilverCrest 风扇和空调扇。打开或关闭设备并设置其其他功能。红外是单向的，因此该集成无法确认设备的状态。
 
-- **[SilverCrest Infrared]**, added by [@tr4nt0r]  
-  Control SilverCrest fans and air coolers with an infrared emitter already set up in Home Assistant. Turn a device on or off and set its other functions. Infrared is one-way, so the integration cannot confirm the device's state.
+- **[SmartyPlants]**，由 [@bigbimbs] 添加  
+  将 SmartyPlants 植物传感器连接到 Home Assistant。查看土壤湿度、温度、湿度和光照，以及每株植物的健康评分和施肥倒计时。当植物需要浇水时，您可以收到提醒。
 
-- **[SmartyPlants]**, added by [@bigbimbs]  
-  Connect SmartyPlants plant sensors to Home Assistant. See soil moisture, temperature, humidity, and light, along with each plant's health score and fertilizing countdown. You can get a reminder when a plant needs water.
+- **[Solyx Energy Cloud]**，由 [@MartinaeyNL] 添加  
+  监控和控制来自 [Solyx Energy](https://www.solyxenergy.nl) 的 Nymo 设备。Nymo 使用您原本会回馈电网的太阳能为电锅炉加热，因此您的多余电力以热水的形式储存起来。
 
-- **[Solyx Energy Cloud]**, added by [@MartinaeyNL]  
-  Monitor and control a Nymo device from [Solyx Energy](https://www.solyxenergy.nl). The Nymo heats an electric boiler with the solar power you would otherwise feed back to the grid, so your surplus is stored as hot water.
+- **[Spin EV Charger]**，由 [@Dr-Blank] 添加  
+  通过低功耗蓝牙直接连接 [Exicom](https://www.exicom.in/) Spin 电动汽车充电桩，无需云服务或厂商账户。
 
-- **[Spin EV Charger]**, added by [@Dr-Blank]  
-  Connect an [Exicom](https://www.exicom.in/) Spin EV charger directly over Bluetooth Low Energy, without a cloud service or vendor account.
+- **[SteamVR Base Station]**，由 [@g4bri3lDev] 添加，以 🥈 银牌质量发布  
+  通过低功耗蓝牙控制 Valve Index 基站（SteamVR Base Station 2.0）。在不使用 VR 时将其关闭，以停止其电机和激光器。不支持随 HTC Vive 附带的原始基站。
 
-- **[SteamVR Base Station]**, added by [@g4bri3lDev], launching at 🥈 silver quality  
-  Control Valve Index base stations (SteamVR Base Station 2.0) over Bluetooth Low Energy. Turn them on or off to stop their motors and lasers when you are not using VR. The original base stations that came with the HTC Vive are not supported.
+- **[The Things Network]**，由 [@balloobbot] 添加  
+  使用应用 API 密钥将 [The Things Network](https://www.thethingsnetwork.org/) 或自托管的 The Things Stack 服务器连接到 LoRaWAN。设备集成（如 SenseCAP）将传感器读数转换为 {% term entities %}。现有的集成（现名为 The Things Network (Cloud Storage)）仍可用于基于存储的载荷字段的传感器。
 
-- **[The Things Network]**, added by [@balloobbot]  
-  Connect [The Things Network](https://www.thethingsnetwork.org/) or a self-hosted The Things Stack server to LoRaWAN using an application API key. Device integrations, such as SenseCAP, turn sensor readings into {% term entities %}. The existing integration, now named The Things Network (Cloud Storage), remains available for sensors based on stored payload fields.
+- **[Xiaomi Weather]**，由 [@shirok1] 添加  
+  获取中国大陆城市的当前天气以及每日、每小时和每日两次的预报。在地图上选择一个位置以找到对应的城市。无需小米设备、账户或 API 密钥。
 
-- **[Xiaomi Weather]**, added by [@shirok1]  
-  Get current weather and daily, hourly, and twice-daily forecasts for cities in mainland China. Select a location on the map to find the matching city. No Xiaomi device, account, or API key is needed.
-
-- **[Škoda]**, added by [@TomVSB]  
-  Monitor your [Škoda](https://www.skoda-auto.com) vehicle through Škoda Connect. See the mileage, fuel or battery level, charging state, range, and climate control target temperature. The integration is read-only. Create its API key in the MyŠkoda app.
+- **[Škoda]**，由 [@TomVSB] 添加  
+  通过 Škoda Connect 监控您的 [Škoda](https://www.skoda-auto.com) 车辆。查看里程、燃油或电池电量、充电状态、续航里程和空调目标温度。该集成是只读的。请在 MyŠkoda 应用中创建其 API 密钥。
 
 [@balloob]: https://github.com/balloob
 [@alhia]: https://github.com/alhia
@@ -586,56 +583,55 @@ We welcome the following new integrations in this release:
 [Xiaomi Weather]: /integrations/xiaomi_weather
 [Škoda]: /integrations/skoda
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing ones keep getting better too. Here are some of the noteworthy improvements this release:
+本版本不仅添加了新的 {% term integrations %}，现有的集成也在不断改进。以下是本版本中一些值得注意的改进：
 
-- **[ESPHome]** {% term devices %} can now share one of their serial ports over your network, so an {% term integration %} can reach a serial-connected device, like an <abbr title="Audio & video">AV</abbr> receiver or an energy meter, from anywhere in the house. **[Zigbee Home Automation]** can use it for a Zigbee adapter plugged into an ESPHome device, and keeps working when you move that adapter to another ESPHome device. Add the serial proxy component to your ESPHome device, and the port shows up when you set up the integration that needs it. Thanks, [@puddly]!
-- **[Shelly]** added an {% term update "update entity" %} for the BLU TRV, a **Last seen** {% term sensor %} that tells you when a battery-powered device last reported in, a single {% term action %} to set the position and tilt of a {% term cover %} at once, and a sensor for what sent the last command to the device. Thanks, [@bieniu] and [@thecode]!
-- **[Tuya]** supports more {% term devices %} again: heated towel racks (with temperature control, switches, modes, and a countdown sensor), water valves on irrigation controllers, and the switches that were missing on multi-gang wall switches. Thanks, [@rngarcia], [@tritter], [@alainmic], and [@huangjt1]!
-- **[UniFi Protect]** now supports the UniFi Protect Alarm Hub. It is added as its own {% term device %}, with {% term "binary sensor" "binary sensors" %} for tamper, backup battery, and each zone input. A new {% term action %} triggers an alarm webhook, key fobs report their signal quality, and the API-key-only mode gained chimes, doorbell messages, pan and tilt control, and speaker audio. Thanks, [@RaHehl], [@SteveEdson], and [@jzila]!
-- **[Zigbee Home Automation]** gives each group its own {% term device %}, named after the group. You can give a group its own {% term area %}, and its entities are all in one place, just like on any other device. Thanks, [@TheJulianJES]!
-- **[Bosch SHC]** grew a lot this release. The Intrusion Detection System of your controller is now an alarm control panel that you can arm and disarm without a code, each room and each heating circuit gets a {% term climate "climate entity" %}, and Light Control micromodule dimmers show up as {% term lights %}. On top of that, there is a self-test button for smoke detectors, sensors for the Room Thermostat II, notification switches for the Camera 360 and Camera Eyes, and a long list of settings you can now change from Home Assistant, such as motion, smoke, and vibration sensitivity, the thermostat display, the state after a power outage, the temperature offset, and the LED brightness. Thanks, [@mosandlt]!
-- **[HomematicIP Cloud]** added an identify button that makes a {% term device %} signal where it is, a heating output {% term "binary sensor" %} for wall thermostats, the water supply stop valve with its water alarm sensor, distance and height sensors for the ELV-SH-DUSI, and the motion and illuminance entities of the HmIP-SMO230. An access authorization with a PIN can now be used with the **Pull latch** {% term action %}. Thanks, [@lackas]!
-- **[Teslemetry]** builds on the local Powerwall support from last release: grid and site {% term "binary sensor" "binary sensors" %}, solar string sensors, and battery dispatch {% term actions %} now come straight from your Powerwall over your own network. Vehicles gained Bluetooth binary sensors and buttons to keep the accessory power on, and Wall Connectors report the energy they delivered today. Thanks, [@Bre77]!
-- **[Amazon Alexa]** can show a camera's live view on an Echo Show, for cameras that support <abbr title="Web Real-Time Communication">WebRTC</abbr>, either directly or through [go2rtc](/integrations/go2rtc/). Thanks, [@nolimit-labs]!
-- **[Alexa Devices]** now supports the Amazon Echo Glow, including brightness, color, and light modes like **Campfire** and **Disco** as effects. Notifications can carry a title, and air quality monitors gained a switch for their LED. Thanks, [@jamesonuk] and [@chemelli74]!
-- **[Midea]** keeps growing: washing machines and dryers with their controls and a progress sensor, refrigerator door {% term "binary sensor" "binary sensors" %}, the water heater entities that were still missing, a power switch for air purifiers, and a prompt tone switch for dehumidifiers. Thanks, [@rokam], [@jebentancour], [@devPalacio], and [@vrpolice]!
-- **[MQTT]** {% term devices %} can have child devices, so a device with several parts shows each part separately. The MQTT entity editor also gained a picker for the unit of measurement. Thanks, [@jbouwh]!
-- **[Lutron Caseta]** creates an {% term "event entity" %} for every keypad and Pico remote button, so a physical button press can start an {% term automation %} directly. Lutron Athena processors are now supported as well. Thanks, [@davidrecordon] and [@ImperatorRuscal]!
-- **[LIFX]** Ceiling and Mirror lights now expose their two components separately, so you can light a room softly with only the uplight of a Ceiling or the backlight of a Mirror, and switch on the other one when you need more light. The Color Sweep effect was added too. Thanks, [@Djelibeybi]!
-- **[Nanoleaf]** panels with touch support report single taps, double taps, and swipes as an {% term "event entity" %}. On the Nanoleaf 4D, the screen mirroring modes are available as light effects. Thanks, [@SeoFood] and [@loebi-ch]!
-- **[WLED]** added a switch for the AudioReactive usermod, a button that jumps to the next entry of a playlist, and temperature and humidity sensors for devices with the matching usermods. Thanks, [@frenck]!
-- **[SwitchBot Bluetooth]** added the Circulator Fan Pro, key state sensors for the Climate Panel, a button to sync the date and time of the Meter Pro, and a button that puts a random image on the Art Frame. Thanks, [@Onero-testdev], [@skirmess], and [@italo-lombardi]!
-- **[Renault]** now supports two-factor authentication. If your My Renault account has it turned on, Home Assistant asks for the verification code that was sent to your email. Entities are also set up per vehicle, so a vehicle you add to your account later shows up on its own. Thanks, [@epenet]!
-- **[Apple iCloud]** added more sensors and {% term "binary sensor" "binary sensors" %} for each of your devices, and a **Play sound** button that rings a misplaced device, even when it is set to silent or Do Not Disturb. Thanks, [@timlaing] and [@TeroPihlaja]!
-- **[LaMetric]** can be set up by pressing the button on top of the device, so you don't need a LaMetric account for it at all. The screensaver can be switched on and off, and scheduled with start and end time entities. Notifications can play an MP3 from a URL or from your media, and a built-in sound can now be repeated, or kept playing until the notification is dismissed. Thanks, [@frenck] and [@ElYoM]!
-- **[Rituals Perfume Genie]** gained a firmware {% term update "update entity" %}, a switch for the standby LED so the diffuser doesn't light up your bedroom at night, a {% term "binary sensor" %} that tells you whether a cartridge is inserted, and a fill level in percent. Thanks, [@frenck]!
-- **[Ecovacs]** robots gained a button to wash the mop, a number to set after how many minutes of cleaning the station washes it, a switch and a frequency select for emptying the dust bin, an efficiency mode select, and more lifespan sensors. Lawn mowers can now be stopped. Thanks, [@erwindouna]!
-- **[Tractive]** has been reworked to make it more reliable and to fix most known issues. It also adds a pet weight sensor. Thanks, [@bieniu]!
-- **[Zonneplan]** brings your home battery into Home Assistant, with its state of charge, power, battery and inverter state, what it earned today and in total, and a select to change its control mode. EV charge points gained binary sensors. Thanks, [@erwindouna]!
-- **[MELCloud Home]** keeps a connection open to the service, so changes reach Home Assistant as they happen, instead of waiting for the next {% term polling "poll" %}. It also added the outdoor temperature of air-to-air units, the frost protection status, and binary sensors for the protections that are active. Thanks, [@erwindouna]!
-- **[Portainer]** shows the running Portainer version next to the latest release as an {% term update "update entity" %}, with a link to its release notes. Container image updates now show their download progress while they install, and new buttons prune the build cache and unused networks. Thanks, [@erwindouna]!
-- **[NeoPool]** can connect to your pool controller over a direct serial connection, next to Modbus over the network. It added selects, a temperature setpoint for intelligent mode, and a sensor for the filtration time remaining. Thanks, [@svasek]!
-- **[Sofar]** inverters can be read over a direct RS485 serial connection as well as Modbus TCP, and gained battery cut-off state of charge sensors and a fault {% term "event entity" %}. And when Home Assistant restarts at night, while a solar inverter has switched itself off, the integration now still loads as long as the Modbus TCP bridge or serial port is reachable. Its entities fill in once the inverter answers again. Thanks, [@darkrain-nl]!
-- **[Rain Bird]** added a next run sensor for each program, a button to sync the controller's clock, and the zones with their run times in the description of each calendar event. Thanks, [@pavandave] and [@airdrummingfool]!
-- **[System Bridge]** added sensors for the load average, the network download and upload rates, the disk read and write rates, and the battery state and AC power of the machine it runs on. Thanks, [@timmo001]!
-- **[Discord]** channels, users, and direct messages can be added as notification targets from the UI. Each one becomes its own notify {% term entity %}, so you no longer need the channel ID every time you send a message. Thanks, [@joostlek]!
-- **[SmartThings]** washers and dryers report their progress, and TVs gained a picture mode select, plus sound mode support on their media player. Thanks, [@xthree] and [@zivgin]!
-- **[Velbus]** creates an {% term "event entity" %} for every physical button, which records whether it was a short or a long press. Thanks, [@fredericdepuydt]!
-- **[Satel Integra]** added system status sensors, so you can keep an eye on the health of your alarm panel. You can see when the panel is in service mode or reports a problem, including power supply and battery faults. Thanks, [@Tommatheussen]!
-- **[Victron GX]** devices can install firmware updates from Home Assistant, and **[my-PV]** added an {% term update "update entity" %} and a {% term climate "climate entity" %}. Thanks, [@tomer-w] and [@rrooggiieerr]!
-- **[Google Gemini]** {% term TTS "text-to-speech" %} now runs on Gemini 3.8 Flash by default, with a style option to steer how a message is spoken, the voices from the voice library, and more supported languages. **[OpenAI]** added support for GPT-6.1 Terra. Thanks, [@nikosavola] and [@Shulyaka]!
+- **[ESPHome]** {% term devices %} 现在可以通过网络共享其串口之一，因此 {% term integration %} 可以从家中的任何位置访问串口连接的设备，例如 <abbr title="Audio & video">AV</abbr> 接收机或电表。**[Zigbee Home Automation]** 可以将其用于插在 ESPHome 设备上的 Zigbee 适配器，并且当您将该适配器移到另一台 ESPHome 设备时仍能继续工作。将串口代理组件添加到您的 ESPHome 设备，当您设置需要它的集成时，该端口就会出现。感谢 [@puddly]！
+- **[Shelly]** 为 BLU TRV 添加了 {% term update "update entity" %}，添加了一个 **Last seen** {% term sensor %} 用于告知电池供电设备上次上报的时间，添加了一个可同时设置 {% term cover %} 位置和倾斜角度的 {% term action %}，还添加了一个传感器用于显示是什么向设备发送了最后一条命令。感谢 [@bieniu] 和 [@thecode]！
+- **[Tuya]** 再次支持更多 {% term devices %}：电热毛巾架（带温度控制、开关、模式和倒计时传感器）、灌溉控制器上的水阀，以及多联墙壁开关上原本缺失的开关。感谢 [@rngarcia]、[@tritter]、[@alainmic] 和 [@huangjt1]！
+- **[UniFi Protect]** 现在支持 UniFi Protect Alarm Hub。它作为独立的 {% term device %} 添加，带有用于防拆、备用电池和每个区域输入的 {% term "binary sensor" "binary sensors" %}。新的 {% term action %} 会触发警报 webhook，钥匙扣会报告其信号质量，而仅限 API 密钥的模式则新增了门铃音、门铃留言、云台控制和扬声器音频。感谢 [@RaHehl]、[@SteveEdson] 和 [@jzila]！
+- **[Zigbee Home Automation]** 为每个分组提供其自己的 {% term device %}，以该分组命名。您可以为分组设置自己的 {% term area %}，其实体都集中在一处，就像任何其他设备一样。感谢 [@TheJulianJES]！
+- **[Bosch SHC]** 在本版本中有了很大扩展。控制器的入侵检测系统现在是一个无需密码即可布防和撤防的警报控制面板，每个房间和每个加热回路都会获得一个 {% term climate "climate entity" %}，Light Control 微模块调光器会显示为 {% term lights %}。除此之外，还有烟雾探测器的自检按钮、Room Thermostat II 的传感器、Camera 360 和 Camera Eyes 的通知开关，以及一长串现在可以从 Home Assistant 更改的设置，例如移动、烟雾和振动灵敏度、恒温器显示屏、断电后的状态、温度偏移和 LED 亮度。感谢 [@mosandlt]！
+- **[HomematicIP Cloud]** 添加了一个识别按钮，可以让 {% term device %} 发出信号表明其所在位置，为墙壁恒温器添加了加热输出 {% term "binary sensor" %}，添加了带水浸报警传感器的供水截止阀，添加了 ELV-SH-DUSI 的距离和高度传感器，以及 HmIP-SMO230 的移动和照度实体。带 PIN 码的访问授权现在可以与 **Pull latch** {% term action %} 一起使用。感谢 [@lackas]！
+- **[Teslemetry]** 在上一版本的本地 Powerwall 支持基础上继续发展：电网和站点 {% term "binary sensor" "binary sensors" %}、太阳能组串传感器以及电池调度 {% term actions %} 现在直接通过您自己的网络从 Powerwall 获取。车辆新增了蓝牙二进制传感器和保持附件电源开启的按钮，Wall Connector 会报告其今日输送的电量。感谢 [@Bre77]！
+- **[Amazon Alexa]** 可以在 Echo Show 上显示摄像头的实时画面，适用于支持 <abbr title="Web Real-Time Communication">WebRTC</abbr> 的摄像头，可以直接显示或通过 [go2rtc](/integrations/go2rtc/) 显示。感谢 [@nolimit-labs]！
+- **[Alexa Devices]** 现在支持 Amazon Echo Glow，包括亮度、颜色以及 **Campfire** 和 **Disco** 等作为效果的光效模式。通知可以携带标题，空气质量监测器也新增了其 LED 的开关。感谢 [@jamesonuk] 和 [@chemelli74]！
+- **[Midea]** 持续扩展：新增了带控制功能和进度传感器的洗衣机和烘干机、冰箱门 {% term "binary sensor" "binary sensors" %}、之前仍缺失的热水器实体、空气净化器的电源开关，以及除湿机的提示音开关。感谢 [@rokam]、[@jebentancour]、[@devPalacio] 和 [@vrpolice]！
+- **[MQTT]** {% term devices %} 可以拥有子设备，因此由多个部分组成的设备会分别显示每个部分。MQTT 实体编辑器还新增了测量单位选择器。感谢 [@jbouwh]！
+- **[Lutron Caseta]** 为每个键盘和 Pico 遥控器按钮创建一个 {% term "event entity" %}，因此按下物理按钮可以直接启动 {% term automation %}。现在还支持 Lutron Athena 处理器。感谢 [@davidrecordon] 和 [@ImperatorRuscal]！
+- **[LIFX]** Ceiling 和 Mirror 灯现在分别暴露其两个组件，因此您可以仅使用 Ceiling 的上射灯或 Mirror 的背光灯柔和地照亮房间，并在需要更多光线时打开另一个。还添加了 Color Sweep 效果。感谢 [@Djelibeybi]！
+- **[Nanoleaf]** 支持触摸的面板会将单击、双击和滑动报告为 {% term "event entity" %}。在 Nanoleaf 4D 上，屏幕镜像模式可作为灯光效果使用。感谢 [@SeoFood] 和 [@loebi-ch]！
+- **[WLED]** 添加了 AudioReactive usermod 的开关、一个跳转到播放列表下一项的按钮，以及适用于带有相应 usermod 设备的温度和湿度传感器。感谢 [@frenck]！
+- **[SwitchBot Bluetooth]** 添加了 Circulator Fan Pro、Climate Panel 的钥匙状态传感器、同步 Meter Pro 日期和时间的按钮，以及一个在 Art Frame 上显示随机图片的按钮。感谢 [@Onero-testdev]、[@skirmess] 和 [@italo-lombardi]！
+- **[Renault]** 现在支持双因素认证。如果您的 My Renault 账户启用了该功能，Home Assistant 会要求输入发送到您电子邮箱的验证码。实体现在也按车辆设置，因此您稍后添加到账户的车辆会自行显示。感谢 [@epenet]！
+- **[Apple iCloud]** 为您的每台设备添加了更多传感器和 {% term "binary sensor" "binary sensors" %}，以及一个 **Play sound** 按钮，可以让放错位置的设备发出响声，即使它被设置为静音或勿扰模式。感谢 [@timlaing] 和 [@TeroPihlaja]！
+- **[LaMetric]** 现在可以通过按下设备顶部的按钮进行设置，因此您完全不需要 LaMetric 账户。屏幕保护程序可以打开和关闭，并可通过开始和结束时间实体进行计划。通知可以播放来自 URL 或您媒体的 MP3，内置声音现在可以重复播放，或持续播放直到通知被关闭。感谢 [@frenck] 和 [@ElYoM]！
+- **[Rituals Perfume Genie]** 新增了固件 {% term update "update entity" %}、一个用于待机 LED 的开关（这样香薰机就不会在夜间照亮您的卧室）、一个告知您是否插入了香氛胶囊的 {% term "binary sensor" %}，以及以百分比表示的填充量。感谢 [@frenck]！
+- **[Ecovacs]** 扫地机器人新增了清洗拖布的按钮、一个用于设置清洁多少分钟后基站清洗拖布的数字实体、一个用于清空尘盒的开关和频率选择器、一个高效模式选择器，以及更多寿命传感器。割草机现在也可以停止了。感谢 [@erwindouna]！
+- **[Tractive]** 经过重构，更加可靠并修复了大多数已知问题。它还添加了宠物体重传感器。感谢 [@bieniu]！
+- **[Zonneplan]** 将您的家用电池引入 Home Assistant，包括其电量状态、功率、电池和逆变器状态、今日和累计收益，以及一个用于更改其控制模式的选择器。电动汽车充电桩新增了二进制传感器。感谢 [@erwindouna]！
+- **[MELCloud Home]** 保持与服务器的连接开放，因此更改会实时到达 Home Assistant，而无需等待下一次 {% term polling "poll" %}。它还添加了空气源机组的室外温度、防冻保护状态，以及显示当前生效保护措施的二进制传感器。感谢 [@erwindouna]！
+- **[Portainer]** 将正在运行的 Portainer 版本与最新版本一起显示为 {% term update "update entity" %}，并带有指向其发布说明的链接。容器镜像更新现在会在安装时显示其下载进度，并且新增了清理构建缓存和未使用网络的按钮。感谢 [@erwindouna]！
+- **[NeoPool]** 除了通过网络使用 Modbus 之外，现在还可以通过直接串口连接连接到您的泳池控制器。它添加了选择器、智能模式的温度设定点，以及剩余过滤时间传感器。感谢 [@svasek]！
+- **[Sofar]** 逆变器现在可以通过直接 RS485 串口连接以及 Modbus TCP 读取，并新增了电池截止电量传感器和故障 {% term "event entity" %}。而且当 Home Assistant 在夜间重启时，即使太阳能逆变器已自行关闭，只要 Modbus TCP 网桥或串口可达，该集成仍会加载。其实体会在逆变器再次响应后填充数据。感谢 [@darkrain-nl]！
+- **[Rain Bird]** 为每个程序添加了下次运行传感器、一个同步控制器时钟的按钮，以及在每个日历事件的描述中显示区域及其运行时间。感谢 [@pavandave] 和 [@airdrummingfool]！
+- **[System Bridge]** 添加了其运行机器的负载平均值、网络下载和上传速率、磁盘读取和写入速率，以及电池状态和交流电源的传感器。感谢 [@timmo001]！
+- **[Discord]** 频道、用户和私信可以从 UI 中添加为通知目标。每个都会成为其自己的 notify {% term entity %}，因此您不再需要在每次发送消息时提供频道 ID。感谢 [@joostlek]！
+- **[SmartThings]** 洗衣机和烘干机会报告其进度，电视新增了画面模式选择器，并在其媒体播放器上支持声音模式。感谢 [@xthree] 和 [@zivgin]！
+- **[Velbus]** 为每个物理按钮创建一个 {% term "event entity" %}，记录它是短按还是长按。感谢 [@fredericdepuydt]！
+- **[Satel Integra]** 添加了系统状态传感器，因此您可以关注警报面板的健康状况。您可以看到面板何时处于维护模式或报告问题，包括电源和电池故障。感谢 [@Tommatheussen]！
+- **[Victron GX]** 设备可以从 Home Assistant 安装固件更新，**[my-PV]** 添加了一个 {% term update "update entity" %} 和一个 {% term climate "climate entity" %}。感谢 [@tomer-w] 和 [@rrooggiieerr]！
+- **[Google Gemini]** {% term TTS "text-to-speech" %} 现在默认运行在 Gemini 3.8 Flash 上，带有用于控制消息朗读方式的风格选项、来自语音库的语音，以及更多受支持的语言。**[OpenAI]** 添加了对 GPT-6.1 Terra 的支持。感谢 [@nikosavola] 和 [@Shulyaka]！
+#### 红外与射频持续增长
 
-#### Infrared and radio frequency keep growing
+- **[Shelly]** 新增了红外 {% term platform %}。
+- **[Radio Frequency]** 可以从受支持的接收器接收信号。
+- **[LG Infrared]** 和 **[Gree Infrared]** {% term climate "climate entities" %} 现在可以打开和关闭。**[Gree Infrared]** 还新增了一个开关。
+- **[LED Infrared]** 支持通用的 21 键遥控器。
+- **[Alpha Bidet Infrared]** 新增了水温和座温控制。
 
-- **[Shelly]** adds an infrared {% term platform %}.
-- **[Radio Frequency]** can receive signals from supported receivers.
-- **[LG Infrared]** and **[Gree Infrared]** {% term climate "climate entities" %} can now be turned on and off. **[Gree Infrared]** also adds a switch.
-- **[LED Infrared]** supports a generic 21-key remote.
-- **[Alpha Bidet Infrared]** adds controls for water and seat temperature.
-
-Thanks to [@bieniu], [@abmantis], [@Dr-Blank], [@tr4nt0r], and [@eseverson] for these improvements.
+感谢 [@bieniu]、[@abmantis]、[@Dr-Blank]、[@tr4nt0r] 和 [@eseverson] 做出的这些改进。
 
 [@airdrummingfool]: https://github.com/airdrummingfool
 [@alainmic]: https://github.com/alainmic
@@ -719,58 +715,58 @@ Thanks to [@bieniu], [@abmantis], [@Dr-Blank], [@tr4nt0r], and [@eseverson] for 
 [Zigbee Home Automation]: /integrations/zha
 [Zonneplan]: /integrations/zonneplan
 
-### Integration quality scale achievements
+### 集成质量评级成就
 
-One thing we are incredibly proud of in Home Assistant is our [integration quality scale]. This scale helps us and our contributors to ensure integrations are of high quality, maintainable, and provide the best possible user experience.
+Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]。这一评级帮助我们的贡献者确保集成具有高质量、可维护，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved their quality scale:
+在本次发布中，我们庆祝多个 {% term integrations %} 提升了其质量评级：
 
-- **19 integrations reached platinum** 🏆
-  - [1-Wire], thanks to [@epenet]
-  - [Axle Energy], thanks to [@Herbertmt978]
-  - [Chef iQ], thanks to [@Invader444]
-  - [Gatus], thanks to [@TN-1]
-  - [Gree Infrared], thanks to [@Dr-Blank]
-  - [LaMetric], thanks to [@frenck]
-  - [LG Infrared], thanks to [@Dr-Blank]
-  - [LIFX], thanks to [@Djelibeybi]
-  - [Midea], thanks to [@chemelli74]
-  - [Minecraft Server], thanks to [@elmurato]
-  - [PVOutput], thanks to [@frenck]
-  - [Qube heat pump], thanks to [@MattieGit]
-  - [Radio Browser], thanks to [@frenck]
-  - [Renault], thanks to [@epenet]
-  - [ScorpionTrack], thanks to [@Herbertmt978]
-  - [SMHI], thanks to [@gjohansson-ST]
-  - [SMTP], thanks to [@tr4nt0r]
-  - [Vistapool], thanks to [@fdebrus]
-  - [WattWächter Plus], thanks to [@smartcircuits]
+- **19 个集成达到铂金级** 🏆
+  - [1-Wire]，感谢 [@epenet]
+  - [Axle Energy]，感谢 [@Herbertmt978]
+  - [Chef iQ]，感谢 [@Invader444]
+  - [Gatus]，感谢 [@TN-1]
+  - [Gree Infrared]，感谢 [@Dr-Blank]
+  - [LaMetric]，感谢 [@frenck]
+  - [LG Infrared]，感谢 [@Dr-Blank]
+  - [LIFX]，感谢 [@Djelibeybi]
+  - [Midea]，感谢 [@chemelli74]
+  - [Minecraft Server]，感谢 [@elmurato]
+  - [PVOutput]，感谢 [@frenck]
+  - [Qube heat pump]，感谢 [@MattieGit]
+  - [Radio Browser]，感谢 [@frenck]
+  - [Renault]，感谢 [@epenet]
+  - [ScorpionTrack]，感谢 [@Herbertmt978]
+  - [SMHI]，感谢 [@gjohansson-ST]
+  - [SMTP]，感谢 [@tr4nt0r]
+  - [Vistapool]，感谢 [@fdebrus]
+  - [WattWächter Plus]，感谢 [@smartcircuits]
 
-- **3 integrations reached gold** 🥇
-  - [Airly], thanks to [@bieniu]
-  - [Imou], thanks to [@Imou-OpenPlatform]
-  - [Qingping], thanks to [@tengfeili-qingping]
+- **3 个集成达到金级** 🥇
+  - [Airly]，感谢 [@bieniu]
+  - [Imou]，感谢 [@Imou-OpenPlatform]
+  - [Qingping]，感谢 [@tengfeili-qingping]
 
-- **6 integrations reached silver** 🥈
-  - [DNS IP], thanks to [@gjohansson-ST]
-  - [Eurotronic Comet Blue], thanks to [@rikroe]
-  - [my-PV], thanks to [@rrooggiieerr]
-  - [Rejseplanen], thanks to [@Jawar19]
-  - [Threema], thanks to [@LukasQ]
-  - [Tractive], thanks to [@bieniu]
+- **6 个集成达到银级** 🥈
+  - [DNS IP]，感谢 [@gjohansson-ST]
+  - [Eurotronic Comet Blue]，感谢 [@rikroe]
+  - [my-PV]，感谢 [@rrooggiieerr]
+  - [Rejseplanen]，感谢 [@Jawar19]
+  - [Threema]，感谢 [@LukasQ]
+  - [Tractive]，感谢 [@bieniu]
 
-- **7 integrations reached bronze** 🥉
-  - [Bluesound], thanks to [@LouisChrist]
-  - [Holiday], thanks to [@gjohansson-ST]
-  - [LOQED Touch Smart Lock], thanks to [@mikewoudenberg]
-  - [Nettigo Air Monitor], thanks to [@bieniu]
-  - [Sony Bravia TV], thanks to [@bieniu]
-  - [Trafikverket Camera], thanks to [@gjohansson-ST]
-  - [Trafikverket Weather Station], thanks to [@gjohansson-ST]
+- **7 个集成达到铜级** 🥉
+  - [Bluesound]，感谢 [@LouisChrist]
+  - [Holiday]，感谢 [@gjohansson-ST]
+  - [LOQED Touch Smart Lock]，感谢 [@mikewoudenberg]
+  - [Nettigo Air Monitor]，感谢 [@bieniu]
+  - [Sony Bravia TV]，感谢 [@bieniu]
+  - [Trafikverket Camera]，感谢 [@gjohansson-ST]
+  - [Trafikverket Weather Station]，感谢 [@gjohansson-ST]
 
-This is a huge achievement for these integrations and their maintainers. The effort and dedication required to reach these quality levels is significant, as it involves extensive testing, documentation, error handling, and often complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要付出大量的努力和奉献，因为它涉及大量的测试、文档编写、错误处理，并且往往需要对集成的部分内容进行彻底重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: /docs/quality_scale/
 [@bieniu]: https://github.com/bieniu
@@ -827,17 +823,17 @@ A big thank you to all the contributors involved! 👏
 [Vistapool]: /integrations/vistapool
 [WattWächter Plus]: /integrations/wattwaechter
 
-### Now available to set up from the UI
+### 现在可以通过用户界面设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant user interface, some were only available through {% term YAML %} configuration. We keep moving more integrations to the UI, making them more accessible for everyone to set up and use.
+虽然大多数 {% term integrations %} 可以直接在 Home Assistant 用户界面中设置，但有些此前只能通过 {% term YAML %} 配置。我们正在持续将更多集成迁移到用户界面，让每个人都能更方便地设置和使用。
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant 用户界面进行设置：
 
-- **[Bitcoin]**, done by [@Nihvel]
-- **[Folder]**, done by [@gjohansson-ST]
-- **[Keyboard Remote]**, done by [@lanrat]
-- **[OpenWrt (ubus)]**, done by [@apoorva-01]
-- **[Sky Hub]**, done by [@jackstevenson]
+- **[Bitcoin]**，由 [@Nihvel] 完成
+- **[Folder]**，由 [@gjohansson-ST] 完成
+- **[Keyboard Remote]**，由 [@lanrat] 完成
+- **[OpenWrt (ubus)]**，由 [@apoorva-01] 完成
+- **[Sky Hub]**，由 [@jackstevenson] 完成
 
 [@apoorva-01]: https://github.com/apoorva-01
 [@jackstevenson]: https://github.com/jackstevenson
@@ -849,42 +845,42 @@ The following integrations are now available via the Home Assistant UI:
 [OpenWrt (ubus)]: /integrations/ubus
 [Sky Hub]: /integrations/sky_hub
 
-### Farewell to the following
+### 告别以下集成
 
-Time for a little cleaning. The following {% term "integration" "integrations" %} are no longer available as of this release:
+是时候做一点清理了。自本版本起，以下 {% term "integration" "integrations" %} 不再可用：
 
-- **Flipr** has been removed because the company behind it was liquidated. A minimal version of the integration remains to show configuration alerts. You can remove the integration from your setup.
+- **Flipr** 已被移除，因为其背后的公司已被清算。该集成保留了一个最小版本，用于显示配置警报。你可以从你的安装中移除该集成。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is even more packed into this release. Here are some of the other changes worth a mention:
+本版本还包含更多内容。以下是一些值得一提的其他变更：
 
-- **Keep an eye on radon.** Radon now has its own {% term triggers %} and {% term condition %}, so you can, for example, turn on a basement fan when [radon levels rise](/triggers/air_quality.radon_crossed_threshold/), or [check the radon level](/conditions/air_quality.is_radon_value/) before running an {% term automation %}. Thanks, [@abmantis]!
-- **Act after an update.** A new {% term trigger %} starts an {% term automation %} once Home Assistant has started after an update, and tells you which version you updated from and to. It doesn't fire on a normal restart. Thanks, [@frenck]!
-- **Expose many entities at once.** Select the {% term entities %} you want in the table under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}, then choose **Expose to voice assistant**, or **Stop exposing to voice assistant**, from the selection menu. Looking each one up separately in the expose dialog is no longer needed. Thanks, [@jpbede]!
-- **Switch to YAML with the keyboard.** Press Ctrl + Shift + Y, or Cmd + Shift + Y on a Mac, to move between the visual editor and the {% term YAML %} editor. It works in the automation, script, and scene editors, in card and dashboard editors, and in **Settings** > **Tools** > **Actions**. You can find it in the keyboard shortcuts dialog, under **Other**. Thanks, [@Jump-333]!
-- **Drag picture elements into place.** In the Picture elements card editor, select an element in the preview and drag it where you want it, instead of working out its coordinates. Thanks, [@RaHehl]!
-- **Combine calendars into one.** Create a calendar group with the [Group] integration, and it shows the events of all its member [calendars][Calendar] together. Thanks, [@elupus]!
-- **See what is coming up.** Selecting a calendar {% term entity %} now lists its upcoming events, instead of only the one in progress. Thanks, [@elupus]!
-- **Let your AI assistant read the system log.** AI assistants that use the Home Assistant [LLM] API can now read your [System Log], so they can help you track down problems. Thanks, [@allenporter]!
-- **Water heaters and media players in Template.** The [Template] integration can now create water heater and media player entities. Template {% term covers %} can also report and set their speed. Thanks, [@lboue], [@Petro31], and [@Bascht74]!
-- **Use trigger variables in template entities.** Trigger-based template entities can now use the variables of their {% term trigger %}. Thanks, [@Petro31]!
-- **Fire on anything but one state.** In the [state trigger](/triggers/state/), **From** and **To** gained an **Is not** option, so an {% term automation %} can start when an {% term entity %} changes to any state except the one you pick. Thanks, [@Skaronator]!
-- **Clear out several rows at once.** The tables for tags, labels, dashboards, and blueprints gained a selection mode: tick the rows you no longer need and delete them in one go. The Marketplace has it too, for uninstalling. Thanks, [@DaanVervacke]!
-- **Easier to use without a mouse.** Data tables can now be operated with the keyboard and read by a screen reader, icon-only badges and tile icons have accessible names, and the thermostat card is labeled for screen readers. Thanks, [@wendevlin], [@timmo001], and [@karwosts]!
-- **Choose which clients may connect over HTTPS.** The [HTTP](/integrations/http/) integration lets you pick a <abbr title="Transport Layer Security">TLS</abbr> profile. **Intermediate v6** is the new default and works with almost every browser, app, and device, while **Modern v6** accepts TLS 1.3 only. If your installation still uses an older profile, a repair offers the current one. Thanks, [@Markus98]!
-- **More on your Energy dashboard.** You can add your home's total consumption to the [Energy dashboard](/docs/energy/), and the legends of the power and device graphs now show the current value of each source. Thanks, [@Jump-333]!
-- **Follow your Thread and Matter networks.** Thread network information moved to a page of its own, and the Matter network map now also shows the {% term devices %} that reach Home Assistant through a bridge. Thanks, [@ovflowd] and [@mib1185]!
+- **关注氡气。** 氡气现在拥有自己的 {% term triggers %} 和 {% term condition %}，因此你可以例如在[氡气水平上升](/triggers/air_quality.radon_crossed_threshold/)时打开地下室风扇，或在运行 {% term automation %} 之前[检查氡气水平](/conditions/air_quality.is_radon_value/)。感谢 [@abmantis]！
+- **更新后执行操作。** 新的 {% term trigger %} 会在 Home Assistant 更新后启动时触发 {% term automation %}，并告知你从哪个版本更新到了哪个版本。它在正常重启时不会触发。感谢 [@frenck]！
+- **一次性公开多个实体。** 在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下的表格中选择你想要的 {% term entities %}，然后从选择菜单中选择**公开给语音助手**或**停止公开给语音助手**。不再需要在公开对话框中逐个查找。感谢 [@jpbede]！
+- **用键盘切换到 YAML。** 按 Ctrl + Shift + Y（Mac 上为 Cmd + Shift + Y），即可在可视化编辑器和 {% term YAML %} 编辑器之间切换。它适用于自动化、脚本和场景编辑器，卡片和仪表盘编辑器，以及**设置** > **工具** > **动作**。你可以在键盘快捷键对话框的**其他**分类下找到它。感谢 [@Jump-333]！
+- **拖放图片元素到位。** 在图片元素卡片编辑器中，选中预览中的一个元素并将其拖动到想要的位置，而无需计算其坐标。感谢 [@RaHehl]！
+- **将多个日历合并为一个。** 使用 [Group] 集成创建日历组，它将同时显示其所有成员[日历][Calendar]的事件。感谢 [@elupus]！
+- **查看即将发生的事件。** 选择日历 {% term entity %} 现在会列出其即将发生的事件，而不仅仅是正在进行的那一个。感谢 [@elupus]！
+- **让你的 AI 助手读取系统日志。** 使用 Home Assistant [LLM] API 的 AI 助手现在可以读取你的[系统日志]，从而帮助你排查问题。感谢 [@allenporter]！
+- **Template 中的热水器和媒体播放器。** [Template] 集成现在可以创建热水器和媒体播放器实体。Template {% term covers %} 还可以报告和设置它们的速度。感谢 [@lboue]、[@Petro31] 和 [@Bascht74]！
+- **在模板实体中使用触发器变量。** 基于触发器的模板实体现在可以使用其 {% term trigger %} 的变量。感谢 [@Petro31]！
+- **在除某一状态之外的任何状态时触发。** 在[状态触发器](/triggers/state/)中，**从**和**到**新增了**不等于**选项，因此 {% term automation %} 可以在 {% term entity %} 变为除你选择的那个状态之外的任何状态时启动。感谢 [@Skaronator]！
+- **一次清除多行。** 标签、标签（label）、仪表盘和蓝图的表格新增了选择模式：勾选不再需要的行并一次性删除。Marketplace 也有此功能，用于卸载。感谢 [@DaanVervacke]！
+- **更易于无鼠标使用。** 数据表现在可以用键盘操作并被屏幕阅读器读取，仅图标徽章和磁贴图标拥有可访问名称，恒温器卡片也带有供屏幕阅读器使用的标签。感谢 [@wendevlin]、[@timmo001] 和 [@karwosts]！
+- **选择哪些客户端可以通过 HTTPS 连接。** [HTTP](/integrations/http/) 集成允许你选择 <abbr title="Transport Layer Security">TLS</abbr> 配置文件。**Intermediate v6** 是新的默认值，几乎适用于所有浏览器、应用和设备，而 **Modern v6** 仅接受 TLS 1.3。如果你的安装仍在使用较旧的配置文件，修复功能会提供当前的配置文件。感谢 [@Markus98]！
+- **能源仪表盘的更多功能。** 你可以将家中的总能耗添加到[能源仪表盘](/docs/energy/)，功率和设备图表的图例现在会显示每个来源的当前值。感谢 [@Jump-333]！
+- **关注你的 Thread 和 Matter 网络。** Thread 网络信息已移至独立页面，Matter 网络拓扑图现在还会显示通过网桥连接到 Home Assistant 的 {% term devices %}。感谢 [@ovflowd] 和 [@mib1185]！
 
-### Your AI assistant can help troubleshoot
+### 你的 AI 助手可以帮助排查问题
 
-Home Assistant's <abbr title="Large language model">LLM</abbr> API gives compatible AI assistants tools to search for {% term devices %} and {% term automations %}, review logs, and look up historical statistics. Log access requires an administrator account.
+Home Assistant 的 <abbr title="Large language model">LLM</abbr> API 为兼容的 AI 助手提供了搜索 {% term devices %} 和 {% term automations %}、查看日志以及查询历史统计数据的工具。日志访问需要管理员账户。
 
-This release goes a step further. An assistant can look up your system information, search the {% term actions %} that are available, and call one. It can list your {% term integrations %} and {% term reload %} one. That makes it something that can act on your setup, not only read it, so give it the access you are comfortable with and no more. You can set the <abbr title="Model Context Protocol">MCP</abbr> server to expose only read-only tools, and an AI conversation can now only be continued by the user who started it.
+本版本更进一步。助手可以查询你的系统信息、搜索可用的 {% term actions %} 并调用其中一个。它可以列出你的 {% term integrations %} 和 {% term reload %}。这使它成为一个能够对你的设置执行操作的存在，而不仅仅是读取，因此请只授予你愿意授予的访问权限，不要更多。你可以将 <abbr title="Model Context Protocol">MCP</abbr> 服务器设置为仅公开只读工具，并且 AI 对话现在只能由发起该对话的用户继续。
 
-The [KNX](/integrations/knx/) integration brings an LLM API of its own, with tools for its telegram store, its project file, and its data point types. Any LLM API becomes available only once an administrator attaches it to a conversation agent or to the MCP server.
+[KNX](/integrations/knx/) 集成带来了自己的 LLM API，包含针对其报文存储、项目文件和数据点类型的工具。任何 LLM API 只有在管理员将其附加到对话代理或 MCP 服务器后才会可用。
 
-Thanks, [@balloob], [@allenporter], and [@martinhoefling]!
+感谢 [@balloob]、[@allenporter] 和 [@martinhoefling]！
 
 [@martinhoefling]: https://github.com/martinhoefling
 [@karwosts]: https://github.com/karwosts
@@ -892,13 +888,13 @@ Thanks, [@balloob], [@allenporter], and [@martinhoefling]!
 [@mib1185]: https://github.com/mib1185
 [@ovflowd]: https://github.com/ovflowd
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2026.11 in November.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 11 月为 Home Assistant 2026.11 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，通常在周五。
 
-### 2026.11.1 - November 9
+### 2026.11.1 - 11 月 9 日
 
 - Bump aiounifi to v98 ([@bhamiltoncx] - [#190145])
 - Fix HomeKit camera motion events never reaching HomeKit ([@RaHehl] - [#190440])
@@ -1054,56 +1050,55 @@ release once a week, aiming for Friday.
 [@zhengqiuyang]: https://github.com/zhengqiuyang
 [@zweckj]: https://github.com/zweckj
 
-### 2026.11.2 - November 16
-
-- Bump midea-local to v15.1.0 ([@chemelli74] - [#191702])
-- Fix UniFi options flow for unloaded entries ([@Kane610] - [#191684])
-- indi_allsky: Bump aioindiallsky to 0.1.8 ([@TN-1] - [#191797])
-- Bump iometer to 1.0.3 ([@torben-iometer] - [#191801])
-- Bump rapt-ble to 2.0.1 ([@sairon] - [#191777])
-- Bump reolink_aio to 0.23.0 ([@starkillerOG] - [#191779])
-- Bump velbus-aio to 2026.11.3 ([@cereal2nd] - [#191783])
-- Don't subscribe to ONVIF webhook notifications without a URL ([@MartinHjelmare] - [#191846])
-- Redact the Solar-Log password in diagnostics ([@Dhairya-007] - [#191582])
-- Fix Hue migration failing for multi-channel Zigbee devices ([@jaeminbird] - [#191719])
-- Bump trmnl to 0.2.0 ([@joostlek] - [#191919])
-- Fix webostv going unavailable when the TV resets the connection ([@thecode] - [#191905])
-- Fix Axis camera basic auth support ([@Kane610] - [#191972])
-- Bump arcam-fmj to 3.1.2 ([@elupus] - [#191963])
-- Bump aiowebostv to 1.0.2 ([@thecode] - [#192042])
-- Apply the Tedee auth failure grace period during setup ([@zweckj] - [#192058])
-- Add priority sensor to myuplink SMO20 devices ([@astrandb] - [#192061])
-- Bump egauge-async to 0.6.0 to support virtual registers ([@altontoth] - [#192004])
-- Fix Reolink playback for NVRs and Hubs ([@starkillerOG] - [#191946])
-- Add translations for humidifier modes in Midea ([@chemelli74] - [#191844])
-- Bump aiowebostv to 1.1.0 ([@thecode] - [#192121])
-- Reject input_text.set_value values that violate the pattern ([@surajvelip] - [#192100])
-- Fix SmartThings Do Not Disturb time entities with missing value ([@joostlek] - [#192071])
-- Hide webOS TV volume set when the TV reports it is not supported ([@thecode] - [#192203])
-- fix FRITZ!OS version parsing ([@mib1185] - [#192332])
-- Fix diagnostics for (older) FRITZ!Repeaters ([@mib1185] - [#192328])
-- Update frontend to 20261028.6 ([@bramkragten] - [#192530])
-- Bump Todoist SDK to fix project view style deserialization ([@nats12] - [#192431])
-- Fix MQTT reload loop on duplicate unique ID of a disabled entity ([@jbouwh] - [#192176])
-- Fix MQTT unsubscribe callback after the MQTT entry is reloaded ([@jbouwh] - [#192440])
-- Prevent voice event from replaying last command after reload in Alexa Devices ([@chemelli74] - [#192463])
-- Redact account identifiers in Alexa Devices ([@chemelli74] - [#192518])
-- Handle Proxmox HTTP skipping nodes that return 596 ([@Kevin-Tamayose] - [#190487])
-- Bump midea-local to 15.2.0 ([@chemelli74] - [#192648])
-- Bump axis to 75 ([@Kane610] - [#192662])
-- Set ephember iot_class to cloud_polling ([@roberty99] - [#192811])
-- Respect device volume support in Spotify media player ([@FrancescoEsk] - [#192778])
-- ViCare: use temperature delta (K) for heating curve shift and dhw hysteresis ([@plata] - [#191179])
-- Update LG webOS TV device info when the TV connects ([@thecode] - [#192823])
-- Fix dropping of selected regions in NINA config flow ([@Shivansh-S17] - [#192587])
-- Bump airOS fixing firmware install ([@CoMPaTech] - [#192777])
-- Upgrade aioftp to 0.28.3 (security) ([@scop] - [#192780])
-- Ignore a self-referencing MQTT via_device ([@jbouwh] - [#192776])
-- Fix Jellyfin media source showing no albums for artists ([@RunC0deRun] - [#192822])
-- Retry fetching the ONVIF stream URI after a failure ([@Glockner00] - [#192768])
-- Do not log configuration values in empty_config_schema ([@jlapenna] - [#191715])
-- Fix Axis camera stream cleanup on unload ([@Kane610] - [#192098])
-- Set SolarEdge Modbus read timeout before probing ([@tronikos] - [#191780])
+### 2026.11.2 - 11 月 16 日
+- 将 midea-local 升级到 v15.1.0（[@chemelli74] - [#191702]）
+- 修复未加载条目的 UniFi 选项流程（[@Kane610] - [#191684]）
+- indi_allsky：将 aioindiallsky 升级到 0.1.8（[@TN-1] - [#191797]）
+- 将 iometer 升级到 1.0.3（[@torben-iometer] - [#191801]）
+- 将 rapt-ble 升级到 2.0.1（[@sairon] - [#191777]）
+- 将 reolink_aio 升级到 0.23.0（[@starkillerOG] - [#191779]）
+- 将 velbus-aio 升级到 2026.11.3（[@cereal2nd] - [#191783]）
+- 没有 URL 时不再订阅 ONVIF webhook 通知（[@MartinHjelmare] - [#191846]）
+- 在诊断信息中隐去 Solar-Log 密码（[@Dhairya-007] - [#191582]）
+- 修复多通道 Zigbee 设备的 Hue 迁移失败问题（[@jaeminbird] - [#191719]）
+- 将 trmnl 升级到 0.2.0（[@joostlek] - [#191919]）
+- 修复电视重置连接时 webostv 变为不可用的问题（[@thecode] - [#191905]）
+- 修复 Axis 摄像头的基本认证支持（[@Kane610] - [#191972]）
+- 将 arcam-fmj 升级到 3.1.2（[@elupus] - [#191963]）
+- 将 aiowebostv 升级到 1.0.2（[@thecode] - [#192042]）
+- 在设置过程中应用 Tedee 认证失败的宽限期（[@zweckj] - [#192058]）
+- 为 myuplink SMO20 设备添加优先级传感器（[@astrandb] - [#192061]）
+- 将 egauge-async 升级到 0.6.0 以支持虚拟寄存器（[@altontoth] - [#192004]）
+- 修复 NVR 和 Hub 的 Reolink 回放问题（[@starkillerOG] - [#191946]）
+- 为 Midea 的加湿器模式添加翻译（[@chemelli74] - [#191844]）
+- 将 aiowebostv 升级到 1.1.0（[@thecode] - [#192121]）
+- 拒绝违反模式的 input_text.set_value 值（[@surajvelip] - [#192100]）
+- 修复 SmartThings 免打扰时间实体缺少值的问题（[@joostlek] - [#192071]）
+- 当电视报告不支持音量设置时隐藏 webOS TV 音量设置（[@thecode] - [#192203]）
+- 修复 FRITZ!OS 版本解析（[@mib1185] - [#192332]）
+- 修复（较旧的）FRITZ!Repeater 的诊断信息（[@mib1185] - [#192328]）
+- 将前端更新到 20261028.6（[@bramkragten] - [#192530]）
+- 升级 Todoist SDK 以修复项目视图样式反序列化问题（[@nats12] - [#192431]）
+- 修复已禁用实体的重复唯一 ID 导致的 MQTT 重载循环（[@jbouwh] - [#192176]）
+- 修复 MQTT 条目重载后的 MQTT 取消订阅回调（[@jbouwh] - [#192440]）
+- 防止 Alexa Devices 在重载后重播上一条命令的语音事件（[@chemelli74] - [#192463]）
+- 在 Alexa Devices 中隐去账户标识符（[@chemelli74] - [#192518]）
+- 处理 Proxmox HTTP，跳过返回 596 的节点（[@Kevin-Tamayose] - [#190487]）
+- 将 midea-local 升级到 15.2.0（[@chemelli74] - [#192648]）
+- 将 axis 升级到 75（[@Kane610] - [#192662]）
+- 将 ephember 的 iot_class 设置为 cloud_polling（[@roberty99] - [#192811]）
+- 在 Spotify 媒体播放器中尊重设备的音量支持（[@FrancescoEsk] - [#192778]）
+- ViCare：使用温度差（K）用于供暖曲线偏移和生活热水滞后（[@plata] - [#191179]）
+- 在电视连接时更新 LG webOS TV 设备信息（[@thecode] - [#192823]）
+- 修复 NINA 配置流程中丢失所选区域的问题（[@Shivansh-S17] - [#192587]）
+- 升级 airOS，修复固件安装问题（[@CoMPaTech] - [#192777]）
+- 将 aioftp 升级到 0.28.3（安全更新）（[@scop] - [#192780]）
+- 忽略自引用的 MQTT via_device（[@jbouwh] - [#192776]）
+- 修复 Jellyfin 媒体源不显示艺术家专辑的问题（[@RunC0deRun] - [#192822]）
+- 失败后重试获取 ONVIF 流 URI（[@Glockner00] - [#192768]）
+- 不在 empty_config_schema 中记录配置值（[@jlapenna] - [#191715]）
+- 修复 Axis 摄像头在卸载时的流清理（[@Kane610] - [#192098]）
+- 在探测之前设置 SolarEdge Modbus 读取超时（[@tronikos] - [#191780]）
 
 [#190487]: https://github.com/home-assistant/core/pull/190487
 [#191179]: https://github.com/home-assistant/core/pull/191179
@@ -1186,48 +1181,48 @@ release once a week, aiming for Friday.
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-### 2026.11.3 - November 23
+### 2026.11.3 - 11 月 23 日
 
-- Fix add_bonus_time selector range in Nintendo Parental Controls ([@theSiegs] - [#192891])
-- Re-login Vodafone Station on session expired by the router ([@chemelli74] - [#193102])
-- Bump aioamazondevices to 17.3.2 ([@jamesonuk] - [#193129])
-- Disable UniFi polling for unavailable v2 endpoints ([@fermulator] - [#188431])
-- Clear Shelly RPC update progress when the device reconnects ([@thecode] - [#193168])
-- Revert iometer to 1.0.2 to restore sensor updates ([@jukrebs] - [#193267])
-- Bump earn-e-p1 to 0.4.0 ([@Miggets7] - [#193283])
-- Bump earn-e-p1 to 0.4.2 ([@Miggets7] - [#193292])
-- Fix Tasmota discovery after a device was removed ([@tux1337] - [#193290])
-- Check the time zone before other core config changes ([@balloob] - [#193306])
-- Bump hydroquebec_peak to 0.3.0 ([@Beat-YT] - [#192960])
-- Do not log RESTful Command header values ([@DCSBL] - [#193394])
-- Accept unquoted E.164 phone numbers in twilio_call and clicksend_tts ([@frenck] - [#193434])
-- Keep the resolved Marketplace content when the catalog install falls back ([@frenck] - [#193438])
-- Give the Marketplace card gzip the same file mode as the card ([@frenck] - [#193439])
-- Stop re-adding go2rtc streams that have credentials in their URL ([@frenck] - [#193436])
-- Add SmartThings air conditioners without a demand response status ([@frenck] - [#193458])
-- Allow large response headers when fetching the IndieAuth client_id ([@frenck] - [#193440])
-- Stop the Tuya MQ thread when Home Assistant stops ([@frenck] - [#193461])
-- Store every Blink token refresh, not only the first one ([@frenck] - [#193455])
-- Bump midea-local to 15.2.1 ([@chemelli74] - [#193567])
-- Update frontend to 20261028.8 ([@bramkragten] - [#193593])
-- Bump vizaio to 0.7.1 ([@raman325] - [#193637])
-- Bump pydrawise to 2026.11.0 ([@dknowles2] - [#193708])
-- Keep webOS TV volume set when the TV speaker is active ([@thecode] - [#193694])
-- Bump aiovodafone to 3.3.13 ([@chemelli74] - [#193730])
-- Bump aiowebostv to 1.1.1 ([@thecode] - [#193731])
-- Fix availability of FRITZ!Box tools profile switches ([@mib1185] - [#193682])
-- Skip non-monotonic packets in stream recorder ([@chemelli74] - [#193668])
-- Bump modbus-connection to 4.12.8 ([@balloob] - [#193617])
-- Further reduce API calls in FRITZ!Box tools ([@mib1185] - [#193680])
-- Fix initial hvac mode for MQTT climate in optimistic mode ([@jbouwh] - [#193626])
-- Fix missing SSL option on older FRITZ!Box tools config entries ([@mib1185] - [#193670])
-- Add a note about the credentials docs in the FRITZ!Box tools re-auth flow ([@mib1185] - [#193673])
-- Fix duplicate unique ID during FRITZ!Box Tools switch migration ([@ldeutschland] - [#185485])
-- Redact Switcher credentials in diagnostics ([@thecode] - [#193835])
-- Keep polling manual Sonos hosts when one can not be resolved ([@frenck] - [#193579])
-- Bump aiovodafone to 3.3.14 ([@chemelli74] - [#193869])
-- Remove AC entities for unsupported capabilities ([@chemelli74] - [#193994])
-- Handle Shelly virtual components without a view ([@frenck] - [#193460])
+- 修复 Nintendo Parental Controls 中 add_bonus_time 选择器的范围（[@theSiegs] - [#192891]）
+- 当路由器使会话过期时重新登录 Vodafone Station（[@chemelli74] - [#193102]）
+- 将 aioamazondevices 升级到 17.3.2（[@jamesonuk] - [#193129]）
+- 对不可用的 v2 端点禁用 UniFi 轮询（[@fermulator] - [#188431]）
+- 设备重新连接时清除 Shelly RPC 更新进度（[@thecode] - [#193168]）
+- 将 iometer 回退到 1.0.2 以恢复传感器更新（[@jukrebs] - [#193267]）
+- 将 earn-e-p1 升级到 0.4.0（[@Miggets7] - [#193283]）
+- 将 earn-e-p1 升级到 0.4.2（[@Miggets7] - [#193292]）
+- 修复设备被移除后的 Tasmota 发现问题（[@tux1337] - [#193290]）
+- 在其他核心配置更改之前检查时区（[@balloob] - [#193306]）
+- 将 hydroquebec_peak 升级到 0.3.0（[@Beat-YT] - [#192960]）
+- 不记录 RESTful Command 的头部值（[@DCSBL] - [#193394]）
+- 在 twilio_call 和 clicksend_tts 中接受不带引号的 E.164 电话号码（[@frenck] - [#193434]）
+- 当目录安装回退时保留已解析的 Marketplace 内容（[@frenck] - [#193438]）
+- 为 Marketplace 卡片的 gzip 设置与卡片相同的文件模式（[@frenck] - [#193439]）
+- 停止重新添加 URL 中包含凭据的 go2rtc 流（[@frenck] - [#193436]）
+- 添加没有需求响应状态的 SmartThings 空调（[@frenck] - [#193458]）
+- 获取 IndieAuth client_id 时允许较大的响应头部（[@frenck] - [#193440]）
+- Home Assistant 停止时停止 Tuya MQ 线程（[@frenck] - [#193461]）
+- 存储每一次 Blink 令牌刷新，而不仅仅是第一次（[@frenck] - [#193455]）
+- 将 midea-local 升级到 15.2.1（[@chemelli74] - [#193567]）
+- 将前端更新到 20261028.8（[@bramkragten] - [#193593]）
+- 将 vizaio 升级到 0.7.1（[@raman325] - [#193637]）
+- 将 pydrawise 升级到 2026.11.0（[@dknowles2] - [#193708]）
+- 当电视扬声器处于活动状态时保留 webOS TV 音量设置（[@thecode] - [#193694]）
+- 将 aiovodafone 升级到 3.3.13（[@chemelli74] - [#193730]）
+- 将 aiowebostv 升级到 1.1.1（[@thecode] - [#193731]）
+- 修复 FRITZ!Box tools 配置文件开关的可用性（[@mib1185] - [#193682]）
+- 在流录制器中跳过非单调数据包（[@chemelli74] - [#193668]）
+- 将 modbus-connection 升级到 4.12.8（[@balloob] - [#193617]）
+- 进一步减少 FRITZ!Box tools 的 API 调用（[@mib1185] - [#193680]）
+- 修复乐观模式下 MQTT 空调的初始 hvac 模式（[@jbouwh] - [#193626]）
+- 修复较旧的 FRITZ!Box tools 配置条目缺少 SSL 选项的问题（[@mib1185] - [#193670]）
+- 在 FRITZ!Box tools 重新认证流程中添加关于凭据文档的说明（[@mib1185] - [#193673]）
+- 修复 FRITZ!Box Tools 开关迁移期间的重复唯一 ID（[@ldeutschland] - [#185485]）
+- 在诊断信息中隐去 Switcher 凭据（[@thecode] - [#193835]）
+- 当某个手动配置的 Sonos 主机无法解析时继续轮询其他主机（[@frenck] - [#193579]）
+- 将 aiovodafone 升级到 3.3.14（[@chemelli74] - [#193869]）
+- 移除不支持功能的空调实体（[@chemelli74] - [#193994]）
+- 处理没有视图的 Shelly 虚拟组件（[@frenck] - [#193460]）
 
 [#185485]: https://github.com/home-assistant/core/pull/185485
 [#188431]: https://github.com/home-assistant/core/pull/188431
@@ -1288,29 +1283,29 @@ release once a week, aiming for Friday.
 [@thecode]: https://github.com/thecode
 [@tux1337]: https://github.com/tux1337
 
-## Need help? Join the community
+## 需要帮助？加入社区
 
-Home Assistant has a great community of users who are all more than willing to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues) to get it fixed! Or check [our help page](/help) for guidance on more places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还可以去哪些地方寻求指导。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter) to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes it is inevitable.
+我们尽力避免对现有功能进行可能意外影响你的 Home Assistant 安装的更改。不幸的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让你的过渡尽可能轻松。此版本包含以下向后不兼容的变更：
 
 {% details "AdGuard Home" %}
 
-The **Query log** switch of the AdGuard Home integration now requires AdGuard Home v0.107.30 or newer. On older versions, the switch becomes unavailable.
+AdGuard Home 集成的**查询日志**开关现在要求 AdGuard Home v0.107.30 或更新版本。在较旧的版本上，该开关将变为不可用。
 
-If AdGuard Home forces HTTPS while the integration is set up without SSL, setup now fails instead of following the redirect to HTTPS. To fix this, remove the integration and add it again with SSL enabled.
+如果 AdGuard Home 强制使用 HTTPS，而集成在设置时未启用 SSL，则设置现在会失败，而不是跟随重定向到 HTTPS。要解决此问题，请移除该集成，然后在启用 SSL 的情况下重新添加。
 
-([@frenck] - [#184349]) ([AdGuard Home documentation])
+（[@frenck] - [#184349]）（[AdGuard Home 文档]）
 
 [#184349]: https://github.com/home-assistant/core/pull/184349
 [AdGuard Home documentation]: /integrations/adguard/
@@ -1319,11 +1314,11 @@ If AdGuard Home forces HTTPS while the integration is set up without SSL, setup 
 
 {% details "Alert card" %}
 
-The Alert card now shows its color and its pulse only while the {% term entity %} is in an alert state, and it supports alarm control panel, binary sensor, cover, and lock entities. The `color` option is renamed to `alert_color`, and a new `clear_color` option sets the color for the rest of the time. Without an `alert_color`, the card is red during an alert. Set `alert_color: none` to leave it uncolored.
+警报卡片现在仅在 {% term entity %} 处于警报状态时才显示其颜色和脉冲效果，并且它支持警报控制面板、二进制传感器、卷帘和锁实体。`color` 选项已重命名为 `alert_color`，新增的 `clear_color` 选项用于设置其余时间的颜色。如果没有 `alert_color`，卡片在警报期间为红色。将 `alert_color: none` 设置为使其不着色。
 
-The card was made for the home and security dashboards, which are not affected. If you added it to a dashboard in {% term YAML %} yourself, update it to the new options.
+该卡片是为家庭和安全仪表盘制作的，这些仪表盘不受影响。如果你自己在 {% term YAML %} 的仪表盘中添加了它，请将其更新为新选项。
 
-([@timmo001] - [frontend#54880])
+（[@timmo001] - [frontend#54880]）
 
 [frontend#54880]: https://github.com/home-assistant/frontend/pull/54880
 
@@ -1331,11 +1326,11 @@ The card was made for the home and security dashboards, which are not affected. 
 
 {% details "Apple iCloud" %}
 
-Completed reminders are no longer fetched by default. The iCloud integration used to include completed reminders in every Reminders fetch, which on accounts with a very large history could block startup for a long time.
+默认情况下不再获取已完成的提醒。iCloud 集成过去在每次获取提醒时都会包含已完成的提醒，这对于拥有非常庞大历史记录的账户来说，可能会长时间阻塞启动。
 
-To keep the old behavior, enable **Include completed reminders** during setup or afterward in the integration options under **Settings** > **Devices & services** > **Apple iCloud** > **Options**.
+要保留旧行为，请在设置期间启用**包含已完成的提醒**，或之后在集成选项中的**设置** > **设备与服务** > **Apple iCloud** > **选项**中启用。
 
-([@timlaing] - [#186175]) ([Apple iCloud documentation])
+（[@timlaing] - [#186175]）（[Apple iCloud 文档]）
 
 [@timlaing]: https://github.com/timlaing
 [#186175]: https://github.com/home-assistant/core/pull/186175
@@ -1345,13 +1340,13 @@ To keep the old behavior, enable **Include completed reminders** during setup or
 
 {% details "Auth" %}
 
-When you reach Home Assistant at an IP address that is not on a local network, such as a public address, a global IPv6 address, or a Tailscale address (`100.64.0.0/10`), the address in your browser now has to match the address Home Assistant sees the request coming in on. Scheme, host, and port all have to match. If they do not, logging in fails with "Invalid client id". Previously, such an address was accepted without that check as soon as it had a port, because of a bug in the check.
+当你通过不在本地网络上的 IP 地址（例如公共地址、全局 IPv6 地址或 Tailscale 地址(`100.64.0.0/10`)）访问 Home Assistant 时，浏览器中的地址现在必须与 Home Assistant 看到的请求来源地址相匹配。协议、主机和端口都必须匹配。如果不匹配，登录将失败并显示"Invalid client id"。以前，由于检查中的一个 bug，只要此类地址带有端口，就会被接受而无需该检查。
 
-Most setups are not affected. Opening Home Assistant directly at such an address keeps working, and so does a reverse proxy that you have set up as a trusted proxy in the [HTTP](/integrations/http/) integration, because Home Assistant then uses the forwarded scheme and host. Domain names and local network IP addresses are accepted the same way as before.
+大多数设置不受影响。直接通过此类地址打开 Home Assistant 仍然有效，你在 [HTTP](/integrations/http/) 集成中设置为受信任代理的反向代理也仍然有效，因为此时 Home Assistant 会使用转发的协议和主机。域名和本地网络 IP 地址的接受方式与以前相同。
 
-If you do run into "Invalid client id", add your proxy to the trusted proxies of the [HTTP](/integrations/http/) integration, or reach Home Assistant through a domain name.
+如果你确实遇到"Invalid client id"，请将你的代理添加到 [HTTP](/integrations/http/) 集成的受信任代理中，或通过域名访问 Home Assistant。
 
-([@elupus] - [#186537]) ([@elupus] - [#186543]) ([Auth documentation])
+（[@elupus] - [#186537]）（[@elupus] - [#186543]）（[Auth 文档]）
 
 [#186537]: https://github.com/home-assistant/core/pull/186537
 [#186543]: https://github.com/home-assistant/core/pull/186543
@@ -1361,9 +1356,9 @@ If you do run into "Invalid client id", add your proxy to the trusted proxies of
 
 {% details "Besen" %}
 
-The Besen **Charging status** sensor now reports `scheduled` instead of `canceled` while a scheduled start is pending. Update {% term automations %}, {% term scripts %}, and {% term templates %} that check for `canceled` to use `scheduled`. The old name incorrectly described a pending reservation as canceled.
+Besen **充电状态**传感器现在在计划启动待处理时报告 `scheduled` 而不是 `canceled`。请更新检查 `canceled` 的 {% term automations %}、{% term scripts %} 和 {% term templates %}，使其使用 `scheduled`。旧名称错误地将待处理的预约描述为已取消。
 
-([@moryoav] - [#186968]) ([Besen documentation])
+（[@moryoav] - [#186968]）（[Besen 文档]）
 
 [@moryoav]: https://github.com/moryoav
 [#186968]: https://github.com/home-assistant/core/pull/186968
@@ -1373,13 +1368,13 @@ The Besen **Charging status** sensor now reports `scheduled` instead of `cancele
 
 {% details "Bitcoin" %}
 
-If you set Bitcoin up in {% term "`configuration.yaml`" %}, setup now moves to the UI. On the first restart after this update, Home Assistant reads the `currency` from your YAML and creates the integration for you. Your sensors keep the names and entity IDs they had.
+如果你在 {% term "`configuration.yaml`" %} 中设置了 Bitcoin，设置现在会转到 UI。在此更新后的首次重启时，Home Assistant 会从你的 YAML 中读取 `currency` 并为你创建集成。你的传感器将保留它们原有的名称和实体 ID。
 
-The `display_options` option is no longer supported, so all 21 sensors are created, even if you previously selected only some of them. This does not add API requests, because all sensors use the same two calls.
+`display_options` 选项不再受支持，因此将创建全部 21 个传感器，即使你之前只选择了其中的一部分。这不会增加 API 请求，因为所有传感器都使用相同的两次调用。
 
-Entity IDs created with `entity_namespace` are not preserved. For example, `sensor.wallet_exchange_rate_1_btc` becomes `sensor.exchange_rate_1_btc`.
+使用 `entity_namespace` 创建的实体 ID 不会被保留。例如，`sensor.wallet_exchange_rate_1_btc` 会变成 `sensor.exchange_rate_1_btc`。
 
-([@Nihvel] - [#180515]) ([Bitcoin documentation])
+（[@Nihvel] - [#180515]）（[Bitcoin 文档]）
 
 [#180515]: https://github.com/home-assistant/core/pull/180515
 [Bitcoin documentation]: /integrations/bitcoin/
@@ -1388,9 +1383,9 @@ Entity IDs created with `entity_namespace` are not preserved. For example, `sens
 
 {% details "Bluesound" %}
 
-The deprecated `bluesound.join` and `bluesound.unjoin` {% term actions %} have been removed. Update {% term automations %} and {% term scripts %} to use `media_player.join` and `media_player.unjoin`.
+已弃用的 `bluesound.join` 和 `bluesound.unjoin` {% term actions %} 已被移除。请更新 {% term automations %} 和 {% term scripts %}，改用 `media_player.join` 和 `media_player.unjoin`。
 
-([@LouisChrist] - [#184755]) ([Bluesound documentation])
+（[@LouisChrist] - [#184755]）（[Bluesound 文档]）
 
 [@LouisChrist]: https://github.com/LouisChrist
 [#184755]: https://github.com/home-assistant/core/pull/184755
@@ -1400,11 +1395,11 @@ The deprecated `bluesound.join` and `bluesound.unjoin` {% term actions %} have b
 
 {% details "Calendar and Sun" %}
 
-Sun {% term triggers %} (`sun.*`) and the `calendar.event_started` and `calendar.event_ended` triggers used to default to `offset_type: before`, so a positive `offset` fired before the event. The sign of the offset now decides instead: negative fires before the event, positive fires after. If you wrote one of these triggers in {% term YAML %} with an `offset` but without `offset_type`, flip the sign of the offset.
+太阳 {% term triggers %}(`sun.*`)以及 `calendar.event_started` 和 `calendar.event_ended` 触发器过去默认为 `offset_type: before`，因此正的 `offset` 会在事件之前触发。现在改为由偏移量的符号决定：负值在事件之前触发，正值在事件之后触发。如果你在 {% term YAML %} 中编写了带有 `offset` 但没有 `offset_type` 的此类触发器，请翻转偏移量的符号。
 
-This is an edge case: the UI always wrote `offset_type`, so triggers created in the UI are not affected.
+这是一个边缘情况：UI 始终写入 `offset_type`，因此在 UI 中创建的触发器不受影响。
 
-([@piitaya] - [#184855]) ([Calendar documentation]) ([Sun documentation])
+（[@piitaya] - [#184855]）（[Calendar 文档]）（[Sun 文档]）
 
 [@piitaya]: https://github.com/piitaya
 [#184855]: https://github.com/home-assistant/core/pull/184855
@@ -1415,11 +1410,11 @@ This is an edge case: the UI always wrote `offset_type`, so triggers created in 
 
 {% details "Control4" %}
 
-The Control4 integration no longer lets you set the {% term polling %} interval in its options. The integration now always polls the controller every 5 seconds, which was already the default. If you had set a different interval, it is no longer used.
+Control4 集成不再允许你在其选项中设置 {% term polling %} 间隔。该集成现在始终每 5 秒轮询一次控制器，这本来就是默认值。如果你设置了不同的间隔，它将不再被使用。
 
-If you need a different polling interval, you can disable polling for the integration in its system options and create an automation that calls the `homeassistant.update_entity` action on your own schedule.
+如果你需要不同的轮询间隔，可以在集成的系统选项中禁用轮询，并创建一个自动化，按照你自己的计划调用 `homeassistant.update_entity` 动作。
 
-([@gjohansson-ST] - [#185879]) ([Control4 documentation])
+（[@gjohansson-ST] - [#185879]）（[Control4 文档]）
 
 [#185879]: https://github.com/home-assistant/core/pull/185879
 [Control4 documentation]: /integrations/control4/
@@ -1428,11 +1423,11 @@ If you need a different polling interval, you can disable polling for the integr
 
 {% details "Device tracker" %}
 
-Device trackers from integrations that scan your network, such as FRITZ!Box Tools, UniFi Network, NETGEAR, and Nmap Tracker, now always have a {% term device %}. If you renamed one of these tracker entities, its name now starts with the device name.
+来自扫描你网络的集成的设备跟踪器（例如 FRITZ!Box Tools、UniFi Network、NETGEAR 和 Nmap Tracker）现在始终具有 {% term device %}。如果你重命名了其中一个跟踪器实体，其名称现在将以设备名称开头。
 
-New trackers from these integrations are now always added disabled. Before, they were enabled when another integration already knew the MAC address of the device. Existing trackers keep their enabled or disabled state.
+来自这些集成的新跟踪器现在始终以禁用状态添加。以前，当另一个集成已经知道设备的 MAC 地址时，它们会被启用。现有的跟踪器保持其启用或禁用状态。
 
-([@emontnemery] - [#188883]) ([Device tracker documentation])
+（[@emontnemery] - [#188883]）（[设备跟踪器文档]）
 
 [#188883]: https://github.com/home-assistant/core/pull/188883
 [Device tracker documentation]: /integrations/device_tracker/
@@ -1441,9 +1436,9 @@ New trackers from these integrations are now always added disabled. Before, they
 
 {% details "DoorBird" %}
 
-DoorBird events now include the matching image entity as `entity_id`: the last ring image for doorbell events, and the last motion image for motion events. Previously, every event included `camera.<name>_last_motion`. Other events no longer include an entity. If an automation uses the `entity_id` from a DoorBird event, update it to the image entity.
+DoorBird 事件现在包含匹配的图像实体作为 `entity_id`：门铃事件为最后一次门铃图像，移动事件为最后一次移动图像。以前，每个事件都包含 `camera.<name>_last_motion`。其他事件不再包含实体。如果某个自动化使用了 DoorBird 事件中的 `entity_id`，请将其更新为图像实体。
 
-([@mattias-arrelid] - [#186147]) ([DoorBird documentation])
+（[@mattias-arrelid] - [#186147]）（[DoorBird 文档]）
 
 [@mattias-arrelid]: https://github.com/mattias-arrelid
 [#186147]: https://github.com/home-assistant/core/pull/186147
@@ -1453,13 +1448,13 @@ DoorBird events now include the matching image entity as `entity_id`: the last r
 
 {% details "Electra Smart" %}
 
-`climate.turn_on` on Electra Smart now resumes the mode the air conditioner was last running in, instead of always switching it to heat.
+Electra Smart 上的 `climate.turn_on` 现在会恢复空调上次运行的模式，而不是总是切换到制热。
 
-If you relied on `turn_on` selecting heat mode, select it explicitly with `climate.set_hvac_mode` instead.
+如果你依赖于 `turn_on` 选择制热模式，请改用 `climate.set_hvac_mode` 显式选择它。
 
-For units that don't report a previous mode, `turn_on` falls back to cooling rather than heat.
+对于不报告先前模式的设备，`turn_on` 会回退到制冷而不是制热。
 
-([@noamokman] - [#184595]) ([Electra Smart documentation])
+（[@noamokman] - [#184595]）（[Electra Smart 文档]）
 
 [@noamokman]: https://github.com/noamokman
 [#184595]: https://github.com/home-assistant/core/pull/184595
@@ -1469,15 +1464,15 @@ For units that don't report a previous mode, `turn_on` falls back to cooling rat
 
 {% details "Entity names" %}
 
-Entity names are now composed from the entity name and its context, which is usually the name of its device. Names you gave an entity yourself are migrated and follow the same rules. Where the full name of an entity changes because of this, the old name is kept as an alias for your voice assistants, and in the `friendly_name` attribute until the name is changed.
+实体名称现在由实体名称及其上下文组成，上下文通常是其实体的设备名称。你自己为实体指定的名称会被迁移并遵循相同的规则。当实体的完整名称因此发生变化时，旧名称将作为别名保留给你的语音助手，并保留在 `friendly_name` 属性中，直到名称被更改。
 
-Cards, badges, and rows on dashboards that don't have a name set now show the device name followed by the entity name, instead of the friendly name. For example, an entity you named "Off-peak consumption" on the "Power meter" device now shows as "Power meter Off-peak consumption". To keep a short name, rename the device and turn on **Main entity of the device** for the entity, or set a name on the card.
+仪表盘上未设置名称的卡片、徽章和行现在显示设备名称后跟实体名称，而不是友好名称。例如，你在"电表"设备上命名为"低谷用电"的实体现在显示为"电表 低谷用电"。要保留简短名称，请重命名设备并为该实体开启**设备的主要实体**，或在卡片上设置名称。
 
-Using custom cards? We worked with the creators of dozens of popular custom cards and sent them updates, so they show names the same way as the built-in cards. Many have already added them, so update your custom cards first. If a card still shows a name you don't expect, set a name in the card, or let its creator know. <!-- TODO before final: check the custom card PRs in frontend#51686 and update this if more (or all) are merged -->
+使用自定义卡片？我们与数十个热门自定义卡片的创作者合作并向他们发送了更新，使他们以与内置卡片相同的方式显示名称。许多已经添加了更新，因此请先更新你的自定义卡片。如果某个卡片仍显示你不期望的名称，请在卡片中设置名称，或告知其创作者。 <!-- TODO before final: check the custom card PRs in frontend#51686 and update this if more (or all) are merged -->
 
-Entity IDs, automations, and scripts are not affected. In {% term templates %}, use `entity_name()`, `device_name()`, and `area_name()` instead of the `friendly_name` attribute, which is going to be deprecated.
+实体 ID、自动化和脚本不受影响。在 {% term templates %} 中，请使用 `entity_name()`、`device_name()` 和 `area_name()`，而不是即将被弃用的 `friendly_name` 属性。
 
-([@arturpragacz] - [#184340]) ([@arturpragacz] - [#184341]) ([@piitaya] - [frontend#54725])
+（[@arturpragacz] - [#184340]）（[@arturpragacz] - [#184341]）（[@piitaya] - [frontend#54725]）
 
 [#184340]: https://github.com/home-assistant/core/pull/184340
 [#184341]: https://github.com/home-assistant/core/pull/184341
@@ -1487,9 +1482,9 @@ Entity IDs, automations, and scripts are not affected. In {% term templates %}, 
 
 {% details "Flow-it" %}
 
-The Flow-it {% term integration %} is now called **AriaQ**, because the manufacturer is bringing its products together under that brand. Your {% term devices %} and {% term entities %} keep working and keep their IDs. Only the name you see in Home Assistant changes.
+Flow-it {% term integration %} 现在称为 **AriaQ**，因为制造商正在将其产品统一到该品牌下。你的 {% term devices %} 和 {% term entities %} 继续工作并保留其 ID。只有你在 Home Assistant 中看到的名称会改变。
 
-([@albertogeniola] - [#187082]) ([AriaQ documentation])
+（[@albertogeniola] - [#187082]）（[AriaQ 文档]）
 
 [@albertogeniola]: https://github.com/albertogeniola
 [#187082]: https://github.com/home-assistant/core/pull/187082
@@ -1499,17 +1494,16 @@ The Flow-it {% term integration %} is now called **AriaQ**, because the manufact
 
 {% details "Frontend" %}
 
-The Home Assistant frontend now requires Chrome 67, Safari 15.4 (iOS and iPadOS 15.4), or Firefox 98 or newer. An older browser now shows a message on the launch screen instead of loading forever.
+Home Assistant 前端现在要求 Chrome 67、Safari 15.4（iOS 和 iPadOS 15.4）或 Firefox 98 或更新版本。较旧的浏览器现在会在启动屏幕上显示一条消息，而不是永远加载。
 
-The new requirements affect the following devices and browsers:
+新要求影响以下设备和浏览器：
 
-- iPad Air 1, iPad mini 2, iPad mini 3, iPhone 5s, iPhone 6, iPhone 6 Plus, and iPod touch 6, which can't be updated past iOS 12 and can no longer open Home Assistant in a browser or the Home Assistant app.
-- Safari on Macs that can't run macOS 10.15 Catalina or newer, as Safari 15.4 needs Catalina. You can still open Home Assistant with Chrome or Firefox if it meets the minimum browser version listed above.
-- Fire tablets that still use Amazon WebView 59: the 2015 and 2016 Fire 7, Fire HD 8, and Fire HD 10 on Fire OS 5, and any Fire tablet on Fire OS 6.3.0.1. This includes kiosk browsers such as Fully Kiosk, which use the same WebView. Tablets on Fire OS 5.6.4 or newer (2017 models), Fire OS 6.3.1.2 or newer, or Fire OS 7 keep working, so check for a Fire OS update first.
+- iPad Air 1、iPad mini 2、iPad mini 3、iPhone 5s、iPhone 6、iPhone 6 Plus 和 iPod touch 6，它们无法更新到 iOS 12 之后，无法再在浏览器或 Home Assistant 应用中打开 Home Assistant。
+- 无法运行 macOS 10.15 Catalina 或更新版本的 Mac 上的 Safari，因为 Safari 15.4 需要 Catalina。如果 Chrome 或 Firefox 符合上面列出的最低浏览器版本，你仍然可以使用它们打开 Home Assistant。
+- 仍在使用 Amazon WebView 59 的 Fire 平板电脑：Fire OS 5 上的 2015 和 2016 款 Fire 7、Fire HD 8 和 Fire HD 10，以及任何运行 Fire OS 6.3.0.1 的 Fire 平板电脑。这包括使用相同 WebView 的信息亭浏览器（如 Fully Kiosk）。运行 Fire OS 5.6.4 或更新版本（2017 款机型）、Fire OS 6.3.1.2 或更新版本或 Fire OS 7 的平板电脑继续工作，因此请先检查 Fire OS 更新。
+第一代 Chromecast 不受影响。
 
-The first generation Chromecast is not affected.
-
-([@maartenla] - [frontend#55138]) ([Frontend documentation])
+([@maartenla] - [frontend#55138]) ([Frontend 文档])
 
 [@maartenla]: https://github.com/maartenla
 [frontend#55138]: https://github.com/home-assistant/frontend/pull/55138
@@ -1519,9 +1513,9 @@ The first generation Chromecast is not affected.
 
 {% details "General Transit Feed Specification (GTFS)" %}
 
-GTFS stop times are in the agency's local time. Previously, when the time zone configured in your Home Assistant instance differed from the GTFS feed time zone, you could use the `offset` parameter to match the time zones. The integration now automatically applies an offset, so a manual offset is no longer required and may overcorrect the feed stop times.
+GTFS 的站点时刻表使用运营商所在地的本地时间。此前，当您的 Home Assistant 实例中配置的时区与 GTFS 数据源的时区不同时，您可以使用 `offset` 参数来匹配时区。该集成现在会自动应用偏移量，因此不再需要手动偏移，手动偏移还可能对数据源的站点时刻造成过度校正。
 
-([@raman325] - [#187429]) ([General Transit Feed Specification (GTFS) documentation])
+([@raman325] - [#187429]) ([General Transit Feed Specification (GTFS) 文档])
 
 [@raman325]: https://github.com/raman325
 [#187429]: https://github.com/home-assistant/core/pull/187429
@@ -1531,9 +1525,9 @@ GTFS stop times are in the agency's local time. Previously, when the time zone c
 
 {% details "Hayward Omnilogic" %}
 
-The Hayward Omnilogic integration no longer lets you set the {% term polling %} interval in its options. A previously configured interval is ignored, and the default is used.
+Hayward Omnilogic 集成不再允许您在其选项中设置 {% term polling %} 间隔。之前配置的间隔将被忽略，并使用默认值。
 
-([@tr4nt0r] - [#184380]) ([Hayward Omnilogic documentation])
+([@tr4nt0r] - [#184380]) ([Hayward Omnilogic 文档])
 
 [#184380]: https://github.com/home-assistant/core/pull/184380
 [Hayward Omnilogic documentation]: /integrations/omnilogic/
@@ -1542,9 +1536,9 @@ The Hayward Omnilogic integration no longer lets you set the {% term polling %} 
 
 {% details "Hive" %}
 
-The Hive integration no longer lets you set a custom {% term polling %} interval. If you configured one, it is ignored and the default interval is used.
+Hive 集成不再允许您设置自定义的 {% term polling %} 间隔。如果您配置过，它将被忽略并使用默认间隔。
 
-([@tr4nt0r] - [#184251]) ([Hive documentation])
+([@tr4nt0r] - [#184251]) ([Hive 文档])
 
 [#184251]: https://github.com/home-assistant/core/pull/184251
 [Hive documentation]: /integrations/hive/
@@ -1553,11 +1547,11 @@ The Hive integration no longer lets you set a custom {% term polling %} interval
 
 {% details "Holiday and Workday" %}
 
-The `holidays` library no longer counts ordinary Sundays as holidays in Sweden. The Holiday calendar for Sweden no longer shows a "Söndag" event every Sunday. Named holidays that fall on a Sunday, such as Easter Sunday (Påskdagen) and Whit Sunday (Pingstdagen), are still included.
+`holidays` 库不再将瑞典的普通星期日计为节假日。瑞典的节假日日历不再在每个星期日显示"Söndag"事件。落在星期日的具名节假日（如复活节星期日（Påskdagen）和圣灵降临节星期日（Pingstdagen））仍然包含在内。
 
-This also affects the Workday integration for Sweden if you have added Sunday to the workdays and relied on the holidays to exclude it. In that case, ordinary Sundays are now reported as workdays. To keep the previous behavior, add Sunday to the excluded days in the Workday options. The default Workday configuration already excludes Sunday and is not affected.
+这也影响瑞典的工作日（Workday）集成，前提是您已将星期日添加为工作日并依赖节假日来排除它。在这种情况下，普通星期日现在会被报告为工作日。要保持之前的行为，请在工作日选项中将星期日添加到排除日期中。默认的工作日配置已经排除了星期日，不受影响。
 
-([@gjohansson-ST] - [#187605]) ([Holiday documentation]) ([Workday documentation])
+([@gjohansson-ST] - [#187605]) ([Holiday 文档]) ([Workday 文档])
 
 [#187605]: https://github.com/home-assistant/core/pull/187605
 [Holiday documentation]: /integrations/holiday/
@@ -1567,23 +1561,23 @@ This also affects the Workday integration for Sweden if you have added Sunday to
 
 {% details "Honeywell Total Connect Comfort (Europe)" %}
 
-The following deprecated {% term actions %} and preset have been removed from the Evohome integration:
+以下已弃用的 {% term actions %} 和预设已从 Evohome 集成中移除：
 
-- The `evohome.reset_system` action: Use the controller's **Reset** button.
-- The `evohome.clear_zone_override` action: Use the zone's **Reset** button.
-- The **Reset** preset of the controller's {% term climate "climate entity" %}: Use the controller's **Reset** button.
+- `evohome.reset_system` 动作：请使用控制器的**重置**按钮。
+- `evohome.clear_zone_override` 动作：请使用区域的**重置**按钮。
+- 控制器 {% term climate "climate entity" %} 的**重置**预设：请使用控制器的**重置**按钮。
 
-Update any {% term automations %} or {% term scripts %} that still use these.
+请更新仍在使用这些内容的任何 {% term automations %} 或 {% term scripts %}。
 
-([@zxdavb] - [#185704]) ([Honeywell Total Connect Comfort (Europe) documentation])
+([@zxdavb] - [#185704]) ([Honeywell Total Connect Comfort (Europe) 文档])
 
 [@zxdavb]: https://github.com/zxdavb
 [#185704]: https://github.com/home-assistant/core/pull/185704
 [Honeywell Total Connect Comfort (Europe) documentation]: /integrations/evohome/
 
-Calls to `evohome.set_system_mode` without an `entity_id` are no longer supported. Include the entity ID of the Evohome controller's climate entity.
+不再支持不带 `entity_id` 的 `evohome.set_system_mode` 调用。请包含 Evohome 控制器气候实体的实体 ID。
 
-([@zxdavb] - [#185705]) ([Honeywell Total Connect Comfort (Europe) documentation])
+([@zxdavb] - [#185705]) ([Honeywell Total Connect Comfort (Europe) 文档])
 
 [#185705]: https://github.com/home-assistant/core/pull/185705
 
@@ -1591,11 +1585,11 @@ Calls to `evohome.set_system_mode` without an `entity_id` are no longer supporte
 
 {% details "iRobot Roomba and Braava" %}
 
-The **Continuous** and **Delay** options of the iRobot Roomba and Braava integration have been removed. Home Assistant now always keeps one connection open to the robot and reconnects on its own. The underlying library no longer has the periodic connection mode these options controlled.
+iRobot Roomba 和 Braava 集成的**持续连接**和**延迟**选项已被移除。Home Assistant 现在始终与机器人保持一条打开的连接，并自行重新连接。底层库不再具有这些选项所控制的周期性连接模式。
 
-If you had turned **Continuous** off so the iRobot app could connect to the robot locally, the app now connects through the iRobot cloud while Home Assistant is connected. This is the same behavior as with the default setting. No action is needed.
+如果您之前关闭了**持续连接**以便 iRobot 应用可以在本地连接机器人，现在当 Home Assistant 已连接时，该应用将通过 iRobot 云进行连接。这与默认设置下的行为相同，无需执行任何操作。
 
-([@johnnyh1975] - [#184198]) ([iRobot Roomba and Braava documentation])
+([@johnnyh1975] - [#184198]) ([iRobot Roomba 和 Braava 文档])
 
 [@johnnyh1975]: https://github.com/johnnyh1975
 [#184198]: https://github.com/home-assistant/core/pull/184198
@@ -1605,9 +1599,9 @@ If you had turned **Continuous** off so the iRobot app could connect to the robo
 
 {% details "Keenetic NDMS2 Router" %}
 
-The Keenetic NDMS2 Router integration no longer lets you set a custom {% term polling %} interval. If you configured one, it is ignored and the default interval is used.
+Keenetic NDMS2 Router 集成不再允许您设置自定义的 {% term polling %} 间隔。如果您配置过，它将被忽略并使用默认间隔。
 
-([@tr4nt0r] - [#184257]) ([Keenetic NDMS2 Router documentation])
+([@tr4nt0r] - [#184257]) ([Keenetic NDMS2 Router 文档])
 
 [#184257]: https://github.com/home-assistant/core/pull/184257
 [Keenetic NDMS2 Router documentation]: /integrations/keenetic_ndms2/
@@ -1616,9 +1610,9 @@ The Keenetic NDMS2 Router integration no longer lets you set a custom {% term po
 
 {% details "Kraken" %}
 
-The Kraken integration no longer lets you set a custom {% term polling %} interval. If you configured one, it is ignored and the default interval is used.
+Kraken 集成不再允许您设置自定义的 {% term polling %} 间隔。如果您配置过，它将被忽略并使用默认间隔。
 
-([@tr4nt0r] - [#184381]) ([Kraken documentation])
+([@tr4nt0r] - [#184381]) ([Kraken 文档])
 
 [#184381]: https://github.com/home-assistant/core/pull/184381
 [Kraken documentation]: /integrations/kraken/
@@ -1627,14 +1621,14 @@ The Kraken integration no longer lets you set a custom {% term polling %} interv
 
 {% details "Matter" %}
 
-Matter concentration sensors now use the unit the device reports instead of a fixed one. Before, a device measuring in another unit was shown with the wrong unit, for example a <abbr title="total volatile organic compounds">TVOC</abbr> sensor measuring in ppb was shown as ppm.
+Matter 浓度传感器现在使用设备报告的单位，而不是固定单位。此前，以其他单位进行测量的设备会显示错误的单位，例如以 ppb 测量的 <abbr title="total volatile organic compounds">TVOC</abbr> 传感器会显示为 ppm。
 
-This affects existing TVOC, carbon monoxide, nitrogen dioxide, and ozone sensors whose device reports a unit other than ppm:
+这会影响设备报告的单位不是 ppm 的现有 TVOC、一氧化碳、二氧化氮和臭氧传感器：
 
-- If the device's unit converts to the old one (for example ppb), the sensor keeps its old unit and the value is now converted, so it changes: a TVOC sensor reporting 189 ppb now shows 0.189 ppm instead of 189 ppm, and the history shows a jump. To get the previous numbers back with the correct unit, set the sensor's unit to the device's unit (here ppb) in its entity settings. Otherwise, update automations, scripts, and templates that use the value. Sensors added from now on use the device's unit directly.
-- TVOC sensors reporting µg/m³ or mg/m³ keep their value but switch to the "Volatile organic compounds" device class, which changes their default name (the entity ID stays the same). Their old statistics can't be converted: in **Settings** > **Tools** > **Statistics**, either update the old unit without converting or delete the old statistics.
+- 如果设备的单位可以转换为旧单位（例如 ppb），传感器将保留其旧单位，并且数值现在会被转换，因此数值会发生变化：报告 189 ppb 的 TVOC 传感器现在显示 0.189 ppm 而不是 189 ppm，并且历史记录中会出现跳变。要以正确的单位恢复之前的数值，请在该实体的实体设置中将传感器的单位设置为设备的单位（此处为 ppb）。否则，请更新使用该数值的自动化、脚本和模板。从现在起添加的传感器将直接使用设备的单位。
+- 报告 µg/m³ 或 mg/m³ 的 TVOC 传感器保留其数值，但会切换到"挥发性有机化合物"设备类别，这会改变其默认名称（实体 ID 保持不变）。它们的旧统计数据无法转换：在**设置** > **工具** > **统计**中，要么在不转换的情况下更新旧单位，要么删除旧的统计数据。
 
-([@valeronm] - [#167177]) ([Matter documentation])
+([@valeronm] - [#167177]) ([Matter 文档])
 
 [@valeronm]: https://github.com/valeronm
 [#167177]: https://github.com/home-assistant/core/pull/167177
@@ -1642,26 +1636,26 @@ This affects existing TVOC, carbon monoxide, nitrogen dioxide, and ozone sensors
 
 ---
 
-Matter climate entities now resume their last supported non-off HVAC mode when turned on from Home Assistant, including through dashboard controls and voice commands. For example, an air conditioner turned off while cooling will resume cooling when turned on again. Calling `climate.turn_on` on an entity that is already running now leaves its mode unchanged.
+Matter 气候实体现在在从 Home Assistant 打开时（包括通过仪表盘控件和语音命令）会恢复其上次支持的非关闭 HVAC 模式。例如，在制冷状态下被关闭的空调再次打开时会恢复制冷。对已在运行的实体调用 `climate.turn_on` 现在不会改变其模式。
 
-Previously, `climate.turn_on` ignored the previous mode and selected heat/cool, then heat, then cool, depending on what the device supports. Automations or scripts that relied on that behavior should call `climate.set_hvac_mode` with the desired mode instead of `climate.turn_on`.
+此前，`climate.turn_on` 会忽略之前的模式，并根据设备支持的情况依次选择制热/制冷、制热、制冷。依赖该行为的自动化或脚本应改为调用 `climate.set_hvac_mode` 并指定所需模式，而不是 `climate.turn_on`。
 
-Devices with a separate power switch, such as Matter room air conditioners, are now switched on by `climate.turn_on`. Previously, Home Assistant only changed the mode, so a device that was switched off stayed off. If the device kept its mode while switched off, only the power is switched on and the mode is left unchanged.
+带有独立电源开关的设备（如 Matter 房间空调器）现在会由 `climate.turn_on` 打开电源。此前，Home Assistant 只改变模式，因此已关闭电源的设备会保持关闭。如果设备在关闭电源时保留了其模式，则只会打开电源，模式保持不变。
 
-If no previous supported mode is known, the earlier fallback order is still used.
+如果不知道之前支持的模式，仍会使用之前的回退顺序。
 
-([@wardmatter] - [#181458]) ([Matter documentation])
+([@wardmatter] - [#181458]) ([Matter 文档])
 
 [@wardmatter]: https://github.com/wardmatter
 [#181458]: https://github.com/home-assistant/core/pull/181458
 
 ---
 
-Matter covers that can only tilt, without moving up and down, such as tilt-only blind controllers, are now shown as tilt covers. Before, their state was always unknown.
+只能倾斜而不能上下移动的 Matter 窗帘（如仅支持倾斜的百叶窗控制器）现在显示为倾斜式窗帘。此前，它们的状态始终为未知。
 
-They now use the `cover.open_cover_tilt`, `cover.close_cover_tilt`, `cover.stop_cover_tilt`, and `cover.toggle_cover_tilt` actions, instead of `cover.open_cover`, `cover.close_cover`, `cover.stop_cover`, and `cover.toggle`. Update automations, scripts, and device actions that use the old actions on these covers. Voice assistants that open or close these covers may also no longer work for them. Covers that can move up and down are not affected.
+它们现在使用 `cover.open_cover_tilt`、`cover.close_cover_tilt`、`cover.stop_cover_tilt` 和 `cover.toggle_cover_tilt` 动作，而不是 `cover.open_cover`、`cover.close_cover`、`cover.stop_cover` 和 `cover.toggle`。请更新在这些窗帘上使用旧动作的自动化、脚本和设备动作。打开或关闭这些窗帘的语音助手可能也不再适用于它们。可以上下移动的窗帘不受影响。
 
-([@TheJulianJES] - [#188787]) ([Matter documentation])
+([@TheJulianJES] - [#188787]) ([Matter 文档])
 
 [#188787]: https://github.com/home-assistant/core/pull/188787
 
@@ -1669,9 +1663,9 @@ They now use the `cover.open_cover_tilt`, `cover.close_cover_tilt`, `cover.stop_
 
 {% details "MQTT" %}
 
-MQTT entities without a `unique_id` no longer use their `device` configuration. These entities could not be linked to a device, but a `via_device` in their `device` configuration still created a device in the device registry. That device is no longer created. To link an MQTT entity to a device, add a `unique_id` to the entity.
+没有 `unique_id` 的 MQTT 实体不再使用其 `device` 配置。这些实体无法关联到设备，但其 `device` 配置中的 `via_device` 仍会在设备注册表中创建一个设备。该设备不再被创建。要将 MQTT 实体关联到设备，请为该实体添加 `unique_id`。
 
-([@jbouwh] - [#187856]) ([MQTT documentation])
+([@jbouwh] - [#187856]) ([MQTT 文档])
 
 [@jbouwh]: https://github.com/jbouwh
 [#187856]: https://github.com/home-assistant/core/pull/187856
@@ -1681,11 +1675,11 @@ MQTT entities without a `unique_id` no longer use their `device` configuration. 
 
 {% details "Nanoleaf" %}
 
-The deprecated Nanoleaf touch gesture device triggers have been removed. Automations using a Nanoleaf device trigger (single tap, double tap, swipe up/down/left/right) will no longer work. Use the **Touch gesture** {% term "event entity" %} of your Nanoleaf device instead, for example with an `event.received` trigger on the event entity filtered by its `event_type` attribute.
+已弃用的 Nanoleaf 触摸手势设备触发器已被移除。使用 Nanoleaf 设备触发器（单击、双击、上/下/左/右滑动）的自动化将不再工作。请改用 Nanoleaf 设备的**触摸手势** {% term "event entity" %}，例如在该事件实体上使用 `event.received` 触发器，并通过其 `event_type` 属性进行过滤。
 
-The device triggers were deprecated in Home Assistant 2024.7 and scheduled for removal in 2025.1.
+这些设备触发器在 Home Assistant 2024.7 中被弃用，并计划于 2025.1 移除。
 
-([@MartinHjelmare] - [#188656]) ([Nanoleaf documentation])
+([@MartinHjelmare] - [#188656]) ([Nanoleaf 文档])
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#188656]: https://github.com/home-assistant/core/pull/188656
@@ -1695,22 +1689,22 @@ The device triggers were deprecated in Home Assistant 2024.7 and scheduled for r
 
 {% details "NINA" %}
 
-The NINA attributes that were deprecated in Home Assistant 2026.5 have been removed. Each one has an {% term entity %} or an {% term action %} that takes its place:
+在 Home Assistant 2026.5 中弃用的 NINA 属性已被移除。每个属性都有一个 {% term entity %} 或 {% term action %} 取代它：
 
-- `headline`: the **Headline** sensor
-- `description`: the `nina.get_details` action
-- `sender`: the **Sender** sensor
-- `severity`: the **Severity** sensor
-- `recommended_actions`: the `nina.get_details` action
-- `affected_areas`: the **Affected areas** sensor for the shortened list, or the `nina.get_details` action for the full one
-- `web`: the **More information URL** sensor
-- `sent`: the **Sent** sensor
-- `start`: the **Start** sensor
-- `expires`: the **Expires** sensor
+- `headline`：**标题**传感器
+- `description`：`nina.get_details` 动作
+- `sender`：**发送方**传感器
+- `severity`：**严重程度**传感器
+- `recommended_actions`：`nina.get_details` 动作
+- `affected_areas`：用于缩短列表的**受影响区域**传感器，或用于完整列表的 `nina.get_details` 动作
+- `web`：**更多信息 URL** 传感器
+- `sent`：**发送时间**传感器
+- `start`：**开始时间**传感器
+- `expires`：**过期时间**传感器
 
-Update {% term automations %}, {% term scripts %}, {% term templates %}, and dashboard cards that read one of these attributes.
+请更新读取这些属性之一的 {% term automations %}、{% term scripts %}、{% term templates %} 和仪表盘卡片。
 
-([@DeerMaximum] - [#188355]) ([NINA documentation])
+([@DeerMaximum] - [#188355]) ([NINA 文档])
 
 [@DeerMaximum]: https://github.com/DeerMaximum
 [#188355]: https://github.com/home-assistant/core/pull/188355
@@ -1720,9 +1714,9 @@ Update {% term automations %}, {% term scripts %}, {% term templates %}, and das
 
 {% details "Philips Hue" %}
 
-The `"None"` light effect has been removed. It was deprecated in Home Assistant 2025.4 in favor of `"off"`, and the mapping that kept the old value working is now gone. Update {% term automations %} and {% term scripts %} that set the effect to `"None"` so that they use `"off"` instead.
+`"None"` 灯光效果已被移除。它在 Home Assistant 2025.4 中被弃用，由 `"off"` 取代，而保持旧值可用的映射现在已被移除。请更新将效果设置为 `"None"` 的 {% term automations %} 和 {% term scripts %}，使其改用 `"off"`。
 
-([@MartinHjelmare] - [#188867]) ([Philips Hue documentation])
+([@MartinHjelmare] - [#188867]) ([Philips Hue 文档])
 
 [#188867]: https://github.com/home-assistant/core/pull/188867
 [Philips Hue documentation]: /integrations/hue/
@@ -1731,9 +1725,9 @@ The `"None"` light effect has been removed. It was deprecated in Home Assistant 
 
 {% details "Plaato" %}
 
-The Plaato integration no longer lets you set a custom {% term polling %} interval. If you configured one, it is ignored and the default interval is used.
+Plaato 集成不再允许您设置自定义的 {% term polling %} 间隔。如果您配置过，它将被忽略并使用默认间隔。
 
-([@tr4nt0r] - [#184376]) ([Plaato documentation])
+([@tr4nt0r] - [#184376]) ([Plaato 文档])
 
 [#184376]: https://github.com/home-assistant/core/pull/184376
 [Plaato documentation]: /integrations/plaato/
@@ -1742,9 +1736,9 @@ The Plaato integration no longer lets you set a custom {% term polling %} interv
 
 {% details "Python dependencies" %}
 
-Home Assistant no longer installs Python packages into the `deps` folder of your configuration directory. This only affects {% term "Home Assistant Core" %} installations that run outside a virtual environment, which is where that folder was used. Run Home Assistant Core in a virtual environment, as the installation instructions describe, and the packages are installed there instead.
+Home Assistant 不再将 Python 包安装到配置目录的 `deps` 文件夹中。这仅影响在虚拟环境之外运行的 {% term "Home Assistant Core" %} 安装，该文件夹正是用于这种情况。请按照安装说明的描述在虚拟环境中运行 Home Assistant Core，这样包就会安装到虚拟环境中。
 
-{% term "Home Assistant Operating System" %}, {% term "Home Assistant Supervised" %}, and {% term "Home Assistant Container" %} are not affected. Once you have updated, you can remove the `deps` folder from your configuration directory.
+{% term "Home Assistant Operating System" %}、{% term "Home Assistant Supervised" %} 和 {% term "Home Assistant Container" %} 不受影响。更新后，您可以从配置目录中删除 `deps` 文件夹。
 
 ([@emontnemery] - [#168155])
 
@@ -1754,15 +1748,15 @@ Home Assistant no longer installs Python packages into the `deps` folder of your
 
 {% details "Ring" %}
 
-Several Ring entities that were deprecated in Home Assistant 2024.9, and originally scheduled for removal in Home Assistant 2025.4, have now been removed:
+在 Home Assistant 2024.9 中弃用、原计划于 Home Assistant 2025.4 移除的若干 Ring 实体现在已被移除：
 
-- The ding and motion binary sensors, and the last ding and last motion sensors. Use the event entities instead.
-- The volume sensors, including the doorbell, microphone, and voice volume sensors. Use the number entities instead, which also let you change the volume.
-- The siren switch. Use the siren entity instead.
+- 门铃和移动二进制传感器，以及最后门铃和最后移动传感器。请改用事件实体。
+- 音量传感器，包括门铃、麦克风和语音音量传感器。请改用数字实体，它们还允许您更改音量。
+- 警笛开关。请改用警笛实体。
 
-If you use any of these entities in an automation, script, or dashboard, update it to use its replacement.
+如果您在自动化、脚本或仪表盘中使用了这些实体中的任何一个，请更新为使用其替代品。
 
-([@tr4nt0r] - [#187592]) ([@tr4nt0r] - [#187596]) ([@tr4nt0r] - [#188108]) ([Ring documentation])
+([@tr4nt0r] - [#187592]) ([@tr4nt0r] - [#187596]) ([@tr4nt0r] - [#188108]) ([Ring 文档])
 
 [#187592]: https://github.com/home-assistant/core/pull/187592
 [#187596]: https://github.com/home-assistant/core/pull/187596
@@ -1773,9 +1767,9 @@ If you use any of these entities in an automation, script, or dashboard, update 
 
 {% details "Risco" %}
 
-The Risco integration no longer lets you set a custom {% term polling %} interval. If you configured one, it is ignored and the default interval is used.
+Risco 集成不再允许您设置自定义的 {% term polling %} 间隔。如果您配置过，它将被忽略并使用默认间隔。
 
-([@tr4nt0r] - [#184386]) ([Risco documentation])
+([@tr4nt0r] - [#184386]) ([Risco 文档])
 
 [#184386]: https://github.com/home-assistant/core/pull/184386
 [Risco documentation]: /integrations/risco/
@@ -1784,11 +1778,11 @@ The Risco integration no longer lets you set a custom {% term polling %} interva
 
 {% details "Rituals Perfume Genie" %}
 
-The **Fill** sensor of Rituals Perfume Genie diffusers now reports a percentage, instead of a range as text like "70-80%". If you use it in automations or scripts, compare it against a number instead. When there is no measurement, it is unknown instead of "No measurement available".
+Rituals Perfume Genie 扩散器的**香薰余量**传感器现在报告百分比，而不是像"70-80%"这样的文本范围。如果您在自动化或脚本中使用它，请改为与数字进行比较。当没有测量值时，它将显示为未知，而不是"No measurement available"。
 
-The **Perfume** sensor is now unknown when no cartridge is inserted, instead of showing "Cartridge is not loaded". Use the new **Cartridge** binary sensor to tell whether a cartridge is inserted.
+当未插入香薰盒时，**香薰**传感器现在显示为未知，而不是"Cartridge is not loaded"。请使用新的**香薰盒**二进制传感器来判断是否插入了香薰盒。
 
-([@frenck] - [#186995]) ([Rituals Perfume Genie documentation])
+([@frenck] - [#186995]) ([Rituals Perfume Genie 文档])
 
 [#186995]: https://github.com/home-assistant/core/pull/186995
 [Rituals Perfume Genie documentation]: /integrations/rituals_perfume_genie/
@@ -1797,11 +1791,11 @@ The **Perfume** sensor is now unknown when no cartridge is inserted, instead of 
 
 {% details "SMTP" %}
 
-When an attachment cannot be read, the SMTP notify action now reports an error instead of sending the message without it. Before, a missing file was only logged as a warning and the rest of the email went out, so a wrong path could go unnoticed for a long time.
+当附件无法读取时，SMTP 通知动作现在会报告错误，而不是在不带附件的情况下发送消息。此前，缺失的文件只会被记录为警告，邮件的其余部分仍会发出，因此错误的路径可能长期不被察觉。
 
-If one of your {% term automations %} or {% term scripts %} attaches a file that is not always there, such as a camera snapshot, check the path, or build the list of attachments so that it only contains files that exist.
+如果您的某个 {% term automations %} 或 {% term scripts %} 附加了并非始终存在的文件（例如摄像头快照），请检查路径，或构建附件列表使其仅包含实际存在的文件。
 
-([@tr4nt0r] - [#188876]) ([SMTP documentation])
+([@tr4nt0r] - [#188876]) ([SMTP 文档])
 
 [#188876]: https://github.com/home-assistant/core/pull/188876
 [SMTP documentation]: /integrations/smtp/
@@ -1810,11 +1804,11 @@ If one of your {% term automations %} or {% term scripts %} attaches a file that
 
 {% details "Telegram" %}
 
-The legacy **Telegram** notify platform (`notify` with `platform: telegram` in YAML), deprecated in 2025.11, has been removed. Its `notify.<name>` actions no longer exist.
+旧版 **Telegram** 通知平台（YAML 中的 `notify` 与 `platform: telegram`），已于 2025.11 弃用，现已被移除。其 `notify.<name>` 动作已不存在。
 
-Use the notify entities of the [Telegram bot](/integrations/telegram_bot/#notifiers) integration instead: add each chat ID as a subentry of your Telegram bot and send messages with the `notify.send_message` action, or use the `telegram_bot` actions for photos, documents, keyboards, and other options. Remove the `platform: telegram` entries from the `notify` section of your {% term "`configuration.yaml`" %} file. If the configuration is still present, Home Assistant shows a repair issue.
+请改用 [Telegram bot](/integrations/telegram_bot/#notifiers) 集成的通知实体：将每个聊天 ID 添加为您的 Telegram bot 的子条目，并使用 `notify.send_message` 动作发送消息，或使用 `telegram_bot` 动作发送照片、文档、键盘及其他选项。请从 {% term "`configuration.yaml`" %} 文件的 `notify` 部分中移除 `platform: telegram` 条目。如果配置仍然存在，Home Assistant 会显示一个修复问题。
 
-([@jbouwh] - [#188196]) ([Telegram documentation])
+([@jbouwh] - [#188196]) ([Telegram 文档])
 
 [#188196]: https://github.com/home-assistant/core/pull/188196
 [Telegram documentation]: /integrations/telegram_bot/
@@ -1823,11 +1817,11 @@ Use the notify entities of the [Telegram bot](/integrations/telegram_bot/#notifi
 
 {% details "Telldus Live" %}
 
-The `tellduslive` {% term YAML %} configuration is no longer imported. If you still have a `tellduslive:` entry in your {% term "`configuration.yaml`" %}, remove it. Home Assistant raises a repair issue to remind you.
+`tellduslive` 的 {% term YAML %} 配置不再被导入。如果您的 {% term "`configuration.yaml`" %} 中仍有 `tellduslive:` 条目，请将其移除。Home Assistant 会引发一个修复问题来提醒您。
 
-This should not affect anyone in practice: YAML has been imported into a config entry since December 2018, when the config flow was added. Any existing YAML setup was converted long ago and keeps working, and a YAML entry has had no effect since the config entry was created.
+这实际上不应影响任何人：自 2018 年 12 月添加配置流程以来，YAML 一直被导入到配置条目中。任何现有的 YAML 设置早已被转换并继续工作，而且自配置条目创建以来，YAML 条目已不再产生任何效果。
 
-([@gjohansson-ST] - [#185838]) ([Telldus Live documentation])
+([@gjohansson-ST] - [#185838]) ([Telldus Live 文档])
 
 [#185838]: https://github.com/home-assistant/core/pull/185838
 [Telldus Live documentation]: /integrations/tellduslive/
@@ -1836,9 +1830,9 @@ This should not affect anyone in practice: YAML has been imported into a config 
 
 {% details "Tomorrow.io" %}
 
-The Tomorrow.io integration now has one entry per API key instead of one per location. Each location is a subentry of the entry for its API key. Existing setups migrate automatically and no action is required: locations, entities, devices, and their history are preserved, and per-location "timestep" options carry over. Two things change if you had multiple locations: locations sharing an API key now live under a single config entry, and each location gets its own device. The nowcast timestep is now changed by selecting **Reconfigure** on a location instead of the integration options.
+Tomorrow.io 集成现在每个 API 密钥一个条目，而不是每个位置一个条目。每个位置都是其 API 密钥对应条目的子条目。现有设置会自动迁移，无需执行任何操作：位置、实体、设备及其历史记录都会保留，并且每个位置的"timestep"选项也会保留。如果您有多个位置，有两点会发生变化：共享同一 API 密钥的位置现在位于同一个配置条目下，并且每个位置都有自己的设备。现在，通过在某个位置上选择**重新配置**来更改即时预报的时间步长，而不是通过集成选项。
 
-([@raman325] - [#177911]) ([Tomorrow.io documentation])
+([@raman325] - [#177911]) ([Tomorrow.io 文档])
 
 [#177911]: https://github.com/home-assistant/core/pull/177911
 [Tomorrow.io documentation]: /integrations/tomorrowio/
@@ -1847,13 +1841,13 @@ The Tomorrow.io integration now has one entry per API key instead of one per loc
 
 {% details "Tuya" %}
 
-Multi-channel Tuya devices now put the {% term entities %} of each channel on their own **Channel** {% term device %}, as a child device of the main one.
+多通道 Tuya 设备现在将每个通道的 {% term entities %} 放在各自的**通道** {% term device %} 上，作为主设备的子设备。
 
-Entity IDs and history are kept, and a {% term trigger %}, {% term condition %}, or {% term action %} that targets the main device still covers the channel entities. What changes is the name. An entity called "Socket 1" becomes "Socket" on the "Channel 1" device, and its `friendly_name` attribute is now built from that channel device, so it reads "Channel 1 Socket" instead of the name of the main device followed by "Socket 1". Single-channel devices go from "Socket 1" to "Socket" as well.
+实体 ID 和历史记录会保留，并且针对主设备的 {% term trigger %}、{% term condition %} 或 {% term action %} 仍然覆盖通道实体。变化的是名称。名为"Socket 1"的实体会变为"Channel 1"设备上的"Socket"，并且其 `friendly_name` 属性现在由该通道设备构建，因此它显示为"Channel 1 Socket"，而不是主设备名称后跟"Socket 1"。单通道设备也会从"Socket 1"变为"Socket"。
 
-Update {% term templates %}, dashboard cards, and notifications that use `friendly_name` or the old entity name.
+请更新使用 `friendly_name` 或旧实体名称的 {% term templates %}、仪表盘卡片和通知。
 
-([@epenet] - [#184915]) ([@epenet] - [#188169]) ([@epenet] - [#188237]) ([@epenet] - [#188255]) ([@epenet] - [#188258]) ([@epenet] - [#188674]) ([@epenet] - [#188675]) ([Tuya documentation])
+([@epenet] - [#184915]) ([@epenet] - [#188169]) ([@epenet] - [#188237]) ([@epenet] - [#188255]) ([@epenet] - [#188258]) ([@epenet] - [#188674]) ([@epenet] - [#188675]) ([Tuya 文档])
 
 [#184915]: https://github.com/home-assistant/core/pull/184915
 [#188169]: https://github.com/home-assistant/core/pull/188169
@@ -1868,9 +1862,9 @@ Update {% term templates %}, dashboard cards, and notifications that use `friend
 
 {% details "UniFi Protect" %}
 
-The deprecated UniFi Protect HDR mode switch is removed. It was deprecated in 2024.4 because it cannot represent the auto HDR mode. Use the HDR mode select instead. If an enabled switch is still used in an automation or script, a repair lists the automations and scripts that use it.
+已弃用的 UniFi Protect HDR 模式开关已被移除。它在 2024.4 中被弃用，因为它无法表示自动 HDR 模式。请改用 HDR 模式选择器。如果已启用的开关仍在自动化或脚本中使用，修复问题会列出使用它的自动化和脚本。
 
-([@RaHehl] - [#184425]) ([UniFi Protect documentation])
+([@RaHehl] - [#184425]) ([UniFi Protect 文档])
 
 [@RaHehl]: https://github.com/RaHehl
 [#184425]: https://github.com/home-assistant/core/pull/184425
@@ -1878,9 +1872,9 @@ The deprecated UniFi Protect HDR mode switch is removed. It was deprecated in 20
 
 ---
 
-The read-only UniFi Protect UP Sense setting entities deprecated in 2026.9 are removed. Use the matching switch or the "Motion sensitivity" number instead. A repair lists automations and scripts that still use a removed entity.
+在 2026.9 中弃用的 UniFi Protect UP Sense 只读设置实体已被移除。请改用对应的开关或"移动灵敏度"数字实体。修复问题会列出仍在使用已移除实体的自动化和脚本。
 
-([@RaHehl] - [#184473]) ([UniFi Protect documentation])
+([@RaHehl] - [#184473]) ([UniFi Protect 文档])
 
 [#184473]: https://github.com/home-assistant/core/pull/184473
 
@@ -1888,9 +1882,9 @@ The read-only UniFi Protect UP Sense setting entities deprecated in 2026.9 are r
 
 {% details "Uptime Kuma" %}
 
-Support for Uptime Kuma versions earlier than 2.0.0 has been dropped. Version 2.0.0 was released more than a year ago. Update Uptime Kuma before updating Home Assistant if you use an older version.
+已不再支持 2.0.0 之前的 Uptime Kuma 版本。2.0.0 版本已于一年多前发布。如果您使用的是较旧版本，请在更新 Home Assistant 之前先更新 Uptime Kuma。
 
-([@tr4nt0r] - [#187418]) ([Uptime Kuma documentation])
+([@tr4nt0r] - [#187418]) ([Uptime Kuma 文档])
 
 [#187418]: https://github.com/home-assistant/core/pull/187418
 [Uptime Kuma documentation]: /integrations/uptime_kuma/
@@ -1899,15 +1893,15 @@ Support for Uptime Kuma versions earlier than 2.0.0 has been dropped. Version 2.
 
 {% details "Watergate" %}
 
-The **Water meter volume** (`sensor.<name>_water_meter_volume`) and **Water meter duration** (`sensor.<name>_water_meter_duration`) sensors of Watergate Sonic now report the _positive_ meter (water flowing in the normal direction) instead of the _positive minus negative_ difference. Entity IDs, unique IDs, and long-term statistics are unchanged.
+Watergate Sonic 的**水表体积**(`sensor.<name>_water_meter_volume`)和**水表时长**(`sensor.<name>_water_meter_duration`)传感器现在报告_正向_水表读数（水沿正常方向流动），而不是_正向减去反向_的差值。实体 ID、唯一 ID 和长期统计数据保持不变。
 
-- **Who is affected:** only devices that have ever recorded reverse flow (backflow). The value steps _up_ once, by the device's lifetime backflow, at the first update after upgrading. Because these sensors are `total_increasing`, Home Assistant records that step as consumption, so the Energy dashboard and statistics show a one-time spike. Devices with no recorded backflow see no change.
-- **How to recover:** adjust the spike away with **Adjust a statistic** in {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %}, or ignore it. Nothing needs to be reconfigured.
-- **Why:** the old value silently hid reverse flow and was not the monotonically increasing total the state class promises. The new **Water meter negative volume/duration** sensors expose the reverse reading separately.
+- **谁受影响：**仅限曾经记录过反向水流（回流）的设备。升级后的第一次更新时，数值会_上升_一次，幅度为设备整个生命周期的回流量。由于这些传感器是 `total_increasing`，Home Assistant 会将该跳变记录为消耗量，因此能源仪表盘和统计数据显示一次性峰值。没有记录过回流的设备不会看到任何变化。
+- **如何恢复：**在 {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %} 中使用**调整统计数据**来修正该峰值，或者忽略它。无需重新配置任何内容。
+- **原因：**旧值会悄悄隐藏反向水流，并且不是状态类所承诺的单调递增总量。新的**水表反向体积/时长**传感器会单独显示反向读数。
 
-On firmware that only reports a single (differential) meter, **Water meter volume/duration** keep reporting that differential and the new negative sensors are unavailable.
+在仅报告单一（差值）水表的固件上，**水表体积/时长**仍报告该差值，而新的反向传感器不可用。
 
-([@adam-the-hero] - [#186035]) ([Watergate documentation])
+([@adam-the-hero] - [#186035]) ([Watergate 文档])
 
 [@adam-the-hero]: https://github.com/adam-the-hero
 [#186035]: https://github.com/home-assistant/core/pull/186035
@@ -1917,17 +1911,17 @@ On firmware that only reports a single (differential) meter, **Water meter volum
 
 {% details "Xiaomi BLE" %}
 
-The high and low frequency values of the S400 impedance sensors were swapped. This release corrects the mapping. Entities are not migrated: the scale overwrites its impedance values on every weigh-in, for whichever profile steps on it, so past readings are not tied to a specific user and keeping their history has little value.
+S400 阻抗传感器的高频和低频数值被互换了。此版本修正了该映射。实体不会迁移：每次称重时，无论哪个配置文件站上去，体脂秤都会覆盖其阻抗数值，因此过去的读数并不与特定用户绑定，保留其历史记录价值不大。
 
-After updating:
+更新后：
 
-- The entity previously exposed as `impedance` is no longer updated and can be removed.
-- `impedance_low` now reports the actual low frequency value. It previously reported the high frequency one.
-- `impedance_high` is a new sensor.
+- 之前以 `impedance` 暴露的实体不再更新，可以移除。
+- `impedance_low` 现在报告实际的低频数值。它之前报告的是高频数值。
+- `impedance_high` 是一个新传感器。
 
-Check {% term automations %}, {% term templates %}, and dashboards that rely on these entities.
+请检查依赖这些实体的 {% term automations %}、{% term templates %} 和仪表盘。
 
-([@dckiller51] - [#173260]) ([Xiaomi BLE documentation])
+([@dckiller51] - [#173260]) ([Xiaomi BLE 文档])
 
 [@dckiller51]: https://github.com/dckiller51
 [#173260]: https://github.com/home-assistant/core/pull/173260
@@ -1937,17 +1931,17 @@ Check {% term automations %}, {% term templates %}, and dashboards that rely on 
 
 {% details "Xiaomi Home" %}
 
-Xiaomi Miio light, switch, and fan actions now require an explicit target. Previously, calling them without an `entity_id` acted on every matching Xiaomi Miio device. Calls without a target now fail with a validation error.
+Xiaomi Miio 的灯光、开关和风扇动作现在需要显式指定目标。此前，不带 `entity_id` 调用它们会作用于所有匹配的 Xiaomi Miio 设备。不带目标的调用现在会因验证错误而失败。
 
-Existing calls that specify `entity_id` still work. To act on all matching entities, use `entity_id: all`.
+指定了 `entity_id` 的现有调用仍然有效。要作用于所有匹配的实体，请使用 `entity_id: all`。
 
-This affects these actions in the `xiaomi_miio` {% term domain %}:
+这会影响 `xiaomi_miio` {% term domain %} 中的以下动作：
 
-- Light: `light_set_scene`, `light_set_delayed_turn_off`, `light_reminder_on`, `light_reminder_off`, `light_night_light_mode_on`, `light_night_light_mode_off`, `light_eyecare_mode_on`, `light_eyecare_mode_off`
-- Switch: `switch_set_wifi_led_on`, `switch_set_wifi_led_off`, `switch_set_power_mode`, `switch_set_power_price`
-- Fan: `fan_reset_filter`, `fan_set_extra_features`
+- 灯光：`light_set_scene`、`light_set_delayed_turn_off`、`light_reminder_on`、`light_reminder_off`、`light_night_light_mode_on`、`light_night_light_mode_off`、`light_eyecare_mode_on`、`light_eyecare_mode_off`
+- 开关：`switch_set_wifi_led_on`、`switch_set_wifi_led_off`、`switch_set_power_mode`、`switch_set_power_price`
+- 风扇：`fan_reset_filter`、`fan_set_extra_features`
 
-([@balloob] - [#179544]) ([Xiaomi Home documentation])
+([@balloob] - [#179544]) ([Xiaomi Home 文档])
 
 [#179544]: https://github.com/home-assistant/core/pull/179544
 [Xiaomi Home documentation]: /integrations/xiaomi_miio/
@@ -1956,12 +1950,11 @@ This affects these actions in the `xiaomi_miio` {% term domain %}:
 
 {% details "Z-Wave" %}
 
-With this release, you will need to update your zwave-js-server instance. You must use zwave-js-server 3.11.0 or greater (schema 51).
+在此版本中，您需要更新您的 zwave-js-server 实例。您必须使用 zwave-js-server 3.11.0 或更高版本（schema 51）。
 
-- If you use the Z-Wave JS {% term app %}, you need at least version 1.9.0.
-- If you use the Z-Wave JS UI Docker container, you need at least version [zwave-js/zwave-js-ui@v11.24.2 (release)](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.2).
-- If you run your own Docker container or some other installation method, you will need to update your zwave-js-server instance to at least 3.11.0.
-
+- 如果您使用 Z-Wave JS {% term app %}，您至少需要 1.9.0 版本。
+- 如果您使用 Z-Wave JS UI Docker 容器，您至少需要 [zwave-js/zwave-js-ui@v11.24.2 (release)](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.2) 版本。
+- 如果您运行自己的 Docker 容器或使用其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 3.11.0。
 ([@MartinHjelmare] - [#184901]) ([Z-Wave documentation])
 
 [#184901]: https://github.com/home-assistant/core/pull/184901
@@ -1969,13 +1962,13 @@ With this release, you will need to update your zwave-js-server instance. You mu
 
 ---
 
-Entities for features on non-root endpoints of multi-endpoint Z-Wave devices now live on their own child {% term devices %} of the main device, when the Z-Wave JS device database describes those endpoints as separate parts. Only devices with that information are affected: endpoints that carry a label, or that belong to an endpoint group.
+当 Z-Wave JS 设备数据库将多端点 Z-Wave 设备的非根端点上的功能描述为独立部件时，这些功能对应的实体现在会归属于主设备各自的子 {% term devices %}。只有具备该信息的设备会受到影响：即带有标签的端点，或属于某个端点组的端点。
 
-Because the name of an {% term entity %} is built from the device it belongs to, the name of the main device no longer appears in it. A thermostat with three temperature sensors used to be one device with "Air temperature (2)", "Air temperature (3)", and "Air temperature (4)". It is now a main device with one child device per sensor, each named after its endpoint label, such as "Room Sensor", and each with a single "Air temperature" entity. A multi-clamp energy meter becomes the main device plus one child device per clamp.
+由于 {% term entity %} 的名称由其所属设备构成，主设备的名称不再出现在其中。以前，一个带有三个温度传感器的恒温器是一个设备，包含 "Air temperature (2)"、"Air temperature (3)" 和 "Air temperature (4)"。现在它是一个主设备，每个传感器对应一个子设备，每个子设备以其端点标签命名（例如 "Room Sensor"），并且各自拥有一个单独的 "Air temperature" 实体。一个多钳位电表则变成一个主设备加上每个钳位对应的一个子设备。
 
-Entity IDs stay the same, and {% term automations %} and {% term scripts %} that target the main device keep working, because targeting a device also targets the entities of its child devices.
+实体 ID 保持不变，并且针对主设备的 {% term automations %} 和 {% term scripts %} 仍然有效，因为针对某个设备同时也针对其子设备的实体。
 
-One entity does disappear: the redundant endpoint-2 "slat" value of the Fibaro FGR223 and the Shelly Qubino Wave Shutter (QNSH-001P10) is no longer created. If you had enabled that cover entity, it is gone.
+有一个实体会消失：Fibaro FGR223 和 Shelly Qubino Wave Shutter (QNSH-001P10) 冗余的端点 2 "slat" 值不再被创建。如果你曾启用过那个百叶窗实体，它已经不存在了。
 
 ([@MartinHjelmare] - [#185985]) ([Z-Wave documentation])
 
@@ -1985,12 +1978,12 @@ One entity does disappear: the redundant endpoint-2 "slat" value of the Fibaro F
 
 {% details "Zigbee Home Automation" %}
 
-Each ZHA {% term group %} that has group {% term entities %} now gets its own {% term device %}, named after the group, and those entities move there from the coordinator device. Entity IDs and settings are kept, and a name or {% term area %} you set yourself moves along, so {% term automations %}, {% term scripts %}, and dashboards that use the group entities keep working.
+每个拥有组 {% term entities %} 的 ZHA {% term group %} 现在都会获得自己的 {% term device %}，以该组命名，并且这些实体会从协调器设备迁移过去。实体 ID 和设置会被保留，你自行设置的名称或 {% term area %} 也会随之迁移，因此使用这些组实体的 {% term automations %}、{% term scripts %} 和仪表盘将继续正常工作。
 
-Two things need your attention:
+有两点需要注意：
 
-- If you target the **coordinator device** to control your groups, target the group entities or the new group devices instead. The device page of the coordinator no longer lists the group entities.
-- If you relied on the group entities being in the area of the coordinator device, give the new group devices or their entities an area of their own.
+- 如果你通过针对**协调器设备**来控制你的组，请改为针对组实体或新的组设备。协调器的设备页面不再列出组实体。
+- 如果你依赖于组实体位于协调器设备的区域中，请为新的组设备或其实体单独指定一个区域。
 
 ([@TheJulianJES] - [#188830]) ([Zigbee Home Automation documentation])
 
@@ -2000,32 +1993,32 @@ Two things need your attention:
 
 {% enddetails %}
 
-If you are a {% term "custom integration" %} developer and want to learn about changes and new features available for your integration: Be sure to follow the [blog on our contributors site][contributors-blog]. The following changes are the most notable for this release:
+如果你是一名 {% term "custom integration" %} 开发者，想了解你的集成可用的变更和新功能：请务必关注[贡献者网站上的博客][contributors-blog]。以下是本次发布中最值得关注的变更：
 
-- [A new home for every contributor](https://contributors.home-assistant.io/blog/2026/10/16/a-new-home-for-every-contributor/)
-- [A Python console inside Home Assistant](https://contributors.home-assistant.io/blog/2026/10/17/debug-console/)
-- [Always pass a step_id to flow results](https://contributors.home-assistant.io/blog/2026/10/23/flow-results-require-step-id/)
-- [Auth providers now opt in to multi-factor authentication](https://contributors.home-assistant.io/blog/2026/10/19/auth-providers-opt-in-mfa/)
-- [Backup agents can now be renamed](https://contributors.home-assistant.io/blog/2026/10/25/rename-backup-agents/)
-- [Climate entities now expose their temperature unit](https://contributors.home-assistant.io/blog/2026/10/08/climate-native-temperature/)
-- [Config entry functions now return None](https://contributors.home-assistant.io/blog/2026/10/23/config-entry-methods-return-none/)
-- [Custom section strategies in the dashboard editor](https://contributors.home-assistant.io/blog/2026/10/28/custom-section-strategies-in-the-dashboard-editor/)
-- [DeviceInfo is now a dataclass](https://contributors.home-assistant.io/blog/2026/10/13/device-info-class/)
-- [Frontend component updates in 2026.11](https://contributors.home-assistant.io/blog/2026/10/28/frontend-component-updates-2026.11/)
-- [Integrations have categories now](https://contributors.home-assistant.io/blog/2026/10/20/integration-categories/)
-- [Introducing child devices](https://contributors.home-assistant.io/blog/2026/10/22/child-devices/)
-- [New entity lifecycle hooks](https://contributors.home-assistant.io/blog/2026/10/12/new-entity-lifecycle-hooks/)
-- [New unit of measurement selector](https://contributors.home-assistant.io/blog/2026/10/09/uom-selector/)
-- [Repair issues can belong to a config entry, and be refreshed](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/)
-- [ScannerEntity now handles devices like other entities](https://contributors.home-assistant.io/blog/2026/10/28/scanner-entity-devices/)
-- [Show form fields based on other fields](https://contributors.home-assistant.io/blog/2026/10/21/form-fields-visible/)
-- [Two-way audio for camera entities](https://contributors.home-assistant.io/blog/2026/10/24/camera-two-way-audio/)
-- [Undefined sentinel changes](https://contributors.home-assistant.io/blog/2026/11/01/undefined-helper/)
-- [Update entities can customize update availability](https://contributors.home-assistant.io/blog/2026/10/10/update-entity-update-availability/)
-- [Water heater entities now expose their temperature unit](https://contributors.home-assistant.io/blog/2026/10/08/water-heater-native-temperature/)
+- [每位贡献者的新家园](https://contributors.home-assistant.io/blog/2026/10/16/a-new-home-for-every-contributor/)
+- [Home Assistant 内的 Python 控制台](https://contributors.home-assistant.io/blog/2026/10/17/debug-console/)
+- [始终向流程结果传递 step_id](https://contributors.home-assistant.io/blog/2026/10/23/flow-results-require-step-id/)
+- [认证提供方现在可选择启用多因素认证](https://contributors.home-assistant.io/blog/2026/10/19/auth-providers-opt-in-mfa/)
+- [备份代理现在可以重命名](https://contributors.home-assistant.io/blog/2026/10/25/rename-backup-agents/)
+- [Climate 实体现在会公开其温度单位](https://contributors.home-assistant.io/blog/2026/10/08/climate-native-temperature/)
+- [配置条目函数现在返回 None](https://contributors.home-assistant.io/blog/2026/10/23/config-entry-methods-return-none/)
+- [仪表盘编辑器中的自定义分区策略](https://contributors.home-assistant.io/blog/2026/10/28/custom-section-strategies-in-the-dashboard-editor/)
+- [DeviceInfo 现在是一个 dataclass](https://contributors.home-assistant.io/blog/2026/10/13/device-info-class/)
+- [2026.11 中的前端组件更新](https://contributors.home-assistant.io/blog/2026/10/28/frontend-component-updates-2026.11/)
+- [集成现在有了类别](https://contributors.home-assistant.io/blog/2026/10/20/integration-categories/)
+- [子设备介绍](https://contributors.home-assistant.io/blog/2026/10/22/child-devices/)
+- [新的实体生命周期钩子](https://contributors.home-assistant.io/blog/2026/10/12/new-entity-lifecycle-hooks/)
+- [新的测量单位选择器](https://contributors.home-assistant.io/blog/2026/10/09/uom-selector/)
+- [修复问题现在可以属于某个配置条目，并且可以刷新](https://contributors.home-assistant.io/blog/2026/10/28/issue-registry-refresh/)
+- [ScannerEntity 现在像其他实体一样处理设备](https://contributors.home-assistant.io/blog/2026/10/28/scanner-entity-devices/)
+- [根据其他字段显示表单字段](https://contributors.home-assistant.io/blog/2026/10/21/form-fields-visible/)
+- [摄像头实体的双向音频](https://contributors.home-assistant.io/blog/2026/10/24/camera-two-way-audio/)
+- [Undefined 哨兵值变更](https://contributors.home-assistant.io/blog/2026/11/01/undefined-helper/)
+- [更新实体可以自定义更新可用性](https://contributors.home-assistant.io/blog/2026/10/10/update-entity-update-availability/)
+- [Water heater 实体现在会公开其温度单位](https://contributors.home-assistant.io/blog/2026/10/08/water-heater-native-temperature/)
 
 [contributors-blog]: https://contributors.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2026.11](/changelogs/core-2026.11).
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.11 完整更新日志](/changelogs/core-2026.11)。

@@ -12,196 +12,194 @@ categories:
   - Core
 og_image: /images/blog/2025-09/social.png
 ---
-
 <lite-youtube videoid="4oeQZhxYUNk" videotitle="Home Assistant 2025.9 Release Party"></lite-youtube>
 
-Home Assistant 2025.9! 🎉
+Home Assistant 2025.9！🎉
 
-But before we dive into this release: _Did you see we launched a new product?_ 👀
+但在深入了解本版本之前：_你看到我们发布的新产品了吗？_ 👀
 
-We've introduced the [Home Assistant Connect ZWA-2](/connect/zwa-2/), the ultimate way to connect Z-Wave devices to Home Assistant. You can read all about it in our [announcement blog 📰](/blog/2025/08/13/home-assistant-connect-zwa-2/) or re-watch the [product launch live stream on YouTube 📺](https://www.youtube.com/watch?v=Z-pUkM6XIuA).
+我们推出了 [Home Assistant Connect ZWA-2](/connect/zwa-2/)，这是将 Z-Wave 设备连接到 Home Assistant 的终极方式。你可以在我们的[发布公告博客 📰](/blog/2025/08/13/home-assistant-connect-zwa-2/)中阅读全部内容，或在 YouTube 上重看[产品发布直播 📺](https://www.youtube.com/watch?v=Z-pUkM6XIuA)。
 
-It was a busy month, as we also had two new [Works with Home Assistant](https://works-with.home-assistant.io/) program partners joining this month as well: [AirGradient](/blog/2025/08/21/airgradient-joins-works-with-home-assistant/) and [Frient](/blog/2025/09/02/frient-joins-works-with-home-assistant/)! 🎉
+这个月非常忙碌，本月还有两个新的 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划合作伙伴加入：[AirGradient](/blog/2025/08/21/airgradient-joins-works-with-home-assistant/) 和 [Frient](/blog/2025/09/02/frient-joins-works-with-home-assistant/)！🎉
 
-While the above was happening this month, as if the project wasn't already busy enough, we kept on pushing to prepare for this release; and it is an absolute **massive** one! 🤯
+在本月发生上述这些事情的同时，仿佛项目还不够忙碌似的，我们仍在为这个版本做准备；而这绝对是一个**超级**大版本！🤯
 
-This month introduces a new experimental Home dashboard, which aims to become the new default dashboard for Home Assistant in a future release. A first iteration, of which we love to see your feedback and input on. As you know, we develop and iterate in the open. Give it a shot and let us know what you think!
+本月推出了全新的实验性 Home 仪表盘，旨在未来某个版本中成为 Home Assistant 的默认仪表盘。这是第一个迭代版本，我们非常期待看到你的反馈和建议。如你所知，我们在开放中开发和迭代。快来试试，告诉我们你的想法吧！
 
-Talking about dashboards, my personal favorite card is definitely the [tile card](/dashboards/tile/); it is just so versatile. And this release brings in a staggering amount of new features for it! Most notably, the ability to add a trend graph to the tile card! 📈
+说到仪表盘，我个人最喜欢的卡片绝对是[磁贴卡片（tile card）](/dashboards/tile/)；它实在太百搭了。而本版本为它带来了数量惊人的新功能！最引人注目的是，可以为磁贴卡片添加趋势图了！📈
 
-I'm the most excited about the visual changes to the automation editor this release brings: a sidebar. It is a huge and very visible change, that just makes so much sense. This release denotes the start of a whole series of improvements to the automation editor in this, and upcoming releases. As automations make a smart home feel magical, I personally can't wait to see how this evolves. 🤖
+本版本最让我兴奋的是自动化编辑器的视觉变化：侧边栏。这是一个巨大且非常显眼的变化，而且非常合理。本版本标志着在本次及后续版本中对自动化编辑器进行一系列改进的开始。自动化让智能家居充满魔力，我个人迫不及待想看到它如何演进。🤖
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Automation editor sidebar](#automation-editor-sidebar)
-- [Introducing the Home dashboard](#introducing-the-home-dashboard)
-- [New tile card features](#new-tile-card-features)
-  - [Trend chart](#trend-chart)
-  - [Media player controls](#media-player-controls)
-  - [Bar gauge](#bar-gauge)
-  - [Fan direction and oscillation controls](#fan-direction-and-oscillation-controls)
-  - [Buttons](#buttons)
-  - [Valve open/close and position controls](#valve-openclose-and-position-controls)
-  - [Setting the date](#setting-the-date)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Analog clock](#analog-clock)
-  - [Storage insights](#storage-insights)
-- [Patch releases](#patch-releases)
-  - [2025.9.1 - September 5](#202591---september-5)
-  - [2025.9.2 - September 12](#202592---september-12)
-  - [2025.9.3 - September 13](#202593---september-13)
-  - [2025.9.4 - September 19](#202594---september-19)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [自动化编辑器侧边栏](#automation-editor-sidebar)
+- [全新 Home 仪表盘](#introducing-the-home-dashboard)
+- [磁贴卡片新功能](#new-tile-card-features)
+  - [趋势图](#trend-chart)
+  - [媒体播放器控制](#media-player-controls)
+  - [条形仪表](#bar-gauge)
+  - [风扇方向和摆动控制](#fan-direction-and-oscillation-controls)
+  - [按钮](#buttons)
+  - [阀门开/关和位置控制](#valve-openclose-and-position-controls)
+  - [设置日期](#setting-the-date)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量等级成就](#integration-quality-scale-achievements)
+  - [现在可以通过 UI 设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+  - [模拟时钟](#analog-clock)
+  - [存储洞察](#storage-insights)
+- [补丁版本](#patch-releases)
+  - [2025.9.1 - 9 月 5 日](#202591---september-5)
+  - [2025.9.2 - 9 月 12 日](#202592---september-12)
+  - [2025.9.3 - 9 月 13 日](#202593---september-13)
+  - [2025.9.4 - 9 月 19 日](#202594---september-19)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [所有变化](#all-changes)
 
-## Automation editor sidebar
+## 自动化编辑器侧边栏
 
-On [this year's Home Assistant roadmap](/blog/2025/05/09/roadmap-2025h1/#and-thats-not-all-for-this-year), we have set the goal of making automations easier to create. We have big plans, all based on tons of research, and with this release... we are shipping the first part of all this work, with the intent to gradually add more improvements over multiple releases!
+在[今年的 Home Assistant 路线图](/blog/2025/05/09/roadmap-2025h1/#and-thats-not-all-for-this-year)中，我们设定了让自动化更易于创建的目标。我们有大计划，全部基于大量研究，而在本版本中……我们交付了这项工作的第一部分，并计划在多个版本中逐步添加更多改进！
 
-This release tweaks the automation editor user interface experience by introducing a sidebar! If you select an item in your automation, instead of that item expanding, it will open a new sidebar to the right with the settings for that selected item.
+本版本通过引入侧边栏，调整了自动化编辑器的用户界面体验！当你选择自动化中的某个项目时，该项目不再展开，而是会在右侧打开一个新的侧边栏，显示所选项目的设置。
 
 <img class="no-shadow" alt="Screenshot showcasing a sidebar in our automation editor." src="/images/blog/2025-09/automation-sidebar.png" />
 
-This allows you to keep an overview of your automation on the left side of your screen, while you can tweak its behavior on the right. Of course, we have thought of smaller screens as well. On mobile, instead of the sidebar, a sheet will pop up at the bottom of the screen. This pop-up is also resizable, making it easier than ever to edit an action while reviewing your triggers.
+这样，你可以在屏幕左侧保持对自动化的整体概览，同时在右侧调整其行为。当然，我们也考虑了较小的屏幕。在移动设备上，不会出现侧边栏，而是在屏幕底部弹出一个面板。这个弹出面板还可以调整大小，让你在查看触发器的同时编辑动作比以往更加轻松。
 
 <img class="no-shadow" alt="Screenshot showing how on a smaller screen device a sheet is shown from the bottom of the page." src="/images/blog/2025-09/automation-bottom-sheet.png" />
 
-Besides the sidebar, we have made tons of other little improvements as well. Tiny layout and styling changes that you will definitely notice as they really help with the overall readability. For example, small lines and borders around grouped elements have been added, making it easier to distinguish between different parts of your automation. Oh! And drag-and-drop support is now available on mobile! 🎉
+除了侧边栏，我们还做了许多其他小改进。微小的布局和样式调整你一定会注意到，因为它们确实有助于提升整体可读性。例如，为分组元素添加了细线和边框，使自动化中不同部分更容易区分。哦！移动端现在也支持拖放了！🎉
 
 {% tip %}
 
-One of Home Assistant's greatest strengths is our community. We're building the changes to our automations together, and your input will shape where it goes next. There are two ways to get involved:
+Home Assistant 最大的优势之一就是我们的社区。我们正在共同构建自动化方面的改进，你的意见将决定它未来的方向。有两种参与方式：
 
-- [Share your thoughts in our survey](https://forms.gle/VFBQdYpmdWc8RDg18)
-- [Join the conversation in the automations & scripts development channel on Discord](https://discord.com/channels/330944238910963714/1351529028112224359)
+- [在我们的调查中分享你的想法](https://forms.gle/VFBQdYpmdWc8RDg18)
+- [加入 Discord 上 automations & scripts 开发频道的讨论](https://discord.com/channels/330944238910963714/1351529028112224359)
 
 {% endtip %}
 
-## Introducing the Home dashboard
+## 全新 Home 仪表盘
 
-Over the past year, we have focused on dashboards and their capabilities a lot. We’ve looked at a lot of your dashboards you’ve shared on socials, and talked to many of you about how you organize all your smart home devices and services. The goal? Making dashboards faster and easier to create, while still making them very customizable.
+过去一年，我们在仪表盘及其功能上投入了大量精力。我们查看了你们在社交媒体上分享的许多仪表盘，并与你们中的许多人讨论了如何组织所有的智能家居设备和服务。目标是什么？让仪表盘的创建更快、更简单，同时仍然保持高度可定制。
 
-With this release, we’re introducing a brand-new *Home dashboard*. The purpose is simple: to give you easy access to the right information at the right time.
+在本版本中，我们推出了全新的 *Home 仪表盘*。其目的很简单：让你在合适的时间轻松获取合适的信息。
 
 <img class="no-shadow" alt="Screenshot of the new Home dashboard" src="/images/blog/2025-09/home-dashboard.png" />
 
-The dashboard adapts to your Home Assistant experience level: powerful enough for advanced users, yet approachable for newcomers. We’re working to have it earn its name, and hope it will eventually become your new *Home* page. As always, it’s optional; you can always pick your own dashboard. This is the first iteration, and we’ll continue developing it in the open.
+该仪表盘会适应你的 Home Assistant 使用水平：对高级用户来说足够强大，对新手来说又平易近人。我们正在努力让它名副其实，并希望它最终能成为你的新 *Home* 页面。与以往一样，它是可选的；你随时可以选择自己的仪表盘。这只是第一个迭代版本，我们将继续在开放中开发它。
 
-When you first open the Home dashboard, it gives you a quick way to navigate to useful summaries for your light, climate, security, and media devices. You can also browse by areas, getting an overview of all the devices and services associated with that part of your home.
+首次打开 Home 仪表盘时，它会为你提供一种快捷方式，导航到灯光、温控、安防和媒体设备的有用摘要。你还可以按区域浏览，查看家中该区域所有相关设备和服务的概览。
 
-We’re also introducing Favorites. You can pin any entity to the top, whether it’s a light, climate, or a person. We’d love to see what you choose (more on this in the future).
+我们还推出了收藏夹。你可以将任何实体固定在顶部，无论是灯光、温控还是人员。我们很想知道你会选择什么（未来会有更多相关内容）。
 
-The Home dashboard is not just about quick control. It also brings insights and information about your home. This first release includes weather and energy cards. It's a simple start, and we have a lot of ideas to explore with you. For example, helping you create your first automation, or show discovered devices.
+Home 仪表盘不仅仅是快速控制。它还带来关于你家的洞察和信息。第一个版本包含天气和能源卡片。这只是一个简单的开始，我们有很多想法想与你一起探索。例如，帮助你创建第一个自动化，或显示已发现的设备。
 
 <img class="no-shadow" alt="Screenshot of the new Home dashboard viewing the living room area" src="/images/blog/2025-09/home-dashboard-area.png" />
 
-For now, the Home dashboard is considered experimental. Configuration options are limited, and it's guaranteed to evolve. It won’t appear automatically, and if you want to try it you’ll need to add it manually in the [dashboard settings](https://my.home-assistant.io/redirect/lovelace_dashboards/), by adding a new “Home” dashboard.
+目前，Home 仪表盘仍被视为实验性功能。配置选项有限，而且它肯定会不断演进。它不会自动出现，如果你想尝试，需要在[仪表盘设置](https://my.home-assistant.io/redirect/lovelace_dashboards/)中手动添加一个新的"Home"仪表盘。
 
 {% tip %}
 
-One of Home Assistant's greatest strengths is our community. We're building this dashboard together, and your input will shape where it goes next. There are two ways to get involved:
+Home Assistant 最大的优势之一就是我们的社区。我们正在共同构建这个仪表盘，你的意见将决定它未来的方向。有两种参与方式：
 
-- [Share your thoughts in our survey](https://forms.gle/2Djeie5Cbwqmy8BR9)
-- [Join the conversation in the dashboard development channel on Discord](https://discord.com/channels/330944238910963714/1351536906437005313)
+- [在我们的调查中分享你的想法](https://forms.gle/2Djeie5Cbwqmy8BR9)
+- [加入 Discord 上 dashboard 开发频道的讨论](https://discord.com/channels/330944238910963714/1351536906437005313)
 
 {% endtip %}
 
-## New tile card features
+## 磁贴卡片新功能
 
-The [tile card](/dashboards/tile/) is the most versatile card we have in our arsenal
-of [cards for our dashboards](/dashboards/).
+[磁贴卡片（tile card）](/dashboards/tile/)是我们[仪表盘卡片](/dashboards/)库中最百搭的卡片。
 
-One superpower of the tile card is its “features”, which are small additions where you can add quick interactions to these cards. For example, a slider to control the brightness of a light or buttons for the speed presets of a fan. Features have been extended quite a bit in this release by a dedicated group of community members.
+磁贴卡片的一个超能力是它的"功能（features）"，这些小扩展可以为卡片添加快速交互。例如，控制灯光亮度的滑块，或风扇风速预设的按钮。本版本中，由一群专门的社区成员为功能进行了大量扩展。
 
-### Trend chart
+### 趋势图
 
-This release, an absolute banger is the addition of the trend chart features for tile cards created by [@MindFreeze].
+本版本中，由 [@MindFreeze] 创建的磁贴卡片趋势图功能绝对是一个重磅功能。
 
-This feature adds a handy quick graph to the tile card, showing the history of a specific entity over time. For this initial version, the time window shown is 24 hours.
+此功能为磁贴卡片添加了一个方便的快速图表，显示特定实体随时间变化的历史记录。在此初始版本中，显示的时间窗口为 24 小时。
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new trend graph feature" src="/images/blog/2025-09/tile-features-trend-graph.png" />
 
 [@MindFreeze]: https://github.com/MindFreeze
 
-### Media player controls
+### 媒体播放器控制
 
-[@timmo001], added tile card features for media player controls and volume! This makes the tile card now a viable alternative to the media player card. Awesome!
+[@timmo001] 为磁贴卡片添加了媒体播放器控制和音量功能！这使得磁贴卡片现在成为媒体播放器卡片的可行替代方案。太棒了！
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new media player features" src="/images/blog/2025-09/tile-features-media-player.png" />
 
 [@timmo001]: https://github.com/timmo001
 
-### Bar gauge
+### 条形仪表
 
-A new tile card feature, made by [@MindFreeze]: The bar gauge!
+由 [@MindFreeze] 制作的新磁贴卡片功能：条形仪表！
 
-For this initial version, it works with sensors that use a percentage (`%`) for their unit of measurement.
-This makes the card great, for example, for a battery overview dashboard. Nice work!
+在此初始版本中，它适用于使用百分比(`%`)作为计量单位的传感器。
+这使得该卡片非常适合例如电池概览仪表盘。干得漂亮！
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new bar gauge feature" src="/images/blog/2025-09/tile-features-bar-gauge.png" />
 
 [@MindFreeze]: https://github.com/MindFreeze
 
-### Fan direction and oscillation controls
+### 风扇方向和摆动控制
 
-Thanks to [@pcan08] we now have a tile card feature to control fan direction and oscillation!
+感谢 [@pcan08]，我们现在有了控制风扇方向和摆动的磁贴卡片功能！
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new fan direction and oscillation features" src="/images/blog/2025-09/tile-features-fan.png" />
 
 [@pcan08]: https://github.com/pcan08
 
-### Buttons
+### 按钮
 
-Thanks to [@dhoeben] we now have a tile card feature for buttons! He added these buttons for automation, script, and button entities. The text can be changed to display standard button text or custom text.
+感谢 [@dhoeben]，我们现在有了按钮的磁贴卡片功能！他为自动化、脚本和按钮实体添加了这些按钮。文本可以更改为显示标准按钮文本或自定义文本。
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new button feature" src="/images/blog/2025-09/tile-features-button.png" />
 
 [@dhoeben]: https://github.com/dhoeben
 
-### Valve open/close and position controls
+### 阀门开/关和位置控制
 
-Thanks to [@timmo001] we now have a tile card feature to control the open/close and the position of valves.
+感谢 [@timmo001]，我们现在有了控制阀门开/关和位置的磁贴卡片功能。
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new open/close and valve position features" src="/images/blog/2025-09/tile-features-valve.png" />
 
 [@timmo001]: https://github.com/timmo001
 
-### Setting the date
+### 设置日期
 
-[@timmo001] continued and also added a new tile card feature to support date and datetime entities (including the input datetime helpers). It allows you to add a feature that allows for setting a date.
+[@timmo001] 继续努力，还添加了新的磁贴卡片功能，支持日期和日期时间实体（包括输入日期时间辅助元素）。它允许你添加一个可以设置日期的功能。
 
 <img class="no-shadow" alt="Screenshot showing a tile card using the new date feature" src="/images/blog/2025-09/tile-features-date.png" />
 
 [@timmo001]: https://github.com/timmo001
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新 {% term integrations %}
+和现有集成的改进步伐！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中以下新集成的加入：
 
-- **[Aladdin Connect]**, added by [@swcloudgenie]  
-  Control and monitor your [Genie Aladdin Connect garage doors] directly from Home Assistant.
-- **[SEKO PoolDose]**, added by [@lmaertin]  
-  Integrate your [SEKO] water treatment system of your pool or spa to monitor temperature and chemical levels.
-- **[Sleep as Android]**, added by [@tr4nt0r]  
-  Connects the [Sleep as Android app] to Home Assistant, allowing you to trigger automations based on alarm clock or sleep cycle events.
-- **[ToGrill Bluetooth BBQ thermometers]**, added by [@elupus]  
-  Connect your ToGrill-compatible Bluetooth grill thermometer and monitor your BBQ efforts to cook steaks to absolute perfection.
+- **[Aladdin Connect]**，由 [@swcloudgenie] 添加  
+  直接从 Home Assistant 控制和监控你的 [Genie Aladdin Connect 车库门]。
+- **[SEKO PoolDose]**，由 [@lmaertin] 添加  
+  集成你泳池或水疗的 [SEKO] 水处理系统，以监控温度和化学物质水平。
+- **[Sleep as Android]**，由 [@tr4nt0r] 添加  
+  将 [Sleep as Android 应用]连接到 Home Assistant，让你可以基于闹钟或睡眠周期事件触发自动化。
+- **[ToGrill Bluetooth BBQ thermometers]**，由 [@elupus] 添加  
+  连接你的 ToGrill 兼容蓝牙烧烤温度计，监控你的烧烤过程，把牛排烤到极致完美。
 
 [@elupus]: https://github.com/elupus
 [@lmaertin]: https://github.com/lmaertin
@@ -215,22 +213,20 @@ We welcome the following new integrations in this release:
 [Sleep as Android]: /integrations/sleep_as_android/
 [ToGrill Bluetooth BBQ thermometers]: /integrations/togrill/
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是对现有集成的一些显著变化：
 
-- [Husqvarna Automower] got some nice additions from [@Thomas55555]! You can now reset cutting blade usage time and track error events with a new event entity. Perfect for keeping track of your lawn mowing robot!
-- The [Reolink] integration now includes speak and doorbell volume controls, plus a chime silent time number entity! Nice [@starkillerOG]!
-- You can now send notifications with the [PlayStation Network] integration! Send direct messages to your friends! Thanks, [@tr4nt0r]!
-- Network admins will love [@Tomeroeni] bringing individual (enable/disable) switch port control to [UniFi] switches!
-- The [OpenWeatherMap] integration now includes a wind gust sensor, thanks to [@gjohansson-ST]!
-- [@kizovinh] added support for battery status and online status sensors to the [EZVIZ] integration, making it easier to monitor your EZVIZ cameras. Nice!
-- If you own a [Russound RIO] device, you can now browse your device's saved presets directly from the media browser! Thanks, [@noahhusby]!
-- [@mbo18] added an absolute humidity sensor to the [Awair] integration. Nice!
-- The [Teslemetry] integration added charging and preconditioning actions for your Tesla vehicle. Thanks, [@Bre77]!
-- [@catsmanac] added [IQ Meter Collar] and [C6 Combiner] support to the [Enphase Envoy] integration. Good work!
+- [Husqvarna Automower] 从 [@Thomas55555] 那里获得了一些不错的补充！你现在可以重置割草刀片使用时间，并通过新的事件实体跟踪错误事件。非常适合跟踪你的割草机器人！
+- [Reolink] 集成现在包含语音和对讲门铃音量控制，以及门铃静音时间数字实体！太棒了 [@starkillerOG]！
+- 你现在可以通过 [PlayStation Network] 集成发送通知！向你的好友发送私信！谢谢，[@tr4nt0r]！
+- 网络管理员会喜欢 [@Tomeroeni] 为 [UniFi] 交换机带来单个（启用/禁用）交换机端口控制！
+- 感谢 [@gjohansson-ST]，[OpenWeatherMap] 集成现在包含阵风传感器！
+- [@kizovinh] 为 [EZVIZ] 集成添加了电池状态和在线状态传感器支持，使监控你的 EZVIZ 摄像头更加容易。不错！
+- 如果你有 [Russound RIO] 设备，现在可以直接从媒体浏览器浏览设备保存的预设！谢谢，[@noahhusby]！
+- [@mbo18] 为 [Awair] 集成添加了绝对湿度传感器。不错！
+- [Teslemetry] 集成为你的 Tesla 车辆添加了充电和预热动作。谢谢，[@Bre77]！
+- [@catsmanac] 为 [Enphase Envoy] 集成添加了 [IQ Meter Collar] 和 [C6 Combiner] 支持。干得好！
 
 [@Bre77]: https://github.com/Bre77
 [@catsmanac]: https://github.com/catsmanac
@@ -255,22 +251,18 @@ changes to existing integrations:
 [Teslemetry]: /integrations/teslemetry
 [UniFi]: /integrations/unifi
 
-### Integration quality scale achievements
+### 集成质量等级成就
 
-One thing we are incredibly proud of in Home Assistant is our
-[integration quality scale]. This scale helps us and our contributors to ensure
-integrations are of high quality, maintainable, and provide the best possible
-user experience.
+Home Assistant 中让我们无比自豪的一件事是我们的[集成质量等级]。这个等级帮助我们和贡献者确保集成具有高质量、可维护性，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved
-their quality scale:
+本版本中，我们庆祝多个 {% term integrations %} 提升了其质量等级：
 
-- **2 integrations reached platinum** 🏆
-  - [Network UPS Tools (NUT)], thanks to [@tdfountain]
-  - [Uptime Kuma], thanks to [@tr4nt0r]
+- **2 个集成达到白金级** 🏆
+  - [Network UPS Tools (NUT)]，感谢 [@tdfountain]
+  - [Uptime Kuma]，感谢 [@tr4nt0r]
 
-- **1 integration reached bronze** 🥉
-  - [Mastodon], thanks to [@andrew-codechimp]
+- **1 个集成达到铜级** 🥉
+  - [Mastodon]，感谢 [@andrew-codechimp]
 
 [integration quality scale]: /docs/quality_scale/
 [@andrew-codechimp]: https://github.com/andrew-codechimp
@@ -280,96 +272,87 @@ their quality scale:
 [Network UPS Tools (NUT)]: /integrations/nut
 [Uptime Kuma]: /integrations/uptime_kuma
 
-This is a huge achievement for these integrations and their maintainers. The
-effort and dedication required to reach these quality levels is significant,
-as it involves extensive testing, documentation, error handling, and often
-complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要付出巨大的努力和奉献，因为它涉及大量的测试、文档、错误处理，以及通常需要对集成的部分内容进行完全重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
-### Now available to set up from the UI
+### 现在可以通过 UI 设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 可以直接从 Home Assistant 用户界面设置，但有些只能通过 YAML 配置使用。我们持续将更多集成迁移到 UI，让每个人都能更轻松地设置和使用。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[Bayesian]**, done by [@HarvsG]
+- **[Bayesian]**，由 [@HarvsG] 完成
 
 [@HarvsG]: https://github.com/HarvsG
 [Bayesian]: /integrations/bayesian
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integration %} is no longer available as
-of this release:
+自本版本起，以下 {% term integration %} 不再可用：
 
-- **Uonet+ Vulcan** has been removed. Vulcan has changed their API and their
-  policies forbid using the API from unofficial software.
+- **Uonet+ Vulcan** 已被移除。Vulcan 更改了他们的 API，其政策禁止从非官方软件使用该 API。
 
-## Other noteworthy changes
+## 其他显著变化
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
+本版本还有更多改进；以下是其他一些显著变化：
 
-- Based on feature requests from the community, all modern [template entity] syntax now supports setting a default entity ID directly in YAML. Thanks [@Petro31] for implementing that!
-- [@Petro31] also added support for two new entity types to the template integration. You can now create your own templated [event entities](/integrations/template#event) and [update entities](/integrations/template#update). Awesome!
-- Home Assistant now supports `m³/min` as a volume flow rate unit. Nice addition [@fetzerch]!
-- Our voice guy [@synesthesiam] has been busy with some great QoL improvements this release as well.
-  - The intent handling for the default agent (non-LLM) now supports fuzzy matching. The technique ensures voice pipelines recognize many more sentences. This improvement is available for English only, while we are looking for ways to extend this to other languages.
-  - We now have built-in intents to control the volume of (active) media players! Like the song? Just ask Home Assistant to turn it up a notch!
-  - After all that dancing, you might have gotten a little warm. Hence in this release, we now also have intents to control fan speeds. Nice!
+- 根据社区的功能请求，所有现代[模板实体]语法现在都支持直接在 YAML 中设置默认实体 ID。感谢 [@Petro31] 实现该功能！
+- [@Petro31] 还为模板集成添加了两种新实体类型的支持。你现在可以创建自己的模板化[事件实体](/integrations/template#event)和[更新实体](/integrations/template#update)。太棒了！
+- Home Assistant 现在支持 `m³/min` 作为体积流量单位。不错的补充，[@fetzerch]！
+- 我们的语音担当 [@synesthesiam] 在本版本中也忙于一些出色的体验改进。
+  - 默认代理（非 LLM）的意图处理现在支持模糊匹配。该技术确保语音管道能够识别更多的句子。此改进目前仅支持英语，我们正在寻找将其扩展到其他语言的方法。
+  - 我们现在有内置意图来控制（活动的）媒体播放器的音量！喜欢这首歌？只需让 Home Assistant 把音量调大一点！
+  - 跳了这么多舞之后，你可能有点热了。因此在本版本中，我们现在也有了控制风扇速度的意图。不错！
 
 [template entity]: /integrations/template/
 [@Petro31]: https://github.com/Petro31
 [@fetzerch]: https://github.com/fetzerch
 [@synesthesiam]: https://github.com/synesthesiam
 
-### Analog clock
+### 模拟时钟
+在 [Home Assistant 2025.4 中，我们推出了时钟卡片](/blog/2025/04/02/release-20254/#time-for-a-new-card!)，它为您的仪表盘提供数字时钟显示。
 
-In [Home Assistant 2025.4, we introduced the clock card](/blog/2025/04/02/release-20254/#time-for-a-new-card!), which provides a digital clock display for your dashboards.
-
-For this release, [@timmo001] made this card more feature-rich by adding support for displaying the clock in a customizable analog clock style. Nice!
+在本次发布中，[@timmo001] 为该卡片增加了以可自定义的模拟时钟样式显示时钟的支持，使其功能更加丰富。太棒了！
 
 <img class="no-shadow" alt="Screenshot showing multiple analog clocks in different sizes and styles" src="/images/blog/2025-09/analog-clock.png" />
 
-### Storage insights
+### 存储洞察
 
-Disk almost full? You might wonder where your storage space has gone...
+磁盘快满了？您可能想知道存储空间都去哪儿了……
 
-This release adds disk metrics to the {% my storage title="storage configuration panel" %}, letting you see usage at a glance, helping you identify what is taking up space.
+本次发布在 {% my storage title="storage configuration panel" %} 中添加了磁盘指标，让您一目了然地查看使用情况，帮助您找出占用空间的内容。
 
 <img class="no-shadow" alt="Screenshot of the new disk metrics as shown in the storage configuration panel." src="/images/blog/2025-09/disk-metrics.png" />
 
-You can find these metrics by navigating to {% my storage title="**Settings** > **System** > **Storage**" %}, or by selecting the My Home Assistant button down below.
+您可以通过导航到 {% my storage title="**Settings** > **System** > **Storage**" %} 找到这些指标，也可以点击下方的 My Home Assistant 按钮。
 
 {% my storage badge %}
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.9 in September.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 9 月为 Home Assistant 2025.9 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，通常在周五。
 
-### 2025.9.1 - September 5
+### 2025.9.1 - 9 月 5 日
 
-- Add support for migrated Hue bridge ([@marcelveldt] - [#151411])
-- Add missing device trigger duration localizations ([@karwosts] - [#151578])
-- Correct capitalization of "FRITZ!Box" in FRITZ!Box Tools integration ([@tr4nt0r] - [#151637])
-- Fix Sonos Dialog Select type conversion ([@PeteRager] - [#151649])
-- Fix WebSocket proxy for add-ons not forwarding ping/pong frame data ([@felipecrs] - [#151654])
-- Fix, entities stay unavailable after timeout error, Imeon inverter integration ([@Imeon-Energy] - [#151671])
-- Bump aiohue to 4.7.5 ([@marcelveldt] - [#151684])
-- Update frontend to 20250903.3 ([@bramkragten] - [#151694])
-- Require OhmeAdvancedSettingsCoordinator to run regardless of entities ([@dan-r] - [#151701])
-- Bump ohmepy version to 1.5.2 ([@dan-r] - [#151707])
-- Update Mill library 0.13.1 ([@Danielhiversen] - [#151712])
-- Handle match failures in intent HTTP API ([@synesthesiam] - [#151726])
-- Bump pyschlage to 2025.9.0 ([@dknowles2] - [#151731])
-- Bump bimmer_connected to 0.17.3 ([@rikroe] - [#151756])
-- Fix recognition of entity names in default agent with interpunction ([@arturpragacz] - [#151759])
-- Fix enable/disable entity in modbus ([@janiversen] - [#151626])
+- 为已迁移的 Hue 网桥添加支持 ([@marcelveldt] - [#151411])
+- 添加缺失的设备触发器持续时间本地化 ([@karwosts] - [#151578])
+- 修正 FRITZ!Box Tools 集成中 "FRITZ!Box" 的大小写 ([@tr4nt0r] - [#151637])
+- 修复 Sonos Dialog Select 类型转换 ([@PeteRager] - [#151649])
+- 修复附加组件的 WebSocket 代理不转发 ping/pong 帧数据的问题 ([@felipecrs] - [#151654])
+- 修复 Imeon 逆变器集成中实体在超时错误后保持不可用的问题 ([@Imeon-Energy] - [#151671])
+- 将 aiohue 升级到 4.7.5 ([@marcelveldt] - [#151684])
+- 将前端更新到 20250903.3 ([@bramkragten] - [#151694])
+- 要求 OhmeAdvancedSettingsCoordinator 无论实体如何都运行 ([@dan-r] - [#151701])
+- 将 ohmepy 版本升级到 1.5.2 ([@dan-r] - [#151707])
+- 将 Mill 库更新到 0.13.1 ([@Danielhiversen] - [#151712])
+- 处理意图 HTTP API 中的匹配失败 ([@synesthesiam] - [#151726])
+- 将 pyschlage 升级到 2025.9.0 ([@dknowles2] - [#151731])
+- 将 bimmer_connected 升级到 0.17.3 ([@rikroe] - [#151756])
+- 修复默认代理对带标点符号实体名称的识别 ([@arturpragacz] - [#151759])
+- 修复 modbus 中启用/禁用实体的问题 ([@janiversen] - [#151626])
 
 [#151263]: https://github.com/home-assistant/core/pull/151263
 [#151411]: https://github.com/home-assistant/core/pull/151411
@@ -404,52 +387,52 @@ release once a week, aiming for Friday.
 [@synesthesiam]: https://github.com/synesthesiam
 [@tr4nt0r]: https://github.com/tr4nt0r
 
-### 2025.9.2 - September 12
+### 2025.9.2 - 9 月 12 日
 
-- Fix XMPP not working with non-TLS servers ([@Human] - [#150957])
-- Update SharkIQ authentication method ([@funkybunch] - [#151046])
-- Add event entity on websocket ready in Husqvarna Automower ([@Thomas55555] - [#151428])
-- Fix Aladdin Connect state not updating ([@hbludworth] - [#151652])
-- Fix support for Ecowitt soil moisture sensors ([@blotus] - [#151685])
-- Fix update of the entity ID does not clean up an old restored state ([@jbouwh] - [#151696])
-- Revert "Jewish Calendar add coordinator " ([@tsvi] - [#151780])
-- Remove device class for Matter NitrogenDioxideSensor ([@lboue] - [#151782])
-- Improve config entry migration for edge cases in Alexa Devices ([@chemelli74] - [#151788])
-- Bump habluetooth to 5.3.1 ([@bdraco] - [#151803])
-- Fix KNX BinarySensor config_store data ([@farmio] - [#151808])
-- Fix KNX Light - individual color initialisation from UI config ([@farmio] - [#151815])
-- Mark Tractive switches as unavailable when tacker is in the enegy saving zone ([@bieniu] - [#151817])
-- Allow delay > 1 in modbus. ([@janiversen] - [#151832])
-- max_temp / min_temp in modbus light could only be int, otherwise an assert was provoked. ([@janiversen] - [#151833])
-- removed assert fron entity in modbus. ([@janiversen] - [#151834])
-- Bump pydrawise to 2025.9.0 ([@dknowles2] - [#151842])
-- Bump aioharmony to 0.5.3 ([@bdraco] - [#151853])
-- Update pysmarty2 to 0.10.3 ([@martinssipenko] - [#151855])
-- fix rain sensor for Velux GPU windows ([@wollew] - [#151857])
-- Bump aioecowitt to 2025.9.1 ([@edenhaus] - [#151859])
-- Use `native_visibility` property instead of `visibility` for OpenWeatherMap weather entity ([@bieniu] - [#151867])
-- Bump aiontfy to v0.5.5 ([@tr4nt0r] - [#151869])
-- Bump aiolifx-themes to 1.0.2 to support newer LIFX devices ([@Djelibeybi] - [#151898])
-- Bump aiovodafone to 1.2.1 ([@chemelli74] - [#151901])
-- Avoid cleanup/recreate of device_trackers not linked to a device for Vodafone Station ([@chemelli74] - [#151904])
-- Fix _is_valid_suggested_unit in sensor platform ([@epenet] - [#151912])
-- Bump habluetooth to 5.5.1 ([@bdraco] - [#151921])
-- Bump bleak-esphome to 3.3.0 ([@bdraco] - [#151922])
-- Bump habluetooth to 5.6.0 ([@bdraco] - [#151942])
-- Fix invalid logger in Tuya ([@epenet] - [#151957])
-- Fix for squeezebox track content_type ([@peteS-UK] - [#151963])
-- Fix playlist media_class_filter in search_media for squeezebox ([@peteS-UK] - [#151973])
-- Bump habluetooth to 5.6.2 ([@bdraco] - [#151985])
-- Bump yt-dlp to 2025.09.05 ([@joostlek] - [#152006])
-- Bump `accuweather` to version 4.2.1 ([@bieniu] - [#152029])
-- Fix HomeKit Controller stale values at startup ([@bdraco] - [#152086])
-- Fix duplicated IP port usage in Govee Light Local ([@abmantis] - [#152087])
-- Fix DoorBird being updated with wrong IP addresses during discovery ([@bdraco] - [#152088])
-- Fix supported _color_modes attribute not set for on/off MQTT JSON light ([@jbouwh] - [#152126])
-- Fix reauth for Alexa Devices ([@chemelli74] - [#152128])
-- Bump hass-nabucasa from 1.1.0 to 1.1.1 ([@ludeeus] - [#152147])
-- Update frontend to 20250903.5 ([@bramkragten] - [#152170])
-- Use position percentage for closed status in Velux ([@wollew] - [#151679])
+- 修复 XMPP 在非 TLS 服务器上无法工作的问题 ([@Human] - [#150957])
+- 更新 SharkIQ 认证方法 ([@funkybunch] - [#151046])
+- 在 Husqvarna Automower 中于 websocket 就绪时添加事件实体 ([@Thomas55555] - [#151428])
+- 修复 Aladdin Connect 状态不更新的问题 ([@hbludworth] - [#151652])
+- 修复对 Ecowitt 土壤湿度传感器的支持 ([@blotus] - [#151685])
+- 修复更新实体 ID 时不清理旧的已恢复状态的问题 ([@jbouwh] - [#151696])
+- 回退 "Jewish Calendar add coordinator" ([@tsvi] - [#151780])
+- 移除 Matter NitrogenDioxideSensor 的设备类别 ([@lboue] - [#151782])
+- 改进 Alexa Devices 中边缘情况的配置条目迁移 ([@chemelli74] - [#151788])
+- 将 habluetooth 升级到 5.3.1 ([@bdraco] - [#151803])
+- 修复 KNX BinarySensor 的 config_store 数据 ([@farmio] - [#151808])
+- 修复 KNX Light - 从 UI 配置初始化单个颜色的问题 ([@farmio] - [#151815])
+- 当追踪器处于节能区域时，将 Tractive 开关标记为不可用 ([@bieniu] - [#151817])
+- 允许 modbus 中的延迟 > 1。([@janiversen] - [#151832])
+- modbus 灯中的 max_temp / min_temp 只能为整数，否则会触发断言。([@janiversen] - [#151833])
+- 移除了 modbus 中实体的断言。([@janiversen] - [#151834])
+- 将 pydrawise 升级到 2025.9.0 ([@dknowles2] - [#151842])
+- 将 aioharmony 升级到 0.5.3 ([@bdraco] - [#151853])
+- 将 pysmarty2 更新到 0.10.3 ([@martinssipenko] - [#151855])
+- 修复 Velux GPU 窗户的雨水传感器 ([@wollew] - [#151857])
+- 将 aioecowitt 升级到 2025.9.1 ([@edenhaus] - [#151859])
+- OpenWeatherMap 天气实体改用 `native_visibility` 属性而非 `visibility` ([@bieniu] - [#151867])
+- 将 aiontfy 升级到 v0.5.5 ([@tr4nt0r] - [#151869])
+- 将 aiolifx-themes 升级到 1.0.2 以支持较新的 LIFX 设备 ([@Djelibeybi] - [#151898])
+- 将 aiovodafone 升级到 1.2.1 ([@chemelli74] - [#151901])
+- 避免 Vodafone Station 清理/重建未关联到设备的 device_tracker ([@chemelli74] - [#151904])
+- 修复传感器平台中的 _is_valid_suggested_unit ([@epenet] - [#151912])
+- 将 habluetooth 升级到 5.5.1 ([@bdraco] - [#151921])
+- 将 bleak-esphome 升级到 3.3.0 ([@bdraco] - [#151922])
+- 将 habluetooth 升级到 5.6.0 ([@bdraco] - [#151942])
+- 修复 Tuya 中无效的日志记录器 ([@epenet] - [#151957])
+- 修复 squeezebox 曲目的 content_type ([@peteS-UK] - [#151963])
+- 修复 squeezebox 的 search_media 中播放列表的 media_class_filter ([@peteS-UK] - [#151973])
+- 将 habluetooth 升级到 5.6.2 ([@bdraco] - [#151985])
+- 将 yt-dlp 升级到 2025.09.05 ([@joostlek] - [#152006])
+- 将 `accuweather` 升级到版本 4.2.1 ([@bieniu] - [#152029])
+- 修复 HomeKit Controller 启动时的过期值 ([@bdraco] - [#152086])
+- 修复 Govee Light Local 中重复的 IP 端口使用 ([@abmantis] - [#152087])
+- 修复 DoorBird 在发现过程中被错误 IP 地址更新的问题 ([@bdraco] - [#152088])
+- 修复开/关 MQTT JSON 灯未设置 supported _color_modes 属性的问题 ([@jbouwh] - [#152126])
+- 修复 Alexa Devices 的重新认证 ([@chemelli74] - [#152128])
+- 将 hass-nabucasa 从 1.1.0 升级到 1.1.1 ([@ludeeus] - [#152147])
+- 将前端更新到 20250903.5 ([@bramkragten] - [#152170])
+- Velux 中关闭状态改用位置百分比 ([@wollew] - [#151679])
 
 [#150957]: https://github.com/home-assistant/core/pull/150957
 [#151046]: https://github.com/home-assistant/core/pull/151046
@@ -524,35 +507,35 @@ release once a week, aiming for Friday.
 [@tsvi]: https://github.com/tsvi
 [@wollew]: https://github.com/wollew
 
-### 2025.9.3 - September 13
+### 2025.9.3 - 9 月 13 日
 
-- Bump habluetooth to 5.6.4 ([@bdraco] - [#152227])
+- 将 habluetooth 升级到 5.6.4 ([@bdraco] - [#152227])
 
 [#152227]: https://github.com/home-assistant/core/pull/152227
 [@bdraco]: https://github.com/bdraco
 
-### 2025.9.4 - September 19
+### 2025.9.4 - 9 月 19 日
 
-- Bump habiticalib to v0.4.4 ([@tr4nt0r] - [#151332])
-- Bump habiticalib to v0.4.5 ([@tr4nt0r] - [#151720])
-- Fix bug with the hardcoded configuration_url (asuswrt) ([@Vaskivskyi] - [#151858])
-- Fix HomeKit Controller overwhelming resource-limited devices by batching characteristic polling ([@bdraco] - [#152209])
-- Upgrade waterfurnace to 1.2.0 ([@sdague] - [#152241])
-- Bump aiohomekit to 3.2.16 ([@bdraco] - [#152255])
-- Bump bluetooth-auto-recovery to 1.5.3 ([@bdraco] - [#152256])
-- Add proper error handling for /actions endpoint for miele ([@astrandb] - [#152290])
-- Bump aiohomekit to 3.2.17 ([@bdraco] - [#152297])
-- Update authorization server to prefer absolute urls ([@allenporter] - [#152313])
-- Bump imeon_inverter_api to 0.4.0 ([@Imeon-Energy] - [#152351])
-- Bump pylamarzocco to 2.1.0 ([@zweckj] - [#152364])
-- Add La Marzocco specific client headers ([@zweckj] - [#152419])
-- Fix KNX UI schema missing DPT ([@farmio] - [#152430])
-- Bump pyemoncms to 0.1.3 ([@alexandrecuer] - [#152436])
-- Fix Sonos set_volume float precision issue ([@PeteRager] - [#152493])
-- Bump opower to 0.15.5 ([@tronikos] - [#152531])
-- Bump holidays to 0.80 ([@gjohansson-ST] - [#152306])
-- Bump holidays to 0.81 ([@gjohansson-ST] - [#152569])
-- Bump asusrouter to 1.21.0 ([@Vaskivskyi] - [#151607])
+- 将 habiticalib 升级到 v0.4.4 ([@tr4nt0r] - [#151332])
+- 将 habiticalib 升级到 v0.4.5 ([@tr4nt0r] - [#151720])
+- 修复硬编码 configuration_url 的错误（asuswrt）([@Vaskivskyi] - [#151858])
+- 修复 HomeKit Controller 通过批量特征轮询压垮资源受限设备的问题 ([@bdraco] - [#152209])
+- 将 waterfurnace 升级到 1.2.0 ([@sdague] - [#152241])
+- 将 aiohomekit 升级到 3.2.16 ([@bdraco] - [#152255])
+- 将 bluetooth-auto-recovery 升级到 1.5.3 ([@bdraco] - [#152256])
+- 为 miele 的 /actions 端点添加适当的错误处理 ([@astrandb] - [#152290])
+- 将 aiohomekit 升级到 3.2.17 ([@bdraco] - [#152297])
+- 更新授权服务器以优先使用绝对 URL ([@allenporter] - [#152313])
+- 将 imeon_inverter_api 升级到 0.4.0 ([@Imeon-Energy] - [#152351])
+- 将 pylamarzocco 升级到 2.1.0 ([@zweckj] - [#152364])
+- 添加 La Marzocco 特定的客户端请求头 ([@zweckj] - [#152419])
+- 修复 KNX UI 架构缺失 DPT 的问题 ([@farmio] - [#152430])
+- 将 pyemoncms 升级到 0.1.3 ([@alexandrecuer] - [#152436])
+- 修复 Sonos set_volume 浮点精度问题 ([@PeteRager] - [#152493])
+- 将 opower 升级到 0.15.5 ([@tronikos] - [#152531])
+- 将 holidays 升级到 0.80 ([@gjohansson-ST] - [#152306])
+- 将 holidays 升级到 0.81 ([@gjohansson-ST] - [#152569])
+- 将 asusrouter 升级到 1.21.0 ([@Vaskivskyi] - [#151607])
 
 [#151263]: https://github.com/home-assistant/core/pull/151263
 [#151332]: https://github.com/home-assistant/core/pull/151332
@@ -594,40 +577,34 @@ release once a week, aiming for Friday.
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be,
-and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues)
-to get it fixed! Or check [our help page](/help) for guidance on more
-places you can go.
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解您还可以前往的更多地方。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter)
-to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到您的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes, it is inevitable.
+我们尽力避免对现有功能进行可能意外影响您 Home Assistant 安装的更改。遗憾的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让您的过渡尽可能轻松。本次发布包含以下向后不兼容的变更：
 
 {% details "Encoding units containing the μ character" %}
 
-The encoding for some units that contain the μ character has been changed. Users that consume state data from sensors that have changed units will be impacted (such as exported state data to InfluxDB). The units with a changed encoding are:
+一些包含 μ 字符的单位编码已更改。使用这些单位已更改的传感器状态数据的用户将受到影响（例如导出到 InfluxDB 的状态数据）。编码已更改的单位包括：
 
-- `μSv/h` for the `aranet` integration as a unit for radiation rate
-- `μS/cm` for `UnitOfConductivity.MICROSIEMENS_PER_CM`
-- `μV` for `UnitOfElectricPotential.MICROVOLT`
-- `μg/ft³`  for concentration in micrograms per cubic foot
-- `μg/m³` for concentration in micrograms per cubic meter
-- `μmol/s⋅m²` for the `fyta` integration as a unit for light
-- `μg` for `UnitOfMass.MICROGRAMS`
-- `μs` for `UnitOfTime.MICROSECONDS`
+- `μSv/h`，`aranet` 集成中用作辐射率单位
+- `μS/cm`，用于 `UnitOfConductivity.MICROSIEMENS_PER_CM`
+- `μV`，用于 `UnitOfElectricPotential.MICROVOLT`
+- `μg/ft³`，微克每立方英尺的浓度
+- `μg/m³`，微克每立方米的浓度
+- `μmol/s⋅m²`，`fyta` 集成中用作光照单位
+- `μg`，用于 `UnitOfMass.MICROGRAMS`
+- `μs`，用于 `UnitOfTime.MICROSECONDS`
 
 ([@jbouwh] - [#144853])
 
@@ -638,9 +615,9 @@ The encoding for some units that contain the μ character has been changed. User
 
 {% details "1-Wire" %}
 
-The `raw_value` attribute was previously deprecated and has now been removed.
+`raw_value` 属性此前已被弃用，现已被移除。
 
-([@gjohansson-ST] - [#150112]) ([documentation](/integrations/onewire))
+([@gjohansson-ST] - [#150112]) ([文档](/integrations/onewire))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#150112]: https://github.com/home-assistant/core/pull/150112
@@ -649,12 +626,12 @@ The `raw_value` attribute was previously deprecated and has now been removed.
 
 {% details "Alexa Devices" %}
 
-The sound list has been updated to match the one used by the Alexa Mobile app.
-The `variant` parameter is no longer required.
+声音列表已更新，以与 Alexa 移动应用使用的列表保持一致。
+`variant` 参数不再是必需的。
 
-Check your automations to ensure the selected sound is still present.
+请检查您的自动化，确保所选声音仍然存在。
 
-([@chemelli74] - [#151317]) ([documentation](/integrations/alexa_devices))
+([@chemelli74] - [#151317]) ([文档](/integrations/alexa_devices))
 
 [@chemelli74]: https://github.com/chemelli74
 [#151317]: https://github.com/home-assistant/core/pull/151317
@@ -663,9 +640,9 @@ Check your automations to ensure the selected sound is still present.
 
 {% details "Husqvarna Automower BLE" %}
 
-The integration now requires the Automower PIN when being set up. This ensures Home Assistant can communicate with more models of mowers and with higher security levels.
+该集成现在在设置时需要 Automower PIN 码。这确保 Home Assistant 能够与更多型号的割草机通信，并具有更高的安全级别。
 
-([@alistair23] - [#135440]) ([documentation](/integrations/husqvarna_automower_ble))
+([@alistair23] - [#135440]) ([文档](/integrations/husqvarna_automower_ble))
 
 [@alistair23]: https://github.com/alistair23
 [#135440]: https://github.com/home-assistant/core/pull/135440
@@ -674,9 +651,9 @@ The integration now requires the Automower PIN when being set up. This ensures H
 
 {% details "KNX" %}
 
-KNX scene entities now also change their state when a scene was activated externally (from bus). Previously they only updated when activated from within Home Assistant.
+KNX 场景实体现在在外部（从总线）激活场景时也会更改其状态。以前它们仅在从 Home Assistant 内部激活时才更新。
 
-([@farmio] - [#151218]) ([documentation](/integrations/knx))
+([@farmio] - [#151218]) ([文档](/integrations/knx))
 
 [@farmio]: https://github.com/farmio
 [#151218]: https://github.com/home-assistant/core/pull/151218
@@ -685,9 +662,9 @@ KNX scene entities now also change their state when a scene was activated extern
 
 {% details "SIA Alarm Systems" %}
 
-SIA alarm status code CF (armed with malfunctions) is now mapped to `armed_away` instead of to `armed_custom_bypass`.
+SIA 报警状态代码 CF（布防且有故障）现在映射到 `armed_away` 而不是 `armed_custom_bypass`。
 
-([@etnoy] - [#132628]) ([documentation](/integrations/sia))
+([@etnoy] - [#132628]) ([文档](/integrations/sia))
 
 [@etnoy]: https://github.com/etnoy
 [#132628]: https://github.com/home-assistant/core/pull/132628
@@ -696,11 +673,11 @@ SIA alarm status code CF (armed with malfunctions) is now mapped to `armed_away`
 
 {% details "SwitchBot Bluetooth" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+真空吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts, and dashboards using the battery property and update the code to use the battery sensor instead.
+请检查您使用电池属性的自动化、脚本和仪表盘，并更新代码以改用电池传感器。
 
-([@MartinHjelmare] - [#150227]) ([documentation](/integrations/switchbot))
+([@MartinHjelmare] - [#150227]) ([文档](/integrations/switchbot))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#150227]: https://github.com/home-assistant/core/pull/150227
@@ -709,33 +686,29 @@ Please review your automations, scripts, and dashboards using the battery proper
 
 {% details "Yale August" %}
 
-The August integration now uses OAuth authentication with Yale August's official API. This is a required one-time breaking change as the unofficial authentication method will stop working soon. This migration helps reduce unnecessary load on Yale August's servers while ensuring continued access for all users.
+August 集成现在使用 OAuth 认证与 Yale August 的官方 API。这是一次必需的一次性破坏性变更，因为非官方的认证方法即将停止工作。此迁移有助于减少 Yale August 服务器的不必要负载，同时确保所有用户的持续访问。
 
-When you update Home Assistant, you'll be prompted to re-authenticate your August account:
+当您更新 Home Assistant 时，系统会提示您重新认证您的 August 账户：
 
-1. Select the notification or go to **Settings** → **Devices & services** → **August**
-2. Select "Reconfigure" and follow the OAuth flow to sign in
-3. Once authenticated, your devices will work exactly as before
+1. 选择通知，或前往 **设置** → **设备与服务** → **August**
+2. 选择"重新配置"，并按照 OAuth 流程登录
+3. 认证完成后，您的设备将完全像以前一样工作
 
-We're grateful to Yale August for officially supporting Home Assistant with dedicated API access!
+我们感谢 Yale August 通过专用 API 访问正式支持 Home Assistant！
 
-([@bdraco] - [#151080]) ([documentation](/integrations/august))
+([@bdraco] - [#151080]) ([文档](/integrations/august))
 
 [@bdraco]: https://github.com/bdraco
 [#151080]: https://github.com/home-assistant/core/pull/151080
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following changes are the most notable for this
-release:
+如果您是自定义集成开发者，想了解您的集成可用的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得注意的变更：
 
-- [Standardize encoding of μ in units of measurement](https://developers.home-assistant.io/blog/2025/08/20/micro-sign-encoding)
-- [The DeviceEntry.suggested_area attribute is deprecated and will be removed](https://developers.home-assistant.io/blog/2025/08/01/suggested-area-removed-from-deviceentry/)
+- [标准化测量单位中 μ 的编码](https://developers.home-assistant.io/blog/2025/08/20/micro-sign-encoding)
+- [DeviceEntry.suggested_area 属性已被弃用并将被移除](https://developers.home-assistant.io/blog/2025/08/01/suggested-area-removed-from-deviceentry/)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
-
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2025.9](/changelogs/core-2025.9)
+## 所有变更
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2025.9 完整更新日志](/changelogs/core-2025.9)

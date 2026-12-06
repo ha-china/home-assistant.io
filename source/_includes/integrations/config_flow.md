@@ -1,37 +1,37 @@
 {% capture name %}{{ include.name | default: page.title }}{% endcapture %}
 {% capture domain %}{{ include.domain | default: page.ha_domain }}{% endcapture %}
 
-## Configuration
+## 配置
 
-To add the **{{ name }}** {% unless page.ha_integration_type == 'hardware' or page.ha_integration_type == 'virtual' %}{{ page.ha_integration_type | default: "integration" }}{% else %}integration{% endunless %} to your Home Assistant instance, use this My button:
+要将 {{ name }} {% unless page.ha_integration_type == 'hardware' or page.ha_integration_type == 'virtual' %}{{ page.ha_integration_type | default: "integration" }}{% else %}集成{% endunless %} 添加到您的 Home Assistant 实例，请使用此 My 按钮：
 
 {% my config_flow_start badge domain=domain %}
 
 {% if include.discovery or page.ha_dhcp or page.ha_homekit or page.ha_ssdp or page.ha_zeroconf or page.ha_mqtt %}
-{{ name }} can be auto-discovered by Home Assistant. If an instance was found,
-it will be shown as **Discovered**. You can then set it up right away.
+{{ name }} 可以被 Home Assistant 自动发现。如果发现了一个实例，
+它将显示为 **已发现**。然后您就可以立即进行设置。
 {% endif %}
 
 {% details "Manual configuration steps" icon="mdi:cursor-hand" %}
 {% if include.discovery or page.ha_dhcp or page.ha_homekit or page.ha_ssdp or page.ha_zeroconf or page.ha_mqtt %}
-If it wasn't discovered automatically, don't worry! You can set up a
-manual integration entry:
+如果没有被自动发现，别担心！您可以设置一个
+手动集成条目：
 {% else %}
-If the above My button doesn't work, you can also perform the following steps
-manually:
+如果上面的 My 按钮不起作用，您也可以手动执行
+以下步骤：
 {% endif %}
 
-- Browse to your Home Assistant instance.
-- Go to **{% my integrations icon title="Settings > Devices & services" %}**.
+- 浏览到您的 Home Assistant 实例。
+- 转到 {% my integrations icon title="Settings > Devices & services" %}。
 {% if page.ha_integration_type == 'helper' %}
-- At the top of the screen, select the tab: **{% my helpers %}**.
-- In the bottom right corner, select the
-  **{% my config_flow_start icon domain=domain title="Create helper" %}** button.
+- 在屏幕顶部，选择标签页：{% my helpers %}。
+- 在右下角，选择
+  {% my config_flow_start icon domain=domain title="Create helper" %} 按钮。
 {% else %}
-- In the bottom right corner, select the
-  **{% my config_flow_start icon domain=domain %}** button.
+- 在右下角，选择
+  {% my config_flow_start icon domain=domain %} 按钮。
 {% endif %}
-- From the list, select **{{ name }}**.
-- Follow the instructions on screen to complete the setup.
+- 从列表中选择 {{ name }}。
+- 按照屏幕上的说明完成设置。
 
 {% enddetails %}

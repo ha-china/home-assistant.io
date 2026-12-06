@@ -13,119 +13,119 @@ og_image: /images/blog/2024-05-music-assistant/art.jpg
 <p><img src='/images/blog/2024-05-music-assistant/art.jpg' class='no-shadow' /></p>
 
 {% note title="Update" %}
-From Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](/integrations/marketplace/). This post describes HACS as it was at time of writing.
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
 {% endnote %}
 
-Today, exactly five years ago, I, Marcel, started working on [Music Assistant](https://music-assistant.io/). What began as a quick script, to sync my playlists so I could switch between streaming providers, grew into a beast on its own.
+今天，整整五年前，我，Marcel，开始开发 [Music Assistant](https://music-assistant.io/)。它最初只是一个用于同步播放列表、以便在流媒体服务商之间切换的快速脚本，后来却成长为一个独立的庞然大物。
 
-Music Assistant is what I’d like to call a “music library manager” – it gives you full control of playing YOUR music on your players. Just like Home Assistant centralizes all your devices and services to work together, Music Assistant does the same with your music sources and smart audio-playing devices.
+Music Assistant 是我想称之为"音乐库管理器"的东西——它让你完全掌控在自己的播放器上播放属于你的音乐。正如 Home Assistant 将你所有的设备和服务集中起来协同工作一样，Music Assistant 对你的音乐来源和智能音频播放设备也做着同样的事情。
 
-To just play with Music Assistant without reading what it is (yes, we know you!):
+如果你想直接体验 Music Assistant 而不阅读它是什么（是的，我们知道有你这样的人！）：
 {% my supervisor_addon badge addon="d5369777_music_assistant" repository_url="https://github.com/music-assistant/home-assistant-addon" %}
 
 <!--more-->
 
 ## Rainbow Connection
-<h3 style="margin-top: -1em; opacity: .67;">What is Music Assistant?</h3>
+<h3 style="margin-top: -1em; opacity: .67;">什么是 Music Assistant？</h3>
 
-**Your music, your players.** Click and play. It should be as simple as that.
+**你的音乐，你的播放器。** 点击即播。本应如此简单。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/how-it-works.jpg'/>From source to Music Assistant to speaker</p>
+<p class="img"><img src='/images/blog/2024-05-music-assistant/how-it-works.jpg'/>从音源到 Music Assistant 再到音箱</p>
 
-#### Connect and play anywhere
-Music Assistant allows you to quickly connect some of the <a href="https://music-assistant.io/music-providers/">most popular streaming providers</a> like Spotify and Tidal, with your local media files. Importing your liked tracks, artists, albums, and playlists, all displayed with the correct artwork.
+#### 随时随地连接并播放
+Music Assistant 允许你快速连接一些 <a href="https://music-assistant.io/music-providers/">最受欢迎的流媒体服务商</a>（如 Spotify 和 Tidal）以及你的本地媒体文件。导入你喜欢的曲目、艺人、专辑和播放列表，并全部显示正确的封面图。
 
-It supports the most ubiquitous <a href="https://music-assistant.io/player-support/">streaming protocols and devices</a> like Airplay, Cast and DLNA, letting you play media on almost any device - if an old speaker doesn’t support new services, Music Assistant can bring it back to life.
+它支持最普遍的 <a href="https://music-assistant.io/player-support/">流媒体协议和设备</a>，如 Airplay、Cast 和 DLNA，让你几乎可以在任何设备上播放媒体——如果一台旧音箱不支持新的服务，Music Assistant 可以让它重获新生。
 
-[Read more...](#freedom-of-choice)
+[阅读更多...](#freedom-of-choice)
 
-#### Unified music library with advanced features
-Your local and cloud libraries will be seamlessly merged together. If you have the same track on multiple place, it will appear once while helping you find the highest-quality version. You can even have multiple accounts from the same provider, allowing everyone in the house to have their playlists in one place.
+#### 具备高级功能的统一音乐库
+你的本地和云端音乐库将被无缝合并。如果同一首曲目存在于多个位置，它只会显示一次，同时帮你找到音质最高的版本。你甚至可以使用同一服务商的多个账号，让家中的每个人都能把自己的播放列表放在同一个地方。
 
-It can group supported players for synchronized playback. It also supports advanced playback features such as crossfade and volume normalization - regardless of whether the device supports them.
+它可以将支持的播放器分组以实现同步播放。它还支持交叉淡入淡出和音量归一化等高级播放功能——无论设备本身是否支持。
 
-[Read more...](#come-together)
+[阅读更多...](#come-together)
 
-#### Built for Home Assistant
-Connecting this with the Home Assistant integration - automation and voice control supercharges the whole experience.
+#### 为 Home Assistant 而生
+将其与 Home Assistant 集成相连接——自动化和语音控制让整个体验更上一层楼。
 
-[Read more...](#we-are-family)
+[阅读更多...](#we-are-family)
 
 ## Start me up
-<h3 style="margin-top: -1em; opacity: .67;">How to install Music Assistant</h3>
+<h3 style="margin-top: -1em; opacity: .67;">如何安装 Music Assistant</h3>
 
-After many years of development and testing with the amazing community, we can finally say this is ready for daily use.
+经过与出色的社区多年的开发和测试，我们终于可以说它已经可以日常使用了。
 
 <p class="img"><img src='/images/blog/2024-05-music-assistant/start-me-up.png'/></p>
 
-Even though Music Assistant is an HA Add-on, it can be installed from start to finish via [HACS](https://hacs.xyz/). You simply install the integration, which will automatically install and manage the add-on for you. The integration allows you to control your devices with automations and voice control.
+尽管 Music Assistant 是一个 HA 附加组件，但它可以通过 [HACS](https://hacs.xyz/) 从头到尾完成安装。你只需安装该集成，它会自动为你安装并管理附加组件。该集成让你可以通过自动化和语音控制来控制你的设备。
 
 {% my supervisor_addon badge addon="d5369777_music_assistant" repository_url="https://github.com/music-assistant/home-assistant-addon" %}
 
-_Music Assistant is distributed as a <a href="https://www.home-assistant.io/addons">Home Assistant add-on</a> – our way to easily extend your Home Assistant installation with third party applications. To install it as a Docker container, follow the <a href="https://music-assistant.io/installation/#tertiary-installation-method-docker-image">MA installation instructions</a>._
+_Music Assistant 以 <a href="https://www.home-assistant.io/addons">Home Assistant 附加组件</a> 的形式分发——这是我们用第三方应用轻松扩展 Home Assistant 安装的方式。若要以 Docker 容器方式安装，请遵循 <a href="https://music-assistant.io/installation/#tertiary-installation-method-docker-image">MA 安装说明</a>。_
 
 ## Fight the power
-<h3 style="margin-top: -1em; opacity: .67;">Why Music Assistant?</h3>
+<h3 style="margin-top: -1em; opacity: .67;">为什么选择 Music Assistant？</h3>
 
-I started Music Assistant out of frustration about the mainstream available options;
+我开发 Music Assistant 的初衷，是对市面上主流选择的不满；
 
-*   You buy into an all-in-one ecosystem (such as Sonos), and then it's up to that ecosystem to decide which music sources to support now and in the future.
+*   你买入了某个一体化生态系统（如 Sonos），然后由该生态系统决定现在和将来支持哪些音乐来源。
     
-*   You choose a music streaming provider, and then somehow that streaming provider decides where/how you play their music.
+*   你选择了某个流媒体服务商，然后不知怎么地，这个服务商决定你在哪里/如何播放他们的音乐。
     
-*   You want to switch between streaming providers and keep your carefully curated playlists, regardless of which provider you want to play it with.
+*   你想在流媒体服务商之间切换，同时保留你精心整理的播放列表，无论你想用哪个服务商来播放。
     
-*   You still have your CD music collection that you’ve painstakingly ripped into high-quality files on local storage, and you want to play them, maybe even mix them with choices from streaming providers.
+*   你还有辛苦翻录成高质量文件并存储在本地的 CD 音乐收藏，你想播放它们，甚至可能与流媒体服务商的内容混合播放。
     
-*   Or maybe you fall into the category of users who don’t want any subscriptions and have a carefully curated local media collection you want to play on these shiny new playback devices.
+*   又或者你属于不想订阅任何服务的用户，拥有精心整理的本地媒体收藏，想在这些闪亮的新播放设备上播放。
     
-When we pay for our music or devices, we shouldn’t be limited by arbitrary limitations. We are slowly moving into a world of greater walled gardens and more vendor lock-in, and it’s time we took back control. 
+当我们为音乐或设备付费时，不应该被任意的限制所束缚。我们正慢慢走向一个围墙花园更多、供应商锁定更严重的世界，是时候夺回控制权了。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/fight-the-power.jpg'/><i>Tidal on a Google Home</i></p>
+<p class="img"><img src='/images/blog/2024-05-music-assistant/fight-the-power.jpg'/><i>在 Google Home 上播放 Tidal</i></p>
 
-I spent a long time and a good bit of my money looking at existing solutions to fill these gaps. They were either expensive, closed, or lacked the home approval factor - or a combination of all of these.
+我花了很长时间和不少自己的钱去研究填补这些空白的现有方案。它们要么昂贵，要么封闭，要么缺乏家庭认可度——或者兼而有之。
 
 ## Freedom of choice
-<h3 style="margin-top: -1em; opacity: .67;">Connecting any sources and play anywhere</h3>
+<h3 style="margin-top: -1em; opacity: .67;">连接任意音源，随处播放</h3>
 
-Music Assistant connects to your favorite streaming providers and local music files, letting you play them on almost any connected playback equipment from the past 20 years. It’s basically a translator of music protocol A towards speaker/player protocol B.
+Music Assistant 连接你喜爱的流媒体服务商和本地音乐文件，让你几乎可以在过去 20 年里的任何联网播放设备上播放它们。它基本上就是一个把音乐协议 A 转换为音箱/播放器协议 B 的翻译器。
 
 <p class="img"><img src='/images/blog/2024-05-music-assistant/freedom-of-choice.png'/></p>
 
-For instance, I have a traditional amplifier + speakers setup in my living room that allows for high-quality music playback, where I can sit down and hear every detail. I also have Sonos speakers in a very noisy kitchen and some DIY speakers that can only accept Airplay. I can play my music to all of these speakers without being tied down to any single ecosystem.
+例如，我在客厅有一套传统功放加音箱的组合，可以播放高质量的音乐，我可以坐下来聆听每一个细节。我在非常嘈杂的厨房里有 Sonos 音箱，还有一些只支持 Airplay 的 DIY 音箱。我可以把音乐播放到所有这些音箱上，而不被任何单一生态系统束缚。
 
-Some people might say that the best way to prevent all that frustration is by buying into an ecosystem like Sonos which takes care of this for you entirely. While I am a big fan of Sonos (and I will recommend them to friends and family for ease of use), I am not a big fan of the vendor lock-in that comes with it. If Sonos or a streaming service decide to part ways, I don’t have to be locked out of my music. Also, they don’t make speakers at every price point, meaning you don’t get the advantages of the new higher-fidelity or more affordable hardware out there.
+有人可能会说，避免所有这些烦恼的最好方法就是买入像 Sonos 这样的生态系统，让它完全替你打理这一切。虽然我是 Sonos 的忠实粉丝（并且我会因为易用性向朋友和家人推荐它们），但我并不喜欢随之而来的供应商锁定。如果 Sonos 或某个流媒体服务决定分道扬镳，我不必被挡在我的音乐之外。此外，他们并不生产每个价位的产品，这意味着你无法享受市面上新的更高保真或更实惠的硬件。
 
 ## Come together
-<h3 style="margin-top: -1em; opacity: .67;">Unifying all your music in one library</h3>
+<h3 style="margin-top: -1em; opacity: .67;">将所有音乐统一到一个库中</h3>
 
-In the same interface as I can stream my kids’ music to their speakers, I can stream my Hi-Res favorites to my high-fidelity setup. It is an all-in-one interface. Gone are the days of needing five different apps to get playback going in multiple parts of the house or switching who is connected just to access their playlists.
+在同一个界面中，我既可以把孩子的音乐串流到他们的音箱，也可以把我最喜爱的高解析度音乐串流到我的高保真设备上。这是一个一体化界面。再也不需要五个不同的应用来让家里多个地方开始播放，也不需要为了访问别人的播放列表而切换登录者。
 
 <p class="img"><img src='/images/blog/2024-05-music-assistant/come-together.png'/></p>
 
-When you search in Music Assistant, it searches all your libraries. Every streaming service, or the local files you add, are available to choose for playback.
+当你在 Music Assistant 中搜索时，它会搜索你所有的音乐库。每个流媒体服务，或你添加的本地文件，都可以选择用于播放。
 
 ## We are family
-<h3 style="margin-top: -1em; opacity: .67;">Built for Home Assistant</h3>
+<h3 style="margin-top: -1em; opacity: .67;">为 Home Assistant 而生</h3>
 
-Music Assistant has always been closely linked to Home Assistant (more on that below). I now even work for [Nabu Casa](https://www.nabucasa.com/), partly because of my work on Music Assistant (but now I’m the Matter guy). 
+Music Assistant 一直与 Home Assistant 紧密相连（下文会详述）。我现在甚至为 [Nabu Casa](https://www.nabucasa.com/) 工作，部分原因就是我在 Music Assistant 上的工作（不过现在我是负责 Matter 的人）。
 
 <p class="img"><img src='/images/blog/2024-05-music-assistant/we-are-family.png'/></p>
 
-Because of this strong link, Home Assistant seamlessly links with Music Assistant, unlocking several advanced features. MA players are exposed to HA and can be controlled via your dashboards, automations, and scripts. This allows HA users to control their music players and access MA’s powerful music search function. Players can provide TTS (Text-to-Speech) announcements and can be controlled by Home Assistant connected voice assistants.
+由于这种紧密的联系，Home Assistant 与 Music Assistant 无缝衔接，解锁了多项高级功能。MA 的播放器会暴露给 HA，并可以通过你的仪表盘、自动化和脚本进行控制。这让 HA 用户能够控制他们的音乐播放器，并使用 MA 强大的音乐搜索功能。播放器可以提供 TTS（文字转语音）播报，并可以由连接到 Home Assistant 的语音助手控制。
 
 ## Liner notes
 
-So, I started working on Music Assistant [exactly five years ago](<https://github.com/music-assistant/server/commit/75adea9721fa1f1b7225515087c81edd979fcc8f>), at first for my own personal use. It started as a learning exercise - thanks to it, I learned asyncio Python programming as well as the Vue frontend framework. I had the project on GitHub just to host the code, but it was not really meant to be used by others.
+于是，[整整五年前](<https://github.com/music-assistant/server/commit/75adea9721fa1f1b7225515087c81edd979fcc8f>)，我开始开发 Music Assistant，最初只是为了我个人的使用。它始于一次学习练习——多亏了它，我学会了 asyncio Python 编程以及 Vue 前端框架。我把项目放在 GitHub 上只是为了托管代码，并没有真正打算让别人使用。
 
-At some point, it became clear to me that there was a real demand, and I posted some info on how to install it, which gained a little attention. In June 2022, we released the 1.0 version of Music Assistant, and it was still in rough shape but already suitable for many users. We even organized a Livestream, “[Let’s get Loud](https://www.youtube.com/watch?v=SEH-DxOsywg)” hosted by Home Assistant, to promote [audio support for ESPHome](https://esphome.io/components/media_player/i2s_audio.html) and the super cool things you can build when you combine these three open-source projects.
+在某个时刻，我清楚地意识到确实存在真实的需求，于是我发布了一些关于如何安装它的信息，这获得了一点关注。2022 年 6 月，我们发布了 Music Assistant 的 1.0 版本，虽然它还很粗糙，但已经适合许多用户使用。我们甚至组织了一场由 Home Assistant 主持的直播"[Let's get Loud](https://www.youtube.com/watch?v=SEH-DxOsywg)"，以宣传 [ESPHome 的音频支持](https://esphome.io/components/media_player/i2s_audio.html)，以及将这三个开源项目结合在一起时你能构建的超酷的东西。
 
-Version 1.0 was not everything we hoped it would be. It had some structural bugs, specifically running as a custom component in Home Assistant. HA was created to give you the best experience for automating your home; it was never optimized for real-time audio streaming. On top of that, at some point, the dependencies of both projects got so conflicted that Music Assistant stopped working completely in the March 2023 release of HA.
+1.0 版本并不像我们希望的那样完美。它存在一些结构性问题，特别是在 Home Assistant 中作为自定义组件运行时。HA 的创建目的是为你提供自动化家居的最佳体验；它从未针对实时音频串流进行优化。除此之外，在某个时刻，两个项目的依赖冲突严重到 Music Assistant 在 2023 年 3 月的 HA 版本中完全无法工作。
 
-Six months after its initial version 1.0 launch, the project was beginning to look like it was going to die, so I decided to start over and go back to the drawing board. The engine of MA needed to be its own isolated component, responsible for giving you the best possible experience of streaming music (where audio quality and latency are very important), and the HA-side should be responsible for automating your house and music.
+在最初的 1.0 版本发布六个月后，这个项目看起来快要死掉了，所以我决定重新开始，回到起点。MA 的引擎需要成为自己独立的组件，负责为你提供最佳的流媒体音乐体验（其中音质和延迟非常重要），而 HA 端则应负责自动化你的房屋和音乐。
 
-So, the Music Assistant Server was born. It is a standalone application that you can run in docker (or Home Assistant add-on), all connected to HA via a HACS integration. The project was split up into multiple self-contained parts. 
+于是，Music Assistant Server 诞生了。它是一个独立的应用程序，你可以在 docker（或 Home Assistant 附加组件）中运行，全部通过 HACS 集成连接到 HA。该项目被拆分为多个自包含的部分。
 
-Music Assistant Server has its own web interface, a modern interface written in Vue. Thanks to HA's add-on system, this web interface can be securely accessed from HA. The web interface is a Progressive Web App (PWA), so you can also visit it directly and [install it on your device](https://support.google.com/chrome/answer/9658361?hl=en-GB&co=GENIE.Platform=Desktop). We also have an (experimental) [desktop app](https://music-assistant.io/companion-app/).
+Music Assistant Server 拥有自己的网页界面，一个用 Vue 编写的现代界面。得益于 HA 的附加组件系统，这个网页界面可以从 HA 安全访问。该网页界面是一个渐进式 Web 应用（PWA），因此你也可以直接访问它并[将其安装到你的设备上](https://support.google.com/chrome/answer/9658361?hl=en-GB&co=GENIE.Platform=Desktop)。我们还有一个（实验性的）[桌面应用](https://music-assistant.io/companion-app/)。
 
-Over the past year, we have been iterating on this with an impressive number of beta testers. So, while technically this is a 2.0 release, to me personally this is the first real release, as this is finally something that feels good and has the right foundation. What is also super is that we attracted contributors to the project, folks helping create and maintain music integrations while providing support or translations. Even more exciting there are some really big features and streaming services on the horizon. My sincere thanks to everyone who has helped bring this release home.
+在过去的一年里，我们与数量惊人的 beta 测试者一起不断迭代。所以，虽然从技术上讲这是 2.0 版本，但对我个人而言，这才是第一个真正的版本，因为它终于让人感觉良好，并且拥有了正确的基础。同样令人欣喜的是，我们为项目吸引了贡献者，他们帮助创建和维护音乐集成，同时提供支持或翻译。更令人兴奋的是，一些非常重大的功能流媒体服务即将到来。我衷心感谢所有帮助这个版本落地的人。

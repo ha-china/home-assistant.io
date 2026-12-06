@@ -3,1036 +3,1033 @@ title: Full changelog for Home Assistant 2026.1
 description: Detailed changelog for the Home Assistant 2026.1 release
 replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 ---
+以下是 Home Assistant 2026.1 版本中包含的所有更改。
+如需更易读的摘要，请参阅[此版本的发布说明博客](/blog/2026/01/07/release-20261/)。
 
-These are all the changes included in the Home Assistant 2026.1 release.
-For a summary in a more readable format
-[Release notes blog for this release](/blog/2026/01/07/release-20261/).
+## 所有更改
 
-## All changes
+- 在 met 中添加异常翻译 ([@mik-laj] - [#155765])
+- 为 netgear 添加 integration_type device ([@joostlek] - [#159816])
+- 为 nuheat 添加 integration_type service ([@joostlek] - [#159845])
+- 为 permobil 添加 integration_type hub ([@joostlek] - [#159872])
+- 为 pooldose 添加 integration_type hub ([@joostlek] - [#159880])
+- 为 poolsense 添加 integration_type hub ([@joostlek] - [#159881])
+- 为 ps4 添加 integration_type device ([@joostlek] - [#159892])
+- 在 Switchbot cloud 中注入 session ([@joostlek] - [#159942])
+- 将 xiaomi-ble 升级到 1.4.1 ([@Ernst79] - [#159954])
+- 修复 KNX 翻译引用 ([@farmio] - [#159959])
+- 将 aioesphomeapi 升级到 43.9.1 ([@bdraco] - [#159960])
+- Feedreader 小幅清理 ([@joostlek] - [#159962])
+- 将 Python-Roborock 升级到 4.1.0 ([@Lash-L] - [#159963])
+- Portainer 修复已停止容器的统计信息 ([@erwindouna] - [#159964])
+- 将 knx-frontend 更新到 2025.12.30.151231 ([@farmio] - [#159999])
+- 将 eternalegypt 升级到 0.0.18 ([@amelchio] - [#160006])
+- 将 netgear_lte 的 async_setup_services 移至 async_setup ([@amelchio] - [#160007])
+- 修复 netgear_lte 卸载问题 ([@amelchio] - [#160008])
+- 将 portainer 升级到 1.0.19 ([@erwindouna] - [#160014])
+- 在 Xbox 媒体解析器中将图片 URL 转换为 https ([@tr4nt0r] - [#160015])
+- 将 aioamazondevices 升级到 11.0.2 ([@chemelli74] - [#160016])
+- 为 Hydrawise 传感器使用 WATER device_class ([@dknowles2] - [#160018])
+- 获取 Roborock 设备时不再优先使用缓存 ([@Lash-L] - [#160022])
+- 修复 Hikvision 调用 async_write_ha_state 时的线程安全问题 ([@ptarjan] - [#160027])
+- 在 Google Cloud 中过滤掉没有语言代码的重复语音 ([@tronikos] - [#160046])
+- 将 Tibber 迁移到 OAuth ([@Danielhiversen] - [#156690])
+- 在 Teslemetry 中处理注册 VPP 时的导出选项 ([@Bre77] - [#157665])
+- 为 Tractive 集成添加对 health_overview API 端点的支持 ([@BenWolstencroft] - [#157960])
+- 修复 Tesla 更新将计划中的更新显示为正在安装的问题 ([@ptarjan] - [#158681])
+- Velbus 异常翻译 ([@cereal2nd] - [#159627])
+- 为 set_hot_water_schedule 服务添加模式校验 ([@liudger] - [#159990])
+- 为字符串 vesync 添加描述 ([@cdnninja] - [#160003])
+- 改进 Sonos 等待解除分组的超时处理 ([@PeteRager] - [#160011])
+- 更新 voluptuous 和 voluptuous-openapi ([@cibernox] - [#160073])
+- 将 total_connect_client 升级到 2025.12.2 ([@austinmroczek] - [#160075])
+- 将 velbusaio 升级到 2026.1.0 ([@cereal2nd] - [#160087])
+- 将 intents 升级到 2026.1.1 ([@synesthesiam] - [#160099])
+- 修复 reolink 亮度缩放问题 ([@jbouwh] - [#160106])
+- 将 velbusaio 升级到 2026.1.1 ([@cereal2nd] - [#160116])
+- 将 pyairobotrest 升级到 0.2.0 ([@mettolen] - [#160125])
+- 将 pyvlx 版本升级到 0.2.27 ([@wollew] - [#160139])
+- 将 python-roborock 升级到 4.2.0 ([@tubededentifrice] - [#160184])
+- 从 fish_audio 中移除推荐链接 ([@zweckj] - [#160193])
+- 确保 Brotli >= 1.2.0 ([@bdraco] - [#160229])
+- 在 shopping_list 动作处理程序中等待写入完成 ([@emontnemery] - [#157420])
+- 将 aiohttp 升级到 3.13.3 ([@bdraco] - [#160206])
+- Switchbot Cloud：修复扫地机器人 S20 有两个 device_model 名称的问题 ([@XiaoLing-git] - [#160230])
+- 将 aiowebdav2 升级到 0.5.0 ([@jpbede] - [#160233])
+- 修复 Tuya 灯光颜色数据包装器 ([@epenet] - [#160280])
+- 在注册 cloudhook URL 之前添加连接检查 ([@ludeeus] - [#160284])
+- 修复加湿器触发器开启图标 ([@bramkragten] - [#160297])
+- 修复 Ecowitt 雨量计数传感器的状态类 ([@upsuper] - [#158204])
+- 将 Resideo X2S 智能恒温器添加到 Matter 仅送风模式列表 ([@frederic] - [#160260])
+- 修复 Tibber 传感器的单位 ([@Danielhiversen] - [#160319])
+- 要求 service_uuid 和 service_data_uuid 与 hue ble 匹配 ([@bdraco] - [#160321])
+- 将 pyTibber 升级到 0.34.0 ([@Danielhiversen] - [#160333])
+- 为 solaredge 补充缺失的状态类 ([@it-rec] - [#160336])
+- 将 opower 升级到 0.16.0 ([@tronikos] - [#160348])
+- 修复数字或实体选择模式 ([@bramkragten] - [#160358])
+- 将 pybravia 升级到 0.4.1 ([@Drafteed] - [#160368])
+- 将前端更新到 20251229.1 ([@bramkragten] - [#160372])
+- 修复 Ring 集成对无订阅账户的日志刷屏问题 ([@ptarjan] - [#158012])
+- 将 ZHA 升级到 0.0.83 ([@TheJulianJES] - [#160342])
+- 修复 Israel Rail 传感器在没有可用班次时的 IndexError ([@fghpdf] - [#160351])
+- 修复 Telegram 中的模式校验错误 ([@hanwg] - [#160367])
+- 在 Bravia TV 中添加 SSL 支持 ([@Drafteed] - [#160373])
+- 将 pyTibber 升级到 0.34.1 ([@Danielhiversen] - [#160380])
+- 将 solarlog_cli 升级到 0.7.0 ([@dontinelli] - [#160382])
+- 将 uiprotect 升级到 8.0.0 ([@RaHehl] - [#160384])
+- 将 intents 升级到 2026.1.6 ([@synesthesiam] - [#160389])
+- 提高 roborock 测试的准确性/健壮性 ([@allenporter] - [#160021])
+- 使用快照更新 roborock 二进制传感器测试 ([@allenporter] - [#159981])
+- 移除 Roborock 的 q7 总清洁时间 ([@Lash-L] - [#160399])
+- 将 python-roborock 升级到 4.2.1 ([@Lash-L] - [#160398])
+- 约束 aiomqtt>=2.5.0 以修复阻塞调用 ([@edenhaus] - [#160410])
+- 修复 climate.hvac_mode_changed 触发器中的 hvac_mode 校验 ([@piitaya] - [#160364])
+- 在自动化关系提取中支持目标触发器 ([@abmantis] - [#160369])
+- 使 Watts 依赖云集成 ([@joostlek] - [#160424])
+- 将 deebot-client 升级到 17.0.1 ([@edenhaus] - [#160428])
+- 将前端更新到 20260107.0 ([@bramkragten] - [#160434])
+- 更新 fitbit 以使用新的 asyncio 客户端库获取设备列表 ([@allenporter] - [#157308])
+- 将 docker/setup-buildx-action 从 3.5.0 升级到 3.11.1 ([@dependabot] - [#157396])
+- 将 docker/metadata-action 从 5.5.1 升级到 5.9.0 ([@dependabot] - [#157395])
+- Pooldose 升级 api 到 0.8.0（新增）([@lmaertin] - [#157381])
+- 调整传感器组中的类型提示 ([@emontnemery] - [#157373])
+- 在 dev 中安装 requirements_test_all ([@balloob] - [#157392])
+- 为 Transmission 添加测试 ([@andrew-codechimp] - [#157355])
+- 将 anthropic 模型添加到设备信息 ([@Shulyaka] - [#157413])
+- 为 AdGuard Home 集成的开关平台添加测试 ([@mib1185] - [#157105])
+- 将 Shelly 协调器覆盖率提升至 100% ([@thecode] - [#157380])
+- 减少 Devcontainer 的 docker 层 ([@edenhaus] - [#157412])
+- 在 Coolmaster 中对中等风速模式使用 "medium" 而非 "med" ([@tan-lawrence] - [#157253])
+- 现代化模板二进制传感器 ([@Petro31] - [#157279])
+- 为 Bang & Olufsen 添加媒体内容 ID 属性 ([@mj23000] - [#156597])
+- 为 SFR Box 添加 parallel_updates ([@epenet] - [#157426])
+- 在构建工作流中使用相同的 cosign 版本 ([@edenhaus] - [#157365])
+- 为 Transmission 添加设备信息和 parallel_updates ([@andrew-codechimp] - [#157423])
+- 在 sfr_box 中当 API 返回 None 时抛出 UpdateFailed ([@epenet] - [#157434])
+- 为 sfr_box 添加初始 IQS ([@epenet] - [#155419])
+- 为 transmission 实体添加图标 ([@andrew-codechimp] - [#157436])
+- 在 SFR Box IQS 中将 config-flow 标记为完成 ([@epenet] - [#157439])
+- 修复更新协调器和配置条目中的取消传播 ([@elupus] - [#153504])
+- 添加对"加仑/天"作为体积流量单位的支持 ([@StaleLoafOfBread] - [#157394])
+- 为 Shelly utils 添加覆盖率 ([@thecode] - [#157455])
+- 改进 Nest 在设置前测试中的错误消息措辞 ([@allenporter] - [#157465])
+- 将 device_info 移至 vesync 的属性 ([@cdnninja] - [#157462])
+- 将 actions/ai-inference 从 2.0.2 升级到 2.0.3 ([@dependabot] - [#157466])
+- 将 docker/metadata-action 从 5.9.0 升级到 5.10.0 ([@dependabot] - [#157467])
+- 将 home-assistant/builder 从 2025.09.0 升级到 2025.11.0 ([@dependabot] - [#157468])
+- 将 pystiebeleltron 更新到 0.2.5 ([@ThyMYthOS] - [#157450])
+- 改进 SFR Box 中的测试 ([@epenet] - [#157444])
+- 将 Shelly utils 覆盖率更新至 100% ([@thecode] - [#157478])
+- 在 SFR Box 测试中使用 snapshot_platform 辅助方法 ([@epenet] - [#157481])
+- 为 zha 添加参数与 params 相同时的日志簿支持 ([@elupus] - [#154997])
+- 改进 SFR Box API 中的诊断测试 ([@epenet] - [#157483])
+- 在 SFR Box IQS 中将 config-flow-test-coverage 标记为完成 ([@epenet] - [#157485])
+- 更新 bootstrap.py 以修正启动缓慢错误日志中的语法 ([@steaura] - [#157458])
+- 重构 Shelly RPC 事件平台以使用基类 ([@thecode] - [#157499])
+- 将 anthropic 升级到 0.75.0 ([@Shulyaka] - [#157491])
+- 重构 Shelly 设置，为 block 实体使用 async_setup_entry_block ([@thecode] - [#157517])
+- 为 UniFi Protect 平台添加 PARALLEL_UPDATES ([@RaHehl] - [#157504])
+- 修复 unifiprotect 中 UFPConfigEntry 类型的一致性 ([@RaHehl] - [#157548])
+- 将 Shelly 的 SENSORS 重命名为 BLOCK_SENSORS 以匹配其他平台的命名 ([@thecode] - [#157553])
+- 为 UniFi Protect 集成添加缺失的翻译 ([@RaHehl] - [#157570])
+- 为 Eufy 扫地机器人 Omni E28 添加 Matter fixture ([@lboue] - [#157590])
+- pooldose 升级到 api 0.8.1 ([@lmaertin] - [#157591])
+- 回退"为 waze_travel_time 强制 httpx 客户端使用 IPv4" ([@eifinger] - [#157596])
+- 完成 sensor.sun_solar_rising 的移除 ([@karwosts] - [#157606])
+- 将 actions/ai-inference 从 2.0.3 升级到 2.0.4 ([@dependabot] - [#157608])
+- 为 UniFi Protect 灯光亮度控制使用公共 API ([@RaHehl] - [#157550])
+- 重构 Shelly 数字平台以使用上游的 set_thermostat_state ([@thecode] - [#157527])
+- 修复 UniFi Protect G6 Instant 扬声器音量控制 ([@RaHehl] - [#157549])
+- Pooldose：添加水表传感器 ([@lmaertin] - [#157382])
+- 为 Airobot 集成添加重新认证流程 ([@mettolen] - [#157501])
+- 为 Saunum 集成添加传感器实体 ([@mettolen] - [#157342])
+- 添加 fressnapf_tracker 集成 ([@eifinger] - [#157480])
+- 重命名 Tuya 方法 ([@epenet] - [#157640])
+- 调整 Tuya 包装器以返回命令列表 ([@epenet] - [#157622])
+- 在 Tuya 中使用 read_wrapper 实体辅助方法 ([@epenet] - [#157632])
+- 允许在 Mastodon 中发布多行内容 ([@andrew-codechimp] - [#157647])
+- 改进楼层注册表事件的类型标注 ([@emontnemery] - [#157624])
+- 修复一个错误的脚本错误消息 ([@karwosts] - [#157654])
+- 将 aioesphomeapi 升级到 42.10.0 ([@jesserockz] - [#157678])
+- 将 home-assistant/wheels 从 2025.11.0 升级到 2025.12.0 ([@dependabot] - [#157699])
+- 添加对 MQTT 配置条目版本 2.1 的读取支持 ([@jbouwh] - [#157623])
+- 回退 Tessie 中的集成类型 ([@Bre77] - [#157713])
+- 将 aiohomeconnect 升级到 0.24.0 ([@Diegorro98] - [#157670])
+- 将 github/codeql-action 从 4.31.5 升级到 4.31.6 ([@dependabot] - [#157700])
+- 在 Tuya 灯光中使用 _async_send_commands ([@epenet] - [#157703])
+- 在 Tuya 吸尘器中使用 _async_send_commands ([@epenet] - [#157704])
+- 在 Tuya 基础实体中使用 _async_send_commands ([@epenet] - [#157716])
+- 为 Nederlandse Spoorwegen 创建更多传感器 ([@heindrichpaul] - [#154466])
+- 清理 SFR Box 传感器 ([@epenet] - [#157708])
+- 添加 Netatmo 室外摄像头测试 ([@farkasdi] - [#156740])
+- 为 fressnapf_tracker 添加传感器平台 ([@eifinger] - [#157658])
+- 为 SFR Box 添加重新配置流程 ([@epenet] - [#157711])
+- 为 MyStrom Switch 添加启动和能耗传感器 ([@juame] - [#155132])
+- 将 SFR box IQS 提升至 silver ([@epenet] - [#157754])
+- 将 MAC 地址添加到 SFR Box 设备注册表条目 ([@epenet] - [#157752])
+- 移除 velbus 服务数据的显式模板化 ([@emontnemery] - [#157749])
+- 将 Tuya 空调（摆风）迁移为使用包装类 ([@epenet] - [#157646])
+- 为 SFR box 添加异常翻译 ([@epenet] - [#157756])
+- 添加 SmartThings 嵌入式烤箱 fixtures ([@joostlek] - [#157748])
+- 为 Vivotek 集成添加配置流程 ([@HarlemSquirrel] - [#154801])
+- 为 fressnapf_tracker 添加 binary_sensor 平台 ([@eifinger] - [#157753])
+- 为 SmartThings 添加抽油烟机 fixture ([@joostlek] - [#157770])
+- 为 Vivotek 添加快照测试 ([@joostlek] - [#157767])
+- 为 SmartThings 添加健康关注实体 ([@joostlek] - [#157773])
+- 在 fressnapf_tracker 的 binary_sensor 中使用句首大写 ([@eifinger] - [#157772])
+- 为 SmartThings 添加抽油烟机滤芯使用实体 ([@joostlek] - [#157775])
+- 为 Growatt Server 集成添加 bronze 质量标准 ([@johanzander] - [#154649])
+- 将 habluetooth 升级到 5.8.0 ([@bdraco] - [#157771])
+- Pooldose：添加数字平台 ([@lmaertin] - [#157787])
+- 允许通过 UI 配置 KNX 的时间、日期和日期时间实体 ([@Abestanis] - [#157603])
+- 移除 Growatt 中的多余日志 ([@johanzander] - [#157788])
+- 为 WLED 添加质量标准 ([@mik-laj] - [#155482])
+- La Marzocco 添加蓝牙离线模式 ([@zweckj] - [#157011])
+- 更新 SFR Box 的计量单位 ([@epenet] - [#157813])
+- 添加 levoit 虚拟集成 ([@timmo001] - [#157618])
+- 将 actions/stale 从 10.1.0 升级到 10.1.1 ([@dependabot] - [#157807])
+- 将 actions/checkout 从 6.0.0 升级到 6.0.1 ([@dependabot] - [#157806])
+- 简化 WLED 中的可用性属性 ([@mik-laj] - [#157800])
+- 添加对新 ElevenLabs 模型 Scribe v2 的支持 ([@IAmStiven] - [#156961])
+- 将 xknx 更新到 3.12.0 ([@farmio] - [#157835])
+- 将 aioonkyo 升级到 0.4.0 ([@arturpragacz] - [#157838])
+- 为 wake_on_lan 添加集成类型 ([@arturpragacz] - [#157726])
+- 从源设备中移除模板配置条目 ([@emontnemery] - [#157814])
+- 为 SmartThings 添加灶具 fixture ([@joostlek] - [#157842])
+- 将 bleak 升级到 2.0.0 ([@bdraco] - [#157766])
+- 从 fressnapf_tracker 中移除 deep_sleep 二进制传感器 ([@eifinger] - [#157857])
+- 添加 Matter DoorPositionSensor 开/关计数传感器 ([@lboue] - [#155809])
+- 降低 Bang & Olufsen 命名的冗长程度 ([@mj23000] - [#157825])
+- 将 fressnapftracker 升级到 0.2.0 ([@eifinger] - [#157868])
+- 为 SmartThings 添加重置抽油烟机滤芯的按钮 ([@joostlek] - [#157847])
+- 在 `kitchen_sink` 中统一使用 "Labs" 作为名称 ([@NoRi2909] - [#157875])
+- 添加 VeSync 类型提示和返回值 ([@cdnninja] - [#157900])
+- 添加 HomeLink 集成 ([@ryanjones-gentex] - [#136460])
+- 为 fressnapf_tracker 添加灯光平台 ([@eifinger] - [#157865])
+- 修正 websocket 命令测试名称 ([@abmantis] - [#157870])
+- 移除 ConfigFlow 类中 step_id 的弃用警告 ([@milanhin] - [#157925])
+- 从 devcontainer 中移除 Intellicode 扩展 ([@felipecrs] - [#157894])
+- 将 Tuya 类型信息类移至独立模块 ([@epenet] - [#157958])
+- 抽离 WebRTC 集成 ([@balloob] - [#157648])
+- 将 ntfy 集成的可翻译 URL 从 strings.json 中移出 ([@hembhagat99] - [#155859])
+- 为 fressnapf_tracker 添加开关平台 ([@eifinger] - [#157971])
+- 在 websocket api 中缓存扁平化的服务描述 ([@abmantis] - [#157510])
+- 从触发器/条件测试中移除不需要的 async_setup_component ([@abmantis] - [#157873])
+- 将 fressnapf_tracker 的 quality_scale 规则标记为完成 ([@eifinger] - [#157990])
+- 改进 YAML 平台设置缺少方法时的开发者错误消息 ([@Alsatian67] - [#155505])
+- 将 solarlog_cli 升级到 0.6.1 ([@dontinelli] - [#157845])
+- 将 mozart_api 升级到 5.3.1.108.0 ([@mj23000] - [#157983])
+- 在 Growatt 中用特定异常替换裸 Exception ([@johanzander] - [#157790])
+- 改进 Tuya 数据校验 ([@epenet] - [#157968])
+- 为窗帘和阀门添加 HassStopMoving 意图 ([@ezra-freedman] - [#155267])
+- 在 fressnapf_tracker 中设置 PARALLEL_UPDATES ([@eifinger] - [#158008])
+- 将 whirlpool-sixth-sense 升级到 1.0.3 ([@abmantis] - [#157996])
+- 为 Duck DNS 添加重新配置流程 ([@tr4nt0r] - [#157948])
+- 增强 home_connect 的迁移日志 ([@jwillemsen] - [#158027])
+- 为 Squeezebox 添加播放器闹钟状态的二进制传感器 ([@wollew] - [#154491])
+- 为 Duck DNS 集成添加协调器 ([@tr4nt0r] - [#158041])
+- 在 music assistant 质量标准中标记重新认证 ([@arturpragacz] - [#158055])
+- 在 AI task 中使用多选选择器进行校验 ([@balloob] - [#158056])
+- 修复 Bang & Olufsen 中按钮事件实体的创建 ([@mj23000] - [#157982])
+- 将 aiodns 升级到 3.6.0 ([@bdraco] - [#158063])
+- 在 Condition 初始化中赋值 hass ([@arturpragacz] - [#158062])
+- 将 ai_task 添加到核心文件 ([@arturpragacz] - [#158058])
+- 更新 roborock 质量标准 ([@allenporter] - [#158024])
+- 将 unifi LED 设为 EntityCategory.CONFIG ([@agoode] - [#158088])
+- 为 Airobot 集成添加传感器实体 ([@mettolen] - [#157938])
+- 为 Ping 集成添加丢包传感器 ([@mib1185] - [#158081])
+- 为 fressnapf_tracker 添加 entity_picture ([@eifinger] - [#158099])
+- 为 esphome 自定义动作添加响应支持 ([@jesserockz] - [#157393])
+- 为 UniFi Protect 集成实现重新配置流程 ([@RaHehl] - [#157532])
+- 修复测试中 shelly 的 RuntimeWarnings ([@cdce8p] - [#158101])
+- 为 yalexs_ble 添加对 LockStatus.JAMMED 的支持 ([@philbert] - [#157551])
+- 将 aioshelly 升级到 13.23.0 ([@bdraco] - [#158183])
+- 为 Shelly RPC 开关子设备名称使用 "Output" ([@bdraco] - [#158139])
+- 将 aioairzone 更新到 v1.0.3 ([@Noltari] - [#158181])
+- 在 Google 空气质量中使用 SectionConfig ([@Thomas55555] - [#158188])
+- UnifiProtect：在加载平台之前创建 NVR 设备以修复 via_device 引用 ([@RaHehl] - [#158191])
+- 在 Shelly WiFi 配网期间保持持久 BLE 连接 ([@bdraco] - [#158145])
+- 将 Tuya find_dpcode 改为类方法 ([@epenet] - [#158028])
+- 添加 Roborock 安装/拆卸拖布状态翻译 ([@taltenbach] - [#158184])
+- 将 energyzero 更新到 v4.0.1 ([@klaasnicolaas] - [#158211])
+- 将 github/codeql-action 从 4.31.6 升级到 4.31.7 ([@dependabot] - [#158218])
+- 将 aioairzone 更新到 v1.0.4 ([@Noltari] - [#158208])
+- 将 powerfox 更新到 v2.0.0 ([@klaasnicolaas] - [#158223])
+- 将 pyanglianwater 升级到 3.0.0 ([@pantherale0] - [#158121])
+- 为 Supervisor API 中的请求添加查询参数处理 ([@MindFreeze] - [#157832])
+- 在 CI 中将 Python 更新到 3.13.11 和 3.14.2 ([@cdce8p] - [#158238])
+- 校验动作翻译占位符 ([@epenet] - [#158225])
+- 移除 Google 空气质量中的过期 fixture ([@Thomas55555] - [#158235])
+- 将 Entur 常量移至独立模块 ([@SanderBlom] - [#158256])
+- 添加 eGauge 集成 ([@neggert] - [#155279])
+- 在 Onkyo 中开启后查询状态 ([@arturpragacz] - [#158093])
+- 犹太历协调器 ([@tsvi] - [#152434])
+- 用 Silero VAD (ggml) 替换 microVAD ([@synesthesiam] - [#158282])
+- 将 heatmiserV3 升级到 2.0.4 ([@epenet] - [#158304])
+- 将 doorbirdpy 升级到 v3.0.11 ([@silamon] - [#151178])
+- 为 Airobot 集成添加诊断 ([@mettolen] - [#158247])
+- 不再注销 google_mail 服务 ([@epenet] - [#158431])
+- 对天气平台键进行排序 ([@Petro31] - [#158106])
+- 将 python-bsblan 升级到 v3.1.3 ([@liudger] - [#157626])
+- 移除 Telegram 机器人动作的 timeout 参数 ([@hanwg] - [#155198])
+- 将 color_extractor 服务移至独立模块 ([@epenet] - [#158341])
+- 修复 Tuya BitmapTypeInformation 解析 ([@epenet] - [#158474])
+- 将 openai 升级到 2.9.0 ([@Shulyaka] - [#158476])
+- 将 pysilero-vad 升级到 3.0.1 ([@synesthesiam] - [#158486])
+- 将 kaleidescape 依赖版本升级到 v1.0.2 ([@SteveEasley] - [#158068])
+- 在 UniFi Protect 中为 NVR 设备信息添加 model_id ([@RaHehl] - [#158481])
+- 修复不稳定的 laundrify 协调器测试 ([@ptarjan] - [#158460])
+- 修复 UniFi Protect 集成中的拼写错误 ([@RaHehl] - [#158478])
+- 添加 AirPatrol 集成 ([@antondalgren] - [#149247])
+- 清理 homelink ([@joostlek] - [#158477])
+- 修复 Matter 纪元时间戳传感器 ([@lboue] - [#157600])
+- 将 codecov/codecov-action 从 5.5.1 升级到 5.5.2 ([@dependabot] - [#158515])
+- 将 PyCync 升级到 0.5.0 ([@Kinachi249] - [#158509])
+- 在 Tuya RawTypeInformation 中使用 process_raw_value ([@epenet] - [#158521])
+- 为 Entur 清单添加 codeowner 和 integration_type ([@SanderBlom] - [#158543])
+- 重命名触发器辅助元素的状态检查器 ([@abmantis] - [#158537])
+- 修复不稳定的 test_rename_entity_collision 测试 ([@ptarjan] - [#158297])
+- 更改 Bang & Olufsen 的 "stopped" 状态翻译 ([@mj23000] - [#158534])
+- 通过使用线程安全的事件信号修复不稳定的 test_calls_not_allowed ([@ptarjan] - [#158504])
+- 修复不稳定的 playstation_network test_image_platform 测试 ([@ptarjan] - [#158296])
+- 移除 whirlpool 烤箱温度传感器中不需要的检查 ([@abmantis] - [#157997])
+- 修复通用摄像头测试中不稳定的 test_stream_source 超时 ([@ptarjan] - [#158506])
+- 为 KNX DataSecure 无法解码的报文添加计数器 ([@farmio] - [#157844])
+- 在 Tuya 防盗报警面板中拆分动作和状态包装器 ([@epenet] - [#158532])
+- 清理 homelink 配置流程 ([@joostlek] - [#158479])
+- 在 Tuya JsonTypeInformation 中使用 process_raw_value ([@epenet] - [#158517])
+- 将 Plugwise 升级到 v1.11.0 ([@bouwew] - [#158067])
+- 在 `reauth_successful` 中使用通用的 `rituals_perfume_genie` 字符串 ([@NoRi2909] - [#158684])
+- 在 `energyid` 中添加两个通用配置流程字符串 ([@NoRi2909] - [#158680])
+- 将 python-smarttub 升级到 0.0.46 ([@mdz] - [#158702])
+- 清理 Homelink 测试 ([@joostlek] - [#158685])
+- 移除 Tuya 中不必要的包装器基类方法 ([@epenet] - [#158708])
+- 为 Overkiz 添加对 AtlanticDomesticHotWaterProductionV2_CETHI_V4_IOComponent 的支持 ([@Koknico] - [#157872])
+- 将 python-bsblan 升级到 3.1.4 ([@liudger] - [#158725])
+- 添加 Velbus VLP 文件加载 ([@cereal2nd] - [#154883])
+- 为开关平台添加已关闭和已开启触发器 ([@mib1185] - [#158688])
+- 从文本测试中移除报警面板测试 ([@abmantis] - [#158743])
+- 将 actions/cache 从 4.3.0 升级到 5.0.0 ([@dependabot] - [#158771])
+- 为 Shelly RPC 设备添加 `get_kvs_value` 和 `set_kvs_value` 动作 ([@bieniu] - [#157349])
+- 用辅助类替换 Tuya 重映射方法 ([@epenet] - [#158718])
+- 将 openai 升级到 2.11.0 ([@Shulyaka] - [#158785])
+- 更新 pytest 警告过滤器 ([@cdce8p] - [#158790])
+- 为 Nederlandse Spoorwegen 集成添加诊断支持 ([@heindrichpaul] - [#158722])
+- Netatmo NOCamera 开/关修复 ([@farkasdi] - [#158741])
+- 在 Squeezebox 的 config_flow 中捕获缺失的 UUID ([@peteS-UK] - [#158721])
+- 移除不正确的 bring 测试 ([@epenet] - [#158797])
+- 为 Autarco 传感器添加 AutarcoSensorBase 类 ([@klaasnicolaas] - [#158691])
+- 为 Bang & Olufsen 添加视频源报告 ([@mj23000] - [#158675])
+- 将 unifiprotect 的图标移至 icons.json ([@RaHehl] - [#158800])
+- 添加 Matter 恒温器远程感知状态 ([@lboue] - [#157650])
+- 将 blue_current 服务移至独立模块 ([@epenet] - [#158389])
+- 为 Xbox 集成的发现功能添加测试 ([@tr4nt0r] - [#158808])
+- 清理已弃用的类型辅助工具 ([@epenet] - [#158806])
+- 在 WLED 主机输入中接受 URL ([@mik-laj] - [#157793])
+- 将 Actron Air 集成类型设为 hub ([@joostlek] - [#158816])
+- 将 Denon AVR 集成类型设为 device ([@joostlek] - [#158815])
+- 为 bond 添加 integration_type hub ([@joostlek] - [#158867])
+- 为 bluemaestro 添加 integration_type device ([@joostlek] - [#158864])
+- 为 baf 添加 integration_type device ([@joostlek] - [#158858])
+- 为 arcam_fmj 添加 integration_type device ([@joostlek] - [#158846])
+- 为 august 添加 integration_type hub ([@joostlek] - [#158851])
+- 为 arve 添加 integration_type hub ([@joostlek] - [#158848])
+- 为 azure_data_explorer 添加 integration_type service ([@joostlek] - [#158855])
+- 为 azure_devops 添加 integration_type service ([@joostlek] - [#158856])
+- 为 azure_event_hub 添加 integration_type service ([@joostlek] - [#158857])
+- 为 balboa 添加 integration_type device ([@joostlek] - [#158859])
+- 为 blebox 添加 integration_type device ([@joostlek] - [#158860])
+- 为 blink 添加 integration_type hub ([@joostlek] - [#158862])
+- 为 bmw_connected_drive 添加 integration_type hub ([@joostlek] - [#158866])
+- 为 caldav 添加 integration_type service ([@joostlek] - [#158872])
+- 为 buienradar 添加 integration_type service ([@joostlek] - [#158871])
+- 为 bosch_shc 添加 integration_type hub ([@joostlek] - [#158868])
+- 为 brottsplatskartan 添加 integration_type service ([@joostlek] - [#158869])
+- 为 aemet 添加 integration_type service ([@joostlek] - [#158827])
+- 为 aftership 添加 integration_type service（[@joostlek] - [#158828]）
+- 为 airnow 添加 integration_type service（[@joostlek] - [#158830]）
+- 为 airthings 添加 integration_type hub（[@joostlek] - [#158831]）
+- 为 airthings_ble 添加 integration_type device（[@joostlek] - [#158832]）
+- 为 amberelectric 添加 integration_type service（[@joostlek] - [#158837]）
+- 为 bluesound 添加 integration_type device（[@joostlek] - [#158865]）
+- 为 airtouch4 添加 integration_type device（[@joostlek] - [#158833]）
+- 为 airzone_cloud 添加 integration_type hub（[@joostlek] - [#158836]）
+- blink：移除 mkmer 的代码所有者身份（[@mkmer] - [#158884]）
+- 为 anova 添加 integration_type hub（[@joostlek] - [#158840]）
+- 为 anthemav 添加 integration_type device（[@joostlek] - [#158841]）
+- 为 aosmith 添加 integration_type hub（[@joostlek] - [#158843]）
+- 为 aseko_pool_live 添加 integration_type hub（[@joostlek] - [#158849]）
+- 为 atag 添加 integration_type device（[@joostlek] - [#158850]）
+- 为 aurora 添加 integration_type service（[@joostlek] - [#158852]）
+- 为 aussie_broadband 添加 integration_type service（[@joostlek] - [#158853]）
+- 为 brunt 添加 integration_type hub（[@joostlek] - [#158870]）
+- 清理 core 中已弃用的别名（[@epenet] - [#158799]）
+- 为 cloudflare 添加 integration_type service（[@joostlek] - [#158898]）
+- 为 coinbase 添加 integration_type service（[@joostlek] - [#158899]）
+- 为 control4 添加 integration_type hub（[@joostlek] - [#158900]）
+- 为 canary 添加 integration_type hub（[@joostlek] - [#158895]）
+- 为 ccm15 添加 integration_type device（[@joostlek] - [#158896]）
+- 为 cert_expiry 添加 integration_type hub（[@joostlek] - [#158897]）
+- 为 advantage_air 添加 integration_type device（[@joostlek] - [#158826]）
+- 为 android_ip_webcam 添加 integration_type device（[@joostlek] - [#158838]）
+- 为 airzone 添加 integration_type hub（[@joostlek] - [#158835]）
+- 为 agent_dvr 添加 integration_type hub（[@joostlek] - [#158829]）
+- 为 blue_current 添加 integration_type hub（[@joostlek] - [#158863]）
+- 为 airtouch5 添加 integration_type hub（[@joostlek] - [#158834]）
+- 修复 LCN 空调和窗帘实体中的竞态条件（[@alengwenus] - [#158894]）
+- 在 total_increasing 警告消息中澄清先前状态（[@ptarjan] - [#158805]）
+- 仅在网关上显示 Plugwise 配置链接（[@bouwew] - [#158094]）
+- 将 tesla-fleet-api 升级到 1.2.7（[@Bre77] - [#158904]）
+- 将 python-overseerr 升级到 0.8.0（[@AmGarera] - [#158924]）
+- 添加我自己为 Control4 的维护者（[@davidrecordon] - [#158948]）
+- 更新 Firefly III 集成的字符串（[@JC5] - [#158911]）
+- 为 Airobot 集成添加设备运行时间（[@mettolen] - [#158516]）
+- 为 lamarzocco 添加按重量计量的冲煮控制（[@zweckj] - [#158169]）
+- 为 ecobee 添加 integration_type hub（[@joostlek] - [#158938]）
+- 为 doorbird 添加 integration_type device（[@joostlek] - [#158931]）
+- 为 dnsip 添加 integration_type service（[@joostlek] - [#158930]）
+- 为 daikin 添加 integration_type device（[@joostlek] - [#158926]）
+- 为 datadog 添加 integration_type service（[@joostlek] - [#158927]）
+- 为 dexcom 添加 integration_type service（[@joostlek] - [#158928]）
+- 为 drop_connect 添加 integration_type hub（[@joostlek] - [#158932]）
+- 为 droplet 添加 integration_type device（[@joostlek] - [#158933]）
+- 为 dunehd 添加 integration_type device（[@joostlek] - [#158935]）
+- 为 duotecno 添加 integration_type hub（[@joostlek] - [#158936]）
+- 为 eafm 添加 integration_type service（[@joostlek] - [#158937]）
+- 为 ecoforest 添加 integration_type device（[@joostlek] - [#158939]）
+- 为 econet 添加 integration_type hub（[@joostlek] - [#158940]）
+- 为 ekeybionyx 添加 integration_type hub（[@joostlek] - [#158941]）
+- 为 electrasmart 添加 integration_type hub（[@joostlek] - [#158942]）
+- 将 pyfritzhome 升级到 0.6.18（[@mib1185] - [#158877]）
+- 为 elvia 添加 integration_type service（[@joostlek] - [#159002]）
+- 为 fitbit 添加 integration_type service（[@joostlek] - [#159015]）
+- 为 gardena_bluetooth 添加 integration_type device（[@joostlek] - [#159029]）
+- 为 github 添加 integration_type service（[@joostlek] - [#159032]）
+- 为 geocaching 添加 integration_type service（[@joostlek] - [#159030]）
+- 为 garages_amsterdam 添加 integration_type service（[@joostlek] - [#159028]）
+- 为 fully_kiosk 添加 integration_type device（[@joostlek] - [#159027]）
+- 为 firefly_iii 添加 integration_type service（[@joostlek] - [#159013]）
+- 为 environment_canada 添加 integration_type service（[@joostlek] - [#159007]）
+- 为 anglian_water 添加 integration_type service（[@joostlek] - [#158839]）
+- 为 glances 添加 integration_type service（[@joostlek] - [#159033]）
+- 为 frontier_silicon 添加 integration_type device（[@joostlek] - [#159025]）
+- 添加 Ikea 滚轮 Matter 灯具（[@lboue] - [#159037]）
+- 为 freedompro 添加 integration_type hub（[@joostlek] - [#159024]）
+- 为 fujitsu_fglair 添加 integration_type hub（[@joostlek] - [#159026]）
+- 为异常处理程序的日志消息添加 'task:' 标签（[@ptarjan] - [#158674]）
+- 将 Tesla Fleet 升级到 1.3.0（[@Bre77] - [#159048]）
+- 改进 ekeybionyx 的身份验证处理和测试覆盖率（[@richardpolzer] - [#159057]）
+- 将 pyanglianwater 依赖更新到 3.1.0 版本（[@pantherale0] - [#159046]）
+- 添加 IKEA ALPSTUGA 空气质量监测器 Matter 灯具（[@lboue] - [#158986]）
+- 将 teslemetry-stream 升级到 0.8.2（[@Bre77] - [#159056]）
+- 通过在 ekeybionyx 测试中正确打补丁来修复 CI（[@zweckj] - [#159070]）
+- 为 foscam 添加 integration_type device（[@joostlek] - [#159021]）
+- 为 flume 添加 integration_type hub（[@joostlek] - [#159020]）
+- 为 flo 添加 integration_type hub（[@joostlek] - [#159019]）
+- 为 flipr 添加 integration_type hub（[@joostlek] - [#159018]）
+- 为 fivem 添加 integration_type service（[@joostlek] - [#159016]）
+- 为 fireservicerota 添加 integration_type service（[@joostlek] - [#159014]）
+- 为 fing 添加 integration_type service（[@joostlek] - [#159012]）
+- 为 faa_delays 添加 integration_type service（[@joostlek] - [#159011]）
+- 清理已弃用的 hassio 常量和函数（[@epenet] - [#158802]）
+- 为 evil_genius_labs 添加 integration_type device（[@joostlek] - [#159010]）
+- 为 escea 添加 integration_type device（[@joostlek] - [#159009]）
+- 为 epson 添加 integration_type device（[@joostlek] - [#159008]）
+- 为 emonitor 添加 integration_type device（[@joostlek] - [#159004]）
+- 为 emoncms 添加 integration_type service（[@joostlek] - [#159003]）
+- 为 elkm1 添加 integration_type hub（[@joostlek] - [#159001]）
+- 将 github/codeql-action 从 4.31.7 升级到 4.31.8（[@dependabot] - [#159062]）
+- 在 Generic Camera 中将默认 RTSP 传输协议设置为 TCP（[@ptarjan] - [#159061]）
+- 将 actions/cache 从 5.0.0 升级到 5.0.1（[@dependabot] - [#159063]）
+- 将 actions/download-artifact 从 6.0.0 升级到 7.0.0（[@dependabot] - [#159064]）
+- 将 dessant/lock-threads 从 5.0.1 升级到 6.0.0（[@dependabot] - [#159065]）
+- 增加 wolflink 中的 http 超时时间（[@kaiwinter] - [#158912]）
+- 改进 unifiprotect 传感器的实体名称（[@RaHehl] - [#158803]）
+- 将 uv 升级到 0.9.17（[@edenhaus] - [#159044]）
+- 为 Telegram bot 添加子条目描述（[@hanwg] - [#158761]）
+- 回退"将 pycares 固定在 4.11.0"（[@edenhaus] - [#159076]）
+- 为 google_travel_time 添加 integration_type service（[@joostlek] - [#159086]）
+- 为 here_travel_time 添加 integration_type service（[@joostlek] - [#159092]）
+- 为 hanna 添加 integration_type hub（[@joostlek] - [#159090]）
+- 为 google_photos 添加 integration_type service（[@joostlek] - [#159084]）
+- 为 growatt_server 添加 integration_type hub（[@joostlek] - [#159088]）
+- 为 google_tasks 添加 integration_type service（[@joostlek] - [#159085]）
+- 为 govee_ble 添加 integration_type device（[@joostlek] - [#159087]）
+- 为 goodwe 添加 integration_type device（[@joostlek] - [#159083]）
+- 将 Docker 基础镜像升级到 2025.12.0（[@sairon] - [#159077]）
+- 为 harmony 添加 integration_type device（[@joostlek] - [#159091]）
+- 将 actions/upload-artifact 从 5.0.0 升级到 6.0.0（[@dependabot] - [#159066]）
+- 从 Telegram bot 中移除已弃用的 yaml 导入（[@hanwg] - [#158520]）
+- 在 GIOS 中将站点名称设置为设备名称（[@mik-laj] - [#155762]）
+- 为 vacuum 平台添加通用模板测试框架（[@Petro31] - [#157846]）
+- 弃用 TargetSelectorData，改用 TargetSelection（[@abmantis] - [#158734]）
+- 添加 GPT-5.2 支持（[@Shulyaka] - [#158783]）
+- 为 directv 添加 integration_type device（[@joostlek] - [#158929]）
+- 为 duke_energy 添加 integration_type service（[@joostlek] - [#158934]）
+- 为日历和服务添加新的 Mealie 膳食计划类型（[@andrew-codechimp] - [#158987]）
+- 为 coolmaster 添加 integration_type device（[@joostlek] - [#158925]）
+- 为 fjaraskupan 添加 integration_type device（[@joostlek] - [#159017]）
+- 为 autarco 添加 integration_type service（[@joostlek] - [#158854]）
+- 为 apcupsd 添加 integration_type service（[@joostlek] - [#158844]）
+- 将 Tuya 设备包装器的 min/max/step 属性化（[@epenet] - [#159116]）
+- 将 Tuya 设备包装器的有效选项属性化（[@epenet] - [#159109]）
+- 在 Tuya 报警控制面板包装器中移除 supports_action（[@epenet] - [#159118]）
+- 将 Lektrico lifetime_energy 传感器改为 float 类型（[@RSDynamics] - [#158880]）
+- 为 enphase_envoy 添加 integration_type device（[@joostlek] - [#159006]）
+- 添加"有可用更新"触发器（[@mib1185] - [#158984]）
+- 添加"按钮被按下"触发器（[@abmantis] - [#158745]）
+- 为 lamarzocco 添加启用离线模式的选项（[@zweckj] - [#159094]）
+- 移除 Switchbot 账户蓝牙登录仅能在主动模式下进行的限制（[@zerzhang] - [#157154]）
+- 添加对动态 nest 设备的支持并移除失效设备（[@allenporter] - [#159060]）
+- 修复 Philips TV 频道标志在媒体浏览器中不显示的问题（[@djdevil] - [#158975]）
+- 为 hydrawise 添加 integration_type hub（[@joostlek] - [#159138]）
+- Actron Air 集成：添加重新认证流程（[@kclif9] - [#158246]）
+- 为 hvv_departures 添加 integration_type service（[@joostlek] - [#159137]）
+- 为 huum 添加 integration_type device（[@joostlek] - [#159136]）
+- 为 husqvarna_automower_ble 添加 integration_type device（[@joostlek] - [#159135]）
+- 为 hunterdouglas_powerview 添加 integration_type hub（[@joostlek] - [#159134]）
+- 添加 Risco set_time 服务（[@FredericMa] - [#139015]）
+- 为 huawei_lte 添加 integration_type device（[@joostlek] - [#159132]）
+- 为 honeywell 添加 integration_type hub（[@joostlek] - [#159131]）
+- 为 homeworks 添加 integration_type hub（[@joostlek] - [#159130]）
+- 为 homematicip_cloud 添加 integration_type hub（[@joostlek] - [#159129]）
+- 为 hlk_sw16 添加 integration_type device（[@joostlek] - [#159128]）
+- 为 hko 添加 integration_type service（[@joostlek] - [#159127]）
+- 为 hive 添加 integration_type hub（[@joostlek] - [#159126]）
+- 为 Octoprint 状态传感器添加枚举选项（[@vexofp] - [#157213]）
+- 增加 Fully Kiosk 的最大屏保时间（[@inventor7777] - [#159122]）
+- 修复 actron_air config_flow 测试（[@epenet] - [#159157]）
+- 将 compit-inext-api 更新到 0.3.4（[@Przemko92] - [#158821]）
+- 为 sun 添加集成类型（[@arturpragacz] - [#159146]）
+- 在 flow 测试中对 FlowResultType 使用 is 而非 == 进行比较（[@epenet] - [#159158]）
+- 在辅助元素中现代化条件检查器（[@arturpragacz] - [#159159]）
+- 为 iaqualink 添加 integration_type hub（[@joostlek] - [#159168]）
+- 为 igloohome 添加 integration_type hub（[@joostlek] - [#159170]）
+- 为 icloud 添加 integration_type hub（[@joostlek] - [#159169]）
+- 为 ialarm 添加 integration_type device（[@joostlek] - [#159166]）
+- 为 imap 添加 integration_type service（[@joostlek] - [#159171]）
+- 为 inels 添加 integration_type hub（[@joostlek] - [#159174]）
+- 为 inkbird 添加 integration_type device（[@joostlek] - [#159175]）
+- 为 islamic_prayer_times 添加 integration_type service（[@joostlek] - [#159180]）
+- 为 iotawatt 添加 integration_type device（[@joostlek] - [#159178]）
+- 为 intellifire 添加 integration_type device（[@joostlek] - [#159177]）
+- 为 insteon 添加 integration_type hub（[@joostlek] - [#159176]）
+- 为 ista_ecotrend 添加 integration_type service（[@joostlek] - [#159182]）
+- 为 israel_rail 添加 integration_type service（[@joostlek] - [#159181]）
+- 为 izone 添加 integration_type hub（[@joostlek] - [#159183]）
+- 为 justnimbus 添加 integration_type device（[@joostlek] - [#159184]）
+- 为 kaleidescape 添加 integration_type device（[@joostlek] - [#159185]）
+- 为 keenetic_ndms2 添加 integration_type device（[@joostlek] - [#159186]）
+- 为 kegtron 添加 integration_type device（[@joostlek] - [#159187]）
+- 为 Growatt 集成添加管理分时（TOU）计划的服务（[@johanzander] - [#154703]）
+- 为 get_x_for_target 添加查找缓存（[@abmantis] - [#157888]）
+- 为 imgw_pib 添加 integration_type service（[@joostlek] - [#159172]）
+- 将 python-matter-server 依赖升级到 8.1.2 版本（[@lboue] - [#159198]）
+- 为 Plex 集成添加连续播放支持（[@siemon-geeroms] - [#158281]）
+- 将 pyinsteon 升级到 1.6.4（[@epenet] - [#159067]）
+- 为 Transmission 的开关状态添加延迟（[@andrew-codechimp] - [#157493]）
+- 通过 DHCP 发现更新网关 IP 来增强 Sunricher DALI（[@niracler] - [#157809]）
+- 将 Hikvision 集成迁移到配置流程（[@ptarjan] - [#158279]）
+- 添加 device_tracker 进出家庭触发器（[@abmantis] - [#158083]）
+- 创建 Squeezebox 初始质量等级条目（[@peteS-UK] - [#153993]）
+- 在 Xbox 集成中将好友迁移为子条目（[@tr4nt0r] - [#156101]）
+- 在测试中对 ConfigEntryState 使用 is 而非 == 进行比较（[@epenet] - [#159212]）
+- 为 ipma 添加 integration_type service（[@joostlek] - [#159179]）
+- 改进配置流程测试以验证错误恢复（[@RaHehl] - [#158484]）
+- 为 Overseerr 集成添加 issue 传感器（[@AmGarera] - [#158888]）
+- 为 Nintendo 家长控制添加缺失的代码覆盖率测试（[@pantherale0] - [#159210]）
+- 在 unifiprotect 中为 hass.data 使用类型化的 HassKey（[@RaHehl] - [#158798]）
+- 为 HomeLink 集成存储唯一的用户配置（[@ryanjones-gentex] - [#159111]）
+- 重命名基础触发器类和方法（[@abmantis] - [#159213]）
+- 为 Nintendo Switch 家长控制添加 select 平台（[@pantherale0] - [#159217]）
+- 将 mill-local 升级到 0.5.0（[@ricmik] - [#159220]）
+- 改进 Nintendo Switch 家长控制的异常处理（[@pantherale0] - [#159199]）
+- 将设备类别从 PRESSURE 改为 ATMOSPHERIC_PRESSURE（[@Passific] - [#159149]）
+- 将 py-improv-ble-client 更新到 2.0.1（[@yinzara] - [#159233]）
+- 修复不稳定的摄像头流清理（[@ptarjan] - [#158507]）
+- 登录异常原因（[@PaulCavill] - [#159259]）
+- 在 Autarco manifest 中设置质量等级（[@klaasnicolaas] - [#159263]）
+- 在设置了环境变量的情况下，supervised 模式下启用重复的日志文件（[@abmantis] - [#158679]）
+- 为 meteo_france 添加 integration_type service（[@joostlek] - [#159315]）
+- 从 Telegram bot 动作 schema 中移除 ALLOW_EXTRA（[@hanwg] - [#158886]）
+- 改进 UniFi Protect 集成中的调试日志（[@RaHehl] - [#159318]）
+- 为 kraken 添加 integration_type service（[@joostlek] - [#159289]）
+- 为 lastfm 添加 integration_type service（[@joostlek] - [#159294]）
+- 为 lg_thinq 添加 integration_type hub（[@joostlek] - [#159300]）
+- 为 melnor 添加 integration_type device（[@joostlek] - [#159313]）
+- 为 medcom_ble 添加 integration_type device（[@joostlek] - [#159312]）
+- 为 meater 添加 integration_type hub（[@joostlek] - [#159311]）
+- 为 mailgun 添加 integration_type service（[@joostlek] - [#159310]）
+- 为 lyric 添加 integration_type hub（[@joostlek] - [#159309]）
+- 为 lutron 添加 integration_type hub（[@joostlek] - [#159307]）
+- 为 lupusec 添加 integration_type hub（[@joostlek] - [#159306]）
+- 为 loqed 添加 integration_type device（[@joostlek] - [#159305]）
+- 为 livisi 添加 integration_type hub（[@joostlek] - [#159303]）
+- 为 lifx 添加 integration_type device（[@joostlek] - [#159302]）
+- 为 lg_soundbar 添加 integration_type device（[@joostlek] - [#159299]）
+- 为 led_ble 添加 integration_type device（[@joostlek] - [#159298]）
+- 为 leaone 添加 integration_type device（[@joostlek] - [#159297]）
+- 为 lcn 添加 integration_type hub（[@joostlek] - [#159296]）
+- 为 laundrify 添加 integration_type hub（[@joostlek] - [#159295]）
+- 为 landisgyr_heat_meter 添加 integration_type device（[@joostlek] - [#159293]）
+- 为 lacrosse_view 添加 integration_type hub（[@joostlek] - [#159291]）
+- 为 kulersky 添加 integration_type device（[@joostlek] - [#159290]）
+- 为 kodi 添加 integration_type service（[@joostlek] - [#159287]）
+- 添加关于审查开始后不要修改提交的指南（[@ptarjan] - [#158804]）
+- 为 kmtronic 添加 integration_type device（[@joostlek] - [#159286]）
+- 为 kostal_plenticore 添加 integration_type device（[@joostlek] - [#159288]）
+- 将 aioesphomeapi 升级到 43.3.0（[@bdraco] - [#159141]）
+- 禁用 blackbird 集成（[@epenet] - [#157817]）
+- 在 Tuya 吸尘器中使 VacuumEntityFeature.STATE 成为条件性的（[@epenet] - [#159254]）
+- 在 Tuya 事件包装器中使用通用 options 属性（[@epenet] - [#159119]）
+- 重命名 Tuya 空调包装器中的属性（[@epenet] - [#159145]）
+- 回退 meteo_france 中的名称更改（[@epenet] - [#159352]）
+- 添加对 Q7 设备的基本支持（[@Lash-L] - [#159274]）
+- 添加对 FRITZ! Smarthome 例程的支持（[@mib1185] - [#158947]）
+- 为 generic camera 配置流程添加高级部分（[@edenhaus] - [#148430]）
+- 将 go2rtc 升级到 1.9.13（[@edenhaus] - [#159043]）
+- 在 HomeWizard 中实现新的电池充电模式（[@DCSBL] - [#159107]）
+- KNX 单元测试：在类级别对 CEMIHandler 打补丁（[@farmio] - [#159317]）
+- 为 watergate 集成引入 session inject（[@adam-the-hero] - [#159360]）
+- 修复 unifiprotect 集成中的设备类别（[@RaHehl] - [#159281]）
+- 为空调的持续控制添加延迟（[@LG-ThinQ-Integration] - [#151177]）
+- 将 gpt-4o 模型排除在扩展缓存之外（[@Shulyaka] - [#159362]）
+- 将 watergate 的质量等级提升到 silver（[@adam-the-hero] - [#155353]）
+- 如果 velux 集成因连接错误而设置失败，则抛出异常（[@wollew] - [#159231]）
+- 将 github/codeql-action 从 4.31.8 升级到 4.31.9（[@dependabot] - [#159248]）
+- 从 unifiprotect 门铃文本 select 实体中移除自定义 device_class（[@RaHehl] - [#159366]）
+- 支持从 UI 配置 KNX 风扇实体（[@farmio] - [#159167]）
+- 为 met_eireann 添加 integration_type service（[@joostlek] - [#159314]）
+- Actron Air 集成：修复风扇模式映射并更新 actron-neo-api 依赖（[@kclif9] - [#159195]）
+- 为 Withings webhook 日志添加更多文档（[@ptarjan] - [#158748]）
+- 修复 hikvision camera.get_id（[@ptarjan] - [#159257]）
+- 将 ssl 参数传递给 pyhik HikCamera（[@ptarjan] - [#159256]）
+- 添加 AmGarera 为 Overseerr 集成的代码所有者（[@AmGarera] - [#159373]）
+- 添加 Watts Vision + 集成及测试（[@theobld-ww] - [#153022]）
+- 为 Sunricher DALI 集成添加场景平台（[@niracler] - [#157808]）
+- 改进 get_x_for_target 命令的类型标注（[@abmantis] - [#159279]）
+- 将 xknx 更新到 3.13.0（[@farmio] - [#159371]）
+- 改进 Plugwise 协调器代码（[@bouwew] - [#158983]）
+- 为 AirPatrol 添加传感器平台（[@antondalgren] - [#158726]）
+- 更新模板 update 测试以使用新框架（[@Petro31] - [#159207]）
+- 更新模板 switch 测试以使用新框架（[@Petro31] - [#159215]）
+- 为 SmartThings 单门冰箱添加温度实体（[@joostlek] - [#158457]）
+- 为 KNX DataSecure 密钥问题添加修复问题（[@farmio] - [#157843]）
+- CoolMasterNet：发送唤醒提示（[@ashalita] - [#156116]）
+- Mill：添加将供暖设备设置为 AUTO 的功能（[@ricmik] - [#157745]）
+- 在 Tuya 窗帘包装器中使用通用 options 属性（[@epenet] - [#159147]）
+- 为 radiotherm 添加预设默认值（[@airwoflgh] - [#159335]）
+- Actron Air：添加 switch 实体平台（[@kclif9] - [#158087]）
+- 修复 generic camera 预览流 URL 使其为绝对地址（[@ptarjan] - [#159113]）
+- 在 Tuya 灯光包装器中使用通用的 read_device_status 方法（[@epenet] - [#159156]）
+- 为 lutron_caseta 添加 integration_type hub（[@joostlek] - [#159308]）
+- 为 lookin 添加 integration_type device（[@joostlek] - [#159304]）
+- 为 libre_hardware_monitor 添加 integration_type hub（[@joostlek] - [#159301]）
+- 为 hisense_aehw4a1 添加 integration_type device（[@joostlek] - [#159125]）
+- 在 google_mail 发送通知时启用名称别名（[@hfehrmann] - [#157927]）
+- 为 enocean 添加 integration_type hub（[@joostlek] - [#159005]）
+- 为 freebox 添加 integration_type hub（[@joostlek] - [#159023]）
+- 为 gogogate2 添加 integration_type device（[@joostlek] - [#159082]）
+- 为 huisbaasje 添加 integration_type service（[@joostlek] - [#159133]）
+- 为 hyperion 添加 integration_type device（[@joostlek] - [#159139]）
+- Simplisafe：从秘密警报触发二进制传感器（[@rlippmann] - [#156848]）
+- 为 TP-Link Omada 达到 Bronze 质量评级（[@MarkGodwin] - [#156697]）
+- 为 Anglian Water 添加统计信息导入（[@pantherale0] - [#157757]）
+- 从 HomeWizard 中移除 'energy' 名称（[@DCSBL] - [#159089]）
+- 将 KNX 质量等级更新为 platinum（[@farmio] - [#159379]）
+- 为 workday 添加集成类型（[@arturpragacz] - [#157731]）
+- 将 Z-Wave Jasco 型号 14314 的风扇速度映射到低/中/高（[@strikeir13] - [#155817]）
+- 将 Matter DoorLock 模式选择移至控制部分（[@lboue] - [#158920]）
+- 添加 @ptarjan 为 hikvision 集成的代码所有者（[@ptarjan] - [#159381]）
+- 将 pyHik 升级到 0.3.4（[@ptarjan] - [#159380]）
+- 改进 UniFi Protect 的测试质量和 fixtures（[@RaHehl] - [#159316]）
+- Pooldose：添加 select 平台（[@lmaertin] - [#159240]）
+- 将 nibe 升级到 2.20.0（[@martinkiska] - [#159392]）
+- 将 momonga 升级到 0.3.0（[@SeraphicRav] - [#159350]）
+- Matter 扬声器音量 LevelControl（[@lboue] - [#149490]）
+- 将 actions/attest-build-provenance 从 3.0.0 升级到 3.1.0（[@dependabot] - [#159405]）
+- 为 lamarzocco 添加实体图片（[@zweckj] - [#158518]）
+- 为 incomfort 添加 integration_type device（[@joostlek] - [#159173]）
+- 添加 trigger climate.hvac_mode_changed（[@emontnemery] - [#159358]）
+- 将 tesla-fleet-api 升级到 1.3.2（[@Bre77] - [#159430]）
+- 修复 evict_faked_translations fixture（[@emontnemery] - [#159419]）
+- 在 google air quality 中仅允许唯一的位置名称（[@Thomas55555] - [#159285]）
+- 添加与 aiohomeconnect 0.22.0 新数据相关的实体（[@Diegorro98] - [#154717]）
+- 为模板报警控制面板添加新的模板实体框架（[@Petro31] - [#156614]）
+- 在设备层级中添加带有广播实体的 DALI 线路（[@MoonDevLT] - [#156570]）
+- 在 trigger climate.hvac_mode_changed 中启用多个状态（[@emontnemery] - [#159435]）
+- 通过区域下拉菜单改进 Growatt Server 配置流程（[@johanzander] - [#159329]）
+- KNX 风扇：添加对开关地址的支持（[@farmio] - [#159367]）
+- 调整 volvo 更新间隔（[@thomasddn] - [#159200]）
+- 改进空调触发器测试中的 docstring（[@emontnemery] - [#159438]）
+- 添加加湿器触发器（[@emontnemery] - [#159163]）
+- Netatmo 摄像头 webhook 重构（[@farkasdi] - [#159359]）
+- 添加对 choose 选择器的支持（[@bramkragten] - [#159412]）
+- 修复 choose 选择器翻译的 hassfest 支持（[@emontnemery] - [#159453]）
+- 现代化日历触发器（[@abmantis] - [#159395]）
+- 为 UniFi Protect 实体命令添加异常处理（[@RaHehl] - [#159292]）
+- 将 renault-api 升级到 0.5.2（[@holyhope] - [#159448]）
+- 添加 trigger climate.target_temperature_changed（[@emontnemery] - [#159434]）
+- 将 knx-frontend 更新到 2025.12.19.150946（[@farmio] - [#159446]）
+- 支持从 UI 配置 KNX 传感器实体（[@farmio] - [#158498]）
+- 为数值属性变化触发器中的错误处理添加测试（[@emontnemery] - [#159469]）
+- 添加 trigger climate.target_temperature_crossed_threshold（[@emontnemery] - [#159461]）
+- 为 siren 平台添加"已关闭"和"已开启"触发器（[@mib1185] - [#158847]）
+- 现代化模板天气平台并添加配置流程（[@Petro31] - [#156399]）
+- 为 lock 平台添加基于域的触发器（[@mib1185] - [#159327]）
+- 修复 siren 实体触发器（[@emontnemery] - [#159474]）
+- 修复 knx 翻译拼写错误（[@farmio] - [#159486]）
+- 将我自己添加为 intent script 的代码所有者（[@arturpragacz] - [#159454]）
+- 为 UniFi Protect 集成添加质量等级配置（[@RaHehl] - [#157568]）
+- 更新 UniFi Protect select 实体，使用 snake_case 状态值并提供正确的翻译（[@RaHehl] - [#159284]）
+- 支持 NVR Hikvision 设备（[@ptarjan] - [#159253]）
+- 为 metoffice 添加 integration_type service（[@joostlek] - [#159489]）
+- 为 meteoclimatic 添加 integration_type service（[@joostlek] - [#159488]）
+- 在卸载 velux 集成时断开网关连接（[@wollew] - [#159497]）
+- Pooldose：添加并行更新（Silver 质量等级）（[@lmaertin] - [#159479]）
+- 为 Bang & Olufsen 添加 Beoremote One 诊断（[@mj23000] - [#159447]）
+- 增强 Sunricher DALI 的过期设备清理功能（[@niracler] - [#156015]）
+- 将 aioqsw 更新至 v0.4.2（[@Noltari] - [#159467]）
+- 修复 mute_volume 方法中的语法错误（[@svgenov] - [#159458]）
+- Velux 动作设置（[@wollew] - [#159502]）
+- 添加场景激活触发器（[@abmantis] - [#159226]）
+- 落实 async_config_entry_first_refresh 中的弃用处理（[@zweckj] - [#158775]）
+- 将 PlayStation Network 的集成类型更改为 hub（[@tr4nt0r] - [#159529]）
+- 为 Xbox 添加集成类型 hub（[@tr4nt0r] - [#159528]）
+- 确保添加所有基础组件依赖（[@elupus] - [#157428]）
+- 更正 property 的拼写（[@brefra] - [#159549]）
+- 将 aioesphomeapi 升级至 43.4.0（[@bdraco] - [#159524]）
+- 将 docker/setup-buildx-action 从 3.11.1 升级到 3.12.0（[@dependabot] - [#159577]）
+- 为 Squeezebox 播放器提供下次闹钟时间戳传感器（[@wollew] - [#155788]）
+- 将 go2rtc-client 升级至 0.4.0（[@edenhaus] - [#159516]）
+- 当更新失败时将 velux 雨水传感器标记为不可用（[@wollew] - [#159520]）
+- 将 yolink-api 升级至 0.5.9（[@matrixd2] - [#159587]）
+- 为 WMS WebControl pro 添加负载开关支持（[@mback2k] - [#151047]）
+- 添加灯光亮度触发器（[@emontnemery] - [#159473]）
+- 添加加湿器数值触发器（[@emontnemery] - [#159472]）
+- 添加更多气候数值触发器（[@emontnemery] - [#159471]）
+- 将 pyparsing 豁免于许可证检查（[@TheJulianJES] - [#159605]）
+- 清理 docstring 中复制的单词拼写错误（[@rpatterson] - [#159581]）
+- 将 pynintendoparental 升级至 2.3.0（[@pantherale0] - [#159571]）
+- 修复测试名称拼写错误（尾部下划线）（[@maylikenoother] - [#159592]）
+- 修复测试名称拼写错误（exception）（[@maylikenoother] - [#159591]）
+- 重新设计 frontend.set_theme 服务表单（[@karwosts] - [#157866]）
+- 为 Telegram bot 集成添加下载文件服务（[@aviadlevy] - [#154625]）
+- 修复 Telegram bot 下载文件处理中白名单目录的要求（[@aviadlevy] - [#159615]）
+- 从 Tailscale 中移除 'hair_pinning'（[@CraigCallender] - [#156728]）
+- 将 teslemetry-stream 升级至 0.9.0（[@Bre77] - [#159617]）
+- 在 Onkyo 中将实体标记为不可用（[@arturpragacz] - [#159521]）
+- 回退"将 pyparsing 豁免于许可证检查（#159605）"（[@cdce8p] - [#159631]）
+- 不创建值为 None 的 Huawei LTE 传感器（[@scop] - [#159612]）
+- 为 Airobot 集成添加 number 实体（[@mettolen] - [#159595]）
+- 为 Saunum 集成添加二进制传感器（[@mettolen] - [#159608]）
+- Velbus 确保服务会抛出异常（[@cereal2nd] - [#159583]）
+- 当 velux 网关重启失败时抛出 HomeAssistantError（[@wollew] - [#159585]）
+- 重构 Velbus 传感器（[@cereal2nd] - [#159600]）
+- 在 velux 集成中处理认证错误并添加重新认证流程（[@wollew] - [#159596]）
+- 改进 upnp 传感器图标（[@scop] - [#159496]）
+- 添加对 SwitchBot Ceiling Lights 的支持（[@jklausa] - [#159072]）
+- 将 pysmarlaapi 升级至 0.9.3（[@rlint-explicatis] - [#159638]）
+- 添加 Fluss+ Button 集成（[@Marcello17] - [#139925]）
+- 当设备控制电池时默认启用 HomeWizard Battery 组模式（[@DCSBL] - [#159493]）
+- 在 UniFi Protect 测试中添加用于修补 Pydantic 模型方法的辅助工具（[@RaHehl] - [#159346]）
+- 支持从 UI 配置 KNX 场景实体（[@farmio] - [#159494]）
+- 将 reolink_aio 升级至 0.18.0（[@starkillerOG] - [#159649]）
+- 在 Libre Hardware Monitor 中为设备添加计算机名称（[@Sab44] - [#159342]）
+- 更新模板传感器测试以使用新框架（[@Petro31] - [#159466]）
+- 在 requirements 管理器中弃用 pyserial-asyncio（[@epenet] - [#159368]）
+- 为 neurio_energy 添加太阳能发电传感器（[@W7RZL] - [#159533]）
+- 从 WebDAV 中移除对错误编码文件夹路径的迁移（[@jpbede] - [#159457]）
+- 修复流程描述占位符为可选（[@epenet] - [#159385]）
+- 为 switchbot 存在传感器添加光照水平数据（[@lukkigi] - [#159356]）
+- 为 Transmission 添加 get_torrents 服务和代码所有者（[@andrew-codechimp] - [#159211]）
+- 在 bluesound 集成中支持媒体播放器分组（[@LouisChrist] - [#159455]）
+- 为 Anglian Water 配置流程添加账户选择器（[@pantherale0] - [#158242]）
+- 从 stiebel_eltron 中移除已弃用的导入（[@ThyMYthOS] - [#158110]）
+- 调整 vesync 以遵循 action-setup（[@cdnninja] - [#157795]）
+- Huawei LTE 传感器动态图标改进（[@scop] - [#159611]）
+- 将 uv.lock 添加到 .gitignore（[@ptarjan] - [#158754]）
+- 将 bthome-ble 升级至 3.17.0（[@dafal] - [#159681]）
+- 将 pySwitchbot 升级至 0.75.0（[@zerzhang] - [#159685]）
+- 修复 inels 配置流程测试（[@farmio] - [#159688]）
+- 修复 anglian water 测试快照（[@farmio] - [#159684]）
+- 将 knx-frontend 更新至 2025.12.24.74016（[@farmio] - [#159678]）
+- 为 nest 添加 integration_type hub（[@joostlek] - [#159706]）
+- 修复 Huum 中 target_humidity 的显示（[@vincentwolsink] - [#159683]）
+- 为 minecraft_server 添加 integration_type service（[@joostlek] - [#159692]）
+- 为 mullvad 添加 integration_type service（[@joostlek] - [#159700]）
+- 改进 VeSync 启动时的错误处理（[@cdnninja] - [#158126]）
+- 为 mysensors 添加 integration_type hub（[@joostlek] - [#159702]）
+- 将 govee-local-api 更新至 2.3.0（[@Galorhallen] - [#159721]）
+- 将 aioesphomeapi 升级至 43.6.0（[@bdraco] - [#159664]）
+- 为 Google Drive 添加传感器（[@mik-laj] - [#156167]）
+- 将 tuya-device-sharing-sdk 升级至 0.2.7（[@shihuimiao] - [#159734]）
+- 整理各种 Huawei LTE 传感器值以便显示（[@scop] - [#159728]）
+- 添加对 switchbot 画框的支持（[@zerzhang] - [#159710]）
+- 为 neato 添加 integration_type hub（[@joostlek] - [#159705]）
+- 为 nanoleaf 添加 integration_type device（[@joostlek] - [#159704]）
+- 为 mystrom 添加 integration_type device（[@joostlek] - [#159703]）
+- 为 mpd 添加 integration_type device（[@joostlek] - [#159699]）
+- 为 mutesync 添加 integration_type service（[@joostlek] - [#159701]）
+- 为 moat 添加 integration_type device（[@joostlek] - [#159693]）
+- 为 monoprice 添加 integration_type hub（[@joostlek] - [#159696]）
+- 为 monarch_money 添加 integration_type service（[@joostlek] - [#159695]）
+- 为 mikrotik 添加 integration_type device（[@joostlek] - [#159691]）
+- 为 monzo 添加 integration_type service（[@joostlek] - [#159697]）
+- 为 microbees 添加 integration_type hub（[@joostlek] - [#159690]）
+- 为 motioneye 添加 integration_type hub（[@joostlek] - [#159698]）
+- 为 moehlenhoff_alpha2 添加 integration_type hub（[@joostlek] - [#159694]）
+- 为 Xiaomi Home 添加集成类型 hub（[@tr4nt0r] - [#159758]）
+- 为 Google Cast 添加集成类型 hub（[@tr4nt0r] - [#159757]）
+- 修复 HikCamera.get_event_triggers() 调用时参数错误的问题（[@ptarjan] - [#159760]）
+- Sonos Unjoin 动作期间的异常导致脚本挂起（[@PeteRager] - [#159779]）
+- kostal_plenticore：为电池 SoC 传感器添加 state_class（[@rauberdaniel] - [#159776]）
+- 为 fressnapf_tracker 添加重新认证（[@eifinger] - [#157994]）
+- 在 Z-Wave 中支持固件版本 14.2.0 的 Shelly wave 窗帘（[@blob810] - [#159750]）
+- 处理关于 hikvision 异常处理的审阅者反馈（[@ptarjan] - [#159752]）
+- 将 plugwise 升级至 v1.11.2（[@bouwew] - [#159780]）
+- 将 knx-frontend 更新至 2025.12.25.200238（[@farmio] - [#159748]）
+- 将 pypck 升级至 0.9.9（[@alengwenus] - [#159803]）
+- 修复 lamarzocco bbw 编号的翻译（[@zweckj] - [#159787]）
+- vesync 切换为 async_write_ha_state（[@cdnninja] - [#159824]）
+- 为 nmbs 添加 integration_type service（[@joostlek] - [#159844]）
+- 为 nintendo_parental_controls 添加 integration_type service（[@joostlek] - [#159843]）
+- 为 niko_home_control 添加 integration_type hub（[@joostlek] - [#159841]）
+- 为 nightscout 添加 integration_type service（[@joostlek] - [#159840]）
+- 为 nextbus 添加 integration_type service（[@joostlek] - [#159838]）
+- 为 nexia 添加 integration_type hub（[@joostlek] - [#159837]）
+- 为 nws 添加 integration_type service（[@joostlek] - [#159849]）
+- 将 ViCare 供暖最高温度提高到 60°C（[@netsatan] - [#159847]）
+- 为 onvif 添加 integration_type device（[@joostlek] - [#159854]）
+- 为 openexchangerates 添加 integration_type service（[@joostlek] - [#159855]）
+- 为 opengarage 添加 integration_type device（[@joostlek] - [#159856]）
+- 为 omnilogic 添加 integration_type hub（[@joostlek] - [#159853]）
+- 为 openhome 添加 integration_type device（[@joostlek] - [#159858]）
+- 为 opensky 添加 integration_type service（[@joostlek] - [#159859]）
+- 为 octoprint 添加 integration_type service（[@joostlek] - [#159852]）
+- 为 nzbget 添加 integration_type service（[@joostlek] - [#159850]）
+- 为 nina 添加 integration_type service（[@joostlek] - [#159842]）
+- 为 obihai 添加 integration_type device（[@joostlek] - [#159851]）
+- 将 gios 升级至 7.0.0 版本（[@bieniu] - [#159832]）
+- 将 accuweather 升级至 5.0.0 版本（[@bieniu] - [#159831]）
+- 为 netgear_lte 添加 integration_type device（[@joostlek] - [#159817]）
+- 为 nibe_heatpump 添加 integration_type device（[@joostlek] - [#159839]）
+- 为 openweathermap 添加 integration_type service（[@joostlek] - [#159861]）
+- 为 ourgroceries 添加 integration_type service（[@joostlek] - [#159864]）
+- 为 opower 添加 integration_type service（[@joostlek] - [#159862]）
+- 为 owntracks 添加 integration_type service（[@joostlek] - [#159865]）
+- 为 osoenergy 添加 integration_type hub（[@joostlek] - [#159863]）
+- 为 opentherm_gw 添加 integration_type device（[@joostlek] - [#159860]）
+- 为 Sonos unjoin 超时错误添加翻译字符串（[@PeteRager] - [#159834]）
+- 为 philips_js 添加 integration_type device（[@joostlek] - [#159874]）
+- 为 picnic 添加 integration_type service（[@joostlek] - [#159876]）
+- 为 pi_hole 添加 integration_type device（[@joostlek] - [#159875]）
+- 为 pglab 添加 integration_type hub（[@joostlek] - [#159873]）
+- 为 peco 添加 integration_type service（[@joostlek] - [#159871]）
+- 为 panasonic_viera 添加 integration_type device（[@joostlek] - [#159870]）
+- 为 p1_monitor 添加 integration_type device（[@joostlek] - [#159869]）
+- 为 plaato 添加 integration_type hub（[@joostlek] - [#159877]）
+- 为 plex 添加 integration_type service（[@joostlek] - [#159878]）
+- 为 point 添加 integration_type hub（[@joostlek] - [#159879]）
+- 为 powerfox 添加 integration_type hub（[@joostlek] - [#159882]）
+- 为 powerwall 添加 integration_type device（[@joostlek] - [#159883]）
+- 为 private_ble_device 添加 integration_type device（[@joostlek] - [#159884]）
+- 为 progettihwsw 添加 integration_type device（[@joostlek] - [#159886]）
+- 为 prosegur 添加 integration_type hub（[@joostlek] - [#159889]）
+- 为 pterodactyl 添加 integration_type service（[@joostlek] - [#159893]）
+- 为 pure_energie 添加 integration_type service（[@joostlek] - [#159894]）
+- 为 purpleair 添加 integration_type service（[@joostlek] - [#159895]）
+- 为 pushbullet 添加 integration_type service（[@joostlek] - [#159896]）
+- 为 pvpc_hourly_pricing 添加 integration_type service（[@joostlek] - [#159898]）
+- 为 pushover 添加 integration_type service（[@joostlek] - [#159897]）
+- 为 qingping 添加 integration_type device（[@joostlek] - [#159899]）
+- 为 prusalink 添加 integration_type device（[@joostlek] - [#159891]）
+- 修复 CI：测试触发器测试的不稳定性（[@zweckj] - [#159885]）
+- 将 pyportainer 升级至 1.0.16（[@erwindouna] - [#159904]）
+- 更新 Microsoft TTS 支持的语言列表（[@mib1185] - [#159830]）
+- 将 aiohomeconnect 升级至 0.26.0 版本（[@Diegorro98] - [#159801]）
+- 修复仅时间戳刻度变化时的 Thread 数据集更新逻辑（[@MartB] - [#159769]）
+- 修复 ElevenLabs STT 自动检测语言（[@arminghofrani] - [#159804]）
+- ollama 集成：不要丢弃所有假值（[@korylprince] - [#159735]）
+- 将 knx-frontend 更新至 2025.12.28.215221（[@farmio] - [#159909]）
+- 将 voluptuous-openapi 升级至 0.2.0（[@Amolith] - [#159825]）
+- 修复缺失的 vesync 风扇字符串，映射模式（[@cdnninja] - [#158956]）
+- 将 ZHA 升级至 0.0.82（[@TheJulianJES] - [#159922]）
+- 在 Control4 集成中显式传递 config_entry（[@davidrecordon] - [#159920]）
+- 将 pyOverkiz 升级至 1.19.3（[@iMicknl] - [#159917]）
+- 将 aioesphomeapi 升级至 43.9.0（[@bdraco] - [#159924]）
+- 将 Adax-local 升级至 0.3.0（[@Danielhiversen] - [#159887]）
+- 为支持的 homewizard 设备添加与能源功率仪表盘兼容的发电功率传感器（[@jbouwh] - [#159500]）
+- 将 pure_energie 的 integration_type 更改为 device（[@zweckj] - [#159928]）
+- 简化 hassfest docker 中实体组件的依赖（[@arturpragacz] - [#159914]）
+- 修复 smhi 中的实体 ID 格式（[@arturpragacz] - [#159662]）
+- 为 Airobot 集成添加重新配置流程（[@mettolen] - [#159810]）
+- 将 pyportainer 升级至 1.0.17（[@erwindouna] - [#159931]）
+- 在 hassfest docker 中移除 stdlib-list 依赖（[@arturpragacz] - [#159915]）
+- Pooldose 动作异常（[@lmaertin] - [#159572]）
+- 在 ZHA 和硬件集成中用 serialx 替换 pyserial-asyncio（[@puddly] - [#159375]）
+- 添加 Cookidoo 计划餐食日历（[@surfingbytes] - [#159456]）
+- 允许重新配置 open_router 子条目（[@kamaradclimber] - [#159503]）
+- 回退"禁用 blackbird 集成（#157817）"（[@epenet] - [#159369]）
+- 为 Nintendo Switch 家长控制添加时间延长传感器（[@pantherale0] - [#159227]）
+- TP-Link Omada 服务动作的代码质量修复（[@MarkGodwin] - [#159868]）
+- 支持从 UI 配置 KNX 文本实体（[@farmio] - [#159509]）
+- 在 VeSync 中使用 runtime_data（[@cdnninja] - [#159720]）
+- 修复：为 enphase_envoy 电池实体添加 state_class（[@catsmanac] - [#158103]）
+- 添加新的 Home Connect 洗衣机程序（[@Diegorro98] - [#157174]）
+- 为 Plugwise P1 实现更短的默认 update_interval（[@bouwew] - [#159626]）
+- 为 vesync 集成添加质量等级文件（[@cdnninja] - [#156663]）
+- 为 Transmission add_torrent 服务和事件添加标签（[@andrew-codechimp] - [#159781]）
+- 将 dawidd6/action-download-artifact 从 11 升级到 12（[@dependabot] - [#159768]）
+- 在 NINA 配置流程中添加缺失的默认值（[@DeerMaximum] - [#159708]）
+- 修复 Satel 选项流程失败的问题（[@Tommatheussen] - [#159736]）
+- 将 Growatt Server 测试覆盖率提高到 97%（[@johanzander] - [#159544]）
+- 添加对 YS7914 的支持（[@matrixd2] - [#159586]）
+- Switchbot Cloud：将 switchbot api 升级至 v2.9.0（[@XiaoLing-git] - [#159672]）
+- Switchbot Cloud：修复异常高的功耗（[@XiaoLing-git] - [#157156]）
+- kostal_plenticore：添加 DcCheck 状态（[@ColinFinck] - [#159679]）
+- Azure Data Explorer 集成的小修复（[@tomer-w] - [#159677]）
+- 将 Weheat 升级至 2025.12.24（[@jesperraemaekers] - [#159676]）
+- 将 `aiotractive` 升级至 0.7.0 版本（[@bieniu] - [#159939]）
+- 改进 WLED 中的测试（[@mik-laj] - [#157799]）
+- 将 sunricher_dali 集成升级到 silver 质量等级（[@niracler] - [#159576]）
+- 添加 fish_audio 集成（[@noambav] - [#152000]）
+- 将 TP-Link Omada 更新协调器移入 coordinator 模块（[@MarkGodwin] - [#159943]）
+- 在 Teslemetry 中用 OAuth2 替换访问令牌认证（[@Bre77] - [#158905]）
+- 在 Duck DNS 中将动作移至模块并提高测试覆盖率（[@tr4nt0r] - [#158079]）
+- 为未轮询的 velux 实体报告不可用（[@wollew] - [#159523]）
+- 重构 Actron Air 空调和开关实体，使其继承自新的基础实体类（[@kclif9] - [#159540]）
+- 将前端更新至 20251229.0（[@frenck] - [#159945]）
+- 添加对通过 Comelit Serial bridge 连接的 Comelit Vedo 系统的支持（[@chemelli74] - [#156301]）
+- 添加设置热水时间表的服务（[@liudger] - [#156112]）
+- 修复 Backblaze B2 备份上传时的超时问题（[@ElCruncharino] - [#158272]）
+- 将区域和楼层指标发布到 Prometheus（[@edu-tsen] - [#159322]）
+- 通过在 Growatt 测试中冻结时间来修复 CI（[@joostlek] - [#159946]）
+- 当设备未连接时延迟创建部分 Omada 设备实体（[@MarkGodwin] - [#156665]）
+- 处理 Satel Integra 配置流程测试的审阅意见（[@Tommatheussen] - [#159951]）
+- 添加 OpenRGB 配置文件 select 实体（[@felipecrs] - [#154732]）
+- 为 wsdot 添加配置流程（[@ucodery] - [#149208]）
+- 在 bluesound 中将动作移至 async_setup（[@LouisChrist] - [#159809]）
+- 为 SmartThings 添加抽油烟机风扇速度 select 实体（[@joostlek] - [#157841]）
+- 在 met 中添加异常翻译（[@mik-laj] - [#155765]）
+- 为 netgear 添加 integration_type device（[@joostlek] - [#159816]）
+- 为 nuheat 添加 integration_type service（[@joostlek] - [#159845]）
+- 为 permobil 添加 integration_type hub（[@joostlek] - [#159872]）
+- 为 pooldose 添加 integration_type hub（[@joostlek] - [#159880]）
+- 为 poolsense 添加 integration_type hub（[@joostlek] - [#159881]）
+- 为 ps4 添加 integration_type device（[@joostlek] - [#159892]）
+- 在 Switchbot cloud 中注入会话（[@joostlek] - [#159942]）
+- 将 xiaomi-ble 升级至 1.4.1（[@Ernst79] - [#159954]）
+- 修复 KNX 翻译引用（[@farmio] - [#159959]）
+- 将 aioesphomeapi 升级至 43.9.1（[@bdraco] - [#159960]）
+- Feedreader 的小清理（[@joostlek] - [#159962]）
+- 将 Python-Roborock 升级至 4.1.0（[@Lash-L] - [#159963]）
+- Portainer 修复已停止容器的统计信息（[@erwindouna] - [#159964]）
+- 将 knx-frontend 更新至 2025.12.30.151231（[@farmio] - [#159999]）
+- 将 eternalegypt 升级至 0.0.18（[@amelchio] - [#160006]）
+- 将 netgear_lte 的 async_setup_services 移至 async_setup（[@amelchio] - [#160007]）
+- 修复 netgear_lte 的卸载（[@amelchio] - [#160008]）
+- 将 portainer 升级至 1.0.19（[@erwindouna] - [#160014]）
+- 在 Xbox 媒体解析器中将图片 URL 转换为 https（[@tr4nt0r] - [#160015]）
+- 将 aioamazondevices 升级至 11.0.2（[@chemelli74] - [#160016]）
+- 为 Hydrawise 传感器使用 WATER device_class（[@dknowles2] - [#160018]）
+- 获取 Roborock 设备时不优先使用缓存（[@Lash-L] - [#160022]）
+- 修复 Hikvision 调用 async_write_ha_state 时的线程安全问题（[@ptarjan] - [#160027]）
+- 在 Google Cloud 中过滤掉没有语言代码的重复语音（[@tronikos] - [#160046]）
+- 将 Tibber 迁移到 OAuth（[@Danielhiversen] - [#156690]）
+- 在 Teslemetry 中处理注册到 VPP 时的导出选项（[@Bre77] - [#157665]）
+- 为 Tractive 集成添加对 health_overview API 端点的支持（[@BenWolstencroft] - [#157960]）
+- 修复 Tesla 更新将计划中的更新显示为正在安装的问题（[@ptarjan] - [#158681]）
+- Velbus 异常翻译（[@cereal2nd] - [#159627]）
+- 为 set_hot_water_schedule 服务添加模式验证（[@liudger] - [#159990]）
+- 为 vesync 字符串添加描述（[@cdnninja] - [#160003]）
+- 改进 Sonos 等待 unjoin 的超时处理（[@PeteRager] - [#160011]）
+- 更新 voluptuous 和 voluptuous-openapi（[@cibernox] - [#160073]）
+- 将 total_connect_client 升级至 2025.12.2（[@austinmroczek] - [#160075]）
+- 将 velbusaio 升级至 2026.1.0（[@cereal2nd] - [#160087]）
+- 将 intents 升级至 2026.1.1（[@synesthesiam] - [#160099]）
+- 修复 reolink 亮度缩放（[@jbouwh] - [#160106]）
+- 将 velbusaio 升级至 2026.1.1（[@cereal2nd] - [#160116]）
+- 将 pyairobotrest 升级至 0.2.0（[@mettolen] - [#160125]）
+- 将 pyvlx 版本升级至 0.2.27（[@wollew] - [#160139]）
+- 将 python-roborock 升级至 4.2.0（[@tubededentifrice] - [#160184]）
+- 从 fish_audio 中移除推荐链接（[@zweckj] - [#160193]）
+- 确保 Brotli >= 1.2.0（[@bdraco] - [#160229]）
+- 在 shopping_list 动作处理程序中等待写入完成（[@emontnemery] - [#157420]）
+- 将 aiohttp 升级至 3.13.3（[@bdraco] - [#160206]）
+- Switchbot Cloud：修复 Robot Vacuum Cleaner S20 有两个 device_model 名称的问题（[@XiaoLing-git] - [#160230]）
+- 将 aiowebdav2 升级至 0.5.0（[@jpbede] - [#160233]）
+- 修复 Tuya 灯光颜色数据包装器（[@epenet] - [#160280]）
+- 在注册 cloudhook URL 之前添加连接检查（[@ludeeus] - [#160284]）
+- 修复加湿器触发器开启时的图标（[@bramkragten] - [#160297]）
+- 修复 Ecowitt 雨量计数传感器的状态类别（[@upsuper] - [#158204]）
+- 将 Resideo X2S 智能恒温器添加到 Matter 仅风扇模式列表（[@frederic] - [#160260]）
+- 修复 Tibber 传感器的单位（[@Danielhiversen] - [#160319]）
+- 要求 hue ble 的 service_uuid 和 service_data_uuid 匹配（[@bdraco] - [#160321]）
+- 将 pyTibber 升级至 0.34.0（[@Danielhiversen] - [#160333]）
+- 修复 solaredge 缺失的状态类别（[@it-rec] - [#160336]）
+- 将 opower 升级至 0.16.0（[@tronikos] - [#160348]）
+- 修复 number 或 entity choose 模式（[@bramkragten] - [#160358]）
+- 将 pybravia 升级至 0.4.1（[@Drafteed] - [#160368]）
+- 将前端更新至 20251229.1（[@bramkragten] - [#160372]）
+- 修复 Ring 集成对无订阅账户的日志刷屏问题（[@ptarjan] - [#158012]）
+- 将 ZHA 升级至 0.0.83（[@TheJulianJES] - [#160342]）
+- 修复 Israel Rail 传感器在没有可用班次时的 IndexError（[@fghpdf] - [#160351]）
+- 修复 Telegram 中的模式验证错误（[@hanwg] - [#160367]）
+- 在 Bravia TV 中添加 SSL 支持（[@Drafteed] - [#160373]）
+- 将 pyTibber 升级至 0.34.1（[@Danielhiversen] - [#160380]）
+- 将 solarlog_cli 升级至 0.7.0（[@dontinelli] - [#160382]）
+- 将 uiprotect 升级至 8.0.0（[@RaHehl] - [#160384]）
+- 将 intents 升级至 2026.1.6（[@synesthesiam] - [#160389]）
+- 提高 roborock 测试的准确性和健壮性（[@allenporter] - [#160021]）
+- 使用快照更新 roborock 二进制传感器测试（[@allenporter] - [#159981]）
+- 移除 Roborock 的 q7 总清洁时间（[@Lash-L] - [#160399]）
+- 将 python-roborock 升级至 4.2.1（[@Lash-L] - [#160398]）
+- 约束 aiomqtt>=2.5.0 以修复阻塞调用（[@edenhaus] - [#160410]）
+- 修复 climate.hvac_mode_changed 触发器中的 hvac_mode 验证（[@piitaya] - [#160364]）
+- 在自动化关系提取中支持目标触发器（[@abmantis] - [#160369]）
+- 让 Watts 依赖于云集成（[@joostlek] - [#160424]）
+- 将 deebot-client 升级至 17.0.1（[@edenhaus] - [#160428]）
+- 将前端更新至 20260107.0（[@bramkragten] - [#160434]）
+## Release 2026.1.1 - 1月12日
 
-- Add translation of exceptions in met ([@mik-laj] - [#155765])
-- Add integration_type device to netgear ([@joostlek] - [#159816])
-- Add integration_type service to nuheat ([@joostlek] - [#159845])
-- Add integration_type hub to permobil ([@joostlek] - [#159872])
-- Add integration_type hub to pooldose ([@joostlek] - [#159880])
-- Add integration_type hub to poolsense ([@joostlek] - [#159881])
-- Add integration_type device to ps4 ([@joostlek] - [#159892])
-- Inject session in Switchbot cloud ([@joostlek] - [#159942])
-- bump xiaomi-ble to 1.4.1 ([@Ernst79] - [#159954])
-- Fix KNX translation references ([@farmio] - [#159959])
-- Bump aioesphomeapi to 43.9.1 ([@bdraco] - [#159960])
-- Small cleanup in Feedreader ([@joostlek] - [#159962])
-- Bump Python-Roborock to 4.1.0 ([@Lash-L] - [#159963])
-- Portainer fix stopped container for stats ([@erwindouna] - [#159964])
-- Update knx-frontend to 2025.12.30.151231 ([@farmio] - [#159999])
-- Bump eternalegypt to 0.0.18 ([@amelchio] - [#160006])
-- Move async_setup_services to async_setup for netgear_lte ([@amelchio] - [#160007])
-- Fix netgear_lte unloading ([@amelchio] - [#160008])
-- Bump portainer 1.0.19 ([@erwindouna] - [#160014])
-- Convert store image URLs to https in Xbox media resolver ([@tr4nt0r] - [#160015])
-- Bump aioamazondevices to 11.0.2 ([@chemelli74] - [#160016])
-- Use WATER device_class for Hydrawise sensors ([@dknowles2] - [#160018])
-- Don't prefer cache for Roborock device fetching ([@Lash-L] - [#160022])
-- Fix Hikvision thread safety issue when calling async_write_ha_state ([@ptarjan] - [#160027])
-- Filter out duplicate voices without language code in Google Cloud ([@tronikos] - [#160046])
-- Move Tibber to OAuth ([@Danielhiversen] - [#156690])
-- Handle export options when enrolled to VPP in Teslemetry ([@Bre77] - [#157665])
-- Add support for health_overview API endpoint to Tractive integration ([@BenWolstencroft] - [#157960])
-- Fix Tesla update showing scheduled updates as installing ([@ptarjan] - [#158681])
-- Velbus Exception translations ([@cereal2nd] - [#159627])
-- Add schema validation for set_hot_water_schedule service ([@liudger] - [#159990])
-- add description to string vesync ([@cdnninja] - [#160003])
-- Improve Sonos wait to unjoin timeout ([@PeteRager] - [#160011])
-- Update voluptuous and voluptuous-openapi ([@cibernox] - [#160073])
-- Bump total_connect_client to 2025.12.2 ([@austinmroczek] - [#160075])
-- Bump velbusaio to 2026.1.0 ([@cereal2nd] - [#160087])
-- Bump intents to 2026.1.1 ([@synesthesiam] - [#160099])
-- Fix reolink brightness scaling ([@jbouwh] - [#160106])
-- Bump velbusaio to 2026.1.1 ([@cereal2nd] - [#160116])
-- Bump pyairobotrest to 0.2.0 ([@mettolen] - [#160125])
-- bump pyvlx version to 0.2.27 ([@wollew] - [#160139])
-- Bump python-roborock to 4.2.0 ([@tubededentifrice] - [#160184])
-- Remove referral link from fish_audio ([@zweckj] - [#160193])
-- Ensure Brotli >= 1.2.0 ([@bdraco] - [#160229])
-- Await writes in shopping_list action handlers ([@emontnemery] - [#157420])
-- Bump aiohttp 3.13.3 ([@bdraco] - [#160206])
-- Switchbot Cloud: Fixed Robot Vacuum Cleaner S20 had two device_model name ([@XiaoLing-git] - [#160230])
-- Bump aiowebdav2 to 0.5.0 ([@jpbede] - [#160233])
-- Fix Tuya light color data wrapper ([@epenet] - [#160280])
-- Add connection check before registering cloudhook URL ([@ludeeus] - [#160284])
-- Fix humidifier trigger turned on icon ([@bramkragten] - [#160297])
-- Fix rain count sensors' state class of Ecowitt ([@upsuper] - [#158204])
-- Add Resideo X2S Smart Thermostat to Matter fan-only mode list ([@frederic] - [#160260])
-- Fix unit for Tibber sensor ([@Danielhiversen] - [#160319])
-- Require service_uuid and service_data_uuid to match hue ble ([@bdraco] - [#160321])
-- Bump pyTibber to 0.34.0 ([@Danielhiversen] - [#160333])
-- Fix missing state class to solaredge ([@it-rec] - [#160336])
-- Bump opower to 0.16.0 ([@tronikos] - [#160348])
-- Fix number or entity choose schema ([@bramkragten] - [#160358])
-- Bump pybravia to 0.4.1 ([@Drafteed] - [#160368])
-- Update frontend to 20251229.1 ([@bramkragten] - [#160372])
-- Fix Ring integration log flooding for accounts without subscription ([@ptarjan] - [#158012])
-- Bump ZHA to 0.0.83 ([@TheJulianJES] - [#160342])
-- Fix IndexError in Israel Rail sensor when no departures available ([@fghpdf] - [#160351])
-- Fix schema validation error in Telegram ([@hanwg] - [#160367])
-- Add SSL support in Bravia TV ([@Drafteed] - [#160373])
-- Bump pyTibber to 0.34.1 ([@Danielhiversen] - [#160380])
-- Bump solarlog_cli to 0.7.0 ([@dontinelli] - [#160382])
-- Bump uiprotect to 8.0.0 ([@RaHehl] - [#160384])
-- Bump intents to 2026.1.6 ([@synesthesiam] - [#160389])
-- Improve roborock test accuracy/robustness ([@allenporter] - [#160021])
-- Update roborock binary sensor tests with snapshots ([@allenporter] - [#159981])
-- Remove q7 total cleaning time for Roborock ([@Lash-L] - [#160399])
-- Bump python-roborock to 4.2.1 ([@Lash-L] - [#160398])
-- Constraint aiomqtt>=2.5.0 to fix blocking call ([@edenhaus] - [#160410])
-- Fix hvac_mode validation in climate.hvac_mode_changed trigger ([@piitaya] - [#160364])
-- Support target triggers in automation relation extraction ([@abmantis] - [#160369])
-- Make Watts depend on the cloud integration ([@joostlek] - [#160424])
-- Bump deebot-client to 17.0.1 ([@edenhaus] - [#160428])
-- Update frontend to 20260107.0 ([@bramkragten] - [#160434])
-- Update fitbit to use new asyncio client library for device list ([@allenporter] - [#157308])
-- Bump docker/setup-buildx-action from 3.5.0 to 3.11.1 ([@dependabot] - [#157396])
-- Bump docker/metadata-action from 5.5.1 to 5.9.0 ([@dependabot] - [#157395])
-- Pooldose bump api 0.8.0 (new) ([@lmaertin] - [#157381])
-- Adjust type hints in sensor group ([@emontnemery] - [#157373])
-- Install requirements_test_all in dev ([@balloob] - [#157392])
-- Add tests to Transmission ([@andrew-codechimp] - [#157355])
-- Add anthropic model to the device info ([@Shulyaka] - [#157413])
-- Add tests for the switch platform to the AdGuard Home integration ([@mib1185] - [#157105])
-- Update Shelly coordinator coverage to 100% ([@thecode] - [#157380])
-- Reduce Devcontainer docker layers ([@edenhaus] - [#157412])
-- Use "medium" instead of "med" for the medium fan mode in Coolmaster ([@tan-lawrence] - [#157253])
-- Modernize template binary sensor ([@Petro31] - [#157279])
-- Add media content id attribute to Bang & Olufsen ([@mj23000] - [#156597])
-- Add parallel_updates to SFR Box ([@epenet] - [#157426])
-- Use same cosign version in build workflow ([@edenhaus] - [#157365])
-- Add device info and parallel_updates to Transmission ([@andrew-codechimp] - [#157423])
-- Raise UpdateFailed if API returns None in sfr_box ([@epenet] - [#157434])
-- Add initial IQS to sfr_box ([@epenet] - [#155419])
-- Add icons to transmission entities ([@andrew-codechimp] - [#157436])
-- Mark config-flow as done in SFR Box IQS ([@epenet] - [#157439])
-- Fix cancel propagation in update coordinator and config entry ([@elupus] - [#153504])
-- Add support for gallons per day as a unit of volume flow rate ([@StaleLoafOfBread] - [#157394])
-- Add coverage to Shelly utils ([@thecode] - [#157455])
-- Improve Nest error message wording in test before setup ([@allenporter] - [#157465])
-- Move device_info to attribute in vesync ([@cdnninja] - [#157462])
-- Bump actions/ai-inference from 2.0.2 to 2.0.3 ([@dependabot] - [#157466])
-- Bump docker/metadata-action from 5.9.0 to 5.10.0 ([@dependabot] - [#157467])
-- Bump home-assistant/builder from 2025.09.0 to 2025.11.0 ([@dependabot] - [#157468])
-- Update pystiebeleltron to 0.2.5 ([@ThyMYthOS] - [#157450])
-- Improve tests in SFR Box ([@epenet] - [#157444])
-- Update Shelly utils coverage to 100% ([@thecode] - [#157478])
-- Use snapshot_platform helper in SFR Box tests ([@epenet] - [#157481])
-- Add logbook support for args same as params for zha ([@elupus] - [#154997])
-- Improve diagnostics tests in SFR Box API ([@epenet] - [#157483])
-- Mark config-flow-test-coverage as done in SFR Box IQS ([@epenet] - [#157485])
-- Update bootstrap.py for grammar in slow startup error log ([@steaura] - [#157458])
-- Refactor Shelly RPC event platform to use base class ([@thecode] - [#157499])
-- Bump anthropic to 0.75.0 ([@Shulyaka] - [#157491])
-- Refactor Shelly setup to use async_setup_entry_block for block entities ([@thecode] - [#157517])
-- Add PARALLEL_UPDATES to UniFi Protect platforms ([@RaHehl] - [#157504])
-- Fix UFPConfigEntry type consistency in unifiprotect ([@RaHehl] - [#157548])
-- Rename Shelly SENSORS to BLOCK_SENSORS to match naming in other platforms ([@thecode] - [#157553])
-- Add missing translations for UniFi Protect integration ([@RaHehl] - [#157570])
-- Add Matter fixture for Eufy vacuum Omni E28 ([@lboue] - [#157590])
-- pooldose bump to api 0.8.1 ([@lmaertin] - [#157591])
-- Revert "Force httpx client to use IPv4 for waze_travel_time" ([@eifinger] - [#157596])
-- Finish removal of sensor.sun_solar_rising ([@karwosts] - [#157606])
-- Bump actions/ai-inference from 2.0.3 to 2.0.4 ([@dependabot] - [#157608])
-- Use public API for UniFi Protect light brightness control ([@RaHehl] - [#157550])
-- Refactor Shelly number platform to use upstream set_thermostat_state ([@thecode] - [#157527])
-- Fix UniFi Protect G6 Instant speaker volume control ([@RaHehl] - [#157549])
-- Pooldose: Add sensors for water meter ([@lmaertin] - [#157382])
-- Add reauth flow to Airobot integration ([@mettolen] - [#157501])
-- Add sensor entities to Saunum integration ([@mettolen] - [#157342])
-- Add integration fressnapf_tracker ([@eifinger] - [#157480])
-- Rename Tuya method ([@epenet] - [#157640])
-- Adjust Tuya wrapper to return a command list ([@epenet] - [#157622])
-- Use read_wrapper entity helper in Tuya ([@epenet] - [#157632])
-- Allow multiline post in Mastodon ([@andrew-codechimp] - [#157647])
-- Improve typing of floor registry events ([@emontnemery] - [#157624])
-- Fix a bad script error message ([@karwosts] - [#157654])
-- Bump aioesphomeapi to 42.10.0 ([@jesserockz] - [#157678])
-- Bump home-assistant/wheels from 2025.11.0 to 2025.12.0 ([@dependabot] - [#157699])
-- Add read support for MQTT config entry version to 2.1 ([@jbouwh] - [#157623])
-- Revert integration type in Tessie ([@Bre77] - [#157713])
-- Bump aiohomeconnect to version 0.24.0 ([@Diegorro98] - [#157670])
-- Bump github/codeql-action from 4.31.5 to 4.31.6 ([@dependabot] - [#157700])
-- Use _async_send_commands in Tuya light ([@epenet] - [#157703])
-- Use _async_send_commands in Tuya vacuum ([@epenet] - [#157704])
-- Use _async_send_commands in Tuya base entity ([@epenet] - [#157716])
-- Create more sensors for Nederlandse Spoorwegen ([@heindrichpaul] - [#154466])
-- Cleanup SFR Box sensors ([@epenet] - [#157708])
-- Add Netatmo outdoor camera test ([@farkasdi] - [#156740])
-- Add sensor platform to fressnapf_tracker ([@eifinger] - [#157658])
-- Add reconfigure flow to SFR Box ([@epenet] - [#157711])
-- Add boot and energy sensor to MyStrom Switch ([@juame] - [#155132])
-- Bump SFR box IQS to silver ([@epenet] - [#157754])
-- Add mac address to SFR Box device registry entries ([@epenet] - [#157752])
-- Remove explicit templating of velbus service data ([@emontnemery] - [#157749])
-- Migrate Tuya climate (swing) to use wrapper class ([@epenet] - [#157646])
-- Add exception translation to SFR box ([@epenet] - [#157756])
-- Add SmartThings walloven fixtures ([@joostlek] - [#157748])
-- Add config flow for Vivotek integration ([@HarlemSquirrel] - [#154801])
-- add platform binary_sensor to fressnapf_tracker ([@eifinger] - [#157753])
-- Add fixture for hood to SmartThings ([@joostlek] - [#157770])
-- Add snapshot test to Vivotek ([@joostlek] - [#157767])
-- Add health concern entities to SmartThings ([@joostlek] - [#157773])
-- use sentence casing in binary_sensor for fressnapf_tracker ([@eifinger] - [#157772])
-- Add hood filter usage entity to SmartThings ([@joostlek] - [#157775])
-- Add bronze quality scale to Growatt Server integration ([@johanzander] - [#154649])
-- Bump habluetooth to 5.8.0 ([@bdraco] - [#157771])
-- Pooldose: add number platform ([@lmaertin] - [#157787])
-- Allow to configure KNX time, date & datetime entities via UI ([@Abestanis] - [#157603])
-- Remove extra logging in Growatt ([@johanzander] - [#157788])
-- Add quality scale for WLED ([@mik-laj] - [#155482])
-- La Marzocco add Bluetooth offline mode ([@zweckj] - [#157011])
-- Update SFR Box unit of measurement ([@epenet] - [#157813])
-- Add levoit virtual integration ([@timmo001] - [#157618])
-- Bump actions/stale from 10.1.0 to 10.1.1 ([@dependabot] - [#157807])
-- Bump actions/checkout from 6.0.0 to 6.0.1 ([@dependabot] - [#157806])
-- Simplify availability property in WLED ([@mik-laj] - [#157800])
-- Add support for new ElevenLabs model Scribe v2 ([@IAmStiven] - [#156961])
-- Update xknx to 3.12.0 ([@farmio] - [#157835])
-- Bump aioonkyo to 0.4.0 ([@arturpragacz] - [#157838])
-- Add integration type to wake_on_lan ([@arturpragacz] - [#157726])
-- Remove template config entry from source device ([@emontnemery] - [#157814])
-- Add cooktop fixture to SmartThings ([@joostlek] - [#157842])
-- Bump bleak to 2.0.0 ([@bdraco] - [#157766])
-- remove deep_sleep binary_sensor from fressnapf_tracker ([@eifinger] - [#157857])
-- Add Matter DoorPositionSensor open/closed count sensors ([@lboue] - [#155809])
-- Reduce naming verbosity in Bang & Olufsen ([@mj23000] - [#157825])
-- bump fressnapftracker to 0.2.0 ([@eifinger] - [#157868])
-- Add button to reset hood filter to SmartThings ([@joostlek] - [#157847])
-- Consistently use "Labs" as name in `kitchen_sink` ([@NoRi2909] - [#157875])
-- Add VeSync type hints and returns ([@cdnninja] - [#157900])
-- Add HomeLink integration ([@ryanjones-gentex] - [#136460])
-- add light platform to fressnapf_tracker ([@eifinger] - [#157865])
-- Correct websocket commands test name ([@abmantis] - [#157870])
-- Remove deprecation warning of step_id in ConfigFlow class ([@milanhin] - [#157925])
-- Remove Intellicode extension from devcontainer ([@felipecrs] - [#157894])
-- Move Tuya type information classes to separate module ([@epenet] - [#157958])
-- Extract WebRTC integration ([@balloob] - [#157648])
-- Move translatable URL out of strings.json for ntfy integration ([@hembhagat99] - [#155859])
-- add switch platform to fressnapf_tracker ([@eifinger] - [#157971])
-- Cache flattened service descriptions in websocket api ([@abmantis] - [#157510])
-- Remove uneeded async_setup_component from trigger/condition tests ([@abmantis] - [#157873])
-- mark quality_scale rules done for fressnapf_tracker ([@eifinger] - [#157990])
-- Improve dev error message for YAML platform setup missing method ([@Alsatian67] - [#155505])
-- Bump solarlog_cli to 0.6.1 ([@dontinelli] - [#157845])
-- Bump mozart_api to 5.3.1.108.0 ([@mj23000] - [#157983])
-- Replace bare Exception with specific exceptions in Growatt ([@johanzander] - [#157790])
-- Improve Tuya data validation ([@epenet] - [#157968])
-- Add HassStopMoving intent for covers and valves ([@ezra-freedman] - [#155267])
-- Set PARALLEL_UPDATES in fressnapf_tracker ([@eifinger] - [#158008])
-- Bump whirlpool-sixth-sense to 1.0.3 ([@abmantis] - [#157996])
-- Add reconfigure flow to Duck DNS ([@tr4nt0r] - [#157948])
-- Enhance migration logging for home_connect ([@jwillemsen] - [#158027])
-- Add Squeezebox binary sensors for player alarm status ([@wollew] - [#154491])
-- Add coordinator to Duck DNS integration ([@tr4nt0r] - [#158041])
-- Mark reauthentication in music assistant quality scale ([@arturpragacz] - [#158055])
-- Use multiple selector for validation in AI task ([@balloob] - [#158056])
-- Fix button event entity creation in Bang & Olufsen ([@mj23000] - [#157982])
-- Bump aiodns to 3.6.0 ([@bdraco] - [#158063])
-- Assign hass in Condition init ([@arturpragacz] - [#158062])
-- Add ai_task to core files ([@arturpragacz] - [#158058])
-- Update roborock quality scale ([@allenporter] - [#158024])
-- Make unifi LEDs EntityCategory.CONFIG ([@agoode] - [#158088])
-- Add sensor entities to Airobot integration ([@mettolen] - [#157938])
-- Add packet loss sensor to Ping integration ([@mib1185] - [#158081])
-- add entity_picture to fressnapf_tracker ([@eifinger] - [#158099])
-- Add response support to esphome custom actions ([@jesserockz] - [#157393])
-- Implement reconfiguration flow for UniFi Protect integration ([@RaHehl] - [#157532])
-- Fix shelly RuntimeWarnings in tests ([@cdce8p] - [#158101])
-- Add support for LockStatus.JAMMED to yalexs_ble ([@philbert] - [#157551])
-- Bump aioshelly to 13.23.0 ([@bdraco] - [#158183])
-- Use "Output" for Shelly RPC switch sub-device names ([@bdraco] - [#158139])
-- Update aioairzone to v1.0.3 ([@Noltari] - [#158181])
-- Use SectionConfig in Google Air Quality ([@Thomas55555] - [#158188])
-- UnifiProtect: Create NVR device before loading platforms to fix via_device references ([@RaHehl] - [#158191])
-- Keep persistent BLE connection during Shelly WiFi provisioning ([@bdraco] - [#158145])
-- Make Tuya find_dpcode a class method ([@epenet] - [#158028])
-- Add Roborock attach/detach mop status translations ([@taltenbach] - [#158184])
-- Update energyzero to v4.0.1 ([@klaasnicolaas] - [#158211])
-- Bump github/codeql-action from 4.31.6 to 4.31.7 ([@dependabot] - [#158218])
-- Update aioairzone to v1.0.4 ([@Noltari] - [#158208])
-- Update powerfox to v2.0.0 ([@klaasnicolaas] - [#158223])
-- Bump pyanglianwater to 3.0.0 ([@pantherale0] - [#158121])
-- Add query params handling for requests in Supervisor API ([@MindFreeze] - [#157832])
-- Update Python to 3.13.11 and 3.14.2 in CI ([@cdce8p] - [#158238])
-- Validate action translation placeholders ([@epenet] - [#158225])
-- Remove stale fixture in Google Air Quality ([@Thomas55555] - [#158235])
-- Move Entur constants to separate module ([@SanderBlom] - [#158256])
-- Add eGauge integration ([@neggert] - [#155279])
-- Query state after turn on in Onkyo ([@arturpragacz] - [#158093])
-- Jewish Calendar coordinator ([@tsvi] - [#152434])
-- Replace microVAD with Silero VAD (ggml) ([@synesthesiam] - [#158282])
-- Bump heatmiserV3 to 2.0.4 ([@epenet] - [#158304])
-- Bump doorbirdpy to v3.0.11 ([@silamon] - [#151178])
-- Add diagnostics to Airobot integration ([@mettolen] - [#158247])
-- Do not unregister google_mail services ([@epenet] - [#158431])
-- Sort weather platform keys ([@Petro31] - [#158106])
-- Bump python-bsblan to v3.1.3 ([@liudger] - [#157626])
-- Remove timeout parameter for Telegram bot actions ([@hanwg] - [#155198])
-- Move color_extractor services to separate module ([@epenet] - [#158341])
-- Fix Tuya BitmapTypeInformation parsing ([@epenet] - [#158474])
-- Bump openai to 2.9.0 ([@Shulyaka] - [#158476])
-- Bump pysilero-vad to 3.0.1 ([@synesthesiam] - [#158486])
-- Bump kaleidescape requirement version to v1.0.2 ([@SteveEasley] - [#158068])
-- Add model_id to NVR device info in UniFi Protect ([@RaHehl] - [#158481])
-- Fix flaky laundrify coordinator test ([@ptarjan] - [#158460])
-- Fix typos in UniFi Protect integration ([@RaHehl] - [#158478])
-- Add AirPatrol integration ([@antondalgren] - [#149247])
-- Cleanup homelink ([@joostlek] - [#158477])
-- Fix Matter epoch timestamp sensors ([@lboue] - [#157600])
-- Bump codecov/codecov-action from 5.5.1 to 5.5.2 ([@dependabot] - [#158515])
-- Bump PyCync to 0.5.0 ([@Kinachi249] - [#158509])
-- Use process_raw_value in Tuya RawTypeInformation ([@epenet] - [#158521])
-- Add codeowner and integration_type to Entur manifest ([@SanderBlom] - [#158543])
-- Rename trigger helper state checkers ([@abmantis] - [#158537])
-- Fix flaky test_rename_entity_collision test ([@ptarjan] - [#158297])
-- Change Bang & Olufsen "stopped" state translation ([@mj23000] - [#158534])
-- Fix flaky test_calls_not_allowed by using thread-safe event signaling ([@ptarjan] - [#158504])
-- Fix flaky playstation_network test_image_platform test ([@ptarjan] - [#158296])
-- Remove uneeded check in whirlpool oven temperature sensors ([@abmantis] - [#157997])
-- Fix flaky test_stream_source timeout in generic camera tests ([@ptarjan] - [#158506])
-- Add counter for KNX DataSecure undecodable telegrams ([@farmio] - [#157844])
-- Split action and state wrapper in Tuya alarm control panel ([@epenet] - [#158532])
-- Cleanup homelink config flow ([@joostlek] - [#158479])
-- Use process_raw_value in Tuya JsonTypeInformation ([@epenet] - [#158517])
-- Bump Plugwise to v1.11.0 ([@bouwew] - [#158067])
-- Use common `reauth_successful` string in `rituals_perfume_genie` ([@NoRi2909] - [#158684])
-- Add two common config flow strings in `energyid` ([@NoRi2909] - [#158680])
-- Bump python-smarttub to 0.0.46 ([@mdz] - [#158702])
-- Clean up Homelink tests ([@joostlek] - [#158685])
-- Remove unnecessary wrapper base method in Tuya ([@epenet] - [#158708])
-- Add support for AtlanticDomesticHotWaterProductionV2_CETHI_V4_IOComponent to Overkiz ([@Koknico] - [#157872])
-- Bump python-bsblan to 3.1.4 ([@liudger] - [#158725])
-- Add Velbus VLP file loading ([@cereal2nd] - [#154883])
-- Add turned off and turned on triggers to switch platform ([@mib1185] - [#158688])
-- Remove alarm panel test from text tests ([@abmantis] - [#158743])
-- Bump actions/cache from 4.3.0 to 5.0.0 ([@dependabot] - [#158771])
-- Add `get_kvs_value` and `set_kvs_value` actions for Shelly RPC devices ([@bieniu] - [#157349])
-- Replace Tuya remap methods with helper class ([@epenet] - [#158718])
-- Bump openai to 2.11.0 ([@Shulyaka] - [#158785])
-- Update pytest warnings filter ([@cdce8p] - [#158790])
-- Add diagnostics support for Nederlandse Spoorwegen integration ([@heindrichpaul] - [#158722])
-- Netatmo NOCamera on/off fix ([@farkasdi] - [#158741])
-- Trap for missing UUID in config_flow for Squeezebox ([@peteS-UK] - [#158721])
-- Remove incorrect bring test ([@epenet] - [#158797])
-- Add AutarcoSensorBase class for Autarco sensors ([@klaasnicolaas] - [#158691])
-- Add video source reporting to Bang & Olufsen ([@mj23000] - [#158675])
-- Move icons to icons.json for unifiprotect ([@RaHehl] - [#158800])
-- Add Matter Thermostat remote sensing status ([@lboue] - [#157650])
-- Move blue_current services to separate module ([@epenet] - [#158389])
-- Add tests for discovery to Xbox integration ([@tr4nt0r] - [#158808])
-- Cleanup deprecated typing helpers ([@epenet] - [#158806])
-- Accept URLs in WLED Host input ([@mik-laj] - [#157793])
-- Set Actron Air integration type to hub ([@joostlek] - [#158816])
-- Set Denon AVR integration type to device ([@joostlek] - [#158815])
-- Add integration_type hub to bond ([@joostlek] - [#158867])
-- Add integration_type device to bluemaestro ([@joostlek] - [#158864])
-- Add integration_type device to baf ([@joostlek] - [#158858])
-- Add integration_type device to arcam_fmj ([@joostlek] - [#158846])
-- Add integration_type hub to august ([@joostlek] - [#158851])
-- Add integration_type hub to arve ([@joostlek] - [#158848])
-- Add integration_type service to azure_data_explorer ([@joostlek] - [#158855])
-- Add integration_type service to azure_devops ([@joostlek] - [#158856])
-- Add integration_type service to azure_event_hub ([@joostlek] - [#158857])
-- Add integration_type device to balboa ([@joostlek] - [#158859])
-- Add integration_type device to blebox ([@joostlek] - [#158860])
-- Add integration_type hub to blink ([@joostlek] - [#158862])
-- Add integration_type hub to bmw_connected_drive ([@joostlek] - [#158866])
-- Add integration_type service to caldav ([@joostlek] - [#158872])
-- Add integration_type service to buienradar ([@joostlek] - [#158871])
-- Add integration_type hub to bosch_shc ([@joostlek] - [#158868])
-- Add integration_type service to brottsplatskartan ([@joostlek] - [#158869])
-- Add integration_type service to aemet ([@joostlek] - [#158827])
-- Add integration_type service to aftership ([@joostlek] - [#158828])
-- Add integration_type service to airnow ([@joostlek] - [#158830])
-- Add integration_type hub to airthings ([@joostlek] - [#158831])
-- Add integration_type device to airthings_ble ([@joostlek] - [#158832])
-- Add integration_type service to amberelectric ([@joostlek] - [#158837])
-- Add integration_type device to bluesound ([@joostlek] - [#158865])
-- Add integration_type device to airtouch4 ([@joostlek] - [#158833])
-- Add integration_type hub to airzone_cloud ([@joostlek] - [#158836])
-- blink: Remove mkmer as codeowner ([@mkmer] - [#158884])
-- Add integration_type hub to anova ([@joostlek] - [#158840])
-- Add integration_type device to anthemav ([@joostlek] - [#158841])
-- Add integration_type hub to aosmith ([@joostlek] - [#158843])
-- Add integration_type hub to aseko_pool_live ([@joostlek] - [#158849])
-- Add integration_type device to atag ([@joostlek] - [#158850])
-- Add integration_type service to aurora ([@joostlek] - [#158852])
-- Add integration_type service to aussie_broadband ([@joostlek] - [#158853])
-- Add integration_type hub to brunt ([@joostlek] - [#158870])
-- Cleanup deprecated alias in core ([@epenet] - [#158799])
-- Add integration_type service to cloudflare ([@joostlek] - [#158898])
-- Add integration_type service to coinbase ([@joostlek] - [#158899])
-- Add integration_type hub to control4 ([@joostlek] - [#158900])
-- Add integration_type hub to canary ([@joostlek] - [#158895])
-- Add integration_type device to ccm15 ([@joostlek] - [#158896])
-- Add integration_type hub to cert_expiry ([@joostlek] - [#158897])
-- Add integration_type device to advantage_air ([@joostlek] - [#158826])
-- Add integration_type device to android_ip_webcam ([@joostlek] - [#158838])
-- Add integration_type hub to airzone ([@joostlek] - [#158835])
-- Add integration_type hub to agent_dvr ([@joostlek] - [#158829])
-- Add integration_type hub to blue_current ([@joostlek] - [#158863])
-- Add integration_type hub to airtouch5 ([@joostlek] - [#158834])
-- Fix race condition in LCN climate and cover entites ([@alengwenus] - [#158894])
-- Clarify previous state in total_increasing warning message ([@ptarjan] - [#158805])
-- Show Plugwise configuration-link on gateway only ([@bouwew] - [#158094])
-- Bump tesla-fleet-api to 1.2.7 ([@Bre77] - [#158904])
-- Bump python-overseerr to 0.8.0 ([@AmGarera] - [#158924])
-- Add myself as a maintainer for Control4 ([@davidrecordon] - [#158948])
-- Update strings for Firefly III integration ([@JC5] - [#158911])
-- Add device uptime to Airobot integration ([@mettolen] - [#158516])
-- Add brew by weight controls to lamarzocco ([@zweckj] - [#158169])
-- Add integration_type hub to ecobee ([@joostlek] - [#158938])
-- Add integration_type device to doorbird ([@joostlek] - [#158931])
-- Add integration_type service to dnsip ([@joostlek] - [#158930])
-- Add integration_type device to daikin ([@joostlek] - [#158926])
-- Add integration_type service to datadog ([@joostlek] - [#158927])
-- Add integration_type service to dexcom ([@joostlek] - [#158928])
-- Add integration_type hub to drop_connect ([@joostlek] - [#158932])
-- Add integration_type device to droplet ([@joostlek] - [#158933])
-- Add integration_type device to dunehd ([@joostlek] - [#158935])
-- Add integration_type hub to duotecno ([@joostlek] - [#158936])
-- Add integration_type service to eafm ([@joostlek] - [#158937])
-- Add integration_type device to ecoforest ([@joostlek] - [#158939])
-- Add integration_type hub to econet ([@joostlek] - [#158940])
-- Add integration_type hub to ekeybionyx ([@joostlek] - [#158941])
-- Add integration_type hub to electrasmart ([@joostlek] - [#158942])
-- Bump pyfritzhome to 0.6.18 ([@mib1185] - [#158877])
-- Add integration_type service to elvia ([@joostlek] - [#159002])
-- Add integration_type service to fitbit ([@joostlek] - [#159015])
-- Add integration_type device to gardena_bluetooth ([@joostlek] - [#159029])
-- Add integration_type service to github ([@joostlek] - [#159032])
-- Add integration_type service to geocaching ([@joostlek] - [#159030])
-- Add integration_type service to garages_amsterdam ([@joostlek] - [#159028])
-- Add integration_type device to fully_kiosk ([@joostlek] - [#159027])
-- Add integration_type service to firefly_iii ([@joostlek] - [#159013])
-- Add integration_type service to environment_canada ([@joostlek] - [#159007])
-- Add integration_type service to anglian_water ([@joostlek] - [#158839])
-- Add integration_type service to glances ([@joostlek] - [#159033])
-- Add integration_type device to frontier_silicon ([@joostlek] - [#159025])
-- Add Ikea scroll wheel Matter fixture ([@lboue] - [#159037])
-- Add integration_type hub to freedompro ([@joostlek] - [#159024])
-- Add integration_type hub to fujitsu_fglair ([@joostlek] - [#159026])
-- Add 'task:' label to exception handler log messages ([@ptarjan] - [#158674])
-- Bump Tesla Fleet to 1.3.0 ([@Bre77] - [#159048])
-- Improve auth handling and test coverage for ekeybionyx ([@richardpolzer] - [#159057])
-- Update pyanglianwater requirement to version 3.1.0 ([@pantherale0] - [#159046])
-- Add IKEA ALPSTUGA air quality monitor Matter fixture ([@lboue] - [#158986])
-- Bump teslemetry-stream to 0.8.2 ([@Bre77] - [#159056])
-- Fix CI by patching correctly in ekeybionyx test ([@zweckj] - [#159070])
-- Add integration_type device to foscam ([@joostlek] - [#159021])
-- Add integration_type hub to flume ([@joostlek] - [#159020])
-- Add integration_type hub to flo ([@joostlek] - [#159019])
-- Add integration_type hub to flipr ([@joostlek] - [#159018])
-- Add integration_type service to fivem ([@joostlek] - [#159016])
-- Add integration_type service to fireservicerota ([@joostlek] - [#159014])
-- Add integration_type service to fing ([@joostlek] - [#159012])
-- Add integration_type service to faa_delays ([@joostlek] - [#159011])
-- Cleanup deprecated hassio constants and functions ([@epenet] - [#158802])
-- Add integration_type device to evil_genius_labs ([@joostlek] - [#159010])
-- Add integration_type device to escea ([@joostlek] - [#159009])
-- Add integration_type device to epson ([@joostlek] - [#159008])
-- Add integration_type device to emonitor ([@joostlek] - [#159004])
-- Add integration_type service to emoncms ([@joostlek] - [#159003])
-- Add integration_type hub to elkm1 ([@joostlek] - [#159001])
-- Bump github/codeql-action from 4.31.7 to 4.31.8 ([@dependabot] - [#159062])
-- Set default RTSP transport protocol to TCP in Generic Camera ([@ptarjan] - [#159061])
-- Bump actions/cache from 5.0.0 to 5.0.1 ([@dependabot] - [#159063])
-- Bump actions/download-artifact from 6.0.0 to 7.0.0 ([@dependabot] - [#159064])
-- Bump dessant/lock-threads from 5.0.1 to 6.0.0 ([@dependabot] - [#159065])
-- Increase http timeout in wolflink ([@kaiwinter] - [#158912])
-- Improve entity names for unifiprotect sensors ([@RaHehl] - [#158803])
-- Bump uv to 0.9.17 ([@edenhaus] - [#159044])
-- Add subentry description for Telegram bot ([@hanwg] - [#158761])
-- Revert "Pin pycares to 4.11.0" ([@edenhaus] - [#159076])
-- Add integration_type service to google_travel_time ([@joostlek] - [#159086])
-- Add integration_type service to here_travel_time ([@joostlek] - [#159092])
-- Add integration_type hub to hanna ([@joostlek] - [#159090])
-- Add integration_type service to google_photos ([@joostlek] - [#159084])
-- Add integration_type hub to growatt_server ([@joostlek] - [#159088])
-- Add integration_type service to google_tasks ([@joostlek] - [#159085])
-- Add integration_type device to govee_ble ([@joostlek] - [#159087])
-- Add integration_type device to goodwe ([@joostlek] - [#159083])
-- Bump Docker base image to 2025.12.0 ([@sairon] - [#159077])
-- Add integration_type device to harmony ([@joostlek] - [#159091])
-- Bump actions/upload-artifact from 5.0.0 to 6.0.0 ([@dependabot] - [#159066])
-- Remove deprecated yaml import from Telegram bot ([@hanwg] - [#158520])
-- Set station name as device name in GIOS ([@mik-laj] - [#155762])
-- Add common template test framework to vacuum platform ([@Petro31] - [#157846])
-- Deprecate TargetSelectorData in favor of TargetSelection ([@abmantis] - [#158734])
-- Add GPT-5.2 support ([@Shulyaka] - [#158783])
-- Add integration_type device to directv ([@joostlek] - [#158929])
-- Add integration_type service to duke_energy ([@joostlek] - [#158934])
-- Add new Mealie meal plan types to calendar and services ([@andrew-codechimp] - [#158987])
-- Add integration_type device to coolmaster ([@joostlek] - [#158925])
-- Add integration_type device to fjaraskupan ([@joostlek] - [#159017])
-- Add integration_type service to autarco ([@joostlek] - [#158854])
-- Add integration_type service to apcupsd ([@joostlek] - [#158844])
-- Make min/max/step attributes of Tuya device wrapper ([@epenet] - [#159116])
-- Make valid options an attribute of Tuya device wrapper ([@epenet] - [#159109])
-- Drop supports_action in Tuya alarm_control_panel wrapper ([@epenet] - [#159118])
-- Change Lektrico lifetime_energy sensor to float ([@RSDynamics] - [#158880])
-- Add integration_type device to enphase_envoy ([@joostlek] - [#159006])
-- Add update became available trigger ([@mib1185] - [#158984])
-- Add button pressed trigger ([@abmantis] - [#158745])
-- Add option to enable offline mode to lamarzocco ([@zweckj] - [#159094])
-- Remove the restriction that Bluetooth login to the Switchbot account is only possible in active mode ([@zerzhang] - [#157154])
-- Add support for dynamic nest devices and remove stale devices ([@allenporter] - [#159060])
-- Fix Philips TV channel logos not displaying in media browser ([@djdevil] - [#158975])
-- Add integration_type hub to hydrawise ([@joostlek] - [#159138])
-- Actron Air Integration: Add reauthentication flow ([@kclif9] - [#158246])
-- Add integration_type service to hvv_departures ([@joostlek] - [#159137])
-- Add integration_type device to huum ([@joostlek] - [#159136])
-- Add integration_type device to husqvarna_automower_ble ([@joostlek] - [#159135])
-- Add integration_type hub to hunterdouglas_powerview ([@joostlek] - [#159134])
-- Add Risco set_time service ([@FredericMa] - [#139015])
-- Add integration_type device to huawei_lte ([@joostlek] - [#159132])
-- Add integration_type hub to honeywell ([@joostlek] - [#159131])
-- Add integration_type hub to homeworks ([@joostlek] - [#159130])
-- Add integration_type hub to homematicip_cloud ([@joostlek] - [#159129])
-- Add integration_type device to hlk_sw16 ([@joostlek] - [#159128])
-- Add integration_type service to hko ([@joostlek] - [#159127])
-- Add integration_type hub to hive ([@joostlek] - [#159126])
-- Add enum options for Octoprint status sensor ([@vexofp] - [#157213])
-- Increase maximum screensaver time for Fully Kiosk ([@inventor7777] - [#159122])
-- Fix actron_air config_flow test ([@epenet] - [#159157])
-- Update compit-inext-api to 0.3.4 ([@Przemko92] - [#158821])
-- Add integration type to sun ([@arturpragacz] - [#159146])
-- Use is over == comparison for FlowResultType in flow tests ([@epenet] - [#159158])
-- Modernise condition checker in helper ([@arturpragacz] - [#159159])
-- Add integration_type hub to iaqualink ([@joostlek] - [#159168])
-- Add integration_type hub to igloohome ([@joostlek] - [#159170])
-- Add integration_type hub to icloud ([@joostlek] - [#159169])
-- Add integration_type device to ialarm ([@joostlek] - [#159166])
-- Add integration_type service to imap ([@joostlek] - [#159171])
-- Add integration_type hub to inels ([@joostlek] - [#159174])
-- Add integration_type device to inkbird ([@joostlek] - [#159175])
-- Add integration_type service to islamic_prayer_times ([@joostlek] - [#159180])
-- Add integration_type device to iotawatt ([@joostlek] - [#159178])
-- Add integration_type device to intellifire ([@joostlek] - [#159177])
-- Add integration_type hub to insteon ([@joostlek] - [#159176])
-- Add integration_type service to ista_ecotrend ([@joostlek] - [#159182])
-- Add integration_type service to israel_rail ([@joostlek] - [#159181])
-- Add integration_type hub to izone ([@joostlek] - [#159183])
-- Add integration_type device to justnimbus ([@joostlek] - [#159184])
-- Add integration_type device to kaleidescape ([@joostlek] - [#159185])
-- Add integration_type device to keenetic_ndms2 ([@joostlek] - [#159186])
-- Add integration_type device to kegtron ([@joostlek] - [#159187])
-- Add services for managing Time-of-Use (TOU) schedule for Growatt integration ([@johanzander] - [#154703])
-- Add lookup caching to get_x_for_target ([@abmantis] - [#157888])
-- Add integration_type service to imgw_pib ([@joostlek] - [#159172])
-- Bump python-matter-server dependency to version 8.1.2 ([@lboue] - [#159198])
-- Adds continuous play support to Plex integration ([@siemon-geeroms] - [#158281])
-- Bump pyinsteon to 1.6.4 ([@epenet] - [#159067])
-- Add a delay to switch statuses on Transmission ([@andrew-codechimp] - [#157493])
-- Enhance Sunricher DALI with update gateway IP from DHCP discovery ([@niracler] - [#157809])
-- Migrate Hikvision integration to config flow ([@ptarjan] - [#158279])
-- Add device_tracker home enter/leave triggers ([@abmantis] - [#158083])
-- Create Squeezebox initial Quality Scale entry ([@peteS-UK] - [#153993])
-- Migrate friends to subentries in Xbox integration ([@tr4nt0r] - [#156101])
-- Use is over == comparison for ConfigEntryState in tests ([@epenet] - [#159212])
-- Add integration_type service to ipma ([@joostlek] - [#159179])
-- Improve config flow tests to verify error recovery ([@RaHehl] - [#158484])
-- Add issue sensors to Overseerr integration ([@AmGarera] - [#158888])
-- Add missing tests for Nintendo parental controls code coverage ([@pantherale0] - [#159210])
-- Use typed HassKey for hass.data in unifiprotect ([@RaHehl] - [#158798])
-- Store unique user configurations for HomeLink integration ([@ryanjones-gentex] - [#159111])
-- Rename base trigger class and methods ([@abmantis] - [#159213])
-- Add select platform to Nintendo Switch parental controls ([@pantherale0] - [#159217])
-- Bump mill-local to 0.5.0 ([@ricmik] - [#159220])
-- Improve Nintendo Switch parental controls exception handling ([@pantherale0] - [#159199])
-- Change device class from PRESSURE to ATMOSPHERIC_PRESSURE ([@Passific] - [#159149])
-- Update py-improv-ble-client to 2.0.1 ([@yinzara] - [#159233])
-- Fix flaky camera stream teardown ([@ptarjan] - [#158507])
-- Login exception reason ([@PaulCavill] - [#159259])
-- Set quality scale in Autarco manifest ([@klaasnicolaas] - [#159263])
-- Enable duplicated log file on supervised when env var is set ([@abmantis] - [#158679])
-- Add integration_type service to meteo_france ([@joostlek] - [#159315])
-- Remove ALLOW_EXTRA from Telegram bot action schema ([@hanwg] - [#158886])
-- Improve debug logging in UniFi Protect integration ([@RaHehl] - [#159318])
-- Add integration_type service to kraken ([@joostlek] - [#159289])
-- Add integration_type service to lastfm ([@joostlek] - [#159294])
-- Add integration_type hub to lg_thinq ([@joostlek] - [#159300])
-- Add integration_type device to melnor ([@joostlek] - [#159313])
-- Add integration_type device to medcom_ble ([@joostlek] - [#159312])
-- Add integration_type hub to meater ([@joostlek] - [#159311])
-- Add integration_type service to mailgun ([@joostlek] - [#159310])
-- Add integration_type hub to lyric ([@joostlek] - [#159309])
-- Add integration_type hub to lutron ([@joostlek] - [#159307])
-- Add integration_type hub to lupusec ([@joostlek] - [#159306])
-- Add integration_type device to loqed ([@joostlek] - [#159305])
-- Add integration_type hub to livisi ([@joostlek] - [#159303])
-- Add integration_type device to lifx ([@joostlek] - [#159302])
-- Add integration_type device to lg_soundbar ([@joostlek] - [#159299])
-- Add integration_type device to led_ble ([@joostlek] - [#159298])
-- Add integration_type device to leaone ([@joostlek] - [#159297])
-- Add integration_type hub to lcn ([@joostlek] - [#159296])
-- Add integration_type hub to laundrify ([@joostlek] - [#159295])
-- Add integration_type device to landisgyr_heat_meter ([@joostlek] - [#159293])
-- Add integration_type hub to lacrosse_view ([@joostlek] - [#159291])
-- Add integration_type device to kulersky ([@joostlek] - [#159290])
-- Add integration_type service to kodi ([@joostlek] - [#159287])
-- Add guidance to not amend commits after review starts ([@ptarjan] - [#158804])
-- Add integration_type device to kmtronic ([@joostlek] - [#159286])
-- Add integration_type device to kostal_plenticore ([@joostlek] - [#159288])
-- Bump aioesphomeapi to 43.3.0 ([@bdraco] - [#159141])
-- Disable blackbird integration ([@epenet] - [#157817])
-- Make VacuumEntityFeature.STATE conditional in Tuya vacuum ([@epenet] - [#159254])
-- Use common options attribute in Tuya event wrapper ([@epenet] - [#159119])
-- Rename attribute in Tuya climate wrapper ([@epenet] - [#159145])
-- Revert name change in meteo_france ([@epenet] - [#159352])
-- Add basic support for Q7 devices ([@Lash-L] - [#159274])
-- Add support for FRITZ! Smarthome routines ([@mib1185] - [#158947])
-- Add advanced section for generic camera config flow ([@edenhaus] - [#148430])
-- Bump go2rtc to 1.9.13 ([@edenhaus] - [#159043])
-- Implement new battery charge modes in HomeWizard ([@DCSBL] - [#159107])
-- KNX unit tests: patch CEMIHandler at class level ([@farmio] - [#159317])
-- Introduce session inject to watergate integration ([@adam-the-hero] - [#159360])
-- Fix device classes in unifiprotect integration ([@RaHehl] - [#159281])
-- Adds a delay to the continuous control of the climate ([@LG-ThinQ-Integration] - [#151177])
-- Exclude gpt-4o model from extended caching ([@Shulyaka] - [#159362])
-- Bump quality scale for watergate to silver ([@adam-the-hero] - [#155353])
-- Raise exception if velux integration setup fails because of connection erros ([@wollew] - [#159231])
-- Bump github/codeql-action from 4.31.8 to 4.31.9 ([@dependabot] - [#159248])
-- Remove custom device_class from unifiprotect doorbell_text select entity ([@RaHehl] - [#159366])
-- Support KNX fan entity configuration from UI ([@farmio] - [#159167])
-- Add integration_type service to met_eireann ([@joostlek] - [#159314])
-- Actron Air Integration: Fix fan mode mapping and update actron-neo-api requirement ([@kclif9] - [#159195])
-- Add more docs to Withings webhook log ([@ptarjan] - [#158748])
-- Fix hikvision camera.get_id ([@ptarjan] - [#159257])
-- Pass ssl parameter to pyhik HikCamera ([@ptarjan] - [#159256])
-- Adding AmGarera as a code owner for Overseerr integration ([@AmGarera] - [#159373])
-- Add Watts Vision + integration with tests ([@theobld-ww] - [#153022])
-- Add scene platform for Sunricher DALI integration ([@niracler] - [#157808])
-- Improve typing for get_x_for_target commands ([@abmantis] - [#159279])
-- Update xknx to 3.13.0 ([@farmio] - [#159371])
-- Improve Plugwise coordinator code ([@bouwew] - [#158983])
-- Add sensor platform for AirPatrol ([@antondalgren] - [#158726])
-- Update template update tests to use new framework ([@Petro31] - [#159207])
-- Update template switch tests to use new framework ([@Petro31] - [#159215])
-- Add temperature entities to SmartThings One Door fridge ([@joostlek] - [#158457])
-- Add repair issue for KNX DataSecure key issues ([@farmio] - [#157843])
-- CoolMasterNet: Send wakeup prompt ([@ashalita] - [#156116])
-- Mill: Add ability to set heating device to AUTO ([@ricmik] - [#157745])
-- Use common options attribute in Tuya cover wrapper ([@epenet] - [#159147])
-- Add preset default to radiotherm ([@airwoflgh] - [#159335])
-- Actron Air: Add switch entity platform ([@kclif9] - [#158087])
-- Fix generic camera preview stream URL to be absolute ([@ptarjan] - [#159113])
-- Use common read_device_status method in Tuya light wrapper ([@epenet] - [#159156])
-- Add integration_type hub to lutron_caseta ([@joostlek] - [#159308])
-- Add integration_type device to lookin ([@joostlek] - [#159304])
-- Add integration_type hub to libre_hardware_monitor ([@joostlek] - [#159301])
-- Add integration_type device to hisense_aehw4a1 ([@joostlek] - [#159125])
-- Enable name alias when sending a notification for google_mail ([@hfehrmann] - [#157927])
-- Add integration_type hub to enocean ([@joostlek] - [#159005])
-- Add integration_type hub to freebox ([@joostlek] - [#159023])
-- Add integration_type device to gogogate2 ([@joostlek] - [#159082])
-- Add integration_type service to huisbaasje ([@joostlek] - [#159133])
-- Add integration_type device to hyperion ([@joostlek] - [#159139])
-- Simplisafe: Trigger binary sensor from secret alerts ([@rlippmann] - [#156848])
-- Achieve Bronze quality rating for TP-Link Omada ([@MarkGodwin] - [#156697])
-- Add statistics importing for Anglian Water ([@pantherale0] - [#157757])
-- Remove 'energy' name from HomeWizard ([@DCSBL] - [#159089])
-- Update KNX quality scale to platinum ([@farmio] - [#159379])
-- Add integration type to workday ([@arturpragacz] - [#157731])
-- Map Z-Wave Jasco model 14314 fan speed to low/medium/high ([@strikeir13] - [#155817])
-- Move Matter DoorLock mode selection in control section ([@lboue] - [#158920])
-- Add @ptarjan as code owner for hikvision integration ([@ptarjan] - [#159381])
-- Bump pyHik to 0.3.4 ([@ptarjan] - [#159380])
-- Improve UniFi Protect test quality and fixtures ([@RaHehl] - [#159316])
-- Pooldose: Add select platform ([@lmaertin] - [#159240])
-- bump nibe to 2.20.0 ([@martinkiska] - [#159392])
-- Bump momonga to 0.3.0 ([@SeraphicRav] - [#159350])
-- Matter Speaker volume LevelControl ([@lboue] - [#149490])
-- Bump actions/attest-build-provenance from 3.0.0 to 3.1.0 ([@dependabot] - [#159405])
-- Add entity picture to lamarzocco ([@zweckj] - [#158518])
-- Add integration_type device to incomfort ([@joostlek] - [#159173])
-- Add trigger climate.hvac_mode_changed ([@emontnemery] - [#159358])
-- Bump tesla-fleet-api to 1.3.2 ([@Bre77] - [#159430])
-- Fix evict_faked_translations fixture ([@emontnemery] - [#159419])
-- Only allow unique location names in google air quality ([@Thomas55555] - [#159285])
-- Add entities related to the new data from aiohomeconnect 0.22.0 ([@Diegorro98] - [#154717])
-- Add new template entity framework to template alarm control panel ([@Petro31] - [#156614])
-- Add a DALI line into the device hierarchy with a broadcast entity ([@MoonDevLT] - [#156570])
-- Enable multiple states in trigger climate.hvac_mode_changed ([@emontnemery] - [#159435])
-- Improve Growatt Server config flow with region dropdown ([@johanzander] - [#159329])
-- KNX Fan: Add support for switch addresses ([@farmio] - [#159367])
-- Adjust volvo update interval ([@thomasddn] - [#159200])
-- Improve docstrings in climate trigger tests ([@emontnemery] - [#159438])
-- Add humidifier triggers ([@emontnemery] - [#159163])
-- Netatmo camera webhook refactor ([@farkasdi] - [#159359])
-- Add support for choose selector ([@bramkragten] - [#159412])
-- Fix hassfest support for choose selector translations ([@emontnemery] - [#159453])
-- Modernize calendar trigger ([@abmantis] - [#159395])
-- Add exception handling to UniFi Protect entity commands ([@RaHehl] - [#159292])
-- Bump renault-api to 0.5.2 ([@holyhope] - [#159448])
-- Add trigger climate.target_temperature_changed ([@emontnemery] - [#159434])
-- Update knx-frontend to 2025.12.19.150946 ([@farmio] - [#159446])
-- Support KNX sensor entity configuration from UI ([@farmio] - [#158498])
-- Add test of error handling in numerical_attribute_changed triggers ([@emontnemery] - [#159469])
-- Add trigger climate.target_temperature_crossed_threshold ([@emontnemery] - [#159461])
-- Add turned off and turned on triggers to siren platform ([@mib1185] - [#158847])
-- Modernize template weather platform and add config flow ([@Petro31] - [#156399])
-- Add domain driven triggers to lock platform ([@mib1185] - [#159327])
-- Fix siren entity triggers ([@emontnemery] - [#159474])
-- Fix knx translation typos ([@farmio] - [#159486])
-- Add myself as codeowner to intent script ([@arturpragacz] - [#159454])
-- Add quality scale configuration for UniFi Protect integration ([@RaHehl] - [#157568])
-- Update UniFi Protect select entities to use snake_case state values with proper translations ([@RaHehl] - [#159284])
-- Support NVR Hikvision devices ([@ptarjan] - [#159253])
-- Add integration_type service to metoffice ([@joostlek] - [#159489])
-- Add integration_type service to meteoclimatic ([@joostlek] - [#159488])
-- add gateway disconnect on unload of velux integration ([@wollew] - [#159497])
-- Pooldose: Add parallel updates (Silver Qly Scale) ([@lmaertin] - [#159479])
-- Add Beoremote One diagnostics to Bang & Olufsen ([@mj23000] - [#159447])
-- Enhance Sunricher DALI with stale-device cleanup ([@niracler] - [#156015])
-- Update aioqsw to v0.4.2 ([@Noltari] - [#159467])
-- Fix syntax error in mute_volume method ([@svgenov] - [#159458])
-- Velux action setup ([@wollew] - [#159502])
-- Add scene activated trigger ([@abmantis] - [#159226])
-- Follow through with deprecation in async_config_entry_first_refresh ([@zweckj] - [#158775])
-- Change integration type to hub in PlayStation Network ([@tr4nt0r] - [#159529])
-- Add integration type hub to Xbox ([@tr4nt0r] - [#159528])
-- Ensure all base component dependencies are added ([@elupus] - [#157428])
-- Correct spelling of property ([@brefra] - [#159549])
-- Bump aioesphomeapi to 43.4.0 ([@bdraco] - [#159524])
-- Bump docker/setup-buildx-action from 3.11.1 to 3.12.0 ([@dependabot] - [#159577])
-- provide Squeezebox player sensor for next alarm timestamp ([@wollew] - [#155788])
-- Bump go2rtc-client to 0.4.0 ([@edenhaus] - [#159516])
-- Make velux rain sensor unavailable if update fails ([@wollew] - [#159520])
-- Bump yolink-api to 0.5.9 ([@matrixd2] - [#159587])
-- Add support for load switches to WMS WebControl pro ([@mback2k] - [#151047])
-- Add light brightness triggers ([@emontnemery] - [#159473])
-- Add numerical humidifier triggers ([@emontnemery] - [#159472])
-- Add additional numerical climate triggers ([@emontnemery] - [#159471])
-- Exempt pyparsing from license check ([@TheJulianJES] - [#159605])
-- Clean up docstring copied word typo ([@rpatterson] - [#159581])
-- Bump pynintendoparental to 2.3.0 ([@pantherale0] - [#159571])
-- Fix test name typo (trailing underscore) ([@maylikenoother] - [#159592])
-- Fix typo in test names (exception) ([@maylikenoother] - [#159591])
-- Redesign frontend.set_theme service form ([@karwosts] - [#157866])
-- Add download file service to Telegram bot integration ([@aviadlevy] - [#154625])
-- Fix allowlist dir requirement in download file handling for Telegram bot ([@aviadlevy] - [#159615])
-- Remove 'hair_pinning' from Tailscale ([@CraigCallender] - [#156728])
-- Bump teslemetry-stream to 0.9.0 ([@Bre77] - [#159617])
-- Mark entities as unavailable in Onkyo ([@arturpragacz] - [#159521])
-- Revert "Exempt pyparsing from license check (#159605)" ([@cdce8p] - [#159631])
-- Do not create Huawei LTE sensors having None values ([@scop] - [#159612])
-- Add number entity to Airobot integration ([@mettolen] - [#159595])
-- Add binary sensors to Saunum integration ([@mettolen] - [#159608])
-- Velbus make sure the services throw exceptions ([@cereal2nd] - [#159583])
-- raise HomeAssistantError when velux gateway reboot fails ([@wollew] - [#159585])
-- Refactor Velbus sensors ([@cereal2nd] - [#159600])
-- Handle auth errors in velux integration and add reauth flow ([@wollew] - [#159596])
-- Improve upnp sensor icons ([@scop] - [#159496])
-- Add support for SwitchBot Ceiling Lights ([@jklausa] - [#159072])
-- Bump pysmarlaapi to 0.9.3 ([@rlint-explicatis] - [#159638])
-- Add Fluss+ Button integration ([@Marcello17] - [#139925])
-- Enable HomeWizard Battery group mode by default when device controls batteries ([@DCSBL] - [#159493])
-- Add helper utility for patching Pydantic model methods in UniFi Protect tests ([@RaHehl] - [#159346])
-- Support KNX scene entity configuration from UI ([@farmio] - [#159494])
-- Bump reolink_aio to 0.18.0 ([@starkillerOG] - [#159649])
-- Add Computer Name to device in Libre Hardware Monitor ([@Sab44] - [#159342])
-- Update template sensor tests to use new framework ([@Petro31] - [#159466])
-- Deprecate pyserial-asyncio in requirements manager ([@epenet] - [#159368])
-- Add solar production sensors to neurio_energy ([@W7RZL] - [#159533])
-- Remove migration of wrong encoded folder path from WebDAV ([@jpbede] - [#159457])
-- Repair flow description placeholders are optional ([@epenet] - [#159385])
-- Add light level data to switchbot presence sensor ([@lukkigi] - [#159356])
-- Add Transmission get_torrents service and codeowner ([@andrew-codechimp] - [#159211])
-- Support media player grouping in bluesound integration ([@LouisChrist] - [#159455])
-- Add account selector to Anglian Water config flow ([@pantherale0] - [#158242])
-- Remove deprecated import from stiebel_eltron ([@ThyMYthOS] - [#158110])
-- Adjust vesync to follow action-setup ([@cdnninja] - [#157795])
-- Huawei LTE sensor dynamic icon improvements ([@scop] - [#159611])
-- Add uv.lock to .gitignore ([@ptarjan] - [#158754])
-- Bump bthome-ble to 3.17.0 ([@dafal] - [#159681])
-- Bump pySwitchbot to 0.75.0 ([@zerzhang] - [#159685])
-- Fix inels config flow tests ([@farmio] - [#159688])
-- Fix anglian water test snapshot ([@farmio] - [#159684])
-- Update knx-frontend to 2025.12.24.74016 ([@farmio] - [#159678])
-- Add integration_type hub to nest ([@joostlek] - [#159706])
-- Fix display of target_humidity in Huum ([@vincentwolsink] - [#159683])
-- Add integration_type service to minecraft_server ([@joostlek] - [#159692])
-- Add integration_type service to mullvad ([@joostlek] - [#159700])
-- Improve VeSync startup error handling ([@cdnninja] - [#158126])
-- Add integration_type hub to mysensors ([@joostlek] - [#159702])
-- Update govee-local-api 2.3.0 ([@Galorhallen] - [#159721])
-- Bump aioesphomeapi to 43.6.0 ([@bdraco] - [#159664])
-- Add sensors to Google Drive ([@mik-laj] - [#156167])
-- Bump tuya-device-sharing-sdk to 0.2.7 ([@shihuimiao] - [#159734])
-- Tidy up various Huawei LTE sensor values for display ([@scop] - [#159728])
-- Add support for switchbot art frame ([@zerzhang] - [#159710])
-- Add integration_type hub to neato ([@joostlek] - [#159705])
-- Add integration_type device to nanoleaf ([@joostlek] - [#159704])
-- Add integration_type device to mystrom ([@joostlek] - [#159703])
-- Add integration_type device to mpd ([@joostlek] - [#159699])
-- Add integration_type service to mutesync ([@joostlek] - [#159701])
-- Add integration_type device to moat ([@joostlek] - [#159693])
-- Add integration_type hub to monoprice ([@joostlek] - [#159696])
-- Add integration_type service to monarch_money ([@joostlek] - [#159695])
-- Add integration_type device to mikrotik ([@joostlek] - [#159691])
-- Add integration_type service to monzo ([@joostlek] - [#159697])
-- Add integration_type hub to microbees ([@joostlek] - [#159690])
-- Add integration_type hub to motioneye ([@joostlek] - [#159698])
-- Add integration_type hub to moehlenhoff_alpha2 ([@joostlek] - [#159694])
-- Add integration type hub to Xiaomi Home ([@tr4nt0r] - [#159758])
-- Add integration type hub to Google Cast ([@tr4nt0r] - [#159757])
-- Fix HikCamera.get_event_triggers() call with incorrect argument ([@ptarjan] - [#159760])
-- Exceptions during Sonos Unjoin action results in hung script ([@PeteRager] - [#159779])
-- kostal_plenticore: Add state_class to Battery SoC sensor ([@rauberdaniel] - [#159776])
-- Add reauth to fressnapf_tracker ([@eifinger] - [#157994])
-- Support Shelly wave shutter with firmware 14.2.0 in Z-Wave ([@blob810] - [#159750])
-- Address reviewer feedback on exception handling in hikvision ([@ptarjan] - [#159752])
-- Bump plugwise to v1.11.2 ([@bouwew] - [#159780])
-- Update knx-frontend to 2025.12.25.200238 ([@farmio] - [#159748])
-- Bump pypck to 0.9.9 ([@alengwenus] - [#159803])
-- Fix translations for lamarzocco bbw numbers ([@zweckj] - [#159787])
-- vesync switch to async_write_ha_state ([@cdnninja] - [#159824])
-- Add integration_type service to nmbs ([@joostlek] - [#159844])
-- Add integration_type service to nintendo_parental_controls ([@joostlek] - [#159843])
-- Add integration_type hub to niko_home_control ([@joostlek] - [#159841])
-- Add integration_type service to nightscout ([@joostlek] - [#159840])
-- Add integration_type service to nextbus ([@joostlek] - [#159838])
-- Add integration_type hub to nexia ([@joostlek] - [#159837])
-- Add integration_type service to nws ([@joostlek] - [#159849])
-- Increase ViCare heating max temperature to 60°C ([@netsatan] - [#159847])
-- Add integration_type device to onvif ([@joostlek] - [#159854])
-- Add integration_type service to openexchangerates ([@joostlek] - [#159855])
-- Add integration_type device to opengarage ([@joostlek] - [#159856])
-- Add integration_type hub to omnilogic ([@joostlek] - [#159853])
-- Add integration_type device to openhome ([@joostlek] - [#159858])
-- Add integration_type service to opensky ([@joostlek] - [#159859])
-- Add integration_type service to octoprint ([@joostlek] - [#159852])
-- Add integration_type service to nzbget ([@joostlek] - [#159850])
-- Add integration_type service to nina ([@joostlek] - [#159842])
-- Add integration_type device to obihai ([@joostlek] - [#159851])
-- Bump gios to version 7.0.0 ([@bieniu] - [#159832])
-- Bump accuweather to version 5.0.0 ([@bieniu] - [#159831])
-- Add integration_type device to netgear_lte ([@joostlek] - [#159817])
-- Add integration_type device to nibe_heatpump ([@joostlek] - [#159839])
-- Add integration_type service to openweathermap ([@joostlek] - [#159861])
-- Add integration_type service to ourgroceries ([@joostlek] - [#159864])
-- Add integration_type service to opower ([@joostlek] - [#159862])
-- Add integration_type service to owntracks ([@joostlek] - [#159865])
-- Add integration_type hub to osoenergy ([@joostlek] - [#159863])
-- Add integration_type device to opentherm_gw ([@joostlek] - [#159860])
-- Add translation string for Sonos unjoin timeout error ([@PeteRager] - [#159834])
-- Add integration_type device to philips_js ([@joostlek] - [#159874])
-- Add integration_type service to picnic ([@joostlek] - [#159876])
-- Add integration_type device to pi_hole ([@joostlek] - [#159875])
-- Add integration_type hub to pglab ([@joostlek] - [#159873])
-- Add integration_type service to peco ([@joostlek] - [#159871])
-- Add integration_type device to panasonic_viera ([@joostlek] - [#159870])
-- Add integration_type device to p1_monitor ([@joostlek] - [#159869])
-- Add integration_type hub to plaato ([@joostlek] - [#159877])
-- Add integration_type service to plex ([@joostlek] - [#159878])
-- Add integration_type hub to point ([@joostlek] - [#159879])
-- Add integration_type hub to powerfox ([@joostlek] - [#159882])
-- Add integration_type device to powerwall ([@joostlek] - [#159883])
-- Add integration_type device to private_ble_device ([@joostlek] - [#159884])
-- Add integration_type device to progettihwsw ([@joostlek] - [#159886])
-- Add integration_type hub to prosegur ([@joostlek] - [#159889])
-- Add integration_type service to pterodactyl ([@joostlek] - [#159893])
-- Add integration_type service to pure_energie ([@joostlek] - [#159894])
-- Add integration_type service to purpleair ([@joostlek] - [#159895])
-- Add integration_type service to pushbullet ([@joostlek] - [#159896])
-- Add integration_type service to pvpc_hourly_pricing ([@joostlek] - [#159898])
-- Add integration_type service to pushover ([@joostlek] - [#159897])
-- Add integration_type device to qingping ([@joostlek] - [#159899])
-- Add integration_type device to prusalink ([@joostlek] - [#159891])
-- Fix CI: Test triggers test flakyness ([@zweckj] - [#159885])
-- Bump pyportainer 1.0.16 ([@erwindouna] - [#159904])
-- Update list of supported languages in Microsoft TTS ([@mib1185] - [#159830])
-- Bump aiohomeconnect to version 0.26.0 ([@Diegorro98] - [#159801])
-- Fix Thread dataset update logic when only timestamp ticks change ([@MartB] - [#159769])
-- Fix ElevenLabs STT auto-detect language ([@arminghofrani] - [#159804])
-- ollama integration: Don't drop all falsey values ([@korylprince] - [#159735])
-- Update knx-frontend to 2025.12.28.215221 ([@farmio] - [#159909])
-- Bump voluptuous-openapi to 0.2.0 ([@Amolith] - [#159825])
-- Fix missing vesync fan string, map modes ([@cdnninja] - [#158956])
-- Bump ZHA to 0.0.82 ([@TheJulianJES] - [#159922])
-- Explicitly pass config_entry in Control4 integration ([@davidrecordon] - [#159920])
-- Bump pyOverkiz to 1.19.3 ([@iMicknl] - [#159917])
-- Bump aioesphomeapi to 43.9.0 ([@bdraco] - [#159924])
-- Bump Adax-local to 0.3.0 ([@Danielhiversen] - [#159887])
-- Add production power sensor that is compatible with the energy power dashboard for supported homewizard devices ([@jbouwh] - [#159500])
-- Change integration_type of pure_energie to device ([@zweckj] - [#159928])
-- Simplify entity components requirements in hassfest docker ([@arturpragacz] - [#159914])
-- Fix entity id format in smhi ([@arturpragacz] - [#159662])
-- Add reconfigure flow to Airobot integration ([@mettolen] - [#159810])
-- Bump pyportainer 1.0.17 ([@erwindouna] - [#159931])
-- Remove stdlib-list requirement in hassfest docker ([@arturpragacz] - [#159915])
-- Pooldose action exceptions ([@lmaertin] - [#159572])
-- Replace pyserial-asyncio with serialx for ZHA and Hardware integrations ([@puddly] - [#159375])
-- Add Cookidoo planned meals calendar ([@surfingbytes] - [#159456])
-- Allow reconfigure open_router subentries ([@kamaradclimber] - [#159503])
-- Revert "Disable blackbird integration (#157817)" ([@epenet] - [#159369])
-- Add time extended sensor for Nintendo Switch parental controls ([@pantherale0] - [#159227])
-- Code quality fixes for TP-Link Omada service actions ([@MarkGodwin] - [#159868])
-- Support KNX text entity configuration from UI ([@farmio] - [#159509])
-- Use runtime_data in VeSync ([@cdnninja] - [#159720])
-- Fix: Add state_class to enphase_envoy battery entities ([@catsmanac] - [#158103])
-- Add new Home Connect washing machine programs ([@Diegorro98] - [#157174])
-- Implement shorter default update_interval for Plugwise P1 ([@bouwew] - [#159626])
-- Add quality scale file to vesync integration ([@cdnninja] - [#156663])
-- Add labels to Transmission add_torrent service and events ([@andrew-codechimp] - [#159781])
-- Bump dawidd6/action-download-artifact from 11 to 12 ([@dependabot] - [#159768])
-- Add missing default values in NINA config flow ([@DeerMaximum] - [#159708])
-- Fix Satel Options flow failing ([@Tommatheussen] - [#159736])
-- Increase Growatt Server test coverage to 97% ([@johanzander] - [#159544])
-- Add support for YS7914 ([@matrixd2] - [#159586])
-- Switchbot Cloud: Bumb switchbot api to v2.9.0 ([@XiaoLing-git] - [#159672])
-- Switchbot Cloud: Fixed abnormally high power consumptio ([@XiaoLing-git] - [#157156])
-- kostal_plenticore: Add DcCheck state ([@ColinFinck] - [#159679])
-- Minor Azure Data Explorer integration fixes ([@tomer-w] - [#159677])
-- Bump Weheat to 2025.12.24 ([@jesperraemaekers] - [#159676])
-- Bump `aiotractive` to version 0.7.0 ([@bieniu] - [#159939])
-- Improve tests in WLED ([@mik-laj] - [#157799])
-- Upgrade sunricher_dali integration to silver quality scale ([@niracler] - [#159576])
-- Add fish_audio integration ([@noambav] - [#152000])
-- Move TP-Link Omada update coordinator into coordinator module ([@MarkGodwin] - [#159943])
-- Replace access token authentication with OAuth2 in Teslemetry ([@Bre77] - [#158905])
-- Move actions to module and improve test coverage in Duck DNS ([@tr4nt0r] - [#158079])
-- report unavailable for non-polled velux entities ([@wollew] - [#159523])
-- Refactor Actron Air climate and switch entities to inherit from a new base entity class ([@kclif9] - [#159540])
-- Update frontend to 20251229.0 ([@frenck] - [#159945])
-- Add support for Comelit Vedo system connected via Comelit Serial bridge ([@chemelli74] - [#156301])
-- Add service for setting hot water schedule ([@liudger] - [#156112])
-- Fix Backblaze B2 timeout issues during backup uploads ([@ElCruncharino] - [#158272])
-- Publish area and floor metrics to Prometheus ([@edu-tsen] - [#159322])
-- Fix CI by freezing time in Growatt tests ([@joostlek] - [#159946])
-- Delay creation of some Omada device entities when devices are not connected ([@MarkGodwin] - [#156665])
-- Address Satel Integra config flow test comments ([@Tommatheussen] - [#159951])
-- Add OpenRGB profile select entity ([@felipecrs] - [#154732])
-- Add config flow to wsdot ([@ucodery] - [#149208])
-- Move actions to async_setup in bluesound ([@LouisChrist] - [#159809])
-- Add Hood fan speed select entity to SmartThings ([@joostlek] - [#157841])
-- Add translation of exceptions in met ([@mik-laj] - [#155765])
-- Add integration_type device to netgear ([@joostlek] - [#159816])
-- Add integration_type service to nuheat ([@joostlek] - [#159845])
-- Add integration_type hub to permobil ([@joostlek] - [#159872])
-- Add integration_type hub to pooldose ([@joostlek] - [#159880])
-- Add integration_type hub to poolsense ([@joostlek] - [#159881])
-- Add integration_type device to ps4 ([@joostlek] - [#159892])
-- Inject session in Switchbot cloud ([@joostlek] - [#159942])
-- bump xiaomi-ble to 1.4.1 ([@Ernst79] - [#159954])
-- Fix KNX translation references ([@farmio] - [#159959])
-- Bump aioesphomeapi to 43.9.1 ([@bdraco] - [#159960])
-- Small cleanup in Feedreader ([@joostlek] - [#159962])
-- Bump Python-Roborock to 4.1.0 ([@Lash-L] - [#159963])
-- Portainer fix stopped container for stats ([@erwindouna] - [#159964])
-- Update knx-frontend to 2025.12.30.151231 ([@farmio] - [#159999])
-- Bump eternalegypt to 0.0.18 ([@amelchio] - [#160006])
-- Move async_setup_services to async_setup for netgear_lte ([@amelchio] - [#160007])
-- Fix netgear_lte unloading ([@amelchio] - [#160008])
-- Bump portainer 1.0.19 ([@erwindouna] - [#160014])
-- Convert store image URLs to https in Xbox media resolver ([@tr4nt0r] - [#160015])
-- Bump aioamazondevices to 11.0.2 ([@chemelli74] - [#160016])
-- Use WATER device_class for Hydrawise sensors ([@dknowles2] - [#160018])
-- Don't prefer cache for Roborock device fetching ([@Lash-L] - [#160022])
-- Fix Hikvision thread safety issue when calling async_write_ha_state ([@ptarjan] - [#160027])
-- Filter out duplicate voices without language code in Google Cloud ([@tronikos] - [#160046])
-- Move Tibber to OAuth ([@Danielhiversen] - [#156690])
-- Handle export options when enrolled to VPP in Teslemetry ([@Bre77] - [#157665])
-- Add support for health_overview API endpoint to Tractive integration ([@BenWolstencroft] - [#157960])
-- Fix Tesla update showing scheduled updates as installing ([@ptarjan] - [#158681])
-- Velbus Exception translations ([@cereal2nd] - [#159627])
-- Add schema validation for set_hot_water_schedule service ([@liudger] - [#159990])
-- add description to string vesync ([@cdnninja] - [#160003])
-- Improve Sonos wait to unjoin timeout ([@PeteRager] - [#160011])
-- Update voluptuous and voluptuous-openapi ([@cibernox] - [#160073])
-- Bump total_connect_client to 2025.12.2 ([@austinmroczek] - [#160075])
-- Bump velbusaio to 2026.1.0 ([@cereal2nd] - [#160087])
-- Bump intents to 2026.1.1 ([@synesthesiam] - [#160099])
-- Fix reolink brightness scaling ([@jbouwh] - [#160106])
-- Bump velbusaio to 2026.1.1 ([@cereal2nd] - [#160116])
-- Bump pyairobotrest to 0.2.0 ([@mettolen] - [#160125])
-- bump pyvlx version to 0.2.27 ([@wollew] - [#160139])
-- Bump python-roborock to 4.2.0 ([@tubededentifrice] - [#160184])
-- Remove referral link from fish_audio ([@zweckj] - [#160193])
-- Ensure Brotli >= 1.2.0 ([@bdraco] - [#160229])
-- Await writes in shopping_list action handlers ([@emontnemery] - [#157420])
-- Bump aiohttp 3.13.3 ([@bdraco] - [#160206])
-- Switchbot Cloud: Fixed Robot Vacuum Cleaner S20 had two device_model name ([@XiaoLing-git] - [#160230])
-- Bump aiowebdav2 to 0.5.0 ([@jpbede] - [#160233])
-- Fix Tuya light color data wrapper ([@epenet] - [#160280])
-- Add connection check before registering cloudhook URL ([@ludeeus] - [#160284])
-- Fix humidifier trigger turned on icon ([@bramkragten] - [#160297])
-- Fix rain count sensors' state class of Ecowitt ([@upsuper] - [#158204])
-- Add Resideo X2S Smart Thermostat to Matter fan-only mode list ([@frederic] - [#160260])
-- Fix unit for Tibber sensor ([@Danielhiversen] - [#160319])
-- Require service_uuid and service_data_uuid to match hue ble ([@bdraco] - [#160321])
-- Bump pyTibber to 0.34.0 ([@Danielhiversen] - [#160333])
-- Fix missing state class to solaredge ([@it-rec] - [#160336])
-- Bump opower to 0.16.0 ([@tronikos] - [#160348])
-- Fix number or entity choose schema ([@bramkragten] - [#160358])
-- Bump pybravia to 0.4.1 ([@Drafteed] - [#160368])
-- Update frontend to 20251229.1 ([@bramkragten] - [#160372])
-- Fix Ring integration log flooding for accounts without subscription ([@ptarjan] - [#158012])
-- Bump ZHA to 0.0.83 ([@TheJulianJES] - [#160342])
-- Fix IndexError in Israel Rail sensor when no departures available ([@fghpdf] - [#160351])
-- Fix schema validation error in Telegram ([@hanwg] - [#160367])
-- Add SSL support in Bravia TV ([@Drafteed] - [#160373])
-- Bump pyTibber to 0.34.1 ([@Danielhiversen] - [#160380])
-- Bump solarlog_cli to 0.7.0 ([@dontinelli] - [#160382])
-- Bump uiprotect to 8.0.0 ([@RaHehl] - [#160384])
-- Bump intents to 2026.1.6 ([@synesthesiam] - [#160389])
-- Improve roborock test accuracy/robustness ([@allenporter] - [#160021])
-- Update roborock binary sensor tests with snapshots ([@allenporter] - [#159981])
-- Remove q7 total cleaning time for Roborock ([@Lash-L] - [#160399])
-- Bump python-roborock to 4.2.1 ([@Lash-L] - [#160398])
-- Constraint aiomqtt>=2.5.0 to fix blocking call ([@edenhaus] - [#160410])
-- Fix hvac_mode validation in climate.hvac_mode_changed trigger ([@piitaya] - [#160364])
-- Support target triggers in automation relation extraction ([@abmantis] - [#160369])
-- Make Watts depend on the cloud integration ([@joostlek] - [#160424])
-- Bump deebot-client to 17.0.1 ([@edenhaus] - [#160428])
-- Update frontend to 20260107.0 ([@bramkragten] - [#160434])
-
-## Release 2026.1.1 - January 12
-
-- Fix Hikvision NVR binary sensors not being detected ([@ptarjan] - [#160254])
-- Bump eheimdigital to 1.5.0 ([@autinerd] - [#160312])
-- Bump ZHA to 0.0.84 ([@TheJulianJES] - [#160440])
-- Bump pyOverkiz to 1.19.4 ([@iMicknl] - [#160457])
-- Fix JSON serialization of time objects in anthropic tool results ([@dcermak] - [#160459])
-- Add asyncio-level timeout to Backblaze B2 uploads ([@ElCruncharino] - [#160468])
-- Fix Requirement parsing in RequirementsManager ([@epenet] - [#160485])
-- Add Nettleie optimization option ([@osohotwateriot] - [#160494])
-- Bump python-otbr-api to 2.7.1 ([@emontnemery] - [#160496])
-- fix rain sensor for some rare velux windows ([@wollew] - [#160504])
-- Fix trigger selectors ([@bramkragten] - [#160519])
-- Bump Intergas Incomfort-client to v0.6.11 ([@jbouwh] - [#160520])
-- Revert "Update voluptuous and voluptuous-openapi" ([@synesthesiam] - [#160530])
-- Bump serialx to v0.6.2 ([@puddly] - [#160545])
-- Catch any migration failures in Teslemetry ([@Bre77] - [#160549])
-- Fix AttributeError for missing/incomplete health data in Tractive ([@bieniu] - [#160553])
-- Bump pysilero-vad to 3.1.0 ([@synesthesiam] - [#160554])
-- Fix for older Fritzbox models which do not support smarthome triggers ([@mib1185] - [#160555])
-- Bump google-air-quality-api to 2.1.2 ([@Thomas55555] - [#160561])
-- Fix Climate signal in Teslemetry ([@Bre77] - [#160571])
-- Bump pysma to 1.1.0 ([@kellerza] - [#160583])
-- Bump opower to 0.16.1 ([@tronikos] - [#160588])
-- Fix config flow bug in Tesla Fleet ([@Bre77] - [#160591])
-- Add missing segment speed icons for WLED ([@Tommatheussen] - [#160597])
-- Better handling of ratelimiting from Tibber ([@Danielhiversen] - [#160599])
-- Change device class to energy_storage for some enphase_envoy battery entities ([@catsmanac] - [#160603])
-- Fix Z-Wave creating notification binary sensor for idle state ([@MartinHjelmare] - [#160604])
-- Bump pynintendoparental to 2.3.2 ([@pantherale0] - [#160626])
-- Update frontend to 20260107.1 ([@bramkragten] - [#160644])
-- Bump pyhik to 0.4.0 ([@ptarjan] - [#160654])
-- Bump greeclimate to 2.1.1 ([@cmroche] - [#160683])
-- Bump pysilero-vad to 3.2.0 ([@synesthesiam] - [#160691])
-- Revert bthome-ble back to 3.16.0 to fix missing data ([@Ernst79] - [#160694])
-- Fix missing key for brew by weight in lamarzocco ([@zweckj] - [#160722])
-- Bump pytado 0.18.16 ([@erwindouna] - [#160724])
-- Bump python-homewizard-energy to 10.0.1 ([@DCSBL] - [#160736])
-- Fix fitbit icon ([@joostlek] - [#160750])
+- 修复 Hikvision NVR 二进制传感器无法被检测的问题 ([@ptarjan] - [#160254])
+- 将 eheimdigital 升级到 1.5.0 ([@autinerd] - [#160312])
+- 将 ZHA 升级到 0.0.84 ([@TheJulianJES] - [#160440])
+- 将 pyOverkiz 升级到 1.19.4 ([@iMicknl] - [#160457])
+- 修复 anthropic 工具结果中时间对象的 JSON 序列化问题 ([@dcermak] - [#160459])
+- 为 Backblaze B2 上传添加 asyncio 级别的超时 ([@ElCruncharino] - [#160468])
+- 修复 RequirementsManager 中的 Requirement 解析问题 ([@epenet] - [#160485])
+- 添加 Nettleie 优化选项 ([@osohotwateriot] - [#160494])
+- 将 python-otbr-api 升级到 2.7.1 ([@emontnemery] - [#160496])
+- 修复部分罕见的 velux 窗户的雨水传感器问题 ([@wollew] - [#160504])
+- 修复触发器选择器 ([@bramkragten] - [#160519])
+- 将 Intergas Incomfort-client 升级到 v0.6.11 ([@jbouwh] - [#160520])
+- 回退"更新 voluptuous 和 voluptuous-openapi" ([@synesthesiam] - [#160530])
+- 将 serialx 升级到 v0.6.2 ([@puddly] - [#160545])
+- 在 Teslemetry 中捕获所有迁移失败 ([@Bre77] - [#160549])
+- 修复 Tractive 中缺失/不完整健康数据导致的 AttributeError ([@bieniu] - [#160553])
+- 将 pysilero-vad 升级到 3.1.0 ([@synesthesiam] - [#160554])
+- 修复不支持智能家居触发器的旧款 Fritzbox 型号的问题 ([@mib1185] - [#160555])
+- 将 google-air-quality-api 升级到 2.1.2 ([@Thomas55555] - [#160561])
+- 修复 Teslemetry 中的 Climate 信号 ([@Bre77] - [#160571])
+- 将 pysma 升级到 1.1.0 ([@kellerza] - [#160583])
+- 将 opower 升级到 0.16.1 ([@tronikos] - [#160588])
+- 修复 Tesla Fleet 中的配置流程错误 ([@Bre77] - [#160591])
+- 为 WLED 添加缺失的分段速度图标 ([@Tommatheussen] - [#160597])
+- 更好地处理来自 Tibber 的速率限制 ([@Danielhiversen] - [#160599])
+- 将部分 enphase_envoy 电池实体的设备类别更改为 energy_storage ([@catsmanac] - [#160603])
+- 修复 Z-Wave 为空闲状态创建通知二进制传感器的问题 ([@MartinHjelmare] - [#160604])
+- 将 pynintendoparental 升级到 2.3.2 ([@pantherale0] - [#160626])
+- 将前端更新到 20260107.1 ([@bramkragten] - [#160644])
+- 将 pyhik 升级到 0.4.0 ([@ptarjan] - [#160654])
+- 将 greeclimate 升级到 2.1.1 ([@cmroche] - [#160683])
+- 将 pysilero-vad 升级到 3.2.0 ([@synesthesiam] - [#160691])
+- 将 bthome-ble 回退到 3.16.0 以修复数据缺失问题 ([@Ernst79] - [#160694])
+- 修复 lamarzocco 中按重量计的冲煮缺少键的问题 ([@zweckj] - [#160722])
+- 将 pytado 升级到 0.18.16 ([@erwindouna] - [#160724])
+- 将 python-homewizard-energy 升级到 10.0.1 ([@DCSBL] - [#160736])
+- 修复 fitbit 图标 ([@joostlek] - [#160750])
 
 [#159957]: https://github.com/home-assistant/core/pull/159957
 [#160254]: https://github.com/home-assistant/core/pull/160254
@@ -1143,25 +1140,25 @@ For a summary in a more readable format
 [zha docs]: /integrations/zha/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2026.1.2 - January 16
+## Release 2026.1.2 - 1月16日
 
-- Fix Airzone Q-Adapt select entities ([@Noltari] - [#160695])
-- Revert back to microVAD ([@synesthesiam] - [#160821])
-- Bump opower to 0.16.2 ([@tronikos] - [#160822])
-- accept leading zeros in sms_code for fressnapf_tracker ([@eifinger] - [#160834])
-- Add support for packaging version >= 26 on the version bump script ([@edenhaus] - [#160858])
-- Update PyNaCl to 1.6.2 ([@cdce8p] - [#160909])
-- Bump pyenphase from 2.4.2 to 2.4.3 ([@catsmanac] - [#160912])
-- Decrease Essent update interval to 1 hour ([@jaapp] - [#160959])
-- Bump opower to 0.16.3 ([@tronikos] - [#160961])
-- Bump PySrDaliGateway from 0.18.0 to 0.19.3 ([@niracler] - [#160972])
-- Add descriptions to openai_conversation ([@zweckj] - [#160979])
-- Clean up unnecessary Z-Wave "device config changed" repairs ([@AlCalzone] - [#161000])
-- Update knx-frontend to 2026.1.15.112308 ([@farmio] - [#161004])
-- Require admin for blueprint ws commands ([@edenhaus] - [#161008])
-- Bump aiomealie to 1.2.0 ([@andrew-codechimp] - [#161058])
-- Update frontend to 20260107.2 ([@bramkragten] - [#161061])
-- Update aioairzone to v1.0.5 ([@Noltari] - [#160688])
+- 修复 Airzone Q-Adapt 选择实体 ([@Noltari] - [#160695])
+- 回退到 microVAD ([@synesthesiam] - [#160821])
+- 将 opower 升级到 0.16.2 ([@tronikos] - [#160822])
+- 为 fressnapf_tracker 的 sms_code 接受前导零 ([@eifinger] - [#160834])
+- 为版本升级脚本添加对 packaging 版本 >= 26 的支持 ([@edenhaus] - [#160858])
+- 将 PyNaCl 更新到 1.6.2 ([@cdce8p] - [#160909])
+- 将 pyenphase 从 2.4.2 升级到 2.4.3 ([@catsmanac] - [#160912])
+- 将 Essent 的更新间隔缩短到 1 小时 ([@jaapp] - [#160959])
+- 将 opower 升级到 0.16.3 ([@tronikos] - [#160961])
+- 将 PySrDaliGateway 从 0.18.0 升级到 0.19.3 ([@niracler] - [#160972])
+- 为 openai_conversation 添加描述 ([@zweckj] - [#160979])
+- 清理不必要的 Z-Wave"设备配置已更改"修复 ([@AlCalzone] - [#161000])
+- 将 knx-frontend 更新到 2026.1.15.112308 ([@farmio] - [#161004])
+- 蓝图 WebSocket 命令要求管理员权限 ([@edenhaus] - [#161008])
+- 将 aiomealie 升级到 1.2.0 ([@andrew-codechimp] - [#161058])
+- 将前端更新到 20260107.2 ([@bramkragten] - [#161061])
+- 将 aioairzone 更新到 v1.0.5 ([@Noltari] - [#160688])
 
 [#159957]: https://github.com/home-assistant/core/pull/159957
 [#160688]: https://github.com/home-assistant/core/pull/160688
@@ -1198,25 +1195,25 @@ For a summary in a more readable format
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-## Release 2026.1.3 - January 23
+## Release 2026.1.3 - 1月23日
 
-- Bump uiprotect to 8.1.1 ([@RaHehl] - [#160816])
-- Update list of supported locations for London Air ([@allanlewis] - [#160884])
-- Bump onedrive-personal-sdk to 0.1.0 ([@zweckj] - [#160976])
-- Adjust battery voltage sensor display precision for Matter devices ([@lboue] - [#161088])
-- Fix color temperature attributes in wiz ([@arturpragacz] - [#161125])
-- Bump xiaomi-ble to 1.4.3 ([@terop] - [#161132])
-- Bump opower to 0.16.4 ([@tronikos] - [#161153])
-- Fix detection of multiple smart object types in single event ([@RaHehl] - [#161189])
-- Fix icons for 'moving' state ([@stickpin] - [#161194])
-- Bump onedrive-personal-sdk to 0.1.1 ([@zweckj] - [#161337])
-- Bump uiprotect to 10.0.0 ([@RaHehl] - [#161350])
-- Migrate config entries to string unique id ([@edenhaus] - [#161370])
-- Bump uiprotect to 10.0.1 ([@RaHehl] - [#161397])
-- Bump Insteon panel to 0.6.1 ([@teharris1] - [#161411])
-- Bump music-assistant-client to 1.3.3 ([@arturpragacz] - [#161438])
-- Revert deprecation of `server_host` for container installations ([@emontnemery] - [#161443])
-- Bump opower to 0.16.5 ([@tronikos] - [#161450])
+- 将 uiprotect 升级到 8.1.1 ([@RaHehl] - [#160816])
+- 更新 London Air 支持的位置列表 ([@allanlewis] - [#160884])
+- 将 onedrive-personal-sdk 升级到 0.1.0 ([@zweckj] - [#160976])
+- 调整 Matter 设备电池电压传感器的显示精度 ([@lboue] - [#161088])
+- 修复 wiz 中的色温属性 ([@arturpragacz] - [#161125])
+- 将 xiaomi-ble 升级到 1.4.3 ([@terop] - [#161132])
+- 将 opower 升级到 0.16.4 ([@tronikos] - [#161153])
+- 修复单个事件中多个智能对象类型的检测问题 ([@RaHehl] - [#161189])
+- 修复"移动"状态的图标 ([@stickpin] - [#161194])
+- 将 onedrive-personal-sdk 升级到 0.1.1 ([@zweckj] - [#161337])
+- 将 uiprotect 升级到 10.0.0 ([@RaHehl] - [#161350])
+- 将配置条目迁移为字符串唯一 ID ([@edenhaus] - [#161370])
+- 将 uiprotect 升级到 10.0.1 ([@RaHehl] - [#161397])
+- 将 Insteon 面板升级到 0.6.1 ([@teharris1] - [#161411])
+- 将 music-assistant-client 升级到 1.3.3 ([@arturpragacz] - [#161438])
+- 对于容器安装，回退 `server_host` 的弃用 ([@emontnemery] - [#161443])
+- 将 opower 升级到 0.16.5 ([@tronikos] - [#161450])
 
 [#159957]: https://github.com/home-assistant/core/pull/159957
 [#160771]: https://github.com/home-assistant/core/pull/160771

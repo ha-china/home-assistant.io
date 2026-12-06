@@ -9,105 +9,104 @@ comments: true
 categories: Announcements Roadmap
 og_image: /images/blog/2024-06-roadmap-introduction/art.jpg
 ---
+<p class="img no-shadow"><img src='/images/blog/2024-06-roadmap-introduction/art.jpg' alt='Artwork for the roadmap introduction'/><i>艺术作品：Clelia Rella</i></p>
 
-<p class="img no-shadow"><img src='/images/blog/2024-06-roadmap-introduction/art.jpg' alt='Artwork for the roadmap introduction'/><i>Art by Clelia Rella</i></p>
+在我们的[开放之家现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&t=7649s)中，我们发布了首份路线图，展示了开放之家的未来。
 
-During our [State of the Open Home livestream](https://www.youtube.com/watch?v=oa__fLArsFk&t=7649s), we presented the future of the open home with the announcement of our first roadmap.
+在过去几年里，我们已经开始每年为 Home Assistant 项目设定一个发展方向主题的做法。去年，我们成功举办了[语音之年](/blog/2022/12/20/year-of-voice/)，从零开始构建了我们的语音助手架构。在此之前，我们推出了"[精简体验](/blog/2022/01/19/streamlining-experiences/)"，首次尝试改进用户体验。
 
-Over the past few years, we have begun the practice of giving a theme for the direction we wanted to take the Home Assistant project towards each year. Last year, we had the successful [Year of the Voice](/blog/2022/12/20/year-of-voice/), in which we built our voice assistant architecture from the ground up. And before that, we had “[Streamlining Experiences](/blog/2022/01/19/streamlining-experiences/)” where we took our first stab at improving the UX.
+拥有一系列良好的目标，能让我们凝聚社区和资源，快速共同构建新项目。在语音之年，我们吸引了新的贡献者，他们是唤醒词和语音技术方面的专家、多种语言的翻译者，以及打造令人惊叹的独一无二语音助手的爱好者。我们希望通过为 Home Assistant 项目的持续发展制定战略和方向来延续这一成功，而产品路线图正是实现这一目标的完美工具。
 
-Having a good set of goals allows us to focus our community and resources to build new projects rapidly together. With the Year of the Voice, we have attracted new contributors who are experts in wake words and voice technologies, translators of many languages, and hobbyists in building impressive one-of-a-kind voice assistants. We want to continue this success by laying out the strategy and direction for the continuous development of the Home Assistant project, and a product roadmap is a perfect tool for such a purpose.
+我们的路线图是对我们所关注产品领域贡献的公开召集。与许多商业产品的公开路线图不同，这并不是吸引客户购买那些模糊的、尚未实现的未来功能的营销手段。它是我们的贡献者以及我们这些项目维护者用来为我们共同的未来提前规划的工具。
 
-Our roadmap is an open call for contributions in the product areas we are focusing on. Unlike many public roadmaps of commercial products, this is not a marketing ploy to attract customers to buy into nebulous, unrealized future features. It is a tool for our contributors and us, the project maintainers, to plan ahead for our collective future.
-
-For this blog post, I’d like to detail how we came up with the roadmap, what it entails, and how you can build upon it together.
+在这篇博文中，我想详细介绍一下我们是如何制定这份路线图的、它包含哪些内容，以及你如何在此基础上共同建设。
 
 ~ Madelena
 
 <!--more-->
 
-## Where can I find the roadmap?
+## 我在哪里可以找到路线图？
 
-Our roadmaps will be published in our blog in the [Roadmap category](/blog/categories/roadmap/), this allows the community to provide feedback and discuss our direction in the forums easily.
+我们的路线图将发布在博客的[路线图分类](/blog/categories/roadmap/)中，这样社区就可以在论坛中轻松提供反馈并讨论我们的方向。
 
-Our first roadmap for midyear 2024, can be found [here](/blog/2024/06/12/roadmap-2024h1/).
+我们 2024 年年中的首份路线图可以在[这里](/blog/2024/06/12/roadmap-2024h1/)找到。
 
-## What is a roadmap?
+## 什么是路线图？
 
-### What it is
+### 它是什么
 
-A roadmap provides the general direction of where we want to take our projects next, aka the “North Star” ⭐.
+路线图提供了我们希望项目下一步发展的总体方向，也就是"北极星"⭐。
 
-With existing products, it can be easy to operate on autopilot, especially when we are in a rhythm of building new features. Once in a while, it is important for us to understand the strategic context behind why we are doing what we are doing for our users, and figure out how we can get there in the long term.
+对于现有产品，很容易进入自动驾驶模式，尤其是当我们处于构建新功能的节奏中时。偶尔，重要的是我们要理解我们为用户所做之事背后的战略背景，并弄清楚从长远来看我们如何达成目标。
 
-A conversation about our roadmap with our community and users is an opportunity for us to verify our understanding of your needs before actually spending time and resources building them. Ideally, if we had done an excellent job in our user research, then the roadmap should merely confirm what you need, and there should be no surprises.
+与社区和用户就路线图进行对话，是一个让我们在实际投入时间和资源构建之前验证我们对用户需求理解的机会。理想情况下，如果我们的用户研究做得足够好，那么路线图应该只是确认你的需求，而不应有任何意外。
 
-### What it is not
+### 它不是什么
 
-We want to emphasize that this is **_not_ a list of upcoming features**, nor does it indicate the exact timeframe of when features will be built. We will not know the exact features we need to build until we have a good grasp of the problem encountered through user research. Usually, the closer the priority is, the clearer the picture is, and the more likely we know what features to build.
+我们想强调的是，这**_不是_一份即将推出的功能列表**，也不表示功能构建的确切时间表。在通过用户研究充分掌握所遇到的问题之前，我们不会知道需要构建哪些具体功能。通常，优先级越近，图景越清晰，我们越有可能知道要构建哪些功能。
 
-## What is on our roadmap?
+## 我们的路线图上有什么？
 
-Our roadmap has three major elements: initiatives, themes, and timeframes.
+我们的路线图包含三个主要元素：举措、主题和时间框架。
 
-### Initiatives
+### 举措
 
-Our roadmap contains the list of initiatives (also known as “product opportunities” for all you PM nerds) that we intend to work on, such as “making automations easier to organize”. They indicate the overall outcome that we want to achieve. Sometimes, there would be obvious features that we all know we should be working on, such as the most requested “drag and drop” feature in order to “make dashboards easier and more intuitive to customize and use”. Sometimes the answers aren’t as obvious, which is when user research would help us a great deal in providing clarity and helping us brainstorm solutions.
+我们的路线图包含我们打算着手处理的举措列表（对于产品经理爱好者来说，也称为"产品机会"），例如"让自动化更易于整理"。它们表明我们想要实现的总体成果。有时，会有一些显而易见的功能，我们都知道应该去做，例如呼声最高的"拖放"功能，以"让仪表盘更易于自定义和使用、更加直观"。有时答案并不那么明显，这时用户研究就能极大地帮助我们理清思路并集思广益寻找解决方案。
 
-### Themes
+### 主题
 
-These initiatives are organized by themes, usually in the different product areas of the Home Assistant project, or by the common goal that these initiatives would achieve. To coordinate our efforts, each of these themes are usually led and driven by the same group of maintainers composed of developers, designers, and a product owner, who are passionate about the subject matter. For example, I love dashboards and that’s my current focus, while [@JLo](https://github.com/jlpouffier) loves Assist and is making great strides in those areas with our contributors.
+这些举措按主题组织，通常按照 Home Assistant 项目的不同产品领域，或按照这些举措将实现的共同目标来划分。为了协调我们的工作，每个主题通常由同一组维护者领导和推动，他们由开发人员、设计师和产品负责人组成，并对该主题充满热情。例如，我热爱仪表盘，这是我目前的关注重点，而 [@JLo](https://github.com/jlpouffier) 热爱 Assist，并正与我们的贡献者一起在这些领域取得长足进展。
 
-### Timeframes
+### 时间框架
 
-Our timeframes are divided roughly into what’s current, next, and later priorities. We decided against using exact dates because, on the one hand, guaranteeing a due date on features we might not even need to build puts unnecessary pressure on our maintainers. On the other hand, we cannot predict if or when our contributors will make contributions to our top initiatives. In general, a current priority is about three months, next is another three months after what’s current is done, and so on.
+我们的时间框架大致分为当前、接下来和稍后的优先事项。我们决定不使用确切的日期，原因在于：一方面，为我们可能根本不需要构建的功能保证截止日期，会给维护者带来不必要的压力；另一方面，我们无法预测贡献者是否或何时会为我们的重点举措做出贡献。一般来说，当前优先事项大约为三个月，接下来的是在当前事项完成后的另外三个月，以此类推。
 
-## How are roadmaps made?
+## 路线图是如何制定的？
 
-We want to make sure that this is an open source, open development, and open design process. So we, as the core project maintainers, will keep the dialog open to feedback and changes from our contributors and our community.
+我们希望确保这是一个开源、开放开发和开放设计的过程。因此，作为核心项目维护者，我们将保持对话开放，接受来自贡献者和社区的反馈与变更。
 
-For our first roadmap in midyear 2024, we worked hard for 7 months to build it from scratch in the following steps:
+为了制定 2024 年年中的首份路线图，我们努力了 7 个月，按照以下步骤从零开始构建：
 
-1. **Foundation**: We make sure that our [founder’s vision](/blog/2016/01/19/perfect-home-automation/) of what the best Home Assistant can be is reflected fully in the North Star of the roadmap. We also agree upon the purpose of the roadmap.
+1. **基础**：我们确保[创始人的愿景](/blog/2016/01/19/perfect-home-automation/)——即 Home Assistant 最好能成为什么样子——充分体现在路线图的北极星中。我们还就路线图的目的达成一致。
 
-2. **Collective feedback**: After that, we met with the core project maintainers of various product areas, from frontend, voice, OS, documentation, open protocols, ESPHome, and more. We collected hundreds of problems that they know are the most concerning to our users and their ideas on how these problems can be solved. We also scoured and scanned through every top feature request on our forums and from previous Months of What the Heck. We collated them into one huge list of product issues we need to solve.
+2. **集体反馈**：之后，我们会见了各个产品领域的核心项目维护者，涵盖前端、语音、OS、文档、开放协议、ESPHome 等等。我们收集了数百个他们知道最受用户关注的问题，以及他们对如何解决这些问题的想法。我们还仔细查阅了论坛上以及历届"吐槽月"中的每一个热门功能请求。我们将它们整理成一份庞大的待解决产品问题清单。
 
-3. **Prioritization**: We organized and categorized these issues into various initiatives that we can pursue. Finally, we prioritized all these initiatives by the number of potential users who could benefit from them, how big an impact they can make, how certain we are in the issue, or if research is needed before proceeding. The final result is then organized into the roadmap that you see now.
+3. **优先级排序**：我们将这些问题组织和归类为可以推进的各项举措。最后，我们根据可能受益的潜在用户数量、可能产生的影响大小、我们对问题的确定程度，或者在继续之前是否需要研究，对所有这些举措进行了优先级排序。最终结果被整理成你现在看到的路线图。
 
-A roadmap is a _living document_, and we intend to adjust our bearings and revisit it every half-year. For instance, when we improve initiatives to an adequate level or if the needs of our users and community change, we will move our resources to focus on the next important priorities.
+路线图是一份_动态文档_，我们打算每半年调整方向并重新审视一次。例如，当我们将某些举措改进到足够好的水平，或者用户和社区的需求发生变化时，我们会将资源转移到下一个重要的优先事项上。
 
-Our next update on the roadmap will be around late October to early November, after collecting your feedback from our infamous Month of What the Heck.
+我们的下一次路线图更新将在 10 月底至 11 月初左右，届时我们会收集大家在我们著名的"吐槽月"中的反馈。
 
-## How to use our roadmap
+## 如何使用我们的路线图
 
-As I mentioned before, our roadmap is not a list of future features, but an open call for contributions in the product areas we are focusing on.
+正如我之前提到的，我们的路线图不是一份未来功能列表，而是对我们所关注产品领域贡献的公开召集。
 
-If you would like to contribute to the Home Assistant project, I hope that our roadmap can provide you with ideas and guidance on what you can do. There are a number of ways you can support this journey. Let’s build the future of the Open Home together!
+如果你想为 Home Assistant 项目做出贡献，我希望我们的路线图能为你提供可以做什么的想法和指导。你可以通过多种方式支持这段旅程。让我们一起构建开放之家的未来吧！
 
-- **Develop**: If you are a developer, of course you can contribute your code!
+- **开发**：如果你是开发人员，当然可以贡献你的代码！
 
-  If you are an expert in the areas we are currently focused on in our roadmap, please feel free to reach out to us directly on [Discord](/join-chat). For example, if our current focus is to “improve voice assistant abilities out of the box” and if you were a wake word or LLM expert, that’s perfect! Please reach out and see where you can help.
+  如果你是我们路线图当前关注领域的专家，请随时通过 [Discord](/join-chat) 直接联系我们。例如，如果我们当前的重点是"开箱即用地提升语音助手能力"，而你是唤醒词或 LLM 专家，那就再合适不过了！请与我们联系，看看你能在哪里提供帮助。
 
-  If you know what you want to build, awesome! Be sure to check out our developer docs and learn about our [review process](https://developers.home-assistant.io/docs/review-process).
+  如果你知道自己想要构建什么，太棒了！请务必查看我们的开发者文档，并了解我们的[审核流程](https://developers.home-assistant.io/docs/review-process)。
 
-  If you don’t have any ideas on what to code, please feel free to check out our [GitHub issues](https://github.com/home-assistant/core/issues) and our [top feature requests](https://community.home-assistant.io/c/feature-requests/13/l/latest?order=votes). You may also chat with other folks on Discord to find out what needs your help the most.
+  如果你不知道要写什么代码，请随时查看我们的 [GitHub issues](https://github.com/home-assistant/core/issues) 和我们的[热门功能请求](https://community.home-assistant.io/c/feature-requests/13/l/latest?order=votes)。你也可以在 Discord 上与其他人聊天，了解哪些方面最需要你的帮助。
 
-- **Design**: If you are a product person or a designer, we need you! Many of our features and contributions need great product goals, research, and design that solve real problems. Help us brainstorm ideas and solutions for the problems we want to solve on our roadmap, or report any new unforeseen problems that you notice in our community.
+- **设计**：如果你是产品人员或设计师，我们需要你！我们的许多功能和贡献都需要出色的产品目标、研究和设计来解决真实问题。请帮助我们为路线图上想要解决的问题集思广益，或者报告你在社区中注意到的任何新的、未预料到的问题。
 
-- **Participate in user research**: If you and your housemates or family are interested, we would love to have you as part of our user research pool. From time to time, we will send out surveys or invite users to user interviews. This allows us to get an objective understanding of our users and validate and test our assumptions. Sign up to be part of the [Home Assistant User Research Group](https://forms.clickup.com/2533032/f/2d9n8-12931/52N1KK00E9BXEW71TN).
+- **参与用户研究**：如果你和你的室友或家人有兴趣，我们很乐意让你们加入我们的用户研究库。我们会不定期发送调查问卷或邀请用户参加用户访谈。这让我们能够客观地了解用户，并验证和测试我们的假设。请注册加入 [Home Assistant 用户研究小组](https://forms.clickup.com/2533032/f/2d9n8-12931/52N1KK00E9BXEW71TN)。
 
-- **Guide our direction**: As already mentioned, we use our [Feature Request](https://community.home-assistant.io/c/feature-requests/) and [Month of What The Heck?](https://community.home-assistant.io/c/what-the-heck/56) forums to guide the creation and prioritization of the roadmap. The number of votes and the amount of thoughtful discussions and creative ideas matter, so please participate in the threads and help guide the direction of our project.
+- **指引我们的方向**：如前所述，我们使用[功能请求](https://community.home-assistant.io/c/feature-requests/)和[吐槽月？](https://community.home-assistant.io/c/what-the-heck/56)论坛来指导路线图的制定和优先级排序。投票数量以及深入讨论和创意想法的数量都很重要，所以请参与这些讨论帖，帮助指引我们项目的方向。
 
-And that’s all you need to know about our roadmaps! Thanks for reading! Looking forward to collaborating with you on the Home Assistant project soon!
+以上就是关于我们路线图你需要了解的全部内容！感谢阅读！期待很快与你在 Home Assistant 项目上合作！
 
 ~ Madelena
 
-## FAQ
+## 常见问题
 
-#### 1. I want feature X!
+#### 1. 我想要功能 X！
 
-Sure thing, we hear you. If you really want feature X, can you tell us and everyone in our community more about it, such as, what problems will this feature solve? Better yet, is it a recurring problem you have noticed that will help many other people? Use cases, research, and various evidence help us all decide whether we will proceed with such a feature. Make some noise on our forums, submit it to our feature requests, and see if it resonates with others. Maybe a contributor can help you out if the need is strong enough
+没问题，我们听到了。如果你真的想要功能 X，你能告诉我们以及社区中的每个人更多相关信息吗？例如，这个功能会解决什么问题？更好的是，这是否是你注意到的一个反复出现、能帮助许多其他人的问题？用例、研究和各种证据能帮助我们所有人决定是否推进这样的功能。在我们的论坛上发声，将其提交到我们的功能请求中，看看是否引起其他人的共鸣。如果需求足够强烈，也许会有贡献者帮助你实现。
 
-#### 2. I think the Home Assistant project should go in direction Y.
+#### 2. 我认为 Home Assistant 项目应该朝方向 Y 发展。
 
-If you have a brilliant vision of what Home Assistant can become, please feel free to discuss them openly in the comments section of the roadmap, or post your thoughts on our forums. Our direction is determined by the collective needs of our users, guided by our Open Home values of privacy, choice, and sustainability. Any ideas that can benefit these areas may be considered to become part of our project vision.
+如果你对 Home Assistant 能成为什么样子有出色的愿景，请随时在路线图的评论区公开讨论，或在我们论坛上发布你的想法。我们的方向由用户的集体需求决定，并以我们开放之家关于隐私、选择和可持续性的价值观为指导。任何能使这些领域受益的想法都可能被考虑纳入我们的项目愿景。

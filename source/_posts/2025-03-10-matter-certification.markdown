@@ -11,68 +11,67 @@ categories:
   - Matter
 og_image: /images/blog/2025-03-matter-certification/art.jpg
 ---
-
 <p><img src='/images/blog/2025-03-matter-certification/art.jpg' alt="Home Assistant is officially matter certified" class='no-shadow' /></p>
 
-Matter in Home Assistant has been officially certified! 🎉 The Connectivity Standards Alliance (CSA) has certified [Home Assistant](https://csa-iot.org/csa_product/home-assistant/) and the [Open Home Foundation Matter Server](https://csa-iot.org/csa_product/open-home-foundation-matter-server/), the first open-source project to receive this certification. Certification is proof that open source projects can sit among, or even above, big tech when it comes to providing the best smart home experience.
+Home Assistant 中的 Matter 已正式获得认证！🎉 连接标准联盟（CSA）已认证 [Home Assistant](https://csa-iot.org/csa_product/home-assistant/) 和 [Open Home Foundation Matter Server](https://csa-iot.org/csa_product/open-home-foundation-matter-server/)，这是首个获得该认证的开源项目。认证证明了开源项目在提供最佳智能家居体验方面，可以与大型科技公司比肩，甚至更胜一筹。
 
-Home Assistant, as part of the [Open Home Foundation](https://www.openhomefoundation.org/), strongly believes in open standards. They embody our values of choice, privacy, and sustainability in the smart home. When a standard is well supported, consumers get access to a wide range of smart home devices that should work far into the future, which is great for sustainability. Best of all, they work locally, keeping your smart home data in your home.
+Home Assistant 作为 [Open Home Foundation](https://www.openhomefoundation.org/) 的一部分，坚信开放标准。这些标准体现了我们在智能家居中对选择、隐私和可持续性的价值观。当一个标准得到良好支持时，消费者就能接触到种类繁多的智能家居设备，这些设备在未来很长时间内都能正常工作，这对可持续性大有裨益。最棒的是，它们可以在本地运行，让你的智能家居数据留在你的家中。
 
-All these benefits led us to include open standards certification [in our roadmap](/blog/2024/06/12/roadmap-2024h1/#open-standards-certified-quality). Home Assistant's implementations of Matter, Zigbee, and Z-Wave are already industry-leading, so it only makes sense to clearly signal and give users peace of mind that we provide true compatibility. This most recent certification is not just big for Home Assistant, but read on to see how it also helps any open source project looking to use Matter.
+所有这些好处促使我们将开放标准认证[纳入我们的路线图](/blog/2024/06/12/roadmap-2024h1/#open-standards-certified-quality)。Home Assistant 对 Matter、Zigbee 和 Z-Wave 的实现已经处于行业领先地位，因此明确传达这一点、让用户放心我们提供真正的兼容性，是顺理成章的事。这次最新的认证不仅对 Home Assistant 意义重大，请继续阅读，了解它如何帮助任何想要使用 Matter 的开源项目。
 
 <!--more-->
 
-## Matter matters
+## Matter 至关重要
 
-<p class="img"><lite-youtube videoid="rEugjMk-4II" videotitle="State of Matter 2024"></lite-youtube>Our live stream from 2024 explains Matter in depth</p>
+<p class="img"><lite-youtube videoid="rEugjMk-4II" videotitle="State of Matter 2024"></lite-youtube>我们 2024 年的直播深入讲解了 Matter</p>
 
-Matter is the latest smart home open standard, which is looking to connect and control smart home devices regardless of their manufacturer or which ecosystem you want to control them from. Like the other open standards we support, it can be controlled fully locally, meaning these devices are not reliant on the cloud to work. The Connectivity Standards Alliance (CSA) is the body behind the Matter standard, representing its many members. They certify devices and set the rules on how they work together.
+Matter 是最新的智能家居开放标准，旨在连接和控制智能家居设备，而不受设备制造商或你希望使用哪个生态系统来控制的限制。与我们支持的其他开放标准一样，它可以完全在本地控制，这意味着这些设备不依赖云端即可工作。连接标准联盟（CSA）是 Matter 标准背后的机构，代表其众多成员。他们负责认证设备，并制定设备协同工作的规则。
 
-If you're not familiar with Matter, I'm not surprised. Though its adoption is growing, it's only a [couple of years old](https://csa-iot.org/newsroom/matter-arrives/). The most important companies in the smart home space have joined this standard, but support is still growing and becoming more consistent. If it fulfills its promise, any smart home product should work with your ecosystem of choice, and that makes us optimistic about its future.
+如果你对 Matter 不太熟悉，我不感到意外。尽管它的采用率正在增长，但它也才诞生[几年时间](https://csa-iot.org/newsroom/matter-arrives/)。智能家居领域最重要的公司都已加入这一标准，但支持仍在不断增长并趋于一致。如果它能兑现承诺，任何智能家居产品都应该能与你所选的生态系统协同工作，这让我们对其未来充满乐观。
 
-More and more Matter devices are entering the market, and if you're buying new smart devices, it will just be a matter of time 😉 before you own one. To this point, Matter devices are even a part of our [Works with Home Assistant](https://partner.home-assistant.io/) program. [Aqara was the first](/blog/2024/09/03/aqara-joins-works-with-home-assistant/) to join our program with Matter devices, and we tested these devices ourselves to ensure they give the best experience possible in Home Assistant. This year, we expect many more Matter devices to join the program, and we should have more updates soon.
+越来越多的 Matter 设备进入市场，如果你正在购买新的智能设备，那么拥有一个 Matter 设备只是时间问题 😉。到目前为止，Matter 设备甚至已成为我们 [Works with Home Assistant](https://partner.home-assistant.io/) 计划的一部分。[Aqara 是第一个](/blog/2024/09/03/aqara-joins-works-with-home-assistant/)携 Matter 设备加入我们计划的品牌，我们亲自测试了这些设备，以确保它们在 Home Assistant 中提供尽可能好的体验。今年，我们预计会有更多 Matter 设备加入该计划，很快就会有更多更新。
 
-From a technical perspective, Matter is really interesting---it can work with different smart home systems at the same time. It also keeps the way devices connect and communicate separate, allowing it to connect to devices over Wi-Fi, Ethernet, and [Thread](/integrations/thread/) (a new mesh network technology for smart devices). Read our [State of Matter blog](/blog/2024/01/25/matter-livestream-blog/) or watch Paulus' appearance on [the Vergecast Matter Holiday Spec-Tacular](https://youtu.be/0Y75XEXAXfY?si=nSDpP6THkWhkARuc&t=3493) for a deeper dive into the standard.
+从技术角度来看，Matter 非常有趣——它可以同时与不同的智能家居系统协同工作。它还将设备的连接和通信方式分离开来，使其能够通过 Wi-Fi、以太网和 [Thread](/integrations/thread/)（一种面向智能设备的新型网状网络技术）连接到设备。请阅读我们的 [State of Matter 博客](/blog/2024/01/25/matter-livestream-blog/)，或观看 Paulus 在 [the Vergecast Matter Holiday Spec-Tacular](https://youtu.be/0Y75XEXAXfY?si=nSDpP6THkWhkARuc&t=3493) 上的亮相，以更深入地了解这一标准。
 
-## What certification brings
+## 认证带来了什么
 
-<p class="img"><img src='/images/blog/2025-03-matter-certification/ha-matter.png' alt="Home Assistant Matter certification"/>Well, this is a bit... awesome</p>
+<p class="img"><img src='/images/blog/2025-03-matter-certification/ha-matter.png' alt="Home Assistant Matter certification"/>嗯，这有点……太棒了</p>
 
-First and foremost, from a usability perspective, nothing will change for you. We are consistently the first to adopt the newest Matter versions, currently providing the highest version available. We'll keep on improving the Matter Server and the Matter integration at the same pace, ensuring that all device types in the Matter spec will work perfectly with Home Assistant---just from now on it will come with this certification badge.
+首先，从易用性角度来看，对你来说不会有任何变化。我们一直是最先采用最新 Matter 版本的用户，目前提供的是可用的最高版本。我们将以同样的速度持续改进 Matter Server 和 Matter 集成，确保 Matter 规范中的所有设备类型都能与 Home Assistant 完美配合——只是从现在起，它会带上这个认证徽章。
 
-The [Open Home Foundation Matter Server](https://csa-iot.org/csa_product/open-home-foundation-matter-server/) is now an officially trusted/certified software component, while [Home Assistant](https://csa-iot.org/csa_product/home-assistant/) is a certified "User Interface Component" (more on this distinction below). This allows us to clearly show this with a logo, along with being listed on the Matter website. For new Home Assistant users, this helps build confidence, knowing it is a supported way to use Matter. Similarly, for brands that don't know much about Home Assistant, these references can be surprisingly helpful, and it's our goal to have more brands target Home Assistant in their development. Another handy part of being certified is getting more access to pre-test new devices and SDK revisions, which will help development going forward.
+[Open Home Foundation Matter Server](https://csa-iot.org/csa_product/open-home-foundation-matter-server/) 现在是官方受信任/认证的软件组件，而 [Home Assistant](https://csa-iot.org/csa_product/home-assistant/) 是经过认证的"用户界面组件"（关于这一区别的更多信息见下文）。这使我们能够通过徽标清晰地展示这一点，并被列在 Matter 网站上。对于新的 Home Assistant 用户来说，这有助于建立信心，让他们知道这是一种受支持的使用 Matter 的方式。同样，对于不太了解 Home Assistant 的品牌来说，这些参考信息可能会出人意料地有帮助，我们的目标是让更多品牌在开发时以 Home Assistant 为目标。获得认证的另一个便利之处是，可以更多地参与新设备和 SDK 版本的预测试，这将有助于后续的开发。
 
-### Why two certifications (and the server add-on)
+### 为什么是两项认证（以及服务器附加组件）
 
-<p class="img"><img src='/images/blog/2025-03-matter-certification/ohf-matter.png' alt="Open Home Foundation Matter Server is certified"/>So much fun we did it twice</p>
+<p class="img"><img src='/images/blog/2025-03-matter-certification/ohf-matter.png' alt="Open Home Foundation Matter Server is certified"/>乐趣太多，所以我们做了两次</p>
 
-If you're confused why we certified both Home Assistant and Open Home Foundation Matter Server, there are a couple of legal/procedural reasons, but it comes with some useful benefits. We certified the server as a standalone component to allow any project to use it. Each project that uses it, including Home Assistant, will have to go through a certification process to acknowledge that it uses a certified component as a "User Interface Component". Certification for the Open Home Foundation Matter Server means it properly connects and communicates with other Matter devices, while certification for Home Assistant is about being able to display the Matter trademark.
+如果你对我们为什么同时认证 Home Assistant 和 Open Home Foundation Matter Server 感到困惑，这有几个法律/程序上的原因，但也带来了一些实用的好处。我们将服务器作为独立组件进行认证，以便任何项目都可以使用它。每个使用它的项目（包括 Home Assistant）都必须经过认证流程，确认其将经过认证的组件作为"用户界面组件"使用。Open Home Foundation Matter Server 的认证意味着它能与其他 Matter 设备正确连接和通信，而 Home Assistant 的认证则关乎能够展示 Matter 商标。
 
-This separation is important because it means that we won't need to go through recertification every time we update Home Assistant. This way we can keep the Matter-related backend isolated in both a software and certification sense. This is also why we will need to continue to have the Open Home Foundation Matter Server as an add-on, and it cannot be built into [Home Assistant Core](/installation/#about-installation-methods).
+这种分离很重要，因为这意味着我们不需要在每次更新 Home Assistant 时都重新认证。这样，我们可以在软件和认证两个层面上将 Matter 相关的后端保持隔离。这也是为什么我们需要继续将 Open Home Foundation Matter Server 作为附加组件提供，而不能将其内置到 [Home Assistant Core](/installation/#about-installation-methods) 中。
 
-## The road to certification
+## 认证之路
 
-Becoming Matter certified was not easy. When we started certification, the process was tooled up to test and certify devices, not Matter controllers, let alone completely software-based (and open source) controllers. We chose to collaborate with [Resillion](https://www.resillion.com/services/conformance-interoperability/wireless-product-testing/matter-certification/) for our certification. They are a testing and certification house based in Belgium with a lot of experience certifying Matter products. They do the formal testing and submit the results to the CSA. Together, we collaborated to write thousands of lines of test scripts, ensuring that as many test cases as possible were automated.
+获得 Matter 认证并非易事。当我们开始认证时，整个流程是为测试和认证设备而设计的，而不是为 Matter 控制器，更不用说完全基于软件（且开源）的控制器了。我们选择与 [Resillion](https://www.resillion.com/services/conformance-interoperability/wireless-product-testing/matter-certification/) 合作进行认证。他们是一家位于比利时的测试与认证机构，在认证 Matter 产品方面拥有丰富经验。他们执行正式测试并将结果提交给 CSA。我们共同合作编写了数千行测试脚本，确保尽可能多的测试用例实现自动化。
 
-<p class="img"><img src='/images/blog/2025-03-matter-certification/lab.jpg' alt="Marcel van der Veldt at the Resillion lab"/>My visit to Resillion's lab, I brought my own lab coat</p>
+<p class="img"><img src='/images/blog/2025-03-matter-certification/lab.jpg' alt="Marcel van der Veldt at the Resillion lab"/>我参观 Resillion 实验室时，自带了实验服</p>
 
-We really appreciate Resillion for taking on this challenge. Not only were we the first controller they certified, but we also went for all the device types in the Matter 1.3 specification. This was a huge effort for all involved, but now that these test scripts exist, they only require minor updates for each new version; we can reuse them whenever we need to recertify.
+我们非常感谢 Resillion 接受这一挑战。我们不仅是他们认证的首个控制器，还涵盖了 Matter 1.3 规范中的所有设备类型。这对所有参与者来说都是一项巨大的工程，但现在这些测试脚本已经存在，每个新版本只需少量更新；我们可以在需要重新认证时随时复用它们。
 
 <div class="alert">
-    <p>“At Resillion, we strongly support interoperability in connected home technology, and assure, secure and innovate to help make this technology work for everyone. For us, this was not only a fantastic way to contribute to the Home Assistant open-source project, but also upgrade our own Home Assistant instances with Matter, as enthusiasts of the project running active instances of HA in our own homes.</p>
-    <p>“Working on a controller utilizing the full Matter 1.3 feature set presents a great opportunity to advance HA and Matter, and we look forward to supporting the developed codebase and further contributing to an open smart home.”</p>
-    <em style="text-align: right; display: block;">- Jan Claes, Head of testing services - C&I Global, Resillion</em>
+    <p>"在 Resillion，我们大力支持互联家庭技术中的互操作性，并通过保证、安全和创新来帮助这项技术为每个人服务。对我们来说，这不仅是为 Home Assistant 开源项目做出贡献的绝佳方式，作为在自己家中运行 HA 活跃实例的项目爱好者，我们也借此升级了自己的 Home Assistant 实例并加入了 Matter。</p>
+    <p>"开发一个利用完整 Matter 1.3 功能集的控制器，为推进 HA 和 Matter 提供了绝佳机会，我们期待支持所开发的代码库，并为开放的智能家居做出进一步贡献。"</p>
+    <em style="text-align: right; display: block;">- Jan Claes，Resillion 测试服务主管 - C&I Global</em>
 </div>
 
-This is another example of something that's only possible because of the support we get from users subscribing to [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud). Certification would be very difficult for any other open-source project, but we have the funding first to build a great server and also to pay for the required testing. Now this open source implementation exists and can be used by any project looking to add Matter.
+这是又一个只有依靠用户订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）的支持才可能实现的例子。认证对任何其他开源项目来说都非常困难，但我们既有资金打造出色的服务器，也有资金支付所需的测试费用。现在这个开源实现已经存在，任何想要添加 Matter 支持的项目都可以使用。
 
-## The future Matters
+## 未来 Matters
 
-As we continue improving our Matter implementation, the Matter standard itself is also evolving. Even with the progress it has made in the past year, there are still challenges to overcome. Matter is completely built on IPv6, and its rollout is uncovering the poor state of IPv6 support in today's network hardware. Also, as it's a complicated standard, it can be difficult to explain concepts like Thread and Fabrics to the average user, but hopefully users won't need to be experts in the future to get the most out of Matter in their homes.
+在我们持续改进 Matter 实现的同时，Matter 标准本身也在不断演进。尽管它在过去一年取得了进展，但仍有挑战需要克服。Matter 完全构建在 IPv6 之上，而它的推广正暴露出当今网络硬件对 IPv6 支持的糟糕状况。此外，由于它是一个复杂的标准，向普通用户解释 Thread 和 Fabric 等概念可能比较困难，但希望未来用户无需成为专家，也能在家中充分利用 Matter。
 
-Some might call Matter the smart home standard to replace all others, but we believe that there's room for multiple standards, each providing its own unique benefits. We are focused on providing the highest support for all local smart home standards ([certifying other standards is on our roadmap](/blog/2024/11/15/roadmap-2024h2/#open-protocols)) and ensuring they work far into the future, which is great for consumer choice and sustainability.
+有人可能称 Matter 为取代所有其他标准的智能家居标准，但我们相信多种标准都有存在的空间，每种标准都能提供其独特的优势。我们专注于为所有本地智能家居标准提供最高水平的支持（[认证其他标准已列入我们的路线图](/blog/2024/11/15/roadmap-2024h2/#open-protocols)），并确保它们在未来很长时间内都能正常工作，这对消费者的选择和可持续性都大有裨益。
 
-As Home Assistant grows and takes important steps like certification, the more credibility we gain in the industry---it's a virtuous circle that helps us and Open Home projects continuously improve. Thanks for your support and helping us make this possible 🙏.
+随着 Home Assistant 的成长并迈出认证等重要步伐，我们在行业中获得的公信力也越来越多——这是一个良性循环，帮助我们和 Open Home 项目持续改进。感谢你的支持，帮助我们实现这一切 🙏。
 
-**Try the Matter in Home Assistant today:**
+**立即体验 Home Assistant 中的 Matter：**
 [<img src='https://my.home-assistant.io/badges/config_flow_start.svg' style='border: 0;box-shadow: none;' alt="!Open your Home Assistant instance and show the dashboard of an add-on.">](https://my.home-assistant.io/redirect/config_flow_start?domain=matter)

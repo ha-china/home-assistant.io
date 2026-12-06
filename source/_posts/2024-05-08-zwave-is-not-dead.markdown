@@ -9,98 +9,97 @@ comments: true
 categories: Z-Wave
 og_image: /images/blog/2024-05-zwave-is-not-dead/art.jpg
 ---
-
 <p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/art.jpg'/><i>Art by Clelia Rella</i></p>
 
-**TL;DR: Z-Wave is alive and well, partly due to a strong community that is building new open-source resources. To thrive well into the future, it must take further steps to open its technology.**
+**TL;DR：Z-Wave 依然充满活力，这在一定程度上要归功于一个正在构建新的开源资源的强大社区。为了在未来蓬勃发展，它必须采取进一步措施开放其技术。**
 
-Last week, Dominic, Uwe, and I (Paulus) attended the Z-Wave Alliance member meeting in Austin, Texas. It was the first meeting since we [became a member](/blog/2024/02/15/nabu-casa-joins-z-wave-alliance/) and we came with a mission: tell Alliance members about the work done by the open-source community for Z-Wave and find new avenues for collaboration.
+上周，Dominic、Uwe 和我（Paulus）参加了在德克萨斯州奥斯汀举行的 Z-Wave Alliance 成员会议。这是我们[成为成员](/blog/2024/02/15/nabu-casa-joins-z-wave-alliance/)以来的第一次会议，我们带着一个使命而来：向 Alliance 成员介绍开源社区为 Z-Wave 所做的工作，并寻找新的合作途径。
 
-Three of us attended, each representing different facets of Z-Wave within the Open Home Foundation: Dominic is the founder and maintainer of Z-Wave JS, which powers the Z-Wave integration in Home Assistant. Uwe leads the development of the Home Assistant Z-Wave stick that we’re working on, and I was there to enable collaborations with other Z-Wave members. Big thanks to [Home Assistant Link subscribers](https://www.nabucasa.com/) (formerly known as Home Assistant Cloud) – thanks to you we can do this work full-time at Nabu Casa.
+我们三人一同出席，各自代表 Open Home Foundation 中 Z-Wave 的不同方面：Dominic 是 Z-Wave JS 的创始人和维护者，该驱动为 Home Assistant 中的 Z-Wave 集成提供支持。Uwe 负责我们正在开发的 Home Assistant Z-Wave 加密狗的开发，而我此行是为了促成与其他 Z-Wave 成员的合作。非常感谢 [Home Assistant Link 订阅者](https://www.nabucasa.com/)（前身为 Home Assistant Cloud）——多亏了你们，我们才能在 Nabu Casa 全职从事这项工作。
 
-### A little background on Z-Wave
+### 关于 Z-Wave 的一点背景
 
-To use Z-Wave in Home Assistant, our users buy a Z-Wave certified USB stick and combine it with Z-Wave certified devices. Home Assistant then connects to the stick using Z-Wave JS, developed by Dominic, and we’re off to the races. Z-Wave JS was developed completely outside of the Z-Wave Alliance, and is based on the published version of the Z-Wave specification.
+要在 Home Assistant 中使用 Z-Wave，用户需要购买经过 Z-Wave 认证的 USB 加密狗，并将其与经过 Z-Wave 认证的设备配合使用。Home Assistant 随后通过 Dominic 开发的 Z-Wave JS 连接到加密狗，一切就绪。Z-Wave JS 完全是在 Z-Wave Alliance 之外开发的，基于已发布的 Z-Wave 规范版本。
 
-Z-Wave wasn’t always this open - Z-Wave used to be owned by a single company, which was later acquired by Silicon Labs. SiLabs decided it was time for change and turned the Z-Wave Alliance into a Standards Development Organization (SDO) that is controlled by its members and a standard that is open.
+Z-Wave 并非一直如此开放——Z-Wave 曾由一家公司独有，该公司后来被 Silicon Labs 收购。SiLabs 决定是时候做出改变了，将 Z-Wave Alliance 转变为一个由成员控制的标准开发组织（SDO），并将 Z-Wave 变成一个开放的标准。
 
-As it stands, there are still parts of Z-Wave that are not open yet, including the firmware that is running on Z-Wave sticks. I might have mentioned _a couple of times,_ including in my keynote, that we should open up more. It is a good thing to let everyone help fix bugs, improve code quality, and improve diagnostics.
+就目前而言，Z-Wave 仍有部分内容尚未开放，包括运行在 Z-Wave 加密狗上的固件。我可能已经提过_好几次了_，包括在我的主题演讲中，我们应该更加开放。让每个人都能帮助修复错误、提高代码质量和改进诊断，这是一件好事。
 
 <!--more-->
 
-## Opening Keynote
+## 开场主题演讲
 
-One of the conditions that we negotiated when joining the Z-Wave Alliance was that we would be allowed to give an opening keynote to explain the work we have been doing. For the last 8 years, Home Assistant has been doing its own thing with Z-Wave. We have contact with manufacturers of Z-Wave devices via [our partner program](https://partner.home-assistant.io/), but never established an official relationship with the Alliance. We decided that it was time to change that.
+我们加入 Z-Wave Alliance 时谈成的条件之一，就是允许我们进行一场开场主题演讲，介绍我们一直在做的工作。在过去的 8 年里，Home Assistant 一直在独立地做自己的 Z-Wave 事情。我们通过[合作伙伴计划](https://partner.home-assistant.io/)与 Z-Wave 设备制造商保持联系，但从未与 Alliance 建立正式关系。我们决定是时候改变这一点了。
 
-We launched the [Open Home Foundation](https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/) last month, a nonprofit that fights for privacy, choice, and sustainability in the smart home – and anyone who lives in one. Open smart home standards like Z-Wave are an important building block for this. With Z-Wave, your data stays at home as communication is fully local. It’s a standard meant to offer consumers choice, and with no reliance on the cloud, devices can continue to work long after a manufacturer ends support, or frankly doesn’t care anymore.
+我们于上个月发布了 [Open Home Foundation](https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/)，这是一个为智能家居——以及生活在其中的每个人——争取隐私、选择权和可持续性的非营利组织。像 Z-Wave 这样的开放智能家居标准是其中的重要基石。使用 Z-Wave，你的数据留在家里，因为通信完全在本地进行。这是一个旨在为消费者提供选择权的标准，由于不依赖云端，即使制造商停止支持——或者坦率地说不再关心——设备也能长期继续工作。
 
-If you follow tech news, you might be wondering now: What about Matter? With the OHF, we believe in choice, including at the standard level. Each standard is built on top of different technologies, and each has pros and cons. Z-Wave is great because it works without Wi-Fi, and its sub-GHz frequency is less busy, allowing it to travel further.
+如果你关注科技新闻，现在可能会想：那 Matter 呢？对于 OHF，我们相信选择权，包括在标准层面。每个标准都建立在不同的技术之上，各有优缺点。Z-Wave 的优势在于它无需 Wi-Fi 即可工作，而且其 sub-GHz 频段不那么拥挤，信号可以传播得更远。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/paulus-z-wave.jpeg'/>Paulus Schoutsen presenting</p>
+<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/paulus-z-wave.jpeg'/>Paulus Schoutsen 在演讲</p>
 
-In my keynote to the Alliance, I introduced the work we’ve been doing with Home Assistant, Z-Wave JS, and the Open Home Foundation. According to [our opt-in analytics](https://analytics.home-assistant.io), 9.7% of our users use Z-Wave. This also means that 90.3% of installations are one Z-Wave stick away from being able to use Z-Wave. Z-Wave JS has opt-in statistics, which show on average there are 17 Z-Wave devices per network. **Math time:**
+在我对 Alliance 的主题演讲中，我介绍了我们在 Home Assistant、Z-Wave JS 和 Open Home Foundation 方面所做的工作。根据[我们的自愿加入分析数据](https://analytics.home-assistant.io)，9.7% 的用户使用 Z-Wave。这也意味着 90.3% 的安装实例距离能够使用 Z-Wave 只差一个 Z-Wave 加密狗。Z-Wave JS 有自愿加入的统计数据，显示平均每个网络有 17 台 Z-Wave 设备。**来算笔账：**
 
 <p align="center"><b>
-1 million active Home Assistant installations<br>
+100 万活跃的 Home Assistant 安装实例<br>
 x<br>
-9.7% using Z-Wave<br>
+9.7% 使用 Z-Wave<br>
 x<br>
-17 Z-Wave devices<br>
+17 台 Z-Wave 设备<br>
 =<br>
-1.7 million Z-Wave devices in use </b></p>
+170 万台正在使用的 Z-Wave 设备</b></p>
 
-When it comes to smart home standards, all big smart home platforms are all-in on Matter and have skipped or forgotten about Z-Wave – except for Home Assistant. We have always featured Z-Wave in our list of integrations and are big promoters of the standard.
+说到智能家居标准，所有大型智能家居平台都全力押注 Matter，跳过或遗忘了 Z-Wave——除了 Home Assistant。我们一直将 Z-Wave 列入我们的集成列表中，并且是该标准的积极推广者。
 
-This is where I introduced our goal for Z-Wave to the Alliance: we want Z-Wave to be a successful consumer-facing brand. Z-Wave is very popular among companies in the US making security products (like Ring). However, the consumer doesn’t know they are using Z-Wave because it is an implementation detail. This holds Z-Wave back from becoming a rich ecosystem.
+这就是我向 Alliance 介绍我们对 Z-Wave 的目标的地方：我们希望 Z-Wave 成为一个成功的面向消费者的品牌。Z-Wave 在美国生产安防产品（如 Ring）的公司中非常受欢迎。然而，消费者并不知道自己在使用 Z-Wave，因为它只是一个实现细节。这阻碍了 Z-Wave 成为一个丰富的生态系统。
 
-For us, success means that there are many manufacturers making Z-Wave devices and that users have an abundance of choice in each product category.
+对我们来说，成功意味着有许多制造商生产 Z-Wave 设备，并且用户在每个产品类别中都有丰富的选择。
 
 <p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/keynote.png'/></p>
 
-Z-Wave JS is an independent driver created from the ground up based on the published Z-Wave specification. Dominic has put a lot of effort into this, and his work has formed a community of people passionate about developing the best open Z-Wave driver. Our community has many power users who test Z-Wave JS and make sure it scales and works with both old and new devices.
+Z-Wave JS 是一个基于已发布的 Z-Wave 规范从零开始构建的独立驱动程序。Dominic 在这方面付出了大量努力，他的工作凝聚了一个热衷于开发最佳开放 Z-Wave 驱动程序的社区。我们的社区有许多高级用户，他们测试 Z-Wave JS，确保其可扩展，并能兼容新旧设备。
 
-We are working on getting Z-Wave JS certified to get companies to consider adopting it. Good news on that front – there is already one company that has dropped their 20-year-old Z-Wave stack in favor of Z-Wave JS. Let’s get more on board!
+我们正在努力让 Z-Wave JS 获得认证，以促使公司考虑采用它。这方面有好消息——已经有一家公司放弃了他们使用了 20 年的 Z-Wave 协议栈，转而采用 Z-Wave JS。让我们争取让更多公司加入！
 
-Our efforts to make Z-Wave a success go beyond making an open source Z-Wave driver and smart home platform. We also created the Z-Wave JS Firmware Update service to provide updates for Z-Wave devices. For this service we are currently working with 8 different manufacturers to provide firmware for 187 devices. In my keynote I told the audience that we want to help more manufacturers provide updates to their users.
+我们为 Z-Wave 的成功所做的努力不止于开发开源的 Z-Wave 驱动程序和智能家居平台。我们还创建了 Z-Wave JS Firmware Update 服务，为 Z-Wave 设备提供更新。目前我们正与 8 家不同的制造商合作，为 187 台设备提供固件。在主题演讲中，我告诉听众，我们希望帮助更多制造商向其用户提供更新。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/firmware.png'/>The companies that contribute their firmware to the Z-Wave JS Firmware Update service.</p>
+<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/firmware.png'/>向 Z-Wave JS Firmware Update 服务贡献固件的公司。</p>
 
-In the end, I wrapped up my talk pushing the Alliance to open up more: we all want Z-Wave to succeed. If it is more open, it will be easier for users to adopt. This will lead to more tooling, more apps, more everything. That will, in return, lead to a bigger Z-Wave ecosystem where we can all thrive. Some will do it for sales, or in our case, to drive forward products that value privacy, choice, and sustainability.
+最后，我在演讲结束时敦促 Alliance 更加开放：我们都希望 Z-Wave 成功。如果它更加开放，用户就更容易采用。这将带来更多的工具、更多的应用、更多的方方面面。反过来，这将带来一个更大的 Z-Wave 生态系统，让我们所有人都能在其中蓬勃发展。有些人是为了销售，而在我们的案例中，是为了推动重视隐私、选择权和可持续性的产品。
 
-We are all in this Alliance to have our devices work together. Let’s not compete on who can best control a Z-Wave light bulb.
+我们加入这个 Alliance 都是为了让我们的设备协同工作。让我们不要在谁能最好地控制 Z-Wave 灯泡上竞争。
 
-OPEN SOURCE!
+开源万岁！
 
-## Range testing our Z-Wave stick prototype
+## 测试我们的 Z-Wave 加密狗原型
 
-One of our team's first stops at the Z-Wave Summit was attending [DrZWave](https://drzwave.blog/)’s range test down at the Colorado River. This was a perfect opportunity to see how well the prototype of our Z-Wave stick performs. While others tested with huge antennas on both sides to reach the longest range possible, we deliberately chose [end devices with tiny antennas](https://www.silabs.com/development-tools/wireless/efr32xg28-explorer-kit?tab=overview) to recreate a more real-world scenario. After all, many devices out in the wild don’t have room for big external antennas, and we want to have the best possible experience for our users with existing networks. Also, we tested both classic Z-Wave and Z-Wave Long Range because a majority of existing devices still use classic Z-Wave.
+我们团队在 Z-Wave Summit 的首站之一是参加 [DrZWave](https://drzwave.blog/) 在科罗拉多河畔进行的距离测试。这是检验我们的 Z-Wave 加密狗原型性能的绝佳机会。当其他人两侧都使用巨大的天线来测试尽可能远的距离时，我们特意选择了[天线极小的终端设备](https://www.silabs.com/development-tools/wireless/efr32xg28-explorer-kit?tab=overview)，以重现更贴近现实的场景。毕竟，现实中许多设备没有空间容纳大型外置天线，而我们希望为使用现有网络的用户提供尽可能好的体验。此外，我们同时测试了经典 Z-Wave 和 Z-Wave Long Range，因为大多数现有设备仍在使用经典 Z-Wave。
 
-Bikes and scooters weren’t allowed on the bridges and near the water, so Uwe got some exercise that day, walking several miles up and down the river with the end devices in his pockets. Dominic performed the range test using [Z-Wave JS UI](https://github.com/zwave-js/zwave-js-ui) and a simple script that sent on/off commands to the end devices to make them blink. Due to encryption, even a single corrupted bit would be noticeable by an interruption of the blinking pattern and missing responses from the end device.
+桥梁上和水边不允许使用自行车和滑板车，所以 Uwe 那天得到了一些锻炼，口袋里装着终端设备，沿河来回走了好几英里。Dominic 使用 [Z-Wave JS UI](https://github.com/zwave-js/zwave-js-ui) 和一个简单的脚本进行距离测试，该脚本向终端设备发送开/关命令使其闪烁。由于加密的存在，哪怕只有一个比特损坏，也会通过闪烁模式的中断和终端设备响应的缺失而显现出来。
 
-It is barely visible in the photo, but we reached the bridge behind the bridge all the way in the background. We used classic Z-Wave and Z-Wave Long Range, although classic Z-Wave was not as reliable at that distance. That is a 0.7-mile (1.13-km) **line of sight!** With a better antenna on the other side or using EU frequencies (which allow higher transmit power), even further ranges are definitely possible.
+在照片中几乎看不出来，但我们到达了远处背景中桥后面的那座桥。我们同时使用了经典 Z-Wave 和 Z-Wave Long Range，不过经典 Z-Wave 在那个距离上不太可靠。那是 0.7 英里（1.13 公里）的**视距！**如果另一端使用更好的天线，或使用欧盟频段（允许更高的发射功率），肯定还能达到更远的距离。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/drzwave.jpeg'/>Left: Dominic, slightly jetlagged, with our stick prototype (green). Right: DrZWave with the controller reference design (purple). Background: Uwe, 0.7 miles away.</p>
+<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/drzwave.jpeg'/>左：Dominic，略有时差，拿着我们的加密狗原型（绿色）。右：DrZWave，拿着控制器参考设计（紫色）。背景：Uwe，在 0.7 英里之外。</p>
 
 ## Unplug fest
 
-Afterward, everyone headed inside for the unplug fest, where manufacturers of end devices and controllers/gateways could connect and test how well they interact with each other. Here’s an example of a HomeSeer prototype that already has great support in Z-Wave JS:
+之后，大家进入室内参加 unplug fest，终端设备和控制器/网关的制造商可以在这里互相连接，测试彼此的互操作性。下面是一个 HomeSeer 原型的例子，它在 Z-Wave JS 中已经得到了很好的支持：
 
 <p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/unplug.jpeg'/></p>
 
-Since there was still some time left, we took the chance to perform more range tests with our prototype and the reference design, this time indoors going up through multiple layers of concrete. Depending on the end device, we were able to bridge between 2 and 8 floors.
+由于还有一些剩余时间，我们趁机用我们的原型和参考设计进行了更多距离测试，这次是在室内，信号要穿过多层混凝土。根据终端设备的不同，我们能够穿透 2 到 8 层楼。
 
-## Z-Wave JS is EVERYWHERE
+## Z-Wave JS 无处不在
 
-Besides powering the Z-Wave integration in Home Assistant, Z-Wave JS is a great tool for development. Built with diagnostics in mind, Z-Wave JS helps understand what the controller and devices are doing and whether they are behaving as expected.
+除了为 Home Assistant 中的 Z-Wave 集成提供支持外，Z-Wave JS 还是一个出色的开发工具。Z-Wave JS 在设计时就考虑了诊断功能，有助于了解控制器和设备正在做什么，以及它们的行为是否符合预期。
 
-Although we set out to tell people about Z-Wave JS, we learned that a lot of engineers from established companies already use it for development – and in their presentations!
+虽然我们此行的目的是向人们介绍 Z-Wave JS，但我们了解到，许多来自知名公司的工程师已经在使用它进行开发——甚至在他们的演示中！
 
 <p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/slide.png'/></p>
 
-They use it to reproduce issues, do load testing, write scripts to automate certain tasks, and run their own test suites. This includes using the CLI tools to update firmware, for example, to investigate changes between different Z-Wave SDK versions. The Javascript API makes it trivial to perform arbitrary actions and automate things that are hard or impossible to do using UI-based applications.
+他们用它来重现问题、进行负载测试、编写脚本来自动化某些任务，以及运行自己的测试套件。这包括使用 CLI 工具更新固件，例如调查不同 Z-Wave SDK 版本之间的变化。Javascript API 让执行任意操作以及自动化那些使用基于 UI 的应用程序难以或无法完成的事情变得轻而易举。
 
-Another valuable development tool is the Zniffer, a special Z-Wave controller that can capture and decode all Z-Wave radio traffic. Like most of the existing tooling, this requires using Windows. Prior to the summit, Dominic had started working on adding support for Zniffer devices to Z-Wave JS. Although this was still a work in progress, people were already using it for development purposes and told us they were looking forward to it being officially released.
+另一个有价值的开发工具是 Zniffer，这是一种特殊的 Z-Wave 控制器，可以捕获并解码所有 Z-Wave 无线流量。与大多数现有工具一样，它需要使用 Windows。在峰会之前，Dominic 已经开始为 Z-Wave JS 添加对 Zniffer 设备的支持。虽然这仍是一项进行中的工作，但人们已经将其用于开发目的，并告诉我们他们期待它正式发布。
 
-## Conclusion
+## 结论
 
-Z-Wave is a powerful technology with a large install base, and in certain use cases, it provides real advantages over other connectivity standards. Meeting Alliance members, I can see they are enthusiastic about the future, but it's the community that will drive the next chapter of Z-Wave. Further opening Z-Wave will empower both the vendors and the community - and help build an open home that serves everyone in it, providing greater privacy, choice, and sustainability.
+Z-Wave 是一项强大的技术，拥有庞大的安装基数，并且在某些使用场景中，它相比其他连接标准具有真正的优势。与 Alliance 成员会面后，我可以看出他们对未来充满热情，但推动 Z-Wave 下一章的将是社区。进一步开放 Z-Wave 将同时赋能厂商和社区——并帮助构建一个服务于其中每个人的开放之家，提供更大的隐私、选择权和可持续性。

@@ -1,79 +1,79 @@
-## Flashing an ODROID-N2+
+## 刷写 ODROID-N2+
 
-Home Assistant can be flashed to an ODROID-N2+ by connecting the device directly to your computer via the USB-OTG connection on the front of the board. The device contains the Petitboot bootloader, which allows the ODROID-N2+ storage to show up as it were a USB drive.
+通过板子正面的 USB-OTG 接口将设备直接连接到电脑，即可将 Home Assistant 刷写到 ODROID-N2+。该设备内置 Petitboot 引导加载程序，可使 ODROID-N2+ 的存储器像 U 盘一样显示。
 
-_All these instructions work the same for the ODROID-N2 (non-plus version)._
+_所有这些说明同样适用于 ODROID-N2（非 plus 版本）。_
 
-### What you will need
+### 所需物品
 
-To flash your eMMC using Petitboot and OTG-USB, you will need the following items:
+要使用 Petitboot 和 OTG-USB 刷写 eMMC，您需要以下物品：
 
-- HDMI cable and monitor
-- USB keyboard
-- USB 2.0 to micro-USB cable
-- If your board came in a Home Assistant Blue: No.2 hex key to open the case
+- HDMI 线缆和显示器
+- USB 键盘
+- USB 2.0 转 micro-USB 线缆
+- 如果您的板子来自 Home Assistant Blue：需要 2 号内六角扳手来打开外壳
 
-### Enabling SPI boot mode
+### 启用 SPI 启动模式
 
-To enable the SPI boot mode:
+要启用 SPI 启动模式：
 
-1. Power off the ODROID-N2+ by unplugging the power cable.
-2. Remove the case.
+1. 拔掉电源线，关闭 ODROID-N2+ 的电源。
+2. 拆下外壳。
 
-   ![Photo of the removed case](/images/hassio/screenshots/case-removed.jpg)
+   ![拆下外壳后的照片](/images/hassio/screenshots/case-removed.jpg)
 
-3. Locate the toggle for boot mode and switch it from MMC to SPI.
+3. 找到启动模式切换开关，将其从 MMC 拨到 SPI。
 
-   ![Photo of the SPI toggle switch](/images/hassio/screenshots/toggle_spi.jpg)
+   ![SPI 切换开关的照片](/images/hassio/screenshots/toggle_spi.jpg)
    
-4. Connect the ODROID-N2+ directly to your computer via the USB-OTG port located on the front of the board.
-5. Connect a USB keyboard and a monitor (using HDMI) to your ODROID-N2+.
-6. Plug in the power cable to power on the ODROID-N2+.
+4. 通过板子正面的 USB-OTG 端口将 ODROID-N2+ 直接连接到电脑。
+5. 将 USB 键盘和显示器（通过 HDMI）连接到您的 ODROID-N2+。
+6. 插上电源线，为 ODROID-N2+ 通电。
 
-### Enabling USB drive mode
+### 启用 U 盘模式
 
-After The ODROID-N2+ is set to SPI boot mode and powered on, it boots into a terminal. To enable the USB drive mode:
+ODROID-N2+ 设置为 SPI 启动模式并通电后，会启动进入终端。要启用 U 盘模式：
 
-1. Select `Exit to shell` from the menu.
+1. 从菜单中选择 `Exit to shell`。
 
-   ![Exit to shell](/images/hassio/screenshots/exit-shell.png)
+   ![退出到 shell](/images/hassio/screenshots/exit-shell.png)
 
 {% note %}
-When using the command line, it may return the following message:
+使用命令行时，可能会返回以下消息：
 `can't access tty; job control turned off.`
-You can safely ignore this message and proceed with the installation
+您可以放心忽略此消息并继续进行安装
 {% endnote %}
 
-1. Use the following command at the console to confirm the storage device node:
+1. 在控制台中使用以下命令确认存储设备节点：
 
    ```bash
    ls /dev/mmc*
    ```
 
-2. Set the storage device on the ODROID-N2+ as a mass storage device using the `ums` command (USB Mass storage mode).
-This will configure the ODROID-N2+ and OTG to act as a memory card reader:
+2. 使用 `ums` 命令将 ODROID-N2+ 上的存储设备设置为大容量存储设备（USB 大容量存储模式）。
+这会将 ODROID-N2+ 和 OTG 配置为读卡器：
 
    ```bash
    ums /dev/mmcblk0
    ```
 
-### Flashing Home Assistant
+### 刷写 Home Assistant
 
-1. Connect the ODROID-N2+ to your PC via the micro-USB port at the front of the ODROID-N2+. 
-2. When the ODROID-N2 is recognized as a USB connected storage device, you can flash the eMMC with [Etcher](https://www.balena.io/etcher/).
-   - Use the latest stable version of Home Assistant OS for the [ODROID-N2+](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-n2']}}/haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz) (haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz).
-   - In Balena, use **Flash from file**. **Flash from URL** does not work on all systems.
+1. 通过 ODROID-N2+ 正面的 micro-USB 端口将 ODROID-N2+ 连接到电脑。
+2. 当 ODROID-N2 被识别为 USB 连接的存储设备后，您可以使用 [Etcher](https://www.balena.io/etcher/) 刷写 eMMC。
+   - 使用适用于 [ODROID-N2+](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-n2']}}/haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz) 的最新稳定版 Home Assistant OS（haos_odroid-n2-{{site.data.version_data.hassos['odroid-n2']}}.img.xz）。
+   - 在 Balena 中，使用**从文件刷写**。**从 URL 刷写**并非在所有系统上都能使用。
 
-3. When the flash process is complete, disconnect the ODROID-N2+ from your PC.
-   - Remove the power cable.
-   - Remove the USB and HDMI cables.
-   - Make sure to toggle the boot mode switch back to MMC.
+3. 刷写过程完成后，将 ODROID-N2+ 从电脑上断开。
+   - 拔掉电源线。
+   - 拔掉 USB 和 HDMI 线缆。
+   - 确保将启动模式切换开关拨回 MMC。
 
-4. Put the ODROID back in its case.
-5. Connect your ODROID-N2+ to your network with an Ethernet cable, make sure there is internet access, and plug in power.
+4. 将 ODROID 装回外壳。
+5. 使用以太网线缆将 ODROID-N2+ 连接到网络，确保可以访问互联网，然后插上电源。
 
-6. If your router supports mDNS, you can reach your installation at `http://homeassistant.local`.
-   - If your network doesn’t support mDNS, you’ll have to use the IP address of your ODROID-N2+ instead of `homeassistant.local`. For example, `http://192.168.0.9`.
-   - You should be able to find the IP address of your ODROID-N2+ from the admin interface of your router.
-   - If Home Assistant doesn't use the default http port, add `:8123` to the address. For example, `http://homeassistant.local:8123`.
-7. Continue with [onboarding](/getting-started/onboarding/).
+6. 如果您的路由器支持 mDNS，您可以通过 `http://homeassistant.local`. 访问您的安装实例
+   - 如果您的网络不支持 mDNS，则必须使用 ODROID-N2+ 的 IP 地址来代替 `homeassistant.local`。例如，`http://192.168.0.9`.
+   - 您应该可以在路由器的管理界面中找到 ODROID-N2+ 的 IP 地址。
+   - 如果 Home Assistant 未使用默认的 http 端口，请在地址后添加 `:8123`。例如，`http://homeassistant.local:8123`.
+7. 继续[入门引导](/getting-started/onboarding/)。

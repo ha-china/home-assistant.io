@@ -1,6 +1,6 @@
 {% tabbed_block %}
 
-- title: Install
+- title: 安装
   content: |
 
     ```bash
@@ -16,26 +16,26 @@
       {{ site.installation.container }}:{{ include.tag | default: 'stable' }}
     ```
 
-- title: Update
+- title: 更新
   content: |
 
     ```bash
-    # if this returns "Image is up to date" then you can stop here
+    # 如果返回 "Image is up to date"，则可以到此为止
     docker pull {{ site.installation.container }}:{{ include.tag | default: 'stable' }}
     ```
 
     ```bash
-    # stop the running container
+    # 停止正在运行的容器
     docker stop homeassistant
     ```
 
     ```bash
-    # remove it from Docker's list of containers
+    # 将其从 Docker 的容器列表中移除
     docker rm homeassistant
     ```
 
     ```bash
-    # finally, start a new one
+    # 最后，启动一个新容器
     docker run -d \
       --name homeassistant \
       --restart=unless-stopped \

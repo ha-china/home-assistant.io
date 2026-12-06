@@ -12,89 +12,72 @@ categories:
   - Core
 og_image: /images/blog/2023-05/social.png
 ---
-
 <a href='/integrations/#version/2023.5'><img src='/images/blog/2023-05/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.5! 🎉
+Home Assistant Core 2023.5！🎉
 
-What an exciting release we have for you this month! This release is all about
-voice (well, almost fully), and I'm super excited we can ship you all this truly
-amazing stuff!
+这个月的版本令人非常兴奋！本次发布几乎完全是关于语音的，我们能够为大家带来这些真正惊艳的功能，我感到无比激动！
 
-I've been following the progress of this all being built this month, and really,
-I've been mindblown multiple times a week. So what is in here? Well, you can
-now actually talk to Home Assistant! 🤯
+这个月我一直在关注这些功能的构建进展，说实话，我每周都会被震撼好几次。那么这次带来了什么？现在，你可以真正与 Home Assistant 对话了！🤯
 
-I really appreciate that all these voice elements have been built the
-Home Assistant way: to be fully configurable and extendable. Giving you choices,
-including entirely local options for your own voice assistant.
+我非常欣赏这些语音功能都是按照 Home Assistant 的方式构建的：完全可配置、可扩展。为你提供多种选择，包括完全本地化的自有语音助手方案。
 
-This release is packed! And we are not even halfway through Home Assistant's
-Year of the voice yet…
+本次发布内容满满！而这还只是 Home Assistant"语音之年"的一半不到……
 
-Enjoy the release!
+祝使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Let's talk!](#lets-talk)
-- [Manage what is exposed to your voice assistants](#manage-what-is-exposed-to-your-voice-assistants)
-- [Improved entity setting](#improved-entity-setting)
-- [Configuring the LEDs of your Home Assistant Yellow](#configuring-the-leds-of-your-home-assistant-yellow)
-- [Webhooks trigger options](#webhooks-trigger-options)
-- [New Assist pipeline and language selectors](#new-assist-pipeline-and-language-selectors)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2023.5.1 - May 4](#release-202351---may-4)
-- [Release 2023.5.2 - May 5](#release-202352---may-5)
-- [Release 2023.5.3 - May 14](#release-202353---may-14)
-- [Release 2023.5.4 - May 23](#release-202354---may-23)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [让我们开始对话吧！](#lets-talk)
+- [管理暴露给语音助手的内容](#manage-what-is-exposed-to-your-voice-assistants)
+- [改进的实体设置](#improved-entity-setting)
+- [配置 Home Assistant Yellow 的 LED 灯](#configuring-the-leds-of-your-home-assistant-yellow)
+- [Webhook 触发器选项](#webhooks-trigger-options)
+- [新的 Assist 流水线和语言选择器](#new-assist-pipeline-and-language-selectors)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以通过 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2023.5.1 版本 - 5 月 4 日](#release-202351---may-4)
+- [2023.5.2 版本 - 5 月 5 日](#release-202352---may-5)
+- [2023.5.3 版本 - 5 月 14 日](#release-202353---may-14)
+- [2023.5.4 版本 - 5 月 23 日](#release-202354---may-23)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=ZPrlZxDE6Zk)
-3 May 2023, at 12:00 PDT / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=ZPrlZxDE6Zk)，时间是 2023 年 5 月 3 日 12:00 PDT / 21:00 CEST！
 
 <lite-youtube videoid="ZPrlZxDE6Zk" videotitle="Home Assistant 2023.5 Release Party"></lite-youtube>
 
-## Let's talk!
+## 让我们开始对话吧！
 
-Our goal for 2023 is to let you control Home Assistant in your own language:
-It is [Home Assistant’s Year of the Voice][yotv]! After [chapter 1][chapter1] in
-January, [we announced chapter 2][chapter2] in this exciting journey last week!
+我们 2023 年的目标是让你用自己的语言控制 Home Assistant：这是 [Home Assistant 的语音之年][yotv]！继一月份的[第一章][chapter1]之后，上周我们[宣布了这个激动人心旅程的第二章][chapter2]！
 
-This release ships everything (plus more) that was announced! This means, as
-of this release, you can actually start talking to Home Assistant! 🎙️
+本次发布包含了所有已宣布的内容（甚至更多）！这意味着，从本版本开始，你就可以真正开始与 Home Assistant 对话了！🎙️
 
 <lite-youtube videoid="0YJzLIMrnGk" videotitle="World’s Most Private Voice Assistant"></lite-youtube>
 
-Here is a quick summary of [all that has been announced][chapter2], linked to
-the place you can read more about each of them:
+以下是[所有已宣布内容][chapter2]的简要总结，并附上了可以深入了解各项内容的链接：
 
-- [Compose your own voice assistant using the new assist pipelines](/blog/2023/04/27/year-of-the-voice-chapter-2/#composing-voice-assistants)
-- [Voice Assistant powered by Home Assistant Link](/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link) (formerly known as Home Assistant Cloud)
-- [Fully local text-to-speech using Piper](/blog/2023/04/27/year-of-the-voice-chapter-2/#piper-our-new-model-for-high-quality-local-text-to-speech)
-- [Fully local speech-to-text using OpenAI Whisper](/blog/2023/04/27/year-of-the-voice-chapter-2/#local-speech-to-text-with-openai-whisper)
-- [The Wyoming protocol and integration](/blog/2023/04/27/year-of-the-voice-chapter-2/#wyoming-the-voice-assistant-glue)
-- [Create your own ESPHome-powered voice assistant](/blog/2023/04/27/year-of-the-voice-chapter-2/#esphome-powered-voice-assistants)
-- [The Voice-over-IP integration, call Home Assistant ☎️](/blog/2023/04/27/year-of-the-voice-chapter-2/#worlds-most-private-voice-assistant)
+- [使用新的 Assist 流水线构建你自己的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#composing-voice-assistants)
+- [由 Home Assistant Link 驱动的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link)（前身为 Home Assistant Cloud）
+- [使用 Piper 实现完全本地的文本转语音](/blog/2023/04/27/year-of-the-voice-chapter-2/#piper-our-new-model-for-high-quality-local-text-to-speech)
+- [使用 OpenAI Whisper 实现完全本地的语音转文本](/blog/2023/04/27/year-of-the-voice-chapter-2/#local-speech-to-text-with-openai-whisper)
+- [Wyoming 协议及集成](/blog/2023/04/27/year-of-the-voice-chapter-2/#wyoming-the-voice-assistant-glue)
+- [创建你自己的基于 ESPHome 的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#esphome-powered-voice-assistants)
+- [Voice-over-IP 集成，呼叫 Home Assistant ☎️](/blog/2023/04/27/year-of-the-voice-chapter-2/#worlds-most-private-voice-assistant)
 
-To help you get started, we made sure the documentation is perfect, including
-some cool project tutorials to jump-start your own private voice assistant
-journey:
+为了帮助你入门，我们确保文档尽善尽美，其中包括一些很酷的项目教程，助你快速开启自己的私有语音助手之旅：
 
-- [The world's most private voice assistant](/voice_control/worlds-most-private-voice-assistant/)
-- [Giving your voice assistant a Super Mario personality using OpenAI](/voice_control/worlds-most-private-voice-assistant/#give-your-voice-assistant-personality-using-the-openai-integration)
-- [Installing a local Assist pipeline](/voice_control/voice_remote_local_assistant/)
-- [The $13 tiny ESPHome-based voice assistant](/voice_control/thirteen-usd-voice-remote/)
+- [世界上最私密的语音助手](/voice_control/worlds-most-private-voice-assistant/)
+- [使用 OpenAI 为你的语音助手赋予超级马里奥的个性](/voice_control/worlds-most-private-voice-assistant/#give-your-voice-assistant-personality-using-the-openai-integration)
+- [安装本地 Assist 流水线](/voice_control/voice_remote_local_assistant/)
+- [价值 13 美元的基于 ESPHome 的迷你语音助手](/voice_control/thirteen-usd-voice-remote/)
 
-If you missed [last week's live stream](https://www.youtube.com/watch?v=Tk-pnm7FY7c),
-be sure to check it out. It is full of live demos and detailed explanations
-of everything packed into this release. The recording of the live stream:
+如果你错过了[上周的直播](https://www.youtube.com/watch?v=Tk-pnm7FY7c)，一定要去看看。直播中充满了现场演示，并对本次发布中的所有内容进行了详细讲解。直播录像：
 
 <lite-youtube videoid="Tk-pnm7FY7c" videotitle="World’s Most Private Voice Assistant"></lite-youtube>
 
@@ -102,123 +85,87 @@ of everything packed into this release. The recording of the live stream:
 [chapter2]: /blog/2023/04/27/year-of-the-voice-chapter-2/
 [chapter1]: /blog/2023/01/26/year-of-the-voice-chapter-1/
 
-## Manage what is exposed to your voice assistants
+## 管理暴露给语音助手的内容
 
-A brand new and exciting menu item can be found in your {% my config title="**Settings**" %}
-menu: {% my voice_assistants title="**Voice&nbsp;assistants**" %}!
+在 {% my config title="**Settings**" %} 菜单中可以找到一个全新的、令人兴奋的菜单项：{% my voice_assistants title="**Voice&nbsp;assistants**" %}！
 
 <img class="no-shadow" src='/images/blog/2023-05/voice-assistants.png' alt='Screenshot showing the brand new menu item in the settings menu: Voice assistants.'>
 
-This new settings item gives you access to many fantastic new voice features;
-it also provides a new **Expose** tab where you can manage which entities are
-exposed to your Assist, Alexa, and Google Assistant.
+这个新的设置项让你可以使用许多出色的语音新功能；它还提供了一个新的**暴露**标签页，你可以在其中管理哪些实体暴露给你的 Assist、Alexa 和 Google Assistant。
 
 <img class="no-shadow" src='/images/blog/2023-05/voice-assistants-expose-entities.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
 
-It gives an overview of what entities you have exposed to your voice assistants
-and easily remove or add new ones. Clicking on an entity in this screen will
-bring up the voice assistant setting for that entity, allowing you to turn
-on/off the entity's exposure to a specific voice assistant and
-manage the entity's aliases.
+它提供了你已暴露给语音助手的实体概览，并可以轻松移除或添加新实体。点击此屏幕中的某个实体会显示该实体的语音助手设置，让你可以开启/关闭该实体对特定语音助手的暴露，并管理实体的别名。
 
 <img class="no-shadow" src='/images/blog/2023-05/voice-assistants-expose-entities-settings.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
 
-This currently supports our [Assist](/voice_control/), and Amazon Alexa and
-Google Assistant via Home Assistant Link.
+目前支持我们的 [Assist](/voice_control/)，以及通过 Home Assistant Link 使用的 Amazon Alexa 和 Google Assistant。
 
-## Improved entity setting
+## 改进的实体设置
 
-Some nice tweaks have been made to the entity settings dialog, making it
-easier to use and look cleaner.
+实体设置对话框进行了一些不错的调整，使其更易于使用，外观也更简洁。
 
-The entity settings dialog used to have an expandable advanced section,
-which you could expand to access features like showing/hiding/disabling
-entities, changing the area, etc.
+实体设置对话框以前有一个可展开的高级部分，你可以展开它来访问显示/隐藏/禁用实体、更改区域等功能。
 
-The advanced section has been removed, and all its features have been
-reorganized. So, no features were lost while providing a much nicer
-interface.
+高级部分已被移除，其所有功能都经过了重新组织。因此，在提供更美观界面的同时，没有任何功能丢失。
 
 <img class="no-shadow" src='/images/blog/2023-05/entity-settings.png' alt='Screenshot showing the new and improved entity settings dialog.'>
 
-And, since this is the year of the voice, you may notice the
-**"Voice assistants"** option in the above screenshot, which will bring up:
+而且，由于今年是语音之年，你可能会注意到上面截图中的**"语音助手"**选项，点击后会显示：
 
 <img class="no-shadow" src='/images/blog/2023-05/entity-settings-voice-assistants.png' alt='Screenshot showing the new voice assistant expose controls accessible directly from the entity settings dialog.'>
 
-This allows you to quickly change the voice assistants the entity is exposed
-to, including its aliases, without having to navigate back to the voice
-assistants panel in the main settings screen.
+这让你可以快速更改实体暴露给的语音助手（包括其别名），而无需返回主设置屏幕中的语音助手面板。
 
-## Configuring the LEDs of your Home Assistant Yellow
+## 配置 Home Assistant Yellow 的 LED 灯
 
-The enclosure of our amazing [Home Assistant Yellow](/yellow) allows you to
-look at the beautiful board and parts inside of it.
+我们出色的 [Home Assistant Yellow](/yellow) 外壳让你可以看到里面漂亮的电路板和部件。
 
-However, the LEDs on the board might light up your environment when
-it is dark in an unwanted way. For example, when you sleep in the same room
-as your Home Assistant Yellow is in.
+然而，当环境昏暗时，电路板上的 LED 灯可能会以不希望的方式照亮你的环境。例如，当你与 Home Assistant Yellow 睡在同一个房间时。
 
-As of this release, you can configure (turn on/off) the disk, heartbeat,
-and power LEDs of your Home Assistant Yellow by using the **Configure** button
-on the {% my hardware title="**Settings** > **Hardware**" %} page.
+从本版本开始，你可以通过 {% my hardware title="**Settings** > **Hardware**" %} 页面上的**配置**按钮来配置（开启/关闭）Home Assistant Yellow 的磁盘、心跳和电源 LED 灯。
 
 <img class="no-shadow" src='/images/blog/2023-05/home-assistant-yellow-led-controls.png' alt='Screenshot that show the new LED settings for the Home Assistant Yellow.'>
 
-## Webhooks trigger options
+## Webhook 触发器选项
 
-Webhooks have been extended this release. We now have support for webhooks
-that use the `GET` HTTP method!
+本次发布对 Webhook 进行了扩展。我们现在支持使用 `GET` HTTP 方法的 Webhook！
 
-But that is not all. Thanks to [@esev], we also got some new security features
-for our webhook triggers. You can now set which HTTP methods your
-webhook trigger work with and the ability to limit webhooks to only work on
-your local network.
+但这还不是全部。感谢 [@esev]，我们还为 Webhook 触发器添加了一些新的安全功能。你现在可以设置 Webhook 触发器支持哪些 HTTP 方法，并且可以将 Webhook 限制为仅在本地网络上工作。
 
 <img class="no-shadow" src='/images/blog/2023-05/webhook-trigger-settings.png' alt='Screenshot showing the new options available on a Webhook automation trigger.'>
 
-## New Assist pipeline and language selectors
+## 新的 Assist 流水线和语言选择器
 
-If you are building automation or scripts Blueprints, you can now leverage
-two new UI selectors for use with your Blueprints: an Assist pipeline selector
-and a language selector.
+如果你正在构建自动化或脚本蓝图，现在可以为你的蓝图使用两个新的 UI 选择器：Assist 流水线选择器和语言选择器。
 
 <p class='img'>
 <img src='/images/blog/2023-05/blueprints-language-selector.png' alt='Screenshot showing the language selector.'></a>
-The language selector let's a user choose from a list of languages.
+语言选择器让用户从语言列表中进行选择。
 </p>
 
-You could, for example, leverage this in a notification Blueprint to allow
-setting a different language on a text-to-speech notification.
+例如，你可以在通知蓝图中利用它，以便为文本转语音通知设置不同的语言。
 
-[More information can be found in our selectors documentation](/docs/blueprint/selectors).
+[更多信息请参阅我们的选择器文档](/docs/blueprint/selectors)。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is much more juice in this release; here are some of the other noteworthy
-changes this release:
+本次发布还有更多精彩内容；以下是其他一些值得关注的变更：
 
-- [Home Assistant Operating System v10 has been released!] The ODROID M-1 is now supported, improved data disk support and memory management. Bug fixes and reliability improvements for Bluetooth and Thread.
-- [Matter] now has support for covers, thanks [@hidaris]!
-- The process of making backups is now faster 🚀, thanks [@bdraco]!
-- [@bdraco] also gave the [ONVIF] integration some love, which should improve
-  the stability of the integration. Nice!
-- You can now set up multiple instances of the [OpenAI Conversation] integration
-  with, for example, different prompts. Thanks, [@balloob]!
-- [@rubenbe] added direction support to [MQTT] fans! Nice!
-- [BTHome] added support for button and dimmer events. This means it supports
-  the brand new [Shelly BLU Button1]! Thanks, [@Ernst79]!
-- The [Supervisor] can now create repair issues for some of the issues
-  it detected on your system. Awesome [@mdegat01]!
-- [@mib1185] added a service to allow sorting of the [Shopping list]. Thanks!
-- [@depoll] added an attribute to the [Person] entities that list the device
-  trackers for this person. Very useful for templates! Thanks!
-- The [NextDNS] integration added a whole bunch of new parental control
-  switches, thanks [@bieniu]!
-- [Synology DSM] can now browse your Synology Photos in the media browser. Cool
-  addition, [@lodesmets]!
-- [Simplepush] now supports attachments, thanks to [@tymm]!
-- Some [Z-Wave] notification sensors won't clear to idle automatically. Now you can use the new notification idle buttons to idle them manually!
+- [Home Assistant Operating System v10 已发布！] 现已支持 ODROID M-1，改进了数据盘支持和内存管理。修复了蓝牙和 Thread 的错误并提升了可靠性。
+- [Matter] 现已支持窗帘，感谢 [@hidaris]！
+- 创建备份的过程现在更快了 🚀，感谢 [@bdraco]！
+- [@bdraco] 还对 [ONVIF] 集成进行了优化，应该能提高集成的稳定性。不错！
+- 你现在可以设置 [OpenAI Conversation] 集成的多个实例，例如使用不同的提示词。感谢 [@balloob]！
+- [@rubenbe] 为 [MQTT] 风扇添加了方向支持！不错！
+- [BTHome] 添加了对按钮和调光器事件的支持。这意味着它支持全新的 [Shelly BLU Button1]！感谢 [@Ernst79]！
+- [Supervisor] 现在可以为其在系统上检测到的某些问题创建修复问题。太棒了 [@mdegat01]！
+- [@mib1185] 添加了一个服务，允许对 [购物清单] 进行排序。谢谢！
+- [@depoll] 为 [Person] 实体添加了一个属性，列出此人的设备追踪器。对模板非常有用！谢谢！
+- [NextDNS] 集成添加了一大批新的家长控制开关，感谢 [@bieniu]！
+- [Synology DSM] 现在可以在媒体浏览器中浏览你的 Synology Photos。很棒的补充，[@lodesmets]！
+- [Simplepush] 现在支持附件，感谢 [@tymm]！
+- 某些 [Z-Wave] 通知传感器不会自动清除为空闲状态。现在你可以使用新的通知空闲按钮手动将其置为空闲！
 
 [Home Assistant Operating System v10 has been released!]: https://www.home-assistant.io/blog/2023/04/18/home-assistant-os-release-10/
 [@balloob]: https://github.com/balloob
@@ -246,28 +193,26 @@ changes this release:
 [synology dsm]: /integrations/synology_dsm
 [z-wave]: /integrations/zwave_js
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中以下新集成的加入：
 
-- **[Android TV Remote]**, added by [@tronikos]<br />
-  Launch apps and control your Android TV device.
-- **[RAPT Bluetooth]**, added by [@sairon]<br />
-  Integrates RAPT Pill hydrometers into Home Assistant.
-- **[Voice over IP]**, added by [@synesthesiam]<br />
-  Talk to [Assist] using an analog phone and a VoIP adapter.
-- **[Wyoming]**, added by [@synesthesiam]<br />
-  Connect to voice services supporting the Wyoming protocol.
-- **[Roborock]**, added by [@Lash-L]<br />
-  Control your RoboRock vacuum maintaining Roborock app support.
-- **[Anova]**, added by [@Lash-L]<br />
-  Control Anova sous vides with Wi-Fi capabilities.
+- **[Android TV Remote]**，由 [@tronikos] 添加<br />
+  启动应用并控制你的 Android TV 设备。
+- **[RAPT Bluetooth]**，由 [@sairon] 添加<br />
+  将 RAPT Pill 比重计集成到 Home Assistant 中。
+- **[Voice over IP]**，由 [@synesthesiam] 添加<br />
+  使用模拟电话和 VoIP 适配器与 [Assist] 对话。
+- **[Wyoming]**，由 [@synesthesiam] 添加<br />
+  连接到支持 Wyoming 协议的语音服务。
+- **[Roborock]**，由 [@Lash-L] 添加<br />
+  控制你的 RoboRock 扫地机器人，同时保持 Roborock 应用支持。
+- **[Anova]**，由 [@Lash-L] 添加<br />
+  控制具备 Wi-Fi 功能的 Anova 低温慢煮设备。
 
-This release also has a new virtual integration. Virtual integrations
-are stubs that are handled by other (existing) integrations to help with
-findability. This one is new:
+本版本还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。这个是新增的：
 
-- **[Monessen]** provided by [Intellifire], added by [@jeeftor]
+- **[Monessen]**，由 [Intellifire] 提供，由 [@jeeftor] 添加
 
 [@jeeftor]: https://github.com/jeeftor
 [@Lash-L]: https://github.com/Lash-L
@@ -285,14 +230,13 @@ findability. This one is new:
 [voice over ip]: /integrations/voip
 [Wyoming]: /integrations/wyoming
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
+以下集成现在可以通过 Home Assistant UI 使用：
 
-The following integrations are now available via the Home Assistant UI:
-
-- **[Brottsplatskartan]**, done by [@gjohansson-ST]
-- **[qBittorrent]**, done by [@chrisx8]
-- **[Snapcast]**, done by [@luar123]
-- **[Workday]**, done by [@gjohansson-ST]
+- **[Brottsplatskartan]**，由 [@gjohansson-ST] 完成
+- **[qBittorrent]**，由 [@chrisx8] 完成
+- **[Snapcast]**，由 [@luar123] 完成
+- **[Workday]**，由 [@gjohansson-ST] 完成
 
 [@chrisx8]: https://github.com/chrisx8
 [@gjohansson-ST]: https://github.com/gjohansson-ST
@@ -302,15 +246,15 @@ The following integrations are now available via the Home Assistant UI:
 [snapcast]: /integrations/snapcast
 [workday]: /integrations/workday
 
-## Release 2023.5.1 - May 4
+## 2023.5.1 版本 - 5 月 4 日
 
-- Fix onvif setup when time set service is not functional ([@bdraco] - [#92447]) ([onvif docs])
-- Fix onvif cameras with invalid encodings in device info ([@bdraco] - [#92450]) ([onvif docs])
-- Bump `aionotion` to 2023.05.0 ([@bachya] - [#92451]) ([notion docs])
-- Fix lifx light strips when color zones are not initially populated ([@bdraco] - [#92487]) ([lifx docs])
-- Bump bluetooth-auto-recovery 1.1.2 ([@bdraco] - [#92495]) ([bluetooth docs])
-- Force migration of cloud settings to exposed_entities ([@emontnemery] - [#92499]) ([cloud docs])
-- Update frontend to 20230503.2 ([@bramkragten] - [#92508]) ([frontend docs])
+- 修复时间设置服务不可用时 onvif 的设置问题 ([@bdraco] - [#92447]) ([onvif docs])
+- 修复设备信息中编码无效的 onvif 摄像头 ([@bdraco] - [#92450]) ([onvif docs])
+- 将 `aionotion` 升级到 2023.05.0 ([@bachya] - [#92451]) ([notion docs])
+- 修复颜色区域未初始填充时 lifx 灯带的问题 ([@bdraco] - [#92487]) ([lifx docs])
+- 将 bluetooth-auto-recovery 升级到 1.1.2 ([@bdraco] - [#92495]) ([bluetooth docs])
+- 强制将云设置迁移到 exposed_entities ([@emontnemery] - [#92499]) ([cloud docs])
+- 将前端更新到 20230503.2 ([@bramkragten] - [#92508]) ([frontend docs])
 
 [#92422]: https://github.com/home-assistant/core/pull/92422
 [#92447]: https://github.com/home-assistant/core/pull/92447
@@ -334,27 +278,27 @@ The following integrations are now available via the Home Assistant UI:
 [notion docs]: /integrations/notion/
 [onvif docs]: /integrations/onvif/
 
-## Release 2023.5.2 - May 5
+## 2023.5.2 版本 - 5 月 5 日
 
-- Fix transmission error handling ([@DDanii] - [#91548]) ([transmission docs])
-- Fix power sensor state_class in Netatmo integration ([@hex7c0] - [#92468]) ([netatmo docs])
-- Fix for SIA Code not being handled well ([@eavanvalkenburg] - [#92469]) ([sia docs])
-- Fix scene service examples ([@karwosts] - [#92501]) ([scene docs])
-- Fix blocking I/O in the event loop when starting ONVIF ([@bdraco] - [#92518]) ([onvif docs])
-- Improve cloud migration ([@emontnemery] - [#92520]) ([cloud docs])
-- Bump aioesphomeapi to 13.7.3 to fix disconnecting while handshake is in progress ([@bdraco] - [#92537]) ([esphome docs])
-- Handle invalid ZHA cluster handlers ([@puddly] - [#92543]) ([zha docs])
-- Allow duplicate state updates when force_update is set on an esphome sensor ([@bdraco] - [#92553]) ([esphome docs])
-- Bump elkm1-lib to 2.2.2 ([@bdraco] - [#92560]) ([elkm1 docs])
-- Re-run expose entities migration if first time failed ([@balloob] - [#92564]) ([cloud docs])
-- Fix hassio get_os_info retry ([@epenet] - [#92569]) ([hassio docs])
-- Bump hatasmota to 0.6.5 ([@emontnemery] - [#92585]) ([tasmota docs])
-- Improve reliability of ONVIF subscription renewals ([@bdraco] - [#92551]) ([onvif docs])
-- Lower scan interval for OpenSky ([@joostlek] - [#92593]) ([opensky docs])
-- Update frontend to 20230503.3 ([@bramkragten] - [#92617]) ([frontend docs])
-- Fix missing ONVIF events when switching from PullPoint to webhooks ([@bdraco] - [#92627]) ([onvif docs])
-- Add support for visitor detections to onvif ([@bdraco] - [#92350]) ([onvif docs])
-- Fix duplicate ONVIF sensors ([@bdraco] - [#92629]) ([onvif docs])
+- 修复 transmission 的错误处理 ([@DDanii] - [#91548]) ([transmission docs])
+- 修复 Netatmo 集成中功率传感器的 state_class ([@hex7c0] - [#92468]) ([netatmo docs])
+- 修复 SIA Code 处理不当的问题 ([@eavanvalkenburg] - [#92469]) ([sia docs])
+- 修复场景服务示例 ([@karwosts] - [#92501]) ([scene docs])
+- 修复启动 ONVIF 时事件循环中的阻塞 I/O ([@bdraco] - [#92518]) ([onvif docs])
+- 改进云迁移 ([@emontnemery] - [#92520]) ([cloud docs])
+- 将 aioesphomeapi 升级到 13.7.3，以修复握手进行中时断开连接的问题 ([@bdraco] - [#92537]) ([esphome docs])
+- 处理无效的 ZHA 集群处理器 ([@puddly] - [#92543]) ([zha docs])
+- 当 esphome 传感器设置了 force_update 时允许重复的状态更新 ([@bdraco] - [#92553]) ([esphome docs])
+- 将 elkm1-lib 升级到 2.2.2 ([@bdraco] - [#92560]) ([elkm1 docs])
+- 如果首次失败则重新运行暴露实体迁移 ([@balloob] - [#92564]) ([cloud docs])
+- 修复 hassio get_os_info 重试 ([@epenet] - [#92569]) ([hassio docs])
+- 将 hatasmota 升级到 0.6.5 ([@emontnemery] - [#92585]) ([tasmota docs])
+- 提高 ONVIF 订阅续订的可靠性 ([@bdraco] - [#92551]) ([onvif docs])
+- 降低 OpenSky 的扫描间隔 ([@joostlek] - [#92593]) ([opensky docs])
+- 将前端更新到 20230503.3 ([@bramkragten] - [#92617]) ([frontend docs])
+- 修复从 PullPoint 切换到 Webhook 时丢失 ONVIF 事件的问题 ([@bdraco] - [#92627]) ([onvif docs])
+- 为 onvif 添加访客检测支持 ([@bdraco] - [#92350]) ([onvif docs])
+- 修复重复的 ONVIF 传感器 ([@bdraco] - [#92629]) ([onvif docs])
 
 [#91548]: https://github.com/home-assistant/core/pull/91548
 [#92350]: https://github.com/home-assistant/core/pull/92350
@@ -408,43 +352,42 @@ The following integrations are now available via the Home Assistant UI:
 [transmission docs]: /integrations/transmission/
 [zha docs]: /integrations/zha/
 
-## Release 2023.5.3 - May 14
-
-- Roborock continue on failed mqtt disconnect ([@Lash-L] - [#92502]) ([roborock docs])
-- Bump bimmer_connected to 0.13.3 ([@rikroe] - [#92648]) ([bmw_connected_drive docs])
-- Fix parallel_updates being acquired too late for entity executor jobs ([@bdraco] - [#92681])
-- Always request at least one zone for multi-zone LIFX devices ([@bdraco] - [#92683]) ([lifx docs])
-- Fix onvif reauth when device returns a http 401/403 error ([@bdraco] - [#92690]) ([onvif docs])
-- Bump `aionotion` to 2023.05.1 ([@bachya] - [#92697]) ([notion docs])
-- Bump pyoverkiz to 1.7.8 ([@iMicknl] - [#92702]) ([overkiz docs])
-- Bump aiowebostv to 0.3.3 to fix Python 3.11 support ([@thecode] - [#92736]) ([webostv docs])
-- Update deprecated functions in SIA ([@eavanvalkenburg] - [#92737]) ([sia docs])
-- Bump aioesphomeapi to 3.7.4 to fix proxied BLE connections not retrying right away on error ([@bdraco] - [#92741]) ([esphome docs])
-- Increase timeout to 30 seconds for Mazda integration ([@bdr99] - [#92744]) ([mazda docs])
-- Fix zwave_js services example data ([@karwosts] - [#92748]) ([zwave_js docs])
-- Bump asyncsleepiq to 1.3.5 ([@kbickar] - [#92759]) ([sleepiq docs])
-- Update aioairzone to v0.5.3 ([@Noltari] - [#92780]) ([airzone docs])
-- Fix race in Alexa async_enable_proactive_mode ([@emontnemery] - [#92785]) ([alexa docs])
-- Fix Airzone Auto operation mode ([@Noltari] - [#92796]) ([airzone docs])
-- Update aioairzone to v0.5.5 ([@Noltari] - [#92812]) ([airzone docs])
-- Don't try to restore unavailable nor unknown states ([@dgomes] - [#92825]) ([integration docs])
-- Bump sonos-websocket to 0.1.1 ([@jjlawren] - [#92834]) ([sonos docs])
-- Allow "no" to match "nb" in language util ([@synesthesiam] - [#92862])
-- Bump ZHA dependencies ([@puddly] - [#92870]) ([zha docs])
-- Add ONVIF services to diagnostics ([@bdraco] - [#92878]) ([onvif docs])
-- Bump UPB integration library to 0.5.4 ([@gwww] - [#92879]) ([upb docs])
-- Bump bluetooth-auto-recovery to 1.2.0 ([@bdraco] - [#92893]) ([bluetooth docs])
-- Fix already_configured string in workday ([@gjohansson-ST] - [#92901]) ([workday docs])
-- Fix uptime sensor deviation detection in Fritz!Tools ([@mib1185] - [#92907]) ([fritz docs])
-- Bump volvooncall to 0.10.3 to fix sensor type error ([@decompil3d] - [#92913]) ([volvooncall docs])
-- Bump eternalegypt to 0.0.16 ([@tkdrob] - [#92919]) ([netgear_lte docs])
-- Bump python-vehicle to 1.0.1 ([@joostlek] - [#92933]) ([rdw docs])
-- Fix remove of device when surveillance station is not used in Synology DSM ([@mib1185] - [#92957]) ([synology_dsm docs])
-- Bump reolink-aio to 0.5.15 ([@starkillerOG] - [#92979]) ([reolink docs])
-- Bump bellows to 0.35.5 to fix Aqara Zigbee connectivity issue ([@puddly] - [#92999]) ([zha docs])
-- Disable cleanup_closed for aiohttp.TCPConnector with cpython 3.11.1+ ([@bdraco] - [#93013])
-- Fix sslv2/sslv3 with unverified connections ([@bdraco] - [#93037])
-- Fix a series of bugs due to Notion API changes ([@bachya] - [#93039]) ([notion docs])
+## 2023.5.3 版本 - 5 月 14 日
+- Roborock 修复了 MQTT 断开失败后继续运行的问题（[@Lash-L] - [#92502]）（[roborock docs]）
+- 将 bimmer_connected 升级到 0.13.3（[@rikroe] - [#92648]）（[bmw_connected_drive docs]）
+- 修复实体执行器任务中 parallel_updates 获取过晚的问题（[@bdraco] - [#92681]）
+- 多区域 LIFX 设备始终请求至少一个区域（[@bdraco] - [#92683]）（[lifx docs]）
+- 修复设备返回 HTTP 401/403 错误时的 onvif 重新认证问题（[@bdraco] - [#92690]）（[onvif docs]）
+- 将 `aionotion` 升级到 2023.05.1（[@bachya] - [#92697]）（[notion docs]）
+- 将 pyoverkiz 升级到 1.7.8（[@iMicknl] - [#92702]）（[overkiz docs]）
+- 将 aiowebostv 升级到 0.3.3 以修复 Python 3.11 支持（[@thecode] - [#92736]）（[webostv docs]）
+- 更新 SIA 中已弃用的函数（[@eavanvalkenburg] - [#92737]）（[sia docs]）
+- 将 aioesphomeapi 升级到 3.7.4，修复代理 BLE 连接出错时不会立即重试的问题（[@bdraco] - [#92741]）（[esphome docs]）
+- 将 Mazda 集成的超时时间增加到 30 秒（[@bdr99] - [#92744]）（[mazda docs]）
+- 修复 zwave_js 服务示例数据（[@karwosts] - [#92748]）（[zwave_js docs]）
+- 将 asyncsleepiq 升级到 1.3.5（[@kbickar] - [#92759]）（[sleepiq docs]）
+- 将 aioairzone 更新到 v0.5.3（[@Noltari] - [#92780]）（[airzone docs]）
+- 修复 Alexa async_enable_proactive_mode 中的竞态问题（[@emontnemery] - [#92785]）（[alexa docs]）
+- 修复 Airzone Auto 运行模式（[@Noltari] - [#92796]）（[airzone docs]）
+- 将 aioairzone 更新到 v0.5.5（[@Noltari] - [#92812]）（[airzone docs]）
+- 不再尝试恢复不可用或未知的状态（[@dgomes] - [#92825]）（[integration docs]）
+- 将 sonos-websocket 升级到 0.1.1（[@jjlawren] - [#92834]）（[sonos docs]）
+- 允许在语言工具中用 "no" 匹配 "nb"（[@synesthesiam] - [#92862]）
+- 升级 ZHA 依赖（[@puddly] - [#92870]）（[zha docs]）
+- 将 ONVIF 服务添加到诊断中（[@bdraco] - [#92878]）（[onvif docs]）
+- 将 UPB 集成库升级到 0.5.4（[@gwww] - [#92879]）（[upb docs]）
+- 将 bluetooth-auto-recovery 升级到 1.2.0（[@bdraco] - [#92893]）（[bluetooth docs]）
+- 修复 workday 中 already_configured 字符串（[@gjohansson-ST] - [#92901]）（[workday docs]）
+- 修复 Fritz!Tools 中运行时间传感器偏差检测（[@mib1185] - [#92907]）（[fritz docs]）
+- 将 volvooncall 升级到 0.10.3 以修复传感器类型错误（[@decompil3d] - [#92913]）（[volvooncall docs]）
+- 将 eternalegypt 升级到 0.0.16（[@tkdrob] - [#92919]）（[netgear_lte docs]）
+- 将 python-vehicle 升级到 1.0.1（[@joostlek] - [#92933]）（[rdw docs]）
+- 修复 Synology DSM 未使用监控站时移除设备的问题（[@mib1185] - [#92957]）（[synology_dsm docs]）
+- 将 reolink-aio 升级到 0.5.15（[@starkillerOG] - [#92979]）（[reolink docs]）
+- 将 bellows 升级到 0.35.5 以修复 Aqara Zigbee 连接问题（[@puddly] - [#92999]）（[zha docs]）
+- 在 cpython 3.11.1+ 上为 aiohttp.TCPConnector 禁用 cleanup_closed（[@bdraco] - [#93013]）
+- 修复未验证连接的 sslv2/sslv3 问题（[@bdraco] - [#93037]）
+- 修复因 Notion API 变更导致的一系列问题（[@bachya] - [#93039]）（[notion docs]）
 
 [#92422]: https://github.com/home-assistant/core/pull/92422
 [#92502]: https://github.com/home-assistant/core/pull/92502
@@ -539,34 +482,33 @@ The following integrations are now available via the Home Assistant UI:
 [workday docs]: /integrations/workday/
 [zha docs]: /integrations/zha/
 [zwave_js docs]: /integrations/zwave_js/
+## 2023.5.4 版本 - 5 月 23 日
 
-## Release 2023.5.4 - May 23
-
-- Fix weather handling in zamg ([@killer0071234] - [#85635]) ([zamg docs])
-- Fix onvif cameras that cannot parse relative time ([@bdraco] - [#92711]) ([onvif docs]) (dependency)
-- Update solax state class for sensors with no units ([@MichaelMraka] - [#92914]) ([solax docs])
-- Fix NWS error with no observation ([@MatthewFlamm] - [#92997]) ([nws docs])
-- Increase timeout to 30 seconds for homeassistant_alerts integration ([@N3rdix] - [#93089]) ([homeassistant_alerts docs])
-- Fix ONVIF cameras that change the xaddr for the pull point service ([@bdraco] - [#93104]) ([onvif docs])
-- Bump pyunifiprotect to 4.9.0 ([@bdraco] - [#93106]) ([unifiprotect docs]) (dependency)
-- Fix last imap message is not reset on empty search ([@jbouwh] - [#93119]) ([imap docs])
-- Bump `accuweather` to version 0.5.2 ([@bieniu] - [#93130]) ([accuweather docs]) (dependency)
-- Better handling of source sensor unavailability in Riemman Integration ([@dgomes] - [#93137]) ([integration docs])
-- Bump `regenmaschine` to 2023.05.1 ([@bachya] - [#93139]) ([rainmachine docs]) (dependency)
-- Bump pyatv to 0.11.0 ([@bdraco] - [#93172]) ([apple_tv docs])
-- Fix china login for bmw_connected_drive ([@rikroe] - [#93180]) ([bmw_connected_drive docs])
-- Add Fan and Dry HVAC modes to Advantage Air MyTemp preset ([@Bre77] - [#93189]) ([advantage_air docs])
-- Disconnect yale access locks at the stop event ([@bdraco] - [#93192]) ([august docs]) ([yalexs_ble docs]) (dependency)
-- Add support for Yale Home brand to august ([@bdraco] - [#93214]) ([august docs])
-- Bump async-upnp-client to 0.33.2 ([@StevenLooman] - [#93329]) (dependency)
-- Bump `aionotion` to 2023.05.5 ([@bachya] - [#93334]) ([notion docs])
-- Bump zwave-js-server-python to 0.48.1 ([@raman325] - [#93342]) ([zwave_js docs]) (dependency)
-- Bump glances_api to 0.4.2 ([@freeDom-] - [#93352]) ([glances docs])
-- Fix august configuration url with Yale Home brand ([@bdraco] - [#93361]) ([august docs]) (dependency)
-- Bump httpx to 0.24.1 ([@epenet] - [#93396]) (dependency)
-- Fix non threadsafe call xiaomi_aqara ([@bdraco] - [#93405]) ([xiaomi_aqara docs])
-- Bump Matter server library to 3.4.1 and address changes ([@marcelveldt] - [#93411]) ([matter docs]) (dependency)
-- Fix race in tracking pending writes in recorder ([@bdraco] - [#93414]) ([recorder docs])
+- 修复 zamg 中的天气处理（[@killer0071234] - [#85635]）（[zamg docs]）
+- 修复无法解析相对时间的 onvif 摄像头（[@bdraco] - [#92711]）（[onvif docs]）（依赖）
+- 为无单位的传感器更新 solax 状态类（[@MichaelMraka] - [#92914]）（[solax docs]）
+- 修复 NWS 无观测数据时的错误（[@MatthewFlamm] - [#92997]）（[nws docs]）
+- 将 homeassistant_alerts 集成的超时时间增加到 30 秒（[@N3rdix] - [#93089]）（[homeassistant_alerts docs]）
+- 修复更改 pull point 服务 xaddr 的 ONVIF 摄像头（[@bdraco] - [#93104]）（[onvif docs]）
+- 将 pyunifiprotect 升级到 4.9.0（[@bdraco] - [#93106]）（[unifiprotect docs]）（依赖）
+- 修复空搜索时最后一条 imap 消息未重置的问题（[@jbouwh] - [#93119]）（[imap docs]）
+- 将 `accuweather` 升级到 0.5.2 版本（[@bieniu] - [#93130]）（[accuweather docs]）（依赖）
+- 改进 Riemann 积分中对源传感器不可用的处理（[@dgomes] - [#93137]）（[integration docs]）
+- 将 `regenmaschine` 升级到 2023.05.1（[@bachya] - [#93139]）（[rainmachine docs]）（依赖）
+- 将 pyatv 升级到 0.11.0（[@bdraco] - [#93172]）（[apple_tv docs]）
+- 修复 bmw_connected_drive 的中国登录问题（[@rikroe] - [#93180]）（[bmw_connected_drive docs]）
+- 为 Advantage Air MyTemp 预设添加送风和除湿 HVAC 模式（[@Bre77] - [#93189]）（[advantage_air docs]）
+- 在停止事件时断开 Yale 访问锁（[@bdraco] - [#93192]）（[august docs]）（[yalexs_ble docs]）（依赖）
+- 为 august 添加对 Yale Home 品牌的支持（[@bdraco] - [#93214]）（[august docs]）
+- 将 async-upnp-client 升级到 0.33.2（[@StevenLooman] - [#93329]）（依赖）
+- 将 `aionotion` 升级到 2023.05.5（[@bachya] - [#93334]）（[notion docs]）
+- 将 zwave-js-server-python 升级到 0.48.1（[@raman325] - [#93342]）（[zwave_js docs]）（依赖）
+- 将 glances_api 升级到 0.4.2（[@freeDom-] - [#93352]）（[glances docs]）
+- 修复 Yale Home 品牌下 august 配置 URL 的问题（[@bdraco] - [#93361]）（[august docs]）（依赖）
+- 将 httpx 升级到 0.24.1（[@epenet] - [#93396]）（依赖）
+- 修复 xiaomi_aqara 中非线程安全的调用（[@bdraco] - [#93405]）（[xiaomi_aqara docs]）
+- 将 Matter 服务器库升级到 3.4.1 并处理相关变更（[@marcelveldt] - [#93411]）（[matter docs]）（依赖）
+- 修复记录器中跟踪待写入操作的竞态问题（[@bdraco] - [#93414]）（[recorder docs]）
 
 [#85635]: https://github.com/home-assistant/core/pull/85635
 [#92422]: https://github.com/home-assistant/core/pull/92422
@@ -641,31 +583,23 @@ The following integrations are now available via the Home Assistant UI:
 [zamg docs]: /integrations/zamg/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home 简报](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "Accuweather" %}
 
-The `ozone` sensors and the `ozone` state attribute of the weather entity showed
-incorrect values and are being removed. If you use these values in your
-automations or scripts, you need to update them.
+天气实体的 `ozone` 传感器和 `ozone` 状态属性显示了错误的数值，现已被移除。如果你在自动化或脚本中使用了这些数值，则需要更新它们。
 
-([@bieniu] - [#91492]) ([documentation](/integrations/accuweather))
+（[@bieniu] - [#91492]）（[文档](/integrations/accuweather)）
 
 [@bieniu]: https://github.com/bieniu
 [#91492]: https://github.com/home-assistant/core/pull/91492
@@ -674,13 +608,11 @@ automations or scripts, you need to update them.
 
 {% details "Android TV" %}
 
-The "Android TV" integration has been renamed to "Android Debug Bridge".
+"Android TV" 集成已更名为 "Android Debug Bridge"。
 
-This rename is because that is what it actually controlled/provided. With
-the addition of the Android TV Remote integration in this release, we wanted
-to reduce possible confusion in the future.
+此次更名是因为这才是它实际控制/提供的功能。随着本版本中 Android TV Remote 集成的加入，我们希望减少未来可能出现的混淆。
 
-([@tronikos] - [#90657]) ([documentation](/integrations/androidtv))
+（[@tronikos] - [#90657]）（[文档](/integrations/androidtv)）
 
 [@tronikos]: https://github.com/tronikos
 [#90657]: https://github.com/home-assistant/core/pull/90657
@@ -689,10 +621,9 @@ to reduce possible confusion in the future.
 
 {% details "History" %}
 
-All YAML configuration options for the history integration have been removed
-as they were no longer used by the frontend.
+history 集成的所有 YAML 配置选项均已被移除，因为前端已不再使用它们。
 
-([@bdraco] - [#90992]) ([documentation](/integrations/history))
+（[@bdraco] - [#90992]）（[文档](/integrations/history)）
 
 [@bdraco]: https://github.com/bdraco
 [#90992]: https://github.com/home-assistant/core/pull/90992
@@ -701,23 +632,18 @@ as they were no longer used by the frontend.
 
 {% details "HomeKit" %}
 
-The min/max target humidities for (de)humidifier device exposed over HomeKit
-has changed. The HomeKit UI will now show the real relative humidity. When
-the slider in HomeKit goes above or below the max/min set humidity, it will
-be set back to the max/min allowed humidity.
+通过 HomeKit 暴露的（除）加湿设备的最低/最高目标湿度已发生变化。HomeKit 界面现在将显示真实的相对湿度。当 HomeKit 中的滑块超出或低于设置的最高/最低湿度时，它将被重置为允许的最高/最低湿度。
 
-([@stackia] - [#90854]) ([documentation](/integrations/homekit))
+（[@stackia] - [#90854]）（[文档](/integrations/homekit)）
 
 [@stackia]: https://github.com/stackia
 [#90854]: https://github.com/home-assistant/core/pull/90854
 
 ---
 
-Default HomeKit to listen on all interfaces to match Home Assistant behavior.
-To limit HomeKit to specific network interfaces, specify an `address`
-in `configuration.yaml`.
+HomeKit 现在默认监听所有网络接口，以与 Home Assistant 的行为保持一致。要将 HomeKit 限制在特定的网络接口上，请在 `configuration.yaml` 中指定 `address`。
 
-([@bdraco] - [#91520]) ([documentation](/integrations/homekit))
+（[@bdraco] - [#91520]）（[文档](/integrations/homekit)）
 
 [@bdraco]: https://github.com/bdraco
 [#91520]: https://github.com/home-assistant/core/pull/91520
@@ -726,11 +652,9 @@ in `configuration.yaml`.
 
 {% details "IMAP" %}
 
-The use of `imap_content` event could break for users that want to parse data
-from larger email messages from the truncated part. Only the first 2048
-bytes of the message body (2 KiB) will be available.
+对于想要从较大电子邮件消息被截断部分解析数据的用户，`imap_content` 事件的使用可能会出现问题。消息正文只有前 2048 字节（2 KiB）可用。
 
-([@jbouwh] - [#92066]) ([documentation](/integrations/imap))
+（[@jbouwh] - [#92066]）（[文档](/integrations/imap)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#92066]: https://github.com/home-assistant/core/pull/92066
@@ -739,11 +663,9 @@ bytes of the message body (2 KiB) will be available.
 
 {% details "Overkiz" %}
 
-The silence option for DynamicShutter has been removed because it caused the
-cover entity to be non-functional if it did not support silence. This
-functionality will be reintroduced in a future release.
+DynamicShutter 的静音选项已被移除，因为如果窗帘实体不支持静音，它会导致该实体无法正常工作。此功能将在未来的版本中重新引入。
 
-([@iMicknl] - [#91354]) ([documentation](/integrations/overkiz))
+（[@iMicknl] - [#91354]）（[文档](/integrations/overkiz)）
 
 [@iMicknl]: https://github.com/iMicknl
 [#91354]: https://github.com/home-assistant/core/pull/91354
@@ -752,12 +674,9 @@ functionality will be reintroduced in a future release.
 
 {% details "Reolink" %}
 
-For Reolink doorbells, the "Status LED" light entity is replaced by a
-"Status LED" select entity. The switch `off` state corresponds to the select
-`Auto`, and the switch `on` state corresponds to the select
-`Auto & always on at night`. An additional `Stay off` state is now available.
+对于 Reolink 门铃，"Status LED" 灯实体已被 "Status LED" 选择实体取代。开关的 `off` 状态对应于选择的 `Auto`，开关的 `on` 状态对应于选择的 `Auto & always on at night`。现在还提供了一个额外的 `Stay off` 状态。
 
-([@starkillerOG] - [#90469]) ([documentation](/integrations/reolink))
+（[@starkillerOG] - [#90469]）（[文档](/integrations/reolink)）
 
 [@starkillerOG]: https://github.com/starkillerOG
 [#90469]: https://github.com/home-assistant/core/pull/90469
@@ -766,13 +685,11 @@ For Reolink doorbells, the "Status LED" light entity is replaced by a
 
 {% details "Snapcast" %}
 
-- Muted groups with stream playing will have state `idle` instead of `playing`.
-- Connected clients will not have state `on` anymore but use the same states as
-  groups: `idle` and `playing`.
-- Disconnected clients have state `standby` instead of `off` because the
-  Snapcast server still accepts commands.
+- 正在播放流的静音组的状态将为 `idle` 而不是 `playing`。
+- 已连接的客户端不再具有 `on` 状态，而是使用与组相同的状态：`idle` 和 `playing`。
+- 已断开连接的客户端的状态为 `standby` 而不是 `off`，因为 Snapcast 服务器仍然接受命令。
 
-([@luar123] - [#77449]) ([documentation](/integrations/snapcast))
+（[@luar123] - [#77449]）（[文档](/integrations/snapcast)）
 
 [@luar123]: https://github.com/luar123
 [#77449]: https://github.com/home-assistant/core/pull/77449
@@ -781,14 +698,11 @@ For Reolink doorbells, the "Status LED" light entity is replaced by a
 
 {% details "Synology DSM" %}
 
-The unit conversion for all memory, storage, and network utilization-related
-sensors was corrected from binary (_1024_) to decimal (_1000_) base to be in
-line with the used measurement units (_eq. MB = 1.000.000 bytes_).
+所有与内存、存储和网络使用相关的传感器的单位换算已从二进制（_1024_）基数修正为十进制（_1000_）基数，以与所使用的计量单位保持一致（_例如 MB = 1.000.000 字节_）。
 
-You may need to update the historically recorded units for these sensors via
-the statistics page under developer tools.
+你可能需要在开发者工具下的统计信息页面中更新这些传感器的历史记录单位。
 
-([@mib1185] - [#90633]) ([documentation](/integrations/synology_dsm))
+（[@mib1185] - [#90633]）（[文档](/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#90633]: https://github.com/home-assistant/core/pull/90633
@@ -797,14 +711,11 @@ the statistics page under developer tools.
 
 {% details "Templates" %}
 
-The `ensure_ascii` argument for `to_json` in Jinja templates now defaults to
-`False`, allowing us to use a faster JSON encoder by default.
+Jinja 模板中 `to_json` 的 `ensure_ascii` 参数现在默认为 `False`，使我们能够默认使用更快的 JSON 编码器。
 
-This should not be an issue for most, as JSON parsers broadly accept Unicode
-input. If you still need to encode Unicode characters inside JSON strings,
-set `ensure_ascii` to `True` explicitly to restore the old behavior.
+这对大多数人来说应该不是问题，因为 JSON 解析器普遍接受 Unicode 输入。如果你仍然需要在 JSON 字符串中编码 Unicode 字符，请将 `ensure_ascii` 显式设置为 `True` 以恢复旧行为。
 
-([@depoll] - [#91253])
+（[@depoll] - [#91253]）
 
 [@depoll]: https://github.com/depoll
 [#91253]: https://github.com/home-assistant/core/pull/90863
@@ -813,10 +724,9 @@ set `ensure_ascii` to `True` explicitly to restore the old behavior.
 
 {% details "UniFi Network" %}
 
-UniFi integration no longer provides both `hostname` and `host_name` attributes
-for a client tracker entity. Only `host_name` will be provided as an attribute.
+UniFi 集成不再为客户端跟踪器实体同时提供 `hostname` 和 `host_name` 属性。现在只提供 `host_name` 作为属性。
 
-([@Kane610] - [#91188]) ([documentation](/integrations/unifi))
+（[@Kane610] - [#91188]）（[文档](/integrations/unifi)）
 
 [@Kane610]: https://github.com/Kane610
 [#91188]: https://github.com/home-assistant/core/pull/91188
@@ -825,10 +735,9 @@ for a client tracker entity. Only `host_name` will be provided as an attribute.
 
 {% details "UniFi Protect" %}
 
-The previous deprecated `set_doorbell_message` service has been removed. Use
-the text entity for the UniFi Protect LCD screen instead.
+之前已弃用的 `set_doorbell_message` 服务已被移除。请改用 UniFi Protect LCD 屏幕的文本实体。
 
-([@AngellusMortis] - [#91523]) ([documentation](/integrations/unifiprotect))
+（[@AngellusMortis] - [#91523]）（[文档](/integrations/unifiprotect)）
 
 [@AngellusMortis]: https://github.com/AngellusMortis
 [#91523]: https://github.com/home-assistant/core/pull/91523
@@ -837,31 +746,27 @@ the text entity for the UniFi Protect LCD screen instead.
 
 {% details "Universal Devices ISY/IoX" %}
 
-The previously deprecated YAML configuration of the Universal Devices ISY/IoX
-integration has been removed.
+Universal Devices ISY/IoX 集成之前已弃用的 YAML 配置已被移除。
 
-Universal Devices ISY/IoX is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Universal Devices ISY/IoX 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中被导入，现在可以安全地从你的 YAML 配置文件中删除。
 
-([@shbatm] - [#91575]) ([documentation](/integrations/isy994))
+（[@shbatm] - [#91575]）（[文档](/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#91575]: https://github.com/home-assistant/core/pull/91575
 
 ---
 
-The built-in percentage unit `%` is now used for relative humidity and absolute
-humidity instead of the custom units `%RH` and `%AH`, respectively.
+内置百分比单位 `%` 现在分别用于相对湿度和绝对湿度，取代了自定义单位 `%RH` 和 `%AH`。
 
-([@shbatm] - [#90863]) ([documentation](/integrations/isy994))
+（[@shbatm] - [#90863]）（[文档](/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#90863]: https://github.com/home-assistant/core/pull/90863
 
 ---
 
-The following custom ISY994 services have been removed:
+以下自定义 ISY994 服务已被移除：
 
 - `reload`
 - `cleanup_entities`
@@ -871,26 +776,19 @@ The following custom ISY994 services have been removed:
 - `run_network_resource`
 - `set_variable`
 
-These services had been previously deprecated in favor of built-in services
-and `number`, `select`, and `button` entities. Please update your automations
-and dashboards to use the new entities and/or built-in services if you have
-not already.
+这些服务之前已被弃用，取而代之的是内置服务以及 `number`、`select` 和 `button` 实体。如果你尚未更新，请更新你的自动化和仪表盘，以使用新的实体和/或内置服务。
 
-([@shbatm] - [#91569]) ([documentation](/integrations/isy994))
+（[@shbatm] - [#91569]）（[文档](/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#91569]: https://github.com/home-assistant/core/pull/91569
-
 ---
 
-Dusk/Dawn nodes on Insteon Motion Sensors now have their states inverted to
-correctly show "Light detected" during daylight and "No light" when the dusk
-sensor is active.
+Insteon 运动传感器上的黄昏/黎明节点的状态现在已反转，以便在白天正确显示"检测到光线"，而在黄昏传感器激活时显示"无光线"。
 
-This is reversed from previous behavior. If you rely on this sensor in your
-automations, they must be updated.
+这与之前的行为相反。如果你的自动化依赖此传感器，则必须进行更新。
 
-([@shbatm] - [#92035]) ([documentation](/integrations/isy994))
+（[@shbatm] - [#92035]）（[文档](/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#92035]: https://github.com/home-assistant/core/pull/92035
@@ -899,33 +797,19 @@ automations, they must be updated.
 
 {% details "Webhooks" %}
 
-Two new Webhook trigger options have been added that limit how a webhook can
-trigger an automation. A new _allowed_methods_ option can be used to control
-which HTTP request methods can activate the trigger (`GET`, `HEAD`, `POST`, and
-`PUT`). And the `local_only` option is used to allow devices outside your local
-network to activate the trigger.
+新增了两个 Webhook 触发器选项，用于限制 webhook 触发自动化的方式。新的 _allowed_methods_ 选项可用于控制哪些 HTTP 请求方法可以激活触发器（`GET`、`HEAD`、`POST` 和 `PUT`）。而 `local_only` 选项用于允许本地网络之外的设备激活触发器。
 
-Previously all webhook triggers could be activated by `HEAD`, `POST`, and `PUT`
-methods from any device (local or on the internet). With the new options, only
-`POST` and `PUT` are enabled by default.
+之前，所有 webhook 触发器都可以由来自任何设备（本地或互联网）的 `HEAD`、`POST` 和 `PUT` 方法激活。使用新选项后，默认仅启用 `POST` 和 `PUT`。
 
-In Home Assistant Core 2023.7, any webhook trigger that does not set `local_only`
-to false can only be activated by devices on the same network as Home Assistant.
+在 Home Assistant Core 2023.7 中，任何未将 `local_only` 设置为 false 的 webhook 触发器都只能由与 Home Assistant 处于同一网络的设备激活。
 
-Click the gear/cog icon beside the Webhook ID to update your webhook triggers.
-Then select an appropriate value for **Only accessible from the local network**.
-It is necessary to deselect the option for the **Save** button to appear. Then
-reselect the option if it should be enabled. This will make the repair warning
-go away.
+点击 Webhook ID 旁边的齿轮图标以更新你的 webhook 触发器。然后为 **仅可从本地网络访问** 选择一个合适的值。必须取消选择该选项，**保存** 按钮才会出现。如果需要启用该选项，请重新选择它。这将使修复警告消失。
 
-![Screenshot shoting webhook trigger options](/images/blog/2023-05/breaking-change-webhook-triggers.png)
+![展示 webhook 触发器选项的截图](/images/blog/2023-05/breaking-change-webhook-triggers.png)
 
-See the [webhook trigger documentation](/docs/automation/trigger/#webhook-trigger)
-for a description of the new options. And please review the new
-[Webhook Security](/docs/automation/trigger/#webhook-security) section for best
-practices when using webhook triggers.
+有关新选项的说明，请参阅 [webhook 触发器文档](/docs/automation/trigger/#webhook-trigger)。另外，请查看新的 [Webhook 安全性](/docs/automation/trigger/#webhook-security) 部分，了解使用 webhook 触发器的最佳实践。
 
-([@esev] - [#66494]) ([documentation](/integrations/webhook))
+（[@esev] - [#66494]）（[文档](/integrations/webhook)）
 
 [@esev]: https://github.com/esev
 [#66494]: https://github.com/home-assistant/core/pull/66494
@@ -934,40 +818,34 @@ practices when using webhook triggers.
 
 {% details "Z-Wave" %}
 
-With this release, you will need to update your `zwave-js-server` instance.
-You must use `zwave-js-server` 1.28.0 or greater (schema 28).
+在此版本中，你需要更新你的 `zwave-js-server` 实例。你必须使用 `zwave-js-server` 1.28.0 或更高版本（schema 28）。
 
-- If you use the `Z-Wave JS` add-on, you need at least version `0.1.79`.
-- If you use the `Z-Wave JS UI` add-on, you need at least version `1.11.2`.
-- If you use the `Z-Wave JS UI` Docker container, you need at least version `8.14.2`.
-- If you run your own Docker container or some other installation method,
-  you will need to update your `zwave-js-server` instance to at least `1.28.0`.
+- 如果你使用 `Z-Wave JS` 附加组件，则至少需要 `0.1.79` 版本。
+- 如果你使用 `Z-Wave JS UI` 附加组件，则至少需要 `1.11.2` 版本。
+- 如果你使用 `Z-Wave JS UI` Docker 容器，则至少需要 `8.14.2` 版本。
+- 如果你运行自己的 Docker 容器或使用其他安装方式，则需要将你的 `zwave-js-server` 实例更新到至少 `1.28.0`。
 
-([@raman325] - [#91989]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#91989]）（[文档](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#91989]: https://github.com/home-assistant/core/pull/91989
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解可用于你集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得关注的变更：
 
-- [New limits for Supervisor Add-ons](https://developers.home-assistant.io/blog/2023/04/13/new_limits_for_add_ons)
+- [Supervisor 附加组件的新限制](https://developers.home-assistant.io/blog/2023/04/13/new_limits_for_add_ons)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Farewell to the following
+## 告别以下内容
+自本版本起，以下集成也不再可用：
 
-The following integrations are also no longer available as of this release:
-
-- **Coronavirus (COVID-19)** has been removed. The data is no longer provided
-  by the source provider.
-  ([@emontnemery] - [#90934])
-- **Xbox Live** was previously deprecated and has now been removed.
-  The [Xbox integration] is still available.
-  ([@MartinHjelmare] - [#90592])
+- **Coronavirus (COVID-19)** 已被移除。数据源提供方不再提供该数据。
+  （[@emontnemery] - [#90934]）
+- **Xbox Live** 此前已被弃用，现已被移除。
+  [Xbox 集成] 仍然可用。
+  （[@MartinHjelmare] - [#90592]）
 
 [@emontnemery]: https://github.com/emontnemery
 [@martinhjelmare]: https://github.com/MartinHjelmare
@@ -975,7 +853,6 @@ The following integrations are also no longer available as of this release:
 [#90934]: https://github.com/home-assistant/core/pull/90934
 [xbox integration]: /integrations/xbox
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.5](/changelogs/core-2023.5)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.5 完整更新日志](/changelogs/core-2023.5)

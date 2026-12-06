@@ -8,43 +8,42 @@ related_triggers:
   - assist_satellite.responding
   - assist_satellite.idle
 ---
+**Satellite started listening** 触发器在一个或多个 Assist 卫星 {% term entities %} 转换到聆听状态时触发。这会在检测到唤醒词后立即发生，此时卫星会打开麦克风以捕获语音命令。
 
-The **Satellite started listening** trigger fires when one or more Assist satellite {% term entities %} transition to the listening state. This happens immediately after the wake word is detected and the satellite opens its microphone to capture the voice command.
-
-Use it to automate actions at the moment a voice interaction begins. For example, create an automation to switch on indicator lights that show the satellite is actively listening, to pause media playback so the satellite can hear the command clearly, or to log the time of each voice session for energy-use auditing.
+使用它可以在语音交互开始的时刻自动执行动作。例如，创建一个自动化来打开指示灯以表明卫星正在聆听，暂停媒体播放以便卫星清晰地听到命令，或者记录每次语音会话的时间以用于能耗审计。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Satellite started listening**.
-5. Select **Add target** and pick the Assist satellite you want to watch. You can also select an area, a floor, a device, or a label, as described in [Targets](#targets).
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control how the trigger behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, you can set how long the satellite must keep reporting the listening state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或者选择 **Create automation** > **Create new automation**。
+3. 在 **When** 部分，选择 **Add trigger**。
+4. 在搜索框中搜索并选择 **Satellite started listening**。
+5. 选择 **Add target**，然后选择你想要监视的 Assist 卫星。你也可以选择区域、楼层、设备或标签，如[目标](#targets)中所述。
+6. 在 **Trigger when** 下，选择 **Each**、**First** 或 **All**，以控制将多个卫星设为目标时触发器的行为方式，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在 **For at least** 下，你可以设置卫星必须持续报告聆听状态多长时间，触发器才会触发。将其保持为零即可立即触发。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当以多个 Assist 卫星为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted satellite starts listening.
-    - **First**: fires only when the first satellite in the group starts listening.
-    - **All**: fires only after every targeted satellite is in the listening state.
+    - **Each**（默认）：任何目标卫星开始聆听时都会触发。
+    - **First**：仅当组中的第一颗卫星开始聆听时触发。
+    - **All**：仅在所有目标卫星都处于聆听状态后才触发。
   required: false
 For at least:
-  description: How long the satellite or satellites must keep reporting the listening state before the trigger fires. The default is zero (fires immediately).
+  description: 卫星必须持续报告聆听状态多长时间，触发器才会触发。默认为零（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `assist_satellite.listening`. A basic example looks like this:
+在 YAML 中，此触发器写作 `assist_satellite.listening`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,24 +52,24 @@ trigger: |
     entity_id: assist_satellite.living_room
 {% endexample %}
 
-This fires every time `assist_satellite.living_room` starts listening for a voice command.
+每当 `assist_satellite.living_room` 开始聆听语音命令时，都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当以多个 Assist 卫星为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted satellite starts listening.
-    - `first`: fires only when the first satellite starts listening.
-    - `all`: fires only after every targeted satellite is in the listening state.
+    - `each`：任何目标卫星开始聆听时都会触发。
+    - `first`：仅当第一颗卫星开始聆听时触发。
+    - `all`：仅在所有目标卫星都处于聆听状态后才触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the satellite or satellites must keep reporting the listening state before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    卫星必须持续报告聆听状态多长时间，触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,26 +79,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 温馨提示
 
-- This trigger fires as soon as the wake word is confirmed and the satellite enters the **Listening** state. It does not wait for the voice command to be spoken or processed.
-- If a satellite supports streaming wake word detection, it transitions from **Idle** directly to **Listening** without an intermediate step.
-- If the satellite is already in the **Listening** state when Home Assistant restarts, the trigger will not fire again until the state cycles back through **Idle** first.
-- Use the **For at least** option with caution. Listening windows are typically short (a few seconds), so long durations may prevent the trigger from ever firing under normal conditions.
-- Satellites that have the **Unavailable** or **Unknown** state are skipped in the evaluation of multi-target behavior.
+- 一旦确认唤醒词且卫星进入 **Listening** 状态，此触发器就会触发。它不会等待语音命令被说出或被处理。
+- 如果卫星支持流式唤醒词检测，它会从 **Idle** 直接转换到 **Listening**，而无需中间步骤。
+- 如果 Home Assistant 重启时卫星已处于 **Listening** 状态，触发器不会再次触发，直到状态先循环回到 **Idle**。
+- 请谨慎使用 **For at least** 选项。聆听窗口通常很短（几秒钟），因此过长的时长可能导致触发器在正常情况下永远无法触发。
+- 处于 **Unavailable** 或 **Unknown** 状态的卫星在评估多目标行为时会被跳过。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: pause media playback when any satellite starts listening to save energy
+### 自动化：当任何卫星开始聆听时暂停媒体播放以节省能源
 
-When a satellite starts listening, this automation pauses active media players in the same area. This helps prevent the satellite from picking up audio from speakers as speech, which reduces failed recognitions, unnecessary retries, and related network and compute use.
+当卫星开始聆听时，此自动化会暂停同一区域中处于活动状态的媒体播放器。这有助于防止卫星将扬声器发出的音频误当作语音，从而减少识别失败、不必要的重试以及相关的网络和计算资源消耗。
 
-- **Trigger**: Satellite started listening
-  - **Target**: All Assist satellites in the living room (by label)
-- **Action**: Pause media
-  - **Target**: Living room media player
+- **触发器**：Satellite started listening
+  - **目标**：客厅中的所有 Assist 卫星（按标签）
+- **动作**：暂停媒体
+  - **目标**：客厅媒体播放器
 
 {% details "YAML example for pausing media when a satellite starts listening" %}
 

@@ -9,72 +9,71 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2025-01-backups/art.jpg
 ---
-
 <img src='/images/blog/2025-01-backups/art.jpg' alt="3 2 1 backup">
 
-Home Assistant is a powerful tool that can save you time and money by automating your home. Pretty important things around the home, from heating to an automatic fish feeder, need to depend on it. However, as your setup grows more complex, maintaining it—what we call *"digital housekeeping"*—can become a time-consuming task. Backups are a critical part of this maintenance, yet they’re often overlooked, especially by new users, often until it is too late when disaster strikes.
+Home Assistant 是一款强大的工具，可以通过家庭自动化为您节省时间和金钱。家中许多相当重要的事物，从供暖到自动喂鱼器，都需要依赖它。然而，随着您的配置日益复杂，维护它——也就是我们所说的"数字家务"——可能成为一项耗时的工作。备份是这项维护工作的关键部分，却常常被忽视，尤其是新用户，往往直到灾难降临、为时已晚才意识到其重要性。
 
-To make backups effortless, we’ve introduced new automated and off-site backup features in [the latest release of Home Assistant](/blog/2025/01/03/release-20251/). These improvements will make it easier than ever to safeguard your setup. As we step into the New Year, we would encourage you to adopt a simple yet crucial resolution: regularly back up your data. With our new tools, it takes just five minutes to set up and provides lasting peace of mind.
+为了让备份变得轻松省事，我们在[最新版本的 Home Assistant](/blog/2025/01/03/release-20251/) 中引入了全新的自动化和异地备份功能。这些改进将使保护您的配置比以往任何时候都更加容易。在新年伊始，我们鼓励您立下一个简单却至关重要的目标：定期备份数据。借助我们的新工具，只需五分钟即可完成设置，并带来长久的安心。
 
-Learn more about our backups below, or get started now by [updating](https://my.home-assistant.io/redirect/updates/) and visiting the [backups](https://my.home-assistant.io/redirect/backup/) page.
+请在下方了解更多关于我们备份功能的信息，或者立即[更新](https://my.home-assistant.io/redirect/updates/)并访问[备份](https://my.home-assistant.io/redirect/backup/)页面开始使用。
 
 <!--more-->
 
-## What’s in a backup?
-Backups are essential for a reliable smart home. They protect your system from hardware failures, natural disasters, and cyberattacks, allowing you to quickly restore operations. A solid backup strategy follows the 3-2-1 rule:
+## 备份里有什么？
+备份对于可靠的智能家居至关重要。它们可以保护您的系统免受硬件故障、自然灾害和网络攻击的影响，让您能够快速恢复运行。一个可靠的备份策略应遵循 3-2-1 原则：
 
-- 3 copies of your data
-- 2 stored on different media
-- 1 kept off-site
+- 数据保留 3 份副本
+- 存储在 2 种不同的介质上
+- 其中 1 份保存在异地
 
-While this may seem excessive, consider a scenario like a lightning strike: both your Home Assistant system and any local storage, like network-attached storage (NAS), could be destroyed. That’s why an off-site backup is non-negotiable for true resilience, and a comprehensive backup strategy should include:
+虽然这看起来有些过度，但请设想一下雷击的场景：您的 Home Assistant 系统和任何本地存储（如网络附加存储（NAS））都可能被摧毁。这就是为什么异地备份对于真正的韧性而言是不可或缺的，而一个全面的备份策略应包括：
 
-- Regular and frequent backups of critical data
-- Following the 3-2-1 rule for redundancy
-- Encrypting backups to protect against theft and corruption
-- Testing backups to ensure they are functional
-- Defining how long backups should be retained
+- 定期且频繁地备份关键数据
+- 遵循 3-2-1 原则以实现冗余
+- 加密备份以防止被盗和损坏
+- 测试备份以确保其可用
+- 明确备份的保留时长
 
-To support these best practices, we have worked hard to introduce Automatic Backups and seamless integration with off-site backup location providers, such as [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud). These updates, part of [our 2024 roadmap](/blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind), make it easier than ever to provide peace of mind to our users, by implementing a robust backup strategy, and keep your smart home running smoothly.
+为了支持这些最佳实践，我们努力推出了自动备份功能，并与异地备份位置提供商（如 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud））实现了无缝集成。这些更新是[我们 2024 年路线图](/blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind)的一部分，通过实施稳健的备份策略，让为用户提供安心保障比以往任何时候都更加容易，并让您的智能家居顺畅运行。
 
-## Backups have never been this easy
+## 备份从未如此简单
 
 <img src='/images/blog/2025-01-backups/backups.png' style='border: 0;box-shadow: none;' alt="the backup page">
 
-Home Assistant backups are incredibly good, backing up every setting and add-on, making restores feel a bit like magic. It even works across different CPU architectures! Up until recently setting up a 3-2-1 backup strategy in Home Assistant was not entirely straightforward. This changes with Home Assistant 2025.1, where we're elevating our backup experience with three new important features.
+Home Assistant 的备份功能非常出色，可以备份所有设置和附加组件，让恢复过程宛如魔法。它甚至可以在不同的 CPU 架构之间使用！直到最近，在 Home Assistant 中建立 3-2-1 备份策略还并非完全简单直接。这在 Home Assistant 2025.1 中得到了改变，我们通过三项重要的新功能提升了备份体验。
 
-- **Automatic encrypted backups** - You can now schedule automatic backups every night or once a week, ensuring you always have a recent backup at hand.
-- **Automatic cleanup** - No longer worry about backups overrunning your disk space, as you can now set the maximum number of backups that should be stored.
-- **Backup locations** - We have added a new system for integrations to provide backup locations (also known as [backup agents](https://developers.home-assistant.io/docs/core/platform/backup)), allowing you to sync backups to both local or off-site storage. It's launching with support for [network shares](https://my.home-assistant.io/redirect/storage/) and [Home Assistant Link](https://my.home-assistant.io/redirect/cloud/) (included at no additional cost to subscribers), with more locations to follow.
+- **自动加密备份** - 您现在可以安排每晚或每周进行一次自动备份，确保您随时都有最新的备份可用。
+- **自动清理** - 不必再担心备份占满您的磁盘空间，因为您现在可以设置应存储的最大备份数量。
+- **备份位置** - 我们为集成添加了一个新系统，用于提供备份位置（也称为[备份代理](https://developers.home-assistant.io/docs/core/platform/backup)），让您可以将备份同步到本地或异地存储。首发支持[网络共享](https://my.home-assistant.io/redirect/storage/)和 [Home Assistant Link](https://my.home-assistant.io/redirect/cloud/)（订阅者无需额外付费），后续还将支持更多位置。
 
-### Get started with our Backup Wizard
+### 使用备份向导开始
 
 <img src='/images/blog/2025-01-backups/wizard.png' style='border: 0;box-shadow: none;' alt="the backup wizard">
 
-The new automatic backup feature in Home Assistant 2025.1 comes with a new easy to use backup wizard. With a couple of clicks, you can backup your Home Assistant system on a regular schedule and easily choose the places where backups are stored. New users will be prompted with a wizard to make sure they set up automatic encrypted backups. Selecting the recommended settings ensures that a backup is made every night, that three backups are kept, and that they are uploaded to all available locations.
+Home Assistant 2025.1 中的新自动备份功能附带了一个全新、易于使用的备份向导。只需点击几下，您就可以按定期计划备份您的 Home Assistant 系统，并轻松选择备份的存储位置。新用户将会看到向导提示，以确保他们设置好自动加密备份。选择推荐设置即可确保每晚进行一次备份、保留三份备份，并将其上传到所有可用位置。
 
-### Backup locations
+### 备份位置
 
 <img src='/images/blog/2025-01-backups/locations.png' style='border: 0;box-shadow: none;' alt="backup locations">
 
-At launch, only a few backup locations will be available, but we've made it easy for developers to integrate more, so expect a lot of options to follow. As part of this renewed focus on smart home resilience set out in [our roadmap](/blog/2024/06/12/roadmap-2024h1/#next-priority-encrypted-cloud-backup), cloud backup has been added to [Home Assistant Link](/cloud/), which will be available day one to all subscribers for no additional cost. It will only store the latest backup, which must be under 5GB (you'll be notified to repair it if it is too large to upload). If you lose your other backups, you can always go to [your Link account page](https://account.nabucasa.com/) and download the latest backup.
+发布时只有少数几个备份位置可用，但我们已经让开发者能够轻松集成更多位置，因此预计后续会有很多选择。作为[我们的路线图](/blog/2024/06/12/roadmap-2024h1/#next-priority-encrypted-cloud-backup)中重新聚焦智能家居韧性的一部分，云备份已添加到 [Home Assistant Link](/cloud/)，所有订阅者从第一天起即可使用，无需额外付费。它只存储最新的备份，且必须小于 5GB（如果备份过大无法上传，您会收到通知进行修复）。如果您丢失了其他备份，随时可以前往[您的 Link 账户页面](https://account.nabucasa.com/)下载最新备份。
 
-New Home Assistant features like this supercharged backup capability is only possible with funding from our Home Assistant Link subscribers. Adding backup to the subscription at no additional cost, was the least we could do to thank them for their continued support.
+像这种增强版备份能力这样的 Home Assistant 新功能，只有依靠 Home Assistant Link 订阅者的资金支持才得以实现。在不增加额外费用的情况下为订阅添加备份功能，是我们对他们持续支持最起码的感谢。
 
-### Secure by default
+### 默认安全
 
 <img src='/images/blog/2025-01-backups/encrypt.png' style='border: 0;box-shadow: none;' alt="Encryption key page">
 
-Backups contain all Home Assistant data, including all the keys to every integrated device in your smart home and the history of how you live your life. This data is very important to keep secure. With automatic backups and the 3-2-1 approach we are promoting to users to store their backups off-site. This is why all automatic backups are fully encrypted.
+备份包含所有 Home Assistant 数据，包括智能家居中每个已集成设备的所有密钥，以及您生活方式的历史记录。这些数据的安全至关重要。通过自动备份和我们倡导的 3-2-1 方式，我们鼓励用户将备份存储在异地。这就是为什么所有自动备份都经过完全加密。
 
-When a user configures automatic backups, they will be presented with the encryption key and the option to download an emergency kit. The emergency kit contains all the important information, including a link to [the instructions on how to use it to restore a backup](/more-info/backup-emergency-kit). If you were to ever delete your emergency kit, it is available to re-download in the [backup configuration page](https://my.home-assistant.io/redirect/backup/).
+当用户配置自动备份时，系统会显示加密密钥，并提供下载应急工具包的选项。应急工具包包含所有重要信息，包括[如何使用它恢复备份的说明](/more-info/backup-emergency-kit)的链接。如果您不小心删除了应急工具包，可以在[备份配置页面](https://my.home-assistant.io/redirect/backup/)重新下载。
 
-#### Apply 3-2-1 to your backups
+#### 将 3-2-1 应用于您的备份
 
 <lite-youtube videoid="nSSkMVBqChM" videotitle="How to setup automatic backups"></lite-youtube>
 
-Check out the above video tutorial or read our docs to learn more about setting up [automatic and off-site backups](/integrations/backup/).
+请观看上面的视频教程，或阅读我们的文档，了解更多关于设置[自动和异地备份](/integrations/backup/)的信息。
 
-## Conclusion
+## 结语
 
-Too often, people just starting their smart home journey move forward a little too fast and make a mistake that causes some downtime. This impacts the household's confidence, as something that should be making their lives easier is actually seen as unreliable. Avoid this early pitfall and build a resilient smart home with 3-2-1 backups.
+很多时候，刚刚开启智能家居之旅的人前进得稍快了一些，犯了一个导致一些停机时间的错误。这会影响家庭对系统的信心，因为本应让生活更轻松的东西反而被认为不可靠。请避免这个早期的陷阱，通过 3-2-1 备份构建一个有韧性的智能家居。

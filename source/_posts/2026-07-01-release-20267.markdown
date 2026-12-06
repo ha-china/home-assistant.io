@@ -14,215 +14,213 @@ categories:
   - Core
 og_image: /images/blog/2026-07/social.png
 ---
-
 <lite-youtube videoid="ZinHM68qDHQ" videotitle="Home Assistant 2026.7 Release Party"></lite-youtube>
 
 {% tip %}
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=REUxx6fZ97Y) on July 1, 2026, at 20:00 GMT / 12:00 PT / 21:00 CET!
+别忘了参加 2026 年 7 月 1 日 20:00 GMT / 12:00 PT / 21:00 CET 在 YouTube 上举行的[发布派对直播](https://www.youtube.com/watch?v=REUxx6fZ97Y)！
 
 {% endtip %}
 
-Home Assistant 2026.7! 🎉
+Home Assistant 2026.7！🎉
 
-This is one of those releases I've been looking forward to for a long time. My favorite by far is what we've done with automations. Purpose-specific triggers and conditions graduate from Labs and become the new default for everyone. 🎉
+这是我一直期待已久的版本之一。到目前为止，我最喜欢的是我们在自动化方面所做的工作。专用的触发器和条件从 Labs 毕业，成为所有人的新默认选择。🎉
 
-It comes down to something we've been chasing for years: more power, less complexity. Instead of starting from Home Assistant's internals, which entity, which state, which kind of trigger, you start from what you actually want your home to do. _When the bedroom drops below 18°C, turn on the heating._ That's it. No technical traps, no quirks to memorize. And because integrations can teach the automation engine their own triggers and conditions, it only gets better from here. All of it right there in our beautiful user interface.
+归结起来，这就是我们多年来一直追求的目标：更强大，更简单。你不再从 Home Assistant 的内部机制入手——哪个实体、哪个状态、哪种触发器——而是从你真正希望家做的事情开始。_当卧室温度低于 18°C 时，打开暖气。_ 就这么简单。没有技术陷阱，没有需要记住的怪癖。而且由于集成可以教会自动化引擎它们自己的触发器和条件，未来只会越来越好。所有这些都可以在我们精美的用户界面中完成。
 
-The nice thing is, nothing breaks. All your existing automations keep working, worry-free. We've also written tons of great documentation explaining every single trigger, condition, and action, with examples to learn from. And if you're one of those people who prefers writing automations in YAML instead of the UI, you're in for an amazing experience too. User experience is not a synonym for "the UI". YAML users deserve good user experience too.
+令人欣慰的是，没有任何东西会损坏。你现有的所有自动化都能继续正常工作，无需担心。我们还编写了大量出色的文档，通过可供学习的示例解释每一个触发器、条件和动作。如果你是那种更喜欢用 YAML 而不是用户界面来编写自动化的人，你也会获得绝佳的体验。用户体验并不是"用户界面"的同义词。YAML 用户也应该享有良好的用户体验。
 
-But honestly? I've got a second favorite this release, and that surprised me a little. Activity, what many of you still know as the logbook, has been rebuilt into a slick and clean timeline. 😍 It reads top to bottom like a feed, groups entries by day, and finally speaks the same language as the rest of Home Assistant. I keep opening it just to look at it.
+但说实话？这个版本我还有第二个最爱，这让我有点意外。活动——你们很多人仍然称之为日志簿——被重建成了一个简洁流畅的时间线。😍 它像信息流一样从上到下阅读，按天对条目进行分组，并且终于与 Home Assistant 的其他部分使用相同的语言。我总是忍不住打开它，就为了看看它。
 
-And that's just the start. There's a new update-all button, dedicated panels for infrared and radio frequency, an overhauled ZHA Zigbee device management, and 10 new integrations from our community.
+而这仅仅是个开始。还有全新的"全部更新"按钮、红外和射频的专属面板、全面改版的 ZHA Zigbee 设备管理，以及来自社区的 10 个新集成。
 
-One more thing before you dive in: the Open Home Foundation is exhibiting at [IFA Berlin](https://www.openhomefoundation.org/blog/ifa-berlin-2026-save-the-date/) for the first time, from September 4 to 8, 2026. We'd love to meet you there, so come say hello. There's also a [community meetup](https://luma.com/6f8seuhh) on Sunday, September 6, and everyone's welcome. You can [read all about it here](https://www.openhomefoundation.org/blog/ifa-berlin-2026-save-the-date/).
+在你深入了解之前，还有一件事：开放之家基金会（Open Home Foundation）将于 2026 年 9 月 4 日至 8 日首次参展 [IFA Berlin](https://www.openhomefoundation.org/blog/ifa-berlin-2026-save-the-date/)。我们非常期待在那里见到你，所以来打个招呼吧。9 月 6 日星期日还有一场[社区聚会](https://luma.com/6f8seuhh)，欢迎大家参加。你可以[在这里阅读所有相关信息](https://www.openhomefoundation.org/blog/ifa-berlin-2026-save-the-date/)。
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Creating automations just became easier, natural and more powerful](#creating-automations-just-became-easier-natural-and-more-powerful)
-  - [Start with what you want, not how it works](#start-with-what-you-want-not-how-it-works)
-  - [Built around areas, not one device or entity at a time](#built-around-areas-not-one-device-or-entity-at-a-time)
-  - [More than friendlier wording](#more-than-friendlier-wording)
-  - [No technical traps](#no-technical-traps)
-  - [Your automations are safe, and YAML isn't going anywhere](#your-automations-are-safe-and-yaml-isnt-going-anywhere)
-  - [Documentation is part of the feature](#documentation-is-part-of-the-feature)
-- [Activity logbook](#activity-logbook)
-- [Update all](#update-all)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Time format selection](#time-format-selection)
-  - [Dedicated panels for infrared and radio frequency](#dedicated-panels-for-infrared-and-radio-frequency)
-  - [The ZHA Zigbee device management got an overhaul](#the-zha-zigbee-device-management-got-an-overhaul)
-  - [Keeping your Raspberry Pi firmware up to date](#keeping-your-raspberry-pi-firmware-up-to-date)
-- [Patch releases](#patch-releases)
-  - [2026.7.1 - July 3](#202671---july-3)
-  - [2026.7.2 - July 10](#202672---july-10)
-  - [2026.7.3 - July 21](#202673---july-21)
-  - [2026.7.4 - July 24](#202674---july-24)
-- [Need help? Join the community](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [创建自动化变得更简单、更自然、更强大](#creating-automations-just-became-easier-natural-and-more-powerful)
+  - [从你想要什么开始，而不是它如何运作](#start-with-what-you-want-not-how-it-works)
+  - [围绕区域构建，而不是一次一个设备或实体](#built-around-areas-not-one-device-or-entity-at-a-time)
+  - [不仅仅是更友好的措辞](#more-than-friendlier-wording)
+  - [没有技术陷阱](#no-technical-traps)
+  - [你的自动化是安全的，YAML 也不会消失](#your-automations-are-safe-and-yaml-isnt-going-anywhere)
+  - [文档是功能的一部分](#documentation-is-part-of-the-feature)
+- [活动日志簿](#activity-logbook)
+- [全部更新](#update-all)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量评级成就](#integration-quality-scale-achievements)
+  - [现在可以从用户界面设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+  - [时间格式选择](#time-format-selection)
+  - [红外和射频的专属面板](#dedicated-panels-for-infrared-and-radio-frequency)
+  - [ZHA Zigbee 设备管理全面改版](#the-zha-zigbee-device-management-got-an-overhaul)
+  - [保持你的 Raspberry Pi 固件为最新](#keeping-your-raspberry-pi-firmware-up-to-date)
+- [补丁版本](#patch-releases)
+  - [2026.7.1 - 7 月 3 日](#202671---july-3)
+  - [2026.7.2 - 7 月 10 日](#202672---july-10)
+  - [2026.7.3 - 7 月 21 日](#202673---july-21)
+  - [2026.7.4 - 7 月 24 日](#202674---july-24)
+- [需要帮助？加入社区](#need-help-join-the-community)
+- [向后不兼容的更改](#backward-incompatible-changes)
+- [所有更改](#all-changes)
 
-_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@piitaya], [@sairon], and [@agners] who helped write the release notes this release. Thanks to them, these release notes are in great shape. ❤️_
+_非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@piitaya]、[@sairon] 和 [@agners]，他们帮助撰写了本版本的发布说明。多亏了他们，这些发布说明才如此出色。❤️_
 
 [@frenck]: https://github.com/frenck
 
-## Creating automations just became easier, natural and more powerful
+## 创建自动化变得更简单、更自然、更强大
 
-This is, hands down, one of the biggest and best changes we've made to the automation editor in years. It has been roughly eight months in the making, built and refined release after release by a lot of people, and shaped by a mountain of your feedback along the way. As of this release, it is here for everyone, and we could not be more excited to finally hand it over.
+毫无疑问，这是多年来我们对自动化编辑器做出的最大、最好的改变之一。它历经大约八个月的打磨，由许多人在一个又一个版本中构建和完善，并在此过程中根据你们的大量反馈不断塑形。从本版本开始，它面向所有人开放，我们终于可以把它交到你们手中，激动之情无以言表。
 
-Why are we this excited? Because automations have always asked you to meet Home Assistant halfway. Some people still talk about it like you need YAML, a coding background, and a free evening just to automate a light. That hasn't been true for a while, and this release takes the biggest step yet toward closing that gap for good.
+为什么我们如此兴奋？因为自动化一直要求你迁就 Home Assistant 的方式。有些人仍然认为，要自动化一盏灯，你需要 YAML、编程背景和一个空闲的晚上。这种说法早已不再成立，而本版本朝着彻底消除这一差距迈出了最大的一步。
 
-Back in Home Assistant 2025.12, we [introduced](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) **purpose-specific triggers and conditions** in {% my labs title="**Settings** > **System** > **Labs**" %}. Every release since has added more of them and polished the experience. This release, they graduate: this new way of building {% term automations %} is out of Labs and becomes the new default for everyone. 🎉
+早在 Home Assistant 2025.12 中，我们就在 {% my labs title="**Settings** > **System** > **Labs**" %} 中[引入](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions)了**专用触发器和条件**。此后的每个版本都增加了更多此类功能并优化了体验。在这个版本中，它们正式毕业：这种构建 {% term automations %} 的新方式已从 Labs 毕业，成为所有人的新默认选择。🎉
 
-It is tempting to read this as a nicer set of menu options. It is much more than that. It is a different starting point: you describe what you want your home to react to, rather than starting from the technical building blocks underneath.
+人们很容易把这理解为更漂亮的一组菜单选项。但它远不止于此。这是一个不同的起点：你描述你希望家对什么做出反应，而不是从底层的技术构件开始。
 
-### Start with what you want, not how it works
+### 从你想要什么开始，而不是它如何运作
 
-An automation engine thinks in primitives. People don't. You think "when the front door opens", "when the last person leaves", or "when a battery runs low".
+自动化引擎以基本要素思考。而人不是。你想的是"当前门打开时"、"当最后一个人离开时"，或者"当电池电量低时"。
 
-The old path started somewhere else, with Home Assistant's internals. Which entity? Which state? Does it become `on`, `detected`, `home`, or `not_home`? Do I need a state trigger, a numeric state trigger, a device trigger, or a system event? If you know Home Assistant well, those questions are second nature. If you don't, they are the wall you hit before you even start. 😤
+旧的方式从别处开始，从 Home Assistant 的内部机制开始。哪个实体？哪个状态？它变成 `on`、`detected`、`home` 还是 `not_home`？我需要状态触发器、数值状态触发器、设备触发器，还是系统事件？如果你非常熟悉 Home Assistant，这些问题是第二天性。如果你不熟悉，它们就是你还没开始就撞上的墙。😤
 
-The new triggers and conditions speak the language of the thing you care about. _When the bedroom drops below 18°C, turn on the heating._ You don't think about numeric state triggers, attributes, or units. You pick **Temperature crossed threshold** and say what matters. Or **Battery low**: no need to know whether a device reports its battery as a percentage sensor, or what counts as "low". You build around the moment itself.
+新的触发器和条件说的是你所关心事物的语言。_当卧室温度低于 18°C 时，打开暖气。_ 你不需要考虑数值状态触发器、属性或单位。你选择**温度越过阈值**，然后说明什么才是重要的。或者**电池电量低**：无需知道设备是将电池报告为百分比传感器，还是什么才算"低"。你围绕那个时刻本身来构建。
 
 <img src='/images/blog/2026-07/automation-purpose-specific-trigger.png' alt='Screenshot of the automation editor showing the new purpose-specific triggers, described by what they do rather than their underlying state.' class='no-shadow' />
 
-### Built around areas, not one device or entity at a time
+### 围绕区域构建，而不是一次一个设备或实体
 
-The new building blocks also support targets, and that is a bigger deal than it sounds.
+新的构建模块还支持目标，这比听起来更重要。
 
-You can build an {% term automation %} around motion in the living room, instead of around one specific motion sensor. One sensor in that room, fine. Ten, also fine. Swap one out next year, add another, or remove the one that kept seeing the cat, and the automation keeps describing the same intent: motion in the living room.
+你可以围绕客厅的运动来构建 {% term automation %}，而不是围绕一个特定的运动传感器。那个房间里有一个传感器，没问题。有十个，也没问题。明年换掉一个、再添加一个，或者移除那个总是把猫误认为人的传感器，自动化仍然描述着同样的意图：客厅里的运动。
 
-_When motion is detected outside, turn on the lights outside._ The trigger points at the outside {% term area %}, the action points at the outside lights. Change which sensors or lights live there later, and the automation follows along. It reads like a sentence, and it is one less fragile list of entities to maintain forever.
+_当检测到室外有运动时，打开室外的灯。_ 触发器指向室外的 {% term area %}，动作指向室外的灯。以后更改那里有哪些传感器或灯，自动化也会随之更新。它读起来就像一句话，而且少了一个需要永远维护的脆弱实体列表。
 
 <img src='/images/blog/2026-07/automation-area-target.png' alt='Screenshot of an automation built around motion in an area instead of a single sensor entity.' class='no-shadow' />
 
-### More than friendlier wording
+### 不仅仅是更友好的措辞
 
-Here is the part that is easy to miss: this isn't just a friendly wrapper around the old triggers.
+这里有一个容易被忽略的部分：这不仅仅是围绕旧触发器的一层友好包装。
 
-These triggers and conditions can be extended by {% term integrations %}, including custom and community ones. Integrations have long been able to add their own actions; now they can add their own triggers and conditions too. Picture a washing machine integration offering a plain "laundry is done" trigger, with no need to know which state value or attribute actually means finished. An integration knows things you would otherwise have to figure out yourself: which state changes matter, which to ignore, which edge cases are normal, and what a useful automation moment looks like in its world.
+这些触发器和条件可以由 {% term integrations %} 扩展，包括自定义和社区集成。集成长期以来一直能够添加自己的动作；现在它们也可以添加自己的触发器和条件了。想象一下，一个洗衣机集成提供一个简单的"洗衣完成"触发器，而无需知道哪个状态值或属性真正表示完成。集成知道一些你原本必须自己弄清楚的事情：哪些状态变化重要、哪些可以忽略、哪些边缘情况是正常的，以及在它的世界里什么才是有用的自动化时刻。
 
-A sensor can tell you the electricity price. The integration can tell you _when the price is lowest today_. Instead of everyone rebuilding the same template, or learning the quirks of one particular heat pump, <abbr title="electric vehicle">EV</abbr> charger, or alarm panel, the integration can offer the triggers, conditions, and actions that make sense for it. That turns the automation engine into something integrations can teach. It is where "more power, less complexity" stops being a slogan.
+传感器可以告诉你电价。而集成可以告诉你_今天什么时候电价最低_。与其让每个人重建相同的模板，或者学习某个特定热泵、<abbr title="electric vehicle">EV</abbr> 充电器或报警面板的怪癖，集成可以提供对它自己有意义的触发器、条件和动作。这让自动化引擎变成了集成可以"教导"的东西。这正是"更强大，更简单"不再只是口号的地方。
 
-### No technical traps
+### 没有技术陷阱
 
-There is a quieter benefit too: No technical traps. 💪
+还有一个更隐蔽的好处：没有技术陷阱。💪
 
-With these new triggers, you don't need to care about `unknown` or `unavailable` states. The building block handles those in the way that makes sense for its purpose. The moment you have to decide whether one specific automation should ignore `unavailable`, wait it out, or treat it as false, we have already made you think about the wrong thing.
+使用这些新触发器，你不需要关心 `unknown` 或 `unavailable` 状态。构建模块会以符合其用途的方式处理这些情况。一旦你必须决定某个特定的自动化是否应该忽略 `unavailable`、等待它结束，还是将其视为假，我们就已经让你思考了错误的事情。
 
-Event entities are another classic. Automate around one with a plain state trigger and you may discover it doesn't fire the second time the same event happens, because the state didn't change the way you expected. A purpose-specific trigger expresses the event directly, so that whole class of surprise simply goes away.
+事件实体是另一个经典案例。用普通的状态触发器围绕一个事件实体进行自动化，你可能会发现同一事件第二次发生时它不会触发，因为状态没有按你预期的方式变化。专用触发器直接表达事件，因此整类意外都消失了。
 
 <img src='/images/blog/2026-07/automation-event-trigger.png' alt='Screenshot of the automation editor reacting to an event entity directly, instead of working around its state.' class='no-shadow' />
 
-### Your automations are safe, and YAML isn't going anywhere
+### 你的自动化是安全的，YAML 也不会消失
 
-Before anyone opens a forum thread in mild panic: **no, you don't need to rewrite anything.**
+在任何人惊慌失措地开论坛帖子之前：**不，你不需要重写任何东西。**
 
-Existing automations keep working. Generic triggers, conditions, templates, and YAML all keep working. The new triggers and conditions are simply the better starting point for the next automation you build, and a nicer option when you decide to improve an old one. It is not a migration tax.
+现有的自动化继续正常工作。通用触发器、条件、模板和 YAML 都继续正常工作。新的触发器和条件只是为你构建的下一个自动化提供了更好的起点，也是你决定改进旧自动化时更好的选择。这不是迁移税。
 
-And this isn't Home Assistant walking away from YAML. We put real effort into making the new building blocks read well in YAML too, the same way we did when automations moved to `triggers`, `conditions`, and `actions` and swapped `service` for `action`. If text is your interface, it should feel just as natural. If you use YAML to write automations, we are sure you'll love the new triggers and conditions just as much!
+这也不是 Home Assistant 抛弃 YAML。我们付出了真正的努力，让新的构建模块在 YAML 中也具有良好的可读性，就像当初自动化迁移到 `triggers`、`conditions` 和 `actions` 并将 `service` 换成 `action` 时一样。如果文本是你的界面，它也应该同样自然。如果你使用 YAML 编写自动化，我们相信你同样会喜欢新的触发器和条件！
 
-### Documentation is part of the feature
+### 文档是功能的一部分
 
-We also did the less flashy work, which on a project like this is often the work that matters most. Every trigger, condition, and action now has its own documentation page over at [triggers](/triggers/), [conditions](/conditions/), and [actions](/actions/). Each one explains what the building block is, when you would reach for it, how to use it from the automation editor, how it looks in YAML, and includes real examples to learn from.
+我们还做了那些不那么炫目的工作，而在这样的项目中，这往往是最重要的工作。现在，每个触发器、条件和动作在[触发器](/triggers/)、[条件](/conditions/)和[动作](/actions/)页面都有自己的文档。每一页都解释了这个构建模块是什么、什么时候会用到它、如何在自动化编辑器中使用它、它在 YAML 中是什么样子，并包含可供学习的真实示例。
 
 <img src='/images/blog/2026-07/documentation.png' alt='Screenshot of a trigger documentation page, explaining what the building block does, how to use it in the UI, and how it looks in YAML.' class='no-shadow' />
 
-There is a lot of it, on purpose. Approachability is not only about a friendlier button in the UI. It is also about helping you understand what that button does, and when to use it. Good documentation is product work, even when it does not get its own screenshot.
+我们有意提供了大量文档。易用性不仅仅是用户界面中一个更友好的按钮。它还包括帮助你理解那个按钮做什么，以及什么时候使用它。好的文档就是产品工作，即使它没有自己的截图。
 
-There is an AI angle here too, and it belongs in the right place: this is for people first. But many of you already use AI to help build automations, and clearer, well-described building blocks give those tools much better material to work with. Their suggestions can become more consistent, because there is less Home Assistant-specific guesswork to invent. It will not happen overnight, since most models are trained on older examples and may keep suggesting the old patterns for a while. The better the documentation, the faster both people and machines pick up the new way.
+这里也有 AI 的一面，而且它应该放在正确的位置：这是为人优先设计的。但你们中许多人已经在使用 AI 来帮助构建自动化，而更清晰、描述完善的构建模块为这些工具提供了更好的素材。它们的建议可以变得更加一致，因为需要凭空猜测的 Home Assistant 特定内容更少了。这不会一蹴而就，因为大多数模型都是用较旧的示例训练的，可能会在一段时间内继续建议旧的模式。文档越好，人和机器掌握新方式的速度就越快。
 
-Haven't tried building automations this way yet? Open the automation editor and start with what you want to happen. We think you'll like where it begins. 😎
+还没有尝试过用这种方式构建自动化吗？打开自动化编辑器，从你想要发生的事情开始。我们相信你会喜欢这个起点。😎
 
-## Activity logbook
+## 活动日志簿
 
-Activity, the feature many of you still know as the logbook, has always been there to answer a simple question: what happened, and when? The way it answered, though, was a flat list of full sentences. "Living room lamp turned on." "Auto lights was triggered by motion." Every row was a complete sentence, the device name was repeated on every line, and it used its own wording ("turned on", "changed to") that didn't quite match how states are written everywhere else in Home Assistant. Reading back a busy day meant reading every single line.
+活动——你们许多人仍然称之为日志簿的功能——一直都在回答一个简单的问题：发生了什么，什么时候发生的？然而，它的回答方式是一个由完整句子组成的扁平列表。"客厅灯已打开。""自动灯光被运动触发。"每一行都是一个完整的句子，设备名称在每一行都重复出现，而且它使用了自己的措辞（"已打开"、"更改为"），与 Home Assistant 其他地方的状态写法不太一致。回顾忙碌的一天意味着要阅读每一行。
 
-This release rebuilds it from the ground up into a timeline.
+本版本将它从零开始重建为时间线。
 
 <img src='/images/blog/2026-07/activity-timeline.png' alt='Screenshot of the redesigned Activity timeline, with entries grouped by day on a vertical rail with colored state dots.' class='no-shadow' />
 
-Each entry now sits on a vertical rail: the time on the left, a colored dot with the {% term entity %}'s icon, and the text beside it. You read it top to bottom, like a feed. Entries are grouped by day, with **Today**, **Yesterday**, and dated headers, so you never lose track of where you are in time. The dot takes on the state color too, so an `on` and an `off` are easy to tell apart at a glance, without reading a word.
+现在，每个条目都位于一条垂直轨道上：左边是时间，中间是带有 {% term entity %} 图标的彩色圆点，旁边是文字。你像阅读信息流一样从上到下阅读。条目按天分组，带有**今天**、**昨天**和日期标题，因此你永远不会迷失在时间中。圆点也会采用状态颜色，因此 `on` 和 `off` 一眼就能区分开来，无需阅读一个字。
 
-It also shows only the context you actually need. The timeline trims the name down to where you're looking: on an entity page you just see the value, on a device page the device name is dropped, and on an area page the area is left out. No more reading the same device name on every row.
+它还只显示你真正需要的上下文。时间线会根据你所在的位置精简名称：在实体页面上你只看到值，在设备页面上设备名称被省略，在区域页面上区域被省略。再也不用在每一行上阅读相同的设备名称了。
 
-A few more touches make it feel right at home:
+还有一些细节让它感觉更加贴合：
 
-- **The same words as the rest of the app.** State text now comes from the backend, the same source the rest of Home Assistant uses, so it reads identically everywhere and in every language. No more logbook-only verbs.
-- **It shows the cause.** When something was set in motion by a person, you see their avatar. An automation shows what triggered it, and an integration shows its brand icon. The "why" sits right next to the "what".
-- **Time the way you want it.** In the compact views, like the more info dialog, device and area pages, and on cards, select the timestamp to flip between absolute time and a relative "2 hours ago". A quick glance when you want it, exact precision when you need it.
+- **与应用程序其他部分相同的措辞。** 状态文本现在来自后端，与 Home Assistant 其他部分使用的来源相同，因此在任何地方、任何语言中的显示都完全一致。不再有日志簿专属的动词。
+- **它显示原因。** 当某件事由人发起时，你会看到他们的头像。自动化会显示是什么触发了它，集成会显示其品牌图标。"为什么"就在"什么"旁边。
+- **以你想要的方式显示时间。** 在紧凑视图中，例如更多信息对话框、设备和区域页面以及卡片上，选择时间戳可以在绝对时间和相对的"2 小时前"之间切换。想要时快速一瞥，需要时精确无误。
 
 <img src='/images/blog/2026-07/activity-compact.png' alt='Screenshot of the compact Activity timeline inside a more info dialog, showing the cause icon and trailing time.' class='no-shadow' />
 
-The same component powers all of this, so the timeline stays consistent whether it's filling the full Activity page on a wide screen or tucked into a card on your phone. Wide screens get the full timeline with the time column and icons; narrow screens and cards get a compact version with the cause icon and the time trailing the entry.
+同一个组件驱动着所有这些，因此无论时间线是填满宽屏上的整个活动页面，还是嵌入在手机上的卡片中，它都保持一致。宽屏显示带有时间列和图标的完整时间线；窄屏和卡片显示带有原因图标、时间跟在条目后面的紧凑版本。
 
-## Update all
+## 全部更新
 
-We've all been there. You open **Settings** > **Updates** after being away for a bit, and there it is: a wall of pending updates. A new Home Assistant release, a handful of apps, that one integration, and seven ESPHome devices that all decided to ship new firmware in the same week. Keeping up used to mean working down that list one entry at a time, selecting, waiting, selecting the next, and repeating until your finger got tired.
+我们都经历过这种情况。离开一段时间后，你打开**设置** > **更新**，映入眼帘的是：一堵待处理更新的墙。一个新的 Home Assistant 版本、几个应用程序、某个集成，还有七个 ESPHome 设备都决定在同一周发布新固件。跟上进度过去意味着逐个处理那个列表：选择、等待、选择下一个，如此重复，直到手指发酸。
 
-Not anymore. This release reorganizes the updates page around how you actually think about your system, and adds a single button that does the heavy lifting: **Update all**.
+现在不用了。本版本围绕你实际思考系统的方式重新组织了更新页面，并添加了一个完成繁重工作的按钮：**全部更新**。
 
 <img src='/images/blog/2026-07/update-all-grouped.png' alt='Screenshot of the redesigned Updates page showing pending updates grouped into cards.' class='no-shadow' />
 
-Instead of one long, flat list, your pending updates are now grouped into clear cards, each covering a part of your setup:
+不再是一个又长又平的列表，你的待处理更新现在被分组到清晰的卡片中，每张卡片涵盖你设置的一部分：
 
-- **Home Assistant** sits right at the top, with Core, the Operating System, and the Supervisor. These run the core of your system, so they're kept on their own, without an **Update all** button. You apply them yourself, on purpose.
-- **Integrations with several pending updates** get a card of their own. Those seven ESPHome devices? Bundled together, so a single selection brings them all up to date. The same goes for a stack of integrations from the Marketplace (formerly known as <abbr title="Home Assistant Community Store">HACS</abbr>) waiting on a new version.
-- **Integrations** gathers the remaining one-off integration updates into one tidy card.
-- **Apps** does the same for your apps (used to be called add-ons).
-- **Skipped** updates show up in their own card once you turn on **Show skipped updates**. Keeping them separate means they never get swept along by an **Update all** you didn't intend for them.
+- **Home Assistant** 位于最顶部，包括 Core、操作系统和 Supervisor。它们运行着你系统的核心，因此被单独放置，没有**全部更新**按钮。你需要自己有意识地应用它们。
+- **有多个待处理更新的集成**拥有自己的卡片。那七个 ESPHome 设备？被打包在一起，一次选择就能让它们全部更新。来自应用商店（以前称为 <abbr title="Home Assistant Community Store">HACS</abbr>）的一堆等待新版本的集成也是如此。
+- **集成**将剩余的一次性集成更新汇总到一张整洁的卡片中。
+- **应用程序**对你的应用程序（以前称为附加组件）做同样的事情。
+- **已跳过**的更新在你开启**显示已跳过的更新**后会出现在自己的卡片中。将它们分开意味着它们永远不会被你并非针对它们的**全部更新**一并带走。
 
-Select **Update all** on any card, and Home Assistant takes it from there, updating everything in that group in one go. No ticking boxes, no confirmation dialog to step through, just done.
+在任何卡片上选择**全部更新**，Home Assistant 就会接手，一次性更新该组中的所有内容。无需勾选框，无需逐步确认对话框，直接完成。
 
-It's a small change to a page you only visit now and then, but it turns a recurring chore into a couple of taps.
+这是对一个你只是偶尔访问的页面的小改动，但它把一项重复性的琐事变成了几次点击。
 
-## Integrations
+## 集成
+感谢我们的社区持续跟进新的 {% term integrations %} 以及对现有集成的改进！你们都太棒了 🥰
 
-Thanks to our community for keeping pace with the new {% term integrations %} and improvements to existing ones! You're all awesome 🥰
+### 新集成
 
-### New integrations
+我们欢迎本版本中新增的以下集成：
 
-We welcome the following new integrations in this release:
+- **[Aqvify]**，由 [@astrandb] 添加，以 🏆 白金质量发布  
+  在 Home Assistant 中监控你的 [Aqvify](https://www.aqvify.com) 水井和水箱传感器。该集成通过 Aqvify 的公共云 API 连接，并提供水井水位等传感器，让你可以随时关注供水情况并围绕它构建自动化。
 
-- **[Aqvify]**, added by [@astrandb], launching at 🏆 platinum quality  
-  Monitor your [Aqvify](https://www.aqvify.com) water well and tank sensors in Home Assistant. The integration connects through Aqvify's public cloud API and exposes sensors for your well water level, so you can keep an eye on your supply and build automations around it.
+- **[Chef iQ]**，由 [@Invader444] 添加  
+  直接通过蓝牙读取 Chef iQ 无线烹饪探针的温度。无需云账户、基站或集线器：探针广播其读数，Home Assistant 被动监听。
 
-- **[Chef iQ]**, added by [@Invader444]  
-  Read the temperatures from your Chef iQ wireless cooking probes directly over Bluetooth. No cloud account, base station, or hub is needed: the probe broadcasts its readings and Home Assistant listens passively.
+- **[Dropbox]**，由 [@bdr99] 添加  
+  将你的 Home Assistant 备份直接存储到 [Dropbox](https://dropbox.com) 账户。设置通过 Home Assistant Link（前身为 Home Assistant Cloud）账户关联服务完成，因此你无需 Home Assistant Link 订阅或自己的应用凭据即可开始使用。连接后，Dropbox 会与其他备份位置一起显示。
 
-- **[Dropbox]**, added by [@bdr99]  
-  Store your Home Assistant backups straight to your [Dropbox](https://dropbox.com) account. Setup runs through the Home Assistant Link (formerly known as Home Assistant Cloud) Account Linking service, so you do not need a Home Assistant Link subscription or your own application credentials to get started. Once connected, Dropbox shows up as a backup location alongside the rest.
+- **[Edifier Infrared]**，由 [@abmantis] 添加  
+  使用你已在 Home Assistant 中设置的任意红外发射器控制你的 Edifier 音箱。它基于 [Infrared] 实体平台构建，因此你可以将其与带有 IR <abbr title="light-emitting diode">LED</abbr> 的 ESPHome 设备或任何其他受支持的红外发射器配对。通信是单向的，因此该集成使用假定状态。
 
-- **[Edifier Infrared]**, added by [@abmantis]  
-  Control your Edifier speaker with any infrared transmitter you already have set up in Home Assistant. Built on the [Infrared] entity platform, so you can pair it with an ESPHome device with an IR <abbr title="light-emitting diode">LED</abbr>, or any other supported IR emitter. Communication is one-way, so the integration uses assumed states.
+- **[energieleser]**，由 [@AjinkyaGokhale] 添加  
+  将 energieleser 设备（如 stromleser、gasleser、wasserleser 和 wärmeleser）的实时能耗读数引入 Home Assistant。该集成通过本地 HTTP API 读取消耗数据，因此所有通信都保留在你的网络内。
 
-- **[energieleser]**, added by [@AjinkyaGokhale]  
-  Bring real-time energy readings into Home Assistant from energieleser devices, such as stromleser, gasleser, wasserleser, and wärmeleser. The integration reads consumption data over a local HTTP API, so all communication stays on your network.
+- **[Envertech EVT800]**，由 [@daniel-bergmann-00] 添加  
+  在 Home Assistant 中监控你的 [Envertech EVT800](https://www.envertec.com/) 太阳能微型逆变器。该集成通过你的网络在本地接收数据，提供可在仪表盘上跟踪并用于自动化的能量和功率读数。
 
-- **[Envertech EVT800]**, added by [@daniel-bergmann-00]  
-  Monitor your [Envertech EVT800](https://www.envertec.com/) solar microinverter in Home Assistant. The integration receives data locally over your network, exposing energy and power readings you can track on dashboards and use in automations.
+- **[Greencell]**，由 [@BrzezowskiGC] 添加  
+  通过 <abbr title="Message Queuing Telemetry Transport">MQTT</abbr> 将你的 Greencell <abbr title="electric vehicle">EV</abbr> 充电设备连接到 Home Assistant。它监控充电器状态以及电压、电流和功率等电气测量值，并提供实时遥测和充电会话数据，用于仪表盘和自动化。
 
-- **[Greencell]**, added by [@BrzezowskiGC]  
-  Connect your Greencell <abbr title="electric vehicle">EV</abbr> charging devices to Home Assistant over <abbr title="Message Queuing Telemetry Transport">MQTT</abbr>. It monitors charger status and electrical measurements like voltage, current, and power, and exposes real-time telemetry and charging-session data for dashboards and automations.
+- **[Helty Flow]**，由 [@ebaschiera] 添加  
+  使用智能 Wi-Fi 接口控制你的 [Helty Flow](https://www.heltyair.com/) 分散式热回收新风机组。该集成在本地网络上直接与每台设备通信，因此即使没有互联网连接也能继续工作。
 
-- **[Helty Flow]**, added by [@ebaschiera]  
-  Control your [Helty Flow](https://www.heltyair.com/) decentralized heat-recovery ventilation units with the smart Wi-Fi interface. The integration talks to each unit directly on your local network, so it keeps working without an internet connection.
+- **[KlikAanKlikUit]**，由 [@Phunkafizer] 添加  
+  从 Home Assistant 控制自学习的 KlikAanKlikUit 433.92 MHz <abbr title="radio frequency">RF</abbr> 设备。由于该集成通过 RF 发送命令且没有反馈通道，因此它使用假定状态。
 
-- **[KlikAanKlikUit]**, added by [@Phunkafizer]  
-  Control self-learning KlikAanKlikUit 433.92 MHz <abbr title="radio frequency">RF</abbr> devices from Home Assistant. Because the integration sends commands over RF without a feedback channel, it uses assumed states.
-
-- **[MELCloud Home]**, added by [@erwindouna]  
-  Bring your Mitsubishi Electric air conditioning and heat pump products into Home Assistant through [MELCloud Home](https://www.melcloudhome.com/), Mitsubishi Electric's cloud service. Monitor and control your devices alongside the rest of your home automations.
+- **[MELCloud Home]**，由 [@erwindouna] 添加  
+  通过三菱电机的云服务 [MELCloud Home](https://www.melcloudhome.com/)，将你的三菱电机空调和热泵产品引入 Home Assistant。在家庭自动化中与其他设备一起监控和控制你的设备。
 
 [@abmantis]: https://github.com/abmantis
 [@AjinkyaGokhale]: https://github.com/AjinkyaGokhale
@@ -246,12 +244,12 @@ We welcome the following new integrations in this release:
 [KlikAanKlikUit]: /integrations/klik_aan_klik_uit
 [MELCloud Home]: /integrations/melcloud_home
 
-This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
+本版本还有新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可查找性。以下是新增的虚拟集成：
 
-- **[Avosdim]**, provided by [Motionblinds], added by [@mbo18]
-- **[BWT]**, provided by [SEKO PoolDose], added by [@lmaertin]
-- **[Gitter]**, provided by [Matrix], added by [@tr4nt0r]
-- **[Nexen]**, provided by [Hypontech Cloud], added by [@jcisio]
+- **[Avosdim]**，由 [Motionblinds] 提供，由 [@mbo18] 添加
+- **[BWT]**，由 [SEKO PoolDose] 提供，由 [@lmaertin] 添加
+- **[Gitter]**，由 [Matrix] 提供，由 [@tr4nt0r] 添加
+- **[Nexen]**，由 [Hypontech Cloud] 提供，由 [@jcisio] 添加
 
 [@jcisio]: https://github.com/jcisio
 [@lmaertin]: https://github.com/lmaertin
@@ -265,37 +263,37 @@ This release also has new virtual integrations. Virtual integrations are stubs t
 [Nexen]: /integrations/nexen
 [SEKO PoolDose]: /integrations/pooldose
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing ones keep getting better too. Here are some of the noteworthy improvements this release:
+不仅仅是新增了 {% term integrations %}，现有集成也在不断改进。以下是本版本中一些值得注意的改进：
 
-- **[Alexa Devices]** gained switches to toggle announcements and communications on your Amazon Echo devices, thanks to [@chemelli74]. It also added a to-do list platform, so you can manage your Alexa shopping and to-do lists from Home Assistant, thanks to [@lonlazer].
-- **[SwitchBot]** added a button event entity for the Contact Sensor, plus switch controls for the Standing Fan. Thanks, [@prmx] and [@Onero-testdev]!
-- **[Overkiz]** now supports [Rexel Energeasy Connect], through both its cloud and local API. Thanks, [@iMicknl]!
-- **[SwitchBot Cloud]** can now upload images to the SwitchBot AI Art Frame. Thanks, [@XiaoLing-git]!
-- **[SMTP]** gained notify entities, the modern way to send email notifications. Thanks, [@tr4nt0r]!
-- **[GitHub]** added entities that track GitHub user accounts. Thanks, [@joostlek]!
-- **[Environment Canada]** gained a `get_alerts` action to fetch active weather alerts on demand. Thanks, [@gwww]!
-- **[Wallbox]** added a button to resume the charging schedule, handy alongside EcoSmart solar charging. Thanks, [@Rayman223]!
-- **[Tesla Powerwall]** now supports the Powerwall 3, and gained sensors for the operation mode and the maximum charge and discharge power. Thanks, [@Bre77] and [@BrettLynch123]!
-- **[Tedee]** added a connectivity binary sensor, so you can tell when a lock drops off the network. Thanks, [@zweckj]!
-- **[BleBox]** added support for openSensor and drutexSmart devices, including <abbr title="carbon dioxide">CO2</abbr> sensors. Thanks, [@bkobus-bbx]!
-- **[Droplet]** now reports leak alerts. Thanks, [@sarahseidman]!
-- **[Whirlpool Appliances]** added a button to stop the oven. Thanks, [@bdlcalvin]!
-- **[Yoto]** got a lot of attention this release: a media browser, plus new sensors, binary sensors, a time entity, and number controls for display brightness and maximum volume. Thanks, [@piitaya]!
-- **[Samsung Infrared]** added buttons for individual remote commands. Thanks, [@lmaertin]!
-- **[openSenseMap]** now exposes its environmental measurements as sensors. Thanks, [@AlCalzone]!
-- **[OpenEVSE]** added binary sensors for your charger's status. Thanks, [@firstof9]!
-- **[Rabbit Air]** added an air quality sensor. Thanks, [@MagikalUnicorn]!
-- **[Green Planet Energy]** gained actions to find the cheapest stretch of energy prices. Thanks, [@petschni]!
-- **[Duco]** added a select to set the ventilation state on your Duco box nodes. Thanks, [@ronaldvdmeer]!
-- **[Hypontech Cloud]** added load, grid, and battery sensors. Thanks, [@jcisio]!
-- **[Xthings Cloud]** added a switch platform. Thanks, [@zhangluofeng]!
-- **[Kiosker]** added a button to clear the blackout, plus binary sensors and sensors with blackout details. Thanks, [@Claeysson]!
-- **[PAJ GPS]** added battery sensors for your trackers. Thanks, [@skipperro]!
-- **[Vistapool]** grew a lot, with new button, number, light, and binary sensor entities for your pool controller. Thanks, [@fdebrus]!
-- **[Fluss+]** now supports covers, like gates and garage doors. Thanks, [@Marcello17]!
-- **[Imou]** added live camera streaming. Thanks, [@Imou-OpenPlatform]!
+- **[Alexa Devices]** 新增了用于切换 Amazon Echo 设备上公告和通信的开关，感谢 [@chemelli74]。它还添加了待办事项列表平台，让你可以从 Home Assistant 管理 Alexa 购物清单和待办事项列表，感谢 [@lonlazer]。
+- **[SwitchBot]** 为门窗传感器添加了按钮事件实体，并为落地扇添加了开关控制。感谢 [@prmx] 和 [@Onero-testdev]！
+- **[Overkiz]** 现在通过其云 API 和本地 API 支持 [Rexel Energeasy Connect]。感谢 [@iMicknl]！
+- **[SwitchBot Cloud]** 现在可以将图片上传到 SwitchBot AI Art Frame。感谢 [@XiaoLing-git]！
+- **[SMTP]** 新增了通知实体，这是发送电子邮件通知的现代方式。感谢 [@tr4nt0r]！
+- **[GitHub]** 添加了跟踪 GitHub 用户账户的实体。感谢 [@joostlek]！
+- **[Environment Canada]** 新增了 `get_alerts` 动作，可按需获取活跃天气警报。感谢 [@gwww]！
+- **[Wallbox]** 添加了恢复充电计划的按钮，与 EcoSmart 太阳能充电配合使用非常方便。感谢 [@Rayman223]！
+- **[Tesla Powerwall]** 现在支持 Powerwall 3，并新增了运行模式以及最大充电和放电功率的传感器。感谢 [@Bre77] 和 [@BrettLynch123]！
+- **[Tedee]** 添加了连接性二进制传感器，让你可以知道锁何时从网络掉线。感谢 [@zweckj]！
+- **[BleBox]** 添加了对 openSensor 和 drutexSmart 设备的支持，包括 <abbr title="carbon dioxide">CO2</abbr> 传感器。感谢 [@bkobus-bbx]！
+- **[Droplet]** 现在可以报告漏水警报。感谢 [@sarahseidman]！
+- **[Whirlpool Appliances]** 添加了停止烤箱的按钮。感谢 [@bdlcalvin]！
+- **[Yoto]** 在本版本中得到了大量关注：新增了媒体浏览器，以及新的传感器、二进制传感器、时间实体，以及用于显示亮度和最大音量的数字控件。感谢 [@piitaya]！
+- **[Samsung Infrared]** 为各个遥控命令添加了按钮。感谢 [@lmaertin]！
+- **[openSenseMap]** 现在将其环境测量数据作为传感器提供。感谢 [@AlCalzone]！
+- **[OpenEVSE]** 为充电器状态添加了二进制传感器。感谢 [@firstof9]！
+- **[Rabbit Air]** 添加了空气质量传感器。感谢 [@MagikalUnicorn]！
+- **[Green Planet Energy]** 新增了用于查找最便宜电价时段的动作。感谢 [@petschni]！
+- **[Duco]** 添加了用于设置 Duco 盒子节点通风状态的选择器。感谢 [@ronaldvdmeer]！
+- **[Hypontech Cloud]** 添加了负载、电网和电池传感器。感谢 [@jcisio]！
+- **[Xthings Cloud]** 添加了开关平台。感谢 [@zhangluofeng]！
+- **[Kiosker]** 添加了清除黑屏的按钮，以及包含黑屏详细信息的二进制传感器和传感器。感谢 [@Claeysson]！
+- **[PAJ GPS]** 为你的追踪器添加了电池传感器。感谢 [@skipperro]！
+- **[Vistapool]** 大幅扩展，为你的泳池控制器添加了新的按钮、数字、灯光和二进制传感器实体。感谢 [@fdebrus]！
+- **[Fluss+]]** 现在支持卷帘类设备，如大门和车库门。感谢 [@Marcello17]！
+- **[Imou]** 添加了摄像头实时视频流。感谢 [@Imou-OpenPlatform]！
 
 [@bdlcalvin]: https://github.com/bdlcalvin
 [@bkobus-bbx]: https://github.com/bkobus-bbx
@@ -347,30 +345,30 @@ It is not just new {% term integrations %} that have been added; existing ones k
 [Xthings Cloud]: /integrations/xthings_cloud
 [Yoto]: /integrations/yoto
 
-### Integration quality scale achievements
+### 集成质量分级成就
 
-One thing we are incredibly proud of in Home Assistant is our [integration quality scale]. This scale helps us and our contributors to ensure integrations are of high quality, maintainable, and provide the best possible user experience.
+在 Home Assistant 中，让我们无比自豪的一件事就是我们的[集成质量分级]。该分级帮助我们和贡献者确保集成具有高质量、可维护性，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved their quality scale:
+本版本中，我们庆祝多个 {% term integrations %} 提升了其质量分级：
 
-- **1 integration reached platinum** 🏆
-  - [Yoto], thanks to [@piitaya]
+- **1 个集成达到白金级** 🏆
+  - [Yoto]，感谢 [@piitaya]
 
-- **2 integrations reached gold** 🥇
-  - [Anthropic], thanks to [@Shulyaka]
-  - [Growatt][growatt_server], thanks to [@johanzander]
+- **2 个集成达到金级** 🥇
+  - [Anthropic]，感谢 [@Shulyaka]
+  - [Growatt][growatt_server]，感谢 [@johanzander]
 
-- **3 integrations reached silver** 🥈
-  - [OpenEVSE], thanks to [@c00w]
-  - [OVHcloud AI Endpoints], thanks to [@Crocmagnon]
-  - [Splunk], thanks to [@Bre77]
+- **3 个集成达到银级** 🥈
+  - [OpenEVSE]，感谢 [@c00w]
+  - [OVHcloud AI Endpoints]，感谢 [@Crocmagnon]
+  - [Splunk]，感谢 [@Bre77]
 
-- **1 integration reached bronze** 🥉
-  - [openSenseMap], thanks to [@AlCalzone]
+- **1 个集成达到铜级** 🥉
+  - [openSenseMap]，感谢 [@AlCalzone]
 
-This is a huge achievement for these integrations and their maintainers. The effort and dedication required to reach these quality levels is significant, as it involves extensive testing, documentation, error handling, and often complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要大量的努力和投入，因为它涉及广泛的测试、文档编写、错误处理，以及通常需要对集成的部分内容进行完全重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: /docs/quality_scale/
 [@Crocmagnon]: https://github.com/Crocmagnon
@@ -383,16 +381,16 @@ A big thank you to all the contributors involved! 👏
 [OVHcloud AI Endpoints]: /integrations/ovhcloud_ai_endpoints
 [Splunk]: /integrations/splunk
 
-### Now available to set up from the UI
+### 现在可以通过 UI 设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant user interface, some were only available using YAML configuration. We keep moving more integrations to the UI, making them more accessible for everyone to set up and use.
+虽然大多数 {% term integrations %} 可以直接从 Home Assistant 用户界面设置，但有些此前只能通过 YAML 配置。我们持续将更多集成迁移到 UI，让每个人都能更方便地设置和使用。
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[SAJ Solar Inverter]**, done by [@edurenye]
-- **[SMTP]**, done by [@tr4nt0r]
-- **[Swisscom Internet-Box]**, done by [@anatosun]
-- **[UniFi AP]**, done by [@PaulVanSchayck]
+- **[SAJ Solar Inverter]**，由 [@edurenye] 完成
+- **[SMTP]**，由 [@tr4nt0r] 完成
+- **[Swisscom Internet-Box]**，由 [@anatosun] 完成
+- **[UniFi AP]**，由 [@PaulVanSchayck] 完成
 
 [@anatosun]: https://github.com/anatosun
 [@edurenye]: https://github.com/edurenye
@@ -403,49 +401,49 @@ The following integrations are now available via the Home Assistant UI:
 [Swisscom Internet-Box]: /integrations/swisscom
 [UniFi AP]: /integrations/unifi_direct
 
-### Farewell to the following
+### 告别以下集成
 
-Time for a little cleaning, and no, we did not wait for spring. The following {% term integrations %} are no longer available as of this release. Most had been broken for a while, leaning on libraries or services that went unmaintained or offline years ago:
+是时候做一点清理了，不，我们没有等到春天。以下 {% term integrations %} 自本版本起不再可用。其中大多数已经损坏了一段时间，依赖于多年前就已无人维护或已下线的库或服务：
 
-- **Acer projector** has been removed. It had been broken since 2019.
-- **Ampio Smog** has been removed. The air quality service it polled is offline and its library has been unmaintained since 2019, so it no longer works.
-- **ATEN Rack PDU** has been removed. It had been broken since 2024 over a dependency conflict, and its maintainer stepped down with no one to take over.
-- **Avi-on** has been removed. It depended on the `bluepy` library, which Home Assistant dropped back in 2022.7, and which has been unmaintained since 2018.
-- **BeeWi SmartClim** has been removed for the same reason: it relied on the long-unmaintained `bluepy` library that Home Assistant dropped in 2022.7.
-- **BlinkStick** has been removed. It was disabled in 2024 because it relied on a non-open-source library that has been unmaintained since 2020.
-- **Clementine** has been removed. It had been broken since 2023, and its library has been unmaintained since 2018.
-- **Dovado** has been removed. It was disabled in 2024.7 because it relied on a non-open-source library that has been unmaintained since 2017.
-- **ELIQ Online** has been removed. Its API endpoint no longer exists, and the underlying library has been unmaintained for years.
-- **Gitter** has been removed. Gitter migrated to Matrix back in 2023 and its old API no longer works, so it is now a virtual integration handled by the [Matrix](/integrations/matrix/) integration, which you can use to connect instead.
-- **Greenwave Reality** has been removed. It had been broken since around 2022, because the devices use an outdated encryption key that modern systems reject, and its library has been unmaintained since 2018.
-- **Logentries** has been removed. The service was rebranded to InsightOps years ago and is no longer offered, and its API endpoint no longer responds.
-- **Microsoft Face** has been removed, together with the Microsoft Face Detect and Microsoft Face Identify integrations that built on it. They had been broken since 2022 after a change to Microsoft's Azure face API.
-- **MS Teams** has been removed. The integration relied on Office 365 Connectors, which Microsoft [discontinued on May 22, 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/), so it no longer works.
-- **Mycroft** has been removed. It was disabled in 2023.6 over an unresolvable dependency conflict, and its library has not been updated since.
-- **SCSGate** has been removed. It required obscure DIY hardware that is no longer available, its library has been unmaintained for a decade, and it had effectively no users left.
-- **ThermoWorks Smoke** has been removed. It was disabled in 2024.10 over a dependency conflict, and its library has been unmaintained since 2019.
-- **Tikteck** has been removed.
-- **UniFi LED** has been removed. The hardware is discontinued and the integration had no remaining users.
-- **Watson TTS** has been removed. It was disabled in 2023 over a dependency conflict, and no one stepped up to update it since.
+- **Acer projector** 已被移除。它自 2019 年起就已损坏。
+- **Ampio Smog** 已被移除。它轮询的空气质量服务已下线，其库自 2019 年起无人维护，因此不再可用。
+- **ATEN Rack PDU** 已被移除。它自 2024 年起因依赖冲突而损坏，其维护者已卸任且无人接手。
+- **Avi-on** 已被移除。它依赖于 `bluepy` 库，Home Assistant 在 2022.7 中已弃用该库，且该库自 2018 年起无人维护。
+- **BeeWi SmartClim** 因同样的原因被移除：它依赖于长期无人维护的 `bluepy` 库，Home Assistant 在 2022.7 中已弃用该库。
+- **BlinkStick** 已被移除。它在 2024 年被禁用，因为它依赖于一个自 2020 年起无人维护的非开源库。
+- **Clementine** 已被移除。它自 2023 年起就已损坏，其库自 2018 年起无人维护。
+- **Dovado** 已被移除。它在 2024.7 中被禁用，因为它依赖于一个自 2017 年起无人维护的非开源库。
+- **ELIQ Online** 已被移除。其 API 端点已不存在，底层库多年来无人维护。
+- **Gitter** 已被移除。Gitter 早在 2023 年就迁移到了 Matrix，其旧 API 已无法使用，因此它现在是由 [Matrix](/integrations/matrix/) 集成处理的虚拟集成，你可以改用该集成进行连接。
+- **Greenwave Reality** 已被移除。它自 2022 年左右起就已损坏，因为这些设备使用现代系统拒绝的过时加密密钥，且其库自 2018 年起无人维护。
+- **Logentries** 已被移除。该服务多年前已更名为 InsightOps 且不再提供，其 API 端点也不再响应。
+- **Microsoft Face** 已被移除，连同基于它构建的 Microsoft Face Detect 和 Microsoft Face Identify 集成。在 Microsoft 更改其 Azure 人脸 API 后，它们自 2022 年起就已损坏。
+- **MS Teams** 已被移除。该集成依赖于 Office 365 Connectors，而 Microsoft 已于[2026 年 5 月 22 日停用](https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/)该服务，因此它不再可用。
+- **Mycroft** 已被移除。它在 2023.6 中因无法解决的依赖冲突被禁用，其库此后也从未更新。
+- **SCSGate** 已被移除。它需要已不再提供的冷门 DIY 硬件，其库已十年无人维护，而且实际上已没有用户。
+- **ThermoWorks Smoke** 已被移除。它在 2024.10 中因依赖冲突被禁用，其库自 2019 年起无人维护。
+- **Tikteck** 已被移除。
+- **UniFi LED** 已被移除。该硬件已停产，且该集成已没有剩余用户。
+- **Watson TTS** 已被移除。它在 2023 年因依赖冲突被禁用，此后无人站出来更新它。
 
-## Other noteworthy changes
+## 其他值得注意的变更
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
+本版本还有更多改进；以下是其他一些值得注意的变更：
 
-- **Edit a running timer's duration.** Change a timer's duration straight from its dialog, no need to cancel and start over. Thanks, [@chli1]!
-- **A faster frontend.** A big batch of performance work landed this release, most noticeably across the energy, history, and statistics graphs, so they draw quicker and feel snappier. Thanks, [@MindFreeze]!
-- **Device and area pages adapt to your screen.** They now use a responsive column layout, and the device page lists its main entities first, so the important controls sit right at the top.
-- **More context in the scene editor.** Entity rows now show their type and the integration they belong to, making large scenes easier to read. Thanks, [@pszypowicz]!
-- **Tags in the Apps store.** The Apps store now shows tags and marks which apps you already have installed. Thanks, [@bramkragten]!
-- **A sub-editor for the statistics graph card.** Tune each entity right from the card's visual editor. Thanks, [@ildar170975]!
-- **Live condition testing keeps improving.** Conditions now show clearer status icons (addressing the red and green only accessibility concern from last release), the indicator works on mobile in the visibility editor, and live testing now covers conditions inside actions too. Thanks, [@silamon] and [@marcinbauer-ohf]!
-- **Hide columns in Developer tools.** The **States** tab can now hide the Device and Area columns. Thanks, [@vingerha]!
-- **Matter soil moisture sensors.** Matter-certified soil moisture sensors now show up in Home Assistant. Thanks, [@lboue]!
-- **A projector device class for media players.** Projectors are now a proper media player device class, surfaced through Google Assistant, HomeKit, and SmartThings too. Thanks, [@jtjart]!
-- **Template lights gain xy color.** Build template lights with full xy color support. Thanks, [@Petro31]!
-- **Clean a specific room from Google Assistant.** Ask Google to send your robot vacuum to a particular room. Thanks, [@joostlek]!
-- **Snappier templates.** Under the hood, a template engine optimization makes templates render up to 40% faster. Thanks, [@frenck]!
-- **Clearer automation traces.** When you debug an automation or script, its trace now always includes template errors, making it easier to spot what went wrong. Thanks, [@emontnemery]!
+- **编辑正在运行的计时器的时长。** 直接从计时器的对话框中更改其时长，无需取消后重新开始。感谢 [@chli1]！
+- **更快的前端。** 本版本落地了大量性能优化工作，在能量、历史和统计图表上最为明显，它们绘制更快、响应更灵敏。感谢 [@MindFreeze]！
+- **设备和区域页面自适应你的屏幕。** 它们现在使用响应式列布局，且设备页面会优先列出其主要实体，让重要控件位于顶部。
+- **场景编辑器中提供更多上下文。** 实体行现在显示其类型及其所属的集成，使大型场景更易于阅读。感谢 [@pszypowicz]！
+- **应用商店中的标签。** 应用商店现在显示标签，并标记你已安装哪些应用。感谢 [@bramkragten]！
+- **统计图表卡片的子编辑器。** 直接从卡片的可视化编辑器中调整每个实体。感谢 [@ildar170975]！
+- **实时条件测试持续改进。** 条件现在显示更清晰的状态图标（解决了上一版本中仅有红绿两色的无障碍问题），指示器在可见性编辑器中支持移动端，且实时测试现在也涵盖动作内的条件。感谢 [@silamon] 和 [@marcinbauer-ohf]！
+- **在开发者工具中隐藏列。** **状态**标签页现在可以隐藏设备和区域列。感谢 [@vingerha]！
+- **Matter 土壤湿度传感器。** 通过 Matter 认证的土壤湿度传感器现在会显示在 Home Assistant 中。感谢 [@lboue]！
+- **媒体播放器的投影仪设备类别。** 投影仪现在是一个正式的媒体播放器设备类别，也通过 Google Assistant、HomeKit 和 SmartThings 呈现。感谢 [@jtjart]！
+- **模板灯光支持 xy 颜色。** 构建支持完整 xy 颜色的模板灯光。感谢 [@Petro31]！
+- **从 Google Assistant 清扫特定房间。** 让 Google 指挥你的扫地机器人前往特定房间。感谢 [@joostlek]！
+- **更敏捷的模板。** 在底层，模板引擎优化使模板渲染速度最高提升 40%。感谢 [@frenck]！
+- **更清晰的自动化追踪。** 当你调试自动化或脚本时，其追踪现在始终包含模板错误，更容易发现问题所在。感谢 [@emontnemery]！
 
 [@bramkragten]: https://github.com/bramkragten
 [@chli1]: https://github.com/chli1
@@ -460,86 +458,85 @@ There are many more improvements in this release; here are some of the other not
 [@silamon]: https://github.com/silamon
 [@vingerha]: https://github.com/vingerha
 
-### Time format selection
+### 时间格式选择
+一些 {% term entities %} 用于显示时间。例如显示下一次日出时间的传感器、上次备份的时间戳、到下一个日历事件的倒计时。某个时刻该如何展示取决于个人喜好：有时您想要确切的日期和时间，有时一个友好的"3 小时后"或"2 天前"在扫一眼时更加实用。
 
-Some {% term entities %} tell time. A sensor with the next sunrise, the timestamp of your last backup, a countdown to the next calendar event. How that moment should be shown is a matter of taste: sometimes you want the exact date and time, and sometimes a friendly "in 3 hours" or "2 days ago" is far more useful at a glance.
-
-Until now, picking how a timestamp was displayed meant editing YAML. This release brings that choice into the UI. When you add a timestamp entity to a [tile card](/dashboards/tile/), the [entities card](/dashboards/entities/), or as an entity badge, a **Time format** option shows up in the editor, so you can choose how the time is presented, including a new short or long style for the relative format.
+在此之前，选择时间戳的显示方式意味着要编辑 YAML。本版本将这一选择带入了 UI。当您将时间戳实体添加到[磁贴卡片](/dashboards/tile/)、[实体卡片](/dashboards/entities/)或作为实体徽章时，编辑器中会出现一个**时间格式**选项，让您可以选择时间的呈现方式，包括相对格式新增的短样式和长样式。
 
 <img src='/images/blog/2026-07/time-format.png' alt='Screenshot of the tile card editor showing the new Time format option for a timestamp entity.' class='no-shadow' />
 
-Thanks, [@karwosts]!
+感谢，[@karwosts]！
 
 [@karwosts]: https://github.com/karwosts
 
-### Dedicated panels for infrared and radio frequency
+### 红外和射频的专属面板
 
-Earlier this year, Home Assistant gained dedicated entity platforms for [infrared](/integrations/infrared/) and radio frequency devices, the building blocks behind integrations that reach your gear through an <abbr title="infrared">IR</abbr> blaster or a 433 MHz transmitter. This release gives them a proper home.
+今年早些时候，Home Assistant 为[红外](/integrations/infrared/)和射频设备引入了专属的实体平台，这些是通过 <abbr title="infrared">IR</abbr> 发射器或 433 MHz 发射器控制您设备的集成的基础构件。本版本为它们提供了一个合适的归宿。
 
-Two new panels show up in the **Settings** menu, one for infrared and one for radio frequency. Each lists the proxies and transmitters you've set up, so you can see your IR blasters and <abbr title="radio frequency">RF</abbr> bridges at a glance and jump straight to the one you're looking for, instead of hunting for them among everything else. The panels only appear when you actually have such devices, so they stay out of the way if you don't.
+**设置**菜单中出现了两个新面板，一个用于红外，一个用于射频。每个面板都会列出您已设置的代理和发射器，让您可以一目了然地看到您的红外发射器和 <abbr title="radio frequency">RF</abbr> 网桥，并直接跳转到您要找的那个，而不必在其他所有内容中翻找。只有当您确实拥有此类设备时，这些面板才会出现，因此如果没有，它们不会碍事。
 
 <img src='/images/blog/2026-07/infrared-rf-panels.png' alt='Screenshot of the new infrared and radio frequency panels in the Settings menu, each listing the configured proxies.' class='no-shadow' />
 
-Thanks, [@balloob]!
+感谢，[@balloob]！
 
 [@balloob]: https://github.com/balloob
 
-### The ZHA Zigbee device management got an overhaul
+### ZHA Zigbee 设备管理全面改版
 
-Managing a Zigbee device through [ZHA](/integrations/zha/) used to mean squinting at a cramped dialog. The clusters, bindings, signature, and neighbors tools were all there, but crammed into a small popup that left little room to breathe.
+以前通过 [ZHA](/integrations/zha/) 管理 Zigbee 设备意味着要眯着眼睛盯着一个拥挤的对话框。集群、绑定、签名和邻居工具都在那里，但全都挤在一个狭小的弹窗中，几乎没有喘息的空间。
 
-This release moves all of that onto a dedicated, full-page device view. The same tools are now laid out across tabbed navigation, with a device summary card up top, and the loading, empty, and error states have been cleaned up throughout. It's the same powerful Zigbee management, just far easier to work with.
+本版本将所有这些功能移到了一个专属的全页设备视图中。同样的工具现在以标签页导航的方式布局，顶部有一个设备摘要卡片，加载、空状态和错误状态也都在整体上得到了清理。还是同样强大的 Zigbee 管理功能，只是使用起来轻松得多。
 
 <img src='/images/blog/2026-07/zha-device-management.png' alt='Screenshot of the revamped ZHA device management page, with a device summary card and tabbed navigation for clusters, bindings, signature, and neighbors.' class='no-shadow' />
 
-Thanks, [@jpbede]!
+感谢，[@jpbede]！
 
 [@jpbede]: https://github.com/jpbede
 
-### Keeping your Raspberry Pi firmware up to date
+### 让您的 Raspberry Pi 固件保持最新
 
-Running Home Assistant Operating System on a Raspberry Pi? You are in good company: per our public, opt-in [analytics](https://analytics.home-assistant.io/), the Raspberry Pi platform currently powers about a third of all installations. As of this release, there is an {% term update "update entity" %} for the Pi's bootloader firmware, also often referred to as the <abbr title="electrically erasable programmable read-only memory">EEPROM</abbr> update. You can keep it current right from {% my updates title="**Settings** > **Updates**" %}, the same place you handle every other update.
+在 Raspberry Pi 上运行 Home Assistant Operating System？您并不孤单：根据我们公开的、自愿参与的[分析数据](https://analytics.home-assistant.io/)，Raspberry Pi 平台目前支撑着大约三分之一的安装量。从本版本开始，新增了一个用于 Pi 引导加载程序固件的 {% term update "update entity" %}，通常也称为 <abbr title="electrically erasable programmable read-only memory">EEPROM</abbr> 更新。您可以直接在 {% my updates title="**Settings** > **Updates**" %} 中保持其最新，与其他所有更新的处理位置相同。
 
-This is more than a nice-to-have. Especially on the Raspberry Pi 5 and Compute Module 5, the firmware contains bug fixes, compatibility improvements for <abbr title="Non-Volatile Memory Express">NVMe</abbr> drives, thermal improvements, and much more. Until now, updating that firmware was cumbersome: you had to flash another SD card with a special image, or connect a keyboard and a display and run the `rpi-eeprom-update` command by hand. Now it takes a single step.
+这不仅仅是一个锦上添花的功能。尤其是在 Raspberry Pi 5 和 Compute Module 5 上，固件包含错误修复、对 <abbr title="Non-Volatile Memory Express">NVMe</abbr> 驱动器的兼容性改进、散热改进等等。在此之前，更新该固件非常麻烦：您必须将一个特殊的镜像烧录到另一张 SD 卡上，或者连接键盘和显示器并手动运行 `rpi-eeprom-update` 命令。现在只需一步即可完成。
 
 <img src='/images/blog/2026-07/rpi-firmware-update.png' alt='Screenshot of the Raspberry Pi firmware update entity on the Settings, Updates page.' class='no-shadow' />
 
-A few things to keep in mind:
+需要注意的几点：
 
-- This needs [Home Assistant Operating System 18](https://github.com/home-assistant/operating-system/releases/tag/18.0) or newer, which provides the support the update entity builds on. On older versions, the entity simply isn't there.
-- On a Raspberry Pi 4, the firmware can only be updated when the board boots from an SD card. If your Pi 4 boots from USB storage, the update isn't available. This is a limitation of the update system, and one more reason we recommend using USB only as a data disk while keeping an SD card as the main boot device.
-- Not every board can update its firmware this way. Besides a Raspberry Pi 4 booting from USB storage, the Home Assistant Yellow with a Compute Module 4 isn't supported either. Where an update can't be applied, the entity doesn't appear at all, so you don't see an update that wouldn't work.
-- After the update is applied, Home Assistant prompts you to reboot to complete it.
+- 这需要 [Home Assistant Operating System 18](https://github.com/home-assistant/operating-system/releases/tag/18.0) 或更高版本，它提供了更新实体所依赖的支持。在较旧版本上，该实体根本不存在。
+- 在 Raspberry Pi 4 上，只有当开发板从 SD 卡启动时才能更新固件。如果您的 Pi 4 从 USB 存储启动，则无法进行更新。这是更新系统的限制，也是我们建议仅将 USB 用作数据盘、同时保留 SD 卡作为主要启动设备的又一个理由。
+- 并非每个开发板都能以这种方式更新固件。除了从 USB 存储启动的 Raspberry Pi 4 之外，搭载 Compute Module 4 的 Home Assistant Yellow 也不受支持。在无法应用更新的地方，该实体根本不会出现，因此您不会看到一个无法生效的更新。
+- 应用更新后，Home Assistant 会提示您重启以完成更新。
 
-Thanks, [@sairon]!
+感谢，[@sairon]！
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2026.7 in July.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 7 月发布 Home Assistant 2026.7 的补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，通常在周五。
 
-### 2026.7.1 - July 3
+### 2026.7.1 - 7 月 3 日
 
-- Proximity: Fix/improve matching against trackers with `in_zones` attributes ([@kbuck1] - [#172602])
-- Fix HomeKit Controller doorbell event entity to use ring event type ([@frenck] - [#173621])
-- Retry ecobee setup on transient refresh failure ([@frenck] - [#173720])
-- Handle cname records in dnsip ([@gjohansson-ST] - [#175313])
-- Bump habluetooth to 6.26.2 ([@bdraco] - [#175317])
-- Fix airOS advanced settings migration ([@CoMPaTech] - [#175319])
-- Fix SolarEdge energy sensors losing unit of measurement ([@frenck] - [#175335])
-- Switchbot_cloud: fixed cloud hook error ([@XiaoLing-git] - [#175336])
-- Homee: fix unavailable entities ([@Taraman17] - [#175367])
-- catch SMTPException and TimeoutError in SMTP config flow ([@tr4nt0r] - [#175369])
-- Fix Hitachi Yutaki DHW turn-on command in Overkiz ([@iMicknl] - [#175374])
-- Homee: fix unavailable entities - FollowUp ([@Taraman17] - [#175380])
-- Bump py-synologydsm-api to 2.10.2 ([@mib1185] - [#175383])
-- Fix KNX telegram history migration for data of 2026.3 and earlier ([@martinhoefling] - [#175396])
-- Fall back to PyPI when the extra index is down ([@bdraco] - [#175404])
-- Fix Overkiz Rexel gateway setup failing with Local API ([@iMicknl] - [#175409])
-- Bump pylamarzocco to 2.4.1 ([@zweckj] - [#175468])
-- Redact debug output in FRITZ!Box Tools ([@mib1185] - [#175469])
-- Update frontend to 20260624.4 ([@bramkragten] - [#175490])
+- Proximity：修复/改进对带有 `in_zones` 属性的追踪器的匹配（[@kbuck1] - [#172602]）
+- 修复 HomeKit Controller 门铃事件实体以使用响铃事件类型（[@frenck] - [#173621]）
+- 在 ecobee 刷新出现临时失败时重试设置（[@frenck] - [#173720]）
+- 在 dnsip 中处理 cname 记录（[@gjohansson-ST] - [#175313]）
+- 将 habluetooth 升级到 6.26.2（[@bdraco] - [#175317]）
+- 修复 airOS 高级设置迁移（[@CoMPaTech] - [#175319]）
+- 修复 SolarEdge 能量传感器丢失计量单位的问题（[@frenck] - [#175335]）
+- Switchbot_cloud：修复云钩子错误（[@XiaoLing-git] - [#175336]）
+- Homee：修复不可用实体（[@Taraman17] - [#175367]）
+- 在 SMTP 配置流程中捕获 SMTPException 和 TimeoutError（[@tr4nt0r] - [#175369]）
+- 修复 Overkiz 中 Hitachi Yutaki 生活热水开启命令（[@iMicknl] - [#175374]）
+- Homee：修复不可用实体 - 后续跟进（[@Taraman17] - [#175380]）
+- 将 py-synologydsm-api 升级到 2.10.2（[@mib1185] - [#175383]）
+- 修复 2026.3 及更早数据的 KNX 电报历史迁移（[@martinhoefling] - [#175396]）
+- 在额外索引不可用时回退到 PyPI（[@bdraco] - [#175404]）
+- 修复 Overkiz Rexel 网关使用本地 API 设置失败的问题（[@iMicknl] - [#175409]）
+- 将 pylamarzocco 升级到 2.4.1（[@zweckj] - [#175468]）
+- 在 FRITZ!Box Tools 中对调试输出进行脱敏（[@mib1185] - [#175469]）
+- 将前端更新到 20260624.4（[@bramkragten] - [#175490]）
 
 [#172602]: https://github.com/home-assistant/core/pull/172602
 [#173621]: https://github.com/home-assistant/core/pull/173621
@@ -573,67 +570,67 @@ release once a week, aiming for Friday.
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zweckj]: https://github.com/zweckj
 
-### 2026.7.2 - July 10
+### 2026.7.2 - 7 月 10 日
 
-- Store recovery HTTP config with the full trusted proxy network ([@agners] - [#176075])
-- Trigger reauth on Teslemetry LoginRequired errors ([@Bre77] - [#174255])
-- Bump ical to 13.3.0 ([@FuNK3Y] - [#175090])
-- Bump uiprotect to 15.4.0 ([@RaHehl] - [#175347])
-- Correct availability check for Huntedouglas Powerview tilt-only shades ([@kingy444] - [#175350])
-- Bump uiprotect to 15.4.1 ([@RaHehl] - [#175540])
-- Bump aioamazondevices to 14.1.9 ([@chemelli74] - [#175563])
-- Bump pylamarzocco to 2.4.2 ([@zweckj] - [#175564])
-- Homee: fix covers not reacting correctly to commands ([@Taraman17] - [#175565])
-- Add options update listener to Rain Bird integration ([@allenporter] - [#175571])
-- Bump habluetooth to 6.26.5 ([@bdraco] - [#175595])
-- Include melcloud_home in Mitsubishi brand ([@scop] - [#175635])
-- Bump python-roborock to 5.25.0 ([@allenporter] - [#175645])
-- Bump python-bsblan to 6.1.5 ([@liudger] - [#175651])
-- Fix temperature bound resolution for BSBLAN climate devices ([@liudger] - [#175704])
-- Bump python-bsblan to 6.1.6 ([@liudger] - [#175711])
-- Bump uiprotect to 15.4.2 ([@RaHehl] - [#175712])
-- Bump axis to v73 ([@Kane610] - [#175717])
-- fix typos in KlikAanKlikUit integration ([@Phunkafizer] - [#175720])
-- Fix Teslemetry covers reporting a false closed/open state when data is missing ([@Bre77] - [#175748])
-- Ensure http2 stream cleaned up on shudown for Alexa Devices ([@jamesonuk] - [#175766])
-- Add debug logging with full exception details to legacy notify action in SMTP integration ([@tr4nt0r] - [#175781])
-- Fix for Roborock uninitialized coordinator data ([@allenporter] - [#175789])
-- Bump onvif-zeep-async to 4.2.1 ([@bdraco] - [#175795])
-- Bump bleak-esphome to 3.9.7 ([@bdraco] - [#175796])
-- Don't restart a Wyoming satellite pipeline if there's an error ([@synesthesiam] - [#175798])
-- Fix missing `To` headers in SMTP integration ([@tr4nt0r] - [#175803])
-- Bump pywmspro to 0.4.2 ([@mback2k] - [#175805])
-- Bump holidays to 0.100 ([@gjohansson-ST] - [#175809])
-- Fix tesla_fleet media player volume step calculation ([@Bre77] - [#175813])
-- Fix weatherflow_cloud websocket double-connect ([@jeeftor] - [#169573])
-- Fix for Atlantic heaters missing regulation mode in Overkiz ([@iMicknl] - [#175817])
-- Bump pyoverkiz to 2.0.4 ([@iMicknl] - [#175818])
-- Add MIT-0 to OSI approved SPDX licenses ([@iMicknl] - [#175819])
-- Bump aioruckus to 0.46.3 ([@ms264556] - [#175824])
-- Fixed YoLink water meter controller valve status showing as "Unknown" ([@matrixd2] - [#175835])
-- Fix RollerShutterUno covers reporting open when closed in Overkiz ([@iMicknl] - [#175837])
-- Add missing holiday categories in holiday ([@gjohansson-ST] - [#175841])
-- Re-import Rexel client credential in Overkiz config flow ([@iMicknl] - [#175852])
-- Bump uiprotect to 15.4.3 ([@RaHehl] - [#175861])
-- Bump venstarcolortouch to 0.22 ([@hplato] - [#175867])
-- Fix ZHA device trigger cache not resolving quirks ([@TheJulianJES] - [#175895])
-- Pin cffi to 2.0.0 in package constraints ([@allenporter] - [#175907])
-- Fix Teslemetry insufficient-credits polling storm ([@Bre77] - [#175913])
-- Fix Teslemetry cabin overheat protection restored temperatures ([@epenet] - [#175973])
-- Refresh hassio coordinator after OS update install ([@agners] - [#176004])
-- Fix Rexel OAuth2 session expiring after a day in Overkiz ([@iMicknl] - [#176010])
-- bump py-synologydsm-api to 2.10.3 ([@mib1185] - [#176012])
-- Fix max color temperature in Elgato ([@joostlek] - [#176072])
-- Sonos - avoid blocking call to get uid ([@PeteRager] - [#176109])
-- Fix rest_command digest auth with templated hosts ([@jpbede] - [#176155])
-- Bump reolink_aio to 0.21.4 ([@starkillerOG] - [#176156])
-- Skip global ESPHome update lock when dashboard has a build queue ([@bdraco] - [#176162])
-- Bump zha-quirks to 2.1.1 ([@TheJulianJES] - [#176173])
-- Bump dsmr-parser to 1.11.0 ([@balloob] - [#175639])
-- Bump dsmr_parser to 1.11.1 ([@jasperslits] - [#176192])
-- Bump tuya-device-handlers to 0.0.25 ([@epenet] - [#176213])
-- Update frontend to 20260624.5 ([@bramkragten] - [#176216])
-- Add dynamic icon for lightbulb group ([@karwosts] - [#176218])
+- 使用完整的受信任代理网络存储恢复 HTTP 配置（[@agners] - [#176075]）
+- 在 Teslemetry 出现 LoginRequired 错误时触发重新认证（[@Bre77] - [#174255]）
+- 将 ical 升级到 13.3.0（[@FuNK3Y] - [#175090]）
+- 将 uiprotect 升级到 15.4.0（[@RaHehl] - [#175347]）
+- 修正 Huntedouglas Powerview 仅倾斜窗帘的可用性检查（[@kingy444] - [#175350]）
+- 将 uiprotect 升级到 15.4.1（[@RaHehl] - [#175540]）
+- 将 aioamazondevices 升级到 14.1.9（[@chemelli74] - [#175563]）
+- 将 pylamarzocco 升级到 2.4.2（[@zweckj] - [#175564]）
+- Homee：修复窗帘对命令反应不正确的问题（[@Taraman17] - [#175565]）
+- 为 Rain Bird 集成添加选项更新监听器（[@allenporter] - [#175571]）
+- 将 habluetooth 升级到 6.26.5（[@bdraco] - [#175595]）
+- 将 melcloud_home 归入三菱品牌（[@scop] - [#175635]）
+- 将 python-roborock 升级到 5.25.0（[@allenporter] - [#175645]）
+- 将 python-bsblan 升级到 6.1.5（[@liudger] - [#175651]）
+- 修复 BSBLAN 气候设备的温度边界解析（[@liudger] - [#175704]）
+- 将 python-bsblan 升级到 6.1.6（[@liudger] - [#175711]）
+- 将 uiprotect 升级到 15.4.2（[@RaHehl] - [#175712]）
+- 将 axis 升级到 v73（[@Kane610] - [#175717]）
+- 修复 KlikAanKlikUit 集成中的拼写错误（[@Phunkafizer] - [#175720]）
+- 修复 Teslemetry 窗帘在数据缺失时报告错误的关闭/打开状态（[@Bre77] - [#175748]）
+- 确保 Alexa Devices 在关闭时清理 http2 流（[@jamesonuk] - [#175766]）
+- 为 SMTP 集成中的旧版通知动作添加包含完整异常详情的调试日志（[@tr4nt0r] - [#175781]）
+- 修复 Roborock 协调器数据未初始化的问题（[@allenporter] - [#175789]）
+- 将 onvif-zeep-async 升级到 4.2.1（[@bdraco] - [#175795]）
+- 将 bleak-esphome 升级到 3.9.7（[@bdraco] - [#175796]）
+- 出错时不再重启 Wyoming 卫星管道（[@synesthesiam] - [#175798]）
+- 修复 SMTP 集成中缺失的 `To` 头部（[@tr4nt0r] - [#175803]）
+- 将 pywmspro 升级到 0.4.2（[@mback2k] - [#175805]）
+- 将 holidays 升级到 0.100（[@gjohansson-ST] - [#175809]）
+- 修复 tesla_fleet 媒体播放器音量步进计算（[@Bre77] - [#175813]）
+- 修复 weatherflow_cloud websocket 重复连接（[@jeeftor] - [#169573]）
+- 修复 Overkiz 中 Atlantic 加热器缺失调节模式的问题（[@iMicknl] - [#175817]）
+- 将 pyoverkiz 升级到 2.0.4（[@iMicknl] - [#175818]）
+- 将 MIT-0 添加到 OSI 批准的 SPDX 许可证中（[@iMicknl] - [#175819]）
+- 将 aioruckus 升级到 0.46.3（[@ms264556] - [#175824]）
+- 修复 YoLink 水表控制器阀门状态显示为"未知"的问题（[@matrixd2] - [#175835]）
+- 修复 Overkiz 中 RollerShutterUno 窗帘关闭时报告为打开的问题（[@iMicknl] - [#175837]）
+- 在 holiday 中添加缺失的假日类别（[@gjohansson-ST] - [#175841]）
+- 在 Overkiz 配置流程中重新导入 Rexel 客户端凭据（[@iMicknl] - [#175852]）
+- 将 uiprotect 升级到 15.4.3（[@RaHehl] - [#175861]）
+- 将 venstarcolortouch 升级到 0.22（[@hplato] - [#175867]）
+- 修复 ZHA 设备触发器缓存无法解析 quirks 的问题（[@TheJulianJES] - [#175895]）
+- 在包约束中将 cffi 固定为 2.0.0（[@allenporter] - [#175907]）
+- 修复 Teslemetry 积分不足导致的轮询风暴（[@Bre77] - [#175913]）
+- 修复 Teslemetry 车内过热保护恢复温度的问题（[@epenet] - [#175973]）
+- 在安装操作系统更新后刷新 hassio 协调器（[@agners] - [#176004]）
+- 修复 Overkiz 中 Rexel OAuth2 会话一天后过期的问题（[@iMicknl] - [#176010]）
+- 将 py-synologydsm-api 升级到 2.10.3（[@mib1185] - [#176012]）
+- 修复 Elgato 中的最大色温（[@joostlek] - [#176072]）
+- Sonos - 避免阻塞式调用获取 uid（[@PeteRager] - [#176109]）
+- 修复 rest_command 在使用模板化主机时的摘要认证（[@jpbede] - [#176155]）
+- 将 reolink_aio 升级到 0.21.4（[@starkillerOG] - [#176156]）
+- 当仪表盘有构建队列时跳过全局 ESPHome 更新锁（[@bdraco] - [#176162]）
+- 将 zha-quirks 升级到 2.1.1（[@TheJulianJES] - [#176173]）
+- 将 dsmr-parser 升级到 1.11.0（[@balloob] - [#175639]）
+- 将 dsmr_parser 升级到 1.11.1（[@jasperslits] - [#176192]）
+- 将 tuya-device-handlers 升级到 0.0.25（[@epenet] - [#176213]）
+- 将前端更新到 20260624.5（[@bramkragten] - [#176216]）
+- 为灯泡组添加动态图标（[@karwosts] - [#176218]）
 
 [#169573]: https://github.com/home-assistant/core/pull/169573
 [#174255]: https://github.com/home-assistant/core/pull/174255
@@ -730,36 +727,36 @@ release once a week, aiming for Friday.
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zweckj]: https://github.com/zweckj
 
-### 2026.7.3 - July 21
+### 2026.7.3 - 7 月 21 日
 
-Apologies for shipping off schedule. This patch release should have shipped last Friday, but we weren't able due to technical difficulties.
+对未按计划发布深表歉意。这个补丁版本本应在上周五发布，但由于技术困难我们未能做到。
 
-- Fix Hitachi Yutaki second heating zone using zone 1 states in Overkiz ([@iMicknl] - [#176210])
-- Filter out grinders during CF in lamarzocco ([@zweckj] - [#176289])
-- Bump guntamatic to v1.9.1 ([@JensTimmerman] - [#176301])
-- Fix UniFi setup crash on cellular/5G WAN without monitors ([@mattsm] - [#176223])
-- Bump python-roborock to 5.26.0 ([@allenporter] - [#175734])
-- Bump python-roborock to 5.29.0 ([@Lash-L] - [#176311])
-- Fix duplicate Hikvision binary sensor unique IDs ([@gunjanjaswal] - [#176345])
-- Bump python-roborock to 5.30.0 ([@allenporter] - [#176373])
-- Refresh Lunatone sensor data before update ([@MoonDevLT] - [#176389])
-- Bump guntamatic to v1.9.2 ([@JensTimmerman] - [#176416])
-- Filter Roborock A01 query protocols by supported schema ([@allenporter] - [#176421])
-- Make NS device a service ([@joostlek] - [#176424])
-- Bump pyoverkiz to 2.1.0 ([@iMicknl] - [#176481])
-- Bump python-swisscom-internet-box to 0.2.0 ([@ghouscht] - [#176519])
-- Make repairs not persistent in FRITZ!Box Tools ([@mib1185] - [#176623])
-- Fix open/close for RTSGeneric covers in Overkiz ([@iMicknl] - [#176626])
-- Update vizio config entry host on zeroconf rediscovery ([@raman325] - [#176628])
-- Bump ZHA to 2.0.1 ([@TheJulianJES] - [#176643])
-- Refresh add-on update entities after store reload through Supervisor API proxy ([@balloob] - [#176648])
-- Update Roborock dynamic dock support ([@Lash-L] - [#176686])
-- Update frontend to 20260624.6 ([@bramkragten] - [#176711])
-- Fix roborock vacuum segment mapping repair issue ([@allenporter] - [#176778])
-- Fixes for Plugwise Select ([@bouwew] - [#176787])
-- Bump python-roborock to 5.31.1 ([@allenporter] - [#176850])
-- Bump gios to 7.1.1 ([@bieniu] - [#176904])
-- Exempt certain protocol integrations from entity limit ([@emontnemery] - [#176973])
+- 修复 Overkiz 中 Hitachi Yutaki 第二加热区使用区域 1 状态的问题（[@iMicknl] - [#176210]）
+- 在 lamarzocco 的 CF 期间过滤掉磨豆机（[@zweckj] - [#176289]）
+- 将 guntamatic 升级到 v1.9.1（[@JensTimmerman] - [#176301]）
+- 修复 UniFi 在没有显示器的蜂窝/5G WAN 上设置崩溃的问题（[@mattsm] - [#176223]）
+- 将 python-roborock 升级到 5.26.0（[@allenporter] - [#175734]）
+- 将 python-roborock 升级到 5.29.0（[@Lash-L] - [#176311]）
+- 修复 Hikvision 二进制传感器唯一 ID 重复的问题（[@gunjanjaswal] - [#176345]）
+- 将 python-roborock 升级到 5.30.0（[@allenporter] - [#176373]）
+- 在更新前刷新 Lunatone 传感器数据（[@MoonDevLT] - [#176389]）
+- 将 guntamatic 升级到 v1.9.2（[@JensTimmerman] - [#176416]）
+- 按受支持的模式过滤 Roborock A01 查询协议（[@allenporter] - [#176421]）
+- 将 NS 设备改为服务（[@joostlek] - [#176424]）
+- 将 pyoverkiz 升级到 2.1.0（[@iMicknl] - [#176481]）
+- 将 python-swisscom-internet-box 升级到 0.2.0（[@ghouscht] - [#176519]）
+- 使 FRITZ!Box Tools 中的修复不再持久化（[@mib1185] - [#176623]）
+- 修复 Overkiz 中 RTSGeneric 窗帘的打开/关闭（[@iMicknl] - [#176626]）
+- 在 zeroconf 重新发现时更新 vizio 配置条目主机（[@raman325] - [#176628]）
+- 将 ZHA 升级到 2.0.1（[@TheJulianJES] - [#176643]）
+- 在通过 Supervisor API 代理重新加载商店后刷新附加组件更新实体（[@balloob] - [#176648]）
+- 更新 Roborock 动态基站支持（[@Lash-L] - [#176686]）
+- 将前端更新到 20260624.6（[@bramkragten] - [#176711]）
+- 修复 roborock 扫地机器人区域映射修复问题（[@allenporter] - [#176778]）
+- Plugwise Select 的修复（[@bouwew] - [#176787]）
+- 将 python-roborock 升级到 5.31.1（[@allenporter] - [#176850]）
+- 将 gios 升级到 7.1.1（[@bieniu] - [#176904]）
+- 将某些协议集成豁免于实体数量限制（[@emontnemery] - [#176973]）
 
 [#175734]: https://github.com/home-assistant/core/pull/175734
 [#176210]: https://github.com/home-assistant/core/pull/176210
@@ -806,15 +803,14 @@ Apologies for shipping off schedule. This patch release should have shipped last
 [@raman325]: https://github.com/raman325
 [@zweckj]: https://github.com/zweckj
 
-### 2026.7.4 - July 24
-
-- Fix for ProxmoxVE compoenent failing authentication with realms containg upper case letters. ([@crmason2] - [#176742])
-- Bump yoto-api to 4.3.2 ([@piitaya] - [#176987])
-- Fix Envoy diagnostics fixture download on non-UTF-8 responses ([@genestealer] - [#177008])
-- Bump pybravia to 0.5.1 ([@Drafteed] - [#177076])
-- Bump yarl to 1.24.5 ([@bdraco] - [#177097])
-- Bump aiohttp to 3.14.3 ([@bdraco] - [#177105])
-- Bump pylamarzocco to 2.4.3 ([@zweckj] - [#177151])
+### 2026.7.4 - 7 月 24 日
+- 修复 ProxmoxVE 组件在包含大写字母的 realm 下认证失败的问题。([@crmason2] - [#176742])
+- 将 yoto-api 升级到 4.3.2 ([@piitaya] - [#176987])
+- 修复非 UTF-8 响应时 Envoy 诊断数据下载的问题 ([@genestealer] - [#177008])
+- 将 pybravia 升级到 0.5.1 ([@Drafteed] - [#177076])
+- 将 yarl 升级到 1.24.5 ([@bdraco] - [#177097])
+- 将 aiohttp 升级到 3.14.3 ([@bdraco] - [#177105])
+- 将 pylamarzocco 升级到 2.4.3 ([@zweckj] - [#177151])
 
 [#176742]: https://github.com/home-assistant/core/pull/176742
 [#176987]: https://github.com/home-assistant/core/pull/176987
@@ -830,43 +826,43 @@ Apologies for shipping off schedule. This patch release should have shipped last
 [@piitaya]: https://github.com/piitaya
 [@zweckj]: https://github.com/zweckj
 
-## Need help? Join the community
+## 需要帮助？加入社区
 
-Home Assistant has a great community of users who are all more than willing to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues) to get it fixed! Or check [our help page](/help) for guidance on more places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还有哪些可以求助的地方。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter) to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+你更喜欢用电子邮件？[订阅 Open Home Foundation 新闻通讯](/newsletter)，将最新功能动态、社区活动以及支持 Open Home 的其他项目资讯直接送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes it is inevitable.
+我们尽力避免对现有功能进行可能意外影响你 Home Assistant 安装的更改。遗憾的是，有时这不可避免。
 
-We always make sure to document these changes to make the transition as easy as possible for you. This release has the following backward-incompatible changes:
+我们始终确保对这些变更进行文档记录，以便让你的过渡尽可能轻松。本版本包含以下向后不兼容的变更：
 
 {% details "Purpose-specific triggers and conditions" %}
 
-Several entity triggers and conditions, part of the new purpose-specific triggers and conditions, have been renamed so their keys are consistent across all domains. The old keys no longer work.
+若干实体触发器和条件（属于新的专用触发器和条件的一部分）已被重命名，使其键在所有域中保持一致。旧键不再有效。
 
-The following triggers changed:
+以下触发器已更改：
 
-- `battery.low` is now `battery.became_low`
-- `battery.not_low` is now `battery.no_longer_low`
-- `lawn_mower.docked` is now `lawn_mower.returned_to_dock`
-- `schedule.turned_off` is now `schedule.block_ended`
-- `schedule.turned_on` is now `schedule.block_started`
-- `timer.time_remaining` is now `timer.remaining_time_reached`
-- `update.update_became_available` is now `update.became_available`
-- `vacuum.docked` is now `vacuum.returned_to_dock`
+- `battery.low` 现为 `battery.became_low`
+- `battery.not_low` 现为 `battery.no_longer_low`
+- `lawn_mower.docked` 现为 `lawn_mower.returned_to_dock`
+- `schedule.turned_off` 现为 `schedule.block_ended`
+- `schedule.turned_on` 现为 `schedule.block_started`
+- `timer.time_remaining` 现为 `timer.remaining_time_reached`
+- `update.update_became_available` 现为 `update.became_available`
+- `vacuum.docked` 现为 `vacuum.returned_to_dock`
 
-The following conditions changed:
+以下条件已更改：
 
-- `climate.target_humidity` is now `climate.is_target_humidity`
-- `climate.target_temperature` is now `climate.is_target_temperature`
+- `climate.target_humidity` 现为 `climate.is_target_humidity`
+- `climate.target_temperature` 现为 `climate.is_target_temperature`
 
-If an automation or script uses one of these, it will stop working until updated. To fix it, open the affected automation or script, re-select the trigger or condition (it now appears under its new name), and save. If you edit in YAML, replace the old key with the new one from the list above.
+如果某个自动化或脚本使用了其中之一，它将停止工作，直到更新为止。要修复它，请打开受影响的自动化或脚本，重新选择触发器或条件（它现在以新名称显示），然后保存。如果你使用 YAML 编辑，请将旧键替换为上面列表中的新键。
 
 ([@frenck] - [#174463])
 
@@ -876,9 +872,9 @@ If an automation or script uses one of these, it will stop working until updated
 
 {% details "BSB-LAN" %}
 
-The BSB-LAN integration has reduced its support for the older version 1 JSON API. If your BSB-LAN device runs very old firmware that only speaks the version 1 API, update it to firmware that supports the version 2 API to keep everything working.
+BSB-LAN 集成已减少对较旧的版本 1 JSON API 的支持。如果你的 BSB-LAN 设备运行的是仅支持版本 1 API 的非常旧的固件，请将其更新为支持版本 2 API 的固件，以保持一切正常工作。
 
-A repair notification will let you know if your device is affected.
+如果你的设备受到影响，会有一条修复通知提醒你。
 
 ([@liudger] - [#172843]) ([BSB-LAN documentation])
 
@@ -890,7 +886,7 @@ A repair notification will let you know if your device is affected.
 
 {% details "iCloud" %}
 
-The `battery_level` attribute has been removed from iCloud device tracker entities. Use the dedicated battery sensor in your automations and scripts instead.
+`battery_level` 属性已从 iCloud 设备跟踪器实体中移除。请改用专用的电池传感器来用于你的自动化和脚本。
 
 ([@some-random-climber] - [#174117]) ([iCloud documentation])
 
@@ -902,9 +898,9 @@ The `battery_level` attribute has been removed from iCloud device tracker entiti
 
 {% details "Person" %}
 
-Person entities no longer report the latitude and longitude of the home zone when their location comes from a presence scanner associated with the home zone.
+当人员实体的位置来自与家庭地理位置区域关联的在线检测器时，其不再报告家庭地理位置区域的经纬度。
 
-If you have automations or scripts that check the coordinates of a person, adjust them. To check whether a person is in a specific zone, use the new `in_zones` state attribute instead.
+如果你有检查人员坐标的自动化或脚本，请进行调整。要检查某个人是否在特定地理位置区域内，请改用新的 `in_zones` 状态属性。
 
 ([@emontnemery] - [#173042]) ([Person documentation])
 
@@ -916,9 +912,9 @@ If you have automations or scripts that check the coordinates of a person, adjus
 
 {% details "Rabbit Air" %}
 
-The Rabbit Air fan preset mode values changed from title case to lowercase to match Home Assistant's state convention: `Auto` is now `auto`, `Manual` is now `manual`, and `Pollen` is now `pollen`. The user-facing labels stay the same through translations.
+Rabbit Air 风扇的预设模式值已从标题式大小写改为小写，以符合 Home Assistant 的状态约定：`Auto` 现为 `auto`，`Manual` 现为 `manual`，`Pollen` 现为 `pollen`。面向用户的标签通过翻译保持不变。
 
-Update any automations, scripts, templates, or action calls that reference the old title-case preset values.
+请更新所有引用旧标题式预设值的自动化、脚本、模板或动作调用。
 
 ([@MagikalUnicorn] - [#172931]) ([Rabbit Air documentation])
 
@@ -930,9 +926,9 @@ Update any automations, scripts, templates, or action calls that reference the o
 
 {% details "Reolink" %}
 
-Reolink Duo PoE and Duo WiFi dual-lens cameras now expose a sub-device per lens. The camera and motion/AI sensor entities that previously had a "lens 0" or "lens 1" suffix in their name are moved to the new lens sub-devices and lose that suffix. Entity IDs and custom names stay the same, so most automations keep working.
+Reolink Duo PoE 和 Duo WiFi 双镜头摄像头现在为每个镜头提供一个子设备。之前名称中带有"lens 0"或"lens 1"后缀的摄像头和运动/AI 传感器实体已移至新的镜头子设备，并去掉了该后缀。实体 ID 和自定义名称保持不变，因此大多数自动化仍可正常工作。
 
-If you target these entities through the camera device, update them to use the new lens sub-devices.
+如果你通过摄像头设备定位这些实体，请更新它们以使用新的镜头子设备。
 
 ([@Markus98] - [#173037]) ([Reolink documentation])
 
@@ -944,7 +940,7 @@ If you target these entities through the camera device, update them to use the n
 
 {% details "StarLine" %}
 
-The `battery_level` attribute has been removed from StarLine device tracker entities. Use the dedicated battery sensor in your automations and scripts instead.
+`battery_level` 属性已从 StarLine 设备跟踪器实体中移除。请改用专用的电池传感器来用于你的自动化和脚本。
 
 ([@some-random-climber] - [#174118]) ([StarLine documentation])
 
@@ -955,9 +951,9 @@ The `battery_level` attribute has been removed from StarLine device tracker enti
 
 {% details "Tesla Fleet" %}
 
-The route device tracker (`device_tracker.<vehicle>_route`) no longer reports the active route's destination name as its state. Its state is now derived from your zones like a normal device tracker (`home`, `not_home`, or a zone name), based on the route's coordinates.
+路线设备跟踪器(`device_tracker.<vehicle>_route`)不再将当前活动路线的目的地名称作为其状态报告。其状态现在像普通设备跟踪器一样根据你的地理位置区域（`home`、`not_home` 或区域名称）从路线坐标推导得出。
 
-The destination name is still available through the new destination sensor (`sensor.<vehicle>_destination`), which is disabled by default. Enable it from the entity settings if you have automations that relied on the destination name, and update any automations that matched the old route tracker state.
+目的地名称仍可通过新的目的地传感器(`sensor.<vehicle>_destination`)获取，该传感器默认处于禁用状态。如果你有依赖目的地名称的自动化，请从实体设置中启用它，并更新所有匹配旧路线跟踪器状态的自动化。
 
 ([@Bre77] - [#172513]) ([Tesla Fleet documentation])
 
@@ -969,9 +965,9 @@ The destination name is still available through the new destination sensor (`sen
 
 {% details "Teslemetry" %}
 
-The route device tracker no longer reports the active route's destination as its state or through a `location_name` attribute. Its state is now derived purely from the route's coordinates (zone-aware, like `home` or `not_home`).
+路线设备跟踪器不再将当前活动路线的目的地作为其状态或通过 `location_name` 属性报告。其状态现在完全根据路线坐标推导得出（感知地理位置区域，如 `home` 或 `not_home`）。
 
-If you relied on the destination name, enable the new **Destination** sensor (`sensor.*_destination`), which is disabled by default and reports the destination name as Tesla provides it.
+如果你依赖目的地名称，请启用新的**目的地**传感器(`sensor.*_destination`)，该传感器默认处于禁用状态，并按 Tesla 提供的内容报告目的地名称。
 
 ([@Bre77] - [#172514]) ([Teslemetry documentation])
 
@@ -982,7 +978,7 @@ If you relied on the destination name, enable the new **Destination** sensor (`s
 
 {% details "Tractive" %}
 
-The `battery_level` attribute has been removed from Tractive device tracker entities. Use the dedicated battery sensor in your automations and scripts instead.
+`battery_level` 属性已从 Tractive 设备跟踪器实体中移除。请改用专用的电池传感器来用于你的自动化和脚本。
 
 ([@bieniu] - [#172756]) ([Tractive documentation])
 
@@ -994,9 +990,9 @@ The `battery_level` attribute has been removed from Tractive device tracker enti
 
 {% details "Zeroconf" %}
 
-The legacy `requires_api_password` field has been removed from the Home Assistant zeroconf/mDNS discovery announcement (`_home-assistant._tcp`). It had been hardcoded to `true` since the `http.api_password` authentication mechanism was removed in Home Assistant 2024.7, so it no longer carried any meaning. The official companion apps already ignore it.
+旧版 `requires_api_password` 字段已从 Home Assistant 的 zeroconf/mDNS 发现公告(`_home-assistant._tcp`)中移除。自 Home Assistant 2024.7 中移除 `http.api_password` 认证机制以来，它一直被硬编码为 `true`，因此不再具有任何意义。官方伴侣应用早已忽略它。
 
-Third-party discovery clients that still read this field need to tolerate its absence.
+仍在读取此字段的第三方发现客户端需要能够容忍其缺失。
 
 ([@agners] - [#173090]) ([Zeroconf documentation]) ([API documentation])
 
@@ -1009,11 +1005,11 @@ Third-party discovery clients that still read this field need to tolerate its ab
 
 {% details "Zone" %}
 
-The state (person count) and `persons` attribute of zone entities are now calculated from the `in_zones` attribute of person entities. As a result, a person can now be counted in more than one zone at the same time. For example, a person who is `home` with `in_zones: ["home", "near_home"]` now counts toward both `zone.home` and `zone.near_home`, where previously they only counted toward `zone.home`.
+地理位置区域实体的状态（人员数量）和 `persons` 属性现在根据人员实体的 `in_zones` 属性计算。因此，一个人现在可以同时被计入多个地理位置区域。例如，一个 `home` 且 `in_zones: ["home", "near_home"]` 的人现在会同时计入 `zone.home` 和 `zone.near_home`，而之前他们只计入 `zone.home`。
 
-In addition, the state of position-aware device trackers is now the smallest zone the device is in, instead of the zone whose center it is closest to.
+此外，具备位置感知能力的设备跟踪器的状态现在是设备所在的最小地理位置区域，而不是其中心点距离最近的地理位置区域。
 
-Automations, scripts, or templates that depend on zone person counts or on device tracker zone states may need to be adjusted.
+依赖地理位置区域人员数量或设备跟踪器地理位置区域状态的自动化、脚本或模板可能需要调整。
 
 ([@emontnemery] - [#172942], [#173106]) ([Zone documentation])
 
@@ -1025,11 +1021,11 @@ Automations, scripts, or templates that depend on zone person counts or on devic
 
 {% details "Z-Wave JS" %}
 
-This release requires an updated Z-Wave JS server. You need zwave-js-server 3.9.0 or newer (schema 49):
+本版本需要更新版本的 Z-Wave JS 服务器。你需要 zwave-js-server 3.9.0 或更新版本（schema 49）：
 
-- If you use the Z-Wave JS app, update it to at least version 1.4.0.
-- If you use the Z-Wave JS UI Docker container, update it to at least version 11.19.1.
-- If you run your own zwave-js-server, update it to at least version 3.9.0.
+- 如果你使用 Z-Wave JS 附加组件，请将其更新到至少 1.4.0 版本。
+- 如果你使用 Z-Wave JS UI Docker 容器，请将其更新到至少 11.19.1 版本。
+- 如果你运行自己的 zwave-js-server，请将其更新到至少 3.9.0 版本。
 
 ([@AlCalzone] - [#173309]) ([Z-Wave JS documentation])
 
@@ -1039,15 +1035,15 @@ This release requires an updated Z-Wave JS server. You need zwave-js-server 3.9.
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and new features available for your integration: Be sure to follow our [developer blog][devblog]. The following changes are the most notable for this release:
+如果你是一名自定义集成开发者，想了解你的集成可用的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得关注的变更：
 
-- [Changes to device tracker entity models](https://developers.home-assistant.io/blog/2026/06/15/device-tracker-changes)
-- [Frontend component updates in 2026.7](https://developers.home-assistant.io/blog/2026/06/23/frontend-component-updates-2026.7)
-- [Introducing new unit enumerators](https://developers.home-assistant.io/blog/2026/06/30/new-unit-enumerators)
-- [Deprecation of the `home_assistant_start` flag of `async_initialize_triggers`](https://developers.home-assistant.io/blog/2026/06/30/async-initialize-triggers-home-assistant-start-deprecated)
+- [设备跟踪器实体模型的变更](https://developers.home-assistant.io/blog/2026/06/15/device-tracker-changes)
+- [2026.7 中的前端组件更新](https://developers.home-assistant.io/blog/2026/06/23/frontend-component-updates-2026.7)
+- [引入新的单位枚举器](https://developers.home-assistant.io/blog/2026/06/30/new-unit-enumerators)
+- [弃用 `async_initialize_triggers` 的 `home_assistant_start` 标志](https://developers.home-assistant.io/blog/2026/06/30/async-initialize-triggers-home-assistant-start-deprecated)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2026.7](/changelogs/core-2026.7).
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.7 完整更新日志](/changelogs/core-2026.7)。

@@ -9,21 +9,20 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-09-zwave-board/art.jpg
 ---
-
 <img src='/images/blog/2024-09-zwave-board/art.jpg' style='border: 0;box-shadow: none;' alt="Paulus Schoutsen is joining the Z-Wave Alliance Board">
 
-Today there has been an important announcement, I (Paulus, founder of Home Assistant) will be taking a seat on the Z-Wave Alliance Board of Directors, representing Nabu Casa. This is a significant piece of recognition for the work we have put into our support of open standards, and the importance of open source projects in keeping standards successful and thriving.
+今天有一项重要公告：我（Home Assistant 创始人 Paulus）将代表 Nabu Casa 加入 Z-Wave Alliance 董事会。这是对我们为支持开放标准所做工作的重要认可，也体现了开源项目在保持标准成功与繁荣方面的重要性。
 
-Being part of this board allows us to play a bigger role in shaping Z-Wave's future. As a [Standards Development Organization (SDO)](https://z-wavealliance.org/z-wave-alliance-formalizes-standards-development-organization-and-announces-founding-members/) the Alliance is shaped by its members, and they brought us in for our connection to our community and expertise in open source. We will be giving a voice to Home Assistant users, open source development, and Open Home Foundation values.
+加入该董事会让我们能够在塑造 Z-Wave 的未来方面发挥更大的作用。作为一个[标准开发组织（SDO）](https://z-wavealliance.org/z-wave-alliance-formalizes-standards-development-organization-and-announces-founding-members/)，联盟由其成员共同塑造，他们邀请我们加入，正是看中了我们与社区的联系以及开源方面的专业知识。我们将为 Home Assistant 用户、开源开发以及 Open Home Foundation 的价值观发声。
 
 <!--more-->
 
-A tenth of households with Home Assistant are using Z-Wave today, accounting for an estimated 1.7 million Z-Wave devices. We've seen a growing interest in Z-Wave in the Home Assistant community. This is why we have been driving forward the development of the open source [Z-Wave JS](https://github.com/zwave-js) stack, while also developing our own [Z-Wave connectivity hardware](https://www.home-assistant.io/blog/2024/05/08/zwave-is-not-dead/#range-testing-our-z-wave-stick-prototype).
+如今，使用 Home Assistant 的家庭中有十分之一在使用 Z-Wave，估计共有 170 万台 Z-Wave 设备。我们看到 Home Assistant 社区对 Z-Wave 的兴趣日益增长。这也是我们一直推动开源 [Z-Wave JS](https://github.com/zwave-js) 技术栈发展的原因，同时我们也在开发自己的 [Z-Wave 连接硬件](https://www.home-assistant.io/blog/2024/05/08/zwave-is-not-dead/#range-testing-our-z-wave-stick-prototype)。
 
-As you might be well aware, we're very keen on open standards and are continuing to put a lot of work into supporting Zigbee, Matter, Thread, and Z-Wave. These standards are important for a number of reasons that align with our [Open Home mission](https://www.openhomefoundation.org/about/).
+正如你可能非常清楚的，我们对开放标准充满热情，并持续投入大量工作来支持 Zigbee、Matter、Thread 和 Z-Wave。这些标准之所以重要，有许多原因，它们与我们的 [Open Home 使命](https://www.openhomefoundation.org/about/)相契合。
 
-These standards enable greater choice, giving our users access to decades of smart home devices to add to their homes. These standards are locally controlled and don't rely on the cloud, meaning when devices are connected through Home Assistant they provide privacy out-of-the-box. Finally, there are a lot of these devices already in use in our homes, along with second-hand devices ready for a new home. Keeping a standard alive, keeps these devices alive and using what already exists is always the most sustainable option.
+这些标准带来了更多选择，让用户能够将数十年来积累的智能家居设备添加到自己的家中。这些标准由本地控制、不依赖云端，这意味着设备通过 Home Assistant 连接后，开箱即享隐私保护。最后，我们的家中已经有大量此类设备在使用，还有许多二手设备等待新家。让标准保持活力，就能让这些设备继续发挥作用，而利用已有的东西始终是最可持续的选择。
 
-This is not the only example of our work being recognized by these standards organizations. Recently, the Thread Group selected Nabu Casa for an [Innovation Enabler Award](https://www.linkedin.com/posts/thread-group_threadgroup-internetofthings-smarthome-activity-7226619123235971072-8kHn), which is only awarded to two companies a year, and recognizes the "creative potential of [our] ideas and the use of Thread technology".
+这并不是我们的工作首次获得这些标准组织的认可。最近，Thread Group 向 Nabu Casa 颁发了[创新赋能奖（Innovation Enabler Award）](https://www.linkedin.com/posts/thread-group_threadgroup-internetofthings-smarthome-activity-7226619123235971072-8kHn)，该奖项每年仅授予两家公司，以表彰"[我们的]创意构想以及 Thread 技术应用的创造潜力"。
 
-[We believe in Z-Wave](/blog/2024/05/08/zwave-is-not-dead/) and we will continually push it to align with the Open Home, so it can bring better choice, privacy, and sustainability to the home. If you want to learn more about the Z-Wave Alliance Board, read the [appointment announcement here](https://z-wavealliance.org/news_p/home-assistant-founder-joins-z-wave-alliance-board-of-directors/).
+我们[相信 Z-Wave](/blog/2024/05/08/zwave-is-not-dead/)，并将持续推动其与 Open Home 理念保持一致，使其能够为家庭带来更好的选择、隐私和可持续性。如果你想进一步了解 Z-Wave Alliance 董事会，请阅读[此处的任命公告](https://z-wavealliance.org/news_p/home-assistant-founder-joins-z-wave-alliance-board-of-directors/)。

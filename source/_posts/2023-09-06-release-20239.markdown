@@ -12,137 +12,136 @@ categories:
   - Core
 og_image: /images/blog/2023-09/social.png
 ---
-
 <a href='/integrations/#version/2023.9'><img src='/images/blog/2023-09/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.9! 🎉
+Home Assistant Core 2023.9！🎉
 
-Frenck is enjoying a well earned holiday, so I'm taking care of the release this month.
+Frenck 正在享受一个应得的假期，所以这个月的发布由我来负责。
 
-This month, on the 17th, it has been 10 years since Home Assistant started. We'll be preparing a special event on the [Home Assistant YouTube channel](https://www.youtube.com/channel/UCbX3YkedQunLt7EQAdVxh7w) to celebrate, reflect and look ahead. We will have some cool announcements too! We hope you can join us on the 17th @ 12:00 PDT / 21:00 CET!
+这个月的 17 号，是 Home Assistant 诞生 10 周年。我们将在 [Home Assistant YouTube 频道](https://www.youtube.com/channel/UCbX3YkedQunLt7EQAdVxh7w)上准备一场特别活动，一起庆祝、回顾并展望未来。我们还会带来一些很酷的公告！希望你能加入我们，时间：17 号 @ 12:00 PDT / 21:00 CET！
 
-This release is pretty packed! With some very nice updates to the UI with new entity dialogs for climate entities, and lots of tile card features. Template sensors can be created from the UI now, and for the more advanced template sensors, the ability to get data from services!
-A new service to get the weather forecast, and better options to display different forecasts.
+这个版本内容非常丰富！UI 有一些非常棒的更新，包括全新的气候实体对话框，以及大量卡片功能。模板传感器现在可以通过 UI 创建，而且对于更高级的模板传感器，还支持从服务获取数据！
+新增了一个获取天气预报的服务，并提供了更好的选项来显示不同的预报。
 
-And something you will probably not see when you are already using Home Assistant: the onboarding flow is completely redesigned!
+还有一些你可能已经察觉不到的变化（如果你已经在使用 Home Assistant）：引导流程被完全重新设计了！
 
-I absolutely love it!
+我非常喜欢它！
 
-Enjoy the release!
+祝您使用愉快！
 
 Bram
 
 <!--more-->
 
-- [New climate, humidifier, and water heater entity dialogs](#new-climate-humidifier-and-water-heater-entity-dialogs)
-- [Lots of new tile features](#lots-of-new-tile-features)
-- [Lawn mower](#lawn-mower)
-- [Group previews](#group-previews)
-- [Template sensors from the UI](#template-sensors-from-the-ui)
-- [Actions for trigger template entities](#actions-for-trigger-template-entities)
-- [Weather forecast service](#weather-forecast-service)
-- [Onboarding](#onboarding)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Release 2023.9.1 - September 8](#release-202391---september-8)
-- [Release 2023.9.2 - September 12](#release-202392---september-12)
-- [Release 2023.9.3 - September 24](#release-202393---september-24)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [全新的气候、加湿器和热水器实体对话框](#new-climate-humidifier-and-water-heater-entity-dialogs)
+- [大量新的卡片功能](#lots-of-new-tile-features)
+- [割草机](#lawn-mower)
+- [分组预览](#group-previews)
+- [从 UI 创建模板传感器](#template-sensors-from-the-ui)
+- [触发器模板实体的动作](#actions-for-trigger-template-entities)
+- [天气预报服务](#weather-forecast-service)
+- [引导流程](#onboarding)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [2023.9.1 版本 - 9 月 8 日](#release-202391---september-8)
+- [2023.9.2 版本 - 9 月 12 日](#release-202392---september-12)
+- [2023.9.3 版本 - 9 月 24 日](#release-202393---september-24)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=JSNRrWk9IHs)
-6 September 2023, at 12:00 PDT / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=JSNRrWk9IHs)
+2023 年 9 月 6 日，12:00 PDT / 21:00 CEST！
 
 <lite-youtube videoid="JSNRrWk9IHs" videotitle="Home Assistant 2023.9 Release Party"></lite-youtube>
 
-## New climate, humidifier, and water heater entity dialogs
+## 全新的气候、加湿器和热水器实体对话框
 
-The entity dialogs for climate, humidifier, and water heater entities got an update, and if you ask me, it looks absolutely stunning!
-It now has a newly designed circular slider showing the current and target temperatures and allows you to easily swipe to the desired target temperature.
-There are also dedicated buttons to change the target, so it is easy to use if you are not using a touchscreen.
-It will glow in the middle to show its current action, for example when it is heating or cooling.
+气候、加湿器和热水器实体的实体对话框得到了更新，在我看来，它看起来非常惊艳！
+它现在有一个全新设计的圆形滑块，显示当前温度和目标温度，并允许你轻松滑动到所需的目标温度。
+还有专门的按钮来更改目标温度，所以即使你不使用触摸屏也很容易操作。
+它会通过中间的发光来显示当前的动作，例如正在加热或制冷时。
 <p class='img'>
 <img src='/images/blog/2023-09/climate-card.png'>
-Screenshot of the more info dialog of a climate entity.
+气候实体更多信息对话框的截图。
 </p>
 
-## Lots of new tile features
+## 大量新的卡片功能
 
-The tile card gets many new features this release.
+卡片功能在此版本中获得了许多新特性。
 
-The features of a tile card are a great way to bring more functionalities directly into your dashboard, without needing to open the more info dialog.
+卡片的功能是将更多功能直接带入仪表盘的好方法，无需打开更多信息对话框。
 
-- HVAC mode
-- Water heater mode
-- Temperature control
-- Cover position
-- Cover tilt
-- Lawn mower commands
-- Color temperature
+- HVAC 模式
+- 热水器模式
+- 温度控制
+- 卷帘位置
+- 卷帘倾斜角度
+- 割草机命令
+- 色温
 
 <p class='img'>
 <img src='/images/blog/2023-09/tile-features.png'>
-Screenshot of tile cards with the new features.
+带有新功能的卡片截图。
 </p>
 
-## Lawn mower
+## 割草机
 
-A new entity type was added this release: the lawn mower!
+此版本新增了一种实体类型：割草机！
 
-You can now integrate your lawn mower into Home Assistant!
-Never worry about the lawn mower when it starts raining, you can now automate the lawn mower to stop and go back when it rains.
-For now, just MQTT is supported, but keep an eye out for other integrations!
+你现在可以将你的割草机集成到 Home Assistant 中！
+下雨时再也不用担心割草机了，你现在可以自动化割草机在下雨时停止并返回。
+目前仅支持 MQTT，但请留意其他集成！
 
 <p class='img'>
 <img src='/images/blog/2023-09/lawn-mower.png'>
-Screenshot of the more info dialog of a lawn mower entity.
+割草机实体更多信息对话框的截图。
 </p>
 
 
-## Group previews
+## 分组预览
 
-When setting up a helper, sometimes it can be useful to see how the entity that you are creating looks while you are setting it up. That's why we added a preview when you create or change a group helper.
+在设置辅助元素时，有时在设置过程中查看你正在创建的实体的外观会很有用。这就是为什么我们在创建或更改分组辅助元素时添加了预览功能。
 
-It will show exactly what the entity will look like with the current settings.
+它会准确显示在当前设置下实体将呈现的样子。
 
-And talking about groups, we also got a new group, the `event` group!
+说到分组，我们还新增了一种分组，即 `event` 分组！
 
 <p class='img'>
 <img src='/images/blog/2023-09/group-preview.png'>
-Screenshot of creating a sensor group.
+创建传感器分组的截图。
 </p>
 
 
-## Template sensors from the UI
+## 从 UI 创建模板传感器
 
-We also added preview support to another helper that finally made its way into the UI, the template sensor.
+我们还为另一个辅助元素添加了预览支持，它终于进入了 UI，那就是模板传感器。
 
-From the UI you can use a template to set the state of the sensor.
-You can pick a unit of measurement, set the device class, and select a state class.
-Both sensors and binary sensors are supported.
+通过 UI，你可以使用模板来设置传感器的状态。
+你可以选择计量单位、设置设备类别，并选择状态类别。
+普通传感器和二进制传感器都受支持。
 
-This will make most of the use cases for template sensors available through the UI and one less need for YAML!
+这将使模板传感器的大多数用例都可以通过 UI 完成，减少了对 YAML 的依赖！
 
-Other more advanced fields, like attributes, are unavailable from the UI. You will still have to set those up in YAML.
+其他更高级的字段（如属性）无法通过 UI 设置。你仍然需要在 YAML 中进行配置。
 
-With the preview, you see a live update of the sensor value while writing the template.
+借助预览功能，你可以在编写模板时实时看到传感器值的更新。
 
 <p class='img'>
 <img src='/images/blog/2023-09/template-sensor.png'>
-Screenshot of creating a template sensor.
+创建模板传感器的截图。
 </p>
 
 
-## Actions for trigger template entities
+## 触发器模板实体的动作
 
-Trigger template entities can now have an action block that is executed after the trigger but before the entities are rendered.
+触发器模板实体现在可以拥有一个动作块，该块在触发器之后、实体渲染之前执行。
 
-This will allow users to fetch things like calendar events and weather forecasts using services with responses and use them in their template entities. You can even use OpenAI to set the value of your entities now!
+这将允许用户使用带响应的服务获取日历事件和天气预报等内容，并在其模板实体中使用它们。你甚至可以使用 OpenAI 来设置实体的值！
 
-All variables from the action block will be available in the template.
+动作块中的所有变量都将在模板中可用。
 
-An example that checks at midnight if you have something on your calendar tomorrow and sets a binary sensor:
+一个示例：在午夜检查你明天的日历上是否有安排，并设置一个二进制传感器：
 
 {% raw %}
 
@@ -168,36 +167,36 @@ template:
 {% endraw %}
 
 
-## Weather forecast service
+## 天气预报服务
 
-We added a new service for weather entities, `weather.get_forecast`, that responds with the weather forecast.
+我们为天气实体添加了一个新服务 `weather.get_forecast`，它会返回天气预报。
 
-Previously you would have to look at the `forecast` attribute of a weather entity to get the forecast, now this can be done by calling a new service, `weather.get_forecast`, that will respond with the forecast.
-You can also specify what type of forecast you want. Do you want to see the forecast by day or do you want to know it for every hour? This means you no longer need separate entities for every forecast type, but it can all be done in 1 entity.
+以前你必须查看天气实体的 `forecast` 属性才能获取预报，现在可以通过调用新服务 `weather.get_forecast` 来获取，它会返回预报数据。
+你还可以指定想要的预报类型。你想查看按天的预报，还是想知道每小时的预报？这意味着你不再需要为每种预报类型使用单独的实体，一切都可以在 1 个实体中完成。
 
-All weather integrations are updated to support this new service.
+所有天气集成都已更新以支持这个新服务。
 
 <p class='img'>
 <img src='/images/blog/2023-09/get-forecast-service.png'>
-Screenshot of service developer tools showing the weather forecast service.
+服务开发者工具中显示天气预报服务的截图。
 </p>
 
-If an entity supports multiple forecasts, you can choose which forecast you want to see in the more info dialog.
-In the weather card in your dashboard, you can also now pick what kind of weather forecast you want to show in that card.
+如果实体支持多种预报，你可以在更多信息对话框中选择想查看的预报。
+在仪表盘的天气卡片中，你现在也可以选择在该卡片中显示哪种天气预报。
 
 <p class='img'>
 <img src='/images/blog/2023-09/weather-more-info.png'>
-Screenshot of the weather more info dialog.
+天气更多信息对话框的截图。
 </p>
 
-With this change, the `forecast` attribute of the weather entity is deprecated, and will be removed in Home Assistant Core 2024.3.
+随着这一变更，天气实体的 `forecast` 属性已被弃用，并将在 Home Assistant Core 2024.3 中移除。
 
-This will make it possible to have on-demand forecasts, that update when you want them to, instead of them being updated all the time.
-It will also make the system faster; all state data gets sent to your browser or mobile app every time it is opened so the frontend has the latest states of your entities. The forecast attribute makes the state of weather entities very big, causing everything to be loaded slower.
+这将使按需获取预报成为可能，即在你需要时更新，而不是一直更新。
+这也会让系统更快；每次打开浏览器或移动应用时，所有状态数据都会发送到你的浏览器或移动应用，以便前端获取实体的最新状态。预报属性会使天气实体的状态非常庞大，导致所有内容加载变慢。
 
-While the way to access this data has changed and may impact your automations, you will not experience any loss in functionality. Even with this change, rest assured that the forecast cards in your dashboard will still work, they will now just use the service to retrieve the forecast data asynchronously instead of reading it from the state attribute. The end result is that your dashboards will load faster, and the frontend will be leaner.
+虽然访问这些数据的方式发生了变化，可能会影响你的自动化，但你不会体验到任何功能损失。即使有这一变更，请放心，仪表盘中的预报卡片仍然可以正常工作，它们现在只是使用服务异步获取预报数据，而不是从状态属性中读取。最终结果是你的仪表盘加载更快，前端更加精简。
 
-You can use the newly added `action` part of a template entity to fetch the forecast and use it in your template:
+你可以使用模板实体新增的 `action` 部分来获取预报，并在模板中使用它：
 
 {% raw %}
 
@@ -220,41 +219,35 @@ template:
 
 {% endraw %}
 
-## Onboarding
+## 引导流程
 
-While it is certain that Home Assistant is a great tool once you understand how it works, one part that was often overlooked is its associated learning curve.
-We are now actively working to flatten that curve so that you can get more from your home faster and simpler.
-This release shows the first result of that effort, a new onboarding flow.
+虽然可以肯定的是，一旦你了解了 Home Assistant 的工作原理，它就是一个很棒的工具，但经常被忽视的一点是它的学习曲线。
+我们现在正在积极努力降低这条曲线，让你能够更快、更简单地从你的家中获得更多价值。
+这个版本展示了这项努力的首个成果：全新的引导流程。
 
-Something you probably have not seen for a while, but we gave our onboarding a fresh new look! It is shortened to get users in Home Assistant as fast as possible, so they can enjoy tinkering with their home faster!
+有些东西你可能已经有一段时间没见过了——我们为引导流程赋予了全新的外观！它被缩短了，以便让用户尽快进入 Home Assistant，从而更快地享受折腾自己家居的乐趣！
 
 <p class='img'>
 <img src='/images/blog/2023-09/onboarding.png'>
-Screenshot of the onboarding screen.
+引导界面的截图。
 </p>
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+此版本还有更多改进；以下是此版本中其他一些值得关注的变更：
 
-- [Enphase Envoy] has gotten a lot of love this release, ensure it works
-  perfectly with the latest firmware available. Thanks [@bdraco] and [@cgarwood]!
-- The [Shelly] integration now supports the Shelly Gas Valve addon. Thanks [@bieniu]!
-- [@starkillerOG] added zoom buttons and AI detection delay time controls to
-  the [Reolink] integration. Nice!
-- You can now set separate damping factors for morning and evening in the
-  [Forecast Solar] integration. Thanks [@joostlek]!
-- [@Kane610] added a restart device button to the [UniFi] integration. Thanks!
-- The [Tomorrow.io] integration now reports humidity and dew point in its weather
-  forecasts. Thanks [@lymanepp]!
-- Support for soil moisture sensors was added to the [Gardena] integration.
-  Thanks [@elupus]!
-- [@timmo001] added a power service to the [System Bridge] integration. Thanks!
-- If you change your password, you will be asked if you want to logout everywhere.
-- The file and image upload elements have been revamped.
-- You can now sort the options of an input select entity. Thanks [@karwosts]!
-- Local Bluetooth has been optimized and is now faster, thanks [@bdraco]!
+- [Enphase Envoy] 在此版本中得到了大量改进，确保它与最新的可用固件完美配合。感谢 [@bdraco] 和 [@cgarwood]！
+- [Shelly] 集成现在支持 Shelly 燃气阀附加组件。感谢 [@bieniu]！
+- [@starkillerOG] 为 [Reolink] 集成添加了变焦按钮和 AI 检测延迟时间控制。不错！
+- 你现在可以在 [Forecast Solar] 集成中为早晨和傍晚设置不同的阻尼系数。感谢 [@joostlek]！
+- [@Kane610] 为 [UniFi] 集成添加了重启设备按钮。谢谢！
+- [Tomorrow.io] 集成现在在其天气预报中报告湿度和露点。感谢 [@lymanepp]！
+- [Gardena] 集成添加了对土壤湿度传感器的支持。感谢 [@elupus]！
+- [@timmo001] 为 [System Bridge] 集成添加了电源服务。谢谢！
+- 如果你更改密码，系统会询问你是否要在所有地方退出登录。
+- 文件和图片上传元素已被重新设计。
+- 你现在可以对输入选择实体的选项进行排序。感谢 [@karwosts]！
+- 本地蓝牙已得到优化，现在速度更快，感谢 [@bdraco]！
 
 [@karwosts]: https://github.com/karwosts
 [@bdraco]: https://github.com/bdraco
@@ -275,27 +268,27 @@ noteworthy changes this release:
 [Tomorrow.io]: /integrations/tomorrowio
 [Unifi]: /integrations/unifi
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- **[Comelit SimpleHome]**, added by [@chemelli74]<br />
-  Control your Comelit home automation devices.
-- **[Lawn mower]**, added by [@mikey0000]<br />
-  A new entity type, that allows integrations to provide lawn mower entities.
-- **[Schlage]**, added by [@dknowles2]<br />
-  Use your Schlage WiFi smart locks with Home Assistant.
-- **[Trafikverket Camera]**, added by [@gjohansson-ST]<br />
-  Adds Swedish traffic camera feeds from Trafikverket.
-- **[Vodafone Station]**, added by [@chemelli74]<br />
-  Provides device tracker support for Vodafone Station router.
-- **[Yardian]**, added by [@h3l1o5]<br />
-  Support for your Yardan Smart Sprinkler Controller.
+- **[Comelit SimpleHome]**，由 [@chemelli74] 添加<br />
+  控制你的 Comelit 家居自动化设备。
+- **[Lawn mower]**，由 [@mikey0000] 添加<br />
+  一种新的实体类型，允许集成提供割草机实体。
+- **[Schlage]**，由 [@dknowles2] 添加<br />
+  在 Home Assistant 中使用你的 Schlage WiFi 智能门锁。
+- **[Trafikverket Camera]**，由 [@gjohansson-ST] 添加<br />
+  添加来自 Trafikverket 的瑞典交通摄像头画面。
+- **[Vodafone Station]**，由 [@chemelli74] 添加<br />
+  为 Vodafone Station 路由器提供设备追踪支持。
+- **[Yardian]**，由 [@h3l1o5] 添加<br />
+  支持你的 Yardian 智能喷灌控制器。
 
-This release also has a new virtual integration. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These are new:
+此版本还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下是新增的：
 
-- **[Consolidated Edison (ConEd)]** provided by [Opower]
-- **[Orange and Rockland Utilities (ORU) Opower]** provided by [Opower]
+- **[Consolidated Edison (ConEd)]**，由 [Opower] 提供
+- **[Orange and Rockland Utilities (ORU) Opower]**，由 [Opower] 提供
 
 
 [@chemelli74]: https://github.com/chemelli74
@@ -313,42 +306,41 @@ This release also has a new virtual integration. Virtual integrations are stubs 
 [Consolidated Edison (ConEd)]: /integrations/coned
 [Orange and Rockland Utilities (ORU) Opower]: /integrations/oru_opower
 
-## Release 2023.9.1 - September 8
-
-- Fix the Hydrawise status sensor ([@dknowles2] - [#99271])
-- Fix tradfri asyncio.wait ([@cdce8p] - [#99730])
-- Handle alexa invalid climate temp adjustment ([@jbouwh] - [#99740])
-- Revert "Bump pyoverkiz to 1.10.1 (#97916)" ([@joostlek] - [#99742])
-- Fix Freebox disk free space sensor ([@Quentame] - [#99757])
-- Fix Freebox Home battery sensor ([@Quentame] - [#99756])
-- Bump sense_energy to 0.12.1 ([@bdraco] - [#99763])
-- Add support for more busy codes for Epson ([@pszafer] - [#99771])
-- Bump `aiorecollect` to 2023.09.0 ([@bachya] - [#99780])
-- Bump pyenphase to 1.9.3 ([@bdraco] - [#99787])
-- Bump pylutron-caseta to v0.18.2 ([@swamplynx] - [#99789])
-- Fix missing dew point and humidity in tomorrowio forecasts ([@lymanepp] - [#99793])
-- Always set severity level flag on render_template error events ([@emontnemery] - [#99804])
-- Improve error handling in /api/states POST ([@emontnemery] - [#99810])
-- Use correct config entry id in Livisi ([@joostlek] - [#99812])
-- Fix missing name and identifiers for ELKM1 connected devices ([@bdraco] - [#99828])
-- Bump aiovodafone to 0.1.0 ([@chemelli74] - [#99851])
-- Bump dbus-fast to 1.95.0 ([@bdraco] - [#99749])
-- Bump dbus-fast to 1.95.2 ([@bdraco] - [#99852])
-- Bump ZHA dependencies ([@puddly] - [#99855])
-- Fix NOAA tides warnings ([@jbouwh] - [#99856])
-- Upgrade bluetooth deps to fix timeout behavior on py3.11 ([@bdraco] - [#99879])
-- Update frontend to 20230908.0 ([@bramkragten] - [#99939])
-- Bump pymodbus v3.5.0 ([@janiversen] - [#99343])
-- Bump pymodbus v.3.5.1 ([@janiversen] - [#99940])
-- Bump pyenphase to v1.11.0 ([@joostlek] - [#99941])
-- Fix key error MQTT binary_sensor when no name is set ([@jbouwh] - [#99943])
-- Bump zeroconf to 0.93.1 ([@bdraco] - [#99516])
-- Bump zeroconf to 0.96.0 ([@bdraco] - [#99549])
-- Bump zeroconf to 0.97.0 ([@bdraco] - [#99554])
-- Bump zeroconf to 0.98.0 ([@bdraco] - [#99748])
-- Make WS command render_template not give up if initial render raises ([@emontnemery] - [#99808])
-- Bump hatasmota to 0.7.1 ([@emontnemery] - [#99818])
-- Bump millheater to 0.11.2 ([@Danielhiversen] - [#99683])
+## 2023.9.1 版本 - 9 月 8 日
+- 修复 Hydrawise 状态传感器（[@dknowles2] - [#99271]）
+- 修复 tradfri asyncio.wait（[@cdce8p] - [#99730]）
+- 处理 alexa 无效的气候温度调节（[@jbouwh] - [#99740]）
+- 回退"Bump pyoverkiz to 1.10.1 (#97916)"（[@joostlek] - [#99742]）
+- 修复 Freebox 磁盘剩余空间传感器（[@Quentame] - [#99757]）
+- 修复 Freebox Home 电池传感器（[@Quentame] - [#99756]）
+- 将 sense_energy 升级到 0.12.1（[@bdraco] - [#99763]）
+- 为 Epson 添加对更多忙碌代码的支持（[@pszafer] - [#99771]）
+- 将 `aiorecollect` 升级到 2023.09.0（[@bachya] - [#99780]）
+- 将 pyenphase 升级到 1.9.3（[@bdraco] - [#99787]）
+- 将 pylutron-caseta 升级到 v0.18.2（[@swamplynx] - [#99789]）
+- 修复 tomorrowio 预报中缺失的露点和湿度（[@lymanepp] - [#99793]）
+- 在 render_template 错误事件上始终设置严重级别标志（[@emontnemery] - [#99804]）
+- 改进 /api/states POST 中的错误处理（[@emontnemery] - [#99810]）
+- 在 Livisi 中使用正确的配置条目 ID（[@joostlek] - [#99812]）
+- 修复 ELKM1 已连接设备缺失的名称和标识符（[@bdraco] - [#99828]）
+- 将 aiovodafone 升级到 0.1.0（[@chemelli74] - [#99851]）
+- 将 dbus-fast 升级到 1.95.0（[@bdraco] - [#99749]）
+- 将 dbus-fast 升级到 1.95.2（[@bdraco] - [#99852]）
+- 升级 ZHA 依赖（[@puddly] - [#99855]）
+- 修复 NOAA 潮汐警告（[@jbouwh] - [#99856]）
+- 升级蓝牙依赖以修复 py3.11 上的超时行为（[@bdraco] - [#99879]）
+- 将前端更新到 20230908.0（[@bramkragten] - [#99939]）
+- 将 pymodbus 升级到 v3.5.0（[@janiversen] - [#99343]）
+- 将 pymodbus 升级到 v.3.5.1（[@janiversen] - [#99940]）
+- 将 pyenphase 升级到 v1.11.0（[@joostlek] - [#99941]）
+- 修复 MQTT binary_sensor 未设置名称时的键错误（[@jbouwh] - [#99943]）
+- 将 zeroconf 升级到 0.93.1（[@bdraco] - [#99516]）
+- 将 zeroconf 升级到 0.96.0（[@bdraco] - [#99549]）
+- 将 zeroconf 升级到 0.97.0（[@bdraco] - [#99554]）
+- 将 zeroconf 升级到 0.98.0（[@bdraco] - [#99748]）
+- 使 WS 命令 render_template 在初始渲染抛出异常时不放弃（[@emontnemery] - [#99808]）
+- 将 hatasmota 升级到 0.7.1（[@emontnemery] - [#99818]）
+- 将 millheater 升级到 0.11.2（[@Danielhiversen] - [#99683]）
 
 [#99271]: https://github.com/home-assistant/core/pull/99271
 [#99343]: https://github.com/home-assistant/core/pull/99343
@@ -402,41 +394,41 @@ This release also has a new virtual integration. Virtual integrations are stubs 
 [@puddly]: https://github.com/puddly
 [@swamplynx]: https://github.com/swamplynx
 
-## Release 2023.9.2 - September 12
+## 2023.9.2 版本 - 9 月 12 日
 
-- Remove modbus pragma no cover and solve nan ([@janiversen] - [#99221])
-- Bugfix: Electric Kiwi reduce interval so oauth doesn't expire ([@mikey0000] - [#99489])
-- Read modbus data before scan_interval ([@janiversen] - [#99243])
-- Make modbus retry fast on read errors ([@janiversen] - [#99576])
-- Fix Soma cover tilt ([@ratsept] - [#99717])
-- Cache device trigger info during ZHA startup ([@puddly] - [#99764])
-- Airthings BLE unique id migration ([@LaStrada] - [#99832])
-- Update RestrictedPython to 6.2 ([@cdce8p] - [#99955])
-- Bump bleak to 0.21.1 ([@bdraco] - [#99960])
-- Bump python-roborock to 33.2 ([@Lash-L] - [#99962])
-- Handle disconnects in zwave_js repair flow ([@raman325] - [#99964])
-- Bump plugwise to v0.32.2 ([@bouwew] - [#99973])
-- Bump bluetooth-auto-recovery to 1.2.3 ([@bdraco] - [#99979])
-- Avoid probing ipp printers for unique_id when it is available via mdns ([@bdraco] - [#99982])
-- Bump pymodbus to v3.5.2 ([@janiversen] - [#99988])
-- Bump pywaze to 0.4.0 ([@eifinger] - [#99995])
-- Bump systembridgeconnector to 3.8.2 ([@timmo001] - [#100051])
-- Bump aiovodafone to 0.2.0 ([@chemelli74] - [#100062])
-- Remove Comelit alarm data retrieval ([@chemelli74] - [#100067])
-- Fix addon slug validation ([@mdegat01] - [#100070])
-- Remove duplicated word in enphase description text ([@greiginsydney] - [#100098])
-- Fix TriggerEntity.async_added_to_hass ([@emontnemery] - [#100119])
-- Bump hatasmota to 0.7.2 ([@emontnemery] - [#100129])
-- Update frontend to 20230911.0 ([@bramkragten] - [#100139])
-- Fix devices not always reporting IP - bump aiounifi to v62 ([@Kane610] - [#100149])
-- Fix AVM Fritz!Tools update entity ([@mib1185] - [#100151])
-- Bump ZHA dependencies ([@puddly] - [#100156])
-- Bump zwave-js-server-python to 0.51.2 ([@raman325] - [#100159])
-- Adjust tasmota sensor device class and icon mapping ([@emontnemery] - [#100168])
-- Bump hatasmota to 0.7.3 ([@emontnemery] - [#100169])
-- Bump Ultraheat to version 0.5.7 ([@vpathuis] - [#100172])
-- Fix entity name attribute on mqtt entity is not removed on update ([@jbouwh] - [#100187])
-- Bump hass-nabucasa from 0.70.0 to 0.71.0 ([@ludeeus] - [#100193])
+- 移除 modbus pragma no cover 并解决 nan 问题（[@janiversen] - [#99221]）
+- Bugfix：Electric Kiwi 缩短间隔以避免 oauth 过期（[@mikey0000] - [#99489]）
+- 在 scan_interval 之前读取 modbus 数据（[@janiversen] - [#99243]）
+- 使 modbus 在读取错误时快速重试（[@janiversen] - [#99576]）
+- 修复 Soma 卷帘倾斜角度（[@ratsept] - [#99717]）
+- 在 ZHA 启动期间缓存设备触发器信息（[@puddly] - [#99764]）
+- Airthings BLE 唯一 ID 迁移（[@LaStrada] - [#99832]）
+- 将 RestrictedPython 更新到 6.2（[@cdce8p] - [#99955]）
+- 将 bleak 升级到 0.21.1（[@bdraco] - [#99960]）
+- 将 python-roborock 升级到 33.2（[@Lash-L] - [#99962]）
+- 在 zwave_js 修复流程中处理断开连接（[@raman325] - [#99964]）
+- 将 plugwise 升级到 v0.32.2（[@bouwew] - [#99973]）
+- 将 bluetooth-auto-recovery 升级到 1.2.3（[@bdraco] - [#99979]）
+- 当 ipp 打印机的 unique_id 可通过 mdns 获取时避免探测（[@bdraco] - [#99982]）
+- 将 pymodbus 升级到 v3.5.2（[@janiversen] - [#99988]）
+- 将 pywaze 升级到 0.4.0（[@eifinger] - [#99995]）
+- 将 systembridgeconnector 升级到 3.8.2（[@timmo001] - [#100051]）
+- 将 aiovodafone 升级到 0.2.0（[@chemelli74] - [#100062]）
+- 移除 Comelit 报警数据获取（[@chemelli74] - [#100067]）
+- 修复附加组件 slug 验证（[@mdegat01] - [#100070]）
+- 移除 enphase 描述文本中重复的单词（[@greiginsydney] - [#100098]）
+- 修复 TriggerEntity.async_added_to_hass（[@emontnemery] - [#100119]）
+- 将 hatasmota 升级到 0.7.2（[@emontnemery] - [#100129]）
+- 将前端更新到 20230911.0（[@bramkragten] - [#100139]）
+- 修复设备不总是报告 IP - 将 aiounifi 升级到 v62（[@Kane610] - [#100149]）
+- 修复 AVM Fritz!Tools 更新实体（[@mib1185] - [#100151]）
+- 升级 ZHA 依赖（[@puddly] - [#100156]）
+- 将 zwave-js-server-python 升级到 0.51.2（[@raman325] - [#100159]）
+- 调整 tasmota 传感器设备类别和图标映射（[@emontnemery] - [#100168]）
+- 将 hatasmota 升级到 0.7.3（[@emontnemery] - [#100169]）
+- 将 Ultraheat 升级到 0.5.7 版本（[@vpathuis] - [#100172]）
+- 修复 MQTT 实体上的实体名称属性在更新时未被移除（[@jbouwh] - [#100187]）
+- 将 hass-nabucasa 从 0.70.0 升级到 0.71.0（[@ludeeus] - [#100193]）
 
 [#100051]: https://github.com/home-assistant/core/pull/100051
 [#100062]: https://github.com/home-assistant/core/pull/100062
@@ -497,54 +489,53 @@ This release also has a new virtual integration. Virtual integrations are stubs 
 [@timmo001]: https://github.com/timmo001
 [@vpathuis]: https://github.com/vpathuis
 
-## Release 2023.9.3 - September 24
-
-- Always update unit of measurement of the utility_meter on state change ([@dgomes] - [#99102])
-- Netgear catch no info error ([@starkillerOG] - [#100212])
-- Bump python-roborock to 0.34.0 ([@Lash-L] - [#100236])
-- Bump pynetgear to 0.10.10 ([@starkillerOG] - [#100242])
-- Fix incorrect off peak translation key for Roborock ([@Lash-L] - [#100246])
-- Bump pyenphase to 1.11.2 ([@cgarwood] - [#100249])
-- Bump pyenphase to 1.11.3 ([@cgarwood] - [#100255])
-- Bump sensirion-ble to 0.1.1 ([@akx] - [#100271])
-- Future proof assist_pipeline.Pipeline ([@emontnemery] - [#100277])
-- Bump pyenphase to 1.11.4 ([@cgarwood] - [#100288])
-- Bump yalexs-ble to 2.3.0 ([@bdraco] - [#100007])
-- Bump yalexs to 1.9.0 ([@bdraco] - [#100305])
-- Update Mill library to 0.11.5, handle rate limiting ([@Danielhiversen] - [#100315])
-- Remove _next_refresh variable in update coordinator ([@elupus] - [#100323])
-- Fix timeout issue in devolo_home_network ([@Shutgun] - [#100350])
-- Fix Airthings ble migration ([@LaStrada] - [#100362])
-- Try Reolink ONVIF long polling if ONVIF push not supported ([@starkillerOG] - [#100375])
-- Bump reolink-aio to 0.7.10 ([@starkillerOG] - [#100376])
-- Add missing timer service translation ([@steffenrapp] - [#100388])
-- Fix current condition in IPMA ([@dgomes] - [#100412])
-- Bump yolink-api to 0.3.1 ([@matrixd2] - [#100426])
-- Fix timer reload description ([@edenhaus] - [#100433])
-- bump pywaze to 0.5.0 ([@eifinger] - [#100456])
-- Fix error is measurement is not sent by AirNow ([@asymworks] - [#100477])
-- Only get meteo france alert coordinator if it exists ([@joostlek] - [#100493])
-- Fix broken reconnect capability of fritzbox_callmonitor ([@frimtec] - [#100526])
-- Fix xiaomi_miio button platform regression ([@rytilahti] - [#100527])
-- Fix Roborock send command service calling not being enum ([@Lash-L] - [#100574])
-- Adjust hassfest.manifest based on config.action ([@raman325] - [#100577])
-- Fix ecobee aux_heat_off always returns to HEAT ([@robinlee09201] - [#100630])
-- Bump python-roborock to 0.34.1 ([@Lash-L] - [#100652])
-- Bump zwave-js-server-python to 0.51.3 ([@raman325] - [#100665])
-- Fix mqtt light rgbww update without state topic ([@jbouwh] - [#100707])
-- Bump aiocomelit to 0.0.8 ([@chemelli74] - [#100714])
-- Fix handling of unit system change in sensor ([@emontnemery] - [#100715])
-- Bump ZHA dependencies ([@puddly] - [#100732])
-- Bump intents to 2023.9.22 ([@synesthesiam] - [#100737])
-- Fix weather template forecast attributes ([@gjohansson-ST] - [#100748])
-- Fix rainbird unique id ([@allenporter] - [#99704])
-- Bump ring-doorbell to 0.7.3 ([@sdb9696] - [#100688])
-- Update home-assistant/wheels to 2023.09.1 ([@frenck] - [#100758])
-- Bump pyschlage to 2023.9.0 ([@dknowles2] - [#99624])
-- Bump pyschlage to 2023.9.1 ([@dknowles2] - [#100760])
-- Add strong to fan mode for Sensibo ([@gjohansson-ST] - [#100773])
-- Update home-assistant/builder to 2023.09.0 ([@frenck] - [#100797])
-- Fix Comelit device info ([@chemelli74] - [#100587])
+## 2023.9.3 版本 - 9 月 24 日
+- 始终在状态变化时更新 utility_meter 的计量单位（[@dgomes] - [#99102]）
+- Netgear 捕获无信息错误（[@starkillerOG] - [#100212]）
+- 将 python-roborock 升级到 0.34.0（[@Lash-L] - [#100236]）
+- 将 pynetgear 升级到 0.10.10（[@starkillerOG] - [#100242]）
+- 修复 Roborock 错误的 off peak 翻译键（[@Lash-L] - [#100246]）
+- 将 pyenphase 升级到 1.11.2（[@cgarwood] - [#100249]）
+- 将 pyenphase 升级到 1.11.3（[@cgarwood] - [#100255]）
+- 将 sensirion-ble 升级到 0.1.1（[@akx] - [#100271]）
+- 为 assist_pipeline.Pipeline 做前瞻性兼容（[@emontnemery] - [#100277]）
+- 将 pyenphase 升级到 1.11.4（[@cgarwood] - [#100288]）
+- 将 yalexs-ble 升级到 2.3.0（[@bdraco] - [#100007]）
+- 将 yalexs 升级到 1.9.0（[@bdraco] - [#100305]）
+- 将 Mill 库更新到 0.11.5，处理速率限制（[@Danielhiversen] - [#100315]）
+- 移除更新协调器中的 _next_refresh 变量（[@elupus] - [#100323]）
+- 修复 devolo_home_network 中的超时问题（[@Shutgun] - [#100350]）
+- 修复 Airthings ble 迁移（[@LaStrada] - [#100362]）
+- 在不支持 ONVIF 推送时尝试 Reolink ONVIF 长轮询（[@starkillerOG] - [#100375]）
+- 将 reolink-aio 升级到 0.7.10（[@starkillerOG] - [#100376]）
+- 添加缺失的定时器服务翻译（[@steffenrapp] - [#100388]）
+- 修复 IPMA 中的当前天气状况（[@dgomes] - [#100412]）
+- 将 yolink-api 升级到 0.3.1（[@matrixd2] - [#100426]）
+- 修复定时器重新加载的描述（[@edenhaus] - [#100433]）
+- 将 pywaze 升级到 0.5.0（[@eifinger] - [#100456]）
+- 修复 AirNow 未发送测量数据时的错误（[@asymworks] - [#100477]）
+- 仅在存在时获取 meteo france 警报协调器（[@joostlek] - [#100493]）
+- 修复 fritzbox_callmonitor 损坏的重连功能（[@frimtec] - [#100526]）
+- 修复 xiaomi_miio 按钮平台的回归问题（[@rytilahti] - [#100527]）
+- 修复 Roborock 发送命令服务调用不是枚举的问题（[@Lash-L] - [#100574]）
+- 根据 config.action 调整 hassfest.manifest（[@raman325] - [#100577]）
+- 修复 ecobee aux_heat_off 总是返回 HEAT 的问题（[@robinlee09201] - [#100630]）
+- 将 python-roborock 升级到 0.34.1（[@Lash-L] - [#100652]）
+- 将 zwave-js-server-python 升级到 0.51.3（[@raman325] - [#100665]）
+- 修复 mqtt 灯在没有状态主题时的 rgbww 更新（[@jbouwh] - [#100707]）
+- 将 aiocomelit 升级到 0.0.8（[@chemelli74] - [#100714]）
+- 修复传感器中单位系统变更的处理（[@emontnemery] - [#100715]）
+- 升级 ZHA 依赖（[@puddly] - [#100732]）
+- 将 intents 升级到 2023.9.22（[@synesthesiam] - [#100737]）
+- 修复天气模板的预报属性（[@gjohansson-ST] - [#100748]）
+- 修复 rainbird 唯一 ID（[@allenporter] - [#99704]）
+- 将 ring-doorbell 升级到 0.7.3（[@sdb9696] - [#100688]）
+- 将 home-assistant/wheels 更新到 2023.09.1（[@frenck] - [#100758]）
+- 将 pyschlage 升级到 2023.9.0（[@dknowles2] - [#99624]）
+- 将 pyschlage 升级到 2023.9.1（[@dknowles2] - [#100760]）
+- 为 Sensibo 的风扇模式添加 strong（[@gjohansson-ST] - [#100773]）
+- 将 home-assistant/builder 更新到 2023.09.0（[@frenck] - [#100797]）
+- 修复 Comelit 设备信息（[@chemelli74] - [#100587]）
 
 [#100007]: https://github.com/home-assistant/core/pull/100007
 [#100212]: https://github.com/home-assistant/core/pull/100212
@@ -628,31 +619,23 @@ This release also has a new virtual integration. Virtual integrations are stubs 
 [@steffenrapp]: https://github.com/steffenrapp
 [@synesthesiam]: https://github.com/synesthesiam
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)以获取更多可去之处的指引。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "BMW Connected Drive" %}
 
-The "Refresh from cloud" button has been removed. Use the
-`homeassistant.update_entity` service with any BMW entity for a
-full reload instead.
+"从云端刷新"按钮已被移除。请改用 `homeassistant.update_entity` 服务对任意 BMW 实体进行完整重新加载。
 
-([@rikroe] - [#97864]) ([documentation](/integrations/bmw_connected_drive))
+（[@rikroe] - [#97864]）（[文档](/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#97864]: https://github.com/home-assistant/core/pull/97864
@@ -661,10 +644,9 @@ full reload instead.
 
 {% details "DoorBird" %}
 
-The `doorbird_reset_favorites` event is no longer fired when the clear webhook
-is called. Note: this event was never documented.
+当调用清除 webhook 时，不再触发 `doorbird_reset_favorites` 事件。注意：此事件从未被记录在文档中。
 
-([@bdraco] - [#98585]) ([documentation](/integrations/doorbird))
+（[@bdraco] - [#98585]）（[文档](/integrations/doorbird)）
 
 [@bdraco]: https://github.com/bdraco
 [#98585]: https://github.com/home-assistant/core/pull/98585
@@ -673,10 +655,9 @@ is called. Note: this event was never documented.
 
 {% details "Enphase Envoy" %}
 
-Envoy versions < 3.9 (pre-API) are no longer supported as they require
-web scraping which is disallowed by [ADR-0004](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md).
+不再支持 Envoy 3.9 之前的版本（API 之前），因为它们需要网页抓取，而[ADR-0004](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md)不允许这样做。
 
-([@bdraco] - [#97862]) ([documentation](/integrations/enphase_envoy))
+（[@bdraco] - [#97862]）（[文档](/integrations/enphase_envoy)）
 
 [@bdraco]: https://github.com/bdraco
 [#97862]: https://github.com/home-assistant/core/pull/97862
@@ -685,11 +666,9 @@ web scraping which is disallowed by [ADR-0004](https://github.com/home-assistant
 
 {% details "ESPHome" %}
 
-To prevent cross-linked devices, replacing an ESPHome device with a different
-board is no longer allowed. Instead, delete the integration entry and re-add
-the new device when the mac address of the board changes.
+为防止设备交叉关联，不再允许用不同的板子替换 ESPHome 设备。相反，当板子的 MAC 地址发生变化时，请删除该集成条目并重新添加新设备。
 
-([@bdraco] - [#98787]) ([documentation](/integrations/esphome))
+（[@bdraco] - [#98787]）（[文档](/integrations/esphome)）
 
 [@bdraco]: https://github.com/bdraco
 [#98787]: https://github.com/home-assistant/core/pull/98787
@@ -698,9 +677,9 @@ the new device when the mac address of the board changes.
 
 {% details "EZVIZ" %}
 
-Only switches supported by the camera will be created. Non switchable switches have been removed.
+只会创建摄像头支持的开关。不可切换的开关已被移除。
 
-([@RenierM26] - [#95672]) ([documentation](/integrations/ezviz))
+（[@RenierM26] - [#95672]）（[文档](/integrations/ezviz)）
 
 [@RenierM26]: https://github.com/RenierM26
 [#95672]: https://github.com/home-assistant/core/pull/95672
@@ -709,18 +688,13 @@ Only switches supported by the camera will be created. Non switchable switches h
 
 {% details "Flume" %}
 
-You might get false positives for leak detected and high flow sensors if you
-have old unread notifications in the Flume app.
+如果 Flume 应用中有旧的未读通知，你可能会在漏水检测和高流量传感器上收到误报。
 
-Before, the leak detected and high flow sensors would only trigger until you
-read the notification in the Flume app which was too late for Home Assistant
-to take any automated action.
+以前，漏水检测和高流量传感器只会在你于 Flume 应用中读取通知之前触发，这对 Home Assistant 采取任何自动化操作来说都太晚了。
 
-Now, they trigger regardless if you have read or not the notification. They will
-remain active until you delete the notification in the Flume app,
-similar to [the old behavior documented](/integrations/flume/#notifications).
+现在，无论你是否读取了通知，它们都会触发。它们将保持活动状态，直到你在 Flume 应用中删除该通知，类似于[之前记录的旧行为](/integrations/flume/#notifications)。
 
-([@tronikos] - [#98560]) ([documentation](/integrations/flume))
+（[@tronikos] - [#98560]）（[文档](/integrations/flume)）
 
 [@tronikos]: https://github.com/tronikos
 [#98560]: https://github.com/home-assistant/core/pull/98560
@@ -729,9 +703,9 @@ similar to [the old behavior documented](/integrations/flume/#notifications).
 
 {% details "Hive" %}
 
-The previously deprecated service `hive.boost_heating` has been removed.
+之前已弃用的服务 `hive.boost_heating` 已被移除。
 
-([@gjohansson-ST] - [#97444]) ([documentation](/integrations/hive))
+（[@gjohansson-ST] - [#97444]）（[文档](/integrations/hive)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#97444]: https://github.com/home-assistant/core/pull/97444
@@ -740,11 +714,9 @@ The previously deprecated service `hive.boost_heating` has been removed.
 
 {% details "HTTP / Webserver" %}
 
-Home Assistant can't be put in an iframe anymore by default. If you still want
-to embed the Home Assistant interface in a frame, you can do so by disabling
-`use_x_frame_options` by setting it to `false` in the `http` configuration.
+默认情况下，Home Assistant 不再能被放入 iframe 中。如果你仍想在框架中嵌入 Home Assistant 界面，可以通过在 `http` 配置中将 `use_x_frame_options` 设置为 `false` 来实现。
 
-([@frenck] - [#97784]) ([documentation](/integrations/http))
+（[@frenck] - [#97784]）（[文档](/integrations/http)）
 
 [@frenck]: https://github.com/frenck
 [#97784]: https://github.com/home-assistant/core/pull/97784
@@ -753,18 +725,13 @@ to embed the Home Assistant interface in a frame, you can do so by disabling
 
 {% details "Météo-France" %}
 
-The Météo-France weather entities have been updated:
+Météo-France 天气实体已更新：
 
-- The `forecast` state attribute is deprecated and will be removed in
-  Home Assistant Core 2024.3, you should instead use the `weather.get_forecast`
-  service.
-- The config entry option to select hourly or daily forecast can no longer be
-  adjusted, but any existing configuration of the forecast period will be
-  respected until Home Assistant Core 2024.3.
-- Météo-France now provides a single weather entity which supports both
-  hourly and daily forecast.
+- `forecast` 状态属性已被弃用，并将在 Home Assistant Core 2024.3 中移除，你应改用 `weather.get_forecast` 服务。
+- 用于选择每小时或每日预报的配置项选项不再可调整，但在 Home Assistant Core 2024.3 之前，任何现有的预报时段配置都将被保留。
+- Météo-France 现在提供一个同时支持每小时和每日预报的单一天气实体。
 
-([@emontnemery] - [#98022]) ([documentation](/integrations/meteo_france))
+（[@emontnemery] - [#98022]）（[文档](/integrations/meteo_france)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#98022]: https://github.com/home-assistant/core/pull/98022
@@ -773,11 +740,9 @@ The Météo-France weather entities have been updated:
 
 {% details "Mill" %}
 
-Mill has moved to a new IoT solution and released a new API. The unique ID from
-the old API is no longer available, so all devices will be shown as new devices.
-Support for the heater fan will be added later.
+Mill 已迁移到新的物联网解决方案并发布了新的 API。旧 API 的唯一 ID 不再可用，因此所有设备都将显示为新设备。对加热器风扇的支持将在稍后添加。
 
-([@Danielhiversen] - [#97497]) ([documentation](/integrations/mill))
+（[@Danielhiversen] - [#97497]）（[文档](/integrations/mill)）
 
 [@Danielhiversen]: https://github.com/Danielhiversen
 [#97497]: https://github.com/home-assistant/core/pull/97497
@@ -786,11 +751,9 @@ Support for the heater fan will be added later.
 
 {% details "MQTT" %}
 
-MQTT device trackers no longer always update when there is no state change.
-This means that automations that trigger on a state change no longer are
-triggered if there is no change.
+MQTT 设备跟踪器不再在没有状态变化时总是更新。这意味着在没有变化时，以状态变化为触发器的自动化将不再被触发。
 
-([@jbouwh] - [#98838]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#98838]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#98838]: https://github.com/home-assistant/core/pull/98838
@@ -799,11 +762,9 @@ triggered if there is no change.
 
 {% details "Nextcloud" %}
 
-The CPU load sensor has been replaced, it is not a list of 3 values anymore,
-but there are now three single sensors for
-CPU load within last 1, 5, and 15 minutes.
+CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，而是现在有三个独立的传感器，分别用于最近 1、5 和 15 分钟内的 CPU 负载。
 
-([@mib1185] - [#99141]) ([documentation](/integrations/nextcloud))
+（[@mib1185] - [#99141]）（[文档](/integrations/nextcloud)）
 
 [@mib1185]: https://github.com/mib1185
 [#99141]: https://github.com/home-assistant/core/pull/99141
@@ -812,20 +773,18 @@ CPU load within last 1, 5, and 15 minutes.
 
 {% details "Plugwise" %}
 
-The `maximum_boiler_temperature` sensor entity has been replaced by a number
-entity, allowing control as well.
+`maximum_boiler_temperature` 传感器实体已被数字实体取代，从而也支持控制。
 
-([@CoMPaTech] - [#97203]) ([documentation](/integrations/plugwise))
+（[@CoMPaTech] - [#97203]）（[文档](/integrations/plugwise)）
 
 [@CoMPaTech]: https://github.com/CoMPaTech
 [#97203]: https://github.com/home-assistant/core/pull/97203
 
 ---
 
-The additional schema state attributes of the climate entity have been removed.
-They have beeen previously replaced by a select entity.
+气候实体的附加模式状态属性已被移除。它们之前已被选择实体取代。
 
-([@bouwew] - [#98153]) ([documentation](/integrations/plugwise))
+（[@bouwew] - [#98153]）（[文档](/integrations/plugwise)）
 
 [@bouwew]: https://github.com/bouwew
 [#98153]: https://github.com/home-assistant/core/pull/98153
@@ -833,11 +792,9 @@ They have beeen previously replaced by a select entity.
 {% enddetails %}
 
 {% details "Start.ca" %}
+当没有带宽上限时，将不再创建 Start.ca 的 `limit`、`usage` 和 `used_remaining` 传感器。
 
-Start.ca `limit`, `usage`, and `used_remaining` sensors will no longer be created
-when there's no bandwidth cap.
-
-([@emontnemery] - [#98525]) ([documentation](/integrations/startca))
+（[@emontnemery] - [#98525]）（[文档](/integrations/startca)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#98525]: https://github.com/home-assistant/core/pull/98525
@@ -846,13 +803,11 @@ when there's no bandwidth cap.
 
 {% details "Trafikverket Train" %}
 
-All attributes have been converted into their own sensors.
-The original sensor is now renamed with suffix "Departure time".
+所有属性都已转换为各自的传感器。原始传感器现在被重命名，带有后缀"Departure time"（发车时间）。
 
-Any automation or script depending on these attributes needs to be adjusted
-to use these new sensors.
+任何依赖这些属性的自动化或脚本都需要调整以使用这些新传感器。
 
-([@gjohansson-ST] - [#71432]) ([documentation](/integrations/trafikverket_train))
+（[@gjohansson-ST] - [#71432]）（[文档](/integrations/trafikverket_train)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#71432]: https://github.com/home-assistant/core/pull/71432
@@ -861,22 +816,20 @@ to use these new sensors.
 
 {% details "Z-Wave" %}
 
-The entity naming logic has been updated to be less brittle. As a result,
-some `zwave_js` entities that you haven't given a custom name to may be renamed.
+实体命名逻辑已更新，变得更加稳健。因此，一些你未自定义名称的 `zwave_js` 实体可能会被重命名。
 
-Since they are registered in the entity registry, the entity IDs will not change
-and your automations should therefore not be impacted by the change.
+由于它们已在实体注册表中注册，实体 ID 不会改变，因此你的自动化应该不会受到此变更的影响。
 
-([@raman325] - [#98140]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#98140]）（[文档](/integrations/zwave_js)）
 
-With this release, you will need to update your zwave-js-server instance. You must use zwave-js-server 1.31.0 or greater (schema 31).
+在此版本中，你需要更新你的 zwave-js-server 实例。你必须使用 zwave-js-server 1.31.0 或更高版本（schema 31）。
 
-If you use the Z-Wave JS add-on, you need at least version 0.1.88.
-If you use the Z-Wave JS UI add-on, you need at least version 1.15.9.
-If you use the Z-Wave JS UI Docker container, you need at least version 8.23.2.
-If you run your own Docker container or some other installation method, you will need to update your zwave-js-server instance to at least 1.31.0.
+如果你使用 Z-Wave JS 附加组件，你需要至少 0.1.88 版本。
+如果你使用 Z-Wave JS UI 附加组件，你需要至少 1.15.9 版本。
+如果你使用 Z-Wave JS UI Docker 容器，你需要至少 8.23.2 版本。
+如果你运行自己的 Docker 容器或使用其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 1.31.0。
 
-([@raman325] - [#99250]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#99250]）（[文档](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#98140]: https://github.com/home-assistant/core/pull/98140
@@ -884,18 +837,15 @@ If you run your own Docker container or some other installation method, you will
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，并且想了解适用于你的集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得注意的内容：
 
-- [Entity state formatting](https://developers.home-assistant.io/blog/2023/08/29/hass-format-state)
-- [HomeAssistant.__init__ requires passing a string to it](https://developers.home-assistant.io/blog/2023/08/29/homeassistant-changed-signature)
-- [Numerical sensors are no longer allowed to set their state to NaN or inf](https://developers.home-assistant.io/blog/2023/08/23/sensor-updates)
-- [Weather entity forecast types](https://developers.home-assistant.io/blog/2023/08/07/weather_entity_forecast_types/)
+- [实体状态格式化](https://developers.home-assistant.io/blog/2023/08/29/hass-format-state)
+- [HomeAssistant.__init__ 需要传入一个字符串](https://developers.home-assistant.io/blog/2023/08/29/homeassistant-changed-signature)
+- [数值传感器不再允许将其状态设置为 NaN 或 inf](https://developers.home-assistant.io/blog/2023/08/23/sensor-updates)
+- [天气实体预报类型](https://developers.home-assistant.io/blog/2023/08/07/weather_entity_forecast_types/)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.9](/changelogs/core-2023.9)
+当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.9 完整变更日志](/changelogs/core-2023.9)

@@ -12,276 +12,203 @@ categories:
   - Core
 og_image: /images/blog/2024-03/social.png
 ---
-
 <a href='/integrations/#version/2024.3'><img src='/images/blog/2024-03/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2024.3! 🎉
+Home Assistant Core 2024.3！🎉
 
-Yes, you read the title right! I'm super stoked about this one. It has been
-talked about for ages... I promise it is real:
+没错，你看到的标题是真的！我对此超级兴奋。这个功能已经被讨论了很久……我保证它是真的：
 
-**Drag 'n drop for dashboards is finally here! 🎉**
+**仪表盘的拖拽功能终于来了！🎉**
 
-A first experimental version of the section dashboard that supports drag 'n drop.
-A tremendous step forward and an even bigger milestone for Home Assistant!
+首个实验性版本的区域仪表盘支持拖拽操作。这是巨大的一步，也是 Home Assistant 的一个更重要的里程碑！
 
-But don't be blinded by these Dungeons 'n Dragons; there is a lot more!
+不过别被这些"龙与地下城"晃花了眼，还有更多精彩内容！
 
-New intents for Assist (I can finally tell my vacuum to start cleaning!), using
-script inputs/fields from the dashboard, and a new energy graph for individual
-devices. And that is just the tip of the iceberg!
+Assist 的新意图（我终于可以让我的扫地机器人开始清扫了！）、从仪表盘使用脚本的输入/字段，以及针对单个设备的新能源图表。而这仅仅是冰山一角！
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-PS: A big thanks and shoutout to [@bramkragten] & [@balloob] for organizing
-and running the beta and everyone who helped out making these release notes
-happen during my absence this beta. 🥰
+PS：特别感谢 [@bramkragten] 和 [@balloob] 组织并运行了这次 beta 测试，也感谢所有在我缺席期间帮助完成这些发布说明的人。🥰
 
 [@bramkragten]: https://github.com/bramkragten
 [@balloob]: https://github.com/balloob
 
 <!--more-->
 
-- [A new experimental sections view](#a-new-experimental-sections-view)
-- [Drag-and-drop rearrangement of cards and sections!](#drag-and-drop-rearrangement-of-cards-and-sections)
-- [Running script from your dashboard with user input](#running-script-from-your-dashboard-with-user-input)
-- [New energy graph for individual devices](#new-energy-graph-for-individual-devices)
-- [New sentences for Assist](#new-sentences-for-assist)
-- [Disabling the remote activation of the Home Assistant Remote UI](#disabling-the-remote-activation-of-the-home-assistant-remote-ui)
-- [Translating states in your templates](#translating-states-in-your-templates)
-- [Home Assistant boots twice as fast](#home-assistant-boots-twice-as-fast)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2024.3.1 - March 14](#release-202431---march-14)
-- [Release 2024.3.2 - March 22](#release-202432---march-22)
-- [Release 2024.3.3 - March 22](#release-202433---march-22)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [全新的实验性区域视图](#a-new-experimental-sections-view)
+- [卡片和区域的拖拽重排！](#drag-and-drop-rearrangement-of-cards-and-sections)
+- [从仪表盘运行脚本并输入用户数据](#running-script-from-your-dashboard-with-user-input)
+- [针对单个设备的新能源图表](#new-energy-graph-for-individual-devices)
+- [Assist 的新语句](#new-sentences-for-assist)
+- [禁用 Home Assistant 远程界面的远程激活功能](#disabling-the-remote-activation-of-the-home-assistant-remote-ui)
+- [在模板中翻译状态](#translating-states-in-your-templates)
+- [Home Assistant 启动速度提升一倍](#home-assistant-boots-twice-as-fast)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以通过用户界面设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2024.3.1 版本 - 3月14日](#release-202431---march-14)
+- [2024.3.2 版本 - 3月22日](#release-202432---march-22)
+- [2024.3.3 版本 - 3月22日](#release-202433---march-22)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=Jxup-fKFpfs)
-6 March 2024, at 20:00 GMT / 12:00 PST / 21:00 CET!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=Jxup-fKFpfs)，时间是 2024 年 3 月 6 日 20:00 GMT / 12:00 PST / 21:00 CET！
 
 <lite-youtube videoid="Jxup-fKFpfs" videotitle="Home Assistant 2024.3 Release Party"></lite-youtube>
 
-## A new experimental sections view
+## 全新的实验性区域视图
 
-Our dashboard currently comes with three view layout types:
-[Panel](/dashboards/panel/), [Sidebar](/dashboards/sidebar/),
-and [Masonry](/dashboards/masonry/). Since the past year, we have been working
-hard to research and ideate on how to make dashboards easier to customize
-and use, and we learned that our current layouts are not the best for such
-purposes. Drag-and-drop rearrangement of cards cannot work well with the
-Masonry layout.
+我们的仪表盘目前有三种视图布局类型：
+[面板](/dashboards/panel/)、[侧边栏](/dashboards/sidebar/)
+和[瀑布流](/dashboards/masonry/)。过去一年里，我们一直在努力研究和构思如何让仪表盘更易于自定义和使用，我们发现目前的布局并不适合这些目的。卡片的拖拽重排无法在瀑布流布局中良好运作。
 
-We came up with a few solutions, and the first thing we would like to share
-with you is a new view layout type called "Sections".
+我们想出了一些解决方案，首先想与大家分享的是一种名为"区域"的新视图布局类型。
 
-Home Assistant dashboards are robust and packed with information. Users will
-often place dozens of cards for all sorts of buttons, switches, graphs,
-indicators, and more.
+Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数十张卡片，涵盖各种按钮、开关、图表、指示器等。
 
 <p class='img'>
     <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
-    Example of a dashboard section
+    仪表盘区域示例
 </p>
 
-By grouping cards into “sections”, you can reduce the number of items you
-need to scan through when you are looking for a certain card, as you'll be
-able to look for the relevant group title first and then reduce the scope to
-scan that particular group for the information.
+通过将卡片分组到"区域"中，您可以减少在寻找某张卡片时需要浏览的项目数量，因为您可以先查找相关的分组标题，然后缩小范围，仅在该分组中扫描所需信息。
 
-By packing cards in a section into a grid with a fixed number of columns,
-the relative positions of the cards within a section are not affected by
-changes in screen sizes, and so the spatial memory of the cards is retained,
-leading to a faster and less cumbersome experience.
+通过将区域中的卡片排列在固定列数的网格中，卡片在区域内的相对位置不会受到屏幕尺寸变化的影响，因此对卡片位置的空间记忆得以保留，带来更快、更轻松的体验。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
-    A fully populated dashboard in the Sections view layout
+    使用区域视图布局的完整仪表盘
 </p>
 
-Cards in the new sections view type are all aligned in a tidy grid to ensure
-consistency and predictability of their positions when the screen size changes.
-We currently have three cards reworked to fit the grid:
-[Tile](/dashboards/tile/), [Sensor](/dashboards/sensor/),
-and [Button](/dashboards/button/) cards. These cards will occupy the right
-amount of space in the grid, while other cards will occupy the full width
-of a section by default at the moment. Moreover, we have tweaked our
-"Add Cards" dialogs to recommend Tile cards by default when the sections
-view type is in use.
+在新的区域视图类型中，所有卡片都对齐在整齐的网格中，以确保屏幕尺寸变化时卡片位置的一致性和可预测性。我们目前有三张卡片经过改造以适应网格：
+[磁贴](/dashboards/tile/)、[传感器](/dashboards/sensor/)
+和[按钮](/dashboards/button/)卡片。这些卡片会占用网格中合适大小的空间，而其他卡片目前默认会占用区域的整个宽度。此外，我们还调整了"添加卡片"对话框，在使用区域视图类型时默认推荐磁贴卡片。
 
 {% warning %}
-The new Sections view is experimental! Do not build your daily dashboard on top of it yet! We are releasing this early so that we can collect your feedback.
+新的区域视图是实验性的！请不要在它之上构建您的日常仪表盘！我们提前发布是为了收集您的反馈。
 {% endwarning %}
 
-To get started with the new Sections view type, create a new view on your
-dashboard and select **Sections (experimental)** as the view type.
-We currently do not have the option to migrate your current dashboard over yet.
+要开始使用新的区域视图类型，请在您的仪表盘上创建一个新视图，并选择**区域（实验性）**作为视图类型。
+我们目前还没有迁移您现有仪表盘的选项。
 
-For more information, check out our blog post about our new
-series [A Home-Approved Dashboard: Chapter 1](/blog/2024/03/04/dashboard-chapter-1/).
+更多信息，请查看我们关于新系列[《经 Home Assistant 认可的仪表盘：第一章》](/blog/2024/03/04/dashboard-chapter-1/)的博客文章。
 
-Amazing work! Thanks [Paul](https://github.com/piitaya),
-[Matthias](https://github.com/matthiasdebaat),
-and [Madelena](https://github.com/madelena)!
+出色的成果！感谢 [Paul](https://github.com/piitaya)、
+[Matthias](https://github.com/matthiasdebaat)
+和 [Madelena](https://github.com/madelena)！
 
-## Drag-and-drop rearrangement of cards and sections!
+## 卡片和区域的拖拽重排！
 
-Wow! At long last!! The stars have aligned, and our experimental drag-and-drop
-feature for dashboards is finally here! 🥲
+哇！终于等到了！！众星归位，我们实验性的仪表盘拖拽功能终于来了！🥲
 
-With the new sections view type, we can finally implement a way to arrange
-cards and sections that is intuitive with drag-and-drop gestures and predictable
-with how the cards will rearrange while creating a dashboard that is easy to
-navigate and remember. You will no longer need to pray and guess where the cards
-will land when they change their order!
+借助新的区域视图类型，我们终于可以实现一种直观的拖拽手势来排列卡片和区域的方式，并且在创建易于导航和记忆的仪表盘时，卡片如何重排是可预测的。当卡片改变顺序时，您再也不用祈祷并猜测它们会落在哪里了！
 
-### How to drag and drop <!-- omit from toc -->
+### 如何拖拽 <!-- omit from toc -->
 
-While your dashboard is in edit mode:
+当您的仪表盘处于编辑模式时：
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
-    Rearranging sections with drag-and-drop
+    使用拖拽重排区域
 </p>
 
-- To rearrange sections, tap and hold the
+- 要重排区域，请长按
   <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/>
-  **Move** handle and then move your cursor or finger towards your desired
-  location. Other sections will move out of the way for where the selected
-  section will drop.
+  **移动**手柄，然后将光标或手指移动到您想要的位置。其他区域会为所选区域的放置位置让路。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
-    Rearranging sections with drag-and-drop
+    使用拖拽重排区域
 </p>
 
-- To rearrange cards, tap and hold anywhere on the card and then move your
-  cursor or finger towards your desired location.
+- 要重排卡片，请长按卡片上的任意位置，然后将光标或手指移动到您想要的位置。
 
-Don’t you love it when instructions are so short? Simplicity FTW! 🦄
+说明这么简短，您是不是很喜欢？简单万岁！🦄
 
-Thanks again [Paul](https://github.com/piitaya),
-[Matthias](https://github.com/matthiasdebaat),
-and [Madelena](https://github.com/madelena)!
+再次感谢 [Paul](https://github.com/piitaya)、
+[Matthias](https://github.com/matthiasdebaat)
+和 [Madelena](https://github.com/madelena)！
 
-## Running script from your dashboard with user input
+## 从仪表盘运行脚本并输入用户数据
 
-{% term Scripts %} in Home Assistant allow you to capture a sequence of actions
-and choices in a reusable way. Scripts are extra powerful because they can
-have input fields, allowing you to send in data for when the script runs.
+{% term Scripts %} 允许您以可复用的方式捕获一系列动作和选择。脚本之所以格外强大，是因为它们可以拥有输入字段，允许您在脚本运行时传入数据。
 
-Script fields can be defined in the script editor and show up when you call the
-script in your automation. In this release, script fields will be available
-in the more info dialog when tapping a script on a dashboard.
+脚本字段可以在脚本编辑器中定义，并在自动化中调用脚本时显示。在此版本中，在仪表盘上点击脚本时，脚本字段将在更多信息对话框中可用。
 
-This allows you to provide the input fields and run the script, unlocking a
-whole new dimension of possibilities.
+这使您可以提供输入字段并运行脚本，开启了全新的可能性维度。
 
 <lite-youtube videoid="Ulkl1L8F1L4" videotitle="Calling scripts from the dashboard"></lite-youtube>
 
-To accompany this new functionality, we’ve created two blueprints to help you
-get started with using scripts on your dashboard:
+为了配合这项新功能，我们创建了两个蓝图，帮助您开始在仪表盘上使用脚本：
 
-**Announce message**: This blueprint allows you to create an announce script for
-your dashboard pre-configured to a specific media player and text-to-speech
-engine. When activated, it will ask the user for the message to play.
+**播报消息**：此蓝图允许您为仪表盘创建一个播报脚本，预先配置到特定的媒体播放器和文本转语音引擎。激活时，它会询问用户要播放的消息。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/announce-text-to-speech-on-media-player/699186" %}
 
-**Add to to-do list**: This blueprint allows you to create a script to add an
-item to a to-do list pre-configured to a specific to-do list. When activated,
-it will ask the user for the item to add.
+**添加到待办列表**：此蓝图允许您创建一个脚本，将项目添加到预先配置好的特定待办列表中。激活时，它会询问用户要添加的项目。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/add-to-do-item/699193" %}
 
-## New energy graph for individual devices
+## 针对单个设备的新能源图表
 
-Digging into your energy data is a very interesting way to find ways to reduce
-your household's energy usage and environmental footprint. 🌱
+深入研究您的能源数据是寻找减少家庭能源消耗和环境足迹方法的一种非常有趣的方式。🌱
 
-One of the missing bricks was the ability to see the energy consumption
-of individual devices over time. Thanks to [@karwosts], we have a
-brand new graph on the energy dashboard that provides this insight!
+缺失的一环是查看单个设备随时间变化的能源消耗。感谢 [@karwosts]，能源仪表盘上有一个全新的图表可以提供这种洞察！
 
-Using this new graph, you can now easily spot which devices are responsible
-for which part of your energy usage over time.
+使用这个新图表，您现在可以轻松发现哪些设备在哪些时间段消耗了您的能源。
 
 <img class="no-shadow" src='/images/blog/2024-03/individual-devices-usage.png' alt='Screenshot showing the new energy stacked bar graph of individual devices over time.'>
 
-For example, in the above picture, it is very easy to see that the dishwasher
-was responsible for the morning spike and the oven for the spike in the evening.
+例如，在上图中，很容易看出洗碗机是早上的用电高峰的元凶，而烤箱则是晚上的用电高峰的元凶。
 
 [@karwosts]: https://github.com/karwosts
 
-## New sentences for Assist
+## Assist 的新语句
 
-[Assist](/voice_control/), our private voice assistant, learned a few tricks this month.
+[Assist](/voice_control/)，我们的私人语音助手，这个月学会了一些新技巧。
 
-Support for valves has been added. You can now ask Assist to adjust the position
-of a valve, or just open or close a valve completely.
+新增了对阀门的支持。您现在可以让 Assist 调整阀门的位置，或者完全打开或关闭阀门。
 
-Also, cover support has been extended to support the control of the position of
-your devices. Currently, most languages only support a single use-case as a
-starting point. Setting the position of a single device by targeting its
-name:
+此外，窗帘的支持也扩展为支持控制设备的位置。目前，大多数语言仅支持单一用例作为起点。通过指定设备名称来设置单个设备的位置：
 
-> Set the curtain position to 80%
+> 将窗帘位置设置为 80%
 
-We are working on extending the use-case coverage to set the position
-of multiple devices or complete areas, similar to what is possible with
-the open and close sentences.
+我们正在努力扩展用例覆盖范围，以设置多个设备或整个区域的位置，类似于打开和关闭语句所支持的功能。
 
 <img class="no-shadow" src='/images/blog/2024-03/new-assist-commands.png' alt='Screenshot showing a few of the new Assist commands.'>
 
-The next new trick could be considered a bug fix: Until today it was not
-possible to start or stop a vacuum cleaner by voice; Now it can! Assist knows
-how to start a vacuum and return it to its base. Here are some example
-sentences, in case you have a vacuum cleaner named Dusty:
+下一个新技巧可以算作一个 bug 修复：直到今天，还无法通过语音启动或停止吸尘器；现在可以了！Assist 知道如何启动吸尘器并让它返回基站。以下是一些示例语句，假设您的吸尘器名为 Dusty：
 
-> Start Dusty
+> 启动 Dusty
 
-> Return Dusty to base
+> 让 Dusty 返回基站
 
-The biggest set of changes is for media players. Assist can now pause playback,
-resume playback, skip to the next media, and set the volume of media players!
+最大的一批变更针对媒体播放器。Assist 现在可以暂停播放、恢复播放、跳到下一个媒体，以及设置媒体播放器的音量！
 
-Be aware that currently, these sentences are limited to targeting a single
-device by its name, for example:
+请注意，目前这些语句仅限于通过名称指定单个设备，例如：
 
-> Skip to the next song on the TV
+> 跳到电视上的下一首歌
 
-We are actively working on extending the logic of these new intents to allow
-you to target areas and only affect the desired media player(s).
+我们正在积极扩展这些新意图的逻辑，以便您可以指定区域，并且只影响所需的媒体播放器。
 
-## Disabling the remote activation of the Home Assistant Remote UI
+## 禁用 Home Assistant 远程界面的远程激活功能
 
-If you are using [Home Assistant Link](https://nabucasa.com) (formerly known as Home Assistant Cloud), you can access
-your Home Assistant instance remotely using the Remote UI feature.
+如果您使用 [Home Assistant Link](https://nabucasa.com)（前身为 Home Assistant Cloud），可以使用远程界面功能远程访问您的 Home Assistant 实例。
 
-Suppose this feature is, for some reason, disabled, and you are currently not
-at home. In that case, you can enable the Remote UI feature remotely by
-logging into your [Nabu Casa account](https://account.nabucasa.com/) and
-request your Home Assistant instance to turn it on.
+假设此功能因某种原因被禁用，而您目前不在家。在这种情况下，您可以通过登录您的 [Nabu Casa 账户](https://account.nabucasa.com/)并请求您的 Home Assistant 实例将其开启，从而远程启用远程界面功能。
 
-Feedback from the community has shown that this feature is not always desired,
-and this release adds a new option to disable the remote activation of the
-Remote UI feature. Once disabled, the Remote UI feature can only be enabled
-locally from your Home Assistant instance.
+来自社区的反馈表明，此功能并不总是受欢迎的，因此此版本新增了一个选项来禁用远程界面功能的远程激活。一旦禁用，远程界面功能只能在本地从您的 Home Assistant 实例中启用。
 
 <img class="no-shadow" src='/images/blog/2024-03/home-assistant-cloud-disable-remove-activation.png' alt='Screenshot showing the new advanced option that allows disabling remote activation of the Home Assistant remote UI.'>
 
-## Translating states in your templates
+## 在模板中翻译状态
 
-Are you using {% term templates %} to send notifications in automations? If so,
-[@PiotrMachowski] might just have added something new you need!
+您是否在使用 {% term templates %} 在自动化中发送通知？如果是，[@PiotrMachowski] 可能刚刚添加了您需要的新功能！
 
-A new template method, `state_translated`, to translate entity states directly
-from your templates! Consider this template example:
+一个新的模板方法 `state_translated`，可以直接从您的模板中翻译实体状态！请看这个模板示例：
 
 {% raw %}
 ```yaml
@@ -291,8 +218,7 @@ from your templates! Consider this template example:
 ```
 {% endraw %}
 
-The above example shows the raw state of two entities. However, with the
-new `state_translated` method, you can get the state in a human-readable form:
+上面的示例显示了两个实体的原始状态。但是，使用新的 `state_translated` 方法，您可以获得人类可读形式的状态：
 
 {% raw %}
 ```yaml
@@ -302,53 +228,41 @@ new `state_translated` method, you can get the state in a human-readable form:
 ```
 {% endraw %}
 
-Even better, it uses the default language of your Home Assistant instance. So,
-if you use Home Assistant in a different language, the translated state will
-be in that language.
+更棒的是，它使用您的 Home Assistant 实例的默认语言。因此，如果您以其他语言使用 Home Assistant，翻译后的状态将以该语言显示。
 
 [@PiotrMachowski]: https://github.com/PiotrMachowski
 
-## Home Assistant boots twice as fast
+## Home Assistant 启动速度提升一倍
 
-In case you didn't know, every release [@bdraco] improves the performance
-on some aspect of Home Assistant. He has been on it for a long time and keeps
-pushing to improve it.
+如果您还不知道的话，每个版本中 [@bdraco] 都会改进 Home Assistant 某些方面的性能。他长期以来一直致力于此，并不断推动改进。
 
-As a matter of fact, it has become so regular that we don't always highlight
-his enormous efforts toward this goal in our release notes. _Sorry! 🙏_
+事实上，这已经变得如此常态化，以至于我们并不总是在发布说明中强调他为这一目标付出的巨大努力。_抱歉！🙏_
 
-However, in this release, his efforts are so noticeable that we wanted to
-call it out: **Home Assistant now boots on average twice as fast!** 🚀
+然而，在这个版本中，他的努力如此显著，以至于我们想要特别指出：**Home Assistant 现在的平均启动速度提升了一倍！**🚀
 
-That is a huge improvement [@bdraco]!! Thank you for your continuous work on
-making Home Assistant faster and faster! ❤️
+这是一个巨大的改进，[@bdraco]！！感谢您为让 Home Assistant 越来越快而持续努力！❤️
 
 [@bdraco]: https://github.com/bdraco
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+此版本还有更多改进；以下是此版本中其他一些值得关注的变更：
 
-- The [climate entity] now has a toggle service (`climate.toggle`).
-  Thanks [@arturpragacz]!
-- [Matter] lights now support transitions, nice! Thanks, [@marcelveldt]!
-- We heard you like downloading CSVs! So, we added the ability to download
-  the energy dashboard data to a CSV file now as well! Thanks [@karwosts]!
-- After feedback and reports on the automatic Zigbee device firmware updates
-  introduced in a previous release, this release brings a stricter and
-  more robust update system to [ZHA]. Thanks [@dmulcahey] & [@puddly]!
-- The [Tessie] integration now provides charging and range sensors.
-  Thanks [@Bre77]!
-- [myUplink] devices can now be updated directly from Home Assistant.
-  Awesome [@astrandb]!
-- [DuneHD] media players now support browsing media files and playing them.
-  Thanks [@iliessens]!
-- The [Bring!] now brings in a new "recently" list. Nice [@miaucl]!
-- [@lellky] added setpoints as number entities for fans to the
-  [Flexit Nordic (BACnet)] integration, thanks!
-- The dialog to adjust long-term statistics now has automated outlier detection!
-  That is a very smart and helpful addition. Thanks [@karwosts]!
+- [气候实体]现在有一个切换服务(`climate.toggle`)。
+  感谢 [@arturpragacz]！
+- [Matter] 灯光现在支持过渡效果，太棒了！感谢 [@marcelveldt]！
+- 我们听说您喜欢下载 CSV！所以，我们现在也添加了将能源仪表盘数据下载为 CSV 文件的功能！感谢 [@karwosts]！
+- 在收到关于上一版本中引入的 Zigbee 设备固件自动更新的反馈和报告后，此版本为 [ZHA] 带来了更严格、更稳健的更新系统。感谢 [@dmulcahey] 和 [@puddly]！
+- [Tessie] 集成现在提供充电和续航传感器。
+  感谢 [@Bre77]！
+- [myUplink] 设备现在可以直接从 Home Assistant 更新。
+  太棒了，[@astrandb]！
+- [DuneHD] 媒体播放器现在支持浏览媒体文件并播放它们。
+  感谢 [@iliessens]！
+- [Bring!] 现在带来了一个新的"最近"列表。不错，[@miaucl]！
+- [@lellky] 为 [Flexit Nordic (BACnet)] 集成添加了风扇的设定点数字实体，谢谢！
+- 调整长期统计数据的对话框现在具有自动离群值检测功能！
+  这是一个非常智能且有用的补充。感谢 [@karwosts]！
 
 [@arturpragacz]: https://github.com/arturpragacz
 [@astrandb]: https://github.com/astrandb
@@ -369,22 +283,20 @@ noteworthy changes this release:
 [Tessie]: /integrations/tessie
 [ZHA]: /integrations/zha
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- **[Aprilaire]**, added by [@chamberlain2007]<br />
-  Monitor and control your Aprilaire thermostats.
-- **[Husqvarna Automower]**, added by [@Thomas55555]<br />
-  The Husqvarna Automower integration allows you to integrate and control
-  your lawn mower straight from Home Assistant.
-- **[microBees]**, added by [@marcolettieri]<br />
-  Control your microBees devices, such as plugs and wall switches.
-- **[WeatherFlow Cloud]**, added by [@jeeftor]<br />
-  The WeatherFlow Cloud is an alternative to the existing [local WeatherFlow]
-  integration and pulls in data from your Tempest Weather Station.
-- **[Webmin]**, added by [@autinerd]<br />
-  Monitor the CPU and memory usage of your Webmin-managed server.
+- **[Aprilaire]**，由 [@chamberlain2007] 添加<br />
+  监控和控制您的 Aprilaire 恒温器。
+- **[Husqvarna Automower]**，由 [@Thomas55555] 添加<br />
+  Husqvarna Automower 集成允许您直接从 Home Assistant 集成和控制您的割草机。
+- **[microBees]**，由 [@marcolettieri] 添加<br />
+  控制您的 microBees 设备，例如插座和墙壁开关。
+- **[WeatherFlow Cloud]**，由 [@jeeftor] 添加<br />
+  WeatherFlow Cloud 是现有[本地 WeatherFlow]集成的替代方案，可从您的 Tempest 气象站获取数据。
+- **[Webmin]**，由 [@autinerd] 添加<br />
+  监控您的 Webmin 管理的服务器的 CPU 和内存使用情况。
 
 [@autinerd]: https://github.com/autinerd
 [@chamberlain2007]: https://github.com/chamberlain2007
@@ -398,16 +310,14 @@ We welcome the following new integrations in this release:
 [WeatherFlow Cloud]: /integrations/weatherflow_cloud
 [Webmin]: /integrations/webmin
 
-This release also has new virtual integrations. Virtual integrations are stubs
-that are handled by other (existing) integrations to help with findability.
-The following virtual integrations have been added:
+此版本还包含新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下虚拟集成已被添加：
 
-- **[Acomax]**, provided by [Motionblinds]
-- **[Duquesne Light]**, provided by [Opower]
-- **[Krispol]**, provided by [Motionblinds]
-- **[Madeco]**, provided by [Motionblinds]
-- **[SamSam]**, provided by [EnergyZero]
-- **[ZonderGas]**, provided by [EnergyZero]
+- **[Acomax]**，由 [Motionblinds] 提供
+- **[Duquesne Light]**，由 [Opower] 提供
+- **[Krispol]**，由 [Motionblinds] 提供
+- **[Madeco]**，由 [Motionblinds] 提供
+- **[SamSam]**，由 [EnergyZero] 提供
+- **[ZonderGas]**，由 [EnergyZero] 提供
 
 [Acomax]: /integrations/acomax
 [Duquesne Light]: /integrations/duquesne_light
@@ -419,80 +329,79 @@ The following virtual integrations have been added:
 [SamSam]: /integrations/samsam
 [ZonderGas]: /integrations/zondergas
 
-## Integrations now available to set up from the UI
+## 现在可以通过用户界面设置的集成
+以下集成现可通过 Home Assistant 界面使用：
 
-The following integration us now available via the Home Assistant UI:
-
-- **[Velux]**, done by [@DeerMaximum]
+- **[Velux]**，由 [@DeerMaximum] 完成
 
 [@DeerMaximum]: https://github.com/DeerMaximum
 [Velux]: /integrations/velux
 
 ## Release 2024.3.1 - March 14
 
-- Fix optional Jellyfin RunTimeTicks ([@j-stienstra] - [#108254])
-- Add auto fan mode icon ([@mattmccormack] - [#110185])
-- Ignore AussieBroadband services that don't support usage information ([@FieldofClay] - [#110253])
-- Use friendly name for camera media source ([@OnFreund] - [#110882])
-- Improve discovering upnp/igd device by always using the SSDP-discovery for the Unique Device Name ([@StevenLooman] - [#111487])
-- Update the numato-gpio dependency of the numato integration to v0.12.0 ([@clssn] - [#112272])
-- Disable updating ZHA coordinator path from discovery info ([@puddly] - [#112415])
-- Bump intents to 2024.3.6 ([@synesthesiam] - [#112515])
-- Weatherflow_cloud backing lib bump ([@jeeftor] - [#112262])
-- Bump weatherflow4py to 0.1.14 ([@jeeftor] - [#112554])
-- Restore the juicenet integration ([@emontnemery] - [#112578])
-- Fix incorrect filtering of unsupported locales in bring-api ([@tr4nt0r] - [#112589])
-- Include pytedee_async logger in tedee integration ([@zweckj] - [#112590])
-- Issue warning modbus configuration when modbus configuration is empty ([@janiversen] - [#112618])
-- modbus scan_interval: 0 is correct configuration ([@janiversen] - [#112619])
-- Update frontend to 20240307.0 ([@bramkragten] - [#112620])
-- Make hass-nabucasa a core requirement ([@emontnemery] - [#112623])
-- Bump aioautomower to 2024.3.0 ([@Thomas55555] - [#112627])
-- Bump pymodbus to v3.6.5 ([@janiversen] - [#112629])
-- Bump axis to v52 ([@Kane610] - [#112632])
-- Update Loqed helper for more logging ([@mikewoudenberg] - [#112646])
-- Bump weatherflow4py to 0.1.17 ([@jeeftor] - [#112661])
-- Bump `aionotion` to 2024.03.0 ([@bachya] - [#112675])
-- Make sure Notion saves new refresh token upon startup ([@bachya] - [#112676])
-- Fix tado climate service ([@alinbalutoiu] - [#112686])
-- Downgrade `pysnmp-lextudio` to version `5.0.34` ([@bieniu] - [#112696])
-- Allow duplicate names in different modbus entities ([@janiversen] - [#112701])
-- Guard against db corruption when renaming entities ([@bdraco] - [#112718])
-- Fix local calendar handling of empty recurrence ids ([@allenporter] - [#112745])
-- Bump pyenphase to 1.19.2 ([@catsmanac] - [#112747])
-- Bump bthome-ble to 3.7.0 ([@thecode] - [#112783])
-- Upgrade `pysnmp-lextudio` to version `6.0.9` ([@lextm] - [#112795])
-- Bump openwrt-luci-rpc version to 1.1.17 ([@mrchi] - [#112796])
-- Fix google_asssistant sensor state reporting ([@jbouwh] - [#112838])
-- Fix MJPEG fallback when still image URL is missing with basic auth ([@bdraco] - [#112861])
-- Bump boschshcpy to 0.2.82 ([@FlyingFeng2021] - [#112890])
-- Add missing translation placeholder in Hydrawise ([@dknowles2] - [#113007])
-- Bump bthome-ble to 3.8.0 ([@Ernst79] - [#113008])
-- Bump axis to v53 ([@Kane610] - [#113019])
-- Fix availability for GIOS index sensors ([@bieniu] - [#113021])
-- Bump ical to 7.0.1 and always use home assistant timezone for local todo dtstart ([@allenporter] - [#113034])
-- Fix some handle leaks in rainforest_raven ([@cottsay] - [#113035])
-- Fix hvac_mode for viessmann devices with heatingCooling mode ([@folke] - [#113054])
-- components/gardena_bluetooth: Improve avaliability reliability ([@alistair23] - [#113056])
-- Fix for controlling Hue switch entities ([@marcelveldt] - [#113064])
-- Bump rova to 0.4.1 ([@LukasdeBoer] - [#113066])
-- Fix colormode attribute on grouped Hue light ([@marcelveldt] - [#113071])
-- Bump axis to v54 ([@Kane610] - [#113091])
-- Bump aiodhcpwatcher to 0.8.1 ([@bdraco] - [#113096])
-- bump pytedee_async to 0.2.16 ([@zweckj] - [#113135])
-- Add message from Bad Request errors to HassioAPIError ([@agners] - [#113144])
-- Bump intents to 2023.3.12 ([@synesthesiam] - [#113160])
-- Bump airthings_ble to 0.7.1 ([@LaStrada] - [#113172])
-- Bump rokuecp to 0.19.2 ([@ctalkington] - [#113198])
-- Bump `brother` library to version `4.0.2` ([@bieniu] - [#113235])
-- Hotfix import error in ZHA for 2024.3.1 patch release ([@frenck] - [#113250])
-- Fix Twitch auth token refresh ([@jonnybergdahl] - [#112833])
-- Fix failing google diagnostics test ([@bdraco] - [#113095])
-- Add diagnostics for IPP ([@ctalkington] - [#113205])
-- Apply suggestion failures fail supervisor repair ([@mdegat01] - [#113372])
-- Supervisor issues update retries on failure ([@mdegat01] - [#113373])
-- Add loggers to Husqvarna Automower ([@Thomas55555] - [#113381])
-- Bump pyipp to 0.15.0 ([@ctalkington] - [#113204])
+- 修复可选的 Jellyfin RunTimeTicks（[@j-stienstra] - [#108254]）
+- 添加自动风扇模式图标（[@mattmccormack] - [#110185]）
+- 忽略不支持用量信息的 AussieBroadband 服务（[@FieldofClay] - [#110253]）
+- 为摄像头媒体源使用友好名称（[@OnFreund] - [#110882]）
+- 通过始终使用 SSDP 发现来获取唯一设备名称，改进 upnp/igd 设备的发现（[@StevenLooman] - [#111487]）
+- 将 numato 集成的 numato-gpio 依赖更新至 v0.12.0（[@clssn] - [#112272]）
+- 禁止从发现信息中更新 ZHA 协调器路径（[@puddly] - [#112415]）
+- 将 intents 升级至 2024.3.6（[@synesthesiam] - [#112515]）
+- Weatherflow_cloud 后端库升级（[@jeeftor] - [#112262]）
+- 将 weatherflow4py 升级至 0.1.14（[@jeeftor] - [#112554]）
+- 恢复 juicenet 集成（[@emontnemery] - [#112578]）
+- 修复 bring-api 中不支持区域设置的错误过滤（[@tr4nt0r] - [#112589]）
+- 在 tedee 集成中包含 pytedee_async 日志记录器（[@zweckj] - [#112590]）
+- 当 modbus 配置为空时发出警告（[@janiversen] - [#112618]）
+- modbus scan_interval: 0 是正确的配置（[@janiversen] - [#112619]）
+- 将前端更新至 20240307.0（[@bramkragten] - [#112620]）
+- 将 hass-nabucasa 设为核心依赖（[@emontnemery] - [#112623]）
+- 将 aioautomower 升级至 2024.3.0（[@Thomas55555] - [#112627]）
+- 将 pymodbus 升级至 v3.6.5（[@janiversen] - [#112629]）
+- 将 axis 升级至 v52（[@Kane610] - [#112632]）
+- 更新 Loqed 辅助元素以提供更多日志（[@mikewoudenberg] - [#112646]）
+- 将 weatherflow4py 升级至 0.1.17（[@jeeftor] - [#112661]）
+- 将 `aionotion` 升级至 2024.03.0（[@bachya] - [#112675]）
+- 确保 Notion 在启动时保存新的刷新令牌（[@bachya] - [#112676]）
+- 修复 tado 空调服务（[@alinbalutoiu] - [#112686]）
+- 将 `pysnmp-lextudio` 降级至版本 `5.0.34`（[@bieniu] - [#112696]）
+- 允许不同 modbus 实体使用重复名称（[@janiversen] - [#112701]）
+- 防止重命名实体时数据库损坏（[@bdraco] - [#112718]）
+- 修复本地日历对空重复事件 ID 的处理（[@allenporter] - [#112745]）
+- 将 pyenphase 升级至 1.19.2（[@catsmanac] - [#112747]）
+- 将 bthome-ble 升级至 3.7.0（[@thecode] - [#112783]）
+- 将 `pysnmp-lextudio` 升级至版本 `6.0.9`（[@lextm] - [#112795]）
+- 将 openwrt-luci-rpc 版本升级至 1.1.17（[@mrchi] - [#112796]）
+- 修复 google_asssistant 传感器状态报告（[@jbouwh] - [#112838]）
+- 修复使用基本认证时静态图像 URL 缺失情况下的 MJPEG 回退（[@bdraco] - [#112861]）
+- 将 boschshcpy 升级至 0.2.82（[@FlyingFeng2021] - [#112890]）
+- 在 Hydrawise 中添加缺失的翻译占位符（[@dknowles2] - [#113007]）
+- 将 bthome-ble 升级至 3.8.0（[@Ernst79] - [#113008]）
+- 将 axis 升级至 v53（[@Kane610] - [#113019]）
+- 修复 GIOS 指数传感器的可用性（[@bieniu] - [#113021]）
+- 将 ical 升级至 7.0.1，并且本地待办事项的 dtstart 始终使用 Home Assistant 时区（[@allenporter] - [#113034]）
+- 修复 rainforest_raven 中的一些句柄泄漏（[@cottsay] - [#113035]）
+- 修复具有 heatingCooling 模式的 viessmann 设备的 hvac_mode（[@folke] - [#113054]）
+- components/gardena_bluetooth：提高可用性可靠性（[@alistair23] - [#113056]）
+- 修复控制 Hue 开关实体的问题（[@marcelveldt] - [#113064]）
+- 将 rova 升级至 0.4.1（[@LukasdeBoer] - [#113066]）
+- 修复 Hue 灯组上的 colormode 属性（[@marcelveldt] - [#113071]）
+- 将 axis 升级至 v54（[@Kane610] - [#113091]）
+- 将 aiodhcpwatcher 升级至 0.8.1（[@bdraco] - [#113096]）
+- 将 pytedee_async 升级至 0.2.16（[@zweckj] - [#113135]）
+- 将 Bad Request 错误的消息添加到 HassioAPIError（[@agners] - [#113144]）
+- 将 intents 升级至 2023.3.12（[@synesthesiam] - [#113160]）
+- 将 airthings_ble 升级至 0.7.1（[@LaStrada] - [#113172]）
+- 将 rokuecp 升级至 0.19.2（[@ctalkington] - [#113198]）
+- 将 `brother` 库升级至版本 `4.0.2`（[@bieniu] - [#113235]）
+- 为 2024.3.1 补丁版本修复 ZHA 中的导入错误（[@frenck] - [#113250]）
+- 修复 Twitch 认证令牌刷新（[@jonnybergdahl] - [#112833]）
+- 修复失败的 google 诊断测试（[@bdraco] - [#113095]）
+- 为 IPP 添加诊断功能（[@ctalkington] - [#113205]）
+- 应用建议失败时使 Supervisor 修复失败（[@mdegat01] - [#113372]）
+- Supervisor 在失败时对问题进行更新重试（[@mdegat01] - [#113373]）
+- 为 Husqvarna Automower 添加日志记录器（[@Thomas55555] - [#113381]）
+- 将 pyipp 升级至 0.15.0（[@ctalkington] - [#113204]）
 
 [#108254]: https://github.com/home-assistant/core/pull/108254
 [#110185]: https://github.com/home-assistant/core/pull/110185
@@ -606,35 +515,35 @@ The following integration us now available via the Home Assistant UI:
 
 ## Release 2024.3.2 - March 22
 
-- Streamline Notion config entry updates (refresh token and user ID) ([@bachya] - [#112832])
-- Bump aioautomower to 2024.3.2 ([@Thomas55555] - [#113162])
-- Bump aioautomower to 2024.3.3 ([@Thomas55555] - [#113430])
-- Check for EA release channel for UniFi Protect ([@AngellusMortis] - [#113432])
-- Bump `pysnmp-lextudio` to version `6.0.11` ([@lextm] - [#113463])
-- Tado fix water heater ([@erwindouna] - [#113464])
-- Bump aiodhcpwatcher to 0.8.2 ([@bdraco] - [#113466])
-- Bump axis to v55 ([@Kane610] - [#113479])
-- Bump croniter to 2.0.2 ([@dgomes] - [#113494])
-- Revert setting communication delay in Risco init ([@OnFreund] - [#113497])
-- Bump pyrisco to 0.5.10 ([@OnFreund] - [#113505])
-- Fix missing context when running script from template entity ([@emontnemery] - [#113523])
-- Bump ical to 7.0.3 to fix local-todo persisted with invalid DTSTART values ([@allenporter] - [#113526])
-- Fix Airthings BLE illuminance sensor name ([@joostlek] - [#113560])
-- Ignore Shelly block update with cfgChanged None ([@thecode] - [#113587])
-- Catch `TimeoutError` in `Brother` config flow ([@bieniu] - [#113593])
-- Bump axis to v56 ([@Kane610] - [#113608])
-- Bump pyunifiprotect to 5.0.1 ([@AngellusMortis] - [#113630])
-- Bump pyunifiprotect to 5.0.2 ([@AngellusMortis] - [#113651])
-- Add removal condition to Shelly battery sensor ([@bieniu] - [#113703])
-- Bump aioraven to 0.5.2 ([@cottsay] - [#113714])
-- Fix unknown values in onewire ([@epenet] - [#113731])
-- Bump pymodbus v3.6.6 ([@janiversen] - [#113796])
-- Catch API errors in cast media_player service handlers ([@emontnemery] - [#113839])
-- Bump pychromecast to 14.0.1 ([@emontnemery] - [#113841])
-- Fix startup race in cast ([@emontnemery] - [#113843])
-- Redact the area of traccar server geofences ([@ludeeus] - [#113861])
-- Bump pytedee_async to 0.2.17 ([@zweckj] - [#113933])
-- Bump axis to v57 ([@Kane610] - [#113952])
+- 精简 Notion 配置条目更新（刷新令牌和用户 ID）（[@bachya] - [#112832]）
+- 将 aioautomower 升级至 2024.3.2（[@Thomas55555] - [#113162]）
+- 将 aioautomower 升级至 2024.3.3（[@Thomas55555] - [#113430]）
+- 为 UniFi Protect 检查 EA 发布通道（[@AngellusMortis] - [#113432]）
+- 将 `pysnmp-lextudio` 升级至版本 `6.0.11`（[@lextm] - [#113463]）
+- Tado 修复热水器（[@erwindouna] - [#113464]）
+- 将 aiodhcpwatcher 升级至 0.8.2（[@bdraco] - [#113466]）
+- 将 axis 升级至 v55（[@Kane610] - [#113479]）
+- 将 croniter 升级至 2.0.2（[@dgomes] - [#113494]）
+- 还原在 Risco 初始化中设置通信延迟的操作（[@OnFreund] - [#113497]）
+- 将 pyrisco 升级至 0.5.10（[@OnFreund] - [#113505]）
+- 修复从模板实体运行脚本时缺失上下文的问题（[@emontnemery] - [#113523]）
+- 将 ical 升级至 7.0.3，以修复本地待办事项持久化无效 DTSTART 值的问题（[@allenporter] - [#113526]）
+- 修复 Airthings BLE 照度传感器名称（[@joostlek] - [#113560]）
+- 忽略 cfgChanged 为 None 的 Shelly block 更新（[@thecode] - [#113587]）
+- 在 `Brother` 配置流程中捕获 `TimeoutError`（[@bieniu] - [#113593]）
+- 将 axis 升级至 v56（[@Kane610] - [#113608]）
+- 将 pyunifiprotect 升级至 5.0.1（[@AngellusMortis] - [#113630]）
+- 将 pyunifiprotect 升级至 5.0.2（[@AngellusMortis] - [#113651]）
+- 为 Shelly 电池传感器添加移除条件（[@bieniu] - [#113703]）
+- 将 aioraven 升级至 0.5.2（[@cottsay] - [#113714]）
+- 修复 onewire 中的未知值（[@epenet] - [#113731]）
+- 将 pymodbus 升级至 v3.6.6（[@janiversen] - [#113796]）
+- 在 cast 媒体播放器服务处理程序中捕获 API 错误（[@emontnemery] - [#113839]）
+- 将 pychromecast 升级至 14.0.1（[@emontnemery] - [#113841]）
+- 修复 cast 中的启动竞态问题（[@emontnemery] - [#113843]）
+- 对 traccar 服务器地理围栏的区域进行脱敏处理（[@ludeeus] - [#113861]）
+- 将 pytedee_async 升级至 0.2.17（[@zweckj] - [#113933]）
+- 将 axis 升级至 v57（[@Kane610] - [#113952]）
 
 [#111133]: https://github.com/home-assistant/core/pull/111133
 [#111441]: https://github.com/home-assistant/core/pull/111441
@@ -694,39 +603,31 @@ The following integration us now available via the Home Assistant UI:
 
 ## Release 2024.3.3 - March 22
 
-- Update cosign to 2.2.3 ([@frenck] - [#113996])
-- Bump axis to v58 ([@Kane610] - [#114008])
+- 将 cosign 更新至 2.2.3（[@frenck] - [#113996]）
+- 将 axis 升级至 v58（[@Kane610] - [#114008]）
 
 [#113996]: https://github.com/home-assistant/core/pull/113996
 [#114008]: https://github.com/home-assistant/core/pull/114008
 [@frenck]: https://github.com/frenck
 [@Kane610]: https://github.com/Kane610
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以前往的更多地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "AEMET" %}
 
-The daily data for the current day wasn't available after midday, and
-now it will be. Automations and scripts relying on `day[0]` for checking
-the next-day forecast will have to be adjusted to use `day[1]` instead.
+当前日期的每日数据在中午之后不可用，现在可以了。依赖 `day[0]` 检查次日预报的自动化和脚本将不得不调整为使用 `day[1]`。
 
-([@Noltari] - [#107795]) ([documentation](/integrations/aemet))
+（[@Noltari] - [#107795]）（[文档](/integrations/aemet)）
 
 [@Noltari]: https://github.com/Noltari
 [#107795]: https://github.com/home-assistant/core/pull/107795
@@ -735,14 +636,11 @@ the next-day forecast will have to be adjusted to use `day[1]` instead.
 
 {% details "JuiceNet" %}
 
-The JuiceNet integration has been removed.
+JuiceNet 集成已被移除。
 
-Enel X has migrated from JuiceNet to JuicePass, rendering the JuiceNet
-integration useless. Background and alternative solutions to the juicenet
-integration can be found in the related
-[issue](https://github.com/home-assistant/core/issues/86588).
+Enel X 已从 JuiceNet 迁移到 JuicePass，使 JuiceNet 集成失去了作用。有关 juicenet 集成的背景信息和替代方案，请参阅相关的[问题](https://github.com/home-assistant/core/issues/86588)。
 
-([@emontnemery] - [#111477])
+（[@emontnemery] - [#111477]）
 
 [#111477]: https://github.com/home-assistant/core/pull/111477
 
@@ -750,14 +648,11 @@ integration can be found in the related
 
 {% details "Met.no" %}
 
-The met.no integration previously created two entities for each configured
-location: one provided daily weather forecasts,
-and one provided hourly forecasts.
+met.no 集成之前为每个配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The met.no integration now only creates a single entity that provides
-both daily and hourly weather forecasts.
+met.no 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@emontnemery] - [#97023]) ([documentation](/integrations/met))
+（[@emontnemery] - [#97023]）（[文档](/integrations/met)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#97023]: https://github.com/home-assistant/core/pull/97023
@@ -766,10 +661,9 @@ both daily and hourly weather forecasts.
 
 {% details "MQTT" %}
 
-Aux heat, deprecated in Home Assistant Core 2023.9, is now removed from
-the MQTT climate.
+辅助加热（Aux heat）在 Home Assistant Core 2023.9 中已被弃用，现已从 MQTT 空调中移除。
 
-([@jbouwh] - [#109513]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#109513]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#109513]: https://github.com/home-assistant/core/pull/109513
@@ -778,56 +672,37 @@ the MQTT climate.
 
 {% details "Z-Wave" %}
 
-For Z-Wave `climate` entities, the behavior of the `climate.turn_on` service
-has changed. Previously, the service would act in the following order depending
-on whether the corresponding conditions were met:
+对于 Z-Wave `climate` 实体，`climate.turn_on` 服务的行为已发生变化。之前，该服务会根据相应条件是否满足，按以下顺序执行：
 
-1. If the entity supported the `off` mode and exactly one additional mode,
-   `climate.turn_on` would set the mode to the additional mode.
-2. If conditions for 1 were not met and at least one of the following modes were
-   available, the service would set the mode to the first mode it found
-   in the specified order: `heat_cool`, `heat`, `cool`.
-3. If conditions for 1 and 2 were not met, the service would silently do nothing.
+1. 如果实体支持 `off` 模式且恰好还有一个额外模式，`climate.turn_on` 会将模式设置为该额外模式。
+2. 如果不满足条件 1，且以下至少一种模式可用，服务会将模式设置为按指定顺序找到的第一个模式：`heat_cool`、`heat`、`cool`。
+3. 如果条件 1 和 2 均不满足，服务将静默地不执行任何操作。
 
-Now, the service follows the following behavior in order:
+现在，该服务按以下顺序执行：
 
-1. If the entity supports the `resume` thermostat mode, it will be used to
-   restore the last mode you used before the entity was turned off.
-2. If the condition for 1 isn't met and the entity was turned off in
-   Home Assistant, and Home Assistant wasn't restarted, Home Assistant
-   remembers the last "on" mode and will set it to that mode. Home Assistant
-   will be unable to set the entity to the previous mode if Home Assistant
-   starts with the entity already in `off` mode since the integration will
-   not know what the previous mode was.
-3. If conditions for 1 and 2 are not met and at least one of the following
-   modes is available, the service sets the mode to the first mode it finds
-   in the specified order: `heat_cool`, `heat`, `cool`
-   (no change to condition 2 above).
-4. If conditions for 1, 2, and 3 are not met, the mode will be set to the first
-   supported mode it finds (like `dry` or `fan_only`).
+1. 如果实体支持 `resume` 恒温器模式，将使用它来恢复实体关闭之前你最后使用的模式。
+2. 如果不满足条件 1，且实体是在 Home Assistant 中被关闭的，并且 Home Assistant 没有重启，Home Assistant 会记住最后一个"开启"模式并将其设置为该模式。如果 Home Assistant 启动时实体已处于 `off` 模式，Home Assistant 将无法把实体设置为之前的模式，因为集成不知道之前的模式是什么。
+3. 如果条件 1 和 2 均不满足，且以下至少一种模式可用，服务会将模式设置为按指定顺序找到的第一个模式：`heat_cool`、`heat`、`cool`（与上面的条件 2 相比无变化）。
+4. 如果条件 1、2 和 3 均不满足，模式将被设置为找到的第一个受支持的模式（如 `dry` 或 `fan_only`）。
 
-([@raman325] - [#109187]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#109187]）（[文档](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#109187]: https://github.com/home-assistant/core/pull/109187
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解适用于你的集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得注意的内容：
 
-- [Altering config entries](https://developers.home-assistant.io/blog/2024/02/12/async_update_entry/)
-- [Deprecate use of @bind_hass and hass.components](https://developers.home-assistant.io/blog/2024/02/27/deprecate-bind-hass-and-hass-components)
-- [Introducing device name translations](https://developers.home-assistant.io/blog/2024/02/28/device-name-translations)
-- [It is now required for lights to set color mode](https://developers.home-assistant.io/blog/2024/02/12/light-color-mode-mandatory/)
-- [New Climate entity toggle method](https://developers.home-assistant.io/blog/2024/02/25/Climate-toggle-service)
-- [New single instance only manifest option](https://developers.home-assistant.io/blog/2024/02/26/single-instance-only-manifest-option)
-- [Support for platform translations in separate files will be removed](https://developers.home-assistant.io/blog/2024/03/05/platform_entity_translations_deprecation)
+- [更改配置条目](https://developers.home-assistant.io/blog/2024/02/12/async_update_entry/)
+- [弃用 @bind_hass 和 hass.components 的使用](https://developers.home-assistant.io/blog/2024/02/27/deprecate-bind-hass-and-hass-components)
+- [引入设备名称翻译](https://developers.home-assistant.io/blog/2024/02/28/device-name-translations)
+- [灯现在必须设置颜色模式](https://developers.home-assistant.io/blog/2024/02/12/light-color-mode-mandatory/)
+- [新的 Climate 实体切换方法](https://developers.home-assistant.io/blog/2024/02/25/Climate-toggle-service)
+- [新的单实例 manifest 选项](https://developers.home-assistant.io/blog/2024/02/26/single-instance-only-manifest-option)
+- [对单独文件中平台翻译的支持将被移除](https://developers.home-assistant.io/blog/2024/03/05/platform_entity_translations_deprecation)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
-
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2024.3](/changelogs/core-2024.3)
+## 所有变更
+当然，本次发布还有更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2024.3 完整更新日志](/changelogs/core-2024.3)

@@ -8,36 +8,21 @@ author_twitter: frenck
 categories: Announcements
 og_image: /images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg
 ---
-
 <a href='https://community.home-assistant.io/c/month-of-what-the-heck/61'><img src='/images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg' style='border: 0;box-shadow: none;'></a>
 
-**TL;DR**: For all of December 🎄, we are opening up to share any issue, idea,
-suggestion, or annoyance you have with Home Assistant
-[on our community forums]!
+**TL;DR**：整个 12 月 🎄，我们将敞开大门，欢迎大家在[我们的社区论坛]上分享你对 Home Assistant 的任何问题、想法、建议或不满！
 
 [on our community forums]: https://community.home-assistant.io/c/month-of-what-the-heck/61
 
-## Welcome to the month of “What the heck?!”: Third edition
+## 欢迎来到"搞什么鬼？！"月：第三届
 
-**It’s back!** 🎉 We are thrilled to announce the **third** edition of the month
-of “What the heck?!” (WTH for short). Every [two] [years], we take the time to
-pause, listen, and dive deep into the little things that maybe you go
-*“What the heck?!”* about Home Assistant.
+**它回来了！** 🎉 我们很高兴地宣布"搞什么鬼？！"月（简称 WTH）的**第三届**正式开启。每隔[两][年]，我们都会暂停脚步，倾听大家的声音，深入探讨那些让你对 Home Assistant 发出*"搞什么鬼？！"*感叹的小问题。
 
-We’ve been [growing really hard for years now] with over a million
-Home Assistant-powered smart homes out there, and, as of this year, we are also
-[the \#1 open source project on GitHub]!
+这些年来我们一直在[飞速成长]，如今已有超过一百万个由 Home Assistant 驱动的智能家居，而且从今年开始，我们还成为了[GitHub 上的 \#1 开源项目]！
 
-A lot has happened since [the last edition two years ago]. Lots of effort went
-into making a [voice-controlled Home Assistant] a reality. We have implemented
-[new dashboards and cards] (with drag-and-drop!),
-[added organization capabilities] with labels and categories, and so [much]
-[more]! But did everything turn out the way it should? Did we miss things?
-Or, worse, did something start to annoy you?
+自[两年前的上一届]以来，发生了很多事情。我们投入了大量精力，让[语音控制的 Home Assistant] 成为现实。我们实现了[新的仪表盘和卡片]（支持拖拽！），[通过标签和分类添加了组织功能]，还有[很][多]其他改进！但一切是否都如预期般顺利？我们是否遗漏了什么？或者更糟的是，是否有东西开始让你感到烦恼？
 
-That is what this month is about! This year, we are kicking it off in the month
-of **December** as a nice closing activity for this year, and we can’t wait to
-hear from 👉 **YOU** 👈!
+这正是这个月的意义所在！今年，我们选择在 **12 月**启动这项活动，作为对今年的美好收官，我们迫不及待地想听到 👉 **你** 👈 的声音！
 
 [added organization capabilities]: /blog/2024/04/03/release-20244/#three-new-ways-to-organize
 [growing really hard for years now]: https://analytics.home-assistant.io/
@@ -52,54 +37,36 @@ hear from 👉 **YOU** 👈!
 
 <!--more-->
 
-### Lowering the barrier for sharing WTH?! moments
+### 降低分享 WTH?! 时刻的门槛
 
-We realize reporting bugs on our [GitHub] might be a steep hill and, for some,
-maybe even a bit scary. You need a GitHub account to report an issue following
-issue templates and forms, and the report itself needs to be written in a way
-that a developer can work with. Above all, we use our issue tracker to track
-actual issues and bugs, not small feature requests or annoyances.
+我们意识到，在 [GitHub] 上报告错误可能门槛较高，对某些人来说甚至有点吓人。你需要一个 GitHub 账号，按照问题模板和表单来报告问题，而且报告本身还需要以开发人员能够处理的方式来撰写。最重要的是，我们的问题跟踪器用于跟踪实际的问题和错误，而不是小的功能请求或不满。
 
-While this is a common and reasonable process to collect, track, and process
-bugs, our issue tracking-process might not be the ideal way to learn about your
-*“What the heck?!”* moments, small tweaks, and improvements that can make us
-all enjoy Home Assistant even more.
+虽然这是收集、跟踪和处理错误的常见且合理的流程，但我们的问题跟踪流程可能并不是了解你的*"搞什么鬼？！"*时刻、小调整以及能让我们所有人更好地享受 Home Assistant 的改进的理想方式。
 
-Today, we have opened up a [Community Forum category] as a safe, lower-barrier
-place to talk about your Home Assistant “What the heck?!” moments.
-More importantly: discuss and vote on topics your fellow home automators have
-brought up.
+今天，我们开设了一个[社区论坛分类]，作为一个安全、低门槛的场所，让你畅谈对 Home Assistant 的"搞什么鬼？！"时刻。更重要的是：可以讨论并投票支持其他智能家居爱好者提出的话题。
 
 [Community Forum category]: https://community.home-assistant.io/c/month-of-what-the-heck/61
 [GitHub]: https://github.com/home-assistant/core/issues/new/choose
 
-## What are we looking for?
+## 我们在寻找什么？
 
-Just as with previous editions, I sent out a related question on my socials
-earlier this week:
+与往届一样，本周早些时候我在社交媒体上发布了一个相关问题：
 
-> 🎅 𝘚𝘢𝘯𝘵𝘢 𝘮𝘪𝘨𝘩𝘵 𝘣𝘦 𝘭𝘪𝘴𝘵𝘦𝘯𝘪𝘯𝘨… If you could ask for one small Home Assistant
-> improvement this holiday season, what would it be?
+> 🎅 𝘚𝘢𝘯𝘵𝘢 𝘮𝘪𝘨𝘩𝘵 𝘣𝘦 𝘭𝘪𝘴𝘵𝘦𝘯𝘪𝘯𝘨… 如果你能在这个假期为 Home Assistant 许愿一个小改进，你会许什么愿？
 
-The answers to this question pretty much capture the goal behind this month:
-Finding those nice quality-of-life features and little annoyances, highlighting
-inconsistencies, suggestions for things that could be streamlined more, and even
-big-ticket items. All of those things would make Home Assistant even more
-awesome for everyone.
+这个问题的答案基本概括了这个月的目标：寻找那些提升生活品质的贴心功能和小烦恼，指出不一致之处，提出可以进一步简化的建议，甚至包括一些大项目。所有这些都会让 Home Assistant 对每个人来说更加出色。
 
-I’ve received many responses on these social media posts on [X], [Mastodon],
-and [Bluesky]. Most of the responses there are **exactly** what we are looking
-for this month. I’ve picked a few from these platforms to show you what I mean:
+我在 [X]、[Mastodon] 和 [Bluesky] 上的这些社交媒体帖子收到了很多回复。那里的许多回复正是我们这个月**恰恰**想要的内容。我从这些平台上挑选了几个例子来说明我的意思：
 
-- “*Makes exposing entities to HomeKit the same as to Alexa & Google*” ([Peter Hardy-vanDoorn])
-- *"Polygon zones would be so very helpful instead of just the base circle"* ([KrispKiwi])
-- “*Edit a scene without activating it. I can only edit my sleep scene after everyone goes to sleep or in YAML.”* ([codebuild21])
-- *"The possibility of catching errors in automations and being able to take actions when they occur 🙂"* ([Sergio Mayoral])
-- *"Not Fancy! Better backup management, especially pruning options!"* ([Alex Alami])
-- *"Persist my prefered dashboard across my different devices/browsers."* ([Carlos Sánchez López])
-- *"Home Assistant voice hardware!"* ([Paulus Schoutsen]) 😆
+- "*让向 HomeKit 暴露实体的方式与向 Alexa 和 Google 暴露的方式一致*"（[Peter Hardy-vanDoorn]）
+- *"多边形地理位置区域会非常有用，而不是只有基本的圆形"*（[KrispKiwi]）
+- "*在不激活场景的情况下编辑场景。我只能在所有人入睡后或在 YAML 中编辑我的睡眠场景。"*（[codebuild21]）
+- *"能够在自动化中捕获错误，并在错误发生时采取动作 🙂"*（[Sergio Mayoral]）
+- *"不追求花哨！更好的备份管理，尤其是清理选项！"*（[Alex Alami]）
+- *"在我不同的设备/浏览器上持久保存我偏好的仪表盘。"*（[Carlos Sánchez López]）
+- *"Home Assistant 语音硬件！"*（[Paulus Schoutsen]）😆
 
-These are all great topics for the month of “What the heck?!”, I hope they inspire you for more topics to share 💖.
+这些都是"搞什么鬼？！"月的绝佳话题，希望它们能启发你分享更多话题 💖。
 
 [Alex Alami]: https://bsky.app/profile/aaposutry.bsky.social/post/3lby3xqhzzk2w
 [Bluesky]: https://bsky.app/profile/did:plc:ofidofdlypuxb2dlfdmbh3a3/post/3lbx2w2kh5a2p
@@ -112,21 +79,13 @@ These are all great topics for the month of “What the heck?!”, I hope they i
 [Sergio Mayoral]: https://x.com/sermayoral/status/1862109088139583917
 [X]: https://x.com/Frenck/status/1861823068735181154
 
-## Roadmap
+## 路线图
 
-As you might be aware, we also create and publish a bigger, high level, roadmap
-for the greater direction of Home Assistant. A few weeks back, [Madelena]
-and [JLo] shared the [2024 Year-end update of our roadmap].
+你可能知道，我们还会为 Home Assistant 的整体方向制定并发布一份更宏观的高层次路线图。几周前，[Madelena] 和 [JLo] 分享了[我们路线图的 2024 年终更新]。
 
-This year’s month of “What the heck?!” is thus different in this regard, as in
-previous editions we didn’t have any roadmap in place. For this year’s WTH,
-the product team will also be watching for items that will help shape and
-prioritize our roadmap for the near future.
+因此，今年的"搞什么鬼？！"月在这一点上有所不同，因为往届我们还没有任何路线图。对于今年的 WTH，产品团队也将关注那些有助于塑造和确定我们近期路线图优先级的事项。
 
-As a matter of fact, many items on this year’s roadmap that we’ve worked on
-have their origins or have been shaped by topics from the previous WTH from
-2022. For example, the [ability to organize automations] and the ability to 
-[drag-and-drop cards on your dashboards].
+事实上，今年路线图中我们处理的许多事项，其起源或形成都受到 2022 年上一届 WTH 话题的影响。例如，[组织自动化的能力]以及在仪表盘上[拖拽卡片]的功能。
 
 [2024 Year-end update of our roadmap]: https://www.home-assistant.io/blog/2024/11/15/roadmap-2024h2/
 [ability to organize automations]: https://community.home-assistant.io/t/why-are-all-automations-in-one-big-list/467153?u=frenck
@@ -134,80 +93,58 @@ have their origins or have been shaped by topics from the previous WTH from
 [JLo]: https://github.com/jlpouffier
 [Madelena]: https://github.com/madelena
 
-## Why December?
+## 为什么是 12 月？
 
-In the previous editions, we had this month in October; this year, we decided to
-move it to December. We figured, the holiday season is perfect for this event. 🎄
+在往届中，这个活动是在 10 月举行的；今年，我们决定将其移至 12 月。我们认为，假期季节非常适合这项活动。🎄
 
-Many of us have a bit more time on our hands during the holidays, whether that’s
-tinkering with automations, exploring our new dashboards, contributing to our
-project, or simply enjoying engaging our active and vibrant community.
+假期期间，我们许多人都有更多空闲时间，无论是摆弄自动化、探索新仪表盘、为项目做贡献，还是仅仅享受与我们活跃而充满活力的社区的互动。
 
-## Start sharing your WTH!
+## 开始分享你的 WTH！
 
-👆That title says it all really. Start sharing **your** “What the heck?!”
-moment, browse through all the WTH moments others brought up, and vote for the
-ones you feel the same about.
+👆这个标题已经说明了一切。开始分享**你的**"搞什么鬼？！"时刻，浏览其他人提出的所有 WTH 时刻，并为你有同感的那些投票。
 
-We are excited about this month and looking forward to everything brought up!
+我们对这个月感到兴奋，期待大家提出的一切！
 
-**[Join us on the forums!]**, or read the **[FAQ](#faq)** below.
+**[来论坛加入我们！]**，或阅读下方的**[常见问题](#faq)**。
 
 [Join us on the forums!]: https://community.home-assistant.io/c/month-of-what-the-heck/61
 
 <p class='img'>
 <img src='/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
-So, when does Home Assistant trigger this moment for you?
+那么，Home Assistant 会在什么时候让你产生这样的时刻呢？
 </p>
 
-## FAQ
+## 常见问题
 
-- **_“Great! I have multiple things! Should I put all my stuff in a single
-  topic?!”_**
+- **_"太好了！我有很多想法！我应该把所有内容都放在一个话题里吗？！"_**
 
-  **No**, please create **multiple**, **smaller** topics. There is no limitation
-  on how many forum topics one can create for WTH. Each topic can be voted on,
-  picked up, and maybe even resolved. Also, having multiple things stacked in
-  a single forum topic makes resolving, discussing, and voting on them hard.
+  **不要**，请创建**多个**、**更小的**话题。对于 WTH，每个人可以创建的论坛话题数量没有限制。每个话题都可以被投票、被采纳，甚至可能被解决。此外，把多个内容堆在一个论坛话题里，会让解决、讨论和投票变得困难。
 
 <br />
 
-- **_“Is everything reported going to be fixed/addressed?”_**
+- **_"所有报告的内容都会被修复/处理吗？"_**
 
-  Sorry, but the answer here is **no**; there is no guarantee that it will
-  happen. The goal is to lower the barrier reporting things for one month.
-  Code contributors will definitely join the effort and address a few of the
-  listed things. Still, in the end, the number of submissions in WTH is,
-  in general, simply too much to address. However, we have picked up a lot of
-  items over the years (including bigger topics); it helps us shape our roadmap.
+  抱歉，这里的答案是**不会**；无法保证一定会实现。目标是在这一个月内降低报告问题的门槛。代码贡献者肯定会参与其中并处理其中一些列出的事项。不过，归根结底，WTH 的提交数量通常实在太多，无法全部处理。尽管如此，这些年来我们已经采纳了许多事项（包括一些较大的话题）；这有助于我们规划路线图。
 
 <br /><a name='no-new-integrations'></a>
 
-- **_"I really want this new integration or add-on to be implemented, so I can
-  use my devices. Is this the right place for it?”_**
+- **_"我真的很希望实现这个新的集成或附加组件，这样我就能使用我的设备了。这里是提这个需求的合适地方吗？"_**
 
-  **No**, this event is **not** for requesting new add-ons or device/services
-  integrations. Please use the "[Feature Requests]" forum category instead.
+  **不是**，这个活动**不是**用来请求新的附加组件或设备/服务集成的。请改用论坛的"[功能请求]"分类。
 
 <br />
 
-- **_“My WTH topic is one of the top-voted ones, so it is going to be
-  fixed/addressed, right?”_**
+- **_"我的 WTH 话题是票数最高的之一，所以它一定会被修复/处理，对吧？"_**
 
-  This is **not** a contest. Voting will help with visibility and give a sense
-  of the suggestion's impact. However, it might be difficult or too big to
-  implement. A topic with lots of votes is more likely to be noticed by a
-  contributor, but it is not guaranteed to be picked up.
-  
-  Topics with a lot of engagement, of course, help us shape our future roadmap.
+  这**不是**一场比赛。投票有助于提高可见度，并反映建议的影响力。然而，实现起来可能很困难或规模太大。票数多的话题更容易被贡献者注意到，但不保证一定会被采纳。
+
+  当然，参与度高的话题有助于我们规划未来的路线图。
 
 <br />
 
-- **_“I’ve found a bug and am comfortable with GitHub. Where should I report my
-  issue now?”_**
+- **_"我发现了一个错误，而且我很熟悉 GitHub。现在我该在哪里报告我的问题？"_**
 
-  If you are comfortable using GitHub, please, by all means,
-  [file an issue report on GitHub] instead.
+  如果你能熟练使用 GitHub，请务必改为[在 GitHub 上提交问题报告]。
 
 [Feature Requests]: https://community.home-assistant.io/c/feature-requests/13
 [file an issue report on GitHub]: https://github.com/home-assistant/core/issues/new/choose

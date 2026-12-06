@@ -1,0 +1,8 @@
+4/4 file(s) still to translate (rest already Chinese or missing)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_data/action_domains.yml, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_data/action_domains.yml, round 2)
+translated: source/_data/action_domains.yml (23s, 31.8/h, 1/4)
+translated: source/_data/building_block_categories.yml (18s, 54.6/h, 2/4)
+translated: source/_data/condition_domains.yml (21s, 70.6/h, 3/4)
+translated: source/_data/trigger_domains.yml (22s, 82.3/h, 4/4)
+done: 4 translated, 0 failed -> scripts/failed-7-sweep-yaml.txt

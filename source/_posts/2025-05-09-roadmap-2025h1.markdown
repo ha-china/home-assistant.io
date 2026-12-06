@@ -11,128 +11,128 @@ og_image: /images/blog/2025-05-roadmap-2025h1/art.jpg
 ---
 <img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/images/blog/2025-05-roadmap-2025h1/roadmap-2025-cover.png" class='no-shadow'/>
 
-It's been a year since we launched [our first roadmap](/blog/2024/06/12/roadmap-2024h1/) for Home Assistant, which means it's time to launch this year's first update! In 2025, we're building on our direction to make Home Assistant easier to use for everyone in your household, and taking it to the next level by making smart homes more intuitive, proactive, and user-friendly. 🚀
+距离我们发布 Home Assistant 的[首份路线图](/blog/2024/06/12/roadmap-2024h1/)已经过去一年了，是时候发布今年的第一次更新了！在 2025 年，我们将延续让 Home Assistant 对您家中的每个人都更易于使用的方向，并更进一步，让智能家居更加直观、主动和用户友好。🚀
 
-This centers on helping Home Assistant understand devices in their context, and cataloging every device that works with Home Assistant through a new project, Device Database. And we will do this the Home Assistant way --- through the power of our community and our collective intelligence. (...but that's not all! The roadmap also covers many product areas we are aiming to work on from automation to voice to dashboard [and more](#and-thats-not-all-for-this-year)!)
+这一切的核心是帮助 Home Assistant 在上下文中理解设备，并通过一个名为 Device Database 的新项目，对每一款与 Home Assistant 兼容的设备进行编目。我们将以 Home Assistant 的方式来实现——借助我们社区的力量和集体智慧。（……但这还不是全部！路线图还涵盖了我们计划投入精力的许多产品领域，从自动化到语音再到仪表盘，[以及更多](#and-thats-not-all-for-this-year)！）
 
-If you're new to our roadmaps or curious about how they guide the development of Home Assistant, be sure to check out [our introduction](/blog/2024/06/12/roadmap-introduction/) to Home Assistant roadmaps. As always, your feedback is incredibly valuable, so please give us your thoughts in the comments.
+如果您对我们的路线图还不熟悉，或者好奇它们如何指导 Home Assistant 的开发，请务必阅读[我们对 Home Assistant 路线图的介绍](/blog/2024/06/12/roadmap-introduction/)。一如既往，您的反馈对我们极其宝贵，欢迎在评论中分享您的想法。
 <!-- TOC -->
 
-- [One year on the road](#one-year-on-the-road)
-- [The smart home administrator as an inventor](#the-smart-home-administrator-as-an-inventor)
-- [From shared wisdom to collective intelligence](#from-shared-wisdom-to-collective-intelligence)
-- [Putting Devices in Context](#putting-devices-in-context)
-- [Introducing the Device Database](#introducing-the-device-database)
-- [And that's not all for this year!](#and-thats-not-all-for-this-year)
-- [Laying the Groundwork for a Truly Smart Home](#laying-the-groundwork-for-a-truly-smart-home)
+- [一年之路](#one-year-on-the-road)
+- [作为发明家的智能家居管理员](#the-smart-home-administrator-as-an-inventor)
+- [从共享智慧到集体智慧](#from-shared-wisdom-to-collective-intelligence)
+- [将设备置于上下文中](#putting-devices-in-context)
+- [Device Database 介绍](#introducing-the-device-database)
+- [今年还不止这些！](#and-thats-not-all-for-this-year)
+- [为真正的智能家居奠定基础](#laying-the-groundwork-for-a-truly-smart-home)
 
 <!-- /TOC -->
 <!--more-->
-## One year on the road
+## 一年之路
 
-Last year, we introduced [our very first roadmap](/blog/2024/06/12/roadmap-2024h1/)---and it wasn't just plans on paper. It marked a new chapter for Home Assistant: one where we made our direction clear, set ambitious goals, and invited the whole community along for the ride.
+去年，我们发布了[首份路线图](/blog/2024/06/12/roadmap-2024h1/)——它不仅仅是纸上的计划。它标志着 Home Assistant 新篇章的开启：我们明确了方向，设定了雄心勃勃的目标，并邀请整个社区与我们同行。
 
-In [2024](/blog/2024/06/12/roadmap-2024h1/), we focused on building a smart home that has a high Home Approval Factor: helping both the maintainer and residents of the smart home unlock more value from Home Assistant without needing to be an expert. This was done by improving the touchpoints that all members of the household will interact with, such as automations, dashboards, and voice interactions, while maintaining the power and depth of the platform for our power users and admins.
+在 [2024 年](/blog/2024/06/12/roadmap-2024h1/)，我们专注于打造一个具有高"家庭认可度"（Home Approval Factor）的智能家居：帮助智能家居的维护者和居住者无需成为专家，就能从 Home Assistant 中获得更多价值。为此，我们改进了家庭所有成员都会接触到的触点，例如自动化、仪表盘和语音交互，同时为我们的高级用户和管理员保留了平台的强大功能与深度。
 
-The real challenge lay in building a roadmap from scratch. That meant not only poring through and prioritizing every single feature request, but also increasing transparency and building trust in the roadmap within our organization and our community as a beacon that can help guide the development of the project. Thanks to the feedback, energy, and contributions from our global community, we've made huge strides. In the past year, we tackled some of the biggest pain points, such as drag-and-drop dashboard improvements, automation grouping, standard voice assistant hardware, better automated backups, and more.
+真正的挑战在于从零开始构建一份路线图。这不仅意味着要仔细梳理并确定每一项功能请求的优先级，还要提高透明度，在组织内部和社区中建立对路线图的信任，使其成为能够指导项目发展的灯塔。得益于全球社区的反馈、热情和贡献，我们取得了巨大的进步。在过去一年里，我们解决了一些最大的痛点，例如拖放式仪表盘的改进、自动化分组、标准化的语音助手硬件、更好的自动备份等等。
 
-Now, in 2025, we are ready to lay the groundwork for the next big step forward: Making Home Assistant *truly smart* through our collective effort and intelligence.
+现在，在 2025 年，我们已准备好为下一个重大飞跃奠定基础：通过我们的集体努力和智慧，让 Home Assistant 变得*真正智能*。
 
-## The smart home administrator as an inventor
+## 作为发明家的智能家居管理员
 
-Home Approval Factor means that a successful smart home isn't just great for the person who set it up, but for everyone who lives there. Whether it's your partner, kids, or roommates, we want Home Assistant to feel intuitive and supportive for the whole household.
+"家庭认可度"意味着一个成功的智能家居不仅对搭建它的人很棒，也要对住在那里的每个人都很好。无论是您的伴侣、孩子还是室友，我们都希望 Home Assistant 对整个家庭来说都直观且贴心。
 
-In some ways, being a smart home administrator is like being an inventor (or, as we would say, a product manager). To be a great inventor, you need to understand your users. What are their needs? What solutions can you invent to solve their problems? How do you know you solved their problems? Can you improve upon the solution?
+从某种意义上说，成为一名智能家居管理员就像成为一名发明家（或者用我们的话说，产品经理）。要成为一名优秀的发明家，您需要了解您的用户。他们的需求是什么？您可以发明什么解决方案来解决他们的问题？您如何知道自己解决了他们的问题？您能否改进这个解决方案？
 
-Home Assistant provides all the building blocks for our administrators to build whatever they want and let their imaginations run wild, and better yet, it's easier than ever with the improvements we made last year! However, that's also the curse of a blank slate. Inventing fun and hyper-personalized solutions for niche problems is a major appeal of Home Assistant, but sometimes, maintenance of a smart home can be a chore --- not every single problem requires reinventing the wheel.
+Home Assistant 为我们的管理员提供了所有的构建模块，让他们可以随心所欲地构建任何东西，尽情发挥想象力。更棒的是，得益于我们去年所做的改进，这一切比以往任何时候都更容易！然而，这也是一张白纸的诅咒。为小众问题发明有趣且高度个性化的解决方案是 Home Assistant 的一大魅力，但有时，维护智能家居可能是一件苦差事——并非每个问题都需要重新发明轮子。
 
-The reality today is that, according to our [community survey](/blog/2025/04/16/state-of-the-open-home-recap/#research), just 46% of partners and only 27% of children of long-time Home Assistant users are directly interacting with Home Assistant. That's a big gap, and it highlights a broader challenge: Even the most experienced smart home administrators don't always have the complete picture of their household's needs. They may not realize what would help until something goes wrong. And it's unreasonable to expect everyone to be an expert in everything --- from automations to dashboards to onboarding new users.
+现实情况是，根据我们的[社区调查](/blog/2025/04/16/state-of-the-open-home-recap/#research)，在长期使用 Home Assistant 的用户中，只有 46% 的伴侣和仅 27% 的孩子会直接与 Home Assistant 交互。这是一个巨大的差距，也凸显了一个更广泛的挑战：即使是最有经验的智能家居管理员，也不一定能完全了解家庭的需求。他们可能直到出了问题才意识到什么会有帮助。而且，期望每个人都是万事通也是不合理的——从自动化到仪表盘，再到新用户的引导。
 
-## From shared wisdom to collective intelligence
+## 从共享智慧到集体智慧
 
 <p class='img'><img alt="wisdom spread across social, chats, and videos" src="/images/blog/2025-05-roadmap-2025h1/shared-wisdom.jpg"/></p>
 
-Right now, if a smart home admin wants to improve their setup, they have to go hunting---through our community forums, GitHub repos, Reddit threads, YouTube videos, Discord chats... you name it---trying to find tips and tricks that apply to their specific case. You share incredible wisdom with each other every day, but much of it is scattered, short-lived, or hard to apply without lots of customization.
+现在，如果一位智能家居管理员想要改进自己的配置，他们必须四处搜寻——翻遍我们的社区论坛、GitHub 仓库、Reddit 帖子、YouTube 视频、Discord 聊天……应有尽有——试图找到适用于自己特定情况的技巧和窍门。你们每天都在彼此分享令人惊叹的智慧，但其中很多内容是分散的、短暂的，或者需要大量定制才能应用。
 
-We believe it's time for a smarter system.
+我们认为是时候有一个更智能的系统了。
 
-What if Home Assistant could learn from our community's best ideas and use that knowledge to proactively suggest improvements? What if it could guide users based on what others have done in similar situations? That's the vision we're working toward: using collective intelligence to power a truly smart home.
+如果 Home Assistant 能够从我们社区的最佳创意中学习，并利用这些知识主动提出改进建议，会怎样？如果它能够根据其他人在类似情况下的做法来引导用户，又会怎样？这就是我们努力实现的愿景：利用集体智慧来驱动一个真正智能的家居。
 
 <p class='img'><img alt="organized shared wisdom is collective intelligence" src="/images/blog/2025-05-roadmap-2025h1/collective-intelligence.jpg"/></p>
 
-To get there, Home Assistant needs to *understand* what's in the home. Inside each home, there are the people, the spaces, and the devices. This year, we will start with helping Home Assistant understand devices in terms of (1) **context**: what each device is and how it is used, and (2) **information**: every device that works with Home Assistant and how it is supported.
+为了实现这一目标，Home Assistant 需要*理解*家中有什么。每个家庭里都有人、空间和设备。今年，我们将从帮助 Home Assistant 从以下两个方面理解设备开始：（1）**上下文**：每个设备是什么以及如何使用；（2）**信息**：每一款与 Home Assistant 兼容的设备以及它的支持情况。
 
-## Putting Devices in Context
+## 将设备置于上下文中
 
-Today, most devices in Home Assistant show up as a bundle of entities: a temperature sensor here, a switch there. This is by design --- we want to provide the ultimate flexibility in configuring your system, and will continue to do so. However, it is not without disadvantages.
+如今，Home Assistant 中的大多数设备都以一组实体的形式呈现：这里是一个温度传感器，那里是一个开关。这是有意为之的设计——我们希望在配置系统时提供极致的灵活性，并将继续这样做。然而，这并非没有缺点。
 
 <p class='img'><img alt="Fridge as a series of entities" src="/images/blog/2025-05-roadmap-2025h1/devices-without-context.jpg"/></p>
 
-For example, we don't always know that those entities together form, say, a fridge, which is essentially a mini house of its own: It may have temperature sensors, a door sensor, a light, and so on, but Home Assistant cannot assume them as any other sensors or lights within a room. Without that context, Home Assistant can't do much beyond letting users build their own dashboards and automations from scratch.
+例如，我们并不总是知道这些实体共同构成了，比如说，一台冰箱——它本质上是一个自成一体的小房子：它可能有温度传感器、门传感器、一盏灯等等，但 Home Assistant 无法将它们视为房间里的其他传感器或灯。没有这种上下文，Home Assistant 除了让用户从零开始构建自己的仪表盘和自动化之外，能做的并不多。
 
-As you add more devices, entities pile up, and Home Assistant starts to lose the thread of what's actually in the home. Your smart home should become more powerful as you add more devices, but at the cost of the difficulty of maintaining them also increasing exponentially.
+随着您添加更多设备，实体会不断堆积，Home Assistant 开始无法理清家中实际有什么。您的智能家居应该随着设备的增加而变得更强大，但维护它们的难度也在呈指数级增长。
 
-When we **put devices in context**, everything changes. A fridge becomes more than a list of entities --- it becomes an actual device that can have a dedicated dashboard, default automations, and contextual voice commands.
+当我们**将设备置于上下文中**时，一切都会改变。一台冰箱不再仅仅是一列实体——它成为一个真正的设备，可以拥有专属的仪表盘、默认自动化和情境语音命令。
 
 <p class='img'><img alt="Dashboards, Automation and Voice in context" src="/images/blog/2025-05-roadmap-2025h1/device-context.jpg"/></p>
 
-Here's how context unlocks a more streamlined experience across the platform:
+以下是上下文如何在整个平台上解锁更流畅的体验：
 
-- **Voice:** Assist can currently source the right sensor if it knows the area of the device. In the future, we can also intelligently exclude irrelevant sensors from a voice query. For example, "What's the temperature in the kitchen?" shouldn't return the freezer's internal temperature.
-- **Dashboards:** Integrations can provide customized cards and dashboards right from the start, providing a much more streamlined experience. For example, we can provide a fridge dashboard. It works with other devices, too. Imagine a car dashboard or a 3D printer dashboard.
-- **Automations:** By understanding what devices a user has and how they are commonly used, we can intelligently suggest automations created by our community. For example, "fridge door left open" or "fridge water leakage" alerts can be provided without building them manually from scratch.
+- **语音：** Assist 目前可以在知道设备所在区域的情况下找到正确的传感器。未来，我们还可以智能地从语音查询中排除不相关的传感器。例如，"厨房的温度是多少？"不应该返回冰箱冷冻室的内部温度。
+- **仪表盘：** 集成可以从一开始就提供定制的卡片和仪表盘，提供更加流畅的体验。例如，我们可以提供一个冰箱仪表盘。它也适用于其他设备。想象一下汽车仪表盘或 3D 打印机仪表盘。
+- **自动化：** 通过了解用户拥有哪些设备以及它们通常如何使用，我们可以智能地推荐由我们社区创建的自动化。例如，"冰箱门未关"或"冰箱漏水"的提醒可以直接提供，而无需手动从零开始构建。
 
-This will be a core architectural change that will be proposed and discussed in the coming months. We're building on what our contributors already share in integrations: knowledge about how devices are structured and how they should behave. My hope is that this will provide the framework for our contributors to contribute dashboards and automation blueprints to our code in exciting new ways.
+这将是一项核心架构变更，将在未来几个月内提出并讨论。我们建立在贡献者已经在集成中分享的内容之上：关于设备如何构建以及应该如何表现的知识。我希望这将为我们的贡献者提供一个框架，让他们能够以令人兴奋的新方式向我们的代码贡献仪表盘和自动化蓝图。
 
-## Introducing the Device Database
+## Device Database 介绍
 
-To make all this work, we also need a centralized, structured place to store and share device knowledge. That's where the Device Database---a brand new project from the Open Home Foundation---comes in.
+要让这一切成为现实，我们还需要一个集中化、结构化的地方来存储和共享设备知识。这就是 Device Database——Open Home Foundation 的一个全新项目——的用武之地。
 
-Think of it as a source of truth created, curated, and validated by the community. A place where we gather everything from metadata (like power usage or infrared codes) to factual information (setup instructions such as how to add or reset a device) to real-world setup insights and community creations (such as automation examples). It will contain information users intentionally submit to the database, nothing will be collected automatically without your explicit consent.
+把它想象成一个由社区创建、维护和验证的事实来源。在这里，我们汇集从元数据（如功耗或红外码）到事实信息（如如何添加或重置设备的设置说明），再到实际使用心得和社区创作（如自动化示例）的一切。它将只包含用户主动提交到数据库的信息，未经您的明确同意，不会自动收集任何内容。
 
-It's more than just having all device documentation in one place. We want to universalize all our collective experiences about devices in one place, which is more accessible, centralized, and structured than online websites and chat rooms.
+这不仅仅是把所有设备文档放在一个地方。我们希望将我们关于设备的所有集体经验统一到一个地方，这比在线网站和聊天室更易于访问、更集中、更有条理。
 
-With the Device Database, users both old and new can easily make well-informed choices and pick the best Home Assistant-compatible devices for them based on real usage experiences, allowing them to easily make decisions based on open home values --- privacy, choice, and sustainability.
+借助 Device Database，新老用户都可以轻松做出明智的选择，根据真实的使用体验挑选最适合自己的 Home Assistant 兼容设备，从而轻松地基于开放家居价值观——隐私、选择和可持续性——做出决策。
 
-The data will be used and cross-referenced in Home Assistant and other Open Home Foundation projects, and acts as the backbone of their integrations. For example, a future infrared integration can hypothetically benefit from having access to readily available infrared codes from the database.
+这些数据将在 Home Assistant 和其他 Open Home Foundation 项目中使用和交叉引用，并作为其集成的基础。例如，未来的红外集成理论上可以从数据库中随时可用的红外码中受益。
 
 <p class='img'><img alt="Protocols, device database, feeding choice" src="/images/blog/2025-05-roadmap-2025h1/working-together.png"/></p>
 
-This isn't something we can build alone. We're relying on the strength of our global community to turn this vision into reality, and we're backing it up with our infrastructure, engineering efforts, and partnerships:
+这不是我们能够独自完成的事情。我们依靠全球社区的力量将这一愿景变为现实，并以我们的基础设施、工程努力和合作伙伴关系作为支撑：
 
-- The [Open Home Foundation](https://www.openhomefoundation.org/) is here to provide the framework to help us collect and collaborate on knowledge easily and safely.
-- We're working with [Nabu Casa](https://www.nabucasa.com/)---our commercial partner---to create the most reliable hardware antennas that support more open protocols, such as Z-Wave, Zigbee, Bluetooth, and more, to expand the Home Assistant ecosystem.
-- The [Works with Home Assistant program](https://works-with.home-assistant.io/) is being strengthened to make it easier to find trusted, high-quality devices for the platform, as you may have witnessed with the [numerous new partners](/blog/categories/works-with-home-assistant/) joining in the past few months.
+- [Open Home Foundation](https://www.openhomefoundation.org/) 将提供框架，帮助我们轻松、安全地收集和协作共享知识。
+- 我们正在与我们的商业合作伙伴 [Nabu Casa](https://www.nabucasa.com/) 合作，打造最可靠的硬件天线，支持更多开放协议，如 Z-Wave、Zigbee、蓝牙等，以扩展 Home Assistant 生态系统。
+- [Works with Home Assistant 认证计划](https://works-with.home-assistant.io/)正在得到加强，以便更容易地为平台找到值得信赖的高质量设备，正如您在过去几个月中可能已经看到的[众多新合作伙伴](/blog/categories/works-with-home-assistant/)的加入。
 
-The result? A system where no admin has to figure everything out in isolation on their own. Home Assistant can suggest, guide, adapt, and point users in the right direction, by drawing from the collective intelligence of the community (instead of scraping user data involuntarily like what Big Tech does).
+结果如何？一个没有任何管理员需要独自摸索一切的系统。Home Assistant 可以从社区的集体智慧中汲取养分（而不是像科技巨头那样在未经同意的情况下抓取用户数据），为用户提供建议、引导、适应，并指明正确的方向。
 
-## And that's not all for this year!
+## 今年还不止这些！
 
 <p class='img'><img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/images/blog/2025-05-roadmap-2025h1/roadmap-2025.png"/></p>
 
-While device context and the Device Database are the major themes of this year's roadmap, it doesn't mean that we are dropping everything else that does not fit. We're continuing work on other parts of the product experience:
+虽然设备上下文和 Device Database 是今年路线图的主要主题，但这并不意味着我们会放弃其他不契合这些主题的工作。我们将继续改进产品体验的其他部分：
 
-- A complete revamp of our automation triggers and conditions to make them both easier to use and more powerful.
-- A navigation and design system overhaul to improve feature discovery.
-- Continued improvements to make dashboards easier to use out of the box, including a new default dashboard and more.
-- Enhanced privacy controls for users, guests, and public access (Yes, I am aware of that.)
-- Easier setup for Music Assistant.
-- Make Assist more conversational, such as the ability to confirm and clarify a query.
-- Continued explorations in using LLMs to improve the overall user experience beyond voice.
+- 对自动化触发器和条件进行全面改版，使其更易于使用且更强大。
+- 对导航和设计系统进行全面改革，以改善功能发现。
+- 持续改进，让仪表盘开箱即用更加方便，包括一个新的默认仪表盘等等。
+- 为用户、访客和公开访问增强隐私控制（是的，我知道这件事。）
+- 更简单的 Music Assistant 设置。
+- 让 Assist 更加对话化，例如能够确认和澄清查询。
+- 继续探索使用 LLM 来改善语音之外的整体用户体验。
 
-In the meantime, we are working on making our roadmap more publicly accessible, so that you can discuss and track our progress with us! Stay tuned.
+与此同时，我们正在努力让我们的路线图更加公开透明，以便您可以与我们一起讨论并跟踪我们的进展！敬请期待。
 
-## Laying the Groundwork for a Truly Smart Home
+## 为真正的智能家居奠定基础
 
-This roadmap isn't about the flashy latest tech fad (what is it now anyway?) or abstract features. It's about creating the enduring foundation to allow our community to build something greater than all of us together: a smart home platform that learns, grows, and adapts --- with full respect for privacy, choice, and sustainability.
+这份路线图不是为了追逐炫目的最新技术潮流（现在流行的是什么来着？）或抽象的功能。它是为了打造一个持久的基础，让我们的社区能够构建出比我们所有人加在一起更伟大的东西：一个能够学习、成长和适应的智能家居平台——充分尊重隐私、选择和可持续性。
 
-The central theme of the roadmap is that making Home Assistant smarter starts with understanding context, such as knowing what devices are and how they're used, and we will use this collective intelligence to supercharge the main pillars of the user experience --- automations, voice, and dashboards.
+路线图的核心主题是，让 Home Assistant 变得更智能始于理解上下文，例如了解设备是什么以及如何使用它们，我们将利用这种集体智慧来为用户体验的三大支柱——自动化、语音和仪表盘——注入强大动力。
 
-We're making maintenance of a smart home easier, by making it less like a mandatory chore while still keeping the fun of tinkering (say, you wanna go wild on YAML), and by creating tools to help admins solve problems they don't even know they have yet. We believe that, as our advanced users continue to tinker with their systems, their creations and discoveries will also benefit and elevate every user's smart home.
+我们正在让智能家居的维护变得更轻松，让它不再像一项强制性的苦差事，同时保留动手折腾的乐趣（比如说，您想在 YAML 上大显身手），并通过创建工具帮助管理员解决他们甚至还没意识到的问题。我们相信，随着我们的高级用户继续折腾他们的系统，他们的创造和发现也将惠及并提升每一位用户的智能家居。
 
-We can't wait to work on these initiatives for the rest of this year! Let's build it together! 🚀👩🏻‍🚀👩🏼‍🚀👨🏼‍🚀
+我们迫不及待地想在今年的剩余时间里推进这些计划！让我们一起构建吧！🚀👩🏻‍🚀👩🏼‍🚀👨🏼‍🚀
 
-\- [Madelena], [JLo], & [Laura]
+\- [Madelena]、[JLo] 和 [Laura]
 
 [Madelena]: https://github.com/Madelena
 [JLo]: https://github.com/jlpouffier

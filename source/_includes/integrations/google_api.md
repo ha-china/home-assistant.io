@@ -4,5 +4,5 @@
 {% capture api_link %}{{ include.api_link | default: page.api_link }}{% endcapture %}
 
 
-1. Go the Google Developers Console [{{ api }}]({{ api_link }}) {% if page.api2 %} and [{{ page.api2 }}]({{ page.api2_link }}) {% endif %}.
-2. Confirm the project and **Enable** the API.
+1. 前往 Google Developers Console [{{ api }}]({{ api_link }}) {% if page.api2 %} 并 [{{ page.api2 }}]({{ page.api2_link }}) {% endif %}。
+2. 确认项目并**启用**该 API。

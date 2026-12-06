@@ -1,15 +1,15 @@
 {% comment %}
-Parameters:
-  domain                    Optional. Domain used in the examples. Defaults to the page domain.
-  entity_type               Optional. What the trigger accepts, in plain words, for example
-                            "door sensor or motorized door". Defaults to "<domain> entity".
-  example                   Optional. An example entity ID. Defaults to "<domain>.living_room".
-  custom_trigger_variables  Optional. Set (to anything) to leave out the default "Trigger variables"
-                            section, for triggers that pass different data. The page then adds
-                            its own "Trigger variables" section after this include.
+参数：
+  domain                    可选。示例中使用的域。默认为页面所属的域。
+  entity_type               可选。用通俗的语言描述该触发器接受的对象，例如
+                            "门传感器或电动门"。默认为"<domain> 实体"。
+  example                   可选。一个示例实体 ID。默认为"<domain>.living_room"。
+  custom_trigger_variables  可选。设置（为任意值）以省略默认的"触发器变量"
+                            部分，适用于传递不同数据的触发器。页面随后会
+                            在此 include 之后添加自己的"触发器变量"部分。
 {% endcomment %}
 {%- assign target_domain = include.domain | default: page.domain -%}
-{%- capture default_entity_type %}{{ target_domain }} entity{% endcapture -%}
+{%- capture default_entity_type %}{{ target_domain }} 实体{% endcapture -%}
 {%- assign target_entity_type = include.entity_type | default: default_entity_type -%}
 {%- capture default_example %}{{ target_domain }}.living_room{% endcapture -%}
 {%- assign target_example = include.example | default: default_example -%}
@@ -17,35 +17,35 @@ Parameters:
 <a id="targets"></a>
 <a id="targets-of-the-trigger"></a>
 
-## Targets of the trigger
+## 触发器的目标
 
-This trigger requires a target. The target is the object that Home Assistant will watch. You can select a single {% term entity %}, a device, an area, a floor, or a label as a target, and Home Assistant will watch every matching {{ target_entity_type }} behind that target.
+此触发器需要一个目标。目标是 Home Assistant 将要监视的对象。您可以选择单个 {% term entity %}、一个设备、一个区域、一个楼层或一个标签作为目标，Home Assistant 将监视该目标背后所有匹配的 {{ target_entity_type }}。
 
-- **Entity**: one specific {{ target_entity_type }}, such as `{{ target_example }}`.
-- **Device**: every {{ target_entity_type }} that belongs to a device.
-- **Area**: every {{ target_entity_type }} in a room or area.
-- **Floor**: every {{ target_entity_type }} on a floor.
-- **Label**: every {{ target_entity_type }} that shares a label.
+- **实体**：一个特定的 {{ target_entity_type }}，例如 `{{ target_example }}`。
+- **设备**：属于某个设备的所有 {{ target_entity_type }}。
+- **区域**：某个房间或区域中的所有 {{ target_entity_type }}。
+- **楼层**：某个楼层上的所有 {{ target_entity_type }}。
+- **标签**：共享某个标签的所有 {{ target_entity_type }}。
 
-You can also select different target types in one trigger. For example, you can add a specific entity and an area as targets in the same trigger to monitor both of them at once.
+您还可以在一个触发器中选择不同的目标类型。例如，您可以在同一个触发器中添加一个特定实体和一个区域作为目标，以便同时监视两者。
 
-To learn which entities Home Assistant includes for a device, area, floor, or label, and how it handles several entities, refer to [Automation targets](/docs/automation/targets/).
+要了解 Home Assistant 会为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅[自动化目标](/docs/automation/targets/)。
 
-To leave out some of these entities, refer to [Excluding targets](/docs/automation/targets/#excluding-targets). For example, you can leave out one {{ target_entity_type }} in an area.
+要排除其中一些实体，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。例如，您可以排除某个区域中的一个 {{ target_entity_type }}。
 
 {% if page.trigger %}{% unless include.custom_trigger_variables %}
-### Trigger variables
+### 触发器变量
 
-When the trigger reacts, the `trigger` variable identifies the entity that made it react. This is useful when a target contains multiple entities, such as a device, area, floor, or label.
+当触发器响应时，`trigger` 变量会标识使其响应的实体。当目标包含多个实体（例如设备、区域、楼层或标签）时，这非常有用。
 
-The following trigger-specific variables are available:
+以下触发器专用变量可用：
 
-- `trigger.entity_id`: Entity ID of the entity that made the trigger react.
-- `trigger.from_state`: Previous state object of that entity.
-- `trigger.to_state`: New state object of that entity.
-- `trigger.for`: Timedelta object of how long the trigger criteria were met, if applicable.
+- `trigger.entity_id`：使触发器响应的实体的实体 ID。
+- `trigger.from_state`：该实体的上一个状态对象。
+- `trigger.to_state`：该实体的新状态对象。
+- `trigger.for`：表示触发条件被满足时长的 Timedelta 对象（如适用）。
 
-For example, use {% raw %}`{{ trigger.to_state.name }}`{% endraw %} in an action to include the name of the entity that made the trigger react in a notification.
+例如，在动作中使用 {% raw %}`{{ trigger.to_state.name }}`{% endraw %}，以便在通知中包含使触发器响应的实体的名称。
 
-The `trigger` variable describes the entity that made the trigger react. It doesn't contain all the entities of the target.
+`trigger` 变量描述的是使触发器响应的那个实体。它并不包含目标中的所有实体。
 {% endunless %}{% endif %}

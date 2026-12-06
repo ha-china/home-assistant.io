@@ -9,60 +9,59 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-07-nuki/art.jpg
 ---
-
 <img src='/images/blog/2025-07-nuki/art.jpg' style='border: 0;box-shadow: none;' alt="Nuki Joins Works with Home Assistant">
 
-We're thrilled to welcome [Nuki](https://nuki.io/) to the [Works with Home Assistant](https://works-with.home-assistant.io/) program! Nuki creates some slick-looking smart locks that you can fit to most doors (or even on top of existing locks). They are constantly pioneering new and exciting features, while also using the open standards we support. Nuki is today bringing three different lock types to the program, all certified by our team to provide the best experience possible with Home Assistant.<!--more-->
+我们非常高兴地欢迎 [Nuki](https://nuki.io/) 加入 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划！Nuki 打造了一些外观时尚的智能门锁，可以安装到大多数门上（甚至可以安装在现有门锁之上）。他们不断开拓新颖而令人兴奋的功能，同时也使用我们所支持的开放标准。Nuki 今天为该计划带来了三种不同的门锁类型，全部经过我们团队的认证，以在 Home Assistant 中提供尽可能最佳的体验。<!--more-->
 
-## Unlocking their origin
+## 探寻他们的起源
 
-Nuki started just over 10 years ago, with their first smart lock that was called the 'magic black box'. It was this award-winning design that evolved into the sleek Nuki Smart Locks that are available today.  Keeping everything in the family, the brand was started by brothers Martin and Jürgen. Frustrated with the hassle of carrying a door key in their sports kit, the brothers launched a successful Kickstarter and have been innovating ever since. They design their smart locks in Austria and manufacture them in Europe. Their locks are available across Europe, and in early July, they launched the Nuki Smart Lock in the U.S.
+Nuki 创立于十多年前，他们的第一款智能门锁被称为"神奇黑盒子"。正是这款屡获殊荣的设计，演变成了如今时尚的 Nuki 智能门锁。这个品牌由 Martin 和 Jürgen 兄弟二人创立，一切都在家族中传承。由于厌倦了运动时携带门钥匙的麻烦，兄弟俩发起了一次成功的 Kickstarter 众筹，并从此不断创新。他们在奥地利设计智能门锁，并在欧洲制造。他们的门锁在欧洲各地均有销售，并于七月初在美国推出了 Nuki Smart Lock。
 
-Nuki devices are certified for use with the [Home Assistant Matter integration](/integrations/matter/), which is now [officially certified](/blog/2025/03/10/matter-certification/). Like all 'Works with' certified devices, Nuki locks prioritize local control, so you can manage your day-to-day home security without relying on a cloud connection.
+Nuki 设备已通过认证，可与 [Home Assistant Matter 集成](/integrations/matter/)配合使用，该集成现已[获得官方认证](/blog/2025/03/10/matter-certification/)。与所有"Works with"认证设备一样，Nuki 门锁优先考虑本地控制，因此您无需依赖云连接即可管理日常家庭安全。
 
 <div class="alert">
-    <p>"Joining the 'Works with Home Assistant' program is a logical step for us. We believe strongly in the power of open ecosystems and giving control to our customers. Home Assistant represents a vibrant community dedicated to innovation and customization, and we are thrilled to align our products with this vision. This integration ensures our customers can build the smart home they want, with the products they trust. The 'Works with Home Assistant' certification provides customers with the confidence that Nuki's products have been tested for compatibility and offer a smooth integration experience."</p>
-<em style="text-align: right; display: block;">- Matthias Kerstner, Head of Product at Nuki.</em>
+    <p>"加入'Works with Home Assistant'计划对我们来说是合乎逻辑的一步。我们坚信开放生态系统的力量，以及将控制权交给客户的重要性。Home Assistant 代表着一个致力于创新和定制的充满活力的社区，我们非常高兴能让我们的产品与这一愿景保持一致。这一集成确保我们的客户能够使用他们信赖的产品，打造他们想要的智能家居。'Works with Home Assistant'认证让客户确信 Nuki 的产品已经过兼容性测试，并能提供流畅的集成体验。"</p>
+<em style="text-align: right; display: block;">- Nuki 产品负责人 Matthias Kerstner。</em>
 </div>
 
-## Devices
+## 设备
 
-<p class='img'><img src='/images/blog/2025-07-nuki/lock.jpg' style='border: 0;box-shadow: none;' alt="Smart lock pro">This lock is turning heads faster than it turns bolts</p>
+<p class='img'><img src='/images/blog/2025-07-nuki/lock.jpg' style='border: 0;box-shadow: none;' alt="Smart lock pro">这款门锁转动的头衔比转动锁舌还快</p>
 
-In case you didn't know, Works with Home Assistant differs from other certification programs as products are rigorously tested in-house to ensure they work seamlessly out of the box. Any company joining also commits to providing long-term support and firmware updates while being a positive force in the Home Assistant community. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers funds this work.
+如果您还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，以确保开箱即用、无缝运行。加入的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
 
-Our team has been busy testing the Nuki locks for some time and has certified the following Matter-over-Thread enabled devices. It's important to note that to set up the lock, calibrate it, and activate Matter you will need to use the Nuki app. However, there is no hard requirement for a cloud account or account registration in order to use these locks. Once the device is active and connected via Matter, you can manage it purely through Home Assistant, and can even delete the app.
+我们的团队已经对 Nuki 门锁进行了一段时间的测试，并认证了以下支持 Matter-over-Thread 的设备。需要注意的是，要设置门锁、进行校准并激活 Matter，您需要使用 Nuki 应用。不过，使用这些门锁并没有强制要求注册云账户或账户。一旦设备激活并通过 Matter 连接，您就可以完全通过 Home Assistant 来管理它，甚至可以删除该应用。
 
 {% include integrations/device_list.html brand="nuki" %}
 
-## Insane speeds, literally
+## 疯狂的速度，名副其实
 
-The devices certified include two cylindrical models, the Nuki Smart Lock Pro and the Nuki Smart Lock Ultra, which both feature a brushless motor and three speed settings. The speediest of these is called the 'Insane' setting. This ultra-fast setting is ideal for those in a hurry, but you can also pick from 'standard' or 'gentle' to move at a more leisurely pace. The gentle setting is also perfect for quieter unlocking, so you're not disturbing others if you're coming home after a night shift or an early morning jog.
+获得认证的设备包括两款圆柱形型号：Nuki Smart Lock Pro 和 Nuki Smart Lock Ultra，两者均配备无刷电机和三档速度设置。其中最快的一档被称为"Insane（疯狂）"设置。这种超快设置适合赶时间的人，但您也可以选择"standard（标准）"或"gentle（轻柔）"档，以更从容的速度运行。轻柔档也非常适合安静地解锁，这样如果您在夜班后或清晨慢跑后回家，就不会打扰到他人。
 
-We love that the cylindrical devices come with a rechargeable battery to reduce e-waste. Each cylindrical lock comes with both white and black band options, so you can match your existing hardware or your home's style. The Nuki Smart Lock Pro can retrofit over a current lock, whereas the Nuki Smart Lock Ultra comes with its own cylinder.
+我们很喜欢这些圆柱形设备配备可充电电池，以减少电子垃圾。每款圆柱形门锁都提供白色和黑色两种饰环选择，因此您可以搭配现有的五金件或家居风格。Nuki Smart Lock Pro 可以改装在现有门锁之上，而 Nuki Smart Lock Ultra 则自带锁芯。
 
-If you're looking for a solid entry-level choice instead, the Nuki Smart Lock Go is a great option, which uses four AA batteries. Both the Smart Lock Go and Smart Lock Pro can be installed in under five minutes, with no drilling or special tools required, which may mean even if you're renting you could install a smart lock. Works with Home Assistant is all about providing more choice to the community, and Nuki is expanding the smart lock offerings.
+如果您在寻找一款可靠的入门级选择，Nuki Smart Lock Go 是一个不错的选择，它使用四节 AA 电池。Smart Lock Go 和 Smart Lock Pro 都可以在五分钟内安装完成，无需钻孔或特殊工具，这意味着即使是租房居住，您也可能安装智能门锁。Works with Home Assistant 致力于为社区提供更多选择，而 Nuki 正在扩展智能门锁的产品阵容。
 
-## A keyless future
+## 无钥匙的未来
 
-All of the models listed work locally, as this is a requirement of the 'Works with' program so that you can ensure you feel safe and secure in your smart home. However, some users may wish to access these devices remotely too, allowing you to unlock the door for guests, contractors, family, or friends. If you're looking for remote access, this can either be provided by the Nuki App, or via your Home Assistant system with something like [Home Assistant Link](/cloud/) (which supports the development of Home Assistant but also helps bring more 'Works with' partners to the program 🤝).
+上述所有型号均可本地运行，因为这是"Works with"计划的要求，以确保您在智能家居中感到安全放心。不过，一些用户可能也希望远程访问这些设备，以便为客人、承包商、家人或朋友开门。如果您需要远程访问，可以通过 Nuki 应用提供，也可以通过您的 Home Assistant 系统实现，例如使用 [Home Assistant Link](/cloud/)（它既支持 Home Assistant 的开发，也有助于为该计划带来更多"Works with"合作伙伴 🤝）。
 
-We're really excited to have Nuki join our certified devices, and see the use cases the community will come up with to integrate their smart locks into the rest of their smart home.
+我们非常兴奋地欢迎 Nuki 加入我们的认证设备行列，并期待看到社区将他们的智能门锁与智能家居其他部分集成时想出的各种用例。
 
-### FAQ ON WORKS WITH HOME ASSISTANT
+### WORKS WITH HOME ASSISTANT 常见问题
 
-***Q: If I have a device that is not listed under 'Works with Home Assistant' does this mean it's not supported?***
+***问：如果我有一款设备未列在"Works with Home Assistant"之下，这是否意味着它不受支持？***
 
-A: Most Nuki locks will work via Matter with Home Assistant and we have even tried out a couple of older locks with good results. However, we have only officially tested and certified the devices listed above. If there is any other device missing from this list it just means that it hasn't gone through testing with our team or doesn't fit the requirements of the program. It might function well, and may be added to the testing schedule later down the road, or it might work under a different connectivity type that we don't currently test under the program.
+答：大多数 Nuki 门锁都可以通过 Matter 与 Home Assistant 配合使用，我们甚至试用了几款较旧的门锁，效果良好。不过，我们仅对上面列出的设备进行了正式测试和认证。如果此列表中缺少其他设备，只是意味着它尚未经过我们团队的测试，或者不符合该计划的要求。它可能运行良好，并可能在以后加入测试计划，或者它可能通过我们目前在该计划中不测试的其他连接类型工作。
 
-***Q: Ok, so what's the point of the Works with program?***
+***问：那么，Works with 计划的意义是什么？***
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. We look for brands that will bring their key functionality into Home Assistant, operate locally without the need for cloud logins, and continue to do so long-term.
+答：它突出展示了我们已知能与 Home Assistant 良好配合的设备，以及那些对持续支持这些设备做出长期承诺的品牌。我们寻找的是那些会将其核心功能引入 Home Assistant、无需云登录即可本地运行并长期坚持这样做的品牌。
 
-***Q: How were these devices tested?***
+***问：这些设备是如何测试的？***
 
-A: All devices in this list were tested using a standard Home Assistant Yellow with the built-in Thread border router and our [certified Matter Integration](/integrations/matter/).  If you have another hub, border router setup, or integration, that's not a problem. We test against these as they are the most effective way for our team to certify within our ecosystem.
+答：此列表中的所有设备均使用带有内置 Thread 边界路由器的标准 Home Assistant Yellow 以及我们的[认证 Matter 集成](/integrations/matter/)进行测试。如果您使用其他集线器、边界路由器设置或集成，也没有问题。我们针对这些进行测试，因为这是我们团队在生态系统内进行认证的最有效方式。
 
-***Q: Will you be adding more Nuki devices to the program?***
+***问：你们会向该计划添加更多 Nuki 设备吗？***
 
-A: All of the locks Nuki currently sells are now represented here in the 'Works with' program. We're thrilled to foster a close relationship with the team at Nuki to work together on any upcoming releases or add in further products that are not yet listed here.
+答：Nuki 目前销售的所有门锁现在都已在"Works with"计划中呈现。我们非常高兴能与 Nuki 团队建立紧密的合作关系，共同致力于即将发布的产品，或添加此处尚未列出的其他产品。

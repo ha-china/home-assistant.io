@@ -1,3 +1,3 @@
-## Lost password and password reset
+## 忘记密码与密码重置
 
-If you forgot your password, refer to [I'm locked out!](/docs/locked_out/).
+如果您忘记了密码，请参阅[我把自己锁在外面了！](/docs/locked_out/)。

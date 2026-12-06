@@ -8,154 +8,94 @@ author_twitter: frenck
 categories: Announcements
 og_image: /images/blog/2022-09-30-the-month-of-what-the-heck/social.png
 ---
-
 <a href='https://community.home-assistant.io/c/what-the-heck/56'><img src='/images/blog/2022-09-30-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
 
-**TL;DR**: For all of October, we are opening up to report any issue,
-suggestion, or annoyance you have with Home Assistant [on the forums!][forum]
+**TL;DR**：整个十月，我们欢迎大家[在论坛上][forum]报告你对 Home Assistant 的任何问题、建议或不满。
 
-## Welcome to the month of “What the heck?!” 2022! 🎉
+## 欢迎来到 2022 年"What the heck?!"之月！🎉
 
-[Two years ago], we had the first month of "What the heck?!",
-and [it was great]! So, this year, for the entire month of October,
-we are doing it again!
+[两年前]，我们举办了第一届"What the heck?!"之月，[效果非常棒]！所以今年，在整个十月，我们要再来一次！
 
-Home Assistant is growing fast, and the development pace is high! Every month's
-release almost feels like a birthday present, full of new features and
-improvements. But did everything turn out the way it should? Are there
-things missing? Could it be [streamlined] more? Or, worse, maybe something
-started annoying you?
+Home Assistant 发展迅速，开发节奏也很快！每个月的发布几乎都像是一份生日礼物，充满了新功能和改进。但一切都如预期般顺利吗？有没有缺失的东西？能否更加[流畅]？或者更糟的是，也许有什么东西开始让你感到烦恼了？
 
-That is what this month is about!
+这正是这个月的意义所在！
 
-## Lowering the barrier for sharing WTH?! moments
+## 降低分享 WTH?! 时刻的门槛
 
-We realize reporting bugs on our [GitHub][github-issues] might be a steep hill
-and, for some, maybe even a bit scary (although you shouldn't be). You need a
-GitHub account, report an issue following issue templates and forms, and the
-report itself needs to be written in a way a developer can work with it.
-Above all, we use our issue tracker for tracking actual issues and bugs,
-not small feature requests or annoyances.
+我们意识到，在我们的 [GitHub][github-issues] 上报告 bug 可能门槛较高，对某些人来说甚至有点吓人（虽然大可不必）。你需要一个 GitHub 账号，按照 issue 模板和表单来报告问题，而且报告本身还需要以开发者能够处理的方式来撰写。最重要的是，我们的 issue 跟踪器用于跟踪实际的问题和 bug，而不是小的功能请求或不满。
 
-While this is a common and reasonable process to collect, track, and process
-bugs, our issue tracking process might not be the ideal way to learn about
-your _"What the heck?!"_ moments, small tweaks, and improvements that can make
-us all enjoy Home Assistant even more.
+虽然这是收集、跟踪和处理 bug 的常见且合理的流程，但我们的 issue 跟踪流程可能并不是了解你的 _"What the heck?!"_ 时刻、小调整以及能让我们所有人更加享受 Home Assistant 的改进的理想方式。
 
-Today, we have opened up a [Community Forum category][forum] as a safe, lower
-barrier place to tell about your Home Assistant “What the heck?!” moments.
-More importantly: discuss and vote on topics your fellow home
-automators have brought up.
+今天，我们开设了一个[社区论坛分类][forum]，作为一个安全、门槛更低的场所，让你分享你在使用 Home Assistant 时的"What the heck?!"时刻。更重要的是：可以讨论并对其他家庭自动化爱好者提出的话题进行投票。
 
-## What are we looking for?
+## 我们在寻找什么？
 
-Last week I've [sent out a Twitter message][tweet] asking:
+上周我[发了一条 Twitter 消息][tweet]问道：
 
-> Enlighten me 💡 The whole community would celebrate and be shedding happy
-> tears of joy if just this tiny little thing was added to Home Assistant...
+> 请启发我 💡 如果只是把这么一个小小的东西添加到 Home Assistant，整个社区都会欢欣鼓舞、喜极而泣……
 
-The goal of that question: finding those little additions, annoyances,
-inconsistencies, and more. Things that, if addressed, could make a
-big difference or provide a more streamlined experience, making Home Assistant
-even more enjoyable.
+这个问题的目标是：找出那些小的补充、不满、不一致之处等等。这些东西如果得到解决，可能会带来巨大的改变或提供更流畅的体验，让 Home Assistant 更加令人愉悦。
 
-I've got a whopping 200+ responses to that [tweet], and the truth is: Most
-of them are exactly what this month is about! I've picked a few of them to
-show you what I mean:
+那条 [tweet] 收到了超过 200 条回复，而事实是：其中大部分正是这个月所关注的内容！我挑选了几个来展示我的意思：
 
-- _Helper entity to add/sum multiple sensor values like multiple energy
-  metering sensors._
-  ([@NoahM_M](https://twitter.com/NoahM_M/status/1572216035452899331))
-- _More of an app thing maybe, but moving the top dashboards view menu to the
-  bottom when on the phone.
-  ([@teachingbirds](https://twitter.com/teachingbirds/status/1572105538288373761))_
-- _It be great if automations were aware that another process/interaction/human
-  had changed a setting. E.g., if I turn the lights back up, I don’t want the
-  auto-dimmer to continue auto-dimming.
-  “Abandon automation if the state is modified,” or something.
-  ([@jameswood](https://twitter.com/jameswood/status/1571973440567123968))_
-- _Being able to select (using the mouse) the time period I want from a graph
-  instead of manually selecting hours/days from the dropdown would be a great
-  improvement in my humble opinion!
-  ([@WouterSchoot](https://twitter.com/WouterSchoot/status/1572505967023226888))_
-- _Toggling two lights should put them all in the same state. So if 1 light is
-  on and 1 off, toggling them together should make them both on, then next
-  toggle turn both off.
-  ([@balloob](https://twitter.com/balloob/status/1572406925844946946))_
-- _Option to retain associated history when renaming entity id
-  ([@SadGamerGeek](https://twitter.com/SadGamerGeek/status/1571964442237337600))_
+- _需要一个辅助元素实体来对多个传感器的数值进行相加/求和，比如多个电能计量传感器。_
+  （[@NoahM_M](https://twitter.com/NoahM_M/status/1572216035452899331)）
+- _可能更多是应用层面的事情，但在手机上把顶部的仪表盘视图菜单移到底部。
+  （[@teachingbirds](https://twitter.com/teachingbirds/status/1572105538288373761)）_
+- _如果自动化能够感知到另一个进程/交互/人为操作改变了某个设置，那就太好了。例如，如果我把灯光重新调亮，我不希望自动调光器继续自动调暗。
+  "如果状态被修改则放弃自动化"，诸如此类。
+  （[@jameswood](https://twitter.com/jameswood/status/1571973440567123968)）_
+- _如果能够（用鼠标）在图表上选择我想要的时间段，而不是从下拉菜单中手动选择小时/天，在我看来将是一个巨大的改进！
+  （[@WouterSchoot](https://twitter.com/WouterSchoot/status/1572505967023226888)）_
+- _切换两个灯应该让它们都处于相同的状态。所以如果一个灯开着、一个关着，一起切换应该让它们都打开，下次切换再都关闭。
+  （[@balloob](https://twitter.com/balloob/status/1572406925844946946)）_
+- _重命名实体 ID 时保留关联历史记录的选项
+  （[@SadGamerGeek](https://twitter.com/SadGamerGeek/status/1571964442237337600)）_
 
-These are great examples of the things we are looking for, the things we
-should share this month.
+这些都是我们所寻找的东西的绝佳例子，正是这个月我们应该分享的内容。
 
-We are looking forward to all the things that will be brought up!
-And are hoping it will be just as [successful as the previous edition][fixed].
+我们期待着所有将被提出来的问题！并希望这次活动能像[上一届一样成功][fixed]。
 
-**[Join us on the forums!][forum]**, or read the **[FAQ](#faq)** below.
+**[来论坛加入我们吧！][forum]**，或者阅读下面的**[FAQ](#faq)**。
 
 <p class='img'>
 <img src='/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
-So, when does Home Assistant trigger this moment for you?
+那么，Home Assistant 什么时候会让你产生这样的时刻呢？
 </p>
 
 ## Hacktoberfest 2022
 
-This is not just the month of “What the heck?!”, it is also the month of
-"[Hacktoberfest]"! 🎉
+这不仅仅是"What the heck?!"之月，也是"[Hacktoberfest]"之月！🎉
 
-[Hacktoberfest] is a worldwide, month-long celebration of open source. An event
-open to everyone. Whether you’re a developer, student learning to code,
-documenter, or designer, you can help drive open-source projects,
-like Home Assistant.
+[Hacktoberfest] 是一项为期一个月的全球性开源庆祝活动。活动对所有人开放。无论你是开发者、正在学习编程的学生、文档撰写者还是设计师，你都可以帮助推动像 Home Assistant 这样的开源项目。
 
-The idea is that open source projects will gather entry-level bugs,
-features, and small improvements that current or future contributors can pick
-up and address; The month of “What the heck?!”, is a great way to provide these!
+其理念是，开源项目会收集入门级的 bug、功能和小改进，供现在或未来的贡献者认领并解决；而"What the heck?!"之月正是提供这些内容的好方式！
 
-By participating in Hacktoberfest and by contributing four GitHub pull
-requests, you will complete the challenge and earn either a free t-shirt
-or have a tree planted.
+通过参与 Hacktoberfest 并提交四个 GitHub pull request，你将完成挑战，并获得一件免费 T 恤，或者种下一棵树。
 
-This year, just like previous years, Home Assistant is open to and welcomes
-participants of Hacktoberfest ❤️
+今年，和往年一样，Home Assistant 对 Hacktoberfest 的参与者持开放态度并表示欢迎 ❤️
 
 ## FAQ
 
-- **_“I have multiple things! Should I put all my stuff in a single topic?!”_**
+- **_"我有很多想法！我应该把所有内容都放在一个话题里吗？！"_**
 
-  **No**, please create **multiple**, **smaller** topics. There is no limitation
-  on how many forums topics one can create for WTH. Each topic can be
-  voted on, picked up, and resolved. Having multiple things stacked in a single
-  forum topic makes resolving, discussing, and voting on them hard.
+  **不要**，请创建**多个**、**较小的**话题。对于 WTH，每个人可以创建的论坛话题数量没有限制。每个话题都可以被投票、认领和解决。把多个内容堆在一个论坛话题里，会让解决、讨论和投票变得困难。
 
-- **_"Is everything reported going to be fixed/addressed?"_**
+- **_"所有被报告的问题都会被修复/处理吗？"_**
 
-  There is no guarantee that will happen. The goal is to lower the barrier to
-  report things for one month. Home Assistant mostly relies on contributors
-  to address or improve the project. However, we think collecting feedback
-  this way can tremendously help during [Hacktoberfest].
+  无法保证一定会这样。目标是在一个月内降低报告问题的门槛。Home Assistant 主要依靠贡献者来解决或改进项目。不过，我们认为以这种方式收集反馈，在 [Hacktoberfest] 期间会有极大帮助。
 
-- **_"I really want this new integration or add-on to be implemented, so I can
-  use my devices. Is this the right place for it?"_**
+- **_"我非常希望实现这个新的集成或附加组件，这样我就能使用我的设备了。这里是提这个需求的合适地方吗？"_**
 
-  **No**, this event is **not** for requesting new add-ons or device/services
-  integrations. Please use the [“Feature Requests”][fr] forum category instead.
+  **不是**，本次活动**不**用于请求新的附加组件或设备/服务集成。请改用["功能请求"][fr]论坛分类。
 
-- **_"My WTH topic is one of the top-voted ones, so it is going to be
-  fixed/addressed, right?"_**
+- **_"我的 WTH 话题是票数最高的之一，所以它会被修复/处理，对吧？"_**
 
-  This is **not** a contest. Voting will help with visibility and getting a
-  feeling of the impact the suggestion might have. However, it might be
-  difficult or too big to implement. Home Assistant mostly relies on
-  contributors to address or improve the project. A topic with lots of votes
-  is more likely to be noticed by a contributor, but it is not guaranteed
-  to be picked up.
+  这**不是**一场比赛。投票有助于提高可见度，并了解该建议可能产生的影响。然而，实现起来可能很困难或规模太大。Home Assistant 主要依靠贡献者来解决或改进项目。票数多的话题更容易被贡献者注意到，但不保证一定会被认领。
 
-- **_"I’ve found a bug and am comfortable with GitHub. Where should I report my
-  issue now?"_**
+- **_"我发现了一个 bug，而且我很熟悉 GitHub。现在我该在哪里报告我的问题？"_**
 
-  If you are comfortable with using GitHub, please, by all means, [file an issue
-  report on GitHub][github-issues] instead.
+  如果你能熟练使用 GitHub，那么请务必[在 GitHub 上提交 issue 报告][github-issues]。
 
 [fixed]: /blog/2020/09/19/summing-up-the-month-of-what-the-heck/#so-what-was-fixed
 [forum]: https://community.home-assistant.io/c/what-the-heck/56

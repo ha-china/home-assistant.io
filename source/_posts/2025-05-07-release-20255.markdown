@@ -12,154 +12,108 @@ categories:
   - Core
 og_image: /images/blog/2025-05/social.jpg
 ---
-
 <lite-youtube videoid="kfu_3Fm0wDw" videotitle="Home Assistant 2025.5 Release Party"></lite-youtube>
 
-Home Assistant 2025.5! 🎉
+Home Assistant 2025.5！🎉
 
-It's time for the May release, and we have a lot to talk about! But before
-we do, I want to quickly touch on things that happened in the last month that
-you might have missed...
+又到了五月版发布的时候，我们有很多内容要聊！但在此之前，我想先快速提一下上个月你可能错过的几件事……
 
-We recently hosted our State of the Open Home event—a [live streamed show](https://www.youtube.com/watch?v=o4Vctz1_KYE)
-where we discussed the current state and future vision of the [Open Home Foundation](https://www.openhomefoundation.org/)
-and its projects, including Home Assistant. During this event, we not only
-revealed our roadmap for the upcoming year but also celebrated a tremendous
-milestone:
+我们最近举办了 State of the Open Home 活动——这是一场[直播节目](https://www.youtube.com/watch?v=o4Vctz1_KYE)，我们在其中讨论了 [Open Home Foundation](https://www.openhomefoundation.org/) 及其项目（包括 Home Assistant）的现状和未来愿景。在这次活动中，我们不仅公布了未来一年的路线图，还庆祝了一个了不起的里程碑：
 
-**2,000,000 active installations** of Home Assistant worldwide! 🎉
+Home Assistant 全球**活跃安装量达到 2,000,000**！🎉
 
-[Read more about the State of the Open Home in this summarized blog post](/blog/2025/04/16/state-of-the-open-home-recap/)
+[在这篇总结性博文中阅读更多关于 State of the Open Home 的内容](/blog/2025/04/16/state-of-the-open-home-recap/)
 
-A community of 2 million households is something to celebrate! And we are
-doing that by gathering together in person on **[Home Assistant Community Day](https://lu.ma/haday2025)**
-on **May 24th 2025**; over **fifty!** meetups are being organized **all around the
-world!** Want to learn more? Join a meetup? Or even host one?
+一个由 200 万家庭组成的社区值得庆祝！我们将在 **2025 年 5 月 24 日**的 **[Home Assistant Community Day](https://lu.ma/haday2025)** 上以线下相聚的方式来庆祝；**全球各地**正在组织**超过五十场！**聚会。想了解更多？想参加聚会？甚至想自己办一场？
 
-[Check out the Home Assistant Community Day 2025 blog post](/blog/2025/04/24/community-day/) for more information!
+[查看 Home Assistant Community Day 2025 博文](/blog/2025/04/24/community-day/)了解更多信息！
 
-Ok, the May release, really, I love this one! It is filled to the brim with
-quality of life improvements that I'm sure you will love. 🥰
+好了，说回五月版，说实话，我太喜欢这个版本了！它充满了各种质量与体验上的改进，我相信你一定会喜欢。🥰
 
-The quest for a great backup system is continuing this release, shipping
-quite the list of improvements, most notably the ability to set a retention
-policy per backup location! [Nabu Casa](https://nabucasa.com) throws in a
-whole bunch of new text-to-speech voice variants 🗣️ [included in your Home Assistant Link subscription](https://www.nabucasa.com/config/tts/) (formerly known as Home Assistant Cloud),
-allowing your announcements to sound, for example, sad or happy!
+对优秀备份系统的追求在本版本中仍在继续，带来了一长串改进，其中最引人注目的是可以为每个备份位置设置保留策略！[Nabu Casa](https://nabucasa.com) 还带来了大量新的文本转语音语音变体 🗣️ [包含在你的 Home Assistant Link 订阅中](https://www.nabucasa.com/config/tts/)（前身为 Home Assistant Cloud），让你的播报听起来可以悲伤或快乐！
 
-But... there is more! Z-Wave gets Long Range support 📶, you can now copy and
-paste YAML automation snippets directly in our automation UI, a new tool to monitor the device discovery process in Home Assistant, and–my personal
-favorite–the improved experience when you pick an entity anywhere in the UI. 🤩
+但是……还有更多！Z-Wave 获得了 Long Range 支持 📶，你现在可以直接在自动化 UI 中复制粘贴 YAML 自动化片段，新增了一个用于监控 Home Assistant 设备发现过程的工具，还有——我个人最喜欢的——在 UI 中任意位置选择实体时的改进体验。🤩
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Another iteration of the backup system](#another-iteration-of-the-backup-system)
-  - [Per location backup retention policy settings](#per-location-backup-retention-policy-settings)
-  - [Backup before upgrading the Home Assistant Operating System](#backup-before-upgrading-the-home-assistant-operating-system)
-  - [Set the default backup preference for upgrades](#set-the-default-backup-preference-for-upgrades)
-  - [Waiting for the backup to finish on restarts](#waiting-for-the-backup-to-finish-on-restarts)
-- [Lots of new text-to-speech voice variants for Home Assistant Link subscribers](#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers)
-- [Picking entities](#picking-entities)
-- [Z-Wave Long Range support and improved Smart Start](#z-wave-long-range-support-and-improved-smart-start)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [Badges on the dashboard can now be wrapped or scrolled](#badges-on-the-dashboard-can-now-be-wrapped-or-scrolled)
-- [Improved UI experience when using templates in automations \& scripts](#improved-ui-experience-when-using-templates-in-automations--scripts)
-- [Pasting automations and scripts YAML directly into the UI](#pasting-automations-and-scripts-yaml-directly-into-the-ui)
-- [Discover what Home Assistant is discovering](#discover-what-home-assistant-is-discovering)
-- [Patch releases](#patch-releases)
-  - [2025.5.1 - May 9](#202551---may-9)
-  - [2025.5.2 - May 16](#202552---may-16)
-  - [2025.5.3 - May 23](#202553---may-23)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [备份系统的又一次迭代](#another-iteration-of-the-backup-system)
+  - [按位置设置备份保留策略](#per-location-backup-retention-policy-settings)
+  - [升级 Home Assistant Operating System 前进行备份](#backup-before-upgrading-the-home-assistant-operating-system)
+  - [为升级设置默认备份偏好](#set-the-default-backup-preference-for-upgrades)
+  - [重启时等待备份完成](#waiting-for-the-backup-to-finish-on-restarts)
+- [为 Home Assistant Link 订阅者提供大量新的文本转语音语音变体](#lots-of-new-text-to-speech-voice-variants-for-home-assistant-link-subscribers)
+- [选择实体](#picking-entities)
+- [Z-Wave Long Range 支持和改进的 Smart Start](#z-wave-long-range-support-and-improved-smart-start)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量分级成就](#integration-quality-scale-achievements)
+  - [现在可以从 UI 设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他值得注意的变化](#other-noteworthy-changes)
+- [仪表盘上的徽章现在可以换行或滚动显示](#badges-on-the-dashboard-can-now-be-wrapped-or-scrolled)
+- [在自动化和脚本中使用模板时改进的 UI 体验](#improved-ui-experience-when-using-templates-in-automations--scripts)
+- [直接将自动化和脚本 YAML 粘贴到 UI 中](#pasting-automations-and-scripts-yaml-directly-into-the-ui)
+- [了解 Home Assistant 正在发现什么](#discover-what-home-assistant-is-discovering)
+- [补丁版本](#patch-releases)
+  - [2025.5.1 - 5 月 9 日](#202551---may-9)
+  - [2025.5.2 - 5 月 16 日](#202552---may-16)
+  - [2025.5.3 - 5 月 23 日](#202553---may-23)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-## Another iteration of the backup system
+## 备份系统的又一次迭代
 
-In our [January release](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system),
-we did the first overhaul of the backup system. In the [February release](/blog/2025/02/05/release-20252/#iterating-on-backups),
-we did an iteration based on your feedback. In this release, we dedicated even more
-time to iterate and improve backups even further.
+在[一月版](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)中，我们对备份系统进行了首次大修。在[二月版](/blog/2025/02/05/release-20252/#iterating-on-backups)中，我们根据你的反馈进行了一次迭代。而在本版本中，我们投入了更多时间来进一步迭代和改进备份功能。
 
-Let's dive in!
+让我们深入了解吧！
 
-### Per location backup retention policy settings
+### 按位置设置备份保留策略
 
-This release adds a much-requested feature: the ability to set a backup retention
-policy per location. This is particularly useful if you have multiple backup
-locations configured in Home Assistant.
+本版本增加了一个呼声很高的功能：可以为每个备份位置设置备份保留策略。如果你在 Home Assistant 中配置了多个备份位置，这尤其有用。
 
 <img class="no-shadow" alt="Screenshot showing the backup retention policy settings for the Microsoft OneDrive integration." src="/images/blog/2025-05/backups-retention-per-location.png" />
 
-It might be that one of your backup locations has more storage space than
-another, or that you want to keep more backups in one location than another.
-For example, maybe you have space to store the last 3 backups in your Google
-Drive, but you want to keep 25 backups on your local NAS server.
+可能你的某个备份位置比另一个有更多存储空间，或者你想在一个位置保留比另一个更多的备份。例如，也许你的 Google Drive 只有存储最近 3 个备份的空间，但你想在本地 NAS 服务器上保留 25 个备份。
 
-### Backup before upgrading the Home Assistant Operating System
+### 升级 Home Assistant Operating System 前进行备份
 
-Updating the Home Assistant Operating System is as easy as clicking a button. And while the upgrade process has
-a fallback mechanism in case the upgrade process fails, it is always a good
-idea to have a recent backup in multiple locations before you start the upgrade process.
+更新 Home Assistant Operating System 就像点击一个按钮一样简单。虽然升级过程有失败时的回退机制，但在开始升级之前，在多个位置保留最近的备份始终是个好主意。
 
-To help you with that, the update dialog for the Home Assistant Operating System
-now includes the option to create a backup before starting the upgrade process. Selecting this will create a backup that follows the same settings as your automatic backups (and if you don’t have that configured yet, it will just backup your settings, history, and add-ons), uploading this to all enabled backup locations before starting the upgrade process.
+为了帮助你做到这一点，Home Assistant Operating System 的更新对话框现在包含了在开始升级过程之前创建备份的选项。选择此项将按照与自动备份相同的设置创建备份（如果你尚未配置自动备份，则只会备份你的设置、历史记录和附加组件），并在开始升级之前将其上传到所有已启用的备份位置。
 
 <img class="no-shadow" alt="Screenshot showing the Home Assistant Operating System update dialog, which has a new toggle that asks you if you want to backup before upgrading." src="/images/blog/2025-05/backup-before-upgrade-home-assistant-operating-system.png" />
 
-This way, you can be sure that you have a backup of your system before
-upgrading, even if something goes wrong beyond the safeguards of the
-operating system upgrade.
+这样，即使在操作系统升级的安全保障之外出现了问题，你也可以确保在升级前拥有系统的备份。
 
-### Set the default backup preference for upgrades
+### 为升级设置默认备份偏好
 
-The above option to backup before upgrade is great, but the feedback on the
-toggle to create a backup before upgrade is mixed. Some of you prefer to always
-backup before upgrading, while others rely on their scheduled backups and don't
-want to be bothered with the backup process whenever they upgrade a part
-of Home Assistant.
+上述升级前备份的选项很棒，但对于升级前创建备份开关的反馈却褒贬不一。有些人希望每次升级前都备份，而另一些人则依赖定时备份，不希望在升级 Home Assistant 的任何部分时都被备份过程打扰。
 
-To please both groups, we have added a new setting to the backup settings page
-to set the default behavior for the backup before upgrade toggle.
+为了兼顾两类用户，我们在备份设置页面中添加了一个新设置，用于设置升级前备份开关的默认行为。
 
 <img class="no-shadow" alt="Screenshot showing the backup before upgrade toggle preference in the backup settings." src="/images/blog/2025-05/backups-select-preference-backup-before-update.png" />
 
-When you set the option to "Backup before upgrade", the toggle will be enabled
-by default, otherwise it will default to disabled. There is an additional
-option to set this behavior for add-ons as well, so you can tweak it to your
-liking.
+当你将该选项设置为"升级前备份"时，开关将默认启用，否则默认禁用。还有一个附加选项可以为附加组件设置此行为，你可以根据自己的喜好进行调整。
 
-### Waiting for the backup to finish on restarts
+### 重启时等待备份完成
 
-Another small but important improvement is that if you initiate a restart of Home Assistant while a backup is in progress, your system will wait for the backup to finish before restarting.
+另一个小而重要的改进是：如果你在备份进行中发起 Home Assistant 重启，系统将等待备份完成后再重启。
 
 <img class="no-shadow" alt="Screenshot showing Home Assistant waiting for backup to finish before restarting." src="/images/blog/2025-05/backups-prevents-restart-when-in-progress.png" />
 
-This prevents the unintended situation where a backup is in progress, and you
-abort the process by restarting Home Assistant.
+这避免了备份进行中却因重启 Home Assistant 而中断进程的意外情况。
 
-## Lots of new text-to-speech voice variants for Home Assistant Link subscribers
+## 为 Home Assistant Link 订阅者提供大量新的文本转语音语音变体
 
-If you are subscribed to [Home Assistant Link](https://www.nabucasa.com), you
-not only get [backup storage included](https://www.nabucasa.com/config/backups/),
-but you also get access to the most speedy, super accurate [text-to-speech](https://www.nabucasa.com/config/tts/)
-available. If you haven’t tried it yet, now is the perfect time to sign up for the 30-day trial!
+如果你订阅了 [Home Assistant Link](https://www.nabucasa.com)，你不仅可以获得[包含在内的备份存储](https://www.nabucasa.com/config/backups/)，还可以使用目前最快速、最精准的[文本转语音](https://www.nabucasa.com/config/tts/)服务。如果你还没有尝试过，现在正是注册 30 天试用版的绝佳时机！
 
-This release extends the already staggering number of text-to-speech voices,
-but also now includes voice variants and styles. This means that you can
-now choose between different voice styles and tones, such as "friendly",
-"angry", "sad", "whisper", etc., allowing you to customize your announcements to
-fit the mood and context of the situation.
+本版本扩展了本已数量惊人的文本转语音语音，现在还包含了语音变体和风格。这意味着你现在可以在不同的语音风格和语调之间进行选择，例如"友好"、"愤怒"、"悲伤"、"耳语"等，让你可以根据情境的心情和语境自定义播报。
 
 <img class="no-shadow" alt="Screenshot showing a glimpse of the new voice variants for available for Home Assistant Link subscribers." src="/images/blog/2025-05/new-voice-variants-for-home-assistant-cloud.png" />
 
@@ -167,134 +121,96 @@ fit the mood and context of the situation.
 
 {% details "Overview of new voice options" %}
 
-We've expanded our voice selection dramatically, with some languages seeing huge increases in available options:
+我们大幅扩展了语音选择，一些语言的可用选项大幅增加：
 
-| Language                                            | Old choices | New choices |
+| 语言                                                | 原有选项 | 新增选项 |
 | --------------------------------------------------- | ----------- | ----------- |
-| Assamese (India) **new**                            | 0           | 2           |
-| German (Germany)                                    | 15          | 17          |
-| English (United Kingdom)                            | 14          | 20          |
-| English (India)                                     | 2           | 13          |
-| English (United States)                             | 25          | 132         |
-| Spanish (Spain)                                     | 15          | 18          |
-| Spanish (Mexico)                                    | 15          | 23          |
-| French (Canada)                                     | 3           | 4           |
-| French (France)                                     | 14          | 22          |
-| Hindi (India)                                       | 2           | 12          |
-| Italian (Italy)                                     | 15          | 24          |
-| Inuktitut (Canadian Aboriginal Syllabics, Canada) **new** | 0           | 2           |
-| Inuktitut (Latin, Canada) **new**                   | 0           | 2           |
-| Japanese (Japan)                                    | 7           | 10          |
-| Korean (Korea)                                      | 8           | 10          |
-| Oriya (India) **new**                               | 0           | 2           |
-| Punjabi (India) **new**                             | 0           | 2           |
-| Portuguese (Brazil)                                 | 15          | 17          |
-| Serbian (Latin, Serbia) **new**                     | 0           | 2           |
-| Chinese (China)                                     | 21          | 142         |
+| 阿萨姆语（印度）**新增**                            | 0           | 2           |
+| 德语（德国）                                        | 15          | 17          |
+| 英语（英国）                                        | 14          | 20          |
+| 英语（印度）                                        | 2           | 13          |
+| 英语（美国）                                        | 25          | 132         |
+| 西班牙语（西班牙）                                  | 15          | 18          |
+| 西班牙语（墨西哥）                                  | 15          | 23          |
+| 法语（加拿大）                                      | 3           | 4           |
+| 法语（法国）                                        | 14          | 22          |
+| 印地语（印度）                                      | 2           | 12          |
+| 意大利语（意大利）                                  | 15          | 24          |
+| 因纽特语（加拿大原住民音节文字，加拿大）**新增**    | 0           | 2           |
+| 因纽特语（拉丁字母，加拿大）**新增**                | 0           | 2           |
+| 日语（日本）                                        | 7           | 10          |
+| 韩语（韩国）                                        | 8           | 10          |
+| 奥里亚语（印度）**新增**                            | 0           | 2           |
+| 旁遮普语（印度）**新增**                            | 0           | 2           |
+| 葡萄牙语（巴西）                                    | 15          | 17          |
+| 塞尔维亚语（拉丁字母，塞尔维亚）**新增**            | 0           | 2           |
+| 中文（中国）                                        | 21          | 142         |
 
 {% enddetails %}
 
-## Picking entities
+## 选择实体
 
-We are working on improving the context of things shown in the UI. This is to
-ensure you always know which device or entity you are looking at, no matter
-where you are in the Home Assistant interface.
+我们正在努力改进 UI 中所显示内容的上下文信息。这是为了确保无论你在 Home Assistant 界面的哪个位置，都能始终清楚自己正在查看的是哪个设备或实体。
 
-In the last release, we already had a small noteworthy change regarding this.
-We added the device and area to the entity information dialogs, so you always
-know exactly which entity you are viewing.
+在上一个版本中，我们已经对此做了一个小而值得注意的改动。我们在实体信息对话框中添加了设备和区域信息，让你始终能确切知道自己正在查看哪个实体。
 
-In this release, we have improved the context provided within the entity pickers in our UI. This is the dropdown you see when you select an entity in, for example, a card, automation,
-or script. This picker will now show the device and area name as well!
+在本版本中，我们改进了 UI 中实体选择器所提供的上下文信息。这是你在卡片、自动化或脚本中选择实体时看到的下拉菜单。这个选择器现在也会显示设备名称和区域名称了！
 
 <img class="no-shadow" alt="Screenshot showing the new entity pickers, providing more context and improves search capabilities." src="/images/blog/2025-05/improved-entity-picker.png" />
 
-This enhancement gradually eliminates the need for you to manually rename
-entities or devices to include location information—giving you a much better
-out-of-the-box experience with less setup work.
+这一改进逐步消除了你手动重命名实体或设备以包含位置信息的需要——让你获得更好的开箱即用体验，减少设置工作。
 
-Not only has the visual appearance of the picker improved, but the search
-functionality has been completely overhauled too! 🔎 Finding the exact entity
-you're looking for is now significantly easier thanks to a smarter search
-algorithm and the addition of more contextual information in the matching
-process.
+不仅选择器的外观得到了改进，搜索功能也进行了彻底重构！🔎 得益于更智能的搜索算法以及匹配过程中加入的更多上下文信息，现在找到你想要的实体会容易得多。
 
 {% tip %}
 
-**You might notice that the entity ID isn't shown in the picker anymore!**
+**你可能注意到选择器中不再显示实体 ID 了！**
 
-We think we are at a point where you may solely rely on the UI and the
-entity ID is not needed anymore. However, if you **do prefer** to see the
-entity ID in this drop down, **you can enable it** in your profile settings.
+我们认为现在已经到了你可以完全依赖 UI 的阶段，实体 ID 已不再必要。不过，如果你**确实希望**在这个下拉菜单中看到实体 ID，**你可以在个人资料设置中启用它**。
 
 <img class="no-shadow" alt="Screenshot showing the improved entity picker with the show entity ID in entity picker option enabled in my user profile." src="/images/blog/2025-05/improved-entity-picker-with-entity-ids.png" />
 
-To do so, select your profile picture in the bottom left corner of the
-Home Assistant UI, and under **{% my profile title="User settings" %}** enable
-the **Display entity IDs in picker** option.
+操作方法：点击 Home Assistant UI 左下角的个人头像，然后在 {% my profile title="User settings" %} 下启用 **Display entity IDs in picker** 选项。
 
 {% my profile badge %}
 
 {% endtip %}
 
-## Z-Wave Long Range support and improved Smart Start
+## Z-Wave Long Range 支持和改进的 Smart Start
 
-We are providing quite a few enhancements to the Z-Wave integration and
-experience in this release. Our commercial partner [Nabu Casa](https://nabucasa.com)
-is working on a not-so-secret Z-Wave antenna, and we want to ensure that
-Home Assistant is ready for it by providing the best user experience
-possible.
+本版本中，我们为 Z-Wave 集成和体验提供了相当多的增强。我们的商业合作伙伴 [Nabu Casa](https://nabucasa.com) 正在开发一个不算秘密的 Z-Wave 天线，我们希望通过提供最佳的用户体验来确保 Home Assistant 为此做好准备。
 
-This release, we improved the whole experience in setting up new Z-Wave devices,
-including improved support for setting up new Z-Wave devices by scanning the
-Smart Start QR code.
+本版本中，我们改进了设置新 Z-Wave 设备的整个体验，包括改进了通过扫描 Smart Start 二维码来设置新 Z-Wave 设备的支持。
 
-Z-Wave Smart Start QR scanning now works natively in our [mobile companion apps](https://companion.home-assistant.io/),
-removing browser limitations. Added devices are immediately visible in
-Home Assistant, even if the device is not yet powered on. Once powered on or rebooted, the
-device will automatically be added to your Z-Wave network.
+Z-Wave Smart Start 二维码扫描现在可以在我们的[移动伴侣应用](https://companion.home-assistant.io/)中原生运行，消除了浏览器的限制。添加的设备会立即在 Home Assistant 中可见，即使设备尚未通电。一旦设备通电或重启，它将自动添加到你的 Z-Wave 网络中。
 
-The most exciting part of this release is the addition of Z-Wave Long Range
-support. This is a new Z-Wave technology that allows devices to communicate
-over much longer distances than traditional Z-Wave devices. This is especially
-useful if you have a specific device that needs to be placed far away,
-for example, a contact sensor on a gate or mailbox up your driveway.
+本版本最令人兴奋的部分是增加了 Z-Wave Long Range 支持。这是一项新的 Z-Wave 技术，允许设备在比传统 Z-Wave 设备更远的距离上通信。如果你有某个需要放置在很远位置的特定设备，例如车道尽头大门或邮箱上的门磁传感器，这将特别有用。
 
 <p class='img'>
 <img alt="Screenshot showing adding a Z-Wave device with Long Range support." src="/images/blog/2025-05/zwave-long-range.png" />
-You can choose if you want to add the Z-Wave device to the existing mesh network
-or connect it directly using Long Range.
+你可以选择将 Z-Wave 设备添加到现有的网状网络中，还是使用 Long Range 直接连接。
 </p>
 
-After scanning the QR code of a Long Range capable device, you will get the
-option to either add it to the existing mesh network or connect it directly
-using Long Range. Both have pros and cons, mesh networking is recommended for
-most devices, but if you have a device that needs to be placed far away,
-Long Range might be the better option.
+扫描支持 Long Range 的设备的二维码后，你可以选择将其添加到现有网状网络中，或使用 Long Range 直接连接。两者各有利弊，大多数设备建议使用网状网络，但如果你的设备需要放置在很远的位置，Long Range 可能是更好的选择。
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新集成 {% term integrations %} 的步伐以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[AWS S3]**, added by [@tomasbedrich]  
-  Use an [Amazon S3 storage] bucket as a backup location for your Home Assistant backups.
-- **[Imeon Inverter]**, added by [@Imeon-Energy]  
-  Integrates your [Imeon] inverter, allowing you to monitor your home battery
-  and solar usage in the [energy dashboard].
-- **[Miele]**, added by [@astrandb]  
-  Monitor and control your [Miele home appliances], including washing machines,
-  dryers, dishwashers, and more!
-- **[ntfy]**, added by [@tr4nt0r]  
-  Integrates with [ntfy.sh], a simple HTTP-based pub-sub notification service
-  that allows you to send notifications to your phones or desktops.
-- **[Rehlko]**, added by [@PeteRager]  
-  Monitor the status of your Rehlko (formerly Kohler Energy Management) enabled
-  [Kohler generator].
+- **[AWS S3]**，由 [@tomasbedrich] 添加  
+  使用 [Amazon S3 storage] 存储桶作为 Home Assistant 备份的备份位置。
+- **[Imeon Inverter]**，由 [@Imeon-Energy] 添加  
+  集成你的 [Imeon] 逆变器，让你可以在[能源仪表盘]中监控家用电池和太阳能使用情况。
+- **[Miele]**，由 [@astrandb] 添加  
+  监控和控制你的 [Miele home appliances]，包括洗衣机、烘干机、洗碗机等！
+- **[ntfy]**，由 [@tr4nt0r] 添加  
+  与 [ntfy.sh] 集成，这是一个基于 HTTP 的简单发布-订阅通知服务，允许你向手机或桌面发送通知。
+- **[Rehlko]**，由 [@PeteRager] 添加  
+  监控你的 Rehlko（前身为 Kohler Energy Management）支持的 [Kohler generator] 的状态。
 
 [@astrandb]: https://github.com/astrandb
 [@Imeon-Energy]: https://github.com/Imeon-Energy
@@ -313,21 +229,19 @@ We welcome the following new integrations in this release:
 [ntfy]: /integrations/ntfy
 [Rehlko]: /integrations/rehlko
 
-This release also has new virtual integrations. Virtual integrations
-are stubs that are handled by other (existing) integrations to help with
-findability. These ones are new:
+本版本还有新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下是新增的：
 
-- **[Balay]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Constructa]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Gaggenau]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Google Gemini]**, provided by [Google Generative AI], added by [@tronikos]
-- **[Maytag]**, provided by [Whirlpool], added by [@abmantis]
-- **[National Grid US]**, provided by [Opower], added by [@tronikos]
-- **[Neff]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Pitsos]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Profilo]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Siemens]**, provided by [Home Connect], added by [@Diegorro98]
-- **[Thermador]**, provided by [Home Connect], added by [@Diegorro98]
+- **[Balay]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Constructa]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Gaggenau]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Google Gemini]**，由 [Google Generative AI] 提供，由 [@tronikos] 添加
+- **[Maytag]**，由 [Whirlpool] 提供，由 [@abmantis] 添加
+- **[National Grid US]**，由 [Opower] 提供，由 [@tronikos] 添加
+- **[Neff]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Pitsos]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Profilo]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Siemens]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
+- **[Thermador]**，由 [Home Connect] 提供，由 [@Diegorro98] 添加
 
 [@abmantis]: https://github.com/abmantis
 [@Diegorro98]: https://github.com/Diegorro98
@@ -348,36 +262,32 @@ findability. These ones are new:
 [Thermador]: /integrations/thermador
 [Whirlpool]: /integrations/whirlpool
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
+不仅仅是新增了 {% term integrations %}，现有的集成也在不断改进。以下是一些值得关注的现有集成变化：
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
-
-- The [OpenAI Conversation] integration now supports PDFs in the
-  [`openai_conversion.generate_content` action](/integrations/openai_conversation/#service-openai_conversationgenerate_content),
-  meaning it can now, for example, summarize PDF reports for you.
-  Great work [@Shulyaka]!
-- [@allenporter] added a new LLM tool for fetching to-do list items,
-  enabling you to interact with the contents of your to-do lists via voice or chat
-  assistants. Awesome!
-- The [HomeKit Bridge] integration now has support for air purifiers!
-  Thanks [@MaartenStaa]!
-- [@frenck] extended the [YouTube] integration, allowing you to monitor your own
-  YouTube channel 📺. Nice!
-- The [HEOS] integration received multiple improvements from [@andrewsayre],
-  including the ability to add items to the play queue and remove queued items.
-- Thanks to [@Danielhiversen], the [Mill] integration now includes statistics,
-  making it possible to track your heating energy usage over time. Great!
-- The [Xiaomi BLE] integration now supports the Body Composition Scale S400,
-  thanks [@zry98]!
-- [SwitchBot] now supports [Roller Shade] and [HubMini Matter] devices.
-  Nice job [@zerzhang]!
-- [@lezmaka] worked on the [Synology DSM] integration, which now includes support
-  for external USB drives, allowing you to monitor external storage. Nice!
-- The [La Marzocco] integration has been extended with additional sensors and
-  statistic entities, providing better insights into your coffee machine's performance.
-  Great additions [@zweckj]!
+- [OpenAI Conversation] 集成现在支持在
+  [`openai_conversion.generate_content` 动作](/integrations/openai_conversation/#service-openai_conversationgenerate_content)中使用 PDF，
+  这意味着它现在可以为你总结 PDF 报告等。
+  干得漂亮，[@Shulyaka]！
+- [@allenporter] 新增了一个用于获取待办列表项的 LLM 工具，
+  让你可以通过语音或聊天助手与待办列表的内容进行交互。太棒了！
+- [HomeKit Bridge] 集成现在支持空气净化器了！
+  感谢 [@MaartenStaa]！
+- [@frenck] 扩展了 [YouTube] 集成，让你可以监控自己的
+  YouTube 频道 📺。不错！
+- [HEOS] 集成从 [@andrewsayre] 那里获得了多项改进，
+  包括向播放队列添加项目以及移除队列中项目的功能。
+- 感谢 [@Danielhiversen]，[Mill] 集成现在包含统计数据，
+  可以跟踪你的供暖能耗随时间的变化。很棒！
+- [Xiaomi BLE] 集成现在支持 Body Composition Scale S400，
+  感谢 [@zry98]！
+- [SwitchBot] 现在支持 [Roller Shade] 和 [HubMini Matter] 设备。
+  干得好，[@zerzhang]！
+- [@lezmaka] 改进了 [Synology DSM] 集成，现在支持
+  外接 USB 硬盘，让你可以监控外部存储。不错！
+- [La Marzocco] 集成增加了额外的传感器和统计实体，
+  让你更好地了解咖啡机的运行状况。
+  很棒的补充，[@zweckj]！
 
 [@allenporter]: https://github.com/allenporter
 [@andrewsayre]: https://github.com/andrewsayre
@@ -400,36 +310,35 @@ changes to existing integrations:
 [Xiaomi BLE]: /integrations/xiaomi_ble
 [YouTube]: /integrations/youtube
 
-### Integration quality scale achievements
+### 集成质量评级成就
 
-One thing we are incredibly proud of in Home Assistant is our
-[integration quality scale]. This scale helps us and our contributors to ensure
-integrations are of high quality, maintainable, and provide the best possible
-user experience.
+在 Home Assistant 中，让我们无比自豪的一件事就是我们的
+[集成质量评级]（integration quality scale）。这一评级体系帮助我们的贡献者确保
+集成具有高质量、可维护，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved
-their quality scale:
+在本次发布中，我们庆祝多个 {% term integrations %} 提升了
+它们的质量评级：
 
-- **4 integrations reached platinum** 🏆
-  - [Ohme], thanks to [@dan-r]
-  - [Vodafone Station], thanks to [@chemelli74]
-  - [ESPHome], thanks to [@bdraco]
-  - [Enphase Envoy], thanks to [@catsmanac]
+- **4 个集成达到白金级** 🏆
+  - [Ohme]，感谢 [@dan-r]
+  - [Vodafone Station]，感谢 [@chemelli74]
+  - [ESPHome]，感谢 [@bdraco]
+  - [Enphase Envoy]，感谢 [@catsmanac]
 
-- **2 integrations reached silver** 🥈
-  - [IMGW-PIB], thanks to [@bieniu]
-  - [SMLIGHT], thanks to [@tl-sl]
+- **2 个集成达到银级** 🥈
+  - [IMGW-PIB]，感谢 [@bieniu]
+  - [SMLIGHT]，感谢 [@tl-sl]
 
-- **2 integrations reached bronze** 🥉
-  - [Whirlpool], thanks to [@abmantis]
-  - [UptimeRobot], thanks to [@chemelli74]
+- **2 个集成达到铜级** 🥉
+  - [Whirlpool]，感谢 [@abmantis]
+  - [UptimeRobot]，感谢 [@chemelli74]
 
-This is a huge achievement for these integrations and their maintainers. The
-effort and dedication required to reach these quality levels is significant,
-as it involves extensive testing, documentation, error handling, and often
-complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平
+需要付出大量的努力和奉献，
+因为它涉及大量的测试、文档编写、错误处理，甚至常常需要
+对集成的部分内容进行彻底重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: https://www.home-assistant.io/docs/quality_scale/
 [@abmantis]: https://github.com/abmantis
@@ -448,58 +357,46 @@ A big thank you to all the contributors involved! 👏
 [Vodafone Station]: /integrations/vodafone_station
 [Whirlpool]: /integrations/whirlpool
 
-### Now available to set up from the UI
+### 现在可以通过用户界面进行设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 可以直接在 Home Assistant
+用户界面中设置，但有些此前只能通过 YAML 配置。我们会继续将更多集成迁移到用户界面，
+让每个人都能更方便地设置和使用。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant 用户界面进行设置：
 
-- **[STIEBEL ELTRON]**, done by [@ThyMYthOS]
+- **[STIEBEL ELTRON]**，由 [@ThyMYthOS] 完成
 
 [@ThyMYthOS]: https://github.com/ThyMYthOS
 [STIEBEL ELTRON]: /integrations/stiebel_eltron
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integrations %} are also no longer available as
-of this release:
+以下 {% term integrations %} 也从本版本起不再可用：
 
-- **Oncue by Kohler** has been removed because the app by Kohler has been
-  discontinued.
+- **Oncue by Kohler** 已被移除，因为 Kohler 的应用程序已停止服务。
 
-## Other noteworthy changes
+## 其他值得注意的变化
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本次发布还有许多其他改进；以下是本次发布中其他一些
+值得注意的变化：
 
-- Did you know Home Assistant actually has keyboard shortcuts for all kinds of
-  things? No? Well... if you are curious to learn, after upgrading, press
-  `?` anywhere in the UI to see a list of all available keyboard shortcuts.
-  Nice addition [@jpbede]!
-- Support for the [Matter] 1.4 water heater device type has been added.
-  Thanks, [@lboue]!
-- When setting up a new device in Home Assistant, you can now directly name
-  it during the setup process. Nice! Thanks, [@bramkragten]!
-- Media players now have an action to search using the `media_player.search_media`
-  action. Thanks, [@zweckj]!
-- [@piitaya] added a `device_name` template function to get the name of a device
-  in Home Assistant. Cool!
-- The `floor_id` and `area_id` template methods have been enhanced by [@formatBCE]
-  to also look for floors or area aliases. Awesome!
-- We now have support for trigger-based [template entities] for switches and
-  lights. Amazing work [@Petro31]!
-- Support for modern YAML-syntax was also added to the cover [template entities]
-  by [@Petro31]. Nice!
-- [@frenck] added support for detecting Home Assistant Container installation
-  types not running in host networking mode. This is important for
-  Home Assistant to function properly. It raises a repair issue if it detects
-  this.
-- A long-standing issue with iOS and the dropdown items in our user interface
-  has been fixed! No longer will it select the wrong item when you tap on it
-  while the dropdown is open and the keyboard is shown.
+- 你知道 Home Assistant 其实为各种操作都提供了键盘快捷键吗？不知道？好吧……如果你有兴趣了解，升级后，在用户界面的任意位置按下
+  `?` 即可查看所有可用键盘快捷键的列表。
+  很棒的补充，[@jpbede]！
+- 新增了对 [Matter] 1.4 热水器设备类型的支持。
+  感谢 [@lboue]！
+- 在 Home Assistant 中设置新设备时，现在可以在设置过程中直接为其命名。不错！感谢 [@bramkragten]！
+- 媒体播放器现在有了使用 `media_player.search_media`
+  动作进行搜索的功能。感谢 [@zweckj]！
+- [@piitaya] 新增了一个 `device_name` 模板函数，用于获取 Home Assistant 中设备的名称。酷！
+- `floor_id` 和 `area_id` 模板方法由 [@formatBCE]
+  进行了增强，现在也会查找楼层或区域别名。太棒了！
+- 我们现在为开关和灯支持基于触发器的[模板实体]。了不起的工作，[@Petro31]！
+- [@Petro31] 还为窗帘的[模板实体]添加了现代 YAML 语法支持。不错！
+- [@frenck] 添加了对检测未在主机网络模式下运行的 Home Assistant Container 安装类型的支持。这对
+  Home Assistant 正常运行非常重要。如果检测到这种情况，会提出一个修复问题。
+- 修复了一个长期存在的 iOS 与用户界面中下拉菜单项的问题！当下拉菜单打开且键盘显示时，点击它将不再选择错误的项。
 
 [@bramkragten]: https://github.com/bramkragten
 [@formatBCE]: https://github.com/formatBCE
@@ -511,89 +408,61 @@ noteworthy changes this release:
 [Matter]: /integrations/matter
 [template entities]: /integrations/template/
 
-## Badges on the dashboard can now be wrapped or scrolled
+## 仪表盘上的徽章现在可以换行或滚动
 
-A cool little new feature for dashboards landed this release, which we don't
-want to rush past unnoticed. The behavior of the badges in the header of a
-dashboard view can now be configured to either wrap or scroll.
+本次发布带来了一个很酷的仪表盘小新功能，我们不想让它被匆匆略过。仪表盘视图顶部徽章的行为现在可以配置为换行或滚动。
 
-Wrap was the original and is still the default behavior, but if you have a lot
-of badges and primarily use a mobile device, scrolling might be a better option
-for you.
+换行是最初的、也是目前的默认行为，但如果你有很多徽章并且主要使用移动设备，滚动可能是更适合你的选择。
 
 <img class="no-shadow" alt="Screenshot showing the behavior options for the badges shown in the header of a dashboard view: Either scroll or wrap." src="/images/blog/2025-05/dashboards-header-badges-behavior.png" />
 
-## Improved UI experience when using templates in automations & scripts
+## 改进了在自动化和脚本中使用模板时的用户界面体验
 
-If you are a power-user, using templates in your automations and script, you
-are probably familiar with the fact that the UI falls back to using YAML for
-any action block that contains a template.
+如果你是高级用户，在自动化和脚本中使用模板，你可能很熟悉这样一个事实：对于任何包含模板的动作块，用户界面都会回退到使用 YAML。
 
-[@karwosts] to the rescue! He has worked on a solution to improve this
-experience.
+[@karwosts] 来救场了！他致力于改进这种体验的解决方案。
 
-So, instead of falling back to pure YAML for the whole block, it now only
-falls back to a code editor for fields containing an action template. This
-means the rest of the UI—for all other action fields—remains intact and you
-can still use the UI to edit the rest.
+现在，不再对整个块回退到纯 YAML，而是仅对包含动作模板的字段回退到代码编辑器。这意味着用户界面的其余部分——所有其他动作字段——保持不变，你仍然可以使用用户界面编辑其余部分。
 
-As you can see in this screenshot below, the brightness is set using a template,
-which is no problem, as the rest of the action is still editable in the UI.
+正如下方截图所示，亮度是使用模板设置的，这没有问题，因为动作的其余部分仍然可以在用户界面中编辑。
 
 <img class="no-shadow" alt="Screenshot showing the automation improvements made, when using templates keeping the rest of the UI available in those cases." src="/images/blog/2025-05/template-automation-improvement.png" />
 
-This is a great improvement for power users, as it allows you to use the UI
-for most of the automation or script, while still being able to use templates
-where needed. It also makes it easier to understand the automation or script,
-as you can see the context of the template in the UI.
+这对高级用户来说是一个巨大的改进，因为它让你可以对自动化或脚本的大部分使用用户界面，同时在需要时仍能使用模板。它还使自动化或脚本更易于理解，因为你可以在用户界面中看到模板的上下文。
 
-Great improvement there [@karwosts]! 🙌
+很棒的改进，[@karwosts]！🙌
 
 [@karwosts]: https://github.com/karwosts
 
-## Pasting automations and scripts YAML directly into the UI
+## 直接将自动化和脚本的 YAML 粘贴到用户界面中
 
-Found this great automation or script example in our documentation or the
-[community forums](https://community.home-assistant.io/), but it is shared in
-YAML format? No problem! You can now paste the YAML directly into the UI.
+在我们的文档或[社区论坛](https://community.home-assistant.io/)中发现了一个很棒的自动化或脚本示例，但它是
+以 YAML 格式分享的？没问题！你现在可以将 YAML 直接粘贴到用户界面中。
 
-When you are editing an automation, you can now simply paste the YAML directly
-into the UI editor and it will be converted to the UI format. This is regardless of
-whether the pasted example is a full-blown automation or just a single trigger,
-condition, or action.
+在编辑自动化时，你现在只需将 YAML 直接粘贴到用户界面编辑器中，它就会被转换为用户界面格式。无论粘贴的示例是一个完整的自动化，还是仅仅一个触发器、条件或动作，都可以。
 
 <lite-youtube videoid="RRl-G3Igo4E" videotitle="Copy & paste YAML directly into the UI!"></lite-youtube>
 
-An amazing quality of life improvement, contributed by [@jpbede]! Thank you! 🙌
+这是一个了不起的易用性改进，由 [@jpbede] 贡献！谢谢！🙌
 
 [@jpbede]: https://github.com/jpbede
 
-## Discover what Home Assistant is discovering
+## 了解 Home Assistant 正在发现什么
 
-Home Assistant is constantly scanning your network for new devices and
-integrations using all sorts of discovery protocols. This greatly improves your
-experience, as it allows you to easily add new devices to your Home
-Assistant installation.
+Home Assistant 不断使用各种发现协议扫描你的网络，寻找新设备和集成。这极大地改善了你的体验，因为它让你可以轻松地将新设备添加到你的 Home Assistant 安装中。
 
-However, sometimes, you might want to know what Home Assistant is seeing
-or wonder why a certain device is not being discovered. To help with that
-[@bdraco] added browsing tools for the DHCP, mDNS/ZeroConf, and UPnP/SSDP that
-allow you to see what Home Assistant is seeing. It is quite technical, but
-it is a great way to see what is going on in your network.
+然而，有时你可能想知道 Home Assistant 看到了什么，或者疑惑为什么某个设备没有被发现。为了帮助解决这一问题，[@bdraco] 为 DHCP、mDNS/ZeroConf 和 UPnP/SSDP 添加了浏览工具，让你可以看到 Home Assistant 看到了什么。这相当技术性，但它是了解网络中正在发生什么的好方法。
 
 <img class="no-shadow" alt="Screenshot of the new ZeroConf/mDNS browser, showing the internal the discovery process of Home Assistant." src="/images/blog/2025-05/discovery-browsers.png" />
 
-You can find these new tools in **Settings** > **System** > **Network**. At the
-bottom of that page, you will find the ability to browse all the things
-Home Assistant is seeing on your network for each of the discovery protocols.
+你可以在 **设置** > **系统** > **网络** 中找到这些新工具。在该页面的底部，你可以浏览 Home Assistant 在你的网络上针对每种发现协议所看到的所有内容。
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.5 in May.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在 5 月为 Home Assistant 2025.5 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁版本。
 
-### 2025.5.1 - May 9
+### 2025.5.1 - 5 月 9 日
 
 - Fix Z-Wave restore nvm command to wait for driver ready ([@MartinHjelmare] - [#144413])
 - fix homekit air purifier temperature sensor to convert unit ([@tamwahba] - [#144435])
@@ -640,7 +509,7 @@ release every Friday.
 [@tamwahba]: https://github.com/tamwahba
 [@zweckj]: https://github.com/zweckj
 
-### 2025.5.2 - May 16
+### 2025.5.2 - 5 月 16 日
 
 - Allow dns hostnames to be retained for SMLIGHT user flow. ([@tl-sl] - [#142514])
 - Removed unused file_id param from open_ai_conversation request ([@cadavre] - [#143878])
@@ -780,45 +649,44 @@ release every Friday.
 [@tl-sl]: https://github.com/tl-sl
 [@zweckj]: https://github.com/zweckj
 
-### 2025.5.3 - May 23
-
-- Netatmo: do not fail on schedule updates ([@wuede] - [#142933])
-- Fix QNAP fail to load ([@disforw] - [#144675])
-- Allow image send with read-only access (matrix notify) ([@TheOneValen] - [#144819])
-- Postpone update in WMSPro after service call ([@mback2k] - [#144836])
-- Bump ESPHome stable BLE version to 2025.5.0 ([@bdraco] - [#144857])
-- Fix album and artist returning "None" rather than None for Squeezebox media player. ([@peteS-UK] - [#144971])
-- Bump aiontfy to 0.5.2 ([@tr4nt0r] - [#145044])
-- Fix proberly Ecovacs mower area sensors ([@edenhaus] - [#145078])
-- Map auto to heat_cool for thermostat in SmartThings ([@joostlek] - [#145098])
-- Add missing device condition translations to lock component ([@jpbede] - [#145104])
-- Fix history_stats with sliding window that ends before now ([@karwosts] - [#145117])
-- Bump sense-energy to 0.13.8 ([@kbickar] - [#145156])
-- Improve Z-Wave config flow tests ([@MartinHjelmare] - [#144871])
-- Fix Z-Wave unique id update during controller migration ([@MartinHjelmare] - [#145185])
-- Bump velbusaio to 2025.5.0 ([@cereal2nd] - [#145198])
-- Bump aiocomelit to 0.12.3 ([@chemelli74] - [#145209])
-- Fix Z-Wave config entry unique id after NVM restore ([@MartinHjelmare] - [#145221])
-- Bump holidays to 0.73 ([@gjohansson-ST] - [#145238])
-- Bump pyaprilaire to 0.9.0 ([@chamberlain2007] - [#145260])
-- Add cloud as after_dependency to onedrive ([@zweckj] - [#145301])
-- Handle more exceptions in azure_storage ([@zweckj] - [#145320])
-- Fix limit of shown backups on Synology DSM location ([@mib1185] - [#145342])
-- Add initial coordinator refresh for players in Squeezebox ([@peteS-UK] - [#145347])
-- Fix: Revert Ecovacs mower total_stats_area unit to square meters ([@Augar] - [#145380])
-- Bump pysqueezebox to v0.12.1 ([@rajlaud] - [#145384])
-- OTBR: remove links to obsolete multiprotocol docs ([@c0ffeeca7] - [#145394])
-- Bump pylamarzocco to 2.0.4 ([@zweckj] - [#145402])
-- Bump py-synologydsm-api to 2.7.2 ([@mib1185] - [#145403])
-- Mark backflush binary sensor not supported for GS3 MP in lamarzocco ([@zweckj] - [#145406])
-- Bump yt-dlp to 2025.05.22 ([@joostlek] - [#145441])
-- Reolink fix device migration ([@starkillerOG] - [#145443])
-- Bump pysmartthings to 3.2.3 ([@joostlek] - [#145444])
-- Bump opower to 0.12.1 ([@tronikos] - [#145464])
-- Make Gemma models work in Google AI ([@tronikos] - [#145479])
-- Fix strings related to Google search tool in Google AI ([@tronikos] - [#145480])
-- Bump pyfibaro to 0.8.3 ([@rappenze] - [#145488])
-- Bump deebot-client to 13.2.1 ([@edenhaus] - [#145492])
+### 2025.5.3 - 5 月 23 日
+- Netatmo：计划更新时不再失败（[@wuede] - [#142933]）
+- 修复 QNAP 加载失败的问题（[@disforw] - [#144675]）
+- 允许在只读访问权限下发送图片（matrix 通知）（[@TheOneValen] - [#144819]）
+- WMSPro 在服务调用后推迟更新（[@mback2k] - [#144836]）
+- 将 ESPHome 稳定版 BLE 版本升级至 2025.5.0（[@bdraco] - [#144857]）
+- 修复 Squeezebox 媒体播放器的专辑和艺术家返回 "None" 而非 None 的问题。（[@peteS-UK] - [#144971]）
+- 将 aiontfy 升级至 0.5.2（[@tr4nt0r] - [#145044]）
+- 正确修复 Ecovacs 割草机区域传感器（[@edenhaus] - [#145078]）
+- 在 SmartThings 中将恒温器的 auto 映射为 heat_cool（[@joostlek] - [#145098]）
+- 为锁组件添加缺失的设备条件翻译（[@jpbede] - [#145104]）
+- 修复结束时间早于当前的滑动窗口 history_stats（[@karwosts] - [#145117]）
+- 将 sense-energy 升级至 0.13.8（[@kbickar] - [#145156]）
+- 改进 Z-Wave 配置流程测试（[@MartinHjelmare] - [#144871]）
+- 修复控制器迁移期间的 Z-Wave 唯一 ID 更新（[@MartinHjelmare] - [#145185]）
+- 将 velbusaio 升级至 2025.5.0（[@cereal2nd] - [#145198]）
+- 将 aiocomelit 升级至 0.12.3（[@chemelli74] - [#145209]）
+- 修复 NVM 恢复后的 Z-Wave 配置条目唯一 ID（[@MartinHjelmare] - [#145221]）
+- 将 holidays 升级至 0.73（[@gjohansson-ST] - [#145238]）
+- 将 pyaprilaire 升级至 0.9.0（[@chamberlain2007] - [#145260]）
+- 为 onedrive 添加 cloud 作为 after_dependency（[@zweckj] - [#145301]）
+- 在 azure_storage 中处理更多异常（[@zweckj] - [#145320]）
+- 修复 Synology DSM 位置显示的备份数量限制（[@mib1185] - [#145342]）
+- 为 Squeezebox 中的播放器添加初始协调器刷新（[@peteS-UK] - [#145347]）
+- 修复：将 Ecovacs 割草机 total_stats_area 单位恢复为平方米（[@Augar] - [#145380]）
+- 将 pysqueezebox 升级至 v0.12.1（[@rajlaud] - [#145384]）
+- OTBR：移除指向已过时的多协议文档的链接（[@c0ffeeca7] - [#145394]）
+- 将 pylamarzocco 升级至 2.0.4（[@zweckj] - [#145402]）
+- 将 py-synologydsm-api 升级至 2.7.2（[@mib1185] - [#145403]）
+- 在 lamarzocco 中将 GS3 MP 的反冲洗二进制传感器标记为不支持（[@zweckj] - [#145406]）
+- 将 yt-dlp 升级至 2025.05.22（[@joostlek] - [#145441]）
+- Reolink 修复设备迁移（[@starkillerOG] - [#145443]）
+- 将 pysmartthings 升级至 3.2.3（[@joostlek] - [#145444]）
+- 将 opower 升级至 0.12.1（[@tronikos] - [#145464]）
+- 让 Gemma 模型在 Google AI 中可用（[@tronikos] - [#145479]）
+- 修复 Google AI 中与 Google 搜索工具相关的字符串（[@tronikos] - [#145480]）
+- 将 pyfibaro 升级至 0.8.3（[@rappenze] - [#145488]）
+- 将 deebot-client 升级至 13.2.1（[@edenhaus] - [#145492]）
 
 [#142933]: https://github.com/home-assistant/core/pull/142933
 [#144406]: https://github.com/home-assistant/core/pull/144406
@@ -887,54 +755,38 @@ release every Friday.
 [@wuede]: https://github.com/wuede
 [@zweckj]: https://github.com/zweckj
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance on more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解还可以前往哪些地方寻求指导。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
+我们尽力避免对现有功能进行可能意外影响你的 Home Assistant 安装的更改。遗憾的是，有时这不可避免。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保对这些变更进行记录，以便让过渡尽可能轻松。本版本包含以下向后不兼容的变更：
 
 {% details "Theming & Typography" %}
 
-In this release, we’ve made foundational updates to our theming system, which
-include **backwards incompatible changes**:
+在本版本中，我们对主题系统进行了基础性更新，其中包含**向后不兼容的变更**：
 
-- **Polymer Components Removed**: Legacy Polymer-based components have been
-  fully removed. As a result, all related `paper-*` CSS variables have also
-  been removed.
-  - Some variables have been **migrated to new theme tokens**.
-  - Others were outdated and have been **removed entirely**.
+- **移除 Polymer 组件**：基于 Polymer 的旧版组件已被完全移除。因此，所有相关的 `paper-*` CSS 变量也已被移除。
+  - 部分变量已**迁移至新的主题令牌**。
+  - 其余变量已过时，已被**完全移除**。
 
-- **New Typography Variables**: We’ve introduced a new set of
-  **typography CSS variables** to lay the groundwork for a more consistent
-  and modern UI.
-  - These are part of an ongoing refactor and are **not yet in use everywhere**.
-    More adoption will follow in future releases.
+- **新的排版变量**：我们引入了一组新的**排版 CSS 变量**，为实现更一致、更现代的用户界面奠定基础。
+  - 这些变量是持续重构的一部分，**尚未在所有地方使用**。后续版本中会有更多采用。
 
-If you’re maintaining custom cards or themes, **please update any usage of the
-following variables** accordingly.
+如果你在维护自定义卡片或主题，**请相应地更新以下变量的所有使用之处**。
 
 ---
 
-**✅ New tokens**
+**✅ 新令牌**
 
 ```css
 --ha-font-family-body
@@ -964,7 +816,7 @@ following variables** accordingly.
 --ha-font-smoothing
 ```
 
-**❌ Removed tokens**
+**❌ 已移除的令牌**
 
 ```css
 --paper-font-common-nowrap_-_text-overflow
@@ -996,7 +848,7 @@ following variables** accordingly.
 --paper-listbox-background-color
 ```
 
-**🔄 Migrated tokens**
+**🔄 已迁移的令牌**
 
 ```css
 --code-font-family → --ha-font-family-code
@@ -1032,13 +884,11 @@ following variables** accordingly.
 
 {% details "17TRACK" %}
 
-The previously deprecated state attributes for the 17TRACK entities
-have been removed.
+17TRACK 实体先前已弃用的状态属性已被移除。
 
-If you relied on these attributes in your automations or scripts, you will need
-to update them to use the dedicated sensors instead.
+如果你的自动化或脚本依赖于这些属性，则需要更新它们，改用专用传感器。
 
-([@joostlek] - [#142622]) ([documentation](/integrations/seventeentrack))
+（[@joostlek] - [#142622]）（[文档](/integrations/seventeentrack)）
 
 [@joostlek]: https://github.com/joostlek
 [#142622]: https://github.com/home-assistant/core/pull/142622
@@ -1047,29 +897,22 @@ to update them to use the dedicated sensors instead.
 
 {% details "AVM FRITZ!SmartHome" %}
 
-The AVM Fritz!Smarthome has a concept of devices and units. A device can have
-multiple units with different features. We now merge all units of a device into
-one entry representing the physical device.
+AVM Fritz!Smarthome 有设备和单元的概念。一个设备可以拥有多个具有不同功能的单元。现在，我们将一个设备的所有单元合并为一个条目，以代表该物理设备。
 
-As this might remove existing devices and create new ones, you should check your
-automations and scripts to see if they need to be adjusted to the new device registry
-entries.
+由于这可能会移除现有设备并创建新设备，你应检查你的自动化和脚本，看是否需要针对新的设备注册表条目进行调整。
 
-([@mib1185] - [#142845]) ([documentation](/integrations/fritzbox))
+（[@mib1185] - [#142845]）（[文档](/integrations/fritzbox)）
 
 [@mib1185]: https://github.com/mib1185
 [#142845]: https://github.com/home-assistant/core/pull/142845
 
 ---
 
-All the extra state attributes of the climate entity got migrated to their
-own entities. With this these attributes are deprecated and will be removed
-in Home Assistant 2025.11.
+空调（climate）实体的所有额外状态属性都已迁移为各自的实体。由此，这些属性已被弃用，并将在 Home Assistant 2025.11 中移除。
 
-If you rely on these attributes in your automations or scripts, you will need
-to update them to use the dedicated sensors instead.
+如果你的自动化或脚本依赖于这些属性，则需要更新它们，改用专用传感器。
 
-([@mib1185] - [#143394]) ([documentation](/integrations/fritzbox))
+（[@mib1185] - [#143394]）（[文档](/integrations/fritzbox)）
 
 [@mib1185]: https://github.com/mib1185
 [#143394]: https://github.com/home-assistant/core/pull/143394
@@ -1078,14 +921,11 @@ to update them to use the dedicated sensors instead.
 
 {% details "Generic Thermostat" %}
 
-The switch targeted by the Generic Thermostat is now only turned on when the
-current temperature falls outside the target temperature range
-(target_temp +- tolerances).
+通用恒温器（Generic Thermostat）所针对的开关现在仅在当前温度超出目标温度范围（target_temp ± 容差）时才会开启。
 
-Previously, it would also turn on when the temperature was equal to the limit
-of the target range.
+此前，当温度等于目标范围的边界值时，它也会开启。
 
-([@esand] - [#138209]) ([documentation](/integrations/generic_thermostat))
+（[@esand] - [#138209]）（[文档](/integrations/generic_thermostat)）
 
 [@esand]: https://github.com/esand
 [#138209]: https://github.com/home-assistant/core/pull/138209
@@ -1094,19 +934,16 @@ of the target range.
 
 {% details "HomeKit Bridge" %}
 
-The name configured in Home Assistant now takes precedence for the following
-HomeKit child accessories:
+在 Home Assistant 中配置的名称现在对以下 HomeKit 子配件具有优先权：
 
-- Fan presets (switches)
-- Media player sources (switches)
-- Power strips (Input Select, etc) (outlets)
-- Triggers (stateless programmable switches)
+- 风扇预设（开关）
+- 媒体播放器来源（开关）
+- 电源插排（输入选择等）（插座）
+- 触发器（无状态可编程开关）
 
-This fixes an issue where the name is missing in HomeKit for these child
-accessories. The downside is that the name provided by Home Assistant
-has to be changed in Home Assistant (where applicable).
+这修复了这些子配件在 HomeKit 中缺少名称的问题。缺点是，Home Assistant 提供的名称（如适用）必须在 Home Assistant 中进行更改。
 
-([@bdraco] - [#142531]) ([documentation](/integrations/homekit))
+（[@bdraco] - [#142531]）（[文档](/integrations/homekit)）
 
 [@bdraco]: https://github.com/bdraco
 [#142531]: https://github.com/home-assistant/core/pull/142531
@@ -1115,14 +952,11 @@ has to be changed in Home Assistant (where applicable).
 
 {% details "Google Maps Travel Time" %}
 
-Google has deprecated the Distance Matrix API. The new Routes API does not
-provide the state attributes `Destination addresses` and `Origin addresses`
-anymore.
+Google 已弃用 Distance Matrix API。新的 Routes API 不再提供状态属性 `Destination addresses` 和 `Origin addresses`。
 
-The amount of free requests got halved, resulting in the sensor now refreshing
-every 10 minutes instead of every 5 minutes.
+免费请求次数减半，导致该传感器现在每 10 分钟刷新一次，而不是每 5 分钟。
 
-([@eifinger] - [#140691]) ([documentation](/integrations/google_travel_time))
+（[@eifinger] - [#140691]）（[文档](/integrations/google_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#140691]: https://github.com/home-assistant/core/pull/140691
@@ -1131,20 +965,17 @@ every 10 minutes instead of every 5 minutes.
 
 {% details "La Marzocco" %}
 
-La Marzocco released the gateway firmware v5 last month, which stopped
-supporting local communication. We now fully support this firmware; support for
-older firmware has been dropped.
+La Marzocco 上个月发布了网关固件 v5，该固件不再支持本地通信。我们现在完全支持此固件；对旧版固件的支持已被放弃。
 
-The following entities and controls are missing, either because they are no
-longer supported by the app or not part of the new library version yet:
+以下实体和控制项缺失，原因或是应用不再支持它们，或是新版库尚未包含它们：
 
-- Steam & coffee boiler temperatures
-- Shot timer sensor
-- Scale support
-- Steam temperature number
-- Prebrew & Preinfusion numbers
+- 蒸汽与咖啡锅炉温度
+- 出液计时器传感器
+- 电子秤支持
+- 蒸汽温度数字
+- 预冲煮与预浸泡数字
 
-([@zweckj] - [#142098]) ([documentation](/integrations/lamarzocco))
+（[@zweckj] - [#142098]）（[文档](/integrations/lamarzocco)）
 
 [@zweckj]: https://github.com/zweckj
 [#142098]: https://github.com/home-assistant/core/pull/142098
@@ -1153,25 +984,20 @@ longer supported by the app or not part of the new library version yet:
 
 {% details "Network UPS Tools (NUT)" %}
 
-The status sensor has changed, providing the state from the UPS Display.
+状态传感器已更改，现在提供来自 UPS 显示屏的状态。
 
-Previously, multiple states would be concatenated using a space, which made
-them harder to read and process. As of this release, multiple statuses are
-separated using a comma instead.
+此前，多个状态会使用空格拼接，导致难以阅读和处理。自本版本起，多个状态改用逗号分隔。
 
-([@bonanitech] - [#141335]) ([documentation](/integrations/nut))
+（[@bonanitech] - [#141335]）（[文档](/integrations/nut)）
 
 [@bonanitech]: https://github.com/bonanitech
 [#141335]: https://github.com/home-assistant/core/pull/141335
 
 ---
 
-The scan interval option has been removed from NUT. Scans default to once
-every 60 seconds. If needed, an integration-independent and
-[common method](/common-tasks/general/#defining-a-custom-polling-interval)
-can be used to set a custom polling interval.
+NUT 的扫描间隔选项已被移除。扫描默认为每 60 秒一次。如有需要，可以使用与集成无关的[通用方法](/common-tasks/general/#defining-a-custom-polling-interval)来设置自定义轮询间隔。
 
-([@tdfountain] - [#141845]) ([documentation](/integrations/nut))
+（[@tdfountain] - [#141845]）（[文档](/integrations/nut)）
 
 [@tdfountain]: https://github.com/tdfountain
 [#141845]: https://github.com/home-assistant/core/pull/141845
@@ -1180,18 +1006,13 @@ can be used to set a custom polling interval.
 
 {% details "Opower" %}
 
-If you return energy to the grid, you will have to reconfigure your energy
-dashboard.
+如果你向电网回馈电能，则需要重新配置你的能源仪表盘。
 
-For improved experience in the energy dashboard, negative energy
-consumption/cost values have been separated into two dedicated
-return/compensation statistics.
+为了改善能源仪表盘的体验，负的能源消耗/成本值已被拆分为两个专用的回馈/补偿统计项。
 
-Add `Opower {utility name} elec {account number} return` under
-**Return to grid** to see return energy statistics. Track return compensation
-using `Opower {utility name} elec {account number} compensation`.
+在**回馈电网**下添加 `Opower {utility name} elec {account number} return` 以查看回馈电能统计。使用 `Opower {utility name} elec {account number} compensation` 跟踪回馈补偿。
 
-([@parkerbxyz] - [#135258]) ([documentation](/integrations/opower))
+（[@parkerbxyz] - [#135258]）（[文档](/integrations/opower)）
 
 [@parkerbxyz]: https://github.com/parkerbxyz
 [#135258]: https://github.com/home-assistant/core/pull/135258
@@ -1200,13 +1021,11 @@ using `Opower {utility name} elec {account number} compensation`.
 
 {% details "Overkiz" %}
 
-Previously, for Atlantic Electrical Towel Dryer devices, the ‘auto’ HVAC mode
-in Home Assistant was mapped to the ‘prog’ mode in Overkiz.
+此前，对于 Atlantic 电热毛巾架设备，Home Assistant 中的"auto" HVAC 模式被映射为 Overkiz 中的"prog"模式。
 
-Now, the ‘auto’ mode in Home Assistant will correspond directly to the
-‘auto’ mode in Overkiz, while the ‘prog’ mode can be selected using presets.
+现在，Home Assistant 中的"auto"模式将直接对应 Overkiz 中的"auto"模式，而"prog"模式可以通过预设进行选择。
 
-([@iMicknl] - [#143243]) ([documentation](/integrations/overkiz))
+（[@iMicknl] - [#143243]）（[文档](/integrations/overkiz)）
 
 [@iMicknl]: https://github.com/iMicknl
 [#143243]: https://github.com/home-assistant/core/pull/143243
@@ -1215,13 +1034,11 @@ Now, the ‘auto’ mode in Home Assistant will correspond directly to the
 
 {% details "Persistent notifications" %}
 
-Persistent notifications are no longer created when devices are discovered.
+发现设备时不再创建持久通知。
 
-Automations that trigger on the persistent notification
-`config_entry_discovery` should be updated to instead trigger on the
-event `config_entry_discovered`.
+以持久通知 `config_entry_discovery` 为触发器的自动化应更新为改为以事件 `config_entry_discovered` 为触发器。
 
-([@emontnemery] - [#141546])
+（[@emontnemery] - [#141546]）
 
 [@emontnemery]: https://github.com/emontnemery
 [#141546]: https://github.com/home-assistant/core/pull/141546
@@ -1230,29 +1047,24 @@ event `config_entry_discovered`.
 
 {% details "Total Connect" %}
 
-The previously deprecated state attributes for the Total Connect alarm control
-panel have been removed.
+Total Connect 防盗报警控制面板先前已弃用的状态属性已被移除。
 
-If you relied on these attributes in your automations or scripts, you will need
-to update them to use the dedicated sensors instead.
+如果你的自动化或脚本依赖于这些属性，则需要更新它们，改用专用传感器。
 
-([@joostlek] - [#142625]) ([documentation](/integrations/totalconnect))
+（[@joostlek] - [#142625]）（[文档](/integrations/totalconnect)）
 
 [@joostlek]: https://github.com/joostlek
 [#142625]: https://github.com/home-assistant/core/pull/142625
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following changes are the most notable for this release:
+如果你是自定义集成开发者，想了解适用于你的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得关注的变更：
 
-- [Searching in media players](https://developers.home-assistant.io/blog/2025/04/17/search-media-play/)
-- [Device tracker TrackerEntity location accuracy attribute type change](https://developers.home-assistant.io/blog/2025/04/24/device-tracker-accuracy)
+- [在媒体播放器中搜索](https://developers.home-assistant.io/blog/2025/04/17/search-media-play/)
+- [设备跟踪器 TrackerEntity 位置精度属性类型变更](https://developers.home-assistant.io/blog/2025/04/24/device-tracker-accuracy)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2025.5](/changelogs/core-2025.5)
+当然，本版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2025.5 完整更新日志](/changelogs/core-2025.5)

@@ -1,7 +1,7 @@
-# Labels and icons for the domains shown on the triggers reference at
-# /triggers/ and in the sidebar of each trigger page. Domains that are not
-# listed fall back to the title of the matching integration page.
+# 针对 /triggers/ 参考页面以及每个触发器页面侧边栏中所示域的
+# 标签和图标。未列出的域将回退使用
+# 对应集成页面的标题。
 - key: homeassistant
-  label: General
+  label: 通用
   icon: simple-icons:homeassistant
-  description: Triggers that work with any entity, event, or time, not with one type of device only.
+  description: 可与任何实体、事件或时间配合使用的触发器，而非仅适用于某一类型的设备。

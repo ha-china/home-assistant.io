@@ -9,115 +9,115 @@ comments: true
 categories: Assist
 og_image: /images/blog/2024-06-voice-chapter-7/art.jpg
 ---
-This chapter might be one of the most feature-packed yet, bringing the highly requested timer feature and major improvements to wake words, along with experimental technology that even outclasses big tech's voice assistants.
+本章可能是迄今为止功能最丰富的一章，带来了呼声极高的计时器功能、唤醒词的重大改进，以及甚至超越大型科技公司语音助手的实验性技术。
 
 <lite-youtube videoid="nLLO4u2Tbbo" videotitle="Voice - Chapter 7 live stream"></lite-youtube>
 
-Welcome to Voice Chapter 7, on today's menu:
+欢迎来到语音第七章，今天的内容包括：
 
-- [Big things for microWakeWord](#big-things-for-microwakeword)
-- [Timers are here!](#timers-are-here)
-- [Timers control devices](#timers-control-devices)
-- [AI in control](#ai-in-control)
-- [Expand an LLM with scripts](#expand-an-llm-with-scripts)
-- [Enhanced Media Control](#enhanced-media-control)
-- [Easier updates for your voice assistant](#easier-updates-for-your-voice-assistant)
+- [microWakeWord 的重大进展](#big-things-for-microwakeword)
+- [计时器来了！](#timers-are-here)
+- [计时器控制设备](#timers-control-devices)
+- [AI 掌控](#ai-in-control)
+- [用脚本扩展 LLM](#expand-an-llm-with-scripts)
+- [增强的媒体控制](#enhanced-media-control)
+- [更轻松地更新你的语音助手](#easier-updates-for-your-voice-assistant)
 
 <!--more-->
 
-## Big things for microWakeWord
+## microWakeWord 的重大进展
 
-At the beginning of this year wake word detection could only run on Home Assistant itself. Voice devices would pass on all audio to Home Assistant, which would listen out for supported wake words like "Hey Jarvis" or "Okay Nabu".  This had the downside that your device, let's say a Raspberry Pi, could only support a handful of voice satellites, and there would always be a delay in responses. We knew the benefits of wake word detection running on-device, but there was a lack of good open source options.
+今年年初，唤醒词检测只能在 Home Assistant 本身上运行。语音设备会将所有音频传送给 Home Assistant，由它监听支持的唤醒词，例如"Hey Jarvis"或"Okay Nabu"。这样做的缺点是，你的设备（比如一台 Raspberry Pi）只能支持少数几个语音卫星设备，而且响应总会有延迟。我们深知唤醒词检测在设备上运行的好处，但当时缺乏优秀的开源方案。
 
-[Kevin Ahrendt](https://github.com/kahrendt), a former mathematics professor, took up the task and created [microWakeWord](https://github.com/kahrendt/microWakeWord) in his spare time. It is a wake word engine optimized to run fast and reliably on microcontrollers. It was made for ESPHome, but it is available standalone and under the Apache 2.0 open source license. No one will ever have to pay for wake words ever again.
+[Kevin Ahrendt](https://github.com/kahrendt) 曾是一位数学教授，他在业余时间承担了这项任务，创建了 [microWakeWord](https://github.com/kahrendt/microWakeWord)。这是一个针对微控制器优化的唤醒词引擎，能够快速、可靠地运行。它是为 ESPHome 开发的，但也可以独立使用，并采用 Apache 2.0 开源许可证。从此再也不会有人需要为唤醒词付费了。
 
-In our [Chapter 6 Livestream](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863) we did a deep dive into how this voice processing is possible on such lean hardware (we're talking late-90s PC levels of RAM and CPU power). It was in this last chapter where we launched [v1 of microWakeWord](/blog/2024/02/21/voice-chapter-6/), which at the time could only run on ESP32-S3 chips. A lot has happened since then, and it's all *awesome*.
+在[第六章直播](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863)中，我们深入探讨了如何在如此精简的硬件上实现这种语音处理（我们说的是上世纪 90 年代末 PC 级别的内存和 CPU 性能）。正是在上一章中，我们发布了 [microWakeWord v1](/blog/2024/02/21/voice-chapter-6/)，当时它只能在 ESP32-S3 芯片上运行。从那以后发生了很多事情，而且一切都*棒极了*。
 
-### microWakeWord and Kevin join the team <!-- omit in toc -->
+### microWakeWord 和 Kevin 加入团队 <!-- omit in toc -->
 
-We are proud to announce that microWakeWord has become a collaboration partner of the [Open Home Foundation](https://www.openhomefoundation.org/) (OHF). The foundation owns and supports Home Assistant, ESPHome, and our Text-to-Speech engine, Piper. The collaboration partner status recognizes microWakeWord as an important technology for the Open Home.
+我们自豪地宣布，microWakeWord 已成为[开放之家基金会](https://www.openhomefoundation.org/)（OHF）的合作伙伴。该基金会拥有并支持 Home Assistant、ESPHome 以及我们的文本转语音引擎 Piper。合作伙伴地位认可了 microWakeWord 作为开放之家的重要技术。
 
-Nabu Casa, the company behind Home Assistant Link (formerly known as Home Assistant Cloud), has no investors and its sole purpose is to serve the Open Home Foundation. The money it earns is used to hire developers to work on Home Assistant and other Open Home projects. They have been a driving force behind voice development and are building their own [ESPHome-based voice hardware](/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with), to allow anyone to enjoy a privacy-focused voice assistant.
+Home Assistant Link（前身为 Home Assistant Cloud）背后的公司 Nabu Casa 没有任何投资者，其唯一宗旨是服务于开放之家基金会。它赚取的收入用于聘请开发人员从事 Home Assistant 和其他开放之家项目的开发。他们一直是语音开发的推动力量，并正在构建自己的[基于 ESPHome 的语音硬件](/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with)，让任何人都能享受注重隐私的语音助手。
 
-Kevin's contributions have already been incredibly valuable to our work with Voice. That's why we're super stoked to announce that Kevin has joined Nabu Casa, where he will initially focus on microWakeWord and voice handling in ESPHome.
+Kevin 的贡献对我们语音相关的工作已经非常宝贵。因此，我们非常兴奋地宣布，Kevin 已加入 Nabu Casa，初期将专注于 microWakeWord 以及 ESPHome 中的语音处理。
 
-To support this work on Home Assistant, ESPHome, voice assistants, and more, consider subscribing to [Home Assistant Link](https://www.nabucasa.com/).
+为了支持 Home Assistant、ESPHome、语音助手等方面的这些工作，请考虑订阅 [Home Assistant Link](https://www.nabucasa.com/)。
 
-### 3x wake words and 2x accuracy <!-- omit in toc -->
+### 3 倍唤醒词和 2 倍准确率 <!-- omit in toc -->
 
-Kevin has been hard at work on improving microWakeWord, and we're happy to announce version 2, which will be included in the next ESPHome release. It runs a lot faster and with improved accuracy.
+Kevin 一直在努力改进 microWakeWord，我们很高兴地宣布版本 2 即将发布，并将包含在下一个 ESPHome 版本中。它运行速度快得多，准确率也有所提升。
 
 <p class='img'><lite-youtube videoid="LbS3Udx36H8" videotitle="Multiple wake words on a single esp32 device"></lite-youtube>
-$13 Atom Echo running two wake words on-device!</p>
+$13 的 Atom Echo 在设备上同时运行两个唤醒词！</p>
 
-When we say the new model is faster, we mean a lot faster. Not only does it now run on the normal ESP32 chips, those chips can now run **three wake words at the same time**! We haven't added this feature to Home Assistant yet, but expect to be able to trigger your Dutch and English voice assistants, each with their own wake words.
+当我们说新模型更快时，是指快了很多。它现在不仅可以在普通 ESP32 芯片上运行，这些芯片还能**同时运行三个唤醒词**！我们尚未在 Home Assistant 中添加此功能，但请期待能够触发你的荷兰语和英语语音助手，各自使用自己的唤醒词。
 
-The new performance doesn't come at the cost of accuracy - it's the opposite. **The new model performs twice as well** as microWakeWord v1, especially when you take advantage of its [voice activity detection](https://en.wikipedia.org/wiki/Voice_activity_detection) feature. We would love to benchmark our models against commercial competitors, but "false acceptances per hour" are considered by most companies to be a trade secret and not published.
+新性能并没有以牺牲准确率为代价——恰恰相反。**新模型的表现是 microWakeWord v1 的两倍**，尤其是当你利用其[语音活动检测](https://en.wikipedia.org/wiki/Voice_activity_detection)功能时。我们很想将我们的模型与商业竞争对手进行基准测试，但"每小时误触发次数"被大多数公司视为商业机密，不会公开。
 
 <img src='/images/blog/2024-06-voice-chapter-7/mWW-v1-vs-v2.png' style='border: 0;box-shadow: none;' alt="Picovoice benchmark microWakeWord v1 vs v2">
 
-The graph above gives the results from the Picovoice benchmark, which uses hundreds of samples of the wake word from real speakers spread out over 24 hours with realistic background noise mixed in. Spoken English sentences that don't contain the wake word are layered in to test false acceptances, ie. triggering when the wake word wasn't actually said. We can increase the model's confidence level, which makes it less likely to have a false trigger, but also less likely to accept a wake word. Across the board v2 outperforms v1, and in good circumstances it outperforms v1 by nearly double!
+上图显示了 Picovoice 基准测试的结果，该测试使用来自真实说话者的数百个唤醒词样本，分布在 24 小时内，并混入真实的背景噪音。测试中还叠加了不含唤醒词的英语口语句子，以测试误触发，即在实际上没有说出唤醒词时触发。我们可以提高模型的置信度，这会降低误触发的可能性，但也会降低接受唤醒词的可能性。v2 在各方面都优于 v1，在良好的条件下，其表现几乎是 v1 的两倍！
 
-Next for microWakeWord is to improve the accuracy for non-native English speakers. It will require us to collect recordings of people around the world saying the wake words. We're working on a website to allow anyone to easily participate directly from their phone.
+microWakeWord 的下一步是提高对非英语母语人士的准确率。这需要我们收集世界各地的人们说唤醒词的录音。我们正在开发一个网站，让任何人都能直接通过手机轻松参与。
 
-## Timers are here!
+## 计时器来了！
 
-Ask and you shall receive - in February this year [we asked our community](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669) what features they want from a voice assistant, and next to controlling devices and responding to wake words, timers were the third most requested. This is just one example of how [our roadmap](/blog/2024/06/12/roadmap-2024h1/) is helping us spot gaps and build solutions.
+有求必应——今年二月，[我们询问了社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)希望语音助手具备哪些功能，除了控制设备和响应唤醒词之外，计时器是呼声第三高的功能。这只是[我们的路线图](/blog/2024/06/12/roadmap-2024h1/)帮助我们发现差距并构建解决方案的一个例子。
 
-First the important bits: **yes, you can have multiple timers**. These short-lived timers allow users to be reminded of something after a period of time. For example, if you're boiling eggs, you can set a timer to remind you to take the eggs out. Each timer has a duration, and optionally a name.
+先说重要的部分：**是的，你可以拥有多个计时器**。这些短期计时器让用户可以在一段时间后收到提醒。例如，如果你在煮鸡蛋，可以设置一个计时器来提醒你把鸡蛋取出来。每个计时器都有一个时长，还可以选择一个名称。
 
-Users can use their voice to create, cancel, pause, resume, and change the duration of a timer:
+用户可以使用语音来创建、取消、暂停、恢复计时器以及更改计时器的时长：
 
- - "Create a timer for 5 minutes"
- - "Create a 15-minute timer for pizza"
- - "Cancel my timer"
- - "Add 2 minutes to my 5-minute timer"
- - "Subtract 3 minutes from my pizza timer"
+ - "创建一个 5 分钟的计时器"
+ - "为披萨创建一个 15 分钟的计时器"
+ - "取消我的计时器"
+ - "给我的 5 分钟计时器加 2 分钟"
+ - "从我的披萨计时器中减去 3 分钟"
 
-When you give timers a name, it is easier to distinguish when you have multiple running as you can now reference it by name or duration ("cancel pizza timer" or "cancel 15-minute timer").
+当你为计时器命名后，在多个计时器同时运行时就更容易区分，因为你可以通过名称或时长来引用它（"取消披萨计时器"或"取消 15 分钟计时器"）。
 
-<p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>Timers running on an S3 Box, with countdown text and a loading bar!</p>
+<p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>在 S3 Box 上运行的计时器，带有倒计时文本和加载条！</p>
 
-Timers are available today on ESPHome and Wyoming voice satellites that are connected to the latest version of Home Assistant. If you use the firmware we provided for the Atom Echo Dev Kit or the ESP32-S3 Box 3, update to the latest version for timer support.
+计时器现已在连接到最新版本 Home Assistant 的 ESPHome 和 Wyoming 语音卫星设备上可用。如果你使用我们为 Atom Echo Dev Kit 或 ESP32-S3 Box 3 提供的固件，请更新到最新版本以获得计时器支持。
 
-## Timers control devices
+## 计时器控制设备
 
-While working on timers, we thought: why limit our users to just playing a beeping sound after the clock ticks down. What if any command could be executed with a timed delay?
+在开发计时器功能时，我们想到：为什么要把用户限制在倒计时结束后只播放提示音呢？如果任何命令都可以延迟执行呢？
 
-<p class='img'><lite-youtube videoid="rgf5t3vn7TQ" videotitle="Using timers to control devices"></lite-youtube>A timer controlling a light</p>
+<p class='img'><lite-youtube videoid="rgf5t3vn7TQ" videotitle="Using timers to control devices"></lite-youtube>一个控制灯光的计时器</p>
 
-That's why in this release, users can now allow **any voice command** to be executed with a timed delay: "turn off the lights in 10 minutes". When the time is up, the text of the voice command is processed by the same voice assistant that heard the delayed command. Just be careful, unlike regular voice timers, these delayed commands cannot be canceled or modified.
+因此在这个版本中，用户现在可以让**任何语音命令**延迟执行："10 分钟后关灯"。时间一到，该语音命令的文本将由听到延迟命令的同一个语音助手处理。不过要小心，与普通语音计时器不同，这些延迟命令无法取消或修改。
 
- - Turn off the lights in 5 minutes
- - Pause TV in 10 minutes
- - Open the blinds in 5 minutes
+ - 5 分钟后关灯
+ - 10 分钟后暂停电视
+ - 5 分钟后打开百叶窗
 
-Large language models (LLMs) are also able to create delayed commands, for instance saying "I'm going to bed early tonight", might lead the LLM to send itself a delayed command to start the bedtime routine sooner.
+大型语言模型（LLM）也能够创建延迟命令，例如说"我今晚要早点睡觉"，可能会让 LLM 向自己发送一个延迟命令，以便更早开始睡前流程。
 
-## AI in control
+## AI 掌控
 
-Speaking of LLMs, our Home Assistant 2024.6 update allows [AI agents to control your devices](/blog/2024/06/05/release-20246/#voice--assist). This is part of our broader AI strategy we outlined [in a recent blog](/blog/2024/06/07/ai-agents-for-the-smart-home/). It will be an important part of the future smart home, and Home Assistant will be the best platform for AI because of its focus on privacy and choice. We know it is not for everyone, nor is it ready for mass adoption, but we are making it available to experiment with. Give it a try on your voice hardware today, with device control currently available on both [Google AI](/integrations/google_generative_ai_conversation/) and [OpenAI](/integrations/openai_conversation/).
+说到 LLM，我们的 Home Assistant 2024.6 更新允许 [AI 代理控制你的设备](/blog/2024/06/05/release-20246/#voice--assist)。这是我们在[最近的一篇博客](/blog/2024/06/07/ai-agents-for-the-smart-home/)中概述的更广泛 AI 战略的一部分。它将成为未来智能家居的重要组成部分，而 Home Assistant 因其对隐私和选择的重视，将成为 AI 的最佳平台。我们知道它并不适合所有人，也尚未准备好被大规模采用，但我们正在让它可供实验。今天就在你的语音硬件上试试吧，设备控制目前可在 [Google AI](/integrations/google_generative_ai_conversation/) 和 [OpenAI](/integrations/openai_conversation/) 上使用。
 
-## Expand an LLM with scripts
+## 用脚本扩展 LLM
 
-To make it easier to expand the things that LLMs can do, Home Assistant 2024.7 (coming next week), will allow LLMs to access approved scripts. This lets you precisely control what the LLM will do in specific situations while retaining flexibility and natural language processing AI's are so good at.
+为了让扩展 LLM 的功能更加容易，Home Assistant 2024.7（下周发布）将允许 LLM 访问经批准的脚本。这让你可以精确控制 LLM 在特定情况下的行为，同时保留 AI 所擅长的灵活性和自然语言处理能力。
 
 <img src='/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
 
-For example, telling an LLM conversation agent that you're leaving the house may result in some unexpected behavior, such as turning off devices you want to be left on. To fix this, create a "leaving home" script that does exactly what you want and expose it to Assist. You could also add fields into the script, which help further guide the LLM, like giving it different behaviors for short or long trips away from home. Now when you say something like "I'm heading out for a couple of minutes", using the script it will lock the door, but not turn off the air conditioning.
+例如，告诉 LLM 对话代理你要出门，可能会导致一些意想不到的行为，比如关闭你希望保持开启的设备。要解决这个问题，可以创建一个"离家"脚本，让它完全按照你的意愿执行，并将其暴露给 Assist。你还可以在脚本中添加字段，进一步引导 LLM，例如为短途或长途外出设置不同的行为。现在，当你说"我出去几分钟"之类的话时，使用该脚本它会锁门，但不会关闭空调。
 
-## Enhanced Media Control
+## 增强的媒体控制
 
-Assist can now control media players with simple commands like "pause", "resume", "next", and "set volume to 100%". While simple on the surface, a lot of complexity is hidden underneath. Consider a living room with two media players: a smart speaker that is paused and a TV that is playing. If the user says "pause", the TV will be paused since it is the only media player that is currently playing. However, if the user then says "resume", Assist will only resume the TV because it was the last media player paused.
+Assist 现在可以通过简单的命令控制媒体播放器，例如"暂停"、"继续"、"下一个"和"将音量设置为 100%"。虽然表面上很简单，但背后隐藏着很多复杂性。设想一个客厅里有两个媒体播放器：一个处于暂停状态的智能音箱和一台正在播放的电视。如果用户说"暂停"，电视将被暂停，因为它是当前唯一正在播放的媒体播放器。然而，如果用户随后说"继续"，Assist 只会恢复电视，因为它是最后一个被暂停的媒体播放器。
 
-<p class='img'><lite-youtube videoid="pFmwY-k5IcU" videotitle="Demo of media player commands of Home Assistant Assist"></lite-youtube>Media control in action</p>
+<p class='img'><lite-youtube videoid="pFmwY-k5IcU" videotitle="Demo of media player commands of Home Assistant Assist"></lite-youtube>媒体控制实战</p>
 
-Media players can be targeted by name ("pause TV") or by area ("resume music in the kitchen"). When not provided, the area and floor of the voice satellite are used to determine which media player(s) to target. So "pause" will look for media players that are playing in the current area, followed by the current floor.
+媒体播放器可以通过名称（"暂停电视"）或区域（"继续厨房的音乐"）来指定。如果未提供，则使用语音卫星设备所在的区域和楼层来确定要控制哪些媒体播放器。因此，"暂停"会先查找当前区域中正在播放的媒体播放器，然后是当前楼层。
 
-## Easier updates for your voice assistant
+## 更轻松地更新你的语音助手
 
-Our voice satellites are powered by ESPHome, our open source framework for making private, secure, and reliable smart home devices of all kinds. We are regularly improving our voice capabilities in updates and we want our users to have easy access to these new features.
+我们的语音卫星设备由 ESPHome 驱动，这是我们的开源框架，用于制造各种私密、安全且可靠的智能家居设备。我们会定期在更新中改进语音功能，并希望用户能够轻松使用这些新功能。
 
-With the latest version of ESPHome we have introduced [Over-the-Air updates](https://esphome.io/changelog/2024.6.0.html#ota-platforms). Following our upcoming Home Assistant 2024.7 release, users building a [ready-made voice satellite projects](https://esphome.io/projects/?type=voice) (such as the Atom Echo or S3 Box), will be able to update the device directly from Home Assistant without requiring the ESPHome add-on. These devices can download their firmware directly from the web, no building required.
+在最新版本的 ESPHome 中，我们推出了[空中（OTA）更新](https://esphome.io/changelog/2024.6.0.html#ota-platforms)。在即将发布的 Home Assistant 2024.7 之后，构建[现成语音卫星项目](https://esphome.io/projects/?type=voice)（例如 Atom Echo 或 S3 Box）的用户将能够直接从 Home Assistant 更新设备，而无需 ESPHome 附加组件。这些设备可以直接从网络下载固件，无需自行构建。
 
-*If you stuck around all the way to the end, don't forget to check out the [Chapter 7 live stream](https://www.youtube.com/watch?v=nLLO4u2Tbbo) for even more on voice!*
+*如果你一路读到了最后，别忘了观看[第七章直播](https://www.youtube.com/watch?v=nLLO4u2Tbbo)，了解更多语音相关内容！*

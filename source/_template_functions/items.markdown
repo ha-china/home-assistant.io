@@ -13,10 +13,9 @@ related_functions:
   - map
   - combine
 ---
+`items` 过滤器将字典中的键/值对作为 `(key, value)` 元组列表返回。这使得可以在模板中遍历字典的条目，并在每次迭代中同时访问键和值。
 
-The `items` filter returns the key/value pairs from a dictionary as a list of `(key, value)` tuples. This makes it possible to iterate over a dictionary's entries in a template, accessing both the key and the value in each iteration.
-
-This is useful when you need to loop over the attributes of an {% term entity %} or any other dictionary structure. For example, you might want to display all attributes of a {% term sensor %} along with their values, process configuration options stored as a dictionary, or transform a dictionary into another format. It converts a dictionary into a format that works with the template `for` loop unpacking.
+当您需要遍历 {% term entity %} 的属性或任何其他字典结构时，此功能非常有用。例如，您可能希望显示 {% term sensor %} 的所有属性及其值、处理以字典形式存储的配置选项，或者将字典转换为其他格式。它将字典转换为一种可与模板 `for` 循环解包配合使用的格式。
 
 {% include template_functions/usage.md %}
 
@@ -34,30 +33,30 @@ items(
 ) -> list[tuple]
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以为该过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The dictionary to extract key/value pairs from.
+    要从中提取键/值对的字典。
   required: true
   type: map
 {% endfunction_parameters %}
 
-## Good to know
+## 值得了解
 
-- Returns an iterable of `(key, value)` tuples, not a list. Wrap with [`| list`](/template-functions/list/) when counting or reusing.
-- Order depends on how the dictionary was built. Use [`dictsort`](/template-functions/dictsort/) for a guaranteed sort order.
+- 返回的是由 `(key, value)` 元组组成的可迭代对象，而非列表。在需要计数或重复使用时，请用 [`| list`](/template-functions/list/) 进行包装。
+- 顺序取决于字典的构建方式。若要确保排序顺序，请使用 [`dictsort`](/template-functions/dictsort/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display all entity attributes
+### 显示所有实体属性
 
-Iterate over all attributes of an entity and display them.
+遍历实体的所有属性并将其显示出来。
 
 {% example %}
 template: |
@@ -71,9 +70,9 @@ output: |
   friendly_name: Living room
 {% endexample %}
 
-### Iterate over a configuration dictionary
+### 遍历配置字典
 
-Loop over a dictionary of settings and display each one.
+遍历由各项设置组成的字典并逐个显示。
 
 {% example %}
 template: |
@@ -88,9 +87,9 @@ output: |
   fan = auto
 {% endexample %}
 
-### Filter dictionary entries
+### 过滤字典条目
 
-Combine `items` with [`selectattr`](/template-functions/selectattr/) or conditional logic to filter dictionary entries.
+将 `items` 与 [`selectattr`](/template-functions/selectattr/) 或条件逻辑结合使用，以过滤字典条目。
 
 {% example %}
 template: |

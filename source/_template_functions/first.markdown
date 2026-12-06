@@ -13,10 +13,9 @@ related_functions:
   - sort
   - select
 ---
+`first` 过滤器返回列表的第一项或字符串的第一个字符。它提供了一种简洁易读的方式来访问序列的开头。
 
-The `first` filter returns the first item of a list or the first character of a string. It provides a clean, readable way to access the beginning of a sequence.
-
-This is commonly used at the end of a filter chain to pick the top result after sorting, selecting, or otherwise narrowing down a list of {% term entities %}. For example, after sorting temperature {% term sensors %} by value, you can use `first` to grab the coldest reading. After filtering lights by state, use `first` to get the first match. It is one of the most frequently used filters when working with entity collections.
+它通常用于过滤器链的末尾，在对 {% term entities %} 列表进行排序、筛选或其他缩小范围的操作之后，选取最上面的结果。例如，在按数值对温度 {% term sensors %} 排序后，可以使用 `first` 获取最冷的读数。在按状态筛选灯之后，使用 `first` 获取第一个匹配项。在处理实体集合时，它是最常用的过滤器之一。
 
 {% include template_functions/usage.md %}
 
@@ -34,31 +33,31 @@ first(
 ) -> Any
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this filter.
+可以向此过滤器提供以下参数。
 
 {% function_parameters %}
 value:
   description: >
-    The list or string to get the first item from. Must be a non-empty sequence.
+    要从中获取第一项的列表或字符串。必须是非空序列。
   required: true
   type: any
 {% endfunction_parameters %}
 
-## Good to know
+## 值得了解
 
-- If the sequence is empty, the result is undefined. It shows as empty, and the template editor shows a warning. If the template uses that result further, for example, in `(items | first).name`, you get an error. Chain with [`| default(value)`](/template-functions/default/) if emptiness is possible.
-- Works on any sequence, including strings (returns the first character) and generators.
-- `first` doesn't sort. It returns the first item in the order it receives. For example, the result of [`expand`](/template-functions/expand/) isn't sorted, so add [`| sort(attribute="entity_id")`](/template-functions/sort/) first if the order matters.
+- 如果序列为空，则结果未定义。它会显示为空，并且模板编辑器会显示警告。如果模板进一步使用该结果，例如在 `(items | first).name` 中，则会报错。如果可能为空，请与 [`| default(value)`](/template-functions/default/) 链式使用。
+- 适用于任何序列，包括字符串（返回第一个字符）和生成器。
+- `first` 不会排序。它按接收到的顺序返回第一项。例如，[`expand`](/template-functions/expand/) 的结果并未排序，因此如果顺序很重要，请先添加 [`| sort(attribute="entity_id")`](/template-functions/sort/)。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Get the entity with the lowest temperature
+### 获取温度最低的实体
 
-States are text, so sorting the states directly puts `"9"` after `"21"`. To sort by temperature, this example pairs each temperature, as a number, with its entity ID. It then sorts the pairs and picks the first (lowest) one. Sensors without a number, such as unavailable ones, are left out. If no sensor has a number, the template returns nothing.
+状态是文本，因此直接对状态排序会把 `"9"` 排在 `"21"` 之后。为了按温度排序，本示例将每个温度（作为数字）与其实体 ID 配对。然后对这些配对进行排序，并选取第一个（即最低的）。没有数字的传感器（例如不可用的传感器）将被排除。如果没有传感器具有数字，模板将不返回任何内容。
 
 {% example %}
 template: |
@@ -79,9 +78,9 @@ type: string
 output: "sensor.bedroom_temperature"
 {% endexample %}
 
-### Get the first active light
+### 获取第一个处于开启状态的灯
 
-Find the first light that is currently on.
+查找当前开启的第一个灯。
 
 {% example %}
 template: |
@@ -95,9 +94,9 @@ type: string
 output: "light.kitchen"
 {% endexample %}
 
-### First character of a string
+### 字符串的第一个字符
 
-The `first` filter also works on strings, returning the first character.
+`first` 过滤器也适用于字符串，会返回第一个字符。
 
 {% example %}
 template: '{{ "Hello" | first }}'

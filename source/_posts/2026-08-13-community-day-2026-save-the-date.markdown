@@ -12,5 +12,4 @@ external_url: "https://www.openhomefoundation.org/blog/community-day-2026-save-t
 external_source: "Open Home Foundation"
 og_image: "https://www.openhomefoundation.org/assets/images/blog/community-day-2026-save-the-date/card.webp"
 ---
-
-You’ve been asking all year, and the wait is over… Mark your calendars, because Community Day 2026 will be held on Saturday, November 7! 🎉<!--more-->
+你们一整年都在问，现在等待终于结束了……记下这个日子：2026 年社区日将于 11 月 7 日（星期六）举行！🎉<!--more-->

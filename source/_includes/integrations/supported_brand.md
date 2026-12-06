@@ -1,17 +1,16 @@
 {% capture name %}{{ include.name | default: page.title }}{% endcapture %}
 
-Support for devices by {{ name }} in Home Assistant is provided by the
+Home Assistant 对 {{ name }} 设备的支持由
 [{{ page.ha_supporting_integration }}](/integrations/{{ page.ha_supporting_domain }})
-integration.
+集成提供。
 
-{{ name }} devices are either rebranded devices or devices that share a common
-communication protocol, making it possible to use them with the
+{{ name }} 设备要么是贴牌设备，要么是共享相同通信协议的设备，因此可以通过
 [{{ page.ha_supporting_integration }}](/integrations/{{ page.ha_supporting_domain }})
-integration.
+集成来使用它们。
 
 {% include integrations/config_flow.md domain=page.ha_supporting_domain %}
 
-## Usage information
+## 使用信息
 
-For more documentation on how to use {{ name }} in Home Assistant, please refer to the
-[{{ page.ha_supporting_integration }} integration documentation page](/integrations/{{ page.ha_supporting_domain }}).
+有关如何在 Home Assistant 中使用 {{ name }} 的更多文档，请参阅
+[{{ page.ha_supporting_integration }} 集成文档页面](/integrations/{{ page.ha_supporting_domain }})。

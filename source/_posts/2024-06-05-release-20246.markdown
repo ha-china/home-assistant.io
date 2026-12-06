@@ -12,32 +12,23 @@ categories:
   - Core
 og_image: /images/blog/2024-06/social.png
 ---
-
 <a href='/integrations/#version/2024.6'><img src='/images/blog/2024-06/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2024.6! 🎉
+Home Assistant Core 2024.6！🎉
 
-Welcome to another loaded release of Home Assistant! Packed with many exciting
-new features, this month is most definitely one to remember.
+欢迎来到又一个内容满满的 Home Assistant 版本！本月充满了许多令人兴奋的新功能，绝对值得铭记。
 
-Let's talk about AI. AI might just as well be the talk of the century. These
-so-called [LLMs] most certainly open up a whole new world of possibilities.
-When we first introduced the OpenAI and Google AI conversation agents for Assist,
-one of the most requested features was the ability to control your home with it.
+让我们聊聊 AI。AI 或许就是这个时代的焦点话题。这些所谓的 [LLMs] 无疑开启了一个全新的可能性世界。当我们最初为 Assist 推出 OpenAI 和 Google AI 对话代理时，呼声最高的功能之一就是用它来控制你的家。
 
-Now for the big news:
+现在，重磅消息来了：
 
-_**Well, as of today, you can control your home with an AI!**_ 🤖
+_**从今天起，你可以用 AI 来控制你的家了！**_ 🤖
 
-But there is a lot more to this release. Super simple media player commands,
-more data table improvements, tag entities, collapsible blueprint sections,
-and so much more!
+但这个版本远不止这些。超级简单的媒体播放器命令、更多数据表格改进、标签实体、可折叠的蓝图分区，还有更多精彩内容！
 
-I’m personally most excited about the new features in the dashboarding area.
-Being able to conditionally show sections and cards is definitely a game-changer
-for my dashboards.
+我个人最兴奋的是仪表盘领域的新功能。能够按条件显示分区和卡片，对我的仪表盘来说绝对是颠覆性的改变。
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
@@ -45,103 +36,79 @@ Enjoy the release!
 
 <!--more-->
 
-- [Voice \& Assist](#voice--assist)
-  - [Dipping our toes in the world of AI using LLMs](#dipping-our-toes-in-the-world-of-ai-using-llms)
-  - [Improved media player commands](#improved-media-player-commands)
-- [Dashboards](#dashboards)
-  - [Show sections conditionally](#show-sections-conditionally)
-  - [Control visibility of cards](#control-visibility-of-cards)
-  - [Setting a dashboard background](#setting-a-dashboard-background)
-- [Data tables improvements](#data-tables-improvements)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integrations reaching platinum quality level](#integrations-reaching-platinum-quality-level)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Matter turns 1.3](#matter-turns-13)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Disabling expiration of login tokens](#disabling-expiration-of-login-tokens)
-  - [Tag entities!](#tag-entities)
-  - [Collapsible sections for blueprints!](#collapsible-sections-for-blueprints)
-- [Patch releases](#patch-releases)
-  - [2024.6.1 - June 7](#202461---june-7)
-  - [2024.6.2 - June 11](#202462---june-11)
-  - [2024.6.3 - June 15](#202463---june-15)
-  - [2024.6.4 - June 21](#202464---june-21)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [语音与 Assist](#voice--assist)
+  - [借助 LLM 初探 AI 世界](#dipping-our-toes-in-the-world-of-ai-using-llms)
+  - [改进的媒体播放器命令](#improved-media-player-commands)
+- [仪表盘](#dashboards)
+  - [按条件显示分区](#show-sections-conditionally)
+  - [控制卡片的可见性](#control-visibility-of-cards)
+  - [设置仪表盘背景](#setting-a-dashboard-background)
+- [数据表格改进](#data-tables-improvements)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [达到铂金质量级别的集成](#integrations-reaching-platinum-quality-level)
+  - [现在可以从 UI 进行设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [Matter 迎来 1.3](#matter-turns-13)
+- [其他显著变化](#other-noteworthy-changes)
+  - [禁用登录令牌过期](#disabling-expiration-of-login-tokens)
+  - [标签实体！](#tag-entities)
+  - [蓝图的可折叠分区！](#collapsible-sections-for-blueprints)
+- [补丁版本](#patch-releases)
+  - [2024.6.1 - 6月7日](#202461---june-7)
+  - [2024.6.2 - 6月11日](#202462---june-11)
+  - [2024.6.3 - 6月15日](#202463---june-15)
+  - [2024.6.4 - 6月21日](#202464---june-21)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [所有变化](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=xMFC8yaVtpI)
-5 June 2024, at 20:00 GMT / 12:00 PST / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=xMFC8yaVtpI)，时间是 2024 年 6 月 5 日 20:00 GMT / 12:00 PST / 21:00 CEST！
 
 <lite-youtube videoid="xMFC8yaVtpI" videotitle="Home Assistant 2024.6 Release Party"></lite-youtube>
 
-## Voice & Assist
+## 语音与 Assist
 
-This month, we are continuing our work on improving Assist's out-of-the-box
-capabilities: Not only are we adding features that you would expect from a
-voice assistant, such as media control, but we are leap-frogging ahead with
-some new exciting developments and experimenting with AI! 🤖
+这个月，我们继续致力于改进 Assist 的开箱即用能力：我们不仅添加了你对语音助手所期待的功能，例如媒体控制，还在一些令人兴奋的新进展上大步前进，并尝试 AI！🤖
 
-We will have more to announce during a soon-to-be-announced _Voice - Chapter 7_
-livestream on June the 26th! Keep an eye out for that! 🎙️
+在即将于 6 月 26 日举行的 _Voice - Chapter 7_ 直播中，我们将有更多内容要宣布！敬请关注！🎙️
 
-### Dipping our toes in the world of AI using LLMs
+### 借助 LLM 初探 AI 世界
 
-Our voice assistant's brain is called a _conversation agent_.
-It is responsible for understanding the intention behind the spoken command,
-performing an action, and generating a response.
+我们语音助手的大脑被称为_对话代理_。它负责理解口头命令背后的意图、执行动作并生成响应。
 
-Since the beginning of our voice journey, we allowed you to switch your
-conversation agent for an LLM-based one. This led to some very funny experiments,
-such as our [infamous interview with Mario](https://www.youtube.com/watch?v=eLx8_NAqptk).
+自语音之旅开始以来，我们就允许你将对话代理切换为基于 LLM 的代理。这带来了一些非常有趣的实验，比如我们[那场臭名昭著的 Mario 采访](https://www.youtube.com/watch?v=eLx8_NAqptk)。
 
-Until now, these two worlds (our own Home Assistant conversation agent
-controlling your home and LLM-based conversation agents) did not overlap;
-it was impossible to control your home from an LLM-based conversation agent.
+直到现在，这两个世界（我们自己控制你家的 Home Assistant 对话代理和基于 LLM 的对话代理）并没有交集；无法通过基于 LLM 的对话代理来控制你的家。
 
-Today, we’re happy to announce that we are closing this gap!
+今天，我们很高兴地宣布，我们正在弥合这一差距！
 
 <lite-youtube videoid="KXoIpwKsekY" videotitle="Demo of using Assist with an AI to control your smart home!"></lite-youtube>
 
-When setting up an LLM-based conversation agent, you can decide to let
-your conversation agent control your home with a flick of a switch.
+在设置基于 LLM 的对话代理时，你只需拨动一个开关，就可以让你的对话代理控制你的家。
 
 <img class="no-shadow" src='/images/blog/2024-06/llm-based-conversation-agent-config-flow.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
 
-With this new setting, LLM-based conversation agents can tap into our
-{% term intent %} system, which powers Assist. They also get access to every
-{% term entity %} exposed to Assist. That way, you control what your agents
-have access to.
+有了这个新设置，基于 LLM 的对话代理可以接入为 Assist 提供动力的 {% term intent %} 系统。它们还可以访问暴露给 Assist 的每个 {% term entity %}。这样，你就能控制你的代理可以访问哪些内容。
 
-Tapping into our intent system is great because it works out of the box.
-LLM-based conversation agents can do everything that Assist can do.
-The added benefit is that they are capable of reasoning beyond words,
-which Assist was incapable of doing.
+接入我们的意图系统非常棒，因为它开箱即用。基于 LLM 的对话代理可以做 Assist 能做的一切。额外的好处是，它们能够进行超越字面意思的推理，而这是 Assist 无法做到的。
 
-For example, if you have a light called _"Webcam light"_ exposed in your
-_"office"_ area, you can give direct commands such as:
+例如，如果你有一个名为 _"Webcam light"_ 的灯暴露在 _"office"_ 区域中，你可以直接下达这样的命令：
 
-> Turn on the office webcam light.
+> 打开办公室的摄像头灯。
 
-That was also working with Assist previously, but you can also give more
-complex commands, such as:
+这在以前用 Assist 也可以实现，但你还可以下达更复杂的命令，例如：
 
-> I'm going to a meeting, can you please make sure people see my face?
+> 我要去开会了，能确保大家能看到我的脸吗？
 
-The agent will figure out the intention behind the words
-and call the correct intent on the matching exposed entities.
+代理会推断出话语背后的意图，并对匹配的暴露实体调用正确的意图。
 
 {% details "What about custom intents?" %}
 
-Our intent system has been built from the start to be extensible.
-Custom integrations and even users can register their own intents.
-This allows you to guide the agent beyond what's capable out of the box.
+我们的意图系统从一开始就被设计为可扩展的。自定义集成甚至用户都可以注册自己的意图。这让你可以引导代理超越开箱即用的能力。
 
-Here is an example of a custom intent that explains to the agent what
-to do when I leave my home.
+下面是一个自定义意图的示例，它告诉代理当我离开家时该怎么做。
 
 ```yaml
 conversation:
@@ -159,28 +126,17 @@ intent_script:
       text: "Done"
 ```
 
-With this YAML snippet added to my {% term "`configuration.yaml`" %}, if the
-agent understands that I am leaving home, it will not turn off what it thinks
-I want, it will run my `leave_home` script, which is precisely what
-I want it to do.
+将这段 YAML 片段添加到我的 {% term "`configuration.yaml`" %} 后，如果代理理解到我要离开家，它不会关闭它认为我想关闭的东西，而是会运行我的 `leave_home` 脚本，而这正是我想要它做的。
 
 {% enddetails %}
 
-This release makes it available for our [OpenAI] and [Google AI]
-{% term integrations %}. To make it easier to get started with LLMs,
-we have updated them with recommended model settings that strike the right
-balance between accuracy, speed, and cost. If you had them set up previously,
-we recommend enabling the recommended settings and emptying the instructions.
+此版本为我们的 [OpenAI] 和 [Google AI] {% term integrations %} 提供了该功能。为了让 LLM 更容易上手，我们为它们更新了推荐的模型设置，在准确性、速度和成本之间取得了恰当的平衡。如果你之前已经设置过它们，我们建议启用推荐设置并清空指令。
 
-Our recommended model settings perform equally well for voice assistant tasks.
-Google is 14x cheaper than OpenAI, but OpenAI is better at answering non-smart
-home questions. We are preparing a blog post with a deep dive into the research
-that went into this feature, coming soon™!
+我们推荐的模型设置在语音助手任务上表现同样出色。Google 比 OpenAI 便宜 14 倍，但 OpenAI 在回答非智能家居问题方面更胜一筹。我们正在准备一篇博客文章，深入探讨这个功能背后的研究，敬请期待™！
 
-Local LLMs have been supported via [the Ollama integration](/integrations/ollama/) since Home Assistant 2024.4. Ollama and the major open source LLM models are not tuned for tool calling, so this has to be built from scratch and was not done in time for this release. We're collaborating with NVIDIA to get this working – [they showed a prototype last week.](https://youtu.be/aq7QS9AtwE8?si=yZilHo4uDUCAQiqN)
+自 Home Assistant 2024.4 起，本地 LLM 就可以通过[Ollama 集成](/integrations/ollama/)获得支持。Ollama 和主流开源 LLM 模型并未针对工具调用进行调优，因此这需要从头构建，未能赶上此版本。我们正在与 NVIDIA 合作以实现这一功能——[他们上周展示了一个原型。](https://youtu.be/aq7QS9AtwE8?si=yZilHo4uDUCAQiqN)
 
-Thanks to everyone who contributed to this feature! [@shulyaka], [@tronikos],
-[@allenporter], [@synesthesiam], [@jlpouffier], and [@balloob]!
+感谢所有为这个功能做出贡献的人！[@shulyaka]、[@tronikos]、[@allenporter]、[@synesthesiam]、[@jlpouffier] 和 [@balloob]！
 
 [@allenporter]: https://github.com/allenporter
 [@balloob]: https://github.com/balloob
@@ -191,138 +147,98 @@ Thanks to everyone who contributed to this feature! [@shulyaka], [@tronikos],
 [Google AI]: /components/google_generative_ai_conversation/
 [OpenAI]: /components/openai_conversation/
 
-### Improved media player commands
+### 改进的媒体播放器命令
 
-We have introduced new media player {% term intents %} that allow you to do
-more while saying less. You can say the following voice commands to control
-media players in the same area as your Assist device:
+我们引入了新的媒体播放器 {% term intents %}，让你说得少、做得多。你可以使用以下语音命令来控制与你的 Assist 设备处于同一区域的媒体播放器：
 
-- _"Pause"_
-- _"Resume"_
-- _"Next"_
-- _"Set the volume to 50%"_
+- _"暂停"_
+- _"继续"_
+- _"下一个"_
+- _"把音量设为 50%"_
 
-Up until now, we have only proposed sentences targeting a specific entity by
-its name. Due to this limitation, these intents were not the most user-friendly,
-as the sentences were too long to say: _“Skip to the next song on the TV”_.
+到目前为止，我们只提供通过名称针对特定实体的句子。由于这一限制，这些意图并不是最用户友好的，因为句子太长了：_"跳到电视上的下一首歌"_。
 
-We added two features to get to the smallest sentences possible. Context
-awareness makes our voice assistant aware of the devices in the same area as
-the satellite. We have also created a smart matching strategy that finds the
-right media player to target.
+我们添加了两个功能来实现尽可能简短的句子。上下文感知让我们的语音助手能够感知与卫星设备处于同一区域的设备。我们还创建了一种智能匹配策略，可以找到正确的目标媒体播放器。
 
-For example, if you say “pause”, the voice assistant will automatically
-target the media player that is playing.
+例如，如果你说"暂停"，语音助手会自动定位到正在播放的媒体播放器。
 
 <lite-youtube videoid="pFmwY-k5IcU" videotitle="Demo of media player commands of Home Assistant Assist"></lite-youtube>
 
-Just ensure your voice assistant device is assigned to an area with an exposed
-media player, and you are good to go.
+只需确保你的语音助手设备被分配到一个有暴露媒体播放器的区域，就可以使用了。
 
-## Dashboards
+## 仪表盘
 
-Work has continued, making the dashboard customization and organization easier
-and more intuitive. This month, we are adding a new feature for our new sections
-and customization for backgrounds, which everyone in your home will enjoy.
+我们继续努力，让仪表盘的定制和组织更加简单直观。这个月，我们为新的分区添加了一个新功能，并为背景添加了自定义功能，你家里的每个人都会喜欢。
 
-### Show sections conditionally
+### 按条件显示分区
 
-We added a visibility option to the new [sections dashboard] feature. This
-amazing new feature allows you to hide or show a section based on certain
-conditions.
+我们为新的[分区仪表盘]功能添加了可见性选项。这个令人惊叹的新功能允许你根据特定条件隐藏或显示分区。
 
-For example, you may want to display only a section on mobile when you’re at
-home. Or, only show the switch to turn off kitchen lights when the kitchen lights
-are actually on. Maybe you have that one section only relevant to you or your
-partner, and you want to hide it from the kids.
+例如，你可能只想在手机上、当你在家时显示某个分区。或者，只在厨房灯实际开着时才显示关闭厨房灯的开关。也许你有一个只与你或你的伴侣相关的分区，你想对孩子们隐藏它。
 
 <img class="no-shadow" src='/images/blog/2024-06/dashboard-section-visibility.png' alt='Screenshot showing how to conditional make a section visible on the new sections dashboard.'>
 
-It uses the [same conditions as condition cards](/dashboards/conditional/#conditions-options),
-meaning you have a lot of flexibility in what you can do.
+它使用[与条件卡片相同的条件](/dashboards/conditional/#conditions-options)，这意味着你在能做什么方面有很大的灵活性。
 
 [sections dashboard]: /dashboards/sections/
 
-### Control visibility of cards
+### 控制卡片的可见性
 
-Wait, we didn't stop there! This same visibility feature is now also available
-for cards! Oh yes! 🚀
+等等，我们并没有止步于此！同样的可见性功能现在也可用于卡片了！没错！🚀
 
 <img class="no-shadow" src='/images/blog/2024-06/dashboard-card-visibility.png' alt='Screenshot showing a tile card that is only visible to a specific person.'>
 
-You can now hide or show a card based on certain conditions. This allows you to
-create more dynamic dashboards that adapt to your needs. The big difference is
-that you don’t need a condition card to use this feature. It is available
-directly in the card configuration in the **Visibility** tab.
+你现在可以根据特定条件隐藏或显示卡片。这让你可以创建更具动态性、能适应你需求的仪表盘。最大的区别是，你不需要条件卡片就能使用此功能。它直接在卡片配置的**可见性**选项卡中可用。
 
-### Setting a dashboard background
+### 设置仪表盘背景
 
-[@Nezz] contributed a great new feature to our dashboarding UI: the ability to
-set a background image for your [dashboard](/dashboards)!
+[@Nezz] 为我们的仪表盘 UI 贡献了一个很棒的新功能：为你的[仪表盘](/dashboards)设置背景图片！
 
-Previously, this was only possible by editing YAML, but now you can do it
-directly from the UI. Even better, you can upload an image directly from your
-computer or provide a URL to one!
+以前，这只能通过编辑 YAML 来实现，但现在你可以直接从 UI 完成。更棒的是，你可以直接从电脑上传图片，或者提供图片的 URL！
 
 <img class="no-shadow" src='/images/blog/2024-06/dashboards-change-background.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
 
-_Photo: [Body of Water Between Green Leaf Trees] by [Ian Turnell](https://www.pexels.com/@samandgos/)._
+_照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water Between Green Leaf Trees]。_
 
-The same ability (to upload images directly from your computer) was added to
-the picture card, too! Thanks, [@karwosts], for that one!
+图片卡片也添加了同样的功能（直接从电脑上传图片）！感谢 [@karwosts]！
 
 [@karwosts]: https://github.com/karwosts
 [@Nezz]: https://github.com/Nezz
 [Body of Water Between Green Leaf Trees]: https://www.pexels.com/photo/body-of-water-between-green-leaf-trees-709552/
 [Ian Turnell]: https://www.pexels.com/@samandgos/
 
-## Data tables improvements
+## 数据表格改进
 
-Like the [last release](/blog/2024/05/01/release-20245/#more-features-for-our-data-tables),
-this release keeps improving our data tables.
+与[上个版本](/blog/2024/05/01/release-20245/#more-features-for-our-data-tables)一样，此版本继续改进我们的数据表格。
 
-When we [introduced data groupings](/blog/2024/04/03/release-20244/#item-grouping)
-in the tables, you asked for a way to collapse and expand those groupings,
-so we did in the last release! But then we quickly realized that it was not
-enough, and you wanted to be able to collapse and expand all groups at once.
-So, we did that for this release!
+当我们在表格中[引入数据分组](/blog/2024/04/03/release-20244/#item-grouping)时，你们要求提供折叠和展开这些分组的方法，所以我们在上个版本中实现了！但随后我们很快意识到这还不够，你们希望能够一次性折叠和展开所有分组。所以，我们在这个版本中做到了！
 
 <img class="no-shadow" src='/images/blog/2024-06/data-tables-collapse-expand-all.png' alt='Screenshot showing the new collapse and expand all feature of our data tables.'>
 
-We've also expanded the voice assistant expose data table to allow grouping
-by area and domain.
+我们还扩展了语音助手暴露数据表格，支持按区域和域进行分组。
 
-Additionally, filters you've set in the data tables are now saved in your
-browser session. Meaning, if you navigate away from the page and come back, your
-filters will still be there. But! Each browser tab or window has its own session,
-meaning you can have different filters in different tabs or windows that are
-remembered for that specific tab or window.
+此外，你在数据表格中设置的过滤器现在会保存在浏览器会话中。也就是说，如果你离开该页面后再回来，你的过滤器仍然会保留。但是！每个浏览器标签页或窗口都有自己独立的会话，这意味着你可以在不同的标签页或窗口中拥有不同的过滤器，并且会为该特定标签页或窗口记住这些过滤器。
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区不断跟进新的 {% term integrations %} 以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- **[Airgradient]**, added by [@joostlek]<br />
-  Provides air quality data from your local Airgradient device.
-- **[APsystems]**, added by [@mawoka-myblock]<br />
-  Monitor your APsystems EZ1 microinverters.
-- **[Azure data explorer]**, added by [@kaareseras]<br />
-  Forward events from Home Assistant to the Azure Data Explorer for analysis.
-- **[IMGW-PIB]**, added by [@bieniu]<br />
-  Hydrological data from the Institute of Meteorology and
-  Water Management—National Research Institute provides information
-  about rivers and water reservoirs in Poland.
-- **[Intelligent Storage Acceleration]**, added by [@bdraco]<br />
-  Intelligent Storage Acceleration Library (ISAL) is used to accelerate our
-  Home Assistant frontend. It is automatically enabled/activated.
-- **[Monzo]**, added by [@JakeMartin-ICL]<br />
-  Connect your Monzo bank account to Home Assistant and get insights
-  into your account balance.
+- **[Airgradient]**，由 [@joostlek] 添加<br />
+  提供来自你本地 Airgradient 设备的空气质量数据。
+- **[APsystems]**，由 [@mawoka-myblock] 添加<br />
+  监控你的 APsystems EZ1 微型逆变器。
+- **[Azure data explorer]**，由 [@kaareseras] 添加<br />
+  将 Home Assistant 的事件转发到 Azure Data Explorer 进行分析。
+- **[IMGW-PIB]**，由 [@bieniu] 添加<br />
+  来自气象与水资源管理研究所——国家研究院的水文数据，提供有关波兰河流和水库的信息。
+- **[Intelligent Storage Acceleration]**，由 [@bdraco] 添加<br />
+  智能存储加速库（ISAL）用于加速我们的 Home Assistant 前端。它会自动启用/激活。
+- **[Monzo]**，由 [@JakeMartin-ICL] 添加<br />
+  将你的 Monzo 银行账户连接到 Home Assistant，并了解你的账户余额。
 
 [@bdraco]: https://github.com/bdraco
 [@bieniu]: https://github.com/bieniu
@@ -337,30 +253,18 @@ We welcome the following new integrations in this release:
 [Intelligent Storage Acceleration]: /integrations/isal
 [Monzo]: /integrations/monzo
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that are added; existing
-integrations are also constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是对现有集成的一些显著变化：
 
-- Do you need a wireless device that can bridge a larger distance, like
-  kilometers? A [LoRa] device might be a good option. Thanks to [@angelnu]
-  we now have a working integration for [The Things Network].
-- [@starkillerOG] added support for PIR and battery sensors to the [Reolink]
-  integrations. Nice!
-- The [Teslemetry] integration has been expanded tremendously, adding new
-  platforms and features. Awesome job [@Bre77]!
-- Limited templates can now be used to disable {% term triggers %},
-  {% term conditions %}, and {% term actions %}. [@farmio] thought this might
-  be helpful for {% term blueprint %} creators.
-- [@Anrijs] added support for the [Aranet Radiation] devices to the
-  [Aranet] integration. Nice!
-- You can now set the cutting height of your [Husqvarna Automower] and there
-  are switches to make it stay out of certain zones. Thanks [@Thomas55555]!
-- [@thomaskistler] added flow and rain sensor support to the [Hydrawise]
-  integration. Great!
-- The [SwitchBot Cloud] integration now supports the [SwitchBot Meter],
-  [MeterPlus], and [Outdoor Meter]. Thanks [@laurence-presland]!
+- 你需要一个能够桥接更远距离（比如数公里）的无线设备吗？[LoRa] 设备可能是个不错的选择。感谢 [@angelnu]，我们现在有了可用的 [The Things Network] 集成。
+- [@starkillerOG] 为 [Reolink] 集成添加了对 PIR 和电池传感器的支持。不错！
+- [Teslemetry] 集成得到了大幅扩展，添加了新的平台和功能。干得漂亮，[@Bre77]！
+- 现在可以使用受限模板来禁用 {% term triggers %}、{% term conditions %} 和 {% term actions %}。[@farmio] 认为这可能对 {% term blueprint %} 创作者有所帮助。
+- [@Anrijs] 为 [Aranet] 集成添加了对 [Aranet Radiation] 设备的支持。不错！
+- 你现在可以设置 [Husqvarna Automower] 的割草高度，并且有开关可以让它避开某些地理位置区域。感谢 [@Thomas55555]！
+- [@thomaskistler] 为 [Hydrawise] 集成添加了流量和雨水传感器支持。太棒了！
+- [SwitchBot Cloud] 集成现在支持 [SwitchBot Meter]、[MeterPlus] 和 [Outdoor Meter]。感谢 [@laurence-presland]！
 
 [@angelnu]: https://github.com/angelnu
 [@Anrijs]: https://github.com/Anrijs
@@ -383,19 +287,17 @@ changes to existing integrations:
 [Teslemetry]: /integrations/teslemetry
 [The Things Network]: /integrations/thethingsnetwork
 
-### Integrations reaching platinum quality level
+### 达到铂金质量级别的集成
 
-The following {% term integrations %} reached the platinum 🏆 level on our
-[integration quality scale](/docs/quality_scale). These integrations are
-the best of the best and give you an excellent out-of-the-box experience.
+以下 {% term integrations %} 在我们的[集成质量量表](/docs/quality_scale)上达到了铂金 🏆 级别。这些集成是精英中的精英，能为你提供出色的开箱即用体验。
 
-- **[Fyta]**, done by [@dontinelli]
-- **[Google Generative AI]**, done by [@tronikos]
-- **[IMGW-PIB]**, done by [@bieniu]
-- **[Minecraft Server]**, done by [@elmurato]
-- **[tedee]**, done by [@zweckj]
+- **[Fyta]**，由 [@dontinelli] 完成
+- **[Google Generative AI]**，由 [@tronikos] 完成
+- **[IMGW-PIB]**，由 [@bieniu] 完成
+- **[Minecraft Server]**，由 [@elmurato] 完成
+- **[tedee]**，由 [@zweckj] 完成
 
-Congratulations to all the developers who worked on these integrations!
+祝贺所有参与这些集成开发的开发者！
 
 [@bieniu]: https://github.com/bieniu
 [@dontinelli]: https://github.com/dontinelli
@@ -408,19 +310,15 @@ Congratulations to all the developers who worked on these integrations!
 [Minecraft Server]: /integrations/minecraft_server
 [tedee]: /integrations/tedee
 
-### Now available to set up from the UI
+### 现在可以从 UI 进行设置
+虽然大多数 {% term integrations %} 可以直接在 Home Assistant 用户界面中设置，但有些此前只能通过 YAML 配置使用。我们正在持续将更多集成迁移到用户界面，让每个人都能更方便地设置和使用。
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+以下集成现在可以通过 Home Assistant 用户界面使用：
 
-The following integrations are now available via the Home Assistant UI:
-
-- **[File]**, done by [@jbouwh]
-- **[Jewish Calendar]**, done by [@yuvalabou]
-- **[Media extractor]**, done by [@joostlek]
-- **[The Things Network]**, done by [@angelnu]
+- **[File]**，由 [@jbouwh] 完成
+- **[Jewish Calendar]**，由 [@yuvalabou] 完成
+- **[Media extractor]**，由 [@joostlek] 完成
+- **[The Things Network]**，由 [@angelnu] 完成
 
 [@angelnu]: https://github.com/angelnu
 [@jbouwh]: https://github.com/jbouwh
@@ -431,55 +329,34 @@ The following integrations are now available via the Home Assistant UI:
 [Media extractor]: /integrations/media_extractor
 [The Things Network]: /integrations/thethingsnetwork
 
-### Farewell to the following
+### 告别以下内容
 
-The following {% term integrations %} are also no longer available as
-of this release:
+以下 {% term integrations %} 也自本版本起不再可用：
 
-- **Ambiclimate** has been removed by [@gjohansson-ST]. Their services have been
-  terminated, effective March 31, 2024.
+- **Ambiclimate** 已被 [@gjohansson-ST] 移除。其服务已于 2024 年 3 月 31 日终止。
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#116410]: https://github.com/home-assistant/core/pull/116410
 
-## Matter turns 1.3
+## Matter 迎来 1.3
 
-As one of the first in the industry, we proudly announce that Home Assistant
-is already based on the latest {% term Matter %} specification: Matter 1.3! 😎
-This updated version of the Matter SDK improves the reliability
-and compatibility of Matter devices.
+作为业内首批采用者之一，我们自豪地宣布 Home Assistant 已经基于最新的 {% term Matter %} 规范：Matter 1.3！😎
+这个更新版本的 Matter SDK 提升了 Matter 设备的可靠性和兼容性。
 
-This release also improves and expands device support. Matter-based
-air purifiers and room air conditioner devices are now supported, thermostats
-and other climate devices had important fixes around set points, and updates
-to our discovery ensure that we can represent more data for most devices.
+本版本还改进并扩展了设备支持。现在支持基于 Matter 的空气净化器和房间空调设备，恒温器和其他气候设备在设定点方面获得了重要修复，而我们发现机制的更新确保我们能够为大多数设备呈现更多数据。
 
-A couple of Matter devices out there have so-called "custom clusters".
-Custom clusters are a standardized way for manufacturers to include
-non-standardized data. We want to support custom clusters, so we need
-to add support for each one individually.
+市面上有一些 Matter 设备带有所谓的"自定义集群"。自定义集群是制造商包含非标准化数据的一种标准化方式。我们希望支持自定义集群，因此需要为每一个单独添加支持。
 
-This release allows Home Assistant to be notified when the data of a custom
-cluster changes (instead of polling for it on an interval). This will reduce the
-network traffic and improve the performance of your Matter network,
-especially on bigger {% term Thread %} networks.
+本版本允许 Home Assistant 在自定义集群的数据发生变化时收到通知（而不是按间隔轮询）。这将减少网络流量并提升 Matter 网络的性能，尤其是在较大的 {% term Thread %} 网络上。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本版本还有许多改进；以下是其他一些值得关注的变更：
 
-- A default code can now be set in the entity settings for every alarm control
-  panel {% term entities %}. Nice work [@gjohansson-ST]!
-- [@Troon] added a filter to our {% term templates %}: `add`. This filter allows
-  you to add a value similar to the existing `multiply`. Great!
-- A new action building block has been added to our {% term automations %} and
-  {% term scripts %}  by [@surfingbytes] and [@frenck]: [Run sequence of actions].
-  This allows you to group multiple {% term actions %} together or run multiple
-  sequences of actions in [parallel].
-- Sensors can be [grouped] to calculate, for example, their sum or mean value.
-  Thanks to [@CoRfr], it is now possible to calculate the [standard deviation]
-  of a group of sensors. Cool!
+- 现在可以在每个警报控制面板 {% term entities %} 的实体设置中设置默认代码。干得漂亮，[@gjohansson-ST]！
+- [@Troon] 为我们的 {% term templates %} 添加了一个过滤器：`add`。此过滤器允许你添加一个类似于现有 `multiply` 的值。太棒了！
+- [@surfingbytes] 和 [@frenck] 为我们的 {% term automations %} 和 {% term scripts %} 添加了一个新的动作构建块：[Run sequence of actions]（运行动作序列）。这允许你将多个 {% term actions %} 组合在一起，或[并行]运行多个动作序列。
+- 传感器可以[分组]以计算例如它们的总和或平均值。感谢 [@CoRfr]，现在可以计算一组传感器的[标准差]了。酷！
 
 [@CoRfr]: https://github.com/CoRfr
 [@frenck]: https://github.com/frenck
@@ -491,91 +368,74 @@ noteworthy changes this release:
 [Run sequence of actions]: /docs/scripts/#grouping-actions
 [standard deviation]: https://en.wikipedia.org/wiki/Standard_deviation
 
-### Disabling expiration of login tokens
+### 禁用登录令牌过期
 
-A few releases ago, we introduced the automatic expiration of logins. If a login
-session wasn't used for 90 days, it would expire and be automatically cleaned up.
+在几个版本之前，我们引入了登录会话的自动过期功能。如果一个登录会话连续 90 天未被使用，它将过期并被自动清理。
 
-Some of you have expressed that you would like to disable this feature for
-various reasons. For example, because of a secondary holiday home one doesn’t
-regularly visit, or because of relatives who can only come over a few times
-a year. We added a new option to the user profile settings to disable
-the expiration of specific login tokens.
+一些用户出于各种原因表示希望禁用此功能。例如，因为有一个不常去的度假 secondary 住宅，或者因为一年只能来几次的亲戚。我们在用户个人资料设置中添加了一个新选项，可以禁用特定登录令牌的过期。
 
 <img class="no-shadow" src='/images/blog/2024-06/disabling-expiration-login-tokens.png' alt='Screenshot showing the option to disable the expiration of tokens in the profile page.'>
 
-You can find these token in your profile settings, under the **Security** tab.
+你可以在个人资料设置的**安全**选项卡下找到这些令牌。
 
 {% my profile badge %}
 
-### Tag entities!
+### 标签实体！
 
-Home Assistant has had support for tags for a long time. The tags feature
-allowed NFC tags or QR codes to be used with Home Assistant, for example, to
-trigger {% term automations %}.
+Home Assistant 很早就已支持标签。标签功能允许将 NFC 标签或二维码与 Home Assistant 一起使用，例如触发 {% term automations %}。
 
-However, tags were not real entities and, thus, not always as logical to use.
-With this release, [@gjohansson-ST] changed this!
+然而，标签并不是真正的实体，因此使用起来并不总是那么直观。在本版本中，[@gjohansson-ST] 改变了这一点！
 
-Tags are now normal {% term entities %} and can be used in {% term automations %},
-{% term scripts %}, {% term templates %}, and even be added to your
-your [dashboards](/dashboards)!
+标签现在是普通的 {% term entities %}，可以用于 {% term automations %}、{% term scripts %}、{% term templates %}，甚至可以添加到你的[仪表盘](/dashboards)中！
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 
-### Collapsible sections for blueprints!
+### 蓝图的可折叠分区！
 
-[@karwosts] makes an appearance again this release with another one of his QoL
-(Quality of Live) improvements. He added the ability to add collapsible sections
-to {% term blueprints %}. This allows blueprint creators to group configuration
-options together or hide advanced or less common options by default.
+[@karwosts] 在本版本中再次亮相，带来了他的另一项生活质量（QoL）改进。他为 {% term blueprints %} 添加了可折叠分区的功能。这允许蓝图创建者将配置选项分组，或默认隐藏高级或不常用的选项。
 
 <p class='img'>
     <img src="/images/blog/2024-06/blueprint-input-sections.gif" alt="Screenrecording showing sections of Blueprints inputs being collapsed/uncollapsed."/>
-    Each section can be collapsed or uncollapsed by clicking on the section header.
+    每个分区都可以通过点击分区标题来折叠或展开。
 </p>
 
-Thanks [@karwosts]!
+感谢 [@karwosts]！
 
-Read more about blueprint input sections [in our documentation](/docs/blueprint/schema/#blueprint-input-sections).
+[在我们的文档中](/docs/blueprint/schema/#blueprint-input-sections)阅读更多关于蓝图输入分区的信息。
 
-Looking for an interesting blueprint to get started? Check out the
-[Blueprints Exchange] on our community forum! There are great automation
-blueprints available.
+想找一个有趣的蓝图入门吗？来看看我们社区论坛上的 [Blueprints Exchange]！那里有许多出色的自动化蓝图。
 
 [@karwosts]: https://github.com/karwosts
 [Blueprints Exchange]: https://community.home-assistant.io/c/blueprints-exchange/53
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2024.6 in June. These
-patch releases only contain bug fixes. Our goal is to release a patch release
-every Friday.
+我们还将在 6 月为 Home Assistant 2024.6 发布补丁版本。这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁版本。
 
-### 2024.6.1 - June 7
+### 2024.6.1 - 6 月 7 日
 
-- Update requests to 2.32.3 ([@cdce8p] - [#118868])
-- Prioritize literal text with name slots in sentence matching ([@synesthesiam] - [#118900])
-- Check if imap message text has a value instead of checking if its not None ([@engrbm87] - [#118901])
-- Fix flaky Google Assistant test ([@jpbede] - [#118914])
-- Revert "Bump orjson to 3.10.3 (#116945)" ([@bdraco] - [#118920])
-- Bump `imgw-pib` backend library to version `1.0.2` ([@bieniu] - [#118953])
-- Fix Alarm control panel not require code in several integrations ([@gjohansson-ST] - [#118961])
-- Bump python-holidays to 0.50 ([@gjohansson-ST] - [#118965])
-- Bump pydrawise to 2024.6.3 ([@dknowles2] - [#118977])
-- Bump `imgw-pib` library to version `1.0.4` ([@bieniu] - [#118978])
-- Fix unit of measurement for airgradient sensor ([@joostlek] - [#118981])
-- Fix exposure checks on some intents ([@synesthesiam] - [#118988])
-- Remove isal from after_dependencies in http ([@bdraco] - [#119000])
-- Hold connection lock in Shelly RPC reconnect ([@thecode] - [#119009])
-- Always have addon url in detached_addon_missing ([@mdegat01] - [#119011])
-- Increase test coverage for KNX Climate ([@farmio] - [#117903])
-- Fix KNX `climate.set_hvac_mode` not turning `on` ([@farmio] - [#119012])
-- Fix refactoring error in snmp switch ([@bdraco] - [#119028])
-- Fix remember_the_milk calling configurator async api from the wrong thread ([@bdraco] - [#119029])
-- Fix AirGradient name ([@joostlek] - [#119046])
-- Add type ignore comments ([@cdce8p] - [#119052])
-- Fix Azure Data Explorer strings ([@joostlek] - [#119067])
+- 将 requests 更新至 2.32.3（[@cdce8p] - [#118868]）
+- 在句子匹配中优先处理带名称槽的字面文本（[@synesthesiam] - [#118900]）
+- 检查 imap 消息文本是否有值，而不是检查其是否不为 None（[@engrbm87] - [#118901]）
+- 修复不稳定的 Google Assistant 测试（[@jpbede] - [#118914]）
+- 回退"将 orjson 升级到 3.10.3 (#116945)"（[@bdraco] - [#118920]）
+- 将 `imgw-pib` 后端库升级至版本 `1.0.2`（[@bieniu] - [#118953]）
+- 修复多个集成中警报控制面板不要求代码的问题（[@gjohansson-ST] - [#118961]）
+- 将 python-holidays 升级至 0.50（[@gjohansson-ST] - [#118965]）
+- 将 pydrawise 升级至 2024.6.3（[@dknowles2] - [#118977]）
+- 将 `imgw-pib` 库升级至版本 `1.0.4`（[@bieniu] - [#118978]）
+- 修复 airgradient 传感器的测量单位（[@joostlek] - [#118981]）
+- 修复部分意图的暴露检查（[@synesthesiam] - [#118988]）
+- 从 http 的 after_dependencies 中移除 isal（[@bdraco] - [#119000]）
+- 在 Shelly RPC 重连时持有连接锁（[@thecode] - [#119009]）
+- 在 detached_addon_missing 中始终包含附加组件 URL（[@mdegat01] - [#119011]）
+- 提高 KNX Climate 的测试覆盖率（[@farmio] - [#117903]）
+- 修复 KNX `climate.set_hvac_mode` 无法开启 `on` 的问题（[@farmio] - [#119012]）
+- 修复 snmp 开关中的重构错误（[@bdraco] - [#119028]）
+- 修复 remember_the_milk 从错误的线程调用配置器异步 API 的问题（[@bdraco] - [#119029]）
+- 修复 AirGradient 名称（[@joostlek] - [#119046]）
+- 添加类型忽略注释（[@cdce8p] - [#119052]）
+- 修复 Azure Data Explorer 字符串（[@joostlek] - [#119067]）
 
 [#117903]: https://github.com/home-assistant/core/pull/117903
 [#118400]: https://github.com/home-assistant/core/pull/118400
@@ -614,48 +474,48 @@ every Friday.
 [@synesthesiam]: https://github.com/synesthesiam
 [@thecode]: https://github.com/thecode
 
-### 2024.6.2 - June 11
+### 2024.6.2 - 6 月 11 日
 
-- Fix statistic_during_period wrongly prioritizing ST statistics over LT ([@karwosts] - [#115291])
-- Bump pyElectra to 1.2.1 ([@rubeecube] - [#118958])
-- Update gardena library to 1.4.2 ([@elupus] - [#119010])
-- Calculate attributes when entity information available in Group sensor ([@gjohansson-ST] - [#119021])
-- Bump google-generativeai to 0.6.0 ([@tronikos] - [#119062])
-- Fix Azure data explorer ([@kaareseras] - [#119089])
-- Ensure multiple executions of a restart automation in the same event loop iteration are allowed ([@bdraco] - [#119100])
-- Fix control 4 on os 2 ([@adrum] - [#119104])
-- Properly handle escaped unicode characters passed to tools in Google Generative AI ([@tronikos] - [#119117])
-- Catch GoogleAPICallError in Google Generative AI ([@tronikos] - [#119118])
-- Bump aioshelly to 10.0.1 ([@thecode] - [#119123])
-- Bump aiowaqi to 3.1.0 ([@joostlek] - [#119124])
-- Ensure intent tools have safe names ([@balloob] - [#119144])
-- Fix workday timezone ([@TomBrien] - [#119148])
-- Bump py-synologydsm-api to 2.4.4 ([@mib1185] - [#119156])
-- Use more conservative timeout values in Synology DSM ([@mib1185] - [#119169])
-- Handle Shelly BLE errors during connect and disconnect ([@thecode] - [#119174])
-- Fix elgato light color detection ([@LapsTimeOFF] - [#119177])
-- Bump opower to 0.4.7 ([@tronikos] - [#119183])
-- Add fallback to entry_id when no mac address is retrieved in enigma2 ([@autinerd] - [#119185])
-- Fix envisalink alarm ([@gjohansson-ST] - [#119212])
-- Fixes crashes when receiving malformed decoded payloads ([@angelnu] - [#119216])
-- Fix Glances v4 network and container issues (glances-api 0.8.0) ([@wittypluck] - [#119226])
-- Bump python-roborock to 2.3.0 ([@ethemcemozkan] - [#119228])
-- Revert SamsungTV migration ([@epenet] - [#119234])
-- Always provide a currentArmLevel in Google assistant ([@elupus] - [#119238])
-- Remove myself as codeowner for unifiprotect ([@bdraco] - [#118824])
-- Switch unifiprotect lib to use uiprotect ([@bdraco] - [#119243])
-- Fix wrong arg name in Idasen Desk config flow ([@abmantis] - [#119247])
-- Fix climate on/off in nexia ([@bdraco] - [#119254])
-- Bump google-nest-sdm to 4.0.5 ([@allenporter] - [#119255])
-- Bump uiprotect to 0.4.0 ([@bdraco] - [#119256])
-- Improve workday test coverage ([@bdraco] - [#119259])
-- Fix persistence on OpenWeatherMap raised repair issue ([@frenck] - [#119289])
-- Bump uiprotect to 0.4.1 ([@bdraco] - [#119308])
-- Add more debug logging to Ping integration ([@jpbede] - [#119318])
-- Update frontend to 20240610.0 ([@bramkragten] - [#119320])
-- Fix statistic_during_period after core restart ([@emontnemery] - [#119323])
-- Fix AladdinConnect OAuth domain ([@swcloudgenie] - [#119336])
-- Bump `imgw-pib` backend library to version 1.0.5 ([@bieniu] - [#119360])
+- 修复 statistic_during_period 错误地将 ST 统计优先于 LT 的问题（[@karwosts] - [#115291]）
+- 将 pyElectra 升级至 1.2.1（[@rubeecube] - [#118958]）
+- 将 gardena 库更新至 1.4.2（[@elupus] - [#119010]）
+- 在 Group 传感器中当实体信息可用时计算属性（[@gjohansson-ST] - [#119021]）
+- 将 google-generativeai 升级至 0.6.0（[@tronikos] - [#119062]）
+- 修复 Azure Data Explorer（[@kaareseras] - [#119089]）
+- 确保允许在同一事件循环迭代中多次执行重启自动化（[@bdraco] - [#119100]）
+- 修复 os 2 上的 Control 4（[@adrum] - [#119104]）
+- 在 Google Generative AI 中正确处理传递给工具的转义 Unicode 字符（[@tronikos] - [#119117]）
+- 在 Google Generative AI 中捕获 GoogleAPICallError（[@tronikos] - [#119118]）
+- 将 aioshelly 升级至 10.0.1（[@thecode] - [#119123]）
+- 将 aiowaqi 升级至 3.1.0（[@joostlek] - [#119124]）
+- 确保意图工具具有安全的名称（[@balloob] - [#119144]）
+- 修复 workday 时区（[@TomBrien] - [#119148]）
+- 将 py-synologydsm-api 升级至 2.4.4（[@mib1185] - [#119156]）
+- 在 Synology DSM 中使用更保守的超时值（[@mib1185] - [#119169]）
+- 处理 Shelly 连接和断开时的 BLE 错误（[@thecode] - [#119174]）
+- 修复 elgato 灯光颜色检测（[@LapsTimeOFF] - [#119177]）
+- 将 opower 升级至 0.4.7（[@tronikos] - [#119183]）
+- 在 enigma2 中未获取到 MAC 地址时回退使用 entry_id（[@autinerd] - [#119185]）
+- 修复 envisalink 警报（[@gjohansson-ST] - [#119212]）
+- 修复接收格式错误的解码负载时的崩溃（[@angelnu] - [#119216]）
+- 修复 Glances v4 网络和容器问题（glances-api 0.8.0）（[@wittypluck] - [#119226]）
+- 将 python-roborock 升级至 2.3.0（[@ethemcemozkan] - [#119228]）
+- 回退 SamsungTV 迁移（[@epenet] - [#119234]）
+- 在 Google 助手中始终提供 currentArmLevel（[@elupus] - [#119238]）
+- 将我从 unifiprotect 的代码所有者中移除（[@bdraco] - [#118824]）
+- 将 unifiprotect 库切换为使用 uiprotect（[@bdraco] - [#119243]）
+- 修复 Idasen Desk 配置流程中错误的参数名（[@abmantis] - [#119247]）
+- 修复 nexia 中的气候开/关（[@bdraco] - [#119254]）
+- 将 google-nest-sdm 升级至 4.0.5（[@allenporter] - [#119255]）
+- 将 uiprotect 升级至 0.4.0（[@bdraco] - [#119256]）
+- 提高 workday 测试覆盖率（[@bdraco] - [#119259]）
+- 修复 OpenWeatherMap 持久化引发的修复问题（[@frenck] - [#119289]）
+- 将 uiprotect 升级至 0.4.1（[@bdraco] - [#119308]）
+- 为 Ping 集成添加更多调试日志（[@jpbede] - [#119318]）
+- 将前端更新至 20240610.0（[@bramkragten] - [#119320]）
+- 修复核心重启后的 statistic_during_period（[@emontnemery] - [#119323]）
+- 修复 AladdinConnect OAuth 域名（[@swcloudgenie] - [#119336]）
+- 将 `imgw-pib` 后端库升级至版本 1.0.5（[@bieniu] - [#119360]）
 
 [#115291]: https://github.com/home-assistant/core/pull/115291
 [#118400]: https://github.com/home-assistant/core/pull/118400
@@ -727,34 +587,34 @@ every Friday.
 [@tronikos]: https://github.com/tronikos
 [@wittypluck]: https://github.com/wittypluck
 
-### 2024.6.3 - June 15
+### 2024.6.3 - 6 月 15 日
 
-- Make remaining time of timers available to LLMs ([@tronikos] - [#118696])
-- Bump uiprotect to 0.10.1 ([@bdraco] - [#119327])
-- Bump uiprotect to 0.13.0 ([@bdraco] - [#119344])
-- Bump uiprotect to 1.0.0 ([@bdraco] - [#119415])
-- Fix incorrect key name in unifiprotect options strings ([@bdraco] - [#119417])
-- Bump buieradar to 1.0.6 ([@mjj4791] - [#119433])
-- Bump uiprotect to v1.0.1 ([@ep1cman] - [#119436])
-- Bump uiprotect to 1.1.0 ([@bdraco] - [#119449])
-- Add loggers to gardena bluetooth ([@elupus] - [#119460])
-- Revert Use integration fallback configuration for tado water heater fallback ([@erwindouna] - [#119466])
-- Partially revert "Add more debug logging to Ping integration" ([@jpbede] - [#119487])
-- Revert "Revert Use integration fallback configuration for tado water fallback" ([@ethemcemozkan] - [#119526])
-- Fix error for Reolink snapshot streams ([@starkillerOG] - [#119572])
-- Bump uiprotect to 1.2.1 ([@bdraco] - [#119620])
-- Fix group enabled platforms are preloaded if they have alternative states ([@jbouwh] - [#119621])
-- Update frontend to 20240610.1 ([@piitaya] - [#119634])
-- Soften unifiprotect EA channel message ([@bdraco] - [#119641])
-- Bump goodwe to 0.3.6 ([@mletenay] - [#119646])
-- Bump uiprotect to 1.4.1 ([@bdraco] - [#119653])
-- Bump uiprotect to 1.6.0 ([@bdraco] - [#119661])
-- Fix alarm default code in concord232 ([@gjohansson-ST] - [#119691])
-- Bump uiprotect to 1.7.1 ([@bdraco] - [#119694])
-- Bump uiprotect to 1.7.2 ([@bdraco] - [#119705])
-- Bump ZHA dependencies ([@TheJulianJES] - [#119713])
-- Ensure UniFi Protect EA warning is not persistent ([@frenck] - [#119730])
-- Ensure workday issues are not persistent ([@frenck] - [#119732])
+- 使计时器的剩余时间可供 LLM 使用（[@tronikos] - [#118696]）
+- 将 uiprotect 升级至 0.10.1（[@bdraco] - [#119327]）
+- 将 uiprotect 升级至 0.13.0（[@bdraco] - [#119344]）
+- 将 uiprotect 升级至 1.0.0（[@bdraco] - [#119415]）
+- 修复 unifiprotect 选项字符串中错误的键名（[@bdraco] - [#119417]）
+- 将 buieradar 升级至 1.0.6（[@mjj4791] - [#119433]）
+- 将 uiprotect 升级至 v1.0.1（[@ep1cman] - [#119436]）
+- 将 uiprotect 升级至 1.1.0（[@bdraco] - [#119449]）
+- 为 gardena bluetooth 添加日志记录器（[@elupus] - [#119460]）
+- 回退"为 tado 热水器回退使用集成回退配置"（[@erwindouna] - [#119466]）
+- 部分回退"为 Ping 集成添加更多调试日志"（[@jpbede] - [#119487]）
+- 回退"回退'为 tado 热水回退使用集成回退配置'"（[@ethemcemozkan] - [#119526]）
+- 修复 Reolink 快照流的错误（[@starkillerOG] - [#119572]）
+- 将 uiprotect 升级至 1.2.1（[@bdraco] - [#119620]）
+- 修复启用的分组平台在具有替代状态时被预加载的问题（[@jbouwh] - [#119621]）
+- 将前端更新至 20240610.1（[@piitaya] - [#119634]）
+- 缓和 unifiprotect EA 频道消息（[@bdraco] - [#119641]）
+- 将 goodwe 升级至 0.3.6（[@mletenay] - [#119646]）
+- 将 uiprotect 升级至 1.4.1（[@bdraco] - [#119653]）
+- 将 uiprotect 升级至 1.6.0（[@bdraco] - [#119661]）
+- 修复 concord232 中的警报默认代码（[@gjohansson-ST] - [#119691]）
+- 将 uiprotect 升级至 1.7.1（[@bdraco] - [#119694]）
+- 将 uiprotect 升级至 1.7.2（[@bdraco] - [#119705]）
+- 升级 ZHA 依赖（[@TheJulianJES] - [#119713]）
+- 确保 UniFi Protect EA 警告不是持久性的（[@frenck] - [#119730]）
+- 确保 workday 问题不是持久性的（[@frenck] - [#119732]）
 
 [#118400]: https://github.com/home-assistant/core/pull/118400
 [#118696]: https://github.com/home-assistant/core/pull/118696
@@ -801,31 +661,30 @@ every Friday.
 [@starkillerOG]: https://github.com/starkillerOG
 [@tronikos]: https://github.com/tronikos
 
-### 2024.6.4 - June 21
-
-- UniFi temp fix to handle runtime data ([@Kane610] - [#120031])
-- Fix for Synology DSM shared images ([@lodesmets] - [#117695])
-- Fix Jewish Calendar unique id migration ([@tsvi] - [#119683])
-- Fix model import in Spotify ([@jjlawren] - [#119747])
-- Add Kasa Dimmer to Matter TRANSITION_BLOCKLIST ([@dubstomp] - [#119751])
-- Bump py-canary to v0.5.4 ([@0bmay] - [#119793])
-- Pin tenacity to 8.3.0 ([@cdce8p] - [#119815])
-- Bump aiozoneinfo to 0.2.0 ([@bdraco] - [#119845])
-- Fix up ecobee windspeed unit ([@bjpetit] - [#119870])
-- Bump hdate to 0.10.9 ([@tsvi] - [#119887])
-- Bump weatherflow4py to 0.2.21 ([@jeeftor] - [#119889])
-- Bump babel to 2.15.0 ([@gjohansson-ST] - [#119006])
-- Bump python-holidays to 0.51 ([@gjohansson-ST] - [#119918])
-- Fix Onkyo zone volume ([@arturpragacz] - [#119949])
-- Bump plugwise to v0.37.4.1 ([@bouwew] - [#119963])
-- Always create a new HomeAssistant object when falling back to recovery mode ([@emontnemery] - [#119969])
-- Fix Hydrawise volume unit bug ([@thomaskistler] - [#119988])
-- Fix songpal crash for soundbars without sound modes ([@BestPig] - [#119999])
-- Bump env-canada to 0.6.3 ([@gwww] - [#120035])
-- Bump aioimaplib to 1.1.0 ([@jbouwh] - [#120045])
-- Update AEMET-OpenData to v0.5.2 ([@Noltari] - [#120065])
-- Bump intents to 2024.6.21 ([@synesthesiam] - [#120106])
-- Update pydrawise to 2024.6.4 ([@thomaskistler] - [#119868])
+### 2024.6.4 - 6 月 21 日
+- UniFi 临时修复以处理运行时数据（[@Kane610] - [#120031]）
+- 修复 Synology DSM 共享图片（[@lodesmets] - [#117695]）
+- 修复 Jewish Calendar 唯一 ID 迁移（[@tsvi] - [#119683]）
+- 修复 Spotify 中的型号导入（[@jjlawren] - [#119747]）
+- 将 Kasa Dimmer 添加到 Matter TRANSITION_BLOCKLIST（[@dubstomp] - [#119751]）
+- 将 py-canary 升级到 v0.5.4（[@0bmay] - [#119793]）
+- 将 tenacity 固定到 8.3.0（[@cdce8p] - [#119815]）
+- 将 aiozoneinfo 升级到 0.2.0（[@bdraco] - [#119845]）
+- 修正 ecobee 风速单位（[@bjpetit] - [#119870]）
+- 将 hdate 升级到 0.10.9（[@tsvi] - [#119887]）
+- 将 weatherflow4py 升级到 0.2.21（[@jeeftor] - [#119889]）
+- 将 babel 升级到 2.15.0（[@gjohansson-ST] - [#119006]）
+- 将 python-holidays 升级到 0.51（[@gjohansson-ST] - [#119918]）
+- 修复 Onkyo 区域音量（[@arturpragacz] - [#119949]）
+- 将 plugwise 升级到 v0.37.4.1（[@bouwew] - [#119963]）
+- 回退到恢复模式时始终创建新的 HomeAssistant 对象（[@emontnemery] - [#119969]）
+- 修复 Hydrawise 体积单位错误（[@thomaskistler] - [#119988]）
+- 修复没有声音模式的回音壁导致 songpal 崩溃的问题（[@BestPig] - [#119999]）
+- 将 env-canada 升级到 0.6.3（[@gwww] - [#120035]）
+- 将 aioimaplib 升级到 1.1.0（[@jbouwh] - [#120045]）
+- 将 AEMET-OpenData 更新到 v0.5.2（[@Noltari] - [#120065]）
+- 将 intents 升级到 2024.6.21（[@synesthesiam] - [#120106]）
+- 将 pydrawise 更新到 2024.6.4（[@thomaskistler] - [#119868]）
 
 [#117695]: https://github.com/home-assistant/core/pull/117695
 [#118400]: https://github.com/home-assistant/core/pull/118400
@@ -877,38 +736,27 @@ every Friday.
 [@thomaskistler]: https://github.com/thomaskistler
 [@tsvi]: https://github.com/tsvi
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
+我们尽力避免对现有功能进行更改，以免意外影响你的 Home Assistant 安装。不幸的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让你尽可能轻松地完成过渡。此版本包含以下向后不兼容的变更：
 
 {% details "Anova" %}
 
-The `State` and `Mode` entities for Anova devices have been changed to match the
-new protocol messaging. Any automations based on these entities will need to be
-updated.
+Anova 设备的 `State` 和 `Mode` 实体已更改，以匹配新的协议消息。基于这些实体的任何自动化都需要更新。
 
-([@Lash-L] - [#109508]) ([documentation](/integrations/anova))
+（[@Lash-L] - [#109508]）（[文档](/integrations/anova)）
 
 [@Lash-L]: https://github.com/Lash-L
 [#109508]: https://github.com/home-assistant/core/pull/109508
@@ -917,10 +765,9 @@ updated.
 
 {% details "AVM FRITZ!Box Tools" %}
 
-The previously deprecated services `reboot`, `reconnect`, and `cleanup` have
-been removed. Please use the corresponding button entities instead.
+先前已弃用的服务 `reboot`、`reconnect` 和 `cleanup` 已被移除。请改用相应的按钮实体。
 
-([@mib1185] - [#118108]) ([documentation](/integrations/fritz))
+（[@mib1185] - [#118108]）（[文档](/integrations/fritz)）
 
 [@mib1185]: https://github.com/mib1185
 [#118108]: https://github.com/home-assistant/core/pull/118108
@@ -929,12 +776,9 @@ been removed. Please use the corresponding button entities instead.
 
 {% details "File" %}
 
-The notify services for the file integration now require that the file path
-is an allowed path. You should check the accessed file is in the
-[allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)
-to ensure your automations keep working.
+file 集成的通知服务现在要求文件路径必须是允许的路径。你应检查所访问的文件是否位于 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs) 中，以确保你的自动化继续正常工作。
 
-([@jbouwh] - [#116861]) ([documentation](/integrations/file))
+（[@jbouwh] - [#116861]）（[文档](/integrations/file)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#116861]: https://github.com/home-assistant/core/pull/116861
@@ -943,28 +787,23 @@ to ensure your automations keep working.
 
 {% details "MQTT" %}
 
-MQTT Lock now supports the lock `open` and `opening` states. When a lock is used
-in `optimistic` mode, its state will become `open` instead of `unlocked` when
-it is opened.
+MQTT 锁现在支持锁的 `open` 和 `opening` 状态。当锁在 `optimistic` 模式下使用时，其状态在打开时将变为 `open` 而不是 `unlocked`。
 
-([@jbouwh] - [#117110]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#117110]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#117110]: https://github.com/home-assistant/core/pull/117110
 
 ---
 
-The behavior on processing  empty and `"None"` state payloads for MQTT entities
-has been made more predictable for `alarm_control_panel`, `climate`, `cover`,
-`device_tracker`, `lock`, `select`, `valve`, and `water_heater` items:
+对于 `alarm_control_panel`、`climate`、`cover`、`device_tracker`、`lock`、`select`、`valve` 和 `water_heater` 项，处理空和 `"None"` 状态载荷的行为已变得更加可预测：
 
-- A "None" (string) for a state payload generally means the state
-  becomes `unknown`.
-- An empty payload is ignored.
+- 状态载荷为 "None"（字符串）通常意味着状态变为 `unknown`。
+- 空载荷将被忽略。
 
-Previously, a "None" state could be considered invalid or ignored.
+以前，"None" 状态可能被视为无效或被忽略。
 
-([@jbouwh] - [#117813]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#117813]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#117813]: https://github.com/home-assistant/core/pull/117813
@@ -973,23 +812,17 @@ Previously, a "None" state could be considered invalid or ignored.
 
 {% details "OpenWeatherMap" %}
 
-Migration to the new library with support of OneCall API (3.0).
+迁移到支持 OneCall API (3.0) 的新库。
 
-OWM API v2.5 will be closed in June 2024. All OpenWeatherMap integrations must
-be migrated to mode (API) v3.0 to avoid service interruption.
+OWM API v2.5 将于 2024 年 6 月关闭。所有 OpenWeatherMap 集成必须迁移到 v3.0 模式（API），以避免服务中断。
 
-Before the migration, you must have an active subscription (be aware that
-subscription activation takes up to 2h). After the subscription is activated,
-users can migrate integrations to mode v3.0 via repair notification or manually
-via the integration configuration menu.
+在迁移之前，你必须拥有有效的订阅（请注意，订阅激活最多需要 2 小时）。订阅激活后，用户可以通过修复通知或通过集成配置菜单手动将集成迁移到 v3.0 模式。
 
-The subscription has a free tier with 1000 calls/day. Consider setting the limit
-on the OpenWeatherMap website to stay under the threshold where API usage
-incurs a cost.
+该订阅有每天 1000 次调用的免费额度。请考虑在 OpenWeatherMap 网站上设置限制，以保持在 API 使用不产生费用的阈值以下。
 
-[OpenWeatherMap official statement](https://openweathermap.org/one-call-transfer)
+[OpenWeatherMap 官方声明](https://openweathermap.org/one-call-transfer)
 
-([@freekode] - [#116870]) ([documentation](/integrations/openweathermap))
+（[@freekode] - [#116870]）（[文档](/integrations/openweathermap)）
 
 [@freekode]: https://github.com/freekode
 [#116870]: https://github.com/home-assistant/core/pull/116870
@@ -998,10 +831,9 @@ incurs a cost.
 
 {% details "Synology DSM" %}
 
-The option to define a custom timeout has been removed. The timeout is set
-static to a sane value of 30 seconds.
+定义自定义超时的选项已被移除。超时被静态设置为合理的 30 秒。
 
-([@mib1185] - [#116815]) ([documentation](/integrations/synology_dsm))
+（[@mib1185] - [#116815]）（[文档](/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#116815]: https://github.com/home-assistant/core/pull/116815
@@ -1010,10 +842,9 @@ static to a sane value of 30 seconds.
 
 {% details "Webmin" %}
 
-Duplicate entities may appear due to unique ID changes. The obsolete entities
-can be removed.
+由于唯一 ID 更改，可能会出现重复的实体。可以移除过时的实体。
 
-([@autinerd] - [#113084]) ([documentation](/integrations/webmin))
+（[@autinerd] - [#113084]）（[文档](/integrations/webmin)）
 
 [@autinerd]: https://github.com/autinerd
 [#113084]: https://github.com/home-assistant/core/pull/113084
@@ -1022,10 +853,9 @@ can be removed.
 
 {% details "World Air Quality Index (WAQI)" %}
 
-The state attributes of the WAQI air quality sensor have been removed.
-The attributes have been replaced by individual sensors; use these instead.
+WAQI 空气质量传感器的状态属性已被移除。这些属性已被单独的传感器取代；请改用这些传感器。
 
-([@joostlek] - [#116595]) ([documentation](/integrations/waqi))
+（[@joostlek] - [#116595]）（[文档](/integrations/waqi)）
 
 [@joostlek]: https://github.com/joostlek
 [#116595]: https://github.com/home-assistant/core/pull/116595
@@ -1034,37 +864,34 @@ The attributes have been replaced by individual sensors; use these instead.
 
 {% details "Z-Wave" %}
 
-With this release, you will need to update your `zwave-js-server` instance.
+在此版本中，你需要更新你的 `zwave-js-server` 实例。
 
-You must use `zwave-js-server` 1.35.0 or greater (schema 35).
-- If you use the Z-Wave JS add-on, you need at least version 0.5.0.
-- If you use the Z-Wave JS UI add-on, you need at least version [3.4.2](https://github.com/hassio-addons/addon-zwave-js-ui/releases/tag/v3.4.2).
-- If you use the Z-Wave JS UI Docker container, you need at least version [9.10.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.10.0).
-- If you run your own Docker container or some other installation method, you will need to update your zwave-js-server instance to at least 1.35.0.
+你必须使用 `zwave-js-server` 1.35.0 或更高版本（schema 35）。
+- 如果你使用 Z-Wave JS 附加组件，你需要至少 0.5.0 版本。
+- 如果你使用 Z-Wave JS UI 附加组件，你需要至少 [3.4.2](https://github.com/hassio-addons/addon-zwave-js-ui/releases/tag/v3.4.2) 版本。
+- 如果你使用 Z-Wave JS UI Docker 容器，你需要至少 [9.10.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.10.0) 版本。
+- 如果你运行自己的 Docker 容器或其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 1.35.0。
 
-([@raman325] - [#117288]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#117288]）（[文档](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#117288]: https://github.com/home-assistant/core/pull/117288
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解你的集成可用的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得注意的内容：
 
-- [Alarm Control Panel Entity code validation](https://developers.home-assistant.io/blog/2024/05/22/alarm_control_panel_validation/)
-- [Changes in setup entity platforms with group integration](https://developers.home-assistant.io/blog/2024/05/10/group-integration)
-- [Exposing Home Assistant API to LLMs](https://developers.home-assistant.io/blog/2024/05/20/llm-api)
-- [Handling time zones without blocking the event loop](https://developers.home-assistant.io/blog/2024/05/19/fix_zoneinfo_blocking_io)
-- [How we managed to speed up our CI to save 168+ days of execution time per month](https://developers.home-assistant.io/blog/2024/05/09/improving-ci-test-execution)
-- [Improved typing for hass.data](https://developers.home-assistant.io/blog/2024/05/01/improved-hass-data-typing)
-- [LockEntity supports open/opening state](https://developers.home-assistant.io/blog/2024/05/10/lock-supports-open-state)
-- [Second phase of notify entity platform implementation](https://developers.home-assistant.io/blog/2024/05/03/notify-title)
+- [Alarm Control Panel Entity 代码验证](https://developers.home-assistant.io/blog/2024/05/22/alarm_control_panel_validation/)
+- [通过 group 集成设置实体平台的变更](https://developers.home-assistant.io/blog/2024/05/10/group-integration)
+- [向 LLM 暴露 Home Assistant API](https://developers.home-assistant.io/blog/2024/05/20/llm-api)
+- [在不阻塞事件循环的情况下处理时区](https://developers.home-assistant.io/blog/2024/05/19/fix_zoneinfo_blocking_io)
+- [我们如何加速 CI 以每月节省 168+ 天的执行时间](https://developers.home-assistant.io/blog/2024/05/09/improving-ci-test-execution)
+- [改进 hass.data 的类型标注](https://developers.home-assistant.io/blog/2024/05/01/improved-hass-data-typing)
+- [LockEntity 支持 open/opening 状态](https://developers.home-assistant.io/blog/2024/05/10/lock-supports-open-state)
+- [notify 实体平台实现的第二阶段](https://developers.home-assistant.io/blog/2024/05/03/notify-title)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2024.6](/changelogs/core-2024.6)
+当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.6 完整变更日志](/changelogs/core-2024.6)

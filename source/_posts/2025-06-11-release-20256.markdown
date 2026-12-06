@@ -12,123 +12,122 @@ categories:
   - Core
 og_image: /images/blog/2025-06/social.png
 ---
-
 <lite-youtube videoid="fcqXortXBVk" videotitle="Home Assistant 2025.6 Release Party"></lite-youtube>
 
-Home Assistant 2025.6! 🎉
+Home Assistant 2025.6！🎉
 
-We are already half way through 2025, can you believe it? I personally can't, as it feels like we just started the year. Not just that, there are so many exciting things to still come this year, and I can't wait to share them with you!
+我们已经走过了 2025 年的一半，你能相信吗？我个人是不敢相信，感觉我们才刚刚开始这一年。不仅如此，今年还有许多令人兴奋的事情即将到来，我迫不及待想与大家分享！
 
-Anyway, the June release is here! A week later than usual, but it also means we had an extra week to polish and beta test this release. Like the [previous release](/blog/2025/05/07/release-20255/), this release is packed with quality-of-life improvements!
+总之，六月版本来了！比往常晚了一周，但这也意味着我们多了一周的时间来打磨和进行 Beta 测试。与[上一个版本](/blog/2025/05/07/release-20255/)一样，这个版本充满了提升使用体验的改进！
 
-Last release my favorite feature was the new entity picker; this release, we improved ALL other pickers! No surprise that this, again, makes it to my top favorite this release. Although the ability to group media players directly from the media player card is a close second. It is so nice to see how Home Assistant keeps getting better and better, and how our community keeps contributing to it. 😍
+上个版本我最喜欢的功能是新的实体选择器；而这个版本，我们改进了所有其他选择器！毫无疑问，这再次成为我这个版本的最爱。虽然直接从媒体播放器卡片对媒体播放器进行分组的功能紧随其后。看到 Home Assistant 越来越好，我们的社区不断为其做出贡献，真是太棒了。😍
 
-If you are leveraging Bluetooth in your Home Assistant setup, you will also love the new Bluetooth connection graph that shows how your Bluetooth devices are connected, including Bluetooth proxies. Troubleshooting Bluetooth has become so much easier now!
+如果你的 Home Assistant 设置中使用了蓝牙，你也会喜欢新的蓝牙连接图，它展示了你的蓝牙设备是如何连接的，包括蓝牙代理。排查蓝牙问题现在变得容易多了！
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
-_PS: We will pick up the regular release schedule again now, so expect the next release on the first Wednesday of July (July 2nd)._
+_附注：我们现在将恢复正常的发布节奏，下一个版本预计在七月的第一个星期三（7 月 2 日）发布。_
 
 <!--more-->
 
-- [Improving all the "pickers"](#improving-all-the-pickers)
-- [Making sense of Bluetooth](#making-sense-of-bluetooth)
-- [Iterations of the experimental area dashboard](#iterations-of-the-experimental-area-dashboard)
-- [Deprecating installation methods and 32-bit architectures](#deprecating-installation-methods-and-32-bit-architectures)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [Sidebar improvements](#sidebar-improvements)
-- [Join/unjoin groups of media players](#joinunjoin-groups-of-media-players)
-- [Reset/restore entity IDs](#resetrestore-entity-ids)
-- [Patch releases](#patch-releases)
-  - [2025.6.1 - June 13](#202561---june-13)
-  - [2025.6.2 - June 23](#202562---june-23)
-  - [2025.6.3 - June 24](#202563---june-24)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [改进所有"选择器"](#improving-all-the-pickers)
+- [让蓝牙一目了然](#making-sense-of-bluetooth)
+- [实验性区域仪表盘的迭代](#iterations-of-the-experimental-area-dashboard)
+- [弃用安装方式和 32 位架构](#deprecating-installation-methods-and-32-bit-architectures)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量等级成就](#integration-quality-scale-achievements)
+- [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+- [侧边栏改进](#sidebar-improvements)
+- [加入/退出媒体播放器组](#joinunjoin-groups-of-media-players)
+- [重置/恢复实体 ID](#resetrestore-entity-ids)
+- [补丁版本](#patch-releases)
+  - [2025.6.1 - 6 月 13 日](#202561---june-13)
+  - [2025.6.2 - 6 月 23 日](#202562---june-23)
+  - [2025.6.3 - 6 月 24 日](#202563---june-24)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-## Improving all the "pickers"
+## 改进所有"选择器"
 
-Pickers are those dropdowns you use to select entities, devices, areas, and more. Pickers are *everywhere* in Home Assistant, being used in automations, scripts, and configuration options.
+选择器是那些用于选择实体、设备、区域等的下拉菜单。选择器在 Home Assistant 中*无处不在*，被用于自动化、脚本和配置选项中。
 
-Last release, we [introduced a new entity picker](/blog/2025/05/07/release-20255/#picking-entities), which was a big hit! This release takes things further by refining the search experience based on your feedback.
+上个版本，我们[推出了新的实体选择器](/blog/2025/05/07/release-20255/#picking-entities)，大受欢迎！这个版本根据你的反馈进一步优化了搜索体验。
 
-Even better, that same improved search experience now comes to the area, category, floor, label, user, and device pickers too! They are consistent, fast, and easy to use, no matter what you're selecting.
+更棒的是，同样改进的搜索体验现在也来到了区域、类别、楼层、标签、用户和设备选择器中！无论你选择什么，它们都保持一致、快速且易于使用。
 
-And the device picker? It now has a fresh look to match, complete with manufacturer logos and styling inspired by the entity picker.
+那设备选择器呢？它现在也焕然一新，配有制造商徽标，并采用了受实体选择器启发的样式。
 
 <img class="no-shadow" alt="Screenshot showing the new device picker, including the area and integration that provides them." src="/images/blog/2025-06/new-device-picker.png" />
 
-## Making sense of Bluetooth
+## 让蓝牙一目了然
 
-Home Assistant has powerful [Bluetooth capabilities], and with the use of something like [ESPHome Bluetooth proxies], you can extend your Bluetooth network to cover your entire home. This release brings some improvements to the Bluetooth integration that will help you understand your Bluetooth network better.
+Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome 蓝牙代理]之类的工具，你可以扩展你的蓝牙网络以覆盖整个家庭。这个版本为蓝牙集成带来了一些改进，帮助你更好地了解你的蓝牙网络。
 
-The Bluetooth integration now provides a visualization that shows how your Bluetooth devices are connected to your Home Assistant instance, whether that's directly to your system or through a Bluetooth proxy.
+蓝牙集成现在提供了一个可视化界面，展示你的蓝牙设备是如何连接到你的 Home Assistant 实例的，无论是直接连接到你的系统，还是通过蓝牙代理连接。
 
 <img class="no-shadow" alt="Screenshot showcasing the new Bluetooth connection graph; Even Bluetooth proxies are shown in the map." src="/images/blog/2025-06/bluetooth-connection-graph.png" />
 
-It not only shows the actively connected devices, but also the devices that are in range, but not yet known to Home Assistant. This is a great way to see what devices are around you and where they can be potentially connected.
+它不仅显示当前已连接的设备，还显示在范围内但尚未被 Home Assistant 识别的设备。这是查看周围有哪些设备以及它们可能在哪里连接的好方法。
 
-Oh! And now that the Bluetooth integration has a sleek new visualization, the [Zigbee integration], which already has a similar feature, has been given a visual update. This makes visualizations consistent across Home Assistant.
+哦！既然蓝牙集成有了时尚的新可视化界面，已经具有类似功能的 [Zigbee 集成]也进行了视觉更新。这使得 Home Assistant 中的可视化界面保持一致。
 
-[Bluetooth capabilities]: /integrations/bluetooth
-[ESPHome Bluetooth proxies]: https://esphome.io/projects/?type=bluetooth
-[Zigbee integration]: /integrations/zha
+[蓝牙功能]: /integrations/bluetooth
+[ESPHome 蓝牙代理]: https://esphome.io/projects/?type=bluetooth
+[Zigbee 集成]: /integrations/zha
 
-## Iterations of the experimental area dashboard
+## 实验性区域仪表盘的迭代
 
-In the April release, we introduced a [new experimental Areas dashboard](/blog/2025/04/02/release-20254/#a-new-experimental-areas-dashboard), which automatically generates a ready-to-use dashboard based on the areas you’ve set up in your home. It uses sections and tile cards for a modern, clean, and intuitive look --- all built for you in a couple of clicks.
+在四月版本中，我们推出了[新的实验性区域仪表盘](/blog/2025/04/02/release-20254/#a-new-experimental-areas-dashboard)，它会根据你在家中设置的区域自动生成一个开箱即用的仪表盘。它使用分区和磁贴卡片，呈现现代、简洁且直观的外观——只需点击几下即可为你构建完成。
 
-As this is experimental, it is being continuously iterated on. This release brings some nice changes, based on your feedback, to subtly refine the experience.
+由于这是实验性功能，因此正在持续迭代中。这个版本根据你的反馈带来了一些不错的更改，以细微地优化体验。
 
-We added a new "Actions" section that includes scripts, automations, and scenes. We also added number entities (and number helpers), button entities (and button helpers), counters, and timer helpers to the "Others" section. This makes it easier to find and manage your automations and scenes in the context of your areas.
+我们添加了一个新的"操作"分区，其中包含脚本、自动化和场景。我们还在"其他"分区中添加了数字实体（和数字辅助元素）、按钮实体（和按钮辅助元素）、计数器和计时器辅助元素。这使得在区域的上下文中查找和管理你的自动化和场景变得更加容易。
 
-Finally, we renamed the "Entertainment" section to "Media players". This makes it clearer that this section is specifically for your players, and may not include your DIY arcade machine 👾.
+最后，我们将"娱乐"分区重命名为"媒体播放器"。这样可以更清楚地表明该分区专门用于你的播放器，可能不包含你的 DIY 街机 👾。
 
 <img class="no-shadow" alt="Screenshot of the new areas dashboard; showcasing the new Actions section." src="/images/blog/2025-06/areas-dashboard.png" />
 
-## Deprecating installation methods and 32-bit architectures
+## 弃用安装方式和 32 位架构
 
-This release introduces important deprecation announcements, and though they only affect a small percentage of users, it is important that they understand the impacts. We've written [a detailed blog](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/) that explains the rationale, timeline, and tips on how to migrate --- which I highly suggest reading if you think you're affected.
+这个版本带来了重要的弃用公告，虽然它们只影响一小部分用户，但受影响的用户了解其影响非常重要。我们撰写了[一篇详细的博客](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)，解释了原因、时间表以及迁移技巧——如果你认为自己受到影响，我强烈建议阅读。
 
-- **Installation Methods**: The **Core** and **Supervised** installation methods are now officially deprecated. These are advanced setups that are only used by a small portion of users, as they involve running Home Assistant in a Python environment or installing the Supervisor on top of your own operating system. Moving forward, we are focusing our support on the more streamlined and maintainable installation methods: **Home Assistant OS** and **Home Assistant Container**.
+- **安装方式**：**Core** 和 **Supervised** 安装方式现在已被正式弃用。这些是高级设置，只有一小部分用户使用，因为它们涉及在 Python 环境中运行 Home Assistant，或者在你自己的操作系统之上安装 Supervisor。今后，我们将把支持重点放在更精简、更易于维护的安装方式上：**Home Assistant OS** 和 **Home Assistant Container**。
 
-- **32-bit Architectures**: Support for legacy 32-bit CPU architectures (**i386**, **armhf**, and **armv7**) is also being deprecated. These architectures are increasingly uncommon and pose challenges for maintaining compatibility and performance.
+- **32 位架构**：对旧版 32 位 CPU 架构（**i386**、**armhf** 和 **armv7**）的支持也正在被弃用。这些架构越来越少见，给兼容性和性能的维护带来了挑战。
 
-To assist you during this transition, Home Assistant will now raise a **repair issue** after upgrading if your system is affected by these deprecations. This notification will appear in the repair dashboard, providing information about the deprecation along with guidance on how to migrate to a supported setup.
+为了帮助你度过这一过渡期，如果你的系统受到这些弃用项的影响，Home Assistant 在升级后现在会提出一个**修复问题**。此通知将出现在修复仪表盘中，提供有关弃用的信息以及如何迁移到受支持设置的指导。
 
-It's important to note that while these methods and architectures are deprecated, they will continue to receive support for the next six months, until the release of Home Assistant 2025.12. You can continue to use them after this point, but we would highly recommend migrating. After this 6-month period, they will become unsupported, meaning they will no longer receive updates or official assistance.
+需要注意的是，虽然这些安装方式和架构已被弃用，但它们在接下来的六个月内（直到 Home Assistant 2025.12 发布）仍将继续获得支持。在此之后你仍然可以继续使用它们，但我们强烈建议进行迁移。在这 6 个月之后，它们将不再受支持，这意味着它们将不再收到更新或官方协助。
 
-If you don't receive this repair message, you're not affected. However, you can double-check using [our guide](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean) if you'd like. We also have specific information on what becoming deprecated and unsupported [means for your installation](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean). Lastly, we have detailed information on [how best to migrate](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#how-to-migrate) to a supported system.
+如果你没有收到此修复消息，则你不受影响。不过，如果你愿意，可以使用[我们的指南](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)再次确认。我们还提供了关于被弃用和不再受支持[对你的安装意味着什么](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)的具体信息。最后，我们还有关于[如何最好地迁移](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#how-to-migrate)到受支持系统的详细信息。
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新 {% term integrations %}
+的步伐以及对现有集成的改进！你们都很棒 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- **[Alexa Devices]**, added by [@chemelli74]  
-  Connect to and control your Amazon devices like Echo, Fire TV, and Alexa-enabled devices.
-- **[Immich]**, added by [@mib1185]  
-  Integrates with [Immich App], a self-hosted photo and video backup solution that puts you in control of your personal media.
-- **[Paperless-ngx]**, added by [@fvgarrel]  
-  Connect to your [Paperless-ngx system] to track and manage your digital documents from Home Assistant.
-- **[Probe Plus]**, added by [@pantherale0]  
-  Integrate wireless Bluetooth meat thermometers compatible with the PROBE PLUS app, bringing real-time temperature monitoring during cooking into Home Assistant.
-- **[Swing2Sleep Smarla]**, added by [@rlint-explicatis]  
-  Integrates the [Swing2Sleep] Smarla, a smart motorized cradle designed to assist parents in their daily routines.
-- **[Zimi Cloud Connect]**, added by [@mhannon11]  
-  Connect to [Zimi Cloud] devices to monitor and control your Zimi smart home products.
+- **[Alexa Devices]**，由 [@chemelli74] 添加  
+  连接并控制你的 Amazon 设备，如 Echo、Fire TV 和支持 Alexa 的设备。
+- **[Immich]**，由 [@mib1185] 添加  
+  与 [Immich App] 集成，这是一个自托管的照片和视频备份解决方案，让你掌控自己的个人媒体。
+- **[Paperless-ngx]**，由 [@fvgarrel] 添加  
+  连接到你的 [Paperless-ngx 系统]，从 Home Assistant 跟踪和管理你的数字文档。
+- **[Probe Plus]**，由 [@pantherale0] 添加  
+  集成与 PROBE PLUS 应用兼容的无线蓝牙肉类温度计，将烹饪过程中的实时温度监控带入 Home Assistant。
+- **[Swing2Sleep Smarla]**，由 [@rlint-explicatis] 添加  
+  集成 [Swing2Sleep] Smarla，这是一款智能电动摇篮，旨在帮助父母完成日常育儿事务。
+- **[Zimi Cloud Connect]**，由 [@mhannon11] 添加  
+  连接到 [Zimi Cloud] 设备，监控和控制你的 Zimi 智能家居产品。
 
 [@chemelli74]: https://github.com/chemelli74
 [@fvgarrel]: https://github.com/fvgarrel
@@ -140,7 +139,7 @@ We welcome the following new integrations in this release:
 [Alexa Devices]: /integrations/alexa_devices
 [Immich App]: https://immich.app/
 [Immich]: /integrations/immich
-[Paperless-ngx system]: https://docs.paperless-ngx.com/
+[Paperless-ngx 系统]: https://docs.paperless-ngx.com/
 [Paperless-ngx]: /integrations/paperless_ngx
 [Probe Plus]: /integrations/probe_plus
 [Swing2Sleep Smarla]: /integrations/smarla
@@ -148,49 +147,49 @@ We welcome the following new integrations in this release:
 [Zimi Cloud Connect]: /integrations/zimi
 [Zimi Cloud]: https://www.zimi.com.au/
 
-This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
+此版本还包含新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下是新增的虚拟集成：
 
-- **[Kaiser Nienhaus]**, provided by [Motionblinds], added by [@starkillerOG]
+- **[Kaiser Nienhaus]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
 
 [@starkillerOG]: https://github.com/starkillerOG
 [Kaiser Nienhaus]: /integrations/kaiser_nienhaus
 [Motionblinds]: /integrations/motionblinds
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+不仅仅是添加了新的 {% term integrations %}；现有
+集成也在不断改进。以下是对现有集成的一些显著
+更改：
 
-- [@bdraco] added support for updating [ESPHome] devices that are in deep sleep.
-  A very welcome improvement for battery-powered devices!
-- The [Homee] integration now supports fans and provides alarm control panels.
-  Thanks for expanding its capabilities, [@Taraman17]!
-- [Teslemetry] keeps getting better—[@Bre77] added a hazard lights binary sensor,
-  a valet mode switch, and a credit balance sensor. Nice!
-- [@bieniu] improved the [Shelly] integration to use sub-devices for multi-channel devices.
-  A notable change for complex setups!
-- The [SmartThings] integration saw a huge round of improvements by [@joostlek], including:
-  support for cooktops, hobs, water heaters, hood fan speeds, Steam closet modes,
-  freezer and cooler temperatures, washer spin and soil levels, valve positions,
-  heat pump zone climates, and atmospheric pressure. Amazing!
-- [Miele] keeps on shining with new features from [@astrandb], like vacuum support,
-  drying step sensors, washer-dryer program phases, and hob plate sensors.
-  [@generically-named] added energy and water forecasts too—very cool!
-- [@agorecki] added a Lux sensor to the [Airthings Cloud] integration—bright idea!
-- The [Squeezebox] integration now includes service update entities, thanks to [@pssc]!
-- [@tedvdb] added a status sensor to the [Whois] integration. Simple, but effective.
-- [@zerzhang] added support for [SwitchBot]
-  [vacuums](https://www.switch-bot.com/products/switchbot-robot-vacuum-k10-plus),
-  and new lock models: the [Lock Ultra](https://www.switch-bot.com/products/switchbot-lock-ultra)
-  and [Lock Lite](https://www.switch-bot.com/products/switchbot-lock-lite)!  
-- [@danielvandenberg95] updated the [Sonos] integration to show playlists under favorites.
-  A great UX win!
-- The [Kostal Plenticore] integration now supports installer login.
-  Thanks for that improvement, [@Schlauer-Hax]!
-- [@Shulyaka] added support for [Anthropic] Claude 4. Welcome to the future!
-- And finally, [@chemelli74] added preset mode support to the [Comelit] climate integration.
-  Another nice quality-of-life addition!
+- [@bdraco] 增加了对处于深度睡眠的 [ESPHome] 设备进行更新的支持。
+  对于电池供电的设备来说，这是一个非常受欢迎的改进！
+- [Homee] 集成现在支持风扇并提供警报控制面板。
+  感谢 [@Taraman17] 扩展了其功能！
+- [Teslemetry] 不断变得更好——[@Bre77] 添加了危险警示灯二进制传感器、
+  代客模式开关和信用余额传感器。不错！
+- [@bieniu] 改进了 [Shelly] 集成，为多通道设备使用子设备。
+  对于复杂设置来说，这是一个显著的改变！
+- [SmartThings] 集成由 [@joostlek] 进行了大量改进，包括：
+  支持灶台、炉灶、热水器、抽油烟机风速、蒸汽护理柜模式、
+  冰箱和冷藏温度、洗衣机脱水和污渍等级、阀门位置、
+  热泵区域气候和大气压。太惊人了！
+- [Miele] 在 [@astrandb] 的新功能加持下继续大放异彩，例如吸尘器支持、
+  烘干步骤传感器、洗烘一体机程序阶段和炉盘传感器。
+  [@generically-named] 还添加了能源和用水预测——非常酷！
+- [@agorecki] 为 [Airthings Cloud] 集成添加了照度传感器——好主意！
+- [Squeezebox] 集成现在包含服务更新实体，感谢 [@pssc]！
+- [@tedvdb] 为 [Whois] 集成添加了状态传感器。简单，但有效。
+- [@zerzhang] 增加了对 [SwitchBot]
+  [吸尘器](https://www.switch-bot.com/products/switchbot-robot-vacuum-k10-plus)的支持，
+  以及新型号锁：[Lock Ultra](https://www.switch-bot.com/products/switchbot-lock-ultra)
+  和 [Lock Lite](https://www.switch-bot.com/products/switchbot-lock-lite)！  
+- [@danielvandenberg95] 更新了 [Sonos] 集成，在收藏夹下显示播放列表。
+  用户体验方面的一大胜利！
+- [Kostal Plenticore] 集成现在支持安装商登录。
+  感谢 [@Schlauer-Hax] 的这一改进！
+- [@Shulyaka] 增加了对 [Anthropic] Claude 4 的支持。欢迎来到未来！
+- 最后，[@chemelli74] 为 [Comelit] 气候集成添加了预设模式支持。
+  又一个不错的体验改进！
 
 [@agorecki]: https://github.com/agorecki
 [@astrandb]: https://github.com/astrandb
@@ -222,30 +221,30 @@ changes to existing integrations:
 [Teslemetry]: /integrations/teslemetry
 [Whois]: /integrations/whois
 
-### Integration quality scale achievements
+### 集成质量等级成就
 
-One thing we are incredibly proud of in Home Assistant is our
-[integration quality scale]. This scale helps us and our contributors to ensure
-integrations are of high quality, maintainable, and provide the best possible
-user experience.
+在 Home Assistant 中，让我们引以为豪的一件事就是我们的
+[集成质量等级]。这个等级帮助我们和贡献者确保
+集成具有高质量、可维护，并提供最佳
+用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved
-their quality scale:
+在这个版本中，我们庆祝多个 {% term integrations %} 提升了
+它们的质量等级：
 
-- **1 integration reached gold** 🥇
-  - [SwitchBot], thanks to [@zerzhang]
+- **1 个集成达到金牌** 🥇
+  - [SwitchBot]，感谢 [@zerzhang]
 
-- **1 integration reached silver** 🥈
-  - [Shelly], thanks to [@bieniu]
+- **1 个集成达到银牌** 🥈
+  - [Shelly]，感谢 [@bieniu]
 
-This is a huge achievement for these integrations and their maintainers. The
-effort and dedication required to reach these quality levels is significant,
-as it involves extensive testing, documentation, error handling, and often
-complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平所需的
+努力和奉献是巨大的，
+因为它涉及大量的测试、文档、错误处理，以及通常
+需要对集成的部分内容进行完全重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
-[integration quality scale]: https://www.home-assistant.io/docs/quality_scale/
+[集成质量等级]: https://www.home-assistant.io/docs/quality_scale/
 [@astrandb]: https://github.com/astrandb
 [@bieniu]: https://github.com/bieniu
 [@zerzhang]: https://github.com/zerzhang
@@ -253,39 +252,37 @@ A big thank you to all the contributors involved! 👏
 [Shelly]: /integrations/shelly
 [SwitchBot]: /integrations/switchbot
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integrations %} are also no longer available as
-of this release:
+以下 {% term integrations %} 也自本版本起
+不再可用：
 
-- **RTSPtoWebRTC** has been removed as it has been replaced by the [go2rtc] integration.
+- **RTSPtoWebRTC** 已被移除，因为它已被 [go2rtc] 集成取代。
 
 [go2rtc]: /integrations/go2rtc
 
-## Other noteworthy changes
+## 其他显著变化
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
+此版本还有更多改进；以下是其他一些显著的变化：
 
-- A small but neat one: [@balloob] made it so discoveries shown on an integration page are now sorted by title. Helpful!
-- The [Home Assistant Link] (formerly known as Home Assistant Cloud) integration will now raise a repair issue when your subscription has expired, helping make sure you’re aware and not caught off guard. Nice one, [@ludeeus]!
-- More backup improvements! 🎉
-  - Home Assistant will now raise a repair issue if not all add-ons or folders were successfully backed up. Thanks, [@emontnemery]!
-  - [@agners] made it so that when an add-on is auto-updated, a backup is now correctly created as an "add-on"-backup. Great!
-  - A new automatic backup [event entity] has been added to track automatic backups made by the system. Great addition by [@mib1185]!
-- [@lboue] added support for the [Matter] pump device type. Another one
-  added to the list—awesome!
-- The Template integration got a big boost!
-  - [@Petro31] added modern-style YAML support for template fans, locks, alarm control panels, vacuums, and covers. So clean!
-  - You can now create **trigger-based template covers**. Yep, also by [@Petro31]!
-  - The `trigger_variables` option is now supported when using `for` in a trigger. A small but powerful feature. Thanks, [@Petro31]!
-  - New template filters! You can now use `from_hex`, and `base64_encode` now supports both bytes and strings. Handy additions from [@Petro31]!
-- New sensor capabilities:
-  - [@Passific] added a new device class and units for **reactive energy**. Nice!
-  - A new unit for **energy distance (Wh/km)** has been added. Thanks, [@frenck]!
-  - Sensors now support **mg/m³** as a concentration unit—another nice addition by [@frenck]!
-  - [@Arnie97] added support for **liters** as a unit for gas sensors. Much appreciated!
-- The new `recorder.get_statistics` action lets you query statistics directly
-  from the recorder. Powerful stuff, [@Hypfer]!
+- 一个小而精巧的改进：[@balloob] 使集成页面上显示的发现项现在按标题排序。很有帮助！
+- [Home Assistant Link]（前身为 Home Assistant Cloud）集成现在会在你的订阅过期时提出修复问题，帮助确保你知晓此事而不会措手不及。干得好，[@ludeeus]！
+- 更多备份改进！🎉
+  - 如果并非所有附加组件或文件夹都成功备份，Home Assistant 现在会提出修复问题。谢谢，[@emontnemery]！
+  - [@agners] 使得当附加组件自动更新时，现在会正确地创建一个"附加组件"备份。太棒了！
+  - 新增了一个自动备份[事件实体]，用于跟踪系统进行的自动备份。[@mib1185] 的绝佳补充！
+- [@lboue] 增加了对 [Matter] 泵设备类型的支持。又添一员——太棒了！
+- Template 集成得到了大幅提升！
+  - [@Petro31] 为模板风扇、锁、警报控制面板、吸尘器和窗帘添加了现代风格的 YAML 支持。非常整洁！
+  - 你现在可以创建**基于触发器的模板窗帘**。没错，同样出自 [@Petro31] 之手！
+  - 在触发器中使用 `for` 时，现在支持 `trigger_variables` 选项。一个小而强大的功能。谢谢，[@Petro31]！
+  - 新的模板过滤器！你现在可以使用 `from_hex`，并且 `base64_encode` 现在同时支持字节和字符串。[@Petro31] 的实用补充！
+- 新的传感器功能：
+  - [@Passific] 为**无功电能**添加了新的设备类和单位。不错！
+  - 新增了**能量距离（Wh/km）**的单位。谢谢，[@frenck]！
+  - 传感器现在支持 **mg/m³** 作为浓度单位——这是 [@frenck] 的又一佳作！
+  - [@Arnie97] 增加了对**升**作为气体传感器单位的支持。非常感谢！
+- 新的 `recorder.get_statistics` 动作让你可以直接从记录器查询统计数据。强大的功能，[@Hypfer]！
 
 [@agners]: https://github.com/agners
 [@Arnie97]: https://github.com/Arnie97
@@ -298,71 +295,70 @@ There are many more improvements in this release; here are some of the other not
 [@mib1185]: https://github.com/mib1185
 [@Passific]: https://github.com/Passific
 [@Petro31]: https://github.com/Petro31
-[event entity]: /integrations/event
+[事件实体]: /integrations/event
 [Home Assistant Link]: /integrations/cloud
 [Matter]: /integrations/matter
-[template entities]: /integrations/template/
+[模板实体]: /integrations/template/
 
-## Sidebar improvements
+## 侧边栏改进
+如果您还不知道，其实您可以调整 Home&nbsp;Assistant 侧边栏的内容。您可以长按侧边栏顶部的"Home Assistant"文字，或者前往您的用户个人资料页面并选择"更改侧边栏项目的顺序并隐藏项目"，来更改顺序以及显示/隐藏项目。
 
-If you didn't know yet, you can actually adjust the contents of your Home&nbsp;Assistant sidebar. You can change the order and show/hide items by pressing and holding the "Home Assistant" text at the top of the sidebar, or by going to your user profile page and selecting "Change the order and hide items from the sidebar".
-
-This release brings a couple of much-needed improvements to this feature. When you customize the sidebar, it will now bring up a nice and clean dialog that allows you to drag and drop items to change their order, or hide them by clicking the eye icon next to them.
+本次发布为该功能带来了几项急需的改进。当您自定义侧边栏时，现在会弹出一个简洁美观的对话框，允许您通过拖放项目来更改顺序，或点击项目旁边的眼睛图标来隐藏它们。
 
 <img class="no-shadow" alt="Screenshot of the new dialog that can be used to order or hide the items in the sidebar." src="/images/blog/2025-06/sidebar-customization.png" />
 
-The biggest improvement is actually found somewhere else! Previously, the customization of the sidebar was only applied to the device you made the changes on; and even more annoying, sometimes it would lose the changes, or it would magically forget your settings on our [mobile companion apps] when you switched between your home network (and thus the internal URL). 🥲
+最大的改进其实在其他地方！以前，侧边栏的自定义仅应用于您进行更改的那台设备；更烦人的是，有时它会丢失更改，或者当您在家庭网络（即内部 URL）之间切换时，它会在我们的[移动伴侣应用]中莫名其妙地忘记您的设置。🥲
 
-In this release, this annoyance has been fixed! The sidebar customization is now stored in your user profile, so your personalized layout follows you across all devices you use with Home Assistant!
+在本次发布中，这个烦恼已被修复！侧边栏自定义现在存储在您的用户个人资料中，因此您的个性化布局将跟随您在所有使用 Home Assistant 的设备上！
 
-## Join/unjoin groups of media players
+## 加入/退出媒体播放器组
 
-Media players in Home Assistant can provide actions for media players to join or unjoin a group of media players. This is a great way to dynamically control your media players and the groups they are in. However, this feature was somewhat limited, as it could only be used as actions within things like automations or scripts.
+Home Assistant 中的媒体播放器可以提供让媒体播放器加入或退出媒体播放器组的动作。这是动态控制您的媒体播放器及其所在分组的绝佳方式。然而，此功能有些受限，因为它只能作为自动化或脚本等中的动作使用。
 
-Now, [@AlexGustafsson] changed that! 🎉
+现在，[@AlexGustafsson] 改变了这一点！🎉
 
-You can now use the media player card to join or unjoin groups of media players. This is a great way to control your media players and their groups directly from the UI.
+您现在可以使用媒体播放器卡片来加入或退出媒体播放器组。这是直接从 UI 控制您的媒体播放器及其分组的绝佳方式。
 
 <img class="no-shadow" alt="Screenshot of the media player card providing controls to group media player with the current used media player." src="/images/blog/2025-06/group-media-players-from-media-player-card.png" />
 
-Please note that, you can only join or unjoin groups of media players that support this feature. Unfortunately, not all media players support this, so it might not be available for all your media players.
+请注意，您只能加入或退出支持此功能的媒体播放器组。遗憾的是，并非所有媒体播放器都支持此功能，因此它可能不适用于您的所有媒体播放器。
 
-Anyhow, amazing contribution Alex! 👏
+总之，Alex 的贡献太棒了！👏
 
 [@AlexGustafsson]: https://github.com/AlexGustafsson
 
-## Reset/restore entity IDs
+## 重置/恢复实体 ID
 
-You can now restore the ID of an entity to its original value. This is useful if you have renamed an entity and want to revert it back to its original entity ID.
+您现在可以将实体的 ID 恢复为其原始值。如果您重命名了某个实体并想将其恢复为原始实体 ID，这会非常有用。
 
-This feature is available in the entity configuration dialog, where you can now find a "Reset" icon on the entity ID field. When clicked, it will restore the entity ID to its original value. Additionally, there is the option called "Recreate entity IDs" in the top right three-dotted menu on the device page, to reset all entity IDs of a device to their original values.
+此功能位于实体配置对话框中，您现在可以在实体 ID 字段上找到一个"重置"图标。点击后，它将把实体 ID 恢复为其原始值。此外，在设备页面右上角的三点菜单中还有一个名为"重新创建实体 ID"的选项，用于将设备的所有实体 ID 重置为其原始值。
 
 <img class="no-shadow" alt="Screenshot showing the reset option of the entity ID in the entity configuration dialog." src="/images/blog/2025-06/reset-entity-id.png" />
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.6 in June.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在 6 月发布 Home Assistant 2025.6 的补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁
+版本。
 
-### 2025.6.1 - June 13
+### 2025.6.1 - 6 月 13 日
 
-- Fix palette handling for LIFX Ceiling SKY effect ([@Djelibeybi] - [#146582])
-- Fix fan is_on status in xiaomi_miio ([@epenet] - [#146592])
-- Drop HostKeyAlgorithms in aruba ([@aethrvmn] - [#146619])
-- Update frontend to 20250531.3 ([@piitaya] - [#146638])
-- Fix cookies with aiohttp >= 3.12.7 for Vodafone Station ([@chemelli74] - [#146647])
-- Bump wakeonlan to 3.1.0 ([@epenet] - [#146655])
-- Bump hdate to 1.1.2 ([@tsvi] - [#146659])
-- Bump linkplay to v0.2.12 ([@silamon] - [#146669])
-- Filter speak notify entity for WHA devices in Alexa Devices ([@chemelli74] - [#146688])
-- Bump aioamazondevices to 3.1.2 ([@chemelli74] - [#146690])
-- Fix opower to work with aiohttp>=3.12.7 by disabling cookie quoting ([@tronikos] - [#146697])
-- Revert scan interval change in local calendar ([@allenporter] - [#146700])
-- Partial revert of update to remote calendar to fix issue where calendar does not update ([@allenporter] - [#146702])
-- Ignore lingering pycares shutdown thread ([@cdce8p] - [#146733])
-- Bump aiodns to 3.5.0 ([@bdraco] - [#146758])
-- Fix throttling issue in HomematicIP Cloud ([@hahn-th] - [#146683])
+- 修复 LIFX Ceiling SKY 效果的调色板处理（[@Djelibeybi] - [#146582]）
+- 修复 xiaomi_miio 中风扇的 is_on 状态（[@epenet] - [#146592]）
+- 在 aruba 中移除 HostKeyAlgorithms（[@aethrvmn] - [#146619]）
+- 将前端更新至 20250531.3（[@piitaya] - [#146638]）
+- 修复 Vodafone Station 在 aiohttp >= 3.12.7 下的 cookie 问题（[@chemelli74] - [#146647]）
+- 将 wakeonlan 升级至 3.1.0（[@epenet] - [#146655]）
+- 将 hdate 升级至 1.1.2（[@tsvi] - [#146659]）
+- 将 linkplay 升级至 v0.2.12（[@silamon] - [#146669]）
+- 在 Alexa Devices 中过滤 WHA 设备的 speak notify 实体（[@chemelli74] - [#146688]）
+- 将 aioamazondevices 升级至 3.1.2（[@chemelli74] - [#146690]）
+- 通过禁用 cookie 引号修复 opower 在 aiohttp>=3.12.7 下的工作（[@tronikos] - [#146697]）
+- 撤销 local calendar 中扫描间隔的更改（[@allenporter] - [#146700]）
+- 部分撤销远程日历的更新，以修复日历不更新的问题（[@allenporter] - [#146702]）
+- 忽略残留的 pycares 关闭线程（[@cdce8p] - [#146733]）
+- 将 aiodns 升级至 3.5.0（[@bdraco] - [#146758]）
+- 修复 HomematicIP Cloud 中的节流问题（[@hahn-th] - [#146683]）
 
 [#145650]: https://github.com/home-assistant/core/pull/145650
 [#146582]: https://github.com/home-assistant/core/pull/146582
@@ -395,53 +391,53 @@ release every Friday.
 [@tronikos]: https://github.com/tronikos
 [@tsvi]: https://github.com/tsvi
 
-### 2025.6.2 - June 23
+### 2025.6.2 - 6 月 23 日
 
-- Remove address info from Rachio calendar events ([@brg468] - [#145896])
-- Bump uiprotect to 7.12.0 ([@RaHehl] - [#146337])
-- Bump uiprotect to 7.13.0 ([@RaHehl] - [#146410])
-- Bump reolink-aio to 0.14.0 ([@starkillerOG] - [#146566])
-- Bump pypck to 0.8.7 ([@alengwenus] - [#146657])
-- Update rokuecp to 0.19.5 ([@ctalkington] - [#146788])
-- Use Shelly main device area as suggested area for sub-devices ([@bieniu] - [#146810])
-- Fix blocking open in Minecraft Server ([@elmurato] - [#146820])
-- Bump aioamazondevices to 3.1.3 ([@chemelli74] - [#146828])
-- Bump aiohttp to 3.12.13 ([@bdraco] - [#146830])
-- Bump motion blinds to 0.6.28 ([@starkillerOG] - [#146831])
-- Bump pypck to 0.8.8 ([@alengwenus] - [#146841])
-- Fix missing key for ecosmart in older Wallbox models ([@hesselonline] - [#146847])
-- Bump bthome-ble to 3.13.1 ([@Ernst79] - [#146871])
-- Bump reolink-aio to 0.14.1 ([@starkillerOG] - [#146903])
-- Add debug log for update in onedrive ([@zweckj] - [#146907])
-- Switchbot Cloud: Fix device type filtering in sensor ([@SeraphicRav] - [#146945])
-- Bump pySmartThings to 3.2.5 ([@joostlek] - [#146983])
-- Bump ical to 10.0.4 ([@allenporter] - [#147005])
-- Fix incorrect use of zip in service.async_get_all_descriptions ([@emontnemery] - [#147013])
-- Disable Z-Wave indidator CC entities by default ([@MartinHjelmare] - [#147018])
-- Fix Shelly entity names for gen1 sleeping devices ([@bieniu] - [#147019])
-- Disable Z-Wave idle notification button ([@MartinHjelmare] - [#147026])
-- Fix log in onedrive ([@zweckj] - [#147029])
-- Bump holidays lib to 0.75 ([@gjohansson-ST] - [#147043])
-- Bump aiohomeconnect to 0.18.0 ([@Diegorro98] - [#147044])
-- Bump ZHA to 0.0.60 ([@puddly] - [#147045])
-- Bump pylamarzocco to 2.0.9 ([@zweckj] - [#147046])
-- Handle missing widget in lamarzocco ([@zweckj] - [#147047])
-- Bump aioamazondevices to 3.1.4 ([@chemelli74] - [#146883])
-- Bump aioamazondevices to 3.1.12 ([@chemelli74] - [#147055])
-- Bump uiprotect to version 7.14.0 ([@RaHehl] - [#147102])
-- Improve advanced Z-Wave battery discovery ([@MartinHjelmare] - [#147127])
-- Fix Charge Cable binary sensor in Teslemetry ([@Bre77] - [#147136])
-- [ci] Bump cache key version ([@cdce8p] - [#147148])
-- Bump homematicip to 2.0.6 ([@hahn-th] - [#147151])
-- Wallbox fix too many requests by API ([@hesselonline] - [#147197])
-- Bump deebot-client to 13.4.0 ([@edenhaus] - [#147221])
-- Handle the new JSON payload from traccar clients ([@ludeeus] - [#147254])
-- Bump aioamazondevices to 3.1.14 ([@chemelli74] - [#147257])
-- Bump uiprotect to version 7.14.1 ([@RaHehl] - [#147280])
-- Bump aioesphomeapi to 32.2.4 ([@synesthesiam] - [#147100])
-- Bump aioesphomeapi to 33.0.0 ([@bdraco] - [#147296])
-- Fix reload for Shelly devices with no script support ([@chemelli74] - [#147344])
-- Add Matter protocol to Switchbot ([@joostlek] - [#147356])
+- 从 Rachio 日历事件中移除地址信息（[@brg468] - [#145896]）
+- 将 uiprotect 升级至 7.12.0（[@RaHehl] - [#146337]）
+- 将 uiprotect 升级至 7.13.0（[@RaHehl] - [#146410]）
+- 将 reolink-aio 升级至 0.14.0（[@starkillerOG] - [#146566]）
+- 将 pypck 升级至 0.8.7（[@alengwenus] - [#146657]）
+- 将 rokuecp 更新至 0.19.5（[@ctalkington] - [#146788]）
+- 使用 Shelly 主设备的区域作为子设备的建议区域（[@bieniu] - [#146810]）
+- 修复 Minecraft Server 中的阻塞式打开（[@elmurato] - [#146820]）
+- 将 aioamazondevices 升级至 3.1.3（[@chemelli74] - [#146828]）
+- 将 aiohttp 升级至 3.12.13（[@bdraco] - [#146830]）
+- 将 motion blinds 升级至 0.6.28（[@starkillerOG] - [#146831]）
+- 将 pypck 升级至 0.8.8（[@alengwenus] - [#146841]）
+- 修复旧款 Wallbox 型号中 ecosmart 缺失的键（[@hesselonline] - [#146847]）
+- 将 bthome-ble 升级至 3.13.1（[@Ernst79] - [#146871]）
+- 将 reolink-aio 升级至 0.14.1（[@starkillerOG] - [#146903]）
+- 在 onedrive 中为更新添加调试日志（[@zweckj] - [#146907]）
+- Switchbot Cloud：修复传感器中的设备类型过滤（[@SeraphicRav] - [#146945]）
+- 将 pySmartThings 升级至 3.2.5（[@joostlek] - [#146983]）
+- 将 ical 升级至 10.0.4（[@allenporter] - [#147005]）
+- 修复 service.async_get_all_descriptions 中 zip 的错误使用（[@emontnemery] - [#147013]）
+- 默认禁用 Z-Wave 指示器 CC 实体（[@MartinHjelmare] - [#147018]）
+- 修复 gen1 睡眠设备的 Shelly 实体名称（[@bieniu] - [#147019]）
+- 禁用 Z-Wave 空闲通知按钮（[@MartinHjelmare] - [#147026]）
+- 修复 onedrive 中的日志（[@zweckj] - [#147029]）
+- 将 holidays 库升级至 0.75（[@gjohansson-ST] - [#147043]）
+- 将 aiohomeconnect 升级至 0.18.0（[@Diegorro98] - [#147044]）
+- 将 ZHA 升级至 0.0.60（[@puddly] - [#147045]）
+- 将 pylamarzocco 升级至 2.0.9（[@zweckj] - [#147046]）
+- 处理 lamarzocco 中缺失的 widget（[@zweckj] - [#147047]）
+- 将 aioamazondevices 升级至 3.1.4（[@chemelli74] - [#146883]）
+- 将 aioamazondevices 升级至 3.1.12（[@chemelli74] - [#147055]）
+- 将 uiprotect 升级至 7.14.0 版本（[@RaHehl] - [#147102]）
+- 改进 Z-Wave 高级电池发现（[@MartinHjelmare] - [#147127]）
+- 修复 Teslemetry 中的充电线二进制传感器（[@Bre77] - [#147136]）
+- [ci] 升级缓存键版本（[@cdce8p] - [#147148]）
+- 将 homematicip 升级至 2.0.6（[@hahn-th] - [#147151]）
+- Wallbox 修复 API 请求过多的问题（[@hesselonline] - [#147197]）
+- 将 deebot-client 升级至 13.4.0（[@edenhaus] - [#147221]）
+- 处理来自 traccar 客户端的新 JSON 载荷（[@ludeeus] - [#147254]）
+- 将 aioamazondevices 升级至 3.1.14（[@chemelli74] - [#147257]）
+- 将 uiprotect 升级至 7.14.1 版本（[@RaHehl] - [#147280]）
+- 将 aioesphomeapi 升级至 32.2.4（[@synesthesiam] - [#147100]）
+- 将 aioesphomeapi 升级至 33.0.0（[@bdraco] - [#147296]）
+- 修复不支持脚本的 Shelly 设备的重载（[@chemelli74] - [#147344]）
+- 为 Switchbot 添加 Matter 协议（[@joostlek] - [#147356]）
 
 [#145650]: https://github.com/home-assistant/core/pull/145650
 [#145896]: https://github.com/home-assistant/core/pull/145896
@@ -546,67 +542,56 @@ release every Friday.
 [zha docs]: /integrations/zha/
 [zwave_js docs]: /integrations/zwave_js
 
-### 2025.6.3 - June 24
+### 2025.6.3 - 6 月 24 日
 
-- Update frontend to 20250531.4 ([@bramkragten] - [#147414])
+- 将前端更新至 20250531.4（[@bramkragten] - [#147414]）
 
 [#147414]: https://github.com/home-assistant/core/pull/147414
 [@bramkragten]: https://github.com/bramkragten
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解您可以前往的更多地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
+我们尽力避免对现有功能进行可能意外影响您的 Home Assistant 安装的更改。遗憾的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些更改，以便让您的过渡尽可能轻松。本次发布包含以下向后不兼容的更改：
 
 {% details "Met Office" %}
 
-Met Office [deprecated the Datapoint API](https://www.metoffice.gov.uk/services/data/datapoint/datapoint-retirement-faqs) used by this integration, causing it to stop working. To address this, it is now migrated to [DataHub API](https://www.metoffice.gov.uk/services/data/met-office-weather-datahub).
+Met Office [弃用了此集成所使用的 Datapoint API](https://www.metoffice.gov.uk/services/data/datapoint/datapoint-retirement-faqs)，导致其停止工作。为解决此问题，现已迁移至 [DataHub API](https://www.metoffice.gov.uk/services/data/met-office-weather-datahub)。
 
-To keep using this integration, you will need to provide a new API key, which can be obtained by signing up for [DataHub](https://datahub.metoffice.gov.uk/) and subscribing to [Global spot dataset](https://datahub.metoffice.gov.uk/pricing/site-specific). The free subscription provides 360 calls per day, which is enough for this integration to work.
+要继续使用此集成，您需要提供一个新的 API 密钥，可以通过注册 [DataHub](https://datahub.metoffice.gov.uk/) 并订阅 [Global spot dataset](https://datahub.metoffice.gov.uk/pricing/site-specific) 来获取。免费订阅每天提供 360 次调用，足以让此集成正常工作。
 
-Some sensors have changed due to the new data source:
+由于新的数据源，一些传感器发生了变化：
 
-- Hourly forecast provided by the weather entity now has actual hourly entries as opposed to 3-hourly in the old version
-- Instead of `visibility` and `visibility_distance` sensors showing a range and qualitative description (such as "1-4 km" and "Poor"), the integration now exposes a single `visibility` sensor with precise visibility distance in meters
-- The integration no longer exposes "daily" and "3-hourly" sensors; there is a single set of them now
-- The integration sensors no longer expose `Site ID`, `Site name` and `Sensor ID` attributes as these don't provide any additional value
+- 天气实体提供的逐小时预报现在包含实际的逐小时条目，而不是旧版本的 3 小时间隔
+- 之前显示范围和定性描述（例如"1-4 km"和"Poor"）的 `visibility` 和 `visibility_distance` 传感器，现在由一个以米为单位显示精确能见度距离的 `visibility` 传感器取代
+- 该集成不再提供"每日"和"3 小时"传感器；现在只有一组
+- 该集成的传感器不再提供 `Site ID`、`Site name` 和 `Sensor ID` 属性，因为它们没有提供任何额外价值
 
-([@avee87] - [#131425]) ([documentation](/integrations/metoffice))
+（[@avee87] - [#131425]）（[文档](/integrations/metoffice)）
 
 [@avee87]: https://github.com/avee87
 [#131425]: https://github.com/home-assistant/core/pull/131425
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following changes are the most notable for this release:
+如果您是一名自定义集成开发者，想了解您的集成可用的更改和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得注意的更改：
 
-- [Icon translations now support ranges](https://developers.home-assistant.io/blog/2025/05/22/range-based-icons/)
-- [Sensor device classes now have default display precision](https://developers.home-assistant.io/blog/2025/05/26/sensor-default-display-precision/)
+- [图标翻译现在支持范围](https://developers.home-assistant.io/blog/2025/05/22/range-based-icons/)
+- [传感器设备类别现在具有默认显示精度](https://developers.home-assistant.io/blog/2025/05/26/sensor-default-display-precision/)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有更改
 
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2025.6](/changelogs/core-2025.6)
+当然，本次发布还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2025.6 完整更新日志](/changelogs/core-2025.6)

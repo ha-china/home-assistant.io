@@ -6,9 +6,9 @@
   {% if func %}{% assign has_related = true %}{% endif %}
 {% endfor %}
 {% if has_related %}
-## Related template functions
+## 相关模板函数
 
-These functions work well alongside this one:
+这些函数与此函数搭配使用效果良好：
 
 {% for func_name in page.related_functions %}
   {% assign func = all_functions | where: "function_name", func_name | first %}

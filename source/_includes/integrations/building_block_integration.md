@@ -3,13 +3,12 @@
 
 {% note %}
 
-**Building block integration**
+**构建块集成**
 
-This {{ name | downcase }} is a building block integration that cannot be added to your Home Assistant directly but is used and provided by other integrations.
+此 {{ name | downcase }} 是一个构建块集成，无法直接添加到您的 Home Assistant 中，而是由其他集成使用和提供。
 
-A building block integration differs from the typical integration that connects to a device or service. Instead, other integrations that do integrate a device or service into Home Assistant use this {{ name | downcase }} building block to provide entities, services, and other functionality that you can use in your automations or dashboards.
+构建块集成与连接设备或服务的典型集成不同。相反，其他将设备或服务集成到 Home Assistant 中的集成会使用此 {{ name | downcase }} 构建块来提供实体、服务以及其他功能，供您在自动化或仪表盘中使用。
 
-If one of your integrations features this building block, this page documents the functionality the {{ name | downcase }} building block offers.
+如果您的某个集成具有此构建块，本页面将记录 {{ name | downcase }} 构建块所提供的功能。
 
 {% endnote %}
-

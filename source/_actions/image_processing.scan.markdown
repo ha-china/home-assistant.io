@@ -4,26 +4,25 @@ action: image_processing.scan
 domain: image_processing
 description: "Processes an image from a camera right away."
 ---
+使用此动作可以让图像处理 {% term entity %} 立即处理其摄像头传来的当前图像，而无需等待下一次计划运行。
 
-Use this action to make an image processing {% term entity %} process the current image from its camera right away, instead of waiting for its next scheduled run.
-
-This is the usual way to keep image processing efficient. Set a long scan interval so the entity almost never processes on its own, and run this action at the moments that matter, such as when a motion sensor goes off.
+这是让图像处理保持高效的常用方法。将扫描间隔设置得长一些，使实体几乎不会自行处理，并在重要的时刻运行此动作，例如运动传感器触发时。
 
 {% include actions/ui_header.md %}
 
-To process an image from an automation or a script:
+要通过自动化或脚本处理图像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the image processing entity you want to run.
-6. From the actions shown for that target, select **Scan**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在**当……时**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**那么执行**部分，选择**添加动作**。
+5. 选择您要控制的内容。在**按目标**下（参见[目标](#targets)），选择您要运行的图像处理实体。
+6. 从该目标显示的动作中，选择**扫描**。
+7. 选择**保存**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `image_processing.scan`. A basic example looks like this:
+在 YAML 中，此动作称为 `image_processing.scan`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -32,28 +31,28 @@ action: |
     entity_id: image_processing.door
 {% endexample %}
 
-This processes the current image from the camera behind `image_processing.door`.
+这会处理 `image_processing.door` 背后摄像头传来的当前图像。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 实用信息
 
-- Processing sometimes takes a long time. The result shows up in the state and attributes of the entity after it's done, and any events the platform sends, such as `image_processing.detect_face`, follow afterward.
-- Image processing entities process on a schedule set by their `scan_interval`, which is 10 seconds by default. Set a long interval and use this action instead if you only need results at specific moments.
-- Only camera entities can be used as the image source. See [Image processing](/integrations/image_processing/) for what these entities report.
+- 处理有时需要较长时间。处理完成后，结果会显示在实体的状态和属性中，而平台发送的任何事件（例如 `image_processing.detect_face`）也会随后发出。
+- 图像处理实体会按照由其 `scan_interval` 设定的时间表进行处理，默认为 10 秒。如果您只需要在特定时刻获得结果，请设置较长的间隔，并改用此动作。
+- 只有摄像头实体可以用作图像来源。有关这些实体报告的内容，请参见[图像处理](/integrations/image_processing/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: scan for faces when motion is detected
+### 自动化：检测到运动时扫描人脸
 
-Process the camera image at the door only when the motion sensor picks something up.
+仅当运动传感器检测到动静时，才处理门口的摄像头图像。
 
-- **Trigger**: Motion detected
-  - **Target**: Door motion sensor
-- **Action**: Scan
-  - **Target**: Door
+- **触发器**：检测到运动
+  - **目标**：门口运动传感器
+- **动作**：扫描
+  - **目标**：门口
 
 {% details "Show example YAML" %}
 

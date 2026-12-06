@@ -12,252 +12,173 @@ categories:
   - Core
 og_image: /images/blog/2023-08/social.png
 ---
-
 <a href='/integrations/#version/2023.8'><img src='/images/blog/2023-08/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.8! 🎉
+Home Assistant Core 2023.8！🎉
 
-Another month, another fine release of Home Assistant! This release is a bit more
-conservative after two absolutely packed releases in [June](/blog/2023/06/30/release-20236/)
-and [July](/blog/2023/06/07/release-20236/). Many of us are enjoying summer holidays 🏖️.
+又是一个月，又是一个精彩的 Home Assistant 版本！在[六月](/blog/2023/06/30/release-20236/)和[七月](/blog/2023/06/07/release-20236/)两个内容极其丰富的版本之后，这个版本稍微保守了一些。我们中的许多人正在享受暑假 🏖️。
 
-Pretty much all features in this release are absolutely amazing, and it is hard
-to pick a favorite. Great translation improvements that help with the user
-experience, a new entity to capture events from things like remotes, and the
-new Assist features are, again, mind-blowing!
+这个版本中的几乎所有功能都绝对令人惊叹，很难选出最喜欢的一个。帮助提升用户体验的重大翻译改进、一个用于捕获遥控器等设备事件的新实体，以及全新的 Assist 功能，再次令人叹为观止！
 
-Talking about Assist, have you seen the blog on [Year of the Voice - Chapter 3](/blog/2023/07/20/year-of-the-voice-chapter-3/)?
-Or, check [the live stream recording on YouTube](https://www.youtube.com/watch?v=sXzItFksYFA),
-where the new features have been demonstrated.
+说到 Assist，你看过[语音之年 - 第三章](/blog/2023/07/20/year-of-the-voice-chapter-3/)的博客吗？或者，看看[YouTube 上的直播回放](https://www.youtube.com/watch?v=sXzItFksYFA)，其中演示了这些新功能。
 
-Some new integrations have been added too. Most notably [Opower](/integrations/opower)!
-This integration can pull in energy usage data from many utility companies in
-the United States. For example, it supports [PG&E](/integrations/pge),
-[ComEd](/integrations/comed), [BGE](/integrations/bge), and many more! ⚡️
-Very good news for all our American friends!
+这个版本还添加了一些新的集成。最引人注目的是 [Opower](/integrations/opower)！这个集成可以从美国的许多公用事业公司获取能源使用数据。例如，它支持 [PG&E](/integrations/pge)、[ComEd](/integrations/comed)、[BGE](/integrations/bge) 等等！⚡️
+这对我们所有的美国朋友来说都是非常好的消息！
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
 <!--more-->
 
-- [Translated services](#translated-services)
-- [Introducing the event entity](#introducing-the-event-entity)
-- [Improving the first experience with Home Assistant](#improving-the-first-experience-with-home-assistant)
-- [Add items to your shopping list using Assist](#add-items-to-your-shopping-list-using-assist)
-- [Generate an image with OpenAI's DALL-E](#generate-an-image-with-openais-dall-e)
-- [Wildcard support for sentence triggers](#wildcard-support-for-sentence-triggers)
-- [Condition selector](#condition-selector)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2023.8.1 - August 4](#release-202381---august-4)
-- [Release 2023.8.2 - August 11](#release-202382---august-11)
-- [Release 2023.8.3 - August 18](#release-202383---august-18)
-- [Release 2023.8.4 - August 24](#release-202384---august-24)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [翻译后的服务](#translated-services)
+- [介绍事件实体](#introducing-the-event-entity)
+- [改善 Home Assistant 的初次体验](#improving-the-first-experience-with-home-assistant)
+- [使用 Assist 将物品添加到你的购物清单](#add-items-to-your-shopping-list-using-assist)
+- [使用 OpenAI 的 DALL-E 生成图像](#generate-an-image-with-openais-dall-e)
+- [句子触发器的通配符支持](#wildcard-support-for-sentence-triggers)
+- [条件选择器](#condition-selector)
+- [其他值得注意的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以通过 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2023.8.1 版本 - 8月4日](#release-202381---august-4)
+- [2023.8.2 版本 - 8月11日](#release-202382---august-11)
+- [2023.8.3 版本 - 8月18日](#release-202383---august-18)
+- [2023.8.4 版本 - 8月24日](#release-202384---august-24)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=4EpUgLW03Pg)
-2 August 2023, at 12:00 PDT / 21:00 CEST!
+别忘了[加入我们于 2023 年 8 月 2 日太平洋时间 12:00 / 欧洲中部夏令时间 21:00 在 YouTube 上举行的发布派对直播](https://www.youtube.com/watch?v=4EpUgLW03Pg)！
 
 <lite-youtube videoid="4EpUgLW03Pg" videotitle="Home Assistant 2023.8 Release Party"></lite-youtube>
 
-## Translated services
+## 翻译后的服务
 
-All services in Home Assistant are now translatable! 🌎
+Home Assistant 中的所有服务现在都可以翻译了！🌎
 
-Services are the actions you can call, like turning on a light. This was one of
-the bigger parts of Home Assistant that still was only available in English.
-Odd, as the Home Assistant interface can be used in 60+ languages!
+服务是你可以调用的动作，比如打开一盏灯。这是 Home Assistant 中仍然只有英文的较大组成部分之一。这很奇怪，因为 Home Assistant 界面已经支持 60 多种语言！
 
-In this release, translations for these services have been added to drastically
-improve the experience when English is not your primary language. For example,
-when you use the Dutch language (as used in the screenshot below), the service
-to turn on a light is now also translated into Dutch.
+在这个版本中，这些服务的翻译已被添加，以大幅改善英语不是你主要语言时的体验。例如，当你使用荷兰语（如下方截图所示）时，打开灯的服务现在也会被翻译成荷兰语。
 
 <img class="no-shadow" src='/images/blog/2023-08/translated-services.png' alt='Screenshot showing the Home Assistant interface in the Dutch language, showcasing the translations for service calls.'>
 
-A big step forward! Implementing this change has resulted in a substantial
-increase in the number of translations. They have doubled! 😅
+向前迈出了一大步！实现这一变更导致翻译数量大幅增加。它们翻倍了！😅
 
-Because of that, translating all services might take some time; however…
-You can help! You don’t have to be a developer to help with this; you can do this
-from the comfort of your browser. Check out our documentation on
-[how to contribute translations](https://developers.home-assistant.io/docs/translations).
+因此，翻译所有服务可能需要一些时间；不过……你可以帮忙！你不必是开发者也能提供帮助；你可以在浏览器中轻松完成。请查看我们关于[如何贡献翻译](https://developers.home-assistant.io/docs/translations)的文档。
 
-## Introducing the event entity
+## 介绍事件实体
 
-Events are signals that are emitted when something happens, for example, when
-someone presses a physical button like a doorbell or when a button on a remote
-control is pressed.
+事件是当某事发生时发出的信号，例如，当有人按下门铃等物理按钮，或者按下遥控器上的按钮时。
 
-If you have ever tried to work with events in Home Assistant, you probably
-noticed that it was not the easiest thing to do. You need to know the event name,
-and then you need to know the data that is being sent with it. Before you know it,
-you'll start fiddling with the developer tools to figure out what is going on.
+如果你曾经尝试在 Home Assistant 中处理事件，你可能注意到这并不是一件容易的事。你需要知道事件名称，然后还需要知道随事件发送的数据。不知不觉中，你就会开始摆弄开发者工具来弄清楚发生了什么。
 
-To make this all easier, we are introducing a new entity type in this release:
-[The event entity](/integrations/event).
+为了让这一切变得更容易，我们在本版本中引入了一种新的实体类型：[事件实体](/integrations/event)。
 
-The event entity can capture these events in the physical world and makes them
-available in Home Assistant as an entity. Take for example, this Hue remote:
+事件实体可以捕获物理世界中的这些事件，并使它们作为实体在 Home Assistant 中可用。以这个 Hue 遥控器为例：
 
 <img class="no-shadow" src='/images/blog/2023-08/events-hue-dimmer-switch.png' alt='Screenshot showing the new event entities provided by a Philips Hue remote.'>
 
-The beauty of the event entity is that they can be used like any other entity
-in Home Assistant: They will show up in the UI, can be used directly in the
-automations editor, and provide historical information in the logbook.
+事件实体的美妙之处在于，它们可以像 Home Assistant 中的任何其他实体一样使用：它们会显示在 UI 中，可以直接在自动化编辑器中使用，并在日志簿中提供历史信息。
 
-Besides [Matter](/integrations/matter), the event entity is also supported by
-[HomeKit Devices](/integrations/homekit_controller), [MQTT](/integrations/mqtt),
-and [Philips Hue](/integrations/hue). We expect to see more integrations
-supporting this new entity type soon.
+除了 [Matter](/integrations/matter) 之外，[HomeKit 设备](/integrations/homekit_controller)、[MQTT](/integrations/mqtt)和 [Philips Hue](/integrations/hue) 也支持事件实体。我们预计很快会有更多集成支持这种新实体类型。
 
-## Improving the first experience with Home Assistant
+## 改善 Home Assistant 的初次体验
 
-Onboarding is a user's first experience with Home Assistant. The onboarding
-screens are the first you see, and steps you take when you access Home Assistant
-for the first time, setting up things like your account and language preferences.
-The goal is to ensure this process is seamless, which is why we've made
-improvements to the onboarding experience.
+入门引导是用户对 Home Assistant 的初次体验。入门引导界面是你第一次访问 Home Assistant 时看到的第一步，也是你设置账户和语言偏好等事项时采取的步骤。我们的目标是确保这个过程无缝流畅，这就是我们改进入门引导体验的原因。
 
-To achieve this, we have implemented a search field on the map during
-onboarding. Instead of endlessly dragging the pin on the map around,
-you can now easily search for your location.
+为此，我们在入门引导的地图上实现了搜索框。现在你可以轻松搜索你的位置，而不必无休止地在地图上拖动图钉。
 
 <img class="no-shadow" src='/images/blog/2023-08/onboarding-openstreetmap.png' alt='Screenshot showing you can now enter your address to quickly find your location on the map.'>
 
-This is powered by [OpenStreetMap](https://www.openstreetmap.org/) ❤️
+这由 [OpenStreetMap](https://www.openstreetmap.org/) 提供支持 ❤️
 
-## Add items to your shopping list using Assist
+## 使用 Assist 将物品添加到你的购物清单
 
-What if you could ask [Assist] to add items to your
-Home Assistant [shopping list](/integrations/shopping_list)? Well, now you can!
+如果你可以让 [Assist] 将物品添加到你的 Home Assistant [购物清单](/integrations/shopping_list)中，会怎么样？嗯，现在可以了！
 
-> Add milk to my shopping list!
+> 把牛奶加到我的购物清单里！
 
 <img class="no-shadow" src='/images/blog/2023-08/assist-shopping-list.png' alt='Screenshot showing asking assist to add milk to the shopping list.'>
 
-In case you are wondering, the shopping list integration adds a handy page to
-your Home Assistant interface to which everyone in your household can add items.
-It is a great way to keep track of what you need to buy, and now you can
-add items to it with your voice using Assist!
+如果你想知道的话，购物清单集成会在你的 Home Assistant 界面中添加一个方便的页面，你家里的每个人都可以向其中添加物品。这是跟踪需要购买物品的好方法，现在你还可以使用 Assist 通过语音向其中添加物品！
 
 <img class="no-shadow" src='/images/blog/2023-08/shopping-list.png' alt='Screenshot showing the shopping list integration in Home Assistant.'>
 
-To be able to use this feature, you need to have the shopping list integration
-set up, which is as easy as clicking the My Home Assistant button below:
+要使用此功能，你需要设置购物清单集成，这只需点击下方的 My Home Assistant 按钮即可：
 
 {% my config_flow_start badge domain="shopping_list" %}
 
-## Generate an image with OpenAI's DALL-E
+## 使用 OpenAI 的 DALL-E 生成图像
 
-In the last release, we added [the ability for services to respond with data](/blog/2023/07/05/release-20237/#services-can-now-respond),
-and now we added a service that allows you to generate an image using
-[OpenAI's DALL-E](https://openai.com/dall-e-2).
+在上一个版本中，我们添加了[服务响应数据的能力](/blog/2023/07/05/release-20237/#services-can-now-respond)，现在我们添加了一个服务，允许你使用 [OpenAI 的 DALL-E](https://openai.com/dall-e-2) 生成图像。
 
-All you need is to set up the [OpenAI conversation agent](/integrations/openai_conversation)
-integration on your instance, and you will get a new service:
-{% my developer_call_service service="openai_conversation.generate_image" %}.
+你只需要在你的实例上设置 [OpenAI 对话代理](/integrations/openai_conversation)集成，你就会得到一个新服务：{% my developer_call_service service="openai_conversation.generate_image" %}。
 
-Call this service describing the image you'd like the AI to generate, and
-it will respond with an image URL you can use in your automations.
+调用这个服务并描述你希望 AI 生成的图像，它将返回一个图像 URL，你可以在自动化中使用它。
 
 <img class="no-shadow" src='/images/blog/2023-08/openai-generate-image.png' alt='Screenshot showing the new generate image service with DALL-E from OpenAI, asking to generate an image of an astronaut riding a unicorn.'>
 
-You could, for example, use this to generate an image of a city that matches
-the weather conditions outside of your home, let the AI generate an image
-about the latest news headline to show on your dashboard, or maybe generate
-a fun image of someone putting out garbage on garbage day.
+例如，你可以用它生成一张与你家外天气状况相匹配的城市图像，让 AI 生成一张关于最新新闻头条的图像显示在你的仪表盘上，或者生成一张有人在垃圾日倒垃圾的有趣图像。
 
 {% my developer_call_service badge service="openai_conversation.generate_image" %}
 
-You could even combine it with the wildcard support for sentence triggers so you
-could ask Home Assistant to generate an image using your voice...
+你甚至可以将它与句子触发器的通配符支持结合起来，这样你就可以用语音让 Home Assistant 生成图像……
 
-## Wildcard support for sentence triggers
+## 句子触发器的通配符支持
 
-[Sentence triggers](/docs/automation/trigger/#sentence-wildcards) now support
-wildcards! This means you can now partially match a sentence, and use the
-matched part in your actions. This is what powers the above
-[shopping list feature](#add-items-to-your-shopping-list-using-assist)
-too, and it can be used for many other things as well.
+[句子触发器](/docs/automation/trigger/#sentence-wildcards)现在支持通配符！这意味着你现在可以部分匹配一个句子，并在动作中使用匹配的部分。这也是上述[购物清单功能](#add-items-to-your-shopping-list-using-assist)的实现方式，它还可以用于许多其他用途。
 
-You could, for example, create a sentence trigger that matches when you say:
+例如，你可以创建一个句子触发器，当你说话时匹配：
 
-> Play the white album by the Beatles
+> 播放披头士的白色专辑
 
-Using the wildcard support, you can get the album and artist name from the spoken
-sentence and use those in your actions. To trigger on the above example sentence,
-you would use the following command in your sentence trigger:
+使用通配符支持，你可以从口述的句子中获取专辑和艺术家名称，并在动作中使用它们。要触发上面的示例句子，你可以在句子触发器中使用以下命令：
 
 <img class="no-shadow" src='/images/blog/2023-08/sentence-trigger-wildcard-music.png' alt='Screenshot showing an automation that uses a sentence trigger that has wildcards in it.'>
 
-This will make the `album` and `artist` available as trigger variables that you
-can use in your actions; for example, to start playing the music requested.
+这将使 `album` 和 `artist` 作为触发器变量可用，你可以在动作中使用它们；例如，开始播放所请求的音乐。
 
-These wildcards are interesting and open up a lot of possibilities!
-[Read more about sentence triggers in our documentation](/docs/automation/trigger/#sentence-trigger).
+这些通配符非常有趣，开启了很多可能性！[在我们的文档中阅读更多关于句子触发器的内容](/docs/automation/trigger/#sentence-trigger)。
 
-[JLo] realized he could use these wildcards, combined with the new
-[generate image service](#generate-an-image-with-openais-dall-e), to let
-Home Assistant generate an image and show it on his Chrome Cast-enabled device
-just by using his voice! 😎 You could ask it:
+[JLo] 意识到，他可以使用这些通配符，结合新的[生成图像服务](#generate-an-image-with-openais-dall-e)，让 Home Assistant 生成图像并仅通过语音将其显示在他的支持 Chrome Cast 的设备上！😎 你可以问它：
 
-> Show me a picture of an astronaut riding a unicorn!
+> 给我看一张宇航员骑独角兽的图片！
 
-He put this together in an automation blueprint, which you can use to do the
-same thing in your own Home Assistant instance:
+他将这些组合成一个自动化蓝图，你可以在自己的 Home Assistant 实例中使用它来做同样的事情：
 
 <img class="no-shadow" src='/images/blog/2023-08/assist-wildcard-dall-e-blueprint.png' alt='Screenshot showing how the blueprint by JLo looks like in Home Assistant.'>
 
-Provide the sentence you like to trigger on and the media player you want to
-show the image at, and you're good to go! You can import his blueprint using
-the My Home Assistant button below:
+提供你想要触发的句子以及你想要显示图像的媒体播放器，一切就绪！你可以使用下方的 My Home Assistant 按钮导入他的蓝图：
 
 {% my blueprint_import badge blueprint_url="https://www.home-assistant.io/blueprints/blog/2023-08/cast_dall_e.yaml" %}
 
 [JLo]: https://github.com/jlpouffier
 
-## Condition selector
+## 条件选择器
 
-A new selector is available for use in, for example, blueprints:
-[The condition selector](/docs/blueprint/selectors/#condition-selector).
+一个新的选择器可供使用，例如在蓝图中：[条件选择器](/docs/blueprint/selectors/#condition-selector)。
 
-This selector takes and shows the condition part of the automation editor,
-and allows blueprint creators to use a user-provided condition in their
-blueprinted automations and scripts.
+这个选择器获取并显示自动化编辑器中的条件部分，允许蓝图创建者在他们的蓝图自动化和脚本中使用用户提供的条件。
 
 <p class='img'>
 <img src='/images/blog/2023-08/condition-selector.png'></a>
-This blueprint allows one to set a custom condition using the new condition selector.
+这个蓝图允许使用新的条件选择器设置自定义条件。
 </p>
 
-## Other noteworthy changes
+## 其他值得注意的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有更多改进；以下是本版本中其他一些值得注意的变更：
 
-- Tons of performance upgrades again this month (thanks [@bdraco]), these
-  include a much faster ingress experience when visiting add-on web interfaces. 🚀
-- [@emontnemery] added filters to many of the services Home Assistant provides,
-  meaning only options relevant to the entity you are calling the service on
-  will be shown in the UI. Nice!
-- CO2Signal changed its name to [Electricity Maps]. The integration
-  has been renamed to match that. Thanks, [@madsnedergaard]!
-- [@Lash-L] keeps extending the [Roborock] integration, adding many new entities
-  in this release. This includes an error sensor, volume controls,
-  and DnD setting times. Awesome!
-- [EZVIZ] received a big update, adding support for alarm control panels, buttons,
-  and select entities. Thanks [@RenierM26]!
-- [@farmio] added support for adding [date] and [date/time] entities to [KNX]! Great!
-- The [Xiaomi BLE] now supports the MiScale (V1 and V2). Thanks, [@Ernst79]!
-- [UniFi Network] now has controls to turn an UniFi WLAN on and off and added
-  image entities for QR codes for WLAN access. Thanks, [@Kane610]!
+- 这个月又有大量的性能升级（感谢 [@bdraco]），其中包括访问附加组件网页界面时更快的 ingress 体验。🚀
+- [@emontnemery] 为 Home Assistant 提供的许多服务添加了过滤器，这意味着 UI 中只会显示与你调用服务的实体相关的选项。不错！
+- CO2Signal 更名为 [Electricity Maps]。该集成已相应重命名。感谢 [@madsnedergaard]！
+- [@Lash-L] 不断扩展 [Roborock] 集成，在本版本中添加了许多新实体。这包括错误传感器、音量控制和勿扰模式设置时间。太棒了！
+- [EZVIZ] 迎来了重大更新，添加了对警报控制面板、按钮和选择实体的支持。感谢 [@RenierM26]！
+- [@farmio] 为 [KNX] 添加了对[日期]和[日期/时间]实体的支持！很好！
+- [Xiaomi BLE] 现在支持 MiScale（V1 和 V2）。感谢 [@Ernst79]！
+- [UniFi Network] 现在具有打开和关闭 UniFi WLAN 的控制功能，并添加了用于 WLAN 访问二维码的图像实体。感谢 [@Kane610]！
 
 [@bdraco]: https://github.com/bdraco
 [@emontnemery]: https://github.com/emontnemery
@@ -277,37 +198,35 @@ noteworthy changes this release:
 [Roborock]: /integrations/roborock
 [Assist]: /voice_control/
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[Electric Kiwi]**, added by [@mikey0000]<br />
-  Integrate with the independent power and broadband company [Electric Kiwi](https://www.electrickiwi.co.nz/) from New Zealand.
-- **[Event]**, added by [@frenck]<br />
-  A new event entity that other integrations can provide to show detected events in the physical world.
-- **[Duotecno]**, added by [@Cereal2nd]<br />
-  Integrate with the [Duotecno](https://www.duotecno.be/) nodes.
-- **[Gardena Bluetooth]**, added by [@elupus]<br />
-  Integrate your [Gardena Smart](https://www.gardena.com/int/products/smart/) devices using Bluetooth.
-- **[Opower]**, added by [@tronikos]<br />
-  Read out energy information from utilities that use [Opower](https://www.oracle.com/industries/utilities/opower-energy-efficiency/).
-  See the virtual integrations below for which utility providers those are.
-- **[PEGELONLINE]**, added by [@mib1185]<br />
-  Provides water level sensors from the [German Federal Waterways and Shipping Administration](https://www.pegelonline.wsv.de/).
+- **[Electric Kiwi]**，由 [@mikey0000] 添加<br />
+  与新西兰的独立电力和宽带公司 [Electric Kiwi](https://www.electrickiwi.co.nz/) 集成。
+- **[Event]**，由 [@frenck] 添加<br />
+  一个新的事件实体，其他集成可以提供它以显示物理世界中检测到的事件。
+- **[Duotecno]**，由 [@Cereal2nd] 添加<br />
+  与 [Duotecno](https://www.duotecno.be/) 节点集成。
+- **[Gardena Bluetooth]**，由 [@elupus] 添加<br />
+  使用蓝牙集成你的 [Gardena Smart](https://www.gardena.com/int/products/smart/) 设备。
+- **[Opower]**，由 [@tronikos] 添加<br />
+  从使用 [Opower](https://www.oracle.com/industries/utilities/opower-energy-efficiency/) 的公用事业公司读取能源信息。
+  请参阅下方的虚拟集成，了解这些公用事业提供商有哪些。
+- **[PEGELONLINE]**，由 [@mib1185] 添加<br />
+  提供[德国联邦水道与航运管理局](https://www.pegelonline.wsv.de/)的水位传感器。
 
-This release also has a new virtual integration. Virtual integrations
-are stubs that are handled by other (existing) integrations to help with
-findability. These are new:
+本版本还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，以帮助提高可发现性。以下是新增内容：
 
-- **[Atlantic City Electric]** provided by [Opower]
-- **[Baltimore Gas and Electric (BGE)]** provided by [Opower]
-- **[Commonwealth Edison (ComEd)]** provided by [Opower]
-- **[Delmarva Power]** provided by [Opower]
-- **[Evergy]** provided by [Opower]
-- **[Pacific Gas & Electric (PG&E)]** provided by [Opower]
-- **[PECO Energy Company (PECO)]** provided by [Opower]
-- **[Potomac Electric Power Company (Pepco)]** provided by [Opower]
-- **[Puget Sound Energy (PSE)]** provided by [Opower]
+- **[Atlantic City Electric]**，由 [Opower] 提供
+- **[Baltimore Gas and Electric (BGE)]**，由 [Opower] 提供
+- **[Commonwealth Edison (ComEd)]**，由 [Opower] 提供
+- **[Delmarva Power]**，由 [Opower] 提供
+- **[Evergy]**，由 [Opower] 提供
+- **[Pacific Gas & Electric (PG&E)]**，由 [Opower] 提供
+- **[PECO Energy Company (PECO)]**，由 [Opower] 提供
+- **[Potomac Electric Power Company (Pepco)]**，由 [Opower] 提供
+- **[Puget Sound Energy (PSE)]**，由 [Opower] 提供
 
 [@Cereal2nd]: https://github.com/Cereal2nd
 [@elupus]: https://github.com/elupus
@@ -331,18 +250,18 @@ findability. These are new:
 [Potomac Electric Power Company (Pepco)]: /integrations/pepco
 [Puget Sound Energy (PSE)]: /integrations/pse
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[OpenSky]**, done by [@joostlek]
-- **[Zodiac]**, done by [@joostlek]
+- **[OpenSky]**，由 [@joostlek] 完成
+- **[Zodiac]**，由 [@joostlek] 完成
 
 [@joostlek]: https://github.com/joostlek
 [OpenSky]: /integrations/opensky
 [Zodiac]: /integrations/zodiac
 
-## Release 2023.8.1 - August 4
+## 2023.8.1 版本 - 8月4日
 
 - Raise PlatformNotReady on initial OwnTone connection failure ([@uvjustin] - [#97257])
 - Add overkiz battery sensor level medium ([@matthieume] - [#97472])
@@ -464,51 +383,50 @@ The following integrations are now available via the Home Assistant UI:
 [zeroconf docs]: /integrations/zeroconf/
 [zha docs]: /integrations/zha/
 
-## Release 2023.8.2 - August 11
-
-- Handle Alert exception on notification failure ([@karwosts] - [#93632])
-- Add yeelight class to fix superclass issue ([@joostlek] - [#97649])
-- Fix metoffice visibility range sensor device class ([@MrHarcombe] - [#97763])
-- Don't assume that `battery_level` value is always present in Tractive `hw_info` ([@bieniu] - [#97766])
-- Improve counting of UniFi WLAN Clients sensor ([@Kane610] - [#97785])
-- Integration tado bump ([@erwindouna] - [#97791])
-- Ensure webhooks take HA cloud into account ([@frenck] - [#97801])
-- Bump aiohomekit to 2.6.13 ([@bdraco] - [#97820])
-- Fix Samsung syncthru device info ([@joostlek] - [#97843])
-- Fallback to get_hosts_info on older Fritz!OS in AVM Fritz!Tools ([@mib1185] - [#97844])
-- Fix Command Line template error when data is None ([@gjohansson-ST] - [#97845])
-- Bump Omada API version to fix #96193 ([@MarkGodwin] - [#97848])
-- Bump pysensibo to 1.0.33 ([@gjohansson-ST] - [#97853])
-- Add missing translation key to Gardena Bluetooth ([@joostlek] - [#97855])
-- Bump bimmer_connected to 0.13.9, fix notify ([@rikroe] - [#97860])
-- Do not fire homekit_controller events from IP polling ([@bdraco] - [#97869])
-- Avoid polling event characteristic in homekit_controller ([@bdraco] - [#97877])
-- Fix handling HomeKit events when the char is in error state ([@bdraco] - [#97884])
-- Bump python-roborock to 0.32.2 ([@Lash-L] - [#97907])
-- modbus: Adjust read count by slave_count ([@janiversen] - [#97908])
-- Bump pyatv to 0.13.4 ([@bdraco] - [#97932])
-- Bump yeelight to v0.7.13 ([@alexyao2015] - [#97933])
-- Android TV Remote: Fix missing key and cert when adding a device via IP address ([@tronikos] - [#97953])
-- Fix tomorrowio integration for new users ([@lymanepp] - [#97973])
-- Bump ZHA dependency bellows to 0.35.9 ([@puddly] - [#97976])
-- Bump `pyairvisual` to 2023.08.1 ([@bachya] - [#97999])
-- Bump aiohomekit to 2.6.15 ([@bdraco] - [#98005])
-- Add translation keys to Tuya cover ([@joostlek] - [#98040])
-- Remove trailing . from melcloud service descriptions ([@reedy] - [#98053])
-- Bump AIOAladdinConnect to 0.1.57 ([@mkmer] - [#98056])
-- Bump pynina to 0.3.2 ([@DeerMaximum] - [#98070])
-- Bump opower to 0.0.24 ([@tronikos] - [#98091])
-- Improve UniFi control PoE mode ([@Kane610] - [#98119])
-- Add missing translation key in Tuya ([@joostlek] - [#98122])
-- Correct unit of rain pause ([@elupus] - [#98131])
-- Make gardena closing sensor unavailable when closed ([@elupus] - [#98133])
-- Bump opower to 0.0.26 ([@tronikos] - [#98141])
-- Opower: Add gas sensors for utilities that report CCF ([@tronikos] - [#98142])
-- Get Opower accounts from the customer endpoint ([@tronikos] - [#98144])
-- Update aioairzone to v0.6.5 ([@Noltari] - [#98163])
-- Use explicit device name in Broadlink ([@joostlek] - [#98229])
-- Bump pynws 1.5.1; fix regression for precipitation probability ([@MatthewFlamm] - [#98237])
-- Bump pymazda to 0.3.11 ([@bdr99] - [#98084])
+## 2023.8.2 版本 - 8月11日
+- 处理通知失败时的 Alert 异常（[@karwosts] - [#93632]）
+- 添加 yeelight 类以修复父类问题（[@joostlek] - [#97649]）
+- 修复 metoffice 能见度范围传感器的设备类（[@MrHarcombe] - [#97763]）
+- 不再假设 Tractive 的 `hw_info` 中 `battery_level` 值总是存在（[@bieniu] - [#97766]）
+- 改进 UniFi WLAN 客户端传感器的计数（[@Kane610] - [#97785]）
+- tado 集成版本升级（[@erwindouna] - [#97791]）
+- 确保 webhook 考虑 HA Cloud（[@frenck] - [#97801]）
+- aiohomekit 升级至 2.6.13（[@bdraco] - [#97820]）
+- 修复 Samsung syncthru 设备信息（[@joostlek] - [#97843]）
+- AVM Fritz!Tools 中在旧版 Fritz!OS 上回退到 get_hosts_info（[@mib1185] - [#97844]）
+- 修复数据为 None 时 Command Line 模板错误（[@gjohansson-ST] - [#97845]）
+- 升级 Omada API 版本以修复 #96193（[@MarkGodwin] - [#97848]）
+- pysensibo 升级至 1.0.33（[@gjohansson-ST] - [#97853]）
+- 为 Gardena Bluetooth 添加缺失的翻译键（[@joostlek] - [#97855]）
+- bimmer_connected 升级至 0.13.9，修复 notify（[@rikroe] - [#97860]）
+- 不再从 IP 轮询触发 homekit_controller 事件（[@bdraco] - [#97869]）
+- 避免 homekit_controller 轮询事件特征（[@bdraco] - [#97877]）
+- 修复特征处于错误状态时 HomeKit 事件的处理（[@bdraco] - [#97884]）
+- python-roborock 升级至 0.32.2（[@Lash-L] - [#97907]）
+- modbus：根据 slave_count 调整读取数量（[@janiversen] - [#97908]）
+- pyatv 升级至 0.13.4（[@bdraco] - [#97932]）
+- yeelight 升级至 v0.7.13（[@alexyao2015] - [#97933]）
+- Android TV Remote：修复通过 IP 地址添加设备时缺少密钥和证书的问题（[@tronikos] - [#97953]）
+- 修复新用户的 tomorrowio 集成（[@lymanepp] - [#97973]）
+- ZHA 依赖 bellows 升级至 0.35.9（[@puddly] - [#97976]）
+- `pyairvisual` 升级至 2023.08.1（[@bachya] - [#97999]）
+- aiohomekit 升级至 2.6.15（[@bdraco] - [#98005]）
+- 为 Tuya 窗帘添加翻译键（[@joostlek] - [#98040]）
+- 移除 melcloud 服务描述末尾的 .（[@reedy] - [#98053]）
+- AIOAladdinConnect 升级至 0.1.57（[@mkmer] - [#98056]）
+- pynina 升级至 0.3.2（[@DeerMaximum] - [#98070]）
+- opower 升级至 0.0.24（[@tronikos] - [#98091]）
+- 改进 UniFi 的 PoE 模式控制（[@Kane610] - [#98119]）
+- 在 Tuya 中添加缺失的翻译键（[@joostlek] - [#98122]）
+- 更正降雨暂停的单位（[@elupus] - [#98131]）
+- 让 gardena 关闭传感器在关闭时变为不可用（[@elupus] - [#98133]）
+- opower 升级至 0.0.26（[@tronikos] - [#98141]）
+- Opower：为报告 CCF 的公用事业公司添加燃气传感器（[@tronikos] - [#98142]）
+- 从 customer 端点获取 Opower 账户（[@tronikos] - [#98144]）
+- aioairzone 更新至 v0.6.5（[@Noltari] - [#98163]）
+- 在 Broadlink 中使用显式设备名称（[@joostlek] - [#98229]）
+- pynws 升级至 1.5.1；修复降水概率的回归问题（[@MatthewFlamm] - [#98237]）
+- pymazda 升级至 0.3.11（[@bdr99] - [#98084]）
 
 [#93632]: https://github.com/home-assistant/core/pull/93632
 [#97609]: https://github.com/home-assistant/core/pull/97609
@@ -582,35 +500,35 @@ The following integrations are now available via the Home Assistant UI:
 [@rikroe]: https://github.com/rikroe
 [@tronikos]: https://github.com/tronikos
 
-## Release 2023.8.3 - August 18
+## 2023.8.3 版本 - 8 月 18 日
 
-- Fix ness alarm armed_home state appearing as disarmed/armed_away ([@nickw444] - [#94351])
-- Correct modbus config validator: slave/swap ([@janiversen] - [#97798])
-- Fix Opower utilities that have different ReadResolution than previously assumed ([@tronikos] - [#97823])
-- modbus config: count and slave_count can normally not be mixed. ([@janiversen] - [#97902])
-- Create abstraction for Generic YeeLight ([@joostlek] - [#97939])
-- modbus: Repair swap for slaves ([@janiversen] - [#97960])
-- Use Local Timezone for Withings Integration ([@VidFerris] - [#98137])
-- Bump pyrainbird to 4.0.0 ([@allenporter] - [#98271])
-- Bump Python-Roborock to 0.32.3 ([@Lash-L] - [#98303])
-- Bump flux-led to 1.0.2 ([@bdraco] - [#98312])
-- Use default translations by removing names from tplink descriptions ([@joostlek] - [#98338])
-- Fix tts notify config validation ([@MartinHjelmare] - [#98381])
-- Fix GoGoGate2 configuration URL when remote access is disabled ([@oyvindwe] - [#98387])
-- Handle missing keys in Honeywell ([@mkmer] - [#98392])
-- Bump Reolink_aio to 0.7.7 ([@starkillerOG] - [#98425])
-- Update rokuecp to 0.18.1 ([@ctalkington] - [#98432])
-- Update pyipp to 0.14.3 ([@ctalkington] - [#98434])
-- Fix inconsistent lyric temperature unit ([@lscorcia] - [#98457])
-- Bump aiohomekit to 2.6.16 ([@bdraco] - [#98490])
-- Bump opower to 0.0.29 ([@tronikos] - [#98503])
-- Revert "Integration tado bump" ([@erwindouna] - [#98505])
-- Fix the availability condition for Shelly N current sensor ([@bieniu] - [#98518])
-- Correct number of registers to read for sensors for modbus ([@janiversen] - [#98534])
-- Pin setuptools to 68.0.0 ([@frenck] - [#98582])
-- Bump ESPHome recommended BLE version to 2023.8.0 ([@bdraco] - [#98586])
-- Verisure unpack ([@niro1987] - [#98605])
-- Update frontend to 20230802.1 ([@bramkragten] - [#98616])
+- 修复 ness 报警的 armed_home 状态显示为 disarmed/armed_away 的问题（[@nickw444] - [#94351]）
+- 更正 modbus 配置校验器：slave/swap（[@janiversen] - [#97798]）
+- 修复 ReadResolution 与先前假设不同的 Opower 公用事业公司（[@tronikos] - [#97823]）
+- modbus 配置：count 和 slave_count 通常不能混用。（[@janiversen] - [#97902]）
+- 为通用 YeeLight 创建抽象（[@joostlek] - [#97939]）
+- modbus：修复从设备的 swap（[@janiversen] - [#97960]）
+- Withings 集成使用本地时区（[@VidFerris] - [#98137]）
+- pyrainbird 升级至 4.0.0（[@allenporter] - [#98271]）
+- Python-Roborock 升级至 0.32.3（[@Lash-L] - [#98303]）
+- flux-led 升级至 1.0.2（[@bdraco] - [#98312]）
+- 通过从 tplink 描述中移除名称来使用默认翻译（[@joostlek] - [#98338]）
+- 修复 tts 通知配置校验（[@MartinHjelmare] - [#98381]）
+- 修复禁用远程访问时 GoGoGate2 的配置 URL（[@oyvindwe] - [#98387]）
+- 处理 Honeywell 中缺失的键（[@mkmer] - [#98392]）
+- Reolink_aio 升级至 0.7.7（[@starkillerOG] - [#98425]）
+- rokuecp 更新至 0.18.1（[@ctalkington] - [#98432]）
+- pyipp 更新至 0.14.3（[@ctalkington] - [#98434]）
+- 修复 lyric 不一致的温度单位（[@lscorcia] - [#98457]）
+- aiohomekit 升级至 2.6.16（[@bdraco] - [#98490]）
+- opower 升级至 0.0.29（[@tronikos] - [#98503]）
+- 回退"tado 集成版本升级"（[@erwindouna] - [#98505]）
+- 修复 Shelly N 电流传感器的可用性条件（[@bieniu] - [#98518]）
+- 更正 modbus 传感器需要读取的寄存器数量（[@janiversen] - [#98534]）
+- 将 setuptools 固定在 68.0.0（[@frenck] - [#98582]）
+- 将 ESPHome 推荐的 BLE 版本升级至 2023.8.0（[@bdraco] - [#98586]）
+- Verisure 解包（[@niro1987] - [#98605]）
+- 前端更新至 20230802.1（[@bramkragten] - [#98616]）
 
 [#94351]: https://github.com/home-assistant/core/pull/94351
 [#97609]: https://github.com/home-assistant/core/pull/97609
@@ -684,19 +602,19 @@ The following integrations are now available via the Home Assistant UI:
 [withings docs]: /integrations/withings/
 [yeelight docs]: /integrations/yeelight/
 
-## Release 2023.8.4 - August 24
+## 2023.8.4 版本 - 8 月 24 日
 
-- Fix octoprint down every two minutes ([@markusressel] - [#90001])
-- modbus: slave is allowed with custom ([@janiversen] - [#98644])
-- Bump opowerto 0.0.30 ([@tronikos] - [#98660])
-- Correct modbus swap/datatype error message ([@janiversen] - [#98698])
-- Bump opower to 0.0.31 ([@tronikos] - [#98716])
-- Reduce Freebox router Raid warning to one occurence ([@fthiery] - [#98740])
-- Remove repair issue for MQTT discovered items ([@frenck] - [#98768])
-- Bump androidtvremote2 to 0.0.14 ([@tronikos] - [#98801])
-- Bump pylitterbot to 2023.4.4 ([@natekspencer] - [#98414])
-- Bump pylitterbot to 2023.4.5 ([@natekspencer] - [#98854])
-- Bump reolink-aio to 0.7.8 ([@starkillerOG] - [#98942])
+- 修复 octoprint 每两分钟掉线的问题（[@markusressel] - [#90001]）
+- modbus：自定义时允许使用 slave（[@janiversen] - [#98644]）
+- opower 升级至 0.0.30（[@tronikos] - [#98660]）
+- 更正 modbus swap/datatype 错误消息（[@janiversen] - [#98698]）
+- opower 升级至 0.0.31（[@tronikos] - [#98716]）
+- 将 Freebox 路由器 Raid 警告减少为仅出现一次（[@fthiery] - [#98740]）
+- 移除 MQTT 发现项的修复问题（[@frenck] - [#98768]）
+- androidtvremote2 升级至 0.0.14（[@tronikos] - [#98801]）
+- pylitterbot 升级至 2023.4.4（[@natekspencer] - [#98414]）
+- pylitterbot 升级至 2023.4.5（[@natekspencer] - [#98854]）
+- reolink-aio 升级至 0.7.8（[@starkillerOG] - [#98942]）
 
 [#90001]: https://github.com/home-assistant/core/pull/90001
 [#97609]: https://github.com/home-assistant/core/pull/97609
@@ -721,36 +639,27 @@ The following integrations are now available via the Home Assistant UI:
 [@starkillerOG]: https://github.com/starkillerOG
 [@tronikos]: https://github.com/tronikos
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
 {% details "Python 3.10 support has been removed" %}
 
-Python 3.10 support has previously been deprecated and has now been removed.
-Home Assistant now requires Python 3.11 to run.
+Python 3.10 支持此前已被弃用，现已被移除。Home Assistant 现在需要 Python 3.11 才能运行。
 
-You don't have to do anything if you are using Home Assistant OS,
-Home Assistant Container, or Home Assistant Supervised installation method.
-In those cases, we handle this all for you.
+如果您使用的是 Home Assistant OS、Home Assistant Container 或 Home Assistant Supervised 安装方式，则无需执行任何操作。在这些情况下，我们会为您处理这一切。
 
-Your system has been using Python 3.11 for quite some time already.
+您的系统其实已经使用 Python 3.11 有一段时间了。
 
-([@frenck] - [#97007])
+（[@frenck] - [#97007]）
 
 [@frenck]: https://github.com/frenck
 [#97007]: https://github.com/home-assistant/core/pull/97007
@@ -759,18 +668,15 @@ Your system has been using Python 3.11 for quite some time already.
 
 {% details "Discovery" %}
 
-The legacy discovery integration has been removed. This only affects the
-automatic discovery of Enigma2, Yamaha Network Receivers, and Bluesound.
+旧版 discovery 集成已被移除。这仅影响 Enigma2、Yamaha 网络接收器和 Bluesound 的自动发现。
 
-These can still be manually configured as per usual.
+这些仍然可以像往常一样手动配置。
 
-Note this is for our very, very old discovery logic. This does not affect the
-discovery of any other integration/device/service.
+请注意，这是针对我们非常非常旧的发现逻辑。这不会影响任何其他集成/设备/服务的发现。
 
-If you still have `discovery:` listed in your YAML configuration, you can
-safely remove it.
+如果您的 YAML 配置中仍列有 `discovery:`，可以放心将其移除。
 
-([@frenck] - [#96856])
+（[@frenck] - [#96856]）
 
 [@frenck]: https://github.com/frenck
 [#96856]: https://github.com/home-assistant/core/pull/96856
@@ -779,16 +685,11 @@ safely remove it.
 
 {% details "Ecovacs" %}
 
-The Ecovacs integration has been migrated to the new "StateVacuumEntity"
-under the hood.
+Ecovacs 集成已在底层迁移到新的"StateVacuumEntity"。
 
-The states of the vacuum entity now report not only on or off,
-instead `cleaning`, `paused`, `docked` (_implicit mean charging_),
-`returning` (_to base_), `idle` and `error`. Further, the actions `turn_on`
-(_start cleaning_), and `turn_off` (_stop cleaning and return to base_) were
-superseded by three single actions `start`, `stop` and `return_to_base`.
+吸尘器实体的状态现在不仅报告开启或关闭，而是 `cleaning`、`paused`、`docked`（_隐含表示正在充电_）、`returning`（_返回基座_）、`idle` 和 `error`。此外，动作 `turn_on`（_开始清扫_）和 `turn_off`（_停止清扫并返回基座_）已被三个单独的动作 `start`、`stop` 和 `return_to_base` 取代。
 
-([@mib1185] - [#95920]) ([documentation](/integrations/ecovacs))
+（[@mib1185] - [#95920]）（[文档](/integrations/ecovacs)）
 
 [@mib1185]: https://github.com/mib1185
 [#95920]: https://github.com/home-assistant/core/pull/95920
@@ -797,16 +698,11 @@ superseded by three single actions `start`, `stop` and `return_to_base`.
 
 {% details "Google Nest" %}
 
-The legacy Works With Nest API is no longer supported. You must manually take
-action to use the SDM API by removing the Nest configuration from `configuration.yaml`
-and restarting Home Assistant. Then add the Nest integration following the
-instructions. Please review the documentation for information about which
-devices are supported.
+旧版 Works With Nest API 已不再受支持。您必须手动采取行动，从 `configuration.yaml` 中移除 Nest 配置并重启 Home Assistant，以使用 SDM API。然后按照说明添加 Nest 集成。请查阅文档以了解支持哪些设备。
 
-Additionally, as a reminder, the legacy Works With Nest API is [shutting down](https://developers.nest.com/)
-in September 2023.
+此外，提醒一下，旧版 Works With Nest API 将于 2023 年 9 月[关闭](https://developers.nest.com/)。
 
-([@allenporter] - [#96111]) ([documentation](/integrations/nest))
+（[@allenporter] - [#96111]）（[文档](/integrations/nest)）
 
 [@allenporter]: https://github.com/allenporter
 [#96111]: https://github.com/home-assistant/core/pull/96111
@@ -815,59 +711,44 @@ in September 2023.
 
 {% details "MQTT" %}
 
-It's no longer allowed for an MQTT RGB light without a `brighness_state_topic`
-to report an RGB value of `RGB=0,0,0`. The reason is that for such lights,
-the light's brightness is derived from the RGB value, and an RGB value
-of `RGB=0,0,0` corresponds to a brightness of 0 which is not allowed.
+不带 `brighness_state_topic` 的 MQTT RGB 灯不再允许报告 `RGB=0,0,0` 的 RGB 值。原因在于，对于此类灯，亮度是从 RGB 值推导出来的，而 `RGB=0,0,0` 的 RGB 值对应于亮度 0，这是不允许的。
 
-In case an MQTT RGB light without a `brighness_state_topic` reports `0,0,0`
-for R, G, and B, that update will be ignored.
+如果不带 `brighness_state_topic` 的 MQTT RGB 灯报告 R、G、B 均为 `0,0,0`，该更新将被忽略。
 
-([@jbouwh] - [#96286]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#96286]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#96286]: https://github.com/home-assistant/core/pull/96286
 
 ---
 
-The MQTT climate `CONF_POWER_STATE_TOPIC` and `CONF_POWER_STATE_TEMPLATE` were
-deprecated in HA Core 2023.2.0 and are now removed. Please remove these options
-from your configuration. The options were not implemented but will break your
-MQTT configuration if they are still present in your config.
+MQTT 空调的 `CONF_POWER_STATE_TOPIC` 和 `CONF_POWER_STATE_TEMPLATE` 在 HA Core 2023.2.0 中已被弃用，现已被移除。请从您的配置中移除这些选项。这些选项从未被实现，但如果它们仍存在于您的配置中，将会破坏您的 MQTT 配置。
 
-([@jbouwh] - [#96771]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#96771]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#96771]: https://github.com/home-assistant/core/pull/96771
 
 ---
 
-The way MQTT entities are named and how device configuration can be shared
-between discovered entities has changed.
+MQTT 实体的命名方式以及设备配置如何在发现的实体之间共享的方式已经发生变化。
 
-**Sharing of device configuration**
+**设备配置的共享**
 
-Discovered MQTT entities can share device configuration, meaning one entity
-can include the full device configuration, and other entities can link to that
-device by only setting mandatory fields.
+发现的 MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整的设备配置，而其他实体只需设置必填字段即可链接到该设备。
 
-The mandatory fields were previously limited to at least one of
-`connection` and `identifiers`, but have now been extended to at least
-one of `connection` and `identifiers` as well as the `name`.
+必填字段此前仅限于 `connection` 和 `identifiers` 中的至少一个，但现在已扩展为 `connection` 和 `identifiers` 中的至少一个，以及 `name`。
 
-**Naming of MQTT entities**
+**MQTT 实体的命名**
 
-The naming of MQTT entities has been changed to be aligned with the
-[entity naming guidelines](https://developers.home-assistant.io/docs/core/entity/#entity-naming):
+MQTT 实体的命名已更改为与[实体命名指南](https://developers.home-assistant.io/docs/core/entity/#entity-naming)保持一致：
 
-- The `has_entity_name` entity will be set to `True` on all MQTT entities.
-- This means any MQTT entity which is part of a device will [automatically have its `friendly_name` attribute prefixed with the device name](https://developers.home-assistant.io/docs/core/entity/#has_entity_name-true-mandatory-for-new-integrations).
-- Unnamed `binary_sensor`, `button`, `event`, `number`, and `sensor` entities will
-  now be named by their device class instead of being named "MQTT binary sensor" etc.
-- It's now allowed to set an MQTT entity's name to `None` to mark it as the
-  main feature of a device.
+- 所有 MQTT 实体的 `has_entity_name` 实体都将设置为 `True`。
+- 这意味着任何属于某个设备的 MQTT 实体都将[自动在其 `friendly_name` 属性前加上设备名称](https://developers.home-assistant.io/docs/core/entity/#has_entity_name-true-mandatory-for-new-integrations)。
+- 未命名的 `binary_sensor`、`button`、`event`、`number` 和 `sensor` 实体现在将根据其设备类命名，而不是被命名为"MQTT binary sensor"等。
+- 现在允许将 MQTT 实体的名称设置为 `None`，以将其标记为设备的主要功能。
 
-([@jbouwh] - [#95159]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#95159]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#95159]: https://github.com/home-assistant/core/pull/95159
@@ -876,11 +757,9 @@ The naming of MQTT entities has been changed to be aligned with the
 
 {% details "Philips Dynalite" %}
 
-The Dynalite configuration panel, which previously was on the Home Assistant
-sidebar, has moved. It can now be accessed via the integration page in
-{% my integrations title="**Settings** > **Device & services**" %} > **Dynalite** > **Configure**.
+Dynalite 配置面板此前位于 Home Assistant 侧边栏，现在已迁移。现在可以通过 {% my integrations title="**Settings** > **Device & services**" %} > **Dynalite** > **Configure** 的集成页面访问它。
 
-([@frenck] - [#95920]) ([documentation](/integrations/dynalite))
+（[@frenck] - [#95920]）（[文档](/integrations/dynalite)）
 
 [@frenck]: https://github.com/frenck
 [#96853]: https://github.com/home-assistant/core/pull/96853
@@ -889,11 +768,9 @@ sidebar, has moved. It can now be accessed via the integration page in
 
 {% details "Renson" %}
 
-The state values of the Reason Ventilation integration have been changed to
-be more consistent with other integrations and are now lowercase. Additionally,
-it can now provide translations for the state values in the UI.
+Reason Ventilation 集成的状态值已更改为与其他集成更加一致，现在为小写。此外，它现在可以在 UI 中为状态值提供翻译。
 
-This means that the following state values have changed:
+这意味着以下状态值已更改：
 
 - `Off` -> `off`
 - `Level1` -> `level1`
@@ -903,38 +780,32 @@ This means that the following state values have changed:
 - `Breeze` -> `breeze`
 - `Holiday` -> `holiday`
 
-Please update any automations where you are using the state of this Renson sensor.
+请更新您在使用此 Renson 传感器状态的任何自动化。
 
 [@joostlek]: https://github.com/joostlek
 [#96040]: https://github.com/home-assistant/core/pull/96040
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，想了解您的集成可用的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次版本中最值得注意的内容：
 
-- [Action event for custom cards](https://developers.home-assistant.io/blog/2023/07/07/action-event-custom-cards)
-- [The naming of MQTT entities changes to correspond with HA guidelines](https://developers.home-assistant.io/blog/2023-057-21-change-naming-mqtt-entities)
-- [Translating services](https://developers.home-assistant.io/blog/2023/07/11/translating-services)
-- [Updates to the Vacuum entity integration](https://developers.home-assistant.io/blog/2023/07/10/vacuum-updates)
+- [自定义卡片的动作事件](https://developers.home-assistant.io/blog/2023/07/07/action-event-custom-cards)
+- [MQTT 实体的命名更改为符合 HA 指南](https://developers.home-assistant.io/blog/2023-057-21-change-naming-mqtt-entities)
+- [服务翻译](https://developers.home-assistant.io/blog/2023/07/11/translating-services)
+- [吸尘器实体集成的更新](https://developers.home-assistant.io/blog/2023/07/10/vacuum-updates)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Farewell to the following
+## 告别以下内容
+以下集成自本版本起也不再可用：
 
-The following integrations are also no longer available as of this release:
-
-- **Discovery** has been removed. This is the old legacy discovery integration.
-  See the backward-incompatible changes above for more information.  
-  ([@frenck] - [#96856])
-- **Mi Flora** has been removed. This integration was replaced by the
-  [Xiaomi BLE] integration a long time ago and was in a non-functional state.  
-  ([@frenck] - [#96868])
-- **Xiaomi Mijia BLE T&H Sensor** has been removed. This integration was
-  replaced by the [Xiaomi BLE] integration  a long time ago and was in a
-  non-functional state.  
-  ([@frenck] - [#96869])
+- **Discovery** 已被移除。这是旧的旧版发现集成。
+  更多信息请参阅上文的向后不兼容更改。  
+  （[@frenck] - [#96856]）
+- **Mi Flora** 已被移除。该集成早已被 [Xiaomi BLE] 集成取代，且处于无法正常工作的状态。  
+  （[@frenck] - [#96868]）
+- **Xiaomi Mijia BLE T&H Sensor** 已被移除。该集成早已被 [Xiaomi BLE] 集成取代，且处于无法正常工作的状态。  
+  （[@frenck] - [#96869]）
 
 [@frenck]: https://github.com/frenck
 [#96856]: https://github.com/home-assistant/core/pull/96856
@@ -942,7 +813,6 @@ The following integrations are also no longer available as of this release:
 [#96869]: https://github.com/home-assistant/core/pull/96869
 [Xiaomi BLE]: /integations/xiaomi_ble
 
-## All changes
+## 所有更改
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.8](/changelogs/core-2023.8)
+当然，本版本还包含更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.8 完整更新日志](/changelogs/core-2023.8)

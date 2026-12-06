@@ -7,34 +7,33 @@ related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed
 ---
-
-The **Alarm is armed vacation** condition passes when one or more alarm control panel {% term entities %} are armed in vacation mode. Use it to skip daily routines that make no sense while you are away, like stopping the morning wake-up automation from turning on lights and heating in an empty house. You could also use it the other way around: only run vacation-specific automations (like randomly toggling lights to simulate occupancy) while the alarm is in vacation mode.
+当有一个或多个警报控制面板 {% term entities %} 以度假模式布防时，**警报已布防度假**条件即通过。使用它可以跳过你外出时毫无意义的日常流程，例如阻止早晨唤醒自动化在空房子里打开灯光和暖气。你也可以反过来使用它：仅在警报处于度假模式时运行度假专用的自动化（例如随机开关灯光以模拟家中有人）。
 
 {% include conditions/ui_header.md %}
 
-To use this condition in an automation:
+要在自动化中使用此条件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **Alarm is armed vacation**.
-6. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All** to control how the check behaves when multiple alarm panels are targeted.
-7. Under **For at least**, set how long the alarm must have been in this state before the condition passes. Leave it at zero to pass immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**并且如果**部分，选择**添加条件**。
+4. 选择要检查的内容。在**按目标**下（参见[目标](#targets)），选择你的警报面板所在的区域（例如走廊或玄关）。你也可以选择楼层、设备、特定实体或标签。
+5. 从该目标显示的条件中，选择**警报已布防度假**。
+6. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**，以控制当目标为多个警报面板时检查的行为方式。
+7. 在**至少持续**下，设置警报必须已处于此状态多长时间条件才能通过。保持为零则立即通过。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Condition passes if:
-  description: When multiple alarm panels are targeted, controls how results combine. Pick **Any** to pass if at least one targeted alarm is armed vacation, or **All** to pass only when every targeted alarm is armed vacation.
-For at least:
-  description: How long the alarm must have been armed in vacation mode before the condition passes. Set to zero to pass immediately.
+条件通过条件：
+  description: 当目标为多个警报面板时，控制结果的组合方式。选择**任意**，则只要至少一个目标警报已布防度假即通过；选择**全部**，则仅当所有目标警报都已布防度假时才通过。
+至少持续：
+  description: 警报必须已处于度假模式布防状态多长时间，条件才通过。设置为零则立即通过。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
 
-In YAML, refer to this condition as `alarm_control_panel.is_armed_vacation`. A basic example looks like this:
+在 YAML 中，此条件称为 `alarm_control_panel.is_armed_vacation`。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -43,20 +42,20 @@ condition: |
     entity_id: alarm_control_panel.hallway
 {% endexample %}
 
-This passes when the hallway alarm panel is currently armed in vacation mode.
+当走廊警报面板当前以度假模式布防时，此条件通过。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: >
-    When multiple alarm panels are targeted, controls how results combine. Accepts `all` or `any`.
+    当目标为多个警报面板时，控制结果的组合方式。接受 `all` 或 `any`。
   required: false
   type: string
   default: any
 for:
   description: >
-    Duration the alarm must have been armed in vacation mode before the condition passes. Accepts a duration string like `00:05:00` for five minutes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    警报必须已处于度假模式布防状态多长时间，条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -66,27 +65,27 @@ for:
 
 {% include conditions/behavior.md %}
 
-## Good to know
+## 温馨提示
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- If you want to check whether the alarm is armed in any mode (not just vacation), use [Alarm is armed](/conditions/alarm_control_panel.is_armed/).
-- To check the opposite state, use [Alarm is disarmed](/conditions/alarm_control_panel.is_disarmed/).
+- 如果你想检查警报是否以任意模式布防（而不仅是度假模式），请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}
 
-### Automation: toggle a lamp in the evening  while on vacation
+### 自动化：度假期间在晚上切换一盏灯
 
-Every evening, toggle the living room lamp on or off to make the house look lived-in, but only while the alarm is armed in vacation mode. When you're home, the lamp follows your normal routine instead.
+每天晚上，切换客厅灯的开或关，让房子看起来有人居住，但仅在警报以度假模式布防时执行。当你在家时，灯则遵循你的日常作息。
 
-Don't forget to pair it with an automation to turn the lamp off, or you'll come back from vacation to a high energy bill!
+别忘了将它与一个用于关闭灯的自动化搭配使用，否则度假归来时你将面对高额的电费账单！
 
-- **Trigger**: Time
-  - **At time**: 08:30:00 PM
-- **Condition**: Alarm is armed vacation
-  - **Target**: Hallway alarm panel
-- **Action**: Toggle light
+- **触发器**：时间
+  - **时间**：08:30:00 PM
+- **条件**：警报已布防度假
+  - **目标**：走廊警报面板
+- **动作**：切换灯
 
 {% details "YAML example for an evening lamp toggle on vacation" %}
 
@@ -108,15 +107,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: skip the morning routine while on vacation
+### 自动化：度假期间跳过早晨流程
 
-Your morning routine turns on the lights, starts the coffee maker, and bumps the heating. None of that makes sense in an empty house. Add a "not armed vacation" check so the routine only runs when you are actually home.
+你的早晨流程会打开灯光、启动咖啡机并调高暖气。在空房子里，这些都没有意义。添加一个"未布防度假"检查，让该流程只在你真正在家时运行。
 
-- **Trigger**: Time: 06:30 on weekdays
-- **Condition**: Not
-  - **Condition**: Alarm is armed vacation
-    - **Target**: Home alarm
-- **Action**: Run the morning routine script
+- **触发器**：时间：工作日 06:30
+- **条件**：非
+  - **条件**：警报已布防度假
+    - **目标**：家庭警报
+- **动作**：运行早晨流程脚本
 
 {% details "YAML example for skipping the morning routine on vacation" %}
 

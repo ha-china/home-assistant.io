@@ -12,453 +12,282 @@ categories:
   - Core
 og_image: /images/blog/2024-04/social.png
 ---
-
 <a href='/integrations/#version/2024.4'><img src='/images/blog/2024-04/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2024.4! 🌱 🌻
+Home Assistant Core 2024.4！🌱 🌻
 
-Are you ready for another massive release? This release addresses the most
-requested feature in Home Assistant history: grouping automations! 🎉
+准备好迎接又一个重磅版本了吗？本次版本实现了 Home Assistant 历史上呼声最高的功能：自动化分组！🎉
 
-But why stop there?
+但为什么要止步于此呢？
 
-This release brings excellent new features to our user interface that house not
-one, not two, but three! new ways to organize your Home Assistant setup!
-The best part is that it is not just for automations, but for everything! 🤯
+本次版本为我们的用户界面带来了出色的新功能，其中包含三种全新的方式来整理你的 Home Assistant 设置！最棒的是，这不仅适用于自动化，而是适用于一切！🤯
 
-Perfect timing: spring is here! Time to spring clean your Home Assistant
-setup by adding some organization to your configuration! 🧹
+时机正好：春天来了！是时候给你的 Home Assistant 设置来一次春季大扫除，为你的配置添加一些条理了！🧹
 
-Enjoy the release! 🌞
+祝您使用愉快！🌞
 
 ../Frenck
 
 <!--more-->
 
-- [Home Assistant spring cleaning! 🧹 New ways to get your automations (and more) organized](#home-assistant-spring-cleaning--new-ways-to-get-your-automations-and-more-organized)
-- [Upgraded tables!](#upgraded-tables)
-  - [A new toolbar](#a-new-toolbar)
-  - [Filter panel](#filter-panel)
-  - [Item grouping](#item-grouping)
-  - [Selection mode and batch actions](#selection-mode-and-batch-actions)
-- [Three new ways to organize](#three-new-ways-to-organize)
-  - [Floors: Help Home Assistant understand your house](#floors-help-home-assistant-understand-your-house)
-  - [Labels: Tag everything any way you want](#labels-tag-everything-any-way-you-want)
-  - [Categories: Make each settings page easier to browse](#categories-make-each-settings-page-easier-to-browse)
-  - [Time to clean up your Home Assistant!](#time-to-clean-up-your-home-assistant)
-- [Map dashboard](#map-dashboard)
-- [Webpage dashboard](#webpage-dashboard)
-- [Define the columns in the section view](#define-the-columns-in-the-section-view)
-- [Adding Matter devices from other controllers](#adding-matter-devices-from-other-controllers)
-- [Lock behavior improvements](#lock-behavior-improvements)
-- [Even more performance!](#even-more-performance)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2024.4.1 - April 5](#release-202441---april-5)
-- [Release 2024.4.2 - April 8](#release-202442---april-8)
-- [Release 2024.4.3 - April 12](#release-202443---april-12)
-- [Release 2024.4.4 - April 23](#release-202444---april-23)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [Home Assistant 春季大扫除！🧹 整理自动化（及更多内容）的新方式](#home-assistant-spring-cleaning--new-ways-to-get-your-automations-and-more-organized)
+- [升级版表格！](#upgraded-tables)
+  - [全新工具栏](#a-new-toolbar)
+  - [筛选面板](#filter-panel)
+  - [项目分组](#item-grouping)
+  - [选择模式与批量操作](#selection-mode-and-batch-actions)
+- [三种全新的整理方式](#three-new-ways-to-organize)
+  - [楼层：帮助 Home Assistant 了解你的房子](#floors-help-home-assistant-understand-your-house)
+  - [标签：以任何你想要的方式标记一切](#labels-tag-everything-any-way-you-want)
+  - [类别：让每个设置页面更易于浏览](#categories-make-each-settings-page-easier-to-browse)
+  - [是时候整理你的 Home Assistant 了！](#time-to-clean-up-your-home-assistant)
+- [地图仪表盘](#map-dashboard)
+- [网页仪表盘](#webpage-dashboard)
+- [在分区视图中定义列](#define-the-columns-in-the-section-view)
+- [从其他控制器添加 Matter 设备](#adding-matter-devices-from-other-controllers)
+- [门锁行为改进](#lock-behavior-improvements)
+- [更多性能提升！](#even-more-performance)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新增集成](#new-integrations)
+- [现在可以通过用户界面设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2024.4.1 版本 - 4 月 5 日](#release-202441---april-5)
+- [2024.4.2 版本 - 4 月 8 日](#release-202442---april-8)
+- [2024.4.3 版本 - 4 月 12 日](#release-202443---april-12)
+- [2024.4.4 版本 - 4 月 23 日](#release-202444---april-23)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=Q1yHfqsVidw)
-3 April 2024, at 20:00 GMT / 12:00 PST / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=Q1yHfqsVidw)，时间是 2024 年 4 月 3 日 20:00 GMT / 12:00 PST / 21:00 CEST！
 
 <lite-youtube videoid="Q1yHfqsVidw" videotitle="Home Assistant 2024.4 Release Party"></lite-youtube>
 
-## Home Assistant spring cleaning! 🧹 New ways to get your automations (and more) organized
+## Home Assistant 春季大扫除！🧹 整理自动化（及更多内容）的新方式
 
-By far, the most requested feature in Home Assistant history would be:
+迄今为止，Home Assistant 历史上呼声最高的功能当属：
 
-[_"Grouping Automations on frontend for organization"_](https://community.home-assistant.io/t/grouping-automations-on-frontend-for-organization/102771).
+[_"在前端对自动化进行分组以便于整理"_](https://community.home-assistant.io/t/grouping-automations-on-frontend-for-organization/102771)。
 
-We hear you! Today, in this release, we are going to give you tools to organize
-your Home Assistant setup, and we took it a few (well, many) steps further than
-just grouping {% term automations %}!
+我们听到了你们的声音！今天，在这个版本中，我们将为你提供整理 Home Assistant 设置的工具，而且我们不仅仅停留在对 {% term automations %} 进行分组上，而是向前迈出了好几步（好吧，是很多步）！
 
-We are introducing 3 (yes, you’ve read it correctly. It’s _three_) organization
-taxonomies, and we revamped our entire table user interface plus a few goodies
-along the way.
+我们引入了 3 种（没错，你没看错，是 _三种_）组织分类体系，并且我们彻底翻新了整个表格用户界面，还附带了一些额外的好东西。
 
-## Upgraded tables!
+## 升级版表格！
 
-Adding more ways to organize your Home Assistant is great! But being able to
-easily view, filter, and navigate information is just as important. To achieve
-this, we have re-designed ALL the tables in Home Assistant.
+为 Home Assistant 添加更多整理方式固然很棒！但能够轻松查看、筛选和浏览信息同样重要。为此，我们重新设计了 Home Assistant 中的所有表格。
 
-For an admin interface, tables are essential for visualizing and managing
-large datasets. Home Assistant has many tables in its settings pages.
-Previously, our UI provided the ability to search, sort, and filter for a few
-aspects, but it was relatively barebones.
+对于管理界面来说，表格是可视化和管理大量数据的关键。Home Assistant 的设置页面中有许多表格。以前，我们的用户界面仅提供了对少数几个方面进行搜索、排序和筛选的能力，但功能相对简陋。
 
-Today, we are rolling out a revamped table UI that will be standardized across
-**all** tables in the settings pages with new and improved features.
+今天，我们推出了焕然一新的表格界面，它将在设置页面的**所有**表格中标准化应用，并带来全新和改进的功能。
 
-### A new toolbar
+### 全新工具栏
 
-As we add more features to the tables, we need to keep the UI clean and its
-features easy to find. Therefore, we added descriptive text to the dropdown
-menus and standardized the look and feel of the toolbar buttons and text boxes.
-Shiny!
+随着我们为表格添加更多功能，我们需要保持界面整洁、功能易于查找。因此，我们为下拉菜单添加了描述性文字，并统一了工具栏按钮和文本框的外观与体验。闪闪发光！
 
 <p class='img'>
     <img src="/images/blog/2024-04/new-toolbar.png" alt="Screenshots showing the new toolbar that is now on every table in Home Assistant."/>
-    The new toolbar that is now on every table in Home Assistant.
+    现在出现在 Home Assistant 每个表格中的新工具栏。
 </p>
 
-### Filter panel
+### 筛选面板
 
-Previously, our automations page allowed you to filter by {% term areas %},
-{% term entities %}, or {% term devices %}, but only one at a time, and the
-filters were tucked away in a dropdown menu, which meant you needed to select
-a dropdown menu inside a dropdown menu to filter by area.
+以前，我们的自动化页面允许你按 {% term areas %}、{% term entities %} 或 {% term devices %} 进行筛选，但一次只能使用一个，而且筛选器隐藏在下拉菜单中，这意味着你需要在一个下拉菜单中再选择另一个下拉菜单才能按区域筛选。
 
-A new filter panel fixes these issues by providing a new dual pane user
-interface that can let you check multiple filters across multiple filter
-types on the left that stay put and view the filtered results on the right.
+全新的筛选面板解决了这些问题，它提供了一种新的双栏用户界面，让你可以在左侧同时勾选多种筛选类型下的多个筛选器，并且它们会保持固定，同时在右侧查看筛选结果。
 
 <img class="no-shadow" src='/images/blog/2024-04/filter-panel.png' alt='Screenshots showing the filter panel that tables can have, allowing you to easily find what you are looking for.'>
 
-We also introduced multiple new filter types for each table. For example,
-{% term automations %} can now be filtered not only by {% term areas %},
-{% term entities %} , or {% term devices %}, but also by used
-{% term blueprints %}, labels, and categories (more on these later!).
+我们还为每个表格引入了多种新的筛选类型。例如，{% term automations %} 现在不仅可以按 {% term areas %}、{% term entities %} 或 {% term devices %} 筛选，还可以按使用中的 {% term blueprints %}、标签和类别进行筛选（稍后会详细介绍！）。
 
-We didn’t stop at just that page! The devices and entities pages now also have
-a way to filter not only by state but also by integrations and areas. Almost all
-tables now have useful new filters to help you find what you are looking for.
+我们没有止步于那个页面！设备和实体页面现在也不仅可以按状态筛选，还可以按集成和区域筛选。几乎所有表格现在都有了实用的新筛选器，帮助你找到所需内容。
 
-### Item grouping
+### 项目分组
 
-Browsing a list of hundreds of {% term automations %} or thousands of 
-{% term entities %} can be overwhelming. While filters can help narrow the list,
-visually grouping the items into smaller chunks makes browsing easier.
+浏览包含数百个 {% term automations %} 或数千个 {% term entities %} 的列表可能会让人不知所措。虽然筛选器可以帮助缩小列表范围，但将项目在视觉上分组为较小的块会让浏览更加轻松。
 
-With the item grouping feature, we introduced a new dropdown menu to pick
-how you’d like the items on the table to be grouped. On the automations page,
-you can group automations by their {% term state %} - whether enabled
-or not - and custom categories (more on that later!). On the {% term devices %}
-page, you can even group them by manufacturers, {% term areas %},
-or {% term integrations %}, which is really cool because it makes the page much
-easier to browse. It gives you a new perspective on organizing your vast
-network of devices.
+通过项目分组功能，我们引入了一个新的下拉菜单，用于选择你希望表格中的项目如何分组。在自动化页面上，你可以按自动化的 {% term state %}（无论是否启用）以及自定义类别（稍后会详细介绍！）对自动化进行分组。在 {% term devices %} 页面上，你甚至可以按制造商、{% term areas %} 或 {% term integrations %} 对它们进行分组，这非常酷，因为它让页面浏览起来轻松得多。它为你整理庞大的设备网络提供了一个全新的视角。
 
 <img class="no-shadow" src='/images/blog/2024-04/group-items-by-manufacturer.png' alt='Screenshots showing the devices page, grouped by manufacturer.'>
 
-### Selection mode and batch actions
+### 选择模式与批量操作
 
-We removed the clutter of displaying a column of checkboxes by introducing
-a new selection mode. When it is toggled on, checkboxes will appear, and you
-can apply actions to all your selections with one click on the toolbar.
+我们通过引入新的选择模式，去除了显示一列复选框所造成的杂乱。当它被开启时，复选框将会出现，你只需在工具栏上点击一下，就可以对所有选中的项目应用操作。
 
 <p class='img'>
     <img src="/images/blog/2024-04/enable-selection-mode.png" alt="Screenshots point out the enable selection mode button in the toolbar of the tables in Home Assistant."/>
-    This button enables selection mode in the new tables.
+    此按钮可在新表格中启用选择模式。
 </p>
 
-It allows you to, for example, enable or disable multiple selected
-{% term entities %} on the entities page at once. This new paradigm will allow
-us to introduce more batch management actions in the future.
+例如，它允许你在实体页面上一次性启用或禁用多个选中的 {% term entities %}。这一新范式将使我们能够在未来引入更多批量管理操作。
 
 <img class="no-shadow" src='/images/blog/2024-04/bulk-actions.png' alt='Screenshots showing selection mode active in a table, with some items selected, highlighting the bulk actions you can perform on those selected items.'>
 
-## Three new ways to organize
+## 三种全新的整理方式
 
-Upon reading through and ideating on the feature request thread on
-[“Automation Grouping”](https://community.home-assistant.io/t/grouping-automations-on-frontend-for-organization/102771),
-we realized that organization can be done in multiple ways for different purposes.
+在阅读并构思["自动化分组"](https://community.home-assistant.io/t/grouping-automations-on-frontend-for-organization/102771)功能请求帖子的过程中，我们意识到，针对不同的目的，可以通过多种方式进行整理。
 
-We learned that users who are proficient in making {% term automations %} have
-hundreds of them, which makes locating a particular automation hard. They often
-had to resort to using "hacks" such as emojis, bracketed “tags”, or numbering
-each automation to get the sort order they wanted. They needed a way to easily
-filter down and break down the giant list into more manageable chunks.
+我们了解到，擅长创建 {% term automations %} 的用户往往拥有数百个自动化，这使得查找某个特定自动化变得困难。他们常常不得不借助一些"小技巧"，比如表情符号、带括号的"标签"，或者给每个自动化编号，以获得想要的排序顺序。他们需要一种能够轻松筛选并将庞大的列表分解为更易于管理的块的方法。
 
-We also noticed that users are stretching our areas feature beyond its
-intended purpose. For example, some users would create “{% term areas %}” such
-as “3D printer”, “Christmas decorations”, or even “Left side of my office desk”,
-to group different {% term devices %} and {% term entities %} together under
-one umbrella for dashboards or {% term automations %}.
+我们还注意到，用户正在将我们的区域功能扩展到其预期用途之外。例如，一些用户会创建"{% term areas %}"，比如"3D 打印机"、"圣诞装饰"，甚至"我办公桌的左侧"，以便将不同的 {% term devices %} 和 {% term entities %} 归入同一个伞下，用于仪表盘或 {% term automations %}。
 
-As we are developing our new dashboards and voice commands, this poses a
-big problem: We would be unable to provide specialized solutions if a dashboard
-{% term blueprint %} or automation blueprint cannot confidently assume the context of
-how it would be used. We need something more specialized.
+在我们开发新仪表盘和语音命令的过程中，这带来了一个大问题：如果仪表盘 {% term blueprint %} 或自动化蓝图无法确定其使用场景，我们就无法提供专门的解决方案。我们需要更专业的东西。
 
-Therefore, to balance the basic goal of providing a more digestible UI for
-all users, the need for flexibility for our power users, and the future vision
-of Home Assistant, we are introducing 3 new organization structures to
-Home Assistant:
+因此，为了在为所有用户提供更易于理解的界面的基本目标、满足高级用户对灵活性的需求以及 Home Assistant 的未来愿景之间取得平衡，我们为 Home Assistant 引入了 3 种新的组织结构：
 
-**[Floors](#floors-help-home-assistant-understand-your-house)**,
-**[Labels](#labels-tag-everything-any-way-you-want)**,
-and **[Categories](#categories-make-each-settings-page-easier-to-browse)**
+**[楼层](#floors-help-home-assistant-understand-your-house)**、
+**[标签](#labels-tag-everything-any-way-you-want)**
+和 **[类别](#categories-make-each-settings-page-easier-to-browse)**
 
-### Floors: Help Home Assistant understand your house
+### 楼层：帮助 Home Assistant 了解你的房子
 
-Let's talk about the new organizational structures, starting with **floors**.
+让我们来聊聊新的组织结构，首先从**楼层**开始。
 
-To become a truly intelligent home automation platform, Home Assistant needs
-to understand the context: Where exactly is a {% term device%}? How does one
-{%term area %} relate to another? What is the space used for?
+要成为一个真正智能的家居自动化平台，Home Assistant 需要理解上下文：一个 {% term device%} 究竟在哪里？一个 {%term area %} 与另一个有什么关系？这个空间是用来做什么的？
 
-Currently, Home Assistant has {% term areas %}. Areas specify the physical
-location or vicinity of your devices per living space in your home
-(like the living room or kitchen). However, some users living in standalone
-houses might have multiple floors with their own areas.
+目前，Home Assistant 拥有 {% term areas %}。区域用于指定你家中每个生活空间（如客厅或厨房）内设备的物理位置或附近范围。然而，一些住在独立房屋中的用户可能拥有多个楼层，每个楼层都有自己的区域。
 
-{% term Floors %} are a new way to organize your areas per level of floors in
-your home. The better Home Assistant knows your home and how it is spatially
-structured, the better it can help you. Especially when it comes to future
-features like generating dashboards, voice commands, and maybe even
-AI-related features.
+{% term Floors %} 是一种按家中楼层级别来组织区域的新方式。Home Assistant 对你的家及其空间结构了解得越深入，它就能越好地帮助你。尤其是在生成仪表盘、语音命令，甚至未来可能与 AI 相关的功能方面。
 
 <img class="no-shadow" src='/images/blog/2024-04/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
 
-You can use floors in your {% term automations %} and {% term scripts %} as a
-target for your actions or control them with your voice. For example, you can
-turn off all the lights on the downstairs floor when you go to bed or ask
-[Assist](/voice_control/) to turn on the lights upstairs.
+你可以在 {% term automations %} 和 {% term scripts %} 中使用楼层作为动作的目标，或者用语音控制它们。例如，你可以在上床睡觉时关闭楼下所有楼层所有的灯，或者让 [Assist](/voice_control/) 打开楼上的灯。
 
-For our power users, you can even use [floors in your templates](/docs/configuration/templating/#floors)
-to create the most advanced and creative automations.
+对于我们的高级用户，你甚至可以[在模板中使用楼层](/docs/configuration/templating/#floors)来创建最先进、最具创意的自动化。
 
 {% my areas badge %}
 
-### Labels: Tag everything any way you want
+### 标签：以任何你想要的方式标记一切
 
-{% term Floors %} and {% term areas %} are great for representing your actual
-home, but as everyone has their own ways of organizing their home, everyone
-has their own ways of organizing their Home Assistant, too!
-This is where **labels** 🏷️ come in!
+{% term Floors %} 和 {% term areas %} 非常适合表示你真实的家，但由于每个人都有自己整理家的方式，每个人也都有自己整理 Home Assistant 的方式！这正是**标签** 🏷️ 的用武之地！
 
-Labels is an organizational structure that is completely up to you. You can
-make as many labels with any naming structure, in any color 🌈 you want, and
-assign them to basically anything in Home Assistant. You assign labels to
-anything: {% term areas %}, {% term devices %}, {% term entities %},
-{% term automations %}, {% term scripts %}, helpers, you name it!
-You can even assign multiple labels to the same thing.
+标签是一种完全由你决定的组织结构。你可以创建任意数量的标签，使用任何命名结构、任何你想要的颜色 🌈，并将它们分配给 Home Assistant 中几乎任何东西。你可以为任何东西分配标签：{% term areas %}、{% term devices %}、{% term entities %}、{% term automations %}、{% term scripts %}、辅助元素，应有尽有！你甚至可以为同一个东西分配多个标签。
 
 <img class="no-shadow" src='/images/blog/2024-04/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
 
-Just like with floors, you can use labels in your automations and scripts as
-a target for your {% term actions %}. This gives you a lot of flexibility,
-not just in organizing your Home Assistant, but also in automating your home! 🤯
+就像楼层一样，你可以在自动化和脚本中使用标签作为 {% term actions %} 的目标。这不仅为你整理 Home Assistant 带来了极大的灵活性，也为家庭自动化带来了极大的灵活性！🤯
 
-For example, you could create a label "🎄 Christmas" to label all your
-Christmas decorations during the holiday season. You can then use this label to
-automate all of those decorations at once or to filter them in the new tables.
+例如，你可以创建一个"🎄 圣诞节"标签，在节日期间标记你所有的圣诞装饰。然后你可以使用这个标签一次性自动化所有这些装饰，或者在新表格中对它们进行筛选。
 
-More examples? You could create a label "🔒 Security" to label and control all
-your security-related devices and automations. Or, "🛌 Bedrooms" to label all
-your bedroom areas and simultaneously control all the devices in those areas.
+还有更多例子？你可以创建一个"🔒 安全"标签，来标记并控制所有与安全相关的设备和自动化。或者，用"🛌 卧室"来标记你所有的卧室区域，并同时控制这些区域中的所有设备。
 
-Do you have solar panels or home batteries? Create a label "⚡️ Heavy energy usage"
-to label devices that consume a lot of energy. You could switch them off when
-there is not enough battery or solar energy available.
+你有太阳能电池板或家用电池吗？创建一个"⚡️ 高能耗"标签来标记耗电量大的设备。当电池或太阳能电量不足时，你可以将它们关闭。
 
-You decide how to use labels, and the possibilities are endless! And for our
-power users, you guessed it, you can use [labels in your templates](/docs/configuration/templating/#labels).
+如何使用标签由你决定，可能性是无穷无尽的！而对于我们的高级用户，你猜对了，你可以[在模板中使用标签](/docs/configuration/templating/#labels)。
 
 {% my labels badge %}
 
-### Categories: Make each settings page easier to browse
+### 类别：让每个设置页面更易于浏览
 
-Last but not least, we are introducing **categories**. Categories are designed
-to be paired with the aforementioned [item grouping feature](#item-grouping),
-and it can be used to group things visually specific to a certain table
-in Home Assistant.
+最后但同样重要的是，我们引入了**类别**。类别旨在与前面提到的[项目分组功能](#item-grouping)配合使用，它可用于在 Home Assistant 中针对特定表格对内容进行视觉上的分组。
 
-This is great for those who have a particular way of displaying their
-{% term entities %} by separating them into multiple sections on a specific page.
-For example, on the {% term automations %} page, you can create categories only
-used for visually grouping automations but nowhere else, like "Notifications"
-or “NFC tags”. You can then view your automations grouped or filtered by
-those categories.
+这对于那些有特定方式来展示其 {% term entities %} 的用户来说非常棒，可以在特定页面上将它们分成多个部分。例如，在 {% term automations %} 页面上，你可以创建仅用于对自动化进行视觉分组而不用于其他地方的类别，比如"通知"或"NFC 标签"。然后，你可以按这些类别查看分组或筛选后的自动化。
 
 <img class="no-shadow" src='/images/blog/2024-04/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
 
-As these categories are unique for each dashboard, you can have different
-sets of categories depending on the place you are organizing. This means
-you can have different categories on the automations page than the
-{% term scene %}, {% term scripts %}, or helpers settings page.
+由于这些类别对于每个仪表盘都是唯一的，你可以根据所整理的位置拥有不同的类别集合。这意味着自动化页面上的类别可以与 {% term scene %}、{% term scripts %} 或辅助元素设置页面上的类别不同。
 
-### Time to clean up your Home Assistant!
+### 是时候整理你的 Home Assistant 了！
 
-In summary, there are a total of 4 taxonomies for organizing your entities.
-It sounds like a lot, but they all serve a distinct purpose. We are extending
-and clarifying {% term areas %} with {% term floors %}, and we are introducing
-{% term labels %} and {% term categories %} to make your {% term automations %}
-and many other tables look more organized and be more manageable.
+总而言之，一共有 4 种用于整理实体的分类体系。听起来很多，但它们各自都有明确的用途。我们正在用 {% term floors %} 扩展和明确 {% term areas %}，并且我们引入了 {% term labels %} 和 {% term categories %}，让你的 {% term automations %} 和许多其他表格看起来更有条理、更易于管理。
 
-What’s next? Time to dig in! Here are a few steps we recommend you take
-action on to organize your Home Assistant better:
+接下来做什么？是时候深入实践了！我们建议你采取以下几个步骤来更好地整理你的 Home Assistant：
 
-- **Migrate to labels**:  
-  - If you have been grouping automations with emojis and bracketed text,
-    you can now create labels for each. Labels can have icons to replace the
-    emojis you had before.
-  - For areas that aren’t really physical spaces, switching them to labels will
-    provide you more flexibility in organizing your entities.
-- **Start using categories**:  
-  If you have a favorite way of organizing a particular page, create those
-  categories and group the table by them. For example, you could create a
-  notification category for all your notification automations and put all
-  notification automations in that category.
-- **Group your areas into floors**:  
-  If you live in a multi-story home, grouping areas into floors help with
-  organizing the areas as well as making them more compatible with future
-  features.
+- **迁移到标签**：  
+  - 如果你一直使用表情符号和带括号的文字来分组自动化，现在可以为每个自动化创建标签。标签可以带有图标，以替换你以前使用的表情符号。
+  - 对于那些并非真正物理空间的区域，将它们转换为标签将为你整理实体提供更多灵活性。
+- **开始使用类别**：  
+  如果你对某个特定页面有偏好的整理方式，可以创建这些类别并按它们对表格进行分组。例如，你可以为所有通知自动化创建一个通知类别，并将所有通知自动化放入该类别。
+- **将你的区域归入楼层**：  
+  如果你住在多层住宅中，将区域归入楼层有助于整理区域，并使它们与未来的功能更加兼容。
 
-Last of all, to help us to help you to perfect the design of these new features,
-we would love to hear your feedback and see how you use them! Please feel free
-to share them in the comments below and discuss them in our community.
+最后，为了帮助我们完善这些新功能的设计，我们非常乐意听到你的反馈，并看看你是如何使用它们的！请随时在下面的评论中分享，并在我们的社区中讨论。
 
-## Map dashboard
+## 地图仪表盘
 
-Introducing a new dashboard this release: The **map**! 🗺️
+本次版本推出了一款新仪表盘：**地图**！🗺️
 
-You might think, "Hey, we already have a map dashboard in Home Assistant!"
-and you are right! However, the map was an integration that was always there
-and didn't provide the flexibility and features that were wanted.
+你可能会想："嘿，Home Assistant 不是已经有地图仪表盘了吗！"你说得对！然而，地图一直只是一个集成，并没有提供人们所期望的灵活性和功能。
 
-With the map dashboard's introduction, you can now add multiple map dashboards
-with different entities and configuration settings. For example, create a
-dashboard to show the location of your family members, another to track your
-car, and another to show the location of your pets. 🐶
+随着地图仪表盘的推出，你现在可以添加多个具有不同实体和配置设置的地图仪表盘。例如，创建一个仪表盘来显示家庭成员的位置，另一个来追踪你的汽车，还有一个来显示你宠物的位置。🐶
 
 <img class="no-shadow" src='/images/blog/2024-04/dashboard-map.png' alt='Screenshots showing the new map dashboard you can add when you add a new dashboard to your Home Assistant.'>
 
-On upgrade, Home Assistant will automatically migrate your existing map
-integration to a map dashboard.
+升级时，Home Assistant 会自动将你现有的地图集成迁移为地图仪表盘。
 
-You don't like having the map in your sidebar? Well, that is no longer a
-problem. Since it is now a dashboard it means you can remove it in the dashboard
-settings.
+你不喜欢在侧边栏中显示地图？好吧，这不再是问题。既然它现在是一个仪表盘，这意味着你可以在仪表盘设置中将其移除。
 
-## Webpage dashboard
+## 网页仪表盘
 
-Another new dashboard for this release is the **webpage**! 🌐
+本次版本的另一款新仪表盘是**网页**！🌐
 
-The webpage dashboard allows you to add and embed a webpage to your dashboard.
-This could be a web page from the internet or a local web page from a local
-machine or device like your router or NAS.
+网页仪表盘允许你将网页添加并嵌入到你的仪表盘中。这可以是来自互联网的网页，也可以是来自本地机器或设备（如路由器或 NAS）的本地网页。
 
 <img class="no-shadow" src='/images/blog/2024-04/dashboard-webpage.png' alt='Screenshots showing addition of a new webpage dashboard to Home Assistant, embedding the Home Assistant website.'>
 
-This dashboard replaces the old iFrame panel (`iframe_panel`). If you have
-existing panels configured in your YAML configuration, Home Assistant will
-automatically migrate them to the new webpage dashboard on upgrade.
+此仪表盘取代了旧的 iFrame 面板(`iframe_panel`)。如果你在 YAML 配置中配置了现有的面板，Home Assistant 将在升级时自动将它们迁移到新的网页仪表盘。
 
 <img class="no-shadow" src='/images/blog/2024-04/embedded-home-assistant-website.png' alt='Screenshot showing the Home Assistant website embedded into the Home Assistant frontend using a webpage dashboard.'>
 
-Note that not every webpage can be embedded due to security restrictions that
-some sites or pages have in place, enforced by your browser, that prevent
-embedding them into a Home Assistant dashboard.
+请注意，由于某些网站或页面实施的安全限制（由你的浏览器强制执行），并非每个网页都可以被嵌入到 Home Assistant 仪表盘中。
 
-## Define the columns in the section view
+## 在分区视图中定义列
+在上一个版本中，我们[介绍了分区视图](/blog/2024/03/06/release-20243/#a-new-experimental-sections-view)，并支持拖放。看到这么多朋友喜欢它，我们感到非常激动！🥰
 
-In the last release, we [introduced the section view](/blog/2024/03/06/release-20243/#a-new-experimental-sections-view)
-with drag and drop support. We are absolutely thrilled to see how many of you
-loved it! 🥰
+非常感谢大家的反馈和建议！我们正在对它们进行优先级排序，并努力在接下来的版本中让分区视图变得更好。
 
-Many thanks for all the feedback and suggestions! We are prioritizing them and
-are working on making the section view even better in the upcoming releases.
-
-In this release, based on your feedback, we have added the ability for you to
-define the maximum number of columns that the section view uses. This allows you
-to limit the number of columns, regardless of the screen width on which you
-are viewing your dashboard.
+在本版本中，根据大家的反馈，我们增加了定义分区视图所使用的最大列数的功能。这样，无论您在何种屏幕宽度上查看仪表盘，都可以限制列数。
 
 <img class="no-shadow" src='/images/blog/2024-04/sections-dashboard-limit-columns.png' alt='Screenshot showing the new option available to limit the number of columns the section view uses.'>
 
-## Adding Matter devices from other controllers
+## 从其他控制器添加 Matter 设备
 
-In the [February release](/blog/2024/02/07/release-20242/#matter-diagnostics-and-actions),
-we added support for sharing Matter devices tied to Home Assistant with other
-Matter controllers. This release, we are making the other way around easier.
+在[二月份的版本](/blog/2024/02/07/release-20242/#matter-diagnostics-and-actions)中，我们增加了对将绑定到 Home Assistant 的 Matter 设备共享给其他 Matter 控制器的支持。而本版本则让反向操作变得更加容易。
 
-We have improved how you can add Matter devices from other controllers to
-Home Assistant. When you add a Matter device to Home Assistant, it will now
-ask you if you want to add a new Matter device or if you want to add a device
-that is already added to another controller (like Google Home or Apple Home).
+我们改进了将其他控制器上的 Matter 设备添加到 Home Assistant 的方式。当您向 Home Assistant 添加 Matter 设备时，它现在会询问您是要添加新的 Matter 设备，还是添加已经添加到其他控制器（如 Google Home 或 Apple Home）的设备。
 
 <img class="no-shadow" src='/images/blog/2024-04/add-matter-device.png' alt='Screenshot showing the dialog to add a Matter device, asking if this is a new or existing matter device connected to another controller.'>
 
-Suppose you choose to add a device that has already been added to another
-controller. In that case, Home Assistant will guide you through how to
-achieve this step by step.
+假设您选择添加一个已经添加到其他控制器的设备。在这种情况下，Home Assistant 将逐步引导您完成此操作。
 
 <img class="no-shadow" src='/images/blog/2024-04/add-matter-device-from-another-controller.png' alt='Screenshot showing the dialog to add a existing Matter device that is connected to another Matter controller.'>
 
-## Lock behavior improvements
+## 门锁行为改进
 
-Some smart locks have an open (or unlatching) mechanism that can be triggered
-remotely. The door either pops out of the lock or can be opened by pushing
-against the door.
+一些智能门锁具有可以远程触发的开锁（或解锁）机制。门要么从锁中弹出，要么可以通过推门打开。
 
-We want to ensure you don't accidentally open the door when you miss-clicked
-the button (for example, while not at home 😬). Therefore, we have improved
-the behavior of locks in our user interface by requiring you to confirm the
-action.
+我们希望确保您不会因为误点按钮（例如，不在家时 😬）而意外打开门。因此，我们改进了用户界面中门锁的行为，要求您确认操作。
 
 <img class="no-shadow" src='/images/blog/2024-04/lock-unlatch-confirmation.gif' alt='Screen recording showing the confirmation in the UI when unlatching/opening a door.'>
 
-## Even more performance!
+## 更多性能提升！
 
-Remember how we wrote last release that [Home Assistant now boots twice as fast](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)?
-Well, [@bdraco] wasn't done yet and teamed up with [@balloob]. If you thought
-the previous release was fast, you are in for a treat! 🚀 The difference is,
-yet again, very noticeable.
+还记得上个版本我们写道 [Home Assistant 现在启动速度快了一倍](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)吗？好吧，[@bdraco] 还没停下脚步，并与 [@balloob] 携手合作。如果您觉得上一个版本已经很快了，那这个版本会让您惊喜！🚀 差异再次非常明显。
 
-Besides streamlining what is loaded at startup (and doing less loading), we
-have adjusted the startup time tracking. It used to be that one integration
-could push other integrations to be slow too; that should no longer be the case,
-making this a more accurate representation of the actual startup time.
+除了精简启动时加载的内容（并减少加载量）之外，我们还调整了启动时间跟踪。以前，一个集成可能会拖慢其他集成的启动速度；现在这种情况不应再发生，这使得启动时间能更准确地反映实际启动耗时。
 
-Want to learn about the individual startup times of your integrations? You can
-find them in the {% my repairs title="**Settings** > **System** > **Repairs**" %}
-page by selecting the three-dotted menu in the top right and selecting the
-**Integration startup time** item.
+想了解各个集成的启动时间吗？您可以在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 页面中找到它们：点击右上角的三点菜单，然后选择**集成启动时间**项。
 
 {% my repairs badge %}
 
 [@bdraco]: https://github.com/bdraco
 [@balloob]: https://github.com/balloob
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本版本还有更多改进；以下是本版本中其他一些值得关注的变更：
 
-- [@karwosts] has improved your Home Assistant {% my profile title="user profile" %}
-  page, making navigating and finding the settings you are looking for easier.
-  Nice work!
-- If you use a [sentence trigger] in your automation to trigger it using
-  [Assist]. The trigger will now include the `device_id` in its trigger data
-  you can automate with. Thanks, [@synesthesiam]!
-- The [HomeWizard Energy] integration now supports the newest generation of
-  HomeWizard Energy Sockets! Thanks, [@DCSBL]!
-- We can now ship new releases of Home Assistant in waaay less time.
-  Building and shipping Home Assistant for you, went down from 1.5-2 hours to
-  just 20 minutes! 🚀 Thanks [@edenhaus]!  
-  [Learn more about it in our developer blog](https://developers.home-assistant.io/blog/2024/04/03/build-images-with-uv/).
-- [Reolink] now supports PTZ patrol start/stop, package detection and controls
-  for playing quick reply messages. Thanks, [@starkillerOG]!
-- We have brand new template functions available to list [all the issues] in
-  your repairs dashboard. Thanks, [@RoboMagus]!
-- If you prefer your wind speed sensors to be in Beaufort, you are in luck!
-  You can now change the unit of measurement to Beaufort. Thanks, [@fwestenberg]!
-- The [Husqvarna Automower] integration development continues and has additional
-  new entities, including sensors, select entities, and a device tracker.
-  Thanks, [@Thomas55555]!
-- [@catsmanac] has added a sensor to monitor the battery storage attached
-  to your [Enphase Envoy]; it works with the energy dashboard! Nice!
-- The [Xiaomi BLE] integration now supports locks and fingerprint readers!
-  Awesome, [@Ernst79]!
+- [@karwosts] 改进了 Home Assistant 的 {% my profile title="user profile" %} 页面，使导航和查找所需设置更加容易。干得漂亮！
+- 如果您在自动化中使用[句子触发器]通过 [Assist] 来触发它，该触发器现在会在其触发数据中包含 `device_id`，供您进行自动化使用。感谢 [@synesthesiam]！
+- [HomeWizard Energy] 集成现在支持最新一代的 HomeWizard Energy 插座！感谢 [@DCSBL]！
+- 我们现在可以用更少的时间发布新版本的 Home Assistant。为您构建和发布 Home Assistant 的时间从 1.5-2 小时缩短到了仅仅 20 分钟！🚀 感谢 [@edenhaus]！  
+  [在我们的开发者博客中了解更多](https://developers.home-assistant.io/blog/2024/04/03/build-images-with-uv/)。
+- [Reolink] 现在支持 PTZ 巡航启动/停止、包裹检测以及播放快速回复消息的控制。感谢 [@starkillerOG]！
+- 我们提供了全新的模板函数，可用于列出维修仪表盘中的[所有问题]。感谢 [@RoboMagus]！
+- 如果您希望风速传感器使用蒲福风级，那您运气不错！您现在可以将计量单位更改为蒲福风级。感谢 [@fwestenberg]！
+- [Husqvarna Automower] 集成的开发仍在继续，并新增了更多实体，包括传感器、选择实体和设备追踪器。感谢 [@Thomas55555]！
+- [@catsmanac] 添加了一个传感器，用于监控连接到您的 [Enphase Envoy] 的电池储能；它可以在能源仪表盘中使用！太棒了！
+- [Xiaomi BLE] 集成现在支持门锁和指纹读取器！太赞了，[@Ernst79]！
 
 [@catsmanac]: https://github.com/catsmanac
 [@DCSBL]: https://github.com/DCSBL
@@ -479,18 +308,16 @@ noteworthy changes this release:
 [sentence trigger]: /docs/automation/trigger/#sentence-trigger
 [Xiaomi BLE]: /integrations/xiaomi_ble
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎以下新集成加入本版本：
 
-- **[Fyta]**, added by [@dontinelli]<br />
-  Monitor your plants with Fyta, a smart plant sensor that measures light,
-  temperature, humidity, and soil moisture.
-- **[Motionblinds Bluetooth]**, added by [@LennP]<br />
-  Control your Bluetooth Low Energy Motionblinds motorized window coverings.
-- **[Ollama]**, added by [@synesthesiam]<br />
-  Ollama a fully local AI conversation platform that can be used to create
-  custom voice assistants.
+- **[Fyta]**，由 [@dontinelli] 添加<br />
+  使用 Fyta 监控您的植物，这是一款可测量光照、温度、湿度和土壤湿度的智能植物传感器。
+- **[Motionblinds Bluetooth]**，由 [@LennP] 添加<br />
+  控制您的蓝牙低功耗 Motionblinds 电动窗帘。
+- **[Ollama]**，由 [@synesthesiam] 添加<br />
+  Ollama 是一个完全本地的 AI 对话平台，可用于创建自定义语音助手。
 
 [@dontinelli]: https://github.com/dontinelli
 [@LennP]: https://github.com/LennP
@@ -499,23 +326,21 @@ We welcome the following new integrations in this release:
 [Motionblinds Bluetooth]: /integrations/motionblinds_ble
 [Ollama]: /integrations/ollama
 
-This release also has new virtual integration. Virtual integrations are stubs
-that are handled by other (existing) integrations to help with findability.
-The following virtual integration have been added:
+本版本还新增了虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于提高可查找性。以下虚拟集成已被添加：
 
-- **[Sacramento Municipal Utility District (SMUD)]**, provided by [Opower]
+- **[Sacramento Municipal Utility District (SMUD)]**，由 [Opower] 提供
 
 [Sacramento Municipal Utility District (SMUD)]: /integrations/smud
 [Opower]: /integrations/opower
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 进行设置：
 
-- **[Lutron Homeworks]**, done by [@emontnemery]
-- **[17TRACK]**, done by [@shaiu]
-- **[Downloader]**, done by [@erwindouna]
-- **[ROVA]**, done by [@GidoHakvoort]
+- **[Lutron Homeworks]**，由 [@emontnemery] 完成
+- **[17TRACK]**，由 [@shaiu] 完成
+- **[Downloader]**，由 [@erwindouna] 完成
+- **[ROVA]**，由 [@GidoHakvoort] 完成
 
 [@emontnemery]: https://github.com/emontnemery
 [@erwindouna]: https://github.com/erwindouna
@@ -797,33 +622,22 @@ The following integrations are now available via the Home Assistant UI:
 [@ravermeister]: https://github.com/ravermeister
 [@slyoldfox]: https://github.com/slyoldfox
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
+Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及构建开放家庭（Open Home）的其他新闻直接送达你的收件箱。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
-
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "Python 3.11 support has been removed" %}
 
-Python 3.11 support has previously been deprecated and has now been removed.
-Home Assistant now requires Python 3.12 to run.
+Python 3.11 支持此前已被弃用，现已被移除。Home Assistant 现在需要 Python 3.12 才能运行。
 
-You don’t have to do anything if you are using the Home Assistant Operating
-System, Home Assistant Container, or Home Assistant Supervised installation
-method. In those cases, we handle all of this for you. Your system has been
-using Python 3.12 for quite some time already.
+如果你使用的是 Home Assistant Operating System、Home Assistant Container 或 Home Assistant Supervised 安装方式，则无需执行任何操作。在这些情况下，我们会为你处理所有这些事情。你的系统其实已经在使用 Python 3.12 相当长一段时间了。
 
 ([@frenck] - [#114220])
 
@@ -834,14 +648,11 @@ using Python 3.12 for quite some time already.
 
 {% details "AEMET OpenData" %}
 
-The AEMET OpenData integration previously created two entities for each
-configured location: one provided daily weather forecasts and the other hourly
-forecasts.
+AEMET OpenData 集成此前会为每个已配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The AEMET OpenData integration now only creates a single entity that provides
-both daily and hourly weather forecasts.
+AEMET OpenData 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#110764]) ([documentation](/integrations/aemet))
+([@gjohansson-ST] - [#110764]) ([文档](/integrations/aemet))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#110764]: https://github.com/home-assistant/core/pull/110764
@@ -850,17 +661,16 @@ both daily and hourly weather forecasts.
 
 {% details "Dexcom" %}
 
-The trend sensor now uses values that are using snake_case instead of a space
-in the middle:
+趋势传感器现在使用 snake_case 命名的值，而不是中间带空格的值：
 
 - `rising quickly` -> `rising_quickly`
 - `rising slightly` -> `rising_slightly`
 - `falling slightly` -> `falling_slightly`
 - `falling quickly` -> `falling_quickly`
 
-Please update your automations and scripts accordingly.
+请相应地更新你的自动化和脚本。
 
-([@joostlek] - [#112423]) ([documentation](/integrations/dexcom))
+([@joostlek] - [#112423]) ([文档](/integrations/dexcom))
 
 [@joostlek]: https://github.com/joostlek
 [#112423]: https://github.com/home-assistant/core/pull/112423
@@ -869,13 +679,11 @@ Please update your automations and scripts accordingly.
 
 {% details "ecobee" %}
 
-The non-functional `away` preset mode has been replaced with the correct
-`away_indefinitely` preset mode.
+无法正常工作的 `away` 预设模式已被替换为正确的 `away_indefinitely` 预设模式。
 
-If any automation or script depends on the `away` preset mode,
-it needs to be updated.
+如果有任何自动化或脚本依赖于 `away` 预设模式，则需要对其进行更新。
 
-([@alexsydell] - [#108636]) ([documentation](/integrations/ecobee))
+([@alexsydell] - [#108636]) ([文档](/integrations/ecobee))
 
 [@alexsydell]: https://github.com/alexsydell
 [#108636]: https://github.com/home-assistant/core/pull/108636
@@ -884,14 +692,11 @@ it needs to be updated.
 
 {% details "Environment Canada" %}
 
-The Environment Canada integration previously created two entities for each
-configured location: one provided daily weather forecasts and the other hourly
-forecasts.
+Environment Canada 集成此前会为每个已配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The Environment Canada integration now only creates a single entity that
-provides both daily and hourly weather forecasts.
+Environment Canada 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112447]) ([documentation](/integrations/environment_canada))
+([@gjohansson-ST] - [#112447]) ([文档](/integrations/environment_canada))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112447]: https://github.com/home-assistant/core/pull/112447
@@ -900,14 +705,11 @@ provides both daily and hourly weather forecasts.
 
 {% details "National Weather Service (NWS)" %}
 
-The National Weather Service integration previously created two entities for each
-configured location: one provided daily weather forecasts and the other hourly
-forecasts.
+National Weather Service 集成此前会为每个已配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The National Weather Service integration now only creates a single entity that
-provides both daily and hourly weather forecasts.
+National Weather Service 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112503]) ([documentation](/integrations/nws))
+([@gjohansson-ST] - [#112503]) ([文档](/integrations/nws))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112503]: https://github.com/home-assistant/core/pull/112503
@@ -916,13 +718,11 @@ provides both daily and hourly weather forecasts.
 
 {% details "Met Éireann" %}
 
-The Met Éireann integration previously created two entities for each configured
-location: one provided daily weather forecasts and the other hourly forecasts.
+Met Éireann 集成此前会为每个已配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The Met Éireann integration now only creates a single entity that provides both
-daily and hourly weather forecasts.
+Met Éireann 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112449]) ([documentation](/integrations/met_eireann))
+([@gjohansson-ST] - [#112449]) ([文档](/integrations/met_eireann))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112449]: https://github.com/home-assistant/core/pull/112449
@@ -931,13 +731,11 @@ daily and hourly weather forecasts.
 
 {% details "Met Office" %}
 
-The Met Office integration previously created two entities for each configured
-location: one provided daily weather forecasts and the other hourly forecasts.
+Met Office 集成此前会为每个已配置的位置创建两个实体：一个提供每日天气预报，另一个提供每小时天气预报。
 
-The Met Office integration now only creates a single entity that provides both
-daily and hourly weather forecasts.
+Met Office 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112452]) ([documentation](/integrations/metoffice))
+([@gjohansson-ST] - [#112452]) ([文档](/integrations/metoffice))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112452]: https://github.com/home-assistant/core/pull/112452
@@ -946,13 +744,11 @@ daily and hourly weather forecasts.
 
 {% details "Modbus" %}
 
-The Modbus integration does not allow a configuration with the device only
-(no entities); this will create an issue, and the entry will not be loaded.
+Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生问题，该配置项将无法加载。
 
-For the special cases (like some custom_components) where it is wanted,
-please add a dummy entity.
+对于需要这种特殊情况的场景（例如某些 custom_components），请添加一个虚拟实体。
 
-([@janiversen] - [#113516]) ([documentation](/integrations/modbus))
+([@janiversen] - [#113516]) ([文档](/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#113516]: https://github.com/home-assistant/core/pull/113516
@@ -961,19 +757,13 @@ please add a dummy entity.
 
 {% details "MQTT" %}
 
-Support for `brightness` is now assumed for `mqtt` lights with the `json` schema
-unless only color modes `rgb`, `rgbw`, or `rgbww` are supported.
+对于采用 `json` 模式的 `mqtt` 灯，现在假定支持 `brightness`，除非其仅支持 `rgb`、`rgbw` 或 `rgbww` 颜色模式。
 
-For lights which only support  color modes `rgb`, `rgbw`, or `rgbww`, 
-the `brightness` option flag can still be set to `false` if brightness is not
-supported. In this case brightness support is emulated in Home Assistant by
-scaling the RGBx-values.
+对于仅支持 `rgb`、`rgbw` 或 `rgbww` 颜色模式的灯，如果不支持亮度，仍然可以将 `brightness` 选项标志设置为 `false`。在这种情况下，Home Assistant 会通过对 RGBx 值进行缩放来模拟亮度支持。
 
-For all other color modes except `ColorMode.ONOFF`, it is assumed brightness is
-supported, and the `brightness` attribute will be included in the MQTT payload
-when the `brightness` attribute is supplied to the `light.turn_on` service.
+对于除 `ColorMode.ONOFF` 之外的所有其他颜色模式，均假定支持亮度，并且当向 `light.turn_on` 服务提供 `brightness` 属性时，`brightness` 属性将包含在 MQTT 载荷中。
 
-([@jbouwh] - [#111676]) ([documentation](/integrations/mqtt))
+([@jbouwh] - [#111676]) ([文档](/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#111676]: https://github.com/home-assistant/core/pull/111676
@@ -982,12 +772,11 @@ when the `brightness` attribute is supplied to the `light.turn_on` service.
 
 {% details "myUplink" %}
 
-If you have a Nibe SMO 20 in your account, you will notice that some 550
-entities are no longer provided by the integration.
+如果你的账户中有 Nibe SMO 20，你会注意到该集成不再提供约 550 个实体。
 
-You can safely remove these entities as the integration does not use them.
+你可以放心地移除这些实体，因为集成并不使用它们。
 
-([@astrandb] - [#113493]) ([documentation](/integrations/myuplink))
+([@astrandb] - [#113493]) ([文档](/integrations/myuplink))
 
 [@astrandb]: https://github.com/astrandb
 [#113493]: https://github.com/home-assistant/core/pull/113493
@@ -996,11 +785,9 @@ You can safely remove these entities as the integration does not use them.
 
 {% details "Waze Travel Time" %}
 
-The options `excl_filter` and `incl_filter` now filter for exact matches to
-street names in the route. Previously, they only filtered on the short
-description of the route.
+选项 `excl_filter` 和 `incl_filter` 现在会对路线中的街道名称进行精确匹配过滤。此前，它们仅根据路线的简短描述进行过滤。
 
-([@eifinger] - [#108613]) ([documentation](/integrations/waze_travel_time))
+([@eifinger] - [#108613]) ([文档](/integrations/waze_travel_time))
 
 [@eifinger]: https://github.com/eifinger
 [#108613]: https://github.com/home-assistant/core/pull/108613
@@ -1009,44 +796,38 @@ description of the route.
 
 {% details "Weather" %}
 
-The previously deprecated `forecast` attribute of weather entities, has now been
-removed. Use the [`weather.get_forecasts`](/integrations/weather#service-weatherget_forecasts)
-service to get the forecast data instead.
+此前已弃用的天气实体 `forecast` 属性现已被移除。请改用 [`weather.get_forecasts`](/integrations/weather#service-weatherget_forecasts) 服务来获取预报数据。
 
-([@gjohansson-ST] - [#110761]) ([documentation](/integrations/metoffice))
+([@gjohansson-ST] - [#110761]) ([文档](/integrations/metoffice))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#110761]: https://github.com/home-assistant/core/pull/110761
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解适用于你的集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得关注的几项：
 
-- [Climate entity auxiliary heater is deprecated](https://developers.home-assistant.io/blog/2024/03/10/climate-aux-heater-deprecated)
-- [Config Entries can now provide a reconfigure step](https://developers.home-assistant.io/blog/2024/03/21/config-entry-reconfigure-step)
-- [Deprecate hass.helpers usage](https://developers.home-assistant.io/blog/2024/03/30/deprecate-hass-helpers/)
-- [Deprecating `async_run_job` and `async_add_job`](https://developers.home-assistant.io/blog/2024/03/13/deprecate_add_run_job)
-- [How uv saves Home Assistant 215 compute hours per month](https://developers.home-assistant.io/blog/2024/04/03/build-images-with-uv/)
-- [Integrations import in the executor to avoid blocking the event loop](https://developers.home-assistant.io/blog/2024/03/09/import_executor_default)
-- [New state timestamp State.last_reported](https://developers.home-assistant.io/blog/2024/03/20/state_reported_timestamp)
-- [Raising exceptions with translations](https://developers.home-assistant.io/blog/2024/03/15/exception-translations)
+- [Climate 实体辅助加热器已被弃用](https://developers.home-assistant.io/blog/2024/03/10/climate-aux-heater-deprecated)
+- [配置项现在可以提供重新配置步骤](https://developers.home-assistant.io/blog/2024/03/21/config-entry-reconfigure-step)
+- [弃用 hass.helpers 的使用](https://developers.home-assistant.io/blog/2024/03/30/deprecate-hass-helpers/)
+- [弃用 `async_run_job` 和 `async_add_job`](https://developers.home-assistant.io/blog/2024/03/13/deprecate_add_run_job)
+- [uv 如何每月为 Home Assistant 节省 215 个计算小时](https://developers.home-assistant.io/blog/2024/04/03/build-images-with-uv/)
+- [在执行器中导入集成以避免阻塞事件循环](https://developers.home-assistant.io/blog/2024/03/09/import_executor_default)
+- [新的状态时间戳 State.last_reported](https://developers.home-assistant.io/blog/2024/03/20/state_reported_timestamp)
+- [抛出带翻译的异常](https://developers.home-assistant.io/blog/2024/03/15/exception-translations)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Farewell to the following
+## 告别以下集成
 
-The following integrations are also no longer available as of this release:
+以下集成自本次发布起也不再可用：
 
-- **OpenCV** has been removed. The integration has been in a broken state
-  for over a year and currently has no path forward.
+- **OpenCV** 已被移除。该集成已处于损坏状态超过一年，目前没有可行的前进方向。
   ([@thecode] - [#113455])
 
 [@thecode]: https://github.com/thecode
 [#113455]: https://github.com/home-assistant/core/pull/113455
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2024.4](/changelogs/core-2024.4)
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.4 完整更新日志](/changelogs/core-2024.4)

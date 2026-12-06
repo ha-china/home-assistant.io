@@ -1,21 +1,21 @@
 {%- assign domain = include.domain | default: page.ha_domain -%}
 {%- assign domain_conditions = site.conditions | where: "domain", domain | sort: "condition" -%}
 
-## List of conditions
+## 条件列表
 
 {% if domain_conditions.size > 0 %}
 
-The {{ page.title }} {% term integration %} provides the following conditions. Each link below opens a dedicated page with examples, fields, and a step-by-step UI walkthrough.
+{{ page.title }} {% term integration %} 提供以下条件。下方每个链接都会打开一个专门的页面，其中包含示例、字段以及分步的 UI 操作演示。
 
 {% for cnd in domain_conditions %}
 - [{{ cnd.title }}]({{ cnd.url }}) (`{{ cnd.condition }}`)
     {{ cnd.description }}
 {% endfor %}
 
-For an overview of every condition across all integrations, see the [conditions reference](/conditions/).
+要查看所有集成中每个条件的概览，请参阅[条件参考](/conditions/)。
 
 {% else %}
 
-This integration does not provide any documented conditions yet. See the [conditions reference](/conditions/) for conditions from other integrations.
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/conditions/)。
 
 {% endif %}

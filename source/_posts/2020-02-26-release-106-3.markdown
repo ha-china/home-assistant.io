@@ -12,61 +12,59 @@ categories:
 - Core
 og_image: /images/blog/2020-03-0.106.3/social.png
 ---
-
 <a href='/integrations/#version/0.106'><img src='/images/blog/2020-03-0.106.3/components.png' style='border: 0;box-shadow: none; display: block; margin-left: auto; margin-right: auto;'></a>
 
-In December 2019, an outbreak of a novel [Coronavirus](https://en.wikipedia.org/wiki/Coronavirus)
-also called severe acute respiratory syndrome coronavirus-2
-([SARS-CoV-2](https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2)),
-began in the Wuhan region of China. This virus can cause the
-[COVID-19](https://en.wikipedia.org/wiki/Coronavirus_disease_2019) disease.
+2019年12月，一种新型[冠状病毒](https://en.wikipedia.org/wiki/Coronavirus)
+（又称严重急性呼吸综合征冠状病毒2，即
+[SARS-CoV-2](https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2)）
+的疫情在中国武汉地区爆发。这种病毒可导致
+[COVID-19](https://en.wikipedia.org/wiki/Coronavirus_disease_2019)疾病。
 
-This novel Coronavirus is spreading globally at a disturbing rate, which keeps
-everybody on top of the news. The media worldwide is covering the spread of
-the virus constantly, and a lot of people are tracking the number of cases
-in their country.
+这种新型冠状病毒正以令人不安的速度在全球蔓延，
+这让每个人都时刻关注着新闻。世界各地的媒体持续报道
+病毒的传播动态，许多人都在追踪
+自己国家的病例数量。
 
-This special release adds the [Coronavirus integration](/integrations/coronavirus),
-allowing you to track the outbreak from within Home Assistant.
+本次特别版本添加了[冠状病毒集成](/integrations/coronavirus)，
+让您可以在 Home Assistant 中追踪疫情。
 
-## The Coronavirus integration
+## 冠状病毒集成
 
-While having a meeting at [Nabu Casa](https://www.nabucasa.com/),
-we caught ourselves talking a lot about the state of the virus spreading in
-the countries we live in. Which brought us to the subject of being able to
-track the virus in Home Assistant itself.
+在 [Nabu Casa](https://www.nabucasa.com/) 开会时，
+我们发现自己聊了很多关于各自国家病毒传播状况的话题。
+这让我们想到了能否在 Home Assistant 本身中
+追踪病毒。
 
-So together, we started working on an integration right away. We decided to
-bring you a special release of Home Assistant that includes this integration.
+于是，我们马上开始一起开发一个集成。我们决定
+为您带来一个包含此集成的 Home Assistant 特别版本。
 
-The Coronavirus integration tracks the number of people that are confirmed with,
-recovered from, and deceased caused by the virus in your country, or worldwide.
+冠状病毒集成会追踪您所在国家或全球范围内
+确诊感染、康复以及死于该病毒的人数。
 
-The data is sourced from the [Johns Hopkins University](https://www.arcgis.com/apps/opsdashboard/index.html#/bda7594740fd40299423467b48e9ecf6).
+数据来源于[约翰斯·霍普金斯大学](https://www.arcgis.com/apps/opsdashboard/index.html#/bda7594740fd40299423467b48e9ecf6)。
 
 <p class='img'>
 <img src='/images/blog/2020-03-0.106.3/screenshot.png' alt='Screenshot of the Coronavirus integration in Home Assistant'></a>
-Screenshot of the Coronavirus integration in Home Assistant.
+Home Assistant 中冠状病毒集成的截图。
 </p>
 
-## Adding the Coronavirus integration
+## 添加冠状病毒集成
 
-This integration can be configured via the Home Assistant frontend.
+此集成可以通过 Home Assistant 前端进行配置。
 
-- Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-- Click on the `+` in the bottom right corner to add a new integration.
-- Search and select the **Coronavirus** integration form the list.
-- Follow the instruction on screen to add the sensors. Either choose for adding
-  world-wide sensors, or a specific set of sensors for your country.
+- 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+- 点击右下角的 `+` 来添加新的集成。
+- 在列表中搜索并选择**冠状病毒**集成。
+- 按照屏幕上的说明添加传感器。您可以选择添加全球传感器，
+  或者选择针对您所在国家的一组特定传感器。
 
-If you want to track both world-wide and one or more countries at the same time,
-you can repeat the configuration process described above to add multiple
-instances of the integration.
+如果您想同时追踪全球数据和一个或多个国家，
+可以重复上述配置过程来添加该集成的
+多个实例。
 
-## Resources
+## 资源
 
-For the latest information about the Coronavirus, be sure check the website
-of the [World Health Organization](https://www.who.int/). The WHO provides
-good information on
-[basic protective measures](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public)
-you can take against the new Coronavirus.
+有关新型冠状病毒的最新信息，请务必查看
+[世界卫生组织](https://www.who.int/)的网站。世卫组织就
+您可以采取的应对新型冠状病毒的
+[基本防护措施](https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public)提供了很好的信息。

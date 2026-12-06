@@ -10,112 +10,111 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2025-05-deprecation/art.png
 ---
-
 <img src='/images/blog/2025-05-deprecation/art.png' style='border: 0;box-shadow: none;' alt="Deprecating Core and Supervised installation methods, and 32-bit systems">
 
-We are today officially deprecating two installation methods and three legacy CPU architectures. We always strive to have Home Assistant run on almost anything, but sometimes we must make difficult decisions to keep the project moving forward. Though these changes will only affect a small percentage of Home Assistant users, we want to do everything in our power to make this easy for those who may need to migrate.
+我们今天正式弃用两种安装方法和三种旧版 CPU 架构。我们一直努力让 Home Assistant 几乎能在任何设备上运行，但有时为了推动项目向前发展，我们必须做出艰难的决定。尽管这些变更只会影响一小部分 Home Assistant 用户，我们仍希望尽一切努力，让可能需要迁移的用户能够轻松完成迁移。
 
-Beginning with Home Assistant 2025.6, affected systems will display a notification after updating, indicating that **support will end in six months (with release 2025.12)** and include a recommendation to [migrate to a supported system](#how-to-migrate). In this post, we'll go into our thinking on these deprecations and our findings after consulting the community on these changes.
+从 Home Assistant 2025.6 开始，受影响的系统在更新后会显示一条通知，指出**支持将于六个月后（2025.12 版本）终止**，并建议[迁移到受支持的系统](#how-to-migrate)。在这篇文章中，我们将深入探讨这些弃用背后的考量，以及就这些变更咨询社区后的发现。
 
-We have deprecated the following installation methods:
+我们已弃用以下安装方法：
 
-- **Home Assistant Core** installation method, where you run your system in a Python environment, not to be confused with Container (for example, running your system in Docker).
-- **Home Assistant's Supervised** installation method, which involves running your own operating system, then installing the Supervisor and other requirements on top of that.
+- **Home Assistant Core** 安装方法，即在 Python 环境中运行系统，请勿与 Container（例如在 Docker 中运行系统）混淆。
+- **Home Assistant Supervised** 安装方法，即先运行自己的操作系统，然后在其上安装 Supervisor 及其他依赖组件。
 
-These are advanced installation methods, with only a small percentage of the community opting to use them. If you are using these methods, you can continue to do so (you can even continue to update your system), but in six months time, you will no longer be supported, which I'll explain the impacts of in the next section. References to these installation methods will be removed from our documentation after our next release (2025.6). Going forward [Home Assistant OS](https://github.com/home-assistant/operating-system) and [Home Assistant Container](https://hub.docker.com/r/homeassistant/home-assistant) will become the only supported installation methods.
+这些是高级安装方法，只有一小部分社区用户选择使用。如果您正在使用这些方法，可以继续使用（甚至可以继续更新系统），但六个月后，您将不再获得支持，其影响将在下一节中说明。在下一个版本（2025.6）发布后，我们的文档中将移除对这些安装方法的引用。今后，[Home Assistant OS](https://github.com/home-assistant/operating-system) 和 [Home Assistant Container](https://hub.docker.com/r/homeassistant/home-assistant) 将成为仅有的受支持安装方法。
 
-In the future, only the currently supported 64-bit architectures (aarch64 and amd64) will be used. The following legacy architectures are being deprecated:
+未来将只使用目前受支持的 64 位架构（aarch64 和 amd64）。以下旧架构将被弃用：
 
-- **i386** (32-bit x86) is an architecture used by Intel and AMD predominantly before 2003, but some later processors still utilized it (e.g., early Intel Atom models).
-- **armhf** (32-bit ARM hard-float) was used by very early single-board computers, notably the original Raspberry Pi.
-- **armv7** (32-bit ARM) was used by a number of early single-board computers, most notably the Raspberry Pi 2.
+- **i386**（32 位 x86）是 Intel 和 AMD 在 2003 年之前主要使用的架构，但一些较晚的处理器仍在使用它（例如早期的 Intel Atom 型号）。
+- **armhf**（32 位 ARM hard-float）曾被非常早期的单板计算机使用，最著名的是初代 Raspberry Pi。
+- **armv7**（32 位 ARM）曾被许多早期单板计算机使用，最著名的是 Raspberry Pi 2。
 
-If you are one of the few with a system using these architectures, you will receive a notification after updating to 2025.6, and it will describe how to migrate your system. In six months, your system will become unsupported and will no longer receive updates.
+如果您是少数使用这些架构系统的用户之一，更新到 2025.6 后会收到一条通知，其中会说明如何迁移您的系统。六个月后，您的系统将不再受支持，也不再接收更新。
 
-[Check our guide to see if your current Home Assistant installation is affected.](#check-if-youre-affected)<!--more-->
+[查看我们的指南，确认您当前的 Home Assistant 安装是否受到影响。](#check-if-youre-affected)<!--more-->
 
-## What does deprecated and unsupported mean
+## 弃用和不受支持意味着什么
 
-In the simplest terms, deprecation is where you stop recommending a certain feature to users as you intend to remove it soon. As we deprecated the Core and Supervised installations methods today, that means we are now working to remove all references to them from our documentation. The goal is to guide new users towards installation methods we plan to support long term, and discourage the use of those that are being phased out.
+简单来说，弃用是指您不再向用户推荐某个功能，因为您打算很快将其移除。由于我们今天弃用了 Core 和 Supervised 安装方法，这意味着我们现在正在努力从文档中移除所有对它们的引用。目标是引导新用户使用我们计划长期支持的安装方法，并劝阻使用那些正在被逐步淘汰的方法。
 
-Even though they are being deprecated, we are committing to support them for a further six months (until release 2025.12), giving existing users time to migrate to Home Assistant OS or Container. During this time we will ensure these installation types keep functioning as normal during the deprecation period. However, after those six months have elapsed, these methods will become unsupported, which means issue reports will no longer be accepted. As these installation methods are used for the development of Home Assistant, it will still be technically possible to update them. We still would recommend migrating to a supported method, but that's your choice.
+尽管它们被弃用，我们承诺再支持六个月（直到 2025.12 版本），让现有用户有时间迁移到 Home Assistant OS 或 Container。在此期间，我们将确保这些安装类型在弃用期内正常运行。然而，六个月过后，这些方法将不再受支持，这意味着我们将不再接受问题报告。由于这些安装方法被用于 Home Assistant 的开发，从技术上讲仍然可以更新它们。我们仍然建议迁移到受支持的方法，但这由您自己决定。
 
-As i386, armhf, and armv7 architectures have also been deprecated, we are currently removing references to them from our documentation. More importantly, they will also be subject to a six-month support window. After that support ends (from release 2025.12 onwards), we will no longer build or release distributions or containers targeting these platforms. This will mean that in six months' time, there will be no more updates for these systems, and if users encounter issues, they will no longer be able to ask for support from Home Assistant maintainers.
+由于 i386、armhf 和 armv7 架构也已被弃用，我们目前正在从文档中移除对它们的引用。更重要的是，它们同样适用六个月的支持期。支持结束后（从 2025.12 版本起），我们将不再为这些平台构建或发布发行版或容器。这意味着六个月后，这些系统将不再有更新，如果用户遇到问题，也将无法再向 Home Assistant 维护者寻求支持。
 
-## Why we made this decision
+## 我们为什么做出这个决定
 
-### Core and Supervised
+### Core 和 Supervised
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/analytics.png' alt="OS and Container represent the vast majority of installation methods">From our <a href="https://analytics.home-assistant.io/">opt-in analytics</a></p>
+<p class='img'><img src='/images/blog/2025-05-deprecation/analytics.png' alt="OS and Container represent the vast majority of installation methods">来自我们的 <a href="https://analytics.home-assistant.io/">选择性加入的分析数据</a></p>
 
-The Core and Supervised installation methods are not only complex for users to install and maintain --- they're also challenging for the Home Assistant team to support. In the past, there were compelling reasons, outside Home Assistant development, to run these installation methods, but for most people those reasons are disappearing. Home Assistant OS is very capable with a rich ecosystem of add-ons, while also being easy to run in a virtual machine. Container adoption has become mainstream, now being widely available along with systems having more resources to run them. Steadily, we've seen year-on-year reductions in the percentage of Core and Supervised installations (currently standing at 2.5% and 3.3% respectively).
+Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——对 Home Assistant 团队来说支持起来也很有挑战。过去，在 Home Assistant 开发之外，运行这些安装方法有一些令人信服的理由，但对大多数人来说，这些理由正在消失。Home Assistant OS 功能强大，拥有丰富的附加组件生态系统，同时也很容易在虚拟机中运行。Container 的采用已成为主流，如今广泛可用，而且系统也拥有更多资源来运行它们。我们逐年看到 Core 和 Supervised 安装占比的下降（目前分别为 2.5% 和 3.3%）。
 
-As Core and Supervised are more complex to maintain, they generate more issues that are more difficult to solve. This complexity places a disproportionate burden on our community-driven support system, where volunteers generously give their time to help others. It also takes time away from assisting the vast majority of users who are on the simpler to maintain installation methods. Along with this, new users could sometimes be swayed into running Core or Supervised, and have a bad experience that could cause them to give up on the best way to automate their home. By focusing our support and documentation on OS and Container methods, we can greatly improve the onboarding experience and ensure a smoother start for new users.
+由于 Core 和 Supervised 维护起来更复杂，它们产生的问题更多、也更难解决。这种复杂性给我们社区驱动的支持体系带来了不成比例的负担，而志愿者们在其中慷慨地贡献时间来帮助他人。这也占用了帮助绝大多数使用更易维护的安装方法的用户的时间。此外，新用户有时会被引导去运行 Core 或 Supervised，从而获得糟糕的体验，可能导致他们放弃这个自动化家居的最佳方式。通过将我们的支持和文档集中在 OS 和 Container 方法上，我们可以大幅改善新用户的上手体验，确保更顺利的起步。
 
-### Legacy 32-bit architectures
+### 旧版 32 位架构
 
-Though Home Assistant is very lean and can run great on older or low-spec hardware, the architectures we're deprecating are definitely on the leaner side of the spectrum. That probably explains why we see such low usage figures, with i386 and armhf architectures representing less than 0.5% of installations each, and armv7 at only 0.95% of installations. More than half of Home Assistant systems using armv7 have hardware that is capable of running 64-bit operating systems, like Raspberry Pi 3 and 4. This hardware can actually upgrade and migrate to a supported 64-bit version of our Home Assistant Operating System
+虽然 Home Assistant 非常精简，可以在较旧或低配置的硬件上良好运行，但我们正在弃用的架构确实处于精简程度较高的那一端。这或许解释了为什么使用率如此之低：i386 和 armhf 架构各占安装量的不到 0.5%，而 armv7 仅占 0.95%。使用 armv7 的 Home Assistant 系统中，超过一半的硬件能够运行 64 位操作系统，例如 Raspberry Pi 3 和 4。这些硬件实际上可以升级并迁移到受支持的 64 位版本的 Home Assistant 操作系统。
 
-The broader software and hardware industries have also shifted away from these older 32-bit systems. Most have adopted 64-bit architectures such as amd64 and aarch64, and we are seeing more projects we depend on no longer supporting these 32-bit architectures. There have already been several instances where keeping support for these architectures has held back the development of new features.
+更广泛的软硬件行业也已转向远离这些较旧的 32 位系统。大多数已采用 amd64 和 aarch64 等 64 位架构，而且我们看到越来越多的我们所依赖的项目不再支持这些 32 位架构。已经出现过多次因保留对这些架构的支持而阻碍新功能开发的情况。
 
-## Your feedback
+## 您的反馈
 
-For any major change, it is our goal to make sure the community guides this decision-making. When our maintainers initially proposed these deprecations, we shared this plan with the community (in our forum, GitHub, Discord, Reddit, and other social channels), using it to gather feedback. It was a constructive, civil discussion, and we learned a couple of interesting things that have helped us move this decision forward.
+对于任何重大变更，我们的目标是确保社区引导这一决策过程。当我们的维护者最初提出这些弃用建议时，我们与社区分享了这一计划（在我们的论坛、GitHub、Discord、Reddit 和其他社交渠道上），并借此收集反馈。这是一场建设性的、文明的讨论，我们了解到了一些有趣的情况，帮助我们推进了这一决定。
 
-First, our current wording is confusing to the community. Core and Supervisor are components of Home Assistant OS, but are also similar---or the same---as the names of installation methods, which is not super clear for new users. We also found these installation methods being used in ways we never expected, and there are a good number of people who were already running Home Assistant in custom and unsupported ways, not even realizing they were unsupported.
+首先，我们目前的措辞让社区感到困惑。Core 和 Supervisor 是 Home Assistant OS 的组件，但又与安装方法的名称相似——甚至相同——这对新用户来说不太清晰。我们还发现这些安装方法被以我们从未预料到的方式使用，而且有相当多的人已经在以自定义且不受支持的方式运行 Home Assistant，甚至没有意识到这是不受支持的。
 
-Many of those impacted asked for better guidance on how to migrate. A good number were unaware of our expansion of backup and restore features to all installation methods, significantly smoothing their transition to a new platform.
+许多受影响的用户希望获得更好的迁移指导。相当多的人不知道我们已将备份和恢复功能扩展到所有安装方法，这大大简化了他们向新平台的过渡。
 
-## Check if you're affected
+## 检查您是否受到影响
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/system-information.png' alt="what the system information dialog looks like">The blue arrow shows your installation type, and the red arrow displays the architecture.</p>
+<p class='img'><img src='/images/blog/2025-05-deprecation/system-information.png' alt="what the system information dialog looks like">蓝色箭头显示您的安装类型，红色箭头显示架构。</p>
 
-If you are unsure which **installation method** you are running:
+如果您不确定自己运行的是哪种**安装方法**：
 
-- Select [this link](https://my.home-assistant.io/redirect/system_health/) OR Navigate to ***Settings > System > Repairs***, select the three-dotted menu in the top right corner, and select ***System information***.
-- Check the Installation type field. If you are running Home Assistant OS, or Container, you are fine as the installation method deprecation doesn't apply to you.
+- 选择[此链接](https://my.home-assistant.io/redirect/system_health/)，或者前往"***设置 > 系统 > 修复***"，选择右上角的三点菜单，然后选择"***系统信息***"。
+- 查看"安装类型"字段。如果您运行的是 Home Assistant OS 或 Container，那么您没有问题，因为安装方法的弃用不适用于您。
 
-In this [same window](https://my.home-assistant.io/redirect/system_health/), you can find the **architecture** as well:
+在[同一个窗口](https://my.home-assistant.io/redirect/system_health/)中，您还可以找到**架构**：
 
-- The CPU architecture field will tell you exactly which architecture you are using. If you are seeing aarch64 or x86_64 here, you are fine as the architecture deprecation doesn't apply to you.
+- "CPU 架构"字段会准确告诉您使用的是哪种架构。如果这里显示的是 aarch64 或 x86_64，那么您没有问题，因为架构的弃用不适用于您。
 
-## How to migrate
+## 如何迁移
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">Green are staying, and red are deprecated.</p>
+<p class='img'><img src='/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
 
-If it's been a while since you've migrated Home Assistant systems, a lot has improved over the past several years. Switching systems is as easy as [making a backup](/common-tasks/general/#backups), downloading it, and [restoring](/common-tasks/general/#restoring-a-backup) it during the initialization of your new system (Home Assistant Link (formerly known as Home Assistant Cloud) subscribers using off-site backups can restore [with just their password](/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup)). Every Home Assistant installation method now has backups, and you can restore backups from any method onto another regardless of the differences in architecture. In many cases, very little needs to be done once the restore is successful ([to the dismay of tinkerers online](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)). Our documentation has a full list of guides on [how to install Home Assistant on different hardware](/installation/).
+如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：[创建备份](/common-tasks/general/#backups)、下载它，然后在新系统初始化期间[恢复](/common-tasks/general/#restoring-a-backup)它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以[仅凭密码](/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup)恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（[这让网上的折腾爱好者颇为失望](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)）。我们的文档中有一份完整的指南列表，介绍[如何在不同硬件上安装 Home Assistant](/installation/)。
 
-Before you think about migrating to a different installation method, you can always choose to stick with what you have. Just because it becomes unsupported by the Home Assistant project, it doesn't mean you can't keep running it like you do today. That choice is up to you.
+在考虑迁移到其他安装方法之前，您始终可以选择保持现状。即使它不再受 Home Assistant 项目支持，也不意味着您不能像今天这样继续运行它。这个选择权在您手中。
 
-| Need                                       | Currently using | Migrate to                                                                 |
+| 需求                                       | 当前使用        | 迁移到                                                                     |
 | ------------------------------------------ | --------------- | -------------------------------------------------------------------------- |
-| Home Assistant with add-ons                | Supervised      | Home Assistant OS                                                          |
-| A system without Home Assistant OS support | Supervised      | Container (many add-ons can be run as containers alongside Home Assistant) |
-| Full control of the host system            | Supervised      | Run Home Assistant OS in a VM, or Container (alongside add-on containers)  |
-| Lightweight solution                       | Core            | Container |
+| 带附加组件的 Home Assistant                | Supervised      | Home Assistant OS                                                          |
+| 不支持 Home Assistant OS 的系统            | Supervised      | Container（许多附加组件可以作为容器与 Home Assistant 一起运行）            |
+| 完全控制宿主系统                           | Supervised      | 在虚拟机中运行 Home Assistant OS，或使用 Container（与附加组件容器一起）   |
+| 轻量级方案                                 | Core            | Container |
 
-For **Home Assistant Core** users, the closest alternative is Home Assistant Container, which is most commonly used with Docker. If you can dedicate a device exclusively to Home Assistant, the recommended installation method is Home Assistant OS, which gives an appliance-like setup.
+对于 **Home Assistant Core** 用户，最接近的替代方案是 Home Assistant Container，它最常与 Docker 一起使用。如果您可以将一台设备专门用于 Home Assistant，推荐的安装方法是 Home Assistant OS，它提供类似家电的设置。
 
-For **Home Assistant Supervised** users, we recommend migrating to Home Assistant OS---it supports everything Supervised does, including add-ons. If you want more control over the OS, you can also run Home Assistant OS in a virtual machine, like with Proxmox, or go the Home Assistant Container path alternatively.
+对于 **Home Assistant Supervised** 用户，我们建议迁移到 Home Assistant OS——它支持 Supervised 所支持的一切，包括附加组件。如果您想对操作系统有更多控制，也可以在虚拟机中运行 Home Assistant OS，例如使用 Proxmox，或者改走 Home Assistant Container 路线。
 
-For **deprecated architectures**, there is generally no supported migration path using your existing hardware. You will therefore need to find alternative hardware compatible with Home Assistant OS or Container. Second-hand single-board computers and recycled small-form-factor office machines are affordable and sustainable options. In some cases, your system may be running a 32-bit operating system, but is capable of running a 64-bit one (Raspberry Pi 3 and 4 are examples of systems often running a 32-bit OS despite being capable of running 64-bit). In this case, you will need to install a 64-bit capable operating system and restore Home Assistant on that system.
+对于**被弃用的架构**，通常没有使用现有硬件的受支持迁移路径。因此，您需要寻找与 Home Assistant OS 或 Container 兼容的替代硬件。二手单板计算机和回收的小型办公主机是经济实惠且可持续的选择。在某些情况下，您的系统可能正在运行 32 位操作系统，但能够运行 64 位系统（Raspberry Pi 3 和 4 就是常见的例子，它们虽然能够运行 64 位，却常常运行 32 位操作系统）。在这种情况下，您需要安装一个支持 64 位的操作系统，并在该系统上恢复 Home Assistant。
 
-## Frequently asked questions
+## 常见问题
 
-- ***If Home Assistant Core is used for development, and part of the developer docs, why not just offer it to end-users?***\
-  This is not just about technical viability, it is also about helping and supporting people with their issues, problems, and questions, in our forums and chat. Having these options available to less technical people leads to support queries, and if they have a bad first experience that reflects poorly on the project. Users are free to continue running their systems the way they would like.
+- "***如果 Home Assistant Core 用于开发，并且是开发者文档的一部分，为什么不直接提供给最终用户？***"\
+  这不仅关乎技术上的可行性，还关乎在我们的论坛和聊天中帮助和支持人们解决他们的问题、故障和疑问。让这些选项对技术能力较弱的人开放会导致支持请求，而如果他们的初次体验很糟糕，也会给项目带来负面影响。用户可以自由地按照自己喜欢的方式继续运行他们的系统。
 
-- ***No support for Core or Supervised---can I still use them?***\
-  You can still use them even if we no longer support them. There are many users running Home Assistant in all kinds of unofficial ways. This change just means we are removing it from our end-user documentation and will no longer recommend using these installation methods from an official standpoint.
+- "***不再支持 Core 或 Supervised——我还能使用它们吗？***"\
+  即使不再受支持，您仍然可以使用它们。有许多用户以各种非官方方式运行 Home Assistant。这一变更只是意味着我们将从最终用户文档中移除它们，并且从官方角度不再推荐使用这些安装方法。
 
-- ***Will the developer documentation on these things remain?***\
-  Yes, those will remain. The developer documentation for running Home Assistant's Core Python application directly in a Python virtual environment will remain. This is how we develop. This proposal is about removing end-user documentation and support.
+- "***关于这些内容的开发者文档会保留吗？***"\
+  是的，会保留。关于在 Python 虚拟环境中直接运行 Home Assistant Core Python 应用的开发者文档将保留。这就是我们开发的方式。本提案只是关于移除最终用户文档和支持。
 
-- ***Can I start maintaining these installation methods?***\
-  While maintaining these methods will require effort, the community is free to move documentation and code to new independent projects. Our maintainers will no longer accept issues or provide end-user documentation, but that shouldn't stop anyone passionate about them from continuing to run them, or helping others to do the same.
+- "***我可以开始维护这些安装方法吗？***"\
+  虽然维护这些方法需要投入精力，但社区可以自由地将文档和代码转移到新的独立项目中。我们的维护者将不再接受问题报告或提供最终用户文档，但这不应阻止任何对这些方法充满热情的人继续运行它们，或帮助他人这样做。
 
-- ***Can I reproduce any of the installations you offer?***\
-  Yes, of course! All our pipelines are open source and transparent, you can always recreate any of our pipelines and release artifacts; either automated or manual.
+- "***我可以复现你们提供的任何安装方式吗？***"\
+  当然可以！我们所有的流水线都是开源且透明的，您随时可以重新创建我们的任何流水线和发布产物，无论是自动化的还是手动的。
 
-- ***Is this the first step towards making Home Assistant closed source/proprietary/commercial?***\
-  No, that is impossible. Home Assistant will always remain open source. Home Assistant is owned by the [Open Home Foundation](https://www.openhomefoundation.org/), a Swiss non-profit foundation that is audited and governed, and---by law---bound by its mission. This means it will always be open source and cannot be bought or sold.
+- "***这是让 Home Assistant 走向闭源/专有/商业化的第一步吗？***"\
+  不，这是不可能的。Home Assistant 将永远保持开源。Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 拥有，这是一家经过审计和治理的瑞士非营利基金会，并且——根据法律——受其使命约束。这意味着它将永远是开源的，不能被买卖。

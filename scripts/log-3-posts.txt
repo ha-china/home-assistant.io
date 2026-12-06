@@ -352,3 +352,496 @@ translated: source/_posts/2022-05-16-home-assistant-os-release-8.markdown (9s, 2
 translated: source/_posts/2022-05-29-matter-in-home-assistant-workshop-announcement.markdown (7s, 223.1/h, 156/353)
 translated: source/_posts/2021-12-11-release-202112.markdown (431s, 219.9/h, 157/353)
 translated: source/_posts/2022-07-12-partner-program.markdown (7s, 220.7/h, 158/353)
+197/556 file(s) still to translate (rest already Chinese or missing)
+    part 1/1 lost 1 placeholder(s): ZQ0QZ
+  fingerprint source/_posts/2020-02-26-release-106-3.markdown
+    source:      [0,2,3,6,0,1,10]
+    1st attempt: placeholder lost
+    1st head:    
+    part 1/1 lost 1 placeholder(s): ZQ0QZ
+    2nd attempt: placeholder lost
+skipped, structure mismatch: source/_posts/2020-02-26-release-106-3.markdown (13s, 268.6/h, 1/197)
+translated: source/_posts/2022-06-01-release-20226.markdown (113s, 63.6/h, 2/197)
+translated: source/_posts/2022-07-06-release-20227.markdown (101s, 93.7/h, 3/197)
+translated: source/_posts/2022-07-27-leviton-partner.markdown (4s, 121.9/h, 4/197)
+  fingerprint source/_posts/2020-07-01-release-113.markdown
+    source:      [14,83,22,386,6,2,12]
+    1st attempt: [12,86,22,386,6,2,12]
+    1st head:    "<a href='/integrations/#version/0.113'><img src='/images/blog/2020-07-0.113/social.png' style='border: 0;box-shadow: non"
+translated: source/_posts/2022-08-03-release-20228.markdown (64s, 100.3/h, 5/197)
+translated: source/_posts/2022-09-30-the-month-of-what-the-heck.markdown (13s, 111.9/h, 6/197)
+translated: source/_posts/2022-09-07-release-20229.markdown (76s, 129.5/h, 7/197)
+translated: source/_posts/2022-10-03-short-term-solutions-save-energy-and-money-europe.markdown (14s, 138.6/h, 8/197)
+translated: source/_posts/2022-10-13-third-reality-partner.markdown (4s, 152.6/h, 9/197)
+translated: source/_posts/2022-10-25-ultraloq-partner.markdown (4s, 166.3/h, 10/197)
+translated: source/_posts/2022-10-27-jasco-partner.markdown (4s, 178.9/h, 11/197)
+translated: source/_posts/2022-10-05-release-202210.markdown (63s, 167.4/h, 12/197)
+    part 1/3 lost 1 placeholder(s): ZQ8QZ
+  fingerprint source/_posts/2022-11-02-release-202211.markdown
+    source:      [2,107,19,179,0,37,10]
+    1st attempt: placeholder lost
+    1st head:    
+    2nd attempt: [12,86,22,386,6,2,12]
+skipped, structure mismatch: source/_posts/2020-07-01-release-113.markdown (280s, 166.6/h, 13/197)
+translated: source/_posts/2022-12-20-year-of-voice.markdown (11s, 172.2/h, 14/197)
+translated: source/_posts/2022-11-02-release-202211.markdown (114s, 160.9/h, 15/197)
+translated: source/_posts/2023-01-20-android-auto.markdown (6s, 168.6/h, 16/197)
+translated: source/_posts/2022-12-07-release-202212.markdown (86s, 177.5/h, 17/197)
+translated: source/_posts/2023-01-23-help-others-leave-ai-at-the-dor.markdown (4s, 187.0/h, 18/197)
+translated: source/_posts/2023-01-26-year-of-the-voice-chapter-1.markdown (17s, 189.0/h, 19/197)
+translated: source/_posts/2023-01-04-release-20231.markdown (84s, 191.1/h, 20/197)
+translated: source/_posts/2023-02-08-state-of-matter-and-thread.markdown (15s, 200.3/h, 21/197)
+translated: source/_posts/2023-03-03-heltun-partner.markdown (5s, 207.1/h, 22/197)
+translated: source/_posts/2023-03-08-supervisor-security-disclosure.markdown (6s, 213.1/h, 23/197)
+translated: source/_posts/2023-03-31-android-20233.markdown (18s, 212.3/h, 24/197)
+translated: source/_posts/2023-02-01-release-20232.markdown (91s, 205.6/h, 25/197)
+translated: source/_posts/2023-04-11-homeseer-partner.markdown (5s, 211.2/h, 26/197)
+translated: source/_posts/2023-04-18-home-assistant-os-release-10.markdown (8s, 215.0/h, 27/197)
+output truncated (finish_reason=length), lower MAX_CHUNK (source/_posts/2023-03-01-release-20233.markdown, attempt 1/5)
+translated: source/_posts/2023-04-27-year-of-the-voice-chapter-2.markdown (17s, 214.6/h, 28/197)
+translated: source/_posts/2023-04-05-release-20234.markdown (87s, 210.9/h, 29/197)
+output truncated (finish_reason=length), lower MAX_CHUNK (source/_posts/2023-05-03-release-20235.markdown, attempt 1/5)
+output truncated (finish_reason=length), lower MAX_CHUNK (source/_posts/2023-03-01-release-20233.markdown, attempt 2/5)
+170/556 file(s) still to translate (rest already Chinese or missing)
+translated: source/_posts/2020-02-26-release-106-3.markdown (188s, 19.1/h, 1/170)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2020-07-01-release-113.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 4)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2020-07-01-release-113.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 5)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2020-07-01-release-113.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 8)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 7)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 20)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2020-07-01-release-113.markdown, round 19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-03-01-release-20233.markdown, round 21)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 20)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 20)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 21)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 21)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 18)
+translated: source/_posts/2023-03-01-release-20233.markdown (1172s, 0.5/h, 2/170)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 22)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 22)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 23)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 23)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 24)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 6)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 20)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 24)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 25)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 26)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 25)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 26)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 21)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 27)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 27)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 22)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 23)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 29)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 29)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 30)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 30)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 24)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 31)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 31)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 25)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 32)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 32)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 18)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 26)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 33)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 33)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 27)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 20)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 34)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 34)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 29)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 21)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 35)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 35)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 30)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 22)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2020-07-01-release-113.markdown, round 36)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 36)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 23)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 31)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 37)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 37)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 24)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 38)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 32)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 25)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 38)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 39)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 33)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 26)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 39)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 34)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 40)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 27)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 40)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 35)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 41)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 41)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 36)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-06-07-release-20236.markdown, round 29)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-05-03-release-20235.markdown, round 42)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2020-07-01-release-113.markdown, round 42)
+translated: source/_posts/2023-05-03-release-20235.markdown (386s, 0.3/h, 3/170)
+translated: source/_posts/2023-06-27-knx-collaboration.markdown (27s, 0.4/h, 4/170)
+translated: source/_posts/2023-06-07-release-20236.markdown (609s, 0.5/h, 5/170)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2022-02-02-release-20222.markdown, round 37)
+translated: source/_posts/2023-07-20-year-of-the-voice-chapter-3.markdown (103s, 0.6/h, 6/170)
+empty content from model (source/_posts/2020-07-01-release-113.markdown, round 43)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-08-02-release-20238.markdown, round 1)
+translated: source/_posts/2023-07-05-release-20237.markdown (494s, 0.6/h, 7/170)
+translated: source/_posts/2023-09-06-release-20239.markdown (362s, 0.7/h, 8/170)
+translated: source/_posts/2023-09-13-coming-soon-10-years-ha.markdown (9s, 0.8/h, 9/170)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-08-02-release-20238.markdown, round 2)
+translated: source/_posts/2023-09-17-10-years-home-assistant.markdown (115s, 0.9/h, 10/170)
+empty content from model (source/_posts/2023-09-17-a-refreshed-logo-for-home-assistant.markdown, round 1)
+empty content from model (source/_posts/2023-09-17-a-refreshed-logo-for-home-assistant.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2023-08-02-release-20238.markdown, round 3)
+empty content from model (source/_posts/2023-09-17-a-refreshed-logo-for-home-assistant.markdown, round 3)
+empty content from model (source/_posts/2022-02-02-release-20222.markdown, round 38)
+(7s, 159.3/h, 19/168)
+translated: source/_posts/2023-11-06-removal-of-myq-integration.markdown (9s, 164.2/h, 20/168)
+translated: source/_posts/2023-11-16-home-assistant-green-now-available.markdown (5s, 170.4/h, 21/168)
+translated: source/_posts/2023-12-04-nabu-casa-at-the-matter-member-meeting.markdown (8s, 175.4/h, 22/168)
+translated: source/_posts/2023-11-01-release-202311.markdown (66s, 169.1/h, 23/168)
+translated: source/_posts/2023-12-07-homewizard-joins-works-with-home-assistant-program.markdown (7s, 173.9/h, 24/168)
+translated: source/_posts/2023-12-12-silicon-labs-official-partnership-nabu-casa.markdown (6s, 178.7/h, 25/168)
+translated: source/_posts/2023-12-06-release-202312.markdown (64s, 181.4/h, 26/168)
+translated: source/_posts/2023-12-13-year-of-the-voice-chapter-5.markdown (13s, 187.9/h, 27/168)
+translated: source/_posts/2023-12-14-disabling new login page functionality.markdown (6s, 193.0/h, 28/168)
+translated: source/_posts/2023-12-27-companion-app-for-ios-202312-lets-go.markdown (9s, 198.3/h, 29/168)
+translated: source/_posts/2024-01-05-matter-livestream.markdown (7s, 202.4/h, 30/168)
+translated: source/_posts/2024-01-17-voice-assistant-contest.markdown (11s, 204.6/h, 31/168)
+translated: source/_posts/2024-01-25-matter-livestream-blog.markdown (24s, 202.0/h, 32/168)
+translated: source/_posts/2024-01-29-companion-app-for-ios-20241-carplay.markdown (8s, 205.3/h, 33/168)
+translated: source/_posts/2024-01-03-release-20241.markdown (70s, 206.4/h, 34/168)
+translated: source/_posts/2024-02-15-nabu-casa-joins-z-wave-alliance.markdown (8s, 209.3/h, 35/168)
+translated: source/_posts/2024-02-16-voice-chapter-6-livestream.markdown (4s, 213.6/h, 36/168)
+translated: source/_posts/2024-02-21-voice-chapter-6.markdown (13s, 214.7/h, 37/168)
+translated: source/_posts/2024-02-22-what-about-grace-live-stream.markdown (5s, 218.8/h, 38/168)
+translated: source/_posts/2024-02-26-home-assistant-os-12-support-for-raspberry-pi-5.markdown (14s, 219.6/h, 39/168)
+translated: source/_posts/2024-02-07-release-20242.markdown (86s, 216.5/h, 40/168)
+translated: source/_posts/2024-03-04-dashboard-chapter-1.markdown (26s, 221.8/h, 41/168)
+translated: source/_posts/2024-03-16-voice-assistant-community-contest-winners-annoucement.markdown (16s, 221.8/h, 42/168)
+translated: source/_posts/2022-02-02-release-20222.markdown (705s, 219.4/h, 43/168)
+translated: source/_posts/2024-04-24-state-of-the-open-home-2024.markdown (7s, 222.3/h, 44/168)
+translated: source/_posts/2024-03-06-release-20243.markdown (63s, 222.5/h, 45/168)
+translated: source/_posts/2024-05-08-zwave-is-not-dead.markdown (19s, 221.4/h, 46/168)
+translated: source/_posts/2024-04-03-release-20244.markdown (74s, 223.7/h, 47/168)
+translated: source/_posts/2024-05-22-companion-app-for-ios-20245-assist.markdown (9s, 225.5/h, 48/168)
+translated: source/_posts/2024-05-09-music-assistant-2.markdown (18s, 230.2/h, 49/168)
+translated: source/_posts/2024-05-01-release-20245.markdown (60s, 232.7/h, 50/168)
+translated: source/_posts/2024-06-07-ai-agents-for-the-smart-home.markdown (27s, 231.2/h, 51/168)
+translated: source/_posts/2024-06-12-roadmap-2024h1.markdown (21s, 235.6/h, 52/168)
+translated: source/_posts/2024-06-13-zbt1-annoucement.markdown (6s, 238.3/h, 53/168)
+translated: source/_posts/2024-06-12-roadmap-introduction.markdown (17s, 239.5/h, 54/168)
+translated: source/_posts/2024-06-26-voice-chapter-7.markdown (19s, 241.4/h, 55/168)
+translated: source/_posts/2024-07-26-dashboard-chapter-2.markdown (18s, 240.2/h, 56/168)
+translated: source/_posts/2024-06-05-release-20246.markdown (76s, 243.5/h, 57/168)
+translated: source/_posts/2024-08-01-streamlining-the-home-assistant-yellow-lineup.markdown (14s, 244.4/h, 58/168)
+    part 1/1 lost 1 placeholder(s): ZQ26QZ
+  fingerprint source/_posts/2024-08-08-works-with-home-assistant-becomes-part-ohf.markdown
+    source:      [0,0,4,0,0,0,9]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2024-08-08-works-with-home-assistant-becomes-part-ohf.markdown (19s, 243.1/h, 59/168)
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+  fingerprint source/_posts/2024-08-21-hacs-the-best-way-to-share-community-made-projects.markdown
+    source:      [0,0,11,5,0,6,11]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2024-07-03-release-20247.markdown (85s, 240.6/h, 60/168)
+translated: source/_posts/2024-09-03-aqara-joins-works-with-home-assistant.markdown (8s, 242.4/h, 61/168)
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+    2nd attempt: placeholder lost
+round 1 failed (source/_posts/2024-08-21-hacs-the-best-way-to-share-community-made-projects.markdown), retrying
+translated: source/_posts/2024-08-07-release-20248.markdown (87s, 239.9/h, 62/168)
+translated: source/_posts/2024-09-16-getting-ready-for-ios18.markdown (7s, 241.7/h, 63/168)
+translated: source/_posts/2024-09-18-home-assistant-is-11-years-old.markdown (9s, 243.2/h, 64/168)
+translated: source/_posts/2024-09-24-we-are-joining-the-z-wave-alliance-board.markdown (6s, 245.2/h, 65/168)
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+  fingerprint source/_posts/2024-08-21-hacs-the-best-way-to-share-community-made-projects.markdown
+    source:      [0,0,11,5,0,6,11]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2024-09-04-release-20249.markdown (57s, 246.6/h, 66/168)
+translated: source/_posts/2024-10-02-connect-zbt1-issue-and-replacement.markdown (12s, 249.5/h, 67/168)
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+    2nd attempt: placeholder lost
+round 2 failed (source/_posts/2024-08-21-hacs-the-best-way-to-share-community-made-projects.markdown), retrying
+translated: source/_posts/2024-10-24-wake-word-collective.markdown (11s, 250.3/h, 68/168)
+    part 3/3 lost 2 placeholder(s): ZQ482QZ ZQ483QZ
+  fingerprint source/_posts/2024-10-02-release-202410.markdown
+    source:      [0,94,21,187,0,42,12]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2024-11-06-release-202411.markdown (71s, 236.8/h, 69/168)
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+  fingerprint source/_posts/2024-08-21-hacs-the-best-way-to-share-community-made-projects.markdown
+    source:      [0,0,11,5,0,6,11]
+    1st attempt: placeholder lost
+    1st head:    
+    part 1/3 lost 1 placeholder(s): ZQ5QZ
+    2nd attempt: placeholder lost
+round 1 failed (source/_posts/2024-10-02-release-202410.markdown), retrying
+    part 1/1 lost 1 placeholder(s): ZQ53QZ
+    2nd attempt: placeholder lost
+translated: source/_posts/2024-11-14-roadmap-2024h2.markdown (32s, 233.0/h, 70/168)
+translated: source/_posts/2024-11-27-home-assistant-yellow-gets-cm5-support.markdown (11s, 233.8/h, 71/168)
+    part 1/1 lost 2 placeholder(s): ZQ3QZ ZQ4QZ
+  fingerprint source/_posts/2024-11-18-event-wrapup-github-universe-24.markdown
+    source:      [0,0,5,4,0,0,9]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2024-11-18-event-wrapup-github-universe-24.markdown (34s, 233.3/h, 72/168)
+translated: source/_posts/2024-12-01-the-month-of-what-the-heck.markdown (18s, 236.5/h, 73/168)
+translated: source/_posts/2024-12-16-community-survey-2024.markdown (10s, 237.5/h, 74/168)
+translated: source/_posts/2024-12-19-voice-chapter-8-assist-in-the-home.markdown (23s, 235.7/h, 75/168)
+translated: source/_posts/2024-12-19-voice-preview-edition-the-era-of-open-voice.markdown (22s, 234.3/h, 76/168)
+    part 3/3 lost 2 placeholder(s): ZQ482QZ ZQ483QZ
+  fingerprint source/_posts/2024-10-02-release-202410.markdown
+    source:      [0,94,21,187,0,42,12]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2025-01-03-3-2-1-backup.markdown (12s, 234.9/h, 77/168)
+translated: source/_posts/2024-12-04-release-202412.markdown (72s, 237.3/h, 78/168)
+translated: source/_posts/2024-10-02-release-202410.markdown (153s, 226.2/h, 79/168)
+translated: source/_posts/2025-01-03-release-20251.markdown (78s, 228.8/h, 80/168)
+translated: source/_posts/2025-02-05-release-20252.markdown (75s, 231.6/h, 81/168)
+translated: source/_posts/2025-02-27-apollo-joins-wwha.markdown (9s, 232.8/h, 82/168)
+translated: source/_posts/2025-03-05-music-assistants-next-big-hit.markdown (15s, 234.4/h, 83/168)
+translated: source/_posts/2025-02-13-voice-chapter-9-speech-to-phrase.markdown (21s, 236.4/h, 84/168)
+translated: source/_posts/2025-03-26-state-of-the-open-home-2025-announcement.markdown (5s, 238.3/h, 85/168)
+translated: source/_posts/2025-03-10-matter-certification.markdown (16s, 239.7/h, 86/168)
+translated: source/_posts/2025-03-27-motionblinds-joins-wwha.markdown (8s, 242.4/h, 87/168)
+translated: source/_posts/2025-04-16-state-of-the-open-home-recap.markdown (28s, 239.9/h, 88/168)
+translated: source/_posts/2025-04-17-reolink-joins-works-with-home-assistant.markdown (10s, 240.6/h, 89/168)
+translated: source/_posts/2025-03-05-release-20253.markdown (69s, 242.2/h, 90/168)
+translated: source/_posts/2025-04-24-community-day.markdown (12s, 243.7/h, 91/168)
+translated: source/_posts/2025-04-29-eve-joins-works-with-home-assistant.markdown (12s, 245.3/h, 92/168)
+translated: source/_posts/2025-04-02-release-20254.markdown (73s, 245.3/h, 93/168)
+translated: source/_posts/2025-05-09-roadmap-2025h1.markdown (22s, 246.4/h, 94/168)
+translated: source/_posts/2025-05-22-deprecating-core-and-supervised-installation-methods-and-32-bit-systems.markdown (22s, 246.5/h, 95/168)
+translated: source/_posts/2025-06-24-community-day-2025-wrap-up.markdown (12s, 247.0/h, 96/168)
+translated: source/_posts/2025-06-25-voice-chapter-10.markdown (26s, 244.9/h, 97/168)
+translated: source/_posts/2025-05-07-release-20255.markdown (83s, 247.2/h, 98/168)
+translated: source/_posts/2025-06-11-release-20256.markdown (55s, 249.5/h, 99/168)
+translated: source/_posts/2025-06-26-switchbot-joins-works-with-home-assistant.markdown (14s, 249.9/h, 100/168)
+translated: source/_posts/2025-07-03-nuki-joins-works-with-home-assistant.markdown (14s, 252.0/h, 101/168)
+translated: source/_posts/2025-07-15-zooz-joins-works-with-home-assistant.markdown (13s, 252.5/h, 102/168)
+translated: source/_posts/2025-07-23-companion-app-for-android.markdown (17s, 254.0/h, 103/168)
+translated: source/_posts/2025-07-28-shelly-joins-works-with-home-assistant.markdown (14s, 254.9/h, 104/168)
+translated: source/_posts/2025-08-13-home-assistant-connect-zwa-2.markdown (22s, 253.5/h, 105/168)
+translated: source/_posts/2025-07-02-release-20257.markdown (67s, 255.3/h, 106/168)
+translated: source/_posts/2025-08-21-airgradient-joins-works-with-home-assistant.markdown (14s, 255.9/h, 107/168)
+translated: source/_posts/2025-09-02-frient-joins-works-with-home-assistant.markdown (12s, 257.9/h, 108/168)
+translated: source/_posts/2025-09-11-ai-in-home-assistant.markdown (22s, 256.5/h, 109/168)
+    part 1/3 lost 2 placeholder(s): ZQ21QZ ZQ22QZ
+  fingerprint source/_posts/2025-09-03-release-20259.markdown
+    source:      [0,46,27,126,0,28,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2025-08-06-release-20258.markdown (82s, 256.8/h, 110/168)
+translated: source/_posts/2025-09-17-home-assistant-turns-12.markdown (20s, 257.8/h, 111/168)
+    part 1/3 lost 2 placeholder(s): ZQ21QZ ZQ22QZ
+    2nd attempt: placeholder lost
+round 1 failed (source/_posts/2025-09-03-release-20259.markdown), retrying
+translated: source/_posts/2025-10-07-konnected-joins-works-with-home-assistant.markdown (16s, 257.3/h, 112/168)
+translated: source/_posts/2025-10-13-portable-z-wave-with-wifi-and-poe.markdown (19s, 256.5/h, 113/168)
+translated: source/_posts/2025-10-15-yellow-end-of-life.markdown (9s, 257.1/h, 114/168)
+translated: source/_posts/2025-10-22-voice-chapter-11.markdown (23s, 255.6/h, 115/168)
+translated: source/_posts/2025-10-29-eltako-joins-wwha.markdown (14s, 255.5/h, 116/168)
+translated: source/_posts/2025-10-01-release-202510.markdown (104s, 255.9/h, 117/168)
+translated: source/_posts/2025-09-03-release-20259.markdown (61s, 257.4/h, 118/168)
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+  fingerprint source/_posts/2025-11-05-release-202511.markdown
+    source:      [0,164,21,150,0,31,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2025-11-19-home-assistant-connect-zbt-2.markdown (22s, 256.7/h, 119/168)
+    part 1/4 lost 1 placeholder(s): ZQ8QZ
+  fingerprint source/_posts/2025-12-03-release-202512.markdown
+    source:      [0,28,30,220,0,46,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2025-12-09-wwha-2025-recap.markdown (17s, 256.1/h, 120/168)
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+    2nd attempt: placeholder lost
+round 1 failed (source/_posts/2025-11-05-release-202511.markdown), retrying
+translated: source/_posts/2025-12-17-music-assistant-2-7.markdown (19s, 255.4/h, 121/168)
+translated: source/_posts/2026-01-07-partner-update-heltun.markdown (6s, 256.5/h, 122/168)
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+  fingerprint source/_posts/2025-11-05-release-202511.markdown
+    source:      [0,164,21,150,0,31,10]
+    1st attempt: placeholder lost
+    1st head:    
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+    2nd attempt: placeholder lost
+round 2 failed (source/_posts/2025-11-05-release-202511.markdown), retrying
+translated: source/_posts/2026-01-07-release-20261.markdown (65s, 249.0/h, 123/168)
+translated: source/_posts/2025-12-03-release-202512.markdown (132s, 250.4/h, 124/168)
+translated: source/_posts/2026-01-07-state-of-the-open-home-2026.markdown (7s, 252.0/h, 125/168)
+translated: source/_posts/2026-02-02-about-device-database.markdown (13s, 252.6/h, 126/168)
+translated: source/_posts/2026-02-19-open-home-foundation-merch-store-announcement.markdown (8s, 253.5/h, 127/168)
+translated: source/_posts/2026-02-24-heiman-joins-works-with-home-assistant.markdown (12s, 253.6/h, 128/168)
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+  fingerprint source/_posts/2025-11-05-release-202511.markdown
+    source:      [0,164,21,150,0,31,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2026-02-04-release-20262.markdown (78s, 249.2/h, 129/168)
+translated: source/_posts/2026-03-24-heatit-joins-works-with-home-assistant.markdown (12s, 249.5/h, 130/168)
+    part 1/3 lost 1 placeholder(s): ZQ11QZ
+    2nd attempt: placeholder lost
+translated: source/_posts/2026-03-26-modernizing-encryption-of-home-assistant-backups.markdown (13s, 249.5/h, 131/168)
+translated: source/_posts/2026-04-23-ubisys-joins-works-with-home-assistant.markdown (14s, 249.5/h, 132/168)
+translated: source/_posts/2026-03-04-release-20263.markdown (92s, 250.8/h, 133/168)
+translated: source/_posts/2026-05-05-bega-joins-works-with-home-assistant.markdown (15s, 251.3/h, 134/168)
+translated: source/_posts/2026-05-19-zunzunbee-joins-works-with-home-assistant.markdown (15s, 251.1/h, 135/168)
+translated: source/_posts/2026-05-28-sensereo-joins-works-with-home-assistant.markdown (14s, 251.1/h, 136/168)
+translated: source/_posts/2026-04-01-release-20264.markdown (110s, 246.9/h, 137/168)
+translated: source/_posts/2026-06-18-proxy-all-the-things-no-device-left-behind.markdown (3s, 248.3/h, 138/168)
+translated: source/_posts/2026-06-23-the-matter-upgrade-youve-been-waiting-for.markdown (15s, 248.1/h, 139/168)
+translated: source/_posts/2026-05-06-release-20265.markdown (140s, 245.9/h, 140/168)
+translated: source/_posts/2026-07-07-companion-app-changing-support-for-apple-platforms.markdown (6s, 246.8/h, 141/168)
+translated: source/_posts/2026-07-09-iotorero-joins-works-with-home-assistant.markdown (15s, 246.7/h, 142/168)
+translated: source/_posts/2026-07-23-building-the-device-database-together.markdown (3s, 248.0/h, 143/168)
+translated: source/_posts/2026-06-03-release-20266.markdown (136s, 248.5/h, 144/168)
+translated: source/_posts/2026-07-28-fireavert-joins-works-with-home-assistant.markdown (14s, 249.8/h, 145/168)
+translated: source/_posts/2026-07-29-making-our-web-analytics-open-source-with-plausible.markdown (4s, 251.3/h, 146/168)
+translated: source/_posts/2026-07-31-a-big-win-for-android-interoperability.markdown (3s, 252.7/h, 147/168)
+translated: source/_posts/2026-08-12-the-esphome-starter-kit-is-here.markdown (2s, 254.1/h, 148/168)
+translated: source/_posts/2026-08-13-community-day-2026-save-the-date.markdown (2s, 255.5/h, 149/168)
+translated: source/_posts/2026-08-26-community-survey-2024-results.markdown (4s, 256.7/h, 150/168)
+translated: source/_posts/2026-07-01-release-20267.markdown (114s, 255.1/h, 151/168)
+translated: source/_posts/2026-10-02-big-tech-ruined-the-cloud-so-were-renaming-ours.markdown (16s, 254.8/h, 152/168)
+translated: source/_posts/2026-08-05-release-20268.markdown (115s, 249.6/h, 153/168)
+translated: source/_posts/2026-10-13-ledvance-joins-works-with-home-assistant.markdown (14s, 249.6/h, 154/168)
+    part 4/4 lost 1 placeholder(s): ZQ520QZ
+  fingerprint source/_posts/2026-09-02-release-20269.markdown
+    source:      [0,50,29,214,0,56,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2026-10-27-everything-smart-home-joins-works-with-home-assistant.markdown (17s, 249.3/h, 155/168)
+    part 1/4 lost 1 placeholder(s): ZQ12QZ
+    2nd attempt: placeholder lost
+round 1 failed (source/_posts/2026-09-02-release-20269.markdown), retrying
+translated: source/_posts/2026-10-29-what-the-heck-2026-everyone-at-home-gets-a-say.markdown (22s, 248.4/h, 156/168)
+translated: source/_posts/2026-11-03-naming-things-in-home-assistant.markdown (21s, 247.7/h, 157/168)
+translated: source/_posts/2026-10-07-release-202610.markdown (155s, 246.9/h, 158/168)
+translated: source/_posts/2026-11-11-no-device-left-behind-home-assistant-connect-aux-2.markdown (27s, 245.5/h, 159/168)
+translated: source/_posts/2026-11-18-aeotec-joins-works-with-home-assistant.markdown (17s, 245.3/h, 160/168)
+translated: source/_posts/2026-11-19-community-day-2026-you-knocked-it-out-of-the-park.markdown (2s, 246.5/h, 161/168)
+translated: source/_posts/2026-12-01-companion-app-ending-support-for-android-6.markdown (7s, 247.2/h, 162/168)
+    part 4/4 lost 1 placeholder(s): ZQ520QZ
+  fingerprint source/_posts/2026-09-02-release-20269.markdown
+    source:      [0,50,29,214,0,56,10]
+    1st attempt: placeholder lost
+    1st head:    
+translated: source/_posts/2026-11-04-release-202611.markdown (231s, 233.4/h, 163/168)
+translated: source/_posts/2026-12-03-a-new-home-for-opendisplay.markdown (4s, 234.5/h, 164/168)
+translated: source/_posts/2026-12-02-release-202612.markdown (171s, 234.7/h, 165/168)
+    part 4/4 lost 1 placeholder(s): ZQ520QZ
+    2nd attempt: placeholder lost
+round 2 failed (source/_posts/2026-09-02-release-20269.markdown), retrying
+    part 4/4 lost 1 placeholder(s): ZQ520QZ
+  fingerprint source/_posts/2026-09-02-release-20269.markdown
+    source:      [0,50,29,214,0,56,10]
+    1st attempt: placeholder lost
+    1st head:    
+    part 4/4 lost 1 placeholder(s): ZQ520QZ
+    2nd attempt: placeholder lost
+done: 165 translated, 3 failed -> scripts/failed-3-posts.txt

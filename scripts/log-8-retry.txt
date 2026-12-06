@@ -1,0 +1,101 @@
+43/43 file(s) still to translate (rest already Chinese or missing)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/light.toggle.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/light.toggle.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/light.toggle.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 4)
+translated: source/_actions/light.toggle.markdown (474s, 3.8/h, 1/43)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 6)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 7)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 13)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 14)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 16)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/alarm_control_panel.alarm_arm_away.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 17)
+translated: source/_actions/alarm_control_panel.alarm_arm_away.markdown (215s, 0.7/h, 2/43)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 19)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_conditions/alarm_control_panel.is_armed_vacation.markdown, round 6)
+translated: source/_conditions/alarm_control_panel.is_armed_vacation.markdown (281s, 0.9/h, 3/43)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_disarmed.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 20)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_disarmed.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_disarmed.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 21)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_conditions/alarm_control_panel.is_disarmed.markdown, round 4)
+translated: source/_conditions/alarm_control_panel.is_disarmed.markdown (282s, 1.0/h, 4/43)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 22)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 1)
+empty content from model (source/_dashboards/todo-list.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 23)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许你添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='S"
+empty content from model (source/_dashboards/todo-list.markdown, round 4)
+empty content from model (source/_dashboards/todo-list.markdown, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 24)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_dashboards/todo-list.markdown, round 6)
+empty content from model (source/_dashboards/todo-list.markdown, round 7)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许您添加、编辑、勾选和清除待办事项列表中的条目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='S"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 25)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 8 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许您添加、编辑、勾选以及清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 26)
+empty content from model (source/_dashboards/todo-list.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 27)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 11)
+empty content from model (source/_dashboards/todo-list.markdown, round 12)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 13)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 29)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许您在待办事项列表中添加、编辑、勾选和清除项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='S"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 14 failed (source/_dashboards/todo-list.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 30)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 15)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 31)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 16)

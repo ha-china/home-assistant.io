@@ -1,9 +1,8 @@
+请按照以下步骤在内置仪表盘（例如 **概览**、**灯光** 和 **安全**）上重新排列楼层和区域。
 
-Follow these steps to rearrange floors and areas on the built-in dashboards (such as **Overview**, **Lights**, and **Security**).
-
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}.
-2. Rearrange the floors and areas in one of the following ways:
-   - Drag and drop the floors and areas.
-   - Next to a floor, or next to the **Other areas** section, select **Menu** {% icon "mdi:dots-vertical" %} > **Reorder**.
-     - In the dialog, move the floors or areas.
-     - Select **Save**.
+1. 转到 {% my areas title="**Settings** > **Areas, labels & zones**" %}。
+2. 通过以下方式之一重新排列楼层和区域：
+   - 拖放楼层和区域。
+   - 在楼层旁边，或 **其他区域** 部分旁边，选择 **菜单** {% icon "mdi:dots-vertical" %} > **重新排序**。
+     - 在对话框中，移动楼层或区域。
+     - 选择 **保存**。

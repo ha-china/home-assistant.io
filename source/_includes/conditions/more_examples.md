@@ -1,5 +1,5 @@
-## More examples
+## 更多示例
 
-Real scenarios where this condition gates an automation. Copy any example and adapt it to your setup. In the visual editor, select the UI options listed in the example or paste the YAML code.
+此条件用于控制自动化运行的真实场景。复制任意示例，并根据您的设置进行调整。在可视化编辑器中，选择示例中列出的 UI 选项，或粘贴 YAML 代码。
 
 {% include docs/paste_yaml_tip.md %}

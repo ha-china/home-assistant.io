@@ -10,19 +10,18 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2022-10-27-jasco-partner/social.png
 ---
-
 <img src='/images/blog/2022-10-27-jasco-partner/jasco-top.png' alt="Jasco and Works with Home Assistant logos" class='no-shadow'>
 <br><br>
 
-Today we are excited to announce that [Jasco](https://byjasco.com) has joined the Works with Home Assistant program as a Z-Wave partner.
+今天，我们很高兴地宣布 [Jasco](https://byjasco.com) 已作为 Z-Wave 合作伙伴加入 Works with Home Assistant 计划。
 
-Jasco is well known in the US for their Z-Wave switches and plugs. As a partner, Jasco and Nabu Casa will be working together to ensure the best experience for connecting Jasco Z-Wave devices to Home Assistant.
+Jasco 在美国以其 Z-Wave 开关和插座而闻名。作为合作伙伴，Jasco 和 Nabu Casa 将携手合作，确保将 Jasco Z-Wave 设备连接到 Home Assistant 时获得最佳体验。
 
-Jasco devices connect and integrate into Home Assistant using the Z-Wave integration (Z-Wave stick required). This means that connected Jasco devices work completely local and updates coming from the device are instantaneously reflected in Home Assistant. This allows for the best user experience when building your smart home.
+Jasco 设备通过 Z-Wave 集成连接并集成到 Home Assistant（需要 Z-Wave 适配器）。这意味着已连接的 Jasco 设备完全在本地运行，设备传来的更新会即时反映在 Home Assistant 中。这为您构建智能家居提供了最佳的用户体验。
 
 <img src='/images/blog/2022-10-27-jasco-partner/devices.jpg' alt="Jasco Enbrighten devices" class='no-shadow'>
 <br><br>
 
-One of Jasco’s claim to fame in the Home Assistant community is being the first company to [provide firmware files](https://building.open-home.io/open-home-birthday-special/#automatic-updates-for-z-wave-devices) (for 77 devices!) to the Z-Wave JS firmware update server. This service is used by Home Assistant to keep your devices secure. It is used to automatically detect if any of your Z-Wave devices have an updated firmware available and offer users to upgrade it.
+Jasco 在 Home Assistant 社区中的一大亮点是，它是第一家向 Z-Wave JS 固件更新服务器[提供固件文件](https://building.open-home.io/open-home-birthday-special/#automatic-updates-for-z-wave-devices)的公司（涵盖 77 款设备！）。Home Assistant 使用该服务来保障您设备的安全，它会自动检测您的 Z-Wave 设备是否有可用的固件更新，并为用户提供升级选项。
 
-_[Learn more about the Works with Home Assistant partner program.](/blog/2022/07/12/partner-program/)_
+_[了解有关 Works with Home Assistant 合作伙伴计划的更多信息。](/blog/2022/07/12/partner-program/)_

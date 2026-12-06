@@ -10,5 +10,4 @@ categories: Technology
 external_url: "https://www.openhomefoundation.org/blog/proxy-all-the-things-no-device-left-behind/"
 external_source: "Open Home Foundation"
 ---
-
-Every smart home has them: the older devices that still work perfectly well but no longer fit neatly into a modern setup. Instead of letting them gather dust in a drawer, the Open Home Foundation's projects can help you bring them back into the fold. Here's how a little proxying can give your beloved old gear a new lease of life, and keep your smart home that bit more sustainable.<!--more-->
+每个智能家居都有这样的设备：一些旧设备仍然运行良好，却不再能完美融入现代化的设置中。与其让它们在抽屉里积灰，Open Home Foundation 的项目可以帮助你让它们重新派上用场。下面介绍如何通过一点代理技术，让你心爱的旧设备焕发新生，并让你的智能家居更加可持续。<!--more-->

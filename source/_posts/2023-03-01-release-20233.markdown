@@ -12,281 +12,200 @@ categories:
   - Core
 og_image: /images/blog/2023-03/social.png
 ---
-
 <a href='/integrations/#version/2023.3'><img src='/images/blog/2023-03/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.3! 🎉
+Home Assistant Core 2023.3！🎉
 
-February was a short month, resulting in a short release cycle, but... That
-didn't stop anybody from stuffing this release with many great improvements!
+二月是个短暂的月份，发布周期也因此缩短，但是……这并没有阻止大家为这个版本塞入众多出色的改进！
 
-As the release title most fittingly puts it, most features of this release
-show up in dialogs. New dialogs, restyled dialogs, new features that appear
-in dialogs, and all sorts of new dialogues you can have with Assist. Something
-with "dialogs" all over these release notes!
+正如本次发布的标题最贴切地概括的那样，这个版本的大多数功能都体现在对话框中。新的对话框、重新设计样式的对话框、出现在对话框中的新功能，以及你可以与 Assist 进行的各种新对话。这些发布说明中到处都是"对话框"！
 
-Besides dialogs, this release brings in three new integrations, updates to
-Thread and Matter, and quite an impressive list of other noteworthy changes.
+除了对话框之外，本次发布还带来了三个新的集成、对 Thread 和 Matter 的更新，以及一系列相当令人印象深刻的其他值得关注的改动。
 
-My personal favorite in this release is, undoubtedly, the all-new restart dialog.
-It brings in proper choice, less navigation, and it looks slick! I am genuinely
-really loving and enjoying the result. 🤩
+我在这个版本中最喜欢的，无疑是全新的重启对话框。它带来了合理的选择、更少的导航步骤，而且看起来非常利落！我是发自内心地喜欢并享受这个成果。🤩
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
 <!--more-->
 
-- [Restarting Home Assistant](#restarting-home-assistant)
-- [Asking Assist for the current state of things](#asking-assist-for-the-current-state-of-things)
-- [Cleaner entity information dialogs](#cleaner-entity-information-dialogs)
-- [New dialogs for lights, switches and siren entities](#new-dialogs-for-lights-switches-and-siren-entities)
-- [Sensor display precision](#sensor-display-precision)
-- [New create automation dialog](#new-create-automation-dialog)
+- [重启 Home Assistant](#restarting-home-assistant)
+- [向 Assist 询问事物的当前状态](#asking-assist-for-the-current-state-of-things)
+- [更简洁的实体信息对话框](#cleaner-entity-information-dialogs)
+- [灯、开关和警报器实体的新对话框](#new-dialogs-for-lights-switches-and-siren-entities)
+- [传感器显示精度](#sensor-display-precision)
+- [新的创建自动化对话框](#new-create-automation-dialog)
 - [Thread \& Matter](#thread--matter)
-- [Python 3.11 support](#python-311-support)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Release 2023.3.1 - March 2](#release-202331---march-2)
-- [Release 2023.3.2 - March 8](#release-202332---march-8)
-- [Release 2023.3.3 - March 9](#release-202333---march-9)
-- [Release 2023.3.4 - March 13](#release-202334---march-13)
-- [Release 2023.3.5 - March 16](#release-202335---march-16)
-- [Release 2023.3.6 - March 22](#release-202336---march-22)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [Python 3.11 支持](#python-311-support)
+- [其他值得关注的改动](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [2023.3.1 版本 - 3月2日](#release-202331---march-2)
+- [2023.3.2 版本 - 3月8日](#release-202332---march-8)
+- [2023.3.3 版本 - 3月9日](#release-202333---march-9)
+- [2023.3.4 版本 - 3月13日](#release-202334---march-13)
+- [2023.3.5 版本 - 3月16日](#release-202335---march-16)
+- [2023.3.6 版本 - 3月22日](#release-202336---march-22)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的改动](#backward-incompatible-changes)
+- [所有改动](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=3UaLAhG9Brc) 1 March 2023, at 12:00 PST / 21:00 CET!
+别忘了在 2023 年 3 月 1 日 12:00 PST / 21:00 CET [参加我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=3UaLAhG9Brc)！
 
 <lite-youtube videoid="3UaLAhG9Brc" videotitle="Home Assistant 2023.2 Release Party"></lite-youtube>
 
-## Restarting Home Assistant
+## 重启 Home Assistant
 
-Since we started redesigning our menu structure (a little over a year
-ago), "Restarting" Home Assistant has been a source of discussion in our
-community. Home Assistant can be restarted, reloaded, rebooted,
-and powered off; it quickly became unclear what to use and when.
+自从我们开始重新设计菜单结构（一年多以前）以来，如何"重启" Home Assistant 一直是社区中讨论的话题。Home Assistant 可以重启、重新加载、重新引导和关闭电源；很快大家就搞不清楚该在什么时候使用哪一个了。
 
-We've come up with a solution inspired by the good old Windows XP computer
-turn-off screen. [@matthiasdebaat] made a UX that has been implemented
-by [@piitaya] that will hopefully make this all better, more clear.
+我们想出了一个解决方案，其灵感来自经典的 Windows XP 电脑关机界面。[@matthiasdebaat] 制作了 UX 设计，并由 [@piitaya] 加以实现，希望这能让这一切变得更好、更清晰。
 
 <img class="no-shadow" src='/images/blog/2023-03/restart-home-assistant.png' alt='Screenshot showing the new restart dialog of Home Assistant that provides a guidance on what action to take.'>
 
-Nice, right? 🤩 What is entirely new is the first item shown: "Quick reload".
-Quick reload calls all active integrations in your system that support
-reloading YAML configuration on the fly 🚀.
+很棒，对吧？🤩 全新的是所显示的第一项："快速重新加载"。快速重新加载会调用你系统中所有支持即时重新加载 YAML 配置的活跃集成 🚀。
 
-This means all integrations individually listed as reloadable under the YAML
-tab in the developer tools are reloaded simultaneously! Also, [@frenck] made
-quick reload available as a {% my developer_call_service service="homeassistant.reload_all" title="service" %},
-so you can automate with it.
+这意味着在开发者工具的 YAML 标签页下单独列为可重新加载的所有集成都会被同时重新加载！此外，[@frenck] 还将快速重新加载制作为 {% my developer_call_service service="homeassistant.reload_all" title="service" %}，这样你就可以在自动化中使用它了。
 
-Lastly, another place for finding it more easily; the option to restart has
-also been added to the three-dotted overflow menu in the top right of the
-settings screen.
+最后，还有一个更容易找到它的地方；设置屏幕右上角的三点溢出菜单中也添加了重启选项。
 
 [@frenck]: https://github.com/frenck
 [@matthiasdebaat]: https://github.com/matthiasdebaat
 [@piitaya]: https://github.com/piitaya
 
-## Asking Assist for the current state of things
+## 向 Assist 询问事物的当前状态
 
-This release updates Assist with the capability to ask for the state of things
-around your home. For example:
+本次发布更新了 Assist，使其能够询问家中各种事物的状态。例如：
 
 <img class="no-shadow" src='/images/blog/2023-03/ask-assist-for-states.png' alt='Screenshot showing the assist conversation dialog demonstrating new intents to get the state of things in your home.'>
 
-Intents for three types of questions have been added:
+新增了针对三种类型问题的意图：
 
-- Ask for the state of a single entity:
-  - _"What is the outside temperature?"_
-  - _"Is the front door locked?"_
-  - _"What is the power consumption in the office?"_
-- Any or all questions:
-  - _"Are any lights on in the bedroom?"_
-  - _"Are all windows closed in the kitchen?"_
-- How many or which questions:
-  - _"How many lights are on in the office?"_
-  - _"Which doors are open?"_
+- 询问单个实体的状态：
+  - _"室外温度是多少？"_
+  - _"前门锁上了吗？"_
+  - _"办公室的耗电量是多少？"_
+- "任意"或"所有"类的问题：
+  - _"卧室里有灯开着吗？"_
+  - _"厨房的窗户都关上了吗？"_
+- "多少"或"哪些"类的问题：
+  - _"办公室里有多少盏灯开着？"_
+  - _"哪些门是开着的？"_
 
-Thanks, [@synesthesiam] for implementing this, and thanks to language leaders
-and contributors for helping out providing translations for all these [intents]! ❤️
+感谢 [@synesthesiam] 实现了这一功能，也感谢各位语言负责人和贡献者帮助为所有这些[意图]提供翻译！❤️
 
-Want to help with adding support for these intents in your language? Please do!
-Read more about [contributing sentences in our documentation](https://developers.home-assistant.io/docs/voice/intent-recognition/contributing).
+想帮忙为你的语言添加对这些意图的支持吗？请行动起来！详情请阅读[在我们的文档中贡献句子](https://developers.home-assistant.io/docs/voice/intent-recognition/contributing)。
 
 [@synesthesiam]: https://github.com/synesthesiam
 [intents]: https://github.com/home-assistant/intents
 
-## Cleaner entity information dialogs
+## 更简洁的实体信息对话框
 
-The entity information dialog (also known as the more-info dialog) got some
-nice improvements in this release.
+实体信息对话框（也称为更多信息对话框）在本次发布中获得了一些不错的改进。
 
 <img class="no-shadow" src='/images/blog/2023-03/new-entity-dialog.png' alt='Screenshot showing the new entity information dialogs, highlighting the top bar changes.'>
 
-The "Info", "History", "Settings", and "Related" tabs have been removed, which
-gives the dialog a much cleaner look. Icons for settings and history have been
-added in the top right to replace these tabs. The new three-dotted overflow menu
-can bring up related entity information and provides a direct link to the device
-dashboard of the device that provided this entity.
+"信息"、"历史"、"设置"和"相关"标签页已被移除，这让对话框的外观更加简洁。右上角添加了设置和历史的图标来替代这些标签页。新的三点溢出菜单可以调出相关实体信息，并提供指向提供此实体的设备的设备仪表盘的直接链接。
 
-Nice job [@matthiasdebaat] and [@piitaya]!
+干得漂亮，[@matthiasdebaat] 和 [@piitaya]！
 
 [@matthiasdebaat]: https://github.com/matthiasdebaat
 [@piitaya]: https://github.com/piitaya
 
-## New dialogs for lights, switches and siren entities
+## 灯、开关和警报器实体的新对话框
 
-There is more to tell about this release's more-info dialogs. [@matthiasdebaat]
-and [@piitaya] have been working on the designs shared
-[during the State of the Open Home 2022](https://www.youtube.com/live/D936T1Ze8-4?feature=share&t=5193).
-This release brings in the first overhauls to the entity dialogs of light,
-switch, and siren entities.
+关于本次发布的更多信息对话框，还有更多可说的。[@matthiasdebaat] 和 [@piitaya] 一直在完善[在 2022 年 State of the Open Home 期间](https://www.youtube.com/live/D936T1Ze8-4?feature=share&t=5193)分享的设计。本次发布带来了对灯、开关和警报器实体对话框的首批全面改版。
 
 <img class="no-shadow" style="padding-right: 24px" src='/images/blog/2023-03/new-light-switch-more-info-dialog.png' alt='Screenshots showing the new entity more-info dialogs for a light, a switch and a switch with an assumed state.'>
 
-The new dialogs are nice and clean. The new sliders and buttons work absolutely
-magnificent on both desk and mobile. For the brightness slider, you can drag
-it all down without turning the light off, making it possible to dim your
-light to even the lowest point.
+新的对话框美观而简洁。新的滑块和按钮在桌面端和移动端上的表现都极为出色。对于亮度滑块，你可以将其一直拖到底而不会关闭灯，从而可以将灯调暗到最低点。
 
-In case of a light, additional controls for turning on/off, color (temperature),
-and effects appear right below the slider. In the top right, you'll find the new
-controls that come with the cleaner look we discussed in the previous paragraph.
+对于灯，用于开/关、颜色（色温）和效果的额外控件会显示在滑块正下方。在右上角，你会看到我们在上一段中讨论的更简洁外观所附带的新控件。
 
 [@matthiasdebaat]: https://github.com/matthiasdebaat
 [@piitaya]: https://github.com/piitaya
 
-## Sensor display precision
+## 传感器显示精度
+有一个传感器的数值小数位太多？想让它在显示时四舍五入到一位小数，甚至不带小数？
 
-Got a sensor that has too many decimals in its numeric value? Would you like
-to display it rounded to a single or maybe even no decimals?
-
-Just ~~create a template sensor~~ change it directly from the UI!
+只需~~创建一个模板传感器~~直接在 UI 中修改即可！
 
 <img class="no-shadow" src='/images/blog/2023-03/entity-precision.png' alt='Screenshot showing you can now set the numerical
 precision of a sensor entity value shown in the UI from the entity settings dialog.'>
 
-Thanks [@emontnemery] for building out this feature!
+感谢 [@emontnemery] 构建了这一功能！
 
-This has also been extended into integrations, which now can provide
-a more precise value while suggesting to, show it with less precision
-by default. This allows you to change it if you don't like the defaults.
+这一功能还扩展到了集成：集成现在可以提供更精确的值，同时建议默认以较低的精度显示。这样，如果你不喜欢默认设置，就可以自行更改。
 
-You can also take advantage of the configured precision when writing templates,
-as the `states()` function has been extended to help with that.
-You can find more information on
-[formatting sensor states in the templating documentation](/docs/configuration/templating/#formatting-sensor-states).
+在编写模板时，你也可以利用已配置的精度，因为 `states()` 函数已进行了扩展，可在这方面提供帮助。更多信息请参阅[模板文档中关于格式化传感器状态的内容](/docs/configuration/templating/#formatting-sensor-states)。
 
 [@emontnemery]: https://github.com/emontnemery
 
-## New create automation dialog
+## 全新的创建自动化对话框
 
-Let's continue the dialogs theme this release! As [@piitaya] also gave
-the dialog you see when you create a new automation, a facelift!
+让我们在这个版本中继续对话框的主题！[@piitaya] 也为创建新自动化时出现的对话框进行了焕新！
 
-You can now quickly find and pick a Blueprint to use for your automation or
-create one from scratch. The overall look and feel is much more modern, and
-fits our current design better.
+你现在可以快速找到并选择一个用于自动化的蓝图，或者从头开始创建一个。整体外观和体验更加现代，也更契合我们目前的设计风格。
 
 <img class="no-shadow" src='/images/blog/2023-03/new-automation-dialog.png' alt='Screenshot showing the improved createnew automation dialogs, which allows easily starting a new automation from a blueprint or from scratch.'>
 
-You may notice it now shows author information in this dialog. If you create
-Blueprints, you can now add [author information] to your Blueprint,
-which will be shown in this dialog.
+你可能已经注意到，该对话框现在会显示作者信息。如果你创建蓝图，现在可以为你的蓝图添加[作者信息]，它将显示在此对话框中。
 
 [@piitaya]: https://github.com/piitaya
-[author information]: /docs/blueprint/schema/#author
+[作者信息]: /docs/blueprint/schema/#author
 
-## Thread & Matter
+## Thread 与 Matter
 
-Behind the scenes, a lot is happening; adding, extending and improving
-Thread & Matter support for Home Assistant.
+幕后有许多工作正在进行：为 Home Assistant 添加、扩展和改进 Thread 与 Matter 支持。
 
-A couple of weeks ago, we published [an extensive blog article on where we're at](/blog/2023/02/08/state-of-matter-and-thread/).
-Some of the features mentioned in that blog post will become available today.
+几周前，我们发布了[一篇详细介绍我们当前进展的博客文章](/blog/2023/02/08/state-of-matter-and-thread/)。那篇博文中提到的一些功能将于今天正式推出。
 
-The most visual change is that the [Thread integration](/integrations/thread)
-will now show up on your devices & services dashboard. The "Configure" button
-on the Thread card will reveal the all-new Thread panel.
+最直观的变化是，[Thread 集成](/integrations/thread)现在会显示在你的设备与服务仪表盘中。Thread 卡片上的"配置"按钮将打开全新的 Thread 面板。
 
 <img class="no-shadow" src='/images/blog/2023-03/thread-panel.png' alt='Screenshot of the all new Thread panel, giving insight into your Thread network(s).'>
 
-The Thread panel lets you view your Thread network(s) and provides controls
-to add an OpenThread border router. More importantly, an option to download
-diagnostics has been added in the three-dotted menu in the top right. This will
-help with finding, triaging, and fixing issues as the development
-on Thread continues.
+Thread 面板让你可以查看自己的 Thread 网络，并提供添加 OpenThread 边界路由器的控件。更重要的是，右上角的三点菜单中新增了下载诊断信息的选项。随着 Thread 开发的持续推进，这将有助于发现、分类和修复问题。
 
-As for Matter, it now supports connecting to Matter bridges! So, you can
-now connect, for example, your Hue hub over Matter!
+至于 Matter，它现在支持连接 Matter 网桥了！也就是说，你现在可以通过 Matter 连接例如你的 Hue 网桥！
 
 <p class='img'>
 <img src='/images/blog/2023-03/matter-bridges.png' alt='Screenshot showing the Home Assistant Matter integration card, with lots of devices and entities; brought in by Hue bridges.'></a>
-Two Philips Hue bridges connected using Matter, and it is fast!
+两个通过 Matter 连接的 Philips Hue 网桥，而且速度飞快！
 </p>
 
-Although, if you want to connect your Hue hub, we of course recommend using
-the dedicated [Hue integration](/integrations/hue), which will provide a much
-more stable and feature rich solution. Nevertheless, having bridge support is
-a huge milestone!
+不过，如果你想连接你的 Hue 网桥，我们当然推荐使用专用的 [Hue 集成](/integrations/hue)，它能提供更加稳定、功能更丰富的解决方案。尽管如此，支持网桥连接仍是一个巨大的里程碑！
 
-Adding a Matter device is now also more logical. Just add a new device
-from the Devices & services page, just like how you would add any other device
-or integration to Home Assistant. Oh! Let's not forget about [@ArturoGuerra],
-who added support for color lights to Matter! Thanks!
+添加 Matter 设备的流程现在也更加合理了。只需在设备与服务页面添加新设备即可，就像你向 Home Assistant 添加任何其他设备或集成一样。哦！别忘了 [@ArturoGuerra]，他为 Matter 添加了对彩色灯的支持！谢谢！
 
 [@ArturoGuerra]: https://github.com/ArturoGuerra
 
-## Python 3.11 support
+## Python 3.11 支持
 
-Support for Python 3.11 is here! 🐍
+Python 3.11 支持来了！🐍
 
-This change is only interesting if you manually run Home Assistant
-directly in Python (the Home Assistant Core installation method). If that
-is the case, you can now start using Home Assistant with Python 3.11, which
-should dramatically improve performance over previous Python versions.
+这一变化只对直接用 Python 手动运行 Home Assistant 的用户（即 Home Assistant Core 安装方式）有意义。如果是这种情况，你现在可以开始使用 Python 3.11 运行 Home Assistant，与之前的 Python 版本相比，性能应该会有显著提升。
 
-We are also working on upgrading to Python 3.11 for our Home Assistant OS,
-Supervised, and Container installation methods so we can provide
-the same performance improvements. We'll keep you posted.
+我们也在努力为 Home Assistant OS、Supervised 和 Container 安装方式升级到 Python 3.11，以便提供同样的性能提升。我们会随时向大家通报进展。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+本版本还有更多干货；以下是本版本其他一些值得关注的变更：
 
-- You can now change the unit of measurement for a sensor that provides power readings.
-  So, if you like your kW sensor to be displayed as W, that is now possible. Thanks, [@emontnemery]!
-- All [contributed translations] are now automatically updated with each release!
-  This includes patch releases. Thanks, [@frenck].
-- Faster it is! [@bdraco] keeps improving the performance, and this release is no exception!
-  The statistics should be almost instant now, which is notable on
-  the energy dashboard. Lots of MQTT-related performance improvements too!
-- The statistic graph card can now hide the legend, nice and clean [@piitaya]!
-- You can now use templates in the `for` parameter of [state conditions]. Thanks, [@emontnemery]!
-- Our (opt-in only) {% my analytics %} will now include the database engine and version
-  you use with your recorder. This helps us making database-related decisions and improvements.
-  Thanks, [@ludeeus]!
-- [@marcelveldt] added support for Smart Scenes (Natural Light) to the [Philips Hue] integrations. Nice!
-- If your [ONVIF] camera supports it, it will now provide switch entities
-  for auto-focus, wiper, and IR lights. Thanks, [@partofthething]!
-- The input select helper first, last, previous, and next services are now also
-  available on select entities, thanks [@frenck].
-- It looks like [@jesserockz] took a small break from [ESPHome] to implement support
-  for the SwitchBot Blind Tilt to the [SwitchBot] integration. Thank you!
-- The [OpenAI Conversation] integration now has options to customize it to your liking, thanks [@bendews]!
-- [@marcolivierarsenault] added support for [ecobee] ventilator, awesome!
-- The [Reolink] integration now provides entities to update the firmware of your camera, control zoom,
-  and control auto-focus. Thanks [@starkillerOG]!
-- [KNX] Data Secure support is added, and importing your Keyfile to use it is now super easy. Just upload it from your browser
-  when configuring it in Home Assistant. Awesome [@farmio]!
-- [@thecode] added support for [Shelly] Pro 3EM energy sensors, nice!
-- [ScreenLogic] now supports local push updates for almost all entities. Thanks [@dieselrabbit]!
+- 你现在可以更改提供功率读数的传感器的测量单位了。所以，如果你希望 kW 传感器以 W 显示，现在可以实现了。感谢 [@emontnemery]！
+- 所有[社区贡献的翻译]现在都会随每个版本自动更新！这也包括补丁版本。感谢 [@frenck]。
+- 更快了！[@bdraco] 一直在改进性能，这个版本也不例外！统计数据现在应该几乎是即时显示的，这在能源仪表盘上尤为明显。还有大量与 MQTT 相关的性能改进！
+- 统计图表卡片现在可以隐藏图例了，干净利落，感谢 [@piitaya]！
+- 你现在可以在[状态条件]的 `for` 参数中使用模板了。感谢 [@emontnemery]！
+- 我们的（仅限自愿加入的）{% my analytics %} 现在将包含你为记录器（recorder）所使用的数据库引擎及其版本。这有助于我们做出与数据库相关的决策和改进。感谢 [@ludeeus]！
+- [@marcelveldt] 为 [Philips Hue] 集成添加了对智能场景（自然光）的支持。不错！
+- 如果你的 [ONVIF] 摄像头支持，它现在将提供用于自动对焦、雨刮和红外灯的开关实体。感谢 [@partofthething]！
+- 输入选择辅助元素的第一个、最后一个、上一个和下一个服务现在也可用于选择实体了，感谢 [@frenck]。
+- 看来 [@jesserockz] 从 [ESPHome] 中抽出了一点空闲时间，为 [SwitchBot] 集成实现了对 SwitchBot Blind Tilt 的支持。谢谢你！
+- [OpenAI Conversation] 集成现在提供了一些选项，可按你的喜好进行自定义，感谢 [@bendews]！
+- [@marcolivierarsenault] 添加了对 [ecobee] 通风器的支持，太棒了！
+- [Reolink] 集成现在提供用于更新摄像头固件、控制变焦和控制自动对焦的实体。感谢 [@starkillerOG]！
+- 现已添加 [KNX] Data Secure 支持，而且导入你的密钥文件（Keyfile）来启用它现在非常简单。只需在 Home Assistant 中进行配置时从浏览器上传即可。太棒了，[@farmio]！
+- [@thecode] 添加了对 [Shelly] Pro 3EM 能源传感器的支持，不错！
+- [ScreenLogic] 现在支持对几乎所有实体进行本地推送更新。感谢 [@dieselrabbit]！
 
 [@bdraco]: https://github.com/bdraco
 [@bendews]: https://github.com/bendews
@@ -302,7 +221,7 @@ noteworthy changes this release:
 [@piitaya]: https://github.com/piitaya
 [@starkillerOG]: https://github.com/starkillerOG
 [@thecode]: https://github.com/thecode
-[contributed translations]: https://developers.home-assistant.io/docs/translations
+[社区贡献的翻译]: https://developers.home-assistant.io/docs/translations
 [ecobee]: /integrations/ecobee
 [ESPHome]: https://esphome.io
 [KNX]: /integrations/knx
@@ -312,21 +231,18 @@ noteworthy changes this release:
 [Reolink]: /integrations/reolink
 [ScreenLogic]: /integrations/screenlogic
 [Shelly]: /integrations/shelly
-[state conditions]: /docs/scripts/conditions/#state-condition
+[状态条件]: /docs/scripts/conditions/#state-condition
 [SwitchBot]: /integrations/switchbot
 
-## New Integrations
+## 新增集成
+我们欢迎此版本中新增的以下集成：
 
-We welcome the following new integrations in this release:
-
-- **[Dormakaba dKey]**, added by [@emontnemery]<br />
-  Connect and control your Dormakaba dKey Bluetooth Low Energy locks.
-- **[easyEnergy]**, added by [@klaasnicolaas]<br />
-  Retrieves dynamic (hourly) energy & gas prices from the Dutch utility company
-  easyEnergy.
-- **[TP-Link Omada SDN Controller]**, added by [@MarkGodwin]<br />
-  Control your TP-Link Omada SDN Devices, such as network switches,
-  access points, and internet gateways.
+- **[Dormakaba dKey]**，由 [@emontnemery]<br /> 添加
+  连接并控制您的 Dormakaba dKey 低功耗蓝牙锁。
+- **[easyEnergy]**，由 [@klaasnicolaas]<br /> 添加
+  从荷兰公用事业公司 easyEnergy 获取动态（每小时）能源和天然气价格。
+- **[TP-Link Omada SDN Controller]**，由 [@MarkGodwin]<br /> 添加
+  控制您的 TP-Link Omada SDN 设备，例如网络交换机、接入点和互联网网关。
 
 [@emontnemery]: https://github.com/emontnemery
 [@klaasnicolaas]: https://github.com/klaasnicolaas
@@ -335,16 +251,16 @@ We welcome the following new integrations in this release:
 [easyEnergy]: /integrations/easyenergy
 [TP-Link Omada SDN Controller]: /integrations/tplink_omada
 
-## Release 2023.3.1 - March 2
+## 2023.3.1 版本 - 3月2日
 
-- Update pyTibber to 0.27.0 ([@toini] - [#86940]) ([tibber docs]) (breaking-change)
-- Bump requests to 2.28.2 ([@mitch-dc] - [#88956])
-- Bump py-dormakaba-dkey to 1.0.4 ([@emontnemery] - [#88992]) ([dormakaba_dkey docs])
-- Fix KNX Keyfile upload ([@farmio] - [#89029]) ([knx docs])
-- Update orjson to 3.8.7 ([@frenck] - [#89037])
-- Update frontend to 20230302.0 ([@piitaya] - [#89042]) ([frontend docs])
-- Fix check on non numeric custom sensor device classes ([@jbouwh] - [#89052]) ([sensor docs])
-- Bump nuheat to 1.0.1 ([@mitch-dc] - [#88958]) ([nuheat docs])
+- 将 pyTibber 更新至 0.27.0 ([@toini] - [#86940]) ([tibber docs])（破坏性变更）
+- 将 requests 升级至 2.28.2 ([@mitch-dc] - [#88956])
+- 将 py-dormakaba-dkey 升级至 1.0.4 ([@emontnemery] - [#88992]) ([dormakaba_dkey docs])
+- 修复 KNX 密钥文件上传问题 ([@farmio] - [#89029]) ([knx docs])
+- 将 orjson 更新至 3.8.7 ([@frenck] - [#89037])
+- 将前端更新至 20230302.0 ([@piitaya] - [#89042]) ([frontend docs])
+- 修复对非数字自定义传感器设备类的检查 ([@jbouwh] - [#89052]) ([sensor docs])
+- 将 nuheat 升级至 1.0.1 ([@mitch-dc] - [#88958]) ([nuheat docs])
 
 [@mitch-dc]: https://github.com/mitch-dc
 [#88958]: https://github.com/home-assistant/core/pull/88958
@@ -371,30 +287,30 @@ We welcome the following new integrations in this release:
 [sensor docs]: /integrations/sensor/
 [tibber docs]: /integrations/tibber/
 
-## Release 2023.3.2 - March 8
+## 2023.3.2 版本 - 3月8日
 
-- Check type key of zone exists in geniushub ([@warksit] - [#86798]) ([geniushub docs])
-- Cache transient templates compiles provided via api ([@bdraco] - [#89065]) ([websocket_api docs]) ([api docs]) ([mobile_app docs])
-- Handle InnoDB deadlocks during migration ([@bdraco] - [#89073]) ([recorder docs])
-- Bump pyfibaro version to 0.6.9 ([@rappenze] - [#89120]) ([fibaro docs]) (dependency)
-- Fix host IP and scheme entry issues in TP-Link Omada ([@MarkGodwin] - [#89130]) ([tplink_omada docs])
-- Fix Tuya Python 3.11 compatibility issue ([@frenck] - [#89189]) ([tuya docs])
-- Bump aioesphomeapi to 13.4.2 ([@bdraco] - [#89210]) ([esphome docs]) (dependency)
-- Update frontend to 20230306.0 ([@bramkragten] - [#89227]) ([frontend docs])
-- Fix conditional check ([@cdce8p] - [#89231]) ([konnected docs])
-- Bump sqlalchemy to 2.0.5post1 ([@bdraco] - [#89253]) ([recorder docs]) ([sql docs]) (dependency)
-- Make sql subqueries threadsafe ([@bdraco] - [#89254]) ([recorder docs])
-- Bump python-snapcast to 2.3.2 ([@luar123] - [#89259]) ([snapcast docs]) (dependency)
-- Ignore DSL entities if SFR box is not adsl ([@epenet] - [#89291]) ([sfr_box docs])
-- Clean ZHA radio path with trailing whitespace ([@puddly] - [#89299]) ([zha docs])
-- Fix Insteon open issues with adding devices by address and missing events ([@teharris1] - [#89305]) ([insteon docs])
-- Fix thread diagnostics loading blocking the event loop ([@bdraco] - [#89307]) ([thread docs])
-- Remove invalid device class in air-Q integration ([@Sibgatulin] - [#89329]) ([airq docs])
-- Recreate iaqualink httpx client upon service exception ([@flz] - [#89341]) ([iaqualink docs])
-- Fix bluetooth history and device expire running in the executor ([@bdraco] - [#89342]) ([bluetooth docs])
-- Fix setting Reolink focus ([@starkillerOG] - [#89374]) ([reolink docs])
-- Improve Supervisor API handling ([@frenck] - [#89379]) ([hassio docs])
-- Fix invalid state class in litterrobot ([@epenet] - [#89380]) ([litterrobot docs])
+- 检查 geniushub 中 zone 的 type 键是否存在 ([@warksit] - [#86798]) ([geniushub docs])
+- 缓存通过 API 提供的瞬态模板编译结果 ([@bdraco] - [#89065]) ([websocket_api docs]) ([api docs]) ([mobile_app docs])
+- 处理迁移过程中的 InnoDB 死锁 ([@bdraco] - [#89073]) ([recorder docs])
+- 将 pyfibaro 版本升级至 0.6.9 ([@rappenze] - [#89120]) ([fibaro docs])（依赖）
+- 修复 TP-Link Omada 中主机 IP 和协议方案的输入问题 ([@MarkGodwin] - [#89130]) ([tplink_omada docs])
+- 修复 Tuya 的 Python 3.11 兼容性问题 ([@frenck] - [#89189]) ([tuya docs])
+- 将 aioesphomeapi 升级至 13.4.2 ([@bdraco] - [#89210]) ([esphome docs])（依赖）
+- 将前端更新至 20230306.0 ([@bramkragten] - [#89227]) ([frontend docs])
+- 修复条件检查 ([@cdce8p] - [#89231]) ([konnected docs])
+- 将 sqlalchemy 升级至 2.0.5post1 ([@bdraco] - [#89253]) ([recorder docs]) ([sql docs])（依赖）
+- 使 SQL 子查询线程安全 ([@bdraco] - [#89254]) ([recorder docs])
+- 将 python-snapcast 升级至 2.3.2 ([@luar123] - [#89259]) ([snapcast docs])（依赖）
+- 如果 SFR box 不是 adsl，则忽略 DSL 实体 ([@epenet] - [#89291]) ([sfr_box docs])
+- 清理带尾随空格的 ZHA 无线电路径 ([@puddly] - [#89299]) ([zha docs])
+- 修复 Insteon 中按地址添加设备以及事件缺失的未决问题 ([@teharris1] - [#89305]) ([insteon docs])
+- 修复线程诊断加载阻塞事件循环的问题 ([@bdraco] - [#89307]) ([thread docs])
+- 移除 air-Q 集成中无效的设备类 ([@Sibgatulin] - [#89329]) ([airq docs])
+- 在服务异常时重新创建 iaqualink 的 httpx 客户端 ([@flz] - [#89341]) ([iaqualink docs])
+- 修复蓝牙历史和设备过期在执行器中运行的问题 ([@bdraco] - [#89342]) ([bluetooth docs])
+- 修复设置 Reolink 对焦的问题 ([@starkillerOG] - [#89374]) ([reolink docs])
+- 改进 Supervisor API 处理 ([@frenck] - [#89379]) ([hassio docs])
+- 修复 litterrobot 中无效的状态类 ([@epenet] - [#89380]) ([litterrobot docs])
 
 [#86798]: https://github.com/home-assistant/core/pull/86798
 [#88979]: https://github.com/home-assistant/core/pull/88979
@@ -464,15 +380,14 @@ We welcome the following new integrations in this release:
 [websocket_api docs]: /integrations/websocket_api/
 [zha docs]: /integrations/zha/
 
-## Release 2023.3.3 - March 9
-
-- Fix MQTT rgb light brightness scaling ([@jbouwh] - [#89264]) ([mqtt docs])
-- Bump roombapy to 1.6.6 ([@Dilski] - [#89366]) ([roomba docs])
-- Bump pymazda to 0.3.8 ([@bdr99] - [#89387]) ([mazda docs])
-- Allow enum as MQTT sensor device_class ([@jbouwh] - [#89391]) ([mqtt docs])
-- Add paths for add-on changelog and documentation ([@ludeeus] - [#89411]) ([hassio docs])
-- Update frontend to 20230309.0 ([@piitaya] - [#89446]) ([frontend docs])
-- Fix Dormakaba dKey deadbolt binary sensor ([@emontnemery] - [#89447]) ([dormakaba_dkey docs])
+## 2023.3.3 版本 - 3月9日
+- 修复 MQTT RGB 灯亮度缩放问题 ([@jbouwh] - [#89264]) ([mqtt docs])
+- 将 roombapy 升级到 1.6.6 ([@Dilski] - [#89366]) ([roomba docs])
+- 将 pymazda 升级到 0.3.8 ([@bdr99] - [#89387]) ([mazda docs])
+- 允许将枚举用作 MQTT 传感器的 device_class ([@jbouwh] - [#89391]) ([mqtt docs])
+- 为附加组件的更新日志和文档添加路径 ([@ludeeus] - [#89411]) ([hassio docs])
+- 将前端更新到 20230309.0 ([@piitaya] - [#89446]) ([frontend docs])
+- 修复 Dormakaba dKey 死锁二进制传感器 ([@emontnemery] - [#89447]) ([dormakaba_dkey docs])
 
 [#88979]: https://github.com/home-assistant/core/pull/88979
 [#89059]: https://github.com/home-assistant/core/pull/89059
@@ -503,21 +418,21 @@ We welcome the following new integrations in this release:
 [sensor docs]: /integrations/sensor/
 [tibber docs]: /integrations/tibber/
 
-## Release 2023.3.4 - March 13
+## 2023.3.4 版本 - 3月13日
 
-- Recode Home Assistant instance name to ascii for Jellyfin ([@j-stienstra] - [#87368]) ([jellyfin docs])
-- Fix gtfs with 2023.3 (sqlachemy update) ([@vingerha] - [#89175]) ([gtfs docs])
-- Reconnect on any ScreenLogic exception ([@dieselrabbit] - [#89269]) ([screenlogic docs])
-- Fix data migration never finishing when database has invalid datetimes ([@bdraco] - [#89474]) ([recorder docs])
-- Fix bug in fibaro cover ([@rappenze] - [#89502]) ([fibaro docs])
-- Bump pydeconz to v110 ([@Kane610] - [#89527]) ([deconz docs])
-- Fix get_significant_states_with_session query looking at legacy columns ([@bdraco] - [#89558]) ([recorder docs])
-- Bump aiopvpc to 4.1.0 ([@azogue] - [#89593]) ([pvpc_hourly_pricing docs])
-- Increase maximum aiohttp connections to 4096 ([@bdraco] - [#89611])
-- Rename modules named repairs.py which are not repairs platforms ([@emontnemery] - [#89618]) ([hassio docs]) ([bayesian docs])
-- Improved "ON" state check for `Use room sensor for cooling` ([@tomrennen] - [#89634]) ([nibe_heatpump docs])
-- Bump SQLAlchemy to 2.0.6 ([@balloob] - [#89650]) ([recorder docs]) ([sql docs])
-- Bump ZHA dependencies ([@puddly] - [#89667]) ([zha docs])
+- 为 Jellyfin 将 Home Assistant 实例名称重新编码为 ASCII ([@j-stienstra] - [#87368]) ([jellyfin docs])
+- 修复 gtfs 在 2023.3 中的问题 (sqlachemy 更新) ([@vingerha] - [#89175]) ([gtfs docs])
+- 在出现任何 ScreenLogic 异常时重新连接 ([@dieselrabbit] - [#89269]) ([screenlogic docs])
+- 修复数据库中存在无效日期时间时数据迁移永不完成的问题 ([@bdraco] - [#89474]) ([recorder docs])
+- 修复 fibaro 遮阳中的错误 ([@rappenze] - [#89502]) ([fibaro docs])
+- 将 pydeconz 升级到 v110 ([@Kane610] - [#89527]) ([deconz docs])
+- 修复 get_significant_states_with_session 查询引用旧版列的问题 ([@bdraco] - [#89558]) ([recorder docs])
+- 将 aiopvpc 升级到 4.1.0 ([@azogue] - [#89593]) ([pvpc_hourly_pricing docs])
+- 将 aiohttp 最大连接数增加到 4096 ([@bdraco] - [#89611])
+- 重命名并非 repairs 平台的 repairs.py 模块 ([@emontnemery] - [#89618]) ([hassio docs]) ([bayesian docs])
+- 改进了 `Use room sensor for cooling` 的"ON"状态检查 ([@tomrennen] - [#89634]) ([nibe_heatpump docs])
+- 将 SQLAlchemy 升级到 2.0.6 ([@balloob] - [#89650]) ([recorder docs]) ([sql docs])
+- 升级 ZHA 依赖项 ([@puddly] - [#89667]) ([zha docs])
 
 [@puddly]: https://github.com/puddly
 [#89667]: https://github.com/home-assistant/core/pull/89667
@@ -568,18 +483,18 @@ We welcome the following new integrations in this release:
 [sensor docs]: /integrations/sensor/
 [tibber docs]: /integrations/tibber/
 
-## Release 2023.3.5 - March 16
+## 2023.3.5 版本 - 3月16日
 
-- ArestData does not have available ([@zhangsheng377] - [#88631]) ([arest docs])
-- Bump aioesphomeapi to 13.5.0 ([@bdraco] - [#89262]) ([esphome docs]) (dependency)
-- Handle int or mapping for off case in nibe cooling ([@elupus] - [#89680]) ([nibe_heatpump docs])
-- Secure modbus hub_collect remains valid ([@janiversen] - [#89684]) ([modbus docs])
-- Update to nibe 2.1.4 ([@elupus] - [#89686]) ([nibe_heatpump docs]) (dependency)
-- Bump bond-async to 0.1.23 ([@marciogranzotto] - [#89697]) ([bond docs]) (dependency)
-- Correct modbus serial method parameter ([@janiversen] - [#89738]) ([modbus docs])
-- Fix imap server push holding HA startup ([@jbouwh] - [#89750]) ([imap docs])
-- Bump aioesphomeapi to 13.5.1 ([@bdraco] - [#89777]) ([esphome docs]) (dependency)
-- Update frontend to 20230309.1 ([@bramkragten] - [#89802]) ([frontend docs])
+- ArestData 没有 available ([@zhangsheng377] - [#88631]) ([arest docs])
+- 将 aioesphomeapi 升级到 13.5.0 ([@bdraco] - [#89262]) ([esphome docs]) (依赖项)
+- 在 nibe 制冷的关闭情况下处理整数或映射 ([@elupus] - [#89680]) ([nibe_heatpump docs])
+- 确保 modbus hub_collect 保持有效 ([@janiversen] - [#89684]) ([modbus docs])
+- 更新到 nibe 2.1.4 ([@elupus] - [#89686]) ([nibe_heatpump docs]) (依赖项)
+- 将 bond-async 升级到 0.1.23 ([@marciogranzotto] - [#89697]) ([bond docs]) (依赖项)
+- 修正 modbus 串口方法参数 ([@janiversen] - [#89738]) ([modbus docs])
+- 修复 imap 服务器推送阻塞 HA 启动的问题 ([@jbouwh] - [#89750]) ([imap docs])
+- 将 aioesphomeapi 升级到 13.5.1 ([@bdraco] - [#89777]) ([esphome docs]) (依赖项)
+- 将前端更新到 20230309.1 ([@bramkragten] - [#89802]) ([frontend docs])
 
 [#88631]: https://github.com/home-assistant/core/pull/88631
 [#88979]: https://github.com/home-assistant/core/pull/88979
@@ -618,22 +533,21 @@ We welcome the following new integrations in this release:
 [sensor docs]: /integrations/sensor/
 [tibber docs]: /integrations/tibber
 
-## Release 2023.3.6 - March 22
-
-- Fix imap_email_content unknown status and replaying stale states ([@jbouwh] - [#89563]) ([imap_email_content docs])
-- Bump aioharmony to 0.2.10 ([@bdraco] - [#89831]) ([harmony docs])
-- Correct missing wordswap for S series nibe ([@elupus] - [#89866]) ([nibe_heatpump docs])
-- Fix blocking MQTT entry unload ([@jbouwh] - [#89922]) ([mqtt docs])
-- Remove async_block_till_done in freebox ([@bdraco] - [#89928]) ([freebox docs])
-- Bump aiomusiccast to 0.14.8 ([@micha91] - [#89978]) ([yamaha_musiccast docs])
-- Handle cancelation of wait_for_ble_connections_free in esphome bluetooth ([@bdraco] - [#90014]) ([esphome docs])
-- Bump yalexs_ble to 2.1.0 ([@bdraco] - [#89772]) ([august docs]) ([yalexs_ble docs])
-- Bump yalexs-ble to 2.1.1 ([@bdraco] - [#90015]) ([yalexs_ble docs])
-- Bump easyEnergy to v0.2.1 ([@klaasnicolaas] - [#89630]) ([easyenergy docs])
-- Bump easyEnergy to v0.2.2 ([@klaasnicolaas] - [#90080]) ([easyenergy docs])
-- Bump to oralb-ble 0.17.6 ([@Lash-L] - [#90081]) ([oralb docs])
-- Bump PySwitchbot to 0.37.4 ([@bdraco] - [#90146]) ([switchbot docs])
-- Always enforce URL param ordering for signed URLs ([@balloob] - [#90148]) ([http docs])
+## 2023.3.6 版本 - 3月22日
+- 修复 imap_email_content 未知状态及重放过期状态的问题（[@jbouwh] - [#89563]）（[imap_email_content docs]）
+- 将 aioharmony 升级到 0.2.10（[@bdraco] - [#89831]）（[harmony docs]）
+- 修正 S 系列 nibe 缺失的 wordswap（[@elupus] - [#89866]）（[nibe_heatpump docs]）
+- 修复 MQTT 条目卸载阻塞的问题（[@jbouwh] - [#89922]）（[mqtt docs]）
+- 在 freebox 中移除 async_block_till_done（[@bdraco] - [#89928]）（[freebox docs]）
+- 将 aiomusiccast 升级到 0.14.8（[@micha91] - [#89978]）（[yamaha_musiccast docs]）
+- 处理 esphome 蓝牙中 wait_for_ble_connections_free 的取消（[@bdraco] - [#90014]）（[esphome docs]）
+- 将 yalexs_ble 升级到 2.1.0（[@bdraco] - [#89772]）（[august docs]）（[yalexs_ble docs]）
+- 将 yalexs-ble 升级到 2.1.1（[@bdraco] - [#90015]）（[yalexs_ble docs]）
+- 将 easyEnergy 升级到 v0.2.1（[@klaasnicolaas] - [#89630]）（[easyenergy docs]）
+- 将 easyEnergy 升级到 v0.2.2（[@klaasnicolaas] - [#90080]）（[easyenergy docs]）
+- 升级到 oralb-ble 0.17.6（[@Lash-L] - [#90081]）（[oralb docs]）
+- 将 PySwitchbot 升级到 0.37.4（[@bdraco] - [#90146]）（[switchbot docs]）
+- 始终对签名 URL 强制执行 URL 参数排序（[@balloob] - [#90148]）（[http docs]）
 
 [#88979]: https://github.com/home-assistant/core/pull/88979
 [#89059]: https://github.com/home-assistant/core/pull/89059
@@ -683,28 +597,28 @@ We welcome the following new integrations in this release:
 [yalexs_ble docs]: /integrations/yalexs_ble/
 [yamaha_musiccast docs]: /integrations/yamaha_musiccast/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个很棒的用户社区，大家都非常乐于
+互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是个绝佳的去处，
+别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的 [问题追踪器](https://github.com/home-assistant/core/issues) 中报告，
+以便得到修复！或者，查看 [我们的帮助页面](/help) 获取指引，
+了解还有哪些地方可以寻求帮助。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+更喜欢电子邮件？[订阅我们的 Building the Open Home 新闻通讯](/newsletter)，
+即可获取有关功能、社区动态以及构建开放之家（Open Home）的其他
+最新消息；直接送达您的收件箱。
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
 {% details "Assist / Conversation" %}
 
-Previously, all entities and areas were exposed to Assist's default agent. This
-is now restricted to entities of the following domains:
+以前，所有实体和区域都会暴露给 Assist 的默认代理。现在，
+这仅限于以下域的实体：
 
 - `climate`
 - `cover`
@@ -719,10 +633,10 @@ is now restricted to entities of the following domains:
 - `vacuum`
 - `water_heater`
 
-Only areas with exposed entities will be exposed themselves. In the future,
-this will be customizable through the frontend.
+只有包含已暴露实体的区域本身才会被暴露。将来，
+这将可以通过前端进行自定义。
 
-([@synesthesiam] - [#88274]) ([documentation](/integrations/conversation))
+（[@synesthesiam] - [#88274]）（[文档](/integrations/conversation)）
 
 [@synesthesiam]: https://github.com/synesthesiam
 [#88274]: https://github.com/home-assistant/core/pull/88274
@@ -731,10 +645,10 @@ this will be customizable through the frontend.
 
 {% details "Atmospheric pressure device triggers" %}
 
-A bug with the atmospheric pressure sensor device triggers has been corrected.
-Automations using such device triggers will need to be adjusted/reconfigured.
+大气压力传感器设备触发器的一个 bug 已被修正。
+使用此类设备触发器的自动化将需要调整/重新配置。
 
-([@epenet] - [#88320]) ([documentation](/integrations/sensor))
+（[@epenet] - [#88320]）（[文档](/integrations/sensor)）
 
 [@epenet]: https://github.com/epenet
 [#87377]: https://github.com/home-assistant/core/pull/88320
@@ -743,10 +657,10 @@ Automations using such device triggers will need to be adjusted/reconfigured.
 
 {% details "ecobee" %}
 
-The aux heat toggle will now show as enabled when the device is in
-"aux heat only" mode instead of only when it is running.
+当设备处于"仅辅助加热"模式时，辅助加热开关现在将显示为
+已启用，而不再仅在设备运行时才显示为已启用。
 
-([@Lash-L] - [#86100]) ([documentation](/integrations/ecobee))
+（[@Lash-L] - [#86100]）（[文档](/integrations/ecobee)）
 
 [@Lash-L]: https://github.com/Lash-L
 [#86100]: https://github.com/home-assistant/core/pull/86100
@@ -755,14 +669,14 @@ The aux heat toggle will now show as enabled when the device is in
 
 {% details "Fibaro" %}
 
-The previously deprecated YAML configuration of the Fibaro integration
-has been removed.
+Fibaro 集成中先前已弃用的 YAML 配置
+已被移除。
 
-Fibaro is now configured via the UI, any existing YAML configuration has
-been imported in previous releases and can now be safely removed from
-your YAML configuration files.
+Fibaro 现在通过 UI 进行配置，任何现有的 YAML 配置已在
+之前的版本中导入，现在可以安全地从
+您的 YAML 配置文件中将其移除。
 
-([@rappenze] - [#87939]) ([documentation](/integrations/fibaro))
+（[@rappenze] - [#87939]）（[文档](/integrations/fibaro)）
 
 [@rappenze]: https://github.com/rappenze
 [#87939]: https://github.com/home-assistant/core/pull/87939
@@ -771,20 +685,20 @@ your YAML configuration files.
 
 {% details "GoodWe Inverter" %}
 
-Inverter "Operation Mode" select values were changed to snake_case and localized.
+逆变器的"运行模式"选择值已更改为 snake_case 并进行了本地化。
 
-- "General mode" -> `general`
-- "Off grid mode" -> `off_grid`
-- "Backup mode" -> `backup`
-- "Eco mode" -> `eco`
-- "Peak shaving" -> `peak_shaving`
-- "Eco charge mode" -> `eco_charge`
-- "Eco discharge mode" -> `eco_discharge`
+- "一般模式" -> `general`
+- "离网模式" -> `off_grid`
+- "备用模式" -> `backup`
+- "经济模式" -> `eco`
+- "削峰" -> `peak_shaving`
+- "经济充电模式" -> `eco_charge`
+- "经济放电模式" -> `eco_discharge`
 
-If you used these select values in your automations or scripts, you will need
-to adjust those to match this change.
+如果您在自动化或脚本中使用了这些选择值，则需要
+调整它们以匹配此变更。
 
-([@mletenay] - [#86901]) ([documentation](/integrations/goodwe))
+（[@mletenay] - [#86901]）（[文档](/integrations/goodwe)）
 
 [@mletenay]: https://github.com/mletenay
 [#86901]: https://github.com/home-assistant/core/pull/86901
@@ -793,20 +707,20 @@ to adjust those to match this change.
 
 {% details "HomeKit" %}
 
-VOC mappings in the HomeKit integration have been improved to use the IAQ
-guidelines for Europe released by the WHO (World Health Organization).
+HomeKit 集成中的 VOC 映射已改进为使用世界卫生组织（WHO）发布的
+欧洲 IAQ 指南。
 
-HomeKit | Previous VOC µg/m3 | New VOC µg/m3
+HomeKit | 之前的 VOC µg/m3 | 新的 VOC µg/m3
 -- | -- | --
-Excellent | <= 24 | <= 250
-Good | <= 48 | <= 500
-Fair | <= 64 | <= 1000
-Inferior | <= 96 | <= 3000
-Poor | > 96 | > 3000
+优秀 | <= 24 | <= 250
+良好 | <= 48 | <= 500
+一般 | <= 64 | <= 1000
+较差 | <= 96 | <= 3000
+差 | > 96 | > 3000
 
-Reference: [Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf](https://github.com/paulvha/svm30/blob/master/extras/Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf)
+参考：[Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf](https://github.com/paulvha/svm30/blob/master/extras/Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf)
 
-([@emanuelst] - [#87663]) ([documentation](/integrations/homekit))
+（[@emanuelst] - [#87663]）（[文档](/integrations/homekit)）
 
 [@emanuelst]: https://github.com/emanuelst
 [#87663]: https://github.com/home-assistant/core/pull/87663
@@ -815,14 +729,14 @@ Reference: [Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf](https://github.com/pau
 
 {% details "Matter" %}
 
-With this release, you will need to update your Matter Server instance.
-You must use `python-matter-server` 3.0.0 or greater (schema 2).
+在此版本中，您需要更新您的 Matter Server 实例。
+您必须使用 `python-matter-server` 3.0.0 或更高版本（schema 2）。
 
-- If you use the `Matter Server` add-on, you need to have at least version `4.0.0`.
-- If you run your own Docker container, or some other installation method,
-  you will need to update your `python-matter-server` instance to at least `3.0.0`.
+- 如果您使用 `Matter Server` 附加组件，则至少需要 `4.0.0` 版本。
+- 如果您运行自己的 Docker 容器或其他安装方式，
+  则需要将您的 `python-matter-server` 实例更新到至少 `3.0.0`。
 
-([@marcelveldt] - [#88607]) ([documentation](/integrations/matter))
+（[@marcelveldt] - [#88607]）（[文档](/integrations/matter)）
 
 [@marcelveldt]: https://github.com/marcelveldt
 [#88607]: https://github.com/home-assistant/core/pull/88607
@@ -831,40 +745,37 @@ You must use `python-matter-server` 3.0.0 or greater (schema 2).
 
 {% details "MQTT" %}
 
-The behavior for receiving values on sensors that expect numeric* values
-has changed.
+对于期望数值*的传感器，其接收值的
+行为已发生变化。
 
-- A `'None'` value or a value rendered to `'None'` will
-  set such a sensor to an `unknown` state.
-- Empty values on such sensors (`''`) are ignored and will not affect the state
-  of the sensor.
+- `'None'` 值或渲染为 `'None'` 的值
+  会将此类传感器设置为 `unknown` 状态。
+- 此类传感器上的空值(`''`)将被忽略，不会影响
+  传感器的状态。
 
-Integrations need to be corrected to send the correct values if an update is
-published and no valid update value is available for the sensor.
+如果发布了更新，但传感器没有可用的有效更新值，则需要修正集成，
+使其发送正确的值。
 
-- Other sensors that do not expect a numeric value will still accept
-  an empty string as a value.
+- 其他不期望数值的传感器仍将接受
+  空字符串作为值。
 
-\* Sensors expect numeric values if at least one of the following applies:
-- A `device_class` is set but is not a `date`, `timestamp`, `enum`, or any custom device class.
-- A `state_class` is set.
-- A `unit_of_measurement` is set.
-- A `suggested_display_precision` is set.
+\* 如果满足以下至少一个条件，传感器就会期望数值：
+- 设置了 `device_class`，但它不是 `date`、`timestamp`、`enum` 或任何自定义设备类别。
+- 设置了 `state_class`。
+- 设置了 `unit_of_measurement`。
+- 设置了 `suggested_display_precision`。
 
-([@jbouwh] - [#87004]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#87004]）（[文档](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#87004]: https://github.com/home-assistant/core/pull/87004
-
 {% enddetails %}
 
 {% details "Plugwise" %}
 
-The unit of measurement for the P1 gas consumed interval sensor is changed
-from `m³` to `m³/h`. Go to Developer Option --> Statistics for the options
-on how to handle this change in your existing installation.
+P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。请前往开发者选项 --> 统计，查看在现有安装中处理此更改的选项。
 
-([@bouwew] - [#87449]) ([documentation](/integrations/plugwise))
+([@bouwew] - [#87449]) ([文档](/integrations/plugwise))
 
 [@bouwew]: https://github.com/bouwew
 [#87449]: https://github.com/home-assistant/core/pull/87449
@@ -873,11 +784,9 @@ on how to handle this change in your existing installation.
 
 {% details "Profiler" %}
 
-The `profiler.memory` service is unavailable when using Python 3.11, due to
-an incompatibility with a needed dependency for this service. It will return
-when the used `guppy3` package becomes available with Python 3.11 compatibility.
+使用 Python 3.11 时，`profiler.memory` 服务不可用，原因是该服务所需的一个依赖项与之不兼容。当所使用的 `guppy3` 软件包提供 Python 3.11 兼容性后，该服务将会恢复。
 
-([@bdraco] - [#88136]) ([documentation](/integrations/profiler))
+([@bdraco] - [#88136]) ([文档](/integrations/profiler))
 
 [@bdraco]: https://github.com/bdraco
 [#88136]: https://github.com/home-assistant/core/pull/88136
@@ -886,12 +795,9 @@ when the used `guppy3` package becomes available with Python 3.11 compatibility.
 
 {% details "Template: Covers" %}
 
-Template covers using `optimistic: false` without `value_template` nor
-`position_template` still updated state optimistically. The integration now respects the optimistic setting of false. If you want to keep the
-previous behavior, you must set the `optimistic` value to `true`,
-or remove the optimistic declaration.
+使用 `optimistic: false` 但既未配置 `value_template` 也未配置 `position_template` 的模板窗帘，之前仍会以乐观方式更新状态。该集成现在会遵循值为 false 的 optimistic 设置。如果您想保留之前的行为，必须将 `optimistic` 的值设置为 `true`，或者移除 optimistic 声明。
 
-([@ylemoigne] - [#87925]) ([documentation](/integrations/template))
+([@ylemoigne] - [#87925]) ([文档](/integrations/template))
 
 [@ylemoigne]: https://github.com/ylemoigne
 [#87925]: https://github.com/home-assistant/core/pull/87925
@@ -900,10 +806,9 @@ or remove the optimistic declaration.
 
 {% details "Trafikverket Weather" %}
 
-The unit of measurement was incorrectly set to `mm` while the
-API is returning `mm/h`. The unit of measurement and device class have now been corrected.
+测量单位之前被错误地设置为 `mm`，而 API 返回的是 `mm/h`。现在，测量单位和设备类别均已更正。
 
-([@gjohansson-ST] - [#87308]) ([documentation](/integrations/trafikverket_weatherstation))
+([@gjohansson-ST] - [#87308]) ([文档](/integrations/trafikverket_weatherstation))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#87308]: https://github.com/home-assistant/core/pull/87308
@@ -912,13 +817,11 @@ API is returning `mm/h`. The unit of measurement and device class have now been 
 
 {% details "Todoist" %}
 
-Labels used by custom projects for filtering are now case-sensitive.
+自定义项目用于筛选的标签现在区分大小写。
 
-Previously the labels were automatically lower-cased by the integration,
-but in Todoist a label like `Test` and `test` are considered unique.
-Because of that labels will now be case sensitive in your configuration.
+之前，集成会自动将标签转换为小写，但在 Todoist 中，像 `Test` 和 `test` 这样的标签被视为不同的标签。因此，在您的配置中，标签现在将区分大小写。
 
-([@boralyl] - [#87904]) ([documentation](/integrations/todoist))
+([@boralyl] - [#87904]) ([文档](/integrations/todoist))
 
 [@boralyl]: https://github.com/boralyl
 [#87904]: https://github.com/home-assistant/core/pull/87904
@@ -927,25 +830,20 @@ Because of that labels will now be case sensitive in your configuration.
 
 {% details "UniFi Protect" %}
 
-The `event_id` and `event_score` state attributes are now excluded from being
-recorded in the database. They remain available for use in automations
-and scripts.
+`event_id` 和 `event_score` 状态属性现在已排除在数据库记录之外。它们仍可用于自动化和脚本中。
 
-([@bdraco] - [#88387]) ([documentation](/integrations/unifiprotect))
+([@bdraco] - [#88387]) ([文档](/integrations/unifiprotect))
 
 [@bdraco]: https://github.com/bdraco
 [#88387]: https://github.com/home-assistant/core/pull/88387
 
 ---
 
-The previously deprecated "Detected Object" sensor has been removed.
+之前已弃用的"检测到的物体"传感器已被移除。
 
-The sensor was removed because if multiple objects are detected at once
-(very common for package detection), Home Assistant could not be automated
-using the second detected object. The sensor has been split out from the single
-Detected Object sensor into multiple binary issues for each detection type.
+移除该传感器的原因是：如果同时检测到多个物体（这在包裹检测中非常常见），Home Assistant 将无法针对第二个检测到的物体进行自动化。该传感器已从单一的"检测到的物体"传感器拆分为针对每种检测类型的多个二进制传感器。
 
-([@bdraco] - [#85656]) ([documentation](/integrations/unifiprotect))
+([@bdraco] - [#85656]) ([文档](/integrations/unifiprotect))
 
 [@bdraco]: https://github.com/bdraco
 [#85656]: https://github.com/home-assistant/core/pull/85656
@@ -954,10 +852,9 @@ Detected Object sensor into multiple binary issues for each detection type.
 
 {% details "Wiffi" %}
 
-The Wiffi unit of illuminance `lux` has been adjusted to the standard unit
-Home Assistant uses `lx`.
+Wiffi 的照度单位 `lux` 已调整为 Home Assistant 使用的标准单位 `lx`。
 
-([@mampfes] - [#87377]) ([documentation](/integrations/wiffi))
+([@mampfes] - [#87377]) ([文档](/integrations/wiffi))
 
 [@mampfes]: https://github.com/mampfes
 [#87377]: https://github.com/home-assistant/core/pull/87377
@@ -966,38 +863,33 @@ Home Assistant uses `lx`.
 
 {% details "Z-Wave" %}
 
-With this release, you will need to update your zwave-js-server instance.
-You must use `zwave-js-server` 1.26.0 or greater (schema 26).
+在此版本中，您需要更新您的 zwave-js-server 实例。您必须使用 `zwave-js-server` 1.26.0 或更高版本（schema 26）。
 
-- If you use the `Z-Wave JS` add-on, you need at least version `0.1.76`.
-- If you use the `Z-Wave JS UI` add-on, you need at least version `1.6.3`.
-- If you use the `Z-Wave JS UI` Docker container, you need at least version `8.8.6`.
-- If you run your own Docker container or some other installation method,
-  you will need to update your `zwave-js-server` instance to at least `1.26.0`.
+- 如果您使用 `Z-Wave JS` 附加组件，则至少需要 `0.1.76` 版本。
+- 如果您使用 `Z-Wave JS UI` 附加组件，则至少需要 `1.6.3` 版本。
+- 如果您使用 `Z-Wave JS UI` Docker 容器，则至少需要 `8.8.6` 版本。
+- 如果您运行自己的 Docker 容器或采用其他安装方式，则需要将您的 `zwave-js-server` 实例更新到至少 `1.26.0`。
 
-([@raman325] - [#88520]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#88520]) ([文档](/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#88520]: https://github.com/home-assistant/core/pull/88520
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是一名自定义集成开发者，并且想了解适用于您的集成的重大更改和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得关注的内容：
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-- [Added support for snapshot testing](https://developers.home-assistant.io/blog/2023/02/20/snapshot-testing/)
-- [Custom tile features](https://developers.home-assistant.io/blog/2023/02/28/custom-tile-features)
-- [Deprecated callback signatures for MQTT subscribe removed](https://developers.home-assistant.io/blog/2023/02/21/deprecated-callback-removed/)
-- [Intent Responses and Whitespace](https://developers.home-assistant.io/blog/2023/02/03/responses)
-- [Introducing drafting of PRs in our review process](https://developers.home-assistant.io/blog/2023/02/07/introducing-PR-drafting-in-reviews)
-- [The HassGetState intent](https://developers.home-assistant.io/blog/2023/02/09/hassgetstate)
-- [The number of decimals used when displaying a sensor state is now configurable](https://developers.home-assistant.io/blog/2023/02/08/sensor_presentation_rounding)
-- [Translation files removed from Core repository](https://developers.home-assistant.io/blog/2023/02/06/translations-files-removed-from-core)
+- [新增对快照测试的支持](https://developers.home-assistant.io/blog/2023/02/20/snapshot-testing/)
+- [自定义磁贴功能](https://developers.home-assistant.io/blog/2023/02/28/custom-tile-features)
+- [移除了 MQTT 订阅中已弃用的回调签名](https://developers.home-assistant.io/blog/2023/02/21/deprecated-callback-removed/)
+- [意图响应与空白字符](https://developers.home-assistant.io/blog/2023/02/03/responses)
+- [在审查流程中引入 PR 草稿](https://developers.home-assistant.io/blog/2023/02/07/introducing-PR-drafting-in-reviews)
+- [HassGetState 意图](https://developers.home-assistant.io/blog/2023/02/09/hassgetstate)
+- [显示传感器状态时使用的小数位数现在可配置](https://developers.home-assistant.io/blog/2023/02/08/sensor_presentation_rounding)
+- [从 Core 仓库中移除翻译文件](https://developers.home-assistant.io/blog/2023/02/06/translations-files-removed-from-core)
 
-## All changes
+## 所有更改
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.3](/changelogs/core-2023.3)
+当然，此版本中还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.3 完整更新日志](/changelogs/core-2023.3)

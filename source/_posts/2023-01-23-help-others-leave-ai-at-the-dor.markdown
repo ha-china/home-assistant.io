@@ -8,13 +8,12 @@ author: Paulus Schoutsen
 comments: true
 categories: Public-Service-Announcement
 ---
+今天我们要向 Home Assistant 社区宣布一项新规则：不再允许使用 ChatGPT 或其他 AI 系统来帮助他人。
 
-Today we're introducing a new rule for the Home Assistant community: it's no longer allowed to use ChatGPT or other AI systems to help others.
+尽管这些系统能生成详尽且结构良好的回答，但它们是错误的。这些错误往往很隐蔽，只有具备相应专业知识的人才能察觉。而这些人根本不需要 AI 就能写出那样的回答。
 
-Although these systems generate elaborate and well structured answers, they are wrong. Often they are wrong in subtle ways which only someone with the right expertise could detect. And those people wouldn't need AI to have written that answer.
+我们理解大家想要帮助他人的心情，但如果你不具备相关知识，请把机会留给别人。给出错误的答案只会让情况更糟。你在浪费所有人的时间，包括提问者本人。尝试一个行不通的答案会令人沮丧，因为你会以为是自己做错了什么。
 
-We appreciate that people want to help others, but if you don't have the knowledge, leave it to someone else. Giving an incorrect answer makes things worse. You are wasting everybody's time, including the person asking the question. Trying out an answer that doesn't work is frustrating because you think you're doing something wrong.
+使用 AI 系统生成回答而不注明 AI 来源，将被封禁。如果你注明了来源，我们将删除你的帖子并发出警告。这也意味着，建议别人"去问 ChatGPT"也是不可接受的回复方式。
 
-Using an AI system to generate an answer while not providing attribution to AI will result in a ban. If you use attribution, we will delete your post and issue a warning. This also means suggesting someone "ask ChatGPT" is not an acceptable response.
-
-If AI systems get better, we will revisit this rule.
+如果 AI 系统变得更好了，我们会重新审视这条规则。

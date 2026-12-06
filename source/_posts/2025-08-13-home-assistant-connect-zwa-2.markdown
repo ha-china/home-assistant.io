@@ -12,114 +12,113 @@ categories:
 - Hardware
 og_image: /images/blog/2025-08-home-assistant-connect-zwa-2/art.webp
 ---
-
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/art.webp' style='border: 0;box-shadow: none;' alt="Z-Wave reborn - Home Assistant Connect ZWA-2">
 
-Introducing the [Home Assistant Connect ZWA-2](/connect/zwa-2/), the ultimate way to connect Z-Wave devices to Home Assistant. Between its optimized antenna and seamless integration with Home Assistant, it should be a big upgrade for anyone using Z-Wave today.
+隆重推出 [Home Assistant Connect ZWA-2](/connect/zwa-2/)，这是将 Z-Wave 设备连接到 Home Assistant 的终极方式。凭借其优化的天线以及与 Home Assistant 的无缝集成，对于如今使用 Z-Wave 的任何人来说，这都将是一次重大升级。
 
-If you’re not using Z-Wave, it's time to take a second look, as Connect ZWA-2 is a different beast. It might be just what you need to reach that tricky spot in your home… or even beyond. Connect ZWA-2 supports Z-Wave Long Range, and this modern take on the standard delivers exceptional reach along with more responsive, battery-efficient devices. Every home is different, but our testers have managed connections in places they once thought impossible.
+如果你还没有使用 Z-Wave，现在是重新审视它的时候了，因为 Connect ZWA-2 是一个与众不同的产品。它或许正是你触及家中那些难以覆盖的角落……甚至更远地方所需要的。Connect ZWA-2 支持 Z-Wave Long Range，这一对标准的现代化演绎带来了卓越的覆盖范围，以及响应更快、更省电的设备。每个家庭都不同，但我们的测试人员已经在他们曾经认为不可能的地方成功建立了连接。
 
-Join the smart home range revolution for **$69 or €59** (that’s the recommended MSRP, and pricing will vary by retailer). For quick details, specs, and where to buy, visit our [Home Assistant Connect ZWA-2 page](/connect/zwa-2/). It's available for purchase today. Read on to learn what goes into the ultimate Z-Wave upgrade.
+加入智能家居覆盖范围的革命，仅需 **69 美元或 59 欧元**（这是建议零售价，实际价格因零售商而异）。欲了解快速详情、规格参数和购买渠道，请访问我们的 [Home Assistant Connect ZWA-2 页面](/connect/zwa-2/)。它现已开售。请继续阅读，了解这次终极 Z-Wave 升级背后的故事。
 
 <a href="/connect/zwa-2" style="display:block;text-align:center;"><img src='/images/blog/2025-08-home-assistant-connect-zwa-2/buy.webp' style='border: 0;box-shadow: none;' alt="Buy the Home Assistant Connect ZWA-2"></a>
 <!--more-->
 
-## We love open standards
+## 我们热爱开放标准
 
-Open standards let you connect devices directly to Home Assistant for local, private control, and keep working for years, even if the manufacturer disappears. To make connecting these standards as seamless as possible, we like to build our own hardware.
+开放标准让你可以将设备直接连接到 Home Assistant，实现本地、私密的控制，并且即使制造商消失，这些设备也能继续工作多年。为了让连接这些标准的过程尽可能无缝，我们喜欢打造自己的硬件。
 
-In late 2022, we launched [Home Assistant Connect ZBT-1](/connectzbt1/) (formerly SkyConnect), a USB adapter for Zigbee and Thread. It made both protocols much easier to get started with, and sales helped fund Home Assistant development. We knew the next standard to tackle was Z-Wave, and after another couple of hardware launches ([Home Assistant Green](/green) and [Voice Preview Edition](/voice-pe/)), we finally had the time to do it right.
+2022 年底，我们推出了 [Home Assistant Connect ZBT-1](/connectzbt1/)（前身为 SkyConnect），这是一款支持 Zigbee 和 Thread 的 USB 适配器。它让这两种协议的入门变得容易得多，其销售收入也帮助资助了 Home Assistant 的开发。我们知道下一个要攻克的标准是 Z-Wave，在又推出了几款硬件（[Home Assistant Green](/green) 和 [Voice Preview Edition](/voice-pe/)）之后，我们终于有时间把它做对了。
 
-### Why Z-Wave?
+### 为什么选择 Z-Wave？
 
-If you’re new to Z-Wave, its key advantage over other open standards is its use of sub-GHz radio waves, which are better at getting through thick walls and reaching across large households. While Wi-Fi, Bluetooth, Zigbee, and Thread all compete for the same crowded airspace (2.4 GHz), Z-Wave operates in its own much quieter spectrum (865-926 MHz). Z-Wave is great for range, but its new [Z-Wave Long Range variant](https://z-wavealliance.org/what-is-z-wave-long-range-how-does-it-differ-from-z-wave/) builds even further on this… _but more on that later_.
+如果你刚接触 Z-Wave，它相对于其他开放标准的关键优势在于使用 sub-GHz 无线电波，这种电波更擅长穿透厚墙并覆盖大面积住宅。虽然 Wi-Fi、蓝牙、Zigbee 和 Thread 都在同样拥挤的空域（2.4 GHz）中竞争，但 Z-Wave 在自己安静得多的频段（865-926 MHz）中运行。Z-Wave 的覆盖范围已经很出色，而其新的 [Z-Wave Long Range 变体](https://z-wavealliance.org/what-is-z-wave-long-range-how-does-it-differ-from-z-wave/)更是在此基础上更进一步……_不过这个稍后再说_。
 
-As the standard is over two decades old, it's had a lot of time to iron out any kinks, but it also has over 4,500 certified devices to choose from. Our opt-in stats show over 130,000 Home Assistant households are using Z-Wave today. Several [Works with Home Assistant](https://works-with.home-assistant.io/) partners are building amazing Z-Wave products, including [Zooz](/integrations/zooz/), [Shelly](/integrations/shelly_zwave/), [Ultraloq](/integrations/ultraloq/), [Leviton](/integrations/leviton_z_wave/), and [Homeseer](/integrations/homeseer/). You can also go to any local marketplace and pick up any working Z-Wave smart device, no matter how old, and it will still connect with Home Assistant!
+由于该标准已有二十多年的历史，它有充足的时间来打磨各种细节，同时还有超过 4,500 款经过认证的设备可供选择。我们的自愿统计数据表明，如今有超过 130,000 个 Home Assistant 家庭正在使用 Z-Wave。多家 [Works with Home Assistant](https://works-with.home-assistant.io/) 合作伙伴正在打造出色的 Z-Wave 产品，包括 [Zooz](/integrations/zooz/)、[Shelly](/integrations/shelly_zwave/)、[Ultraloq](/integrations/ultraloq/)、[Leviton](/integrations/leviton_z_wave/) 和 [Homeseer](/integrations/homeseer/)。你还可以去任何本地市场，购买任何能用的 Z-Wave 智能设备，无论多旧，它仍然可以连接到 Home Assistant！
 
-## Connect ZWA-2 in-depth
+## Connect ZWA-2 深度解析
 
-We’ve learned a lot about hardware since the launch of Connect ZBT-1, and we also knew we could breathe some new life into Z-Wave on Home Assistant. Making this device was the start of us leveling up the Connect platform and establishing our **second generation**, which is all about building the most performant and open design. That is why we jumped straight to _two_ for this Connect ZWA-2!
+自 Connect ZBT-1 发布以来，我们在硬件方面学到了很多，我们也知道自己可以为 Home Assistant 上的 Z-Wave 注入新的活力。打造这款设备是我们升级 Connect 平台并确立**第二代**产品的开端，其核心是打造性能最强、最开放的设计。这就是为什么这款 Connect ZWA-2 直接跳到了_二_代！
 
-### Go big or go home
+### 要么做大，要么回家
 
-To be the most performant, we knew we had to ditch the “stick” form factor. It was never ideal, as USB ports can output a lot of interference. We even shipped a USB extender with Connect ZBT-1, and urged people to use it, as it kept the device away from any noisy components. Instead of building a stick we built an _adapter_, which includes an optimized standalone antenna and base that connects to your Home Assistant system with a USB cable.
+为了实现最强性能，我们深知必须抛弃"棒状"外形。这种外形从来都不理想，因为 USB 端口会产生大量干扰。我们甚至在 Connect ZBT-1 中附赠了一根 USB 延长线，并敦促用户使用它，以便让设备远离嘈杂的组件。这次我们没有做棒状设备，而是打造了一个_适配器_，它包含一根优化的独立天线和一个底座，通过 USB 线连接到你的 Home Assistant 系统。
 
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/precisely-engineered.webp' style='border: 0;box-shadow: none;' alt="Comparison of the Home Assistant Connect ZWA-2 antenna to other Z-Wave antennas, showing the size difference">
 
-We’re not compensating for anything; a big antenna does make a big difference. For starters, you need an antenna that's the right size for your wavelength. As Z-Wave is in the sub-GHz, this means the antenna has to be longer than your average Wi-Fi antenna (about 33 cm or a foot is the sweet spot).
+我们不是在弥补什么；大天线确实能带来大不同。首先，你需要一根尺寸与波长匹配的天线。由于 Z-Wave 工作在 sub-GHz 频段，这意味着天线必须比普通 Wi-Fi 天线更长（大约 33 厘米或一英尺是最佳长度）。
 
-You need to optimize not just the antenna, but also the base of the device (also known as the _ground plane_). Our hardware experts really went deep into all the physics involved, and the results speak for themselves. Basically, by choosing the right ratio of antenna to base, the two work in harmony to maximize the range and reliability of the signal.
+你不仅需要优化天线，还需要优化设备的底座（也称为_接地平面_）。我们的硬件专家深入研究了其中涉及的所有物理学原理，结果不言自明。简单来说，通过选择合适的天线与底座比例，两者协同工作，最大限度地提升信号的覆盖范围和可靠性。
 
-While some Z-Wave adapters may claim they can hit the maximum transmit levels with their postage-stamp-sized antennas, that can sometimes come with a lot of interference. We’ve engineered away that problem. Connect ZWA-2 can speak loudly and clearly 🗣️, and what’s even more important, it's a great listener 👂.
+虽然一些 Z-Wave 适配器可能声称凭借其邮票大小的天线就能达到最大发射功率，但这有时会伴随大量干扰。我们已经通过工程设计解决了这个问题。Connect ZWA-2 可以响亮而清晰地"说话"🗣️，更重要的是，它还是一个出色的"倾听者"👂。
 
-### Positioning is everything
+### 摆放位置至关重要
 
-Having a big optimized antenna is great, but placement is almost as important. Its sturdy base and good-sized USB cable allow it to be placed in the right spot. No more will you have a dangling dongle hidden behind a server cabinet. We even put in an accelerometer to ensure people position the antenna upright, this ensures devices are in the sweet spot of the antenna. If you place it on its side, it will subtly blink the status light at the top.
+拥有一根经过优化的大天线固然很好，但摆放位置几乎同样重要。它坚固的底座和长度可观的 USB 线让它可以被放置在合适的位置。再也不用让一个晃来晃去的加密狗藏在服务器机柜后面了。我们甚至内置了一个加速度计，以确保人们将天线竖直摆放，这能保证设备处于天线的最佳覆盖区域。如果你把它侧放，它顶部的状态灯会轻微闪烁提醒你。
 
-### All the Z-Wave
+### 支持所有 Z-Wave
 
-Inside Connect ZWA-2, we include the latest Z-Wave 800 chip, which supports all Z-Wave devices. We’re also Z-Wave certified, giving you that extra peace of mind. This, combined with Home Assistant’s industry-leading Z-Wave software, means Z-Wave has never been this good. On your certified smart devices, you might see Security 2 (S2), SmartStart, Z-Wave Plus, or Z-Wave Plus V2 — don’t worry, we support it all. One new feature we support that is getting people very excited is Z-Wave Long Range👇.
+Connect ZWA-2 内部采用最新的 Z-Wave 800 芯片，支持所有 Z-Wave 设备。我们还通过了 Z-Wave 认证，让你更加安心。这一点，加上 Home Assistant 业界领先的 Z-Wave 软件，意味着 Z-Wave 从未如此出色。在你的经过认证的智能设备上，你可能会看到 Security 2 (S2)、SmartStart、Z-Wave Plus 或 Z-Wave Plus V2——别担心，我们全都支持。我们支持的一项让人非常兴奋的新功能是 Z-Wave Long Range👇。
 
-### Go long
+### 走得更远
 
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/supports-all-devices.webp' style='border: 0;box-shadow: none;' alt="Isometric view of the Home Assistant Connect ZWA-2 revealing the internal PCB featuring the Z-Wave 800 chipset">
 
-Combining Z-Wave's natural abilities with an optimized antenna has given us some impressive range, but we took it a few steps further. We added Z-Wave Long Range to Connect ZWA-2, which might be one of the most substantial updates to Z-Wave yet.
+将 Z-Wave 的天然优势与优化的天线相结合，已经为我们带来了令人印象深刻的覆盖范围，但我们更进一步。我们为 Connect ZWA-2 增加了 Z-Wave Long Range，这可能是 Z-Wave 迄今为止最重大的更新之一。
 
 <div class="alert">
-    <p><strong>Z-Wave Long Range</strong><br> Long Range doesn’t use mesh, where devices relay messages through each other to reach the hub. Instead, each device talks straight to your hub, which brings some benefits. It runs on the same frequency as regular Z-Wave but at a higher power, and uses new technology that lets it reach farther, handle more devices, respond faster, and save battery. Right now, it is only available in North America and Europe, and the selection of compatible devices is still growing. This is just scratching the surface; for more on this impressive tech, read a <a href="https://z-wavealliance.org/what-is-z-wave-long-range-how-does-it-differ-from-z-wave/" target="_blank">full breakdown</a> from our friends at the Z-Wave Alliance.</p>
+    <p><strong>Z-Wave Long Range</strong><br> Long Range 不使用网状网络（mesh），即设备之间相互中继消息以到达集线器。相反，每个设备直接与你的集线器通信，这带来了一些好处。它运行在与普通 Z-Wave 相同的频率上，但功率更高，并采用了新技术，使其覆盖更远、支持更多设备、响应更快、更省电。目前，它仅在欧洲和北美可用，兼容设备的种类也在不断增长。这只是冰山一角；欲了解这项出色技术的更多信息，请阅读 Z-Wave Alliance 的朋友们带来的 <a href="https://z-wavealliance.org/what-is-z-wave-long-range-how-does-it-differ-from-z-wave/" target="_blank">完整解析</a>。</p>
 </div>
 
-Z-Wave Long Range is different enough that it needs its own separate network. Connect ZWA-2 can run both Z-Wave and Z-Wave Long Range **at the same time**. When you add a Long Range capable device to Home Assistant, the setup wizard lets you choose which network to use. This way, you get the best of both worlds: a strong mesh network for your older devices, and the reach of Long Range for the newest devices that include support.
+Z-Wave Long Range 与众不同，因此需要独立的网络。Connect ZWA-2 可以**同时**运行 Z-Wave 和 Z-Wave Long Range。当你向 Home Assistant 添加支持 Long Range 的设备时，设置向导会让你选择使用哪个网络。这样，你就能两全其美：为旧设备提供强大的网状网络，为支持新技术的最新设备提供 Long Range 的超远覆盖。
 
-### How long?
+### 到底能有多远？
 
 <p class="img">
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/zwa-2-prototype-testing.webp' style='border: 0;box-shadow: none;' alt="Dominic with our stick prototype alongside DrZWave with the controller reference design. Uwe is on the other bridge, 0.7 miles away">
-See that bridge in the background? Our prototype connected to a device all the way over there.
+看到背景中的那座桥了吗？我们的原型机连接到了远在那边的设备。
 </p>
 
-People are getting some impressive results with ZWA-2:
+人们使用 ZWA-2 已经取得了令人惊叹的成绩：
 
-- You might have seen our range testing [in a previous blog](/blog/2024/05/08/zwave-is-not-dead/#range-testing-our-z-wave-stick-prototype). Since then, we’ve optimized the design and achieved a line-of-sight range of 1.5 kilometers (0.9 miles) 🤯. This was under less than ideal circumstances (raining and within a car), and we think we could go even further.
+- 你可能已经在我们[之前的一篇博客](/blog/2024/05/08/zwave-is-not-dead/#range-testing-our-z-wave-stick-prototype)中见过我们的覆盖范围测试。此后，我们优化了设计，实现了 1.5 公里（0.9 英里）的视距覆盖 🤯。这还是在不太理想的条件下（下雨天、在车内）完成的，我们认为还可以更远。
 
-- The certifying engineer said it was “the best range she had ever seen”.
+- 认证工程师表示这是"她见过的最佳覆盖范围"。
 
-- Another test had it communicating via Z-Wave Long Range through several floors of concrete.
+- 另一项测试中，它通过 Z-Wave Long Range 穿越了好几层混凝土楼板进行通信。
 
-- Testers with outdoor lights and internal brick walls have commented on how this is the first time they’ve had reliable connections with devices.
+- 拥有户外灯具和室内砖墙的测试人员表示，这是他们第一次与设备建立可靠的连接。
 
-- Interesting Long Range use cases have included smart mailboxes that notify you when _you’ve got mail_, or contact sensors on garden gates.
+- 有趣的 Long Range 用例包括在_收到邮件_时通知你的智能邮箱，以及安装在花园大门上的门磁传感器。
 
-Every home and setup is different, so we can’t definitively say how far your devices will span. What we can say is that nothing else we’ve tested comes close to what Connect ZWA-2 can do.
+每个家庭和每套环境都不同，所以我们无法确切地说你的设备能覆盖多远。我们能说的是，我们测试过的其他产品都无法与 Connect ZWA-2 的表现相提并论。
 
-### Built for Home Assistant
+### 为 Home Assistant 而生
 
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/plug-and-play.webp' style='border: 0;box-shadow: none;' alt="Home Assistant Connect ZWA-2 connected to a Home Assistant Green">
 
-Whenever we build new hardware, we step up our software development to match. You may have noticed a lot of love going into Z-Wave for Home Assistant. All Z-Wave users benefit from this, and when people buy Connect ZWA-2, they’re helping fund this development.
+每当我们打造新硬件时，都会同步加强软件开发。你可能已经注意到 Home Assistant 的 Z-Wave 功能得到了大量改进。所有 Z-Wave 用户都能从中受益，而购买 Connect ZWA-2 的用户也在帮助资助这项开发。
 
-Connect ZWA-2 is built for Home Assistant, and because of this, it’s super easy to get started with. We’ve built Connect ZWA-2 to support every region, no matter where you buy it from. When you plug in Connect ZWA-2, it automatically detects and sets your region using the location configured in your Home Assistant system.
+Connect ZWA-2 是为 Home Assistant 而打造的，因此上手非常简单。我们将 Connect ZWA-2 打造为支持所有地区，无论你从哪里购买。当你插入 Connect ZWA-2 时，它会使用你在 Home Assistant 系统中配置的位置自动检测并设置你的地区。
 
-We’ve built handy wizards to help you set up your first Z-Wave network and to guide you in setting up new devices. A wizard also helps you quickly migrate from most Z-Wave adapters to Connect ZWA-2 in a couple of clicks. We also have the ability to update the firmware of Connect ZWA-2 right from Home Assistant, and update the firmware over-the-air (OTA) of Z-Wave devices in a single click.
+我们构建了便捷的向导，帮助你设置第一个 Z-Wave 网络并指导你添加新设备。向导还能帮助你在几次点击之内从大多数 Z-Wave 适配器快速迁移到 Connect ZWA-2。我们还可以直接在 Home Assistant 中更新 Connect ZWA-2 的固件，并一键对 Z-Wave 设备进行无线（OTA）固件更新。
 
-### ESP inside
+### 内置 ESP
 
 <p class="img">
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/zwa-2-pcb.webp' style='border: 0;box-shadow: none;' alt="Front and back of the PCB outside the shell of the Home Assistant Connect ZWA-2">
-I’ll save you the time opening it up; here is the front and back of the PCB.
+帮你省去拆开它的功夫；这是 PCB 的正面和背面。
 </p>
 
-As always, we’ve made Connect ZWA-2 easy to open. Just pop out the rubber feet and remove the four Phillips screws, with no glue or clips to get in the way. If you do open it up, you’ll see a familiar sight, an ESP32-S3. We’re using it as a USB controller, and it's not running ESPHome. Yes, it does have a “Wi-Fi antenna”, but we’re not using it. We’ve provided a lot of easily accessible pins/pads, open source firmware files, unlocked bootloader, and good documentation, so feel free to tinker. We’ll also provide all the files to allow you to 3D-print the outer casing.
+一如既往，我们将 Connect ZWA-2 设计得易于打开。只需取下橡胶脚垫并拧下四颗十字螺丝，没有任何胶水或卡扣阻碍。如果你真的打开它，会看到一个熟悉的身影：ESP32-S3。我们将其用作 USB 控制器，它并不运行 ESPHome。是的，它确实有一个"Wi-Fi 天线"，但我们没有使用它。我们提供了大量易于访问的引脚/焊盘、开源固件文件、解锁的引导加载程序以及完善的文档，欢迎随意折腾。我们还会提供所有文件，让你可以 3D 打印外壳。
 
-### Blending into the home
+### 融入家居
 
 <img src='/images/blog/2025-08-home-assistant-connect-zwa-2/in-the-home.webp' alt="Home Assistant Connect ZWA-2 sitting on a shelf next to a plant and some books">
 
-It's no small feat to make something 33 cm (1 ft) long look so subtle in the home. We’ve modeled its design after a candle and even used the top of the antenna as a status indicator. Its quality injection-molded exterior has a premium feel and shares many design cues from our sleek-looking Voice Preview Edition.
+要让一个 33 厘米（1 英尺）长的物件在家中显得如此低调，绝非易事。我们以蜡烛为原型设计了它的外观，甚至将天线顶部用作状态指示灯。其高品质注塑外壳手感上乘，并沿用了我们造型时尚的 Voice Preview Edition 的许多设计元素。
 
-## Join the smart home range revolution
+## 加入智能家居覆盖范围的革命
 
-Last year, we proclaimed in a blog that “[Z-Wave is not dead](/blog/2024/05/08/zwave-is-not-dead/)”, and this hardware is a testament to that belief. Even with new technologies being released every week, there’s still room to innovate with something tried and tested. We will always support technology that respects your privacy, allows you to control your devices without the cloud, all while keeping the things you already have in your home running for years to come.
+去年，我们在一篇博客中宣称"[Z-Wave 并未消亡](/blog/2024/05/08/zwave-is-not-dead/)"，而这款硬件正是这一信念的证明。即使新技术每周都在涌现，经过时间考验的技术仍有创新空间。我们将永远支持尊重你的隐私、让你无需云端即可控制设备、并让你家中已有的设备继续运行多年的技术。
 
-After 1600 words on a Z-Wave adapter, we’re obviously very proud of what we’ve built and excited to see what amazing things people will do with this labor of love. So, whether you’re a Z-Wave veteran or just interested in cool new technology, take a look at [Home Assistant Connect ZWA-2](/connect/zwa-2/) today.
+在一篇关于 Z-Wave 适配器的 1600 字长文之后，我们显然为自己打造的产品感到非常自豪，并期待看到人们用这件倾注心血的作品创造出什么惊人的东西。所以，无论你是 Z-Wave 老手，还是只是对酷炫新技术感兴趣，今天就来看看 [Home Assistant Connect ZWA-2](/connect/zwa-2/) 吧。

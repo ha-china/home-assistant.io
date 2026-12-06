@@ -9,73 +9,72 @@ comments: true
 categories: Assist
 og_image: /images/blog/2024-02-21-voice-chapter-6/social.jpg
 ---
-
-**TL;DR:** We have added on-device wake word detection (microWakeWord)! It's faster and more scalable than processing the wake word in Home Assistant. We will keep supporting wake word processing in Home Assistant. Also new is more customization for sentence triggers, additional intents for controlling more devices, and better error messages and debugging tools.
+**简而言之：** 我们新增了设备端唤醒词检测（microWakeWord）！它比在 Home Assistant 中处理唤醒词更快、更具可扩展性。我们将继续支持在 Home Assistant 中进行唤醒词处理。此外还有更多新内容：句子触发器支持更多自定义选项、新增了控制更多设备的意图（intent），以及更好的错误消息和调试工具。
 
 <p class='img'>
 <lite-youtube videoid="NQIv3nsu7dE" videotitle="Voice - Chapter 6 Livestream"></lite-youtube>
-Watch the full Voice chapter 6 livestream
+观看完整的语音篇第 6 章直播
 </p>
 
-2023's [Year of the Voice] built a solid foundation for letting users control Home Assistant by speaking in their own language.
+2023 年的[语音之年]为用户用自己的语言控制 Home Assistant 打下了坚实的基础。
 
-We continue with improvements to [Assist], including:
+我们将继续改进 [Assist]，包括：
 
-- More customization options for [sentence triggers]
-- Better error messages and [debugging tools]
-- Additional [intents] for controlling valves, vacuums, and media players
+- [句子触发器]的更多自定义选项
+- 更好的错误消息和[调试工具]
+- 新增用于控制阀门、吸尘器和媒体播放器的[意图]
 
-Oh, and "one more thing": **on-device, open source wake word detection in ESPHome!** 🥳🥳🥳
+哦，还有"最后一件事"：**ESPHome 中的设备端开源唤醒词检测！** 🥳🥳🥳
 
-Check out this video of the new [microWakeWord] system running on an [ESP32-S3-BOX-3] alongside one doing wake word detection inside Home Assistant:
+观看这段视频，了解新的 [microWakeWord] 系统在 [ESP32-S3-BOX-3] 上运行，与另一个在 Home Assistant 内部进行唤醒词检测的系统对比：
 
 <p class='img'>
 <lite-youtube videoid="oSKBWtBJyDE" videotitle="On-device wake word is here! Demonstrating microWakeWord on the ESP32-S3-BOX-3 in Home Assistant."></lite-youtube>
-On-device vs. streaming wake word
+设备端与流式唤醒词
 </p>
 
 <!--more-->
 
 ## microWakeWord
 
-Thanks to the incredible [microWakeWord] created by [Kevin Ahrendt], ESPHome can now perform wake word detection on devices like the [ESP32-S3-BOX-3].
-You can [install it on your S3-BOX-3 today][s3-box-tutorial] to try it out.
+得益于 [Kevin Ahrendt] 创作的出色的 [microWakeWord]，ESPHome 现在可以在 [ESP32-S3-BOX-3] 等设备上执行唤醒词检测。
+你现在就可以[将其安装到你的 S3-BOX-3 上][s3-box-tutorial]进行尝试。
 
-Back in [Chapter 4], we added wake word detection using [openWakeWord]. Unfortunately, openWakeWord was too large to run on low power devices like S3-BOX-3.
-So we chose to run wake word detection inside Home Assistant instead.
+在[第 4 章]中，我们使用 [openWakeWord] 添加了唤醒词检测。遗憾的是，openWakeWord 的体积太大，无法在 S3-BOX-3 这类低功耗设备上运行。
+因此我们选择在 Home Assistant 内部运行唤醒词检测。
 
 <p><img src='/images/blog/2024-02-21-voice-chapter-6/challenge.png' class='no-shadow' /></p>
 
-Doing wake word detection in HA allows tiny devices like the [M5 ATOM Echo Development Kit][m5-tutorial] to simply stream audio and let all of the processing happen elsewhere. This is great, as it allows low-powered devices using a simple ESP32 chip to be transformed into a voice assistant even if they do not pack the necessary power to detect wake words.
-The downside is that adding more voice assistants requires more CPU usage in HA as well as more network traffic.
+在 HA 中进行唤醒词检测，可以让 [M5 ATOM Echo 开发套件][m5-tutorial]这类微型设备只负责传输音频，而让所有处理都在其他地方完成。这非常棒，因为它可以让使用简单 ESP32 芯片的低功耗设备变身语音助手，即使它们不具备检测唤醒词所需的算力。
+缺点是添加更多语音助手需要在 HA 中占用更多 CPU 资源，并产生更多网络流量。
 
-Enter microWakeWord. After listening to an interview with Paulus Schoutsen (founder of Home Assistant) on the [Self Hosted](https://selfhosted.show/) podcast, Kevin Ahrendt created a model based on [Google's Inception neural network](https://towardsdatascience.com/a-simple-guide-to-the-versions-of-the-inception-network-7fc52b863202). As an existing contributor to [ESPHome], Kevin was able to get this new model running on the ESP32-S3 chip inside the S3-BOX-3! _(It also works on the, now discontinued, S3-BOX and S3-BOX-Lite)_
+于是 microWakeWord 应运而生。Kevin Ahrendt 在 [Self Hosted](https://selfhosted.show/) 播客上收听了对 Home Assistant 创始人 Paulus Schoutsen 的采访后，基于[谷歌的 Inception 神经网络](https://towardsdatascience.com/a-simple-guide-to-the-versions-of-the-inception-network-7fc52b863202)创建了一个模型。作为 [ESPHome] 的现有贡献者，Kevin 成功让这个新模型在 S3-BOX-3 内部的 ESP32-S3 芯片上运行起来！_（它也适用于现已停产的 S3-BOX 和 S3-BOX-Lite）_
 
-Kevin has trained [three models](https://github.com/esphome/micro-wake-word-models/tree/main/models) for the launch of microWakeWord:
+Kevin 为 microWakeWord 的发布训练了[三个模型](https://github.com/esphome/micro-wake-word-models/tree/main/models)：
 
 * "okay nabu"
 * "hey jarvis"
 * "alexa"
 
-You can try these out yourself now by following the [ESP32-S3-BOX tutorial][s3-box-tutorial]. Changing the default "okay nabu" wake word will require adjusting your [ESPHome configuration](https://beta.esphome.io/components/micro_wake_word.html) and recompiling the firmware, which may take a long time and requires a machine with more than 2GB of RAM.
+你现在可以按照 [ESP32-S3-BOX 教程][s3-box-tutorial]亲自尝试。更改默认的 "okay nabu" 唤醒词需要调整你的 [ESPHome 配置](https://beta.esphome.io/components/micro_wake_word.html)并重新编译固件，这可能耗时较长，并且需要一台内存超过 2GB 的机器。
 
-We're grateful to Kevin for developing microWakeWord, and making it a part of the open home!
+我们感谢 Kevin 开发了 microWakeWord，并让它成为开放之家的一部分！
 
-## Sentence trigger responses
+## 句子触发器响应
 
-Adding custom sentences to Assist is as easy as adding a [sentence trigger][sentence triggers] to an automation. This allows you to trigger any action in Home Assistant with whatever sentences you want.
+为 Assist 添加自定义句子就像向自动化添加[句子触发器][sentence triggers]一样简单。这让你可以用任何想要的句子来触发 Home Assistant 中的任意动作。
 
-Now with the new [conversation response] action in HA 2024.2, you can also customize the response spoken or printed back to you. Using [templating](/docs/automation/trigger-data/#sentence-triggers), your response can refer to the current state of your home.
+现在，借助 HA 2024.2 中新的[对话响应]动作，你还可以自定义回复给你的语音或文字内容。使用[模板](/docs/automation/trigger-data/#sentence-triggers)，你的响应可以引用家中当前的状态。
 
 <p><img src='/images/blog/2024-02-21-voice-chapter-6/assist-custom-response-editor.png' class='no-shadow' /></p>
 
-You can also refer to [wildcards](/docs/automation/trigger/#sentence-wildcards) in your sentence trigger. For example, the sentence trigger:
+你还可以在句子触发器中引用[通配符](/docs/automation/trigger/#sentence-wildcards)。例如，句子触发器：
 
 ```
 play {album} by {artist}
 ```
 
-could have the response:
+可以有这样的响应：
 
 {% raw %}
 ```
@@ -83,41 +82,41 @@ Playing {{ trigger.slots.album }} by {{ trigger.slots.artist }}
 ```
 {% endraw %}
 
-in addition to calling a media service.
+同时调用媒体服务。
 
-You can experiment now with sentence triggers, and custom conversation responses in our automation editor by clicking here:
-[![Open your Home Assistant instance and show your automations.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)
+你现在就可以在我们的自动化编辑器中体验句子触发器和自定义对话响应，点击这里：
+[![打开你的 Home Assistant 实例并显示你的自动化。](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)
 
-## Improved errors and debugging
+## 改进的错误和调试
 
-Assist users know the phrase "Sorry, I couldn't understand that" all too well. This generic error message was given for a variety of reasons, such as:
+Assist 用户对"抱歉，我没能理解这句话"这句话再熟悉不过了。出现这个通用错误消息的原因有很多，例如：
 
-* The sentence didn't match any known [intent](https://github.com/home-assistant/intents)
-* The device/area names didn't match
-* There weren't any devices of a specific type in an area (lights, windows, etc.)
+* 句子没有匹配到任何已知的[意图](https://github.com/home-assistant/intents)
+* 设备/区域名称不匹配
+* 某个区域中没有特定类型的设备（灯、窗户等）
 
-Starting in HA 2024.2, Assist provides different error messages for each of these cases.
+从 HA 2024.2 开始，Assist 会针对上述每种情况提供不同的错误消息。
 
 <img class="no-shadow" src='/images/blog/2024-02/assist-errors.png' alt='Screenshot showing the new errors Assist will return in case the intention is understood, but something else is missing.'>
 
-Now if you encounter errors, you will know where to start looking! The first thing to check is that your device is [exposed to Assist](/voice_control/voice_remote_expose_devices/). Some types of devices, such as lights, are exposed by default. Other, like locks, are not and must be manually exposed.
+现在，如果遇到错误，你就知道该从哪里入手排查了！首先要检查的是你的设备是否已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)。某些类型的设备（如灯）默认已暴露。其他设备（如锁）则没有，必须手动暴露。
 
-Once your devices are exposed, make sure you've added an appropriate [alias](/voice_control/aliases) so Assist will know exactly how you'll be referring to them. Devices and areas can have multiple aliases, even in multiple languages, so everyone's preference can be accommodated.
+设备暴露之后，请确保已添加合适的[别名](/voice_control/aliases)，这样 Assist 就能准确知道你会如何称呼它们。设备和区域可以有多个别名，甚至可以是多种语言的，因此可以满足每个人的偏好。
 
-If you are still having problems, the [Assist debug tool][debugging tools] has also been improved. Using the tool, you see how Assist is interpreting a sentence, including any missing pieces.
+如果仍然遇到问题，[Assist 调试工具][debugging tools]也得到了改进。使用该工具，你可以看到 Assist 是如何解析一个句子的，包括缺失的部分。
 
 <p><img src='/images/blog/2024-02-21-voice-chapter-6/debug_tool.png' class='no-shadow' /></p>
 
-[![Open your Home Assistant instance and show your Assist developer tools.](https://my.home-assistant.io/badges/developer_assist.svg)](https://my.home-assistant.io/redirect/developer_assist/)
+[![打开你的 Home Assistant 实例并显示你的 Assist 开发者工具。](https://my.home-assistant.io/badges/developer_assist.svg)](https://my.home-assistant.io/redirect/developer_assist/)
 
-Our community [language leaders](https://developers.home-assistant.io/docs/voice/language-leaders) are hard at work translating sentences for Assist. If you have suggestions for new sentences to be added, please create an issue on [the intents repository](https://github.com/home-assistant/intents) or drop us a line at voice@nabucasa.com
+我们的社区[语言负责人](https://developers.home-assistant.io/docs/voice/language-leaders)正在努力为 Assist 翻译句子。如果你有希望添加的新句子建议，请在[意图仓库](https://github.com/home-assistant/intents)上创建 issue，或发邮件至 voice@nabucasa.com 联系我们
 
 
-## Thank you
+## 感谢
 
-Thank you to the Home Assistant community for subscribing to [Home Assistant Link][nabucasa] (formerly known as Home Assistant Cloud) to support voice and development of Home Assistant, ESPHome and other projects in general.
+感谢 Home Assistant 社区订阅 [Home Assistant Link][nabucasa]（前身为 Home Assistant Cloud），以支持语音以及 Home Assistant、ESPHome 和其他项目的整体开发。
 
-Thanks to our language leaders for extending the sentence support to all the various languages.
+感谢我们的语言负责人将句子支持扩展到各种不同的语言。
 
 <p class='img'>
 <img src='/images/blog/2024-02-21-voice-chapter-6/ha-support.png' alt="Thank you for supporting the Home Assistant project">

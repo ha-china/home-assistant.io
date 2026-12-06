@@ -12,50 +12,49 @@ categories:
   - Hardware
 og_image: /images/blog/2024-12-vpe/art.jpg
 ---
-
 <lite-youtube videoid="ZgoaoTpIhm8" videotitle="Voice Chapter 8 - Voice Preview Edition launch"></lite-youtube>
 
-**TL;DR: [Check out the product page](/voice-pe/)**
+**TL;DR：[查看产品页面](/voice-pe/)**
 
-We all deserve a voice assistant that doesn't harvest our data and arbitrarily limit features. In the same way Home Assistant made private and local home automation a viable option, we believe the same can, and must be done for voice assistants.
+我们都应该拥有一个不收集我们的数据、不随意限制功能的语音助手。正如 Home Assistant 让私有、本地的家庭自动化成为可行的选择一样，我们相信语音助手也可以、也必须做到这一点。
 
-Since we began developing our open-source voice assistant for Home Assistant, one key element has been missing - great hardware that's simple to set up and use. Hardware that hears you, gives you clear feedback, and seamlessly fits into the home. Affordable and high-quality voice hardware will let more people join in on its development and allow anyone to *preview* the future of voice assistants today. Setting a standard for the next several years to base our development around.
+自从我们开始为 Home Assistant 开发开源语音助手以来，一直缺少一个关键要素——易于设置和使用的出色硬件。能够听到你的声音、给你清晰的反馈，并无缝融入家中的硬件。价格实惠且高质量的语音硬件将让更多人参与到它的开发中来，并让任何人都能在今天*预览*语音助手的未来。为未来几年的发展设定一个标准。
 
 <p class='img'><img src='/images/blog/2024-12-vpe/vpe-packaging.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging"></p>
 
-We're launching [Home Assistant Voice Preview Edition](/voice-pe/) to help accelerate our goal of not only matching the capabilities of existing voice assistants but surpassing them. This is inevitable: They'll focus their efforts on monetizing voice, while our community will be focused on improving open and private voice. We'll support the languages big tech ignores and provide a real choice in how you run voice in your home.
+我们推出 [Home Assistant Voice Preview Edition](/voice-pe/)，以加速实现我们的目标：不仅要匹敌现有语音助手的能力，更要超越它们。这是必然的：它们将专注于语音变现，而我们的社区将专注于改进开放且私有的语音。我们将支持大公司忽视的语言，并为你在家庭中运行语音的方式提供真正的选择。
 
-**The era of open, private voice assistants begins now, and we'd love for you to be part of it.**
+**开放、私有的语音助手时代从现在开始，我们希望你能成为其中的一员。**
 
-### Table of contents
+### 目录
 
-- [Introducing Home Assistant Voice Preview Edition](#introducing-home-assistant-voice-preview-edition)
-  - [Why Preview Edition](#why-preview-edition)
-  - [Built for Home Assistant](#built-for-home-assistant)
-  - [Advanced audio processing](#advanced-audio-processing)
-  - [Bringing choice to voice](#bringing-choice-to-voice)
-  - [Fully open and customizable](#fully-open-and-customizable)
-  - [Community-driven](#community-driven)
-- [Conclusion](#conclusion)
-  - [See what voice can do today](#see-what-voice-can-do-today)
+- [认识 Home Assistant Voice Preview Edition](#introducing-home-assistant-voice-preview-edition)
+  - [为什么叫 Preview Edition](#why-preview-edition)
+  - [为 Home Assistant 而生](#built-for-home-assistant)
+  - [先进的音频处理](#advanced-audio-processing)
+  - [为语音带来选择](#bringing-choice-to-voice)
+  - [完全开放且可定制](#fully-open-and-customizable)
+  - [社区驱动](#community-driven)
+- [结语](#conclusion)
+  - [看看语音今天能做什么](#see-what-voice-can-do-today)
 
 <!--more-->
 
-## Introducing Home Assistant Voice Preview Edition
+## 认识 Home Assistant Voice Preview Edition
 
 <img src='/images/blog/2024-12-vpe/voice-preview-edition.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging">
 
-Our main goal with Voice Preview Edition was to make the best hardware to get started with [Assist](/voice_control/), Home Assistant's built-in voice assistant. If you're already using other third-party hardware to run Assist, this will be a big upgrade. We prioritized its ability to hear commands, giving it an industry-leading dedicated audio processor and dual microphones - I'm always blown away by how well it picks up my voice around the room.
+我们开发 Voice Preview Edition 的主要目标，是打造最好的硬件来上手 [Assist](/voice_control/)——Home Assistant 内置的语音助手。如果你已经在使用其他第三方硬件来运行 Assist，这将是一次重大升级。我们优先考虑了它听取命令的能力，为其配备了业界领先的专用音频处理器和双麦克风——它在我房间各处拾取我声音的表现总是让我惊叹不已。
 
-Next, we ensured it would blend into the home, giving it a sleek but unobtrusive design. That's not to say it doesn't have flair. When you get your hands on Voice Preview Edition the first thing you'll notice is its premium-feeling injection-molded shell, which is semi-transparent, just like your favorite '90s tech. The LED ring is also really eye-catching, and you can customize it to your heart's content from full gamer RGB to subtle glow.
+接下来，我们确保它能融入家居环境，赋予它时尚而不突兀的设计。但这并不意味着它没有个性。当你拿到 Voice Preview Edition 时，首先注意到的就是它手感高级的注塑外壳，它是半透明的，就像你最喜欢的 90 年代科技产品一样。LED 灯环也非常引人注目，你可以随心所欲地自定义它，从满血游戏 RGB 到低调的微光皆可。
 
 <div style="text-align: center; margin-top: 20px;">
 <img src='/images/blog/2024-12-vpe/vpe-finish.png' style='border: 0;box-shadow: none;' alt="3 different views of Voice Preview Edition">
 </div>
 
-It's hard to convey how nice the rotary dial is to use; its subtle clicks paired with LED animations are hard not to play with. Most importantly, the dial lets anyone in your home intuitively adjust the volume. The same can be said for the multipurpose button and mute switch (which physically cuts power to the microphone for ultimate privacy). We knew for it to work best, it needed to be out in the open, and let's just say that [Home Approval Factor](https://newsletter.openhomefoundation.org/open-home-approval-factor/#:~:text=2023.1%20release%20notes.-,Home%20Approval%20Factor,-We%20have%20a) was very front of mind when designing it.
+很难用语言表达这个旋钮用起来有多舒服；它细腻的段落感配合 LED 动画，让人忍不住一直把玩。最重要的是，旋钮让家中的任何人都能直观地调节音量。多功能按钮和静音开关（它会物理切断麦克风的电源，实现极致隐私）也是如此。我们知道，要让它发挥最佳效果，就需要摆在外面显眼的位置，可以说在设计它时，[Home Approval Factor](https://newsletter.openhomefoundation.org/open-home-approval-factor/#:~:text=2023.1%20release%20notes.-,Home%20Approval%20Factor,-We%20have%20a)（家人认可度）始终是我们最优先考虑的因素。
 
-We also worked hard to keep the price affordable and comparable to other voice assistant hardware at just $59 (that's the recommended MSRP, and pricing will vary by retailer). This isn't a preorder, it's available now!
+我们还努力将价格保持在实惠水平，仅为 59 美元，与其他语音助手硬件相当（这是建议零售价，实际价格因零售商而异）。这不是预售，现在就可以购买！
 
 <div style="text-align: center; margin-bottom: 20px;">
 <img src='/images/blog/2024-12-vpe/vpe-price.png' style='border: 0;box-shadow: none;' alt="Voice Preview Edition price">
@@ -69,58 +68,58 @@ We also worked hard to keep the price affordable and comparable to other voice a
   </a>
 </div>
 
-### Why Preview Edition
+### 为什么叫 Preview Edition
 
-For some, our voice assistant is all they need; they just want to say a couple of commands, set timers, manage their shopping list, and control their most used devices. For others, we understand they want to ask their voice assistant to make whale sounds or to tell them how tall Taylor Swift is - this voice assistant doesn't entirely do those things ([yet](/voice_control/assist_create_open_ai_personality/)). We think there is still more we can do before this is ready for every home, and until then, we'll be selling this *Preview* of the future of voice assistants. We've built the best hardware on the market, and set a new standard for the coming years, allowing us to focus our development as we prepare our voice assistant for every home. Taking back our privacy isn't for everyone - it's a journey - and we want as many people as possible to join us early and make it better.
+对某些人来说，我们的语音助手已经足够了；他们只想说几个命令、设置定时器、管理购物清单，以及控制最常用的设备。而对另一些人，我们理解他们想让语音助手发出鲸鱼的声音，或者告诉他们泰勒·斯威夫特有多高——这个语音助手还不能完全做到这些（[暂时](/voice_control/assist_create_open_ai_personality/)还不能）。我们认为在它准备好进入每个家庭之前，我们还有很多工作要做，在那之前，我们将出售这个语音助手未来的*预览版*。我们打造了市面上最好的硬件，并为未来几年设定了新标准，让我们能够专注于开发，为让语音助手进入每个家庭做好准备。夺回我们的隐私并不适合每个人——这是一段旅程——我们希望尽可能多的人尽早加入我们，让它变得更好。
 
-### Built for Home Assistant
+### 为 Home Assistant 而生
 
-Many other voice assistants work with Home Assistant, but this one was *built* for Home Assistant. Unlike other voice hardware that can work with Assist, this doesn't require flashing firmware or any assembly. You plug it into power, and it is seamlessly discovered by Home Assistant. A wizard instantly starts helping you set up your voice assistant, but critically, if you haven't used voice before, it will quickly guide you through what you need to get the best experience.
+许多其他语音助手可以与 Home Assistant 配合使用，但这一款是为 Home Assistant 而*打造*的。与其他可以配合 Assist 使用的语音硬件不同，它不需要刷写固件或任何组装。你只需插上电源，它就会被 Home Assistant 无缝发现。向导会立即启动，帮助你设置语音助手，而且至关重要的是，如果你以前没有使用过语音功能，它会快速引导你完成获得最佳体验所需的步骤。
 
-<p class='img'><img src='/images/blog/2024-12-vpe/wizard.webp' alt="Video of Assist wizard">Get up and running with Voice Preview Edition in minutes with our new wizard</a>
+<p class='img'><img src='/images/blog/2024-12-vpe/wizard.webp' alt="Video of Assist wizard">通过我们的新向导，几分钟内即可启动并运行 Voice Preview Edition</a>
 
-This is not a DIY product. We've worked to make the experience as smooth as possible, with easy and fast updates and settings you can manage from the Home Assistant UI.
+这不是一个 DIY 产品。我们努力让体验尽可能流畅，提供简单快速的更新，以及可以在 Home Assistant 界面中管理的设置。
 
-### Advanced audio processing
+### 先进的音频处理
 
-If you have been following our work on voice, you know we've tried a lot of different voice assistant hardware. Most available Assist-capable hardware is bad at its most important job - hearing your voice and then providing audiovisual feedback. That was really what drove us to build Voice Preview Edition.
+如果你一直在关注我们在语音方面的工作，你就会知道我们尝试过很多不同的语音助手硬件。市面上大多数支持 Assist 的硬件在最关键的工作上都表现不佳——听清你的声音，然后提供视听反馈。这正是促使我们打造 Voice Preview Edition 的原因。
 
-<p class='img'><lite-youtube videoid="DS_8cDZKBPc" videotitle="Music Assistant - VPE"></lite-youtube>Voice Preview Editions mics and audio processors effortlessly hear commands through loud music it is playing</p>
+<p class='img'><lite-youtube videoid="DS_8cDZKBPc" videotitle="Music Assistant - VPE"></lite-youtube>Voice Preview Edition 的麦克风和音频处理器能在它正在播放的嘈杂音乐中轻松听清命令</p>
 
-Our Assist software could only do so much with substandard audio, and its functionality is massively improved with clear audio. The dual microphones combined with the XMOS audio processing chip are what makes it so capable. Together, they allow Voice Preview Edition to have echo cancellation, stationary noise removal, and auto gain control, which all adds up to clearer audio. This combined with an ESP32-S3 with 8 MB of octal PSRAM - one of the fastest ESP and RAM combinations available - makes for an incredibly responsive device. This is the best Assist hardware you can buy today, and it will continue to give a great experience as Assist's feature set expands in the years to come.
+我们的 Assist 软件在音频质量不佳时能做的有限，而清晰的音频能极大提升其功能。双麦克风与 XMOS 音频处理芯片相结合，造就了它如此出色的能力。它们共同让 Voice Preview Edition 具备回声消除、稳态噪声消除和自动增益控制，这些都带来了更清晰的音频。再加上搭载 8 MB 八通道 PSRAM 的 ESP32-S3——目前可用的最快的 ESP 与内存组合之一——造就了一台响应极其迅速的设备。这是你今天能买到的最好的 Assist 硬件，而且随着 Assist 功能集在未来几年的扩展，它将继续提供出色的体验。
 
-### Bringing choice to voice
+### 为语音带来选择
 
-Assist can do something almost no other voice assistant can achieve - *it can run without the internet* 🤯. You can speak to your Voice Preview Edition, and those commands can be processed completely within the walls of your home. At the time of writing this, there are some pretty big caveats, specifically that you need to speak a [supported language](/voice-pe/#language-support) and have pretty powerful hardware to run it (we recommend a Home Assistant system running on an Intel N100 or better).
+Assist 能做到几乎所有其他语音助手都做不到的事情——*它可以在没有互联网的情况下运行* 🤯。你可以对着 Voice Preview Edition 说话，这些命令可以完全在你家的四面墙内处理。在撰写本文时，还有一些相当大的限制，特别是你需要说一种[受支持的语言](/voice-pe/#language-support)，并且需要相当强大的硬件来运行它（我们推荐运行在 Intel N100 或更好处理器上的 Home Assistant 系统）。
 
-<p class='img'><img src='/images/blog/2024-12-vpe/local-cloud.png' style='border: 0;box-shadow: none;' alt="graphic of local vs cloud">Diagram of cloud vs local speech processing</p>
+<p class='img'><img src='/images/blog/2024-12-vpe/local-cloud.png' style='border: 0;box-shadow: none;' alt="graphic of local vs cloud">云端与本地语音处理对比图</p>
 
-If you use low-powered Home Assistant hardware, there is an easy and affordable internet-based solution; [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud). This privacy-focused service allows you to offload your speech-to-text and text-to-speech processing, all while being very responsive and keeping your energy bill low. Speech-to-text is the harder of the two to run locally, and our cloud processing is almost always more accurate for more languages (visit our [language support checker here](/voice-pe/#language-support)).
+如果你使用的是低配置的 Home Assistant 硬件，有一个简单且实惠的基于互联网的解决方案：[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）。这项注重隐私的服务让你可以卸载语音转文字和文字转语音的处理，同时响应迅速并保持较低的能耗。语音转文字是两者中更难在本地运行的，而且我们的云端处理对更多语言来说几乎总是更准确（请访问我们的[语言支持检查器](/voice-pe/#language-support)）。
 
-Our goal is for Assist to run easily, affordably, and fully locally for all languages. As someone who has seen the rapid development of this technology over the past several years, I'm optimistic that this will happen, but until then, many languages have a good range of choices that provide strong privacy.
+我们的目标是让 Assist 能够轻松、实惠、完全本地地为所有语言运行。作为一个在过去几年里见证了这项技术快速发展的人，我对这一天的到来持乐观态度，但在那之前，许多语言已经有了一系列提供强大隐私保护的良好选择。
 
-### Fully open and customizable
+### 完全开放且可定制
 
-<p class='img'><img src='/images/blog/2024-12-vpe/3d-prints.jpg' style='border: 0;box-shadow: none;' alt="Some interesting cartoon-inspired 3D prints for Voice Preview Edition">We are sharing the design files if you want to 3D print a new case... these ones were inevitable</p>
+<p class='img'><img src='/images/blog/2024-12-vpe/3d-prints.jpg' style='border: 0;box-shadow: none;' alt="Some interesting cartoon-inspired 3D prints for Voice Preview Edition">如果你想要 3D 打印一个新外壳，我们分享了设计文件……这些外壳是必然会出现</p>
 
-We're not just launching a new product, ***we're open sourcing all of it***. We built this for the Home Assistant community. Our community doesn't want a single voice assistant, they want the one that works for them -- they want choice. Creating a voice assistant is hard, and until now, parts of the solution were locked behind expensive licenses and proprietary software. With Voice Preview Edition being open source, we hope to bootstrap an ecosystem of voice assistants.
+我们不仅仅是推出一款新产品，***我们将把它完全开源***。我们是为 Home Assistant 社区打造它的。我们的社区不想要单一的语音助手，他们想要适合自己的那一个——他们想要选择。创建语音助手很难，而且直到现在，解决方案的部分内容还被昂贵的许可证和专有软件所锁定。随着 Voice Preview Edition 的开源，我们希望以此引导一个语音助手生态系统的诞生。
 
-We tried to make every aspect of Voice Preview Edition customizable, which is actually pretty easy when you're working hand-in-hand with ESPHome and Home Assistant. It works great with the stock settings, but if you're so inclined, you can customize the Assist software, ESP32 firmware, and XMOS firmware.
+我们努力让 Voice Preview Edition 的方方面面都可以定制，当你与 ESPHome 和 Home Assistant 紧密合作时，这其实相当容易。它在默认设置下就运行良好，但如果你愿意，你还可以自定义 Assist 软件、ESP32 固件和 XMOS 固件。
 
-<p class='img'><img src='/images/blog/2024-12-vpe/grove.jpg' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging">Connecting Grove sensors allows you to use your Voice Preview Edition as a more traditional ESPHome device - here is it acting as a voice assistant and air monitor.</p>
+<p class='img'><img src='/images/blog/2024-12-vpe/grove.jpg' style='border: 0;box-shadow: none;' alt="Voice Preview Edition with packaging">连接 Grove 传感器让你可以把 Voice Preview Edition 当作更传统的 ESPHome 设备使用——这里它同时充当语音助手和空气监测器。</p>
 
-We also made the hardware easy to modify, inside and out. For instance, the included speaker is for alerts and voice prompts, but if you want to use it as a media player, connect a speaker to the included 3.5mm headphone jack and control it with software like [Music Assistant](https://music-assistant.io/). The included DAC is very clean and capable of streaming lossless audio. It can also be used as a very capable ESP32 device. On the bottom of the device is a [Grove port](https://wiki.seeedstudio.com/Grove_System/) (concealed under a cover that can be permanently removed), which allows you to connect a large ecosystem of sensors and accessories.
+我们还让硬件从内到外都易于改装。例如，随附的扬声器用于警报和语音提示，但如果你想把它当作媒体播放器使用，可以将音箱连接到随附的 3.5mm 耳机插孔，并使用 [Music Assistant](https://music-assistant.io/) 等软件进行控制。随附的 DAC 非常干净，能够播放无损音频。它也可以用作一台非常强大的 ESP32 设备。设备底部有一个 [Grove 接口](https://wiki.seeedstudio.com/Grove_System/)（隐藏在可永久拆除的盖子下），让你可以连接庞大的传感器和配件生态系统。
 
-We've also made it quite painless to open, with easy-to-access screws and no clips. We even included exposed pads on the circuit board to make modifying it more straightforward. We're providing all the [3D files](https://voice-pe.home-assistant.io/resources/) so you can print your own components... even cartoon character-inspired ones. We're not here to dictate what you can and can't do with your device, and we tried our best to stay out of your way.
+我们还让拆开它变得毫无痛苦，螺丝易于触及，没有卡扣。我们甚至在电路板上预留了外露的焊盘，让改装更加简单直接。我们提供了所有 [3D 文件](https://voice-pe.home-assistant.io/resources/)，让你可以打印自己的组件……甚至是受卡通人物启发的那些。我们不是来规定你能对你的设备做什么、不能做什么的，我们尽力不碍你的事。
 
-### Community-driven
+### 社区驱动
 
-The beauty of Home Assistant and ESPHome is that you are never alone when fixing an issue or adding a feature. We made this device so the community could start working more closely together on voice; we even considered calling it the *Community* edition. Ultimately, it is the community driving forward voice - either by taking part in its development or supporting its development by buying official hardware or Home Assistant Link. So much has already been done for voice, and I can't wait to see the advancements we make together.
+Home Assistant 和 ESPHome 的美妙之处在于，在修复问题或添加功能时，你永远不会孤单。我们打造这款设备是为了让社区能够在语音方面更紧密地合作；我们甚至考虑过把它命名为*社区*版。归根结底，是社区在推动语音的发展——无论是参与其开发，还是通过购买官方硬件或 Home Assistant Link 来支持其开发。语音方面已经取得了如此多的成果，我迫不及待想看到我们共同取得的进步。
 
-## Conclusion
+## 结语
 
-Home Assistant ~~values~~ champions choice. Today, we're providing one of the best choices for voice hardware. One that is truly private and totally open. I'm so proud of the team for building such a great working and feeling piece of hardware - this is a really big leap for voice hardware. I expect it to be the hardware benchmark for open-voice projects for years to come. I would also like to thank our language leaders who are expanding the reach of this project, our testers of this Preview Edition, and anyone who has joined in our voice work over the past years.
+Home Assistant ~~重视~~ 崇尚选择。今天，我们提供了语音硬件的最佳选择之一——一个真正私有且完全开放的选择。我为团队打造出这样一款工作出色、手感极佳的硬件感到无比自豪——这是语音硬件领域的一次巨大飞跃。我预计它将成为未来数年开放语音项目的硬件标杆。我还要感谢我们的语言负责人，他们正在扩大这个项目的影响力；感谢这款 Preview Edition 的测试者们；也感谢过去几年里参与我们语音工作的每一个人。
 
-The hardware really is only half the picture, and it's the software that really brings this all together. Mike Hansen has just written the [Voice Chapter 8 blog](/blog/2024/12/19/voice-chapter-8-assist-in-the-home/) to accompany this launch, and this explains all the things we've built over the past two years to make Assist work in the home today. He also highlights everything that Voice Preview Edition was built to help accelerate development.
+硬件其实只是故事的一半，真正将这一切凝聚在一起的是软件。Mike Hansen 刚刚撰写了配合本次发布的 [Voice Chapter 8 博客](/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)，其中介绍了我们在过去两年中为让 Assist 今天就能在家庭中工作而构建的所有内容。他还重点介绍了 Voice Preview Edition 旨在帮助加速开发的所有方面。
 
-### [See what voice can do today](/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)
+### [看看语音今天能做什么](/blog/2024/12/19/voice-chapter-8-assist-in-the-home/)

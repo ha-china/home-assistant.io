@@ -12,340 +12,247 @@ categories:
   - Core
 og_image: /images/blog/2025-02/social.jpg
 ---
-
 <lite-youtube videoid="rflpsHsEE5s" videotitle="Home Assistant 2025.2 Release Party"></lite-youtube>
 
-Home Assistant 2025.2! ❤️
+Home Assistant 2025.2！❤️
 
-In the previous release, we [overhauled our backup system](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system),
-and the response was overwhelming! Tons of suggestions and feature requests
-came in, so this release is—once again—focused on backups. Based on this
-community feedback, we’ve added loads of improvements, including the first
-integrations to store your backups in **Google Drive**
-and **Microsoft OneDrive**!
+在上一个版本中，我们[彻底重构了备份系统](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)，
+反响非常热烈！我们收到了大量的建议和功能请求，因此这个版本——再一次——聚焦于备份。根据社区的反馈，我们添加了大量改进，包括首批可以将备份存储到 **Google Drive**
+和 **Microsoft OneDrive** 的集成！
 
-This release also brings exciting new features to **Voice**! Home Assistant can
-now call your **analog phone**, and when dinner is ready, you can **broadcast**
-that message to all voice assistants in your home! But wait… there’s more!
+这个版本还为**语音**带来了激动人心的新功能！Home Assistant 现在可以拨打你的**模拟电话**，当晚餐准备好时，你可以将这条消息**广播**给家中的所有语音助手！等等……还有更多！
 
-On **February 12, 2025**, we’re streaming live on YouTube all about Voice:
-[**Voice - Chapter 9**](https://www.youtube.com/live/k6VvzDSI8RU)! 🎙
-Be sure to subscribe and hit the bell so you don’t miss it. 🛎
+在 **2025 年 2 月 12 日**，我们将在 YouTube 上进行一场关于语音的直播：
+[**Voice - Chapter 9**](https://www.youtube.com/live/k6VvzDSI8RU)！🎙
+记得订阅并点击铃铛，以免错过。🛎
 
-Before diving into the release notes, I also want to give a shoutout to our
-friends at [**ESPHome**](https://esphome.io/) powering so much of the Home
-Assistant ecosystem, including Home Assistant Voice PE! And
-on **February 19th**, they’ll be hosting a
-[**live release party for ESPHome 2025.2**](https://www.youtube.com/live/HtG3fjAO96c)! 🎉
+在深入了解发布说明之前，我还想向我们的朋友 [**ESPHome**](https://esphome.io/) 致敬，它为 Home Assistant 生态系统（包括 Home Assistant Voice PE）的众多部分提供支持！在 **2 月 19 日**，他们将举办
+[**ESPHome 2025.2 线上发布派对**](https://www.youtube.com/live/HtG3fjAO96c)！🎉
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-_PS: It is almost Valentine's day, did you set up some romantic scenes yet? 🌹_
+_附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 <!--more-->
 
-- [Iterating on backups](#iterating-on-backups)
-  - [Unencrypted backups](#unencrypted-backups)
-    - [Ability to turn off encryption for specific locations](#ability-to-turn-off-encryption-for-specific-locations)
-    - [Downloading backups unencrypted](#downloading-backups-unencrypted)
-  - [Customize the time of your backups](#customize-the-time-of-your-backups)
-  - [Taking backups on an advanced schedule](#taking-backups-on-an-advanced-schedule)
-  - [Re-introduction of the backup toggle on update](#re-introduction-of-the-backup-toggle-on-update)
-    - [Backup on updating Home Assistant](#backup-on-updating-home-assistant)
-    - [Backup on updating add-ons](#backup-on-updating-add-ons)
-  - [Improved filenames for backups](#improved-filenames-for-backups)
-  - [New locations](#new-locations)
-- [Voice](#voice)
-  - [Home Assistant will be able to call your analog phone to tell you a message](#home-assistant-will-be-able-to-call-your-analog-phone-to-tell-you-a-message)
-  - [New Broadcast intent](#new-broadcast-intent)
-  - [Setting Temperature on Thermostat](#setting-temperature-on-thermostat)
-  - [LLMs meet calendars](#llms-meet-calendars)
-  - [Shared history between the default conversation agent and its LLM-based fallback](#shared-history-between-the-default-conversation-agent-and-its-llm-based-fallback)
+- [持续改进备份功能](#iterating-on-backups)
+  - [未加密的备份](#unencrypted-backups)
+    - [可以为特定位置关闭加密](#ability-to-turn-off-encryption-for-specific-locations)
+    - [下载未加密的备份](#downloading-backups-unencrypted)
+  - [自定义备份时间](#customize-the-time-of-your-backups)
+  - [按高级计划进行备份](#taking-backups-on-an-advanced-schedule)
+  - [重新引入更新时的备份开关](#re-introduction-of-the-backup-toggle-on-update)
+    - [更新 Home Assistant 时进行备份](#backup-on-updating-home-assistant)
+    - [更新附加组件时进行备份](#backup-on-updating-add-ons)
+  - [改进的备份文件名](#improved-filenames-for-backups)
+  - [新位置](#new-locations)
+- [语音](#voice)
+  - [Home Assistant 将能够拨打你的模拟电话来告知消息](#home-assistant-will-be-able-to-call-your-analog-phone-to-tell-you-a-message)
+  - [新的广播意图](#new-broadcast-intent)
+  - [为恒温器设置温度](#setting-temperature-on-thermostat)
+  - [LLM 与日历的结合](#llms-meet-calendars)
+  - [默认对话代理与其基于 LLM 的后备代理之间共享历史记录](#shared-history-between-the-default-conversation-agent-and-its-llm-based-fallback)
   - [Model Context Protocol](#model-context-protocol)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [Bluetooth config panel](#bluetooth-config-panel)
-- [Preparing our graphs for the future](#preparing-our-graphs-for-the-future)
-- [Patch releases](#patch-releases)
-  - [2025.2.1 - February 7](#202521---february-7)
-  - [2025.2.2 - February 10](#202522---february-10)
-  - [2025.2.3 - February 12](#202523---february-12)
-  - [2025.2.4 - February 14](#202524---february-14)
-  - [2025.2.5 - February 21](#202525---february-21)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [现在可以通过 UI 设置](#now-available-to-set-up-from-the-ui)
+- [其他显著变化](#other-noteworthy-changes)
+- [蓝牙配置面板](#bluetooth-config-panel)
+- [为未来准备我们的图表](#preparing-our-graphs-for-the-future)
+- [补丁版本](#patch-releases)
+  - [2025.2.1 - 2 月 7 日](#202521---february-7)
+  - [2025.2.2 - 2 月 10 日](#202522---february-10)
+  - [2025.2.3 - 2 月 12 日](#202523---february-12)
+  - [2025.2.4 - 2 月 14 日](#202524---february-14)
+  - [2025.2.5 - 2 月 21 日](#202525---february-21)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-## Iterating on backups
+## 持续改进备份功能
 
-In the previous release, we [fully revamped the entire backup experience](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)
-and added many new features to make it easier to use. That release set the
-stage for the next iterations and opened up the ability for integrations to
-provide locations to store backups.
+在上一个版本中，我们[全面革新了整个备份体验](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)
+并添加了许多新功能，使其更易于使用。那个版本为后续的迭代奠定了基础，并开放了集成提供备份存储位置的能力。
 
-We've received **a lot** of feedback on the new backup system, which is awesome! ❤️
-All the feedback helped us prioritize the most requested features, and other
-improvements to the backup system.
+我们收到了**大量**关于新备份系统的反馈，这太棒了！❤️
+所有这些反馈帮助我们优先处理了最受请求的功能，以及对备份系统的其他改进。
 
-This release includes a lot of the most requested improvements and abilities.
+这个版本包含了许多最受请求的改进和能力。
 
-### Unencrypted backups
+### 未加密的备份
 
-The new backup system came with a lot of security improvements, including
-encryption of backups. However, as it turns out, many users use these backups
-to extract and restore single files or configurations, a use case in which
-encryption made things more difficult. In this release we made two changes
-to the backup system to address this.
+新的备份系统带来了许多安全改进，包括备份加密。然而，事实证明，许多用户使用这些备份来提取和恢复单个文件或配置，在这种使用场景下，加密反而增加了难度。在这个版本中，我们对备份系统进行了两项更改来解决这个问题。
 
-#### Ability to turn off encryption for specific locations
+#### 可以为特定位置关闭加密
 
-While our default recommendation remains to encrypt backups, as of this
-release, you can turn off encryption on a per location basis. This allows you
-to store backups on you local NAS, for example, in an unencrypted format.
+虽然我们的默认建议仍然是加密备份，但从这个版本开始，你可以按位置关闭加密。这允许你以未加密的格式将备份存储在本地 NAS 上，例如。
 
 <img class="no-shadow" alt="Screenshot showing the option to turn off encryption for a specific backup location." src="/images/blog/2025-02/backups-turn-off-encryption.png" />
 
 <img class="no-shadow" alt="Screenshot showing the backup locations, one location indicates that encryption has been turned off." src="/images/blog/2025-02/backups-encryption-turned-off.png" />
 
-There is one exception to this, which is [Home Assistant Link](/cloud) (formerly known as Home Assistant Cloud). Backups
-stored in Home Assistant Link will always be encrypted, and encryption cannot
-be turned off. At Nabu Casa, we take your privacy and security very seriously,
-and we never ever want to be able to access your data.
+有一个例外，即 [Home Assistant Link](/cloud)（前身为 Home Assistant Cloud）。存储在 Home Assistant Link 中的备份将始终加密，且无法关闭加密。在 Nabu Casa，我们非常重视您的隐私和安全，我们绝不希望能够访问您的数据。
 
-#### Downloading backups unencrypted
+#### 下载未加密的备份
 
-When downloading backups from the Home Assistant interface, you will now always
-download the backup in an unencrypted format that can be extracted using your
-favorite archive tool.
+从 Home Assistant 界面下载备份时，你现在将始终以未加密的格式下载备份，可以使用你喜欢的归档工具进行提取。
 
-This works for all backups, regardless of the encryption settings of the
-location in which they are stored. For instance, if you download an encrypted
-backup from Home Assistant Link through the Home Assistant interface,
-it will decrypt the backup on the fly while you download it.
+这适用于所有备份，无论其存储位置的加密设置如何。例如，如果你通过 Home Assistant 界面从 Home Assistant Link 下载一个加密的备份，
+它会在你下载时即时解密备份。
 
-### Customize the time of your backups
+### 自定义备份时间
 
-The initial iteration of the backup system scheduled backups to run at 4:45 AM,
-but this time wasn't ideal for everyone. Some, for example, turned off their
-network storage during the night, meaning the backup would fail.
+备份系统的初始版本将备份安排在凌晨 4:45 运行，但这个时间并不适合所有人。例如，有些人在夜间关闭网络存储，这意味着备份会失败。
 
-This release, we added the ability to customize the time of your backups to your
-liking. Additionally, if you choose to make weekly backups, you can now select
-the days of the week you want the backup to run.
+在这个版本中，我们添加了根据你的喜好自定义备份时间的功能。此外，如果你选择进行每周备份，现在可以选择希望备份运行的星期几。
 
 <img class="no-shadow" alt="Screenshot showing the backup configuration options, you can now set your own time and select which days to backup." src="/images/blog/2025-02/backups-customize-backups-change.png" />
 
-### Taking backups on an advanced schedule
+### 按高级计划进行备份
 
-The above backup time changes not flexible enough for you? Well, you are in luck! In this
-release, we added an action (`backup.create_automatic`) that you can use
-to trigger a backup, with your preferred settings, in an automation.
+觉得上面的备份时间更改不够灵活？那么你很幸运！在这个版本中，我们添加了一个动作(`backup.create_automatic`)，你可以在自动化中使用它，以你偏好的设置触发备份。
 
 <img class="no-shadow" alt="Screenshot showing an automation in the automation editor that is using the new action to create an automated backup." src="/images/blog/2025-02/backups-action.png" />
 
-This allows you to create automated backups on any schedule you like, or even
-add conditions and actions around it. For example, you could make an automation
-that triggers on a calendar, wakes up your network storage, waits till it is
-online, and then starts a backup.
+这允许你按照任何你喜欢的计划创建自动备份，甚至可以在其周围添加条件和动作。例如，你可以创建一个由日历触发的自动化，唤醒你的网络存储，等待其上线，然后开始备份。
 
-### Re-introduction of the backup toggle on update
+### 重新引入更新时的备份开关
 
-If you run Home Assistant OS, you get updates for Home Assistant along with
-all your add-ons. The update dialog used to have a toggle to create a backup
-before updating, which was removed in the previous release.
+如果你运行 Home Assistant OS，你会收到 Home Assistant 以及所有附加组件的更新。更新对话框过去有一个在更新前创建备份的开关，但在上一个版本中被移除了。
 
-This change was made because this feature was considered redundant when running
-regular automated backups. However, we’ve received a lot of feedback that many
-people relied on these backups to ensure they had the latest data, for instance,
-if they needed to roll back to a previous version of an add-on. We are
-re-introducing this backup on update toggle in this release, but in a smarter
-way. 🤓
+做出这一更改是因为在运行定期自动备份时，此功能被认为是多余的。然而，我们收到了很多反馈，许多人依赖这些备份来确保拥有最新数据，例如，当他们需要回滚到附加组件的先前版本时。我们在本版本中重新引入了这个更新时备份开关，但以更智能的方式。🤓
 
-#### Backup on updating Home Assistant
+#### 更新 Home Assistant 时进行备份
 
-When updating Home Assistant, the toggle is now turned off by default and
-shows the last time you made a backup. This allows you to decide whether to make
-a new backup before updating.
+更新 Home Assistant 时，该开关现在默认关闭，并显示你上次进行备份的时间。这让你可以决定是否在更新前进行新的备份。
 
 <img class="no-shadow" alt="Screenshot showing an Home Assistant Core update dialog, giving the option to make a backup before update." src="/images/blog/2025-02/backups-before-update-core.png" />
 
-If you turn the switch on, a full automated backup is created and synced to
-your configured locations, before the update is started.
+如果你打开该开关，在更新开始之前，将创建一个完整的自动备份并同步到你配置的位置。
 
-This full sync is done to ensure you have the most recent backup available in
-case the update causes issues and you need to restore your system. In the rare
-case a Home Assistant update fatally fails and you can’t access the backup page,
-if you’ve configured a second backup location, you’ll be able to download it
-from there.
+进行完整同步是为了确保在更新导致问题且你需要恢复系统时，你拥有最新的备份。在极少数情况下，如果 Home Assistant 更新严重失败且你无法访问备份页面，如果你配置了第二个备份位置，你将能够从那里下载备份。
 
-#### Backup on updating add-ons
+#### 更新附加组件时进行备份
 
-Things are slightly different when updating add-ons. The toggle exists here too,
-and is disabled by default. However, when you enable it, only a backup of your
-add-on and its data is created. That way you can keep around the previous
-version of the add-on, so you can always roll back to it if needed.
+更新附加组件时情况略有不同。这里也有该开关，并且默认禁用。但是，当你启用它时，只会创建附加组件及其数据的备份。这样你可以保留附加组件的先前版本，以便在需要时随时回滚。
 
 <img class="no-shadow" alt="Screenshot showing an Home Assistant add-on update dialog, giving the option to make a backup before update." src="/images/blog/2025-02/backups-addons-before-update.png" />
 
-To prevent your system from filling up with old add-on backups, we only retain
-one backup per add-on, automatically deleting the previous backup whenever
-a new one is created. Add-on backups you created manually, of course,
-remain untouched and will not be deleted automatically.
+为了防止你的系统被旧的附加组件备份填满，我们只为每个附加组件保留一个备份，每当创建新备份时，会自动删除之前的备份。当然，你手动创建的附加组件备份不会被改动，也不会被自动删除。
 
-### Improved filenames for backups
+### 改进的备份文件名
 
-One piece of feedback we’ve seen a lot, is that the filenames created by backups
-can be a bit cryptic and hard to understand for humans.
+我们经常收到的一条反馈是，备份生成的文件名有些晦涩难懂，不便于人类理解。
 
-This feedback was fair, as the filename was a hash and originally not designed
-to be human-readable. This method was not newly introduced in the last release,
-but it was made more apparent with the new backup system and locations.
+这条反馈是合理的，因为文件名是一个哈希值，最初设计时并未考虑人类可读性。这种方法并非在上一个版本中才引入，但新的备份系统和位置使其更加明显。
 
-So, in this release, we've improved the filenames of the backups stored on your
-backup locations. The filename now includes the date and time the backup was
-created, making it easier to understand and identify the backup you are looking
-for, even outside of Home Assistant.
+因此，在这个版本中，我们改进了存储在备份位置上的备份文件名。文件名现在包含备份创建的日期和时间，使你更容易理解和识别你要找的备份，即使在 Home Assistant 之外也是如此。
 
-### New locations
+### 新位置
 
-This release also introduces new locations to store your backups. There are new
-integrations for [Google Drive](/integrations/google_drive/) and
-[Microsoft OneDrive](/integrations/onedrive/), and backup support was added to
-the [Synology DSM](/integrations/synology_dsm) integration.
+这个版本还引入了新的备份存储位置。新增了 [Google Drive](/integrations/google_drive/) 和
+[Microsoft OneDrive](/integrations/onedrive/) 的集成，并为
+[Synology DSM](/integrations/synology_dsm) 集成添加了备份支持。
 
 <img class="no-shadow" alt="Screenshot showing the backup configuration panel, with all possible backup integrations set up!" src="/images/blog/2025-02/backups-new-locations.png" />
 
-## Voice
+## 语音
 
-Assist, our [private voice assistant](/voice_control/), is getting a few new
-features in this release. If you don't have Assist set up yet, check out our
-[Home Assistant Voice: Preview Edition](/voice-pe/) to get started.
+Assist，我们的[私有语音助手](/voice_control/)，在这个版本中获得了一些新功能。如果你还没有设置 Assist，请查看我们的
+[Home Assistant Voice: Preview Edition](/voice-pe/) 以开始使用。
 
-### Home Assistant will be able to call your analog phone to tell you a message
+### Home Assistant 将能够拨打你的模拟电话来告知消息
 
-Remember our tutorial on turning an analog phone into the
-[world's most private voice assistant](/voice_control/worlds-most-private-voice-assistant/)?
-Thanks to [Jamin](https://github.com/jaminh), we now have a way to call
-your analog phone from Home Assistant!
+还记得我们关于将模拟电话变成
+[世界上最私密的语音助手](/voice_control/worlds-most-private-voice-assistant/)的教程吗？
+多亏了 [Jamin](https://github.com/jaminh)，我们现在可以从 Home Assistant 拨打你的模拟电话了！
 
-You can use [`assist_satellite.announce`](/integrations/assist_satellite#action-assist_satelliteannounce)
-to have Home Assistant call your phone and play a message when someone picks up
-the phone.
+你可以使用 [`assist_satellite.announce`](/integrations/assist_satellite#action-assist_satelliteannounce)
+让 Home Assistant 拨打你的电话，并在有人接听时播放一条消息。
 
-If you use an LLM as the brains for your voice assistant, you can take this one
-step further with the new [`assist_satellite.start_conversation`](/integrations/assist_satellite#action-assist_satellitestart_conversation)
-action. Instead of playing an announcement, it starts a conversation between
-Home Assistant and the user, with Home Assistant saying the first message.
-Left the garage door open for 30 minutes? No problem, let Home Assistant call
-and ask if they want to close it.
+如果你使用 LLM 作为语音助手的大脑，你可以通过新的 [`assist_satellite.start_conversation`](/integrations/assist_satellite#action-assist_satellitestart_conversation)
+动作更进一步。它不是播放通知，而是启动 Home Assistant 与用户之间的对话，由 Home Assistant 说出第一条消息。车库门开了 30 分钟没关？没问题，让 Home Assistant 打电话询问是否要关上它。
 
-_(Starting a conversation with the default conversation agent is a bit more work
-and did not make it this release)._
+_（与默认对话代理启动对话会稍微复杂一些，未能在本版本中实现。）_
 
-### New Broadcast intent
+### 新的广播意图
 
-You can now broadcast messages to every other voice assistant in your home.
-Try it by saying _"Broadcast it is time for dinner"_.
-As always with new intents, support may vary
-[depending on your language](https://ohf-voice.github.io/intents/),
-but our language leaders are working hard on making sure it will be supported
-soon in your language!
+你现在可以向家中的所有其他语音助手广播消息。试着说 _"广播：该吃晚饭了"_。
+与所有新意图一样，支持情况可能
+[因你的语言而异](https://ohf-voice.github.io/intents/)，
+但我们的语言负责人正在努力确保它很快就会支持你的语言！
 
-### Setting Temperature on Thermostat
+### 为恒温器设置温度
 
-A few releases ago we introduced an intent to get the current temperature from
-a climate device. As of this release, you can also set the target temperature
-of your thermostat by voice.
+在几个版本之前，我们引入了一个从气候设备获取当前温度的意图。从本版本开始，你还可以通过语音设置恒温器的目标温度。
 
-By saying _"Set the temperature to 19 degrees"_ this will smartly target the
-area you are in (if you have a thermostat per area, such as thermostatic valves
-on your radiators) or the floor you are in (if you only have a central unit).
-You can also target specific devices by name if you prefer.
+通过说 _"把温度设置为 19 度"_，这将智能地定位你所在的区域（如果你每个区域都有恒温器，例如暖气片上的恒温阀）或你所在的楼层（如果你只有中央设备）。如果你愿意，也可以按名称指定特定设备。
 
-### LLMs meet calendars
+### LLM 与日历的结合
 
-Without complex custom tooling, LLM-based conversation agents previously could
-not fetch events from your calendar. This release changes that. Out of the box,
-LLM-based agents can now retrieve today’s and this week’s events from any of
-your calendars. Don’t forget to
-[expose your calendar entities](/voice_control/voice_remote_expose_devices/)
-to enable this functionality.
+在没有复杂的自定义工具的情况下，基于 LLM 的对话代理之前无法从你的日历中获取事件。这个版本改变了这一点。开箱即用，基于 LLM 的代理现在可以从你的任何日历中检索今天和本周的事件。别忘了
+[公开你的日历实体](/voice_control/voice_remote_expose_devices/)
+以启用此功能。
 
-### Shared history between the default conversation agent and its LLM-based fallback
+### 默认对话代理与其基于 LLM 的后备代理之间共享历史记录
 
-In [2024.12](/blog/2024/12/04/release-202412/) we introduced a lovely feature
-that allowed you to use our fast and local default conversation agent for most
-queries while still being able to fall back to a much more powerful LLM-based
-agent for more complex queries.
+在 [2024.12](/blog/2024/12/04/release-202412/) 中，我们引入了一个很棒的功能，
+允许你在大多数查询中使用我们快速且本地的默认对话代理，同时在更复杂的查询中仍能回退到功能更强大的基于 LLM 的代理。
 
-This introduced some interesting behaviors. From a user perspective, it looked
-like you were talking to the same assistant, whereas, in reality, nothing was
-shared between the two agents. This led to some less-than-optimal scenarios,
-such as this one:
+这带来了一些有趣的行为。从用户的角度来看，就像你在与同一个助手交谈，而实际上，两个代理之间没有共享任何内容。这导致了一些不太理想的场景，例如：
 
 <img class="no-shadow" alt="Screenshot of missing history in the conversation" src="/images/blog/2025-02/conversation-history-before.png" />
 
-The first command is processed locally by our default agent, but the follow-up
-request is processed by the LLM-based agent. Since no memory is shared, it does
-not understand what device you want to turn off.
+第一条命令由我们的默认代理在本地处理，但后续请求由基于 LLM 的代理处理。由于没有共享记忆，它无法理解你想关闭哪个设备。
 
-Starting with this release, both agents now share the same command history,
-helping address this issue.
+从这个版本开始，两个代理现在共享相同的命令历史，有助于解决这个问题。
 
 <img class="no-shadow" alt="Screenshot of the new improved behavior" src="/images/blog/2025-02/conversation-history-after.png" />
 
 ### Model Context Protocol
 
-This release adds the [Model Context Protocol](https://modelcontextprotocol.io/introduction)
-to Home Assistant thanks to [Allen][@allenporter]. Home Assistant can both be an
-[MCP server](/integrations/mcp_server/) and an
-[MCP client](/integrations/mcp/). From the MCP website:
+感谢 [Allen][@allenporter]，这个版本为 Home Assistant 添加了 [Model Context Protocol](https://modelcontextprotocol.io/introduction)。Home Assistant 既可以作为
+[MCP 服务器](/integrations/mcp_server/)，也可以作为
+[MCP 客户端](/integrations/mcp/)。引用 MCP 网站的话：
 
-> MCP is an open protocol that standardizes how applications provide context to LLMs. Think of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect your devices to various peripherals and accessories, MCP provides a standardized way to connect AI models to different data sources and tools.
+> MCP 是一个开放协议，用于标准化应用程序向 LLM 提供上下文的方式。可以把 MCP 想象成 AI 应用的 USB-C 接口。正如 USB-C 提供了一种将你的设备连接到各种外设和配件的标准化方式，MCP 提供了一种将 AI 模型连接到不同数据源和工具的标准化方式。
 
-To give it a try yourself, [check out this client demo](https://gist.github.com/allenporter/b0e9946feb2ab60901c4f467ac1ba6f9).
+如果你想亲自尝试，[请查看这个客户端演示](https://gist.github.com/allenporter/b0e9946feb2ab60901c4f467ac1ba6f9)。
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新的 {% term integrations %}
+以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[Google Drive]**, added by [@tronikos]<br>
-  Add your Google Drive as a location to store your Home Assistant backups.
-- **[Homee]**, added by [@Taraman17]<br>
-  Integrate your [Homee smart home system] into Home Assistant.
-- **[igloohome]**, added by [@keithle888]<br>
-  Monitor the battery levels of your [igloo smart access device(s)].
-- **[LetPot]**, added by [@jpelgrom]<br>
-  Monitor and control your [LetPot indoor garden].
-- **[OneDrive]**, added by [@zweckj]<br>
-  Allows you to store your Home Assistant backups in your Microsoft OneDrive.
-- **[Overseerr]**, added by [@joostlek]<br>
-  Interact with your [Overseerr media requests] directly from Home Assistant.
-- **[Model Context Protocol Server]**, added by [@allenporter]<br>
-  Enables using Home Assistant to provide context for MCP LLM Client
-  Applications. For example, you can expose your Google Tasks to-do list as a
-  tool for [Claude Desktop].
-- **[Model Context Protocol]**, added by [@allenporter]<br>
-  Enables using [MCP Servers] in Home Assistant to provide additional tools to
-  use with a conversation agent.
-- **[Qbus]**, added by [@thomasddn]<br>
-  Allows you to integrate your [Qbus Control] into Home Assistant.
+- **[Google Drive]**，由 [@tronikos]<br> 添加
+  将你的 Google Drive 添加为存储 Home Assistant 备份的位置。
+- **[Homee]**，由 [@Taraman17]<br> 添加
+  将你的 [Homee 智能家居系统] 集成到 Home Assistant 中。
+- **[igloohome]**，由 [@keithle888]<br> 添加
+  监控你的 [igloo 智能门禁设备] 的电池电量。
+- **[LetPot]**，由 [@jpelgrom]<br> 添加
+  监控和控制你的 [LetPot 室内花园]。
+- **[OneDrive]**，由 [@zweckj]<br> 添加
+  允许你将 Home Assistant 备份存储到你的 Microsoft OneDrive 中。
+- **[Overseerr]**，由 [@joostlek]<br> 添加
+  直接从 Home Assistant 与你的 [Overseerr 媒体请求] 交互。
+- **[Model Context Protocol Server]**，由 [@allenporter]<br> 添加
+  支持使用 Home Assistant 为 MCP LLM 客户端应用提供上下文。例如，你可以将你的 Google Tasks 待办列表作为工具公开给 [Claude Desktop]。
+- **[Model Context Protocol]**，由 [@allenporter]<br> 添加
+  支持在 Home Assistant 中使用 [MCP 服务器]，为对话代理提供额外的工具。
+- **[Qbus]**，由 [@thomasddn]<br> 添加
+  允许你将 [Qbus Control] 集成到 Home Assistant 中。
 
-This release also has a new virtual integration. Virtual integrations are stubs
-that are handled by other (existing) integrations to help with findability.
-The following virtual integration have been added:
+本版本还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于提高可发现性。添加了以下虚拟集成：
 
-- **[Decorquip Dream]**, provided by [Motionblinds] added by [@starkillerOG]
+- **[Decorquip Dream]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
 
 [@allenporter]: https://github.com/allenporter
 [@joostlek]: https://github.com/joostlek
@@ -359,42 +266,33 @@ The following virtual integration have been added:
 [Claude Desktop]: https://claude.ai/download
 [Decorquip Dream]: /integrations/decorquip/
 [Google Drive]: /integrations/google_drive
-[Homee smart home system]: https://hom.ee/
+[Homee 智能家居系统]: https://hom.ee/
 [Homee]: /integrations/homee
-[igloo smart access device(s)]: https://www.igloohome.co/#products
+[igloo 智能门禁设备]: https://www.igloohome.co/#products
 [igloohome]: /integrations/igloohome
-[LetPot indoor garden]: https://letpot.com/
+[LetPot 室内花园]: https://letpot.com/
 [LetPot]: /integrations/letpot
-[MCP Servers]: https://modelcontextprotocol.io/
+[MCP 服务器]: https://modelcontextprotocol.io/
 [Model Context Protocol Server]: /integrations/mcp_server
 [Model Context Protocol]: /integrations/mcp
 [Motionblinds]: /integrations/motion_blinds
 [OneDrive]: /integrations/onedrive
-[Overseerr media requests]: https://overseerr.dev/
+[Overseerr 媒体请求]: https://overseerr.dev/
 [Overseerr]: /integrations/overseerr
 [Qbus Control]: https://www.qbus.be/
 [Qbus]: /integrations/qbus/
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
+新增的不仅仅是 {% term integrations %}，现有的集成也在不断改进。以下是一些值得关注的现有集成变化：
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
-
-- A big shoutout to [@NoRi2909]! He has been reviewing and improving every single
-  piece of text we show anywhere in Home Assistant. Thank you for your hard work!
-- Also, [@lboue]! This hero keeps extending the device support for the [Matter]
-  integration by adding support for more and more devices. Home Assistant is
-  close to reaching full Matter 1.4 device support!
-- [@chemelli74] added support for the [Shelly BLU TRV] to the [Shelly]
-  integration. Nice!
-- The [HomeWizard Energy] integration now supports the
-  [HomeWizard Plug-In Battery]. Awesome work [@DCSBL]!
-- Thanks to [@iprak], the [Vesync] integration now supports humidifiers!
-- [@rytilahti] added vacuum support to the [TP-Link Smart Home] integration. Sweet!
-- The [Reolink] integration keeps evolving, [@starkillerOG] added support for baby crying detection as a sensor. Nice!
-- The [Bang & Olufsen] integration now provides entities allowing you to react
-  to physical button presses on all Bang & Olufsen devices. Thanks [@mj23000]!
+- 向 [@NoRi2909] 致以热烈掌声！他一直在审查并改进 Home Assistant 中所有界面显示的文本。感谢你的辛勤付出！
+- 还有 [@lboue]！这位英雄不断为 [Matter] 集成扩展设备支持，添加了越来越多的设备。Home Assistant 即将完整支持 Matter 1.4 设备！
+- [@chemelli74] 为 [Shelly] 集成添加了对 [Shelly BLU TRV] 的支持。太棒了！
+- [HomeWizard Energy] 集成现在支持 [HomeWizard Plug-In Battery]。干得漂亮，[@DCSBL]！
+- 感谢 [@iprak]，[Vesync] 集成现在支持加湿器了！
+- [@rytilahti] 为 [TP-Link Smart Home] 集成添加了吸尘器支持。真棒！
+- [Reolink] 集成持续演进，[@starkillerOG] 添加了将婴儿哭声检测作为传感器的支持。不错！
+- [Bang & Olufsen] 集成现在提供实体，让你可以对所有 Bang & Olufsen 设备上的物理按键按下做出反应。感谢 [@mj23000]！
 
 [@chemelli74]: https://github.com/chemelli74
 [@DCSBL]: https://github.com/DCSBL
@@ -414,108 +312,88 @@ changes to existing integrations:
 [TP-Link Smart Home]: /integrations/tplink
 [Vesync]: /integrations/vesync
 
-### Now available to set up from the UI
+### 现在可以通过用户界面进行设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 可以直接在 Home Assistant 用户界面中设置，但有些之前只能通过 YAML 配置。我们会持续将更多集成迁移到用户界面，让每个人都能更方便地设置和使用。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant 用户界面使用：
 
-- **[NMBS]**, done by [@silamon]
-- **[Filter]**, done by [@gjohansson-ST]
+- **[NMBS]**，由 [@silamon] 完成
+- **[Filter]**，由 [@gjohansson-ST] 完成
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@silamon]: https://github.com/silamon
 [Filter]: /integrations/filter
 [NMBS]: /integrations/nmbs
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-- When using the [Generic thermostat], setting a temperature that matches
-  one of the presets will automatically select that preset as active.
-  Thanks [@domingues]!
-- [Time triggers] in automations can now be offset when using datetime input
-  helpers. Thanks [@Petro31]!
+- 使用 [Generic thermostat] 时，设置的温度如果与某个预设匹配，将自动激活该预设。感谢 [@domingues]！
+- 自动化中的 [Time triggers] 在使用日期时间输入辅助元素时现在可以设置偏移量。感谢 [@Petro31]！
 
 [@domingues]: https://github.com/domingues
 [@Petro31]: https://github.com/Petro31
 [Generic thermostat]: /integrations/generic_thermostat
 [Time triggers]: /docs/automation/trigger/#time-trigger
 
-## Bluetooth config panel
+## 蓝牙配置面板
 
-The [Bluetooth integration] now has its own configuration panel! 💙
+[Bluetooth integration] 现在有了自己的配置面板！💙
 
-The panel is accessible by going to **Settings** > **Device & services**. Find
-and select the **Bluetooth** integration, and next select **Configure**.
+该面板可以通过 **设置** > **设备与服务** 访问。找到并选择 **Bluetooth** 集成，然后选择 **配置**。
 
-This new panel gives you access to the Bluetooth integration options and
-insights into the connection slot allocations. More importantly,
-it has an advertisement monitor!
+这个新面板让你可以访问蓝牙集成选项，并查看连接槽位分配情况。更重要的是，它还有一个广播监视器！
 
-Selecting **Advertisement monitor** will open a new panel, where you can see
-information about your Bluetooth devices, including the raw advertisement data
-and how they are connected to your Home Assistant instance. This includes
-which [Bluetooth proxy] it connects through!
+选择 **广播监视器** 将打开一个新面板，你可以在其中查看蓝牙设备的相关信息，包括原始广播数据以及它们如何连接到你的 Home Assistant 实例。这包括它是通过哪个 [Bluetooth proxy] 连接的！
 
 <img class="no-shadow" alt="Screenshot of the new advertisement panel" src="/images/blog/2025-02/bluetooth-panel.png" />
 
 [Bluetooth integration]: /integrations/bluetooth
 [Bluetooth proxy]: /connectivity/bluetooth/#remote-adapters-bluetooth-proxies
 
-## Preparing our graphs for the future
+## 为图表的未来做准备
 
-This release includes a major overhaul of every graph we display and show in
-Home Assistant. We have entirely replaced the software library that renders
-these graphs in the frontend.
+本次发布对 Home Assistant 中显示的所有图表进行了重大改造。我们完全替换了前端渲染这些图表的软件库。
 
-You can most definitely tell things have changed, but everything still looks
-very similar. The latter was our goal for now, as we wanted the existing
-experience to be familiar.
+你肯定能察觉到一些变化，但一切看起来仍然非常相似。后者是我们目前的目标，因为我们希望现有的体验保持熟悉。
 
-However, this change is a preparation for the future. We have many plans and
-ideas for our graphs, and this change was a necessary step to make those plans
-possible.
+不过，这一变更是为未来做的准备。我们对图表有许多计划和想法，而这一变更是让这些计划得以实现的必要一步。
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.2 in February.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在二月为 Home Assistant 2025.2 发布补丁版本。这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁版本。
 
-### 2025.2.1 - February 7
+### 2025.2.1 - 2月7日
 
-- Fix hassio test using wrong fixture ([@emontnemery] - [#137516])
-- Change Electric Kiwi authentication ([@mikey0000] - [#135231])
-- Update govee-ble to 0.42.1 ([@cdce8p] - [#137371])
-- Bump holidays to 0.66 ([@gjohansson-ST] - [#137449])
-- Bump aiohttp-asyncmdnsresolver to 0.1.0 ([@bdraco] - [#137492])
-- Bump aiohttp to 3.11.12 ([@bdraco] - [#137494])
-- Bump govee-ble to 0.43.0 to fix compat with new H5179 firmware ([@bdraco] - [#137508])
-- Bump habiticalib to v0.3.5 ([@tr4nt0r] - [#137510])
-- Fix Mill issue, where no sensors were shown ([@Danielhiversen] - [#137521])
-- Don't overwrite setup state in async_set_domains_to_be_loaded ([@emontnemery] - [#137547])
-- Use separate metadata files for onedrive ([@zweckj] - [#137549])
-- Fix sending polls to Telegram threads ([@jwhb] - [#137553])
-- Skip building wheels for electrickiwi-api ([@cdce8p] - [#137556])
-- Add excluded domains to broadcast intent ([@synesthesiam] - [#137566])
-- Revert "Add `PaddleSwitchPico` (Pico Paddle Remote) device trigger to Lutron Caseta" ([@bdraco] - [#137571])
-- Fix Overseerr webhook configuration JSON ([@denniseffing] - [#137572])
-- Do not rely on pyserial for port scanning with the CM5 + ZHA ([@puddly] - [#137585])
-- Bump eheimdigital to 1.0.6 ([@autinerd] - [#137587])
-- Bump pyfireservicerota to 0.0.46 ([@cyberjunky] - [#137589])
-- Bump reolink-aio to 0.11.10 ([@starkillerOG] - [#137591])
-- Allow to omit the payload attribute to MQTT publish action to allow an empty payload to be sent by default ([@jbouwh] - [#137595])
-- Handle previously migrated HEOS device identifier ([@andrewsayre] - [#137596])
-- Bump `aioshelly` to version `12.4.1` ([@bieniu] - [#137598])
-- Bump electrickiwi-api to 0.9.13 ([@mikey0000] - [#137601])
-- Bump ZHA to 0.0.48 ([@TheJulianJES] - [#137610])
-- Bump Electrickiwi-api to 0.9.14 ([@mikey0000] - [#137614])
-- Update google-nest-sdm to 7.1.3 ([@allenporter] - [#137625])
-- Don't use the current temperature from Shelly BLU TRV as a state for External Temperature number entity ([@bieniu] - [#137658])
-- Fix LG webOS TV turn off when device is already off ([@thecode] - [#137675])
+- 修复 hassio 测试使用错误 fixture 的问题（[@emontnemery] - [#137516]）
+- 更改 Electric Kiwi 身份验证（[@mikey0000] - [#135231]）
+- 将 govee-ble 更新至 0.42.1（[@cdce8p] - [#137371]）
+- 将 holidays 升级至 0.66（[@gjohansson-ST] - [#137449]）
+- 将 aiohttp-asyncmdnsresolver 升级至 0.1.0（[@bdraco] - [#137492]）
+- 将 aiohttp 升级至 3.11.12（[@bdraco] - [#137494]）
+- 将 govee-ble 升级至 0.43.0 以修复与新 H5179 固件的兼容性（[@bdraco] - [#137508]）
+- 将 habiticalib 升级至 v0.3.5（[@tr4nt0r] - [#137510]）
+- 修复 Mill 不显示任何传感器的问题（[@Danielhiversen] - [#137521]）
+- 在 async_set_domains_to_be_loaded 中不覆盖设置状态（[@emontnemery] - [#137547]）
+- 为 onedrive 使用单独的元数据文件（[@zweckj] - [#137549]）
+- 修复向 Telegram 话题发送投票的问题（[@jwhb] - [#137553]）
+- 跳过为 electrickiwi-api 构建 wheel（[@cdce8p] - [#137556]）
+- 将排除的域添加到广播 intent（[@synesthesiam] - [#137566]）
+- 回退"为 Lutron Caseta 添加 `PaddleSwitchPico`（Pico Paddle Remote）设备触发器"（[@bdraco] - [#137571]）
+- 修复 Overseerr webhook 配置 JSON（[@denniseffing] - [#137572]）
+- 在 CM5 + ZHA 的端口扫描中不依赖 pyserial（[@puddly] - [#137585]）
+- 将 eheimdigital 升级至 1.0.6（[@autinerd] - [#137587]）
+- 将 pyfireservicerota 升级至 0.0.46（[@cyberjunky] - [#137589]）
+- 将 reolink-aio 升级至 0.11.10（[@starkillerOG] - [#137591]）
+- 允许在 MQTT 发布动作中省略 payload 属性，以便默认发送空 payload（[@jbouwh] - [#137595]）
+- 处理之前迁移的 HEOS 设备标识符（[@andrewsayre] - [#137596]）
+- 将 `aioshelly` 升级至版本 `12.4.1`（[@bieniu] - [#137598]）
+- 将 electrickiwi-api 升级至 0.9.13（[@mikey0000] - [#137601]）
+- 将 ZHA 升级至 0.0.48（[@TheJulianJES] - [#137610]）
+- 将 Electrickiwi-api 升级至 0.9.14（[@mikey0000] - [#137614]）
+- 将 google-nest-sdm 更新至 7.1.3（[@allenporter] - [#137625]）
+- 不再将 Shelly BLU TRV 的当前温度用作外部温度数字实体的状态（[@bieniu] - [#137658]）
+- 修复 LG webOS TV 在设备已关闭时的关机问题（[@thecode] - [#137675]）
 
 [#135231]: https://github.com/home-assistant/core/pull/135231
 [#137371]: https://github.com/home-assistant/core/pull/137371
@@ -570,36 +448,36 @@ release every Friday.
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zweckj]: https://github.com/zweckj
 
-### 2025.2.2 - February 10
+### 2025.2.2 - 2月10日
 
-- LaCrosse View new endpoint ([@IceBotYT] - [#137284])
-- Convert coinbase account amounts as floats to properly add them together ([@natekspencer] - [#137588])
-- Bump ohmepy to 1.2.9 ([@dan-r] - [#137695])
-- Bump onedrive_personal_sdk to 0.0.9 ([@zweckj] - [#137729])
-- Limit habitica ConfigEntrySelect to integration domain ([@cdce8p] - [#137767])
-- Limit nordpool ConfigEntrySelect to integration domain ([@cdce8p] - [#137768])
-- Limit transmission ConfigEntrySelect to integration domain ([@cdce8p] - [#137769])
-- Fix tplink child updates taking up to 60s ([@bdraco] - [#137782])
-- Call backup listener during setup in Google Drive ([@tronikos] - [#137789])
-- Use the external URL set in Settings > System > Network if my is disabled as redirect URL for Google Drive instructions ([@tronikos] - [#137791])
-- Fix manufacturer_id matching for 0 ([@patman15] - [#137802])
-- Fix DAB radio in Onkyo ([@arturpragacz] - [#137852])
-- Fix LG webOS TV fails to setup when device is off ([@thecode] - [#137870])
-- Fix heos migration ([@balloob] - [#137887])
-- Bump pydrawise to 2025.2.0 ([@dknowles2] - [#137961])
-- Bump aioshelly to version 12.4.2 ([@bieniu] - [#137986])
-- Prevent crash if telegram message failed and did not generate an ID ([@CloCkWeRX] - [#137989])
-- Bump habiticalib to v0.3.7 ([@tr4nt0r] - [#137993])
-- Refresh the nest authentication token on integration start before invoking the pub/sub subsciber ([@allenporter] - [#138003])
-- Use resumable uploads in Google Drive ([@tronikos] - [#138010])
-- Bump py-synologydsm-api to 2.6.2 ([@mib1185] - [#138060])
-- Handle generic agent exceptions when getting and deleting backups ([@abmantis] - [#138145])
-- Bump onedrive-personal-sdk to 0.0.10 ([@zweckj] - [#138186])
-- Keep one backup per backup agent when executing retention policy ([@emontnemery] - [#138189])
-- Improve inexogy logging when failed to update ([@jpbede] - [#138210])
-- Bump pyheos to v1.0.2 ([@andrewsayre] - [#138224])
-- Update frontend to 20250210.0 ([@bramkragten] - [#138227])
-- Bump lacrosse-view to 1.1.1 ([@IceBotYT] - [#137282])
+- LaCrosse View 新端点（[@IceBotYT] - [#137284]）
+- 将 coinbase 账户金额转换为浮点数以便正确相加（[@natekspencer] - [#137588]）
+- 将 ohmepy 升级至 1.2.9（[@dan-r] - [#137695]）
+- 将 onedrive_personal_sdk 升级至 0.0.9（[@zweckj] - [#137729]）
+- 将 habitica 的 ConfigEntrySelect 限制为集成域（[@cdce8p] - [#137767]）
+- 将 nordpool 的 ConfigEntrySelect 限制为集成域（[@cdce8p] - [#137768]）
+- 将 transmission 的 ConfigEntrySelect 限制为集成域（[@cdce8p] - [#137769]）
+- 修复 tplink 子设备更新耗时长达 60 秒的问题（[@bdraco] - [#137782]）
+- 在 Google Drive 设置期间调用备份监听器（[@tronikos] - [#137789]）
+- 当 my 被禁用时，使用在设置 > 系统 > 网络中设置的外部 URL 作为 Google Drive 说明的重定向 URL（[@tronikos] - [#137791]）
+- 修复 manufacturer_id 匹配 0 的问题（[@patman15] - [#137802]）
+- 修复 Onkyo 中的 DAB 收音机（[@arturpragacz] - [#137852]）
+- 修复 LG webOS TV 在设备关闭时设置失败的问题（[@thecode] - [#137870]）
+- 修复 heos 迁移（[@balloob] - [#137887]）
+- 将 pydrawise 升级至 2025.2.0（[@dknowles2] - [#137961]）
+- 将 aioshelly 升级至版本 12.4.2（[@bieniu] - [#137986]）
+- 防止 Telegram 消息发送失败且未生成 ID 时崩溃（[@CloCkWeRX] - [#137989]）
+- 将 habiticalib 升级至 v0.3.7（[@tr4nt0r] - [#137993]）
+- 在集成启动时、调用 pub/sub 订阅者之前刷新 nest 身份验证令牌（[@allenporter] - [#138003]）
+- 在 Google Drive 中使用可恢复上传（[@tronikos] - [#138010]）
+- 将 py-synologydsm-api 升级至 2.6.2（[@mib1185] - [#138060]）
+- 在获取和删除备份时处理通用代理异常（[@abmantis] - [#138145]）
+- 将 onedrive-personal-sdk 升级至 0.0.10（[@zweckj] - [#138186]）
+- 执行保留策略时，每个备份代理保留一个备份（[@emontnemery] - [#138189]）
+- 改进 inexogy 更新失败时的日志记录（[@jpbede] - [#138210]）
+- 将 pyheos 升级至 v1.0.2（[@andrewsayre] - [#138224]）
+- 将前端更新至 20250210.0（[@bramkragten] - [#138227]）
+- 将 lacrosse-view 升级至 1.1.1（[@IceBotYT] - [#137282]）
 
 [#137282]: https://github.com/home-assistant/core/pull/137282
 [#137284]: https://github.com/home-assistant/core/pull/137284
@@ -655,25 +533,25 @@ release every Friday.
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-### 2025.2.3 - February 12
+### 2025.2.3 - 2月12日
 
-- Bump hass-nabucasa from 0.88.1 to 0.89.0 ([@ludeeus] - [#137321])
-- Move cloud backup upload/download handlers to lib ([@ludeeus] - [#137416])
-- Handle non-retryable errors when uploading cloud backup ([@ludeeus] - [#137517])
-- Add missing thermostat state EMERGENCY_HEAT to econet ([@jdanders] - [#137623])
-- Fix broken issue creation in econet ([@jdanders] - [#137773])
-- Fix version extraction for APsystems ([@alfwro13] - [#138023])
-- Refresh nest access token before before building subscriber Credentials ([@allenporter] - [#138259])
-- Fix BackupManager.async_delete_backup ([@emontnemery] - [#138286])
-- Fix next authentication token error handling ([@allenporter] - [#138299])
-- Bump pyenphase to 1.25.1 ([@catsmanac] - [#138327])
-- Bump sentry-sdk to 1.45.1 ([@edenhaus] - [#138349])
-- Bump zeroconf to 0.144.1 ([@bdraco] - [#138353])
-- Bump cryptography to 44.0.1 ([@edenhaus] - [#138371])
-- Fix tplink iot strip sensor refresh ([@sdb9696] - [#138375])
-- Bump deebot-client to 12.1.0 ([@edenhaus] - [#138382])
-- Bump hass-nabucasa from 0.89.0 to 0.90.0 ([@emontnemery] - [#138387])
-- Update cloud backup agent to use calculate_b64md5 from lib ([@emontnemery] - [#138391])
+- 将 hass-nabucasa 从 0.88.1 升级至 0.89.0（[@ludeeus] - [#137321]）
+- 将云备份上传/下载处理程序移至库中（[@ludeeus] - [#137416]）
+- 在上传云备份时处理不可重试的错误（[@ludeeus] - [#137517]）
+- 为 econet 添加缺失的恒温器状态 EMERGENCY_HEAT（[@jdanders] - [#137623]）
+- 修复 econet 中损坏的问题创建功能（[@jdanders] - [#137773]）
+- 修复 APsystems 的版本提取（[@alfwro13] - [#138023]）
+- 在构建订阅者凭据之前刷新 nest 访问令牌（[@allenporter] - [#138259]）
+- 修复 BackupManager.async_delete_backup（[@emontnemery] - [#138286]）
+- 修复下一次身份验证令牌的错误处理（[@allenporter] - [#138299]）
+- 将 pyenphase 升级至 1.25.1（[@catsmanac] - [#138327]）
+- 将 sentry-sdk 升级至 1.45.1（[@edenhaus] - [#138349]）
+- 将 zeroconf 升级至 0.144.1（[@bdraco] - [#138353]）
+- 将 cryptography 升级至 44.0.1（[@edenhaus] - [#138371]）
+- 修复 tplink iot 排插传感器刷新（[@sdb9696] - [#138375]）
+- 将 deebot-client 升级至 12.1.0（[@edenhaus] - [#138382]）
+- 将 hass-nabucasa 从 0.89.0 升级至 0.90.0（[@emontnemery] - [#138387]）
+- 更新云备份代理以使用库中的 calculate_b64md5（[@emontnemery] - [#138391]）
 
 [#137321]: https://github.com/home-assistant/core/pull/137321
 [#137416]: https://github.com/home-assistant/core/pull/137416
@@ -706,16 +584,16 @@ release every Friday.
 [@ludeeus]: https://github.com/ludeeus
 [@sdb9696]: https://github.com/sdb9696
 
-### 2025.2.4 - February 14
+### 2025.2.4 - 2月14日
 
-- Bump python-kasa to 0.10.2 ([@sdb9696] - [#138381])
-- Bump hass-nabucasa from 0.90.0 to 0.91.0 ([@ludeeus] - [#138441])
-- Bump aiowebostv to 0.6.2 ([@thecode] - [#138488])
-- Bump ZHA to 0.0.49 to fix Tuya TRV issues ([@TheJulianJES] - [#138492])
-- Bump pyseventeentrack to 1.0.2 ([@shaiu] - [#138506])
-- Bump hass-nabucasa from 0.91.0 to 0.92.0 ([@emontnemery] - [#138510])
-- Bump py-synologydsm-api to 2.6.3 ([@mib1185] - [#138516])
-- Update frontend to 20250214.0 ([@bramkragten] - [#138521])
+- 将 python-kasa 升级至 0.10.2（[@sdb9696] - [#138381]）
+- 将 hass-nabucasa 从 0.90.0 升级至 0.91.0（[@ludeeus] - [#138441]）
+- 将 aiowebostv 升级至 0.6.2（[@thecode] - [#138488]）
+- 将 ZHA 升级至 0.0.49 以修复 Tuya TRV 问题（[@TheJulianJES] - [#138492]）
+- 将 pyseventeentrack 升级至 1.0.2（[@shaiu] - [#138506]）
+- 将 hass-nabucasa 从 0.91.0 升级至 0.92.0（[@emontnemery] - [#138510]）
+- 将 py-synologydsm-api 升级至 2.6.3（[@mib1185] - [#138516]）
+- 将前端更新至 20250214.0（[@bramkragten] - [#138521]）
 
 [#137448]: https://github.com/home-assistant/core/pull/137448
 [#137688]: https://github.com/home-assistant/core/pull/137688
@@ -739,36 +617,36 @@ release every Friday.
 [@shaiu]: https://github.com/shaiu
 [@thecode]: https://github.com/thecode
 
-### 2025.2.5 - February 21
+### 2025.2.5 - 2月21日
 
-- Adjust Tuya Water Detector to support 1 as an alarm state ([@petacz] - [#135933])
-- Fix bug in set_preset_mode_with_end_datetime (wrong typo of frost_guard) ([@pectum83] - [#138402])
-- Bump pyhive-integration to 1.0.2 ([@KJonline] - [#138569])
-- Bump tesla-fleet-api to v0.9.10 ([@Bre77] - [#138575])
-- Bump pysmarty2 to 0.10.2 ([@lucab-91] - [#138625])
-- Rename "returned" state to "alert" ([@shaiu] - [#138676])
-- Bump pyvesync for vesync ([@cdnninja] - [#138681])
-- Opower: Fix unavailable "start date" and "end date" sensors ([@SaswatPadhi] - [#138694])
-- Correct backup filename on delete or download of cloud backup ([@emontnemery] - [#138704])
-- Correct invalid automatic backup settings when loading from store ([@emontnemery] - [#138716])
-- Bump airgradient to 0.9.2 ([@joostlek] - [#138725])
-- Clean up translations for mocked integrations inbetween tests ([@emontnemery] - [#138732])
-- Bump pyrympro from 0.0.8 to 0.0.9 ([@nivstein] - [#138753])
-- Don't allow setting backup retention to 0 days or copies ([@emontnemery] - [#138771])
-- Fix TV input source option for Sonos Arc Ultra ([@PeteRager] - [#138778])
-- Add assistant filter to expose entities list command ([@synesthesiam] - [#138817])
-- Fix playback for encrypted Reolink files ([@starkillerOG] - [#138852])
-- Correct backup date when reading a backup created by supervisor ([@emontnemery] - [#138860])
-- Bump pyfritzhome to 0.6.15 ([@mib1185] - [#138879])
-- Validate hassio backup settings ([@emontnemery] - [#138880])
-- Catch zeep fault as well on GetSystemDateAndTime call. ([@DmitryKuzmenko] - [#138916])
-- Fix Reolink callback id collision ([@starkillerOG] - [#138918])
-- Fix handling of min/max temperature presets in AVM Fritz!SmartHome ([@mib1185] - [#138954])
-- Bump pyprosegur to 0.0.13 ([@dgomes] - [#138960])
-- Bump reolink-aio to 0.12.0 ([@starkillerOG] - [#138985])
-- Bump deebot-client to 12.2.0 ([@edenhaus] - [#138986])
-- Omit unknown hue effects ([@joostlek] - [#138992])
-- Update frontend to 20250221.0 ([@bramkragten] - [#139006])
+- 调整 Tuya 水浸探测器以支持将 1 作为报警状态（[@petacz] - [#135933]）
+- 修复 set_preset_mode_with_end_datetime 中的错误（frost_guard 拼写错误）（[@pectum83] - [#138402]）
+- 将 pyhive-integration 升级至 1.0.2（[@KJonline] - [#138569]）
+- 将 tesla-fleet-api 升级至 v0.9.10（[@Bre77] - [#138575]）
+- 将 pysmarty2 升级至 0.10.2（[@lucab-91] - [#138625]）
+- 将"returned"状态重命名为"alert"（[@shaiu] - [#138676]）
+- 为 vesync 升级 pyvesync（[@cdnninja] - [#138681]）
+- Opower：修复不可用的"开始日期"和"结束日期"传感器（[@SaswatPadhi] - [#138694]）
+- 在删除或下载云备份时更正备份文件名（[@emontnemery] - [#138704]）
+- 从存储加载时更正无效的自动备份设置（[@emontnemery] - [#138716]）
+- 将 airgradient 升级至 0.9.2（[@joostlek] - [#138725]）
+- 在测试之间清理被模拟集成的翻译（[@emontnemery] - [#138732]）
+- 将 pyrympro 从 0.0.8 升级至 0.0.9（[@nivstein] - [#138753]）
+- 不允许将备份保留设置为 0 天或 0 份（[@emontnemery] - [#138771]）
+- 修复 Sonos Arc Ultra 的电视输入源选项（[@PeteRager] - [#138778]）
+- 为公开实体列表命令添加助手过滤器（[@synesthesiam] - [#138817]）
+- 修复加密 Reolink 文件的播放（[@starkillerOG] - [#138852]）
+- 在读取由 Supervisor 创建的备份时更正备份日期（[@emontnemery] - [#138860]）
+- 将 pyfritzhome 升级至 0.6.15（[@mib1185] - [#138879]）
+- 验证 hassio 备份设置（[@emontnemery] - [#138880]）
+- 在 GetSystemDateAndTime 调用时也捕获 zeep 故障。（[@DmitryKuzmenko] - [#138916]）
+- 修复 Reolink 回调 ID 冲突（[@starkillerOG] - [#138918]）
+- 修复 AVM Fritz!SmartHome 中最小/最大温度预设的处理（[@mib1185] - [#138954]）
+- 将 pyprosegur 升级至 0.0.13（[@dgomes] - [#138960]）
+- 将 reolink-aio 升级至 0.12.0（[@starkillerOG] - [#138985]）
+- 将 deebot-client 升级至 12.2.0（[@edenhaus] - [#138986]）
+- 省略未知的 Hue 效果（[@joostlek] - [#138992]）
+- 将前端更新至 20250221.0（[@bramkragten] - [#139006]）
 
 [#135933]: https://github.com/home-assistant/core/pull/135933
 [#137448]: https://github.com/home-assistant/core/pull/137448
@@ -824,38 +702,26 @@ release every Friday.
 [@starkillerOG]: https://github.com/starkillerOG
 [@synesthesiam]: https://github.com/synesthesiam
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
+Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+## 向后不兼容的变更
 
-## Backward-incompatible changes
+我们尽力避免对现有功能进行可能会意外影响你的 Home Assistant 安装的更改。遗憾的是，有时这不可避免。
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
-
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保将这些变更记录在案，以便让你尽可能轻松地完成过渡。本版本包含以下向后不兼容的变更：
 
 {% details "Ecovacs" %}
 
-The attributes on the vacuum entity for the lifespan of the main brush, side
-brush, and filter have been deprecated and are now removed. These attributes
-are superseded by dedicated sensor entities.
+吸尘器实体上用于表示主刷、边刷和滤网寿命的属性已被弃用，现已被移除。这些属性已被专用的传感器实体所取代。
 
-([@gjohansson-ST] - [#134492]) ([documentation](/integrations/ecovacs))
+([@gjohansson-ST] - [#134492]) ([文档](/integrations/ecovacs))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#134492]: https://github.com/home-assistant/core/pull/134492
@@ -864,10 +730,9 @@ are superseded by dedicated sensor entities.
 
 {% details "Home Connect" %}
 
-Some appliances might lose their power entity as the API does not report the
-power setting.
+由于 API 不再报告功率设置，某些设备可能会失去其功率实体。
 
-([@Diegorro98] - [#135930]) ([documentation](/integrations/home_connect))
+([@Diegorro98] - [#135930]) ([文档](/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#135930]: https://github.com/home-assistant/core/pull/135930
@@ -876,15 +741,14 @@ power setting.
 
 {% details "IMGW-PIB" %}
 
-Some hydrology data is no longer available to Home Assistant users via IMGW-PIB
-API and for this reason, the following entities are removed:
+部分水文数据已无法通过 IMGW-PIB API 提供给 Home Assistant 用户，因此以下实体已被移除：
 
-- `flood alarm` binary sensor
-- `flood alarm level` sensor
-- `flood warning` binary sensor
-- `flood warning level` sensor
+- `flood alarm` 二进制传感器
+- `flood alarm level` 传感器
+- `flood warning` 二进制传感器
+- `flood warning level` 传感器
 
-([@bieniu] - [#134668]) ([documentation](/integrations/imgw_pib))
+([@bieniu] - [#134668]) ([文档](/integrations/imgw_pib))
 
 [@bieniu]: https://github.com/bieniu
 [#134668]: https://github.com/home-assistant/core/pull/134668
@@ -893,18 +757,14 @@ API and for this reason, the following entities are removed:
 
 {% details "KNX" %}
 
-The "State Updater" option in the integration settings now works as intended.
-Previously, the option wasn’t applied correctly.
+集成设置中的"State Updater"选项现在可以按预期工作了。此前，该选项未被正确应用。
 
-- When disabled: KNX will only read a `state_address` once when the connection
-  is established.
-- When enabled: KNX will also read any `state_address` if no value has been
-  received for one hour.
+- 禁用时：KNX 只会在连接建立时读取一次 `state_address`。
+- 启用时：如果 `state_address` 超过一小时未收到值，KNX 也会对其进行读取。
 
-Please review your integration settings to ensure this option is configured
-according to your preferences.
+请检查你的集成设置，确保该选项已按照你的偏好进行配置。
 
-([@farmio] - [#135611]) ([documentation](/integrations/knx))
+([@farmio] - [#135611]) ([文档](/integrations/knx))
 
 [@farmio]: https://github.com/farmio
 [#135611]: https://github.com/home-assistant/core/pull/135611
@@ -913,10 +773,9 @@ according to your preferences.
 
 {% details "Litter-Robot" %}
 
-Remove extra_state_attributes from Litter-Robot vacuum entities.
-These were previously migrated to sensors.
+从 Litter-Robot 吸尘器实体中移除 extra_state_attributes。这些属性此前已被迁移到传感器中。
 
-([@natekspencer] - [#136196]) ([documentation](/integrations/litterrobot))
+([@natekspencer] - [#136196]) ([文档](/integrations/litterrobot))
 
 [@natekspencer]: https://github.com/natekspencer
 [#136196]: https://github.com/home-assistant/core/pull/136196
@@ -925,20 +784,16 @@ These were previously migrated to sensors.
 
 {% details "MQTT" %}
 
-To change the MQTT broker settings, you need to start a reconfiguration.
-When `CONFIGURE` is selected, MQTT shows a "MQTT settings" page with subscribe
-and publish tools. The `Re-configure MQTT` button will be replaced with
-an `MQTT options` page.
+要更改 MQTT broker 设置，你需要启动一次重新配置。当选择 `CONFIGURE` 时，MQTT 会显示一个"MQTT 设置"页面，其中包含订阅和发布工具。`Re-configure MQTT` 按钮将被一个 `MQTT options` 页面所取代。
 
-The reconfiguration option will only be available from the MQTT integration
-entry context menu.
+重新配置选项将仅在 MQTT 集成条目的上下文菜单中可用。
 
-([@jbouwh] - [#133342]) ([documentation](/integrations/mqtt))
+([@jbouwh] - [#133342]) ([文档](/integrations/mqtt))
 
 
-The MQTT publish action no longer supports the `topic_template` and `payload_template` attributes. Instead, only `topic` and `payload` should be used. In automation and scripts, users can use templates by default. Users were instructed to update their automations and scripts with a repair flow when the use of the deprecated action options was detected.
+MQTT 发布动作不再支持 `topic_template` 和 `payload_template` 属性。取而代之，只应使用 `topic` 和 `payload`。在自动化和脚本中，用户默认可以使用模板。当检测到使用了已弃用的动作选项时，用户会通过修复流程收到更新其自动化和脚本的指引。
 
-([@jbouwh] - [#134056]) ([documentation](/integrations/mqtt))
+([@jbouwh] - [#134056]) ([文档](/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#133342]: https://github.com/home-assistant/core/pull/133342
@@ -948,41 +803,34 @@ The MQTT publish action no longer supports the `topic_template` and `payload_tem
 
 {% details "Pentair ScreenLogic" %}
 
-Raw states derived from ScreenLogic enums are now lowercase instead of Title
-Case. This change impacts:
+从 ScreenLogic 枚举派生的原始状态现在为小写，而不是首字母大写（Title Case）。此变更影响：
 
-- pH/ORP dosing state sensor entities:
+- pH/ORP 投药状态传感器实体：
   - `Dosing` -> `dosing`
   - `Mixing` -> `mixing`
   - `Monitoring` -> `monitoring`
-- The `preset_mode` state attribute for ScreenLogic climate entities, where
-  raw states have also been underscored-spaced and had any punctuation removed.
+- ScreenLogic 气候实体的 `preset_mode` 状态属性，其中原始状态还将下划线替换为空格，并移除了所有标点符号。
   - `Solar` -> `solar`
   - `Solar Preferred` -> `solar_preferred`
   - `Heater` -> `heater`
   - `Don't Change` -> `dont_change`
 
-These changes support the addition of translation keys for text-based entity
-states. You should update any references to the above states/preset_modes to
-the new, lowercase versions.
+这些变更是为了支持为基于文本的实体状态添加翻译键。你应将所有对上述状态/preset_modes 的引用更新为新的小写版本。
 
-([@dieselrabbit] - [#133866]) ([documentation](/integrations/screenlogic))
+([@dieselrabbit] - [#133866]) ([文档](/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#133866]: https://github.com/home-assistant/core/pull/133866
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是一名自定义集成开发者，想了解适用于你的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得关注的变更：
 
 - [Energy by distance units](https://developers.home-assistant.io/blog/2025/01/31/energy-distance-units/)
 - [Relocate dhcp/ssdp/usb/zeroconf ServiceInfo models](https://developers.home-assistant.io/blog/2025/01/15/service-info)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2025.2](/changelogs/core-2025.2)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2025.2 完整更新日志](/changelogs/core-2025.2)

@@ -6,14 +6,14 @@
   {% if cnd %}{% assign has_related = true %}{% endif %}
 {% endfor %}
 {% if has_related %}
-## Related conditions
+## 相关条件
 
-Explore related conditions:
+探索相关条件：
 
 {% for condition_name in page.related_conditions %}
   {% assign cnd = all_conditions | where: "condition", condition_name | first %}
   {% if cnd %}
-- [{{ cnd.title }}]({{ cnd.url }}): {{ cnd.description }}
+- [{{ cnd.title }}]({{ cnd.url }})：{{ cnd.description }}
   {% endif %}
 {% endfor %}
 {% endif %}

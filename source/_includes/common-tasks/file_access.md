@@ -1,10 +1,10 @@
-## Configuring access to files
+## 配置文件访问权限
 
-{% term "Home Assistant Operating System" %} includes five app repositories by default: **Official apps**, **Home Assistant Community Apps**, **ESPHome**, **Music Assistant**, and **Local apps**. You can install all the apps mentioned here from the app store. To open the app store, go to {% my supervisor_store title="**Settings** > **Apps** > **Install app**" %}.
+{% term "Home Assistant Operating System" %} 默认包含五个附加组件存储库：**Official apps**、**Home Assistant Community Apps**、**ESPHome**、**Music Assistant** 和 **Local apps**。您可以从附加组件商店安装这里提到的所有附加组件。要打开附加组件商店，请前往 {% my supervisor_store title="**Settings** > **Apps** > **Install app**" %}。
 
-One of the first things to take care of after installing Home Assistant OS is to provide yourself access to files. There are several apps commonly used for this, and most users employ a mix of various apps. Default directories on the host are mapped to the apps so that they can be accessed by the services any particular app might provide. On the host system these directories exist on the `/data` partition at `/mnt/data/supervisor/`.
+安装 Home Assistant OS 后，首先要做的事情之一就是让自己能够访问文件。有几种附加组件常用于此目的，大多数用户会混合使用多种附加组件。主机上的默认目录会映射到这些附加组件，以便各个附加组件所提供的服务能够访问它们。在主机系统上，这些目录位于 `/data` 分区上的 `/mnt/data/supervisor/`。
 
-Depending on the app, you can access some or all of the following folders:
+根据附加组件的不同，您可以访问以下部分或全部文件夹：
 
 - `app_configs`
 - `backup`
@@ -14,108 +14,108 @@ Depending on the app, you can access some or all of the following folders:
 - `share`
 - `ssl`
 
-Some apps use the earlier names `addons` and `addon_configs` for `local_apps` and `app_configs`. The **Samba share** app shares these folders under both names.
+一些附加组件使用较早的名称 `addons` 和 `addon_configs` 来指代 `local_apps` 和 `app_configs`。**Samba share** 附加组件会以这两个名称共享这些文件夹。
 
 ---
 
-### Installing and using the Samba share app
+### 安装和使用 Samba share 附加组件
 
-The **Samba share** app allows you to share the directories on Home Assistant with other systems on your network. After installing the app, you can then also edit files using the editor of your preference from your client computer. You can install it from the **Official apps** repository.
+**Samba share** 附加组件允许您将 Home Assistant 上的目录共享给网络中的其他系统。安装该附加组件后，您还可以在客户端计算机上使用自己偏好的编辑器来编辑文件。您可以从 **Official apps** 存储库安装它。
 
-To install the app, follow these steps:
+要安装该附加组件，请按照以下步骤操作：
 
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Samba share**" addon="core_samba" %} and select **Install**.
-2. On the **Configuration** tab, define **Username** and **Password**, store them in a safe place, and save your changes.
-   - You can specify any username and password.
-   - They are not related to the login credentials you use to log in to Home Assistant or to log in to the computer from which you are accessing the files.
-   - The app won't start if username and password are not defined.
-3. For further configuration information, refer to the **Documentation** tab.
-4. To start the app, on the **Info** tab, select **Start**.
+1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **Samba share**" addon="core_samba" %} 并选择**安装**。
+2. 在**配置**标签页上，设置**用户名**和**密码**，将它们妥善保管，然后保存更改。
+   - 您可以指定任意用户名和密码。
+   - 它们与您登录 Home Assistant 或登录用于访问文件的计算机时所使用的登录凭据无关。
+   - 如果未设置用户名和密码，附加组件将无法启动。
+3. 有关更多配置信息，请参阅**文档**标签页。
+4. 要启动附加组件，请在**信息**标签页上选择**启动**。
 
-To access the Home Assistant directories from the other device, follow these steps:
+要从其他设备访问 Home Assistant 目录，请按照以下步骤操作：
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %} and take note of the **Hostname**.
-   - Alternatively, you can look up the hostname or IP address of your Home Assistant on your router.
-2. How you connect from another device to Home Assistant depends on your system. Use one of the following options:
-   - **On Windows**: Open **File Explorer** and in the address bar, enter the IP address or hostname with two backslashes as `\\your.ha.ip.address` or `\\hostname`.
+1. 前往 {% my network title="**Settings** > **System** > **Network**" %} 并记下**主机名**。
+   - 或者，您也可以在路由器上查找 Home Assistant 的主机名或 IP 地址。
+2. 从其他设备连接到 Home Assistant 的方式取决于您的系统。请使用以下选项之一：
+   - **在 Windows 上**：打开**文件资源管理器**，在地址栏中输入带两个反斜杠的 IP 地址或主机名，如 `\\your.ha.ip.address` 或 `\\hostname`。
 
      <p class='img'>
          <img src='/images/hassio/screenshots/file_explorer.png' alt='Screenshot of File Explorer displaying the navigation to a file share using an IP address'>
-         Screenshot of File Explorer displaying the navigation to a file share using an IP address
+         文件资源管理器截图，显示使用 IP 地址导航到文件共享的过程
      </p>
 
-   - **On macOS**: Open **Finder** and select **Go** > **Connect to Server...** and enter the IP address or hostname as `smb://your.ha.ip.address` or `smb://hostname`.
-   - **On Ubuntu**: Open **Files** and in the address bar, enter the IP address or hostname as `smb://your.ha.ip.address` or `smb://hostname`.
+   - **在 macOS 上**：打开 **Finder**，选择**前往** > **连接服务器...**，然后以 `smb://your.ha.ip.address` 或 `smb://hostname` 的格式输入 IP 地址或主机名。
+   - **在 Ubuntu 上**：打开 **Files**，在地址栏中以 `smb://your.ha.ip.address` 或 `smb://hostname` 的格式输入 IP 地址或主机名。
 
-3. Enter the credentials you entered in the **Samba share** app configuration.
-   - You also have the option of having the credentials stored so that you do not need to enter them again.
-4. Done! You now have access to the directories which you can then mount as a drive or pin to Quick Access.
+3. 输入您在 **Samba share** 附加组件配置中填写的凭据。
+   - 您也可以选择让系统保存凭据，这样就无需再次输入。
+4. 完成！现在您已经可以访问这些目录了，之后可以将它们挂载为驱动器或固定到快速访问。
 
 ---
 
-### Installing and using the Studio Code Server app
+### 安装和使用 Studio Code Server 附加组件
 
-The **Studio Code Server** app provides access through a feature-packed web-based version of the Visual Studio Code editor. It currently only supports AMD64 and aarch64/ARM64 machines. The app also provides access to the Home Assistant Command Line Interface (CLI) using its built-in terminal, which allows for checking logs, stopping, and starting Home Assistant and apps, creating/restoring backups, and more. (See [Home Assistant via Command Line](/common-tasks/os/#home-assistant-via-the-command-line) for further info).
+**Studio Code Server** 附加组件通过功能丰富的基于 Web 的 Visual Studio Code 编辑器版本提供访问。它目前仅支持 AMD64 和 aarch64/ARM64 机器。该附加组件还通过其内置终端提供对 Home Assistant 命令行界面（CLI）的访问，可用于查看日志、停止和启动 Home Assistant 及附加组件、创建/恢复备份等。（详情请参阅[通过命令行使用 Home Assistant](/common-tasks/os/#home-assistant-via-the-command-line)）。
 
 <p class='img'>
 <img src='/images/docs/configuration/config-yaml_via-vscode.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the Studio Code Server app on a Home Assistant Operating System installation.'>
-Example of a configuration.yaml file, accessed using the Studio Code Server app on a Home Assistant Operating System installation.
+在 Home Assistant Operating System 安装上使用 Studio Code Server 附加组件访问 configuration.yaml 文件的示例。
 </p>
 
-To install and use the **Studio Code Server** app, follow these steps:
+要安装和使用 **Studio Code Server** 附加组件，请按照以下步骤操作：
 
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Studio Code Server**" addon="a0d7b954_vscode" %} and select **Install**.
-2. Optional: On the **Info** tab, turn on **Show in sidebar**.
-   - For what this option does, refer to [App options](/common-tasks/os/apps/#app-options).
-3. On the **Info** tab, select **Start**.
-4. For information on configuration settings, open the **Documentation** tab.
-5. To start browsing, on the **Info** tab, select **Open Web UI**.
+1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **Studio Code Server**" addon="a0d7b954_vscode" %} 并选择**安装**。
+2. 可选：在**信息**标签页上，开启**在侧边栏中显示**。
+   - 有关此选项的作用，请参阅[附加组件选项](/common-tasks/os/apps/#app-options)。
+3. 在**信息**标签页上，选择**启动**。
+4. 有关配置设置的信息，请打开**文档**标签页。
+5. 要开始浏览，请在**信息**标签页上选择**打开 Web UI**。
 
 ---
 
-### Installing and using the File editor app
+### 安装和使用 File editor 附加组件
 
-The **File editor** app is a web-based file system browser and text editor. It is a more basic and lightweight alternative to the **Studio Code Server** app. YAML files are automatically checked for syntax errors while editing.
+**File editor** 附加组件是一个基于 Web 的文件系统浏览器和文本编辑器。它是 **Studio Code Server** 附加组件的更基础、更轻量的替代方案。编辑时会自动检查 YAML 文件的语法错误。
 
 <p class='img'>
 <img src='/images/docs/configuration/config-yaml_via-file-editor.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.'>
-Example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.
+在 Home Assistant Operating System 安装上使用 File editor 附加组件访问 configuration.yaml 文件的示例。
 </p>
 
-To install and use the **File editor** app, follow these steps:
+要安装和使用 **File editor** 附加组件，请按照以下步骤操作：
 
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **File editor**" addon="core_configurator" %} and select **Install**.
-   - By default, the app gives you access to the files in your `/config` directory.
-2. If you want to access directories outside the `/config` directory, turn off the **Enforce Basepath** option:
-   - Open the **Configuration** tab.
-   - Turn off **Enforce Basepath**, and then select **Save**.
-   - The **Enforce Basepath** option protects you from accidentally changing files outside the `/config` directory.
-3. For information on other configuration settings, open the **Documentation** tab.
-4. To start the app, on the **Info** tab, select **Start**.
-5. To start browsing, on the **Info** tab, select **Open Web UI**.
+1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **File editor**" addon="core_configurator" %} 并选择**安装**。
+   - 默认情况下，该附加组件允许您访问 `/config` 目录中的文件。
+2. 如果您想访问 `/config` 目录以外的目录，请关闭**强制基本路径**选项：
+   - 打开**配置**标签页。
+   - 关闭**强制基本路径**，然后选择**保存**。
+   - **强制基本路径**选项可防止您意外修改 `/config` 目录以外的文件。
+3. 有关其他配置设置的信息，请打开**文档**标签页。
+4. 要启动附加组件，请在**信息**标签页上选择**启动**。
+5. 要开始浏览，请在**信息**标签页上选择**打开 Web UI**。
 
 ---
 
-### Installing and using the SSH app
+### 安装和使用 SSH 附加组件
 
-If you want to use the Home Assistant command line or an SSH client, you can do this through the **Terminal & SSH** app.
+如果您想使用 Home Assistant 命令行或 SSH 客户端，可以通过 **Terminal & SSH** 附加组件来实现。
 
-The **Terminal & SSH** app provides the following functionalities:
+**Terminal & SSH** 附加组件提供以下功能：
 
-- It provides a web terminal that you can access from the Home Assistant user interface.
-- It allows you to use the Home Assistant Command Line Interface (CLI) which provides custom commands for checking logs, stopping and starting Home Assistant and apps, creating/restoring backups, and more.
-  - For a list of command line commands, refer to [Home Assistant via Command Line](/common-tasks/os/#home-assistant-via-the-command-line).
-- It allows connecting to your system using an SSH client.
-- It also includes common tools like nano and vi editors.
-- The Terminal & SSH app does **not provide** access to the underlying host file system.
+- 它提供一个 Web 终端，您可以从 Home Assistant 用户界面访问该终端。
+- 它允许您使用 Home Assistant 命令行界面（CLI），该界面提供了用于查看日志、停止和启动 Home Assistant 及附加组件、创建/恢复备份等操作的自定义命令。
+  - 有关命令行命令的列表，请参阅[通过命令行使用 Home Assistant](/common-tasks/os/#home-assistant-via-the-command-line)。
+- 它允许使用 SSH 客户端连接到您的系统。
+- 它还包含 nano 和 vi 编辑器等常用工具。
+- Terminal & SSH 附加组件**不提供**对底层主机文件系统的访问。
 
-To get started with the **Terminal & SSH** app, follow these steps:
+要开始使用 **Terminal & SSH** 附加组件，请按照以下步骤操作：
 
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **Terminal & SSH**" addon="core_ssh" %} and select **Install**.
-2. To use the web terminal, on the **Info** tab, select **Start**, and then select **Open Web UI**.
-   - You can now start typing your [commands](/common-tasks/os/#home-assistant-via-the-command-line).
-3. If you want to connect with an SSH client, you need to enter credentials and a port:
-   1. Open the **Configuration** tab.
-   2. Under **Authorized Keys**, add your public key, or enter a **Password**. Then, select **Save**.
-   3. Under **Network**, select **Show disabled ports**. For **SSH Port**, enter a port, for example `22`. Then, select **Save**.
-   4. On the **Info** tab, select **Restart**.
+1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **Terminal & SSH**" addon="core_ssh" %} 并选择**安装**。
+2. 要使用 Web 终端，请在**信息**标签页上选择**启动**，然后选择**打开 Web UI**。
+   - 现在，您可以开始输入您的[命令](/common-tasks/os/#home-assistant-via-the-command-line)。
+3. 如果您想使用 SSH 客户端进行连接，则需要输入凭据和端口：
+   1. 打开**配置**标签页。
+   2. 在**授权密钥**下添加您的公钥，或输入**密码**。然后选择**保存**。
+   3. 在**网络**下，选择**显示禁用的端口**。在 **SSH 端口**中输入一个端口，例如 `22`。然后选择**保存**。
+   4. 在**信息**标签页上，选择**重启**。

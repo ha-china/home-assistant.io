@@ -9,77 +9,76 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-06-switchbot/art.jpg
 ---
-
 <img src='/images/blog/2025-06-switchbot/art.jpg' style='border: 0;box-shadow: none;' alt="SwitchBot Joins Works with Home Assistant">
 
-Please welcome the latest addition to the [Works with Home Assistant](https://works-with.home-assistant.io/) program, [SwitchBot!](https://www.switch-bot.com/) This year has seen a lot of 'firsts' within the program, and this launch certainly keeps up this trend. Read on to see the first *Air Purifiers* and *Vacuums / Cleaning Robots*! What's more, SwitchBot is bringing this first set of devices into the program with multiple connectivity options. Pick from their [Bluetooth integration](/integrations/switchbot/), Matter via a hub, or standalone Matter devices as well. All this gives you even more choice in how you set up your smart home, while providing the best experience with Home Assistant.<!--more-->
+欢迎 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划的最新成员——[SwitchBot！](https://www.switch-bot.com/) 今年该计划见证了许多"首次"，而这次发布无疑延续了这一趋势。请继续阅读，了解首批 *空气净化器* 和 *吸尘器/清洁机器人*！此外，SwitchBot 还以多种连接方式将这批首批设备带入该计划。您可以选择他们的 [蓝牙集成](/integrations/switchbot/)、通过集线器使用 Matter，或使用独立的 Matter 设备。这一切为您搭建智能家居提供了更多选择，同时带来最佳的 Home Assistant 体验。<!--more-->
 
-## Making the Switch...Bot
+## 迎来 Switch...Bot
 
-SwitchBot quickly gained traction in the smart home industry with their original finger bots, which sit over non-smart switches and physically press them down on your behalf. Since then, they've expanded to include many other smart home devices like curtain robots, hubs, air purifiers, and cleaning robots. We were excited to see these new products in person at CES earlier this year and meet up with their team.
+SwitchBot 凭借其原创的手指机器人迅速在智能家居行业崭露头角，这种机器人可以套在非智能开关上，代替您物理按压开关。此后，他们扩展到许多其他智能家居设备，如窗帘机器人、集线器、空气净化器和清洁机器人。今年早些时候，我们很高兴在 CES 上亲眼见到这些新产品，并与他们的团队会面。
 
-SwitchBot even got involved with [Community Day](/blog/2025/06/24/community-day-2025-wrap-up/), hosting a meet-up in Shenzhen, China. We love that the 'Works with' partners show that they're passionate about engaging with our community, taking the partnership much further than just a label on a box.
+SwitchBot 甚至参与了 [Community Day](/blog/2025/06/24/community-day-2025-wrap-up/)，在中国深圳举办了一场聚会。我们很高兴看到"Works with"合作伙伴展现出与我们社区互动的热情，将合作关系远远超越了包装盒上的一个标签。
 
 <div class="alert">
-    <p>"At SwitchBot, we're committed to empowering users with seamless and intelligent home automation. By collaborating with Home Assistant's passionate, tech-savvy community, we're able to push boundaries and deliver more integrated, intuitive experiences. Together, we aim to expand what's possible, offering users greater flexibility to connect, control, optimize their homes, and to make it simple."</p>
-<em style="text-align: right; display: block;">- Richard Mou - Co-Founder, SwitchBot</em>
+    <p>"在 SwitchBot，我们致力于通过无缝、智能的家居自动化为用户赋能。通过与 Home Assistant 充满热情、精通技术的社区合作，我们能够突破界限，提供更集成、更直观的体验。我们希望携手拓展更多可能性，为用户提供更大的灵活性来连接、控制和优化他们的家，并让这一切变得简单。"</p>
+<em style="text-align: right; display: block;">- Richard Mou - SwitchBot 联合创始人</em>
 </div>
 
-## Devices
+## 设备
 
-In case you didn't know, Works with Home Assistant differs from other certification programs as products are rigorously tested in-house to ensure they work seamlessly out of the box with Home Assistant. Any company joining also commits to providing long-term support and firmware updates while being a positive force in the Home Assistant community. Works with Home Assistant is operated by the [Open Home Foundation](https://www.openhomefoundation.org/), and the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) subscribers funds this work.
+如果您还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，确保它们开箱即能与 Home Assistant 无缝协作。加入的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
 
-The SwitchBot team have put special focus on integrating specifically for Home Assistant and have been working hard on their [Bluetooth integration](/integrations/switchbot/). Though the community played a central role in the development of the integration, and SwitchBot is very thankful for this work, they took a more active role in its development.
+SwitchBot 团队特别专注于专门为 Home Assistant 进行集成，并一直在努力开发他们的 [蓝牙集成](/integrations/switchbot/)。尽管社区在该集成的开发中发挥了核心作用，SwitchBot 也非常感谢这些工作，但他们在其开发中扮演了更积极的角色。
 
-One of the terms of the 'Works with' program is that Bluetooth devices must connect over an integration that is kept up to a certain code quality (we call this our ['Gold tier'](/docs/quality_scale/) on our quality scale). It also must be maintained by the manufacturers themselves, rather than overly relying on community members to do the hard work. This puts the responsibility on the shoulders of the manufacturers to make sure they're responding to bugs and keeping the integration up long term. If you’re interested in SwitchBot’s Bluetooth products but your Home Assistant system doesn’t have built-in Bluetooth, the easiest way to connect them is by using a [Bluetooth Proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies).
+"Works with"计划的一项条款是，蓝牙设备必须通过一个保持一定代码质量的集成进行连接（我们在质量等级中称之为 ["Gold tier"](/docs/quality_scale/)）。它还必须由制造商自己维护，而不是过度依赖社区成员来完成繁重的工作。这将确保响应错误并长期维护集成的责任放在了制造商的肩上。如果您对 SwitchBot 的蓝牙产品感兴趣，但您的 Home Assistant 系统没有内置蓝牙，最简单的连接方式是使用 [蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 
-If you prefer Matter, SwitchBot also has devices that are certified for use with one of their Matter hubs: either the [SwitchBot Hub 2](https://www.switch-bot.com/products/switchbot-hub-2) or the [Hub 3](https://www.switch-bot.com/products/switchbot-hub-3). There are also some that can work via Matter-over-WiFi as standalone devices. We are currently testing even more of SwitchBot’s Matter devices for the program.
+如果您更喜欢 Matter，SwitchBot 也有设备通过其 Matter 集线器之一获得认证：[SwitchBot Hub 2](https://www.switch-bot.com/products/switchbot-hub-2) 或 [Hub 3](https://www.switch-bot.com/products/switchbot-hub-3)。还有一些设备可以作为独立设备通过 Matter-over-WiFi 工作。我们目前正在为该计划测试更多 SwitchBot 的 Matter 设备。
 
-**Bluetooth**
+**蓝牙**
 - [SwitchBot Lock Ultra](https://www.switch-bot.com/products/switchbot-lock-ultra)
 - [SwitchBot Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
 - [SwitchBot Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
-- [SwitchBot Leak Detector](https://www.switch-bot.com/products/switchbot-water-leak-detector) - also works using Matter via a hub
-- [SwitchBot Meter](https://www.switch-bot.com/products/switchbot-meter)  - also works using Matter via a hub 
-- [SwitchBot Meter Pro](https://www.switch-bot.com/products/switchbot-meter-pro) - also works using Matter via a hub
-- [SwitchBot Meter Pro CO2](https://www.switch-bot.com/products/switchbot-meter-pro-co2-monitor) - also works using Matter via a hub
-- [SwitchBot Indoor/Outdoor Thermo-Hygrometer](https://www.switch-bot.com/products/switchbot-indoor-outdoor-thermo-hygrometer) - also works using Matter via a hub
-- [SwitchBot Curtain 3](https://www.switch-bot.com/products/switchbot-curtain-3) - also works using Matter via a hub
-- [SwitchBot Contact Sensor](https://www.switch-bot.com/products/contact-sensor) - also works using Matter via a hub
-- [SwitchBot Roller Shade](https://www.switch-bot.com/products/switchbot-roller-shade) - also works using Matter via a hub
-- [SwitchBot Lock Pro](https://www.switch-bot.com/products/switchbot-lock-pro) - also works using Matter via a hub
+- [SwitchBot Leak Detector](https://www.switch-bot.com/products/switchbot-water-leak-detector) - 也可通过集线器使用 Matter
+- [SwitchBot Meter](https://www.switch-bot.com/products/switchbot-meter)  - 也可通过集线器使用 Matter 
+- [SwitchBot Meter Pro](https://www.switch-bot.com/products/switchbot-meter-pro) - 也可通过集线器使用 Matter
+- [SwitchBot Meter Pro CO2](https://www.switch-bot.com/products/switchbot-meter-pro-co2-monitor) - 也可通过集线器使用 Matter
+- [SwitchBot Indoor/Outdoor Thermo-Hygrometer](https://www.switch-bot.com/products/switchbot-indoor-outdoor-thermo-hygrometer) - 也可通过集线器使用 Matter
+- [SwitchBot Curtain 3](https://www.switch-bot.com/products/switchbot-curtain-3) - 也可通过集线器使用 Matter
+- [SwitchBot Contact Sensor](https://www.switch-bot.com/products/contact-sensor) - 也可通过集线器使用 Matter
+- [SwitchBot Roller Shade](https://www.switch-bot.com/products/switchbot-roller-shade) - 也可通过集线器使用 Matter
+- [SwitchBot Lock Pro](https://www.switch-bot.com/products/switchbot-lock-pro) - 也可通过集线器使用 Matter
 
-**Matter-Over-WiFi (standalone, without requiring a hub)**
+**Matter-Over-WiFi（独立运行，无需集线器）**
 - [SwitchBot Air Purifier](https://www.switch-bot.com/products/switchbot-air-purifier)
 - [SwitchBot Air Purifier Table](https://www.switch-bot.com/products/switchbot-air-purifier-table)
 - [SwitchBot Multitasking Robot K20 + Pro](https://www.switch-bot.com/products/switchbot-multitasking-household-robot-k20-pro)
 
-***Note:*** *Home Assistant Container does not support Matter, and requires Home Assistant OS.*
+***注意：*** *Home Assistant Container 不支持 Matter，需要 Home Assistant OS。*
 
-## A smart home is a clean home
+## 智能家居就是洁净的家
 
-<p class='img'><img src='/images/blog/2025-06-switchbot/vacuum.jpg' style='border: 0;box-shadow: none;' alt="SwitchBot's cleaning robot with an air purifier">Eat your heart out Wall-E</p>
+<p class='img'><img src='/images/blog/2025-06-switchbot/vacuum.jpg' style='border: 0;box-shadow: none;' alt="SwitchBot's cleaning robot with an air purifier">让 Wall-E 自愧不如吧</p>
 
-SwitchBot's K20 is the first cleaning robot in the Works with Home Assistant program as well as the world's first multi-tasking household robot. This wacky robot can be paired with lots of other items in the range, including the certified air purifiers, to make some really cool Home Assistant use cases. Just imagine, you're making some delicious dinner, but oh no, you've left a pan alone for too long and it starts to smell and burn. You could summon the K20 with an air purifier on top using the Home Assistant Voice Preview Edition. A few moments later, it's found its way to you and gets started on clearing the air in your kitchen. Plus, as these can both work via Matter, there's no need for cloud involvement. Some of the items also come with a table top so this device has some great applications for anyone with limited mobility.
+SwitchBot 的 K20 是 Works with Home Assistant 计划中的首款清洁机器人，也是世界上首款多任务家用机器人。这款奇特的机器人可以与该系列中的许多其他产品配对，包括经过认证的空气净化器，打造一些非常酷的 Home Assistant 用例。想象一下，您正在做一顿美味的晚餐，但糟糕，您把锅放得太久，开始冒烟烧焦了。您可以使用 Home Assistant Voice Preview Edition 召唤顶部载着空气净化器的 K20。片刻之后，它就找到了您，并开始净化您厨房的空气。此外，由于两者都可以通过 Matter 工作，因此无需云端参与。其中一些产品还配有桌面，因此该设备对于行动不便的人士也有很好的应用。
 
-## Bot to the future
+## 通向未来的机器人
 
-These devices are the first certified items, but SwitchBot is working to get many more tested and fully feature-rich with Home Assistant. We're excited to keep expanding this list over time, but if you can't wait (and this work is only possible with the support of our [Home Assistant Link](/cloud/) subscribers), you can see the list of the other devices they are working on [here](https://www.switch-bot.com/pages/home-assistant).
+这些设备是首批获得认证的产品，但 SwitchBot 正在努力让更多产品通过测试，并在 Home Assistant 中实现完整的功能。我们期待随着时间的推移不断扩大这份清单，但如果您等不及（这项工作只有在 [Home Assistant Link](/cloud/) 订阅者的支持下才有可能），您可以[在这里](https://www.switch-bot.com/pages/home-assistant)查看他们正在开发的其他设备清单。
 
-## FAQs
+## 常见问题
 
-***Q: If I have a device that is not listed under 'Works with Home Assistant' does this mean it's not supported?***
+***问：如果我有一个未列在"Works with Home Assistant"下的设备，这是否意味着它不受支持？***
 
-A: No! It just means that it hasn't gone through a testing schedule with our team or doesn't fit the requirements of the program. It might work fine and be added to our testing later down the road. Though it might only have limited functions that are being worked on, or use a connectivity type we don't currently test for in the program.
+答：不！这只是意味着它尚未与我们的团队进行测试计划，或者不符合该计划的要求。它可能运行良好，并会在以后加入我们的测试。不过，它可能只有正在完善中的有限功能，或者使用我们目前在计划中不测试的连接类型。
 
-***Q: Ok, so what's the point of the Works with program?***
+***问：那么，Works with 计划的意义是什么？***
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have full functionality within Home Assistant, operate locally without the need for cloud, and will continue to do so long-term.
+答：它突出展示了我们已知与 Home Assistant 协作良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须在 Home Assistant 中具备完整功能，无需云端即可本地运行，并将长期保持这一状态。
 
-***Q: How were these devices tested?***
+***问：这些设备是如何测试的？***
 
-A:  The Bluetooth devices in this list were tested using a standard Home Assistant Green Hub, the SwitchBot Bluetooth Integration, a USB Bluetooth adapter, and an ESPHome Bluetooth Proxy. The Matter-over-WiFi devices were also tested with Home Assistant Green and our [certified Matter Integration](/integrations/matter/). If you have another hardware setup or integration, that is often not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+答： 此列表中的蓝牙设备使用标准的 Home Assistant Green 集线器、SwitchBot 蓝牙集成、一个 USB 蓝牙适配器和一个 ESPHome 蓝牙代理进行测试。Matter-over-WiFi 设备还使用 Home Assistant Green 和我们的 [认证 Matter 集成](/integrations/matter/) 进行了测试。如果您使用其他硬件配置或集成，通常也没有问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
 
-***Q: Will you be adding more SwitchBot devices to the program?***
+***问：你们会向该计划添加更多 SwitchBot 设备吗？***
 
-A: Absolutely! SwitchBot has a quickly growing set of product lines that we're working to certify together, subject to the integrations fully covering all the functions.
+答：当然会！SwitchBot 的产品线正在快速增长，我们正在努力共同认证，前提是集成能够完整覆盖所有功能。

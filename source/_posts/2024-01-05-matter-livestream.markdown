@@ -9,17 +9,16 @@ comments: true
 categories: Matter
 og_image: /images/blog/2024-01-matter/matter.png
 ---
+TL;DR：我们将于 1 月 10 日（星期三）举办一场 Matter 直播。请在评论区提出你关于 Matter 和 Home Assistant 的所有问题，我们会在直播中尽力解答！
 
-TL;DR: We'll have a Matter livestream on Wednesday, January 10. Post all your questions about Matter and Home Assistant in the comment section, and we'll try to answer them during the stream!
+2022 年底，Matter 首次公开发布。它承诺成为新的本地家庭自动化标准，统一各制造商的生态系统和智能设备。我们[加入了 CSA](/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/)——开发 Matter 的联盟——以便占据前排位置，并尽最大努力完善我们对 Matter 的实现。如今一年过去了，Matter 是否兑现了它的承诺？Matter 在 Home Assistant 中的现状又如何？
 
-In late 2022, Matter was first released to the public. It promised to be the new local home automation standard that would unify various manufacturers' ecosystems and smart devices. We [joined the CSA](/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/), the alliance developing Matter, to have a front-row seat and make our implementation of Matter the best we can. Now, one year later, did Matter live up to its promise, and what's the state of Matter within Home Assistant?
+我们提出这个问题，是因为最近媒体上关于 Matter 的文章变得有些负面。他们说，与 Zigbee 和 Z-Wave 等较老的标准相比，Matter 的表现还不尽如人意。但这种比较并不完全公平：Zigbee 和 Z-Wave 已经发展了许多年才达到今天的水平，而 Matter 发布才一年多。一个新标准总是需要一些时间来沉淀和成熟。
 
-We ask this question because lately, articles about Matter in the media have turned a bit sour. Compared to older standards like Zigbee and Z-Wave, they say, Matter is not yet in good shape. But this is not an entirely fair comparison: Zigbee and Z-Wave have had many years to develop into what they are now, while Matter was released just over a year ago. A new standard will always need some time to settle in and mature.
+我们对 Matter 的看法既更加乐观，也依然现实。我们认为 Matter 完全符合[我们的 Open Home 愿景](/blog/2021/12/23/the-open-home/)。未来，Matter 将为我们所有人提供快速、可靠、本地的智能家居设备控制。与此同时，我们也保持现实：Matter 的这一完美愿景尚未到来，我们期望的许多功能今天还无法实现。尽管如此，全球众多重要的公司和组织都已投身于 Matter，并且每个月都在不断改进它。我们相信 Matter 会一直存在下去。
 
-Our view on Matter is both more optimistic and still realistic. We think Matter completely fits [our Open Home vision](/blog/2021/12/23/the-open-home/). In the future, Matter will give us all fast, reliable, and local control of our smart home devices. At the same time, we're realistic; this perfect vision of Matter has yet to arrive, and not everything we hoped for is possible today. Still, significant companies and organizations around the globe have committed to Matter, and they are improving it every month. We believe Matter is here to stay.
+因此，与其讨论 Matter 目前还有哪些不足，我们更想解释 Matter *如今*能为你提供什么。我们想向你展示 Matter 未来的潜力，以及你今天迈出的 Matter 第一步如何为未来做好准备。我们还会介绍 Thread 是什么、它与 Matter 的关系——两者并不相同！——以及如何搭建你的 Thread 网络。还有更多精彩内容。
 
-So, instead of discussing what isn't currently working in Matter, we want to explain what Matter *can* offer you today. We want to show you the potential Matter has for the future and how your first steps with Matter today prepare you for that. Talk about what Thread is, how it relates to Matter - it is not the same! - and how to build your Thread network. And much more.
-
-On Wednesday, January 10, at 12:00 PST / 21:00 CET, we'll be hosting a State of Matter livestream to discuss this and address your questions and concerns about Matter and Home Assistant. We'll make sure it's an excellent watch for both beginners and more technically-oriented viewers - our Matter developers will be there to give you a technical deep-dive into Matter, too. Please save the date in your calendar and post all your questions and concerns in our comments section!
+1 月 10 日（星期三）太平洋时间 12:00 / 欧洲中部时间 21:00，我们将举办一场 State of Matter 直播，讨论这些话题，并解答你对 Matter 和 Home Assistant 的疑问与顾虑。无论你是新手还是偏技术向的观众，这场直播都会非常值得一看——我们的 Matter 开发者也会到场，为你带来关于 Matter 的技术深度解析。请把日期记在你的日历上，并在我们的评论区提出你的所有问题和顾虑！
 
 <lite-youtube videoid="rEugjMk-4II" videotitle="The State of Matter"></lite-youtube>

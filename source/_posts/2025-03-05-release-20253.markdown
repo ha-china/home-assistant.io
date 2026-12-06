@@ -12,221 +12,174 @@ categories:
   - Core
 og_image: /images/blog/2025-03/social.jpg
 ---
-
 <lite-youtube videoid="TrNpNsZyGFw" videotitle="Home Assistant 2025.3 Release Party"></lite-youtube>
 
-Home Assistant 2025.3! 🎉
+Home Assistant 2025.3！🎉
 
-But! Before I dive into the release, let me quickly catch you up on things you
-might have missed. There is a lot of cool stuff happening lately!
+不过！在深入介绍本版本之前，先快速带你了解一些你可能错过的消息。最近有很多很酷的东西！
 
-We had a live stream about Assist: [**Voice chapter 9**](https://www.youtube.com/watch?v=k6VvzDSI8RU)!
-Here we announced [**Speech-to-Phrase**](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses),
-a voice recognition technology that is blazing fast and super accurate, even
-on a Raspberry Pi! 🚀
+我们进行了一场关于 Assist 的直播：[**语音篇第 9 章**](https://www.youtube.com/watch?v=k6VvzDSI8RU)！
+在直播中我们发布了 [**Speech-to-Phrase**](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，
+这是一项语音识别技术，速度飞快且极其精准，即使在 Raspberry Pi 上也是如此！🚀
 
-I'm also super stoked [about the announcement](/blog/2025/02/27/apollo-joins-wwha/)
-that [**Apollo Automation**](https://apolloautomation.com/) has joined the
-[**Works with Home Assistant**](https://partner.home-assistant.io) program 🥰
+我还非常兴奋地看到[这个公告](/blog/2025/02/27/apollo-joins-wwha/)：
+[**Apollo Automation**](https://apolloautomation.com/) 加入了
+[**Works with Home Assistant**](https://partner.home-assistant.io) 计划 🥰
 
-And our friends at [**Music Assistant**](https://www.music-assistant.io/) have
-[**shipped their next big hit**](/blog/2025/03/05/music-assistants-next-big-hit/)!
-With awesome new features like Spotify Connect, Assist optimization,
-an equalizer, and podcast & audiobook support. 🎶
+还有我们在 [**Music Assistant**](https://www.music-assistant.io/) 的朋友们
+[**发布了他们的下一首热门作品**](/blog/2025/03/05/music-assistants-next-big-hit/)！
+带来了许多出色的新功能，比如 Spotify Connect、Assist 优化、均衡器，以及播客和有声读物支持。🎶
 
-Great stuff, right? But this release today is also packed with amazing things!
+很棒的内容，对吧？而今天的这个版本同样充满了精彩的东西！
 
-After a few releases [focusing on backups](/blog/2025/02/05/release-20252/),
-we are back with a release **packed** with new features and improvements,
-mostly **focusing on dashboards**! 🤩
+在几个[专注于备份](/blog/2025/02/05/release-20252/)的版本之后，
+我们带着一个**充满**新功能和改进的版本回归了，主要**专注于仪表盘**！🤩
 
-The new abilities, the tile card's fine-tuning, and the dashboard view's new
-headers are really cool; I can’t wait to see screenshots of your dashboards
-with these new features! 📸
+新功能、磁贴卡（tile card）的精细调整，以及仪表盘视图的新页眉都非常酷；我迫不及待想看到你们用这些新功能制作的仪表盘截图了！📸
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Dashboard view headers](#dashboard-view-headers)
-- [Tile cards](#tile-cards)
-  - [Making tile card interactions clearer](#making-tile-card-interactions-clearer)
-  - [Position tile card features](#position-tile-card-features)
-  - [New tile card features](#new-tile-card-features)
-    - [Switch toggle](#switch-toggle)
-    - [Counter actions](#counter-actions)
-  - [Tiny interaction improvements](#tiny-interaction-improvements)
-  - [Editor improvements](#editor-improvements)
-- [Assist chat now has streaming responses](#assist-chat-now-has-streaming-responses)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
+- [仪表盘视图页眉](#dashboard-view-headers)
+- [磁贴卡](#tile-cards)
+  - [让磁贴卡的交互更清晰](#making-tile-card-interactions-clearer)
+  - [定位磁贴卡功能](#position-tile-card-features)
+  - [新的磁贴卡功能](#new-tile-card-features)
+    - [开关切换](#switch-toggle)
+    - [计数器操作](#counter-actions)
+  - [细微的交互改进](#tiny-interaction-improvements)
+  - [编辑器改进](#editor-improvements)
+- [Assist 聊天现已支持流式响应](#assist-chat-now-has-streaming-responses)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
   - [SmartThings](#smartthings)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [Iterating on the legends of graphs](#iterating-on-the-legends-of-graphs)
-- [Grouping/clustering of trackables on the maps](#groupingclustering-of-trackables-on-the-maps)
-- [Patch releases](#patch-releases)
-  - [2025.3.1 - March 7](#202531---march-7)
-  - [2025.3.2 - March 11](#202532---march-11)
-  - [2025.3.3 - March 14](#202533---march-14)
-  - [2025.3.4 - March 21](#202534---march-21)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [其他显著变化](#other-noteworthy-changes)
+- [图表图例的持续改进](#iterating-on-the-legends-of-graphs)
+- [地图上可追踪对象的分组/聚合](#groupingclustering-of-trackables-on-the-maps)
+- [补丁版本](#patch-releases)
+  - [2025.3.1 - 3 月 7 日](#202531---march-7)
+  - [2025.3.2 - 3 月 11 日](#202532---march-11)
+  - [2025.3.3 - 3 月 14 日](#202533---march-14)
+  - [2025.3.4 - 3 月 21 日](#202534---march-21)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-## Dashboard view headers
+## 仪表盘视图页眉
 
-This release brings a whole new look with the ability to add headers to your
-dashboards. This allows you to add a title and welcoming text to your dashboards
-using Markdown and even templates. Additionally, this gives you a lot of space
-for badges next to the header.
+本版本带来了全新的外观，支持为仪表盘添加页眉。这让你可以使用 Markdown 甚至模板为仪表盘添加标题和欢迎文字。此外，这还在页眉旁边为你提供了大量放置徽章的空间。
 
-As always, we’ve baked in a lot of customization, with the ability to align the
-header in multiple different ways. It comes with a responsive layout by default,
-but you can also set it to always be left-aligned or center-aligned.
+一如既往，我们内置了大量自定义选项，支持以多种不同方式对齐页眉。默认采用响应式布局，但你也可以将其设置为始终左对齐或居中对齐。
 
 <img class="no-shadow" src="/images/blog/2025-03/dashboard-view-header.png" alt="Screenshot showing the new header feature in the dashboard view." />
 
-The badges can also be positioned below the text (default) or above the text. A
-great visual menu makes it easy to choose how you want to organize your header.
+徽章还可以放置在文字下方（默认）或上方。一个出色的可视化菜单让你轻松选择如何组织页眉。
 
-## Tile cards
+## 磁贴卡
 
-This release has made many improvements and fine touches to the tile card. It
-is one of the most versatile cards in Home Assistant,
-and we have made it even better!
+本版本对磁贴卡进行了许多改进和精细打磨。它是 Home Assistant 中最通用的卡片之一，而我们让它变得更好了！
 
-### Making tile card interactions clearer
+### 让磁贴卡的交互更清晰
 
-There is no doubt the tile card can do a lot, but ever since its creation,
-it has had a little flaw that you might have run into yourself…
+毫无疑问，磁贴卡能做很多事情，但自诞生以来，它一直有一个小缺陷，你可能自己也遇到过……
 
-How would you know if tapping the icon on the tile card would trigger
-an action or whether it would just display more information? We have addressed
-this with some subtle visual language in this release!
+你怎么知道点击磁贴卡上的图标会触发一个动作，还是仅仅显示更多信息？我们在本版本中通过一些细微的视觉语言解决了这个问题！
 
 <img class="no-shadow" src="/images/blog/2025-03/tile-card-clear-interactions.png" alt="Screenshot showing tile cards with and without direct actions on their icons. The ones that do have a direct action have a circular background, others don't." />
 
-When tapping the icon on the tile card directly performs an action,
-like for example, turning on a light, the icon will have a circular background
-around it. In all other cases, the little circle will not be displayed.
+当点击磁贴卡上的图标直接执行动作时，例如开灯，图标周围会有一个圆形背景。在所有其他情况下，这个小圆圈将不会显示。
 
-Now you know! 👍
+现在你知道了！👍
 
-### Position tile card features
+### 定位磁贴卡功能
 
-Since [we added support for resizing cards](/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard),
-we gained the ability to make very wide tile cards. These cards have a lot of
-empty space surrounding them, which can be helpful at times.
+自从[我们添加了调整卡片大小的支持](/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)以来，
+我们就可以制作非常宽的磁贴卡了。这些卡片周围有很多空白空间，有时会很有用。
 
-But what if you could do something useful with that space? Now you can!
-All features of a tile card can now be positioned inline in the tile card!
+但如果你能用这些空间做点有用的事情呢？现在可以了！磁贴卡的所有功能现在都可以内联定位在磁贴卡中！
 
 <img class="no-shadow" src="/images/blog/2025-03/tile-card-inline-features.png" alt="Screenshot showcasing the new inline tile card features (versus the existing bottom feature" />
 
-This brings a completely new look and feel, which we are sure you will love!
-From the settings, you can add a feature, like a brightness slider, and position
-it either below (bottom) or to the right side of the icon (inline).
+这带来了全新的外观和体验，我们相信你会喜欢！在设置中，你可以添加一个功能，比如亮度滑块，并将其定位在图标下方（底部）或右侧（内联）。
 
 {% note %}
-Only the first feature can be positioned inline; the rest will not be displayed.
+只有第一个功能可以内联定位；其余的将不会显示。
 {% endnote %}
 
-### New tile card features
+### 新的磁贴卡功能
 
-This release also ships with two new tile card features that can be
-added to your entities to provide new controls. [@jpbede] contributed these,
-so a big shout out to him!
+本版本还带来了两个新的磁贴卡功能，可以添加到你的实体上以提供新的控制方式。这些功能由 [@jpbede] 贡献，向他致以热烈的感谢！
 
 [@jpbede]: https://github.com/jpbede
 
-#### Switch toggle
+#### 开关切换
 
-The first addition is one that is just surprising we didn't have it before:
-A switch toggle! This allows you to toggle a switch entity directly from the
-tile card.
+第一个新增功能令人惊讶我们之前竟然没有：开关切换！这让你可以直接从磁贴卡切换开关实体。
 
 <img class="no-shadow" src="/images/blog/2025-03/tile-card-switch-toggle.png" alt="Screenshot showing the new tile card feature for switch entities." />
 
-#### Counter actions
+#### 计数器操作
 
-The second addition is a counter toggle. This allows you to add a button to
-increase, decrease, or reset a counter entity directly from the tile card.
+第二个新增功能是计数器切换。这让你可以添加按钮，直接从磁贴卡增加、减少或重置计数器实体。
 
 <img class=" no-shadow" src="/images/blog/2025-03/tile-card-counter-actions.png" alt="Screenshot showing the new tile card feature for counter helper entities."/>
 
-### Tiny interaction improvements
+### 细微的交互改进
 
-More tweaks to the tile card have been made to improve their interaction
-experience. For example, we now have nice little animations when you hover over
-the tile card, making it more apparent that it is interactive. Still, when you
-tap the tile card, it will show a little animation to indicate that the
-tap was registered.
+对磁贴卡还进行了更多调整，以改善其交互体验。例如，现在当你悬停在磁贴卡上时会有漂亮的小动画，更明显地表明它是可交互的。同时，当你点击磁贴卡时，它会显示一个小动画，表明点击已被识别。
 
 <center>
 <img class="no-shadow" src="/images/blog/2025-03/tile-card-interactions.gif" alt="Screenrecording showing the new tiny micro interactions added to the tile card and a small demo of using keyboard navigation" />
 </center>
 
-Another nice addition is that the tile card can now interact with your keyboard!
-Tab and shift + tab your way across the screen like the keyboard warrior you are.
+另一个不错的改进是磁贴卡现在可以与你的键盘交互！像键盘高手一样，用 Tab 和 shift + tab 在屏幕上畅行无阻吧。
 
-### Editor improvements
+### 编辑器改进
 
-Not just the tile card itself has been improved, but also the editor for
-the tile card has been improved. It is now clearer and easier to use.
+不仅磁贴卡本身得到了改进，磁贴卡的编辑器也得到了改进。它现在更清晰、更易于使用。
 
-The new control gives you a better overview of what the option will do for
-the tile card.
+新的控件让你能更好地了解该选项对磁贴卡的作用。
 
 <img class="no-shadow" src="/images/blog/2025-03/card-editor-improvements.png" alt="Screenshot showing the brand new visual card editor that make it more visually clear what options do." />
 
-## Assist chat now has streaming responses
+## Assist 聊天现已支持流式响应
 
-If you have hooked up an LLM, like ChatGPT, to your Assist as
-a conversation agent, it will now livestream the responses to you when
-you are text chatting with it!
+如果你已将 LLM（如 ChatGPT）连接到你的 Assist 作为对话代理，那么当你与它进行文字聊天时，它现在会实时流式传输响应！
 
-When experimenting with larger models, or on slower hardware, LLM’s can feel
-sluggish. They only respond once the entire reply is generated, which can take
-frustratingly long for lengthy responses (you’ll be waiting a while if you ask
-it to tell you an epic fairy tale).
+在试验较大的模型或较慢的硬件时，LLM 可能会让人感觉迟缓。它们只有在生成完整回复后才会响应，对于冗长的回复来说，这可能需要令人沮丧的漫长时间（如果你让它给你讲一个史诗般的童话故事，你得等上一会儿）。
 
-We've added support for LLMs to stream their response to the text chat, allowing you
-to start reading while the response is being generated. A bonus side effect is
-that commands are now also faster: they will be executed as soon as they come
-in, without waiting for the rest of the message to be complete.
+我们添加了对 LLM 向文字聊天流式传输响应的支持，让你可以在响应生成的同时开始阅读。一个额外的好处是命令现在也更快了：它们会在收到时立即执行，而无需等待消息的其余部分完成。
 
 <lite-youtube videoid="k6VvzDSI8RU" videoStartAt="3239" videotitle="Voice - Chapter 9"></lite-youtube>
 
-There was quite a lot more to tell around Assist and the new voice features;
-in case you missed it, you can read all about it in this blog post:
+关于 Assist 和新的语音功能还有很多可以说的；如果你错过了，可以在这篇博文中阅读全部内容：
 
-📰 [Speech-to-Phrase brings voice home - Voice chapter 9](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)
+📰 [Speech-to-Phrase 让语音回归家庭 - 语音篇第 9 章](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新 {% term integrations %} 的步伐以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[Azure Storage]**, added by [@zweckj]  
-  Use Azure Storage as a target location for your backups.
-- **[IOmeter]**, added by [@MaestroOnICe]  
-  Read out your [IOmeter device] data locally.
-- **[PG LAB Electronics]**, added by [@pglab-electronics]  
-  Control your [PG LAB Electronics devices] from Home Assistant.
-- **[SensorPush Cloud]**, added by [@sstallion]  
-  Integrate your [SensorPush devices] with Home Assistant, using their
-  cloud service.
-- **[SNOO]**, added by [@Lash-L]  
-  Get the state of your [SNOO Smart Sleeper Bassinet] into Home Assistant.
-- **[WebDAV]**, added by [@jpbede]  
-  Use any WebDAV compatible service as a target location for your backups.
+- **[Azure Storage]**，由 [@zweckj] 添加  
+  使用 Azure Storage 作为备份的目标位置。
+- **[IOmeter]**，由 [@MaestroOnICe] 添加  
+  在本地读取你的 [IOmeter 设备]数据。
+- **[PG LAB Electronics]**，由 [@pglab-electronics] 添加  
+  从 Home Assistant 控制你的 [PG LAB Electronics 设备]。
+- **[SensorPush Cloud]**，由 [@sstallion] 添加  
+  通过其云服务将你的 [SensorPush 设备]与 Home Assistant 集成。
+- **[SNOO]**，由 [@Lash-L] 添加  
+  将你的 [SNOO 智能睡眠婴儿床]的状态获取到 Home Assistant 中。
+- **[WebDAV]**，由 [@jpbede] 添加  
+  使用任何兼容 WebDAV 的服务作为备份的目标位置。
 
 [@jpbede]: https://github.com/jpbede
 [@Lash-L]: https://github.com/Lash-L
@@ -235,26 +188,24 @@ We welcome the following new integrations in this release:
 [@sstallion]: https://github.com/sstallion
 [@zweckj]: https://github.com/zweckj
 [Azure Storage]: /integrations/azure_storage
-[IOmeter device]: https://iometer.de/produkt/
+[IOmeter 设备]: https://iometer.de/produkt/
 [IOmeter]: /integrations/iometer
-[PG LAB Electronics devices]: https://www.pglab.dev/
+[PG LAB Electronics 设备]: https://www.pglab.dev/
 [PG LAB Electronics]: /integrations/pglab
 [SensorPush Cloud]: /integrations/sensorpush_cloud
-[SensorPush devices]: https://www.sensorpush.com/
-[SNOO Smart Sleeper Bassinet]: https://www.happiestbaby.com/
+[SensorPush 设备]: https://www.sensorpush.com/
+[SNOO 智能睡眠婴儿床]: https://www.happiestbaby.com/
 [SNOO]: /integrations/snoo
 [WebDAV]: /integrations/webdav
 
-This release also has new virtual integrations. Virtual integrations
-are stubs that are handled by other (existing) integrations to help with
-findability. These ones are new:
+本版本还有新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下是新增的虚拟集成：
 
-- **[Burbank Water and Power (BWP)]**, provided by [Opower], added by [@tronikos]
-- **[Heicko]**, provided by [Motionblinds], added by [@starkillerOG]
-- **[LINAK]**, provided by [Idasen Desk], added by [@abmantis]
-- **[Linx]**, provided by [Motionblinds], added by [@starkillerOG]
-- **[Smart Rollos]**, provided by [Motionblinds], added by [@starkillerOG]
-- **[Ublockout]**, provided by [Motionblinds], added by [@starkillerOG]
+- **[Burbank Water and Power (BWP)]**，由 [Opower] 提供，由 [@tronikos] 添加
+- **[Heicko]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
+- **[LINAK]**，由 [Idasen Desk] 提供，由 [@abmantis] 添加
+- **[Linx]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
+- **[Smart Rollos]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
+- **[Ublockout]**，由 [Motionblinds] 提供，由 [@starkillerOG] 添加
 
 [@abmantis]: https://github.com/abmantis
 [@starkillerOG]: https://github.com/starkillerOG
@@ -269,27 +220,17 @@ findability. These ones are new:
 [Smart Rollos]: /integrations/smart_rollos
 [Ublockout]: /integrations/ublockout
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是对现有集成的一些显著变更：
 
-- [@MartinHjelmare] and [@Diegorro98] have been putting in a lot of effort to bring
-  the [Home Connect integration] to the next level. Nice!
-- Got an [ESPHome] device that is acting up? [@bdraco] has added a new option
-  to the integration to let Home Assistant shadowlog the device logs.
-  Helpful!
-- The [OpenAI conversation integration] now supports the `o1`, `o1-preview`,
-  `o1-mini`, and `o3-mini` reasoning models. Thanks, [@Shulyaka]!
-- The [Shelly integration] now supports the 4th generation of the Shelly Flood
-  sensors and added support for Shelly script events entities.
-  Thanks, [@chemelli74] and [@wjtje]!
-- Support for the [Switchbot Remote] has been added to the
-  [Switchbot integration]. Thanks, [@awahlig]!
-- UniFi version 9 introduced zone-based rules. These are now supported by
-  [Unifi integration]. Thanks, [@Samywamy10]!
-- [@Galorhallen] has added support for effects in [Govee lights]. Nice!
+- [@MartinHjelmare] 和 [@Diegorro98] 付出了大量努力，将 [Home Connect 集成]提升到了新的水平。太棒了！
+- 你的 [ESPHome] 设备出问题了？[@bdraco] 为该集成添加了一个新选项，让 Home Assistant 影子记录设备日志。很有用！
+- [OpenAI 对话集成]现在支持 `o1`、`o1-preview`、`o1-mini` 和 `o3-mini` 推理模型。感谢 [@Shulyaka]！
+- [Shelly 集成]现在支持第 4 代 Shelly Flood 传感器，并添加了对 Shelly 脚本事件实体的支持。感谢 [@chemelli74] 和 [@wjtje]！
+- [Switchbot 集成]中添加了对 [Switchbot Remote] 的支持。感谢 [@awahlig]！
+- UniFi 版本 9 引入了基于地理位置区域的规则。[Unifi 集成]现在支持这些规则。感谢 [@Samywamy10]！
+- [@Galorhallen] 为 [Govee 灯]添加了对效果的支持。太棒了！
 
 [@awahlig]: https://github.com/awahlig
 [@bdraco]: https://github.com/bdraco
@@ -301,58 +242,39 @@ changes to existing integrations:
 [@Shulyaka]: https://github.com/Shulyaka
 [@wjtje]: https://github.com/wjtje
 [ESPhome]: /integrations/esphome
-[Govee lights]: /integrations/govee_light_local
-[Home Connect integration]: /integrations/home_connect
-[OpenAI conversation integration]: /integrations/openai_conversation
-[Switchbot integration]: /integrations/switchbot
+[Govee 灯]: /integrations/govee_light_local
+[Home Connect 集成]: /integrations/home_connect
+[OpenAI 对话集成]: /integrations/openai_conversation
+[Switchbot 集成]: /integrations/switchbot
 [Switchbot Remote]: https://eu.switch-bot.com/products/switchbot-Remote
-[UniFi integration]: /integrations/unifi
-[Shelly integration]: /integrations/shelly
+[UniFi 集成]: /integrations/unifi
+[Shelly 集成]: /integrations/shelly
 
 ### SmartThings
 
-The [SmartThings] integration has been completely rewritten! 🎉 In December,
-SmartThings shut down the old authentication method, but thanks to
-SmartThings' hard work and close collaboration with us, [@joostlek] was able to
-bring back the integration—better than ever.
+[SmartThings] 集成已被完全重写！🎉 去年 12 月，SmartThings 关闭了旧的身份验证方法，但得益于 SmartThings 的辛勤工作以及与我们的紧密合作，[@joostlek] 得以让这个集成回归——比以往任何时候都更好。
 
-No more setting up routing, exposing ports, or creating developer accounts with
-access tokens—**just log in with your Samsung account**, and you’re good to go!
+不再需要设置路由、暴露端口或创建带有访问令牌的开发者账户——**只需使用你的 Samsung 账户登录**，一切就绪！
 
-And there’s more! Push updates now work without exposing your instance to the
-internet, making the experience faster, seamless, and more secure! 🚀
+还有更多！推送更新现在无需将你的实例暴露到互联网上即可工作，使体验更快、更流畅、更安全！🚀
 
-A huge shoutout to our amazing community, who played a key role in this effort!
-💙 When [@joostlek] shared a guide on gathering test data, the community
-stepped up—sending in valuable test data that helped fine-tune the integration.
-This collaboration truly made a difference!
+向为我们了不起的社区致以巨大的感谢，他们在这项工作中发挥了关键作用！💙 当 [@joostlek] 分享了收集测试数据的指南后，社区积极响应——提交了宝贵的测试数据，帮助微调了这个集成。这种合作真正产生了影响！
 
 [@joostlek]: https://github.com/joostlek
 [SmartThings]: /integrations/smartthings
 
-## Other noteworthy changes
+## 其他显著变化
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本版本还有更多改进；以下是本版本其他一些值得注意的变化：
 
-- Ever upgraded Home Assistant and needed to do a hard refresh in your
-  browser to make it work again? We have been able to reduce the cases in
-  which this happens! Thanks, [@bramkragten]!
-- [@balloob] made a small change with a big impact. When you set up a new
-  integration for a new device, Home Assistant will now redirect you to the
-  device page after setting it up. Nice!
-- There is now an option to add an extra margin to the top of a section view.
-  Thanks, [@piitaya]!
-- The add/edit area dialog has been improved and compacted. They are
-  much more pleasant to use now. Thanks, [@jpbede]!
-- We now have a device class for the wind direction sensors! Thanks, [@edenhaus]!
-- [@jschlyter] has added the energy distance device class for sensors,
-  which supports the following units: `kWh/100mi`, `kWh/100km`, and `mi/kWh`,
-  including conversion between them. Awesome!
-- Media player entities that support browsing media now have a new action
-  available to [browse media as an action with a response]. Thanks, [@PeteRager]!
-- [@rikroe] has added an action to [retrieve the configuration of a schedule
-  helper]. Thanks!
+- 曾经升级 Home Assistant 后需要在浏览器中进行强制刷新才能恢复正常？我们已经能够减少这种情况的发生！感谢 [@bramkragten]！
+- [@balloob] 做了一个影响重大的小改动。当你为某个新设备设置新集成时，Home Assistant 现在会在设置完成后将你重定向到设备页面。不错！
+- 现在有一个选项可以为区块视图的顶部添加额外的边距。感谢 [@piitaya]！
+- 添加/编辑区域对话框得到了改进和精简。它们现在使用起来更加舒适。感谢 [@jpbede]！
+- 我们现在有了风向传感器的设备类别！感谢 [@edenhaus]！
+- [@jschlyter] 为传感器添加了能量距离设备类别，支持以下单位：`kWh/100mi`、`kWh/100km` 和 `mi/kWh`，包括它们之间的转换。太棒了！
+- 支持浏览媒体的媒体播放器实体现在有一个新的动作可用，可以[作为带响应的动作浏览媒体]。感谢 [@PeteRager]！
+- [@rikroe] 添加了一个动作，用于[获取日程辅助元素的配置]。谢谢！
 
 [@balloob]: https://github.com/balloob
 [@bramkragten]: https://github.com/bramkragten
@@ -362,48 +284,31 @@ noteworthy changes this release:
 [@PeteRager]: https:/github.com/PeteRager
 [@piitaya]: https://github.com/piitaya
 [@rikroe]: https://github.com/rikroe
-[browse media as an action with a response]: /integrations/media_player#action-media_playerbrowse_media
-[retrieve the configuration of a schedule helper]: /integrations/schedule#action-scheduleget_schedule
+[作为带响应的动作浏览媒体]: /integrations/media_player#action-media_playerbrowse_media
+[获取日程辅助元素的配置]: /integrations/schedule#action-scheduleget_schedule
 
-## Iterating on the legends of graphs
+## 图表图例的持续改进
 
-Last release, we made [quite a big change to the charts](/blog/2025/02/05/release-20252/#preparing-our-graphs-for-the-future)
-by replacing the software we use to make these graphs in Home Assistant. Things
-changed behind the scenes, but our aim to start was to make it look
-and feel similar.
+上个版本，我们[对图表做了一个相当大的改动](/blog/2025/02/05/release-20252/#preparing-our-graphs-for-the-future)，替换了 Home Assistant 中用于制作这些图表的软件。幕后发生了变化，但我们最初的目标是让它的外观和体验保持相似。
 
-However, we received a lot of feedback from the community that the legends shown
-on the new graphs were suboptimal. Our UX and frontend teams have been working
-hard to improve this situation and make the new graph legends more similar
-to the old ones.
+然而，我们收到了社区的很多反馈，说新图表上显示的图例不够理想。我们的 UX 和前端团队一直在努力改善这种情况，使新的图表图例更接近旧的图例。
 
 <center>
 <img class="no-shadow" alt="A screen recording showing expanding and collapsing the legend" src="/images/blog/2025-03/graph-legend.gif"/>
 </center>
 
-By default, we show the legend below the graph and show as many data points
-as possible. If there are too many, they will be displayed on demand using the
-little ellipsis button.
+默认情况下，我们在图表下方显示图例，并尽可能多地显示数据点。如果数据点太多，它们将通过省略号小按钮按需显示。
 
-When using these cards on your dashboard, if you want to always show the full
-legend, a new option will allow you to keep it fully visible.
+在仪表盘上使用这些卡片时，如果你想始终显示完整图例，新选项可以让你保持其完全可见。
 
-You can now also zoom in and out, by double clicking on a graph. If you want
-more control over the range you want to view in your graph, you can press the
-ctrl/cmd key and then select the range on the graph you want to zoom in on.
+现在你还可以通过双击图表进行放大和缩小。如果你想对图表中要查看的范围有更多控制，可以按住 ctrl/cmd 键，然后在图表上选择要放大的范围。
 
-## Grouping/clustering of trackables on the maps
+## 地图上可追踪对象的分组/聚合
+地图卡片非常适合可视化实体的位置，但当太多实体聚集在同一位置时，画面可能会显得有些杂乱。
 
-The map card is perfect for visualizing your entities’ locations, but when too
-many cluster together in the same spot, it can get a bit cluttered.
+为了解决这个问题，我们引入了标记聚类功能，它会将附近的实体分组在一起，让您更容易一目了然地查看它们。放大时，标记会呈"蜘蛛状"展开，显示各个实体的位置，并用连接线指向其原始位置。您可以通过一个简单的开关临时禁用聚类。
 
-To tackle this, we’ve introduced marker clustering, which groups nearby entities
-together, making it easier to see them at a glance. When zooming in, the markers
-‘spider’ out, showing individual entity locations with a connecting line to
-their original positions. You can temporarily disable clustering with a
-simple toggle.
-
-Thanks [@jpbede] and [@marcinbauer85] for this awesome improvement!
+感谢 [@jpbede] 和 [@marcinbauer85] 带来这一出色的改进！
 
 <center>
 <img class="no-shadow" alt="The map now nicely clusters the items on the same location. This animation shows the ability to expand the cluster of items." src="/images/blog/2025-03/map-marker-clustering.gif"/>
@@ -412,44 +317,44 @@ Thanks [@jpbede] and [@marcinbauer85] for this awesome improvement!
 [@jpbede]: https://github.com/jpbede
 [@marcinbauer85]: https://github.com/marcinbauer85
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.3 in March.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在 3 月为 Home Assistant 2025.3 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁
+版本。
 
-### 2025.3.1 - March 7
+### 2025.3.1 - 3 月 7 日
 
-- Check support for demand load control in SmartThings AC ([@Ishima] - [#139616])
-- Fix Unit of Measurement for Squeezebox duration sensor entity on LMS service ([@peteS-UK] - [#139861])
-- Trim the Schema allowed keys to match the Public Gemini API docs. ([@IvanLH] - [#139876])
-- Bump thermobeacon-ble to 0.8.1 ([@bdraco] - [#139919])
-- Deduplicate climate modes in SmartThings ([@joostlek] - [#139930])
-- Check if the unit of measurement is valid before creating the entity ([@jbouwh] - [#139932])
-- Bump pysmartthings to 2.6.1 ([@joostlek] - [#139936])
-- Bump aiowebdav2 to 0.4.0 ([@jpbede] - [#139938])
-- Add config entry level diagnostics to SmartThings ([@joostlek] - [#139939])
-- Set content length when uploading files to WebDAV ([@jpbede] - [#139950])
-- Bump to python-snoo 0.6.1 ([@Lash-L] - [#139954])
-- Fix SmartThings fan ([@joostlek] - [#139962])
-- Update frontend to 20250306.0 ([@bramkragten] - [#139965])
-- Fix SmartThings dust sensor UoM ([@joostlek] - [#139977])
-- Bump nexia to 2.2.2 ([@bdraco] - [#139986])
-- Bump aiowebdav2 to 0.4.1 ([@jpbede] - [#139988])
-- Correctly retrieve only loaded Google Generative AI config_entries ([@IvanLH] - [#139999])
-- Fix regression to evohome debug logging ([@zxdavb] - [#140000])
-- Check operation state on Home Connect program sensor update ([@Diegorro98] - [#140011])
-- Bump aiohomeconnect to 0.16.3 ([@MartinHjelmare] - [#140014])
-- Fix powerwall 0% in Tessie and Tesla Fleet ([@Bre77] - [#140017])
-- Fix shift state default in Teslemetry and Tessie ([@Bre77] - [#140018])
-- Add description for HomematicIP HCU1 in homematicip_cloud setup config flow ([@hahn-th] - [#140025])
-- Fix evohome to gracefully handle null schedules ([@zxdavb] - [#140036])
-- Fix SmartThings disabling working capabilities ([@joostlek] - [#140039])
-- Fix SmartThings thermostat climate check ([@joostlek] - [#140046])
-- Bump pysmartthings to 2.7.0 ([@joostlek] - [#140047])
-- Only keep valid powerConsumptionReports in SmartThings ([@joostlek] - [#140049])
-- Bump py-synologydsm-api to 2.7.1 ([@mib1185] - [#140052])
-- Restore SmartThings button event ([@joostlek] - [#140044])
+- 检查 SmartThings 空调对需求负载控制的支持 ([@Ishima] - [#139616])
+- 修复 LMS 服务上 Squeezebox 时长传感器实体的测量单位 ([@peteS-UK] - [#139861])
+- 将 Schema 允许的键修剪为与 Public Gemini API 文档一致。([@IvanLH] - [#139876])
+- 将 thermobeacon-ble 升级到 0.8.1 ([@bdraco] - [#139919])
+- 去除 SmartThings 中重复的空调模式 ([@joostlek] - [#139930])
+- 在创建实体前检查测量单位是否有效 ([@jbouwh] - [#139932])
+- 将 pysmartthings 升级到 2.6.1 ([@joostlek] - [#139936])
+- 将 aiowebdav2 升级到 0.4.0 ([@jpbede] - [#139938])
+- 为 SmartThings 添加配置条目级别的诊断 ([@joostlek] - [#139939])
+- 上传文件到 WebDAV 时设置内容长度 ([@jpbede] - [#139950])
+- 将 python-snoo 升级到 0.6.1 ([@Lash-L] - [#139954])
+- 修复 SmartThings 风扇 ([@joostlek] - [#139962])
+- 将前端更新到 20250306.0 ([@bramkragten] - [#139965])
+- 修复 SmartThings 尘埃传感器的测量单位 ([@joostlek] - [#139977])
+- 将 nexia 升级到 2.2.2 ([@bdraco] - [#139986])
+- 将 aiowebdav2 升级到 0.4.1 ([@jpbede] - [#139988])
+- 正确地仅检索已加载的 Google Generative AI 配置条目 ([@IvanLH] - [#139999])
+- 修复 evohome 调试日志的回归问题 ([@zxdavb] - [#140000])
+- 在 Home Connect 程序传感器更新时检查运行状态 ([@Diegorro98] - [#140011])
+- 将 aiohomeconnect 升级到 0.16.3 ([@MartinHjelmare] - [#140014])
+- 修复 Tessie 和 Tesla Fleet 中 powerwall 显示 0% 的问题 ([@Bre77] - [#140017])
+- 修复 Teslemetry 和 Tessie 中换挡状态的默认值 ([@Bre77] - [#140018])
+- 在 homematicip_cloud 设置配置流程中为 HomematicIP HCU1 添加描述 ([@hahn-th] - [#140025])
+- 修复 evohome 以优雅地处理空日程 ([@zxdavb] - [#140036])
+- 修复 SmartThings 禁用可用功能的问题 ([@joostlek] - [#140039])
+- 修复 SmartThings 恒温器空调检查 ([@joostlek] - [#140046])
+- 将 pysmartthings 升级到 2.7.0 ([@joostlek] - [#140047])
+- 仅保留 SmartThings 中有效的 powerConsumptionReports ([@joostlek] - [#140049])
+- 将 py-synologydsm-api 升级到 2.7.1 ([@mib1185] - [#140052])
+- 恢复 SmartThings 按钮事件 ([@joostlek] - [#140044])
 
 [#139616]: https://github.com/home-assistant/core/pull/139616
 [#139859]: https://github.com/home-assistant/core/pull/139859
@@ -499,46 +404,46 @@ release every Friday.
 [@peteS-UK]: https://github.com/peteS-UK
 [@zxdavb]: https://github.com/zxdavb
 
-### 2025.3.2 - March 11
+### 2025.3.2 - 3 月 11 日
 
-- Don't allow creating backups if Home Assistant is not running ([@emontnemery] - [#139499])
-- Bump govee_ble to 0.43.1 ([@moosilauke18] - [#139862])
-- Label emergency heat switch ([@jrhillery] - [#139872])
-- Bump sense-energy lib to 0.13.7 ([@kbickar] - [#140068])
-- Update jinja to 3.1.6 ([@frenck] - [#140069])
-- Update evohome-async to 1.0.3 ([@zxdavb] - [#140083])
-- Fix HEOS discovery error when previously ignored ([@andrewsayre] - [#140091])
-- Map prewash job state in SmartThings ([@joostlek] - [#140097])
-- Check support for thermostat operating state in SmartThings ([@joostlek] - [#140103])
-- Handle None options in SmartThings ([@joostlek] - [#140110])
-- Fix MQTT JSON light not reporting color temp status if color is not supported ([@jbouwh] - [#140113])
-- Fix HEOS user initiated setup when discovery is waiting confirmation ([@andrewsayre] - [#140119])
-- Support null supported Thermostat modes in SmartThings ([@joostlek] - [#140101])
-- Set device class for Oven Completion time in SmartThings ([@joostlek] - [#140139])
-- Revert "Check if the unit of measurement is valid before creating the entity" ([@jbouwh] - [#140155])
-- Fix the order of the group members attribute of the Music Assistant integration ([@msm595] - [#140204])
-- Fix events without user in Bring integration ([@tr4nt0r] - [#140213])
-- Log broad exception in Electricity Maps config flow ([@jpbede] - [#140219])
-- Bump evohome-async to 1.0.4 to fix #140194 ([@zxdavb] - [#140230])
-- Refresh Home Connect token during config entry setup ([@Diegorro98] - [#140233])
-- Add 900 RPM option to washer spin speed options at Home Connect ([@Diegorro98] - [#140234])
-- Fix todo tool broken with Gemini 2.0 models. ([@Lash-L] - [#140246])
-- Fix version not always available in onewire ([@epenet] - [#140260])
-- Fix `client_id` not generated when connecting to the MQTT broker ([@jbouwh] - [#140264])
-- Bump velbusaio to 2025.3.0 ([@cereal2nd] - [#140267])
-- Fix dryer operating state in SmartThings ([@joostlek] - [#140277])
-- FGLair : Upgrade to ayla-iot-unofficial 1.4.7 ([@crevetor] - [#140296])
-- Bump pyheos to v1.0.3 ([@andrewsayre] - [#140310])
-- Bump ZHA to 0.0.52 ([@puddly] - [#140325])
-- Bump pydrawise to 2025.3.0 ([@dknowles2] - [#140330])
-- Bump teslemetry-stream ([@Bre77] - [#140335])
-- Fix no temperature unit in SmartThings ([@joostlek] - [#140363])
-- Fix double space quoting in WebDAV ([@jpbede] - [#140364])
-- Bump python-roborock to 2.12.2 ([@Lash-L] - [#140368])
-- Handle incomplete power consumption reports in SmartThings ([@joostlek] - [#140370])
-- Fix browsing Audible Favorites in Sonos ([@PeteRager] - [#140378])
-- Make sure SmartThings light can deal with unknown states ([@joostlek] - [#140190])
-- Delete subscription on shutdown of SmartThings ([@joostlek] - [#140135])
+- 当 Home Assistant 未运行时不允许创建备份 ([@emontnemery] - [#139499])
+- 将 govee_ble 升级到 0.43.1 ([@moosilauke18] - [#139862])
+- 为紧急加热开关添加标签 ([@jrhillery] - [#139872])
+- 将 sense-energy 库升级到 0.13.7 ([@kbickar] - [#140068])
+- 将 jinja 更新到 3.1.6 ([@frenck] - [#140069])
+- 将 evohome-async 更新到 1.0.3 ([@zxdavb] - [#140083])
+- 修复 HEOS 在之前被忽略时的发现错误 ([@andrewsayre] - [#140091])
+- 在 SmartThings 中映射预洗任务状态 ([@joostlek] - [#140097])
+- 检查 SmartThings 对恒温器运行状态的支持 ([@joostlek] - [#140103])
+- 处理 SmartThings 中的 None 选项 ([@joostlek] - [#140110])
+- 修复 MQTT JSON 灯在不支持颜色时不报告色温状态的问题 ([@jbouwh] - [#140113])
+- 修复发现等待确认时 HEOS 用户发起的设置 ([@andrewsayre] - [#140119])
+- 支持 SmartThings 中为空的受支持恒温器模式 ([@joostlek] - [#140101])
+- 为 SmartThings 中的烤箱完成时间设置设备类别 ([@joostlek] - [#140139])
+- 回退"在创建实体前检查测量单位是否有效" ([@jbouwh] - [#140155])
+- 修复 Music Assistant 集成的组成员属性顺序 ([@msm595] - [#140204])
+- 修复 Bring 集成中没有用户的事件 ([@tr4nt0r] - [#140213])
+- 在 Electricity Maps 配置流程中记录宽泛的异常 ([@jpbede] - [#140219])
+- 将 evohome-async 升级到 1.0.4 以修复 #140194 ([@zxdavb] - [#140230])
+- 在配置条目设置期间刷新 Home Connect 令牌 ([@Diegorro98] - [#140233])
+- 在 Home Connect 洗衣机脱水速度选项中添加 900 RPM 选项 ([@Diegorro98] - [#140234])
+- 修复 todo 工具在 Gemini 2.0 模型下损坏的问题。([@Lash-L] - [#140246])
+- 修复 onewire 中并非总是能获取版本的问题 ([@epenet] - [#140260])
+- 修复连接到 MQTT 代理时未生成 `client_id` 的问题 ([@jbouwh] - [#140264])
+- 将 velbusaio 升级到 2025.3.0 ([@cereal2nd] - [#140267])
+- 修复 SmartThings 中烘干机的运行状态 ([@joostlek] - [#140277])
+- FGLair：升级到 ayla-iot-unofficial 1.4.7 ([@crevetor] - [#140296])
+- 将 pyheos 升级到 v1.0.3 ([@andrewsayre] - [#140310])
+- 将 ZHA 升级到 0.0.52 ([@puddly] - [#140325])
+- 将 pydrawise 升级到 2025.3.0 ([@dknowles2] - [#140330])
+- 升级 teslemetry-stream ([@Bre77] - [#140335])
+- 修复 SmartThings 中没有温度单位的问题 ([@joostlek] - [#140363])
+- 修复 WebDAV 中双空格引号的问题 ([@jpbede] - [#140364])
+- 将 python-roborock 升级到 2.12.2 ([@Lash-L] - [#140368])
+- 处理 SmartThings 中不完整的功耗报告 ([@joostlek] - [#140370])
+- 修复 Sonos 中浏览 Audible 收藏的问题 ([@PeteRager] - [#140378])
+- 确保 SmartThings 灯可以处理未知状态 ([@joostlek] - [#140190])
+- 在 SmartThings 关闭时删除订阅 ([@joostlek] - [#140135])
 
 [#139499]: https://github.com/home-assistant/core/pull/139499
 [#139859]: https://github.com/home-assistant/core/pull/139859
@@ -602,21 +507,21 @@ release every Friday.
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zxdavb]: https://github.com/zxdavb
 
-### 2025.3.3 - March 14
+### 2025.3.3 - 3 月 14 日
 
-- Fix bug with all Roborock maps being set to the wrong map when empty ([@Lash-L] - [#138493])
-- Bump pysuezV2 to 2.0.4 ([@jb101010-2] - [#139824])
-- Bump upb-lib to 0.6.1 ([@gwww] - [#140212])
-- Use only IPv4 for zeroconf in bluesound integration ([@LouisChrist] - [#140226])
-- Only do WebDAV path migration when path differs ([@jpbede] - [#140402])
-- Bump velbusaio to 2025.3.1 ([@cereal2nd] - [#140443])
-- Mark value in number.set_value action as required ([@joostlek] - [#140445])
-- Bump Tesla Fleet API to 0.9.13 ([@Bre77] - [#140485])
-- Update xknxproject to 3.8.2 ([@farmio] - [#140499])
-- Fix Shelly diagnostics for devices without WebSocket Outbound support ([@bieniu] - [#140501])
-- Fix windowShadeLevel capability in SmartThings ([@joostlek] - [#140552])
-- Set unit of measurement for SmartThings oven setpoint ([@joostlek] - [#140560])
-- Fix missing UnitOfPower.MILLIWATT in sensor and number allowed units ([@ashionky] - [#140567])
+- 修复所有 Roborock 地图在为空时被设置为错误地图的错误 ([@Lash-L] - [#138493])
+- 将 pysuezV2 升级到 2.0.4 ([@jb101010-2] - [#139824])
+- 将 upb-lib 升级到 0.6.1 ([@gwww] - [#140212])
+- 在 bluesound 集成中为零配置（zeroconf）仅使用 IPv4 ([@LouisChrist] - [#140226])
+- 仅在路径不同时进行 WebDAV 路径迁移 ([@jpbede] - [#140402])
+- 将 velbusaio 升级到 2025.3.1 ([@cereal2nd] - [#140443])
+- 将 number.set_value 动作中的值标记为必填 ([@joostlek] - [#140445])
+- 将 Tesla Fleet API 升级到 0.9.13 ([@Bre77] - [#140485])
+- 将 xknxproject 更新到 3.8.2 ([@farmio] - [#140499])
+- 修复不支持 WebSocket Outbound 的设备的 Shelly 诊断 ([@bieniu] - [#140501])
+- 修复 SmartThings 中的 windowShadeLevel 功能 ([@joostlek] - [#140552])
+- 为 SmartThings 烤箱设定点设置测量单位 ([@joostlek] - [#140560])
+- 修复传感器和数字允许单位中缺失的 UnitOfPower.MILLIWATT ([@ashionky] - [#140567])
 
 [#138493]: https://github.com/home-assistant/core/pull/138493
 [#139824]: https://github.com/home-assistant/core/pull/139824
@@ -647,32 +552,32 @@ release every Friday.
 [@joostlek]: https://github.com/joostlek
 [@jpbede]: https://github.com/jpbede
 
-### 2025.3.4 - March 21
+### 2025.3.4 - 3 月 21 日
 
-- Fix initial fetch of Home Connect appliance data to handle API rate limit errors ([@Diegorro98] - [#139379])
-- Handle API rate limit error on Home Connect entities fetch ([@Diegorro98] - [#139384])
-- Album art not available for Sonos media library favorites ([@PeteRager] - [#140557])
-- Change max ICP value to fixed value for Wallbox Integration ([@hesselonline] - [#140592])
-- Add 700 RPM option to washer spin speed options at Home Connect ([@Diegorro98] - [#140607])
-- Handle non documented options at Home Connect select entities ([@Diegorro98] - [#140608])
-- Fix optional password in Velbus config flow ([@cereal2nd] - [#140615])
-- Make Oven setpoint follow temperature UoM in SmartThings ([@joostlek] - [#140666])
-- Fix Elk-M1 missing TLS 1.2 check ([@gwww] - [#140672])
-- Bump PySwitchBot to 0.57.1 ([@bdraco] - [#140681])
-- Check Celsius in SmartThings oven setpoint ([@joostlek] - [#140687])
-- Fix broken core integration Smart Meter Texas by switching it to use HA's SSL Context ([@adamfeldman] - [#140694])
-- Don't reload onedrive on options flow ([@zweckj] - [#140712])
-- Bump pySmartThings to 2.7.4 ([@joostlek] - [#140720])
-- Fix SmartThings ACs without supported AC modes ([@joostlek] - [#140744])
-- Bump pylamarzocco to 1.4.9 ([@zweckj] - [#140916])
-- Log SmartThings subscription error on exception ([@joostlek] - [#140939])
-- Ensure file is correctly uploaded by the GenAI SDK ([@IvanLH] - [#140969])
-- Reolink fix playback headers ([@starkillerOG] - [#141015])
-- Fix some Home Connect options keys ([@Diegorro98] - [#141023])
-- Bump ZHA to 0.0.53 ([@puddly] - [#141025])
-- Bump Python-Snoo to 0.6.3 ([@Lash-L] - [#140628])
-- Bump python-snoo to 0.6.4 ([@Lash-L] - [#141030])
-- Improve Home Connect appliances test fixture ([@MartinHjelmare] - [#139787])
+- 修复 Home Connect 设备数据的初始获取，以处理 API 速率限制错误 ([@Diegorro98] - [#139379])
+- 在获取 Home Connect 实体时处理 API 速率限制错误 ([@Diegorro98] - [#139384])
+- Sonos 媒体库收藏无法获取专辑封面 ([@PeteRager] - [#140557])
+- 将 Wallbox 集成的最大 ICP 值更改为固定值 ([@hesselonline] - [#140592])
+- 在 Home Connect 洗衣机脱水速度选项中添加 700 RPM 选项 ([@Diegorro98] - [#140607])
+- 处理 Home Connect 选择实体中未记录的选项 ([@Diegorro98] - [#140608])
+- 修复 Velbus 配置流程中的可选密码 ([@cereal2nd] - [#140615])
+- 让 SmartThings 中的烤箱设定点遵循温度测量单位 ([@joostlek] - [#140666])
+- 修复 Elk-M1 缺失的 TLS 1.2 检查 ([@gwww] - [#140672])
+- 将 PySwitchBot 升级到 0.57.1 ([@bdraco] - [#140681])
+- 检查 SmartThings 烤箱设定点是否为摄氏度 ([@joostlek] - [#140687])
+- 通过改用 HA 的 SSL 上下文，修复损坏的核心集成 Smart Meter Texas ([@adamfeldman] - [#140694])
+- 在选项流程中不重新加载 onedrive ([@zweckj] - [#140712])
+- 将 pySmartThings 升级到 2.7.4 ([@joostlek] - [#140720])
+- 修复不支持空调模式的 SmartThings 空调 ([@joostlek] - [#140744])
+- 将 pylamarzocco 升级到 1.4.9 ([@zweckj] - [#140916])
+- 在异常时记录 SmartThings 订阅错误 ([@joostlek] - [#140939])
+- 确保 GenAI SDK 正确上传文件 ([@IvanLH] - [#140969])
+- Reolink 修复播放头信息 ([@starkillerOG] - [#141015])
+- 修复一些 Home Connect 选项键 ([@Diegorro98] - [#141023])
+- 将 ZHA 升级到 0.0.53 ([@puddly] - [#141025])
+- 将 Python-Snoo 升级到 0.6.3 ([@Lash-L] - [#140628])
+- 将 python-snoo 升级到 0.6.4 ([@Lash-L] - [#141030])
+- 改进 Home Connect 设备测试固件 ([@MartinHjelmare] - [#139787])
 
 [#139379]: https://github.com/home-assistant/core/pull/139379
 [#139384]: https://github.com/home-assistant/core/pull/139384
@@ -718,40 +623,27 @@ release every Friday.
 [@starkillerOG]: https://github.com/starkillerOG
 [@zweckj]: https://github.com/zweckj
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，获取更多可以求助的地方的指引。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
+我们尽力避免对现有功能进行可能会意外影响您的 Home Assistant 安装的更改。不幸的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让您的过渡尽可能轻松。此版本包含以下向后不兼容的变更：
 
 {% details "Automations & scripts" %}
 
-The `wait` variable and variables defined by a `response_variable` set in an
-inner scope of a script or automation now propagate to outer scopes also if
-a `variables` action is present in the inner scope.
+脚本或自动化内部作用域中的 `wait` 变量以及由 `response_variable` 定义的变量，现在即使内部作用域中存在 `variables` 动作，也会传播到外部作用域。
 
-Furthermore, variables defined by a `response_variable` now also propagate
-out from `parallel` sequences. Scripts and automations which relied on the
-older (buggy) behavior might need to be adjusted.
+此外，由 `response_variable` 定义的变量现在也会从 `parallel` 序列中传播出来。依赖旧（有缺陷）行为的脚本和自动化可能需要进行调整。
 
 ([@arturpragacz] - [#138883])
 
@@ -762,10 +654,9 @@ older (buggy) behavior might need to be adjusted.
 
 {% details "GPSD" %}
 
-All state attributes of the main sensor were replaced with a dedicated sensor
-Home Assistant in 2024.9. The deprecated attributes have now been removed.
+主传感器的所有状态属性已在 2024.9 中被 Home Assistant 中的专用传感器取代。这些已弃用的属性现已被移除。
 
-([@jrieger] - [#137600]) ([documentation](/integrations/gpsd))
+([@jrieger] - [#137600]) ([文档](/integrations/gpsd))
 
 [@jrieger]: https://github.com/jrieger
 [#137600]: https://github.com/home-assistant/core/pull/137600
@@ -774,40 +665,27 @@ Home Assistant in 2024.9. The deprecated attributes have now been removed.
 
 {% details "Home Connect" %}
 
-Some programs and program switches (which are being deprecated) and program
-select entities may not be exposed anymore by the integration as they are
-missing an `aiohomeconnect` program key enumeration ([file](https://github.com/MartinHjelmare/aiohomeconnect/blob/ccfbf802884aa781eef481da92e6bccd2e6de733/src/aiohomeconnect/model/program.py#L213C1-L507C6)).
-You can get the diagnostics from the configuration entry or the device and open
-an issue or submit a PR with the generated diagnostics file on the
-[`aiohomeconnect` repository](https://github.com/MartinHjelmare/aiohomeconnect)
-to suggest the missing program(s).
+一些程序和程序开关（它们已被弃用）以及程序选择实体可能不再由该集成提供，因为它们缺少 `aiohomeconnect` 程序键枚举（[文件](https://github.com/MartinHjelmare/aiohomeconnect/blob/ccfbf802884aa781eef481da92e6bccd2e6de733/src/aiohomeconnect/model/program.py#L213C1-L507C6)）。您可以从配置条目或设备获取诊断信息，并在 [`aiohomeconnect` 仓库](https://github.com/MartinHjelmare/aiohomeconnect)上提交问题或提交带有生成的诊断文件的 PR，以建议缺失的程序。
 
-([@Diegorro98] - [#136116]) ([documentation](/integrations/home_connect))
+([@Diegorro98] - [#136116]) ([文档](/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#136116]: https://github.com/home-assistant/core/pull/136116
 
 ---
 
-Using program and option keys that aren't in the API documentation in Home
-Connect actions will no longer work. To be able to use undocumented program or
-option keys, open an issue or submit a pull request with the required keys at
-[MartinHjelmare/aiohomeconnect](https://github.com/MartinHjelmare/aiohomeconnect).
+在 Home Connect 动作中使用不在 API 文档中的程序和选项键将不再有效。要使用未记录的程序或选项键，请在 [MartinHjelmare/aiohomeconnect](https://github.com/MartinHjelmare/aiohomeconnect) 提交问题或提交包含所需键的拉取请求。
 
-([@Diegorro98] - [#137027]) ([documentation](/integrations/home_connect))
+([@Diegorro98] - [#137027]) ([文档](/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#137027]: https://github.com/home-assistant/core/pull/137027
 
 ---
 
-Multiple Home Connect config entries will not be allowed to be configured. For
-regular users where all appliances in the home are connected to the same Home
-Connect account, there should not be any reason to have more than one config
-entry since all appliances in the home will be connected to the same account
-and config entry.
+将不再允许配置多个 Home Connect 配置条目。对于家中所有设备都连接到同一 Home Connect 账户的普通用户来说，没有理由拥有多个配置条目，因为家中所有设备都将连接到同一账户和配置条目。
 
-([@Diegorro98] - [#137088]) ([documentation](/integrations/home_connect))
+([@Diegorro98] - [#137088]) ([文档](/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#137088]: https://github.com/home-assistant/core/pull/137088
@@ -816,16 +694,11 @@ and config entry.
 
 {% details "MQTT" %}
 
- Legacy `color_mode` support for MQTT JSON lights has been removed. The support
- was deprecated in HA Core 2024.4.
+ MQTT JSON 灯的旧版 `color_mode` 支持已被移除。该支持在 HA Core 2024.4 中已被弃用。
 
-Users with a YAML setup have been instructed to update their configuration in
-`configuration.yaml` via repair issue flow. Deprecation issues with MQTT JSON
-lights set up through discovery were communicated via warnings in the logs.
-Using the removed parameters in discovery will not break the configuration but
-will still log a warning.
+使用 YAML 设置的用户已通过修复问题流程被指示在 `configuration.yaml` 中更新其配置。对于通过发现设置的 MQTT JSON 灯，弃用问题已通过日志中的警告进行告知。在发现中使用已移除的参数不会破坏配置，但仍会记录警告。
 
-([@jbouwh] - [#136996]) ([documentation](/integrations/mqtt))
+([@jbouwh] - [#136996]) ([文档](/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#136996]: https://github.com/home-assistant/core/pull/136996
@@ -834,12 +707,9 @@ will still log a warning.
 
 {% details "Proximity" %}
 
-The distance is now measured to the edge of the monitored zones (it takes the
-radius into account), instead of to the center of the zone as before. This leads
-to slightly different expected distance values, which you may have to adjust
-accordingly in your existing automations.
+现在距离是测量到受监控地理位置区域的边缘（考虑半径），而不是像以前那样测量到区域的中心。这会导致预期的距离值略有不同，您可能需要在现有自动化中相应地进行调整。
 
-([@Spcemarine] - [#138819]) ([documentation](/integrations/proximity))
+([@Spcemarine] - [#138819]) ([文档](/integrations/proximity))
 
 [@Spcemarine]: https://github.com/Spcemarine
 [#138819]: https://github.com/home-assistant/core/pull/138819
@@ -848,27 +718,23 @@ accordingly in your existing automations.
 
 {% details "SmartThings" %}
 
-The energy and power sensors have been removed for every device that has a
-switch. They rarely worked because there were no energy or power
-capabilities available to get data from. If you do have the capabilities,
-it will still work for you.
+对于每个带有开关的设备，能耗和功率传感器已被移除。它们很少能正常工作，因为没有可用的能耗或功率功能来获取数据。如果您确实拥有这些功能，它仍将为您正常工作。
 
-([@joostlek] - [#138313]) ([documentation](/integrations/smartthings))
+([@joostlek] - [#138313]) ([文档](/integrations/smartthings))
 
 ---
 
-There are a lot of states that have been renamed; this might need an update in
-your automations or other configurations.
+有许多状态已被重命名；这可能需要更新您的自动化或其他配置。
 
-- Set options for dishwasher job state sensor in SmartThings ([#139349])
-- Add translatable states to SmartThings media source input ([#139353])
-- Add translatable states to SmartThings media playback ([#139354])
-- Add translatable states to oven mode in SmartThings ([#139356])
-- Add translatable states to oven job state in SmartThings ([#139361])
-- Add translatable states to robot cleaner movement in SmartThings ([#139363])
-- Add translatable states to robot cleaner turbo mode in SmartThings ([#139364])
-- Add translatable states to washer job state in SmartThings ([#139368])
-- Add translatable states to dryer job state in SmartThings ([#139370])
+- 为 SmartThings 中的洗碗机任务状态传感器设置选项 ([#139349])
+- 为 SmartThings 媒体源输入添加可翻译状态 ([#139353])
+- 为 SmartThings 媒体播放添加可翻译状态 ([#139354])
+- 为 SmartThings 中的烤箱模式添加可翻译状态 ([#139356])
+- 为 SmartThings 中的烤箱任务状态添加可翻译状态 ([#139361])
+- 为 SmartThings 中的扫地机器人移动添加可翻译状态 ([#139363])
+- 为 SmartThings 中的扫地机器人强力模式添加可翻译状态 ([#139364])
+- 为 SmartThings 中的洗衣机任务状态添加可翻译状态 ([#139368])
+- 为 SmartThings 中的烘干机任务状态添加可翻译状态 ([#139370])
 
 
 [@joostlek]: https://github.com/joostlek
@@ -887,12 +753,9 @@ your automations or other configurations.
 
 {% details "Synology DSM" %}
 
-The scan interval option has been removed, and the default of 15 minutes is
-used. If needed, there is an integration-independent and
-[common way](/common-tasks/general/#defining-a-custom-polling-interval)
-to set a custom polling interval.
+扫描间隔选项已被移除，并使用 15 分钟的默认值。如有需要，有一种与集成无关的[通用方法](/common-tasks/general/#defining-a-custom-polling-interval)可以设置自定义轮询间隔。
 
-([@mib1185] - [#138490]) ([documentation](/integrations/synology_dsm))
+([@mib1185] - [#138490]) ([文档](/integrations/synology_dsm))
 
 [@mib1185]: https://github.com/mib1185
 [#138490]: https://github.com/home-assistant/core/pull/138490
@@ -901,30 +764,26 @@ to set a custom polling interval.
 
 {% details "TechnoVE" %}
 
-The status sensor state `high_charge_period` was renamed to `high_tariff_period`.
+状态传感器的状态 `high_charge_period` 已重命名为 `high_tariff_period`。
 
-([@Moustachauve] - [#139314]) ([documentation](/integrations/technove))
+([@Moustachauve] - [#139314]) ([文档](/integrations/technove))
 
 [@Moustachauve]: https://github.com/Moustachauve
 [#139314]: https://github.com/home-assistant/core/pull/139314
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following changes are the most notable for this release:
+如果您是一名自定义集成开发者，想了解适用于您的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得注意的变更：
 
-- [Backup agents](https://developers.home-assistant.io/blog/2025/02/17/backup-agents)
-- [Changed config entry state transitions](https://developers.home-assistant.io/blog/2025/02/19/new-config-entry-states)
-- [Changes to the BackupAgent API](https://developers.home-assistant.io/blog/2025/03/04/backup-agent-api-changes)
-- [Energy by distance units](https://developers.home-assistant.io/blog/2025/01/31/energy-distance-units)
-- [New checks for config flow unique ID](https://developers.home-assistant.io/blog/2025/03/01/config-flow-unique-id/)
-- [Relocate dhcp/ssdp/usb/zeroconf ServiceInfo models](https://developers.home-assistant.io/blog/2025/01/15/service-info)
-- [Support for config subentries](https://developers.home-assistant.io/blog/2025/02/16/config-subentries)
+- [备份代理](https://developers.home-assistant.io/blog/2025/02/17/backup-agents)
+- [更改的配置条目状态转换](https://developers.home-assistant.io/blog/2025/02/19/new-config-entry-states)
+- [BackupAgent API 的变更](https://developers.home-assistant.io/blog/2025/03/04/backup-agent-api-changes)
+- [按距离单位的能量](https://developers.home-assistant.io/blog/2025/01/31/energy-distance-units)
+- [配置流程唯一 ID 的新检查](https://developers.home-assistant.io/blog/2025/03/01/config-flow-unique-id/)
+- [迁移 dhcp/ssdp/usb/zeroconf ServiceInfo 模型](https://developers.home-assistant.io/blog/2025/01/15/service-info)
+- [支持配置子条目](https://developers.home-assistant.io/blog/2025/02/16/config-subentries)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
-
-Of course there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2025.3](/changelogs/core-2025.3)
+## 所有变更
+当然，本次发布还有更多内容。你可以在这里查看所有变更的完整列表：[Home Assistant Core 2025.3 完整更新日志](/changelogs/core-2025.3)

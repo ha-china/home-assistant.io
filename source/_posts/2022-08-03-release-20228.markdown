@@ -12,238 +12,166 @@ categories:
 - Core
 og_image: /images/blog/2022-08/social.png
 ---
-
 <a href='/integrations/#version/2022.8'><img src='/images/blog/2022-08/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2022.8! 🏖
+Home Assistant Core 2022.8！🏖
 
-While many of you enjoy a well-deserved vacation around this time, it seems
-like it didn't slow down the development/contributions made to Home Assistant.
-What a beautifully packed release this is again!
+虽然此时你们中的许多人正在享受应得的假期，但这似乎并没有减慢 Home Assistant 的开发/贡献速度。这又是一个内容极其丰富的版本！
 
-I’m super stoked about the added Bluetooth support, opening up a whole new
-world of devices to Home Assistant. I’m even more excited about the new repairs
-and supported brands features. Those are going to help out A LOT 😃.
+我对新增的蓝牙支持感到非常兴奋，它为 Home Assistant 打开了一个全新的设备世界。而新的修复（Repairs）和支持品牌功能更让我激动不已。它们将带来巨大的帮助 😃。
 
-Do you know what is really great about this release? All the major features and
-changes announced in this release are a step forward to our current goal:
-Streamlining experiences.
+你知道这个版本最棒的地方是什么吗？本次发布中宣布的所有主要功能和变更，都是朝着我们当前目标迈出的一步：简化体验。
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Introducing Repairs: You can fix it!](#introducing-repairs-you-can-fix-it)
-- [First-class Bluetooth support](#first-class-bluetooth-support)
-- [HomeKit Bluetooth support](#homekit-bluetooth-support)
-- [Finding the integration supporting your device](#finding-the-integration-supporting-your-device)
-- [Better map colors](#better-map-colors)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2022.8.1 - August 4](#release-202281---august-4)
-- [Release 2022.8.2 - August 7](#release-202282---august-7)
-- [Release 2022.8.3 - August 9](#release-202283---august-9)
-- [Release 2022.8.4 - August 12](#release-202284---august-12)
-- [Release 2022.8.5 - August 15](#release-202285---august-15)
-- [Release 2022.8.6 - August 17](#release-202286---august-17)
-- [Release 2022.8.7 - August 25](#release-202287---august-25)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [推出修复功能：你可以自己解决！](#introducing-repairs-you-can-fix-it)
+- [一流的蓝牙支持](#first-class-bluetooth-support)
+- [HomeKit 蓝牙支持](#homekit-bluetooth-support)
+- [找到支持你设备的集成](#finding-the-integration-supporting-your-device)
+- [更好的地图颜色](#better-map-colors)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2022.8.1 版本 - 8 月 4 日](#release-202281---august-4)
+- [2022.8.2 版本 - 8 月 7 日](#release-202282---august-7)
+- [2022.8.3 版本 - 8 月 9 日](#release-202283---august-9)
+- [2022.8.4 版本 - 8 月 12 日](#release-202284---august-12)
+- [2022.8.5 版本 - 8 月 15 日](#release-202285---august-15)
+- [2022.8.6 版本 - 8 月 17 日](#release-202286---august-17)
+- [2022.8.7 版本 - 8 月 25 日](#release-202287---august-25)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
 
-Missed our release party live stream on YouTube? Don't worry! You can watch
-the recording of it right here!
+错过了我们在 YouTube 上的发布派对直播？别担心！你可以在这里观看录像！
 
 <lite-youtube videoid="m9gKFH8WlzY" videotitle="Home Assistant 2022.8 Release Party"></lite-youtube>
 
-## Introducing Repairs: You can fix it!
+## 推出修复功能：你可以自己解决！
 
-A completely new feature we hope you are going to love: **Repairs**! 👷‍♂️
+一个我们希望你会喜欢的新功能：**修复（Repairs）**！👷‍♂️
 
-The repairs dashboard can be found in the settings menu and is a place where
-Home Assistant can notify you of issues that you can (and should) fix!
+修复仪表盘可以在设置菜单中找到，Home Assistant 会在那里通知你可以（并且应该）修复的问题！
 
-From detected current issues on your system to future issues, e.g., caused
-by the use of a feature that will be removed, and anything in between.
-The problems reported by the repair dashboard are actionable and resolvable
-by you.
+从系统上检测到的当前问题，到未来的问题（例如，由于使用了即将被移除的功能而导致的问题），以及介于两者之间的一切。修复仪表盘报告的问题都是可操作的，并且可以由你自己解决。
 
 <img class="no-shadow" src='/images/blog/2022-08/repairs.png' alt='Screenshot showing the repairs dashboard, with some reported and repairable issues'>
 
-These repairable issues reported can be anything and are specifically tailored
-to your Home Assistant instance. Clicking on an issue will show you more
-information about it and tell you what you need to do to fix it.
+这些可修复的问题可以是任何内容，并且专门针对你的 Home Assistant 实例量身定制。点击某个问题会显示关于它的更多信息，并告诉你需要做什么来修复它。
 
-Sometimes, this needs manual intervention by, for example, updating your YAML
-configuration; Other times, it will automatically fix an issue for you after it
-asks you to confirm it or after asking you to make a choice.
+有时，这需要手动干预，例如更新你的 YAML 配置；其他时候，它会在要求你确认或做出选择后自动为你修复问题。
 
 <img class="no-shadow" src='/images/blog/2022-08/repairs-issue-details.png' alt='Screenshot showing details shown by a repairable issue, providing information on how to resolve it.'>
 
-This release can detect about 25 issues now, and additionally, if a
-[Home Assistant Alert] is found that matches your system, it will also show up
-in the repairs dashboard.
+本版本现在可以检测大约 25 个问题，此外，如果发现与你的系统匹配的 [Home Assistant Alert]，它也会显示在修复仪表盘中。
 
-There are many use cases for the new repairs feature, and you can expect
-it to be extended a lot, with more issue detections, in the near future.
+新的修复功能有很多用例，你可以期待它在不久的将来得到大量扩展，增加更多的问题检测。
 
 [Home Assistant Alert]: /integrations/homeassistant_alerts
 
-## First-class Bluetooth support
+## 一流的蓝牙支持
 
-Today, we proudly announce that Home Assistant now has **first-class**
-Bluetooth support! 🥇
+今天，我们自豪地宣布 Home Assistant 现在拥有**一流的**蓝牙支持！🥇
 
-A brand new [Bluetooth integration] has been added, which provides absolutely
-amazing Bluetooth support to Home Assistant, including automatic discovery of
-new devices and the ability to push device updates.
+我们添加了全新的 [Bluetooth 集成]，它为 Home Assistant 提供了极其出色的蓝牙支持，包括自动发现新设备以及推送设备更新的能力。
 
-Integrations that implement device support can easily be built on top of these
-features, meaning we now have a solid base in Home Assistant to unlock
-support for many Bluetooth devices out there!
+实现设备支持的集成可以轻松构建在这些功能之上，这意味着我们现在在 Home Assistant 中拥有了一个坚实的基础，可以解锁对市面上众多蓝牙设备的支持！
 
-The screenshot below shows that the Bluetooth integration is set up, and it
-discovered a new device. In this case, it discovered a Mi Flora Flower
-care sensor device.
+下面的截图显示 Bluetooth 集成已设置完成，并发现了一个新设备。在这个例子中，它发现了一个 Mi Flora 花卉养护传感器设备。
 
 <img class="no-shadow" src='/images/blog/2022-08/bluetooth.png' alt='Screenshot showing the integration page, with an active Bluetooth integration and a Mi Flora plant sensor device being discovered'>
 
-A good example is the [SwitchBot] integration. It has been updated to support
-the new Bluetooth integration, and because of that, is now a push-based
-integration providing a much more stable experience.
+一个很好的例子是 [SwitchBot] 集成。它已更新以支持新的 Bluetooth 集成，因此现在是一个基于推送的集成，提供了更加稳定的体验。
 
-This release adds five integrations built on this: [SensorPush],
-[Govee], [INKBIRD], [Moat], and [Xiaomi BLE]. The latter also provides
-support for the reasonably popular Mi Flora plant sensors.
+本版本增加了五个基于此构建的集成：[SensorPush]、[Govee]、[INKBIRD]、[Moat] 和 [Xiaomi BLE]。后者还支持相当受欢迎的 Mi Flora 植物传感器。
 
-Suppose you are using the Home Assistant OS on a Raspberry Pi 3 or 4, or are
-using a [supported Bluetooth adapter]. In that case, the Bluetooth integration
-will work out of the box for new installations and is automatically discovered
-on existing setups.
+假设你在 Raspberry Pi 3 或 4 上使用 Home Assistant OS，或者使用[受支持的蓝牙适配器]。那么对于全新安装，Bluetooth 集成将开箱即用，并且在现有设置上会被自动发现。
 
-Shout out to [@bdraco] for creating this fantastic new addition, [@Ernst79] for
-providing implementation feedback, and his excellent work on the
-[ble_monitor] custom integration, which was an inspiration for the
-Bluetooth integration. Lastly, a shout out to [@Jc2k] for implementing the
-[Xiaomi BLE] integration that greatly helped with testing. Thanks guys! 🙏
+特别感谢 [@bdraco] 创建了这个出色的新功能，感谢 [@Ernst79] 提供实现反馈，以及他在 [ble_monitor] 自定义集成上的出色工作，该集成是 Bluetooth 集成的灵感来源。最后，感谢 [@Jc2k] 实现了 [Xiaomi BLE] 集成，这极大地帮助了测试。谢谢各位！🙏
 
 [@bdraco]: https://github.com/bdraco
 [@Ernst79]: https://github.com/Ernst79
 [@Jc2k]: https://github.com/Jc2k
 [ble_monitor]: https://github.com/custom-components/ble_monitor
-[Bluetooth integration]: /integrations/bluetooth
+[Bluetooth 集成]: /integrations/bluetooth
 [Govee]: /integrations/govee_ble
 [INKBIRD]: /integrations/inkbird
 [Moat]: /integrations/moat
 [SensorPush]: /integrations/sensorpush
-[supported Bluetooth adapter]: /connectivity/bluetooth/#installing-a-usb-bluetooth-adapter
+[受支持的蓝牙适配器]: /connectivity/bluetooth/#installing-a-usb-bluetooth-adapter
 [SwitchBot]: /integrations/switchbot
 [Xiaomi BLE]: /integrations/xiaomi_ble
 
-## HomeKit Bluetooth support
+## HomeKit 蓝牙支持
 
-To continue the story on Bluetooth, the [HomeKit Controller] now also
-supports Bluetooth and leverages the above-mentioned new Bluetooth
-integration 🎉
+继续蓝牙的话题，[HomeKit Controller] 现在也支持蓝牙，并利用了上述新的 Bluetooth 集成 🎉
 
-In case you didn't know, the [HomeKit Controller] integration allows you
-to connect to HomeKit-capable devices and integrate them directly into
-Home Assistant. Allowing you to monitor and control these devices,
-they support push-based updates and, above all: Are entirely local!
+如果你还不知道，[HomeKit Controller] 集成允许你连接支持 HomeKit 的设备，并将它们直接集成到 Home Assistant 中。让你可以监控和控制这些设备，它们支持基于推送的更新，最重要的是：完全本地化！
 
-You don't need to own or have an Apple phone or computer to use this!
+你不需要拥有 Apple 手机或电脑就可以使用它！
 
-Supporting HomeKit Bluetooth-capable devices is fantastic! It makes a lot of
-devices out there compatible with Home Assistant that have no other way of
-integrating. There are lots of door locks, wall plugs, and other smart devices
-that you can use now.
+支持支持 HomeKit 蓝牙的设备太棒了！它使许多原本无法以其他方式集成的设备变得与 Home Assistant 兼容。现在你可以使用很多门锁、墙壁插座和其他智能设备了。
 
-Thanks for the work on this [@Jc2k] and [@bdraco]!
+感谢 [@Jc2k] 和 [@bdraco] 在这方面的工作！
 
 [@bdraco]: https://github.com/bdraco
 [@Jc2k]: https://github.com/Jc2k
 [HomeKit Controller]: /integrations/homekit_controller
 
-## Finding the integration supporting your device
+## 找到支持你设备的集成
 
-Some integrations work with multiple different brands. This can happen because,
-for example, those devices share a communication protocol, are white-labeled
-and sold under numerous brand names, or may carry different brand names
-depending on where in the world they are sold.
+一些集成支持多个不同的品牌。这可能是因为，例如，这些设备共享通信协议、被贴牌并以众多品牌名称销售，或者根据销售地区的不同而使用不同的品牌名称。
 
-For example, if you have a Luxaflex cover, you can actually use it using the
-Hunter Douglas PowerView integration. And this is not the only example;
-there are many more! The problem is, how would one know that?
+例如，如果你有一个 Luxaflex 遮阳帘，你实际上可以通过 Hunter Douglas PowerView 集成来使用它。而这并不是唯一的例子；还有很多！问题是，人们怎么知道这一点呢？
 
-To make setting up things in Home Assistant easier, integrations can now
-support multiple brands! So, if you now add an integration in Home Assistant
-and search for Luxaflex, you will find one!
+为了让在 Home Assistant 中设置东西更容易，集成现在可以支持多个品牌！所以，如果你现在在 Home Assistant 中添加集成并搜索 Luxaflex，你就能找到它！
 
 <img class="no-shadow" src='/images/blog/2022-08/supported-brands.png' alt='Screenshot demonstrating the supported brands; it is now possible to search for a brand that is supported by another integration'>
 
-When you add a new integration that is supported by another integration,
-Home Assistant will tell you which integration provides the support and
-guide you to set up that integration.
+当你添加一个由其他集成支持的新集成时，Home Assistant 会告诉你哪个集成提供了支持，并引导你设置该集成。
 
-## Better map colors
+## 更好的地图颜色
 
-Maps shown in Home Assistant have had a slight makeover and now use a new color
-palette. These new colors provide much greater contrast and significantly
-improve their readability.
+Home Assistant 中显示的地图经过了轻微的改版，现在使用新的调色板。这些新颜色提供了更高的对比度，并显著提高了可读性。
 
-Especially if you are using the dark mode in the user interface of
-Home Assistant, you will notice a big difference.
+特别是如果你在 Home Assistant 的用户界面中使用深色模式，你会注意到很大的不同。
 
 <img class="no-shadow" src='/images/blog/2022-08/maps-colors.png' alt='Screenshot demonstrating the new map colors in both light and dark mode'>
 
-Thanks to [@KTibow] for getting the ball rolling on this one, [@matthiasdebaat]
-for providing UX feedback, and [@bramkragten] for making this change.
+感谢 [@KTibow] 率先发起这项工作，[@matthiasdebaat] 提供 UX 反馈，以及 [@bramkragten] 完成这项变更。
 
 [@bramkragten]: https://github.com/bramkragten
 [@KTibow]: https://github.com/KTibow
 [@matthiasdebaat]: https://github.com/matthiasdebaat
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有很多精彩内容；以下是本版本中其他一些值得关注的变更：
 
-- "Z-Wave JS" is now shown and known as "Z-Wave" in Home Assistant.
-- The "System Health" setting menu item, has been moved to the "Repairs"
-  dashboard, in the overflow menu (three dots in the top right).
-- In the background, a project has been started to standardize the names of entities and
-  devices. This work is in progress and will take a long time to complete,
-  as each possible entity has to be adjusted. But it will streamline experiences!
-- You can now change the shown unit of measurement of number entities that
-  provide a temperature. Thanks, [@emontnemery]!
-- [@frenck] updated the events developer tools to use YAML instead of JSON
-  and added syntax highlighting.
-- The [LIFX] integration got a significant overhaul, making it much more
-  reliable. Thanks for the work on this in the past releases
-  [@bdraco] and [@Djelibeybi]!
-- The [UniFi Network] now has update entities, allowing you to update the
-  firmware of UniFi devices directly from Home Assistant. Great addition [@J3173]!
-- The Material Design Icons have been updated to v7.0.96, giving you
-  [100](https://pictogrammers.github.io/@mdi/font/7.0.96/) brand new icons
-  to use 🤩 Thanks, [@goyney]!
-- [SwitchBot] now supports Hygrometers (thanks [@murtas]) and door/contact
-  sensors (thanks [@bdraco])!
-- [@Noltari] added update entities to the [QNAP QSW] integration! Nice!
-- [@frenck] added multifactor authentication support for [Verisure]. So now you
-  can add more security to your Verisure alarm system.
-- [HomeWizard Energy] added support for Watermeters! Thanks, [@DCSBL]!
-- [Yolink] now supports garage doors, nice [@matrixd2]!
-- [@simeon-simsoft] for bidirectional [Wallbox] chargers, thank you!
-- You can now view your current network connection details in the
-  Network settings screen. Thanks, [@zsarnett]!
-- [Lutron Caséta] now supports the Lutron RA3 Sunnata Keypads. Thanks, [@danaues]!
-- [@mkmer] added a battery level sensor to [Aladdin Connect], thank you!
-- The [Sensibo] integration now supports the AirQ sensor. Thanks, [@gjohansson-ST]!
+- "Z-Wave JS" 现在在 Home Assistant 中显示并被称为 "Z-Wave"。
+- "系统健康"设置菜单项已移至"修复"仪表盘的溢出菜单（右上角的三个点）中。
+- 在后台，一个旨在标准化实体和设备名称的项目已经启动。这项工作正在进行中，需要很长时间才能完成，因为每个可能的实体都必须进行调整。但它将简化体验！
+- 你现在可以更改提供温度的数字实体显示的测量单位。谢谢，[@emontnemery]！
+- [@frenck] 更新了事件开发者工具，使用 YAML 而不是 JSON，并添加了语法高亮。
+- [LIFX] 集成进行了重大改进，使其更加可靠。感谢过去几个版本中为此付出的努力 [@bdraco] 和 [@Djelibeybi]！
+- [UniFi Network] 现在拥有更新实体，允许你直接从 Home Assistant 更新 UniFi 设备的固件。很棒的补充，[@J3173]！
+- Material Design Icons 已更新至 v7.0.96，为你提供了 [100](https://pictogrammers.github.io/@mdi/font/7.0.96/) 个全新的图标可供使用 🤩 谢谢，[@goyney]！
+- [SwitchBot] 现在支持湿度计（感谢 [@murtas]）和门/接触传感器（感谢 [@bdraco]）！
+- [@Noltari] 为 [QNAP QSW] 集成添加了更新实体！不错！
+- [@frenck] 为 [Verisure] 添加了多因素认证支持。所以现在你可以为你的 Verisure 报警系统增加更多安全性。
+- [HomeWizard Energy] 添加了对水表的支持！谢谢，[@DCSBL]！
+- [Yolink] 现在支持车库门，不错，[@matrixd2]！
+- [@simeon-simsoft] 实现了双向 [Wallbox] 充电桩，谢谢！
+- 你现在可以在网络设置屏幕中查看当前的网络连接详情。谢谢，[@zsarnett]！
+- [Lutron Caséta] 现在支持 Lutron RA3 Sunnata 键盘。谢谢，[@danaues]！
+- [@mkmer] 为 [Aladdin Connect] 添加了电池电量传感器，谢谢！
+- [Sensibo] 集成现在支持 AirQ 传感器。谢谢，[@gjohansson-ST]！
 
 [@bdraco]: https://github.com/bdraco
 [@bramkragten]: https://github.com/bramkragten
@@ -273,20 +201,20 @@ noteworthy changes this release:
 [Wallbox]: /integrations/wallbox
 [Yolink]: /integrations/yolink
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- [Bluetooth], added by [@bdraco]
-- [Govee Bluetooth], added by [@bdraco]
-- [Home Assistant Alerts], added by [@emontnemery] & [@balloob]
-- [INKBIRD], added by [@bdraco]
-- [Moat], added by [@bdraco]
-- [NextDNS], added by [@bieniu]
-- [Repairs], added by [@emontnemery]
-- [Rhasspy], added by [@balloob]
-- [SensorPush], added by [@bdraco]
-- [Xiaomi BLE], added by [@Jc2k]
+- [Bluetooth]，由 [@bdraco] 添加
+- [Govee Bluetooth]，由 [@bdraco] 添加
+- [Home Assistant Alerts]，由 [@emontnemery] 和 [@balloob] 添加
+- [INKBIRD]，由 [@bdraco] 添加
+- [Moat]，由 [@bdraco] 添加
+- [NextDNS]，由 [@bieniu] 添加
+- [Repairs]，由 [@emontnemery] 添加
+- [Rhasspy]，由 [@balloob] 添加
+- [SensorPush]，由 [@bdraco] 添加
+- [Xiaomi BLE]，由 [@Jc2k] 添加
 
 [@balloob]: https://github.com/balloob
 [@bdraco]: https://github.com/bdraco
@@ -304,38 +232,38 @@ We welcome the following new integrations in this release:
 [SensorPush]: /integrations/sensorpush
 [Xiaomi BLE]: /integrations/xiaomi_ble
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- [Anthem A/V Receivers], done by [@Hyralex]
-- [Bose SoundTouch], done by [@kroimon]
+- [Anthem A/V Receivers]，由 [@Hyralex] 完成
+- [Bose SoundTouch]，由 [@kroimon] 完成
 
 [@kroimon]: https://github.com/kroimon
 [@Hyralex]: https://github.com/Hyralex
 [Anthem A/V Receivers]: /integrations/anthemav
 [Bose SoundTouch]: /integrations/soundtouch
 
-## Release 2022.8.1 - August 4
+## 2022.8.1 版本 - 8 月 4 日
 
-- Fix zwave_js addon info ([@MartinHjelmare] - [#76044]) ([hassio docs]) ([zwave_js docs])
-- Bump bleak to 0.15.1 ([@bdraco] - [#76136]) ([bluetooth docs])
-- Allow climate operation mode fan_only as custom mode in Alexa ([@jbouwh] - [#76148]) ([alexa docs])
-- Remove icon attribute if device class is set ([@dgomes] - [#76161]) ([integration docs])
-- Fix flux_led ignored entries not being respected ([@bdraco] - [#76173]) ([flux_led docs])
-- Fix race in bluetooth async_process_advertisements ([@bdraco] - [#76176]) ([bluetooth docs])
-- Add repair item to remove no-longer-functioning Flu Near You integration ([@bachya] - [#76177]) ([flunearyou docs]) (deprecation)
-- Fix arm away in Risco ([@OnFreund] - [#76188]) ([risco docs])
-- Fix nullable ip_address in mikrotik ([@engrbm87] - [#76197]) ([mikrotik docs])
-- Mark RPI Power binary sensor as diagnostic ([@frenck] - [#76198]) ([rpi_power docs])
-- BLE pairing reliablity fixes for HomeKit Controller ([@bdraco] - [#76199]) ([homekit_controller docs]) (dependency)
-- Bump NextDNS library ([@bieniu] - [#76207]) ([nextdns docs])
-- Bump AIOAladdin Connect to 0.1.41 ([@mkmer] - [#76217]) ([aladdin_connect docs]) (dependency)
-- Fix spelling of OpenWrt in luci integration manifest ([@frenck] - [#76219]) ([luci docs])
-- Fix Life360 recovery from server errors ([@pnbruckner] - [#76231]) ([life360 docs])
-- More explicitly call out special cases with SimpliSafe authorization code ([@bachya] - [#76232]) ([simplisafe docs])
-- Enable strict typing for HomeKit Controller config flow module ([@Jc2k] - [#76233]) ([homekit_controller docs])
-- Fix some homekit_controller pylint warnings and (local only) test failures ([@Jc2k] - [#76122]) ([homekit_controller docs])
+- 修复 zwave_js 附加组件信息 ([@MartinHjelmare] - [#76044]) ([hassio docs]) ([zwave_js docs])
+- 将 bleak 升级到 0.15.1 ([@bdraco] - [#76136]) ([bluetooth docs])
+- 允许在 Alexa 中将 climate 操作模式 fan_only 作为自定义模式 ([@jbouwh] - [#76148]) ([alexa docs])
+- 如果设置了设备类别，则移除图标属性 ([@dgomes] - [#76161]) ([integration docs])
+- 修复 flux_led 忽略的条目未被遵守的问题 ([@bdraco] - [#76173]) ([flux_led docs])
+- 修复 bluetooth async_process_advertisements 中的竞态问题 ([@bdraco] - [#76176]) ([bluetooth docs])
+- 添加修复项以移除不再工作的 Flu Near You 集成 ([@bachya] - [#76177]) ([flunearyou docs])（弃用）
+- 修复 Risco 中的外出布防 ([@OnFreund] - [#76188]) ([risco docs])
+- 修复 mikrotik 中可为空的 ip_address ([@engrbm87] - [#76197]) ([mikrotik docs])
+- 将 RPI Power 二进制传感器标记为诊断 ([@frenck] - [#76198]) ([rpi_power docs])
+- HomeKit Controller 的 BLE 配对可靠性修复 ([@bdraco] - [#76199]) ([homekit_controller docs])（依赖）
+- 升级 NextDNS 库 ([@bieniu] - [#76207]) ([nextdns docs])
+- 将 AIOAladdin Connect 升级到 0.1.41 ([@mkmer] - [#76217]) ([aladdin_connect docs])（依赖）
+- 修复 luci 集成清单中 OpenWrt 的拼写 ([@frenck] - [#76219]) ([luci docs])
+- 修复 Life360 从服务器错误中恢复的问题 ([@pnbruckner] - [#76231]) ([life360 docs])
+- 更明确地说明 SimpliSafe 授权码的特殊情况 ([@bachya] - [#76232]) ([simplisafe docs])
+- 为 HomeKit Controller 配置流程模块启用严格类型检查 ([@Jc2k] - [#76233]) ([homekit_controller docs])
+- 修复一些 homekit_controller 的 pylint 警告和（仅本地）测试失败 ([@Jc2k] - [#76122]) ([homekit_controller docs])
 
 [#76044]: https://github.com/home-assistant/core/pull/76044
 [#76122]: https://github.com/home-assistant/core/pull/76122
@@ -384,18 +312,18 @@ The following integrations are now available via the Home Assistant UI:
 [simplisafe docs]: /integrations/simplisafe/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2022.8.2 - August 7
+## 2022.8.2 版本 - 8 月 7 日
 
-- Update gree to use the network component to set discovery interfaces ([@Jc2k] - [#75812]) ([gree docs])
-- Use stored philips_js system data on start ([@elupus] - [#75981]) ([philips_js docs])
-- Ensure bluetooth recovers if Dbus gets restarted ([@bdraco] - [#76249]) ([bluetooth docs])
-- Fix default sensor names in NextDNS integration ([@bieniu] - [#76264]) ([nextdns docs])
-- Bump ZHA dependencies ([@puddly] - [#76275]) ([zha docs])
-- Bump pydeconz to v102 ([@Kane610] - [#76287]) ([deconz docs])
-- Fix ZHA light color temp support ([@dmulcahey] - [#76305]) ([zha docs])
-- Bump pySwitchbot to 0.18.4 ([@bdraco] - [#76322]) ([switchbot docs])
-- Bump aiobafi6 to 0.7.2 to unblock #76328 ([@jfroy] - [#76330]) ([baf docs])
-- Postpone broadlink platform switch until config entry is ready ([@elupus] - [#76371]) ([broadlink docs])
+- 更新 gree 以使用网络组件设置发现接口 ([@Jc2k] - [#75812]) ([gree docs])
+- 启动时使用存储的 philips_js 系统数据 ([@elupus] - [#75981]) ([philips_js docs])
+- 确保 Dbus 重启后蓝牙能够恢复 ([@bdraco] - [#76249]) ([bluetooth docs])
+- 修复 NextDNS 集成中的默认传感器名称 ([@bieniu] - [#76264]) ([nextdns docs])
+- 升级 ZHA 依赖 ([@puddly] - [#76275]) ([zha docs])
+- 将 pydeconz 升级到 v102 ([@Kane610] - [#76287]) ([deconz docs])
+- 修复 ZHA 灯光色温支持 ([@dmulcahey] - [#76305]) ([zha docs])
+- 将 pySwitchbot 升级到 0.18.4 ([@bdraco] - [#76322]) ([switchbot docs])
+- 将 aiobafi6 升级到 0.7.2 以解除 #76328 的阻塞 ([@jfroy] - [#76330]) ([baf docs])
+- 将 broadlink 平台切换推迟到配置条目就绪之后 ([@elupus] - [#76371]) ([broadlink docs])
 
 [#75812]: https://github.com/home-assistant/core/pull/75812
 [#75981]: https://github.com/home-assistant/core/pull/75981
@@ -425,20 +353,19 @@ The following integrations are now available via the Home Assistant UI:
 [switchbot docs]: /integrations/switchbot/
 [zha docs]: /integrations/zha/
 
-## Release 2022.8.3 - August 9
-
-- Add debug logging for unknown Notion errors ([@bachya] - [#76395]) ([notion docs])
-- Automatically enable common RainMachine restriction entities ([@bachya] - [#76405]) ([rainmachine docs])
-- Fix bug where RainMachine entity states don't populate on startup ([@bachya] - [#76412]) ([rainmachine docs])
-- Fix Govee 5185 Meat Thermometers with older firmware not being discovered ([@bdraco] - [#76414]) ([govee_ble docs])
-- Fix iCloud listeners ([@epenet] - [#76437]) ([icloud docs])
-- Bump version of pyunifiprotect to 4.0.12 ([@AngellusMortis] - [#76465]) ([unifiprotect docs])
-- Bump aiohomekit to 1.2.6 ([@bdraco] - [#76488]) ([homekit_controller docs])
-- Fix inkbird ibbq2s that identify with xbbq ([@bdraco] - [#76492]) ([inkbird docs])
-- Bump govee-ble to 0.14.0 to fix H5052 sensors ([@bdraco] - [#76497]) ([govee_ble docs])
-- Fix pairing with HK accessories that do not provide format for vendor chars ([@bdraco] - [#76502]) ([homekit_controller docs])
-- Fix #76283 ([@ocalvo] - [#76531]) ([sms docs])
-- Bump aiohomekit to 1.2.8 ([@bdraco] - [#76532]) ([homekit_controller docs])
+## 2022.8.3 版本 - 8 月 9 日
+- 为未知的 Notion 错误添加调试日志（[@bachya] - [#76395]）（[notion docs]）
+- 自动启用常见的 RainMachine 限制实体（[@bachya] - [#76405]）（[rainmachine docs]）
+- 修复 RainMachine 实体状态在启动时未填充的问题（[@bachya] - [#76412]）（[rainmachine docs]）
+- 修复搭载旧固件的 Govee 5185 肉类温度计无法被发现的问题（[@bdraco] - [#76414]）（[govee_ble docs]）
+- 修复 iCloud 监听器（[@epenet] - [#76437]）（[icloud docs]）
+- 将 pyunifiprotect 版本升级至 4.0.12（[@AngellusMortis] - [#76465]）（[unifiprotect docs]）
+- 将 aiohomekit 升级至 1.2.6（[@bdraco] - [#76488]）（[homekit_controller docs]）
+- 修复以 xbbq 标识的 inkbird ibbq2s（[@bdraco] - [#76492]）（[inkbird docs]）
+- 将 govee-ble 升级至 0.14.0 以修复 H5052 传感器（[@bdraco] - [#76497]）（[govee_ble docs]）
+- 修复与不提供厂商特性格式的 HomeKit 配件配对的问题（[@bdraco] - [#76502]）（[homekit_controller docs]）
+- 修复 #76283（[@ocalvo] - [#76531]）（[sms docs]）
+- 将 aiohomekit 升级至 1.2.8（[@bdraco] - [#76532]）（[homekit_controller docs]）
 
 [#76395]: https://github.com/home-assistant/core/pull/76395
 [#76405]: https://github.com/home-assistant/core/pull/76405
@@ -466,17 +393,17 @@ The following integrations are now available via the Home Assistant UI:
 [sms docs]: /integrations/sms/
 [unifiprotect docs]: /integrations/unifiprotect/
 
-## Release 2022.8.4 - August 12
+## 2022.8.4 版本 - 8 月 12 日
 
-- Bump ZHA dependencies ([@puddly] - [#76565]) ([zha docs])
-- Replaces aiohttp.hdrs CONTENT_TYPE with plain string for the Swisscom integration ([@DeeVeX] - [#76568]) ([swisscom docs])
-- Fix homekit_controller not noticing ip and port changes that zeroconf has found ([@Jc2k] - [#76570]) ([homekit_controller docs])
-- Fix Spotify deviding None value in current progress ([@frenck] - [#76581]) ([spotify docs])
-- Improve code quality in huawei_lte ([@a-p-z] - [#76583]) ([huawei_lte docs])
-- Fix Govee 5181 with old firmware ([@bdraco] - [#76600]) ([govee_ble docs])
-- Fix evohome preset modes ([@MartinHjelmare] - [#76606]) ([evohome docs])
-- Add missing _abort_if_unique_id_configured to ble integrations ([@bdraco] - [#76624]) ([govee_ble docs]) ([sensorpush docs]) ([inkbird docs]) ([xiaomi_ble docs]) ([moat docs])
-- Fix non-awaited coroutine in BMW notify ([@rikroe] - [#76664]) ([bmw_connected_drive docs])
+- 升级 ZHA 依赖（[@puddly] - [#76565]）（[zha docs]）
+- 为 Swisscom 集成将 aiohttp.hdrs 的 CONTENT_TYPE 替换为普通字符串（[@DeeVeX] - [#76568]）（[swisscom docs]）
+- 修复 homekit_controller 未注意到 zeroconf 发现的 IP 和端口变化的问题（[@Jc2k] - [#76570]）（[homekit_controller docs]）
+- 修复 Spotify 在当前进度中除以 None 值的问题（[@frenck] - [#76581]）（[spotify docs]）
+- 改进 huawei_lte 的代码质量（[@a-p-z] - [#76583]）（[huawei_lte docs]）
+- 修复使用旧固件的 Govee 5181（[@bdraco] - [#76600]）（[govee_ble docs]）
+- 修复 evohome 预设模式（[@MartinHjelmare] - [#76606]）（[evohome docs]）
+- 为 BLE 集成添加缺失的 _abort_if_unique_id_configured（[@bdraco] - [#76624]）（[govee_ble docs]）（[sensorpush docs]）（[inkbird docs]）（[xiaomi_ble docs]）（[moat docs]）
+- 修复 BMW 通知中未等待的协程（[@rikroe] - [#76664]）（[bmw_connected_drive docs]）
 
 [#76565]: https://github.com/home-assistant/core/pull/76565
 [#76568]: https://github.com/home-assistant/core/pull/76568
@@ -508,26 +435,26 @@ The following integrations are now available via the Home Assistant UI:
 [xiaomi_ble docs]: /integrations/xiaomi_ble/
 [zha docs]: /integrations/zha/
 
-## Release 2022.8.5 - August 15
+## 2022.8.5 版本 - 8 月 15 日
 
-- Update systembridgeconnector to 3.4.4 ([@timmo001] - [#75362]) ([system_bridge docs])
-- 🐛 Fix "The request content was malformed" error in home_connect ([@hansgoed] - [#76411]) ([home_connect docs])
-- Bump pySwitchbot to 0.18.5 ([@bdraco] - [#76640]) ([switchbot docs])
-- Bump pySwitchbot to 0.18.6 to fix disconnect race ([@bdraco] - [#76656]) ([switchbot docs])
-- Bump pySwitchbot to 0.18.10 to handle empty data and disconnects ([@bdraco] - [#76684]) ([switchbot docs])
-- Fix google calendar disabled entity handling ([@allenporter] - [#76699]) ([google docs])
-- Motion Blinds fix OperationNotAllowed ([@starkillerOG] - [#76712]) ([motion_blinds docs])
-- Update xknx to 1.0.0 🎉 ([@marvin-w] - [#76734]) ([knx docs])
-- Bump aiohomekit to 1.2.10 ([@bdraco] - [#76738]) ([homekit_controller docs])
-- Fix bad data with inkbird bbq sensors ([@bdraco] - [#76739]) ([inkbird docs])
-- Bump bimmer_connected to 0.10.2 ([@rikroe] - [#76751]) ([bmw_connected_drive docs])
-- Bump aiohue to 4.5.0 ([@marcelveldt] - [#76757]) ([hue docs])
-- Fix stale data with SensorPush sensors ([@bdraco] - [#76771]) ([sensorpush docs])
-- Bump homeconnect to 0.7.2 ([@BraveChicken1] - [#76773]) ([home_connect docs])
-- Bump aiohomekit to 1.2.11 ([@bdraco] - [#76784]) ([homekit_controller docs])
-- Fix bluetooth callback registration not surviving a reload ([@bdraco] - [#76817]) ([bluetooth docs])
-- Correct referenced entities and devices for event triggers ([@emontnemery] - [#76818]) ([automation docs])
-- Fix lifx homekit discoveries not being ignorable or updating the IP ([@bdraco] - [#76825]) ([lifx docs])
+- 将 systembridgeconnector 更新至 3.4.4（[@timmo001] - [#75362]）（[system_bridge docs]）
+- 🐛 修复 home_connect 中"请求内容格式错误"的错误（[@hansgoed] - [#76411]）（[home_connect docs]）
+- 将 pySwitchbot 升级至 0.18.5（[@bdraco] - [#76640]）（[switchbot docs]）
+- 将 pySwitchbot 升级至 0.18.6 以修复断开连接的竞态问题（[@bdraco] - [#76656]）（[switchbot docs]）
+- 将 pySwitchbot 升级至 0.18.10 以处理空数据和断开连接（[@bdraco] - [#76684]）（[switchbot docs]）
+- 修复 Google 日历已禁用实体的处理（[@allenporter] - [#76699]）（[google docs]）
+- Motion Blinds 修复 OperationNotAllowed（[@starkillerOG] - [#76712]）（[motion_blinds docs]）
+- 将 xknx 更新至 1.0.0 🎉（[@marvin-w] - [#76734]）（[knx docs]）
+- 将 aiohomekit 升级至 1.2.10（[@bdraco] - [#76738]）（[homekit_controller docs]）
+- 修复 inkbird BBQ 传感器的错误数据（[@bdraco] - [#76739]）（[inkbird docs]）
+- 将 bimmer_connected 升级至 0.10.2（[@rikroe] - [#76751]）（[bmw_connected_drive docs]）
+- 将 aiohue 升级至 4.5.0（[@marcelveldt] - [#76757]）（[hue docs]）
+- 修复 SensorPush 传感器的过期数据（[@bdraco] - [#76771]）（[sensorpush docs]）
+- 将 homeconnect 升级至 0.7.2（[@BraveChicken1] - [#76773]）（[home_connect docs]）
+- 将 aiohomekit 升级至 1.2.11（[@bdraco] - [#76784]）（[homekit_controller docs]）
+- 修复蓝牙回调注册在重载后失效的问题（[@bdraco] - [#76817]）（[bluetooth docs]）
+- 修正事件触发器引用的实体和设备（[@emontnemery] - [#76818]）（[automation docs]）
+- 修复 lifx 的 HomeKit 发现结果无法忽略或更新 IP 的问题（[@bdraco] - [#76825]）（[lifx docs]）
 
 [#75362]: https://github.com/home-assistant/core/pull/75362
 [#76411]: https://github.com/home-assistant/core/pull/76411
@@ -572,16 +499,16 @@ The following integrations are now available via the Home Assistant UI:
 [switchbot docs]: /integrations/switchbot/
 [system_bridge docs]: /integrations/system_bridge/
 
-## Release 2022.8.6 - August 17
+## 2022.8.6 版本 - 8 月 17 日
 
-- Fix displayed units for BMW Connected Drive ([@rikroe] - [#76613]) ([bmw_connected_drive docs])
-- Fix Overkiz startup order to prevent unnamed device showing up ([@iMicknl] - [#76695]) ([overkiz docs])
-- Bump pynetgear to 0.10.7 ([@starkillerOG] - [#76754]) ([netgear docs])
-- Correct restoring of mobile_app sensors ([@emontnemery] - [#76886]) ([mobile_app docs])
-- Fix acmeda set cover tilt position ([@epenet] - [#76927]) ([acmeda docs])
-- Fix race in notify setup ([@bdraco] - [#76954]) ([notify docs])
-- Pass the real config for Discord ([@tkdrob] - [#76959]) ([discord docs])
-- Pass the real config for Slack ([@tkdrob] - [#76960]) ([slack docs])
+- 修复 BMW Connected Drive 显示的单位（[@rikroe] - [#76613]）（[bmw_connected_drive docs]）
+- 修复 Overkiz 启动顺序以防止出现未命名的设备（[@iMicknl] - [#76695]）（[overkiz docs]）
+- 将 pynetgear 升级至 0.10.7（[@starkillerOG] - [#76754]）（[netgear docs]）
+- 修正 mobile_app 传感器的恢复（[@emontnemery] - [#76886]）（[mobile_app docs]）
+- 修复 acmeda 设置卷帘倾斜位置的问题（[@epenet] - [#76927]）（[acmeda docs]）
+- 修复通知设置中的竞态问题（[@bdraco] - [#76954]）（[notify docs]）
+- 为 Discord 传递真实的配置（[@tkdrob] - [#76959]）（[discord docs]）
+- 为 Slack 传递真实的配置（[@tkdrob] - [#76960]）（[slack docs]）
 
 [#76613]: https://github.com/home-assistant/core/pull/76613
 [#76695]: https://github.com/home-assistant/core/pull/76695
@@ -607,21 +534,21 @@ The following integrations are now available via the Home Assistant UI:
 [overkiz docs]: /integrations/overkiz/
 [slack docs]: /integrations/slack/
 
-## Release 2022.8.7 - August 25
+## 2022.8.7 版本 - 8 月 25 日
 
-- Add edl21 sensor unit mapping for Hz ([@StephanU] - [#76783]) ([edl21 docs])
-- Change growatt server URL ([@coffeedave] - [#76824]) ([growatt_server docs])
-- Bump pySwitchbot to 0.18.12 ([@bdraco] - [#77040]) ([switchbot docs])
-- Bump pySwitchbot to 0.18.14 ([@bdraco] - [#77090]) ([switchbot docs])
-- Protect against an exception in Shelly climate platform ([@bieniu] - [#77102]) ([shelly docs])
-- Bump ZHA dependencies ([@puddly] - [#77125]) ([zha docs])
-- Minor deCONZ clean up ([@Kane610] - [#76323]) ([deconz docs])
-- Fix level controllable output controls in deCONZ ([@Kane610] - [#77223]) ([deconz docs])
-- Fix Aladdin connect multiple doors on one device ([@mkmer] - [#77226]) ([aladdin_connect docs])
-- Fix met_eireann default wind speed unit ([@donoghdb] - [#77229]) ([met_eireann docs])
-- Update xknx to 1.0.1 ([@farmio] - [#77244]) ([knx docs])
-- Fix grid_export_limit unit for DT inverters ([@mletenay] - [#77290]) ([goodwe docs])
-- Add BLE sensor to Aladdin_connect ([@mkmer] - [#76221]) ([aladdin_connect docs])
+- 为 edl21 传感器添加 Hz 的单位映射（[@StephanU] - [#76783]）（[edl21 docs]）
+- 更改 growatt server URL（[@coffeedave] - [#76824]）（[growatt_server docs]）
+- 将 pySwitchbot 升级至 0.18.12（[@bdraco] - [#77040]）（[switchbot docs]）
+- 将 pySwitchbot 升级至 0.18.14（[@bdraco] - [#77090]）（[switchbot docs]）
+- 防止 Shelly 气候平台中的异常（[@bieniu] - [#77102]）（[shelly docs]）
+- 升级 ZHA 依赖（[@puddly] - [#77125]）（[zha docs]）
+- deCONZ 小幅清理（[@Kane610] - [#76323]）（[deconz docs]）
+- 修复 deCONZ 中可调节级别的输出控制（[@Kane610] - [#77223]）（[deconz docs]）
+- 修复 Aladdin Connect 一台设备上的多扇门（[@mkmer] - [#77226]）（[aladdin_connect docs]）
+- 修复 met_eireann 默认风速单位（[@donoghdb] - [#77229]）（[met_eireann docs]）
+- 将 xknx 更新至 1.0.1（[@farmio] - [#77244]）（[knx docs]）
+- 修复 DT 逆变器的上网电量限制单位（[@mletenay] - [#77290]）（[goodwe docs]）
+- 为 Aladdin_connect 添加 BLE 传感器（[@mkmer] - [#76221]）（[aladdin_connect docs]）
 
 [#76221]: https://github.com/home-assistant/core/pull/76221
 [#76323]: https://github.com/home-assistant/core/pull/76323
@@ -657,44 +584,34 @@ The following integrations are now available via the Home Assistant UI:
 [switchbot docs]: /integrations/switchbot/
 [zha docs]: /integrations/zha/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+您更喜欢电子邮件？[订阅我们的 Building the Open Home 新闻通讯](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接送到您的收件箱。
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+以下是此版本中按主题或集成列出的破坏性变更。点击其中一项可阅读有关该特定项目破坏性变更的更多信息。
 
 {% details "Advantage Air" %}
 
-Each AC will have its own device, different from the one previously created.
-Any automations or scripts that target the device will need to be corrected.
+每台空调都将拥有自己的设备，与之前创建的设备不同。任何以该设备为目标的自动化或脚本都需要进行修正。
 
-([@Bre77] - [#75395]) ([documentation](/integrations/advantage_air))
+（[@Bre77] - [#75395]）（[文档](/integrations/advantage_air)）
 
 [@Bre77]: https://github.com/Bre77
 [#75395]: https://github.com/home-assistant/core/pull/75395
 
 ---
 
-The previsouly deprecated service `advantage_air.set_myzone` has been removed.
-Use the available MyZone select entity instead.
+之前已弃用的服务 `advantage_air.set_myzone` 已被移除。请改用可用的 MyZone 选择实体。
 
-([@Bre77] - [#75160]) ([documentation](/integrations/advantage_air))
+（[@Bre77] - [#75160]）（[文档](/integrations/advantage_air)）
 
 [@Bre77]: https://github.com/Bre77
 [#75160]: https://github.com/home-assistant/core/pull/75160
@@ -703,9 +620,9 @@ Use the available MyZone select entity instead.
 
 {% details "Calendar" %}
 
-Calendar description attributes are no longer written into the recorder database.
+日历描述属性不再写入记录器数据库。
 
-([@allenporter] - [#75375]) ([documentation](/integrations/calendar))
+（[@allenporter] - [#75375]）（[文档](/integrations/calendar)）
 
 [@allenporter]: https://github.com/allenporter
 [#75375]: https://github.com/home-assistant/core/pull/75375
@@ -714,13 +631,11 @@ Calendar description attributes are no longer written into the recorder database
 
 {% details "HERE Travel Time" %}
 
-The single HERE Travel Time sensor with attributes is split up into separate
-sensors for Duration, Duration in Traffic, Route, Distance, Origin, Destination.
+原先带有属性的单一 HERE Travel Time 传感器被拆分为多个独立的传感器：时长、交通中的时长、路线、距离、起点、终点。
 
-If you used the entity attributes in your automation or scripts, you will need
-to adapt them to this change.
+如果您在自动化或脚本中使用了实体属性，则需要根据此变更进行调整。
 
-([@eifinger] - [#72405]) ([documentation](/integrations/here_travel_time))
+（[@eifinger] - [#72405]）（[文档](/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#72405]: https://github.com/home-assistant/core/pull/72405
@@ -729,11 +644,9 @@ to adapt them to this change.
 
 {% details "HomeKit Controller" %}
 
-The ecobee Fan mode number entity has been removed as HomeKit Controller
-[now implements fan mode](/integrations/climate/#service-climateset_fan_mode)
-on the climate entity which replaces this functionality.
+ecobee 风扇模式数字实体已被移除，因为 HomeKit Controller [现在在气候实体上实现了风扇模式](/integrations/climate/#service-climateset_fan_mode)，取代了此功能。
 
-([@bdraco] - [#74440]) ([documentation](/integrations/homekit_controller))
+（[@bdraco] - [#74440]）（[文档](/integrations/homekit_controller)）
 
 [@bdraco]: https://github.com/bdraco
 [#74440]: https://github.com/home-assistant/core/pull/74440
@@ -742,24 +655,15 @@ on the climate entity which replaces this functionality.
 
 {% details "LIFX" %}
 
-Each LIFX device now has its own integration entry. The existing entry will be
-migrated to separate entries automatically as each device is discovered,
-and will automatically be removed once all devices are found.
+现在每台 LIFX 设备都有自己的集成条目。随着每台设备被发现，现有条目将自动迁移为独立的条目，并在找到所有设备后自动移除。
 
-Migrating to an integration entry per device allows Home Assistant to
-take care of discovery IP updates and retries, dramatically improving the
-integration's reliability.
+迁移为每台设备一个集成条目，使 Home Assistant 能够处理发现的 IP 更新和重试，从而显著提高集成的可靠性。
 
-LIFX can now be configured manually by IP address. DHCP, HomeKit,
-and native discovery are supported for updating IP addresses to
-ensure we never lose track of a device.
+LIFX 现在可以通过 IP 地址手动配置。支持 DHCP、HomeKit 和原生发现来更新 IP 地址，以确保我们永远不会丢失对设备的跟踪。
 
-Advanced YAML configuration is deprecated and will be removed
-in a future release. Advanced YAML configuration is no longer necessary as the
-integration now fully utilizes [Network Configuration](/integrations/network/),
-and can also function without working discovery.
+高级 YAML 配置已被弃用，并将在未来的版本中移除。高级 YAML 配置不再必要，因为该集成现在完全利用了[网络配置](/integrations/network/)，并且即使发现功能不可用也能正常工作。
 
-([@bdraco] - [#74316]) ([documentation](/integrations/lifx))
+（[@bdraco] - [#74316]）（[文档](/integrations/lifx)）
 
 [@bdraco]: https://github.com/bdraco
 [#74316]: https://github.com/home-assistant/core/pull/74316
@@ -768,13 +672,11 @@ and can also function without working discovery.
 
 {% details "Logger" %}
 
-Timestamps in the Home Assistant log file now include millisecond-level
-resolution.
+Home Assistant 日志文件中的时间戳现在包含毫秒级精度。
 
-Scripts or external log system that rely on this will need to be updated
-to handle the extra decimal places.
+依赖于此的脚本或外部日志系统需要更新，以处理额外的小数位。
 
-([@puddly] - [#74518]) ([documentation](/integrations/logger))
+（[@puddly] - [#74518]）（[文档](/integrations/logger)）
 
 [@puddly]: https://github.com/puddly
 [#74518]: https://github.com/home-assistant/core/pull/74518
@@ -783,46 +685,44 @@ to handle the extra decimal places.
 
 {% details "Material Design Icons" %}
 
-In the latest Material Design Icons update,
-[several icons have been renamed or removed](https://pictogrammers.com/docs/library/mdi/releases/changelog/#version-7096).
-Removed and renamed icons will continue to work for the next two releases.
+在最新的 Material Design Icons 更新中，[若干图标已被重命名或移除](https://pictogrammers.com/docs/library/mdi/releases/changelog/#version-7096)。被移除和重命名的图标在接下来的两个版本中仍可继续使用。
 
-Please make sure you update any use of the following MDI icons:
+请确保更新以下 MDI 图标的所有使用：
 
-Removed:
+已移除：
 
-- `mdi:android-messages` - Use `mdi:message-text` instead.
-- `mdi:book-variant-multiple` - Use `mdi:bookmark-box-multiple` instead.
-- `mdi:desktop-mac` - Use `mdi:monitor` instead.
-- `mdi:desktop-mac-dashboard` - Use `mdi:monitor-dashboard` instead.
+- `mdi:android-messages` - 请改用 `mdi:message-text`。
+- `mdi:book-variant-multiple` - 请改用 `mdi:bookmark-box-multiple`。
+- `mdi:desktop-mac` - 请改用 `mdi:monitor`。
+- `mdi:desktop-mac-dashboard` - 请改用 `mdi:monitor-dashboard`。
 - `mdi:discord`
 - `mdi:google-home`
-- `tablet-android` - Use `mdi:tablet` instead.
+- `tablet-android` - 请改用 `mdi:tablet`。
 
-Renamed:
+已重命名：
 
-- `mdi:diving-scuba` to `mdi:diving-scuba-mask`
-- `mdi:email-send` to `mdi:email-arrow-right`
-- `mdi:email-send-outline` to `mdi:email-arrow-right-outline`
-- `mdi:email-receive` to `mdi:email-arrow-left`
-- `mdi:email-receive-outline` to `mdi:email-arrow-left-outline`
-- `mdi:format-textdirection-r-to-l` to `mdi:format-pilcrow-arrow-left`
-- `mdi:format-textdirection-l-to-r` to `mdi:format-pilcrow-arrow-right`
-- `mdi:globe-light` to `mdi:globe-light-outline`
-- `mdi:google-controller` to `mdi:controller`
-- `mdi:google-controller-off` to `mdi:controller-off`
-- `mdi:lecturn` to `mdi:lectern`
-- `mdi:mosque` to `mdi:mosque-outline`
-- `mdi:receipt` to `mdi:receipt-text`
-- `mdi:receipt-outline` to `mdi:receipt-text-outline`
-- `mdi:silo` to `mdi:silo-outline`
-- `mdi:text-to-speech` to `mdi:microphone-message`
-- `mdi:text-to-speech-off` to `mdi:microphone-message-off`
-- `mdi:timeline-help` to `mdi:timeline-question`
-- `mdi:timeline-help-outline` to `mdi:timeline-question-outline`
-- `mdi:vector-point` to `mdi:vector-point-select`
+- `mdi:diving-scuba` 改为 `mdi:diving-scuba-mask`
+- `mdi:email-send` 改为 `mdi:email-arrow-right`
+- `mdi:email-send-outline` 改为 `mdi:email-arrow-right-outline`
+- `mdi:email-receive` 改为 `mdi:email-arrow-left`
+- `mdi:email-receive-outline` 改为 `mdi:email-arrow-left-outline`
+- `mdi:format-textdirection-r-to-l` 改为 `mdi:format-pilcrow-arrow-left`
+- `mdi:format-textdirection-l-to-r` 改为 `mdi:format-pilcrow-arrow-right`
+- `mdi:globe-light` 改为 `mdi:globe-light-outline`
+- `mdi:google-controller` 改为 `mdi:controller`
+- `mdi:google-controller-off` 改为 `mdi:controller-off`
+- `mdi:lecturn` 改为 `mdi:lectern`
+- `mdi:mosque` 改为 `mdi:mosque-outline`
+- `mdi:receipt` 改为 `mdi:receipt-text`
+- `mdi:receipt-outline` 改为 `mdi:receipt-text-outline`
+- `mdi:silo` 改为 `mdi:silo-outline`
+- `mdi:text-to-speech` 改为 `mdi:microphone-message`
+- `mdi:text-to-speech-off` 改为 `mdi:microphone-message-off`
+- `mdi:timeline-help` 改为 `mdi:timeline-question`
+- `mdi:timeline-help-outline` 改为 `mdi:timeline-question-outline`
+- `mdi:vector-point` 改为 `mdi:vector-point-select`
 
-([@goyney] - [#13175])
+（[@goyney] - [#13175]）
 
 [@bdraco]: https://github.com/goyney
 [#13175]: https://github.com/home-assistant/frontend/pull/13175
@@ -831,11 +731,9 @@ Renamed:
 
 {% details "Sonos" %}
 
-The previously deprecated `sonos.join` and `sonos.unjoin` services have been
-removed in favor of the standard `media_player.join` and `media_player.unjoin`
-services.
+之前已弃用的 `sonos.join` 和 `sonos.unjoin` 服务已被移除，取而代之的是标准的 `media_player.join` 和 `media_player.unjoin` 服务。
 
-([@jjlawren] - [#74476]) ([documentation](/integrations/sonos))
+（[@jjlawren] - [#74476]）（[文档](/integrations/sonos)）
 
 [@jjlawren]: https://github.com/jjlawren
 [#74476]: https://github.com/home-assistant/core/pull/74476
@@ -844,16 +742,11 @@ services.
 
 {% details "SwitchBot" %}
 
-The [Bluetooth integration](/integrations/bluetooth) must be enabled before
-switchbot can be used. Bluetooth is automatically discovered in most cases,
-but can be manually added from [the integrations page](/integrations/bluetooth)
-if it is not.
+在使用 switchbot 之前必须启用[蓝牙集成](/integrations/bluetooth)。在大多数情况下，蓝牙会被自动发现，但如果没有，可以从[集成页面](/integrations/bluetooth)手动添加。
 
-The `Time between updates (seconds)` and `How long to scan for advertisement data`
-options have been removed as they are no longer needed since the integration
-is now push instead of polling.
+`Time between updates (seconds)` 和 `How long to scan for advertisement data` 选项已被移除，因为该集成现在采用推送而非轮询方式，这些选项已不再需要。
 
-([@bdraco] - [#75645]) ([documentation](/integrations/switchbot))
+（[@bdraco] - [#75645]）（[文档](/integrations/switchbot)）
 
 [@bdraco]: https://github.com/bdraco
 [#75645]: https://github.com/home-assistant/core/pull/75645
@@ -862,38 +755,32 @@ is now push instead of polling.
 
 {% details "Z-Wave" %}
 
-Carbon Monoxide binary sensors have changed their device class from
-`gas` to `co`.
+一氧化碳二进制传感器的设备类别已从 `gas` 更改为 `co`。
 
-([@EnochPrime] - [#75649]) ([documentation](/integrations/zwave_js))
+（[@EnochPrime] - [#75649]）（[文档](/integrations/zwave_js)）
 
 [@EnochPrime]: https://github.com/EnochPrime
 [#75649]: https://github.com/home-assistant/core/pull/75649
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，并且想了解适用于您集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得关注的内容：
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-- [Store is now a Generic class](https://developers.home-assistant.io/blog/2022/07/08/generic-store)
-- [Waiting for config entry platforms](https://developers.home-assistant.io/blog/2022/07/08/config_entry_forwards)
-- [Adopting a new way to name entities](https://developers.home-assistant.io/blog/2022/07/10/entity_naming)
+- [Store 现在是一个泛型类](https://developers.home-assistant.io/blog/2022/07/08/generic-store)
+- [等待配置条目平台](https://developers.home-assistant.io/blog/2022/07/08/config_entry_forwards)
+- [采用新的实体命名方式](https://developers.home-assistant.io/blog/2022/07/10/entity_naming)
 
-## Farewell to the following
-
-The following integrations are also no longer available as of this release:
+## 告别以下内容
+以下集成自本版本起也不再可用：
 
 - **XBee**
 - **SoChain**
 - **Google Play Music Desktop Player (GPMDP)**
 
-All three were previously disabled due to incompatibilities and have now been
-removed.
+这三个集成此前均因不兼容问题而被禁用，现已被移除。
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2022.8](/changelogs/core-2022.8)
+当然，本版本还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2022.8 完整更新日志](/changelogs/core-2022.8)

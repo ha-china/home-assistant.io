@@ -12,405 +12,292 @@ categories:
   - Core
 og_image: /images/blog/2025-01/social.jpg
 ---
-
 <lite-youtube videoid="qCd7RHprmc0" videotitle="Home Assistant 2025.1 Release Party"></lite-youtube>
 
-Home Assistant 2025.1! 🥂
+Home Assistant 2025.1！🥂
 
-Happy New Year! The whole Home Assistant project wishes you and your loved ones
-a fantastic and healthy 2025! ❤️ Let's make this year even better than the last!
+新年快乐！整个 Home Assistant 项目祝您和您的家人 2025 年精彩健康！❤️ 让我们把这一年过得比去年更好！
 
-We are all super excited to kick off the new year with an absolute **massive**
-release! 🎆
+我们非常兴奋地以一个绝对**重磅**的版本来开启新的一年！🎆
 
-This release brings a complete overhaul of the backup system in Home Assistant,
-which has been in the works for months! And I'm not just talking about some
-user interface changes—no, we are talking about a complete overhaul from front
-to back!
+本次版本带来了 Home Assistant 备份系统的全面翻新，这项工作已经进行了好几个月！我说的可不仅仅是用户界面的一些改动——不，我们说的是从里到外的彻底翻新！
 
-Automated backups, encrypted Home Assistant Link (formerly known as Home Assistant Cloud) backup storage, retention
-policies, configuration wizards, and even the ability for integrations to offer
-backup storage locations! 🤯
+自动备份、加密的 Home Assistant Link（前身为 Home Assistant Cloud）备份存储、保留策略、配置向导，甚至集成也可以提供备份存储位置！🤯
 
-But that is not all! We also had the [Month of “What the Heck?!”](/blog/2024/11/30/the-month-of-what-the-heck/)
-in December, which resulted in a lot of quality-of-life improvements raised
-by the community that month!
+但这还不是全部！我们在 12 月还举办了["这什么鬼？！"月](/blog/2024/11/30/the-month-of-what-the-heck/)活动，由此带来了当月社区提出的许多提升使用体验的改进！
 
-There is so much to unwrap in this release, seriously, let's just dive in!
+这个版本有太多值得拆开细看的内容了，说真的，让我们直接开始吧！
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Overhaul of the backup system](#overhaul-of-the-backup-system)
-  - [Automated backups 🤖](#automated-backups-)
-  - [Triggering an off-schedule automated backup 👆](#triggering-an-off-schedule-automated-backup-)
-  - [Home Assistant Link backups 😎](#home-assistant-link-backups-)
-  - [Backup locations are extendable by design 🧩](#backup-locations-are-extendable-by-design-)
-  - [Encrypted backups by default 🔒](#encrypted-backups-by-default-)
-  - [Restoring backups available to all installation methods 🤗](#restoring-backups-available-to-all-installation-methods-)
-  - [Backup retention 🗑](#backup-retention-)
-  - [Setting up backups for the first time 🚀](#setting-up-backups-for-the-first-time-)
-  - [3…2…1… Backups 🎊](#321-backups-)
-- [Month of "What the Heck?!"](#month-of-what-the-heck)
-  - [Setting categories and labels when creating automations and scripts](#setting-categories-and-labels-when-creating-automations-and-scripts)
-  - [Quickly navigate to a device](#quickly-navigate-to-a-device)
-  - [Zoom \& Pan for charts](#zoom--pan-for-charts)
-  - [Controlling the default exposure of new entities to Assist](#controlling-the-default-exposure-of-new-entities-to-assist)
-  - [More "What the Heck?!" improvements](#more-what-the-heck-improvements)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [Dashboard background settings](#dashboard-background-settings)
-- [Media player volume feature for Tile card](#media-player-volume-feature-for-tile-card)
-- [Patch releases](#patch-releases)
-  - [2025.1.1 - January 7](#202511---january-7)
-  - [2025.1.2 - January 9](#202512---january-9)
-  - [2025.1.3 - January 20](#202513---january-20)
-  - [2025.1.4 - January 24](#202514---january-24)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [备份系统全面翻新](#overhaul-of-the-backup-system)
+  - [自动备份 🤖](#automated-backups-)
+  - [触发计划外的自动备份 👆](#triggering-an-off-schedule-automated-backup-)
+  - [Home Assistant Link 备份 😎](#home-assistant-link-backups-)
+  - [备份位置在设计上可扩展 🧩](#backup-locations-are-extendable-by-design-)
+  - [默认加密备份 🔒](#encrypted-backups-by-default-)
+  - [所有安装方式均可恢复备份 🤗](#restoring-backups-available-to-all-installation-methods-)
+  - [备份保留 🗑](#backup-retention-)
+  - [首次设置备份 🚀](#setting-up-backups-for-the-first-time-)
+  - [3…2…1… 备份 🎊](#321-backups-)
+- ["这什么鬼？！"月](#month-of-what-the-heck)
+  - [创建自动化和脚本时设置分类和标签](#setting-categories-and-labels-when-creating-automations-and-scripts)
+  - [快速导航到设备](#quickly-navigate-to-a-device)
+  - [图表的缩放与平移](#zoom--pan-for-charts)
+  - [控制新实体对 Assist 的默认暴露](#controlling-the-default-exposure-of-new-entities-to-assist)
+  - [更多"这什么鬼？！"改进](#more-what-the-heck-improvements)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [现在可以从 UI 设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+- [仪表盘背景设置](#dashboard-background-settings)
+- [Tile 卡片的媒体播放器音量功能](#media-player-volume-feature-for-tile-card)
+- [补丁版本](#patch-releases)
+  - [2025.1.1 - 1 月 7 日](#202511---january-7)
+  - [2025.1.2 - 1 月 9 日](#202512---january-9)
+  - [2025.1.3 - 1 月 20 日](#202513---january-20)
+  - [2025.1.4 - 1 月 24 日](#202514---january-24)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [所有变化](#all-changes)
 
-## Overhaul of the backup system
+## 备份系统全面翻新
 
-Let’s talk about backups. Let’s be honest: they’re one of the most important yet
-often overlooked tasks. But when disaster strikes, like a hardware failure,
-having a reliable backup can save the day. Wouldn't you love to be back up and
-running after disaster strikes?
+让我们来聊聊备份。说实话：备份是最重要却常常被忽视的任务之一。但当灾难来临时，比如硬件故障，一份可靠的备份可以挽救局面。您难道不希望在灾难发生后迅速恢复运行吗？
 
-While Home Assistant's previous backup system has proven to be solid
-and reliable over the years, it didn't exactly make following best
-practices—like regular backups, encryption, and off-site
-storage—easy. Many of you had to rely on custom add-ons, automations,
-or blueprints for backups to fill the gaps.
+Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的，但它并没有让遵循最佳实践——比如定期备份、加密和异地存储——变得容易。你们中的许多人不得不依赖自定义附加组件、自动化或蓝图来进行备份，以填补这些空白。
 
-**That changes with this release! 🎉**
+**这一切在本版本中改变了！🎉**
 
-We've completely reworked the Home Assistant backup experience to help you set
-up a solid backup strategy, using best practices in just a few clicks;
-giving you peace of mind when it comes to your backups.
+我们彻底重构了 Home Assistant 的备份体验，只需几次点击，就能帮助您按照最佳实践建立稳固的备份策略，让您的备份高枕无忧。
 
-No worries, if you are using any custom solution for backups, they will continue
-to work today. Even with everything new, we've made sure to keep everything
-backward compatible.
+别担心，如果您正在使用任何自定义备份方案，它们今天仍然可以继续工作。即使有了这么多新功能，我们也确保了一切向后兼容。
 
-So, without further ado, let's dive into the new backup system!
+那么，废话不多说，让我们深入了解新的备份系统吧！
 
-### Automated backups 🤖
+### 自动备份 🤖
 
-Yes, you read that right—Home Assistant now supports automated backups!
+是的，您没看错——Home Assistant 现在支持自动备份了！
 
-Using a schedule, backups will be created on a regular basis without you having
-to lift a finger. This ensures you always have a recent backup available,
-without having to worry about it.
+通过一个计划，备份将定期自动创建，无需您动手。这确保您始终有一份最新的备份可用，而无需为此操心。
 
 <img class="no-shadow" alt="Screenshot showing the bew backup overview page which shows you exactly when your last backup took place" src="/images/blog/2025-01/backups-status.png" />
 
-When you navigate to your backups in the settings menu, you will be
-greeted with a new overview page that shows you exactly when your last backup
-took place and when the next one is scheduled. Instant peace of mind!
+当您在设置菜单中导航到备份页面时，会看到一个全新的概览页面，它清楚地显示您上次备份的时间以及下一次计划备份的时间。瞬间安心！
 
-Automated backups are taking place at 4:45 AM. So, while everyone in your home
-is sleeping, Home Assistant makes sure your data is safe and sound. Backing up
-at this early hour also means Home Assistant is done with its internal database
-maintenance, ensuring your backup is as compact as possible.
+自动备份在凌晨 4:45 进行。这样，当您家中的每个人都在睡觉时，Home Assistant 会确保您的数据安全无虞。在这个较早的时间进行备份，也意味着 Home Assistant 已完成其内部数据库的维护，从而确保您的备份尽可能紧凑。
 
-If something ever goes wrong during the automated scheduled backup process,
-Home Assistant will notify you through the repair center, ensuring you are
-aware of it and can take action.
+如果在自动计划备份过程中出现问题，Home Assistant 会通过修复中心通知您，确保您知晓并能采取行动。
 
-### Triggering an off-schedule automated backup 👆
+### 触发计划外的自动备份 👆
 
-Automated backups on a schedule are great, but sometimes, you might want to
-trigger a backup **right now**! Maybe you are about to make big changes or
-upgrade a whole bunch of things during an evening of tinkering.
+按计划自动备份很棒，但有时您可能想**立即**触发一次备份！也许您即将进行重大更改，或者想在一个折腾的晚上升级一大堆东西。
 
-No worries! You can now trigger an off-schedule automated backup from the backup
-page at any time. This will immediately create a backup with the same
-configuration as your scheduled automated backups.
+别担心！您现在可以随时从备份页面触发计划外的自动备份。这会立即按照与您计划自动备份相同的配置创建一份备份。
 
 <img class="no-shadow" alt="Screenshot showing the backup now button + dialog that allows you to trigger an off-schedule backup at any time" src="/images/blog/2025-01/backups-backup-now.png" />
 
-The ability to trigger an on-demand automated backup is excellent, as it covers
-all your backup settings in a single click. However, the ability to create
-manual backups also still exists. This allows you to create a very specific
-backup with the exact contents you want to have in it.
+触发按需自动备份的功能非常出色，因为它只需一次点击即可涵盖您的所有备份设置。不过，创建手动备份的功能也依然存在。这允许您创建一份非常具体的备份，其中包含您想要的精确内容。
 
-### Home Assistant Link backups 😎
+### Home Assistant Link 备份 😎
 
-Are you a [Home Assistant Link by Nabu Casa] subscriber? Then you're in for a
-treat! You can now automatically store your latest, fully encrypted, backup in
-your Home Assistant Link account.
+您是 [Home Assistant Link by Nabu Casa] 的订阅用户吗？那您有福了！您现在可以自动将最新的、完全加密的备份存储到您的 Home Assistant Link 账户中。
 
-**This feature provides 5GB of storage at no extra cost, offering fully
-encrypted off-site protection for your data! 🎁**
+**此功能免费提供 5GB 存储空间，为您的数据提供完全加密的异地保护！🎁**
 
 <img class="no-shadow" alt="Home Assistant Link is now a backup target location, that is included with the Home Assistant Link subscription at no additional costs" src="/images/blog/2025-01/backups-home-assistant-cloud.png" />
 
-The backup can be downloaded from Home Assistant itself, but also from the
-[Home Assistant Link account page](https://account.nabucasa.com/) @ Nabu Casa
-in case you need it. This way, you can always access your latest backup, even
-in case your Home Assistant hardware completely fails.
+备份可以从 Home Assistant 本身下载，也可以在需要时从 Nabu Casa 的 [Home Assistant Link 账户页面](https://account.nabucasa.com/)下载。这样，即使您的 Home Assistant 硬件完全损坏，您也始终可以访问您的最新备份。
 
 [Home Assistant Link by Nabu Casa]: https://www.nabucasa.com/
 
-### Backup locations are extendable by design 🧩
+### 备份位置在设计上可扩展 🧩
 
-So, automated backups can be stored on your local disk and in Home Assistant
-Link, but what if you want to store your backups somewhere else?
+那么，自动备份可以存储在本地磁盘和 Home Assistant Link 中，但如果您想把备份存储在其他地方呢？
 
-Choice is an important aspect of Home Assistant; we want to make everything as
-flexible as possible without vendor lock-in. Therefore, the backup system
-is designed to be **extendable**.
+选择是 Home Assistant 的重要理念；我们希望让一切尽可能灵活，避免厂商锁定。因此，备份系统在设计上是**可扩展的**。
 
-This means **integrations** can offer new storage locations—such as NAS devices,
-Google Drive, Backblaze B2, or other storage providers—in the future.
+这意味着**集成**将来可以提供新的存储位置——例如 NAS 设备、Google Drive、Backblaze B2 或其他存储服务商。
 
 <img class="no-shadow" alt="Screenshot showing an potential example storage provider provided by an integration" src="/images/blog/2025-01/backups-integration-location.png" />
 
-Currently, this feature is brand new ✨, so **no** integrations offer additional
-locations yet. However, we expect to see a few more integrations that provide
-backup locations in the next release.
+目前，这个功能是全新的 ✨，所以**还没有**集成提供额外的存储位置。不过，我们预计在下一个版本中会看到更多提供备份位置的集成。
 
-This extensibility ensures you can store your backups where you want them,
-giving you the flexibility and choice to choose the storage solution you
-prefer and trust.
+这种可扩展性确保您可以将备份存储在您想要的地方，让您可以灵活地选择您偏好和信任的存储方案。
 
-### Encrypted backups by default 🔒
+### 默认加密备份 🔒
 
-With the addition of Home Assistant Link as an off-site backup location, and
-the potential for integrations to offer even more (off-site) backup locations,
-security has become more important than ever. Your backups not only contain the
-access credentials to your smart home devices but also the history of your home,
-and no one should be able to access information that sensitive! **Ever!**
+随着 Home Assistant Link 作为异地备份位置的加入，以及集成未来可能提供更多（异地）备份位置，安全变得比以往任何时候都更加重要。您的备份不仅包含智能家居设备的访问凭据，还包含您家庭的历史记录，任何人不应该能够访问如此敏感的信息！**永远不应该！**
 
-That is why all backups are now [AES-128] encrypted by default. To prioritize
-your backups’ security we replaced the previous optional password
-with a mandatory encryption key.
+这就是为什么现在所有备份默认都采用 [AES-128] 加密。为了优先保障备份的安全，我们用强制性的加密密钥取代了之前可选的密码。
 
 <img class="no-shadow" alt="The new backup overview page shows you exactly when your last backup took place" src="/images/blog/2025-01/backups-encryption.png" />
 
-When you set up your backups for the first time, an encryption key will be
-generated for you. Make sure to store this key in a safe place, as you will need
-it to restore your backups. To make this easier, you can download the key as
-part of an emergency kit during setup—or anytime later from the backup settings
-page. Keep it safe! 🔑
+当您首次设置备份时，系统会为您生成一个加密密钥。请务必将此密钥保存在安全的地方，因为恢复备份时需要用到它。为了方便起见，您可以在设置过程中下载包含该密钥的应急工具包——或者以后随时从备份设置页面下载。请妥善保管！🔑
 
 [AES-128]: https://en.wikipedia.org/wiki/Advanced_Encryption_Standard
 
-### Restoring backups available to all installation methods 🤗
+### 所有安装方式均可恢复备份 🤗
 
-More good news—restoring backups is now supported across
-**all installation methods!** 🎉
+更多好消息——现在**所有安装方式**都支持恢复备份了！🎉
 
-Previously, only Home Assistant OS installations could restore backups. But
-with this release, this feature is now available for all installation methods!
-No matter how you run Home Assistant, even if you use our containers in a Docker
-environment, you can now restore your Home Assistant backups.
+以前，只有 Home Assistant OS 安装才能恢复备份。但在本版本中，此功能已面向所有安装方式开放！无论您以何种方式运行 Home Assistant，即使您在 Docker 环境中使用我们的容器，现在都可以恢复您的 Home Assistant 备份。
 
-This also means you can restore backups from local storage, Home Assistant
-Link, or any future backup locations added through integrations.
+这也意味着您可以恢复来自本地存储、Home Assistant Link 或未来通过集成添加的任何备份位置的备份。
 
-As a matter of fact, all backup features, including everything we release today,
-will be available regardless of the installation method you are using. We want
-everyone to have a solid backup strategy.
+事实上，所有备份功能，包括我们今天发布的所有内容，无论您使用哪种安装方式，都将可用。我们希望每个人都能拥有稳固的备份策略。
 
-### Backup retention 🗑
+### 备份保留 🗑
 
-Our previous backup system made solid backups, which was good, but if you didn't
-clean them up manually, eventually, you'd annoyingly run out of disk space. 😬
+我们之前的备份系统可以创建稳固的备份，这很好，但如果不手动清理，最终您会恼人地耗尽磁盘空间。😬
 
-So! Backup retention is now a thing! You can now configure how many backups you
-want to keep, and Home Assistant will handle the rest.
+所以！备份保留功能来了！您现在可以配置要保留多少份备份，剩下的交给 Home Assistant 处理。
 
 <img class="no-shadow" alt="You can now configure a retention policy for your backups, allowing Home Assistant to clean it up automatically" src="/images/blog/2025-01/backups-retention.png" />
 
-This cleanup will happen automatically after each backup. If you create a backup
-manually for whatever reason, those will remain untouched, giving you full
-control over special cases and workflows.
+此清理将在每次备份后自动进行。如果您出于任何原因手动创建了备份，这些备份将保持不变，让您对特殊情况和工作流程拥有完全的控制权。
 
-### Setting up backups for the first time 🚀
+### 首次设置备份 🚀
 
-Getting started with the new backup system is quick and easy!
+开始使用新的备份系统既快速又简单！
 
-The first time you open the backup settings after upgrading, you will be greeted
-by a **setup wizard** that will guide you through setting up your backups
-step-by-step.
+升级后首次打开备份设置时，您会看到一个**设置向导**，它会一步步引导您完成备份的设置。
 
 <img class="no-shadow" alt="Screenshot of the our friendly wizard that will help you setting up your backups" src="/images/blog/2025-01/backups-wizard.png" />
 
-The wizard will help you set up your encryption key, configure your backup
-frequency, and set up your backup retention policy. And when it is ready, it
-will immediately kick off your first backup!
+该向导将帮助您设置加密密钥、配置备份频率并设置备份保留策略。完成后，它会立即启动您的第一次备份！
 
-All set! One less thing to worry about 🎉
+一切就绪！又少了一件需要操心的事 🎉
 
-### 3…2…1… Backups 🎊
+### 3…2…1… 备份 🎊
 
-We are super excited about this new backup system! As we enter the new year,
-we encourage you to get serious about your backups.
-A good New Year’s resolution, maybe? 😉
+我们对这个新的备份系统感到非常兴奋！在新的一年到来之际，我们鼓励您认真对待您的备份。这也许是个不错的新年决心？😉
 
-So, stop what you are doing right now and set up your backups! Go ahead and set
-up that 3-2-1 backup strategy. Not sure what that is?
+所以，现在就停下手中的事情，设置您的备份吧！去建立那个 3-2-1 备份策略。不确定那是什么？
 
-**You can read all about it in our [3…2…1… Backup blog post](/blog/2025/01/03/3-2-1-backup/).**
+**您可以在我们的 [3…2…1… 备份博客文章](/blog/2025/01/03/3-2-1-backup/)中详细了解。**
 
-## Month of "What the Heck?!"
+## "这什么鬼？！"月
 
-December’s **[Month of “What the Heck?!”](/blog/2024/11/30/the-month-of-what-the-heck/)**
-was an absolute blast! 🎉
+12 月的**["这什么鬼？！"月](/blog/2024/11/30/the-month-of-what-the-heck/)**活动真是太精彩了！🎉
 
-A big thank you to everyone who contributed by sharing their “What the Heck?!”
-moments and ideas for improving Home Assistant. Your input is incredibly
-valuable and helps shape our roadmap and priorities moving forward.
+非常感谢所有通过分享他们的"这什么鬼？！"时刻和改进 Home Assistant 的想法做出贡献的人。您的意见非常宝贵，有助于塑造我们未来的路线图和优先事项。
 
-Quite a bunch of shared "What the Heck?!" moments have been addressed in this
-release already 🚀 —and we’re not stopping there! Expect to see even more
-improvements inspired by your feedback in upcoming releases.
+本版本已经解决了相当多大家分享的"这什么鬼？！"时刻 🚀——而且我们不会止步于此！期待在即将发布的版本中看到更多受您反馈启发的改进。
 
-### Setting categories and labels when creating automations and scripts
+### 创建自动化和脚本时设置分类和标签
 
-For the first WTH item that has been resolved, we have [@jpbede] to thank!
-And this one is also one of the higher-voted ones, so it is a good one! 
-Andrew Jackson wrote:
+第一个被解决的 WTH 项目要感谢 [@jpbede]！而且这个项目也是投票较高的项目之一，所以是个好项目！
+Andrew Jackson 写道：
 
-[_**"WTH can you not add categories, labels etc when creating an automation"**_](https://community.home-assistant.io/t/wth-can-you-not-add-categories-labels-etc-when-creating-an-automation/802562)
+[_**"WTH 为什么创建自动化时不能添加分类、标签等"**_](https://community.home-assistant.io/t/wth-can-you-not-add-categories-labels-etc-when-creating-an-automation/802562)
 
-Yeah, that is a good WTH! Whenever you create a new automation or script, you
-probably want to organize it right away and not have to go back to the settings.
-**FIXED**! 🎉
+是啊，这是个好 WTH！每当您创建新的自动化或脚本时，您可能想立即对它进行整理，而不必再回到设置中去。**已修复**！🎉
 
 <img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the Quickbar for devices" src="/images/blog/2025-01/wth-category-labels-new-automation.png" />
 
-When you create a new automation or script, and also when renaming it,
-you can now set the description, category, labels, and areas right away!
-🏷️ Nice!
+当您创建新的自动化或脚本时，以及重命名时，您现在可以立即设置描述、分类、标签和区域！
+🏷️ 太棒了！
 
-### Quickly navigate to a device
+### 快速导航到设备
 
-You might be aware that you can bring up our quick navigation bar anywhere in
-Home Assistant by pressing the `c` key on your keyboard to navigate various
-places and the `e` key to search and navigate to any entity. However…
+您可能知道，在 Home Assistant 的任何地方，按下键盘上的 `c` 键可以调出快速导航栏，导航到各个地方，按下 `e` 键可以搜索并导航到任何实体。然而……
 
-[_**"WTH is there no quick bar for devices?"**_](https://community.home-assistant.io/t/wth-is-there-no-quick-bar-for-devices/802310)
+[_**"WTH 为什么设备没有快速栏？"**_](https://community.home-assistant.io/t/wth-is-there-no-quick-bar-for-devices/802310)
 
-Well, that is a good question that Andreas Brett raised! There is indeed no
-such thing for devices. [@jpbede] to the rescue! You can now navigate to any
-device using the quick bar by pressing the `d` key on your keyboard.
+嗯，这是 Andreas Brett 提出的一个好问题！设备确实没有这样的功能。[@jpbede] 来救场了！您现在可以按下键盘上的 `d` 键，使用快速栏导航到任何设备。
 
 <img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the quick bar for devices" src="/images/blog/2025-01/wth-quickbar-devices.png"/>
 
-### Zoom & Pan for charts
+### 图表的缩放与平移
 
-KNXBroker raised the following WTH topic:
+KNXBroker 提出了以下 WTH 话题：
 
-[_**"WTH lets upgrade History Graphs"**_](https://community.home-assistant.io/t/wth-lets-upgrade-history-graphs/802568)
+[_**"WTH 让我们升级历史图表吧"**_](https://community.home-assistant.io/t/wth-lets-upgrade-history-graphs/802568)
 
-You are right! The history graphs in Home Assistant are basic but functional!
-Nevertheless, we can do better! 🚀
+您说得对！Home Assistant 的历史图表虽然基础但功能可用！尽管如此，我们可以做得更好！🚀
 
-One of the bigger items in that WTH topic was the ability to zoom and pan...
-Thanks to [@MindFreeze], you can now zoom and pan in any graph
-in Home Assistant! 📈
+那个 WTH 话题中较大的一个项目是缩放和平移的能力……感谢 [@MindFreeze]，您现在可以在 Home Assistant 的任何图表中进行缩放和平移！📈
 
 <p class="img">
 <img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scrolling your mouse wheel!" src="/images/blog/2025-01/wth-zoom-graphs.gif"/>
-Zoom and drag any graph in Home Assistant, by holding ctrl (or command on mac)
-and scrolling your mouse wheel!
+按住 ctrl（Mac 上为 command）并滚动鼠标滚轮，即可缩放和拖动 Home Assistant 中的任何图表！
 </p>
 
-Hold the control key (or command on macOS) and scroll to zoom in and out using
-your mouse. You can also click and drag to pan around the zoomed graph.
+按住 control 键（macOS 上为 command）并滚动鼠标即可放大和缩小。您还可以点击并拖动来平移已放大的图表。
 
-In addition to this change, [@MindFreeze] enabled small micro-animation for the
-history graphs, making them look more alive and less static.
+除了这项更改，[@MindFreeze] 还为历史图表启用了微小的微动画，使它们看起来更生动、更少静态。
 
 [@MindFreeze]: https://github.com/MindFreeze
 
-### Controlling the default exposure of new entities to Assist
+### 控制新实体对 Assist 的默认暴露
 
-mathd made the following point in a Month of "What the Heck?!" topic:
+mathd 在"这什么鬼？！"月的一个话题中提出了以下观点：
 
-[_"WTH Are all new entities exposed to Assist by default?"_](https://community.home-assistant.io/t/wth-are-all-new-entities-exposed-to-assist-by-default/803889)
+[_"WTH 为什么所有新实体默认都暴露给 Assist？"_](https://community.home-assistant.io/t/wth-are-all-new-entities-exposed-to-assist-by-default/803889)
 
-We hear you! Thanks to [@jpbede], you can now control the default exposure of
-new entities to Assist. You can now toggle this on or off in the Home Assistant
-Voice Assistant settings.
+我们听到了！感谢 [@jpbede]，您现在可以控制新实体对 Assist 的默认暴露。您现在可以在 Home Assistant 语音助手设置中开启或关闭此功能。
 
 <img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scroll your mouse wheel!" src="/images/blog/2025-01/wth-default-expose-to-assist.png" />
 
-### More "What the Heck?!" improvements
+### 更多"这什么鬼？！"改进
 
-Many smaller improvements originate from the Month of “What the Heck?!” in this
-release. Here are some of the other noteworthy ones:
+本版本中还有许多较小的改进源自"这什么鬼？！"月。以下是其他一些值得注意的：
 
-[_**"WTH there is no hotkey for Assist"**_](https://community.home-assistant.io/t/wth-there-is-no-hotkey-for-assist/802403)**
+[_**"WTH 为什么 Assist 没有快捷键"**_](https://community.home-assistant.io/t/wth-there-is-no-hotkey-for-assist/802403)**
 
-Well, thanks to [@jpbede], you can now press the `a` key on your keyboard
-anywhere in Home Assistant to summon Assist! 🎙️ Nice!
+嗯，感谢 [@jpbede]，您现在可以在 Home Assistant 的任何地方按下键盘上的 `a` 键来召唤 Assist！🎙️ 太棒了！
 
-[_**"WTH doesn't HA ask if I want to save automations?"**_](https://community.home-assistant.io/t/wth-doesnt-ha-ask-if-i-want-to-save-automations/804030)
+[_**"WTH 为什么 HA 不问我要不要保存自动化？"**_](https://community.home-assistant.io/t/wth-doesnt-ha-ask-if-i-want-to-save-automations/804030)
 
-Whoa! That is a good one! Thanks to [@jpbede], Home Assistant will now ask if
-you want to save your automation before leaving the editor if there are unsaved
-changes. 🤖
+哇！这是个好问题！感谢 [@jpbede]，如果有未保存的更改，Home Assistant 现在会在您离开编辑器之前询问您是否要保存自动化。🤖
 
-[_**"WTH Is in Energy Dashboard the individual devices not able to reorder"**_](https://community.home-assistant.io/t/wth-is-in-energy-dashboard-the-individual-devices-not-able-to-reorder/805051)
+[_**"WTH 为什么能源仪表盘中的单个设备无法重新排序"**_](https://community.home-assistant.io/t/wth-is-in-energy-dashboard-the-individual-devices-not-able-to-reorder/805051)
 
-Thanks for that one yormedia! Honestly, this one has been raised in previous
-editions of the Month of "What the Heck?!" a few times. Reason enough for
-[@karwosts] to pick this up and make it happen! You can now reorder them in
-the setting for categorization purposes. 🔡
+感谢 yormedia 提出这个问题！说实话，这个问题在此前的"这什么鬼？！"月活动中已经被提出过几次了。这足以让 [@karwosts] 接手并实现它！您现在可以在设置中对它们进行重新排序以便分类。🔡
 
-[_**"WTH Can't I filter labels within a table filter?"**_](https://community.home-assistant.io/t/wth-cant-i-filter-labels-within-a-table-filter/802529)
+[_**"WTH 为什么不能在表格筛选器中筛选标签？"**_](https://community.home-assistant.io/t/wth-cant-i-filter-labels-within-a-table-filter/802529)
 
-Good question. If you have a lot of labels, scrolling through the list of labels
-in the filter option can be a bit cumbersome. Thanks to [@silamon], you can
-now search and filter through the labels in the filter option! 🔎
+好问题。如果您有很多标签，在筛选选项中滚动浏览标签列表可能有点麻烦。感谢 [@silamon]，您现在可以在筛选选项中搜索和筛选标签了！🔎
 
-[_**WTH sentence trigger doesn't contain any context**_](https://community.home-assistant.io/t/wth-sentence-trigger-doesnt-contain-any-context/802386)
+[_**WTH 句子触发器不包含任何上下文**_](https://community.home-assistant.io/t/wth-sentence-trigger-doesnt-contain-any-context/802386)
 
-Great idea! Thanks to [@balloob], the full conversation input is now available
-to sentence triggers! 🗣️ This was actually the first WTH item to be resolved in
-this edition! 😎
+好主意！感谢 [@balloob]，完整的对话输入现在可用于句子触发器了！🗣️ 这实际上是本期第一个被解决的 WTH 项目！😎
 
 [@balloob]: https://github.com/balloob
 [@jpbede]: https://github.com/jpbede
 [@karwosts]: https://github.com/karwosts
 [@silamon]: https://github.com/silamon
 
-## Integrations
+## 集成
+感谢我们的社区紧跟新的 {% term integrations %} 以及对现有集成的改进！你们都太棒了 🥰
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+### 新集成
 
-### New integrations
+欢迎本版本中新增的以下集成：
 
-We welcome the following new integrations in this release:
-
-- **[Cookidoo]**, added by [@miaucl]  
-  Interact with your shopping lists of [Cookidoo the official Thermomix recipe platform].
-- **[EHEIM Digital]**, added by [@autinerd]  
-  Control your [EHEIM Digital aquarium devices] with Home Assistant.
-- **[Ituran]**, added by [@shmuelzon]  
-  Retrieve and use information from your Ituran-equipped vehicle.
-- **[Ohme]**, added by [@dan-r]  
-  Get sensor information from your Ohme smart EV charger.
-- **[Peblar]**, added by [@frenck]  
-  Control and monitor the charging sessions of your [Peblar EV Charger].
-- **[Powerfox]**, added by [@klaasnicolaas]  
-  Gather data from your [Poweropti] devices reading electricity, water, gas, and heat.
-- **[Slide Local]**, added by [@dontinelli]  
-  Integrate your [Slide] cover device directly with Home Assistant using a local API.
-- **[Watergate]**, added by [@adam-the-hero]  
-  Integrate your Watergate Sonic Local with Home Assistant.
+- **[Cookidoo]**，由 [@miaucl] 添加  
+  与 [Cookidoo the official Thermomix recipe platform] 的购物清单进行交互。
+- **[EHEIM Digital]**，由 [@autinerd] 添加  
+  使用 Home Assistant 控制您的 [EHEIM Digital aquarium devices]。
+- **[Ituran]**，由 [@shmuelzon] 添加  
+  获取并使用您配备 Ituran 的车辆信息。
+- **[Ohme]**，由 [@dan-r] 添加  
+  从您的 Ohme 智能电动汽车充电桩获取传感器信息。
+- **[Peblar]**，由 [@frenck] 添加  
+  控制和监控您的 [Peblar EV Charger] 的充电会话。
+- **[Powerfox]**，由 [@klaasnicolaas] 添加  
+  从您的 [Poweropti] 设备收集电力、水、燃气和热量数据。
+- **[Slide Local]**，由 [@dontinelli] 添加  
+  使用本地 API 将您的 [Slide] 窗帘设备直接集成到 Home Assistant。
+- **[Watergate]**，由 [@adam-the-hero] 添加  
+  将您的 Watergate Sonic Local 集成到 Home Assistant。
 
 [@adam-the-hero]: https://github.com/adam-the-hero
 [@autinerd]: https://github.com/autinerd
@@ -434,25 +321,17 @@ We welcome the following new integrations in this release:
 [Slide]: https://slide.store/
 [Watergate]: /integrations/watergate
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+本版本不仅添加了新的 {% term integrations %}，现有集成也在不断改进。以下是对现有集成的一些显著变更：
 
-- The [TP-Link Smart Home] now has support for cameras! Nice work [@sdb9696]!
-- [@RaHehl] added [UniFi Protect AI Port] support to the
-  [UniFi Protect integration]. Awesome!
-- The [Music Assistant integration] now has support for actions with response
-  values from your [Music Assistant]. Thanks, [@marcelveldt]!
-- The [Cambridge Audio] integration now supports media browsing!
-  Thanks, [@noahhusby]!
-- [@dotav] added the ability to control the combustion power of your
-  [Palazzetti] pellet stove. Nice!
-- The [SwitchBot Bluetooth integration] now supports the SwitchBot Water Leak
-  Detector and relay switch. Good work, [@luc-ass] and [@greyeee]!
-- [@davidrapan] has been working on the [Starlink integration], adding sensors
-  reporting power, energy, and data usage. Nice!
+- [TP-Link Smart Home] 现在支持摄像头了！干得漂亮，[@sdb9696]！
+- [@RaHehl] 为 [UniFi Protect integration] 添加了 [UniFi Protect AI Port] 支持。太棒了！
+- [Music Assistant integration] 现在支持来自您的 [Music Assistant] 的带响应值的动作。谢谢，[@marcelveldt]！
+- [Cambridge Audio] 集成现在支持媒体浏览！谢谢，[@noahhusby]！
+- [@dotav] 添加了控制 [Palazzetti] 颗粒炉燃烧功率的功能。不错！
+- [SwitchBot Bluetooth integration] 现在支持 SwitchBot 水浸检测器和中继开关。干得好，[@luc-ass] 和 [@greyeee]！
+- [@davidrapan] 一直在改进 [Starlink integration]，添加了报告功率、电量和数据用量的传感器。不错！
 
 [@davidrapan]: https://github.com/davidrapan
 [@dotav]: https://github.com/dotav
@@ -472,57 +351,38 @@ changes to existing integrations:
 [UniFi Protect AI Port]: https://store.ui.com/us/en/products/up-ai-port
 [UniFi Protect integration]: /integrations/unifiprotect
 
-### Now available to set up from the UI
+### 现在可以通过 UI 设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 都可以直接通过 Home Assistant 用户界面进行设置，但有些之前只能通过 YAML 配置。我们会持续将更多集成迁移到 UI，让每个人都能更轻松地设置和使用。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[Niko Home Control]**, done by [@VandeurenGlenn]
+- **[Niko Home Control]**，由 [@VandeurenGlenn] 完成
 
 [@VandeurenGlenn]: https://github.com/VandeurenGlenn
 [Niko Home Control]: /integrations/niko_home_control
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integrations %} are also no longer available as
-of this release:
+以下 {% term integrations %} 自本版本起也不再可用：
 
-- **DTE Energy Bridge** has been removed after being deprecated. The integration
-  was no longer functional.
-- **Simulated** has been previously deprecated and is now removed.
-- **Stookalert** has been removed. The upstream data is no longer updated.
-  The [Stookwijzer] integration is a good alternative to get the same information.
+- **DTE Energy Bridge** 在被弃用后已移除。该集成已无法正常工作。
+- **Simulated** 之前已被弃用，现已移除。
+- **Stookalert** 已被移除。上游数据不再更新。[Stookwijzer] 集成是获取相同信息的良好替代方案。
 
 [Stookwijzer]: /integrations/stookwijzer
 
-## Other noteworthy changes
+## 其他显著变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes:
+本版本还有更多改进；以下是其他一些显著的变更：
 
-- When viewing data tables and using `ctrl+f` in your browser to search, the
-  search input will now be focused automatically. As native browser searches
-  will not work on data tables. Thanks [@jpbede]!
-- [@marcinbauer85] adjusted the "Add card" dialog, to automatically focus on the
-  search field when you add a card, so you can start typing to search
-  right away! Nice touch!
-- Images uploaded through Home Assistant (for example, as background or as a
-  user profile picture) are now browsable in the media browser.
-  Thanks [@karwosts]!
-- The unit of measurement is now shown next to the numeric slider in the
-  more-info dialog of number entities. Thanks, [@abmantis]!
-- Home Assistant now supports `mWh` as a unit of measurement for energy sensors
-  and `mW` for electrical potential power sensors. Thanks [@agners]!
-- [@wendevlin] added settings and category overflow actions to the automation
-  and script editor (the three-dotted menu in the top right corner), making
-  it easier to access those straight from the editor. Nice!
-- The [logbook card] supports picking a target for things it should show
-  events for. You can now pick based on entities, devices, areas,  floors,
-  and labels! Thanks, [@silamon]!
+- 在浏览器中查看数据表格并使用 `ctrl+f` 搜索时，搜索输入框现在会自动获得焦点。因为原生的浏览器搜索无法在数据表格上使用。谢谢 [@jpbede]！
+- [@marcinbauer85] 调整了"添加卡片"对话框，在添加卡片时会自动聚焦到搜索框，让您可以立即输入进行搜索！很贴心的细节！
+- 通过 Home Assistant 上传的图片（例如作为背景或用户头像）现在可以在媒体浏览器中浏览。谢谢 [@karwosts]！
+- 数字实体的更多信息对话框中，测量单位现在会显示在数字滑块旁边。谢谢，[@abmantis]！
+- Home Assistant 现在支持 `mWh` 作为能量传感器的测量单位，以及 `mW` 作为电势功率传感器的测量单位。谢谢 [@agners]！
+- [@wendevlin] 为自动化和脚本编辑器添加了设置和类别溢出操作（右上角的三点菜单），让您可以直接从编辑器更方便地访问这些功能。不错！
+- [logbook card] 支持为其显示事件的对象选择目标。您现在可以基于实体、设备、区域、楼层和标签进行选择！谢谢，[@silamon]！
 
 [@abmantis]: https://github.com/abmantis
 [@agners]: https://github.com/agners
@@ -533,86 +393,79 @@ noteworthy changes:
 [@wendevlin]: https://github.com/wendevlin
 [logbook card]: /dashboards/logbook/
 
-## Dashboard background settings
+## 仪表盘背景设置
 
-A few releases ago, we made adding a background image to your dashboard easier.
-This release, [@silamon] takes it a step further by adding a lot of settings
-to customize how the background image is displayed.
+在几个版本之前，我们让为仪表盘添加背景图片变得更加容易。本版本中，[@silamon] 更进一步，添加了大量设置来自定义背景图片的显示方式。
 
-This includes support for tiled backgrounds, transparency, size settings,
-alignment, and allowing the background to scroll with the page or stay fixed.
+这包括对平铺背景、透明度、尺寸设置、对齐方式的支持，以及允许背景随页面滚动或保持固定。
 
 <img class="no-shadow" alt="You can now fully customize the background of your dashboard, with the options to changing tiling, transparency, alignment, and size seettings" src="/images/blog/2025-01/dashboards-background-settings.png" />
 
-Nice! Thanks, [@silamon]!
+不错！谢谢，[@silamon]！
 
 [@silamon]: https://github.com/silamon
 
-## Media player volume feature for Tile card
+## Tile 卡片的媒体播放器音量功能
 
-This is a super nice addition from [@simon-zumbrunnen]! The Tile card now
-supports a media player volume slider feature. This feature allows you to
-control the volume of a media player directly from the Tile card. 🔉
-Nice work Simon!
+这是来自 [@simon-zumbrunnen] 的一个非常棒的补充！Tile 卡片现在支持媒体播放器音量滑块功能。此功能允许您直接从 Tile 卡片控制媒体播放器的音量。🔉
+干得漂亮，Simon！
 
 <img class="no-shadow" alt="The tile card with a media player entity, having the volume feature slider enabled" src="/images/blog/2025-01/tile-card-feature-volume-slider.png" />
 
 [@simon-zumbrunnen]: https://github.com/simon-zumbrunnen
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.1 in January.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release every Friday.
+我们还将在一月份为 Home Assistant 2025.1 发布补丁版本。这些补丁版本仅包含错误修复。我们的目标是每周五发布一个补丁版本。
 
-### 2025.1.1 - January 7
+### 2025.1.1 - 1月7日
 
-- Matter Battery replacement icon ([@lboue] - [#134460])
-- Small fix to allow playing of expandable favorites on Squeezebox ([@peteS-UK] - [#134572])
-- Bump bleak-esphome to 2.0.0 ([@bdraco] - [#134580])
-- Bump uiprotect to version 7.2.0 ([@RaHehl] - [#134587])
-- Mention case-sensitivity in tplink credentials prompt ([@rytilahti] - [#134606])
-- Fix Flick Electric authentication ([@ZephireNZ] - [#134611])
-- Fix hive color tunable light ([@epenet] - [#134628])
-- Set logging in manifest for Cookidoo ([@miaucl] - [#134645])
-- Remove call to remove slide ([@joostlek] - [#134647])
-- Update twentemilieu to 2.2.1 ([@frenck] - [#134651])
-- Fix Reolink playback of recodings ([@starkillerOG] - [#134652])
-- Update peblar to 0.3.3 ([@frenck] - [#134658])
-- Bump cookidoo-api library to 0.11.1 of for Cookidoo ([@miaucl] - [#134661])
-- Update demetriek to 1.1.1 ([@frenck] - [#134663])
-- Cookidoo exotic domains ([@miaucl] - [#134676])
-- Iterate over a copy of the list of programs at Home Connect select setup entry ([@Diegorro98] - [#134684])
-- Change from host to ip in zeroconf discovery for slide_local ([@dontinelli] - [#134709])
-- Bump ZHA to 0.0.45 ([@TheJulianJES] - [#134726])
-- Bump openwebifpy to 4.3.1 ([@autinerd] - [#134746])
-- Fix swapped letter order in "°F" and "°C" temperature units ([@NoRi2909] - [#134750])
-- Bumb python-homewizard-energy to 7.0.1 ([@DCSBL] - [#134753])
-- Register base device entry during coordinator setup in AVM Fritz!Tools integration ([@mib1185] - [#134764])
-- Bump pysuezV2 to 2.0.1 ([@jb101010-2] - [#134769])
-- Fix missing sentence-casing etc. in several strings ([@NoRi2909] - [#134775])
-- Raise ImportError in python_script ([@gjohansson-ST] - [#134792])
-- Replace "id" with "ID" for consistency across HA ([@NoRi2909] - [#134798])
-- Fix a few typos or grammar issues in asus_wrt ([@NoRi2909] - [#134813])
-- Bump uiprotect to version 7.4.1 ([@RaHehl] - [#134829])
-- Bump habluetooth to 3.7.0 ([@bdraco] - [#134833])
-- Fix how function arguments are passed on actions at Home Connect ([@Diegorro98] - [#134845])
-- Bump aiolifx-themes to update colors ([@Djelibeybi] - [#134846])
-- Update Roborock config flow message when an account is already configured ([@allenporter] - [#134854])
-- Log upload BackupAgentError ([@ludeeus] - [#134865])
-- Log cloud backup upload response status ([@ludeeus] - [#134871])
-- Bump solax to 3.2.3 ([@squishykid] - [#134876])
-- Add extra failure exceptions during roborock setup ([@Lash-L] - [#134889])
-- Use uppercase for "ID" and sentence-case for "name" / "icon" ([@NoRi2909] - [#134890])
-- Bump python-kasa to 0.9.1 ([@sdb9696] - [#134893])
-- Add `bring_api` to loggers in Bring integration ([@tr4nt0r] - [#134897])
-- Fix wrong power limit decimal place in IronOS ([@tr4nt0r] - [#134902])
-- Update frontend to 20250106.0 ([@bramkragten] - [#134905])
-- Bump powerfox to v1.1.0 ([@klaasnicolaas] - [#134730])
-- Bump powerfox to v1.2.0 ([@klaasnicolaas] - [#134908])
-- Bump holidays to 0.64 ([@gjohansson-ST] - [#134922])
-- Revert "Remove deprecated supported features warning in LightEntity" ([@arturpragacz] - [#134927])
-- Revert "Remove deprecated supported features warning in ..." (multiple) ([@frenck] - [#134933])
+- Matter 电池更换图标（[@lboue] - [#134460]）
+- 小修复，允许在 Squeezebox 上播放可展开的收藏项（[@peteS-UK] - [#134572]）
+- 将 bleak-esphome 升级到 2.0.0（[@bdraco] - [#134580]）
+- 将 uiprotect 升级到 7.2.0 版本（[@RaHehl] - [#134587]）
+- 在 tplink 凭据提示中说明大小写敏感（[@rytilahti] - [#134606]）
+- 修复 Flick Electric 认证（[@ZephireNZ] - [#134611]）
+- 修复 hive 色温可调灯（[@epenet] - [#134628]）
+- 在 Cookidoo 的清单中设置日志记录（[@miaucl] - [#134645]）
+- 移除对移除 slide 的调用（[@joostlek] - [#134647]）
+- 将 twentemilieu 更新到 2.2.1（[@frenck] - [#134651]）
+- 修复 Reolink 录像回放（[@starkillerOG] - [#134652]）
+- 将 peblar 更新到 0.3.3（[@frenck] - [#134658]）
+- 为 Cookidoo 将 cookidoo-api 库升级到 0.11.1（[@miaucl] - [#134661]）
+- 将 demetriek 更新到 1.1.1（[@frenck] - [#134663]）
+- Cookidoo 特殊域名（[@miaucl] - [#134676]）
+- 在 Home Connect 选择设置条目时遍历程序列表的副本（[@Diegorro98] - [#134684]）
+- 在 slide_local 的 zeroconf 发现中将 host 改为 ip（[@dontinelli] - [#134709]）
+- 将 ZHA 升级到 0.0.45（[@TheJulianJES] - [#134726]）
+- 将 openwebifpy 升级到 4.3.1（[@autinerd] - [#134746]）
+- 修复 "°F" 和 "°C" 温度单位中字母顺序颠倒的问题（[@NoRi2909] - [#134750]）
+- 将 python-homewizard-energy 升级到 7.0.1（[@DCSBL] - [#134753]）
+- 在 AVM Fritz!Tools 集成的协调器设置期间注册基础设备条目（[@mib1185] - [#134764]）
+- 将 pysuezV2 升级到 2.0.1（[@jb101010-2] - [#134769]）
+- 修复多个字符串中缺失的句首大写等问题（[@NoRi2909] - [#134775]）
+- 在 python_script 中抛出 ImportError（[@gjohansson-ST] - [#134792]）
+- 在整个 HA 中将 "id" 替换为 "ID" 以保持一致（[@NoRi2909] - [#134798]）
+- 修复 asus_wrt 中的几处拼写或语法问题（[@NoRi2909] - [#134813]）
+- 将 uiprotect 升级到 7.4.1 版本（[@RaHehl] - [#134829]）
+- 将 habluetooth 升级到 3.7.0（[@bdraco] - [#134833]）
+- 修复 Home Connect 动作中函数参数的传递方式（[@Diegorro98] - [#134845]）
+- 升级 aiolifx-themes 以更新颜色（[@Djelibeybi] - [#134846]）
+- 在已配置账户时更新 Roborock 配置流程消息（[@allenporter] - [#134854]）
+- 记录上传 BackupAgentError（[@ludeeus] - [#134865]）
+- 记录云备份上传响应状态（[@ludeeus] - [#134871]）
+- 将 solax 升级到 3.2.3（[@squishykid] - [#134876]）
+- 在 roborock 设置期间添加额外的失败异常（[@Lash-L] - [#134889]）
+- 对 "ID" 使用大写，对 "name" / "icon" 使用句首大写（[@NoRi2909] - [#134890]）
+- 将 python-kasa 升级到 0.9.1（[@sdb9696] - [#134893]）
+- 在 Bring 集成的日志记录器中添加 `bring_api`（[@tr4nt0r] - [#134897]）
+- 修复 IronOS 中错误的功率限制小数位（[@tr4nt0r] - [#134902]）
+- 将前端更新到 20250106.0（[@bramkragten] - [#134905]）
+- 将 powerfox 升级到 v1.1.0（[@klaasnicolaas] - [#134730]）
+- 将 powerfox 升级到 v1.2.0（[@klaasnicolaas] - [#134908]）
+- 将 holidays 升级到 0.64（[@gjohansson-ST] - [#134922]）
+- 回退"移除 LightEntity 中已弃用的支持特性警告"（[@arturpragacz] - [#134927]）
+- 回退"移除……中已弃用的支持特性警告"（多处）（[@frenck] - [#134933]）
 
 [#134460]: https://github.com/home-assistant/core/pull/134460
 [#134572]: https://github.com/home-assistant/core/pull/134572
@@ -691,20 +544,20 @@ release every Friday.
 [@starkillerOG]: https://github.com/starkillerOG
 [@tr4nt0r]: https://github.com/tr4nt0r
 
-### 2025.1.2 - January 9
+### 2025.1.2 - 1月9日
 
-- Fix Météo-France setup in non French cities (because of failed next rain sensor) ([@Quentame] - [#134782])
-- Increase cloud backup download timeout ([@ludeeus] - [#134961])
-- Fix ZHA "referencing a non existing `via_device`" warning ([@puddly] - [#135008])
-- Catch errors in automation (instead of raise unexpected error) in Overkiz ([@iMicknl] - [#135026])
-- Fix channel retrieval for Reolink DUO V1 connected to a NVR ([@starkillerOG] - [#135035])
-- Bump aioautomower to 2025.1.0 ([@Thomas55555] - [#135039])
-- Bump cookidoo-api to 0.12.2 ([@miaucl] - [#135045])
-- Implement upload retry logic in CloudBackupAgent ([@ludeeus] - [#135062])
-- Add jitter to backup start time to avoid thundering herd ([@emontnemery] - [#135065])
-- Bump pysuezV2 to 2.0.3 ([@jb101010-2] - [#135080])
-- Fix Flick Electric Pricing ([@ZephireNZ] - [#135154])
-- Update frontend to 20250109.0 ([@bramkragten] - [#135235])
+- 修复非法国城市的 Météo-France 设置（因下一个降雨传感器失败）（[@Quentame] - [#134782]）
+- 增加云备份下载超时时间（[@ludeeus] - [#134961]）
+- 修复 ZHA "引用不存在的 `via_device`" 警告（[@puddly] - [#135008]）
+- 在 Overkiz 中捕获自动化中的错误（而不是抛出意外错误）（[@iMicknl] - [#135026]）
+- 修复连接到 NVR 的 Reolink DUO V1 的通道获取（[@starkillerOG] - [#135035]）
+- 将 aioautomower 升级到 2025.1.0（[@Thomas55555] - [#135039]）
+- 将 cookidoo-api 升级到 0.12.2（[@miaucl] - [#135045]）
+- 在 CloudBackupAgent 中实现上传重试逻辑（[@ludeeus] - [#135062]）
+- 为备份开始时间添加抖动以避免惊群效应（[@emontnemery] - [#135065]）
+- 将 pysuezV2 升级到 2.0.3（[@jb101010-2] - [#135080]）
+- 修复 Flick Electric 定价（[@ZephireNZ] - [#135154]）
+- 将前端更新到 20250109.0（[@bramkragten] - [#135235]）
 
 [#134782]: https://github.com/home-assistant/core/pull/134782
 [#134961]: https://github.com/home-assistant/core/pull/134961
@@ -731,46 +584,46 @@ release every Friday.
 [@puddly]: https://github.com/puddly
 [@starkillerOG]: https://github.com/starkillerOG
 
-### 2025.1.3 - January 20
+### 2025.1.3 - 1月20日
 
-- Fix DiscoveryFlowHandler when discovery_function returns bool ([@kgraefe] - [#133563])
-- Aprilaire - Fix humidifier showing when it is not available ([@chamberlain2007] - [#133984])
-- Gracefully handle webhook unsubscription if error occurs while contacting Withings ([@dcmeglio] - [#134271])
-- Image entity key error when camera is ignored in EZVIZ ([@RenierM26] - [#134343])
-- Bump pyaussiebb to 0.1.5 ([@Bre77] - [#134943])
-- Fix Watergate Power supply mode description and MQTT/Wifi uptimes ([@adam-the-hero] - [#135085])
-- Fix missing comma in ollama MODEL_NAMES ([@epenet] - [#135262])
-- Bump Freebox to 1.2.2 ([@Quentame] - [#135313])
-- Actually use translated entity names in Lametric ([@joostlek] - [#135381])
-- Fix descriptions of send_message action of Bring! integration ([@NoRi2909] - [#135446])
-- Bump switchbot-api to 2.3.1 ([@SeraphicRav] - [#135451])
-- Fix incorrect cast in HitachiAirToWaterHeatingZone in Overkiz ([@iMicknl] - [#135468])
-- Replace pyhiveapi with pyhive-integration ([@KJonline] - [#135482])
-- Fix referenced objects in script sequences ([@arturpragacz] - [#135499])
-- Use STT/TTS languages for LLM fallback ([@synesthesiam] - [#135533])
-- Bump demetriek to 1.2.0 ([@joostlek] - [#135580])
-- Use device supplied ranges in LaMetric ([@joostlek] - [#135590])
-- Bump elkm1-lib to 2.2.11 ([@gwww] - [#135616])
-- Fix mqtt number state validation ([@jbouwh] - [#135621])
-- Add reauthentication to SmartThings ([@joostlek] - [#135673])
-- Handle invalid HS color values in HomeKit Bridge ([@bdraco] - [#135739])
-- Update aioairzone to v0.9.9 ([@Noltari] - [#135866])
-- Remove device_class from NFC and fingerprint event descriptions ([@RaHehl] - [#135867])
-- Prevent HomeKit from going unavailable when min/max is reversed ([@bdraco] - [#135892])
-- Bump onvif-zeep-async to 3.2.2 ([@bdraco] - [#135898])
-- Round brightness in Niko Home Control ([@VandeurenGlenn] - [#135920])
-- Update NHC lib to v0.3.4 ([@VandeurenGlenn] - [#135923])
-- Update knx-frontend to 2025.1.18.164225 ([@farmio] - [#135941])
-- Bump aiooui to 0.1.8 ([@bdraco] - [#135945])
-- Bump aiooui to 0.1.9 ([@bdraco] - [#135956])
-- Fix switchbot cloud library logger ([@joostlek] - [#135987])
-- Correct type for off delay in rfxtrx ([@elupus] - [#135994])
-- Handle invalid datetime in onvif ([@bdraco] - [#136014])
-- Bump aioraven to 0.7.1 ([@cottsay] - [#136017])
-- Bump onvif-zeep-async to 3.2.3 ([@bdraco] - [#136022])
-- Bump yt-dlp to 2025.01.15 ([@joostlek] - [#136072])
-- Bump deebot-client to 11.0.0 ([@edenhaus] - [#136073])
-- Always include SSL folder in backups ([@emontnemery] - [#136080])
+- 修复 discovery_function 返回布尔值时的 DiscoveryFlowHandler（[@kgraefe] - [#133563]）
+- Aprilaire - 修复加湿器在不可用时仍然显示的问题（[@chamberlain2007] - [#133984]）
+- 在联系 Withings 出错时优雅地处理 webhook 取消订阅（[@dcmeglio] - [#134271]）
+- 修复 EZVIZ 中摄像头被忽略时的图像实体键错误（[@RenierM26] - [#134343]）
+- 将 pyaussiebb 升级到 0.1.5（[@Bre77] - [#134943]）
+- 修复 Watergate 供电模式描述和 MQTT/Wifi 在线时长（[@adam-the-hero] - [#135085]）
+- 修复 ollama MODEL_NAMES 中缺失的逗号（[@epenet] - [#135262]）
+- 将 Freebox 升级到 1.2.2（[@Quentame] - [#135313]）
+- 在 Lametric 中实际使用翻译后的实体名称（[@joostlek] - [#135381]）
+- 修复 Bring! 集成 send_message 动作的描述（[@NoRi2909] - [#135446]）
+- 将 switchbot-api 升级到 2.3.1（[@SeraphicRav] - [#135451]）
+- 修复 Overkiz 中 HitachiAirToWaterHeatingZone 的错误类型转换（[@iMicknl] - [#135468]）
+- 将 pyhiveapi 替换为 pyhive-integration（[@KJonline] - [#135482]）
+- 修复脚本序列中引用的对象（[@arturpragacz] - [#135499]）
+- 为 LLM 回退使用 STT/TTS 语言（[@synesthesiam] - [#135533]）
+- 将 demetriek 升级到 1.2.0（[@joostlek] - [#135580]）
+- 在 LaMetric 中使用设备提供的范围（[@joostlek] - [#135590]）
+- 将 elkm1-lib 升级到 2.2.11（[@gwww] - [#135616]）
+- 修复 mqtt 数字状态验证（[@jbouwh] - [#135621]）
+- 为 SmartThings 添加重新认证（[@joostlek] - [#135673]）
+- 在 HomeKit Bridge 中处理无效的 HS 颜色值（[@bdraco] - [#135739]）
+- 将 aioairzone 更新到 v0.9.9（[@Noltari] - [#135866]）
+- 从 NFC 和指纹事件描述中移除 device_class（[@RaHehl] - [#135867]）
+- 防止 HomeKit 在最小/最大值颠倒时变为不可用（[@bdraco] - [#135892]）
+- 将 onvif-zeep-async 升级到 3.2.2（[@bdraco] - [#135898]）
+- 在 Niko Home Control 中对亮度进行取整（[@VandeurenGlenn] - [#135920]）
+- 将 NHC lib 更新到 v0.3.4（[@VandeurenGlenn] - [#135923]）
+- 将 knx-frontend 更新到 2025.1.18.164225（[@farmio] - [#135941]）
+- 将 aiooui 升级到 0.1.8（[@bdraco] - [#135945]）
+- 将 aiooui 升级到 0.1.9（[@bdraco] - [#135956]）
+- 修复 switchbot 云库日志记录器（[@joostlek] - [#135987]）
+- 修正 rfxtrx 中关闭延迟的类型（[@elupus] - [#135994]）
+- 处理 onvif 中的无效日期时间（[@bdraco] - [#136014]）
+- 将 aioraven 升级到 0.7.1（[@cottsay] - [#136017]）
+- 将 onvif-zeep-async 升级到 3.2.3（[@bdraco] - [#136022]）
+- 将 yt-dlp 升级到 2025.01.15（[@joostlek] - [#136072]）
+- 将 deebot-client 升级到 11.0.0（[@edenhaus] - [#136073]）
+- 始终在备份中包含 SSL 文件夹（[@emontnemery] - [#136080]）
 
 [#133563]: https://github.com/home-assistant/core/pull/133563
 [#133984]: https://github.com/home-assistant/core/pull/133984
@@ -839,20 +692,19 @@ release every Friday.
 [@kgraefe]: https://github.com/kgraefe
 [@synesthesiam]: https://github.com/synesthesiam
 
-### 2025.1.4 - January 24
-
-- Update Hydrawise maximum watering duration to meet the app limits ([@mattdoran] - [#136050])
-- Bump holidays to 0.65 ([@gjohansson-ST] - [#136122])
-- Handle width and height placeholders in the thumbnail URL ([@Makrit] - [#136227])
-- Fix slave id equal to 0 ([@crug80] - [#136263])
-- Handle LinkPlay devices with no mac ([@silamon] - [#136272])
-- Fallback to None for literal "Blank" serial number for APCUPSD integration ([@yuxincs] - [#136297])
-- Update peblar to v0.4.0 ([@frenck] - [#136329])
-- Avoid keyerror on incomplete api data in myuplink ([@astrandb] - [#136333])
-- Update frontend to 20250109.1 ([@piitaya] - [#136339])
-- Update frontend to 20250109.2 ([@piitaya] - [#136348])
-- Bump aiowithings to 3.1.5 ([@joostlek] - [#136350])
-- Bump powerfox to v1.2.1 ([@klaasnicolaas] - [#136366])
+### 2025.1.4 - 1月24日
+- 将 Hydrawise 的最大浇水时长更新为符合应用限制 ([@mattdoran] - [#136050])
+- 将 holidays 升级到 0.65 ([@gjohansson-ST] - [#136122])
+- 处理缩略图 URL 中的宽度和高度占位符 ([@Makrit] - [#136227])
+- 修复 slave id 等于 0 的问题 ([@crug80] - [#136263])
+- 处理没有 mac 的 LinkPlay 设备 ([@silamon] - [#136272])
+- APCUPSD 集成中字面值为 "Blank" 的序列号回退为 None ([@yuxincs] - [#136297])
+- 将 peblar 更新到 v0.4.0 ([@frenck] - [#136329])
+- 避免 myuplink 中 API 数据不完整时出现 keyerror ([@astrandb] - [#136333])
+- 将前端更新到 20250109.1 ([@piitaya] - [#136339])
+- 将前端更新到 20250109.2 ([@piitaya] - [#136348])
+- 将 aiowithings 升级到 3.1.5 ([@joostlek] - [#136350])
+- 将 powerfox 升级到 v1.2.1 ([@klaasnicolaas] - [#136366])
 
 [#136050]: https://github.com/home-assistant/core/pull/136050
 [#136122]: https://github.com/home-assistant/core/pull/136122
@@ -879,37 +731,27 @@ release every Friday.
 [@silamon]: https://github.com/silamon
 [@yuxincs]: https://github.com/yuxincs
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以去哪些地方获取指导。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭的其他新闻。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might
-unexpectedly impact your Home Assistant installation. Unfortunately, sometimes,
-it is inevitable.
+我们尽力避免对现有功能进行可能会意外影响您 Home Assistant 安装的更改。遗憾的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让您的过渡尽可能轻松。本版本包含以下向后不兼容的变更：
 
 {% details "1-Wire" %}
 
-The unit of measurement has been removed from 1-Wire counters because
-`count` is not a unit 😁
+1-Wire 计数器已移除测量单位，因为 `count` 不是一个单位 😁
 
-([@jrieger] - [#132076]) ([documentation](/integrations/onewire))
+([@jrieger] - [#132076]) ([文档](/integrations/onewire))
 
 [@jrieger]: https://github.com/jrieger
 [#132076]: https://github.com/home-assistant/core/pull/132076
@@ -918,11 +760,9 @@ The unit of measurement has been removed from 1-Wire counters because
 
 {% details "Denon HEOS" %}
 
-Grouping a HEOS media player will now raise an exception if one of the members
-is not a valid HEOS player. Previously unknown or invalid members would be
-silently dropped.
+对 HEOS 媒体播放器进行分组时，如果其中一个成员不是有效的 HEOS 播放器，现在将抛出异常。以前，未知或无效的成员会被静默丢弃。
 
-([@andrewsayre] - [#132213]) ([documentation](/integrations/heos))
+([@andrewsayre] - [#132213]) ([文档](/integrations/heos))
 
 [@andrewsayre]: https://github.com/andrewsayre
 [#132213]: https://github.com/home-assistant/core/pull/132213
@@ -931,12 +771,10 @@ silently dropped.
 
 {% details "devolo Home Control" %}
 
-The integration with devolo Home Control has been updated to remove the option
-to set the mydevolo URL. This option was used to integrate with the devolo
-Home Control Cloud for development purposes only.
-This option is no longer available.
+与 devolo Home Control 的集成已更新，移除了设置 mydevolo URL 的选项。此选项仅用于开发目的与 devolo Home Control 云进行集成。
+此选项不再可用。
 
-([@Shutgun] - [#132821]) ([documentation](/integrations/devolo_home_control))
+([@Shutgun] - [#132821]) ([文档](/integrations/devolo_home_control))
 
 [@Shutgun]: https://github.com/Shutgun
 [#132821]: https://github.com/home-assistant/core/pull/132821
@@ -945,10 +783,9 @@ This option is no longer available.
 
 {% details "FXCOM RFXtrx" %}
 
-The unit of measurement has been removed from FXCOM RFXtrx counters because
-`count` is not a unit 😁
+FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 😁
 
-([@jrieger] - [#133108]) ([documentation](/integrations/rfxtrx))
+([@jrieger] - [#133108]) ([文档](/integrations/rfxtrx))
 
 [@jrieger]: https://github.com/jrieger
 [#133108]: https://github.com/home-assistant/core/pull/133108
@@ -957,15 +794,11 @@ The unit of measurement has been removed from FXCOM RFXtrx counters because
 
 {% details "HomeWizard Energy" %}
 
-The unit of measurement for the "Water usage" sensor has been updated from
-`l/min` to `L/min`. This change standardizes the unit to improve consistency
-across Home Assistant.
+"Water usage"（用水量）传感器的测量单位已从 `l/min` 更新为 `L/min`。此变更将单位标准化，以提高整个 Home Assistant 的一致性。
 
-Any automations, scripts, or templates that rely on the old unit may need to be
-adjusted. Long-term statistics will remain intact, but repair issues will be
-created to ensure the data is updated with the new unit.
+任何依赖旧单位的自动化、脚本或模板可能需要调整。长期统计数据将保持不变，但会创建修复问题，以确保数据以新单位更新。
 
-([@DCSBL] - [#132261]) ([documentation](/integrations/homewizard))
+([@DCSBL] - [#132261]) ([文档](/integrations/homewizard))
 
 [@DCSBL]: https://github.com/DCSBL
 [#132261]: https://github.com/home-assistant/core/pull/132261
@@ -974,10 +807,9 @@ created to ensure the data is updated with the new unit.
 
 {% details "LIFX" %}
 
-The options `color_temp` and `kelvin` are no longer valid arguments for LIFX
-actions. Please use `color_temp_kelvin` instead.
+选项 `color_temp` 和 `kelvin` 不再是 LIFX 动作的有效参数。请改用 `color_temp_kelvin`。
 
-([@epenet] - [#132730]) ([documentation](/integrations/lifx))
+([@epenet] - [#132730]) ([文档](/integrations/lifx))
 
 [@epenet]: https://github.com/epenet
 [#132730]: https://github.com/home-assistant/core/pull/132730
@@ -986,13 +818,11 @@ actions. Please use `color_temp_kelvin` instead.
 
 {% details "Tesla Fleet" %}
 
-The included OAuth application credentials have been removed, as Tesla no longer
-supports Open Source application registrations and is moving to a pay-per-use
-model.
+内置的 OAuth 应用凭据已被移除，因为 Tesla 不再支持开源应用注册，并正在转向按使用付费的模式。
 
-Read more about this announcement in this [blog post](https://developer.tesla.com/docs/fleet-api/announcements#2024-11-27-pay-per-use-pricing).
+请阅读这篇[博客文章](https://developer.tesla.com/docs/fleet-api/announcements#2024-11-27-pay-per-use-pricing)了解此公告的更多信息。
 
-([@Bre77] - [#132431]) ([documentation](/integrations/tesla_fleet))
+([@Bre77] - [#132431]) ([文档](/integrations/tesla_fleet))
 
 [@Bre77]: https://github.com/Bre77
 [#132431]: https://github.com/home-assistant/core/pull/132431
@@ -1001,27 +831,24 @@ Read more about this announcement in this [blog post](https://developer.tesla.co
 
 {% details "UniFi Network" %}
 
-The states of "Device State" sensors have been standardized to match
-Home Assistant core rules and be translatable. This affects the following
-UniFi sensor states:
+"Device State"（设备状态）传感器的状态已标准化，以符合 Home Assistant 核心规则并支持翻译。这会影响以下 UniFi 传感器状态：
 
-- `Connected`, which now became `connected`
-- `Pending`, which now became `pending`
-- `Firmware Mismatch`, which now became `firmware_mismatch`
-- `Upgrading`, which now became `upgrading`
-- `Provisioning`, which now became `provisioning`
-- `Heartbeat Missed`, which now became `heartbeat_missed`
-- `Adopting`, which now became `adopting`
-- `Deleting`, which now became `deleting`
-- `Inform Error`, which now became `inform_error`
-- `Adoption Failed`, which now became `adoption_failed`
-- `Isolated`, which now became `isolated`
-- `Unknown`, which now became `unknown`
+- `Connected`，现在变为 `connected`
+- `Pending`，现在变为 `pending`
+- `Firmware Mismatch`，现在变为 `firmware_mismatch`
+- `Upgrading`，现在变为 `upgrading`
+- `Provisioning`，现在变为 `provisioning`
+- `Heartbeat Missed`，现在变为 `heartbeat_missed`
+- `Adopting`，现在变为 `adopting`
+- `Deleting`，现在变为 `deleting`
+- `Inform Error`，现在变为 `inform_error`
+- `Adoption Failed`，现在变为 `adoption_failed`
+- `Isolated`，现在变为 `isolated`
+- `Unknown`，现在变为 `unknown`
 
-If you used those states directly in your automations, scripts, or templates;
-you will need to adjust those to match these changes.
+如果您在自动化、脚本或模板中直接使用了这些状态，则需要调整它们以匹配这些变更。
 
-([@bieniu] - [#131921]) ([documentation](/integrations/unifi))
+([@bieniu] - [#131921]) ([文档](/integrations/unifi))
 
 [@bieniu]: https://github.com/bieniu
 [#131921]: https://github.com/home-assistant/core/pull/131921
@@ -1030,20 +857,16 @@ you will need to adjust those to match these changes.
 
 {% details "Zabbix" %}
 
-The integration now uses the official Zabbix Python API. Because of this, the
-minimum supported Zabbix version is now 5.0. This change drops support for
-Zabbix 4 and before.
+该集成现在使用官方的 Zabbix Python API。因此，最低支持的 Zabbix 版本现在是 5.0。此变更不再支持 Zabbix 4 及更早版本。
 
-([@kruton] - [#131674]) ([documentation](/integrations/zabbix))
+([@kruton] - [#131674]) ([文档](/integrations/zabbix))
 
 [@kruton]: https://github.com/kruton
 [#131674]: https://github.com/home-assistant/core/pull/131674
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，想了解您的集成可用的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得注意的内容：
 
 - [Changed name of WaterHeaterEntityDescription](https://developers.home-assistant.io/blog/2024/12/13/water-heater-entity-description)
 - [Climate entity now supports independent horizontal swing](https://developers.home-assistant.io/blog/2024/12/03/climate-horizontal-swing)
@@ -1054,7 +877,6 @@ new features available for your integration: Be sure to follow our
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2025.1](/changelogs/core-2025.1)
+当然，本版本中还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2025.1 完整更新日志](/changelogs/core-2025.1)

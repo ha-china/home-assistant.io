@@ -1,10 +1,10 @@
-# Labels and icons for the domains shown on the actions reference at
-# /actions/ and in the sidebar of each action page. Domains that are not
-# listed fall back to the title of the matching integration page.
+# 针对 /actions/ 操作参考页面以及每个操作页面侧边栏中
+# 显示的域的标签和图标。未列出的域将回退为
+# 使用对应集成页面的标题。
 - key: automation
-  label: Automation
+  label: 自动化
   icon: mdi:robot
 - key: built_in
-  label: Built-in actions
+  label: 内置操作
   icon: simple-icons:homeassistant
-  description: "These actions are part of automations and scripts themselves, not of an integration."
+  description: "这些操作是自动化和脚本本身的一部分，而非某个集成的一部分。"

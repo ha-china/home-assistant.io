@@ -12,253 +12,175 @@ categories:
   - Core
 og_image: /images/blog/2023-12/social.png
 ---
-
 <a href='/integrations/#version/2023.12'><img src='/images/blog/2023-12/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.12! 🎄
+Home Assistant Core 2023.12！🎄
 
-The last release of 2023 is here, and we are going out with a bang! 🎉
+2023 年的最后一个版本来了，我们要轰轰烈烈地收官！🎉
 
-2023 has been the [Year of the Voice](/blog/2022/12/20/year-of-voice/), and
-please stay tuned, as we will host a [final 5th chapter live stream on our YouTube channel](https://www.youtube.com/watch?v=djEkgoS5dDQ)
-on 13 December 2023, at 12:00 PST / 21:00 CET! But that is not the
-end of the voice journey... Be sure to tune in!
+2023 年是["语音之年"](/blog/2022/12/20/year-of-voice/)，请持续关注，我们将于
+2023 年 12 月 13 日 12:00 PST / 21:00 CET 在 YouTube 频道举办[最后的第五章直播](https://www.youtube.com/watch?v=djEkgoS5dDQ)！但这并不是语音之旅的终点……记得准时收看！
 
-This release has some nice quality-of-life improvements, making it feel
-like Christmas already! The thermostat card has been redesigned to match
-the gorgeous new entity dialog introduced, a new feature for the ever-improving
-tile card, re-importing blueprints, and much more!
+这个版本带来了一些不错的易用性改进，让人感觉圣诞节已经提前到来了！恒温器卡片经过重新设计，以匹配新推出的精美实体对话框，不断进步的磁贴卡片也迎来了新功能，还支持重新导入蓝图，以及更多内容！
 
-I'm most excited about the new login page that this release brings. It is
-beautiful, modern, and literally welcomes you into your own home! 🏡
-Home is where Home Assistant is, right? 😃
+我最兴奋的是这个版本带来的全新登录页面。它美观、现代，简直就是在欢迎你回到自己的家！🏡
+家就是 Home Assistant 所在之处，对吧？😃
 
-This is it for 2023! What a year it has been! I just got one last
-thing to say this year:
+2023 年就到这里了！这是多么精彩的一年！今年我只想说最后一句话：
 
-**Thank you for using Home Assistant! ❤️**
+**感谢使用 Home Assistant！❤️**
 
-Happy holidays & enjoy the release!
+节日快乐，尽情享受这个版本吧！
 
 ../Frenck
 
 <!--more-->
 
-- [A beautiful new login page](#a-beautiful-new-login-page)
-- [New design for the thermostat card](#new-design-for-the-thermostat-card)
-- [Numeric input feature for tile cards](#numeric-input-feature-for-tile-cards)
-- [Options for the default dashboard](#options-for-the-default-dashboard)
-- [History dashboard showing long-term statistics](#history-dashboard-showing-long-term-statistics)
-- [More to-do!](#more-to-do)
-- [Re-import blueprints](#re-import-blueprints)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2023.12.1 - December 8](#release-2023121---december-8)
-- [Release 2023.12.2 - December 13](#release-2023122---december-13)
-- [Release 2023.12.3 - December 14](#release-2023123---december-14)
-- [Release 2023.12.4 - December 27](#release-2023124---december-27)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [全新精美的登录页面](#a-beautiful-new-login-page)
+- [恒温器卡片的新设计](#new-design-for-the-thermostat-card)
+- [磁贴卡片的数字输入功能](#numeric-input-feature-for-tile-cards)
+- [默认仪表盘的选项](#options-for-the-default-dashboard)
+- [历史仪表盘显示长期统计信息](#history-dashboard-showing-long-term-statistics)
+- [更多待办事项功能！](#more-to-do)
+- [重新导入蓝图](#re-import-blueprints)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以通过 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2023.12.1 版本 - 12 月 8 日](#release-2023121---december-8)
+- [2023.12.2 版本 - 12 月 13 日](#release-2023122---december-13)
+- [2023.12.3 版本 - 12 月 14 日](#release-2023123---december-14)
+- [2023.12.4 版本 - 12 月 27 日](#release-2023124---december-27)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=2o-Uw5ZGd0M)
-6 December 2023, at 12:00 PST / 21:00 CET!
+别忘了参加我们于 2023 年 12 月 6 日 12:00 PST / 21:00 CET 在 YouTube 上举办的[发布派对直播](https://www.youtube.com/watch?v=2o-Uw5ZGd0M)！
 
 <lite-youtube videoid="2o-Uw5ZGd0M" videotitle="Home Assistant 2023.12 Release Party"></lite-youtube>
 
-## A beautiful new login page
+## 全新精美的登录页面
 
 {% note %}
-This feature has been disabled in Home Assistant 2023.12.3.  
-[Read more about it here](/blog/2023/12/14/disabling-new-login-page-functionality/).
+此功能已在 Home Assistant 2023.12.3 中被禁用。  
+[点击此处了解更多](/blog/2023/12/14/disabling-new-login-page-functionality/)。
 {% endnote %}
 
 
-The login page of Home Assistant has been redesigned to be more modern and
-match the [recent redesign of the Home Assistant onboarding](/blog/2023/09/06/release-20239/#onboarding).
+Home Assistant 的登录页面经过重新设计，更加现代化，并与[最近重新设计的 Home Assistant 引导流程](/blog/2023/09/06/release-20239/#onboarding)相匹配。
 
-When Home Assistant detects you are accessing it via your local home network,
-it means you are in your trusted home environment; you will be greeted by this
-beautiful new login page, which resembles how most platforms, like Windows,
-macOS, Netflix, and others, handle this: by showing your user profiles.
+当 Home Assistant 检测到你正在通过本地家庭网络访问它时，意味着你处于可信的家庭环境中；你将看到这个精美的全新登录页面，它类似于 Windows、macOS、Netflix 等大多数平台的处理方式：显示你的用户配置文件。
 
 <img class="no-shadow" src='/images/blog/2023-12/new-login-screen.png' alt='Screenshot of the new Home Assistant login screen that allows you to click on your profile picture to log in.'>
 
-It is also much smarter! It works seamlessly with [trusted networks](/docs/authentication/providers/#trusted-networks),
-and when home, we automatically remember your login. So, no more forgetting
-to check the "keep me logged in" checkbox. 👊
+它还更加智能！它可以与[可信网络](/docs/authentication/providers/#trusted-networks)无缝配合，当你在家时，我们会自动记住你的登录状态。所以，再也不用担心忘记勾选"保持登录"复选框了。👊
 
-Of course, when logging in from outside your home network, we can't do this
-as that would give away privacy-sensitive information about your system
-and who is in it. So, when you are outside of your home network,
-the login page will ask for your username and password, just like before.
+当然，当从家庭网络之外登录时，我们无法这样做，因为那会泄露关于你的系统以及系统中有哪些人的隐私敏感信息。所以，当你在家庭网络之外时，登录页面会像以前一样要求输入用户名和密码。
 
 <img class="no-shadow" src='/images/blog/2023-12/new-login-external-network.png' alt='Screenshot showing the new login screen, when accessing from the external network. It will still prompt for a username & password, protecting your privacy.'>
 
-Oh! And you can now change the language straight from the login page! 🌍
+哦！现在你还可以直接从登录页面更改语言！🌍
 
-## New design for the thermostat card
+## 恒温器卡片的新设计
 
-[Home Assistant 2023.9 introduced](/blog/2023/09/06/release-20239/#new-climate-humidifier-and-water-heater-entity-dialogs)
-a gorgeous new entity dialog for thermostat entities. As a result of that, many
-have been asking for a similar design for the thermostat card. Well, here it is!
+[Home Assistant 2023.9 引入](/blog/2023/09/06/release-20239/#new-climate-humidifier-and-water-heater-entity-dialogs)
+了用于恒温器实体的精美新实体对话框。因此，许多人一直希望恒温器卡片也能有类似的设计。好了，它来了！
 
 <img class="no-shadow" src='/images/blog/2023-12/thermostat-card.png' alt='Screenshot showing two thermostat cards that showcase their stunning new looks.'>
 
-There is nothing you have to do to use this new card. Once you upgrade to this
-release, the thermostat card will automatically use this gorgeous new design.
+使用这个新卡片你无需做任何事情。一旦你升级到这个版本，恒温器卡片将自动使用这个精美的全新设计。
 
-We took it one step further and added support for features. Features are
-additional functionality that you can add to a card, previously only available
-for the tile card. This release adds support for features to the
-thermostat card as well!
+我们更进一步，增加了对功能（features）的支持。功能是可以添加到卡片上的额外功能，此前仅适用于磁贴卡片。这个版本为恒温器卡片也增加了功能支持！
 
 <img class="no-shadow" src='/images/blog/2023-12/thermostat-card-features.png' alt='Screenshot that shows the new features available when configuring a thermostat card.'>
 
-For the thermostat card, it allows you to add HVAC mode buttons and presets.
-By default, these features are hidden, giving it the cleanest look possible.
+对于恒温器卡片，它允许你添加 HVAC 模式按钮和预设。默认情况下，这些功能是隐藏的，使其呈现最简洁的外观。
 
-Oh! The same design has been applied to the (de)humidifer card, of course,
-including its respective tile features 😎.
+哦！同样的设计也应用到了（除）加湿器卡片上，当然，包括其相应的磁贴功能 😎。
 
 <img class="no-shadow" src='/images/blog/2023-12/humidifier-card.png' alt='Screenshot showing the same styling has been applied to the humidifier card.'>
 
-## Numeric input feature for tile cards
+## 磁贴卡片的数字输入功能
 
-The [tile card](/dashboards/tile/) is very powerful, and [@JosephAbbey]
-is even extending it this release by adding a new "numeric input" feature.
+[磁贴卡片](/dashboards/tile/)非常强大，[@JosephAbbey]
+在这个版本中甚至通过添加新的"数字输入"功能对其进行了扩展。
 
-The numeric input feature works with all number entities and number helpers.
-It allows you to control the number entity from the tile card directly
-and provides the choice to use it as a slider or as an input with up/down
-buttons.
+数字输入功能适用于所有数字实体和数字辅助元素。它允许你直接从磁贴卡片控制数字实体，并可以选择将其用作滑块或带有上/下按钮的输入框。
 
 <img class="no-shadow" src='/images/blog/2023-12/tile-card-numberic-input-feature.png' alt='Screenshot showing two tile cards, one showing the button variant, the other displaying a slider.'>
 
 [@JosephAbbey]: https://github.com/JosephAbbey
 
-## Options for the default dashboard
+## 默认仪表盘的选项
 
-The default dashboard now has options that will allow you to change its behavior.
-You can now configure the default dashboard to hide certain areas,
-hide entities that don't belong to an area, and the option to hide the
-energy summary card.
+默认仪表盘现在有了可以让你更改其行为的选项。你现在可以配置默认仪表盘以隐藏某些区域、隐藏不属于任何区域的实体，以及隐藏能源摘要卡片的选项。
 
 <img class="no-shadow" src='/images/blog/2023-12/dashboard-options.png' alt='Screenshot that shows the new options available for the generated default dashboard.'>
 
-When selecting **Areas**, you can choose to hide the areas but also change
-the display order of the areas by dragging them around.
+在选择**区域**时，你可以选择隐藏区域，还可以通过拖动来更改区域的显示顺序。
 
-A first step in making the dashboards configurable, but above all,
-it gives you more control over the default dashboard, especially when you have
-just started with using Home Assistant.
+这是让仪表盘可配置的第一步，但最重要的是，它让你对默认仪表盘拥有更多控制权，尤其是当你刚开始使用 Home Assistant 时。
 
-When adding a new dashboard, we added a dialog similar to the ones we show
-when you create new automations or scripts. It gives you the option to start
-with an empty manual dashboard or create a new default dashboard.
+在添加新仪表盘时，我们添加了一个类似于创建新自动化或脚本时显示的对话框。它让你可以选择从空的手动仪表盘开始，或创建一个新的默认仪表盘。
 
 <img class="no-shadow" src='/images/blog/2023-12/create-new-dashboard-dialog.png' alt='Screenshot that shows the new dialog you get presented when creating a new dashboard.'>
 
-## History dashboard showing long-term statistics
+## 历史仪表盘显示长期统计信息
 
-The history dashboard did get some love from [@karwosts] this release; he
-added a big improvement to _all_ the graphs shown there.
+历史仪表盘在这个版本中得到了 [@karwosts] 的关爱；他为那里显示的_所有_图表添加了一个重大改进。
 
-Previously, the graphs would only show the state history, limited to a few days,
-until the data is removed. This is not always very useful, for example,
-when you want to look back further in time.
+以前，图表只显示状态历史，仅限于数据被删除前的几天。这并不总是很有用，例如，当你想回顾更久远的时间时。
 
-[@karwosts] came up with a solution for this, and the history dashboard now
-combines the state history with the recorded long-term statistics to provide
-insights into the past.
+[@karwosts] 为此想出了一个解决方案，历史仪表盘现在将状态历史与记录的长期统计信息相结合，以提供对过去的洞察。
 
 <img class="no-shadow" src='/images/blog/2023-12/long-term-history-dashboard.png' alt='Screenshot showing a history graph over a longer period of time.'>
 
-The right and darker part of the graph line is provided by the state history
-(like before), and the long-term statistics provide the left and lighter part
-of the graph line (and is thus downsampled hourly data).
+图表线右侧较深的部分由状态历史提供（和以前一样），而长期统计信息提供图表线左侧较浅的部分（因此是按小时降采样的数据）。
 
-If you have manually modified the [days to keep before purging](/integrations/recorder#configuration-variables)
-recorder on your system, consider removing that customization. With the
-long-term statistics and new feature, you most likely don’t need it anymore,
-resulting in a smaller database and, thus, faster and smaller backups.
+如果你在系统上手动修改了[清除前保留天数](/integrations/recorder#configuration-variables)的 recorder 设置，请考虑移除该自定义设置。有了长期统计信息和新功能，你很可能不再需要它了，这将使数据库更小，从而使备份更快、更小。
 
 [@karwosts]: https://github.com/karwosts
 
-## More to-do!
+## 更多待办事项功能！
 
-The first iteration for support for to-do lists was added in the [last release](/blog/2023/11/01/release-202311/#there-is-a-lot-to-do),
-and there has been continued work on this feature in this release.
+待办事项列表支持的第一个迭代是在[上一个版本](/blog/2023/11/01/release-202311/#there-is-a-lot-to-do)中添加的，这个版本中该功能继续得到改进。
 
-First of all, there are two new services available. A much-requested service
-to [list all items on a to-do list](/integrations/todo/#service-todoget_items)
-and a helpful service to [remove all completed items from a to-do list](/integrations/todo/#service-todoclear_items).
+首先，有两个新服务可用。一个是呼声很高的[列出待办列表中所有项目](/integrations/todo/#service-todoget_items)的服务，另一个是实用的[从待办列表中移除所有已完成项目](/integrations/todo/#service-todoclear_items)的服务。
 
-It is nice to see integrations adding support for the to-do list feature.
-For example, the [CalDAV] integration now supports adding to-do items to your
-CalDAV server, and with [Picnic] and [OurGroceries] you can now manage your
-shopping list. In the case of Picnic, it will even look up the product you add
-in their store to your shopping list and add the product to your shopping cart.
+很高兴看到各个集成为待办事项列表功能添加支持。例如，[CalDAV] 集成现在支持向你的 CalDAV 服务器添加待办事项，而通过 [Picnic] 和 [OurGroceries]，你现在可以管理你的购物清单。在 Picnic 的情况下，它甚至会查找你添加到购物清单中的商品是否在其商店有售，并将该商品加入你的购物车。
 
-Also, when viewing a to-do list from the Home Assistant interface,
-you can copy/paste or bookmark the URL, which will always bring you back
-to the same one—a small but very helpful improvement.
+此外，在 Home Assistant 界面中查看待办列表时，你可以复制/粘贴或收藏该 URL，它将始终把你带回同一个列表——这是一个虽小但非常有用的改进。
 
 [CalDAV]: /integrations/caldav
 [Picnic]: /integrations/picnic
 [OurGroceries]: /integrations/ourgroceries
 
-## Re-import blueprints
+## 重新导入蓝图
 
-This release adds the ability to re-import the blueprint from the source from
-which you originally imported it. The newly downloaded blueprint will overwrite
-the existing blueprint, providing a simple "update" feature for blueprints.
+这个版本增加了从最初导入蓝图的来源重新导入蓝图的功能。新下载的蓝图将覆盖现有蓝图，为蓝图提供了一个简单的"更新"功能。
 
-If you use Blueprints, for example, the ones
-[created by our incredible community](https://community.home-assistant.io/c/blueprints/38),
-you might have noticed that when you import a blueprint, it will not update
-when the author updates it. The only option you had was to manually adjust the
-YAML of the blueprint to make it match the latest version published
-by the author. To make this last bit easier, we added this re-import ability.
+如果你使用蓝图，例如[由我们出色的社区创建的蓝图](https://community.home-assistant.io/c/blueprints/38)，你可能已经注意到，当你导入一个蓝图后，即使作者更新了它，它也不会更新。你唯一的选择是手动调整蓝图的 YAML，使其与作者发布的最新版本相匹配。为了让这最后一步更容易，我们添加了这个重新导入功能。
 
 <img class="no-shadow" src='/images/blog/2023-12/re-import-blueprint.png' alt='Screenshot showing that the overflow menu of a blueprint now provides the option to re-import an blueprint.'>
 
-A helpful feature that will make it easier to keep your blueprints in
-sync with the latest version published by the blueprint author.
+这个实用的功能将使你的蓝图更容易与蓝图作者发布的最新版本保持同步。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有更多改进；以下是这个版本中其他一些值得关注的变更：
 
-- We have a brand new [trigger selector] for you to use in your Blueprints
-  and scripts. Thanks, [@piitaya]!
-- That is not all for selectors, [@schelv] added support for Kelvin to the
-  [color temperature selector]. Nice!
-- If you use the [IKEA IDÅSEN] desk, you will now have a height sensor!
-  Thanks [@abmantis]!
-- The [ESPHome] integration had many performance improvements, making it faster
-  and more reliable. Thanks [@bdraco]!
-- [@Lash-L] added support for displaying maps from your [Roborock] vacuums!
-  Awesome!
-- Services with a response now support handling responses when multiple entities
-  are targeted. Nice! Thanks [@eifinger]!
-- [@iMicknl] added _local API_ support for the Somfy TaHoma to the [Overkiz]
-  integration! Also, thanks [Somfy]! It's nice to see a manufacturer adding
-  local API support!
-- The [ViCare] received tons of love from [@CFenner]; keep up the good work!
-- The media browser now has support for toggling between grid and list view.
-  Thanks [@karwosts]!
-- [@emontnemery] worked hard to improve all error messages originating from
-  manual YAML configuration. The messages should now be more detailed, readable,
-  and correctly pinpoint which file and file line the error is located at. Awesome!
-- [@karwosts] created a UI when you want to add selectors to your script field!
-  Very nicely done!
-- Errors shown by Home Assistant can now be translated! While many places
-  still need to adopt this, it is a big and user-friendly step forward!
-  Outstanding job [@jbouwh]!
+- 我们为你提供了一个全新的[触发器选择器]，可在你的蓝图和脚本中使用。谢谢，[@piitaya]！
+- 选择器的更新还不止这些，[@schelv] 为[色温选择器]添加了对开尔文的支持。不错！
+- 如果你使用 [IKEA IDÅSEN] 书桌，你现在将拥有一个高度传感器！谢谢 [@abmantis]！
+- [ESPHome] 集成进行了许多性能改进，使其更快、更可靠。谢谢 [@bdraco]！
+- [@Lash-L] 添加了显示 [Roborock] 扫地机器人地图的支持！太棒了！
+- 带响应的服务现在支持在定位多个实体时处理响应。不错！谢谢 [@eifinger]！
+- [@iMicknl] 为 [Overkiz] 集成添加了 Somfy TaHoma 的_本地 API_ 支持！同时，谢谢 [Somfy]！很高兴看到厂商添加本地 API 支持！
+- [ViCare] 得到了 [@CFenner] 的大量关爱；继续加油！
+- 媒体浏览器现在支持在网格视图和列表视图之间切换。谢谢 [@karwosts]！
+- [@emontnemery] 努力改进了所有源自手动 YAML 配置的错误消息。这些消息现在应该更详细、更易读，并能准确定位错误所在的文件和行号。太棒了！
+- [@karwosts] 创建了一个 UI，用于向脚本字段添加选择器！做得非常漂亮！
+- Home Assistant 显示的错误现在可以翻译了！虽然许多地方仍需采用这一机制，但这是向前迈出的一大步，对用户非常友好！干得漂亮，[@jbouwh]！
 
 [@abmantis]: https://github.com/abmantis
 [@bdraco]: https://github.com/bdraco
@@ -279,20 +201,20 @@ noteworthy changes this release:
 [trigger selector]: /docs/blueprint/selectors/#trigger-selector
 [ViCare]: /integrations/vicare
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎这个版本中的以下新集成：
 
-- **[Devialet]**, added by [@fwestenberg]<br />
-  Control your wireless Devialet speakers.
-- **[Linear Garage Door]**, added by [@IceBotYT]<br />
-  Lets you control and automate your Linear garage doors.
-- **[MyPermobil]**, added by [@IsakNyberg]<br />
-  Provides various sensors for your Permobil wheelchair.
-- **[OurGroceries]**, added by [@OnFreund]<br />
-  Integrate with the OurGroceries shopping lists.
-- **[V2C]**, added by [@dgomes]<br />
-  Monitoring and control of a local V2C Trydan EVSE.
+- **[Devialet]**，由 [@fwestenberg] 添加<br />
+  控制你的无线 Devialet 音箱。
+- **[Linear Garage Door]**，由 [@IceBotYT] 添加<br />
+  让你控制和自动化你的 Linear 车库门。
+- **[MyPermobil]**，由 [@IsakNyberg] 添加<br />
+  为你的 Permobil 轮椅提供各种传感器。
+- **[OurGroceries]**，由 [@OnFreund] 添加<br />
+  与 OurGroceries 购物清单集成。
+- **[V2C]**，由 [@dgomes] 添加<br />
+  监控和控制本地 V2C Trydan 充电桩（EVSE）。
 
 [@dgomes]: https://github.com/dgomes
 [@fwestenberg]: https://github.com/fwestenberg
@@ -305,13 +227,13 @@ We welcome the following new integrations in this release:
 [MyPermobil]: /integrations/permobil
 [OurGroceries]: /integrations/ourgroceries
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 进行设置：
 
-- **[CalDAV]**, done by [@allenporter]
-- **[Fast.com]**, done by [@erwindouna]
-- **[Ping]**, done by [@jpbede]
+- **[CalDAV]**，由 [@allenporter] 完成
+- **[Fast.com]**，由 [@erwindouna] 完成
+- **[Ping]**，由 [@jpbede] 完成
 
 [@allenporter]: https://github.com/allenporter
 [@erwindouna]: https://github.com/erwindouna
@@ -320,7 +242,7 @@ The following integrations are now available via the Home Assistant UI:
 [Fast.com]: /integrations/fastdotcom
 [Ping]: /integrations/ping
 
-## Release 2023.12.1 - December 8
+## 2023.12.1 版本 - 12 月 8 日
 
 - Initialize energy_state without price ([@Excentyl] - [#97031])
 - Bump yolink-api to 0.3.4 ([@matrixd2] - [#105124])
@@ -419,36 +341,35 @@ The following integrations are now available via the Home Assistant UI:
 [@synesthesiam]: https://github.com/synesthesiam
 [@tjhorner]: https://github.com/tjhorner
 
-## Release 2023.12.2 - December 13
-
-- Fix Lyric LCC thermostats auto mode ([@apt-itude] - [#104853])
-- Bump zeroconf to 0.128.0 ([@bdraco] - [#104936])
-- Fix CI test_invalid_rrule_fix test by freezing the time ([@jbouwh] - [#105294])
-- Add missing configuration for services.yaml in blink ([@mkmer] - [#105310])
-- Bump pyschlage to 2023.12.0 ([@dknowles2] - [#105349])
-- Fix preset modes error in Smartthings ([@gjohansson-ST] - [#105375])
-- Fix service missing key in Blink ([@mkmer] - [#105387])
-- Fix adding/updating todo items with due date in CalDAV integration ([@DerFlob] - [#105435])
-- Check if heat area exists when setting up valve opening and battery sensors in moehlenhoff alpha2 ([@j-a-n] - [#105437])
-- Bump hatasmota to 0.8.0 ([@emontnemery] - [#105440])
-- Bump plugwise to v0.35.3 ([@bouwew] - [#105442])
-- Fix alexa calling not featured cover services ([@jbouwh] - [#105444])
-- Fix fitbit oauth reauth debug logging ([@allenporter] - [#105450])
-- Write Enphase Envoy data to log when in debug mode ([@catsmanac] - [#105456])
-- Bump ical to 6.1.1 ([@allenporter] - [#105462])
-- Bump zeroconf to 0.128.4 ([@bdraco] - [#105465])
-- Remove Aftership import issue when entry already exists ([@joostlek] - [#105476])
-- Disconnect before reconnecting to satellite ([@synesthesiam] - [#105500])
-- Bump caldav to 1.3.8 ([@FrnchFrgg] - [#105508])
-- Bump pyhiveapi to v0.5.16 ([@KJonline] - [#105513])
-- Fix setup Fast.com ([@gjohansson-ST] - [#105580])
-- Add name slot to HassClimateGetTemperature intent ([@synesthesiam] - [#105585])
-- Skip TTS events entirely with empty text ([@synesthesiam] - [#105617])
-- Rename "satellite enabled" to "mute" ([@synesthesiam] - [#105619])
-- Fix timing issue in Withings ([@joostlek] - [#105203])
-- Update pylint to 3.0.3 ([@cdce8p] - [#105491])
-- Reload ZHA integration on any error, not just recoverable ones ([@puddly] - [#105659])
-- Bump ZHA dependencies ([@puddly] - [#105661])
+## 2023.12.2 版本 - 12 月 13 日
+- 修复 Lyric LCC 恒温器自动模式（[@apt-itude] - [#104853]）
+- 将 zeroconf 升级到 0.128.0（[@bdraco] - [#104936]）
+- 通过冻结时间修复 CI 测试 test_invalid_rrule_fix（[@jbouwh] - [#105294]）
+- 为 blink 的 services.yaml 添加缺失的配置（[@mkmer] - [#105310]）
+- 将 pyschlage 升级到 2023.12.0（[@dknowles2] - [#105349]）
+- 修复 Smartthings 中预设模式错误（[@gjohansson-ST] - [#105375]）
+- 修复 Blink 中服务缺少键的问题（[@mkmer] - [#105387]）
+- 修复 CalDAV 集成中添加/更新带截止日期的待办事项的问题（[@DerFlob] - [#105435]）
+- 在 moehlenhoff alpha2 中设置阀门开度和电池传感器时检查热区是否存在（[@j-a-n] - [#105437]）
+- 将 hatasmota 升级到 0.8.0（[@emontnemery] - [#105440]）
+- 将 plugwise 升级到 v0.35.3（[@bouwew] - [#105442]）
+- 修复 Alexa 调用不支持的功能的盖板服务（[@jbouwh] - [#105444]）
+- 修复 fitbit OAuth 重新认证的调试日志（[@allenporter] - [#105450]）
+- 在调试模式下将 Enphase Envoy 数据写入日志（[@catsmanac] - [#105456]）
+- 将 ical 升级到 6.1.1（[@allenporter] - [#105462]）
+- 将 zeroconf 升级到 0.128.4（[@bdraco] - [#105465]）
+- 当条目已存在时移除 Aftership 导入问题（[@joostlek] - [#105476]）
+- 在重新连接到卫星前先断开连接（[@synesthesiam] - [#105500]）
+- 将 caldav 升级到 1.3.8（[@FrnchFrgg] - [#105508]）
+- 将 pyhiveapi 升级到 v0.5.16（[@KJonline] - [#105513]）
+- 修复 Fast.com 的设置（[@gjohansson-ST] - [#105580]）
+- 为 HassClimateGetTemperature 意图添加名称槽（[@synesthesiam] - [#105585]）
+- 完全跳过文本为空的 TTS 事件（[@synesthesiam] - [#105617]）
+- 将"satellite enabled"重命名为"mute"（[@synesthesiam] - [#105619]）
+- 修复 Withings 中的时序问题（[@joostlek] - [#105203]）
+- 将 pylint 更新到 3.0.3（[@cdce8p] - [#105491]）
+- 在出现任何错误时重新加载 ZHA 集成，而不仅仅是可恢复的错误（[@puddly] - [#105659]）
+- 升级 ZHA 依赖（[@puddly] - [#105661]）
 
 [#104853]: https://github.com/home-assistant/core/pull/104853
 [#104936]: https://github.com/home-assistant/core/pull/104936
@@ -500,16 +421,16 @@ The following integrations are now available via the Home Assistant UI:
 [@puddly]: https://github.com/puddly
 [@synesthesiam]: https://github.com/synesthesiam
 
-## Release 2023.12.3 - December 14
+## 2023.12.3 版本 - 12 月 14 日
 
-- Ensure platform setup for all AVM FRITZ!SmartHome devices ([@mib1185] - [#105515])
-- Update AEMET-OpenData to v0.4.7 ([@Noltari] - [#105676])
-- Fix restoring UniFi clients with old unique id ([@Kane610] - [#105691])
-- Bump zeroconf to 0.128.5 ([@bdraco] - [#105694])
-- Add missing rest_command reload service to services.yaml ([@jpbede] - [#105714])
-- Fix issue clearing renault schedules ([@epenet] - [#105719])
-- Fix Fully Kiosk Browser MQTT event callbacks with non-standard event topics ([@cgarwood] - [#105735])
-- Disable user profiles on login screen ([@frenck] - [#105749])
+- 确保所有 AVM FRITZ!SmartHome 设备的平台设置（[@mib1185] - [#105515]）
+- 将 AEMET-OpenData 更新到 v0.4.7（[@Noltari] - [#105676]）
+- 修复使用旧唯一 ID 恢复 UniFi 客户端的问题（[@Kane610] - [#105691]）
+- 将 zeroconf 升级到 0.128.5（[@bdraco] - [#105694]）
+- 在 services.yaml 中添加缺失的 rest_command 重载服务（[@jpbede] - [#105714]）
+- 修复清除 Renault 日程表的问题（[@epenet] - [#105719]）
+- 修复 Fully Kiosk Browser 在非标准事件主题下的 MQTT 事件回调（[@cgarwood] - [#105735]）
+- 在登录屏幕上禁用用户配置文件（[@frenck] - [#105749]）
 
 [#105135]: https://github.com/home-assistant/core/pull/105135
 [#105324]: https://github.com/home-assistant/core/pull/105324
@@ -531,39 +452,39 @@ The following integrations are now available via the Home Assistant UI:
 [@jpbede]: https://github.com/jpbede
 [@mib1185]: https://github.com/mib1185
 
-## Release 2023.12.4 - December 27
+## 2023.12.4 版本 - 12 月 27 日
 
-- Pass timeout to httpx in RESTful Switch ([@vexofp] - [#105364])
-- Add Raspberry Pi 5 specific container image ([@agners] - [#105488])
-- Set todo item status in intent ([@synesthesiam] - [#105743])
-- Bump aioairzone to v0.7.0 ([@Noltari] - [#105807])
-- Update aioairzone to v0.7.2 ([@Noltari] - [#105811])
-- Fix HVAC mode duplication for Shelly Gen2 climate platform ([@bieniu] - [#105812])
-- Fix Airzone temperature range on new climate card ([@Noltari] - [#105830])
-- Bump pyunifiprotect to 4.22.3 ([@bdraco] - [#105833])
-- Address late review comments on AVM FRITZ!SmartHome ([@mib1185] - [#105860])
-- Set WiFi QR code entity to unknown when Fritzbox is not available ([@mib1185] - [#105870])
-- Bump reolink_aio to 0.8.3 ([@starkillerOG] - [#105489])
-- Bump reolink_aio to 0.8.4 ([@starkillerOG] - [#105946])
-- Bump motionblinds to 0.6.19 ([@starkillerOG] - [#105951])
-- Fix unreachable Netatmo sensor returning false values ([@cgtobi] - [#105954])
-- Add Raspberry Pi 5 to version and hardware integration ([@agners] - [#105992])
-- Bump blinkpy 0.22.4 ([@mkmer] - [#105993])
-- Don't fetch unchanged OurGroceries lists ([@OnFreund] - [#105998])
-- Bump pyatmo to 8.0.1 ([@cgtobi] - [#106094])
-- Bump surepy to 0.9.0 ([@benleb] - [#106101])
-- Bump pyenphase to 1.15.2 ([@bdraco] - [#106134])
-- Bump ZHA dependencies ([@puddly] - [#106147])
-- Bump life360 to 6.0.1 ([@pnbruckner] - [#106149])
-- Fix bug with non-existent Notion bridge IDs ([@bachya] - [#106152])
-- Fix Netatmo light switching states by assuming state until next update ([@cgtobi] - [#106162])
-- Bump Devialet to 1.4.4 ([@fwestenberg] - [#106171])
-- Bump ring-doorbell to 0.8.5 ([@sdb9696] - [#106178])
-- Bump Devialet to 1.4.5 ([@fwestenberg] - [#106184])
-- Bump aiopulse to 0.4.4 ([@atmurray] - [#106239])
-- Fix Shelly consumption_types ([@emontnemery] - [#106273])
-- Missing exception on relogin in Honeywell ([@mkmer] - [#106324])
-- Redact unique id from diagnostics in blink ([@mkmer] - [#106413])
+- 在 RESTful Switch 中向 httpx 传递超时参数（[@vexofp] - [#105364]）
+- 添加 Raspberry Pi 5 专用容器镜像（[@agners] - [#105488]）
+- 在意图中设置待办事项状态（[@synesthesiam] - [#105743]）
+- 将 aioairzone 升级到 v0.7.0（[@Noltari] - [#105807]）
+- 将 aioairzone 更新到 v0.7.2（[@Noltari] - [#105811]）
+- 修复 Shelly Gen2 空调平台 HVAC 模式重复的问题（[@bieniu] - [#105812]）
+- 修复新空调卡片上 Airzone 温度范围的问题（[@Noltari] - [#105830]）
+- 将 pyunifiprotect 升级到 4.22.3（[@bdraco] - [#105833]）
+- 处理 AVM FRITZ!SmartHome 的后期评审意见（[@mib1185] - [#105860]）
+- 当 Fritzbox 不可用时将 WiFi 二维码实体设为未知（[@mib1185] - [#105870]）
+- 将 reolink_aio 升级到 0.8.3（[@starkillerOG] - [#105489]）
+- 将 reolink_aio 升级到 0.8.4（[@starkillerOG] - [#105946]）
+- 将 motionblinds 升级到 0.6.19（[@starkillerOG] - [#105951]）
+- 修复无法访问的 Netatmo 传感器返回错误值的问题（[@cgtobi] - [#105954]）
+- 在版本和硬件集成中添加 Raspberry Pi 5（[@agners] - [#105992]）
+- 将 blinkpy 升级到 0.22.4（[@mkmer] - [#105993]）
+- 不再获取未变化的 OurGroceries 列表（[@OnFreund] - [#105998]）
+- 将 pyatmo 升级到 8.0.1（[@cgtobi] - [#106094]）
+- 将 surepy 升级到 0.9.0（[@benleb] - [#106101]）
+- 将 pyenphase 升级到 1.15.2（[@bdraco] - [#106134]）
+- 升级 ZHA 依赖（[@puddly] - [#106147]）
+- 将 life360 升级到 6.0.1（[@pnbruckner] - [#106149]）
+- 修复不存在的 Notion 桥接 ID 的错误（[@bachya] - [#106152]）
+- 修复 Netatmo 灯在下次更新前通过假定状态来切换状态的问题（[@cgtobi] - [#106162]）
+- 将 Devialet 升级到 1.4.4（[@fwestenberg] - [#106171]）
+- 将 ring-doorbell 升级到 0.8.5（[@sdb9696] - [#106178]）
+- 将 Devialet 升级到 1.4.5（[@fwestenberg] - [#106184]）
+- 将 aiopulse 升级到 0.4.4（[@atmurray] - [#106239]）
+- 修复 Shelly consumption_types（[@emontnemery] - [#106273]）
+- 修复 Honeywell 中重新登录时缺少异常处理的问题（[@mkmer] - [#106324]）
+- 在 blink 的诊断信息中对唯一 ID 进行脱敏（[@mkmer] - [#106413]）
 
 [#105135]: https://github.com/home-assistant/core/pull/105135
 [#105324]: https://github.com/home-assistant/core/pull/105324
@@ -621,35 +542,27 @@ The following integrations are now available via the Home Assistant UI:
 [@synesthesiam]: https://github.com/synesthesiam
 [@vexofp]: https://github.com/vexofp
 
-## Need help? Join the community!
+## 需要帮助？加入社区吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
 {% details "Calendar" %}
 
-`calendar.list_events` uses an outdated response data format and is now
-deprecated, pending removal in Home Assistant 2024.6.
+`calendar.list_events` 使用的是过时的响应数据格式，现已被弃用，并将在 Home Assistant 2024.6 中移除。
 
-Please use `calendar.get_events`, which supports multiple entities, instead.
+请改用支持多个实体的 `calendar.get_events`。
 
-The output of this newer service changed slightly, as it now returns a mapping
-of entity IDs to lists of events instead of a list of events.
+这个较新服务的输出略有变化，它现在返回的是实体 ID 到事件列表的映射，而不是事件列表。
 
-([@eifinger] - [#102481]) ([documentation](/integrations/calendar))
+（[@eifinger] - [#102481]）（[文档](/integrations/calendar)）
 
 [@eifinger]: https://github.com/eifinger
 [#102481]: https://github.com/home-assistant/core/pull/102481
@@ -658,9 +571,9 @@ of entity IDs to lists of events instead of a list of events.
 
 {% details "Counter" %}
 
-The previously deprecated `counter.configure` service has been removed.
+之前已弃用的 `counter.configure` 服务已被移除。
 
-([@gjohansson-ST] - [#103204]) ([documentation](/integrations/counter))
+（[@gjohansson-ST] - [#103204]）（[文档](/integrations/counter)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#103204]: https://github.com/home-assistant/core/pull/103204
@@ -669,24 +582,20 @@ The previously deprecated `counter.configure` service has been removed.
 
 {% details "DSMR" %}
 
-DSMR entities will not automatically update on each received DSMR telegram
-when the value between telegrams has not changed.
+当电报之间的值没有变化时，DSMR 实体将不再在每次收到 DSMR 电报时自动更新。
 
-If you rely on this, for example, for graphing, please refer to the
-[statistics integration](/integrations/statistics/).
+如果您依赖此行为，例如用于绘图，请参考[统计集成](/integrations/statistics/)。
 
-([@gigatexel] - [#104037]) ([documentation](/integrations/dsmr))
+（[@gigatexel] - [#104037]）（[文档](/integrations/dsmr)）
 
 [@gigatexel]: https://github.com/gigatexel
 [#104037]: https://github.com/home-assistant/core/pull/104037
 
 ---
 
-For users using the 5B version: The previous gas sensor (Gas consumption)
-will change to Gas consumption mbusX. Also, multiple gas sensors will
-be possible.
+对于使用 5B 版本的用户：之前的燃气传感器（Gas consumption）将更改为 Gas consumption mbusX。此外，还将支持多个燃气传感器。
 
-([@dupondje] - [#84097]) ([documentation](/integrations/dsmr))
+（[@dupondje] - [#84097]）（[文档](/integrations/dsmr)）
 
 [@dupondje]: https://github.com/dupondje
 [#84097]: https://github.com/home-assistant/core/pull/84097
@@ -695,9 +604,9 @@ be possible.
 
 {% details "EZVIZ" %}
 
-The previously deprecated detection sensitivity service has been removed.
+之前已弃用的检测灵敏度服务已被移除。
 
-([@gjohansson-ST] - [#103392]) ([documentation](/integrations/ezviz))
+（[@gjohansson-ST] - [#103392]）（[文档](/integrations/ezviz)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#103392]: https://github.com/home-assistant/core/pull/103392
@@ -706,14 +615,11 @@ The previously deprecated detection sensitivity service has been removed.
 
 {% details "Genius Hub" %}
 
-The initial state of the smart plug did not reflect the same state as in the
-Genius Hub application. Correcting this creates a backward-incompatible change
-in that the behavior is now correct but different.
+智能插头的初始状态与 Genius Hub 应用中的状态不一致。修正这一点会带来一个向后不兼容的变更：行为现在是正确的，但与之前不同。
 
-If you have an automation that relies on this state, you should check if your
-automation or script is still behaving as expected.
+如果您的自动化依赖于此状态，您应该检查您的自动化或脚本是否仍按预期运行。
 
-([@GeoffAtHome] - [#102110]) ([documentation](/integrations/geniushub))
+（[@GeoffAtHome] - [#102110]）（[文档](/integrations/geniushub)）
 
 [@GeoffAtHome]: https://github.com/GeoffAtHome
 [#102110]: https://github.com/home-assistant/core/pull/102110
@@ -722,15 +628,11 @@ automation or script is still behaving as expected.
 
 {% details "Home Assistant API" %}
 
-When calling a service via the Home Assistant REST API, the service used to be
-canceled on connection drop, which is no longer the case. If you relied on that
-behavior, you would need to revisit the logic. With this change, a connection
-drop will not cancel the service call.
+通过 Home Assistant REST API 调用服务时，服务过去会在连接断开时被取消，现在不再如此。如果您依赖该行为，则需要重新审视相关逻辑。在此变更之后，连接断开将不会取消服务调用。
 
-Also, a REST post to call a service with the `/api/services/<domain>/<service>`
-endpoint will no longer timeout after 10 seconds.
+此外，使用 `/api/services/<domain>/<service>` 端点进行 REST POST 调用服务时，将不再在 10 秒后超时。
 
-([@Shulyaka] - [#102657]) ([@MartinHjelmare] - [#104709]) ([documentation](/integrations/api))
+（[@Shulyaka] - [#102657]）（[@MartinHjelmare] - [#104709]）（[文档](/integrations/api)）
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [@Shulyaka]: https://github.com/Shulyaka
@@ -741,16 +643,13 @@ endpoint will no longer timeout after 10 seconds.
 
 {% details "HomeWizard Energy" %}
 
-The HomeWizard HWE-SKE (the wall plugs), SDM230, and SDM630 provided duplicate
-sensors for energy import and export: A total and a tariff of 1.
+HomeWizard HWE-SKE（墙壁插座）、SDM230 和 SDM630 为电能输入和输出提供了重复的传感器：一个总量传感器和一个费率 1 传感器。
 
-As only a single tariff is available on those, the total and tariff 1 are
-always the same. To clean this up, tariff 1 has been removed.
+由于这些设备只有一个费率，总量和费率 1 始终相同。为清理此问题，费率 1 已被移除。
 
-If you used this sensor in your energy dashboard, you will need to configure
-your energy dashboard to use the total import/export sensor instead.
+如果您在能源仪表盘中使用了该传感器，则需要配置能源仪表盘改用总量输入/输出传感器。
 
-([@frenck] - [#104493]) ([documentation](/integrations/homewizard))
+（[@frenck] - [#104493]）（[文档](/integrations/homewizard)）
 
 [@frenck]: https://github.com/frenck
 [#104493]: https://github.com/home-assistant/core/pull/104493
@@ -759,14 +658,11 @@ your energy dashboard to use the total import/export sensor instead.
 
 {% details "Nibe Heat Pump" %}
 
-S-Series entities priority-3102, hot-water-demand-mode-40057, and oper-mode-40238
-are changed from a number entity to a select entity with mapping values for the
-possible choices.
+S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-40238 已从数字实体更改为带有可选值映射的选择实体。
 
-If you have the old number entities enabled, you can delete them since they
-will no longer be provided by the integration.
+如果您启用了旧的数字实体，可以将其删除，因为集成将不再提供它们。
 
-([@elupus] - [#103788]) ([documentation](/integrations/nibe_heatpump))
+（[@elupus] - [#103788]）（[文档](/integrations/nibe_heatpump)）
 
 [@elupus]: https://github.com/elupus
 [#103788]: https://github.com/home-assistant/core/pull/103788
@@ -775,16 +671,13 @@ will no longer be provided by the integration.
 
 {% details "Open Exchange Rates" %}
 
-Remove rounding of the exchange rate.
+移除汇率的四舍五入。
 
-Exchange rates are generally more sensitive to small changes, and some quotes
-need many decimal numbers to be accurate. The Open Exchange Rates service will
-provide different significant digits for different quotes.
+汇率通常对微小变化更加敏感，某些报价需要许多小数位才能准确。Open Exchange Rates 服务将为不同的报价提供不同的有效数字。
 
-You can change the display precision or use a template sensor to customize
-the rounding of the value.
+您可以更改显示精度，或使用模板传感器来自定义数值的舍入。
 
-([@MartinHjelmare] - [#103972]) ([documentation](/integrations/openexchangerates))
+（[@MartinHjelmare] - [#103972]）（[文档](/integrations/openexchangerates)）
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#103972]: https://github.com/home-assistant/core/pull/103972
@@ -793,13 +686,9 @@ the rounding of the value.
 
 {% details "Ping" %}
 
-The option to set a custom polling interval has been removed. If you are using
-custom interval and really need it, you can use the `homeassistant.update_entity`
-in an automation to poll at your custom pace. See our documentation on
-[defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval)
-for more information.
+设置自定义轮询间隔的选项已被移除。如果您正在使用自定义间隔且确实需要它，可以在自动化中使用 `homeassistant.update_entity` 以自定义的节奏进行轮询。有关更多信息，请参阅我们关于[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)的文档。
 
-([@jpbede] - [#103743]) ([documentation](/integrations/ping))
+（[@jpbede] - [#103743]）（[文档](/integrations/ping)）
 
 [@jpbede]: https://github.com/jpbede
 [#103743]: https://github.com/home-assistant/core/pull/103743
@@ -808,14 +697,11 @@ for more information.
 
 {% details "Scenes" %}
 
-Support for the, in November 2019 deprecated, attributes `brightness_pct`,
-`color_name`, `flash`, `kelvin`, `profile`, and `transition` have
-been removed from light scenes.
+自 2019 年 11 月起弃用的属性 `brightness_pct`、`color_name`、`flash`、`kelvin`、`profile` 和 `transition` 的支持已从灯光场景中移除。
 
-If you have used these attributes in your scenes, you will need to adjust
-those to this change.
+如果您在场景中使用了这些属性，则需要根据此变更进行调整。
 
-([@emontnemery] - [#104254]) ([documentation](/integrations/scene))
+（[@emontnemery] - [#104254]）（[文档](/integrations/scene)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#104254]: https://github.com/home-assistant/core/pull/104254
@@ -824,16 +710,11 @@ those to this change.
 
 {% details "SMTP" %}
 
-The SMTP integration will send images as attachments to a plain text email
-instead of HTML in-line when the `html` field is not set.
+当 `html` 字段未设置时，SMTP 集成将把图片作为纯文本电子邮件的附件发送，而不是作为 HTML 内联显示。
 
-Previous behavior was to send all images as HTML in-line even when the `html`
-field was not set. To continue sending images as in-line, please set the
-optional `html` field and include the images
-as `<img src="cid:image_name.ext">` within the HTML block as described in the
-[documentation](/integrations/smtp/#usage).
+之前的行为是，即使 `html` 字段未设置，也会将所有图片作为 HTML 内联发送。要继续以内联方式发送图片，请设置可选的 `html` 字段，并按照[文档](/integrations/smtp/#usage)中的说明在 HTML 块中将图片包含为 `<img src="cid:image_name.ext">`。
 
-([@aptalca] - [#93562]) ([documentation](/integrations/smtp))
+（[@aptalca] - [#93562]）（[文档](/integrations/smtp)）
 
 [@aptalca]: https://github.com/aptalca
 [#93562]: https://github.com/home-assistant/core/pull/93562
@@ -842,14 +723,12 @@ as `<img src="cid:image_name.ext">` within the HTML block as described in the
 
 {% details "Trafikverket Weather Station" %}
 
-Trafikverket Weather has changed its endpoint and is no longer providing the
-information for wind direction and precipitation in plain text, so
-therefore, these sensors have been removed:
+Trafikverket Weather 已更改其端点，不再以纯文本形式提供风向和降水信息，因此这些传感器已被移除：
 
-- Wind direction text
-- Precipitation name
+- 风向文本
+- 降水名称
 
-([@gjohansson-ST] - [#104165]) ([documentation](/integrations/trafikverket_weatherstation))
+（[@gjohansson-ST] - [#104165]）（[文档](/integrations/trafikverket_weatherstation)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#104165]: https://github.com/home-assistant/core/pull/104165
@@ -858,41 +737,34 @@ therefore, these sensors have been removed:
 
 {% details "Weather" %}
 
-`weather.get_forecast` uses an outdated response data format and is now
-deprecated, pending removal in Home Assistant 2024.6.
+`weather.get_forecast` 使用的是过时的响应数据格式，现已被弃用，并将在 Home Assistant 2024.6 中移除。
 
-Please use `weather.get_forecasts`, which supports multiple entities instead.
+请改用支持多个实体的 `weather.get_forecasts`。
 
-The output of this newer service changed slightly, as it now returns a mapping
-of entity IDs to lists of forecasts instead of a list of forecasts.
+这个较新服务的输出略有变化，它现在返回的是实体 ID 到预报列表的映射，而不是预报列表。
 
-([@eifinger] - [#102534]) ([documentation](/integrations/weather))
+（[@eifinger] - [#102534]）（[文档](/integrations/weather)）
 
 [@eifinger]: https://github.com/eifinger
 [#102534]: https://github.com/home-assistant/core/pull/102534
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，并且想了解针对您的集成的破坏性变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次版本中最值得注意的内容：
 
-- [Config processing and error handling](https://developers.home-assistant.io/blog/2023/11/27/config-validation-and-error-handling/)
-- [Exception handling during service calls and translation support](https://developers.home-assistant.io/blog/2023/11/30/service-exceptions-and-translations/)
-- [New scaling utils and import changes](https://developers.home-assistant.io/blog/2023/12/05/scaling-utils/)
+- [配置处理与错误处理](https://developers.home-assistant.io/blog/2023/11/27/config-validation-and-error-handling/)
+- [服务调用期间的异常处理与翻译支持](https://developers.home-assistant.io/blog/2023/11/30/service-exceptions-and-translations/)
+- [新的缩放工具与导入变更](https://developers.home-assistant.io/blog/2023/12/05/scaling-utils/)
 - [Public Addon Config](https://developers.home-assistant.io/blog/2023/11/06/public-addon-config)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Farewell to the following
+## 告别以下内容
+以下集成自本版本起也不再可用：
 
-The following integrations are also no longer available as of this release:
+- **MyQ** 已被移除。详情请阅读我们的[博客文章](/blog/2023/11/06/removal-of-myq-integration/)。
+- **eQ-3 Bluetooth Smart Thermostats** 已被移除。该集成长期以来一直处于无法正常工作的状态。
 
-- **MyQ** has been removed. Read all about it in our [blog post](/blog/2023/11/06/removal-of-myq-integration/).
-- **eQ-3 Bluetooth Smart Thermostats** have been removed. The integration has
-  been in a non-functional state for a long time.
+## 所有变更
 
-## All changes
-
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.12](/changelogs/core-2023.12)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.12 完整更新日志](/changelogs/core-2023.12)

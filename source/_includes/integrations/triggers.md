@@ -1,21 +1,21 @@
 {%- assign domain = include.domain | default: page.ha_domain -%}
 {%- assign domain_triggers = site.triggers | where: "domain", domain | sort: "trigger" -%}
 
-## List of triggers
+## 触发器列表
 
 {% if domain_triggers.size > 0 %}
 
-The {{ page.title }} {% term integration %} provides the following triggers. Each link below opens a dedicated page with examples, fields, and a step-by-step UI walkthrough.
+{{ page.title }} {% term integration %} 提供以下触发器。下方每个链接都会打开一个专门的页面，其中包含示例、字段以及分步的 UI 操作指南。
 
 {% for trg in domain_triggers %}
 - [{{ trg.title }}]({{ trg.url }}) (`{{ trg.trigger }}`)
     {{ trg.description }}
 {% endfor %}
 
-For an overview of every trigger across all integrations, see the [triggers reference](/triggers/).
+要概览所有集成的全部触发器，请参阅[触发器参考](/triggers/)。
 
 {% else %}
 
-This integration does not provide any documented triggers yet. See the [triggers reference](/triggers/) for triggers from other integrations.
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/triggers/)以查看来自其他集成的触发器。
 
 {% endif %}

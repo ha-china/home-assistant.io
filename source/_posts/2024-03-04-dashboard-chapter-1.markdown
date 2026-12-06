@@ -9,256 +9,255 @@ comments: true
 categories: Dashboard
 og_image: /images/blog/2024-03-dashboard-chapter-1/banner.png
 ---
+太棒了！终于来了！！群星汇聚，我们面向仪表盘的实验性拖拽功能终于与大家见面了！🥲
 
-Wow! At long last!! The stars have aligned, and our experimental drag-and-drop feature for dashboards is finally here! 🥲
+Home Assistant 致力于成为最好的智能家居平台，而智能家居能让住户自动化、控制、观察并预判家中的舒适度、安全性和各种便利。除了语音助手之外，仪表盘也是帮助用户实现这一目标的绝佳方式！
 
-Home Assistant strives to be the best smart home platform, and a smart home allows its residents to automate, control, observe, and anticipate the comfort, security, and various conveniences of their home. Besides voice assistants, dashboards are also a great way to help users do just that!
+因此，我们一直在努力让仪表盘的自定义和组织尽可能简单直观，并打造一个开箱即用就更加实用、友好且相关的默认仪表盘。去年四月，[Matthias](https://github.com/matthiasdebaat) 和[我](https://github.com/madelena)联手共同攻克这个问题，我们将这一系列针对现有仪表盘的改进命名为"Grace 计划"，以已故的极具影响力且才华横溢的 [Grace Hopper 海军上将](https://www.nationalww2museum.org/war/articles/grace-hopper-woman-computer)命名。
 
-Therefore, we have been working hard to make customization and organization of dashboards as easy and intuitive as possible, and to create a default dashboard that will be more useful, user-friendly, and relevant right out of the box. [Matthias](https://github.com/matthiasdebaat) and [I](https://github.com/madelena) teamed up in April last year to tackle this problem together, and we called this series of improvements over our current dashboard “Project Grace”, named after the influential and brilliant late [Admiral Grace Hopper](https://www.nationalww2museum.org/war/articles/grace-hopper-woman-computer).
+经过数月的用户研究和构思，以确保我们的设计能够["获得家庭认可"](https://building.open-home.io/open-home-approval-factor/#home-approval-factor)——也就是对你、你的家人、你的客人、你的室友等人都简单直观易用——我们很高兴在 [Paul](https://github.com/piitaya) 以及出色的前端团队的帮助下，在即将发布的 2024.3 版本中分享我们成功的第一个成果。我们希望这些功能能帮助你更快、更轻松地把属于你和你的家的梦想仪表盘从想法变为现实。
 
-After months of user research and ideation to ensure that our design is [“home-approved”](https://building.open-home.io/open-home-approval-factor/#home-approval-factor) - to be easy and intuitive to use for you, your family, your guests, your roommates, and more - we are happy to share the first fruit of our success in the upcoming release 2024.3, with the help of [Paul](https://github.com/piitaya) and of course the wonderful frontend team. We hope that these features will help you take the dream dashboard for you and your home from idea to reality much faster and much more easily.
-
-For those of you who are curious about the features and the design thinking behind them, read on and check out our [special livestream](https://www.youtube.com/watch?v=XyBy0ckkiDU) last week. You can also try out our updated [demo](https://demo.home-assistant.io/#/lovelace/home) and get involved by [joining the Home Assistant User Testing Group](http://home-assistant.io/join-research)! And last of all, thank you for supporting our efforts by [subscribing to Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud)!
+如果你对这些功能及其背后的设计思路感到好奇，请继续阅读，并观看我们上周的[特别直播](https://www.youtube.com/watch?v=XyBy0ckkiDU)。你也可以试用我们更新的[演示](https://demo.home-assistant.io/#/lovelace/home)，并[加入 Home Assistant 用户测试小组](http://home-assistant.io/join-research)参与其中！最后，感谢你通过[订阅 Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）来支持我们的努力！
 
 <p class='img'>
     <lite-youtube videoid="XyBy0ckkiDU" videotitle="A Home-Approved Dashboard - Chapter 1: What about Grace?"></lite-youtube>
 </p>
 
-Enjoy!
+祝您使用愉快！
 
 ~ Madelena 🥳
 
 <!--more-->
 
-## What is Project Grace?
+## 什么是 Grace 计划？
 
-Grace was the codename we used for the series of improvements to be built on top of [Lovelace], the framework for our dashboards. We aim to preserve the strengths of Lovelace, such as its flexibility and extensibility, and to mitigate its weaknesses, such as its steep learning curve, its lack of scalability, as well as the poor responsiveness of its layouts.
+Grace 是我们为一系列构建在 [Lovelace]（我们仪表盘的框架）之上的改进所使用的代号。我们的目标是保留 Lovelace 的优势，例如其灵活性和可扩展性，同时缓解其不足，例如陡峭的学习曲线、缺乏可扩展性以及布局响应性差的问题。
 
-## The three-layout problem
+## 三种布局的问题
 
 <p class='img'>
     <img src='/images/blog/2024-03-dashboard-chapter-1/layout-types.png' alt='The three basic view layouts: Panel, Sidebar, and Masonry'>
-    The three basic view layouts: Panel, Sidebar, and Masonry
+    三种基本视图布局：Panel、Sidebar 和 Masonry
 </p>
 
-Our dashboard came with 3 default [view layout types](https://www.home-assistant.io/dashboards/views/#type) by default: Panel, which is simply one card covering the entire view; Sidebar, which is a two-column layout for cards; and [Masonry], which is the most robust of them all.
+我们的仪表盘默认自带 3 种[视图布局类型](https://www.home-assistant.io/dashboards/views/#type)：Panel，即一张卡片覆盖整个视图；Sidebar，即卡片的双栏布局；以及 [Masonry]，它是其中最强大的一种。
 
-While it is excellent at creating a tightly-packed screen space-saving dashboard, Masonry lays out cards in a logic that may not be immediately clear and predictable to many users, which leads to a frustrating user experience to create and customize the layout of the cards. And as the layout logic depends on the height of each card, the varying heights of the cards available for our dashboards become a blessing and a curse: Even a difference in height of 1 pixel would mean a card one would guess to be displayed on the leftmost column getting shifted all the way to the right.
+虽然 Masonry 在创建紧凑、节省屏幕空间的仪表盘方面表现出色，但它排列卡片的逻辑对许多用户来说可能并不直观和可预测，这导致创建和自定义卡片布局时的用户体验令人沮丧。而且由于布局逻辑取决于每张卡片的高度，我们仪表盘中可用卡片的高度不一就成了双刃剑：哪怕高度只差 1 个像素，都可能让一张你以为会显示在最左列的卡片被挤到最右边。
 
 <p class='img'>
     <img src='/images/dashboards/masonry.png' alt='Image showing how masonry arranges cards based on size.'>
-    Masonry arranges cards based on size.
+    Masonry 根据尺寸排列卡片。
 </p>
 
-What’s more, unlike most other smart home apps, Home Assistant prides itself on Choice. In terms of dashboard view layouts, Choice means that dashboards should be able to be displayed on any screens that are the most convenient to our users - whether it’s a phone, a tablet, a large monitor, or other display devices. While the Masonry layout is great at making neat walls of cards, as its name also implies, it is a wall of cards which does not care whether the bricks are laid, thus the muscle memory of where users remember the cards will be lost every time the dashboard is displayed on another screen.
+更重要的是，与大多数其他智能家居应用不同，Home Assistant 以提供选择而自豪。就仪表盘视图布局而言，选择意味着仪表盘应该能够在对用户最方便的任何屏幕上显示——无论是手机、平板电脑、大显示器还是其他显示设备。虽然 Masonry 布局很擅长构建整齐的卡片墙，但正如其名字所暗示的，它是一堵不关心砖块如何砌放的卡片墙，因此用户记住的卡片位置肌肉记忆在每次仪表盘显示在另一个屏幕上时都会丢失。
 
 <p class='img'>
     <img src='/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png' alt='Masonry does not care about where exactly cards are placed when the screen size changes.'>
-    Masonry does not care about where exactly cards are placed when the screen size changes.
+    当屏幕尺寸变化时，Masonry 并不关心卡片的确切位置。
 </p>
 
-For the past few years, we tried to create a more intuitive solution to rearrange the cards laid out by Masonry but ultimately the solutions did not work well for multiple screen sizes. Meanwhile, our users come up with solutions of their own, with many avoiding our default view layouts so that they can create a more predictable and memorable dashboard. As it turns out, “drag and drop” is not just an engineering problem; it is also a design problem.
+在过去几年里，我们尝试创建更直观的方案来重新排列由 Masonry 布局的卡片，但最终这些方案都无法很好地适配多种屏幕尺寸。与此同时，我们的用户想出了自己的解决办法，许多人避开我们的默认视图布局，以便创建更可预测、更易记忆的仪表盘。事实证明，"拖拽"不仅仅是一个工程问题，它也是一个设计问题。
 
-To solve these problems with our layout, we realized that the Masonry layout, compatibility with multiple screen sizes, and easy “drag and drop” rearrangement of cards cannot co-exist. Over the past year, we ideated and identified a few solutions, namely:
+为了解决布局的这些问题，我们意识到 Masonry 布局、对多种屏幕尺寸的兼容性以及轻松的"拖拽"卡片重排无法共存。在过去一年中，我们构思并确定了几种解决方案，即：
 
-1. [a new Sections view layout](#the-new-sections-view)
-2. [a design grid system](#the-grid-system), and
-3. [a “Z-Grid” auto-rearranging pattern](#drag-and-drop-rearrangement-of-cards-and-sections).
+1. [全新的 Sections 视图布局](#the-new-sections-view)
+2. [一套设计网格系统](#the-grid-system)，以及
+3. [一种"Z-Grid"自动重排模式](#drag-and-drop-rearrangement-of-cards-and-sections)。
 
-Let's dive in each solution and learn how they work together to make your dashboards easier to customize and use!
+让我们深入了解每种解决方案，看看它们如何协同工作，让你的仪表盘更易于自定义和使用！
 
-## The new Sections view
+## 全新的 Sections 视图
 
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png" alt="Case studies of our users' dashboards"/>
-    Case studies of our users' dashboards
+    用户仪表盘的案例研究
 </p>
 
-Throughout this project, we have looked at dozens of different dashboards created by you and posted on our discussion boards. One thing we notice is that our more advanced users are all naturally drawn to creating “sections”, groups of different cards delineated by a group title, manually with [grids](https://www.home-assistant.io/dashboards/grid/) and [markdown](https://www.home-assistant.io/dashboards/markdown/) cards.
+在整个项目过程中，我们查看了数十个由你们创建并发布在我们讨论板上的不同仪表盘。我们注意到的一点是，我们的高级用户都会自然而然地倾向于创建"分区"，即由分组标题划分的不同卡片的组合，他们通常使用[网格](https://www.home-assistant.io/dashboards/grid/)和 [markdown](https://www.home-assistant.io/dashboards/markdown/) 卡片手动实现。
 
-Home Assistant dashboards are robust and packed with information, and our users often place dozens of cards for all sorts of buttons, switches, graphs, indicators, and more. By grouping cards into “sections”, our users can reduce the number of items they need to scan through when they are looking for a certain card, as they will be able to look for the relevant group title first and then reduce the scope to scan that particular group for the information. And by packing cards in a section into a grid card, the relative positions of the cards within a section are not affected by changes in screen sizes, and so the spatial memory of the cards are retained, leading to a faster and less cumbersome experience.
+Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十张卡片，涵盖各种按钮、开关、图表、指示器等等。通过将卡片分组为"分区"，用户在寻找某张卡片时可以减少需要浏览的项目数量，因为他们可以先查找相关的分组标题，然后缩小范围在该分组中扫描信息。而且通过将分区中的卡片打包进网格卡片，分区内卡片的相对位置不会受到屏幕尺寸变化的影响，因此卡片的空间记忆得以保留，带来更快、更轻松的体验。
 
 <p class='img'>
     <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
-    Example of a dashboard section
+    仪表盘分区示例
 </p>
 
-For our new Sections view, we are making these sections as the base unit of the view and we are streamlining its creation and editing procedures. Users will not need to fiddle around with grid cards and markdown cards to assemble a section manually, and instead a section now comes with all those amenities and much more.
+对于全新的 Sections 视图，我们将这些分区作为视图的基本单元，并简化其创建和编辑流程。用户无需再摆弄网格卡片和 markdown 卡片来手动组装分区，分区现在自带所有这些功能，甚至更多。
 
-### Getting started with Sections
+### Sections 入门
 
 {% warning %}
-The new Sections view is experimental! Please do not build your daily dashboard on top of it yet!
+全新的 Sections 视图是实验性的！请暂时不要在其上构建你的日常仪表盘！
 {% endwarning %}
 
 <p class='img'>
     <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png" alt="The Create New View configuration screen"/>
-    The Create New View configuration screen
+    创建新视图的配置界面
 </p>
 
-To get started with the new Sections view, create a new view on your dashboard and choose **Sections (experimental)** as the view type. We currently do not have the option to migrate your current dashboard over yet.
+要开始使用全新的 Sections 视图，请在你的仪表盘上创建一个新视图，并选择 **Sections（实验性）** 作为视图类型。我们目前还没有提供迁移现有仪表盘的选项。
 
 {% note %}
-If you are using the default dashboard, please read about how to <a href="/dashboards/#get-started-with-your-own-dashboard">create a new dashboard</a>.
+如果你使用的是默认仪表盘，请阅读如何 <a href="/dashboards/#get-started-with-your-own-dashboard">创建新仪表盘</a>。
 {% endnote %}
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png" alt="A new dashboard view laid out in Sections"/>
-    A new dashboard view laid out in Sections
+    以 Sections 布局的新仪表盘视图
 </p>
 
-You will be greeted by a clean new dashboard view, with one section already created for you.
+你将看到一个干净的新仪表盘视图，其中已经为你创建了一个分区。
 
-* To add a new section, select the **Create Section** button.
+* 要添加新分区，请选择 **创建分区** 按钮。
   <img height="56px" src="/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png" alt="Add Section button"/>
 
-* To edit the name of a section, select the <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **Edit** button on the top right of the section. (Tip: You can add any descriptive text for your section, including emojis!) When the section does not have a name, the section header will be hidden.
+* 要编辑分区的名称，请选择分区右上角的 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **编辑** 按钮。（提示：你可以为分区添加任何描述性文字，包括表情符号！）当分区没有名称时，分区标题将被隐藏。
 
-* To delete a section, select the <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> **Delete** button  on the top right of the section. You will be asked to confirm the deletion.
+* 要删除分区，请选择分区右上角的 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> **删除** 按钮。系统会要求你确认删除。
 
-### Filling it up
+### 填充内容
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
-    A fully populated dashboard in Sections view layout
+    以 Sections 视图布局的完整仪表盘
 </p>
 
-There are multiple ways to add cards into a section and populate your dashboard:
+有多种方式可以向分区添加卡片并填充你的仪表盘：
 
 {% details "Using the Add Card button" %}
 
-1. The easiest way to add cards is to select **Add Card** [Button icon] button inside the section.
+1. 添加卡片最简单的方式是选择分区内的 **添加卡片** [Button icon] 按钮。
 
-2. The Add Card dialog will appear, and there are two options:
+2. 将出现"添加卡片"对话框，其中有两个选项：
 
-    * **By Card**
+    * **按卡片类型**
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>Add Card by Card type dialog
+            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>按卡片类型添加卡片的对话框
         </p>
 
-        If you have a good idea of what card you want to use for an entity, browse the list of available cards on this screen. For the Sections view, we recommend the Tile card, which is now pinned to the top in a Suggested Cards section.
+        如果你很清楚想为某个实体使用什么卡片，可以在此界面浏览可用卡片列表。对于 Sections 视图，我们推荐 Tile 卡片，它现在被固定在"建议卡片"区域的顶部。
 
-    * **By Entity**
+    * **按实体**
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>Add Card by Entity dialog
+            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>按实体添加卡片的对话框
         </p>
 
-        If you want to add a bunch of entities in one go, select one or multiple entities on this list.
+        如果你想一次性添加一批实体，请在此列表中选择一个或多个实体。
 
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>Card suggestions
+            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>卡片建议
         </p>
-        Home Assistant will show a preview of the cards to be added, which will be displayed in Tile cards as the default of the Sections view. Tap the “Add to Dashboard” button to complete the process.
+        Home Assistant 将显示要添加的卡片的预览，它们将作为 Sections 视图的默认形式以 Tile 卡片显示。点击"添加到仪表盘"按钮即可完成操作。
 
 {% enddetails %}
 
 {% details "Using the Add to Dashboard button on device pages" %}
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>Add to Dashboard feature on the device page
+    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>设备页面上的"添加到仪表盘"功能
 </p>
 
-Another handy method for adding a bunch of sensors or controls belonging to the same device is to add them from the device’s page.
+另一种添加属于同一设备的一批传感器或控件的便捷方法是从设备页面添加它们。
 
-1. Navigate to the page of the device through Settings.
+1. 通过设置导航到该设备的页面。
 
-2. Tap the **Add to Dashboard** button on the screen.
+2. 点击屏幕上的 **添加到仪表盘** 按钮。
 
-3. You will be prompted to choose which dashboard view you want to add them to. If you choose a view using the Sections view layout, the sensors or controls will be added as tile cards placed inside a new section.
+3. 系统会提示你选择要将它们添加到哪个仪表盘视图。如果你选择使用 Sections 视图布局的视图，这些传感器或控件将作为 Tile 卡片添加到新分区中。
 
 {% enddetails %}
 
-### Responsive design
+### 响应式设计
 
-One major benefit of the new Sections view is that it is now much easier to build dashboards that work with multiple screen sizes.
+全新 Sections 视图的一大优势是，现在构建适配多种屏幕尺寸的仪表盘要容易得多。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png" alt="Sections view adapt nicely to different screen sizes."/>
-    Sections view adapt nicely to different screen sizes.
+    Sections 视图能很好地适应不同的屏幕尺寸。
 </p>
 
-The view will rearrange the sections according to the amount of space available horizontally, while the number of columns of cards within each section stays the same, thus preserving your muscle memory of where the cards are located.
+视图将根据可用的水平空间重新排列分区，而每个分区内卡片的列数保持不变，从而保留你对卡片位置的肌肉记忆。
 
-## The grid system
+## 网格系统
 
-Our current dashboard views are organized in columns with cards of varying heights, and with masonry layout by default. As cards can vary in height in small amounts, it becomes hard to predict where cards will "land" when one moves a card to another column, or when screen size changes and moves all the cards, such as when viewing a dashboard on tablet vs on mobile. This creates friction in the customization experience of the dashboards.
+我们目前的仪表盘视图以列的方式组织，卡片高度不一，并且默认使用 Masonry 布局。由于卡片的高度会有小幅变化，因此很难预测当把一张卡片移动到另一列时，或者当屏幕尺寸变化导致所有卡片移动时（例如在平板电脑和手机上查看仪表盘时），卡片会"落"在哪里。这给仪表盘的自定义体验带来了阻碍。
 
-Enter the grid system, a bastion of graphic design principles.
+接下来介绍网格系统，它是平面设计原则的堡垒。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png" alt="Examples of grid systems in use"/>
-    Examples of grid systems in use
+    网格系统的应用示例
 </p>
 
-Typographic grid systems have a long history in modern graphic design and print publishing, starting from its rise in the early 20th Century during the Constructivist and Geometrical art movements in Europe, which concerns the hidden rhythm behind a visual image. They are easily repeatable and, therefore, practical for generating an infinite amount of pages, yet also ensure aesthetic proportions and consistency for printable matter. They also bring order to a page. It helps users understand the relationship between each element on the page and whether one element belongs to another.
+排版网格系统在现代平面设计和印刷出版中有着悠久的历史，始于 20 世纪初欧洲构成主义和几何艺术运动兴起时期，它关注视觉图像背后隐藏的节奏。网格系统易于重复使用，因此非常适合生成无限多的页面，同时还能确保印刷品的审美比例和一致性。它们还为页面带来秩序，帮助用户理解页面上各元素之间的关系，以及一个元素是否从属于另一个元素。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/grid-system.gif" alt="The Home Assistant dashboard grid system"/>
-    The Home Assistant dashboard grid system
+    Home Assistant 仪表盘网格系统
 </p>
 
-When a UI is designed with a structured layout, that feeling of structure and organization comes through to the user in their first impression.
+当 UI 以结构化布局设计时，那种结构和秩序感会在用户的第一印象中传递出来。
 
-By introducing a grid system with cards of regular row height and column width multiples, we can help users rearrange cards more easily in a predictable manner, make Home Assistant adapt the dashboards to different screen sizes more easily, and, of course, make dashboards look tidier and more aesthetically pleasing.
+通过引入一套具有规则行高和列宽倍数的卡片网格系统，我们可以帮助用户以可预测的方式更轻松地重新排列卡片，让 Home Assistant 更容易地将仪表盘适配到不同的屏幕尺寸，当然，还能让仪表盘看起来更整洁、更美观。
 
 <p class='img'>
     <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png" alt="Cards currently optimized for the grid system: Sensor card, Tile card, and Button card"/>
-    Cards currently optimized for the grid system: Sensor card, Tile card, and Button card
+    目前已针对网格系统优化的卡片：Sensor 卡片、Tile 卡片和 Button 卡片
 </p>
 
-To implement the grid system, we are now in the process of standardizing the widths and heights of our cards, starting with the Tile card, Button card, and Sensor card. These cards will occupy the right amount of space in the grid, while other cards will occupy the full width of a section by default at the moment.
+为了实现网格系统，我们目前正在标准化卡片的宽度和高度，首先从 Tile 卡片、Button 卡片和 Sensor 卡片开始。这些卡片将在网格中占据合适大小的空间，而其他卡片目前默认会占据分区的整个宽度。
 
-For card developers, we will have more information on how to adapt your custom cards to the grid system soon.
+对于卡片开发者，我们很快会提供更多关于如何让你的自定义卡片适配网格系统的信息。
 
-## Drag-and-drop rearrangement of cards and sections
+## 卡片和分区的拖拽重排
 
-With sections and a grid system in place, we can finally implement a way to arrange cards and sections that is intuitive with drag-and-drop, predictable with how the cards will rearrange, while creating a dashboard that is easy to navigate and remember by visualizing the information hierarchy and not disturbing the spatial relationship between cards. Users will not need to pray and guess where the cards will land when they change their orders anymore!
+有了分区和网格系统，我们终于可以实现一种直观的卡片和分区排列方式——通过拖拽操作，卡片如何重排是可预测的，同时通过可视化信息层级而不打乱卡片之间的空间关系，创建一个易于导航和记忆的仪表盘。用户再也不用祈祷并猜测卡片在改变顺序后会落在哪里了！
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png" alt="Comparison of four card arrangement methods"/>
-    Comparison of four card arrangement methods
+    四种卡片排列方式的对比
 </p>
 
-Throughout the design process, we looked at a few different ways of how cards should be arranged. Ultimately, we chose the “Z-Grid” due to its simplicity, predictability, and memorability as the default, despite it may take up more space than other solutions. The Z-Grid works simply by laying out sections from left to right, and starting a new row when the row is full. The heights of the rows are determined by the tallest section on the row, while the width of the columns remain constant for responsive design.
+在整个设计过程中，我们研究了几种不同的卡片排列方式。最终，我们选择了"Z-Grid"作为默认方案，因为它简单、可预测且易于记忆，尽管它可能比其他方案占用更多空间。Z-Grid 的工作原理很简单：从左到右排列分区，当一行排满时开始新的一行。行高由该行中最高的分区决定，而列宽保持恒定以实现响应式设计。
 
-### How to drag and drop
+### 如何拖拽
 
-While your dashboard is in Edit Mode:
+当你的仪表盘处于编辑模式时：
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
-    Rearranging sections with drag-and-drop
+    通过拖拽重新排列分区
 </p>
 
-* To rearrange sections, simply tap and hold the <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **Move** handle and then move your cursor or finger towards your desired location. Other sections will move out of the way for where the selected section will drop.
+* 要重新排列分区，只需按住 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **移动** 手柄，然后将光标或手指移向你想要的位置。其他分区会为所选分区的落点让出位置。
 
 <p class='img'>
     <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
-    Rearranging sections with drag-and-drop
+    通过拖拽重新排列分区
 </p>
 
-* To rearrange cards, tap and hold anywhere on the card and then move your cursor or finger towards your desired location.
+* 要重新排列卡片，按住卡片上的任意位置，然后将光标或手指移向你想要的位置。
 
-(Don’t you love when instructions are so short? Yay to simplicity! 🦄)
+（说明这么简短，你是不是很爱？为简洁欢呼！🦄）
 
-## What’s next? Get involved!
+## 接下来是什么？参与进来吧！
 
-The new Sections view with drag-and-drop is just the first step of Project Grace, a Home-Approved Dashboard. We have a good idea of where we want to head next in our design and development process, but we want to hear from you first before we proceed so that we can prioritize and build a product that will help you the most.
+带拖拽功能的全新 Sections 视图只是 Grace 计划（获得家庭认可的仪表盘）的第一步。我们很清楚在设计和开发过程中下一步要走向哪里，但在继续之前，我们想先听听你的意见，以便确定优先级并打造最能帮助你的产品。
 
-To get feedback from all of you and your household members, we decided to release this early in its incomplete form as an *experiment* for you to try out the new Sections view. For those who are curious, feel free to check out [our updated demo](https://demo.home-assistant.io/#/lovelace/home) to play around and have fun!
+为了收集你和你的家庭成员的反馈，我们决定以不完整的形态尽早发布这个*实验*，供你试用全新的 Sections 视图。如果你感到好奇，欢迎查看[我们更新的演示](https://demo.home-assistant.io/#/lovelace/home)来把玩一番，享受乐趣！
 
-We want to make sure that the new default dashboard will not only work for you, but also everyone who lives in your home. We would love to hear what they think as well. Please do not hesitate to leave your comments below!
+我们希望确保新的默认仪表盘不仅适合你，也适合住在你家中的每一个人。我们也很想听听他们的想法。请毫不犹豫地在下方留下你的评论！
 
-### Join the Home Assistant User Testing Group!
+### 加入 Home Assistant 用户测试小组！
 
-From time to time, we will send out user tests to help us make the harder product and design decisions we identify. By joining our user testing group, you will help steer the direction of our product and will also get a sneak peak of potential designs that are work in progress.
+我们会不定期发布用户测试，帮助我们做出更艰难的产品和设计决策。加入我们的用户测试小组，你将帮助引导我们产品的方向，还能抢先一睹正在开发中的潜在设计。
 
-Please [fill out this form](http://home-assistant.io/join-research) to join the Home Assistant User Testing Group!
+请[填写此表单](http://home-assistant.io/join-research)加入 Home Assistant 用户测试小组！
 
-Big thanks to all the folks who joined us for user interviews, [Lewis from Everything Smart Home](https://www.youtube.com/c/EverythingSmartHome) for sharing his treasure trove of dashboards for our case studies, and of course, the fabulous [Nabu Casa](https://nabucasa.com) team. 💖
+非常感谢所有参加用户访谈的朋友们，感谢 [Everything Smart Home 的 Lewis](https://www.youtube.com/c/EverythingSmartHome) 为我们的案例研究分享了他的仪表盘宝库，当然，还要感谢出色的 [Nabu Casa](https://nabucasa.com) 团队。💖
 
-That’s all for now! Thank you for reading. Can’t wait to show you what’s next!
+今天就到这里！感谢阅读。迫不及待想向你展示接下来的内容！
 
 ~ Madelena
 

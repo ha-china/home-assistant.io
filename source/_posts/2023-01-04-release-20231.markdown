@@ -12,209 +12,197 @@ categories:
 - Core
 og_image: /images/blog/2023-01/social.png
 ---
-
 <a href='/integrations/#version/2023.1'><img src='/images/blog/2023-01/social.png' style='border: 0;box-shadow: none;'></a>
 
-Happy New Year! 🍾
+新年快乐！🍾
 
-We wish you, and all the loved ones around you, all the best for 2023! 🥂
+祝您和您身边的挚爱亲朋在 2023 年万事如意！🥂
 
-2023: What an exciting year this will be; [The year of the voice](/blog/2022/12/20/year-of-voice/)!
-And not just that, many exciting things are expected this year. More spoilers
-can be found in the [State of the Open Home 2022](https://www.youtube.com/watch?v=D936T1Ze8-4)
-recording on YouTube.
+2023：这将是多么令人兴奋的一年；[语音之年](/blog/2022/12/20/year-of-voice/)！
+不仅如此，今年还有许多精彩内容值得期待。更多剧透可以在
+YouTube 上的 [State of the Open Home 2022](https://www.youtube.com/watch?v=D936T1Ze8-4)
+录像中找到。
 
-Starting this amazing year with: Home Assistant Core 2023.1! 🎊
+以 Home Assistant Core 2023.1 开启这个精彩的年份！🎊
 
-A fairly small release, as we all enjoyed our Holidays. Yet, the first traces
-of the voice project are already visible: support for entity aliases!
+由于我们都在享受假期，这是一个相当小的版本。不过，语音项目的
+初步成果已经初见端倪：实体别名支持！
 
-Still, this release contains over 800 changes, most of which are
-quality improvements, bug and stability fixes, and other minor improvements.
-The perfect release to start the year with, an easy upgrade worth doing.
+尽管如此，本版本仍包含 800 多项变更，其中大部分是
+质量改进、错误和稳定性修复，以及其他小幅改进。
+这是开启新的一年的完美版本，轻松升级，值得一试。
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-PS: Did you know [Home Assistant is now on Mastodon](https://fosstodon.org/@homeassistant) too?
+PS：您知道 [Home Assistant 现在也入驻 Mastodon](https://fosstodon.org/@homeassistant) 了吗？
 
 <!--more-->
 
-- [The year of the voice!](#the-year-of-the-voice)
-- [Entity aliases for voice assistants](#entity-aliases-for-voice-assistants)
-- [Progress on Matter](#progress-on-matter)
-- [Extending calendar support](#extending-calendar-support)
-- [Translation improvements for entities](#translation-improvements-for-entities)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Release 2023.1.1 - January 5](#release-202311---january-5)
-- [Release 2023.1.2 - January 8](#release-202312---january-8)
-- [Release 2023.1.3 - January 10](#release-202313---january-10)
-- [Release 2023.1.4 - January 12](#release-202314---january-12)
-- [Release 2023.1.5 - January 17](#release-202315---january-17)
-- [Release 2023.1.6 - January 19](#release-202316---january-19)
-- [Release 2023.1.7 - January 22](#release-202317---january-22)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [语音之年！](#the-year-of-the-voice)
+- [面向语音助手的实体别名](#entity-aliases-for-voice-assistants)
+- [Matter 的进展](#progress-on-matter)
+- [扩展日历支持](#extending-calendar-support)
+- [实体的翻译改进](#translation-improvements-for-entities)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [Release 2023.1.1 - 1 月 5 日](#release-202311---january-5)
+- [Release 2023.1.2 - 1 月 8 日](#release-202312---january-8)
+- [Release 2023.1.3 - 1 月 10 日](#release-202313---january-10)
+- [Release 2023.1.4 - 1 月 12 日](#release-202314---january-12)
+- [Release 2023.1.5 - 1 月 17 日](#release-202315---january-17)
+- [Release 2023.1.6 - 1 月 19 日](#release-202316---january-19)
+- [Release 2023.1.7 - 1 月 22 日](#release-202317---january-22)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=T8gpiGZKX6w) 4 January 2023, at 12:00 PST / 21:00 CET!
+别忘了参加 2023 年 1 月 4 日 PST 12:00 / CET 21:00 的 [YouTube 发布会直播](https://www.youtube.com/watch?v=T8gpiGZKX6w)！
 
 <lite-youtube videoid="T8gpiGZKX6w" videotitle="Home Assistant 2023.1 Release Party"></lite-youtube>
 
-## The year of the voice!
+## 语音之年！
 
-You should have heard about it by now; 2023 is [Home Assistant's year of Voice](/blog/2022/12/20/year-of-voice/)!
-It is our goal for 2023 to let users control Home Assistant in their own
-language. As covered by [The Verge](https://www.theverge.com/2022/12/27/23527790/home-assistant-voice-control-rhasspy-nabu-casa-smart-google-siri-alexa),
-[ArsTechnica](https://arstechnica.com/gadgets/2022/12/with-voice-assistants-in-trouble-home-assistant-starts-a-local-alternative/),
-and [many others](https://9to5google.com/2022/12/23/home-assistant-voice/).
+您现在应该已经听说了；2023 年是 [Home Assistant 的语音之年](/blog/2022/12/20/year-of-voice/)！
+我们在 2023 年的目标是让用户用自己的语言控制 Home Assistant。
+[The Verge](https://www.theverge.com/2022/12/27/23527790/home-assistant-voice-control-rhasspy-nabu-casa-smart-google-siri-alexa)、
+[ArsTechnica](https://arstechnica.com/gadgets/2022/12/with-voice-assistants-in-trouble-home-assistant-starts-a-local-alternative/)
+和[许多其他媒体](https://9to5google.com/2022/12/23/home-assistant-voice/)都对此进行了报道。
 
-The work on voice has already started by collecting intents in all the different
-languages we want to support. Intents describe the user's intention with what
-they've said (or written), so Home Assistant can understand what to do,
-like the action to take and which devices are involved.
+语音方面的工作已经开始，我们正在收集所有想要支持的
+不同语言的意图（intent）。意图描述用户所说（或所写）内容的意图，
+以便 Home Assistant 能够理解要做什么，
+比如要执行的动作以及涉及哪些设备。
 
-All the different possible intent sentences are now being collected in the
-[Intents for Home Assistant](https://github.com/home-assistant/intents) GitHub
-repository, and [we are looking for contributions](https://github.com/home-assistant/intents/blob/main/CONTRIBUTING.md)!
-So, feel free to jump in and help out!
+所有可能的意图语句目前正在 [Intents for Home Assistant](https://github.com/home-assistant/intents) GitHub
+仓库中收集，[我们正在寻求贡献](https://github.com/home-assistant/intents/blob/main/CONTRIBUTING.md)！
+所以，欢迎加入并帮忙！
 
-An overview of the current status of all intents and languages can be found on
-[this page](https://ohf-voice.github.io/intents/). The page gives insight
-into the parts we need help with.
+所有意图和语言的当前状态概览可以在
+[这个页面](https://ohf-voice.github.io/intents/)上找到。该页面展示了
+我们需要帮助的部分。
 
-Lastly, we are also looking for language leaders! Each language is maintained
-by one or more language leaders. Language leaders are responsible for reviewing
-their language's contributions and making sure they are grammatically correct.
+最后，我们还在寻找语言负责人！每种语言由一名或多名语言负责人维护。
+语言负责人负责审核其语言的贡献，并确保语法正确。
 
-Anyone can apply to become one. If you want to apply to be a language leader,
-join us in [#devs_voice on Discord](/join-chat) or [open a discussion topic](https://github.com/home-assistant/intents/discussions).
+任何人都可以申请。如果您想申请成为语言负责人，
+请加入 [Discord 上的 #devs_voice](/join-chat) 或[发起一个讨论主题](https://github.com/home-assistant/intents/discussions)。
 
-## Entity aliases for voice assistants
+## 面向语音助手的实体别名
 
-The first little thing related to the voice project found in Home Assistant:
-Aliases for entity names are now configurable via the UI.
+Home Assistant 中与语音项目相关的第一件小事：
+实体名称的别名现在可以通过 UI 进行配置了。
 
-Currently, configured aliases are used by Google Assistant and, of course, can
-later be used by our own voice assistant.
+目前，配置的别名由 Google Assistant 使用，当然，以后
+也可以由我们自己的语音助手使用。
 
-These aliases are helpful in case you call the same device by multiple names
-or when using a voice assistant in multiple languages at the same time.
+当您用多个名称称呼同一设备，或者同时以多种语言使用语音助手时，
+这些别名会非常有用。
 
 <img class="no-shadow" src='/images/blog/2023-01/aliases.png' alt='Screenshot showing the alias editing capabilities added to the more info dialog of entities'>
 
-The new aliases feature can be found on each entity's more information dialog
-in the settings tab in the advanced section. If you use
-[Home Assistant Link](https://www.nabucasa.com/) (formerly known as Home Assistant Cloud), you can also manage your
-entity aliases (and the devices to expose to Google Assistant) in your
-[Home Assistant Link settings](https://my.home-assistant.io/redirect/cloud/).
+新的别名功能可以在每个实体的更多信息对话框中找到，
+位于设置选项卡的高级部分。如果您使用
+[Home Assistant Link](https://www.nabucasa.com/)（前身为 Home Assistant Cloud），您还可以在
+[Home Assistant Link 设置](https://my.home-assistant.io/redirect/cloud/)中管理您的实体别名（以及要暴露给 Google Assistant 的设备）。
 
-Multi-language can be an important factor when using Google Assistant, as those
-can be configured to support two languages at the same time. For example,
-English and Dutch simultaneously. Aliases allow you to provide names
-for translations as an alias. For instance, I have added
-"Woonkamer stofzuiger" (Dutch) as an alias to my living room vacuum.
+多语言可能是使用 Google Assistant 时的一个重要因素，因为
+Google Assistant 可以配置为同时支持两种语言。例如，
+同时支持英语和荷兰语。别名允许您为翻译提供名称作为别名。例如，我为我的客厅吸尘器添加了
+"Woonkamer stofzuiger"（荷兰语）作为别名。
 
 <img class="no-shadow" src='/images/blog/2023-01/aliases-cloud-multi-language.png' alt='Screenshot showing adding multiple languages as aliases via the Home Assistant Link manage entities screen'>
 
-It was previously possible to configure Google Assistant-specific aliases via
-YAML as well, and this remains working. You can use either YAML or easily manage
-them via the UI.
+之前也可以通过 YAML 配置 Google Assistant 专用的别名，
+这仍然有效。您可以使用 YAML，也可以通过 UI 轻松管理它们。
 
-## Progress on Matter
+## Matter 的进展
 
-Last December release, we [introduced Matter support](/blog/2022/12/07/release-202212/#it-does-matter),
-and progress has been made since then. The code base has seen many fixes and
-improvements, and much effort has been put into adding more automated
-tests and quality assurance.
+去年 12 月的版本中，我们[介绍了 Matter 支持](/blog/2022/12/07/release-202212/#it-does-matter)，
+此后进展不断。代码库进行了许多修复和
+改进，并且在添加更多自动化
+测试和质量保证方面投入了大量精力。
 
-There are also notable improvements; commissioning Matter devices have been
-improved (and fixed). So, adding [your first Matter device](https://nabucasa.github.io/matter-example-apps/)
-to Home Assistant should be a much better experience now.
+还有一些显著的改进；Matter 设备的调试（commissioning）得到了改进（并修复）。因此，将[您的第一台 Matter 设备](https://nabucasa.github.io/matter-example-apps/)
+添加到 Home Assistant 现在应该会有好得多的体验。
 
-Lastly, the [Home Assistant Companion app for Android](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android)
-with support for pairing Matter devices has been released! Thanks to the fantastic
-work by [@jpelgrom](https://github.com/jpelgrom) on the Android app, the
-commissioning experience is now even better! Here is a quick video showing
-how that works:
+最后，[支持配对 Matter 设备的 Home Assistant Android 伴侣应用](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android)
+已经发布！感谢 [@jpelgrom](https://github.com/jpelgrom) 在
+Android 应用上的出色工作，调试体验现在更加出色！这里有一个简短的视频展示
+其工作原理：
 
 <lite-youtube videoid="ELBrpnbRT-8" videotitle="Commission a Matter device with Home Assistant using the Home Assistant Companion app for Android"></lite-youtube>
 
-This does require your Android device to be updated with Matter support which
-Google is rolling out within the Google Home app in recent Android versions.
+这需要您的 Android 设备更新以支持 Matter，Google 正在
+近期 Android 版本的 Google Home 应用中推出此功能。
 
-Support for pairing Matter devices using our iOS Companion app is being worked
-on.
+使用我们的 iOS 伴侣应用配对 Matter 设备的支持
+正在开发中。
 
-## Extending calendar support
+## 扩展日历支持
 
-The last release introduced [the local calendar](/blog/2022/12/07/release-202212/#local-calendar),
-which included the capability to manage calendar events from Home Assistant.
-These features have now been added to the [Google Calendar](/integrations/google/)
-integration as well!
+上一个版本引入了[本地日历](/blog/2022/12/07/release-202212/#local-calendar)，
+它包含了从 Home Assistant 管理日历事件的功能。
+这些功能现在也已添加到 [Google 日历](/integrations/google/)
+集成中！
 
-Meaning you can now create a new event in your Google Calendar, straight
-from within Home Assistant. Neat!
+这意味着您现在可以直接在 Home Assistant 中
+创建 Google 日历中的新事件。太棒了！
 
-Furthermore, the local calendar has been extended to provide editing support for existing
-events 🤘
+此外，本地日历已扩展为支持编辑现有事件 🤘
 
 <img class="no-shadow" src='/images/blog/2023-01/calendar.png' alt='Screenshots showing the new edit event and monthly recurrence of events capabilities'>
 
-Lastly, support for monthly variations in the recurrence rules has been
-added. This includes repetitions like: on the 20th day or the first Wednesday of
-the month. The latter, of course, is helpful to put the Home Assistant
-release day on your calendar 😉
+最后，还添加了对重复规则中月度变化的支持。这包括诸如：
+在每月 20 日或每月第一个星期三重复。后者当然有助于将
+Home Assistant 的发布日添加到您的日历中 😉
 
-## Translation improvements for entities
+## 实体的翻译改进
 
-The support for translations for entities has been improved, especially those
-of entity attributes! A relatively small change that is improving the UI
-experience quite a bit.
+实体的翻译支持得到了改进，尤其是
+实体属性的翻译！这是一个相对较小的改动，却显著改善了
+UI 体验。
 
-Some entities provide additional properties, for example, climate entities
-provide presets or fan modes. Integrations can now offer translations for
-those attribute values.
+一些实体提供额外的属性，例如，气候（climate）实体
+提供预设或风扇模式。集成现在可以为
+这些属性值提供翻译。
 
-Additionally, textual sensor entities can now provide a list of possible states
-they can be in, for which, of course, translations can be provided for now too.
+此外，文本传感器实体现在可以提供其可能处于的
+状态列表，当然，现在也可以为这些状态提供翻译。
 
 <img class="no-shadow" src='/images/blog/2023-01/entity-translations.png' alt='Screenshots showing the effects of having translated entity attributes'>
 
-In the above screenshot, on the left, you can see how the presets of my
-thermostat now show up nicely in a human-readable format (instead of, for example,
-"anti_frost" in previous releases).
+在上面的截图中，左侧可以看到我的恒温器的预设现在
+以人类可读的格式漂亮地显示（而不是之前版本中的
+例如 "anti_frost"）。
 
-On the right, the [Moon](/integrations/moon) sensor used in an automation
-trigger, Home Assistant can now suggest states you can use in those cases.
-Those suggestions will also be translated into the language you are using.
+右侧是在自动化触发器中使用的 [Moon](/integrations/moon) 传感器，Home Assistant 现在可以在这些情况下建议您可以使用的状态。
+这些建议也会翻译成您正在使用的语言。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+本版本还有更多精彩内容；以下是本版本其他一些
+值得关注的变更：
 
-- [@epenet] added a bunch of new device classes for sensors! We now have support
-  for data size, data rate, irradiance, sound pressure, and atmospheric pressure.
-- The [Shelly] integration now supports the Shelly Plus WallDimmer US,
-  thanks [@thecode]!
-- Configuration errors of automations and scripts with device automations have
-  been significantly improved, providing you with much more detail to help
-  you fix the problem. Thanks, [@emontnemery]!
-- [@AngellusMortis] added a text entity to the [UniFi Protect], so you can now
-  set the message displayed on your doorbell. Awesome!
-- [Google Translate] has been extended with dialect support, thanks [@toddejohnson]!
-- [Yale Access Bluetooth] now has support for battery status, thanks [@bdraco]!
-- Three nice new additions to [SwitchBot], [@konikoni428] added support for power
-  monitor of wallplugs, [@bdraco] added initial humidifier support, and
-  [@dsypniewski] added support for SwitchBot locks! Awesome!
-- [@FuzzyMistborn], added support for [ecobee] Smart Enhanced thermostats,
-  thank you!
-- [KNX] expose now has a cooldown option, which can be used to limit bus load.
-  Thanks, [@farmio]!
+- [@epenet] 为传感器添加了一堆新的设备类！我们现在支持
+  数据大小、数据速率、辐照度、声压和大气压。
+- [Shelly] 集成现在支持 Shelly Plus WallDimmer US，
+  感谢 [@thecode]！
+- 使用设备自动化的自动化和脚本的配置错误报告得到了显著改进，
+  为您提供更多详细信息以帮助您解决问题。感谢 [@emontnemery]！
+- [@AngellusMortis] 为 [UniFi Protect] 添加了文本实体，因此您现在可以
+  设置门铃上显示的消息。太棒了！
+- [Google Translate] 扩展了方言支持，感谢 [@toddejohnson]！
+- [Yale Access Bluetooth] 现在支持电池状态，感谢 [@bdraco]！
+- [SwitchBot] 迎来三个不错的新功能：[@konikoni428] 添加了对墙上插座电量监测的支持，
+  [@bdraco] 添加了初始加湿器支持，
+  [@dsypniewski] 添加了对 SwitchBot 锁的支持！太棒了！
+- [@FuzzyMistborn] 添加了对 [ecobee] Smart Enhanced 恒温器的支持，
+  谢谢！
+- [KNX] expose 现在有了冷却（cooldown）选项，可用于限制总线负载。
+  感谢 [@farmio]！
 
 [@AngellusMortis]: https://github.com/AngellusMortis
 [@bdraco]: https://github.com/bdraco
@@ -234,14 +222,14 @@ noteworthy changes this release:
 [UniFi Protect]: /integrations/unifiprotect
 [Yale Access Bluetooth]: /integrations/yalexs_ble
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中以下新集成的加入：
 
-- [AirVisual Pro], added by [@bachya]
-- [Google Assistant SDK], added by [@tronikos]
-- [PurpleAir], added by [@bachya]
-- [Reolink], added by [@starkillerOG]
+- [AirVisual Pro]，由 [@bachya] 添加
+- [Google Assistant SDK]，由 [@tronikos] 添加
+- [PurpleAir]，由 [@bachya] 添加
+- [Reolink]，由 [@starkillerOG] 添加
 
 [@bachya]: https://github.com/bachya
 [@starkillerOG]: https://github.com/starkillerOG
@@ -251,23 +239,23 @@ We welcome the following new integrations in this release:
 [PurpleAir]: /integrations/purpleair
 [Reolink]: /integrations/reolink
 
-## Release 2023.1.1 - January 5
+## Release 2023.1.1 - 1 月 5 日
 
-- Limit calls in UniFi to write state ([@Kane610] - [#85248]) ([unifi docs])
-- Only subscribe to relevant IDs for state updates ([@Kane610] - [#85252]) ([unifi docs])
-- Bump pyeconet to 0.1.18 to fix energy usage ([@w1ll1am23] - [#85094]) ([econet docs])
-- Fix lacrosse_view fetching of latest data ([@nijel] - [#85117]) ([lacrosse_view docs])
-- Bump bthome-ble to 2.4.1 ([@Ernst79] - [#85153]) ([bthome docs])
-- Bump hatasmota to 0.6.2 ([@emontnemery] - [#85182]) ([tasmota docs])
-- Remove invalid AQI unit from Environment Canada ([@frenck] - [#85183]) ([environment_canada docs])
-- Adjust valid energy units ([@epenet] - [#85190]) ([energy docs])
-- Remove invalid device class for RSSI sensors ([@epenet] - [#85191]) ([zha docs])
-- Fix device class for DSMR gas sensors providing energy readings ([@frenck] - [#85202]) ([dsmr docs])
-- Improve error reporting when switchbot auth fails ([@bdraco] - [#85244]) ([switchbot docs])
-- bump reolink-aio to 0.1.2 ([@starkillerOG] - [#85247]) ([reolink docs])
-- Bump bimmer_connected to 0.12.0 ([@rikroe] - [#85255]) ([bmw_connected_drive docs])
-- Reject the WiFI AP when considering to update a shelly config entry from zeroconf ([@bdraco] - [#85265]) ([shelly docs])
-- Fix Fully Kiosk service call config entry handling ([@cgarwood] - [#85275]) ([fully_kiosk docs])
+- 限制 UniFi 中调用为写入状态 ([@Kane610] - [#85248]) ([unifi docs])
+- 仅订阅相关 ID 以获取状态更新 ([@Kane610] - [#85252]) ([unifi docs])
+- 将 pyeconet 升级到 0.1.18 以修复能耗问题 ([@w1ll1am23] - [#85094]) ([econet docs])
+- 修复 lacrosse_view 获取最新数据的问题 ([@nijel] - [#85117]) ([lacrosse_view docs])
+- 将 bthome-ble 升级到 2.4.1 ([@Ernst79] - [#85153]) ([bthome docs])
+- 将 hatasmota 升级到 0.6.2 ([@emontnemery] - [#85182]) ([tasmota docs])
+- 从 Environment Canada 中移除无效的 AQI 单位 ([@frenck] - [#85183]) ([environment_canada docs])
+- 调整有效的能量单位 ([@epenet] - [#85190]) ([energy docs])
+- 移除 RSSI 传感器的无效设备类 ([@epenet] - [#85191]) ([zha docs])
+- 修复提供能量读数的 DSMR 燃气传感器的设备类 ([@frenck] - [#85202]) ([dsmr docs])
+- 改进 switchbot 认证失败时的错误报告 ([@bdraco] - [#85244]) ([switchbot docs])
+- 将 reolink-aio 升级到 0.1.2 ([@starkillerOG] - [#85247]) ([reolink docs])
+- 将 bimmer_connected 升级到 0.12.0 ([@rikroe] - [#85255]) ([bmw_connected_drive docs])
+- 在考虑从 zeroconf 更新 shelly 配置条目时拒绝 WiFI AP ([@bdraco] - [#85265]) ([shelly docs])
+- 修复 Fully Kiosk 服务调用的配置条目处理 ([@cgarwood] - [#85275]) ([fully_kiosk docs])
 
 [#85094]: https://github.com/home-assistant/core/pull/85094
 [#85117]: https://github.com/home-assistant/core/pull/85117
@@ -311,20 +299,20 @@ We welcome the following new integrations in this release:
 [unifi docs]: /integrations/unifi/
 [zha docs]: /integrations/zha/
 
-## Release 2023.1.2 - January 8
+## Release 2023.1.2 - 1 月 8 日
 
-- Allow SensorDeviceClass.POWER_FACTOR unit None ([@epenet] - [#85287]) ([sensor docs]) ([number docs])
-- Retry ZHA config entry setup when `ENETUNREACH` is caught ([@puddly] - [#84615]) ([zha docs])
-- Fix dsmr_reader peak hour consumption unit of measurement ([@Glodenox] - [#85301]) ([dsmr_reader docs])
-- Bump reolink-aio to 0.1.3 ([@starkillerOG] - [#85309]) ([reolink docs])
-- Bump life360 package to 5.5.0 ([@pnbruckner] - [#85322]) ([life360 docs])
-- Switch play pause method in philips js ([@elupus] - [#85343]) ([philips_js docs])
-- Bump ZHA dependencies ([@puddly] - [#85355]) ([zha docs])
-- Add note to SwitchBot locks that usernames are case sensitive ([@bdraco] - [#85359]) ([switchbot docs])
-- Bump pySwitchbot to 0.36.3 ([@bdraco] - [#85360]) ([switchbot docs])
-- Increase Hydrawise default scan interval ([@mobilutz] - [#85398]) ([hydrawise docs])
-- Bump ical to 4.2.9 ([@allenporter] - [#85401]) ([local_calendar docs])
-- Bump gcal_sync to 4.1.1 ([@allenporter] - [#85453]) ([google docs])
+- 允许 SensorDeviceClass.POWER_FACTOR 的单位为 None ([@epenet] - [#85287]) ([sensor docs]) ([number docs])
+- 当捕获 `ENETUNREACH` 时重试 ZHA 配置条目设置 ([@puddly] - [#84615]) ([zha docs])
+- 修复 dsmr_reader 峰值小时消耗的测量单位 ([@Glodenox] - [#85301]) ([dsmr_reader docs])
+- 将 reolink-aio 升级到 0.1.3 ([@starkillerOG] - [#85309]) ([reolink docs])
+- 将 life360 包升级到 5.5.0 ([@pnbruckner] - [#85322]) ([life360 docs])
+- 在 philips js 中切换播放暂停方法 ([@elupus] - [#85343]) ([philips_js docs])
+- 升级 ZHA 依赖项 ([@puddly] - [#85355]) ([zha docs])
+- 为 SwitchBot 锁添加用户名区分大小写的说明 ([@bdraco] - [#85359]) ([switchbot docs])
+- 将 pySwitchbot 升级到 0.36.3 ([@bdraco] - [#85360]) ([switchbot docs])
+- 增加 Hydrawise 默认扫描间隔 ([@mobilutz] - [#85398]) ([hydrawise docs])
+- 将 ical 升级到 4.2.9 ([@allenporter] - [#85401]) ([local_calendar docs])
+- 将 gcal_sync 升级到 4.1.1 ([@allenporter] - [#85453]) ([google docs])
 
 [#84615]: https://github.com/home-assistant/core/pull/84615
 [#85120]: https://github.com/home-assistant/core/pull/85120
@@ -363,20 +351,20 @@ We welcome the following new integrations in this release:
 [switchbot docs]: /integrations/switchbot/
 [zha docs]: /integrations/zha/
 
-## Release 2023.1.3 - January 10
+## Release 2023.1.3 - 1 月 10 日
 
-- Bump pyunifiprotect to 4.6.0 ([@AngellusMortis] - [#85483]) ([unifiprotect docs])
-- Remove invalid Signal Strength device class from NETGEAR ([@frenck] - [#85510]) ([netgear docs])
-- Restore Netgear signal strength icon ([@starkillerOG] - [#85512])
-- Remove invalid state class in Subaru sensor ([@epenet] - [#85520]) ([subaru docs])
-- Bump sense_energy to 0.11.1 ([@kbickar] - [#85533]) ([sense docs]) ([emulated_kasa docs])
-- Bump pyunifiprotect to 4.6.1 ([@AngellusMortis] - [#85547]) ([unifiprotect docs])
-- Do not check ble scanner state for sleepy shelly devices ([@bdraco] - [#85566]) ([shelly docs])
-- Remove no-longer-needed invalid API key monitor for OpenUV ([@bachya] - [#85573]) ([openuv docs])
-- Bump aioshelly to 5.2.1 to fix Task exception was never retrieved ([@thecode] - [#85575]) ([shelly docs])
-- Bump gcal-sync to 4.1.2 ([@allenporter] - [#85631]) ([google docs])
-- Bump hatasmota to 0.6.3 ([@emontnemery] - [#85633]) ([tasmota docs])
-- Update frontend to 20230110.0 ([@piitaya] - [#85640]) ([frontend docs])
+- 将 pyunifiprotect 升级到 4.6.0 ([@AngellusMortis] - [#85483]) ([unifiprotect docs])
+- 从 NETGEAR 中移除无效的信号强度设备类 ([@frenck] - [#85510]) ([netgear docs])
+- 恢复 Netgear 信号强度图标 ([@starkillerOG] - [#85512])
+- 移除 Subaru 传感器中无效的状态类 ([@epenet] - [#85520]) ([subaru docs])
+- 将 sense_energy 升级到 0.11.1 ([@kbickar] - [#85533]) ([sense docs]) ([emulated_kasa docs])
+- 将 pyunifiprotect 升级到 4.6.1 ([@AngellusMortis] - [#85547]) ([unifiprotect docs])
+- 不为休眠的 shelly 设备检查 ble 扫描器状态 ([@bdraco] - [#85566]) ([shelly docs])
+- 移除 OpenUV 不再需要的无效 API 密钥监控器 ([@bachya] - [#85573]) ([openuv docs])
+- 将 aioshelly 升级到 5.2.1 以修复 Task exception was never retrieved ([@thecode] - [#85575]) ([shelly docs])
+- 将 gcal-sync 升级到 4.1.2 ([@allenporter] - [#85631]) ([google docs])
+- 将 hatasmota 升级到 0.6.3 ([@emontnemery] - [#85633]) ([tasmota docs])
+- 将前端更新到 20230110.0 ([@piitaya] - [#85640]) ([frontend docs])
 
 [#85120]: https://github.com/home-assistant/core/pull/85120
 [#85277]: https://github.com/home-assistant/core/pull/85277
@@ -416,18 +404,17 @@ We welcome the following new integrations in this release:
 [tasmota docs]: /integrations/tasmota/
 [unifiprotect docs]: /integrations/unifiprotect/
 
-## Release 2023.1.4 - January 12
-
-- Upgrade aionanoleaf to 0.2.1 ([@milanmeu] - [#83669]) ([nanoleaf docs])
-- Improve Huawei LTE SSDP inclusion ([@scop] - [#85572]) ([huawei_lte docs])
-- Remove oauth2client dependency in Google Sheets ([@tkdrob] - [#85637]) ([google_sheets docs])
-- Upgrade huawei-lte-api to 1.6.11 ([@scop] - [#85669]) ([huawei_lte docs])
-- Update pyTibber to 0.26.8 ([@Danielhiversen] - [#85702]) ([tibber docs])
-- Bump pylitterbot to 2023.1.0 ([@natekspencer] - [#85484]) ([litterrobot docs])
-- Use built in polling for litterrobot update entity ([@natekspencer] - [#84678]) ([litterrobot docs])
-- Fix Litter-Robot 4 firmware versions reported while updating ([@natekspencer] - [#85710]) ([litterrobot docs])
-- Use jemalloc in Docker builds ([@frenck] - [#85738])
-- Bump aiowebostv to 0.3.0 ([@thecode] - [#85756]) ([webostv docs])
+## Release 2023.1.4 - 1 月 12 日
+- 将 aionanoleaf 升级到 0.2.1 ([@milanmeu] - [#83669]) ([nanoleaf docs])
+- 改进 Huawei LTE SSDP 纳入 ([@scop] - [#85572]) ([huawei_lte docs])
+- 移除 Google Sheets 中的 oauth2client 依赖 ([@tkdrob] - [#85637]) ([google_sheets docs])
+- 将 huawei-lte-api 升级到 1.6.11 ([@scop] - [#85669]) ([huawei_lte docs])
+- 将 pyTibber 更新到 0.26.8 ([@Danielhiversen] - [#85702]) ([tibber docs])
+- 将 pylitterbot 升级到 2023.1.0 ([@natekspencer] - [#85484]) ([litterrobot docs])
+- 为 litterrobot 更新实体使用内置轮询 ([@natekspencer] - [#84678]) ([litterrobot docs])
+- 修复更新时报告的 Litter-Robot 4 固件版本 ([@natekspencer] - [#85710]) ([litterrobot docs])
+- 在 Docker 构建中使用 jemalloc ([@frenck] - [#85738])
+- 将 aiowebostv 升级到 0.3.0 ([@thecode] - [#85756]) ([webostv docs])
 
 [#83669]: https://github.com/home-assistant/core/pull/83669
 [#84678]: https://github.com/home-assistant/core/pull/84678
@@ -458,27 +445,27 @@ We welcome the following new integrations in this release:
 [tibber docs]: /integrations/tibber/
 [webostv docs]: /integrations/webostv/
 
-## Release 2023.1.5 - January 17
+## 版本 2023.1.5 - 1 月 17 日
 
-- Make API key mandatory for PI-Hole ([@mib1185] - [#85885]) ([pi_hole docs])
-- Reolink check for admin ([@starkillerOG] - [#85570]) ([reolink docs]) (dependency)
-- Remove sky connect config entry if USB stick is not plugged in ([@emontnemery] - [#85765]) ([usb docs]) ([homeassistant_sky_connect docs])
-- Remove WAQI unsupported UOM ([@yuvalabou] - [#85768]) ([waqi docs])
-- Bump pySwitchbot to 0.36.4 ([@bdraco] - [#85777]) ([switchbot docs]) (dependency)
-- Remove oauth2client dependency in Google Assistant SDK ([@tronikos] - [#85785]) ([google_assistant_sdk docs])
-- Fix WebOS TV image fetch SSL verify failure ([@thecode] - [#85841]) ([webostv docs])
-- Bump aiohomekit to 2.4.4 ([@bdraco] - [#85853]) ([homekit_controller docs]) (dependency)
-- Skip over files without mime type in Jellyfin ([@j-stienstra] - [#85874]) ([jellyfin docs])
-- Bump google-nest-sdm to 2.1.2 ([@allenporter] - [#84926]) ([nest docs]) (dependency)
-- Bump google-nest-sdm to 2.2.2 ([@allenporter] - [#85899]) ([nest docs]) (dependency)
-- Add a timeout during OAuth token exchange and additional debug logging ([@allenporter] - [#85911]) ([nest docs])
-- Bump aiowebostv to 0.3.1 to fix support for older devices ([@thecode] - [#85916]) ([webostv docs]) (dependency)
-- Fix webOS TV SSDP discovery missing friendly name ([@thecode] - [#85917]) ([webostv docs])
-- Update webOS TV codeowners ([@thecode] - [#85959]) ([webostv docs])
-- Bump aiowebostv to 0.3.2 ([@thecode] - [#86031]) ([webostv docs]) (dependency)
-- Handle ignored shelly entries when discovering via zeroconf ([@bdraco] - [#86039]) ([shelly docs])
-- Update pyTibber to 0.26.8 ([@Danielhiversen] - [#86044]) ([tibber docs]) (dependency)
-- bump reolink-aio to 0.2.1 ([@starkillerOG] - [#85571]) ([reolink docs]) (dependency)
+- 使 PI-Hole 的 API 密钥为必填 ([@mib1185] - [#85885]) ([pi_hole docs])
+- Reolink 管理员检查 ([@starkillerOG] - [#85570]) ([reolink docs])（依赖）
+- 如果 USB 棒未插入，则移除 Sky Connect 配置条目 ([@emontnemery] - [#85765]) ([usb docs]) ([homeassistant_sky_connect docs])
+- 移除 WAQI 不支持的 UOM ([@yuvalabou] - [#85768]) ([waqi docs])
+- 将 pySwitchbot 升级到 0.36.4 ([@bdraco] - [#85777]) ([switchbot docs])（依赖）
+- 移除 Google Assistant SDK 中的 oauth2client 依赖 ([@tronikos] - [#85785]) ([google_assistant_sdk docs])
+- 修复 WebOS TV 图像获取 SSL 验证失败 ([@thecode] - [#85841]) ([webostv docs])
+- 将 aiohomekit 升级到 2.4.4 ([@bdraco] - [#85853]) ([homekit_controller docs])（依赖）
+- 在 Jellyfin 中跳过没有 MIME 类型的文件 ([@j-stienstra] - [#85874]) ([jellyfin docs])
+- 将 google-nest-sdm 升级到 2.1.2 ([@allenporter] - [#84926]) ([nest docs])（依赖）
+- 将 google-nest-sdm 升级到 2.2.2 ([@allenporter] - [#85899]) ([nest docs])（依赖）
+- 在 OAuth 令牌交换期间添加超时，并添加额外的调试日志记录 ([@allenporter] - [#85911]) ([nest docs])
+- 将 aiowebostv 升级到 0.3.1，以修复对较旧设备的支持 ([@thecode] - [#85916]) ([webostv docs])（依赖）
+- 修复 webOS TV SSDP 发现缺少友好名称的问题 ([@thecode] - [#85917]) ([webostv docs])
+- 更新 webOS TV 代码所有者 ([@thecode] - [#85959]) ([webostv docs])
+- 将 aiowebostv 升级到 0.3.2 ([@thecode] - [#86031]) ([webostv docs])（依赖）
+- 通过 zeroconf 发现时处理被忽略的 Shelly 条目 ([@bdraco] - [#86039]) ([shelly docs])
+- 将 pyTibber 更新到 0.26.8 ([@Danielhiversen] - [#86044]) ([tibber docs])（依赖）
+- 将 reolink-aio 升级到 0.2.1 ([@starkillerOG] - [#85571]) ([reolink docs])（依赖）
 
 [#84926]: https://github.com/home-assistant/core/pull/84926
 [#85120]: https://github.com/home-assistant/core/pull/85120
@@ -534,15 +521,15 @@ We welcome the following new integrations in this release:
 [waqi docs]: /integrations/waqi/
 [webostv docs]: /integrations/webostv/
 
-## Release 2023.1.6 - January 19
+## 版本 2023.1.6 - 1 月 19 日
 
-- Fix Matter unique_id generation ([@marcelveldt] - [#86046]) ([matter docs])
-- Code styling tweaks to the Matter integration ([@frenck] - [#86096]) ([matter docs])
-- Bump govee-ble to 0.21.1 ([@bdraco] - [#86103]) ([govee_ble docs])
-- Adjust device registry for Matter devices ([@marcelveldt] - [#86108]) ([matter docs])
-- Fix live logbook stalling when there are no historical events with a high commit interval ([@bdraco] - [#86110]) ([logbook docs])
-- Fix Shelly sleeping Gen2 device updates ([@thecode] - [#86198]) ([shelly docs])
-- Update allowlisted OAuth redirect URIs for Wear OS in China ([@jpelgrom] - [#86247]) ([auth docs])
+- 修复 Matter unique_id 生成 ([@marcelveldt] - [#86046]) ([matter docs])
+- 对 Matter 集成进行代码样式调整 ([@frenck] - [#86096]) ([matter docs])
+- 将 govee-ble 升级到 0.21.1 ([@bdraco] - [#86103]) ([govee_ble docs])
+- 调整 Matter 设备的设备注册表 ([@marcelveldt] - [#86108]) ([matter docs])
+- 修复在提交间隔较大且没有历史事件时实时日志簿停滞的问题 ([@bdraco] - [#86110]) ([logbook docs])
+- 修复 Shelly 休眠 Gen2 设备更新 ([@thecode] - [#86198]) ([shelly docs])
+- 更新中国 Wear OS 的白名单 OAuth 重定向 URI ([@jpelgrom] - [#86247]) ([auth docs])
 
 [#85120]: https://github.com/home-assistant/core/pull/85120
 [#85277]: https://github.com/home-assistant/core/pull/85277
@@ -575,14 +562,14 @@ We welcome the following new integrations in this release:
 [tibber docs]: /integrations/tibber/
 [webostv docs]: /integrations/webostv/
 
-## Release 2023.1.7 - January 22
+## 版本 2023.1.7 - 1 月 22 日
 
-- Support password less PI-Hole installations ([@mib1185] - [#86183]) ([pi_hole docs])
-- Bump odp-amsterdam to v5.0.1 ([@klaasnicolaas] - [#86252]) ([garages_amsterdam docs]) (dependency)
-- Fix Shelly sleeping Gen2 - do not refresh from zeroconf discovery ([@thecode] - [#86296]) ([shelly docs])
-- Bump recommended esphome version for bluetooth proxies to 2022.12.4 ([@bdraco] - [#86308]) ([esphome docs])
-- Update pyTibber to 0.26.11 ([@Danielhiversen] - [#86316]) ([tibber docs]) (dependency)
-- Pass frag_duration as integer ([@uvjustin] - [#86375]) ([stream docs])
+- 支持无密码的 PI-Hole 安装 ([@mib1185] - [#86183]) ([pi_hole docs])
+- 将 odp-amsterdam 升级到 v5.0.1 ([@klaasnicolaas] - [#86252]) ([garages_amsterdam docs])（依赖）
+- 修复 Shelly 休眠 Gen2 - 不要通过 zeroconf 发现进行刷新 ([@thecode] - [#86296]) ([shelly docs])
+- 将蓝牙代理的推荐 ESPHome 版本升级到 2022.12.4 ([@bdraco] - [#86308]) ([esphome docs])
+- 将 pyTibber 更新到 0.26.11 ([@Danielhiversen] - [#86316]) ([tibber docs])（依赖）
+- 将 frag_duration 作为整数传递 ([@uvjustin] - [#86375]) ([stream docs])
 
 [#85120]: https://github.com/home-assistant/core/pull/85120
 [#85277]: https://github.com/home-assistant/core/pull/85277
@@ -621,36 +608,27 @@ We welcome the following new integrations in this release:
 [tibber docs]: /integrations/tibber/
 [webostv docs]: /integrations/webostv/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现错误或问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便修复！或者，查看 [我们的帮助页面](/help)，获取有关更多可去之处的指导。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件吗？[订阅我们的 Building the Open Home 新闻通讯](/newsletter)，将有关功能、社区动态以及构建 Open Home 的其他新闻直接发送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的更改
 
 {% details "Image Upload / Default Config" %}
 
-The `image` integration domain was renamed to `image_upload`.
+`image` 集成域已重命名为 `image_upload`。
 
-This change would only affect you when you have removed the
-[`default_config`](/integrations/default_config) from your configuration.
-In that case, you need to manually adjust your configuration to rename `image`
-to `image_upload`.
+仅当你已从配置中移除 [`default_config`](/integrations/default_config) 时，此更改才会影响你。在这种情况下，你需要手动调整配置，将 `image` 重命名为 `image_upload`。
 
-The rename was done to free up the `image` domain for future use.
+此次重命名是为了释放 `image` 域以供将来使用。
 
-([@frenck] - [#84063]) ([documentation](/integrations/image_upload))
+([@frenck] - [#84063])（[文档](/integrations/image_upload)）
 
 [@frenck]: https://github.com/frenck
 [#84063]: https://github.com/home-assistant/core/pull/84063
@@ -659,9 +637,9 @@ The rename was done to free up the `image` domain for future use.
 
 {% details "air-Q" %}
 
-The unit for noise has been adjusted from `dBa` to `dBA`.
+噪声的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83581]) ([documentation](/integrations/airq))
+([@epenet] - [#83581])（[文档](/integrations/airq)）
 
 [@epenet]: https://github.com/epenet
 [#83581]: https://github.com/home-assistant/core/pull/83581
@@ -670,18 +648,13 @@ The unit for noise has been adjusted from `dBa` to `dBA`.
 
 {% details "AirVisual (Pro)" %}
 
-AirVisual Pro units now have their own Home Assistant integration (as opposed
-to be included with the original AirVisual integration that uses the AirVisual
-cloud API).
+AirVisual Pro 设备现在拥有自己的 Home Assistant 集成（而不是包含在使用 AirVisual 云 API 的原始 AirVisual 集成中）。
 
-Pro devices will automatically be migrated; as part of that migration,
-the Pro's device ID will change.
+Pro 设备将自动迁移；作为该迁移的一部分，Pro 的设备 ID 将发生变化。
 
-If you utilize entity IDs belonging to a Pro in automations or scripts, you
-don't need to do anything; if, however, you utilize a Pro's device ID,
-please update those automations or scripts accordingly.
+如果你在自动化或脚本中使用属于 Pro 的实体 ID，则无需执行任何操作；但是，如果你使用 Pro 的设备 ID，请相应地更新这些自动化或脚本。
 
-([@bachya] - [#83583]) ([documentation](/integrations/airvisual_pro))
+([@bachya] - [#83583])（[文档](/integrations/airvisual_pro)）
 
 [@bachya]: https://github.com/bachya
 [#83882]: https://github.com/home-assistant/core/pull/83882
@@ -690,14 +663,11 @@ please update those automations or scripts accordingly.
 
 {% details "APC UPS Daemon" %}
 
-The previously deprecated YAML configuration of the APC UPS Daemon integration
-has been removed.
+APC UPS Daemon 集成先前已弃用的 YAML 配置已被移除。
 
-APC UPS Daemon is now configured via the UI. Any existing YAML configuration
-has been imported in previous releases and can now be safely removed from your
-YAML configuration files.
+APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-([@yuxincs] - [#83801]) ([documentation](/integrations/apcupsd))
+([@yuxincs] - [#83801])（[文档](/integrations/apcupsd)）
 
 [@yuxincs]: https://github.com/yuxincs
 [#83801]: https://github.com/home-assistant/core/pull/83801
@@ -706,9 +676,9 @@ YAML configuration files.
 
 {% details "Awair" %}
 
-The unit for sound level has been adjusted from `dBa` to `dBA`.
+声级的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83582]) ([documentation](/integrations/awair))
+([@epenet] - [#83582])（[文档](/integrations/awair)）
 
 [@epenet]: https://github.com/epenet
 [#83582]: https://github.com/home-assistant/core/pull/83582
@@ -717,11 +687,9 @@ The unit for sound level has been adjusted from `dBa` to `dBA`.
 
 {% details "deCONZ" %}
 
-An issue with the mapping of triggers of Styrbar has been discovered and fixed.
-As a result, any automations relying on these triggers will need to be
-manually adjusted/re-configured to adjust to this change.
+已发现并修复了 Styrbar 触发器映射的问题。因此，任何依赖这些触发器的自动化都需要手动调整/重新配置，以适应此更改。
 
-([@Kane610] - [#84257]) ([documentation](/integrations/deconz))
+([@Kane610] - [#84257])（[文档](/integrations/deconz)）
 
 [@Kane610]: https://github.com/Kane610
 [#84257]: https://github.com/home-assistant/core/pull/84257
@@ -730,10 +698,9 @@ manually adjusted/re-configured to adjust to this change.
 
 {% details "Fitbit" %}
 
-Units of measurements for length, mass, time, and volume have been aligned
-with standard Home Assistant units.
+长度、质量、时间和体积的测量单位已与 Home Assistant 标准单位对齐。
 
-([@epenet] - [#83936]) ([documentation](/integrations/fitbit))
+([@epenet] - [#83936])（[文档](/integrations/fitbit)）
 
 [@epenet]: https://github.com/epenet
 [#83936]: https://github.com/home-assistant/core/pull/83936
@@ -742,9 +709,9 @@ with standard Home Assistant units.
 
 {% details "Minut Point" %}
 
-The unit for sound has been adjusted from `dBa` to `dBA`.
+声音的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83580]) ([documentation](/integrations/point))
+([@epenet] - [#83580])（[文档](/integrations/point)）
 
 [@epenet]: https://github.com/epenet
 [#83580]: https://github.com/home-assistant/core/pull/83580
@@ -753,12 +720,9 @@ The unit for sound has been adjusted from `dBa` to `dBA`.
 
 {% details "Speedtest.net" %}
 
-The update frequency option has been removed. The default frequency is now 60
-minutes. If you like to customize the polling: disable polling update from
-system options and use the `update_entity` service in an automation to manually
-update it at your own custom schedule.
+更新频率选项已被移除。默认频率现在为 60 分钟。如果你希望自定义轮询：从系统选项中禁用轮询更新，并在自动化中使用 `update_entity` 服务，按你自己的自定义计划手动更新它。
 
-([@engrbm87] - [#84295]) ([documentation](/integrations/speedtestdotnet))
+([@engrbm87] - [#84295])（[文档](/integrations/speedtestdotnet)）
 
 [@engrbm87]: https://github.com/engrbm87
 [#84295]: https://github.com/home-assistant/core/pull/84295
@@ -767,14 +731,11 @@ update it at your own custom schedule.
 
 {% details "Tankerkoenig" %}
 
-The previously deprecated YAML configuration of the Tankerkoenig
-integration has been removed.
+Tankerkoenig 集成先前已弃用的 YAML 配置已被移除。
 
-Tankerkoenig is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Tankerkoenig 现在通过 UI 配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-([@mib1185] - [#84711]) ([documentation](/integrations/tankerkoenig))
+([@mib1185] - [#84711])（[文档](/integrations/tankerkoenig)）
 
 [@mib1185]: https://github.com/engrbm87
 [#84711]: https://github.com/home-assistant/core/pull/84711
@@ -783,9 +744,9 @@ removed from your YAML configuration files.
 
 {% details "Tomorrow.io" %}
 
-The imperial unit for `Global Horizontal Irradiance` has been adjusted from `BTU/(h×ft²)` to `BTU/(h⋅ft²)`
+`Global Horizontal Irradiance` 的英制单位已从 `BTU/(h×ft²)` 调整为 `BTU/(h⋅ft²)`。
 
-([@epenet] - [#83574]) ([documentation](/integrations/tomorrowio))
+([@epenet] - [#83574])（[文档](/integrations/tomorrowio)）
 
 [@epenet]: https://github.com/epenet
 [#83574]: https://github.com/home-assistant/core/pull/83574
@@ -794,34 +755,30 @@ The imperial unit for `Global Horizontal Irradiance` has been adjusted from `BTU
 
 {% details "Universal Devices ISY994" %}
 
-The unit for weighted decibels has been adjusted from `dBa` to `dBA`.
+加权分贝的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83583]) ([documentation](/integrations/isy994))
+([@epenet] - [#83583])（[文档](/integrations/isy994)）
 
 [@epenet]: https://github.com/epenet
 [#83583]: https://github.com/home-assistant/core/pull/83583
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果你是自定义集成开发者，并且想了解你的集成可用的破坏性更改和新功能：请务必关注我们的 [开发者博客][devblog]。以下是此版本中最值得注意的内容：
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-- [Add more unit enumerators](https://developers.home-assistant.io/blog/2022/12/05/more-unit-enumerators)
-- [Multi-pan temporarily disabled](https://developers.home-assistant.io/blog/2022/12/08/multi-pan-rollback)
-- [Summary of unit system related changes](https://developers.home-assistant.io/blog/2022/12/07/unit_system_changes)
-- [Translating the state of entities](https://developers.home-assistant.io/blog/2022/12/01/entity_translations)
+- [添加更多单位枚举器](https://developers.home-assistant.io/blog/2022/12/05/more-unit-enumerators)
+- [临时禁用 Multi-pan](https://developers.home-assistant.io/blog/2022/12/08/multi-pan-rollback)
+- [单位系统相关更改摘要](https://developers.home-assistant.io/blog/2022/12/07/unit_system_changes)
+- [翻译实体状态](https://developers.home-assistant.io/blog/2022/12/01/entity_translations)
 
-## Farewell to the following
+## 告别以下内容
 
-The following integrations are also no longer available as of this release:
+以下集成从本版本起也不再可用：
 
-- **Deutsche Bahn** has been removed. It relied on web scraping, which is no
-  longer allowed.
+- **Deutsche Bahn** 已被移除。它依赖网页抓取，而这已不再被允许。
 
-## All changes
+## 所有更改
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.1](/changelogs/core-2023.1)
+当然，此版本中还有更多内容。你可以在此处找到所有更改的列表：[Home Assistant Core 2023.1 完整变更日志](/changelogs/core-2023.1)

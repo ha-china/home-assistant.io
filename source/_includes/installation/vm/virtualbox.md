@@ -1,54 +1,54 @@
 - title: VirtualBox
   content: |
 
-    #### Create the virtual machine
+    #### 创建虚拟机
 
-    The following steps use VirtualBox Basic Mode, which provides a simplified wizard for creating and configuring a virtual machine.
+    以下步骤使用 VirtualBox 基本模式（Basic Mode），它提供了一个简化向导，用于创建和配置虚拟机。
 
-    1. Open VirtualBox, and select **New** on the toolbar.
-    2. In the **Virtual machine name and operating system** step, specify the following settings:
-       - **Name**: Enter **Home Assistant**.
-       - **VM Folder**: Select a location to store the virtual machine files.
-       - **ISO Image**: Leave blank.
-       - **OS**: Select **Linux**.
-       - **OS Distribution**: Select **Oracle Linux (64-bit)**. If you use a Mac with Apple silicon (M1, M2, M3, or M4), also set **OS Version** to **Oracle Linux (ARM 64-bit)**.
-    3. Select **Next**.
-    4. In the **Specify virtual hardware** step, specify the following settings:
-       - **Base Memory**: Set to at least **2048 MB**, which is 2 GB.
-       - **Number of CPUs**: Set to at least **2**.
-       - **Use EFI**: Select the checkbox to use UEFI instead of legacy BIOS. Home Assistant requires UEFI to boot.
-    5. Select **Next**.
-    6. In the **Virtual hard disk** step, select **Do not add a virtual hard disk**.
-       - Home Assistant uses the disk image you attach in the next section.
-       - If VirtualBox asks whether to continue without a hard disk, select **Continue**.
-    7. In the **Summary** step, review the settings and select **Finish**.
+    1. 打开 VirtualBox，然后在工具栏上选择**新建**。
+    2. 在**虚拟机名称和操作系统**步骤中，指定以下设置：
+       - **名称**：输入 **Home Assistant**。
+       - **虚拟机文件夹**：选择一个用于存储虚拟机文件的位置。
+       - **ISO 镜像**：留空。
+       - **操作系统**：选择 **Linux**。
+       - **操作系统发行版**：选择 **Oracle Linux (64-bit)**。如果你使用搭载 Apple 芯片（M1、M2、M3 或 M4）的 Mac，还需要将**操作系统版本**设置为 **Oracle Linux (ARM 64-bit)**。
+    3. 选择**下一步**。
+    4. 在**指定虚拟硬件**步骤中，指定以下设置：
+       - **基本内存**：设置为至少 **2048 MB**，即 2 GB。
+       - **CPU 数量**：设置为至少 **2**。
+       - **使用 EFI**：勾选此复选框，以使用 UEFI 代替传统 BIOS。Home Assistant 需要 UEFI 才能启动。
+    5. 选择**下一步**。
+    6. 在**虚拟硬盘**步骤中，选择**不添加虚拟硬盘**。
+       - Home Assistant 将使用你在下一节中挂载的磁盘镜像。
+       - 如果 VirtualBox 询问是否在没有硬盘的情况下继续，请选择**继续**。
+    7. 在**摘要**步骤中，检查各项设置，然后选择**完成**。
 
-    #### Attach the Home Assistant disk (VDI)
+    #### 挂载 Home Assistant 磁盘（VDI）
 
-    Configure the virtual machine to use the Home Assistant disk (VDI) that you downloaded and extracted earlier.
+    配置虚拟机，使其使用你之前下载并解压的 Home Assistant 磁盘（VDI）。
 
-    1. Select your new **Home Assistant** VM in the list, and then select **Settings** on the toolbar.
-    2. Go to the **Storage** section.
-    3. Next to **Controller: SATA** (or **Controller: VirtioSCSI**), select the **Add hard disk** icon (the blue disk with a plus sign).
-    4. In the dialog that appears, select the **Add** button.
-    5. Find and select the downloaded `.vdi` file.
-    6. Select **Choose** to confirm the file.
+    1. 在列表中选择你新建的 **Home Assistant** 虚拟机，然后在工具栏上选择**设置**。
+    2. 前往**存储**部分。
+    3. 在**控制器：SATA**（或**控制器：VirtioSCSI**）旁边，选择**添加硬盘**图标（带加号的蓝色磁盘）。
+    4. 在出现的对话框中，选择**添加**按钮。
+    5. 找到并选择已下载的 `.vdi` 文件。
+    6. 选择**选择**以确认该文件。
 
-    #### Configure network
+    #### 配置网络
 
-    1. While still in the **Settings** window, go to the **Network** section.
-    2. In **Attached to**, change the setting to **Bridged Adapter**.
-    3. In **Name**, select the network adapter you use for internet access. Home Assistant uses this adapter to communicate with other devices on your network. If your computer uses Wi-Fi, select your Wi-Fi adapter. If it uses a wired connection, select your Ethernet adapter.
-    4. Select **OK**.
+    1. 仍停留在**设置**窗口中，前往**网络**部分。
+    2. 在**连接方式**中，将设置更改为**桥接网卡**。
+    3. 在**名称**中，选择你用于访问互联网的网络适配器。Home Assistant 使用此适配器与网络中的其他设备进行通信。如果你的计算机使用 Wi-Fi，请选择你的 Wi-Fi 适配器。如果使用有线连接，请选择你的以太网适配器。
+    4. 选择**确定**。
 
-    #### Enable automatic disk space reclamation (optional)
+    #### 启用自动磁盘空间回收（可选）
 
-    {% icon "mdi:alert-outline" %} By default, VirtualBox does not reclaim unused disk space from virtual disks. To enable automatic disk shrinking for the Home Assistant VDI, run the following command on the host machine:
+    {% icon "mdi:alert-outline" %} 默认情况下，VirtualBox 不会从虚拟磁盘中回收未使用的磁盘空间。要为 Home Assistant VDI 启用自动磁盘收缩，请在主机上运行以下命令：
 
     ```bash
     VBoxManage storageattach <VM name> --storagectl "SATA" --port 0 --device 0 --nonrotational on --discard on
     ```
 
-    Note: For Mac with Apple silicon, replace **SATA** with **VirtioSCSI**.
+    注意：对于搭载 Apple 芯片的 Mac，请将 **SATA** 替换为 **VirtioSCSI**。
 
-    For more information about the command, see [VBoxManage storageattach command](https://www.virtualbox.org/manual/ch08.html#vboxmanage-storageattach).
+    有关此命令的更多信息，请参阅 [VBoxManage storageattach command](https://www.virtualbox.org/manual/ch08.html#vboxmanage-storageattach)。

@@ -17,10 +17,9 @@ related_functions:
   - label_devices
   - label_entities
 ---
+`label_name` 模板函数根据内部 ID 返回 {% term label %} 在 UI 中显示的名称。Home Assistant 中的每个标签都有一个 ID（例如 energy_monitoring）和一个显示名称（例如 _"Energy Monitoring"_），此函数会将 ID 转换为名称。
 
-The `label_name` template function returns the name of a {% term label %}, as shown in the UI, from its internal ID. Every label in Home Assistant has an ID (like energy_monitoring) and a display name (like _"Energy Monitoring"_), and this function converts the ID to the name.
-
-This is especially useful for building dynamic messages and {% term notifications %}. Instead of showing a technical label ID, you can display the actual name you (or whoever receives the message) recognize. For example, when listing the labels applied to an {% term entity %} or {% term device %}, you could convert each label ID returned by [`labels`](/template-functions/labels/) into its name for a more readable output.
+这对于构建动态消息和 {% term notifications %} 特别有用。您可以显示自己（或消息接收者）认识的实际名称，而不是显示技术性的标签 ID。例如，在列出应用于 {% term entity %} 或 {% term device %} 的标签时，您可以将 [`labels`](/template-functions/labels/) 返回的每个标签 ID 转换为其名称，从而获得更易读的输出。
 
 {% include template_functions/usage.md %}
 
@@ -43,30 +42,30 @@ label_name(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 lookup_value:
   description: >
-    The label ID to look up. Returns the name of the label, or `None` if no label with that ID exists.
+    要查找的标签 ID。返回该标签的名称，如果不存在具有该 ID 的标签，则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 注意事项
 
-- Returns `None` when the label does not exist.
-- Only takes a label ID, not a name. The name comes back as the display string you see in the UI.
+- 当标签不存在时，返回 `None`。
+- 只接受标签 ID，而不接受名称。返回的名称是您在 UI 中看到的显示字符串。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display the name of a label
+### 显示标签的名称
 
-Convert a label ID into its human-readable name.
+将标签 ID 转换为人类可读的名称。
 
 {% example %}
 template: '{{ label_name("energy_monitoring") }}'
@@ -74,9 +73,9 @@ type: string
 output: "Energy Monitoring"
 {% endexample %}
 
-### List all label names
+### 列出所有标签名称
 
-Loop through all labels and display their names using [`labels`](/template-functions/labels/) combined with `label_name`.
+使用 [`labels`](/template-functions/labels/) 结合 `label_name` 遍历所有标签并显示其名称。
 
 {% example %}
 template: |
@@ -90,9 +89,9 @@ output: |
   Energy Monitoring
 {% endexample %}
 
-### Show the labels on an entity as names
+### 以名称形式显示实体上的标签
 
-Get the labels assigned to an entity and display their names instead of IDs.
+获取分配给实体的标签，并显示其名称而不是 ID。
 
 {% example %}
 template: |

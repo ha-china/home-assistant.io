@@ -12,265 +12,187 @@ categories:
   - Core
 og_image: /images/blog/2024-01/social.png
 ---
-
 <a href='/integrations/#version/2024.1'><img src='/images/blog/2024-01/social.png' style='border: 0;box-shadow: none;'></a>
 
-Happy New Year! 🍾
+新年快乐！🍾
 
-We wish you, and all the loved ones around you, all the best for 2024! 🥂
+祝您和您身边的挚爱之人在 2024 年万事如意！🥂
 
-I cannot think of a better way to start the new year: Home Assistant Core 2024.1! 🎉
+我想不出更好的方式来开启新的一年：Home Assistant Core 2024.1！🎉
 
-This release is fairly small, as expected; we are just coming out of the holiday
-season. However, it does contain some nice improvements and
-features to be excited about and a stunning total of 13 new integrations!
+正如预期，这个版本比较小，因为我们刚刚度过假期。不过，它仍然包含一些令人期待的出色改进和功能，以及多达 13 个全新集成！
 
-My favorite: the automation editor changes. It had quite a bunch of user
-interface tweaks. Most are focused on making it friendlier and easier to use
-for new and long-term users, making it quicker to find the right trigger,
-condition, or action.
+我最喜欢的是自动化编辑器的改动。它进行了相当多的用户界面微调，主要目标是让新用户和老用户都能更友好、更轻松地使用，更快地找到合适的触发器、条件或动作。
 
-I greatly like this improved experience, and I hope you do too!
+我非常喜欢这种改进后的体验，希望您也一样！
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Automation editor improvements](#automation-editor-improvements)
-  - [Improved empty automations dashboard](#improved-empty-automations-dashboard)
-  - [Guidance when creating a new automation](#guidance-when-creating-a-new-automation)
-  - [Building blocks](#building-blocks)
-  - [Improved trigger, condition \& action buttons](#improved-trigger-condition--action-buttons)
-  - [Unified actions](#unified-actions)
-- [Description \& due date support for to-do list items](#description--due-date-support-for-to-do-list-items)
-- [New entity type: Valve](#new-entity-type-valve)
-- [Swappable current/target on thermostat \& humidifier cards](#swappable-currenttarget-on-thermostat--humidifier-cards)
-- [New card features](#new-card-features)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2024.1.1 - January 5](#release-202411---january-5)
-- [Release 2024.1.2 - January 6](#release-202412---january-6)
-- [Release 2024.1.3 - January 12](#release-202413---january-12)
-- [Release 2024.1.4 - January 19](#release-202414---january-19)
-- [Release 2024.1.5 - January 20](#release-202415---january-20)
-- [Release 2024.1.6 - January 30](#release-202416---january-30)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [自动化编辑器改进](#automation-editor-improvements)
+  - [改进后的空自动化仪表盘](#improved-empty-automations-dashboard)
+  - [创建新自动化时的引导](#guidance-when-creating-a-new-automation)
+  - [构建模块](#building-blocks)
+  - [改进的触发器、条件和动作按钮](#improved-trigger-condition--action-buttons)
+  - [统一的动作](#unified-actions)
+- [待办事项的描述与截止日期支持](#description--due-date-support-for-to-do-list-items)
+- [新实体类型：阀门](#new-entity-type-valve)
+- [恒温器与加湿器卡片上可切换的当前/目标值](#swappable-currenttarget-on-thermostat--humidifier-cards)
+- [新卡片功能](#new-card-features)
+- [其他值得关注的改动](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现已可通过用户界面设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2024.1.1 版本 - 1 月 5 日](#release-202411---january-5)
+- [2024.1.2 版本 - 1 月 6 日](#release-202412---january-6)
+- [2024.1.3 版本 - 1 月 12 日](#release-202413---january-12)
+- [2024.1.4 版本 - 1 月 19 日](#release-202414---january-19)
+- [2024.1.5 版本 - 1 月 20 日](#release-202415---january-20)
+- [2024.1.6 版本 - 1 月 30 日](#release-202416---january-30)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的改动](#backward-incompatible-changes)
+- [所有改动](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=dRwzSkKYIDs)
-3 January 2024, at 12:00 PST / 21:00 CET!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=dRwzSkKYIDs)，时间是 2024 年 1 月 3 日 12:00 PST / 21:00 CET！
 
 <lite-youtube videoid="dRwzSkKYIDs" videotitle="Home Assistant 2024.1 Release Party"></lite-youtube>
 
-## Automation editor improvements
+## 自动化编辑器改进
 
-The automation editor got some love for this release, with many small
-improvements to make it easier for both new and long-time users.
+本次发布对自动化编辑器进行了精心打磨，包含许多小改进，让新用户和老用户都更容易上手。
 
-As there are many small improvements, let’s go over them individually.
+由于改进很多，下面我们逐一介绍。
 
-PS: One quick note: all changes are UI changes, meaning that these changes
-do not affect the underlying automation configuration. All your existing
-automations will continue to work as they did before.
+附注：这些改动都是用户界面层面的改动，不会影响底层的自动化配置。您现有的所有自动化仍将像以前一样正常工作。
 
-### Improved empty automations dashboard
+### 改进后的空自动化仪表盘
 
-If you start with Home Assistant, visiting the automations dashboard would
-result in an empty page. That is not very helpful if you see this for the
-first time. So, we’ve improved that!
+如果您刚开始使用 Home Assistant，访问自动化仪表盘时会看到一个空页面。第一次看到时，这并没有什么帮助。所以，我们改进了这一点！
 
-You are now greeted by the little automation robot that explains what an
-automation is and references to the documentation that can help you get started.
+现在，一个小小的自动化机器人会迎接您，向您解释什么是自动化，并提供可帮助您入门的文档链接。
 
 <img class="no-shadow" src='/images/blog/2024-01/start-automating.png' alt='Screenshot showing an empty automations dashboard, explaining what automations are.'>
 
-A small but effective improvement to help new users get started. We have also
-applied this same improvement to the scripts and scenes dashboards.
+这是一个帮助新用户入门的小而有效的改进。我们还对脚本和场景仪表盘应用了同样的改进。
 
-### Guidance when creating a new automation
+### 创建新自动化时的引导
 
-When starting a new automation from scratch, you used to be greeted by some,
-possibly, new terminology and almost a blank page with some buttons to
-add triggers, conditions or actions. As a new user, this immediately imposes
-a challenge: what do I need to do?
+以前从头开始创建新自动化时，迎接您的是一些可能陌生的新术语，以及一个几乎空白的页面和几个用于添加触发器、条件或动作的按钮。作为新用户，这立刻带来了一个挑战：我该做什么？
 
-You guessed it: We have slightly improved that. We have changed the big headers
-to be more descriptive and less technical. We have also added some help text to
-explain each section, including examples of what they can be used for.
+您猜对了：我们对此进行了小幅改进。我们把大标题改得更具描述性、更少技术性。我们还添加了一些帮助文本来解释每个部分，包括它们可以用来做什么的示例。
 
 <img class="no-shadow" src='/images/blog/2024-01/automation-descriptions.png' alt='Screenshot showing descriptions on what each section in an automation is and can be used for.'>
 
-Don’t worry; we’ll hide the explanation once you add elements to the sections
-to keep the overview of existing automations as clean as possible.
+别担心；一旦您向这些部分添加了元素，说明就会隐藏起来，以保持现有自动化的整体界面尽可能简洁。
 
-### Building blocks
+### 构建模块
 
-You might have noticed in the screenshots above the conditions and actions have
-a new button next to them: **+ Add building block**.
+您可能在上面的截图中注意到，条件和动作旁边多了一个新按钮：**+ 添加构建模块**。
 
-Selecting these new buttons allows you to add logical elements to your
-automation or scripts, like **And**, **Or**, **If-then**, **Choose**, etc.
+选择这些新按钮，您可以为自动化或脚本添加逻辑元素，例如**与**、**或**、**如果-那么**、**选择**等。
 
-These used to be mixed in with the conditions and actions but now have their
-own dedicated button. It makes it easier to find them and declutters the
-list of conditions and actions.
+这些元素以前混在条件和动作中，现在有了自己专属的按钮。这让它们更容易被找到，也让条件和动作列表更加清爽。
 
 <img class="no-shadow" src='/images/blog/2024-01/automation-building-blocks.png' alt='Screenshot showing the new dialog that allows you to add logical building blocks to automations.'>
 
-Notice how this now opens up a dialog? A dialog gives us more space to describe
-what each building block does and room for a search box to find the one you need.
+注意到现在会打开一个对话框了吗？对话框为我们提供了更多空间来描述每个构建模块的作用，还可以放置搜索框来找到您需要的那一个。
 
-### Improved trigger, condition & action buttons
+### 改进的触发器、条件和动作按钮
 
-The bigger change can be found in the buttons to add a trigger, conditions,
-or actions to your automation. This change was not just aimed at new users
-but also long-time users.
+更大的改动在于向自动化添加触发器、条件或动作的按钮。这一改动不仅面向新用户，也面向老用户。
 
-All these buttons are used to give a dropdown that allows you to select the
-type of trigger, condition, or action you want to add. This dropdown has been
-replaced by a new dialog similar to the one we just saw for the building blocks.
+以前，所有这些按钮都会显示一个下拉菜单，让您选择要添加的触发器、条件或动作的类型。这个下拉菜单已被一个新的对话框取代，类似于我们刚才看到的构建模块对话框。
 
-Like the building block, it describes what each trigger, condition,
-or action does. These descriptions are important, as they help you understand
-what they do.
+与构建模块一样，它会描述每个触发器、条件或动作的作用。这些描述非常重要，因为它们能帮助您理解它们的功能。
 
 <img class="no-shadow" src='/images/blog/2024-01/add-trigger-dialog.png' alt='Screenshot showing the new add trigger dialog, which displayed the most common triggers first.'>
 
-If you add an element, we will first show you the most used
-triggers/conditions/actions by our community. We now have all others neatly
-grouped. For actions, we took it a step further and unified them with
-service calls.
+当您添加元素时，我们会首先显示社区最常用的触发器/条件/动作。其余的现在都整齐地分组显示。对于动作，我们更进一步，将它们与服务调用统一了起来。
 
-### Unified actions
+### 统一的动作
 
-If you have been using Home Assistant for a while, you are probably familiar
-with the “service call”-action that you can add to your automation. But,
-honestly, what is a “service call”? It is a bit of a technical term that is
-especially confusing for newer users. You just want to turn on a light, right?
+如果您使用 Home Assistant 有一段时间了，您可能对可以添加到自动化中的"服务调用"动作很熟悉。但是，说实话，什么是"服务调用"？这是一个技术术语，对新用户来说尤其令人困惑。您只是想打开一盏灯，对吧？
 
-This release unifies those “service calls” with all other actions, meaning
-there is no “service call” anymore; that layer has been refactored from the UI.
-Instead, you add an action and select the action you want to take, for example,
-turn on a light.
+本次发布将这些"服务调用"与所有其他动作统一，也就是说不再有"服务调用"了；这一层已从用户界面中重构移除。取而代之的是，您添加一个动作，然后选择您想要执行的动作，例如打开一盏灯。
 
 <img class="no-shadow" src='/images/blog/2024-01/add-light-action.png' alt='Screenshot showing the new add action dialog, which now shows all possible actions, including services.'>
 
-This means that if you add an action, you see all actions (including all
-service calls), categorized, with description, and searchable! Being able
-to search through all available actions is a huge improvement.
+这意味着当您添加动作时，您会看到所有动作（包括所有服务调用），并且已分类、带描述、可搜索！能够搜索所有可用动作是一个巨大的改进。
 
 <img class="no-shadow" src='/images/blog/2024-01/add-action-search.png' alt='Screenshot showing the new add action dialog utilizing the search function to find whatever you need.'>
 
-By default, just like with the triggers and conditions, we show you the most
-used actions first and the actions for the entities you have on your system.
-All others are neatly grouped by integration in the **Other actions** section.
+默认情况下，与触发器和条件一样，我们会首先显示最常用的动作，以及您系统中实体对应的动作。其余的则在**其他动作**部分按集成整齐分组。
 
 <img class="no-shadow" src='/images/blog/2024-01/add-action-other-integrations.png' alt='Screenshot showing the new add action dialog that neatly groups all other actions that integrations provide.'>
 
-## Description & due date support for to-do list items
+## 待办事项的描述与截止日期支持
 
-The to-do list integration keeps getting better and better. This release adds
-support for descriptions and due dates!
+待办事项集成越来越好用了。本次发布增加了对描述和截止日期的支持！
 
-If the integration you are using supports it, you can now add descriptions to
-each task on your list. It fully supports the Markdown markup to add links,
-bold text, etc. If due dates (or due date + time) are supported, you can
-set these.
+如果您使用的集成支持，您现在可以为列表中的每个任务添加描述。它完全支持 Markdown 标记，可以添加链接、粗体文本等。如果支持截止日期（或截止日期 + 时间），您也可以进行设置。
 
 <img class="no-shadow" src='/images/blog/2024-01/todo-dialog.png' alt='Screenshot showing the new to-do item dialog, where you now can set a description and a URL.'>
 
-As shown in the screenshot above, there is a whole new dialog to adjust
-your to-do item. But this is not the only change. The list itself has been
-improved as well.
+如上面的截图所示，有一个全新的对话框用于调整您的待办事项。但这并不是唯一的改动。列表本身也得到了改进。
 
 <img class="no-shadow" src='/images/blog/2024-01/todo-new-dashboard.png' alt='Screenshot showing the improve to-do dashboard, showing descriptions and highlighting overdue items.'>
 
-It is much cleaner, all big text boxes are gone, and each item is nicely
-formatted, including an excerpt of the description and the due date. If the due
-date is overdue, it will be highlighted.
+它更加简洁了，所有大的文本框都不见了，每一项都格式化得很美观，包括描述的摘录和截止日期。如果截止日期已过期，它会高亮显示。
 
-## New entity type: Valve
+## 新实体类型：阀门
 
-A brand new entity type has been added to Home Assistant: Valve!
+Home Assistant 新增了一个全新的实体类型：阀门！
 
-Integrations can use this entity type to expose valves, such as a valve on
-a radiator, pool, sprinkler system, and main house gas or water line.
+集成可以使用这种实体类型来暴露阀门，例如散热器、泳池、喷灌系统以及家庭主燃气或水管上的阀门。
 
 <img class="no-shadow" src='/images/blog/2024-01/valve-entity-type.png' alt='Screenshot showing a valve entity in the Home Assistant UI.'>
 
-Currently, the [Shelly integration] supports it and now provides a `valve` entity
-for the Valve addon for Shelly Gas. Additionally, support for it has been
-added to [MQTT], and the valve entities also work with Amazon Alexa
-and Google Assistant.
+目前，[Shelly 集成]已支持该实体类型，现在为 Shelly Gas 的 Valve 附加组件提供了一个 `valve` 实体。此外，[MQTT] 也已添加了对它的支持，并且阀门实体还可以与 Amazon Alexa 和 Google Assistant 配合使用。
 
-Tip: Do you have a switch entity that controls a valve? You can now change the
-entity type to valve in the entity settings.
+提示：您有一个控制阀门的开关实体吗？您现在可以在实体设置中将实体类型更改为阀门。
 
 [Shelly integration]: /integrations/shelly
 [MQTT]: integrations/valve.mqtt
 
-## Swappable current/target on thermostat & humidifier cards
+## 恒温器与加湿器卡片上可切换的当前/目标值
 
-By popular demand, the thermostat and humidifier cards now support setting 
-current temperature/humidity as the primary information to show on the
-card.
+应广大用户的要求，恒温器和加湿器卡片现在支持将当前温度/湿度设置为卡片上显示的主要信息。
 
-You can enable the **show current temperature as primary information** option
-in the card, which will result in the target temperature being swapped with the
-current temperature in the card.
+您可以在卡片中启用**将当前温度显示为主要信息**选项，这会使卡片中的目标温度与当前温度互换。
 
 <img class="no-shadow" src='/images/blog/2024-01/climate-card-change-primary-temperature.png' alt='Screenshot showing two thermostat cards. One has the setpoint as a primary temperature, the other the current temperature.'>
 
-## New card features
+## 新卡片功能
 
-Last year, we saw many new features added to the cards, so let's start
-the new year with some more!
+去年，我们为卡片添加了许多新功能，所以让我们以更多新功能开启新的一年吧！
 
-[@Quentame] added the climate fan mode card feature. This feature can be
-used with both the thermostat and the tile card:
+[@Quentame] 添加了空调风扇模式卡片功能。此功能可用于恒温器卡片和磁贴卡片：
 
 <img class="no-shadow" src='/images/blog/2024-01/climate-fan-card-feature.png' alt='Screenshot showing the new fan mode card feature that can be used on the tile and thermostat cards.'>
 
-Also new is the update actions card feature. This addition by [@piitaya] allows
-you to add buttons to a card to trigger update actions when pressed.
+另一个新功能是更新动作卡片功能。[@piitaya] 的这一新增功能允许您在卡片上添加按钮，按下时触发更新动作。
 
 <img class="no-shadow" src='/images/blog/2024-01/update-card-feature.png' alt='Screenshot showing the new update card feature the can be used on the tile card.'>
 
 [@piitaya]: https://github.com/piitaya
 [@Quentame]: https://github.com/Quentame
 
-## Other noteworthy changes
+## 其他值得关注的改动
 
-There are many more improvements in this release; here are some of the other
-noteworthy changes this release:
+本次发布还有更多改进；以下是其他一些值得关注的改动：
 
-- Two brand new [template functions] have been added this release: `median` and
-  `statistical_mode`. Thanks, [@TheFes]!
-- [@bieniu] added support for the brand new Shelly 3rd generation devices to
-  the [Shelly] integration. Nice!
-- A long-time shutdown bug has been fixed: You can now run automations triggered
-  when Home Assistant shuts down. This could, for example, be used to send
-  yourself a notification when that happens. Thanks, [@tetele]!
-- Created your own fan controller using [ESPHome]? You can now add preset modes
-  to it! Thanks, [@mill1000]!
-- The [ping] integration now has the option to configure the number of seconds
-  that must elapse before considering a disconnected device "not at home".
-  Awesome, [@jpbede]!
-- Looking for the ZAMG integration? It has been renamed to [GeoSphere Austria].
-  Thanks, [@killer0071234]!
-- Got one of those Sonos amps? [@jjlawren] added support for the subwoofer
-  crossover setting to the [Sonos] integration. Nice!
-- [@tkdrob] added support for the new calendar entity to the [Radarr] integration.
-  So you can see the release schedules straight from Home Assistant. Awesome!
-- You can now configure the minimal number of samples the [trend] helper uses.
-  It allows you to make it less sensitive when there is not that much data.
-  Thanks, [@jpbede]!
-- Got cold toes in bed? [@kbickar] to the rescue! He added support for
-  foot warmers to the [SleepIQ] integration. Nice!
+- 本次发布新增了两个全新的[模板函数]：`median` 和 `statistical_mode`。感谢 [@TheFes]！
+- [@bieniu] 为 [Shelly] 集成添加了对全新 Shelly 第三代设备的支持。不错！
+- 修复了一个长期存在的关机 bug：您现在可以运行在 Home Assistant 关机时触发的自动化。例如，这可以用来在关机发生时给自己发送通知。感谢 [@tetele]！
+- 使用 [ESPHome] 制作了自己的风扇控制器？您现在可以为它添加预设模式了！感谢 [@mill1000]！
+- [ping] 集成现在可以配置在将断开连接的设备视为"不在家"之前需要经过的秒数。太棒了，[@jpbede]！
+- 在找 ZAMG 集成吗？它已更名为 [GeoSphere Austria]。感谢 [@killer0071234]！
+- 拥有 Sonos 功放吗？[@jjlawren] 为 [Sonos] 集成添加了对低音炮分频设置的支持。不错！
+- [@tkdrob] 为 [Radarr] 集成添加了对新日历实体的支持。这样您就可以直接在 Home Assistant 中查看发布日程了。太棒了！
+- 您现在可以配置 [trend] 辅助元素使用的最小样本数量。这可以让您在数据不多时降低其灵敏度。感谢 [@jpbede]！
+- 睡觉时脚冷吗？[@kbickar] 来帮忙了！他为 [SleepIQ] 集成添加了对暖脚器的支持。不错！
 
 [@bieniu]: https://github.com/bieniu
 [@jjlawren]: https://github.com/jjlawren
@@ -291,36 +213,36 @@ noteworthy changes this release:
 [template functions]: /docs/configuration/templating/#numeric-functions-and-filters
 [trend]: /integrations/trend
 
-## New integrations
+## 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎以下新集成加入本次发布：
 
-- **[A. O. Smith]**, added by [@bdr99]<br />
-  Integrate and control your A. O. Smith water heater.
-- **[Blue Current]**, added by [@Floris272]<br />
-  Monitor your Blue Current EV charger charge point(s).
-- **[DROP]**, added by [@pfrazer]<br />
-  Manage your DROP Smart Water System with Home Assistant.
-- **[Flexit Nordic (BACnet)]**, added by [@lellky]<br />
-  Control and monitor your Flexit Nordic series air handling units.
-- **[Holiday]**, added by [@jrieger]<br />
-  Add holiday calendars to Home Assistant for powering automations.
-- **[Midea CCM15 AC Controller]**, added by [@ocalvo]<br />
-  Use your AC connected to a Midea CCM15 AC Controller.
-- **[OSO Energy]**, added by [@osohotwateriot]<br />
-  Use your OSO Energy water heater with Home Assistant.
-- **[Sun WEG]**, added by [@rokam]<br />
-  Collect and monitor energy production data from your Sun WEG inverter.
-- **[Tailwind]**, added by [@frenck]<br />
-  Operate your garage door openers connected to a Tailwind smart garage door controller.
-- **[Tessie]**, added by [@Bre77]<br />
-  Integrate, monitor and control your Tesla vehicle connected to the Tessie platform.
-- **[Refoss]**, added by [@ashionky]<br />
-  Use your Refoss smart devices directly with Home Assistant.
-- **[Valve]**, added by [@cibernox]<br />
-  An entity type for valves, which can be used by integrations to expose valves.
-- **[Vogel's MotionMount]**, added by [@RJPoelstra]<br />
-  Control the position of your Vogel's MotionMount TV mount.
+- **[A. O. Smith]**，由 [@bdr99] 添加<br />
+  集成并控制您的 A. O. Smith 热水器。
+- **[Blue Current]**，由 [@Floris272] 添加<br />
+  监控您的 Blue Current 电动汽车充电桩。
+- **[DROP]**，由 [@pfrazer] 添加<br />
+  使用 Home Assistant 管理您的 DROP 智能水系统。
+- **[Flexit Nordic (BACnet)]**，由 [@lellky] 添加<br />
+  控制和监控您的 Flexit Nordic 系列空气处理机组。
+- **[Holiday]**，由 [@jrieger] 添加<br />
+  向 Home Assistant 添加节假日日历，用于驱动自动化。
+- **[Midea CCM15 AC Controller]**，由 [@ocalvo] 添加<br />
+  使用连接到 Midea CCM15 空调控制器的空调。
+- **[OSO Energy]**，由 [@osohotwateriot] 添加<br />
+  在 Home Assistant 中使用您的 OSO Energy 热水器。
+- **[Sun WEG]**，由 [@rokam] 添加<br />
+  收集并监控您的 Sun WEG 逆变器的能源生产数据。
+- **[Tailwind]**，由 [@frenck] 添加<br />
+  操作连接到 Tailwind 智能车库门控制器的车库门开启器。
+- **[Tessie]**，由 [@Bre77] 添加<br />
+  集成、监控和控制连接到 Tessie 平台的特斯拉车辆。
+- **[Refoss]**，由 [@ashionky] 添加<br />
+  直接在 Home Assistant 中使用您的 Refoss 智能设备。
+- **[Valve]**，由 [@cibernox] 添加<br />
+  一种用于阀门的实体类型，可供集成用来暴露阀门。
+- **[Vogel's MotionMount]**，由 [@RJPoelstra] 添加<br />
+  控制您的 Vogel's MotionMount 电视支架的位置。
 
 [@ashionky]: https://github.com/ashionky
 [@bdr99]: https://github.com/bdr99
@@ -349,19 +271,17 @@ We welcome the following new integrations in this release:
 [Valve]: /integrations/valve
 [Vogel's MotionMount]: /integrations/motionmount
 
-This release also has a new virtual integration. Virtual integrations are stubs
-that are handled by other (existing) integrations to help with findability.
-The following virtual integrations have been added:
+本次发布还包含一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可查找性。以下虚拟集成已被添加：
 
-- **[AEP Ohio]**, provided by [Opower]
-- **[AEP Texas]**, provided by [Opower]
-- **[Appalachian Power]**, provided by [Opower]
-- **[Fujitsu anywAIR]**, provided by [Advantage Air]
-- **[Indiana Michigan Power]**, provided by [Opower]
-- **[Kentucky Power]**, provided by [Opower]
-- **[Public Service Company of Oklahoma (PSO)]**, provided by [Opower]
-- **[Seattle City Light]**, provided by [Opower]
-- **[Southwestern Electric Power Company (SWEPCO)]**, provided by [Opower]
+- **[AEP Ohio]**，由 [Opower] 提供
+- **[AEP Texas]**，由 [Opower] 提供
+- **[Appalachian Power]**，由 [Opower] 提供
+- **[Fujitsu anywAIR]**，由 [Advantage Air] 提供
+- **[Indiana Michigan Power]**，由 [Opower] 提供
+- **[Kentucky Power]**，由 [Opower] 提供
+- **[Public Service Company of Oklahoma (PSO)]**，由 [Opower] 提供
+- **[Seattle City Light]**，由 [Opower] 提供
+- **[Southwestern Electric Power Company (SWEPCO)]**，由 [Opower] 提供
 
 [Advantage Air]: /integrations/advantage_air
 [AEP Ohio]: /integrations/aep_ohio
@@ -375,16 +295,16 @@ The following virtual integrations have been added:
 [Seattle City Light]: /integrations/scl
 [Southwestern Electric Power Company (SWEPCO)]: /integrations/swepco
 
-## Integrations now available to set up from the UI
+## 现已可通过用户界面设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant 用户界面进行设置：
 
-- **[Netgear LTE]**, done by [@tkdrob]
-- **[StreamLabs]**, done by [@joostlek]
-- **[Suez Water]**, done by [@joostlek]
-- **[Swiss public transport]**, done by [@miaucl]
-- **[System Monitor]**, done by [@gjohansson-ST]
-- **[Trend]**, done by [@jpbede]
+- **[Netgear LTE]**，由 [@tkdrob] 完成
+- **[StreamLabs]**，由 [@joostlek] 完成
+- **[Suez Water]**，由 [@joostlek] 完成
+- **[Swiss public transport]**，由 [@miaucl] 完成
+- **[System Monitor]**，由 [@gjohansson-ST] 完成
+- **[Trend]**，由 [@jpbede] 完成
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@joostlek]: https://github.com/joostlek
@@ -398,33 +318,32 @@ The following integrations are now available via the Home Assistant UI:
 [System Monitor]: /integrations/systemmonitor
 [Trend]: /integrations/trend
 
-## Release 2024.1.1 - January 5
-
-- Enable strict typing for airthings_ble ([@cdce8p] - [#106815])
-- Fix qBittorrent torrent count when empty ([@finder39] - [#106903])
-- Bump dropmqttapi to 1.0.2 ([@pfrazer] - [#106978])
-- bump openwebifpy to 4.0.3 ([@autinerd] - [#106593])
-- Close stale connections (Airthings BLE) ([@LaStrada] - [#106748])
-- Bump openwebifpy to 4.0.4 ([@autinerd] - [#107000])
-- Get Shelly RPC device `gen` from config entry data ([@bieniu] - [#107019])
-- Fix missing backwards compatiblity layer for humidifier supported_features ([@bdraco] - [#107026])
-- Use async_register in streamlabswater ([@joostlek] - [#107060])
-- Fix data access in streamlabs water ([@joostlek] - [#107062])
-- Fix mobile_app cloudhook creation ([@edenhaus] - [#107068])
-- Deduplicate handling of duplicated constants ([@emontnemery] - [#107074])
-- Fix missing backwards compatibility layer for water_heater supported_features ([@bdraco] - [#107091])
-- Bump habluetooth to 2.0.2 ([@bdraco] - [#107097])
-- Include deprecated constants in wildcard imports ([@emontnemery] - [#107114])
-- Update frontend to 20240104.0 ([@bramkragten] - [#107155])
-- Bump Orvibo to 1.1.2 ([@emericklaw] - [#107162])
-- Bump aiohomekit to 3.1.2 ([@bdraco] - [#107177])
-- Bump to PyTado 0.17.3 ([@erwindouna] - [#107181])
-- Fix switch states in AVM FRITZ!Box Tools ([@mib1185] - [#107183])
-- Hotfix cache logic bug in Tessie ([@Bre77] - [#107187])
-- Disable IPv6 in the opower integration to fix AEP utilities ([@tronikos] - [#107203])
-- Fix entity property cache creation arguments ([@ppetru] - [#107221])
-- Use supported_features_compat in update.install service ([@ludeeus] - [#107224])
-- Bump zwave-js-server-python to 0.55.3 ([@raman325] - [#107225])
+## 2024.1.1 版本 - 1 月 5 日
+- 为 airthings_ble 启用严格类型检查（[@cdce8p] - [#106815]）
+- 修复 qBittorrent 在无种子时的种子计数（[@finder39] - [#106903]）
+- 将 dropmqttapi 升级到 1.0.2（[@pfrazer] - [#106978]）
+- 将 openwebifpy 升级到 4.0.3（[@autinerd] - [#106593]）
+- 关闭过期连接（Airthings BLE）（[@LaStrada] - [#106748]）
+- 将 openwebifpy 升级到 4.0.4（[@autinerd] - [#107000]）
+- 从配置条目数据中获取 Shelly RPC 设备的 `gen`（[@bieniu] - [#107019]）
+- 修复加湿器 supported_features 缺失的向后兼容层（[@bdraco] - [#107026]）
+- 在 streamlabswater 中使用 async_register（[@joostlek] - [#107060]）
+- 修复 streamlabs water 中的数据访问（[@joostlek] - [#107062]）
+- 修复 mobile_app 云钩子（cloudhook）的创建（[@edenhaus] - [#107068]）
+- 去除重复常量的重复处理（[@emontnemery] - [#107074]）
+- 修复热水器 water_heater supported_features 缺失的向后兼容层（[@bdraco] - [#107091]）
+- 将 habluetooth 升级到 2.0.2（[@bdraco] - [#107097]）
+- 在通配符导入中包含已弃用的常量（[@emontnemery] - [#107114]）
+- 将前端更新到 20240104.0（[@bramkragten] - [#107155]）
+- 将 Orvibo 升级到 1.1.2（[@emericklaw] - [#107162]）
+- 将 aiohomekit 升级到 3.1.2（[@bdraco] - [#107177]）
+- 升级到 PyTado 0.17.3（[@erwindouna] - [#107181]）
+- 修复 AVM FRITZ!Box Tools 中的开关状态（[@mib1185] - [#107183]）
+- 热修复 Tessie 中的缓存逻辑缺陷（[@Bre77] - [#107187]）
+- 在 opower 集成中禁用 IPv6 以修复 AEP 公用事业（[@tronikos] - [#107203]）
+- 修复实体属性缓存创建参数（[@ppetru] - [#107221]）
+- 在 update.install 服务中使用 supported_features_compat（[@ludeeus] - [#107224]）
+- 将 zwave-js-server-python 升级到 0.55.3（[@raman325] - [#107225]）
 
 [#106593]: https://github.com/home-assistant/core/pull/106593
 [#106748]: https://github.com/home-assistant/core/pull/106748
@@ -473,13 +392,13 @@ The following integrations are now available via the Home Assistant UI:
 [@raman325]: https://github.com/raman325
 [@tronikos]: https://github.com/tronikos
 
-## Release 2024.1.2 - January 6
+## Release 2024.1.2 - 1月6日
 
-- Fix support for play/pause functionality in System Bridge ([@timmo001] - [#103423])
-- Fix passing correct location id to streamlabs water ([@joostlek] - [#107291])
-- Fix Shelly missing Gen value for older devices ([@thecode] - [#107294])
-- enigma2: fix exception when device in deep sleep, fix previous track ([@autinerd] - [#107296])
-- Fix assertion error when unloading ZHA with pollable entities ([@dmulcahey] - [#107311])
+- 修复 System Bridge 中播放/暂停功能的支持（[@timmo001] - [#103423]）
+- 修复向 streamlabs water 传递正确的位置 ID（[@joostlek] - [#107291]）
+- 修复 Shelly 旧设备缺失 Gen 值的问题（[@thecode] - [#107294]）
+- enigma2：修复设备深度休眠时的异常，修复上一曲目功能（[@autinerd] - [#107296]）
+- 修复卸载带有可轮询实体的 ZHA 时的断言错误（[@dmulcahey] - [#107311]）
 
 [#103423]: https://github.com/home-assistant/core/pull/103423
 [#106970]: https://github.com/home-assistant/core/pull/106970
@@ -495,54 +414,54 @@ The following integrations are now available via the Home Assistant UI:
 [@thecode]: https://github.com/thecode
 [@timmo001]: https://github.com/timmo001
 
-## Release 2024.1.3 - January 12
+## Release 2024.1.3 - 1月12日
 
-- Add diagnostics to A. O. Smith integration ([@bdr99] - [#106343])
-- Catch missing inverter in Enphase Envoy ([@catsmanac] - [#106730])
-- Prevent toggle from calling stop on covers which do not support it ([@vexofp] - [#106848])
-- Fix missing unique_id for spt integration ([@miaucl] - [#107087])
-- Add support for the Spotify DJ ([@BTMorton] - [#107268])
-- Fix evohome high_precision temps not retreived consistently ([@zxdavb] - [#107366])
-- Reduce polling rate in Blink ([@mkmer] - [#107386])
-- Fix KNX telegram device trigger not firing after integration reload ([@farmio] - [#107388])
-- Fix language flavors in holiday ([@gjohansson-ST] - [#107392])
-- Handle OSError during setup for System Monitor ([@gjohansson-ST] - [#107396])
-- Remove name from faa_delays ([@joostlek] - [#107418])
-- Fix Swiss public transport initial data for attributes ([@miaucl] - [#107452])
-- Fix reauth flow for Comelit VEDO ([@chemelli74] - [#107461])
-- Fix asyncio.gather call ([@cdce8p] - [#107500])
-- Fix Luftdaten sensor id string ([@mrueg] - [#107506])
-- Bump zm-py version to v0.5.3 for zoneminder ([@nabbi] - [#107331])
-- Retry zoneminder connection setup ([@nabbi] - [#107519])
-- Don't include position in binary valve attributes ([@emontnemery] - [#107531])
-- Bump blinkpy to 0.22.5 ([@mkmer] - [#107537])
-- Bump reolink_aio to 0.8.6 ([@starkillerOG] - [#107541])
-- Bump mcstatus to v11.1.1 ([@elmurato] - [#107546])
-- Bump aioshelly to 7.1.0 ([@thecode] - [#107593])
-- Fix Tado unique mobile device dispatcher ([@erwindouna] - [#107631])
-- Fix tplink_lte setup ([@cdce8p] - [#107642])
-- Prevent overriding cached attribute as property ([@emontnemery] - [#107657])
-- Set max and min temp for flexit_bacnet climate entity ([@lellky] - [#107665])
-- Fix duplicated resource issue in System Monitor ([@gjohansson-ST] - [#107671])
-- Fix invalid alexa climate or water_heater state report with double listed targetSetpoint ([@jbouwh] - [#107673])
-- Redact sensitive data in alexa debug logging ([@jbouwh] - [#107676])
-- Fix `device_class` type for Shelly Gen1 sleeping sensors ([@bieniu] - [#107683])
-- Clamp tplink color temp to valid range ([@bdraco] - [#107695])
-- Fix cloud tts loading ([@MartinHjelmare] - [#107714])
-- Allow configuration of min_gradient from UI to be negative in Trend ([@jpbede] - [#107720])
-- Bump aioswitcher to 3.4.1 ([@YogevBokobza] - [#107730])
-- Fix mqtt text text min max config params can not be equal ([@jbouwh] - [#107738])
-- Fix "not-logged" edge cases for Comelit VEDO ([@chemelli74] - [#107741])
-- Fix Mac address check in kef integration ([@eugenet8k] - [#107746])
-- Fix ld2410_ble not being able to setup because it has a stale connection ([@bdraco] - [#107754])
-- Bump pyunifiprotect to 4.23.1 ([@AngellusMortis] - [#107758])
-- Bump pyunifiprotect to 4.23.2 ([@AngellusMortis] - [#107769])
-- Rework events for UniFi Protect ([@AngellusMortis] - [#107771])
-- Fix switcher kis logging incorrect property for device's name ([@idofl] - [#107775])
-- Bump bluetooth deps ([@bdraco] - [#107816])
-- Fix Tailwind cover stuck in closing state ([@frenck] - [#107827])
-- Fix for exception in screenlogic.set_color_mode ([@dieselrabbit] - [#107850])
-- Bump aio_geojson_generic_client to 0.4 ([@exxamalte] - [#107866])
+- 为 A. O. Smith 集成添加诊断功能（[@bdr99] - [#106343]）
+- 在 Enphase Envoy 中捕获缺失的逆变器（[@catsmanac] - [#106730]）
+- 防止对不支持该功能的窗帘调用停止操作（[@vexofp] - [#106848]）
+- 修复 spt 集成缺失 unique_id 的问题（[@miaucl] - [#107087]）
+- 添加对 Spotify DJ 的支持（[@BTMorton] - [#107268]）
+- 修复 evohome high_precision 温度无法一致获取的问题（[@zxdavb] - [#107366]）
+- 降低 Blink 中的轮询频率（[@mkmer] - [#107386]）
+- 修复 KNX 电报设备触发器在集成重新加载后不触发的问题（[@farmio] - [#107388]）
+- 修复 holiday 中的语言变体（[@gjohansson-ST] - [#107392]）
+- 处理 System Monitor 设置期间的 OSError（[@gjohansson-ST] - [#107396]）
+- 从 faa_delays 中移除名称（[@joostlek] - [#107418]）
+- 修复瑞士公共交通属性初始数据（[@miaucl] - [#107452]）
+- 修复 Comelit VEDO 的重新认证流程（[@chemelli74] - [#107461]）
+- 修复 asyncio.gather 调用（[@cdce8p] - [#107500]）
+- 修复 Luftdaten 传感器 ID 字符串（[@mrueg] - [#107506]）
+- 将 zoneminder 的 zm-py 版本升级到 v0.5.3（[@nabbi] - [#107331]）
+- 重试 zoneminder 连接设置（[@nabbi] - [#107519]）
+- 不在二进制阀门属性中包含位置（[@emontnemery] - [#107531]）
+- 将 blinkpy 升级到 0.22.5（[@mkmer] - [#107537]）
+- 将 reolink_aio 升级到 0.8.6（[@starkillerOG] - [#107541]）
+- 将 mcstatus 升级到 v11.1.1（[@elmurato] - [#107546]）
+- 将 aioshelly 升级到 7.1.0（[@thecode] - [#107593]）
+- 修复 Tado 唯一移动设备分发器（[@erwindouna] - [#107631]）
+- 修复 tplink_lte 设置（[@cdce8p] - [#107642]）
+- 防止缓存属性被属性覆盖（[@emontnemery] - [#107657]）
+- 为 flexit_bacnet 空调实体设置最高和最低温度（[@lellky] - [#107665]）
+- 修复 System Monitor 中资源重复的问题（[@gjohansson-ST] - [#107671]）
+- 修复 Alexa 气候或 water_heater 状态报告中重复列出 targetSetpoint 导致的无效状态（[@jbouwh] - [#107673]）
+- 在 Alexa 调试日志中隐去敏感数据（[@jbouwh] - [#107676]）
+- 修复 Shelly Gen1 休眠传感器的 `device_class` 类型（[@bieniu] - [#107683]）
+- 将 tplink 色温限制在有效范围内（[@bdraco] - [#107695]）
+- 修复云端 TTS 加载问题（[@MartinHjelmare] - [#107714]）
+- 允许在 Trend 中通过 UI 将 min_gradient 配置为负值（[@jpbede] - [#107720]）
+- 将 aioswitcher 升级到 3.4.1（[@YogevBokobza] - [#107730]）
+- 修复 MQTT 文本实体的文本最小值和最大值配置参数不能相等的问题（[@jbouwh] - [#107738]）
+- 修复 Comelit VEDO 的"未登录"边缘情况（[@chemelli74] - [#107741]）
+- 修复 kef 集成中的 MAC 地址检查（[@eugenet8k] - [#107746]）
+- 修复 ld2410_ble 因存在过期连接而无法设置的问题（[@bdraco] - [#107754]）
+- 将 pyunifiprotect 升级到 4.23.1（[@AngellusMortis] - [#107758]）
+- 将 pyunifiprotect 升级到 4.23.2（[@AngellusMortis] - [#107769]）
+- 重构 UniFi Protect 的事件（[@AngellusMortis] - [#107771]）
+- 修复 switcher kis 记录设备名称属性不正确的问题（[@idofl] - [#107775]）
+- 升级蓝牙依赖（[@bdraco] - [#107816]）
+- 修复 Tailwind 窗帘卡在关闭状态的问题（[@frenck] - [#107827]）
+- 修复 screenlogic.set_color_mode 中的异常（[@dieselrabbit] - [#107850]）
+- 将 aio_geojson_generic_client 升级到 0.4（[@exxamalte] - [#107866]）
 
 [#106343]: https://github.com/home-assistant/core/pull/106343
 [#106730]: https://github.com/home-assistant/core/pull/106730
@@ -626,34 +545,34 @@ The following integrations are now available via the Home Assistant UI:
 [@vexofp]: https://github.com/vexofp
 [@zxdavb]: https://github.com/zxdavb
 
-## Release 2024.1.4 - January 19
+## Release 2024.1.4 - 1月19日
 
-- Fix MatrixBot not resolving room aliases per-command ([@PaarthShah] - [#106347])
-- Bump Pyenphase to 1.16.0 ([@catsmanac] - [#107719])
-- Fix loading empty yaml files with include_dir_named ([@pedrolamas] - [#107853])
-- Bump openwebifpy to 4.2.1 ([@autinerd] - [#107894])
-- Bump aiohomekit to 3.1.3 ([@bdraco] - [#107929])
-- Skip disk types in System Monitor ([@gjohansson-ST] - [#107943])
-- Fix duplicate unique id in System Monitor (again) ([@gjohansson-ST] - [#107947])
-- Bump pyenphase to 1.17.0 ([@catsmanac] - [#107950])
-- Update sleep period for Shelly devices with buggy fw ([@chemelli74] - [#107961])
-- Reload ZHA only a single time when the connection is lost multiple times ([@puddly] - [#107963])
-- Don't load entities for docker virtual ethernet interfaces in System Monitor ([@gjohansson-ST] - [#107966])
-- Improve coordinator logic in Tessie to allow sleep ([@Bre77] - [#107988])
-- Fix Shelly Gen1 entity description restore ([@thecode] - [#108052])
-- Fix malformed user input error on MJPEG config flow ([@codyc1515] - [#108058])
-- Fix turning on the light with a specific color ([@marcelveldt] - [#108080])
-- Bump Jinja2 to 3.1.3 ([@edenhaus] - [#108082])
-- Use compat for supported features in media player ([@joostlek] - [#108102])
-- Speed up ZHA initialization and improve startup responsiveness ([@puddly] - [#108103])
-- Bump `aioridwell` to 2024.01.0 ([@bachya] - [#108126])
-- Bump flipr-api to 1.5.1 ([@cnico] - [#108130])
-- Send target temp to Shelly TRV in F when needed ([@jra3] - [#108188])
-- Use cache update for WIFI blinds ([@starkillerOG] - [#108224])
-- Bump reolink_aio to 0.8.7 ([@starkillerOG] - [#108248])
-- Bump PyTado to 0.17.4 ([@erwindouna] - [#108255])
-- Bump aiounifi to v69 to improve websocket logging ([@Kane610] - [#108265])
-- Bump ZHA dependency zigpy to 0.60.6 ([@puddly] - [#108266])
+- 修复 MatrixBot 未按命令解析房间别名的问题（[@PaarthShah] - [#106347]）
+- 将 Pyenphase 升级到 1.16.0（[@catsmanac] - [#107719]）
+- 修复使用 include_dir_named 加载空 YAML 文件的问题（[@pedrolamas] - [#107853]）
+- 将 openwebifpy 升级到 4.2.1（[@autinerd] - [#107894]）
+- 将 aiohomekit 升级到 3.1.3（[@bdraco] - [#107929]）
+- 在 System Monitor 中跳过特定磁盘类型（[@gjohansson-ST] - [#107943]）
+- 修复 System Monitor 中唯一 ID 重复的问题（再次）（[@gjohansson-ST] - [#107947]）
+- 将 pyenphase 升级到 1.17.0（[@catsmanac] - [#107950]）
+- 为固件有缺陷的 Shelly 设备更新休眠周期（[@chemelli74] - [#107961]）
+- 当连接多次丢失时，ZHA 仅重新加载一次（[@puddly] - [#107963]）
+- 在 System Monitor 中不为 Docker 虚拟以太网接口加载实体（[@gjohansson-ST] - [#107966]）
+- 改进 Tessie 中的协调器逻辑以允许休眠（[@Bre77] - [#107988]）
+- 修复 Shelly Gen1 实体描述恢复问题（[@thecode] - [#108052]）
+- 修复 MJPEG 配置流程中格式错误的用户输入错误（[@codyc1515] - [#108058]）
+- 修复以特定颜色打开灯光的问题（[@marcelveldt] - [#108080]）
+- 将 Jinja2 升级到 3.1.3（[@edenhaus] - [#108082]）
+- 在媒体播放器中对支持的功能使用 compat（[@joostlek] - [#108102]）
+- 加速 ZHA 初始化并提升启动响应速度（[@puddly] - [#108103]）
+- 将 `aioridwell` 升级到 2024.01.0（[@bachya] - [#108126]）
+- 将 flipr-api 升级到 1.5.1（[@cnico] - [#108130]）
+- 在需要时以华氏度向 Shelly TRV 发送目标温度（[@jra3] - [#108188]）
+- 为 WIFI 窗帘使用缓存更新（[@starkillerOG] - [#108224]）
+- 将 reolink_aio 升级到 0.8.7（[@starkillerOG] - [#108248]）
+- 将 PyTado 升级到 0.17.4（[@erwindouna] - [#108255]）
+- 将 aiounifi 升级到 v69 以改进 WebSocket 日志（[@Kane610] - [#108265]）
+- 将 ZHA 依赖 zigpy 升级到 0.60.6（[@puddly] - [#108266]）
 
 [#106347]: https://github.com/home-assistant/core/pull/106347
 [#106970]: https://github.com/home-assistant/core/pull/106970
@@ -709,11 +628,11 @@ The following integrations are now available via the Home Assistant UI:
 [@starkillerOG]: https://github.com/starkillerOG
 [@thecode]: https://github.com/thecode
 
-## Release 2024.1.5 - January 20
+## Release 2024.1.5 - 1月20日
 
-- Bump async-upnp-client to 0.38.1 ([@StevenLooman] - [#108382])
-- Fix empty files included by !include_dir_named ([@emontnemery] - [#108489])
-- Pin pandas to 2.1.4 ([@frenck] - [#108509])
+- 将 async-upnp-client 升级到 0.38.1（[@StevenLooman] - [#108382]）
+- 修复 !include_dir_named 包含空文件的问题（[@emontnemery] - [#108489]）
+- 将 pandas 固定在 2.1.4（[@frenck] - [#108509]）
 
 [#108382]: https://github.com/home-assistant/core/pull/108382
 [#108489]: https://github.com/home-assistant/core/pull/108489
@@ -722,28 +641,28 @@ The following integrations are now available via the Home Assistant UI:
 [@emontnemery]: https://github.com/emontnemery
 [@frenck]: https://github.com/frenck
 
-## Release 2024.1.6 - January 30
+## Release 2024.1.6 - 1月30日
 
-- Pass default SSLContext instances to Octoprint custom HTTP sessions ([@vexofp] - [#105351])
-- Reduce overhead for google calendar state updates ([@allenporter] - [#108133])
-- Fix SleepIQ setting FootWarmer timer ([@jmwaldrip] - [#108433])
-- Fix zha illuminance measured value mapping ([@floriankisser] - [#108547])
-- Bump yolink-api to 0.3.6 fix aiomqtt breaking changes ([@matrixd2] - [#108555])
-- Update openerz-api to 0.3.0 ([@misialq] - [#108575])
-- Bump aiovodafone to 0.5.4 ([@chemelli74] - [#108592])
-- Bump airthings-ble to 0.6.0 ([@LaStrada] - [#108612])
-- Fix alexa fails reporting the state in specific cases ([@jbouwh] - [#108743])
-- Reduce log level of ZHA endpoint handler init ([@puddly] - [#108749])
-- Fix google_assistant climate modes might be None ([@jbouwh] - [#108793])
-- Fix unhandled exception on humidifier intent when available_modes is None ([@jbouwh] - [#108802])
-- Fix processing supported color modes for emulated_hue ([@jbouwh] - [#108803])
-- Reduce log level for creating ZHA cluster handler ([@TheJulianJES] - [#108809])
-- Fix stalls in config flow of APCUPSD ([@yuxincs] - [#108931])
-- Add strings to Sensirion BLE ([@joostlek] - [#109001])
-- Fix entity naming for heatpump heatings in ViCare ([@CFenner] - [#109013])
-- Bump aiohttp to 3.9.3 ([@bdraco] - [#109025])
-- Bump ZHA dependency zigpy to 0.60.7 ([@puddly] - [#109082])
-- Add missing abort message for Spotify ([@joostlek] - [#109102])
+- 将默认 SSLContext 实例传递给 Octoprint 自定义 HTTP 会话（[@vexofp] - [#105351]）
+- 降低 Google 日历状态更新的开销（[@allenporter] - [#108133]）
+- 修复 SleepIQ 设置 FootWarmer 定时器的问题（[@jmwaldrip] - [#108433]）
+- 修复 ZHA 照度测量值映射（[@floriankisser] - [#108547]）
+- 将 yolink-api 升级到 0.3.6，修复 aiomqtt 的破坏性变更（[@matrixd2] - [#108555]）
+- 将 openerz-api 更新到 0.3.0（[@misialq] - [#108575]）
+- 将 aiovodafone 升级到 0.5.4（[@chemelli74] - [#108592]）
+- 将 airthings-ble 升级到 0.6.0（[@LaStrada] - [#108612]）
+- 修复 Alexa 在特定情况下报告状态失败的问题（[@jbouwh] - [#108743]）
+- 降低 ZHA 端点处理程序初始化的日志级别（[@puddly] - [#108749]）
+- 修复 google_assistant 空调模式可能为 None 的问题（[@jbouwh] - [#108793]）
+- 修复当 available_modes 为 None 时加湿器意图出现未处理异常的问题（[@jbouwh] - [#108802]）
+- 修复 emulated_hue 支持的颜色模式处理（[@jbouwh] - [#108803]）
+- 降低创建 ZHA 集群处理程序的日志级别（[@TheJulianJES] - [#108809]）
+- 修复 APCUPSD 配置流程中的停滞问题（[@yuxincs] - [#108931]）
+- 为 Sensirion BLE 添加字符串（[@joostlek] - [#109001]）
+- 修复 ViCare 中热泵供暖实体的命名（[@CFenner] - [#109013]）
+- 将 aiohttp 升级到 3.9.3（[@bdraco] - [#109025]）
+- 将 ZHA 依赖 zigpy 升级到 0.60.7（[@puddly] - [#109082]）
+- 为 Spotify 添加缺失的中止消息（[@joostlek] - [#109102]）
 
 [#105351]: https://github.com/home-assistant/core/pull/105351
 [#106970]: https://github.com/home-assistant/core/pull/106970
@@ -788,33 +707,25 @@ The following integrations are now available via the Home Assistant UI:
 [@vexofp]: https://github.com/vexofp
 [@yuxincs]: https://github.com/yuxincs
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了缺陷或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以去的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他最新消息。
 
-## Backward-incompatible changes
-
+## 向后不兼容的变更
 {% details "Blink" %}
 
-The service calls of Blink have been adjusted. This affects
-`blink.trigger_camera`, `blink.save_video` and `blink.save_recent_clips`.
+Blink 的服务调用已进行调整。这会影响
+`blink.trigger_camera`、`blink.save_video` 和 `blink.save_recent_clips`。
 
-This change will require these service calls to be updated with a `target` for
-the camera and by removing `name` from `data` of the blink service calls.
+此变更要求更新这些服务调用：为摄像头添加 `target`，并从 Blink 服务调用的 `data` 中移除 `name`。
 
-For example, service call before 2023.11:
+例如，2023.11 之前的服务调用：
 
 ```yaml
 service: blink.save_video
@@ -823,7 +734,7 @@ data:
   filename: test.mp4
 ``` 
 
-Service call after 2023.11 and before 2024.1:
+2023.11 之后、2024.1 之前的服务调用：
 
 ```yaml
 service: blink.save_video
@@ -833,7 +744,7 @@ data:
   filename: test.mp4
 ``` 
 
-New service call:
+新的服务调用：
 ```yaml
 service: blink.save_video
 target:
@@ -845,9 +756,9 @@ data:
 
 ---
 
-The `blink.send_pin` service now uses an integration/configuration entry selector:
+`blink.send_pin` 服务现在使用集成/配置条目选择器：
 
-Example service call before 2023.11:
+2023.11 之前的服务调用示例：
 
 ```yaml
 service: blink.send_pin
@@ -855,7 +766,7 @@ data:
   pin: "1234"
 ```
 
-Service call after 2023.11 and before 2024.1:
+2023.11 之后、2024.1 之前的服务调用：
 
 ```yaml
 service: blink.send_pin
@@ -864,7 +775,7 @@ data:
   device_id: 87dc3b85c18ee84f8c322a95e8230eb2
 ```
 
- New service call:
+ 新的服务调用：
 
 ```yaml
 service: blink.send_pin
@@ -875,8 +786,8 @@ data:
 
 ---
 
-The `blink.blink_update` service is deprecated and will be removed in 2024.7.0.
-Use the `homeassistant.update_entity` service instead.
+`blink.blink_update` 服务已被弃用，并将在 2024.7.0 中移除。
+请改用 `homeassistant.update_entity` 服务。
 
 ([@mkmer] - [#105413]) ([documentation](/integrations/blink))
 
@@ -887,9 +798,7 @@ Use the `homeassistant.update_entity` service instead.
 
 {% details "Home Assistant shutdown event" %}
 
-The event key in the (undocumented) trigger data for the `homeassistant` trigger
-platform is now the string `shutdown` for a `homeassistant` trigger configured
-to fire on shutdown instead of an `Event` object.
+`homeassistant` 触发器平台的（未记录在文档中的）触发器数据中的 event 键，对于配置为在关机时触发的 `homeassistant` 触发器，现在为字符串 `shutdown`，而不是 `Event` 对象。
 
 ([@tetele] - [#91165]) ([documentation](/integrations/homeassistant))
 
@@ -900,8 +809,8 @@ to fire on shutdown instead of an `Event` object.
 
 {% details "Modbus" %}
 
-Setting `swap: none` has been removed from the Modbus configuration.
-It is identical to omitting it: `swap:`.
+`swap: none` 设置已从 Modbus 配置中移除。
+省略它与将其设置为 `swap:` 的效果相同。
 
 ([@janiversen] - [#104713]) ([documentation](/integrations/modbus))
 
@@ -912,11 +821,9 @@ It is identical to omitting it: `swap:`.
 
 {% details "PrusaLink" %}
 
-- The printer state now contains several new statuses, most importantly
-  "attention", which always needs your intervention.
-- Firmware 4.7.0 is now the minimum version for Prusa XL and MK4.
-- Firmware 5.1.0 is now the minimum version for Prusa Mini since 4.7.x and 5.0.x
-  aren't available for the Mini.
+- 打印机状态现在包含多个新状态，其中最重要的是 "attention"，它始终需要您进行干预。
+- Prusa XL 和 MK4 现在的最低固件版本为 4.7.0。
+- Prusa Mini 现在的最低固件版本为 5.1.0，因为 4.7.x 和 5.0.x 不适用于 Mini。
 
 ([@Skaronator] - [#103396]) ([documentation](/integrations/prusalink))
 
@@ -927,15 +834,14 @@ It is identical to omitting it: `swap:`.
 
 {% details "Reolink" %}
 
-The Reolink `Infrared lights in night mode` entity has been migrated from
-the `light` to the `switch` domain.
+Reolink 的 `Infrared lights in night mode` 实体已从
+`light` 域迁移至 `switch` 域。
 
-This means the entity ID also changed, and automations and dashboards may need
-to be adjusted to use the new entity ID. 
+这意味着实体 ID 也发生了变化，自动化和仪表盘可能需要调整以使用新的实体 ID。
 
-If you want to go back to the light domain, use the
-[switch_as_x "Show as" option](/integrations/switch_as_x/#change-device-type-of-a-switch-from-the-existing-entity)
-on the new `Infrared lights in night mode` switch entity and select light.
+如果您想改回 light 域，请在新 `Infrared lights in night mode` 开关实体上使用
+[switch_as_x 的"显示为"选项](/integrations/switch_as_x/#change-device-type-of-a-switch-from-the-existing-entity)
+并选择 light。
 
 ([@starkillerOG] - [#105916]) ([documentation](/integrations/reolink))
 
@@ -946,10 +852,10 @@ on the new `Infrared lights in night mode` switch entity and select light.
 
 {% details "Shelly" %}
 
-The minimum supported firmware version for generation 1 devices is 1.11.0 (2021-07-15).
-The minimum supported firmware version for generation 2 devices is 1.0.0 (2023-08-03).
+第一代设备支持的最低固件版本为 1.11.0（2021-07-15）。
+第二代设备支持的最低固件版本为 1.0.0（2023-08-03）。
 
-You must update your devices to the firmware versions listed or newer.
+您必须将设备更新到所列固件版本或更高版本。
 
 ([@bieniu] - [#105384]) ([documentation](/integrations/shelly))
 
@@ -958,18 +864,17 @@ You must update your devices to the firmware versions listed or newer.
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，并想了解适用于您的集成的破坏性变更和新功能：请务必关注我们的
+[开发者博客][devblog]。以下是本次发布中最值得关注的变更：
 
-- [Changes to EntityDescription data classes](https://developers.home-assistant.io/blog/2023/12/11/entity-description-changes/)
-- [Config entry now supports minor versions](https://developers.home-assistant.io/blog/2023/12/18/config-entry-minor-version/)
-- [Deprecated constants create a log entry](https://developers.home-assistant.io/blog/2023/12/19/constant-deprecation/)
-- [Deprecating all magic numbers for supported features](https://developers.home-assistant.io/blog/2023/12/28/support-feature-magic-numbers-deprecation/)
+- [EntityDescription 数据类的变更](https://developers.home-assistant.io/blog/2023/12/11/entity-description-changes/)
+- [配置条目现在支持次版本](https://developers.home-assistant.io/blog/2023/12/18/config-entry-minor-version/)
+- [已弃用的常量会创建日志条目](https://developers.home-assistant.io/blog/2023/12/19/constant-deprecation/)
+- [弃用所有用于受支持功能的魔法数字](https://developers.home-assistant.io/blog/2023/12/28/support-feature-magic-numbers-deprecation/)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2024.1](/changelogs/core-2024.1)
+当然，本次发布还包含更多内容。您可以在此处找到
+所有变更的列表：[Home Assistant Core 2024.1 完整更新日志](/changelogs/core-2024.1)

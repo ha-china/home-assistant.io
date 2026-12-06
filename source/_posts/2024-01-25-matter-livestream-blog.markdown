@@ -9,130 +9,129 @@ comments: true
 categories: Matter
 og_image: /images/blog/2024-01-matter/matter.png
 ---
-During our State of Matter live stream two weeks ago, we explained what Matter is, how it relates to Thread, and how you can compare it with existing protocols you may already know, like Zigbee or Z-Wave. 
+在两周前的 State of Matter 直播中，我们解释了什么是 Matter、它与 Thread 的关系，以及如何将它与您可能已经熟悉的现有协议（如 Zigbee 或 Z-Wave）进行比较。
 
-In this blog post, we’ve extracted the highlights of the stream for you. We also link to our updated [Matter](/integrations/matter/) and [Thread](/integrations/thread/) documentation where relevant.
+在这篇博文中，我们为您提炼了直播的精华内容。我们还在相关部分链接到了我们更新的 [Matter](/integrations/matter/) 和 [Thread](/integrations/thread/) 文档。
 
-You can watch the entire live stream here:
+您可以在这里观看完整的直播：
 
 <lite-youtube videoid="rEugjMk-4II" videotitle="State of Matter"></lite-youtube>
 
-We’ll also highlight each segment of the live stream in this blog under each corresponding heading, so you can start watching the specific parts that interest you!
+我们还会在这篇博文中，在对应的标题下突出展示直播的各个片段，这样您就可以直接观看您感兴趣的部分！
 
 <!--more-->
 
-## Why we believe in Matter
+## 为什么我们相信 Matter
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="213" videotitle="State of Matter"></lite-youtube>
 
-We believe in Matter: it’s open source, and most importantly, it’s fully local by default. Matter will allow us to control devices ranging from lights, to robot vacuums, to TVs, and to many other IP-connected devices, all through a standardized protocol. It is a huge step forward towards having more sustainable and worry-free smart home products. For this reason, Nabu Casa uses the revenue we get from the subscribers to Home Assistant Link (formerly known as Home Assistant Cloud) (thank you all!) to employ developers who are dedicated to implementing Matter. And we have even joined the Connectivity Standards Alliance (CSA) - the organization behind the Matter standard - as a participant to have a front-row seat and to defend the [Open Home values](/blog/2021/12/23/the-open-home/) during the development of the standard.
+我们相信 Matter：它是开源的，最重要的是，它默认完全本地化。Matter 将使我们能够通过一个标准化的协议控制各种设备，从灯具、扫地机器人到电视，以及许多其他 IP 连接设备。这是朝着更可持续、更省心的智能家居产品迈出的一大步。因此，Nabu Casa 使用从 Home Assistant Link（前身为 Home Assistant Cloud）订阅者那里获得的收入（谢谢大家！）来雇佣致力于实现 Matter 的开发者。我们甚至以参与成员的身份加入了连接标准联盟（CSA）——Matter 标准背后的组织——以便在标准制定过程中占据前排位置，并捍卫[开放之家价值观](/blog/2021/12/23/the-open-home/)。
 
-Matter launched only one year ago, compared to twenty years for a standard like Zigbee, so it’s important to account for that in your expectations. If you’ve already invested heavily in an existing local standard, like Zigbee or Z-Wave, Matter is probably not your best choice at this point. We think there is no reason to throw these current smart home devices out, especially when they still work fine - after all, sustainability is one of our [Open Home values](/blog/2021/12/23/the-open-home/). But if you are new to the smart home scene and looking for devices with local, cloud-free standards that will still work even many years from now, keep an eye on Matter. The standard is rapidly evolving, with major updates twice a year where new device types and enhancements to existing ones are released.
+Matter 一年前才刚刚推出，而像 Zigbee 这样的标准已有二十年的历史，因此在设定期望时考虑到这一点很重要。如果您已经在现有的本地标准（如 Zigbee 或 Z-Wave）上投入了大量资金，那么在现阶段，Matter 可能不是您的最佳选择。我们认为没有理由把这些现有的智能家居设备扔掉，尤其是当它们仍然运行良好时——毕竟，可持续性是我们的[开放之家价值观](/blog/2021/12/23/the-open-home/)之一。但如果您是智能家居领域的新手，正在寻找采用本地、无云标准、即使多年后仍能正常工作的设备，那么请关注 Matter。该标准正在快速发展，每年有两次重大更新，发布新的设备类型以及对现有设备的增强功能。
 
-After this first year, the current selection of Matter devices is still a bit limited, but a lot of companies have been using this time to develop them, and we expect more to be released soon. More and more companies are [joining the CSA](https://csa-iot.org/members/) and taking up the standard every month. We think Matter is here to stay and is going to be widely adopted.
+在这第一年之后，目前 Matter 设备的选择仍然有些有限，但许多公司一直在利用这段时间进行开发，我们预计很快会有更多设备发布。每个月都有越来越多的公司[加入 CSA](https://csa-iot.org/members/) 并采用该标准。我们认为 Matter 将会长期存在，并将被广泛采用。
 
-## Demystifying Matter
+## 揭开 Matter 的神秘面纱
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="525" videotitle="State of Matter"></lite-youtube>
 
-To really understand what we’re talking about when it comes to Matter, we recommend you read our [updated Matter documentation](/integrations/matter/) or watch this chapter from our live stream.
+要真正理解我们所说的 Matter 是什么，我们建议您阅读我们[更新的 Matter 文档](/integrations/matter/)，或观看直播中的这一章节。
 
 <p><img src='/images/blog/2024-01-matter/matter-diagram.png' class='no-shadow' /></p>
 
-In this segment, our product manager JLo explains Matter in an easy-to-understand, visual manner, using the diagram you see above. You’ll no longer have to wonder about Thread, Border routers, Bridges, or other Matter terminology after you’ve watched this video.
+在这一片段中，我们的产品经理 JLo 使用您在上面看到的图表，以通俗易懂、直观的方式解释了 Matter。看完这个视频后，您就不用再为 Thread、边界路由器、桥接器或其他 Matter 术语而困惑了。
 
-## The current state of Matter in Home Assistant
+## Home Assistant 中 Matter 的现状
 
-For the past year, we have been working on getting the foundation ready to support Matter devices in Home Assistant. Our implementation is based on the official Matter SDK, and we plan for it to become officially certified by the CSA to show that it will work problem-free with all products that carry the Matter logo. But we are not there yet; that is why we still label Matter as Beta in the integrations list. This will not change until our implementation has been certified.
+在过去的一年里，我们一直在为在 Home Assistant 中支持 Matter 设备打好基础。我们的实现基于官方的 Matter SDK，我们计划让它获得 CSA 的官方认证，以证明它可以与所有带有 Matter 标志的产品无缝配合使用。但我们还没有做到这一点；这就是为什么我们仍然在集成列表中将 Matter 标记为 Beta。在我们的实现获得认证之前，这一点不会改变。
 
-We are still ironing out bugs, writing documentation, adding missing features, and doing a lot of troubleshooting. We are not alone on this, as many manufacturers needed this first year to get comfortable with the new standard as well, resulting in some unstable early devices coming to the market. We’ve also had to tweak our Home Assistant Operating System to work well with Matter, Thread, and its IPv6 requirement.
+我们仍在修复 bug、编写文档、添加缺失的功能，并进行大量的故障排查。在这条路上我们并不孤单，因为许多制造商也需要这第一年来熟悉新标准，导致一些不稳定的早期设备进入市场。我们还不得不调整 Home Assistant Operating System，使其能够与 Matter、Thread 及其 IPv6 要求良好配合。
 
-It has been a bumpy - sometimes even frustrating - ride, but everything is slowly getting into good shape. Vendors have ironed out bugs in their Matter device firmware, all kinds of new devices are popping up in stores, and the Matter 1.1 and 1.2 updates brought tons of stability fixes to the standard. 
+这是一段坎坷的——有时甚至令人沮丧的——旅程，但一切都在慢慢步入正轨。厂商已经修复了其 Matter 设备固件中的 bug，各种新设备正在商店中涌现，Matter 1.1 和 1.2 更新为该标准带来了大量的稳定性修复。
 
-From our perspective, it’s amazing that Matter is already in this state after being started only a couple of years ago. You can clearly see the enormous power of so many companies, from small to big, believing in Matter and working together to improve it.
+从我们的角度来看，Matter 在启动仅仅几年后就已经达到这样的状态，实在令人惊叹。您可以清楚地看到，从小到大众多公司相信 Matter 并共同努力改进它所展现出的巨大力量。
 
-### Get started with Matter in Home Assistant
+### 在 Home Assistant 中开始使用 Matter
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="2652" videotitle="State of Matter"></lite-youtube>
 
-If you want to get started with Matter in Home Assistant, it is really important that you read the [documentation](/integrations/matter/) or watch this chapter of our live stream, which covers it all.
+如果您想在 Home Assistant 中开始使用 Matter，阅读[文档](/integrations/matter/)或观看直播中涵盖所有内容的这一章节是非常重要的。
 
-Matter has a few gotcha’s you should know about, and because we are still in the Beta stage, not everything is as polished as we want it to be.
+Matter 有一些您应该了解的注意事项，而且由于我们仍处于 Beta 阶段，并非一切都像我们期望的那样完善。
 
-If you follow the requirements/recommendations in the documentation, you will see that there are four scenarios that are stable and work well in Home Assistant today:
+如果您遵循文档中的要求/建议，您会看到目前有四种场景在 Home Assistant 中是稳定且运行良好的：
 
-- Using WiFi-based Matter devices, like TP-Link (Matter) power plugs.
-- Using Matter bridges, like the Aqara M2 or SwitchBot Hub 2.
-- Using Thread-based Matter devices; if you have an Apple iPhone and one or more Apple devices that can be utilized by Home Assistant as a Thread Border router: HomePod gen2, HomePod Mini, Apple TV 4K (with ethernet).
-- Using Thread-based Matter devices; if you have an Android phone and one or more Google devices that can be utilized by Home Assistant as a Thread Border router:
-Google Nest Hub v2, Google Nest Hub Max, Google Nest WiFi Pro
+- 使用基于 WiFi 的 Matter 设备，如 TP-Link（Matter）智能插头。
+- 使用 Matter 桥接器，如 Aqara M2 或 SwitchBot Hub 2。
+- 使用基于 Thread 的 Matter 设备；如果您有一部 Apple iPhone 和一台或多台可被 Home Assistant 用作 Thread 边界路由器的 Apple 设备：HomePod gen2、HomePod Mini、Apple TV 4K（带以太网）。
+- 使用基于 Thread 的 Matter 设备；如果您有一部 Android 手机和一台或多台可被 Home Assistant 用作 Thread 边界路由器的 Google 设备：
+Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro
 
-It’s *very* important to note here that for Thread-based devices, the current recommended setup utilizes border routers from Apple or Google that match the type of phone you have. Please don’t worry - this doesn’t mean you have to add your devices to their ecosystems. Home Assistant will just use them to get access to the Thread radio network. The communication between the Home Assistant Matter controller and your Matter devices is completely encrypted and secure.
+这里*非常*重要的是要注意，对于基于 Thread 的设备，目前推荐的设置使用与您手机类型相匹配的 Apple 或 Google 边界路由器。请不要担心——这并不意味着您必须将设备添加到它们的生态系统中。Home Assistant 只是使用它们来访问 Thread 无线电网络。Home Assistant Matter 控制器与您的 Matter 设备之间的通信是完全加密且安全的。
 
-Using Home Assistant itself as a Thread border router (for example, by using the Thread radio in the Home Assistant Yellow or Home Assistant SkyConnect) is still under development at this point and is only recommended for the more technically experienced users. Currently, due to a bug, it can only be set up if you use an Android phone. Setting the Home Assistant SkyConnect or Home Assistant Yellow up as a Thread border router is not yet possible for users in the iOS/Apple ecosystem. We recommend that iOS users place, for example, a HomePod Mini or other Apple border router near their Thread devices to get the required Thread coverage. Alternatively, you can stay with WiFi-based Matter devices.
+使用 Home Assistant 本身作为 Thread 边界路由器（例如，使用 Home Assistant Yellow 或 Home Assistant SkyConnect 中的 Thread 无线电）目前仍在开发中，仅推荐给技术经验较丰富的用户。目前，由于一个 bug，它只能在您使用 Android 手机时进行设置。对于 iOS/Apple 生态系统的用户，尚无法将 Home Assistant SkyConnect 或 Home Assistant Yellow 设置为 Thread 边界路由器。我们建议 iOS 用户在他们的 Thread 设备附近放置例如 HomePod Mini 或其他 Apple 边界路由器，以获得所需的 Thread 覆盖范围。或者，您可以继续使用基于 WiFi 的 Matter 设备。
 
-### Important
+### 重要提示
 
-You do *not* need any additional hardware or radios to work with Matter devices. Any device that is running Home Assistant Operating System, be it a Home Assistant Green, a Raspberry Pi, or any other installation, is already a fully functional Matter Controller. You can connect to WiFi-based Matter devices straight out of the box. Only if you plan to use Thread-based Matter devices do you need additional hardware in the form of a Thread border router.
+您*不*需要任何额外的硬件或无线电来使用 Matter 设备。任何运行 Home Assistant Operating System 的设备，无论是 Home Assistant Green、Raspberry Pi 还是任何其他安装方式，都已经是功能齐全的 Matter 控制器。您可以开箱即用地连接基于 WiFi 的 Matter 设备。只有当您计划使用基于 Thread 的 Matter 设备时，才需要以 Thread 边界路由器形式提供的额外硬件。
 
-### Our tips for a frustration-free Matter experience:
+### 我们的无忧 Matter 体验建议：
 
-- Read the [documentation](/integrations/matter/) for Matter.
-- The easiest devices to get started with are WiFi-based Matter devices and Matter bridges. Do note that many brands with Matter bridges also have excellent native integrations in Home Assistant, and these integrations may offer features not yet available in the Matter standard.
-- You need to run the Home Assistant Operating System. Other installation types are not supported.
-- You need a standard (flat) network. Enterprise-like network setups with VLANs, mDNS responders, etc., break the expectations that Matter has about the network and are not supported. Keep it simple, and it will just work.
-- Enable IPv6 on your home router and Home Assistant Operating System. You don’t need to get IPv6 from your internet provider, as the Matter devices operate locally. But you do need to make sure it’s enabled on your home network.
-- If you are planning on using Thread-based Matter devices, you will need one or more [Thread border routers](/integrations/thread/) in your home. Home Assistant can work with third-party Thread border routers from Google or Apple as well, without having to add your devices to their ecosystem.
-- Always check the device packaging to make sure it has a Matter badge. Thread is also used for other standards, so a device with a Thread badge on the packaging does not have to be a Matter device.
-- Note that Matter is still in an early stage, so not every advanced feature you are used to may currently be implemented in this standard.
+- 阅读 Matter 的[文档](/integrations/matter/)。
+- 最容易上手的设备是基于 WiFi 的 Matter 设备和 Matter 桥接器。请注意，许多拥有 Matter 桥接器的品牌在 Home Assistant 中也有出色的原生集成，这些集成可能提供 Matter 标准中尚未提供的功能。
+- 您需要运行 Home Assistant Operating System。不支持其他安装类型。
+- 您需要一个标准（扁平）网络。带有 VLAN、mDNS 响应器等的企业级网络设置会打破 Matter 对网络的预期，不受支持。保持简单，它就能正常工作。
+- 在您的家用路由器和 Home Assistant Operating System 上启用 IPv6。您不需要从互联网服务提供商那里获得 IPv6，因为 Matter 设备是在本地运行的。但您确实需要确保它在您的家庭网络上已启用。
+- 如果您计划使用基于 Thread 的 Matter 设备，您需要在家中拥有一台或多台 [Thread 边界路由器](/integrations/thread/)。Home Assistant 也可以与来自 Google 或 Apple 的第三方 Thread 边界路由器配合使用，而无需将您的设备添加到它们的生态系统中。
+- 始终检查设备包装，确保它带有 Matter 标志。Thread 也用于其他标准，因此包装上带有 Thread 标志的设备不一定是 Matter 设备。
+- 请注意，Matter 仍处于早期阶段，因此并非您习惯的每个高级功能目前都已在该标准中实现。
 
-- Use the latest version of both Home Assistant and the Home Assistant Companion apps, as we are improving Matter support and fixing bugs continuously. Using the latest version can make the difference in being able to add a device to Home Assistant or not.
+- 使用最新版本的 Home Assistant 和 Home Assistant Companion 应用，因为我们正在持续改进 Matter 支持并修复 bug。使用最新版本可能会决定您能否将设备添加到 Home Assistant。
 
-### Support
+### 支持
 
-If you run into problems, please join our [Discord server](/join-chat/), where we have a dedicated Matter channel. Both our developers and many very experienced members of our community are active there to help you out with your Matter setup. Please only open an issue on our GitHub issue tracker if you encounter an actual bug.
+如果您遇到问题，请加入我们的 [Discord 服务器](/join-chat/)，我们在那里有一个专门的 Matter 频道。我们的开发人员和许多经验非常丰富的社区成员都在那里活跃，帮助您解决 Matter 设置问题。只有在遇到真正的 bug 时，才请在我们的 GitHub issue 跟踪器上打开一个 issue。
 
-## The Future of Matter in Home Assistant
+## Home Assistant 中 Matter 的未来
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="4450" videotitle="State of Matter"></lite-youtube>
 
-In the near future, we are focusing on improving the user experience to onboard and manage Matter devices. Especially adding new Matter devices to Home Assistant should be as stress-free as possible.
+在不久的将来，我们将专注于改善引导和管理 Matter 设备的用户体验。尤其是向 Home Assistant 添加新的 Matter 设备应该尽可能轻松无压力。
 
 <p><img src='/images/blog/2024-01-matter/matter-roadmap.png' class='no-shadow' /></p>
 
-This is what we are focusing on now:
-- Functionality to 'share' a device from Home Assistant to another Matter controller.
-- Showing basic device information and diagnostics about a device in the Home Assistant interface, as well as adding some troubleshooting options such as forcing a full interview.
+这是我们目前关注的重点：
+- 将设备从 Home Assistant "共享"到另一个 Matter 控制器的功能。
+- 在 Home Assistant 界面中显示设备的基本信息和诊断信息，并添加一些故障排查选项，例如强制进行完整的 interview。
 
-This is what we will be focusing on next:
-- A simpler flow to add Matter devices (a process called commissioning), where we guide our users step-by-step all the way from unboxing a device to being able to control it in Home Assistant. For now, we are focusing on the stable scenarios we mentioned previously. This means that we are improving the commissioning flow in our companion apps, relying on the Matter functionality built into your phone, and using (if necessary) Thread networks managed by the vendor of your phone (Google or Apple).
-- A better handling of sharing of devices between controllers (a functionality called multi-admin). Adding a brand new Matter device (commissioning) and sharing a device that is already controlled by a Matter controller (multi-admin) are not part of the same flow. This difference is dictated by the Matter standard and its security features; a current controller (admin) has to allow a device to join another controller. This is often misunderstood today, and we are trying to create a better flow that guides our users toward the right path for their devices.
-- We want to implement some missing features in the current platforms, such as light transitions and scenes.
+这是我们接下来将关注的重点：
+- 一个更简单的添加 Matter 设备的流程（该过程称为 commissioning），我们将一步步引导用户，从设备开箱到能够在 Home Assistant 中控制它。目前，我们专注于前面提到的稳定场景。这意味着我们正在改进 companion 应用中的 commissioning 流程，依靠您手机中内置的 Matter 功能，并（如有必要）使用由您手机厂商（Google 或 Apple）管理的 Thread 网络。
+- 更好地处理控制器之间的设备共享（该功能称为 multi-admin）。添加全新的 Matter 设备（commissioning）与共享已被 Matter 控制器控制的设备（multi-admin）不属于同一个流程。这一差异由 Matter 标准及其安全特性决定；当前控制器（管理员）必须允许设备加入另一个控制器。如今这一点经常被误解，我们正在努力创建一个更好的流程，引导用户为其设备选择正确的路径。
+- 我们希望在当前平台中实现一些缺失的功能，例如灯光过渡和场景。
 
-This is what we want to achieve in the long run:
-- The ability to use the Home Assistant SkyConnect or Home Assistant Yellow as a Thread border router to connect to Thread-based Matter devices instead of using Apple or Google Border routers.
+这是我们长期想要实现的目标：
+- 能够使用 Home Assistant SkyConnect 或 Home Assistant Yellow 作为 Thread 边界路由器来连接基于 Thread 的 Matter 设备，而无需使用 Apple 或 Google 边界路由器。
 
-On top of this, we will continuously focus on extending the support for new devices as new device types are added to the specification or existing ones are extended. In some cases, manufacturers even contribute to Home Assistant themselves to ensure a new device type is supported. 
+除此之外，随着新设备类型被添加到规范中或现有设备类型得到扩展，我们将持续专注于扩展对新设备的支持。在某些情况下，制造商甚至会亲自为 Home Assistant 做贡献，以确保支持新的设备类型。
 
-We are also continuously keeping the quality of our Matter integration up to the standard of Home Assistant and fixing the most impactful issues our users are facing. For example, right now, we are making sure Matter devices that lose power are handled better in Home Assistant.
+我们还在持续保持 Matter 集成的质量达到 Home Assistant 的标准，并修复用户面临的影响最大的问题。例如，现在我们正在确保断电的 Matter 设备在 Home Assistant 中得到更好的处理。
 
-## Using Home Assistant Yellow or Home Assistant SkyConnect
+## 使用 Home Assistant Yellow 或 Home Assistant SkyConnect
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="5209" videotitle="State of Matter"></lite-youtube>
 
-As we mentioned while talking about the recommended scenarios earlier, using the Home Assistant Yellow or Home Assistant SkyConnect for Thread is still in development and only recommended for technically experienced users.
+正如我们在前面谈论推荐场景时提到的，将 Home Assistant Yellow 或 Home Assistant SkyConnect 用于 Thread 仍在开发中，仅推荐给技术经验丰富的用户。
 
-That’s why our current recommendation for Home Assistant Yellow and Home Assistant SkyConnect is to use the Zigbee firmware to power your Zigbee network. This is a stable solution that has worked reliably since the introduction of these products and offers a great experience.
+这就是为什么我们目前对 Home Assistant Yellow 和 Home Assistant SkyConnect 的建议是使用 Zigbee 固件来驱动您的 Zigbee 网络。这是一个稳定的解决方案，自这些产品推出以来一直可靠运行，并提供出色的体验。
 
-As we continue to work on Matter in Home Assistant, we’re now focused on ensuring that the Thread experience will catch up and become a first-class citizen, making it easy to connect to your Thread-based devices in Home Assistant without a third-party Thread border router. The Thread firmware is already fully functional under the hood, but we still have some work to do to make the experience of using Thread-based devices in Home Assistant feel good. As we mentioned in our chapter on the future of Matter in Home Assistant, we expect great strides in this area within the following months. Once the experience has improved, we will recommend using this Thread firmware to power your Thread network as an alternative to using third-party Thread border routers from Apple or Google.
+随着我们继续在 Home Assistant 中开发 Matter，我们现在专注于确保 Thread 体验能够迎头赶上并成为一等公民，使您无需第三方 Thread 边界路由器即可轻松在 Home Assistant 中连接基于 Thread 的设备。Thread 固件在底层已经完全可用，但我们仍有一些工作要做，以使在 Home Assistant 中使用基于 Thread 的设备的体验感觉良好。正如我们在关于 Home Assistant 中 Matter 未来的章节中提到的，我们预计在未来几个月内在这方面取得重大进展。一旦体验得到改善，我们将推荐使用此 Thread 固件来驱动您的 Thread 网络，作为使用来自 Apple 或 Google 的第三方 Thread 边界路由器的替代方案。
 
-There is a third, experimental, firmware option that supports multiprotocol, which allows the Silicon Labs chip in these products to connect to both Zigbee and Thread networks with one radio. We announced our intent to release a firmware supporting multiprotocol when we launched Home Assistant Yellow and Home Assistant SkyConnect, and this firmware has been available since December 2022. It integrates the Silicon Labs SDK, which adds this support for multiprotocol. During the further development and testing of the multiprotocol firmware, we have concluded that while Silicon Labs’ multiprotocol works, it comes with technical limitations. These limitations mean users will not have the best experience compared to using dedicated Zigbee and Thread radios. That is why we do not recommend using this firmware, and it will remain an experimental feature of Home Assistant Yellow and Home Assistant SkyConnect. If you currently have the multiprotocol firmware installed but don’t actively use it to connect to Thread devices, we recommend that you [disable multiprotocol](https://skyconnect.home-assistant.io/procedures/disable-multiprotocol/).
+还有第三种实验性的固件选项，支持多协议，它允许这些产品中的 Silicon Labs 芯片用一个无线电同时连接 Zigbee 和 Thread 网络。我们在发布 Home Assistant Yellow 和 Home Assistant SkyConnect 时宣布了发布支持多协议固件的意向，该固件自 2022 年 12 月起已可用。它集成了 Silicon Labs SDK，该 SDK 增加了对多协议的支持。在多协议固件的进一步开发和测试过程中，我们得出结论：虽然 Silicon Labs 的多协议可以工作，但它存在技术限制。这些限制意味着与使用专用的 Zigbee 和 Thread 无线电相比，用户将无法获得最佳体验。这就是为什么我们不推荐使用此固件，它将保持为 Home Assistant Yellow 和 Home Assistant SkyConnect 的实验性功能。如果您目前安装了多协议固件但没有主动使用它连接 Thread 设备，我们建议您[禁用多协议](https://skyconnect.home-assistant.io/procedures/disable-multiprotocol/)。
 
-Nothing changes for current users of the multiprotocol firmware who are happy with their experience. The experimental multiprotocol firmware will remain available, but we will not recommend it to new users. Instead, we will focus on making sure the dedicated Zigbee and Thread firmwares deliver the best experience to users.
+对于对体验满意的多协议固件现有用户来说，没有任何变化。实验性的多协议固件将保持可用，但我们不会向新用户推荐它。相反，我们将专注于确保专用的 Zigbee 和 Thread 固件为用户提供最佳体验。
 
-## Thank you
+## 感谢
 
-After our first year of implementing Matter, we’re very happy that the technical foundation is in good shape. We can now take the next steps to ensure the entire Matter experience is as good as it can possibly be! Thank you to all of the users who have been on this journey with us, have provided us with valuable feedback and bug reports, and have shared their experiences so we know how we can make Matter in Home Assistant even better. And thank you to all of the viewers of the live stream and everyone who sent in questions beforehand and during the stream; your input helps us make these streams the best they can be. And if you made it all the way down here - thank you for reading!
+在实现 Matter 的第一年之后，我们非常高兴技术基础已经处于良好状态。我们现在可以迈出下一步，确保整个 Matter 体验尽可能完美！感谢所有与我们一同走过这段旅程的用户，感谢他们提供了宝贵的反馈和 bug 报告，并分享了他们的经验，让我们知道如何让 Home Assistant 中的 Matter 变得更好。也感谢所有观看直播的观众，以及所有在直播前和直播期间提问的人；你们的意见帮助我们把这些直播做到最好。如果您一路读到了这里——感谢您的阅读！
 
-If you have any more questions or experience problems with Matter in Home Assistant, please join our [Discord server](/join-chat/)! We have a dedicated Matter channel there, and our developers and many experienced members of our community can help you out.
- 
+如果您还有更多问题，或者在 Home Assistant 中使用 Matter 时遇到问题，请加入我们的 [Discord 服务器](/join-chat/)！我们在那里有一个专门的 Matter 频道，我们的开发人员和许多经验丰富的社区成员可以为您提供帮助。

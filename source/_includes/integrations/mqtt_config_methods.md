@@ -1,14 +1,14 @@
-An MQTT {{ include.item }} can be set up in the following ways:
+MQTT {{ include.item }} 可以通过以下方式设置：
 {% if include.subentry %}
-- By [adding an MQTT device as a subentry](/integrations/mqtt/#configuration-via-subentries) in the UI.
+- 通过在 UI 中[将 MQTT 设备添加为子条目](/integrations/mqtt/#configuration-via-subentries)。
 {%- endif %}
-- Through [device discovery](/integrations/mqtt/#device-discovery-payload), as a component with `"platform": "{{ include.platform }}"` (`p`) in the discovery payload of the device.
-- Through [single component discovery](/integrations/mqtt/#single-component-discovery-payload), on the discovery topic `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config`.
+- 通过[设备发现](/integrations/mqtt/#device-discovery-payload)，作为在设备的发现有效载荷中包含 `"platform": "{{ include.platform }}"`(`p`)的组件。
+- 通过[单个组件发现](/integrations/mqtt/#single-component-discovery-payload)，在发现主题 `<discovery_prefix>/{{ include.platform }}/[<node_id>/]<object_id>/config` 上。
 {%- unless include.yaml == false %}
-- [Manually in YAML](/integrations/mqtt/#manual-configured-mqtt-items), by adding the configuration to your {% term "`configuration.yaml`" %} file, as shown in the example below.
+- [在 YAML 中手动配置](/integrations/mqtt/#manual-configured-mqtt-items)，将配置添加到您的 {% term "`configuration.yaml`" %} 文件中，如下例所示。
 {%- endunless %}
 
-The configuration variables below apply to discovery{% unless include.yaml == false %} and YAML{% endunless %}. How the device information is set depends on the configuration method. See [MQTT device configuration](/integrations/mqtt/#mqtt-device-configuration).
+以下配置变量适用于发现{% unless include.yaml == false %}和 YAML{% endunless %}。设备信息的设置方式取决于配置方法。请参阅 [MQTT 设备配置](/integrations/mqtt/#mqtt-device-configuration)。
 {%- unless include.yaml == false %}
 
 {% include integrations/restart_ha_after_config_inclusion.md %}

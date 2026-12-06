@@ -8,117 +8,116 @@ author: Paulus Schoutsen
 comments: true
 categories: Technology
 ---
+Home Assistant 在 Matter 和 Thread 方面有很多进展。要跟上所有这些变化并不容易，因此我们想借此机会写一篇更新，介绍当前的状态以及我们接下来的计划。
 
-A lot is happening in Home Assistant around Matter and Thread. It can be hard to keep track of it all, so we wanted to take a moment to write an update on the current state, and what we’re planning next.
+摘要：
 
-Summary:
-
-- Matter works, including Thread devices via Thread border routers from Apple and Google.
-- The Thread border router in Home Assistant is operational but not integrated until the next release, Home Assistant 2023.3.
-- We’ve expanded the documentation for Matter and Thread to cover most asked questions and include videos on how to add Matter devices to Home Assistant.
-- Users using a [Home Assistant Yellow][yellow] hub can enable an experimental Thread border router.
-- Users on other systems can get a Thread Border Router using a [Home Assistant SkyConnect][skyconnect].
-- Announcing [SL Web Tools][sl-web-tools]. It allows users to use their browser to update Zigbee/Thread sticks based on SiLabs chips, like the Home Assistant SkyConnect.
-- We’re open sourcing our [automated build scripts][sl-builder] to create reproducible firmware builds for Zigbee/Thread sticks based on SiLabs chips.
+- Matter 已经可以工作，包括通过 Apple 和 Google 的 Thread 边界路由器连接的 Thread 设备。
+- Home Assistant 中的 Thread 边界路由器已经可以运行，但要到下一个版本 Home Assistant 2023.3 才会集成。
+- 我们扩展了 Matter 和 Thread 的文档，涵盖了最常见的问题，并加入了如何将 Matter 设备添加到 Home Assistant 的视频。
+- 使用 [Home Assistant Yellow][yellow] 集线器的用户可以启用实验性的 Thread 边界路由器。
+- 使用其他系统的用户可以通过 [Home Assistant SkyConnect][skyconnect] 获得 Thread 边界路由器。
+- 宣布推出 [SL Web Tools][sl-web-tools]。它允许用户使用浏览器更新基于 SiLabs 芯片的 Zigbee/Thread 适配器，例如 Home Assistant SkyConnect。
+- 我们正在开源我们的[自动化构建脚本][sl-builder]，用于为基于 SiLabs 芯片的 Zigbee/Thread 适配器创建可复现的固件构建。
 
 <lite-youtube videoid="8y79Kq3QfCQ" videotitle="Add Matter device via iOS app in Home Assistant"></lite-youtube>
 
 ## Matter
 
-[Matter][matter] is a new smart home standard which works locally. Its first release was at the end of last year, and is in the process of being adopted throughout the industry. We’ve been working hard on making it work with Home Assistant.
+[Matter][matter] 是一种新的本地运行的智能家居标准。它的首个版本于去年年底发布，目前正在被整个行业逐步采用。我们一直在努力使其与 Home Assistant 协同工作。
 
-Today Home Assistant can control the basic operation of most Matter devices. You can add both Wi-Fi and Thread based devices, and the most common device types work. Matter bridges do not work yet – this will be added in Home Assistant 2023.3.
+如今，Home Assistant 可以控制大多数 Matter 设备的基本操作。你可以添加基于 Wi-Fi 和 Thread 的设备，最常见的设备类型都能正常工作。Matter 桥接器尚不支持——这将在 Home Assistant 2023.3 中加入。
 
 <!--more-->
 
-The Matter implementation in Home Assistant is built on-top of the open source Matter SDK developed by members of the Connectivity Standards Alliance (CSA). This is the same SDK that powers Matter for Google and Apple products. As a member of this alliance, we are collaborating to further improve this Matter SDK making it a solid base for our Matter support.
+Home Assistant 中的 Matter 实现构建在由连接标准联盟（CSA）成员开发的开源 Matter SDK 之上。这也是为 Google 和 Apple 产品提供 Matter 功能的同一 SDK。作为该联盟的成员，我们正在合作进一步改进这个 Matter SDK，使其成为我们 Matter 支持的坚实基础。
 
-Together with this blog post, we’ve released a big update to [our Matter documentation][matter]. We have added instructions with accompanying videos on how to pair Matter devices with Home Assistant and how to share Matter devices from Apple Home/Google Home to Home Assistant.
+与这篇博文一起，我们对[我们的 Matter 文档][matter]发布了一次重大更新。我们添加了配有视频的说明，介绍如何将 Matter 设备与 Home Assistant 配对，以及如何将 Matter 设备从 Apple Home/Google Home 共享到 Home Assistant。
 
 <lite-youtube videoid="-B4WWevd2JI" videotitle="Share Matter device from Google Home to Home Assistant"></lite-youtube>
 
 ## Thread
 
-[Thread][thread] is a low-power mesh networking standard which allows users to connect their devices within a home network. It uses the same RF technology as Zigbee but provides IP connectivity similar to Wi-Fi. Matter supports Thread as a connectivity option for low-power and battery-operated devices.
+[Thread][thread] 是一种低功耗网状网络标准，允许用户在家庭网络中连接他们的设备。它使用与 Zigbee 相同的射频技术，但提供类似 Wi-Fi 的 IP 连接。Matter 支持 Thread 作为低功耗和电池供电设备的连接选项。
 
-Together with this blog post, we’ve released an update to [our Thread documentation][thread]. We explain the different parts that make up a Thread network and how you can create one at home.
+与这篇博文一起，我们对[我们的 Thread 文档][thread]发布了一次更新。我们解释了构成 Thread 网络的不同部分，以及如何在家中创建一个 Thread 网络。
 
 <p class='img'>
 <img src='/images/blog/2023-02-08-state-of-matter-and-thread/android-thread.png' alt='Screenshot of a Google prompt if Home Assistant can access network credentials.'>
-Google Android asks if you want to share their Google Thread credentials with Home Assistant.
+Google Android 会询问你是否要将 Google Thread 凭据与 Home Assistant 共享。
 </p>
 
-As users acquire more products with Thread in their home, they might end up with multiple Thread networks. Since a Thread device can only communicate with a single Thread network, it is important to be able to unify your Thread networks.
+随着用户在家中购买更多支持 Thread 的产品，他们最终可能会拥有多个 Thread 网络。由于一个 Thread 设备只能与单个 Thread 网络通信，因此能够统一你的 Thread 网络非常重要。
 
-The goal of the upcoming Home Assistant Thread panel is to allow you to manage your Thread networks and help you to merge them into a single one. This is done in collaboration with the Home Assistant Companion apps, allowing us to synchronize Thread networks between Apple/Google and Home Assistant.
+即将推出的 Home Assistant Thread 面板的目标是让你管理你的 Thread 网络，并帮助你将它们合并为一个。这是与 Home Assistant Companion 应用合作完成的，使我们能够在 Apple/Google 与 Home Assistant 之间同步 Thread 网络。
 
-We’ve created a mockup of this panel that you can [try out here][thread-mockup].
+我们创建了这个面板的原型，你可以[在这里试用][thread-mockup]。
 
 <p class='img'>
 <a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank"><img src='/images/blog/2023-02-08-state-of-matter-and-thread/thread-mockup.png' alt='Screenshot of a Thread panel mockup.'></a>
-Screenshot of the mockup for the Thread panel. <a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank">Open mockup</a>
+Thread 面板原型的截图。 <a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank">打开原型</a>
 </p>
 
-## Hardware to use Thread & Matter
+## 用于 Thread 和 Matter 的硬件
 
-Both Matter and Thread are technologies that are entering mainstream markets. There are a lot of moving parts in both technologies. We’ve been relying heavily on the work done by Google, Apple, and other members of the CSA to make these technologies accessible to Home Assistant users (thanks!).
+Matter 和 Thread 都是正在进入主流市场的技术。这两种技术都有很多复杂的组成部分。我们高度依赖 Google、Apple 以及 CSA 其他成员所做的工作，使这些技术能够被 Home Assistant 用户使用（谢谢！）。
 
-Google and Apple updated their products to support Matter and Thread. However, it is important that we can operate independently. Home Assistant Yellow and Home Assistant SkyConnect include radio chips that are capable of running Zigbee and Thread at the same time. We are working on making this multiprotocol support available to all Home Assistant users.
+Google 和 Apple 已更新其产品以支持 Matter 和 Thread。然而，重要的是我们能够独立运行。Home Assistant Yellow 和 Home Assistant SkyConnect 包含可以同时运行 Zigbee 和 Thread 的射频芯片。我们正在努力使这种多协议支持对所有 Home Assistant 用户可用。
 
 ### Home Assistant Yellow
 
-[Home Assistant Yellow][yellow] is our take on a perfect home automation hub. It’s powered by a Raspberry Pi Compute Module 4 (CM4), which you can upgrade if you want more memory. And if you run out of storage, it has space to plug in a hard drive. [And it’s open hardware.][yellow-docs]
+[Home Assistant Yellow][yellow] 是我们对完美家庭自动化集线器的诠释。它由 Raspberry Pi Compute Module 4（CM4）驱动，如果你需要更多内存，可以进行升级。而且如果存储空间不足，它还有插入硬盘的空间。[而且它是开放硬件。][yellow-docs]
 
 <p class='img'>
 <img src='/images/blog/2021-09-home-assistant-yellow/overview.png' alt='Overview of Home Assistant Yellow features.'>
 </p>
 
 
-For radio connectivity, it includes a module by Silicon Labs, which is set up out of the box, to provide Zigbee. With the latest Home Assistant 2023.2 release, it is possible to turn your Home Assistant Yellow into a Thread border router. This can be done by enabling our experimental multiprotocol support in {% my hardware title="**Settings** > **Hardware**" %} and by clicking Configure.
+在射频连接方面，它包含一个 Silicon Labs 模块，开箱即用地设置为提供 Zigbee。在最新的 Home Assistant 2023.2 版本中，你可以将 Home Assistant Yellow 变成 Thread 边界路由器。这可以通过在 {% my hardware title="**Settings** > **Hardware**" %} 中启用我们的实验性多协议支持并点击 Configure 来完成。
 
-Currently, it is not possible to disable multiprotocol support once enabled. We will be offering a way to disable multiprotocol support soon, allowing users to rollback if they run into issues.
+目前，一旦启用多协议支持，就无法将其禁用。我们很快会提供一种禁用多协议支持的方法，让用户在遇到问题时可以回滚。
 
-The Home Assistant Yellow was originally crowd funded in October 2021. We’ve been busy with production and last month have fulfilled all original backers and most of the pre-orders.
+Home Assistant Yellow 最初于 2021 年 10 月通过众筹推出。我们一直忙于生产，上个月已向所有原始支持者和大部分预购用户交付。
 
-That’s why today, we’re happy to announce that RaspberryPi.dk will be our first distributor, outside of Crowd Supply, to start selling the Home Assistant Yellow. They have already been produced and are currently on a boat on their way to them. All variants can be [pre-ordered on their website][rpidk].
+这就是为什么今天，我们很高兴地宣布 RaspberryPi.dk 将成为我们在 Crowd Supply 之外的第一家经销商，开始销售 Home Assistant Yellow。这些设备已经生产完毕，目前正在运往他们那里的船上。所有型号都可以在[他们的网站上预订][rpidk]。
 
-More distributors will follow as soon as the chip shortage allows!
+一旦芯片短缺情况允许，将会有更多经销商加入！
 
 ### Home Assistant SkyConnect
 
-Home Assistant is about choice. You’re not limited to running it on official hardware, you can bring your own. In fact, Raspberry Pi devices are by far the most popular platform to run Home Assistant on, but there is a catch: they lack any smart home radio connectivity.
+Home Assistant 讲究选择自由。你不必局限于在官方硬件上运行它，你可以使用自己的硬件。事实上，Raspberry Pi 设备是迄今为止运行 Home Assistant 最受欢迎的平台，但有一个问题：它们缺乏任何智能家居射频连接。
 
-We created the [Home Assistant SkyConnect][skyconnect] to provide the missing smart home connectivity. It contains a chip from the same family as the Home Assistant Yellow. It is set out of the box to provide Zigbee. With the latest Home Assistant 2023.2 and when using Home Assistant OS, it is possible to turn your Home Assistant SkyConnect into a Thread border router. This can be done by enabling our experimental multiprotocol support in {% my hardware title="**Settings** > **Hardware**" %} and by clicking Configure.
+我们创建了 [Home Assistant SkyConnect][skyconnect] 来提供缺失的智能家居连接。它包含一个与 Home Assistant Yellow 同系列的芯片。它开箱即用地设置为提供 Zigbee。在最新的 Home Assistant 2023.2 中，并且在使用 Home Assistant OS 时，你可以将 Home Assistant SkyConnect 变成 Thread 边界路由器。这可以通过在 {% my hardware title="**Settings** > **Hardware**" %} 中启用我们的实验性多协议支持并点击 Configure 来完成。
 
 <p class='img'>
 <img src='/images/connectzbt1/connectzbt1_isometric.png' alt='Picture of a Home Assistant SkyConnect.'>
 </p>
 
-Home Assistant SkyConnect was introduced at the end of 2022 via our distributor network (hit “buy” on [our website][skyconnect]). Many distributors sold out right away but most should be receiving new stock soon.
+Home Assistant SkyConnect 于 2022 年底通过我们的经销商网络推出（在[我们的网站][skyconnect]上点击"购买"）。许多经销商很快就卖断了货，但大多数应该很快会收到新库存。
 
-Together with today’s blog post, we’ve pushed a big update to [the SkyConnect documentation website][skyconnect-docs], including tutorials on how to migrate from a different Zigbee stick.
+与今天的博文一起，我们对 [SkyConnect 文档网站][skyconnect-docs]推送了一次重大更新，包括关于如何从其他 Zigbee 适配器迁移的教程。
 
-## SiLabs multi-flasher & SL Web Tools
+## SiLabs multi-flasher 与 SL Web Tools
 
-It’s our mission to build the Open Home: a smart home that offers privacy, choice, and sustainability. Part of our efforts is to build tooling that helps other creators to make projects and products to help further the Open Home cause.
+我们的使命是构建开放家居（Open Home）：一个提供隐私、选择自由和可持续性的智能家居。我们努力的一部分是构建工具，帮助其他创作者制作项目和产品，以进一步推动开放家居事业。
 
-As part of this effort, two years ago, we built ESP Web Tools. It revolutionized the DIY firmware world by allowing any ESP32/ESP8266 project to offer an easy web installer on their homepage, allowing users to get started directly from their browser. It has been adopted by all the great projects, including [Tasmota], [WLED], and [ESPresense]. Ever since the introduction of ESP Web Tools, we have wanted to expand this to more devices.
+作为这项工作的一部分，两年前我们构建了 ESP Web Tools。它通过允许任何 ESP32/ESP8266 项目在其主页上提供简单的网页安装器，彻底改变了 DIY 固件世界，让用户可以直接从浏览器开始使用。它已被所有优秀的项目采用，包括 [Tasmota]、[WLED] 和 [ESPresense]。自 ESP Web Tools 推出以来，我们就一直希望将其扩展到更多设备。
 
-Today we’re announcing [SL Web Tools][sl-web-tools]. It allows users to manage the firmware on Zigbee/Thread sticks using SiLabs chips directly from their browser, no terminals or compilation necessary. This allows any creator to offer easy firmware updates to their users and make experimental updates available to test bug fixes quickly.
+今天我们宣布推出 [SL Web Tools][sl-web-tools]。它允许用户直接从浏览器管理使用 SiLabs 芯片的 Zigbee/Thread 适配器上的固件，无需终端或编译。这使任何创作者都能为其用户提供简单的固件更新，并让实验性更新可供测试，以快速修复错误。
 
-To see it in action, SL Web Tools has been added to [the Home Assistant SkyConnect documentation][skyconnect-docs].
+要查看它的实际效果，SL Web Tools 已被添加到 [Home Assistant SkyConnect 文档][skyconnect-docs]中。
 
-SL Web Tools is powered by our new open source Python package [`silabs-universal-flasher`][sl-flasher]. We run this in the browser using [Pyodide].
+SL Web Tools 由我们新的开源 Python 包 [`silabs-universal-flasher`][sl-flasher] 提供支持。我们使用 [Pyodide] 在浏览器中运行它。
 
 <lite-youtube videoid="-88K23e8XYw" videotitle="SL Web Tools: upgrading Zigbee firmware in the browser"></lite-youtube>
 
-## Building firmware for Silicon Labs chips
+## 为 Silicon Labs 芯片构建固件
 
-It can be a pain to compile firmware for SiLabs chips. It’s hard to track different versions, your patch sets, and different chips. We’re fans of automation, so we have created an automated build system to create reproducible firmware builds for the Home Assistant Yellow and Home Assistant SkyConnect.
+为 SiLabs 芯片编译固件可能是一件痛苦的事情。很难追踪不同的版本、你的补丁集以及不同的芯片。我们是自动化的拥护者，因此我们创建了一个自动化构建系统，为 Home Assistant Yellow 和 Home Assistant SkyConnect 创建可复现的固件构建。
 
-We’re open sourcing this to make it easier for other creators to provide their users with up-to-date firmware. In combination with SL Web Tools, we offer a complete package that empowers other creators to provide their users with the latest firmware updates.
+我们将其开源，以便其他创作者更容易向其用户提供最新的固件。结合 SL Web Tools，我们提供了一个完整的方案，让其他创作者能够向其用户提供最新的固件更新。
 
-[Find the repository on GitHub.][sl-builder]
+[在 GitHub 上查找该仓库。][sl-builder]
 
 [matter]: /integrations/matter
 [rpidk]: https://raspberrypi.dk/en/?s=home+assistant+yellow&post_type=product

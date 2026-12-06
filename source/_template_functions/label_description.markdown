@@ -17,10 +17,9 @@ related_functions:
   - label_devices
   - label_entities
 ---
+`label_description` 模板函数根据内部 ID 返回某个 {% term label %} 的描述文本。在 Home Assistant 中创建标签时，你可以选择为其添加一段描述来说明其用途，此函数可用于获取该描述。
 
-The `label_description` template function returns the description text of a {% term label %} from its internal ID. When you create a label in Home Assistant, you can optionally give it a description that explains its purpose, and this function lets you retrieve that description.
-
-This is useful when you want to display additional context about a label beyond its name. For example, if you have a label called _"Critical"_ with a description like _"Sensors that trigger emergency alerts"_, you could display that description in a dashboard or use it in {% term notifications %} to provide more context. If the label has no description set, the function returns `None`.
+当你想在标签名称之外显示更多与标签相关的上下文信息时，此功能非常有用。例如，如果你有一个名为 _"Critical"_ 的标签，其描述为 _"Sensors that trigger emergency alerts"_，你可以在仪表盘中显示该描述，或在 {% term notifications %} 中使用它来提供更多上下文。如果标签未设置描述，该函数将返回 `None`。
 
 {% include template_functions/usage.md %}
 
@@ -43,30 +42,30 @@ label_description(
 ) -> str | None
 ```
 
-### Function parameters
+### 函数参数
 
-The following parameters can be provided to this function.
+可以为该函数提供以下参数。
 
 {% function_parameters %}
 lookup_value:
   description: >
-    The label ID to look up. Returns the description of the label, or `None` if no label with that ID exists or the label has no description.
+    要查找的标签 ID。返回该标签的描述；如果不存在具有该 ID 的标签，或该标签没有描述，则返回 `None`。
   required: true
   type: string
 {% endfunction_parameters %}
 
-## Good to know
+## 温馨提示
 
-- Returns `None` when the label does not exist or has no description.
-- Only accepts a label ID, not a label name. Resolve a name with [`label_id`](/template-functions/label_id/) first.
+- 当标签不存在或没有描述时，返回 `None`。
+- 仅接受标签 ID，不接受标签名称。请先使用 [`label_id`](/template-functions/label_id/) 解析名称。
 
 {% include template_functions/try_it.md %}
 
 {% include template_functions/more_examples.md %}
 
-### Display a label's description
+### 显示标签的描述
 
-Retrieve the description text for a specific label.
+获取特定标签的描述文本。
 
 {% example %}
 template: '{{ label_description("energy_monitoring") }}'
@@ -74,9 +73,9 @@ type: string
 output: "Devices and sensors used for tracking energy usage"
 {% endexample %}
 
-### List labels with their descriptions
+### 列出标签及其描述
 
-Loop through all labels and display their names along with descriptions, using [`labels`](/template-functions/labels/) and [`label_name`](/template-functions/label_name/).
+使用 [`labels`](/template-functions/labels/) 和 [`label_name`](/template-functions/label_name/) 遍历所有标签，并显示它们的名称及描述。
 
 {% example %}
 template: |

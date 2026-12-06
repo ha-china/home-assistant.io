@@ -9,78 +9,77 @@ comments: true
 categories: Community
 og_image: /images/blog/2024-11-universe/art.jpg
 ---
-
 <img src='/images/blog/2024-11-universe/art.jpg' alt="Event Wrap-up">
 
-In case you missed it, we had a pretty huge presence at this year's [GitHub Universe](https://githubuniverse.com/), their global annual developer conference. 2024 was the culmination of many years of our community growing, and there were some really big moments---our community meetup in San Francisco, awards, rising in GitHub's rankings, and being a part of the event's Day 2 keynote.
+如果您错过了，我们今年在 [GitHub Universe](https://githubuniverse.com/)（GitHub 的全球年度开发者大会）上有着相当盛大的亮相。2024 年是我们社区多年成长的集大成之年，期间有许多非常重大的时刻——我们在旧金山的社区聚会、获奖、在 GitHub 排名中的攀升，以及参与大会第二天的主题演讲。
 
-After a few years of being in 2nd place, we are now the #1 open source project on GitHub with over 21,000 contributors helping build Home Assistant. We also won the Wonderfully Welcoming award for being the 2nd most active project for *new* contributors. This is really just scratching the surface of the week we spent together in San Francisco, and I ([Missy Quarry](https://github.com/missyquarry), your Community & Social Media Manager) would like to share the highlights with everyone who couldn't make it this year.
+在连续几年位居第二之后，我们现在已成为 GitHub 上排名第一的开源项目，有超过 21,000 名贡献者帮助构建 Home Assistant。我们还凭借作为*新*贡献者第二活跃的项目赢得了 Wonderfully Welcoming 奖。这仅仅是我们在旧金山共度一周的冰山一角，我（[Missy Quarry](https://github.com/missyquarry)，你们的社区与社交媒体经理）想与今年未能到场的所有人分享这些精彩瞬间。
 
-### Table of contents
+### 目录
 
-- [Community comes together](#community-comes-together)
-- [We are number 1!](#we-are-number-1)
-- [Open Source - ⭐️ of the show](#open-source---️-of-the-show)
-- [Connecting with the community](#connecting-with-the-community)
+- [社区齐聚一堂](#community-comes-together)
+- [我们是第一名！](#we-are-number-1)
+- [开源——展会的⭐️](#open-source---️-of-the-show)
+- [与社区建立联系](#connecting-with-the-community)
 
 <!--more-->
 
-## Community comes together
+## 社区齐聚一堂
 
-What started as a simple request to attend the event tumbled into not only being a part of the Day 2 Keynote of GitHub Universe ❗❗ but being offered a venue at GitHub HQ for a community meetup. It picked up from there - interviews, speaking on panels, and after-parties - this 2-day event spun into a 7-day trip to San Francisco. Not only was this my first event as a part of an open source project, but it was also my first time meeting [Paulus](https://github.com/balloob) and [Frenck](https://github.com/frenck) in person. Paulus is taller than I expected 😅 and Frenck has legs! 😱
+最初只是参加活动的一个简单请求，结果不仅让我们参与了 GitHub Universe 第二天的主题演讲❗❗，还获得了在 GitHub 总部举办社区聚会的场地。事情从那里开始升温——采访、小组讨论、会后派对——这场为期 2 天的活动演变成了为期 7 天的旧金山之行。这不仅是我作为开源项目一员参加的第一次活动，也是我第一次与 [Paulus](https://github.com/balloob) 和 [Frenck](https://github.com/frenck) 本人见面。Paulus 比我想象中高 😅，而 Frenck 竟然有腿！😱
 
-While there is a lot of good news for us that came out of GitHub Universe (and I _will_ get to that), I would be a poor community manager if I didn't start this out with the first in-person meetup I coordinated for Home Assistant. 😌
+虽然 GitHub Universe 给我们带来了很多好消息（我_稍后_会讲到），但如果我不以我为 Home Assistant 协调的第一次线下聚会作为开头，那我就是一个不称职的社区经理了。😌
 
-I knew immediately that I needed custom swag for the event, and got to work with our Graphic Artist, Clelia. We wanted to make sure it was connected to where we were holding the meetup and that it was collectible - we landed on postcards and pins in the shape of stamps.
+我立刻知道需要为活动定制周边，于是开始与我们的平面设计师 Clelia 合作。我们希望这些周边与聚会举办地有所关联，并且具有收藏价值——最终我们选定了明信片和邮票形状的徽章。
 
-<p class='img'><img src='/images/blog/2024-11-universe/postcard-badge.png' alt="postcard and badge">Limited edition San Fran postcard and badge</p>
+<p class='img'><img src='/images/blog/2024-11-universe/postcard-badge.png' alt="postcard and badge">限量版旧金山明信片和徽章</p>
 
-And, of course, you can't go to an event without stickers, so we took our Home Assistant and ESPHome logos with an Open Home Foundation badge and made holographic stickers. ✨
+当然，参加活动怎么能少得了贴纸，于是我们把 Home Assistant 和 ESPHome 的标志加上 Open Home Foundation 徽章，做成了全息贴纸。✨
 
 <img src='/images/blog/2024-11-universe/shiny.png' alt="our shiny stickers" style='border: 0;box-shadow: none;'>
 
-The event itself ended up being a small gathering, but it was filled with amazing connections and conversations. Paulus and Frenck talked for over an hour about the status of Home Assistant and what we're working on right now, then took questions from the community members. It was great talking to everyone who attended - being able to bring people from different aspects of life together energizes me, and I am excited to plan whatever the next meetup will be. 👀
+活动本身最终是一场小型聚会，但充满了精彩的交流与对话。Paulus 和 Frenck 谈了一个多小时，介绍 Home Assistant 的现状以及我们目前正在做的工作，然后回答了社区成员的提问。与每一位到场的人交谈都非常愉快——能把来自不同生活领域的人们聚集在一起让我充满活力，我很期待规划下一次聚会。👀
 
 <p class='img'><img src='/images/blog/2024-11-universe/meetup-audience.jpg' alt="Universe meetup ahead of the event at GitHub HQ"></p>
 
-## We are number 1!
+## 我们是第一名！
 
 <p class='img'><img src='/images/blog/2024-11-universe/number-1.png' alt="We are number one"></p>
 
-It was an honor just for Home Assistant to be asked to speak at the Day 2 Keynote; what we _didn't_ know when we started this ride was that the keynote would announce something new: **we are the #1 open source project on GitHub** by active contributors!! 🎉 Not only that, on the rankings for first-time contributors, we moved up to 2nd place, and an Open Home Foundation collaboration partner, [Zigbee2MQTT](https://www.zigbee2mqtt.io/), is also now in the top 10! 🥳 This is all featured in the [GitHub Octoverse 2024 report](https://github.blog/news-insights/octoverse/octoverse-2024/), which is a really interesting read.
+Home Assistant 能受邀在第二天主题演讲中发言本身就是一种荣誉；而当我们踏上这段旅程时_并不知道_，主题演讲会宣布一件新事情：**按活跃贡献者计算，我们是 GitHub 上排名第一的开源项目**！！🎉 不仅如此，在首次贡献者排名中，我们上升到了第二位，而 Open Home Foundation 的合作伙伴 [Zigbee2MQTT](https://www.zigbee2mqtt.io/) 也进入了前十！🥳 这些内容都在 [GitHub Octoverse 2024 报告](https://github.blog/news-insights/octoverse/octoverse-2024/)中有所介绍，非常值得一读。
 
 <img src='/images/blog/2024-11-universe/octoverse-contributors.png' style='border: 0;box-shadow: none;' alt="top five projects by contributors - source GitHub Octoverse 2024 report">
 
-Our friends at GitHub did a great job of making sure we were surprised by this news---and believe me when I say we lost our collective minds when they revealed it to us. 😎 We also found out that we've won GitHub's [Wonderfully Welcoming Award](https://github.blog/news-insights/company-news/celebrating-the-github-awards-2024-recipients/#wonderfully-welcoming-award), which recognizes how we attract and support new contributors to our project.
+GitHub 的朋友们很用心地确保了这个消息能给我们带来惊喜——相信我，当他们向我们揭晓时，我们集体都激动疯了。😎 我们还得知我们赢得了 GitHub 的 [Wonderfully Welcoming Award](https://github.blog/news-insights/company-news/celebrating-the-github-awards-2024-recipients/#wonderfully-welcoming-award)，该奖项表彰我们吸引和支持新贡献者的方式。
 
 <img src='/images/blog/2024-11-universe/wonderfully-welcoming.png' style='border: 0;box-shadow: none;' alt="Wonderfully welcoming award">
 
-## Open Source - ⭐️ of the show
+## 开源——展会的⭐️
 
-Paulus and Frenck were at keynote rehearsals Friday, Sunday, and Monday to be prepared for Wednesday. So I picked up my badge Monday morning, which was a hackable board with an e-ink display programmed to show our names - the little details they put into this event were quite pleasing. 🤩
+Paulus 和 Frenck 在周五、周日和周一参加了主题演讲彩排，为周三做准备。所以我在周一早上领取了胸牌，那是一块可编程的黑客开发板，配有电子墨水屏，显示着我们的名字——他们在这个活动中注入的小细节令人非常愉悦。🤩
 
-There was a community session where GitHub showed off a little of what they would reveal on Day 2. At the breakout session, I was able to share our pain points about moderating a community directly on GitHub, and it was good to hear how other projects do this on the platform.
+有一个社区环节，GitHub 展示了他们将在第二天揭晓的部分内容。在分组讨论环节中，我得以直接在 GitHub 上分享我们在社区管理方面的痛点，也很高兴听到其他项目是如何在这个平台上做到这一点的。
 
-<p class='img'><img src='/images/blog/2024-11-universe/day-1-keynote.jpg' alt="Paulus, Frenck and myself at the Day 1 keynote">Paulus, Frenck and myself at the Day 1 keynote</p>
+<p class='img'><img src='/images/blog/2024-11-universe/day-1-keynote.jpg' alt="Paulus, Frenck and myself at the Day 1 keynote">Paulus、Frenck 和我在第一天主题演讲上</p>
 
-Day 1 is when we had our booth in the [Open Source Zone](https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/), but I was also set to represent Home Assistant at a panel. The session was called [Cha-ching! How to attract funding for your open source projects](https://reg.githubuniverse.com/flow/github/universe24/attendee-portal/page/sessioncatalog/session/1715376172449001OEqW); I was very excited to tell our story since Home Assistant is funded by y'all - the community - through our [Home Assistant Link subscription](/cloud/) (formerly known as Home Assistant Cloud), and not investors. I was pleasantly surprised to hear that others on the panel shared our approach to building a sustainable project through community support! I had great conversations with several people working on other open source projects like Homebrew and Ladybird.
+第一天我们在[开源展区](https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/)设有展位，同时我还要代表 Home Assistant 参加一个小组讨论。该环节名为 [Cha-ching! How to attract funding for your open source projects](https://reg.githubuniverse.com/flow/github/universe24/attendee-portal/page/sessioncatalog/session/1715376172449001OEqW)；我非常兴奋能讲述我们的故事，因为 Home Assistant 是由你们——社区——通过我们的 [Home Assistant Link 订阅](/cloud/)（前身为 Home Assistant Cloud）资助的，而不是投资者。令我惊喜的是，小组中的其他人也分享了与我们相同的理念，即通过社区支持来构建可持续的项目！我与几位从事其他开源项目（如 Homebrew 和 Ladybird）的人进行了愉快的交流。
 
-Our booth was a great success, and we had so many members of the community come up to us to let us know how much they love Home Assistant, along with some people who had never heard of us curious to learn more. We were surprised to hear that some people had not yet tried the [new Sections dashboard](/blog/2024/11/06/release-202411/#sections-dashboard-no-longer-experimental), which we were demoing at the booth. It was really useful to get this feedback in person. All of them took stickers. 😆
+我们的展位非常成功，许多社区成员来到我们面前，告诉我们他们有多热爱 Home Assistant，还有一些从未听说过我们的人也好奇地想了解更多。我们惊讶地听到，有些人还没有尝试过我们在展位上演示的[新版 Sections 仪表盘](/blog/2024/11/06/release-202411/#sections-dashboard-no-longer-experimental)。能当面获得这些反馈真的非常有用。他们所有人都拿了贴纸。😆
 
-<p class='img'><img src='/images/blog/2024-11-universe/booth.jpg' alt="Our booth in the Open Source Zone">Our booth in the <a href="https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/">Open Source Zone</a></p>
+<p class='img'><img src='/images/blog/2024-11-universe/booth.jpg' alt="Our booth in the Open Source Zone">我们在<a href="https://github.blog/open-source/10-projects-in-the-open-source-zone-at-github-universe-2024/">开源展区</a>的展位</p>
 
-Day 2 was when Paulus and Frenck took the stage, and I got there early to ensure I got a good seat up front. We had not only a good crowd in person, but [Joost](https://github.com/joostlek) hosted a watch party on the Community Stage in [our Discord server](/join-chat)!
+第二天轮到 Paulus 和 Frenck 登台，我提前到场以确保在前排有个好座位。不仅现场观众很多，[Joost](https://github.com/joostlek) 还在[我们的 Discord 服务器](/join-chat)的社区舞台主持了一场观映会！
 
-<p class='img'><img src='/images/blog/2024-11-universe/ha-keynote.jpg' alt="Frenck and Paulus on the keynote stage representing Home Assistant">Their final message to the crowd - <i>what are you going to build?</i></p>
+<p class='img'><img src='/images/blog/2024-11-universe/ha-keynote.jpg' alt="Frenck and Paulus on the keynote stage representing Home Assistant">他们对观众的最后寄语——<i>你打算构建什么？</i></p>
 
-The guys did amazing up on stage! 🤩 It was wonderful to see Paulus explain why Home Assistant was built and how it connects to GitHub's ambitious goal of 1 billion developers. Frenck shared not only what we've done to grow the largest open community on GitHub, but also how the community collectively shapes the project's direction. [Kyle Daigle](https://github.com/kdaigle), a fellow Home Assistant user and GitHub COO, joined Frenck and Paulus on stage and did a really fun Home Assistant live demo. Paulus also shared how he secured the future of the project by giving it to the [Open Home Foundation](https://www.openhomefoundation.org/), and its mission to bring privacy, choice, and sustainability to the smart home. Catch their segment [here](https://www.youtube.com/watch?v=uh9A4LvuGHM&t=679s), but I would recommend watching the entire keynote - GitHub is doing good stuff for new developers. 😌
+他们在台上的表现太棒了！🤩 看到 Paulus 解释 Home Assistant 为何而建，以及它如何与 GitHub 实现 10 亿开发者的宏大目标相联系，真是令人欣喜。Frenck 不仅分享了我们在发展 GitHub 上最大开源社区方面所做的工作，还分享了社区如何共同塑造项目的方向。[Kyle Daigle](https://github.com/kdaigle)，一位 Home Assistant 用户兼 GitHub COO，与 Frenck 和 Paulus 一起登台，进行了一场非常有趣的 Home Assistant 现场演示。Paulus 还分享了他如何通过将项目交给 [Open Home Foundation](https://www.openhomefoundation.org/) 来保障项目的未来，以及该基金会为智能家居带来隐私、选择和可持续性的使命。可以在[这里](https://www.youtube.com/watch?v=uh9A4LvuGHM&t=679s)观看他们的环节，但我建议观看整场主题演讲——GitHub 正在为新开发者做很多好事。😌
 
 <lite-youtube videoid="uh9A4LvuGHM" videoStartAt="679" videotitle="GitHub Universe Day 2 Keynote - featuring Home Assistant"></lite-youtube>
 
-After the keynote, Paulus and Frenck both did interviews, and even gave away an extra Home Assistant Green we brought to the guest speaker representing [Hack Club](https://github.com/hackclub). We spent the rest of the day on the show floor, meeting more of the community and enjoying all the fun.
+主题演讲结束后，Paulus 和 Frenck 都接受了采访，甚至还把我们在现场带来的另一台 Home Assistant Green 送给了代表 [Hack Club](https://github.com/hackclub) 的演讲嘉宾。当天剩下的时间我们都在展会现场，与更多社区成员见面，享受所有乐趣。
 
-## Connecting with the community
+## 与社区建立联系
 
-It was an amazing event, and so nice to meet my colleagues Paulus and Frenck after months of working with them remotely. Most of all, it was great to meet the community, get feedback and hear how Home Assistant improves their lives. Thanks to everyone who took the time to talk to us! 🥰
+这是一场精彩的活动，在与 Paulus 和 Frenck 远程合作数月之后，能与他们本人见面真是太好了。最重要的是，能与社区见面、获得反馈、听到 Home Assistant 如何改善他们的生活，真是太棒了。感谢所有抽出时间与我们交流的人！🥰
 
-GitHub was an incredible host, and it was nice to give something back to them after so many years of support they have given this project. At Universe, they gave us a platform to explain how important our community is and how your support has kept Home Assistant thriving and continuously growing - becoming the top open source project on the platform. The next time you see a blog from me should be when I announce Home Assistant Community Day. 😌
+GitHub 是一位出色的东道主，在他们对这个项目多年支持之后，能有所回报让我们感到欣慰。在 Universe 大会上，他们为我们提供了一个平台，让我们阐述社区的重要性，以及你们的支持如何让 Home Assistant 蓬勃发展、持续成长——成为该平台上排名第一的开源项目。下次你们看到我的博客，应该就是我宣布 Home Assistant Community Day 的时候了。😌

@@ -9,34 +9,33 @@ categories:
   - Announcements
 og_image: /images/blog/2026-12-companion-app-ending-support-for-android-6/art.webp
 ---
-
 <img src="/images/blog/2026-12-companion-app-ending-support-for-android-6/art.webp" alt="Companion app: Ending support for Android 6.0" style="border: 0;box-shadow: none;">
 
-To build a better <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android" target="_blank" rel="noopener">Home Assistant Companion app</a> for everyone, we’re updating which Android versions the app supports. Openness is core to how we operate, so we want to be clear about what’s changing and what it means for users.<!--more-->
+为了给所有人打造更好的 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android" target="_blank" rel="noopener">Home Assistant Companion app</a>，我们正在更新该应用所支持的 Android 版本。开放是我们运营的核心理念，因此我们希望清楚地说明有哪些变化，以及这对用户意味着什么。<!--more-->
 
-Starting with version 2026.11.2 of the Companion app, we will no longer support Android 6.0. The last supported version for Android 6.0 will be 2026.11.1.
+从 Companion 应用的 2026.11.2 版本开始，我们将不再支持 Android 6.0。Android 6.0 支持的最后一个版本将是 2026.11.1。
 
-Here’s everything you need to know.
+以下是您需要了解的全部内容。
 
-## Why we’re making the change
+## 我们为什么要做出这一改变
 
-Helping you use your device for the long run is a commitment we take seriously. You shouldn’t need a new phone or tablet just to keep using the Companion app. That’s why we try to support older Android versions for as long as we can. But every so often, the tools we build with change their requirements, and we have to change with them.
+帮助您长期使用自己的设备是我们认真对待的承诺。您不应该仅仅为了继续使用 Companion 应用而需要一部新的手机或平板电脑。这就是为什么我们尽可能长时间地支持较旧的 Android 版本。但有时，我们所使用的构建工具会改变其要求，我们也必须随之改变。
 
-The Companion app is built on <a href="https://developer.android.com/jetpack" target="_blank" rel="noopener">Jetpack</a>, Google’s collection of core Android libraries. Google is raising the minimum requirement for many of those libraries from Android 6.0 (API 23, released in 2015) to Android 7.0 (API 24, released in 2016). We depend heavily on Jetpack libraries, and continuing to support Android 6.0 would mean having to use older versions of those libraries and missing out on the fixes, features, and security updates in newer versions. This is the same reason we [ended support for Android 5.0 and 5.1](/blog/2025/07/23/companion-app-for-android/) last year.
+Companion 应用基于 <a href="https://developer.android.com/jetpack" target="_blank" rel="noopener">Jetpack</a> 构建，这是 Google 的 Android 核心库集合。Google 正在将其中许多库的最低要求从 Android 6.0（API 23，2015 年发布）提升到 Android 7.0（API 24，2016 年发布）。我们对 Jetpack 库有很深的依赖，继续支持 Android 6.0 将意味着不得不使用这些库的旧版本，并错过新版本中的修复、功能和安全更新。这与我们去年[结束对 Android 5.0 和 5.1 的支持](/blog/2025/07/23/companion-app-for-android/)的原因相同。
 
-Using Android 7.0 as our minimum requirement means we can still reach 99.2% of active Android devices worldwide, according to Google’s device distribution data. Among the Companion app’s 1.6 million monthly active devices, approximately 650 (0.04%) run Android 6.0. Making this change allows us to keep the app up to date for the vast majority of our user base.
+根据 Google 的设备分布数据，将 Android 7.0 作为最低要求意味着我们仍然可以覆盖全球 99.2% 的活跃 Android 设备。在 Companion 应用每月 160 万活跃设备中，大约有 650 台（0.04%）运行 Android 6.0。做出这一改变使我们能够为绝大多数用户群体保持应用的最新状态。
 
-## What this means for you
+## 这对您意味着什么
 
-Here’s an overview of what’s changing:
+以下是变化的概览：
 
-- The last Companion app update for Android 6.0 will be version 2026.11.1.
-- From version 2026.11.2 onward, the minimum supported version will be Android 7.0.
+- Android 6.0 的最后一次 Companion 应用更新将是 2026.11.1 版本。
+- 从 2026.11.2 版本开始，最低支持版本将为 Android 7.0。
 
-This _doesn’t mean_ your Android 6.0 device will stop working. The Companion app will stay installed and continue functioning as usual – it simply won’t receive new updates.
+这_并不意味着_您的 Android 6.0 设备将停止工作。Companion 应用将保持安装并继续正常运行——只是不会再收到新的更新。
 
-The last compatible version (2026.11.1) will remain available on the Play Store and as <a href="https://github.com/home-assistant/android/releases/tag/2026.11.1" target="_blank" rel="noopener">APK files on GitHub</a>. The <a href="https://github.com/home-assistant/android" target="_blank" rel="noopener">source code</a> will also stay accessible on GitHub for anyone who wants to build the app themselves.
+最后一个兼容版本（2026.11.1）将仍然可以在 Play 商店获取，也可以在 GitHub 上以 <a href="https://github.com/home-assistant/android/releases/tag/2026.11.1" target="_blank" rel="noopener">APK 文件</a> 的形式获取。<a href="https://github.com/home-assistant/android" target="_blank" rel="noopener">源代码</a> 也将继续在 GitHub 上开放，供任何想要自行构建该应用的人使用。
 
-## Looking ahead
+## 展望未来
 
-Changes like this ensure the Companion app stays fast and capable for everyone going forward. None of this work would be possible without your support, and we appreciate your understanding as we continue to evolve Home Assistant together. We look forward to what’s ahead.
+这样的改变确保了 Companion 应用在未来对每个人都能保持快速和强大。没有您的支持，这些工作都不可能实现，我们感谢您的理解，让我们继续共同发展 Home Assistant。我们期待未来的发展。

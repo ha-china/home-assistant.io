@@ -10,19 +10,17 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2022-10-13-third-reality-partner/social.png
 ---
-
 <img src='/images/works_with/works-with.png' width="256" align="right" alt="Works with Home Assistant badge" class='no-shadow'>
 
-Today we are excited to announce our next Works with Home Assistant partner: Third Reality!
+今天，我们很高兴地宣布我们的下一个 Works with Home Assistant 合作伙伴：Third Reality！
 
-Third Reality, Inc. is a smart home products company that has been working with Home Assistant for quite a long time but is now making it official. As a partner, Third Reality and Nabu Casa will be working together to ensure the best experience for connecting Third Reality Zigbee devices to Home Assistant.
+Third Reality, Inc. 是一家智能家居产品公司，与 Home Assistant 的合作已有相当长的时间，如今正式确立合作关系。作为合作伙伴，Third Reality 和 Nabu Casa 将携手合作，确保将 Third Reality Zigbee 设备连接到 Home Assistant 时获得最佳体验。
 
-Third Reality devices will connect and integrate into Home Assistant easily using the Zigbee Home Automation integration (Zigbee stick required). This means that the devices operate completely locally and state changes coming from the device are instantaneously picked up by Home Assistant. This allows for the best user experience when building a smart home.
+Third Reality 设备可以通过 Zigbee Home Automation 集成轻松连接并集成到 Home Assistant 中（需要 Zigbee 适配器）。这意味着设备完全在本地运行，来自设备的状态变化会被 Home Assistant 即时获取。这为构建智能家居带来了最佳的用户体验。
 
 <img src='/images/blog/2022-10-13-third-reality-partner/devices.jpg' alt="Third Reality devices" class='no-shadow'>
 <br><br>
 
-Their smart home product portfolio includes switches, motion sensors, door sensors, water leak sensors, plugs, blinds, and newly added buttons. Giving users a full catalog of smart home products. For more information and products about Third Reality, you can visit [their website](https://www.3reality.com/).
+他们的智能家居产品组合包括开关、运动传感器、门窗传感器、水浸传感器、插座、窗帘，以及新近推出的按钮，为用户提供了完整的智能家居产品目录。欲了解有关 Third Reality 的更多信息和产品，您可以访问[他们的网站](https://www.3reality.com/)。
 
-If you missed the announcement of the Works with Home Assistant partner program, make sure to check out [the blog post](/blog/2022/07/12/partner-program/).
-
+如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看[这篇博客文章](/blog/2022/07/12/partner-program/)。

@@ -11,38 +11,38 @@ og_image: /images/blog/2024-10-wake-word-collective/art.jpg
 ---
 <img src='/images/blog/2024-10-wake-word-collective/art.jpg' alt="Help us improve voice">
 
-Give us a minute of your time and [lend your voice](https://ohf-voice.github.io/wake-word-collective/) to improve our community-driven, privacy-focused voice assistant, and together we'll break big tech's stranglehold on home voice control.
+请抽出您的一分钟时间，[献出您的声音](https://ohf-voice.github.io/wake-word-collective/)，帮助我们改进这个由社区驱动、注重隐私的语音助手，让我们一起打破大型科技公司对家庭语音控制的垄断。
 
-When you use Home Assistant Assist we'll never take your data unwillingly to improve its functionality; that's why we're asking for your help today (more on that below).
+当您使用 Home Assistant Assist 时，我们绝不会在未经您同意的情况下获取您的数据来改进其功能；这正是我们今天向您寻求帮助的原因（详情见下文）。
 
-Specifically, we're trying to improve our wake word engine, which "wakes" the device to listen for more commands. Our open source [microWakeWord](https://github.com/kahrendt/microWakeWord) engine is an incredible, lightweight bit of code but requires training with real voices to improve. Everyone's voice is unique, and we need recordings of people of all genders, ages, and accents from around the world saying this wake word. So get the whole home involved, along with friends and family.
+具体来说，我们正在努力改进我们的唤醒词引擎，它负责"唤醒"设备以监听更多命令。我们的开源 [microWakeWord](https://github.com/kahrendt/microWakeWord) 引擎是一段令人惊叹的轻量级代码，但需要使用真实语音进行训练才能改进。每个人的声音都是独一无二的，我们需要来自世界各地、不同性别、年龄和口音的人录制这个唤醒词。所以，让全家人都参与进来吧，还有您的朋友和家人。
 
-[**Help us today**](https://ohf-voice.github.io/wake-word-collective/)
+[**今天就帮助我们**](https://ohf-voice.github.io/wake-word-collective/)
 
 <!--more-->
 
-## Your voice, your choice
+## 您的声音，您做主
 
-Privacy is at the core of everything we do, and that's what's driving us to build an open, local, and private voice assistant. Years ago a voice assistant arms race began between a couple of big tech companies, where they sold very cheap voice hardware, all because they wanted your data. They used that voice data to rapidly improve their voice capabilities (and who knows what else) at [the expense of your privacy](https://www.bbc.co.uk/news/technology-47893082).
+隐私是我们所做一切的核心，这也是我们致力于打造开放、本地化、私密语音助手的动力。多年前，几家大型科技公司之间开始了一场语音助手军备竞赛，它们以极低的价格出售语音硬件，全都是为了获取您的数据。它们利用这些语音数据快速提升语音能力（以及谁知道还做了什么），却[以牺牲您的隐私为代价](https://www.bbc.co.uk/news/technology-47893082)。
 
-We will never use those tactics to improve Home Assistant. We do something novel and bewildering to the smart home industry - we explicitly ask for your help. For instance, Home Assistant has [opt-in statistics](https://analytics.home-assistant.io/); these really help us focus on what people are using and put resources into making the biggest impact. When you [opt-in it really helps](/integrations/analytics/), but we totally understand if you don't - it's your home and your data. We're doing the same with voice, explicitly asking for help, and would love your help to improve its wake word capability.
+我们绝不会使用这些手段来改进 Home Assistant。我们做了一件智能家居行业看来新奇又令人费解的事情——我们明确地请求您的帮助。例如，Home Assistant 提供[自愿加入的统计功能](https://analytics.home-assistant.io/)；这些数据切实帮助我们了解人们正在使用什么，并将资源投入到能产生最大影响的地方。当您[选择加入时，真的很有帮助](/integrations/analytics/)，但我们也完全理解如果您不加入——这是您的家，您的数据。我们在语音方面也采取同样的做法，明确地寻求帮助，并非常希望您能帮助改进其唤醒词能力。
 
-What big tech might consider a weakness is actually our greatest strength - privacy empowers our users, allowing them to not worry about being tracked or classified by an algorithm.
+大型科技公司可能视为弱点的地方，恰恰是我们最大的优势——隐私赋予用户力量，让他们不必担心被算法追踪或归类。
 
-## microWakeWord goes global
+## microWakeWord 走向全球
 
-microWakeWord is a very lightweight wake word engine that can run on ESP32-class devices. This allows the voice assistant to listen for a specific phrase, for instance "Okay Nabu", and ignore all other noise and speech until it hears that. Running it on-device speeds everything up significantly, cutting out the lag from streaming audio continuously to a more powerful device running wake word software. The downside to running it on-device is the amount of training required to get good results.
+microWakeWord 是一个非常轻量级的唤醒词引擎，可以在 ESP32 级别的设备上运行。这使得语音助手能够监听特定短语，例如"Okay Nabu"，并忽略所有其他噪音和语音，直到听到该短语为止。在设备上运行它可以显著加快速度，省去了持续将音频流传输到运行唤醒词软件的更强大设备所产生的延迟。在设备上运行的缺点是需要大量的训练才能获得良好的效果。
 
-A few months ago, we promoted an early version of this Wake Word Collective tool in the Open Home Foundation newsletter ([subscribe if you haven't already](https://newsletter.openhomefoundation.org/)). From that one email alone, we received over 5,800 samples covering 30 different languages. While microWakeWord used to only excel at picking up the English pronunciation of "Okay Nabu", it's now many times more effective at picking up different accents. Our testing shows our model trained on this data falsely rejects 5% of samples, while previous models rejected 18%, which shows your samples are making a difference!
+几个月前，我们在 Open Home Foundation 的通讯中推广了这个 Wake Word Collective 工具的早期版本（[如果您还没有订阅，请订阅](https://newsletter.openhomefoundation.org/)）。仅那一封邮件，我们就收到了超过 5,800 个样本，涵盖 30 种不同的语言。虽然 microWakeWord 过去只擅长识别"Okay Nabu"的英语发音，但现在它在识别不同口音方面的效果提升了许多倍。我们的测试显示，用这些数据训练的模型错误拒绝率为 5%，而之前的模型为 18%，这表明您的样本正在发挥作用！
 
-We still need more different types of voices from different parts of the world. If you or your family use Assist and find it still struggling to wake up to hear your commands, this is the perfect opportunity to lend your voice to the project.
+我们仍然需要来自世界各地的更多不同类型的声音。如果您或您的家人使用 Assist，并发现它仍然难以被唤醒以听取您的命令，这正是为该项目献出您声音的绝佳机会。
 
-## How it works
+## 工作原理
 
-Before you start recording you will fill in what language you're most comfortable speaking, allowing us to train language-specific wake word models that are better at detecting subtle differences in pronunciation. You must also read and agree to the [Wake Word Collective terms](https://ohf-voice.github.io/wake-word-collective/terms.html). This explains, among other things, that these recordings will be made available publicly under a Creative Commons CC0 public domain dedication. We operate our research openly for the benefit of all, and that is why these will be available to the public.
+在开始录音之前，您需要填写您最习惯说的语言，这使我们能够训练针对特定语言的唤醒词模型，从而更好地检测发音中的细微差异。您还必须阅读并同意 [Wake Word Collective 条款](https://ohf-voice.github.io/wake-word-collective/terms.html)。其中说明了这些录音将以 Creative Commons CC0 公共领域贡献的方式公开发布。我们以开放的方式进行科研，造福所有人，因此这些录音将向公众开放。
 
 <img src='/images/blog/2024-10-wake-word-collective/demo.gif' alt="Animation showing how to use the wake word collective tool">
 
-Next, it explains that you only need you to say two words,  "Okay, Nabu", a couple of times.  You'll need to set down your phone, tablet, or laptop, and walk around the room, saying the wake word whenever the circle on the screen turns green. Taking samples from all around the room better reflects the real-world use of a voice assistant. Don't worry about background noise; it's useful for training.
+接下来，它会说明您只需要说两个词——"Okay, Nabu"，重复几次。您需要放下手机、平板电脑或笔记本电脑，在房间里走动，每当屏幕上的圆圈变绿时就说一次唤醒词。从房间的各个角落采集样本，能更好地反映语音助手的真实使用情况。不用担心背景噪音；它对训练很有用。
 
-I said this would only take a minute, but you've probably been reading this for longer, so go on and [get recording](https://ohf-voice.github.io/wake-word-collective/).
+我说过这只需要一分钟，但您读这篇文章的时间可能已经超过了，所以快去[开始录音](https://ohf-voice.github.io/wake-word-collective/)吧。

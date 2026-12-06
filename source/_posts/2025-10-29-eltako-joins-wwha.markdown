@@ -9,64 +9,63 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-10-eltako/art.webp
 ---
-
 <img src='/images/blog/2025-10-eltako/art.webp' style='border: 0;box-shadow: none;' alt="ELTAKO joins Works with Home Assistant">
 
-We’re delighted to welcome [ELTAKO](https://www.eltako.com/en/) to the [Works with Home Assistant](https://works-with.home-assistant.io/) program! ELTAKO’s robust relay switches have formed the blueprint for smart building and smart home control across Europe for decades – *and* happen to be the first Matter relays to join the program.
+我们非常高兴地欢迎 [ELTAKO](https://www.eltako.com/en/) 加入 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划！数十年来，ELTAKO 稳固可靠的继电器开关一直是欧洲智能建筑和智能家居控制的蓝图——而且它们恰好是首批加入该计划的 Matter 继电器。
 
-You may never have seen one of ELTAKO’s little blue devices before, and that’s the point. They usually sit quietly behind walls, furniture and in distribution boards, doing their jobs without interfering with interiors. Now, thanks to their joining the Works with Home Assistant program, you can bring these professional-level installations to your own smart set-up.<!--more-->
+你可能从未见过 ELTAKO 那些蓝色的小设备，而这正是它们的精髓所在。它们通常安静地藏在墙壁、家具后面或配电箱中，默默完成自己的工作，而不影响室内装饰。如今，随着它们加入 Works with Home Assistant 计划，你可以将这些专业级的安装方案引入自己的智能家居系统。<!--more-->
 
-## Out of the blue and into the open home
+## 从幕后走向开放之家
 
-ELTAKO has been a well-known name in the German building trade and throughout Europe for more than 75 years. In fact, the name itself derives from ‘**EL**ektrischer **TA**st-**KO**ntakt’ (electrical push-button contact) in a nod to ELTAKO’s first impulse switch innovation that started it all back in 1949.
+75 年多以来，ELTAKO 一直是德国建筑行业乃至全欧洲的知名品牌。事实上，这个名字本身源自"**EL**ektrischer **TA**st-**KO**ntakt"（电气按钮触点），致敬 ELTAKO 于 1949 年推出的首款脉冲开关创新，正是一切的开端。
 
-For those of us who haven’t been around quite that long, an impulse switch (also known as a latching or step relay) toggles a circuit on or off each time it receives an electrical pulse. Instead of requiring constant power, it ‘remembers’ its state until the next signal. As well as using less energy, this means it’s possible to control a single light or system from multiple switches without complex wiring – with obvious advantages for the smart home. So synonymous is the brand with this type of device that impulse switches are still referred to as ‘ELTAKOS’ by the professional electricians and engineers who use them.
+对于我们这些没有经历过那个年代的人来说，脉冲开关（也称为自锁继电器或步进继电器）在每次接收到电脉冲时切换电路的通断。它不需要持续供电，而是"记住"自己的状态，直到下一个信号到来。这不仅耗能更少，还意味着可以通过多个开关控制同一盏灯或系统，而无需复杂的布线——这对智能家居来说优势明显。这个品牌与这类设备的关联如此之深，以至于使用它们的专业电工和工程师至今仍把脉冲开关称为"ELTAKOS"。
 
-Because of this innovative spirit, it’s perhaps no surprise that over the years ELTAKO has broadened its range to a full ecosystem of sensors, dimmers, and energy meters – all based on wired or wireless technologies, such as RS485, EnOcean, Modbus or DALI, which are built for longevity and local control, rather than cloud dependency.
+凭借这种创新精神，多年来 ELTAKO 将产品线扩展为涵盖传感器、调光器和电能表的完整生态系统也就不足为奇了——所有产品都基于有线或无线技术，例如 RS485、EnOcean、Modbus 或 DALI，专为长寿命和本地控制而设计，而非依赖云端。
 
-True to that philosophy, ELTAKO has embraced open standards such as Matter, ensuring its products speak the same languages that support our mission to keep homes open, private, and locally controlled.
+秉持这一理念，ELTAKO 积极拥抱 Matter 等开放标准，确保其产品使用与我们的使命相同的语言，让家居保持开放、私密和本地控制。
 
 <div class="alert">
-<p>"As a manufacturer that has relied on open standards like Matter and EnOcean from the very beginning, joining the Works with Home Assistant program is a natural step for us. This allows us to make our products accessible to an even larger community and enables our customers to integrate them seamlessly into diverse smart home environments. We are convinced that the future lies in openness and interoperability – which is why we deliberately embrace partnerships that offer users long-term investment security and maximum flexibility."</p>
-<em style="text-align: right; display: block;">- Kai Sepp, Sales Director North & West Europe at ELTAKO</em>
+<p>"作为一家从一开始就依赖 Matter 和 EnOcean 等开放标准的制造商，加入 Works with Home Assistant 计划对我们来说是顺理成章的一步。这让我们能够将产品带给更庞大的社区，并使我们的客户能够将它们无缝集成到各种智能家居环境中。我们坚信未来在于开放性和互操作性——这也是我们有意选择那些能为用户提供长期投资保障和最大灵活性的合作伙伴关系的原因。"</p>
+<em style="text-align: right; display: block;">- ELTAKO 北欧和西欧销售总监 Kai Sepp</em>
 </div>
 
-## Devices
+## 设备
 
-ELTAKO’s [integration](/integrations/eltako/) with Home Assistant starts with items from the 64 series, which was awarded the SmartHome Germany Award this year. This is the brand’s line that uses Matter over Wi-Fi, showing just how serious they are about interoperability moving forward.
+ELTAKO 与 Home Assistant 的[集成](/integrations/eltako/)始于 64 系列产品，该系列今年荣获了 SmartHome Germany 大奖。这是该品牌采用 Matter over Wi-Fi 的产品线，充分表明了他们对未来互操作性的重视。
 
-We were also lucky enough to see the ELTAKO team at ISE Barcelona this year, and we’ll be catching up with them again at the Connectivity Standards Alliance (CSA) meeting in November, also in Barca. Since CSA certification is a must for brands joining the program, it’s great to see ELTAKO so engaged.
+我们今年还有幸在巴塞罗那 ISE 展会上见到了 ELTAKO 团队，并将在 11 月同样于巴塞罗那举行的 Connectivity Standards Alliance（CSA）会议上与他们再次相聚。由于 CSA 认证是品牌加入该计划的必要条件，看到 ELTAKO 如此积极参与令人欣喜。
 
-As always, all the devices below have gone through our rigorous certification process to ensure they meet our standards for performance, reliability and open-home compatibility.
+一如既往，以下所有设备都经过了我们严格的认证流程，以确保它们符合我们在性能、可靠性和开放家居兼容性方面的标准。
 
-What devices have been certified?
+哪些设备已获得认证？
 
 {% include integrations/device_list.html brand="eltako" %}
 
-These Matter devices that work over Wi-Fi are all about giving you freedom to control your current hardware – switch lights on and off and dim them automatically – without replacing it all. The shading actuator is particularly useful in continental Europe, where shutters are more common. It has a good energy-saving use case to reduce the need for air conditioning, since automatic shutters help keep your home cool in summer and warm in winter, potentially reducing utility bills. This also reflects ELTAKO’s wider focus on sustainability – from low-power devices to recyclable packaging and shipping materials.
+这些通过 Wi-Fi 工作的 Matter 设备的核心价值在于让你可以自由控制现有硬件——自动开关和调节灯光亮度——而无需全部更换。遮阳执行器在欧洲大陆尤为实用，因为那里百叶窗更为常见。它有一个很好的节能应用场景，可以减少对空调的需求，因为自动百叶窗有助于在夏季保持家中凉爽、在冬季保持温暖，从而可能降低水电账单。这也体现了 ELTAKO 对可持续性的更广泛关注——从低功耗设备到可回收的包装和运输材料。
 
-In case you didn’t know, when using Matter devices with Home Assistant you have local control with no need for external internet for day-to-day operation. If you do want to access your dashboard while you’re away from home, using [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) is a simple, secure, way to do this (and help fund Home Assistant’s development in the process!).
+顺便一提，在 Home Assistant 中使用 Matter 设备时，你拥有完全的本地控制，日常操作无需外部互联网。如果你确实需要在外出时访问仪表盘，使用 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）是一种简单、安全的方式（同时还能为 Home Assistant 的开发提供资金支持！）。
 
-## Professional quality, support for all
+## 专业品质，人人可享的支持
 
-Like all brands within the Works with Home Assistant program, ELTAKO isn’t just adding our little blue logo to their little blue products – they’re joining our community. That means active engagement and shared expertise to help everyone get the best from their devices. Because ELTAKO’s products are built to professional standards, installation can sometimes require a qualified electrician – especially for wired set-ups. That’s where ELTAKO’s directory of system partners and specialists in many regions, as well as a tech support hotline, can help you find the installation advice you need, whether you’re a complete novice or electrical enthusiast.
+与 Works with Home Assistant 计划中的所有品牌一样，ELTAKO 不仅仅是把我们的蓝色小标志贴在他们的蓝色小产品上——他们还加入了我们的社区。这意味着积极参与和共享专业知识，帮助每个人充分发挥设备的性能。由于 ELTAKO 的产品按照专业标准制造，安装有时需要合格的电工——尤其是有线安装方案。为此，ELTAKO 在许多地区提供系统合作伙伴和专家名录以及技术支持热线，无论你是完全的新手还是电气爱好者，都能找到所需的安装建议。
 
-With ELTAKO on board, we hope Home Assistant users will have further flexibility to explore new devices and experiment with different set-ups, as well as open up more ways to mix and match products to build a professional-standard smart home.
+随着 ELTAKO 的加入，我们希望 Home Assistant 用户能够拥有更大的灵活性去探索新设备、尝试不同的安装方案，并有更多方式混搭产品，打造专业水准的智能家居。
 
-## FAQs
+## 常见问题
 
-**Q: If I have a device that is not listed under ‘Works with Home Assistant’ does this mean it’s not supported?**
+**问：如果我有一个未列在"Works with Home Assistant"下的设备，这是否意味着它不受支持？**
 
-A: No! It just means that it hasn’t gone through a testing schedule with our team or doesn’t fit the requirements of the program. It might function perfectly well but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don’t currently test under the program.
+答：不！这只意味着它尚未经过我们团队的测试计划，或者不符合该计划的要求。它可能运行得非常好，只是会在稍后被加入测试计划，或者它可能通过我们目前在该计划中尚未测试的其他连接类型工作。
 
-**Q: OK, so what’s the point of the Works with program?**
+**问：那么，Works with 计划的意义是什么？**
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have key functionality within Home Assistant, operate locally without the need for cloud, and will continue to do so long-term.
+答：它突出展示了我们已知与 Home Assistant 配合良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须在 Home Assistant 中具备关键功能，无需云端即可本地运行，并且将长期保持这一状态。
 
-**Q: How were these devices tested?**
+**问：这些设备是如何测试的？**
 
-A: All devices in this list were tested using a standard HA Green Hub and with our [certified Matter Integration](/integrations/matter/). If you have another set-up that’s not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+答：此列表中的所有设备均使用标准 HA Green Hub 和我们的[认证 Matter 集成](/integrations/matter/)进行测试。如果你使用其他配置也没有问题，但我们以这些为测试基准，因为这是我们团队在生态系统内进行认证的最有效方式。
 
-**Q: Will you be adding more ELTAKO devices to the program?**
+**问：你们会向该计划添加更多 ELTAKO 设备吗？**
 
-A: Why not! We’re thrilled to foster a close relationship with the team at ELTAKO to work together on any upcoming releases, or add in further products that are not yet listed here. We’re really excited about what ELTAKO are doing with EnOcean and green power generally, but we haven’t tested or certified any of these products yet. We don’t have this protocol as part of the Works with Home Assistant certification (even if people are already using [EnOcean in Home Assistant](/integrations/enocean/)), and could explore how we certify these kinds of products.
+答：为什么不呢！我们非常高兴能与 ELTAKO 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的更多产品。我们对 ELTAKO 在 EnOcean 和绿色能源方面的进展感到非常兴奋，但我们尚未测试或认证这些产品。该协议目前不属于 Works with Home Assistant 认证的一部分（即使人们已经在 [Home Assistant 中使用 EnOcean](/integrations/enocean/)），我们可以探索如何认证这类产品。

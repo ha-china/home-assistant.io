@@ -12,291 +12,203 @@ categories:
   - Core
 og_image: /images/blog/2023-06/social.png
 ---
-
 <a href='/integrations/#version/2023.6'><img src='/images/blog/2023-06/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2023.6! 🎉
+Home Assistant Core 2023.6！🎉
 
-Get ready for a classic, old-fashioned, jam-packed release! 🤯
+准备好迎接一个经典、传统、内容满满的版本发布吧！🤯
 
-I am excited about so many things being shipped in this release that it is
-hard to pick a favorite 😅 This release has it all.
+这次发布中有太多让我兴奋的东西，以至于很难选出最喜欢的一个 😅 这个版本应有尽有。
 
-Being able to directly use and back up my Home Assistant configuration to my
-network storage is absolutely incredible! But I also really enjoy the new and
-clean integrations dashboard and pages.
+能够直接使用我的 Home Assistant 配置并将其备份到我的网络存储，这实在太棒了！但我也非常喜欢全新、整洁的集成仪表盘和页面。
 
-The feature that greatly improved the Home Approval Factor in my household
-is definitely the addition of the new favorite colors in the light dialogs 🎨
+大大提升了我家中"家庭认可度"的功能，绝对是灯光对话框中新增的收藏颜色 🎨
 
-Enjoy the release!
+享受这个版本吧！
 
 ../Frenck
 
 <!--more-->
 
-- [Connect and use your existing network storage](#connect-and-use-your-existing-network-storage)
-- [Integrations dashboard \& pages](#integrations-dashboard--pages)
-- [Light entity dialog improvements: favorite colors](#light-entity-dialog-improvements-favorite-colors)
-- [Added to the entity dialog: last changed](#added-to-the-entity-dialog-last-changed)
-- [Related information](#related-information)
-- [Copy 'n paste support in the automation editor](#copy-n-paste-support-in-the-automation-editor)
-- [Python 3.11 and significant performance upgrades](#python-311-and-significant-performance-upgrades)
+- [连接并使用你现有的网络存储](#connect-and-use-your-existing-network-storage)
+- [集成仪表盘和页面](#integrations-dashboard--pages)
+- [灯光实体对话框改进：收藏颜色](#light-entity-dialog-improvements-favorite-colors)
+- [实体对话框新增：最后更改时间](#added-to-the-entity-dialog-last-changed)
+- [相关信息](#related-information)
+- [自动化编辑器中的复制粘贴支持](#copy-n-paste-support-in-the-automation-editor)
+- [Python 3.11 和显著的性能提升](#python-311-and-significant-performance-upgrades)
 - [Matter 1.1](#matter-11)
-- [Z-Wave updates](#z-wave-updates)
-- [New entities! Date, time, date/time](#new-entities-date-time-datetime)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2023.6.1 - June 8](#release-202361---june-8)
-- [Release 2023.6.2 - June 14](#release-202362---june-14)
-- [Release 2023.6.3 - June 23](#release-202363---june-23)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+- [Z-Wave 更新](#z-wave-updates)
+- [新实体！日期、时间、日期/时间](#new-entities-date-time-datetime)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2023.6.1 版本 - 6 月 8 日](#release-202361---june-8)
+- [2023.6.2 版本 - 6 月 14 日](#release-202362---june-14)
+- [2023.6.3 版本 - 6 月 23 日](#release-202363---june-23)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-Don't forget to [join our release party live stream on YouTube](https://www.youtube.com/watch?v=C1eLZLtvc_k)
-7 June 2023, at 12:00 PDT / 21:00 CEST!
+别忘了[加入我们在 YouTube 上的发布派对直播](https://www.youtube.com/watch?v=C1eLZLtvc_k)，时间是 2023 年 6 月 7 日 12:00 PDT / 21:00 CEST！
 
 <lite-youtube videoid="C1eLZLtvc_k" videotitle="Home Assistant 2023.6 Release Party"></lite-youtube>
 
-## Connect and use your existing network storage
+## 连接并使用你现有的网络存储
 
-Do you have a network storage in your home? Like a QNAP or Synology NAS?
-This release adds the ability to add and use that storage with Home Assistant!
+你家里有网络存储吗？比如 QNAP 或 Synology NAS？这个版本增加了在 Home Assistant 中添加并使用这些存储的功能！
 
-This long and highly requested feature is now available when running the
-Home Assistant Operating System. In the {% my storage title="**Settings** > **System** > **Storage**" %}
-menu, you can now find a whole new set of controls to connect to your storage
-and use it to, for example, use your network share as a media source
-in Home Assistant.
+这个期待已久、呼声很高的功能现在在运行 Home Assistant Operating System 时可用。在 {% my storage title="**Settings** > **System** > **Storage**" %} 菜单中，你现在可以找到一整套全新的控制选项来连接你的存储，并使用它，例如，将你的网络共享作为 Home Assistant 中的媒体源。
 
 <img class="no-shadow" src='/images/blog/2023-06/network-storage.png' alt='Screenshot showing two external network storages attached to Home Assistant.'>
 
-Even better: You can use it as a target for your backups so that when
-Home Assistant creates a backup for you, it will store it directly on
-your network storage.
+更棒的是：你可以将它作为备份的目标，这样当 Home Assistant 为你创建备份时，它会直接将备份存储到你的网络存储上。
 
-Multiple network storages are also supported; if you like, you can
-easily add more.
+还支持多个网络存储；如果你愿意，可以轻松添加更多。
 
-## Integrations dashboard & pages
+## 集成仪表盘和页面
 
-The integrations dashboard has gotten a major overhaul!
+集成仪表盘进行了大改版！
 
-There have been quite some usability issues with the previous version of the
-integration dashboard. For example, if you use [ESPHome] with many devices,
-you are undoubtedly familiar with the annoying scrolling in that little card. Or,
-big error messages stretching those cards out, messing up the whole page.
+之前版本的集成仪表盘存在不少易用性问题。例如，如果你使用带有许多设备的 [ESPHome]，你无疑对那个小卡片中恼人的滚动很熟悉。又或者，巨大的错误消息把卡片撑开，弄乱了整个页面。
 
-This release brings in a whole new integrations dashboard that addresses many
-of these issues, aiming to provide a cleaner and more consistent experience.
+这个版本带来了全新的集成仪表盘，解决了许多这些问题，旨在提供更整洁、更一致的体验。
 
 <img class="no-shadow" src='/images/blog/2023-06/integrations-dashboard.png' alt='Screenshot showing the look and feel of the new integrations dashboard.'>
 
-Device based integrations, like ESPHome, are combined: no more scrolling.
-A failing integration no longer stretches the layout or makes the
-layout "jump" during retries. Custom integrations and integrations relying
-on the cloud are now more visibly marked.
+基于设备的集成（如 ESPHome）被合并在一起：不再需要滚动。出现故障的集成不再会撑开布局或在重试时让布局"跳动"。自定义集成和依赖云端的集成现在有了更明显的标记。
 
-Selecting the cog icon on the integration card will bring you to a brand new
-integrations page, showing all information about the integration:
+点击集成卡片上的齿轮图标，将带你进入一个全新的集成页面，显示有关该集成的所有信息：
 
 <img class="no-shadow" src='/images/blog/2023-06/integration-page.png' alt='Screenshot showing an integration page, in this case, the integration page of ESPHome.'>
 
-In the above example, the ESPHome integration page shows all devices
-this integration has. All the information and options, previously squashed into
-the integration dashboard, are now available here.
+在上面的示例中，ESPHome 集成页面显示了该集成的所有设备。之前挤在集成仪表盘中的所有信息和选项，现在都可以在这里找到。
 
-These brand new integration pages are helpful in other places in Home Assistant.
-For example, the device pages can now link back directly to the integration
-that provided it.
+这些全新的集成页面在 Home Assistant 的其他地方也很有用。例如，设备页面现在可以直接链接回提供它的集成。
 
 [ESPHome]: https://esphome.io
 
-## Light entity dialog improvements: favorite colors
+## 灯光实体对话框改进：收藏颜色
 
-Recently we introduced new controls in the light entity dialog, and this release
-iterates on the design by adding the current brightness, new controls,
-and adding favorite colors! 🎨
+最近我们在灯光实体对话框中引入了新的控件，这个版本在设计上进行了迭代，添加了当前亮度、新控件，并加入了收藏颜色！🎨
 
 <img class="no-shadow" src='/images/blog/2023-06/light-dialog-favorite-colors.png' alt='Screenshot showing the improved light entity dialog, with the new favorite colors.'>
 
-Each light (or light group) has its own set of colors. These colors can
-be added, changed, removed, and reorganized using drag-and-drop. To enter
-edit mode, select and hold one of the colors:
+每盏灯（或灯光组）都有自己的一组颜色。这些颜色可以通过拖放来添加、更改、删除和重新排序。要进入编辑模式，请选择并按住其中一个颜色：
 
 <img class="no-shadow" src='/images/blog/2023-06/edit-favorite-colors.gif' alt='Screen recording demonstrating editing favorite colors.'>
 
-## Added to the entity dialog: last changed
+## 实体对话框新增：最后更改时间
 
-By popular request, the information on when an entity was last changed has
-been added back to the new entity information dialogs.
+应大家的热切要求，实体最后更改时间的信息已被重新添加到新的实体信息对话框中。
 
-Not only that, [@piitaya] added a very nice easter egg! You can click on it
-to toggle between the relative and absolute format!
+不仅如此，[@piitaya] 还添加了一个非常棒的彩蛋！你可以点击它在相对格式和绝对格式之间切换！
 
 <center><img class="no-shadow" src='/images/blog/2023-06/toggle-last-changed.gif' alt='Screen recording demonstrating how to toggle between relative and absolute time.'></center>
 
 [@piitaya]: https://github.com/piitaya
 
-## Related information
+## 相关信息
 
-Which automation is using that blueprint? Well, Home Assistant can now tell you
-that! On the {% my blueprints title="**Settings** > **Automations & Scenes** > **Blueprints**" %}
-page, select the three dotted menu on any blueprint to discover which
-automations are using that blueprint.
+哪个自动化正在使用那个蓝图？现在 Home Assistant 可以告诉你了！在 {% my blueprints title="**Settings** > **Automations & Scenes** > **Blueprints**" %} 页面上，点击任意蓝图上的三点菜单，即可发现哪些自动化正在使用该蓝图。
 
-Not only that, if you accidentally try to remove a blueprint that is still in use,
-Home Assistant will stop you from removing it and tell you which automations
-still rely on it.
+不仅如此，如果你不小心尝试删除一个仍在使用中的蓝图，Home Assistant 会阻止你删除它，并告诉你哪些自动化仍在依赖它。
 
-Hold on; there is more related! The related items in the entity information
-dialog were improved as well. The old list of links is gone, and it now shows
-a way more modern view of all related items for an entity:
+等等，还有更多相关功能！实体信息对话框中的相关项目也得到了改进。旧的链接列表不见了，现在它以一种现代得多的方式显示实体的所有相关项目：
 
 <img class="no-shadow" src='/images/blog/2023-06/related-information.png' alt='Screenshot of the improved related entity information dialog.'>
 
-Notice how it nicely links back to the new integration page here too!
+注意，它在这里也很好地链接回了新的集成页面！
 
-## Copy 'n paste support in the automation editor
+## 自动化编辑器中的复制粘贴支持
 
-An amazing contribution by [@karwosts] in this release that adds cut, copy
-& paste capabilities to the automation and script editors!
+[@karwosts] 在这个版本中做出了一个了不起的贡献，为自动化和脚本编辑器添加了剪切、复制和粘贴功能！
 
-You can now copy and paste any trigger, condition, and action into different
-places of your automation and even paste it into a different automation
-altogether!
+你现在可以将任意触发器、条件和动作复制并粘贴到自动化的不同位置，甚至可以将其粘贴到一个完全不同的自动化中！
 
 <img class="no-shadow" src='/images/blog/2023-06/cut-copy-past-automations.gif' alt='Screen recording demonstrating cutting & pasting a condition in the automation editor.'>
 
 [@karwosts]: https://github.com/karwosts
 
-## Python 3.11 and significant performance upgrades
+## Python 3.11 和显著的性能提升
 
-This release ships running on Python 3.11! In case you are wondering, what is
-that? Well, Python is the language the Core of Home Assistant is written in.
+这个版本基于 Python 3.11 运行！如果你想知道，这是什么？嗯，Python 是 Home Assistant Core 所使用的编程语言。
 
-Why it matters? It is seriously faster! 🚀
+为什么这很重要？因为它确实更快了！🚀
 
-If you run the Home Assistant Operating System or are using the Home Assistant
-Container installation type: You won't have to do anything as we handle the
-upgrade to Python 3.11 for you.
+如果你运行 Home Assistant Operating System 或使用 Home Assistant Container 安装类型：你无需做任何事情，我们会为你处理升级到 Python 3.11 的工作。
 
-And that is not all in terms of performance. We've also upgraded internal parts,
-including a newer SQLite version that should be faster. Oh! And, of course,
-[@bdraco] has been all over the place to optimize a lot (a lot lot).
+性能方面的提升还不止这些。我们还升级了内部组件，包括更新版本的 SQLite，它应该会更快。哦！当然，[@bdraco] 到处都在进行大量（非常大量）的优化。
 
-This release can be expected to be a lot faster (or less consuming) of resources
-at runtime.
+预计这个版本在运行时会更快（或消耗更少的资源）。
 
 [@bdraco]: https://github.com/bdraco
 
 ## Matter 1.1
 
-The Matter implementation within Home Assistant is now based on the freshly
-released 1.1 version of the Matter standard. This brings a ton of stability
-fixes and improvements, but unfortunately, no new features.
+Home Assistant 中的 Matter 实现现在基于刚发布的 Matter 标准 1.1 版本。这带来了大量的稳定性修复和改进，但遗憾的是没有新功能。
 
-Thanks to [@Diegorro98], we do now have support for tilt covers! Besides that,
-this Home Assistant release ships with several generic bugfixes and
-optimizations; we've managed to squeeze out some additional performance to
-make state updates for your Matter devices lightning-fast 🚀
+感谢 [@Diegorro98]，我们现在支持百叶窗倾斜控制了！除此之外，这个 Home Assistant 版本还包含了一些通用的错误修复和优化；我们设法挤出了额外的性能，让你的 Matter 设备的状态更新快如闪电 🚀
 
-All these stability improvements to both the Matter stack and our
-implementation did not go unnoticed:
+Matter 协议栈和我们的实现的所有这些稳定性改进都没有被忽视：
 
 <lite-youtube videoid="PsNdR-m5pwE" videotitle="This ACTUALLY Works Now!?"></lite-youtube>
 
 [@Diegorro98]: https://github.com/Diegorro98
 
-## Z-Wave updates
+## Z-Wave 更新
 
-There has been quite a bit of progress on Z-Wave in Home Assistant.
+Home Assistant 中的 Z-Wave 取得了相当大的进展。
 
-Thanks to [@raman325], the integration reached platinum level 🏆 on our
-[quality scale]. This means the integration now does things right according
-to best practices which should mean a better user experience in general.
+感谢 [@raman325]，该集成在我们的[质量标准]上达到了白金级别 🏆。这意味着该集成现在按照最佳实践正确地做事，这应该意味着总体上更好的用户体验。
 
-Have you ever turned on a Z-Wave light from the Home Assistant UI just to see
-the toggle going off again after a couple of seconds, then after some more
-seconds seeing it going back to on? This long-standing issue (that even got the
-nickname flip/flop) for certain devices, that are slow to respond to their
-state has finally been addressed.
+你是否曾经从 Home Assistant UI 打开一盏 Z-Wave 灯，却看到开关在几秒钟后又变回关闭状态，然后又过了几秒钟才看到它重新变为开启状态？对于某些响应状态较慢的设备，这个长期存在的问题（甚至得到了"翻转/回弹"的绰号）终于得到了解决。
 
-For those of you that like to automate everything, you can now automate not
-only the Z-Wave device state but also the device configuration. We added device
-configuration parameter entities so that almost every Z-Wave device setting
-is now available as an entity.
+对于那些喜欢将一切自动化的用户，你现在不仅可以自动化 Z-Wave 设备状态，还可以自动化设备配置。我们添加了设备配置参数实体，因此几乎每个 Z-Wave 设备设置现在都可以作为实体使用。
 
-Not stopping there, we also added entities for device connection statistics,
-which you can use to, for example, create a notification if a device generates
-more than a certain amount of dropped messages. If you want to track
-a misbehaving device, you can enable these sensors to view the history
-of the connection performance.
+不止于此，我们还添加了设备连接统计的实体，你可以用它来，例如，在设备丢弃的消息超过一定数量时创建通知。如果你想追踪一个行为异常的设备，可以启用这些传感器来查看连接性能的历史记录。
 
-In the background, [@AlCalzone] is working tirelessly on the [Z-Wave JS driver],
-which is the foundation of our Z-Wave integration. Among other things, some
-devices are now faster to interview during addition, and more devices
-can be configured.
+在幕后，[@AlCalzone] 正在不知疲倦地开发 [Z-Wave JS driver]，它是我们 Z-Wave 集成的基础。除其他外，一些设备在添加时的访谈速度更快了，并且可以配置更多设备。
 
 [Z-Wave JS driver]: https://github.com/zwave-js/node-zwave-js/
 [@raman325]: https://github.com/raman325
 [quality scale]: /docs/quality_scale/
 [@AlCalzone]: https://github.com/AlCalzone
 
-## New entities! Date, time, date/time
+## 新实体！日期、时间、日期/时间
 
-We welcome three new entity types in this release:
-[`date`](/integrations/date), [`time`](/integrations/time) & [`datetime`](/integrations/datetime).
+我们在这个版本中欢迎三种新的实体类型：
+[`date`](/integrations/date)、[`time`](/integrations/time) 和 [`datetime`](/integrations/datetime)。
 
-These entities allow integrations to provide date, time, or date/time input
-controls from the UI. They are very similar to the [input datetime](/integrations/input_datetime)
-helper but are available for use by integrations.
+这些实体允许集成从 UI 提供日期、时间或日期/时间输入控件。它们与 [input datetime](/integrations/input_datetime) 辅助元素非常相似，但可供集成使用。
 
 <p class='img'>
 <img src='/images/blog/2023-06/new-date-time-entities.png' alt='Screenshot showing the new date & time entities introduced'></a>
-How the new time, date, and date/time entities will look like on your dashboards.
+新的时间、日期和日期/时间实体在仪表盘上的外观。
 </p>
 
-They are so new that no integrations are using them yet, but you can expect
-to see usage in (custom) integrations of these soon!
+它们太新了，目前还没有集成在使用它们，但你可以期待很快就会在（自定义）集成中看到它们的使用！
 
-Thanks for creating those [@raman325]!
+感谢 [@raman325] 创建了这些！
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are much more easter bunnies in this release; here are some of the other
-noteworthy changes this release:
+这个版本中还有更多复活节彩蛋；以下是这个版本中其他一些值得关注的变更：
 
-- When using services in the UI (like in the automation editor), only options
-  and settings available to the selected target devices & entities will be shown.
-  This makes the UI much cleaner! Thanks, [@emontnemery] and [@bramkragten]!
-- The [Roborock] integration (introduced in the previous release) received much
-  love and now provides a wide range of new entities. Thanks [@Lash-L]!
-- The [Android TV Remote] integration now provides a media player entity too!
-  Nice, [@Drafteed]!
-- [KNX] now provides its own panel, allowing you to upload your KNX
-  project file, and offers a group monitor for live bus diagnostics.
-  Information from the project is also used for device triggers.
-  Amazing [@marvin-w] and [@farmio]!
-- [@bdraco] added the option to disable Webhooks for [ONVIF] in case your
-  camera isn't fully following specifications.
-- The [variables action] is now also available in the automation and script
-  editors in the UI. Thanks, [@piitaya]
-- The add-on dashboard now has a search bar. Helpful, [@bramkragten]!
-- The [Samsung TV] now has a remote entity, allowing you to send remote key
-  presses directly to your TV! Thanks [@peitschie]!
-- The {% my developer_states title="States in the developer tools" %} now
-  uses the entity ID in the entity ID picker. Thanks, [@bramkragten]!
-- [@gjohansson-ST] added a service to change a running timer helper, [@frenck]
-  did something similar and added a service to set the value of a counter helper.
-- The [AccuWeather] integration now provides sensors for the weather condition
-  and solar irradiance values. Thanks, [@bieniu]
-- You can now update your [QNAP QSW] directly from Home Assistant. Nice [@Noltari]!
-- The [BMW Connected Drive] now allows you to toggle climate on/off and new
-  entities related to the charging of your car. Thanks, [@rikroe] and [@cpoulsen]!
+- 在 UI 中使用服务时（例如在自动化编辑器中），只会显示所选目标设备和实体可用的选项和设置。这让 UI 更加整洁！感谢 [@emontnemery] 和 [@bramkragten]！
+- [Roborock] 集成（在上一版本中引入）得到了大量改进，现在提供了广泛的新实体。感谢 [@Lash-L]！
+- [Android TV Remote] 集成现在也提供了媒体播放器实体！不错，[@Drafteed]！
+- [KNX] 现在提供了自己的面板，允许你上传 KNX 项目文件，并提供用于实时总线诊断的组监视器。项目中的信息也用于设备触发器。太棒了，[@marvin-w] 和 [@farmio]！
+- [@bdraco] 添加了为 [ONVIF] 禁用 Webhook 的选项，以防你的摄像头没有完全遵循规范。
+- [variables action] 现在也可以在 UI 的自动化和脚本编辑器中使用。感谢 [@piitaya]
+- 附加组件仪表盘现在有了搜索栏。很有用，[@bramkragten]！
+- [Samsung TV] 现在有了遥控器实体，允许你直接向电视发送遥控按键！感谢 [@peitschie]！
+- {% my developer_states title="States in the developer tools" %} 现在在实体 ID 选择器中使用实体 ID。感谢 [@bramkragten]！
+- [@gjohansson-ST] 添加了更改正在运行的计时器辅助元素的服务，[@frenck] 做了类似的事情，添加了设置计数器辅助元素值的服务。
+- [AccuWeather] 集成现在提供天气状况和太阳辐照度值的传感器。感谢 [@bieniu]
+- 你现在可以直接从 Home Assistant 更新你的 [QNAP QSW]。不错，[@Noltari]！
+- [BMW Connected Drive] 现在允许你开关空调，并新增了与汽车充电相关的实体。感谢 [@rikroe] 和 [@cpoulsen]！
 
 [@peitschie]: https://github.com/peitschie
 [Samsung TV]: /integrations/samsungtv
@@ -323,30 +235,27 @@ noteworthy changes this release:
 [Roborock]: /integrations/roborock
 [variables action]: /docs/scripts/#variables
 
-## New Integrations
+## 新集成
+我们在这个版本中欢迎以下新集成：
 
-We welcome the following new integrations in this release:
+- **[Airzone Cloud]**，由 [@Noltari] 添加<br />
+  为你的 Aidoo、Easyzone 或 Flexa 空调提供气候控制。
+- **[Date]**、**[Time]** 和 **[Date/Time]**，由 [@raman325] 添加<br />
+  新的实体类型，允许集成提供日期/时间控件。
+- **[Electra Smart]**，由 [@jafar-atili] 添加<br />
+  从 Home Assistant 控制你的 Electra Air 空调。
+- **[Google Generative AI Conversation]**，由 [@tronikos] 添加<br />
+  由 Google Generative AI 驱动的对话代理。
+- **[JVC Projector]**，由 [@SteveEasley] 添加<br />
+  你现在可以自动化你的网络可控 JVC 投影仪。
+- **[YouTube]**，由 [@joostlek] 添加<br />
+  将你喜爱的 YouTube 频道添加为传感器。
 
-- **[Airzone Cloud]**, added by [@Noltari]<br />
-  Climate control for your Aidoo, Easyzone, or Flexa air conditioners.
-- **[Date]**, **[Time]**, and **[Date/Time]**, added by [@raman325]<br />
-  New entity types that allow integrations to provide date/time controls.
-- **[Electra Smart]**, added by [@jafar-atili]<br />
-  Control your Electra Air air conditioner from Home Assistant.
-- **[Google Generative AI Conversation]**, added by [@tronikos]<br />
-  A conversation agent powered by Google Generative AI.
-- **[JVC Projector]**, added by [@SteveEasley]<br />
-  You can now automate your network controllable JVC Projector.
-- **[YouTube]**, added by [@joostlek]<br />
-  Add your favorite YouTube channels as sensors.
+这个版本还有一个新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，以帮助提高可发现性。这个是新的：
 
-This release also has a new virtual integration. Virtual integrations
-are stubs that are handled by other (existing) integrations to help with
-findability. This one is new:
-
-- **[Piper]** provided by [Wyoming], added by [@frenck]
-- **[Whisper]** provided by [Wyoming], added by [@frenck]
-- **[Yale Home]** provided by [August], added by [@bdraco]
+- **[Piper]**，由 [Wyoming] 提供，由 [@frenck] 添加
+- **[Whisper]**，由 [Wyoming] 提供，由 [@frenck] 添加
+- **[Yale Home]**，由 [August] 提供，由 [@bdraco] 添加
 
 [@bdraco]: https://github.com/bdraco
 [@frenck]: https://github.com/frenck
@@ -370,14 +279,14 @@ findability. This one is new:
 [Yale Home]: /integrations/yale_home
 [YouTube]: /integrations/youtube
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[Deutscher Wetterdienst (DWD) Weather Warnings]**, done by [@andarotajo]
-- **[GeoJSON]**, done by [@exxamalte]
-- **[Last.fm]**, done by [@joostlek]
-- **[Philips Dynalite]**, done by [@ziv1234]
+- **[Deutscher Wetterdienst (DWD) Weather Warnings]**，由 [@andarotajo] 完成
+- **[GeoJSON]**，由 [@exxamalte] 完成
+- **[Last.fm]**，由 [@joostlek] 完成
+- **[Philips Dynalite]**，由 [@ziv1234] 完成
 
 [@andarotajo]: https://github.com/andarotajo
 [@exxamalte]: https://github.com/exxamalte
@@ -388,32 +297,32 @@ The following integrations are now available via the Home Assistant UI:
 [Last.fm]: /integrations/lastfm
 [Philips Dynalite]: /integrations/dynalite
 
-## Release 2023.6.1 - June 8
+## 2023.6.1 版本 - 6 月 8 日
 
-- Add error handling to input_select integration ([@j4n-e4t] - [#93940]) ([input_select docs])
-- Fix OTBR reset ([@emontnemery] - [#94157]) ([thread docs]) ([otbr docs])
-- Bump melnor-bluetooth to fix a timezone issue ([@vanstinator] - [#94159]) ([melnor docs])
-- Fix Abode unit of measurement ([@joostlek] - [#94168]) ([abode docs])
-- Bump pyoverkiz to 1.8.0 ([@iMicknl] - [#94176]) ([overkiz docs])
-- Rename Local Media to My Media ([@balloob] - [#94201]) ([media_source docs])
-- Fix ambiclimate for Python 3.11 ([@megakid] - [#94203]) ([ambiclimate docs])
-- Require pydantic 1.10.8 or higher ([@allenporter] - [#94208])
-- Set httpx log level to warning ([@jpbede] - [#94217])
-- Update aioairzone-cloud to v0.1.8 ([@Noltari] - [#94223]) ([airzone_cloud docs])
-- Bump python-opensky ([@joostlek] - [#93916]) ([opensky docs])
-- Bump python-opensky to 0.0.9 ([@joostlek] - [#94224]) ([opensky docs])
-- Bump pulsectl to 23.5.2 ([@chatziko] - [#94227]) ([pulseaudio_loopback docs])
-- Fix imap crash on email without subject ([@jbouwh] - [#94230]) ([imap docs])
-- Solve wrong return code from modbus. ([@janiversen] - [#94234]) ([flexit docs])
-- Catch exception when user has no lastfm friends ([@joostlek] - [#94235]) ([lastfm docs])
-- Bump aiohomekit to 2.6.5 (fixes python 3.11 regression) ([@Jc2k] - [#94245]) ([homekit_controller docs])
-- Retrieve friends in an async manner in Lastfm ([@joostlek] - [#94255]) ([lastfm docs])
-- Update frontend to 20230608.0 ([@piitaya] - [#94256]) ([frontend docs])
-- Bump unifiprotect to 4.10.2 ([@AngellusMortis] - [#94263]) ([unifiprotect docs])
-- Fix default value when logger used ([@balloob] - [#94269]) ([logger docs])
-- Fix repair issue about no yaml for config entries ([@frenck] - [#94271])
-- Restructure Insteon start-up ([@teharris1] - [#92818]) ([insteon docs])
-- Fix Insteon startup for users with X10 devices ([@teharris1] - [#94277]) ([insteon docs])
+- 为 input_select 集成添加错误处理（[@j4n-e4t] - [#93940]）（[input_select docs]）
+- 修复 OTBR 重置（[@emontnemery] - [#94157]）（[thread docs]）（[otbr docs]）
+- 升级 melnor-bluetooth 以修复时区问题（[@vanstinator] - [#94159]）（[melnor docs]）
+- 修复 Abode 的测量单位（[@joostlek] - [#94168]）（[abode docs]）
+- 将 pyoverkiz 升级到 1.8.0（[@iMicknl] - [#94176]）（[overkiz docs]）
+- 将 Local Media 重命名为 My Media（[@balloob] - [#94201]）（[media_source docs]）
+- 修复 Python 3.11 下的 ambiclimate（[@megakid] - [#94203]）（[ambiclimate docs]）
+- 要求 pydantic 1.10.8 或更高版本（[@allenporter] - [#94208]）
+- 将 httpx 日志级别设置为 warning（[@jpbede] - [#94217]）
+- 将 aioairzone-cloud 更新到 v0.1.8（[@Noltari] - [#94223]）（[airzone_cloud docs]）
+- 升级 python-opensky（[@joostlek] - [#93916]）（[opensky docs]）
+- 将 python-opensky 升级到 0.0.9（[@joostlek] - [#94224]）（[opensky docs]）
+- 将 pulsectl 升级到 23.5.2（[@chatziko] - [#94227]）（[pulseaudio_loopback docs]）
+- 修复 imap 在没有主题的电子邮件上崩溃的问题（[@jbouwh] - [#94230]）（[imap docs]）
+- 解决 modbus 返回错误代码的问题。（[@janiversen] - [#94234]）（[flexit docs]）
+- 当用户没有 lastfm 好友时捕获异常（[@joostlek] - [#94235]）（[lastfm docs]）
+- 将 aiohomekit 升级到 2.6.5（修复 Python 3.11 回归问题）（[@Jc2k] - [#94245]）（[homekit_controller docs]）
+- 在 Lastfm 中以异步方式获取好友（[@joostlek] - [#94255]）（[lastfm docs]）
+- 将前端更新到 20230608.0（[@piitaya] - [#94256]）（[frontend docs]）
+- 将 unifiprotect 升级到 4.10.2（[@AngellusMortis] - [#94263]）（[unifiprotect docs]）
+- 修复使用 logger 时的默认值问题（[@balloob] - [#94269]）（[logger docs]）
+- 修复关于配置条目没有 yaml 的修复问题（[@frenck] - [#94271]）
+- 重构 Insteon 启动过程（[@teharris1] - [#92818]）（[insteon docs]）
+- 修复拥有 X10 设备的用户的 Insteon 启动问题（[@teharris1] - [#94277]）（[insteon docs]）
 
 [#92818]: https://github.com/home-assistant/core/pull/92818
 [#93916]: https://github.com/home-assistant/core/pull/93916
@@ -483,39 +392,37 @@ The following integrations are now available via the Home Assistant UI:
 [thread docs]: /integrations/thread/
 [unifiprotect docs]: /integrations/unifiprotect/
 
-## Release 2023.6.2 - June 14
-
-- Change pyoppleio to pyoppleio-legacy ([@tinysnake] - [#88050]) ([opple docs])
-- Fix issue with Insteon linked devices maintaining current state ([@teharris1] - [#94286]) ([insteon docs])
-- Bump elkm1-lib to 2.2.5 ([@gwww] - [#94296]) ([elkm1 docs])
-- Bump pylitterbot to 2023.4.2 ([@natekspencer] - [#94301]) ([litterrobot docs])
-- Upgrade sisyphus-control to 3.1.3 ([@jkeljo] - [#94310]) ([sisyphus docs])
-- fix: electrasmart - cast temperature to int in set_temperature ([@jafar-atili] - [#94368]) ([electrasmart docs])
-- Fix dep noaa-coops for noaa_tides ([@jbouwh] - [#94370]) ([noaa_tides docs])
-- Fix deprecated asyncio.wait use with coroutines ([@syssi] - [#94371]) ([xiaomi_miio docs])
-- Update xknxproject to 3.1.1 ([@farmio] - [#94375]) ([knx docs])
-- Re-add event listeners after Z-Wave server disconnection ([@raman325] - [#94383]) ([zwave_js docs])
-- Fix ZHA binding api to actually return responses ([@jasonkuster] - [#94388]) ([zha docs])
-- Abort youtube configuration if user has no channel ([@joostlek] - [#94402]) ([youtube docs])
-- Update knx-frontend to 2023.6.9.195839 ([@farmio] - [#94404]) ([knx docs])
-- Bump unifiprotect to 4.10.3 ([@AngellusMortis] - [#94416]) ([unifiprotect docs])
-- Fix: Xiaomi Miio Fan, delay off countdown unit conversion ([@golles] - [#94428]) ([xiaomi_miio docs])
-- Add unit inference for Amps and VA in APCUPSD integration ([@yuxincs] - [#94431]) ([apcupsd docs])
-- Fix manual update for Command Line ([@gjohansson-ST] - [#94433]) ([command_line docs])
-- Fix reload service in Command Line ([@gjohansson-ST] - [#94436]) ([command_line docs])
-- Set default value for endpoint in zwave device automations ([@raman325] - [#94445]) ([zwave_js docs])
-- Revert "Bump pydaikin 2.9.1 (#93635)" ([@mover85] - [#94469]) ([daikin docs])
-- Bump russound_rio to 1.0.0 ([@chphilli] - [#94500]) ([russound_rio docs])
-- Fix entity and device selector TypedDict's ([@raman325] - [#94510])
-- Bump yalexs-ble to 2.1.18 ([@bdraco] - [#94547]) ([august docs]) ([yalexs_ble docs])
-- Bump `regenmaschine` to 2023.06.0 ([@bachya] - [#94554]) ([rainmachine docs])
-- Update Home Assistant base image to 2023.06.0 ([@frenck] - [#94556])
-- Catch InvalidAuthError in `shutdown()` method for Shelly gen2 devices ([@bieniu] - [#94563]) ([shelly docs])
-- Fix keyboard_remote for python 3.11 ([@lanrat] - [#94570]) ([keyboard_remote docs])
-- Fix failed recovery in roku ([@ctalkington] - [#94572]) ([roku docs])
-- Fix failed recovery in ipp ([@ctalkington] - [#94573]) ([ipp docs])
-- Improve multipan debug logging ([@emontnemery] - [#94580]) ([homeassistant_hardware docs])
-
+## 2023.6.2 版本 - 6 月 14 日
+- 将 pyoppleio 更改为 pyoppleio-legacy（[@tinysnake] - [#88050]）（[opple docs]）
+- 修复 Insteon 关联设备保持当前状态的问题（[@teharris1] - [#94286]）（[insteon docs]）
+- 将 elkm1-lib 升级到 2.2.5（[@gwww] - [#94296]）（[elkm1 docs]）
+- 将 pylitterbot 升级到 2023.4.2（[@natekspencer] - [#94301]）（[litterrobot docs]）
+- 将 sisyphus-control 升级到 3.1.3（[@jkeljo] - [#94310]）（[sisyphus docs]）
+- 修复：electrasmart - 在 set_temperature 中将温度转换为 int（[@jafar-atili] - [#94368]）（[electrasmart docs]）
+- 修复 noaa_tides 的依赖 noaa-coops（[@jbouwh] - [#94370]）（[noaa_tides docs]）
+- 修复已弃用的 asyncio.wait 与协程一起使用的问题（[@syssi] - [#94371]）（[xiaomi_miio docs]）
+- 将 xknxproject 更新到 3.1.1（[@farmio] - [#94375]）（[knx docs]）
+- 在 Z-Wave 服务器断开连接后重新添加事件监听器（[@raman325] - [#94383]）（[zwave_js docs]）
+- 修复 ZHA 绑定 API 以实际返回响应（[@jasonkuster] - [#94388]）（[zha docs]）
+- 如果用户没有频道，则中止 YouTube 配置（[@joostlek] - [#94402]）（[youtube docs]）
+- 将 knx-frontend 更新到 2023.6.9.195839（[@farmio] - [#94404]）（[knx docs]）
+- 将 unifiprotect 升级到 4.10.3（[@AngellusMortis] - [#94416]）（[unifiprotect docs]）
+- 修复：Xiaomi Miio 风扇，延迟关闭倒计时单位转换（[@golles] - [#94428]）（[xiaomi_miio docs]）
+- 为 APCUPSD 集成添加安培和伏安的单位推断（[@yuxincs] - [#94431]）（[apcupsd docs]）
+- 修复 Command Line 的手动更新（[@gjohansson-ST] - [#94433]）（[command_line docs]）
+- 修复 Command Line 的重载服务（[@gjohansson-ST] - [#94436]）（[command_line docs]）
+- 为 Z-Wave 设备自动化中的端点设置默认值（[@raman325] - [#94445]）（[zwave_js docs]）
+- 回退"Bump pydaikin 2.9.1 (#93635)"（[@mover85] - [#94469]）（[daikin docs]）
+- 将 russound_rio 升级到 1.0.0（[@chphilli] - [#94500]）（[russound_rio docs]）
+- 修复实体和设备选择器的 TypedDict（[@raman325] - [#94510]）
+- 将 yalexs-ble 升级到 2.1.18（[@bdraco] - [#94547]）（[august docs]）（[yalexs_ble docs]）
+- 将 `regenmaschine` 升级到 2023.06.0（[@bachya] - [#94554]）（[rainmachine docs]）
+- 将 Home Assistant 基础镜像更新到 2023.06.0（[@frenck] - [#94556]）
+- 在针对 Shelly gen2 设备的 `shutdown()` 方法中捕获 InvalidAuthError（[@bieniu] - [#94563]）（[shelly docs]）
+- 修复 keyboard_remote 在 Python 3.11 上的问题（[@lanrat] - [#94570]）（[keyboard_remote docs]）
+- 修复 roku 中恢复失败的问题（[@ctalkington] - [#94572]）（[roku docs]）
+- 修复 ipp 中恢复失败的问题（[@ctalkington] - [#94573]）（[ipp docs]）
+- 改进 multipan 调试日志（[@emontnemery] - [#94580]）（[homeassistant_hardware docs]）
 [#88050]: https://github.com/home-assistant/core/pull/88050
 [#94158]: https://github.com/home-assistant/core/pull/94158
 [#94286]: https://github.com/home-assistant/core/pull/94286
@@ -605,33 +512,33 @@ The following integrations are now available via the Home Assistant UI:
 [zha docs]: /integrations/zha/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2023.6.3 - June 23
+## 2023.6.3 版本发布 - 6 月 23 日
 
-- Register Fully Kiosk services regardless of setup result ([@mheath] - [#88647]) ([fully_kiosk docs])
-- Fortios device tracker updates ([@kimfrellsen] - [#92331]) ([fortios docs])
-- Handle LastFM unavailable ([@joostlek] - [#94456]) ([lastfm docs])
-- Handle Insteon events correctly ([@teharris1] - [#94549]) ([insteon docs])
-- Fix unit for Habitica text sensors ([@atudor2] - [#94550]) ([habitica docs])
-- Bump minimum typing_extensions to 4.6.3 ([@freeDom-] - [#94587]) (dependency)
-- Fix glances raid plugin data ([@freeDom-] - [#94597]) ([glances docs])
-- Make YouTube select lower quality thumbnails ([@joostlek] - [#94652]) ([youtube docs])
-- Add strings for YouTube reauthentication ([@joostlek] - [#94655]) ([youtube docs])
-- Fix bluetooth tracker asyncio usage ([@d03n3rfr1tz3] - [#94695]) ([bluetooth_tracker docs])
-- Fix zwave_js trigger event reattach logic ([@raman325] - [#94702]) ([zwave_js docs])
-- Fix warning from rapt_ble caused by payload version 2 ([@sairon] - [#94718]) ([rapt_ble docs])
-- Fix Totalconnect BinarySensorDeviceClass logic ([@austinmroczek] - [#94772]) ([totalconnect docs])
-- Bump HAP-python to 4.7.0 ([@bdraco] - [#94812]) ([homekit docs]) (dependency)
-- Bump bthome to 2.12.0 ([@Ernst79] - [#94822]) ([bthome docs]) (dependency)
-- Update aioairzone to v0.6.4 ([@Noltari] - [#94873]) ([airzone docs]) (dependency)
-- Bump ical to 4.5.4 ([@allenporter] - [#94894]) ([local_calendar docs])
-- Fix Meteo France blocked config entry when weather alert API fails ([@Quentame] - [#94911]) ([meteo_france docs])
-- Add error handling to hassio issues ([@epenet] - [#94951]) ([hassio docs])
-- Bump Matter Server to 3.5.1: some small fixes and stability improvements ([@marcelveldt] - [#94985]) ([matter docs]) (dependency)
-- Fix zwave_js device diagnostics dump ([@raman325] - [#94999]) ([zwave_js docs])
-- Bump bimmer_connected to 0.13.7 ([@rikroe] - [#95017]) ([bmw_connected_drive docs]) (dependency)
-- Fix goodwe midnight error ([@hmmbob] - [#95041]) ([goodwe docs])
-- Fix removal of orphaned Matter devices ([@marcelveldt] - [#95044]) ([matter docs])
-- Fix KNX device trigger passing info data ([@farmio] - [#95076]) ([knx docs])
+- 无论设置结果如何都注册 Fully Kiosk 服务（[@mheath] - [#88647]）（[fully_kiosk docs]）
+- Fortios 设备追踪器更新（[@kimfrellsen] - [#92331]）（[fortios docs]）
+- 处理 LastFM 不可用的情况（[@joostlek] - [#94456]）（[lastfm docs]）
+- 正确处理 Insteon 事件（[@teharris1] - [#94549]）（[insteon docs]）
+- 修复 Habitica 文本传感器的单位（[@atudor2] - [#94550]）（[habitica docs]）
+- 将 typing_extensions 的最低版本提升到 4.6.3（[@freeDom-] - [#94587]）（依赖项）
+- 修复 glances RAID 插件数据（[@freeDom-] - [#94597]）（[glances docs]）
+- 让 YouTube 选择较低质量的缩略图（[@joostlek] - [#94652]）（[youtube docs]）
+- 为 YouTube 重新认证添加字符串（[@joostlek] - [#94655]）（[youtube docs]）
+- 修复蓝牙追踪器的 asyncio 用法（[@d03n3rfr1tz3] - [#94695]）（[bluetooth_tracker docs]）
+- 修复 zwave_js 触发器事件重新附加逻辑（[@raman325] - [#94702]）（[zwave_js docs]）
+- 修复由 payload 版本 2 引起的 rapt_ble 警告（[@sairon] - [#94718]）（[rapt_ble docs]）
+- 修复 Totalconnect BinarySensorDeviceClass 逻辑（[@austinmroczek] - [#94772]）（[totalconnect docs]）
+- 将 HAP-python 升级到 4.7.0（[@bdraco] - [#94812]）（[homekit docs]）（依赖项）
+- 将 bthome 升级到 2.12.0（[@Ernst79] - [#94822]）（[bthome docs]）（依赖项）
+- 将 aioairzone 更新到 v0.6.4（[@Noltari] - [#94873]）（[airzone docs]）（依赖项）
+- 将 ical 升级到 4.5.4（[@allenporter] - [#94894]）（[local_calendar docs]）
+- 修复天气预警 API 失败时 Meteo France 配置条目被阻塞的问题（[@Quentame] - [#94911]）（[meteo_france docs]）
+- 为 hassio 问题添加错误处理（[@epenet] - [#94951]）（[hassio docs]）
+- 将 Matter Server 升级到 3.5.1：一些小的修复和稳定性改进（[@marcelveldt] - [#94985]）（[matter docs]）（依赖项）
+- 修复 zwave_js 设备诊断转储（[@raman325] - [#94999]）（[zwave_js docs]）
+- 将 bimmer_connected 升级到 0.13.7（[@rikroe] - [#95017]）（[bmw_connected_drive docs]）（依赖项）
+- 修复 goodwe 午夜错误（[@hmmbob] - [#95041]）（[goodwe docs]）
+- 修复孤立 Matter 设备的移除（[@marcelveldt] - [#95044]）（[matter docs]）
+- 修复 KNX 设备触发器传递信息数据的问题（[@farmio] - [#95076]）（[knx docs]）
 
 [#88647]: https://github.com/home-assistant/core/pull/88647
 [#92331]: https://github.com/home-assistant/core/pull/92331
@@ -709,55 +616,38 @@ The following integrations are now available via the Home Assistant UI:
 [youtube docs]: /integrations/youtube/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能的最新消息、社区动态以及其他关于构建开放家庭（Open Home）的新闻。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
-
-## Backward-incompatible changes
+## 不向后兼容的变更
 
 {% details "Python" %}
 
-All Home Assistant versions, of which the Home Assistant project manages the
-Python version for you, have been upgraded to Python 3.11. This affects
-the following installation types:
+所有由 Home Assistant 项目代为管理 Python 版本的 Home Assistant 版本，均已升级到 Python 3.11。这会影响以下安装类型：
 
 - Home Assistant Operating System
 - Home Assistant Container
 - Home Assistant Supervised
 
-This might affect you when using custom integrations, as those must be
-compatible with Python 3.11.
+这可能会在使用自定义集成时影响您，因为这些集成必须与 Python 3.11 兼容。
 
-Furthermore, as of this release, Python 3.10 is deprecated, and support will
-be removed in Home Assistant 2023.8. This **only** affects you if you are
-running Home Assistant Core installation type in your own Python virtual
-environment. Please update your Python version to Python 3.11.
+此外，自本版本起，Python 3.10 已被弃用，并将在 Home Assistant 2023.8 中移除支持。这**仅**在您在自己的 Python 虚拟环境中运行 Home Assistant Core 安装类型时才会影响您。请将您的 Python 版本更新到 Python 3.11。
 
-If you run Home Assistant OS, Home Assistant Container, or Home Assistant
-Supervised, we have taken care of this for you; you will be using Python 3.11
-automatically on upgrade.
+如果您运行的是 Home Assistant OS、Home Assistant Container 或 Home Assistant Supervised，我们已经为您处理好了；升级后您将自动使用 Python 3.11。
 
 {% enddetails %}
 
 {% details "APC UPS Daemon" %}
 
-`sensor.ups_self_test_interval` sensor now properly splits unit "days" from the
-raw data. Previously, it would show `7 days` as the sensor state.
-Now it shows `7` with a unit "Days".
+`sensor.ups_self_test_interval` 传感器现在可以正确地将单位"days"从原始数据中拆分出来。以前，它会将 `7 days` 显示为传感器状态。现在它显示 `7`，单位为"Days"。
 
-([@yuxincs] - [#93844]) ([documentation](/integrations/apcupsd))
+（[@yuxincs] - [#93844]）（[documentation](/integrations/apcupsd)）
 
 [@yuxincs]: https://github.com/yuxincs
 [#93844]: https://github.com/home-assistant/core/pull/93844
@@ -766,19 +656,13 @@ Now it shows `7` with a unit "Days".
 
 {% details "Counter" %}
 
-The `counter` entities no longer restore their previous manually set
-configuration (using the - now deprecated - `counter.configure` service) on
-Home Assistant startup. Instead, it will now use the configuration as set in
-the helper configuration in the UI (or as configured YAML, if used).
+`counter` 实体不再在 Home Assistant 启动时恢复其之前手动设置的配置（使用现已弃用的 `counter.configure` 服务）。取而代之的是，它现在将使用在 UI 中辅助元素配置中设置的配置（如果使用 YAML，则为 YAML 中配置的配置）。
 
-This behavior is removed, as it caused configuration issues, as the new
-configuration was never applied again (but forever restored). This behavior was
-out of the ordinary for Home Assistant and thus now standardized.
+此行为已被移除，因为它会导致配置问题：新配置永远不会再次应用（而是永远被恢复）。这种行为对于 Home Assistant 来说并不常见，因此现在已将其标准化。
 
-The value of the counter is still restored and available across Home Assistant
-restarts.
+计数器的值仍会在 Home Assistant 重启后恢复并保持可用。
 
-([@frenck] - [#93344]) ([documentation](/integrations/counter))
+（[@frenck] - [#93344]）（[documentation](/integrations/counter)）
 
 [@frenck]: https://github.com/frenck
 [#93344]: https://github.com/home-assistant/core/pull/93344
@@ -787,11 +671,9 @@ restarts.
 
 {% details "Command Line" %}
 
-The Command Line integration changes its YAML configuration format from
-an old-style platform configuration to a more modern integration-style
-configuration format.
+Command Line 集成的 YAML 配置格式已从旧式的平台配置更改为更现代的集成式配置格式。
 
-For example, if you have a binary sensor configured previously as:
+例如，如果您之前将一个二进制传感器配置为：
 
 ```yaml
 # Example configuration.yaml entry
@@ -800,8 +682,7 @@ binary_sensor:
     command: "cat /proc/sys/net/ipv4/ip_forward"
 ```
 
-That same binary sensor is now configured under the `command_line` integration
-configuration as:
+那么同一个二进制传感器现在在 `command_line` 集成配置下配置为：
 
 ```yaml
 # Example configuration.yaml entry
@@ -810,11 +691,9 @@ command_line:
       command: "cat /proc/sys/net/ipv4/ip_forward"
 ```
 
-Note: While this is currently not yet a breaking change, it did raise questions
-during our beta testing period. Hence we have added this as a breaking change
-to provide more context.
+注意：虽然这目前还不是一个破坏性变更，但它在我们的 beta 测试期间引发了一些疑问。因此，我们将其作为破坏性变更添加，以提供更多背景信息。
 
-([@gjohansson-ST] - [#92824]) ([documentation](/integrations/command_line))
+（[@gjohansson-ST] - [#92824]）（[documentation](/integrations/command_line)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92824]: https://github.com/home-assistant/core/pull/92824
@@ -823,14 +702,11 @@ to provide more context.
 
 {% details "D-Link Wi-Fi Smart Plugs" %}
 
-The previously deprecated YAML configuration of the D-Link Wi-Fi Smart Plugs
-integration has been removed.
+D-Link Wi-Fi Smart Plugs 集成中先前已弃用的 YAML 配置已被移除。
 
-D-Link Wi-Fi Smart Plugs are now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+D-Link Wi-Fi Smart Plugs 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#92590]) ([documentation](/integrations/dlink))
+（[@gjohansson-ST] - [#92590]）（[documentation](/integrations/dlink)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92590]: https://github.com/home-assistant/core/pull/92590
@@ -839,14 +715,11 @@ removed from your YAML configuration files.
 
 {% details "EDL21" %}
 
-The previously deprecated YAML configuration of the EDL21
-integration has been removed.
+EDL21 集成中先前已弃用的 YAML 配置已被移除。
 
-EDL21 is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+EDL21 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#93551]) ([documentation](/integrations/edl21))
+（[@gjohansson-ST] - [#93551]）（[documentation](/integrations/edl21)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93551]: https://github.com/home-assistant/core/pull/93551
@@ -855,12 +728,9 @@ removed from your YAML configuration files.
 
 {% details "EZVIZ" %}
 
-The binary sensor providing "upgrade available" information has been removed
-and replaced by a new `update` entity. If you use the binary sensor in your
-automations, scripts, or dashboards, you will need to adjust them to
-this change.
+提供"有可用升级"信息的二进制传感器已被移除，并由一个新的 `update` 实体取代。如果您在自动化、脚本或仪表盘中使用了该二进制传感器，则需要根据此变更进行调整。
 
-([@RenierM26] - [#85377]) ([documentation](/integrations/ezviz))
+（[@RenierM26] - [#85377]）（[documentation](/integrations/ezviz)）
 
 [@RenierM26]: https://github.com/RenierM26
 [#85377]: https://github.com/home-assistant/core/pull/85377
@@ -869,14 +739,11 @@ this change.
 
 {% details "Frontier Silicon" %}
 
-The previously deprecated YAML configuration of the Frontier Silicon
-integration has been removed.
+Frontier Silicon 集成中先前已弃用的 YAML 配置已被移除。
 
-Frontier Silicon is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Frontier Silicon 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#93552]) ([documentation](/integrations/frontier_silicon))
+（[@gjohansson-ST] - [#93552]）（[documentation](/integrations/frontier_silicon)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93552]: https://github.com/home-assistant/core/pull/93552
@@ -885,13 +752,11 @@ removed from your YAML configuration files.
 
 {% details "Google Nest" %}
 
-The Google Nest YAML configuration has been fully removed. You should ensure you
-have imported your configuration and credentials into the UI before upgrading.
+Google Nest 的 YAML 配置已被完全移除。您应确保在升级之前已将您的配置和凭据导入到 UI 中。
 
-Nest Desktop or OOB authentication, which was previously disabled by Google,
-has now been removed.
+之前被 Google 禁用的 Nest Desktop 或 OOB 身份验证现已被移除。
 
-([@allenporter] - [#92311]) ([documentation](/integrations/nest))
+（[@allenporter] - [#92311]）（[documentation](/integrations/nest)）
 
 [@allenporter]: https://github.com/allenporter
 [#92311]: https://github.com/home-assistant/core/pull/92311
@@ -900,15 +765,11 @@ has now been removed.
 
 {% details "IBM Watson TTS" %}
 
-Home Assistant was still using the legacy Python pip package resolver, which
-has been removed. Due to upstream package conflicts, the IBM Watson TTS
-integration has been disabled.
+Home Assistant 仍在使用旧版的 Python pip 包解析器，该解析器已被移除。由于上游包冲突，IBM Watson TTS 集成已被禁用。
 
-The upstream project providing the libraries used has been notified repeatedly
-in, at least, the past two years; unfortunately, without response. We had no
-other choice than to disable this integration.
+提供所用库的上游项目在过去至少两年中已被多次通知；遗憾的是，没有任何回应。我们别无选择，只能禁用此集成。
 
-([@frenck] - [#92124]) ([documentation](/integrations/watson_tts))
+（[@frenck] - [#92124]）（[documentation](/integrations/watson_tts)）
 
 [@frenck]: https://github.com/frenck
 [#92124]: https://github.com/home-assistant/core/pull/92124
@@ -917,15 +778,11 @@ other choice than to disable this integration.
 
 {% details "IHC Controller" %}
 
-The default unit of measurement for manually set up sensors from IHC has been
-removed. Home Assistant now assumes all sensors with a unit of measurement set
-are a number. IHC sensors can be text, but because of the default unit of
-measurement, there is currently no way to get text sensors from IHC working.
+IHC 手动设置的传感器的默认测量单位已被移除。Home Assistant 现在假定所有设置了测量单位的传感器都是数字。IHC 传感器可以是文本，但由于默认测量单位的存在，目前无法让 IHC 的文本传感器正常工作。
 
-This is a breaking fix because if you currently have temperature sensors
-without a unit of measurement set, you will have to set this for the sensors.
+这是一个破坏性修复，因为如果您当前有未设置测量单位的温度传感器，则必须为这些传感器设置单位。
 
-([@dingusdk] - [#93054]) ([documentation](/integrations/ihc))
+（[@dingusdk] - [#93054]）（[documentation](/integrations/ihc)）
 
 [@dingusdk]: https://github.com/dingusdk
 [#93054]: https://github.com/home-assistant/core/pull/93054
@@ -934,13 +791,11 @@ without a unit of measurement set, you will have to set this for the sensors.
 
 {% details "LG Netcast" %}
 
-LG Netcast media players no longer have fake (assumed) `playing` or `paused`
-states, and those are replaced with the `on` state.
+LG Netcast 媒体播放器不再具有虚假的（推测的）`playing` 或 `paused` 状态，这些状态已被 `on` 状态取代。
 
-If you used the `playing` or `paused` state in your automations, you will need
-to update them to match this change.
+如果您在自动化中使用了 `playing` 或 `paused` 状态，则需要更新它们以匹配此变更。
 
-([@Drafteed] - [#93543]) ([documentation](/integrations/lg_netcast))
+（[@Drafteed] - [#93543]）（[documentation](/integrations/lg_netcast)）
 
 [@Drafteed]: https://github.com/Drafteed
 [#93543]: https://github.com/home-assistant/core/pull/93543
@@ -949,11 +804,9 @@ to update them to match this change.
 
 {% details "Meteorologisk institutt (Met.no)" %}
 
-The weather forecast provided by the weather entity has changed. The current
-day has been added to the forecast. If your automations or scripts rely
-on the first day to be tomorrow, you need to adjust them.
+天气实体提供的天气预报已发生变化。当前一天已被添加到预报中。如果您的自动化或脚本依赖于第一天是明天，则需要对其进行调整。
 
-([@mmalina] - [#91891]) ([documentation](/integrations/met))
+（[@mmalina] - [#91891]）（[documentation](/integrations/met)）
 
 [@mmalina]: https://github.com/mmalina
 [#91891]: https://github.com/home-assistant/core/pull/91891
@@ -962,11 +815,9 @@ on the first day to be tomorrow, you need to adjust them.
 
 {% details "MQTT" %}
 
-MQTT sensor configurations that still use `last_reset_topic` will fail. The
-support was deprecated in Home Assistant 2021.11 and is now removed. Users
-should use ` last_reset_value_template` instead.
+仍在使用 `last_reset_topic` 的 MQTT 传感器配置将会失败。该支持在 Home Assistant 2021.11 中已被弃用，现已被移除。用户应改用 ` last_reset_value_template`。
 
-([@jbouwh] - [#93792]) ([documentation](/integrations/mqtt))
+（[@jbouwh] - [#93792]）（[documentation](/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#93792]: https://github.com/home-assistant/core/pull/93792
@@ -975,14 +826,11 @@ should use ` last_reset_value_template` instead.
 
 {% details "Nextcloud" %}
 
-The previously deprecated YAML configuration of the Nextcloud
-integration has been removed.
+Nextcloud 集成中先前已弃用的 YAML 配置已被移除。
 
-Nextcloud is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Nextcloud 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#93550]) ([documentation](/integrations/nextcloud))
+（[@gjohansson-ST] - [#93550]）（[documentation](/integrations/nextcloud)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93550]: https://github.com/home-assistant/core/pull/93550
@@ -991,14 +839,11 @@ removed from your YAML configuration files.
 
 {% details "Obihai" %}
 
-The previously deprecated YAML configuration of the Obihai
-integration has been removed.
+Obihai 集成中先前已弃用的 YAML 配置已被移除。
 
-Obihai is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Obihai 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#93549]) ([documentation](/integrations/obihai))
+（[@gjohansson-ST] - [#93549]）（[documentation](/integrations/obihai)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93549]: https://github.com/home-assistant/core/pull/93549
@@ -1007,22 +852,20 @@ removed from your YAML configuration files.
 
 {% details "Persistent notifications" %}
 
-Persistent notifications are no longer stored in the state machine. This means
-that we no longer create an entity for each persistent notification.
+持久通知不再存储在状态机中。这意味着我们不再为每个持久通知创建实体。
 
-If you used these entities in, for example, automations, scripts, or templates,
-you won't be able to use these anymore.
+如果您在例如自动化、脚本或模板中使用了这些实体，您将无法再使用它们。
 
-([@bdraco] - [#92828]) ([documentation](/integrations/persistent_notification))
+（[@bdraco] - [#92828]）（[documentation](/integrations/persistent_notification)）
 
 [@bdraco]: https://github.com/bdraco
 [#92828]: https://github.com/home-assistant/core/pull/92828
 
 ---
 
-The `persistent_notification.mark_read` service has been removed.
+`persistent_notification.mark_read` 服务已被移除。
 
-([@bdraco] - [#94122]) ([documentation](/integrations/persistent_notification))
+（[@bdraco] - [#94122]）（[documentation](/integrations/persistent_notification)）
 
 [@bdraco]: https://github.com/bdraco
 [#94122]: https://github.com/home-assistant/core/pull/94122
@@ -1031,24 +874,20 @@ The `persistent_notification.mark_read` service has been removed.
 
 {% details "Rain Bird" %}
 
-The previously deprecated YAML configuration of the Rain Bird
-integration has been removed.
+Rain Bird 集成中先前已弃用的 YAML 配置已被移除。
 
-Rain Bird is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Rain Bird 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#92599]) ([documentation](/integrations/rainbird))
+（[@gjohansson-ST] - [#92599]）（[documentation](/integrations/rainbird)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92599]: https://github.com/home-assistant/core/pull/92599
 
 ---
 
-The previously deprecated `rainbird.rain_delay` service for Rainbird has been
-removed. Please update any automation or script depending on this service.
+Rainbird 先前已弃用的 `rainbird.rain_delay` 服务已被移除。请更新任何依赖此服务的自动化或脚本。
 
-([@gjohansson-ST] - [#92601]) ([documentation](/integrations/rainbird))
+（[@gjohansson-ST] - [#92601]）（[documentation](/integrations/rainbird)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92601]: https://github.com/home-assistant/core/pull/92601
@@ -1057,15 +896,11 @@ removed. Please update any automation or script depending on this service.
 
 {% details "Salda Smarty" %}
 
-Home Assistant was still using the legacy Python pip package resolver, which
-has been removed. Due to upstream package conflicts, the Salda Smarty
-integration has been disabled.
+Home Assistant 仍在使用旧版的 Python pip 包解析器，该解析器已被移除。由于上游包冲突，Salda Smarty 集成已被禁用。
 
-The upstream project providing the libraries used has been notified repeatedly
-in, at least, the past two years; unfortunately, without response. We had no
-other choice than to disable this integration.
+提供所用库的上游项目在过去至少两年中已被多次通知；遗憾的是，没有任何回应。我们别无选择，只能禁用此集成。
 
-([@frenck] - [#92124]) ([documentation](/integrations/smarty))
+（[@frenck] - [#92124]）（[documentation](/integrations/smarty)）
 
 [@frenck]: https://github.com/frenck
 [#92124]: https://github.com/home-assistant/core/pull/92124
@@ -1074,14 +909,11 @@ other choice than to disable this integration.
 
 {% details "Samsung Smart TV" %}
 
-The previously deprecated YAML configuration of the Samsung Smart TV
-integration has been removed.
+Samsung Smart TV 集成中先前已弃用的 YAML 配置已被移除。
 
-Samsung Smart TV is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Samsung Smart TV 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@epenet] - [#93392]) ([documentation](/integrations/samsungtv))
+（[@epenet] - [#93392]）（[documentation](/integrations/samsungtv)）
 
 [@epenet]: https://github.com/epenet
 [#93392]: https://github.com/home-assistant/core/pull/93392
@@ -1090,11 +922,9 @@ removed from your YAML configuration files.
 
 {% details "Total Connect" %}
 
-The tampered and low battery status zone attributes have been moved into their
-own dedicated binary sensors. If you use these attributes in your automations,
-scripts, or dashboards, you will need to update those to reflect this change.
+防拆和低电量状态地理区域属性已被移至各自专用的二进制传感器中。如果您在自动化、脚本或仪表盘中使用了这些属性，则需要更新它们以反映此变更。
 
-([@austinmroczek] - [#73152]) ([documentation](/integrations/totalconnect))
+（[@austinmroczek] - [#73152]）（[documentation](/integrations/totalconnect)）
 
 [@austinmroczek]: https://github.com/austinmroczek
 [#73152]: https://github.com/home-assistant/core/pull/73152
@@ -1103,11 +933,9 @@ scripts, or dashboards, you will need to update those to reflect this change.
 
 {% details "Universal Devices ISY/IoX" %}
 
-The previously deprecated sensor entities for Insteon devices' On Level and
-Ramp Rate, as well as ISY Variable sensors, have been removed. Please use the
-dedicated `number` and `select` entities instead.
+先前已弃用的 Insteon 设备的 On Level 和 Ramp Rate 传感器实体，以及 ISY 变量传感器，已被移除。请改用专用的 `number` 和 `select` 实体。
 
-([@shbatm] - [#92255]) ([documentation](/integrations/isy994))
+（[@shbatm] - [#92255]）（[documentation](/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#92255]: https://github.com/home-assistant/core/pull/92255
@@ -1116,14 +944,11 @@ dedicated `number` and `select` entities instead.
 
 {% details "Vallox" %}
 
-The previously deprecated YAML configuration of the Vallox
-integration has been removed.
+Vallox 集成中先前已弃用的 YAML 配置已被移除。
 
-Vallox is now configured via the UI. Any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+Vallox 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@slovdahl] - [#91096]) ([documentation](/integrations/vallox))
+（[@slovdahl] - [#91096]）（[documentation](/integrations/vallox)）
 
 [@slovdahl]: https://github.com/slovdahl
 [#91096]: https://github.com/home-assistant/core/pull/91096
@@ -1132,24 +957,18 @@ removed from your YAML configuration files.
 
 {% details "Z-Wave" %}
 
-On/Off properties for the Indicator CC are no longer discovered as entities.
+Indicator CC 的 On/Off 属性不再被发现为实体。
 
-They were previously discovered as sensor entities which were not useful in
-cases where you wanted to change these values, and you would need to change
-the value for all three On/Off properties simultaneously in order for them to
-work, which wasn't supported with our existing discovery model.
+它们之前被发现为传感器实体，这在您想要更改这些值的情况下并不实用，而且您需要同时更改所有三个 On/Off 属性的值才能使其生效，而我们现有的发现模型并不支持这一点。
 
-([@raman325] - [#90248]) ([documentation](/integrations/zwave_js))
+（[@raman325] - [#90248]）（[documentation](/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#90248]: https://github.com/home-assistant/core/pull/90248
 
 ---
 
-For devices with the `Entry control` generic device class, the `Door lock mode`
-config parameter no longer gets created as a `sensor` entity and will instead
-get created as a `select` entity.
-
+对于具有 `Entry control` 通用设备类的设备，`Door lock mode` 配置参数不再被创建为 `sensor` 实体，而是将被创建为 `select` 实体。
 ([@raman325] - [#92223]) ([documentation](/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
@@ -1157,9 +976,7 @@ get created as a `select` entity.
 
 ---
 
-The Nice IBT4ZWAVE module was previously discovered as a light, but now it is
-discovered as a cover. The light entity will be permanently unavailable and can
-be safely deleted.
+Nice IBT4ZWAVE 模块之前被发现为灯，但现在被发现为窗帘。灯实体会永久不可用，可以安全地删除。
 
 ([@raman325] - [#93946]) ([documentation](/integrations/zwave_js))
 
@@ -1168,38 +985,31 @@ be safely deleted.
 
 ---
 
-If you have zwave_js cover entities already and your device supports Window
-Covering CC, you may see newly created cover entities. The old cover entities
-can safely be deleted, but all customizations must be reapplied to the
-new entities.
+如果您已有 zwave_js 窗帘实体，并且您的设备支持 Window Covering CC，您可能会看到新创建的窗帘实体。旧的窗帘实体可以安全删除，但所有自定义设置必须重新应用到新实体上。
 
 ([@raman325] - [#93314]) ([documentation](/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#93314]: https://github.com/home-assistant/core/pull/93314
-
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，想了解破坏性变更以及您的集成可用的新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得注意的内容：
 
-- [Recent MQTT changes to improve overall performance](https://developers.home-assistant.io/blog/2023/05/21/retained-mqtt-messages-filtered)
-- [Statistics WebSocket API changes](https://developers.home-assistant.io/blog/2023/04/30/statistics_impossible_values)
+- [近期为提升整体性能而进行的 MQTT 变更](https://developers.home-assistant.io/blog/2023/05/21/retained-mqtt-messages-filtered)
+- [统计 WebSocket API 变更](https://developers.home-assistant.io/blog/2023/04/30/statistics_impossible_values)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Farewell to the following
+## 告别以下内容
 
-The following integrations are also no longer available as of this release:
+以下集成自本次发布起也不再可用：
 
-- **Goalfeed** has been removed. Their service has been discontinued.
+- **Goalfeed** 已被移除。其服务已停止。
   ([@thecode] - [#94129])
 
 [@thecode]: https://github.com/thecode
 [#94129]: https://github.com/home-assistant/core/pull/94129
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2023.6](/changelogs/core-2023.6)
+当然，本次发布还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2023.6 完整更新日志](/changelogs/core-2023.6)

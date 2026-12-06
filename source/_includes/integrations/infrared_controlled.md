@@ -1,1 +1,1 @@
-This integration requires an infrared remote adapter (proxy) that is already set up in Home Assistant and provides an [infrared](/integrations/infrared/) {% term entity %}. For the remote adapters that you can use, refer to [Infrared remote adapters](/connectivity/infrared/#infrared-remote-adapters).
+此集成需要一个已在 Home Assistant 中设置完成、并提供 [红外](/integrations/infrared/) {% term entity %} 的红外遥控适配器（代理）。有关可以使用的遥控适配器，请参阅 [红外遥控适配器](/connectivity/infrared/#infrared-remote-adapters)。

@@ -12,57 +12,56 @@ categories:
   - Core
 og_image: /images/blog/2026-04/social.png
 ---
-
 <lite-youtube videoid="5B6VBQ9QyYg" videotitle="Home Assistant 2026.4 Release Party"></lite-youtube>
 
-Home Assistant 2026.4! 🎉
+Home Assistant 2026.4！🎉
 
-I'll be honest: when I first heard the pitch for [infrared support](#infrared-becoming-a-first-class-citizen-of-home-assistant) in Home Assistant, I wasn't exactly jumping out of my chair. Infrared? That's old tech! But that's _exactly_ the point. Think about how many TVs, air conditioners, and other appliances sitting in your home _right now_ have an infrared receiver but no smart features whatsoever. With this release, all of those devices can get a smart future, showing up as actual, controllable devices in Home Assistant. Turns out, old tech can learn some very new tricks. 📡
+说实话：当我第一次听到在 Home Assistant 中支持[红外](#infrared-becoming-a-first-class-citizen-of-home-assistant)的提议时，我并没有特别兴奋。红外？那可是老技术！但这恰恰就是重点所在。想想你家里_现在_有多少台电视、空调和其他电器，它们有红外接收器却完全没有智能功能。通过这个版本，所有这些设备都能迎来智能化的未来，作为真正可控制的设备出现在 Home Assistant 中。事实证明，老技术也能学会非常新的招数。📡
 
-Our [purpose-specific automation triggers and conditions](#purpose-specific-automation-triggers--conditions) are back with a _whole metric ton_ of new triggers and conditions! This effort, currently available through [Home Assistant Labs](/blog/2025/12/03/release-202512/#home-assistant-labs), is now almost feature complete. If you haven't tried it yet, please give it a shot; I'm really looking forward to your feedback. 🧠
+我们的[面向特定用途的自动化触发器和条件](#purpose-specific-automation-triggers--conditions)带着_一大堆_全新的触发器和条件回归了！这项工作目前可以通过 [Home Assistant Labs](/blog/2025/12/03/release-202512/#home-assistant-labs) 使用，现在已接近功能完备。如果你还没有尝试过，请务必试一试；我非常期待你的反馈。🧠
 
-There's also plenty of fun stuff: [background colors for dashboard sections](#background-color-for-your-dashboard-sections), [favorites on your dashboard cards](#favorites-on-your-dashboard), full [Matter lock management](#matter-lock-manager) with PIN codes, and you can now see [what your AI-powered Assist is thinking](#what-is-an-ai-powered-assist-thinking) while it processes your requests. Plus 14 new integrations! 🚀
+还有很多有趣的内容：[仪表盘分区的背景颜色](#background-color-for-your-dashboard-sections)、[仪表盘卡片上的收藏](#favorites-on-your-dashboard)、支持 PIN 码的完整 [Matter 门锁管理](#matter-lock-manager)，而且你现在可以在 AI 驱动的 Assist 处理请求时[看到它在想什么](#what-is-an-ai-powered-assist-thinking)。此外还有 14 个新集成！🚀
 
-Oh! And don't forget: [State of the Open Home 2026](https://sotoh.openhomefoundation.org/) is happening on April 8 in Utrecht, the Netherlands! Come celebrate everything we've built together in person. Tickets are limited, so [grab yours](https://sotoh.openhomefoundation.org/) while you can! 🎟️
+哦！别忘了：[State of the Open Home 2026](https://sotoh.openhomefoundation.org/) 将于 4 月 8 日在荷兰乌得勒支举行！来现场一起庆祝我们共同构建的一切。门票数量有限，[抓紧抢购](https://sotoh.openhomefoundation.org/)！🎟️
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
 <!--more-->
 
-- [Infrared becoming a first-class citizen of Home Assistant](#infrared-becoming-a-first-class-citizen-of-home-assistant)
-  - [Get started in just a few steps](#get-started-in-just-a-few-steps)
-  - [Why this matters](#why-this-matters)
-- [Purpose-specific automation triggers \& conditions](#purpose-specific-automation-triggers--conditions)
-  - [Thinking in real-world concepts, not technical domains](#thinking-in-real-world-concepts-not-technical-domains)
-  - [New cross-domain triggers and conditions](#new-cross-domain-triggers-and-conditions)
-  - [More triggers and conditions for existing domains](#more-triggers-and-conditions-for-existing-domains)
-  - [Try it out!](#try-it-out)
-- [Background color for your dashboard sections](#background-color-for-your-dashboard-sections)
-- [Matter lock manager](#matter-lock-manager)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Favorites on your dashboard](#favorites-on-your-dashboard)
-  - [Gauge card redesign](#gauge-card-redesign)
-  - [Auto height for cards](#auto-height-for-cards)
-  - [What is an AI-powered Assist thinking?](#what-is-an-ai-powered-assist-thinking)
-- [Need help? Join the community](#need-help-join-the-community)
-- [Disclosed security advisories](#disclosed-security-advisories)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Patch releases](#patch-releases)
-  - [2026.4.1 - April 3](#202641---april-3)
-  - [2026.4.2 - April 11](#202642---april-11)
-  - [2026.4.3 - April 17](#202643---april-17)
-  - [2026.4.4 - April 24](#202644---april-24)
-- [All changes](#all-changes)
+- [红外成为 Home Assistant 的一等公民](#infrared-becoming-a-first-class-citizen-of-home-assistant)
+  - [只需几步即可上手](#get-started-in-just-a-few-steps)
+  - [为什么这很重要](#why-this-matters)
+- [面向特定用途的自动化触发器和条件](#purpose-specific-automation-triggers--conditions)
+  - [以现实世界的概念思考，而非技术领域](#thinking-in-real-world-concepts-not-technical-domains)
+  - [新的跨领域触发器和条件](#new-cross-domain-triggers-and-conditions)
+  - [为现有领域提供更多触发器和条件](#more-triggers-and-conditions-for-existing-domains)
+  - [快来试试吧！](#try-it-out)
+- [仪表盘分区的背景颜色](#background-color-for-your-dashboard-sections)
+- [Matter 门锁管理器](#matter-lock-manager)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量等级成就](#integration-quality-scale-achievements)
+  - [现在可以从 UI 进行设置](#now-available-to-set-up-from-the-ui)
+  - [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+  - [仪表盘上的收藏](#favorites-on-your-dashboard)
+  - [仪表盘卡片重新设计](#gauge-card-redesign)
+  - [卡片自动高度](#auto-height-for-cards)
+  - [AI 驱动的 Assist 在想什么？](#what-is-an-ai-powered-assist-thinking)
+- [需要帮助？加入社区](#need-help-join-the-community)
+- [已披露的安全公告](#disclosed-security-advisories)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [补丁版本](#patch-releases)
+  - [2026.4.1 - 4 月 3 日](#202641---april-3)
+  - [2026.4.2 - 4 月 11 日](#202642---april-11)
+  - [2026.4.3 - 4 月 17 日](#202643---april-17)
+  - [2026.4.4 - 4 月 24 日](#202644---april-24)
+- [所有变更](#all-changes)
 
-_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@arturpragacz] and [@piitaya] who helped write the release notes this release. Also, [@mib1185], [@missyquarry], [@RaHehl], [@CoMPaTech], [@mikeodr], [@silamon], and [@tronikos] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_
+_非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@arturpragacz] 和 [@piitaya]，他们帮助撰写了本版本的发布说明。同时也要感谢 [@mib1185]、[@missyquarry]、[@RaHehl]、[@CoMPaTech]、[@mikeodr]、[@silamon] 和 [@tronikos] 为完善其内容付出的努力。多亏了他们，这些发布说明才如此出色。❤️_
 
 [@arturpragacz]: https://github.com/arturpragacz
 [@CoMPaTech]: https://github.com/CoMPaTech
@@ -74,166 +73,166 @@ _A huge thank you to all the contributors who made this release possible! And a 
 [@silamon]: https://github.com/silamon
 [@tronikos]: https://github.com/tronikos
 
-## Infrared becoming a first-class citizen of Home Assistant
+## 红外成为 Home Assistant 的一等公民
 
-This release introduces native infrared support in Home Assistant, opening the door to controlling a _massive_ range of devices that were previously out of reach. Think about all those TVs, air conditioners, fans, sound bars, and other appliances sitting in your home that still rely on their little infrared remote. With this update, Home Assistant can now talk to them. 📡
+本版本为 Home Assistant 引入了原生红外支持，为控制以前无法触及的_大量_设备打开了大门。想想你家里那些仍然依赖小小红外遥控器的电视、空调、风扇、回音壁和其他电器。通过这次更新，Home Assistant 现在可以与它们通信了。📡
 
-You might already be familiar with how [Bluetooth proxies](/integrations/bluetooth/) transformed Bluetooth in Home Assistant, making it possible to reach Bluetooth devices anywhere in your home through relatively inexpensive [ESPHome](https://esphome.io) devices. We're doing the same thing for infrared. With the new [Infrared](/integrations/infrared/) integration, Home Assistant now supports infrared proxies: small ESPHome-powered devices with an [IR transmitter](https://esphome.io/components/ir_rf_proxy/) that can send infrared commands on behalf of Home Assistant. This means Home Assistant can now control any device that responds to an infrared remote, as long as there's an {% term integration %} that knows how to speak that device's protocol.
+你可能已经了解[蓝牙代理](/integrations/bluetooth/)如何改变了 Home Assistant 中的蓝牙，使得通过相对廉价的 [ESPHome](https://esphome.io) 设备就能在家中任何地方连接蓝牙设备。我们现在对红外做着同样的事情。通过全新的[红外（Infrared）](/integrations/infrared/)集成，Home Assistant 现在支持红外代理：这些由 ESPHome 驱动的小型设备带有[红外发射器](https://esphome.io/components/ir_rf_proxy/)，可以代表 Home Assistant 发送红外命令。这意味着只要有一个懂得该设备协议的 {% term integration %}，Home Assistant 现在就可以控制任何响应红外遥控器的设备。
 
 <img src='/images/blog/2026-04/infrared-proxy.png' alt='Screenshot of the Infrared Proxy device page in Home Assistant, showing the Seeed XIAO IR Proxy by Seeed running ESPHome, with its infrared transmitter entity and activity log.' class='no-shadow' />
 
-The first integration to take advantage of this is the [LG Infrared](/integrations/lg_infrared/) integration, which lets you control LG TVs from Home Assistant. It creates a media player entity with support for power, volume, channel control, and playback commands, plus button entities for all the common remote functions like input selection and navigation. Since infrared is one-way by nature, the integration uses assumed states for now, but it works remarkably well for day-to-day use.
+第一个利用这一功能的集成是 [LG 红外](/integrations/lg_infrared/)集成，它让你可以从 Home Assistant 控制 LG 电视。它会创建一个媒体播放器实体，支持电源、音量、频道控制和播放命令，还为输入选择和导航等所有常见遥控功能提供按钮实体。由于红外本质上是单向的，该集成目前使用假定状态，但在日常使用中效果相当不错。
 
 <img src='/images/blog/2026-04/lg-tv-infrared-proxy.png' alt='Screenshot of the LG TV device page in Home Assistant, showing media player controls for power, volume, and playback, along with button entities for navigation, HDMI input selection, and other remote functions.' class='no-shadow' />
 
-### Get started in just a few steps
+### 只需几步即可上手
 
-Want to try it out? The quickest way to get started is with the [Seeed Studio XIAO IR Mate](https://www.seeedstudio.com/XIAO-Smart-IR-Mate-p-6492.html). Head over to the ESPHome [Ready-Made Projects](https://esphome.io/projects/?type=irrf) page, connect the device to your computer, and flash it right from your browser. Once it's set up and added to Home Assistant, you'll have a working infrared proxy ready to go. Point it at your LG TV, set up the [LG Infrared integration](/integrations/lg_infrared/), and you're controlling your TV from Home Assistant! 🎉
+想试试吗？最快的上手方式是使用 [Seeed Studio XIAO IR Mate](https://www.seeedstudio.com/XIAO-Smart-IR-Mate-p-6492.html)。前往 ESPHome 的[现成项目](https://esphome.io/projects/?type=irrf)页面，将设备连接到电脑，然后直接在浏览器中刷写。设置完成并添加到 Home Assistant 后，你就拥有了一个可用的红外代理。将它对准你的 LG 电视，设置 [LG 红外集成](/integrations/lg_infrared/)，你就可以从 Home Assistant 控制电视了！🎉
 
-### Why this matters
+### 为什么这很重要
 
-This is more than just a fun new feature. Bringing infrared support to Home Assistant aligns with the values of the [Open Home Foundation](https://www.openhomefoundation.org/), and especially _sustainability_. 🌱 There are millions of perfectly good appliances out there that aren't "smart" but do have an infrared receiver. Instead of replacing them with newer connected versions, you can now integrate them into your smart home using a simple, relatively inexpensive IR transmitter. It's a great way to extend the life of existing devices and reduce electronic waste. ♻️
+这不仅仅是一个有趣的新功能。为 Home Assistant 带来红外支持符合[开放之家基金会（Open Home Foundation）](https://www.openhomefoundation.org/)的价值观，尤其是_可持续性_。🌱 世界上有数百万台状态良好的电器，它们并不"智能"，但确实带有红外接收器。现在，你无需用更新的联网版本替换它们，只需使用一个简单、相对廉价的红外发射器就能将它们集成到你的智能家居中。这是延长现有设备使用寿命并减少电子垃圾的好方法。♻️
 
-We're excited to see where this goes. The infrared support is designed to work with any IR protocol, and we're looking forward to seeing integrations for more brands and device types. This is just the beginning!
+我们很期待看到这项技术的发展。红外支持设计为可与任何红外协议配合使用，我们期待看到更多品牌和设备类型的集成。这仅仅是个开始！
 
-## Purpose-specific automation triggers & conditions
+## 面向特定用途的自动化触发器和条件
 
-Since [Home Assistant 2025.12](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions), we've been working on making {% term automation %} building more natural. Instead of thinking in technical terms like {% term entity %} states and numeric thresholds, you can now pick things like "When a light turns on" or "If the climate is heating". Each release since has added more, and this release brings the _biggest batch_ yet.
+自 [Home Assistant 2025.12](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 以来，我们一直致力于让 {% term automation %} 构建更加自然。现在，你无需再思考诸如 {% term entity %} 状态和数值阈值之类的技术术语，而是可以选择诸如"当灯打开时"或"如果空调正在制热"这样的条件。此后的每个版本都增加了更多内容，而本版本带来了_迄今为止最大的一批_。
 
-But this release also brings something fundamentally new to the table: _cross-domain_ triggers and conditions.
+但本版本还带来了一些全新的东西：_跨领域_触发器和条件。
 
-And yes, while this is still a Home Assistant Labs feature, we encourage you to give it a spin.
+是的，虽然这仍然是 Home Assistant Labs 的功能，但我们鼓励你试一试。
 
-### Thinking in real-world concepts, not technical domains
+### 以现实世界的概念思考，而非技术领域
 
-Up until now, every {% term trigger %} and {% term condition %} was tied to a specific entity type. Want to know if a door opened? That used to depend on whether your door was represented as a magnetic contact sensor (a {% term "binary sensor" %}), a motorized door such as a garage door (a {% term cover %} entity), or something else entirely. You had to know the technical difference and pick the right one.
+到目前为止，每个 {% term trigger %} 和 {% term condition %} 都绑定于特定的实体类型。想知道门是否打开了？这过去取决于你的门被表示为磁性门磁传感器（一个 {% term "binary sensor" %}）、像车库门那样的电动门（一个 {% term cover %} 实体），还是其他完全不同的东西。你必须了解技术上的区别并选择正确的类型。
 
-But that's not how we think about our homes. We think in terms of doors, windows, motion, temperature, and humidity. These are real-world concepts that can be represented by different entity types in Home Assistant.
+但我们并不是这样思考我们的家的。我们思考的是门、窗、移动、温度和湿度。这些是现实世界的概念，在 Home Assistant 中可以由不同的实体类型来表示。
 
-This release introduces {% term triggers %} and {% term conditions %} that work across entity types and are organized by what they _mean_, not where they live technically. A "door opened" trigger now responds to _any_ door entity, whether it's a contact sensor or a motorized cover. A "temperature changed" trigger picks up readings from temperature sensors, {% term climate %} {% term devices %}, and water heaters alike. You no longer need to know the technical details behind the scenes.
+本版本引入了跨实体类型工作的 {% term triggers %} 和 {% term conditions %}，它们按照_含义_组织，而不是按照技术上的归属。一个"门打开"触发器现在会响应_任何_门实体，无论是门磁传感器还是电动卷帘。"温度变化"触发器可以接收来自温度传感器、{% term climate %} {% term devices %} 和热水器等的读数。你不再需要了解幕后的技术细节。
 
 <img src='/images/blog/2026-04/cross-domain-triggers.png' alt='Screenshot of the Add trigger dialog in the automation editor, showing the new cross-domain trigger categories like Humidity, Illuminance, Motion, Occupancy, and Power. The Motion category is selected, revealing Motion cleared and Motion detected triggers.' class='no-shadow' />
 
-And just like the purpose-specific triggers you already know, these new cross-domain triggers and conditions fully support targeting by {% term area %}, {% term floor %}, or {% term label %}. That means you can create a trigger like "When a window on the upstairs floor is opened" without listing every single window. Add a new window sensor up there, and it's automatically included.
+而且就像你已经熟悉的面向特定用途的触发器一样，这些新的跨领域触发器和条件完全支持按 {% term area %}、{% term floor %} 或 {% term label %} 定位。这意味着你可以创建诸如"当楼上楼层的窗户被打开时"这样的触发器，而无需列出每一个窗户。在那里添加一个新的窗户传感器，它就会自动被包含进来。
 
-### New cross-domain triggers and conditions
+### 新的跨领域触发器和条件
 
-The following new triggers and conditions now work across entity types. For each of these, you get both a trigger ("when" something happened) and a condition ("if" something is true), so you can use the same natural concepts throughout your automation:
+以下新的触发器和条件现在可以跨实体类型工作。对于其中每一项，你都会同时获得一个触发器（"当"某事发生时）和一个条件（"如果"某事为真），因此你可以在整个自动化中使用相同的自然概念：
 
-- **Door**, **garage door**, **gate**, and **window**: trigger when they open or close, and check if they are currently open or closed (from both binary sensors and covers).
-- **Motion**: trigger when motion is detected or cleared (across {% term "binary sensor" %} and {% term "event entity" "event entities" %}).
-- **Occupancy**: trigger when occupancy is detected or cleared, and check if a space is occupied.
-- **Temperature**: trigger when the temperature changes or crosses a threshold (from temperature sensors, climate devices, and more).
-- **Humidity**: trigger when humidity changes or crosses a threshold, and check if it's above or below a value (from humidity sensors, climate devices, humidifiers, and weather entities).
-- **Illuminance**: trigger when the light level changes or crosses a threshold, and check if it's above or below a value.
-- **Power**: trigger when power consumption changes or crosses a threshold, and check current values.
-- **Battery**: trigger when the battery level is low or not low, when charging starts or stops, when the level changes, or when it crosses a threshold. Check if the battery level is above or below a threshold.
-- **Air quality**: check for detected pollutants like CO, CO2, smoke, and more.
-- **Climate**: check if the current or target temperature is above or below a threshold.
+- **门**、**车库门**、**大门**和**窗户**：在它们打开或关闭时触发，并检查它们当前是打开还是关闭（同时支持二进制传感器和卷帘/盖板）。
+- **移动**：在检测到或解除移动时触发（跨 {% term "binary sensor" %} 和 {% term "event entity" "event entities" %}）。
+- **占用**：在检测到或解除占用时触发，并检查某个空间是否被占用。
+- **温度**：在温度变化或越过阈值时触发（来自温度传感器、空调设备等）。
+- **湿度**：在湿度变化或越过阈值时触发，并检查其高于或低于某个值（来自湿度传感器、空调设备、加湿器和天气实体）。
+- **照度**：在光照水平变化或越过阈值时触发，并检查其高于或低于某个值。
+- **功率**：在功耗变化或越过阈值时触发，并检查当前值。
+- **电池**：在电池电量低或不再低时、在开始或停止充电时、在电量变化时或在越过阈值时触发。检查电池电量是高于还是低于某个阈值。
+- **空气质量**：检查检测到的污染物，如 CO、CO2、烟雾等。
+- **空调/温控**：检查当前或目标温度是高于还是低于某个阈值。
 
 <img src='/images/blog/2026-04/natural-automation-example.png' alt='Screenshot of an automation in the visual editor using a cross-domain Motion detected trigger targeted at the Outside area, combined with a Person is not home condition, and actions for recording a camera feed and starting watering.' class='no-shadow' />
 
-### More triggers and conditions for existing domains
+### 为现有领域提供更多触发器和条件
 
-On top of the cross-domain additions, a _lot_ of existing {% term domains %} also gained new triggers and conditions:
+除了跨领域的新增内容之外，_许多_现有的 {% term domains %} 也获得了新的触发器和条件：
 
-- **Counter** gained triggers for when the counter is incremented, decremented, reset, or reaches its maximum or minimum value.
-- **Cover** now has triggers and conditions for all cover types (blinds, shutters, shades, curtains, and awnings).
-- **Event entities** now have a generic trigger that fires when any event is received.
-- **Humidifier** now has a condition to check if the target humidity is above or below a threshold.
-- **Input boolean** now works with switch triggers (and vice versa), because they behave identically.
-- **Input text** now works with text triggers, just like text entities.
-- **Moisture** now has triggers and conditions for when moisture is detected or cleared, when moisture values change, or when they cross a threshold.
-- **Remote** gained turned on and turned off triggers.
-- **Schedule** now has conditions to check if a schedule is active.
-- **Select** gained triggers for when a selection changes and conditions to check if an option is selected.
-- **Text** now has conditions.
-- **Temperature** now has conditions to check if a temperature value is above or below a threshold.
-- **To-do list** gained triggers for when an item is added, completed, or removed.
-- **Valve** gained triggers for when a valve is opened or closed.
-- **Water heater** gained both triggers and conditions, including an operation mode changed trigger.
+- **计数器（Counter）**获得了计数器递增、递减、重置或达到最大值或最小值时的触发器。
+- **卷帘/盖板（Cover）**现在为所有盖板类型（百叶窗、窗板、遮阳帘、窗帘和遮阳篷）提供了触发器和条件。
+- **事件实体**现在拥有一个通用触发器，在接收到任何事件时触发。
+- **加湿器（Humidifier）**现在拥有一个条件，用于检查目标湿度是高于还是低于某个阈值。
+- **输入布尔值（Input boolean）**现在可以与开关触发器配合使用（反之亦然），因为它们的行为完全相同。
+- **输入文本（Input text）**现在可以与文本触发器配合使用，就像文本实体一样。
+- **湿度（Moisture）**现在拥有在检测到或解除潮湿时、在湿度值变化时或在越过阈值时的触发器和条件。
+- **遥控器（Remote）**获得了打开和关闭触发器。
+- **日程（Schedule）**现在拥有检查日程是否处于活动状态的条件。
+- **选择（Select）**获得了选择更改时的触发器，以及检查某个选项是否被选中的条件。
+- **文本（Text）**现在拥有条件。
+- **温度（Temperature）**现在拥有检查温度值是高于还是低于某个阈值的条件。
+- **待办事项列表（To-do list）**获得了在添加、完成或移除条目时的触发器。
+- **阀门（Valve）**获得了在阀门打开或关闭时的触发器。
+- **热水器（Water heater）**同时获得了触发器和条件，包括运行模式更改触发器。
 
-### Try it out!
+### 快来试试吧！
 
-Purpose-specific triggers and conditions are available as a preview feature in {% my labs title="**Home Assistant Labs**" %}. We've been building and refining this for over four releases now, and it's getting really close to being feature complete. If you haven't tried it yet, head over to {% my labs title="**Settings** > **System** > **Labs**" %} to enable it. We'd love your feedback!
+面向特定用途的触发器和条件作为预览功能在 {% my labs title="**Home Assistant Labs**" %} 中提供。我们已经构建和完善了四个版本以上，现在已非常接近功能完备。如果你还没有尝试过，请前往 {% my labs title="**Settings** > **System** > **Labs**" %} 启用它。我们非常期待你的反馈！
 
-## Background color for your dashboard sections
+## 仪表盘分区的背景颜色
 
-Your dashboard sections can now have a background color! This is a great way to visually group related cards together, make certain sections stand out, or add a personal touch to your dashboard. 🤩
+你的仪表盘分区现在可以拥有背景颜色了！这是将相关卡片在视觉上分组、让某些分区脱颖而出或为仪表盘增添个人风格的绝佳方式。🤩
 
 <img src='/images/blog/2026-04/dashboard-sections-background-colors.png' alt='Screenshot showing four dashboard sections: one with no background, one with the default background, one with a gray background at 100% opacity, and one with a red background at 25% opacity.' class='no-shadow' />
 
-To add a background color to a section, open the section settings and turn on the **Background** toggle. From there, you can pick a color from a list of predefined options, or enter a custom hex color code. You can also adjust the opacity to get just the right look.
+要为分区添加背景颜色，请打开分区设置并开启**背景（Background）**开关。然后，你可以从预定义选项列表中选择一种颜色，或输入自定义的十六进制颜色代码。你还可以调整不透明度以获得恰到好处的效果。
 
 <img src='/images/blog/2026-04/dashboard-sections-background-color-options.png' alt='Screenshot of the section background settings, showing the background toggle enabled, with a color picker set to red and an opacity slider set to 20%.' class='no-shadow' />
 
-If you have sections side by side on the same row, sections without a background will automatically align with those that have one, keeping everything looking clean and tidy.
+如果同一行中有多个分区并排显示，没有背景的分区会自动与有背景的分区对齐，让一切看起来干净整洁。
 
-## Matter lock manager
+## Matter 门锁管理器
 
-If you have a Matter-compatible smart lock, you can now manage your lock users and PIN codes directly from Home Assistant! 🔐
+如果你有兼容 Matter 的智能门锁，现在可以直接从 Home Assistant 管理你的锁用户和 PIN 码了！🔐
 
 <img src='/images/blog/2026-04/matter-manage-lock-credentials.png' alt='Screenshot of the Matter lock management dialog showing a list of configured lock users and their credentials.' class='no-shadow' />
 
-On the device page of your Matter lock, you'll find a new **Manage lock** option. It opens a dialog where you can see all configured users, add new ones, edit existing ones, or remove them. When adding a new user, you give them a name, set a PIN code, and choose an access type: full access (can lock and unlock anytime) or one-time access (the code works once and is then automatically deleted by the lock).
+在 Matter 门锁的设备页面上，你会找到一个新的**管理门锁（Manage lock）**选项。它会打开一个对话框，你可以在其中查看所有已配置的用户、添加新用户、编辑现有用户或删除用户。添加新用户时，你可以为其命名、设置 PIN 码并选择访问类型：完全访问（可随时上锁和解锁）或一次性访问（该码只能使用一次，之后会被门锁自动删除）。
 
 <img src='/images/blog/2026-04/matter-manage-lock-add-user.png' alt='Screenshot of the add user dialog with fields for name, PIN code, and access type.' class='no-shadow' />
 
-Under the hood, this is powered by a new set of {% term Matter %} lock {% term actions %} that are also available for use in your {% term automations %} and {% term scripts %}. You can, for example, create a one-time PIN code for a guest and send it in a notification, all from an automation! The available actions include creating and removing users, setting and clearing credentials (like PIN codes and <abbr title="radio-frequency identification">RFID</abbr> tags), and querying the lock's capabilities.
+在底层，这是由一组新的 {% term Matter %} 门锁 {% term actions %} 驱动的，它们也可用于你的 {% term automations %} 和 {% term scripts %}。例如，你可以为访客创建一个一次性 PIN 码并通过通知发送，所有这些都可以通过一个自动化完成！可用的动作包括创建和删除用户、设置和清除凭据（如 PIN 码和 <abbr title="radio-frequency identification">RFID</abbr> 标签），以及查询门锁的能力。
 
-Thanks, [@Ahbrown41], for this awesome contribution! 🙌
+感谢 [@Ahbrown41] 的这一出色贡献！🙌
 
 [@Ahbrown41]: https://github.com/Ahbrown41
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %} and improvements to existing ones! You're all awesome 🥰
+感谢我们的社区紧跟新 {% term integrations %} 的步伐以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[Autoskope]**, added by [@mcisk]  
-  Integrate your [Autoskope](https://autoskope.de) vehicle tracking devices with Home Assistant. Track the GPS location of your vehicles and other assets through Autoskope's cloud services.
+- **[Autoskope]**，由 [@mcisk] 添加  
+  将你的 [Autoskope](https://autoskope.de) 车辆追踪设备与 Home Assistant 集成。通过 Autoskope 的云服务追踪你的车辆和其他资产的 GPS 位置。
 
-- **[Casper Glow]**, added by [@mikeodr] - launching at 🥈 silver quality  
-  Control your [Casper Glow](https://casper.com/products/glow) portable sleep light from Home Assistant over Bluetooth. Adjust brightness levels and incorporate this gentle-dimming sleep aid into your bedtime automations.
+- **[Casper Glow]**，由 [@mikeodr] 添加 - 以 🥈 银级质量发布  
+  通过蓝牙从 Home Assistant 控制你的 [Casper Glow](https://casper.com/products/glow) 便携式睡眠灯。调节亮度级别，并将这款柔和调光的睡眠辅助设备融入你的睡前自动化中。
 
-- **[Chess.com]**, added by [@joostlek]  
-  Monitor your [Chess.com](https://chess.com/) chess statistics in Home Assistant, including your ratings and game data.
+- **[Chess.com]**，由 [@joostlek] 添加  
+  在 Home Assistant 中监控你的 [Chess.com](https://chess.com/) 国际象棋统计数据，包括你的等级分和对局数据。
 
-- **[Fresh-r]**, added by [@SierraNL] - launching at 🥈 silver quality  
-  Monitor your [Fresh-r](https://www.fresh-r.me/) ventilation devices in Home Assistant. Track indoor air quality, CO2 levels, and ventilation performance through the Fresh-r cloud dashboard.
+- **[Fresh-r]**，由 [@SierraNL] 添加 - 以 🥈 银级质量发布  
+  在 Home Assistant 中监控你的 [Fresh-r](https://www.fresh-r.me/) 通风设备。通过 Fresh-r 云端仪表盘追踪室内空气质量、CO2 水平和通风性能。
 
-- **[Infrared]**, added by [@abmantis]  
-  A new entity platform that provides an abstraction layer for infrared transmitter devices, allowing integrations to send IR commands to control TVs, air conditioners, and other IR-controlled appliances.
+- **[Infrared]**，由 [@abmantis] 添加  
+  一个新的实体平台，为红外发射器设备提供抽象层，允许集成发送红外命令以控制电视、空调和其他红外控制的电器。
 
-- **[LG Infrared]**, added by [@abmantis] - launching at 🥈 silver quality  
-  Control your LG TV using any [infrared proxy](#infrared-becoming-a-first-class-citizen-of-home-assistant) configured in Home Assistant. Send commands over IR to manage power, volume, input sources, and more, using assumed states.
+- **[LG 红外]**，由 [@abmantis] 添加 - 以 🥈 银级质量发布  
+  使用 Home Assistant 中配置的任何[红外代理](#infrared-becoming-a-first-class-citizen-of-home-assistant)控制你的 LG 电视。通过红外发送命令来管理电源、音量、输入源等，使用假定状态。
 
-- **[Lichess]**, added by [@aryanhasgithub]  
-  Monitor your [Lichess](https://lichess.org) chess statistics in Home Assistant.
+- **[Lichess]**，由 [@aryanhasgithub] 添加  
+  在 Home Assistant 中监控你的 [Lichess](https://lichess.org) 国际象棋统计数据。
 
-- **[LoJack]**, added by [@devinslick] - launching at 🥈 silver quality  
-  Connect your [LoJack by Spireon](https://www.spireon.com/lojack/) vehicle tracking account to track the GPS location of your enrolled vehicles on the Home Assistant map.
+- **[LoJack]**，由 [@devinslick] 添加 - 以 🥈 银级质量发布  
+  连接你的 [LoJack by Spireon](https://www.spireon.com/lojack/) 车辆追踪账户，在 Home Assistant 地图上追踪你已注册车辆的 GPS 位置。
 
-- **[OpenDisplay]**, added by [@g4bri3lDev]  
-  Control your [OpenDisplay](https://opendisplay.org/) <abbr title="Bluetooth Low Energy">BLE</abbr> e-paper displays from Home Assistant. Devices are automatically discovered via Bluetooth, and you can send images to the display.
+- **[OpenDisplay]**，由 [@g4bri3lDev] 添加  
+  从 Home Assistant 控制你的 [OpenDisplay](https://opendisplay.org/) <abbr title="Bluetooth Low Energy">BLE</abbr> 电子墨水屏显示屏。设备可通过蓝牙自动发现，你可以向显示屏发送图像。
 
-- **[Qube Heat Pump]**, added by [@MattieGit]  
-  Monitor your [Qube](https://www.hr-energy.com/nl/pvt-systemen/onderdelen/qube-warmtepomp/) heat pump in Home Assistant via Modbus TCP. Track energy performance and operational data from your heat pump on the local network.
+- **[Qube 热泵]**，由 [@MattieGit] 添加  
+  通过 Modbus TCP 在 Home Assistant 中监控你的 [Qube](https://www.hr-energy.com/nl/pvt-systemen/onderdelen/qube-warmtepomp/) 热泵。在本地网络上追踪热泵的能源性能和运行数据。
 
-- **[Solarman]**, added by [@solarmanpv]  
-  Integrate your [Solarman](https://www.solarmanpv.com/) smart energy devices with Home Assistant over the local network. Monitor energy production, consumption, and control devices like smart plugs and meter readers in real time.
+- **[Solarman]**，由 [@solarmanpv] 添加  
+  通过本地网络将你的 [Solarman](https://www.solarmanpv.com/) 智能能源设备与 Home Assistant 集成。实时监控能源生产、消耗，并控制智能插座和电表读取器等设备。
 
-- **[TRMNL]**, added by [@joostlek] - launching at 🏆 platinum quality  
-  Monitor your [TRMNL](https://usetrmnl.com/) e-paper (e-ink) displays in Home Assistant. Track battery levels and manage the display sleep schedule of your low-power e-ink devices.
+- **[TRMNL]**，由 [@joostlek] 添加 - 以 🏆 铂金级质量发布  
+  在 Home Assistant 中监控你的 [TRMNL](https://usetrmnl.com/) 电子纸（电子墨水）显示屏。追踪电池电量并管理低功耗电子墨水设备的显示屏休眠计划。
 
-- **[UniFi Access]**, added by [@imhotep] and [@RaHehl] - launching at 🥈 silver quality  
-  Control and monitor your [Ubiquiti UniFi Access](https://ui.com/door-access) system locally from Home Assistant. Manage locks, doors, and access readers with real-time status updates over the local network.
+- **[UniFi Access]**，由 [@imhotep] 和 [@RaHehl] 添加 - 以 🥈 银级质量发布  
+  从 Home Assistant 本地控制和监控你的 [Ubiquiti UniFi Access](https://ui.com/door-access) 系统。通过本地网络管理门锁、门和门禁读卡器，并获得实时状态更新。
 
-- **[WiiM]**, added by [@Linkplay2020]  
-  Integrate your [WiiM](https://www.wiimhome.com/) streamer devices with Home Assistant. Control playback, volume, and input sources on devices like the WiiM Pro and WiiM Amp, with automatic discovery via Zeroconf.
+- **[WiiM]**，由 [@Linkplay2020] 添加  
+  将你的 [WiiM](https://www.wiimhome.com/) 流媒体播放设备与 Home Assistant 集成。控制 WiiM Pro 和 WiiM Amp 等设备上的播放、音量和输入源，并通过 Zeroconf 自动发现。
 
 [@abmantis]: https://github.com/abmantis
 [@aryanhasgithub]: https://github.com/aryanhasgithub
@@ -263,29 +262,28 @@ We welcome the following new integrations in this release:
 [UniFi Access]: /integrations/unifi_access
 [WiiM]: /integrations/wiim
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
+不仅仅是新增了 {% term integrations %}，现有的也在不断改进。以下是一些值得关注的现有集成变化：
 
-It is not just new {% term integrations %} that have been added; existing ones are also being constantly improved. Here are some of the noteworthy changes to existing integrations:
-
-- **[SmartThings]** received a massive wave of improvements this release. Robot vacuums gained fan speed control, select entities for driving mode and cleaning type, water spray and sound mode options, a sound detection switch with sensitivity control, a full dust-bag sensor, a HEPA filter reset button, and a time entity for Do Not Disturb schedules. Stick cleaner devices are now supported as well. Thanks, [@joostlek]! Dishwashers also picked up new start, pause, resume, cancel, and drain actions. Thanks, [@edu-tsen]!
-- **[Roborock]** owners with a [Q10](https://global.roborock.com/pages/roborock-q10-series) can now integrate their vacuum, thanks to [@allenporter]!
-- **[OpenAI Conversation]** added GPT-5.4 and GPT-5.4-pro model support, including reasoning effort options. Thanks, [@Shulyaka]!
-- **[SwitchBot]** picked up [Keypad Vision](https://us.switch-bot.com/products/switchbot-keypad-vision) support, bringing doorbell events, tamper alarms, and charging sensors to your setup. Thanks, [@zerzhang]!
-- **[Govee BLE]** added the H5140 CO2 monitor, providing CO2 readings right in Home Assistant. Thanks, [@funkadelic]!
-- **[SwitchBot Cloud]** can now control [Standing Fan](https://eu.switch-bot.com/products/switchbot-standing-circulator-fan) devices. Thanks, [@XiaoLing-git]!
-- **[Jellyfin]** gained shuffle and enqueue support for its media player, giving you more playback control. Thanks, [@ch604]!
-- **[GitHub]** picked up a merged pull requests count sensor for your repositories. Thanks, [@abmantis]!
-- **[Proxmox VE]** expanded with uptime duration, memory usage, storage, network, and backup sensors, runtime entity discovery for nodes, VMs, and containers, a suspend all button at the node level, a snapshot button, and token-based authentication support. Thanks, [@erwindouna]!
-- **[Renault]** exposes a charging settings mode sensor and battery charge limit controls to set your minimum and target state of charge. Thanks, [@reneboer] and [@yoda-jm]!
-- **[Schlage]** gained actions for managing door lock access codes: add, delete, and retrieve codes directly from Home Assistant. Thanks, [@tykeal]!
-- **[Kostal Plenticore]** added an active power limit control, letting you adjust your solar inverter's output power. Thanks, [@erikbadman]!
-- **[Portainer]** has new pause and resume buttons for container management. Thanks, [@erwindouna]!
-- **[Teslemetry]** introduced an energy price calendar that shows your buy and sell tariff schedules, including time-of-use pricing periods. Thanks, [@Bre77]!
-- **[Cambridge Audio]** devices gained an equalizer switch. Thanks, [@Solmath]!
-- **[Gardena Bluetooth]** expanded to cover the Aqua Contour and Precise product line devices. Thanks, [@elupus]!
-- **[HDFury]** picked up audio unmute offset controls for fine-tuning audio delay. Thanks, [@glenndehaan]!
-- **[ToGrill]** lets you set ambient temperature range limits for alarms. Thanks, [@pandanz]!
-- **[Smarla]** added a spring status sensor showing the spring constellation status. Thanks, [@rlint-explicatis]!
+- **[SmartThings]** 在本版本中迎来了大量改进。扫地机器人新增了风速控制、驾驶模式和清扫类型的选择实体、喷水和声音模式选项、带灵敏度控制的异响检测开关、集尘袋满传感器、HEPA 滤网重置按钮，以及用于勿扰时间表的计时实体。现在还支持手持式吸尘器设备。感谢 [@joostlek]！洗碗机也新增了启动、暂停、恢复、取消和排水动作。感谢 [@edu-tsen]！
+- 拥有 [Q10](https://global.roborock.com/pages/roborock-q10-series) 的 **[Roborock]** 用户现在可以集成他们的扫地机器人了，感谢 [@allenporter]！
+- **[OpenAI Conversation]** 新增了 GPT-5.4 和 GPT-5.4-pro 模型支持，包括推理力度选项。感谢 [@Shulyaka]！
+- **[SwitchBot]** 新增了对 [Keypad Vision](https://us.switch-bot.com/products/switchbot-keypad-vision) 的支持，为你的配置带来门铃事件、防拆警报和充电传感器。感谢 [@zerzhang]！
+- **[Govee BLE]** 新增了 H5140 CO2 监测仪，可直接在 Home Assistant 中查看 CO2 读数。感谢 [@funkadelic]！
+- **[SwitchBot Cloud]** 现在可以控制 [Standing Fan](https://eu.switch-bot.com/products/switchbot-standing-circulator-fan) 设备。感谢 [@XiaoLing-git]！
+- **[Jellyfin]** 的媒体播放器新增了随机播放和加入队列支持，让你拥有更多播放控制。感谢 [@ch604]！
+- **[GitHub]** 新增了仓库已合并拉取请求数量传感器。感谢 [@abmantis]！
+- **[Proxmox VE]** 扩展了运行时长、内存使用、存储、网络和备份传感器，支持节点、虚拟机和容器的运行时实体发现，新增了节点级别的全部挂起按钮、快照按钮，以及基于令牌的身份验证支持。感谢 [@erwindouna]！
+- **[Renault]** 公开了充电设置模式传感器和电池充电限制控制，可设置最低电量和目标电量。感谢 [@reneboer] 和 [@yoda-jm]！
+- **[Schlage]** 新增了用于管理门锁访问码的动作：可直接从 Home Assistant 添加、删除和获取访问码。感谢 [@tykeal]！
+- **[Kostal Plenticore]** 新增了有功功率限制控制，让你可以调整太阳能逆变器的输出功率。感谢 [@erikbadman]！
+- **[Portainer]** 新增了用于容器管理的暂停和恢复按钮。感谢 [@erwindouna]！
+- **[Teslemetry]** 推出了能源价格日历，显示你的买入和卖出费率时间表，包括分时定价时段。感谢 [@Bre77]！
+- **[Cambridge Audio]** 设备新增了均衡器开关。感谢 [@Solmath]！
+- **[Gardena Bluetooth]** 扩展支持 Aqua Contour 和 Precise 产品线设备。感谢 [@elupus]！
+- **[HDFury]** 新增了音频取消静音偏移控制，用于微调音频延迟。感谢 [@glenndehaan]！
+- **[ToGrill]** 允许你为警报设置环境温度范围限制。感谢 [@pandanz]！
+- **[Smarla]** 新增了弹簧状态传感器，显示弹簧星座状态。感谢 [@rlint-explicatis]！
 
 [@abmantis]: https://github.com/abmantis
 [@allenporter]: https://github.com/allenporter
@@ -327,43 +325,43 @@ It is not just new {% term integrations %} that have been added; existing ones a
 [Teslemetry]: /integrations/teslemetry
 [ToGrill]: /integrations/togrill
 
-### Integration quality scale achievements
+### 集成质量评级成就
 
-One thing we are incredibly proud of in Home Assistant is our [integration quality scale]. This scale helps us and our contributors to ensure integrations are of high quality, maintainable, and provide the best possible user experience.
+在 Home Assistant 中，让我们无比自豪的一件事就是我们的[集成质量评级]。该评级帮助我们和贡献者确保集成具有高质量、可维护性，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved their quality scale:
+在本版本中，我们庆祝多个 {% term integrations %} 提升了其质量评级：
 
-- **5 integrations reached platinum** 🏆
-  - [Opower], thanks to [@tronikos]
-  - [Portainer], thanks to [@erwindouna]
-  - [System Nexa 2], thanks to [@konsulten]
-  - [Teslemetry], thanks to [@Bre77]
-  - [Whisker (Litter-Robot)][Litter-Robot], thanks to [@natekspencer]
+- **5 个集成达到铂金级** 🏆
+  - [Opower]，感谢 [@tronikos]
+  - [Portainer]，感谢 [@erwindouna]
+  - [System Nexa 2]，感谢 [@konsulten]
+  - [Teslemetry]，感谢 [@Bre77]
+  - [Whisker (Litter-Robot)][Litter-Robot]，感谢 [@natekspencer]
 
-- **5 integrations reached gold** 🥇
-  - [Ghost], thanks to [@JohnONolan]
-  - [Liebherr], thanks to [@mettolen]
-  - [Mastodon], thanks to [@andrew-codechimp]
-  - [Samsung Smart TV], thanks to [@chemelli74]
-  - [Telegram bot], thanks to [@hanwg]
+- **5 个集成达到黄金级** 🥇
+  - [Ghost]，感谢 [@JohnONolan]
+  - [Liebherr]，感谢 [@mettolen]
+  - [Mastodon]，感谢 [@andrew-codechimp]
+  - [Samsung Smart TV]，感谢 [@chemelli74]
+  - [Telegram bot]，感谢 [@hanwg]
 
-- **7 integrations reached silver** 🥈
-  - [Actron Air], thanks to [@kclif9] and [@JagadishDhanamjayam]
-  - [devolo Home Control], thanks to [@2Fake] and [@Shutgun]
-  - [FRITZ!Box Tools], thanks to [@AaronDavidSchneider], [@chemelli74], and [@mib1185]
-  - [Growatt Server], thanks to [@johanzander]
-  - [Smarla], thanks to [@rlint-explicatis]
-  - [Tessie], thanks to [@Bre77]
-  - [uhoo], thanks to [@joshsmonta]
+- **7 个集成达到白银级** 🥈
+  - [Actron Air]，感谢 [@kclif9] 和 [@JagadishDhanamjayam]
+  - [devolo Home Control]，感谢 [@2Fake] 和 [@Shutgun]
+  - [FRITZ!Box Tools]，感谢 [@AaronDavidSchneider]、[@chemelli74] 和 [@mib1185]
+  - [Growatt Server]，感谢 [@johanzander]
+  - [Smarla]，感谢 [@rlint-explicatis]
+  - [Tessie]，感谢 [@Bre77]
+  - [uhoo]，感谢 [@joshsmonta]
 
-- **3 integrations reached bronze** 🥉
-  - [WaterFurnace], thanks to [@masterkoppa]
-  - [MyNeomitis], thanks to [@l-pr]
-  - [Satel Integra], thanks to [@Tommatheussen]
+- **3 个集成达到青铜级** 🥉
+  - [WaterFurnace]，感谢 [@masterkoppa]
+  - [MyNeomitis]，感谢 [@l-pr]
+  - [Satel Integra]，感谢 [@Tommatheussen]
 
-This is a huge achievement for these integrations and their maintainers. The effort and dedication required to reach these quality levels is significant, as it involves extensive testing, documentation, error handling, and often complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要付出大量的努力和奉献，因为它涉及大量的测试、文档编写、错误处理，甚至常常需要重写集成的部分代码。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: /docs/quality_scale/
 
@@ -414,39 +412,39 @@ A big thank you to all the contributors involved! 👏
 [uhoo]: /integrations/uhoo
 [WaterFurnace]: /integrations/waterfurnace
 
-### Now available to set up from the UI
+### 现在可以通过用户界面进行设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant user interface, some were only available using YAML configuration. We keep moving more integrations to the UI, making them more accessible for everyone to set up and use.
+虽然大多数 {% term integrations %} 可以直接通过 Home Assistant 用户界面进行设置，但有些此前只能通过 YAML 配置使用。我们正在持续将更多集成迁移到用户界面，让每个人都能更方便地进行设置和使用。
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant 用户界面使用：
 
-- **[Leviton Decora Wi-Fi]**, done by [@joostlek]
-- **[Orvibo]**, done by [@peteS-UK]
+- **[Leviton Decora Wi-Fi]**，由 [@joostlek] 完成
+- **[Orvibo]**，由 [@peteS-UK] 完成
 
 [@joostlek]: https://github.com/joostlek
 [@peteS-UK]: https://github.com/peteS-UK
 [Leviton Decora Wi-Fi]: /integrations/decora_wifi
 [Orvibo]: /integrations/orvibo
 
-### Farewell to the following
+### 告别以下集成
 
-The following {% term integrations %} are also no longer available as of this release:
+自本版本起，以下 {% term integrations %} 也不再可用：
 
-- **BMW Connected Drive / Mini Connected** has been removed. On September 29, 2025, BMW added additional security measures that block third parties from accessing BMW servers. For EU-registered cars, BMW now provides the CarData API, for which a [custom integration](https://github.com/kvanbiesen/bmw-cardata-ha) has been developed.
-- **Duke Energy** has been removed. Duke Energy changed authentication providers back in November 2025, and the integration has not worked since.
-- **Tfiac** has been removed because a valid wheel cannot be created for its dependencies. It has been disabled since Home Assistant 2024.10.
+- **BMW Connected Drive / Mini Connected** 已被移除。2025 年 9 月 29 日，BMW 增加了额外的安全措施，阻止第三方访问 BMW 服务器。对于在欧盟注册的车辆，BMW 现在提供 CarData API，并已为其开发了一个[自定义集成](https://github.com/kvanbiesen/bmw-cardata-ha)。
+- **Duke Energy** 已被移除。Duke Energy 在 2025 年 11 月更换了身份验证提供商，此后该集成一直无法使用。
+- **Tfiac** 已被移除，因为无法为其依赖项创建有效的 wheel。它自 Home Assistant 2024.10 起已被禁用。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
+本版本还有许多其他改进；以下是一些其他值得关注的变更：
 
-- **Voice: "Clean the kitchen"**: In [2026.3](/blog/2026/03/04/release-20263/#send-your-vacuum-to-clean-specific-areas), we added the ability to send your vacuum to clean specific areas. Back then, we mentioned that voice support wasn't available _just yet_. Well, now it is! You can ask your voice assistant to clean a specific area, and your vacuum will head there. Thanks, [@arturpragacz]!
-- **Backup upload progress**: When uploading a backup, you can now see the upload progress for each backup location. The backup page shows which step is active (creating the backup or uploading it), and for locations that support it, you'll see a per-location upload percentage. This is supported by [Home Assistant Link](/integrations/cloud/) (formerly known as Home Assistant Cloud, by [Nabu Casa](https://www.nabucasa.com/)), [WebDAV](/integrations/webdav/), [Google Drive](/integrations/google_drive/), [OneDrive](/integrations/onedrive/), [OneDrive for Business](/integrations/onedrive_for_business/), and the S3-compatible integrations ([AWS S3](/integrations/aws_s3/), [iDrive e2](/integrations/idrive_e2/), [Cloudflare R2](/integrations/cloudflare_r2/)), as well as the built-in Home Assistant Supervisor backup. Thanks, [@zweckj], [@jpbede], [@ludeeus], and [@tronikos]!
-- **Markdown card actions**: The [Markdown card](/dashboards/markdown/) now supports tap, hold, and double-tap actions. This means you can turn your Markdown cards into interactive elements that navigate, open URLs, or call actions when you interact with them. Thanks, [@ildar170975] and [@piitaya]!
-- **Map card editor improvements**: The [map card](/dashboards/map/) visual editor now exposes all card-level and per-entity options, including label mode, color, and attribute selection. No more switching to YAML to customize your map. Thanks, [@ildar170975]!
-- **New template function: `state_attr_translated`**: A new [template function](/docs/configuration/templating/) lets you retrieve translated attribute values for entities, like fan modes, HVAC actions, and preset modes. Works just like the existing `state_translated`, but for attributes. Thanks, [@piitaya]!
-- **New template function: `entity_name`**: A new [template function](/docs/configuration/templating/) retrieves the name of an entity, making it easy to combine it with device and area names in your templates however you prefer. It is recommended to use this function instead of referencing the `friendly_name` attribute. Thanks, [@arturpragacz]!
-- **Network visualization search**: Finding specific devices in the network visualization graph for ZHA, Z-Wave, and Bluetooth is now much simpler with the addition of a search box. Thanks, [@abmantis]!
+- **语音："打扫厨房"**：在 [2026.3](/blog/2026/03/04/release-20263/#send-your-vacuum-to-clean-specific-areas) 中，我们添加了让扫地机器人前往特定区域清扫的功能。当时我们提到语音支持_尚未_可用。现在，它来了！你可以让语音助手清扫特定区域，你的扫地机器人就会前往那里。感谢 [@arturpragacz]！
+- **备份上传进度**：上传备份时，你现在可以看到每个备份位置的上传进度。备份页面会显示当前处于哪个步骤（创建备份或上传备份），对于支持的位置，你还可以看到每个位置的上传百分比。[Home Assistant Link](/integrations/cloud/)（前身为 Home Assistant Cloud，由 [Nabu Casa](https://www.nabucasa.com/) 提供）、[WebDAV](/integrations/webdav/)、[Google Drive](/integrations/google_drive/)、[OneDrive](/integrations/onedrive/)、[OneDrive for Business](/integrations/onedrive_for_business/)、兼容 S3 的集成（[AWS S3](/integrations/aws_s3/)、[iDrive e2](/integrations/idrive_e2/)、[Cloudflare R2](/integrations/cloudflare_r2/)）以及内置的 Home Assistant Supervisor 备份均支持此功能。感谢 [@zweckj]、[@jpbede]、[@ludeeus] 和 [@tronikos]！
+- **Markdown 卡片动作**：[Markdown 卡片](/dashboards/markdown/)现在支持单击、长按和双击动作。这意味着你可以将 Markdown 卡片变成交互元素，在与之交互时进行导航、打开 URL 或调用动作。感谢 [@ildar170975] 和 [@piitaya]！
+- **地图卡片编辑器改进**：[地图卡片](/dashboards/map/)的可视化编辑器现在公开了所有卡片级别和每个实体的选项，包括标签模式、颜色和属性选择。再也不用切换到 YAML 来自定义你的地图了。感谢 [@ildar170975]！
+- **新模板函数：`state_attr_translated`**：一个新的[模板函数](/docs/configuration/templating/)让你可以获取实体的已翻译属性值，例如风扇模式、HVAC 动作和预设模式。其工作方式与现有的 `state_translated` 相同，但用于属性。感谢 [@piitaya]！
+- **新模板函数：`entity_name`**：一个新的[模板函数](/docs/configuration/templating/)可获取实体的名称，让你可以轻松地在模板中按自己的喜好将其与设备名称和区域名称组合使用。建议使用此函数，而不是引用 `friendly_name` 属性。感谢 [@arturpragacz]！
+- **网络可视化搜索**：通过新增的搜索框，在 ZHA、Z-Wave 和蓝牙的网络可视化图中查找特定设备现在变得简单多了。感谢 [@abmantis]！
 
 [@abmantis]: https://github.com/abmantis
 [@arturpragacz]: https://github.com/arturpragacz
@@ -457,112 +455,111 @@ There are many more improvements in this release; here are some of the other not
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-### Favorites on your dashboard
+### 仪表盘上的收藏
 
-[@karwosts] is well known for contributing quality-of-life improvements, and this release is no exception. You could already save your favorite colors for lights in the more-information dialog, and now those favorites can be added as a card feature on your tile and light cards, bringing those one-tap color buttons directly onto your dashboard. 🌈
+[@karwosts] 以贡献提升使用体验的改进而闻名，本版本也不例外。此前你已经可以在更多信息对话框中保存灯光的常用颜色，现在这些收藏可以作为卡片功能添加到你的磁贴卡片和灯光卡片上，将这些一键颜色按钮直接带到你的仪表盘上。🌈
 
-The card feature automatically shows as many of your saved favorites as can fit in the available space, giving you quick access to your preferred colors and color temperatures without opening the light's more-information dialog.
+该卡片功能会自动在可用空间内尽可能多地显示你保存的收藏，让你无需打开灯光的更多信息对话框即可快速访问你偏好的颜色和色温。
 
-[@timmo001] extended the favorites concept to covers and valves! You can now save your favorite positions, like fully open, half open, or closed, from the more-information dialog and add them as a card feature too, just like with light colors.
+[@timmo001] 将收藏概念扩展到了卷帘和阀门！你现在可以从更多信息对话框中保存你常用的位置，例如全开、半开或关闭，并将其作为卡片功能添加，就像灯光颜色一样。
 
 <img src='/images/blog/2026-04/card-feature-light-favorite-colors.png' alt='Screenshot of tile cards showing favorite light color buttons and cover favorite position buttons. Each light card displays a row of color swatches, while the cover card shows position buttons like 0%, 50%, and 100%.' class='no-shadow' />
 
-[@karwosts] also made it possible to copy your favorites from one entity to others that support the same modes, so you don't have to set them up from scratch for every light or cover. Nice!
+[@karwosts] 还让你可以将收藏从一个实体复制到支持相同模式的其他实体，这样你就不必为每个灯光或卷帘从头设置。真棒！
 
 <img src='/images/blog/2026-04/light-copy-favorite-colors.png' alt='Screenshot of the light more-information dialog showing a menu with options to edit favorite colors, reset favorite colors, and copy favorites to other lights.' class='no-shadow' />
 
 [@karwosts]: https://github.com/karwosts
 [@timmo001]: https://github.com/timmo001
 
-### Gauge card redesign
+### 仪表卡片重新设计
 
-The gauge card got a fresh new look! [@silamon] gave it a visual overhaul, bringing a more modern and polished design that fits right in with the rest of your dashboard.
+仪表卡片焕然一新！[@silamon] 对其进行了视觉上的全面改造，带来了更现代、更精致的设计，与仪表盘的其他部分完美融合。
 
 <img src='/images/blog/2026-04/card-gauge-redesign.png' alt='Screenshot of the redesigned gauge card showing a modern, clean design with circular gauge indicators for temperature and carbon monoxide levels.' class='no-shadow' />
 
-The new design keeps all the functionality you're used to, including needle mode and severity segments, while giving the card a cleaner, more refined appearance. A well-deserved refresh!
+新设计保留了你所熟悉的所有功能，包括指针模式和严重性分段，同时让卡片外观更简洁、更精致。这是一次当之无愧的焕新！
 
 [@silamon]: https://github.com/silamon
 
-### Auto height for cards
+### 卡片自动高度
 
-Cards can automatically adjust their height based on their content, instead of occupying a fixed number of grid rows. While this was previously only available through manual YAML configuration, the card layout editor now has an **Auto height** option, making it accessible for everyone.
+卡片现在可以根据其内容自动调整高度，而不是占用固定数量的网格行。虽然此前只能通过手动 YAML 配置实现，但卡片布局编辑器现在提供了**自动高度**选项，让每个人都能轻松使用。
 
 <img src='/images/blog/2026-04/auto-height-card-layout.png' alt='Screenshot of the card layout editor showing the Auto height option enabled, along with Full width and Precise mode options.' class='no-shadow' />
 
-Some cards, like the entities card and vertical stack card, already default to auto height. For other cards, you can now enable it yourself in the card's layout settings. This is especially handy for cards with variable content, so they no longer leave empty space or cut off content.
+一些卡片（如实体卡片和垂直堆叠卡片）已经默认使用自动高度。对于其他卡片，你现在可以在卡片的布局设置中自行启用。这对于内容可变的卡片尤其方便，它们不再会留下空白区域或截断内容。
 
 {% note %}
 
-As part of this change, heading cards now default to auto height as well, making them shorter (about half a grid row). This is only visible for heading cards placed between other cards; headings at the top of a section are unaffected. The default row gap between sections also increased from 8 pixels to 24 pixels, giving sections a bit more breathing room. To restore the previous compact layout, set the `ha-view-sections-row-gap` theme variable to `8px` in your theme.
+作为此变更的一部分，标题卡片现在也默认使用自动高度，使其变得更矮（大约半个网格行）。这只对放置在其他卡片之间的标题卡片可见；位于区域顶部的标题不受影响。区域之间的默认行间距也从 8 像素增加到 24 像素，让区域有了更多的呼吸空间。要恢复之前的紧凑布局，请在你的主题中将 `ha-view-sections-row-gap` 主题变量设置为 `8px`。
 
 {% endnote %}
 
-### What is an AI-powered Assist thinking?
+### 什么是 AI 驱动的 Assist 思考过程？
 
-If you use an <abbr title="Large Language Model">LLM</abbr>-powered conversation agent with Assist, you may have wondered what's going on behind the scenes when it's processing your request. Now you can find out! The Assist dialog now shows you the thinking steps and tool calls your AI agent makes while working on your request.
+如果你在 Assist 中使用 <abbr title="Large Language Model">LLM</abbr> 驱动的对话代理，你可能想知道它在处理你的请求时幕后发生了什么。现在你可以一探究竟了！Assist 对话框现在会显示你的 AI 代理在处理请求时所进行的思考步骤和工具调用。
 
 <img src='/images/blog/2026-04/ai-conversation-thinking.png' alt='Screenshot of the Assist dialog showing an expanded Show details section with the AI agent thinking steps and tool calls.' class='no-shadow' />
 
-Each response from the AI agent now has a collapsible **Show details** section. Expand it to see the agent's reasoning process, which tools it called, what arguments it passed, and what results it got back. This is great for understanding how your AI agent arrives at its answers, and super helpful when debugging automations or tweaking your agent's behavior.
+AI 代理的每条回复现在都有一个可折叠的**显示详情**部分。展开它可以看到代理的推理过程、它调用了哪些工具、传递了哪些参数，以及得到了什么结果。这对于理解你的 AI 代理如何得出答案非常有用，在调试自动化或调整代理行为时也特别有帮助。
 
 {% note %}
-This feature is currently available on the desktop web interface only, and not yet in the Home Assistant mobile companion apps.
+此功能目前仅在桌面网页界面上可用，尚未在 Home Assistant 移动伴侣应用中提供。
 {% endnote %}
 
-## Need help? Join the community
+## 需要帮助？加入社区
 
-Home Assistant has a great community of users who are all more than willing to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues) to get it fixed! Or check [our help page](/help) for guidance on more places you can go.
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你还可以前往哪些地方获取指导。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter) to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+你更喜欢电子邮件？[订阅 Open Home Foundation 新闻通讯](/newsletter)，将有关功能、社区动态以及支持开放之家的其他项目的最新消息直接发送到你的收件箱。
 
-## Disclosed security advisories
+## 已披露的安全公告
+本月，我们发布了以下安全公告，涉及已发现并修复的漏洞。我们总是会延迟披露安全问题，让大家有时间先更新自己的系统。这也是保持 Home Assistant 安装处于最新版本如此重要的原因。
 
-This month, we published the following security advisories for vulnerabilities that have been found and fixed. We always disclose security issues with a delay, giving everyone time to update their systems first. This is why keeping your Home Assistant installation up to date is so important.
+有关我们的安全政策及以往公告的更多信息，请访问我们的[安全页面](/security)。
 
-For more information on our security policy and past advisories, visit our [security page](/security).
+- **2026-03-27：通过恶意设备名称在地图卡片中存储型 XSS**  
+  严重程度：_中等_  
+  详细信息：_[安全公告](https://github.com/home-assistant/core/security/advisories/GHSA-r584-6283-p7xc)_  
+  分配的 CVE：_[CVE-2026-33044](https://nvd.nist.gov/vuln/detail/CVE-2026-33044)_  
+  发现者：_[@pwnpanda](https://github.com/pwnpanda)_  
+  修复于：_Home Assistant Core 2026.1.2_
 
-- **2026-03-27: Stored XSS in map card through malicious device name**  
-  Severity: _Moderate_  
-  Detailed information: _[Security advisory](https://github.com/home-assistant/core/security/advisories/GHSA-r584-6283-p7xc)_  
-  Assigned CVE: _[CVE-2026-33044](https://nvd.nist.gov/vuln/detail/CVE-2026-33044)_  
-  Discovered by: _[@pwnpanda](https://github.com/pwnpanda)_  
-  Fixed in: _Home Assistant Core 2026.1.2_
+- **2026-03-27：历史图表卡片中的存储型 XSS**  
+  严重程度：_中等_  
+  详细信息：_[安全公告](https://github.com/home-assistant/core/security/advisories/GHSA-46j8-vpx8-6p72)_  
+  分配的 CVE：_[CVE-2026-33045](https://nvd.nist.gov/vuln/detail/CVE-2026-33045)_  
+  发现者：_[@pwnpanda](https://github.com/pwnpanda)_  
+  修复于：_Home Assistant Core 2026.1.2_
 
-- **2026-03-27: Stored XSS in history graph card**  
-  Severity: _Moderate_  
-  Detailed information: _[Security advisory](https://github.com/home-assistant/core/security/advisories/GHSA-46j8-vpx8-6p72)_  
-  Assigned CVE: _[CVE-2026-33045](https://nvd.nist.gov/vuln/detail/CVE-2026-33045)_  
-  Discovered by: _[@pwnpanda](https://github.com/pwnpanda)_  
-  Fixed in: _Home Assistant Core 2026.1.2_
+- **2026-03-27：未经身份验证的应用（附加组件）端点通过主机网络模式暴露给本地网络**  
+  严重程度：_严重（CVSS：9.7）_  
+  详细信息：_[安全公告](https://github.com/home-assistant/core/security/advisories/GHSA-gh5m-4m97-c95h)_  
+  分配的 CVE：_[CVE-2026-34205](https://nvd.nist.gov/vuln/detail/CVE-2026-34205)_  
+  发现者：_[@arturpragacz](https://github.com/arturpragacz)_  
+  修复于：_Home Assistant Supervisor 2026.03.2_
 
-- **2026-03-27: Unauthenticated app (add-on) endpoints exposed to local network via host network mode**  
-  Severity: _Critical (CVSS: 9.7)_  
-  Detailed information: _[Security advisory](https://github.com/home-assistant/core/security/advisories/GHSA-gh5m-4m97-c95h)_  
-  Assigned CVE: _[CVE-2026-34205](https://nvd.nist.gov/vuln/detail/CVE-2026-34205)_  
-  Discovered by: _[@arturpragacz](https://github.com/arturpragacz)_  
-  Fixed in: _Home Assistant Supervisor 2026.03.2_
+## 向后不兼容的变更
 
-## Backward-incompatible changes
+我们尽力避免对现有功能进行可能意外影响您 Home Assistant 安装的更改。遗憾的是，有时这不可避免。
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes it is inevitable.
-
-We always make sure to document these changes to make the transition as easy as possible for you. This release has the following backward-incompatible changes:
+我们始终确保对这些变更进行文档记录，以便让您的过渡尽可能轻松。此版本包含以下向后不兼容的变更：
 
 {% details "JVC Projector" %}
 
-The **Picture Mode** and **HDR Processing** entities have been migrated from the sensor domain to the select domain, because they represent selectable settings rather than read-only values.
+**Picture Mode** 和 **HDR Processing** 实体已从 sensor 域迁移到 select 域，因为它们代表的是可选择的设置，而不是只读值。
 
-New entities:
+新实体：
 
 - `select.jvc_projector_picture_mode`
 - `select.jvc_projector_hdr_processing`
 
-The legacy sensor entities are now deprecated. If a deprecated sensor is disabled and not referenced by automations or scripts, Home Assistant will remove it from the entity registry. If usage is detected, Home Assistant keeps it and shows a repair issue to help you migrate. Update your automations, scripts, dashboards, and templates to use the new select entities.
+旧版 sensor 实体现在已被弃用。如果被弃用的 sensor 已被禁用且未被自动化或脚本引用，Home Assistant 会将其从实体注册表中移除。如果检测到仍在使用，Home Assistant 会保留它并显示一个修复问题，帮助您迁移。请更新您的自动化、脚本、仪表盘和模板，改用新的 select 实体。
 
 ([@SteveEasley] - [#165194]) ([JVC Projector documentation])
 
@@ -574,7 +571,7 @@ The legacy sensor entities are now deprecated. If a deprecated sensor is disable
 
 {% details "Litter-Robot" %}
 
-The deprecated night light mode switch entity for Litter-Robot 4 devices has been removed. This switch was replaced by a select entity in Home Assistant 2025.10. If you still use the old switch entity in your automations or scripts, update them to use the select entity instead.
+Litter-Robot 4 设备中已弃用的夜灯模式 switch 实体已被移除。该 switch 在 Home Assistant 2025.10 中已被 select 实体取代。如果您仍在自动化或脚本中使用旧的 switch 实体，请更新它们以改用 select 实体。
 
 ([@natekspencer] - [#165636]) ([Litter-Robot documentation])
 
@@ -586,9 +583,9 @@ The deprecated night light mode switch entity for Litter-Robot 4 devices has bee
 
 {% details "Motion Blinds" %}
 
-On devices that support tilt but do not report a tilt position, the tilt open and tilt close operations now send jog up and jog down commands instead of setting the tilt angle to 0° or 180°. Setting an absolute tilt position usually didn't work on these devices anyway, and jog commands provide a meaningful small step in the intended direction.
+在支持倾斜但不报告倾斜位置的设备上，倾斜打开和倾斜关闭操作现在会发送 jog up 和 jog down 命令，而不是将倾斜角度设置为 0° 或 180°。在这些设备上设置绝对倾斜位置通常本来就不起作用，而 jog 命令可以沿预期方向提供有意义的小步进。
 
-If you have automations that rely on the previous tilt behavior for these devices, you may need to adjust them.
+如果您有依赖这些设备之前倾斜行为的自动化，可能需要对其进行调整。
 
 ([@tobiaswaldvogel] - [#164694]) ([Motion Blinds documentation])
 
@@ -600,9 +597,9 @@ If you have automations that rely on the previous tilt behavior for these device
 
 {% details "MQTT" %}
 
-Support for the `object_id` option has been removed after 6 months of deprecation. This option was used to suggest the entity ID for an MQTT entity and has been replaced by the `default_entity_id` configuration option.
+`object_id` 选项在弃用 6 个月后已被移除。该选项曾用于为 MQTT 实体建议实体 ID，现已被 `default_entity_id` 配置选项取代。
 
-If you used `object_id` in your MQTT YAML configuration, you were previously asked via a repair flow to update your configuration. If `object_id` is still part of a discovery message, the option will simply be ignored and will not break discovery.
+如果您在 MQTT YAML 配置中使用了 `object_id`，之前已通过修复流程要求您更新配置。如果 `object_id` 仍出现在发现消息中，该选项将被直接忽略，不会破坏发现过程。
 
 ([@jbouwh] - [#164460]) ([MQTT documentation])
 
@@ -614,7 +611,7 @@ If you used `object_id` in your MQTT YAML configuration, you were previously ask
 
 {% details "pyLoad" %}
 
-pyLoad 0.4.x is now [deprecated](https://github.com/pyload/pyload/releases/tag/v0.4.x), and you should switch to pyLoad-ng 0.5.0. pyLoad-ng introduced a new API, and support for the old API has been dropped.
+pyLoad 0.4.x 现已[弃用](https://github.com/pyload/pyload/releases/tag/v0.4.x)，您应切换到 pyLoad-ng 0.5.0。pyLoad-ng 引入了新的 API，对旧 API 的支持已被移除。
 
 ([@tr4nt0r] - [#164495]) ([pyLoad documentation])
 
@@ -626,7 +623,7 @@ pyLoad 0.4.x is now [deprecated](https://github.com/pyload/pyload/releases/tag/v
 
 {% details "Roth Touchline" %}
 
-The preset mode names for the Roth Touchline climate entities have been updated to use standard Home Assistant preset names, making them translatable. If you have automations or scripts that reference the old preset mode names, update them to use the new names:
+Roth Touchline 气候实体的预设模式名称已更新为使用标准的 Home Assistant 预设名称，使其可翻译。如果您的自动化或脚本引用了旧的预设模式名称，请更新它们以使用新名称：
 
 - `Normal` → `none`
 - `Night` → `sleep`
@@ -645,7 +642,7 @@ The preset mode names for the Roth Touchline climate entities have been updated 
 
 {% details "Tuya" %}
 
-Previously deprecated switch entities used to control valves have been removed. Use the valve entities instead. If you have automations or scripts that reference these switch entities, update them to use the corresponding valve entities.
+之前弃用的用于控制阀门的 switch 实体已被移除。请改用 valve 实体。如果您的自动化或脚本引用了这些 switch 实体，请更新它们以使用相应的 valve 实体。
 
 ([@epenet] - [#164657]) ([Tuya documentation])
 
@@ -657,7 +654,7 @@ Previously deprecated switch entities used to control valves have been removed. 
 
 {% details "Z-Wave" %}
 
-The Z-Wave Installer panel has been removed. This panel was hidden and required an undocumented YAML configuration to enable. The same functionality is now natively available through Z-Wave JS UI in the Z-Wave app.
+Z-Wave Installer 面板已被移除。该面板是隐藏的，需要未公开的 YAML 配置才能启用。相同的功能现在可以通过 Z-Wave 应用中的 Z-Wave JS UI 原生使用。
 
 ([@AlCalzone] - [#165388]) ([Z-Wave documentation])
 
@@ -667,52 +664,52 @@ The Z-Wave Installer panel has been removed. This panel was hidden and required 
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and new features available for your integration: Be sure to follow our [developer blog][devblog]. The following changes are the most notable for this release:
+如果您是自定义集成开发者，想了解适用于您的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是此版本中最值得关注的变更：
 
-- [Backup agents can now report upload progress](https://developers.home-assistant.io/blog/2026/03/11/backup-upload-progress/)
-- [Frontend component updates 2026.4](https://developers.home-assistant.io/blog/2026/03/25/frontend-component-updates-2026.4)
-- [Frontend lazy context](https://developers.home-assistant.io/blog/2026/03/25/frontend-lazy-context/)
-- [Frontend new way of dialogs](https://developers.home-assistant.io/blog/2026/03/25/frontend-dialogs)
-- [New infrared entity platform for IR device integrations](https://developers.home-assistant.io/blog/2026/03/30/infrared-entity-platform)
+- [备份代理现在可以报告上传进度](https://developers.home-assistant.io/blog/2026/03/11/backup-upload-progress/)
+- [前端组件更新 2026.4](https://developers.home-assistant.io/blog/2026/03/25/frontend-component-updates-2026.4)
+- [前端惰性上下文](https://developers.home-assistant.io/blog/2026/03/25/frontend-lazy-context/)
+- [前端对话框的新方式](https://developers.home-assistant.io/blog/2026/03/25/frontend-dialogs)
+- [面向红外设备集成的新红外实体平台](https://developers.home-assistant.io/blog/2026/03/30/infrared-entity-platform)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2026.4 in April.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 4 月为 Home Assistant 2026.4 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，通常在周五。
 
-### 2026.4.1 - April 3
+### 2026.4.1 - 4 月 3 日
 
-- Fix tuya energy sensor units ([@jbouwh] - [#160392])
-- Fix Ring snapshots ([@Ltek] - [#164337])
-- Fix Tesla Fleet charge current scope handling ([@Bre77] - [#166919])
-- Fix Tesla Fleet OAuth scope refresh during reauth ([@Bre77] - [#166920])
-- Fix select condition state selector ([@bramkragten] - [#167064])
-- Fix websocket calling `async_release_notes` in update component although unavailable ([@tr4nt0r] - [#167067])
-- Fix Proxmox VE backup status sensor false positive due to case mismatch ([@irishpadres] - [#167069])
-- Bump pySmartThings to 3.7.3 ([@joostlek] - [#167075])
-- Wrap hassio import in is_hassio check in get_system_info helper ([@mdegat01] - [#167111])
-- Remove not implemented supported feature from Wiim ([@joostlek] - [#167205])
-- Migrate image unique_id for Fritz ([@chemelli74] - [#167209])
-- Fix SMHI ([@gjohansson-ST] - [#167212])
-- Bump holiday library to 0.93 ([@gjohansson-ST] - [#167217])
-- Fix Sonos reporting wrong state when media title is whitespace ([@PeteRager] - [#167223])
-- Improve Recorder action naming consistency ([@NoRi2909] - [#167244])
-- Update arcam to 1.8.3 ([@elupus] - [#167249])
-- Bump psutil to 7.2.2 ([@dotlambda] - [#167263])
-- Remove Transmission port forward sensor ([@andrew-codechimp] - [#167269])
-- Improve Media player action naming consistency ([@NoRi2909] - [#167274])
-- Bump zinvolt to 0.4.0 ([@joostlek] - [#167276])
-- Improve Assist satellite action naming consistency ([@NoRi2909] - [#167278])
-- Fix to allow Matter Fan percent setting to be null when FanMode is Auto ([@lboue] - [#167279])
-- Update frontend to 20260325.6 ([@bramkragten] - [#167285])
-- Fix Matter water heater off mode ([@lboue] - [#167286])
-- Make sure we take all Zinvolt battery units in account ([@joostlek] - [#167294])
-- Bump Zinvolt to 0.4.1 ([@joostlek] - [#167296])
-- Bump soco to 0.30.15 ([@PeteRager] - [#167299])
-- Sonos alarm switch entities may not be created when speaker offline initially ([@PeteRager] - [#167303])
+- 修复 tuya 能量传感器单位 ([@jbouwh] - [#160392])
+- 修复 Ring 快照 ([@Ltek] - [#164337])
+- 修复 Tesla Fleet 充电电流范围处理 ([@Bre77] - [#166919])
+- 修复 Tesla Fleet 重新认证期间的 OAuth 范围刷新 ([@Bre77] - [#166920])
+- 修复 select 条件状态选择器 ([@bramkragten] - [#167064])
+- 修复 update 组件在不可用时仍调用 `async_release_notes` 的 websocket 问题 ([@tr4nt0r] - [#167067])
+- 修复 Proxmox VE 备份状态传感器因大小写不匹配导致的误报 ([@irishpadres] - [#167069])
+- 将 pySmartThings 升级到 3.7.3 ([@joostlek] - [#167075])
+- 在 get_system_info 辅助函数中将 hassio 导入包裹在 is_hassio 检查中 ([@mdegat01] - [#167111])
+- 移除 Wiim 中未实现的受支持功能 ([@joostlek] - [#167205])
+- 为 Fritz 迁移 image 的 unique_id ([@chemelli74] - [#167209])
+- 修复 SMHI ([@gjohansson-ST] - [#167212])
+- 将 holiday 库升级到 0.93 ([@gjohansson-ST] - [#167217])
+- 修复 Sonos 在媒体标题为空白时报告错误状态的问题 ([@PeteRager] - [#167223])
+- 提高录制器动作命名的一致性 ([@NoRi2909] - [#167244])
+- 将 arcam 更新到 1.8.3 ([@elupus] - [#167249])
+- 将 psutil 升级到 7.2.2 ([@dotlambda] - [#167263])
+- 移除 Transmission 端口转发传感器 ([@andrew-codechimp] - [#167269])
+- 提高媒体播放器动作命名的一致性 ([@NoRi2909] - [#167274])
+- 将 zinvolt 升级到 0.4.0 ([@joostlek] - [#167276])
+- 提高语音助手卫星设备动作命名的一致性 ([@NoRi2909] - [#167278])
+- 修复当 FanMode 为 Auto 时允许 Matter 风扇百分比设置为 null ([@lboue] - [#167279])
+- 将前端更新到 20260325.6 ([@bramkragten] - [#167285])
+- 修复 Matter 热水器关闭模式 ([@lboue] - [#167286])
+- 确保将所有 Zinvolt 电池单位都考虑在内 ([@joostlek] - [#167294])
+- 将 Zinvolt 升级到 0.4.1 ([@joostlek] - [#167296])
+- 将 soco 升级到 0.30.15 ([@PeteRager] - [#167299])
+- Sonos 闹钟 switch 实体在扬声器最初离线时可能不会被创建 ([@PeteRager] - [#167303])
 
 [#160392]: https://github.com/home-assistant/core/pull/160392
 [#164337]: https://github.com/home-assistant/core/pull/164337
@@ -759,76 +756,76 @@ release once a week, aiming for Friday.
 [@mdegat01]: https://github.com/mdegat01
 [@tr4nt0r]: https://github.com/tr4nt0r
 
-### 2026.4.2 - April 11
+### 2026.4.2 - 4 月 11 日
 
-- Improve handling of disconnected meters with Rainforest Automation Eagle-200 ([@SkySrfr] - [#161185])
-- Prevent the intellifire client from polling independently of its coordinator ([@jeeftor] - [#165341])
-- Switchbot Cloud: Enable Webhook for Bot ([@XiaoLing-git] - [#165647])
-- Include port in BSB-LAN configuration URL when non-default ([@liudger] - [#166480])
-- Fix incorrect state for some LG Soundbar models ([@alexmerkel] - [#167094])
-- Bump aiopvpc to 4.3.1 ([@marcomsousa] - [#167189])
-- Bump starlink-grpc-core to 1.2.5 ([@patcfly] - [#167195])
-- Allow force alarm actions for Comelit ([@chemelli74] - [#167202])
-- Add Hisense AC to Matter dry and fan mode device lists ([@lboue] - [#167282])
-- Bump pyTibber to 0.37.0 ([@Danielhiversen] - [#167283])
-- Fix victron ble reauth flow title ([@rajlaud] - [#167307])
-- Update to tplink-omada-client 1.5.7 ([@MarkGodwin] - [#167313])
-- Bump afsapi to 0.3.1 ([@007hacky007] - [#167321])
-- Bump pylutron to 0.4.1 ([@cdheiser] - [#167324])
-- Bump cryptography to 46.0.6 ([@pantherale0] - [#167330])
-- Align and cleanup tests data for Fritz ([@chemelli74] - [#167363])
-- Bump aiohue to 4.8.1 ([@joostlek] - [#167369])
-- Improve ProxmoxVE permissions handling ([@CoMPaTech] - [#167370])
-- Bump axis to v68 to improve MQTT event resiliance ([@Kane610] - [#167373])
-- Use dedicated session for seventeentrack to preserve login cookies ([@shaiu] - [#167394])
-- Bump aiocomelit to 2.0.2 ([@chemelli74] - [#167414])
-- Fix setup without dhw ([@liudger] - [#167423])
-- Fix handling of missing period statistics in Anglian Water coordinator ([@pantherale0] - [#167427])
-- Fix missing color_mode initialization in MQTT JSON light schema ([@noerstad] - [#167429])
-- Bump jvcprojector dependency to pyjvcprojector 2.0.5 ([@SteveEasley] - [#167450])
-- Fix nzbget positional argument mismatch in NZBGetAPI calls ([@JamieMagee] - [#167456])
-- Update roborock services to raise ServiceNotSupported for new devices that don't yet support it ([@allenporter] - [#167470])
-- Miele - fix core temperature reading ([@aturri] - [#167476])
-- Bump b2sdk to 2.10.4 ([@ElCruncharino] - [#167481])
-- Handle BadRequest exception in Backblaze B2 config flow and setup ([@ElCruncharino] - [#167482])
-- Bump pynintendoparental to 2.3.4 ([@pantherale0] - [#167510])
-- Add missing Miele dishwasher program ID 201 ([@runningcode] - [#167536])
-- Bump python-picnic-api2 to 1.3.4 ([@xZise] - [#167539])
-- Bump incomfort-client to v0.7.0 ([@jbouwh] - [#167546])
-- Remove homeassistant/actions/helpers/info from builder workflow ([@sairon] - [#167573])
-- Set up condition and trigger helpers in check config script ([@arturpragacz] - [#167589])
-- Fix EWS deviceType problem ([@l-pr] - [#167597])
-- Fix Tractive switch availability ([@bieniu] - [#167599])
-- Bump securetar to 2026.4.0 ([@emontnemery] - [#167600])
-- Fix securetar size calculation when encrypting backup ([@emontnemery] - [#167602])
-- Bump holidays to 0.94 ([@gjohansson-ST] - [#167604])
-- Fix ProxmoxVE migration causing reauthentication ([@CoMPaTech] - [#167624])
-- Improve error logging for Backblaze B2 upload failures ([@ElCruncharino] - [#167721])
-- Bump pyvlx to 0.2.33 ([@wollew] - [#167764])
-- Set proper state for the internet_access switches in FRITZ!Box Tools ([@mib1185] - [#167767])
-- Bump aiotractive to 1.0.2 ([@bieniu] - [#167783])
-- Revert "Fix Ring snapshots" ([@bhudgens] - [#167790])
-- Fix Victron BLE false reauth triggered by unknown enum bitmask combinations ([@rajlaud] - [#167809])
-- Fix Victron BLE storage errors caused by non-serializable value_fn callable in sensor entity description ([@rajlaud] - [#167819])
-- Support Chess.com accounts with no name ([@joostlek] - [#167824])
-- Fix stale devices removal for Alexa devices ([@chemelli74] - [#167837])
-- Fix service.yaml values for Home Connect ([@Diegorro98] - [#167847])
-- Bump ZHA to 1.1.2 ([@TheJulianJES] - [#167849])
-- Bump velbusaio to 2026.4.0 ([@cereal2nd] - [#167868])
-- Bump zinvolt to 0.4.3 ([@joostlek] - [#167908])
-- Bump qbusmqttapi to 1.4.3 ([@thomasddn] - [#167909])
-- Bump oasatelematics to 0.4 ([@panosmz] - [#167911])
-- Fix light on action for qbus integration ([@thomasddn] - [#167917])
-- Bump pylitterbot to 2025.2.1 ([@natekspencer] - [#167921])
-- Update frontend to 20260325.7 ([@bramkragten] - [#167922])
-- Bump pyrisco to 0.6.8 ([@OnFreund] - [#167924])
-- Improve Tibber price coordinator ([@Danielhiversen] - [#166175])
-- Fix tibber price sensor first state update ([@MartinHjelmare] - [#167938])
-- Update cryptography to 46.0.7 ([@frenck] - [#167960])
-- Fix spelling of "Shut down" button label in `proxmoxve` ([@NoRi2909] - [#167059])
-- Bump opower to 0.18.1 ([@tronikos] - [#167967])
-- Portainer fix fetching swarm stacks ([@erwindouna] - [#167979])
-- Bump python-bsblan to version 5.1.4 ([@liudger] - [#167987])
+- 改进 Rainforest Automation Eagle-200 断开连接电表的处理 ([@SkySrfr] - [#161185])
+- 防止 intellifire 客户端独立于其协调器进行轮询 ([@jeeftor] - [#165341])
+- Switchbot Cloud：为 Bot 启用 Webhook ([@XiaoLing-git] - [#165647])
+- 当端口非默认时，在 BSB-LAN 配置 URL 中包含端口 ([@liudger] - [#166480])
+- 修复部分 LG Soundbar 型号状态错误的问题 ([@alexmerkel] - [#167094])
+- 将 aiopvpc 升级到 4.3.1 ([@marcomsousa] - [#167189])
+- 将 starlink-grpc-core 升级到 1.2.5 ([@patcfly] - [#167195])
+- 允许 Comelit 的强制报警动作 ([@chemelli74] - [#167202])
+- 将 Hisense AC 添加到 Matter 干燥和风扇模式设备列表 ([@lboue] - [#167282])
+- 将 pyTibber 升级到 0.37.0 ([@Danielhiversen] - [#167283])
+- 修复 victron ble 重新认证流程标题 ([@rajlaud] - [#167307])
+- 更新到 tplink-omada-client 1.5.7 ([@MarkGodwin] - [#167313])
+- 将 afsapi 升级到 0.3.1 ([@007hacky007] - [#167321])
+- 将 pylutron 升级到 0.4.1 ([@cdheiser] - [#167324])
+- 将 cryptography 升级到 46.0.6 ([@pantherale0] - [#167330])
+- 对齐并清理 Fritz 的测试数据 ([@chemelli74] - [#167363])
+- 将 aiohue 升级到 4.8.1 ([@joostlek] - [#167369])
+- 改进 ProxmoxVE 权限处理 ([@CoMPaTech] - [#167370])
+- 将 axis 升级到 v68 以提高 MQTT 事件弹性 ([@Kane610] - [#167373])
+- 为 seventeentrack 使用专用会话以保留登录 cookie ([@shaiu] - [#167394])
+- 将 aiocomelit 升级到 2.0.2 ([@chemelli74] - [#167414])
+- 修复没有 dhw 时的设置问题 ([@liudger] - [#167423])
+- 修复 Anglian Water 协调器中缺失周期统计数据的处理 ([@pantherale0] - [#167427])
+- 修复 MQTT JSON 灯光模式中缺失的 color_mode 初始化 ([@noerstad] - [#167429])
+- 将 jvcprojector 依赖升级到 pyjvcprojector 2.0.5 ([@SteveEasley] - [#167450])
+- 修复 NZBGetAPI 调用中 nzbget 位置参数不匹配的问题 ([@JamieMagee] - [#167456])
+- 更新 roborock 服务，对尚不支持的新设备抛出 ServiceNotSupported ([@allenporter] - [#167470])
+- Miele - 修复核心温度读取 ([@aturri] - [#167476])
+- 将 b2sdk 升级到 2.10.4 ([@ElCruncharino] - [#167481])
+- 在 Backblaze B2 配置流程和设置中处理 BadRequest 异常 ([@ElCruncharino] - [#167482])
+- 将 pynintendoparental 升级到 2.3.4 ([@pantherale0] - [#167510])
+- 添加缺失的 Miele 洗碗机程序 ID 201 ([@runningcode] - [#167536])
+- 将 python-picnic-api2 升级到 1.3.4 ([@xZise] - [#167539])
+- 将 incomfort-client 升级到 v0.7.0 ([@jbouwh] - [#167546])
+- 从 builder 工作流中移除 homeassistant/actions/helpers/info ([@sairon] - [#167573])
+- 在检查配置脚本中设置条件和触发器辅助元素 ([@arturpragacz] - [#167589])
+- 修复 EWS deviceType 问题 ([@l-pr] - [#167597])
+- 修复 Tractive switch 可用性 ([@bieniu] - [#167599])
+- 将 securetar 升级到 2026.4.0 ([@emontnemery] - [#167600])
+- 修复加密备份时 securetar 的大小计算 ([@emontnemery] - [#167602])
+- 将 holidays 升级到 0.94 ([@gjohansson-ST] - [#167604])
+- 修复 ProxmoxVE 迁移导致重新认证的问题 ([@CoMPaTech] - [#167624])
+- 改进 Backblaze B2 上传失败的错误日志记录 ([@ElCruncharino] - [#167721])
+- 将 pyvlx 升级到 0.2.33 ([@wollew] - [#167764])
+- 在 FRITZ!Box Tools 中为 internet_access switch 设置正确的状态 ([@mib1185] - [#167767])
+- 将 aiotractive 升级到 1.0.2 ([@bieniu] - [#167783])
+- 回滚"修复 Ring 快照" ([@bhudgens] - [#167790])
+- 修复由未知枚举位掩码组合触发的 Victron BLE 错误重新认证 ([@rajlaud] - [#167809])
+- 修复传感器实体描述中不可序列化的 value_fn 可调用对象导致的 Victron BLE 存储错误 ([@rajlaud] - [#167819])
+- 支持没有名称的 Chess.com 账户 ([@joostlek] - [#167824])
+- 修复 Alexa 设备的过期设备移除 ([@chemelli74] - [#167837])
+- 修复 Home Connect 的 service.yaml 值 ([@Diegorro98] - [#167847])
+- 将 ZHA 升级到 1.1.2 ([@TheJulianJES] - [#167849])
+- 将 velbusaio 升级到 2026.4.0 ([@cereal2nd] - [#167868])
+- 将 zinvolt 升级到 0.4.3 ([@joostlek] - [#167908])
+- 将 qbusmqttapi 升级到 1.4.3 ([@thomasddn] - [#167909])
+- 将 oasatelematics 升级到 0.4 ([@panosmz] - [#167911])
+- 修复 qbus 集成的开灯动作 ([@thomasddn] - [#167917])
+- 将 pylitterbot 升级到 2025.2.1 ([@natekspencer] - [#167921])
+- 将前端更新到 20260325.7 ([@bramkragten] - [#167922])
+- 将 pyrisco 升级到 0.6.8 ([@OnFreund] - [#167924])
+- 改进 Tibber 价格协调器 ([@Danielhiversen] - [#166175])
+- 修复 tibber 价格传感器的首次状态更新 ([@MartinHjelmare] - [#167938])
+- 将 cryptography 更新到 46.0.7 ([@frenck] - [#167960])
+- 修复 `proxmoxve` 中"关机"按钮标签的拼写 ([@NoRi2909] - [#167059])
+- 将 opower 升级到 0.18.1 ([@tronikos] - [#167967])
+- Portainer 修复获取 swarm 堆栈的问题 ([@erwindouna] - [#167979])
+- 将 python-bsblan 升级到 5.1.4 版本 ([@liudger] - [#167987])
 
 [#161185]: https://github.com/home-assistant/core/pull/161185
 [#165341]: https://github.com/home-assistant/core/pull/165341
@@ -949,35 +946,34 @@ release once a week, aiming for Friday.
 [@wollew]: https://github.com/wollew
 [@xZise]: https://github.com/xZise
 
-### 2026.4.3 - April 17
-
-- Fix Proxmox VE storage usage percentage crash on missing used_fraction ([@irishpadres] - [#167136])
-- Fix device_class removal in template binary sensors ([@timmo001] - [#167775])
-- Fix openevse charging_current and charging_power units ([@c00w] - [#167863])
-- Don't create cpu temperature sensor when not supported in FRITZ!Box Tools ([@mib1185] - [#167905])
-- Fix ESPHome cold/warm white color temperature read-back ([@bdraco] - [#167972])
-- Fix missing kWh unit for dlq ADD_ELE energy sensor ([@gerculanum] - [#168026])
-- Bump PySwitchbot to 2.0.1 ([@zerzhang] - [#168090])
-- Bump satel_integra to 1.1.0 ([@Tommatheussen] - [#167353])
-- Bump satel-integra to 1.1.1 ([@Tommatheussen] - [#168091])
-- Update Z-Wave cover moving state based on current position and cover capabilities ([@AlCalzone] - [#168096])
-- Fix Switchbot Keypad Vision doorbell detection ([@zerzhang] - [#168098])
-- Bump aioamazondevices to 13.4.0 ([@chemelli74] - [#167984])
-- Bump aioamazondevices to 13.4.1 ([@chemelli74] - [#168121])
-- Bump pylitterbot to 2025.3.2 ([@natekspencer] - [#168146])
-- Fix Wyoming satellite memory leak on disconnect ([@marcelveldt] - [#168152])
-- Bump pyenphase from 2.4.6 to 2.4.8 ([@catsmanac] - [#168190])
-- Handle Tibber async_get_client failing ([@Danielhiversen] - [#168207])
-- Bump pyTibber to 0.37.1 ([@Danielhiversen] - [#168208])
-- Update Pillow to 12.2.0 ([#168234])
-- Update uv to 0.11.6 ([#168237])
-- Fix unit of measurement for SPH power sensors in growatt_server ([@johanzander] - [#168251])
-- Bump PyViCare to v2.59.0 ([@CFenner] - [#168254])
-- Bump `imgw-pib` to 2.1.0 ([@bieniu] - [#168319])
-- Fix VOIP blocking call in event loop ([@jaminh] - [#168331])
-- Fix disabled discovered MQTT entities cleaned up ([@jbouwh] - [#168382])
-- Update satel-integra to 1.2.1 ([@Tommatheussen] - [#168416])
-- Add cleaning codes for Miele steam oven combo ([@astrandb] - [#168418])
+### 2026.4.3 - 4 月 17 日
+- 修复 Proxmox VE 在缺少 used_fraction 时存储使用百分比崩溃的问题（[@irishpadres] - [#167136]）
+- 修复模板二进制传感器中 device_class 的移除问题（[@timmo001] - [#167775]）
+- 修复 openevse 的 charging_current 和 charging_power 单位（[@c00w] - [#167863]）
+- FRITZ!Box Tools 在不支持时不再创建 CPU 温度传感器（[@mib1185] - [#167905]）
+- 修复 ESPHome 冷/暖白色温回读问题（[@bdraco] - [#167972]）
+- 修复 dlq ADD_ELE 能量传感器缺少 kWh 单位的问题（[@gerculanum] - [#168026]）
+- 将 PySwitchbot 升级到 2.0.1（[@zerzhang] - [#168090]）
+- 将 satel_integra 升级到 1.1.0（[@Tommatheussen] - [#167353]）
+- 将 satel-integra 升级到 1.1.1（[@Tommatheussen] - [#168091]）
+- 根据当前位置和窗帘能力更新 Z-Wave 窗帘的移动状态（[@AlCalzone] - [#168096]）
+- 修复 Switchbot Keypad Vision 门铃检测问题（[@zerzhang] - [#168098]）
+- 将 aioamazondevices 升级到 13.4.0（[@chemelli74] - [#167984]）
+- 将 aioamazondevices 升级到 13.4.1（[@chemelli74] - [#168121]）
+- 将 pylitterbot 升级到 2025.3.2（[@natekspencer] - [#168146]）
+- 修复 Wyoming 卫星终端在断开连接时的内存泄漏（[@marcelveldt] - [#168152]）
+- 将 pyenphase 从 2.4.6 升级到 2.4.8（[@catsmanac] - [#168190]）
+- 处理 Tibber async_get_client 失败的情况（[@Danielhiversen] - [#168207]）
+- 将 pyTibber 升级到 0.37.1（[@Danielhiversen] - [#168208]）
+- 将 Pillow 更新到 12.2.0（[#168234]）
+- 将 uv 更新到 0.11.6（[#168237]）
+- 修复 growatt_server 中 SPH 功率传感器的测量单位（[@johanzander] - [#168251]）
+- 将 PyViCare 升级到 v2.59.0（[@CFenner] - [#168254]）
+- 将 `imgw-pib` 升级到 2.1.0（[@bieniu] - [#168319]）
+- 修复 VOIP 在事件循环中的阻塞调用（[@jaminh] - [#168331]）
+- 修复已禁用的已发现 MQTT 实体被清理的问题（[@jbouwh] - [#168382]）
+- 将 satel-integra 更新到 1.2.1（[@Tommatheussen] - [#168416]）
+- 为 Miele 蒸汽烤箱组合添加清洁代码（[@astrandb] - [#168418]）
 
 [#167136]: https://github.com/home-assistant/core/pull/167136
 [#167353]: https://github.com/home-assistant/core/pull/167353
@@ -1027,23 +1023,23 @@ release once a week, aiming for Friday.
 [@timmo001]: https://github.com/timmo001
 [@zerzhang]: https://github.com/zerzhang
 
-### 2026.4.4 - April 24
+### 2026.4.4 - 4月24日
 
-- Fixed Kodi Media Browsing ([@albaintor] - [#165819])
-- Fix Victron BLE false reauth on unrecognised advertisement mode bytes ([@rajlaud] - [#168209])
-- Fix case-sensitive MIME type check in Google Generative AI TTS ([@MohamedBarrak3] - [#168458])
-- Hive - Bump pyhive-integration to 1.0.9 ([@KJonline] - [#168489])
-- Bump aioamazondevices to 13.4.3 ([@chemelli74] - [#168536])
-- Fix MQTT JSON light restoring None color_mode on startup ([@noerstad] - [#168608])
-- Add Roborock fan speed validation and error handling ([@allenporter] - [#168623])
-- Correct state/device class for water in gardena ([@elupus] - [#168637])
-- Cancel and await idle_start future if the task was canceled after an IMAP connection was lost ([@jbouwh] - [#168662])
-- Validate local_only user property during ws auth phase ([@edenhaus] - [#168812])
-- Update Tibber library, 0.37.2 ([@Danielhiversen] - [#169027])
-- Slow down Tractive API polling to avoid 429 too many requests ([@bieniu] - [#169057])
-- Bump aiotractive to 1.0.3 ([@bieniu] - [#169059])
-- Validate local_only user for signed requests ([@edenhaus] - [#169066])
-- Update frontend to 20260325.8 ([@bramkragten] - [#169076])
+- 修复 Kodi 媒体浏览问题（[@albaintor] - [#165819]）
+- 修复 Victron BLE 在无法识别的广告模式字节时误触发重新认证的问题（[@rajlaud] - [#168209]）
+- 修复 Google Generative AI TTS 中区分大小写的 MIME 类型检查（[@MohamedBarrak3] - [#168458]）
+- Hive - 将 pyhive-integration 升级到 1.0.9（[@KJonline] - [#168489]）
+- 将 aioamazondevices 升级到 13.4.3（[@chemelli74] - [#168536]）
+- 修复 MQTT JSON 灯在启动时恢复 None color_mode 的问题（[@noerstad] - [#168608]）
+- 为 Roborock 添加风速验证和错误处理（[@allenporter] - [#168623]）
+- 修正 gardena 中水的状态/设备类别（[@elupus] - [#168637]）
+- 如果在 IMAP 连接丢失后任务被取消，则取消并等待 idle_start future（[@jbouwh] - [#168662]）
+- 在 ws 认证阶段验证 local_only 用户属性（[@edenhaus] - [#168812]）
+- 更新 Tibber 库至 0.37.2（[@Danielhiversen] - [#169027]）
+- 降低 Tractive API 轮询频率以避免 429 请求过多错误（[@bieniu] - [#169057]）
+- 将 aiotractive 升级到 1.0.3（[@bieniu] - [#169059]）
+- 为签名请求验证 local_only 用户（[@edenhaus] - [#169066]）
+- 将前端更新到 20260325.8（[@bramkragten] - [#169076]）
 
 [#165819]: https://github.com/home-assistant/core/pull/165819
 [#168209]: https://github.com/home-assistant/core/pull/168209
@@ -1074,6 +1070,6 @@ release once a week, aiming for Friday.
 [@noerstad]: https://github.com/noerstad
 [@rajlaud]: https://github.com/rajlaud
 
-## All changes
+## 全部变更
 
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2026.4](/changelogs/core-2026.4).
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.4 完整更新日志](/changelogs/core-2026.4)。

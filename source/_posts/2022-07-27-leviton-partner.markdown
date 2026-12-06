@@ -10,24 +10,23 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2022-07-27-leviton-partner/social-image.jpg
 ---
-
 <img src='/images/blog/2022-07-27-leviton-partner/social-image.jpg' alt="Leviton Partnership Social image" class='no-shadow'>
 <br><br>
 
-Today we are happy to announce our first Works with Home Assistant partner: Leviton!
+今天，我们很高兴地宣布我们的首个 Works with Home Assistant 合作伙伴：Leviton！
 
-[Leviton](https://leviton.com) is an American lighting, wiring device, and load control company. Their products can be found in almost every home across the United States. As a partner, they will work with Nabu Casa to make sure that their line of Z-Wave devices will work great with Home Assistant. This gives users the best experience and will continue to give a great experience with automatic firmware updates via Home Assistant.
+[Leviton](https://leviton.com) 是一家美国的照明、布线设备和负载控制公司。他们的产品几乎遍布美国的每一个家庭。作为合作伙伴，他们将携手 Nabu Casa，确保其 Z-Wave 设备产品线能与 Home Assistant 完美配合。这将为用户带来最佳体验，并将通过 Home Assistant 的自动固件更新持续提供出色的体验。
 
-Leviton Z-Wave devices work locally and integrate seamlessly with the Z-Wave integration in Home Assistant (Z-Wave stick required). As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant. Each device that is connected to power will also act as a Z-Wave router to extend your Z-Wave mesh network.
+Leviton Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave 集成无缝集成（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制在 Home Assistant 中即时完成。每个接通电源的设备还将充当 Z-Wave 路由器，以扩展您的 Z-Wave 网状网络。
 
 <img src='/images/blog/2022-07-27-leviton-partner/leviton-devices.jpg' alt="Leviton Z-Wave Products" class='no-shadow'>
 <br><br>
 
-Leviton Decora Smart Z-Wave Devices include their DZ6HD dimmer, DZ15S switch, ZW4SF Fan Speed Controller, DZPD3 Plug-in Dimmer, DZPA1 Plug-in Switch, and ZW15R Outlet. All of these devices can be found on their [Amazon store](https://www.amazon.com/Leviton). These devices can then be used inside of your home to turn on the lights when you walk into a room, turn your bedside lamps on at a certain time, and much much more.
+Leviton Decora Smart Z-Wave 设备包括 DZ6HD 调光器、DZ15S 开关、ZW4SF 风扇速度控制器、DZPD3 插入式调光器、DZPA1 插入式开关以及 ZW15R 插座。所有这些设备都可以在他们的 [Amazon 商店](https://www.amazon.com/Leviton)上找到。这些设备可以在您家中使用，例如当您走进房间时打开灯光、在特定时间打开床头灯，以及更多更多。
 
 <img src='/images/blog/2022-07-27-leviton-partner/leviton-device-page.png' alt="Leviton device page in Home Assistant" class='no-shadow'>
 <br><br>
 
-If you would like to learn more about the Leviton products and integration check out their [integration page](/integrations/leviton)! Leviton will also show up in the integrations list in Home Assistant version 2022.8!
+如果您想进一步了解 Leviton 的产品和集成，请查看他们的[集成页面](/integrations/leviton)！Leviton 还将出现在 Home Assistant 2022.8 版本的集成列表中！
 
-If you missed the announcement of the Works with Home Assistant partner program, make sure to check out the [blog post](/blog/2022/07/12/partner-program/).
+如果您错过了 Works with Home Assistant 合作伙伴计划的公告，请务必查看这篇[博客文章](/blog/2022/07/12/partner-program/)。

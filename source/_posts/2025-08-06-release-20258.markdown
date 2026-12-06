@@ -12,24 +12,23 @@ categories:
   - Core
 og_image: /images/blog/2025-08/social.png
 ---
-
 <lite-youtube videoid="gNtNOtsTH1w" videotitle="Home Assistant 2025.8 Release Party"></lite-youtube>
 
-Home Assistant 2025.8! 🎉
+Home Assistant 2025.8！🎉
 
-In most parts of the world, summer mode is in full effect! ☀️ Many at the [Open Home Foundation](https://www.openhomefoundation.org/) and many of our contributors are enjoying a well-deserved break from work and open source. I hope that you are maybe enjoying a well-deserved break as well! 🏖️
+在世界大部分地区，夏季模式正全面展开！☀️ [Open Home Foundation](https://www.openhomefoundation.org/) 的许多成员以及我们的许多贡献者正在享受工作与开源之外的应得假期。希望你也正在享受一个应得的假期！🏖️
 
-Summer breaks or not, we are currently very busy with our next **product launch**! In case you have missed it, this upcoming Wednesday, August 13 (12:00 PM PT, 3:00 PM ET, 21:00 CEST), we will have [an extra live stream to announce the next big thing][zwa] in the Home Assistant Connect series! Be sure to [head over to YouTube to hit the reminder button][zwa] so you don't miss it! **Z-Wave is not dead!** 🌊
+无论是否有暑假，我们目前都在为下一次**产品发布**而忙碌！如果你错过了消息，本周三，8 月 13 日（太平洋时间 12:00，美国东部时间 15:00，欧洲中部时间 21:00），我们将进行[一场额外的直播，宣布 Home Assistant Connect 系列中的下一个重磅产品][zwa]！记得[前往 YouTube 点击提醒按钮][zwa]，以免错过！**Z-Wave 并没有消亡！**🌊
 
-Alright, on to the release! We keep moving during summer and are excited to bring you the August release of Home Assistant!
+好了，进入正题！我们在夏天也没有停下脚步，很高兴为大家带来 Home Assistant 的 8 月版本！
 
-Let's start with my personal favorite of this release: The improved experience when viewing a group, for example, a group helper with lights. 💡 When viewing such a group entity, you can now control the individual members of that group directly in that dialog. Super useful! I'm pretty sure that will be used a lot in our house.
+先从这个版本中我个人最喜欢的功能说起：查看分组（例如灯光分组辅助元素）时的改进体验。💡 在查看此类分组实体时，你现在可以直接在该对话框中控制该分组的各个成员。超级实用！我很确定在我们家会经常用到它。
 
-But as the release title suggests, this release brings in an important foundation for new AI opportunities in Home Assistant: **AI Tasks**.
-Think of it as a way to delegate tasks to AI and get back the result of that task in a structured way so it can be used. Sounds vague?
-Dive into the release notes below!
+但正如版本标题所示，本次发布为 Home Assistant 带来了新 AI 机遇的重要基石：**AI 任务（AI Tasks）**。
+可以把它看作是一种将任务委托给 AI 并以结构化方式返回任务结果以便使用的方法。听起来有点抽象？
+那就深入阅读下面的发布说明吧！
 
-Enjoy the release!
+祝使用愉快！
 
 ../Frenck
 
@@ -37,37 +36,37 @@ Enjoy the release!
 
 <!--more-->
 
-- [AI in Home Assistant in 2025](#ai-in-home-assistant-in-2025)
-  - [Streaming Text-to-Speech for Home Assistant Link](#streaming-text-to-speech-for-home-assistant-link)
-  - [Integrate AI into your workflow using AI Task](#integrate-ai-into-your-workflow-using-ai-task)
-  - [Work faster with Suggest with AI buttons](#work-faster-with-suggest-with-ai-buttons)
-- [Area dashboard improvements](#area-dashboard-improvements)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Control individual members of a group](#control-individual-members-of-a-group)
-  - [Weekdays in time trigger](#weekdays-in-time-trigger)
-  - [Energy flow on your energy dashboard](#energy-flow-on-your-energy-dashboard)
-- [Patch releases](#patch-releases)
-  - [2025.8.1 - August 11](#202581---august-11)
-  - [2025.8.2 - August 15](#202582---august-15)
-  - [2025.8.3 - August 21](#202583---august-21)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [2025 年 Home Assistant 中的 AI](#ai-in-home-assistant-in-2025)
+  - [Home Assistant Link 的流式文本转语音](#streaming-text-to-speech-for-home-assistant-link)
+  - [使用 AI 任务将 AI 集成到你的工作流中](#integrate-ai-into-your-workflow-using-ai-task)
+  - [使用"AI 建议"按钮更快地工作](#work-faster-with-suggest-with-ai-buttons)
+- [区域仪表盘改进](#area-dashboard-improvements)
+- [集成](#integrations)
+  - [新集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [集成质量分级成就](#integration-quality-scale-achievements)
+  - [现已支持从 UI 设置](#now-available-to-set-up-from-the-ui)
+- [其他显著变化](#other-noteworthy-changes)
+  - [控制分组的各个成员](#control-individual-members-of-a-group)
+  - [时间触发器中的星期几](#weekdays-in-time-trigger)
+  - [能源仪表盘上的能源流向](#energy-flow-on-your-energy-dashboard)
+- [补丁版本](#patch-releases)
+  - [2025.8.1 - 8 月 11 日](#202581---august-11)
+  - [2025.8.2 - 8 月 15 日](#202582---august-15)
+  - [2025.8.3 - 8 月 21 日](#202583---august-21)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [全部变更](#all-changes)
 
-## AI in Home Assistant in 2025
+## 2025 年 Home Assistant 中的 AI
 
-We introduced our first AI integration in Home Assistant 2023.2 where users could let OpenAI handle their interactions with Home Assistant Voice. Since that time, AI has seen a big surge in popularity within the Home Assistant community for *all kinds* of use cases. Funny notifications when the laundry is done, analyzing what’s happening on a camera or skipping the song when AI determines [it’s a country song](https://www.reddit.com/r/homeautomation/comments/1at0re0/out_of_my_42_automations_this_is_my_best_one_by/) 😅.
+我们在 Home Assistant 2023.2 中推出了首个 AI 集成，用户可以让 OpenAI 处理他们与 Home Assistant Voice 的交互。从那时起，AI 在 Home Assistant 社区中因*各种各样*的使用场景而大受欢迎。洗衣完成时的有趣通知、分析摄像头上正在发生的事情，或者在 AI 判断出[这是一首乡村歌曲](https://www.reddit.com/r/homeautomation/comments/1at0re0/out_of_my_42_automations_this_is_my_best_one_by/)时跳过它 😅。
 
-Though AI gets many people excited, there are still people who would prefer not to have this technology in their smart homes. We want to accommodate everyone's choices, whether that’s to use AI or not. These features won’t appear unless you set up an AI integration and configure some specific settings.
+尽管 AI 让许多人兴奋不已，但仍有一些人不希望在自己的智能家居中使用这项技术。我们希望尊重每个人的选择，无论是否使用 AI。除非你设置了 AI 集成并配置了某些特定设置，否则这些功能不会出现。
 
-Last year, we sat down to determine how all these use cases, all complicated to achieve, could be made accessible to everyone. The first thing that came out of this was [integration sub-entries](/blog/2025/07/02/release-20257/#integration-sub-entries), which we shipped in the last release. It allows users to configure their Ollama server or API key for OpenAI *once*, and then create many different agents using different models or configuration underneath. In this release we’re building two new things you can optionally enable via these new sub-entries for AI integrations: *AI tasks* and *Suggest with AI*. We’re also introducing a new integration, OpenRouter, which is a unified LLM interface giving access to over 400 extra LLM models.
+去年，我们坐下来研究如何让所有这些复杂难实现的使用场景对每个人都触手可及。由此产生的第一个成果是[集成子条目](/blog/2025/07/02/release-20257/#integration-sub-entries)，我们在上一个版本中发布了它。它允许用户*只需一次*配置 Ollama 服务器或 OpenAI 的 API 密钥，然后使用不同的模型或配置创建多个不同的代理。在本版本中，我们通过这些新的 AI 集成子条目构建了两项可选启用的新功能：*AI 任务*和*AI 建议*。我们还推出了一个新集成 OpenRouter，它是一个统一的 LLM 接口，可访问 400 多个额外的 LLM 模型。
 
-Big thanks to our AI community contributors: [@AllenPorter], [@shulyaka], [@tronikos], [@IvanLH], and [@joostlek]!
+非常感谢我们的 AI 社区贡献者：[@AllenPorter]、[@shulyaka]、[@tronikos]、[@IvanLH] 和 [@joostlek]！
 
 [@AllenPorter]: https://github.com/AllenPorter
 [@shulyaka]: https://github.com/shulyaka
@@ -75,21 +74,21 @@ Big thanks to our AI community contributors: [@AllenPorter], [@shulyaka], [@tron
 [@IvanLH]: https://github.com/IvanLH
 [@joostlek]: https://github.com/joostlek
 
-### Streaming Text-to-Speech for Home Assistant Link
+### Home Assistant Link 的流式文本转语音
 
-When you use Home Assistant Voice to talk to an AI, you can do a lot more than just control your home. LLMs can summarize the state of your home, and when using LLMs from Google and OpenAI, they can search the web to answer your questions with up-to-date information. This is great, but these answers can become quite long. Previously, voice responses wouldn’t begin until the AI had finished generating the entire answer, so longer replies meant a longer wait before anything was read aloud.
+当你使用 Home Assistant Voice 与 AI 对话时，能做的远不止控制你的家。LLM 可以总结你家的状态，而且使用 Google 和 OpenAI 的 LLM 时，它们可以搜索网络，用最新的信息回答你的问题。这很棒，但这些回答可能会相当长。以前，语音响应要等 AI 生成完整个答案后才会开始，因此较长的回复意味着更长的等待时间才能听到任何内容。
 
-When a user waits for Home Assistant Voice to respond, long wait times really hurt the experience. We have overhauled Home Assistant so our Text-to-Speech system can start generating the response audio before the full response is done generating. Last release we launched this for [Piper](https://my.home-assistant.io/create-link/?redirect=supervisor_addon&addon=core_piper), our local Text-to-Speech system. In this release we’re making this available to the voices included in [Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud) – the best way of supporting the Home Assistant project.
+当用户等待 Home Assistant Voice 响应时，漫长的等待时间会严重影响体验。我们全面改造了 Home Assistant，使我们的文本转语音系统可以在完整响应生成完毕之前就开始生成响应音频。上个版本我们为本地文本转语音系统 [Piper](https://my.home-assistant.io/create-link/?redirect=supervisor_addon&addon=core_piper) 推出了此功能。在本版本中，我们将此功能提供给 [Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）中包含的语音——这是支持 Home Assistant 项目的最佳方式。
 
 <lite-youtube videoid="AZ0-8wW0UL4" videotitle="Streaming Text-to-Speech with Home Assistant Link by Nabu Casa"></lite-youtube>
 
-This improvement will especially benefit users who use local AI (which can be slow in generating responses) or users who play long announcements on their speakers.
+这项改进将特别惠及使用本地 AI（生成响应可能较慢）的用户，或在扬声器上播放长公告的用户。
 
-### Integrate AI into your workflow using AI Task
+### 使用 AI 任务将 AI 集成到你的工作流中
 
-AI Task is a new integration that allows you to generate data using AI. After you add the “AI Task” sub-entry in your AI of choice, the entity will appear in the integration. This allows you to attach files or cameras and ask it what is happening. The output can either be given in text or formatted in a data structure of your choice. This is all accessible from the new `ai_task.generate_data` action, which can be embedded in automations, scripts, and template entities.
+AI 任务是一个新集成，允许你使用 AI 生成数据。在你选择的 AI 中添加"AI 任务"子条目后，该实体将出现在集成中。这让你可以附加文件或摄像头，并询问它正在发生什么。输出可以是文本，也可以按你选择的数据结构进行格式化。所有这些都可以通过新的 `ai_task.generate_data` 动作来使用，它可以嵌入到自动化、脚本和模板实体中。
 
-Below is an example of a template entity that updates every five minutes and counts the number of chickens in the coop. [Example inspired by this blog post.](https://houndhillhomestead.com/google-gemini-powered-goose-coop-door/)
+下面是一个模板实体的示例，它每五分钟更新一次，并统计鸡舍中鸡的数量。[示例灵感来自这篇博客文章。](https://houndhillhomestead.com/google-gemini-powered-goose-coop-door/)
 
 {% raw %}
 
@@ -123,50 +122,50 @@ template:
 
 {% endraw %}
 
-To help get started with AI task, we’ve prepared a blueprint to analyze camera footage:
+为了帮助你入门 AI 任务，我们准备了一个用于分析摄像头画面的蓝图：
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/ai-camera-analysis/911634" %}
 
-### Work faster with Suggest with AI buttons
+### 使用"AI 建议"按钮更快地工作
 
-The AI Task integration has one extra feature under its belt: default entities. You can go to {% my general title="**Settings** > **System** > **General**" %} and configure what AI Task entity you want to use as the default. With a default set, you no longer have to specify an entity when generating data, making it easier to share blueprints.
+AI 任务集成还有一个额外的功能：默认实体。你可以前往 {% my general title="**Settings** > **System** > **General**" %} 配置想要用作默认的 AI 任务实体。设置默认值后，你在生成数据时就不再需要指定实体，这也让蓝图更易于分享。
 
 <img class="no-shadow" alt="Screenshot showing the generic setting where you can set the default AI task entity to use" src="/images/blog/2025-08/ai-suggestions.png" />
 
-Setting a default also does more: When a default is configured, and only then, a new type of button will start showing up in different places in Home Assistant:
+设置默认值还有更多作用：当配置了默认值时（且仅在此情况下），一种新类型的按钮将开始出现在 Home Assistant 的不同位置：
 
 <center>
 <img class="no-shadow" alt="Image of the new Suggest with AI button which you can find in Home Assistant now" src="/images/blog/2025-08/suggest-with-ai.png" />
 </center>
 
-This button is not visible by default and will only appear if you enable it in the "AI suggestions" settings. For this release, the button has been added to the save dialog for automations and scripts. It helps users come up with a name, description, category, and label, while taking into account your current labels and other automation/script names. Keep in mind that generating this text sends the full contents of the automation or script, along with the names of your other automations/scripts and labels, to the LLM. So, this may be a task you will want to relegate to your shiny new local LLM.
+此按钮默认不可见，只有当你在"AI 建议"设置中启用它后才会出现。在本版本中，该按钮已被添加到自动化和脚本的保存对话框中。它会考虑你当前的标签以及其他自动化/脚本名称，帮助用户想出名称、描述、类别和标签。请记住，生成这些文本会将自动化或脚本的完整内容，连同你其他自动化/脚本的名称和标签一起发送给 LLM。因此，这可能是一项你希望交给你闪亮的新本地 LLM 来完成的任务。
 
 <img class="no-shadow" alt="Screenshot showing the new AI suggestions button in the save automation dialog and the suggestions it made for this automation" src="/images/blog/2025-08/save-automation.png" />
 
-## Area dashboard improvements
+## 区域仪表盘改进
 
-We've added a small improvement to the areas dashboard based on your feedback. You can now choose to show the first camera in an area, or its image or icon, in the area dashboard editor.
-It's a simple way to make certain area cards stand out a bit more—especially handy if you want quicker visual access to specific spaces.
+根据大家的反馈，我们为区域仪表盘添加了一个小改进。你现在可以在区域仪表盘编辑器中选择显示区域中的第一个摄像头，或其图像或图标。
+这是一种让某些区域卡片更加突出的简单方式——尤其适合想要更快地以视觉方式查看特定空间的情况。
 
 <img class="no-shadow" alt="Screen recording showing the area dashboard editor with options to display camera feeds, images, or icons in area cards" src="/images/blog/2025-08/area-dashboard-settings.gif" />
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %}
-and improvements to existing ones! You’re all awesome 🥰
+感谢我们的社区紧跟新 {% term integrations %}
+的步伐以及对现有集成的改进！你们都太棒了 🥰
 
-### New integrations
+### 新集成
 
-We welcome the following new integrations in this release:
+我们欢迎本版本中的以下新集成：
 
-- **[OpenRouter]**, added by [@joostlek]  
-  Access over 400 different large language models through the OpenRouter API, providing a unified interface for AI integrations in your automations.
-- **[Ubiquiti UISP airOS]**, added by [@CoMPaTech]  
-  Monitor and manage airOS devices through their local API, providing performance metrics and device status information of your wireless point-to-point infrastructure.
-- **[Uptime Kuma]**, added by [@tr4nt0r]  
-  Monitor the uptime and status of your services and websites with Uptime Kuma, keeping track of your infrastructure health directly in Home Assistant.
-- **[Volvo]**, added by [@thomasddn]  
-  Connect your Volvo vehicle to Home Assistant for remote monitoring of battery status, location, and other vehicle information.
+- **[OpenRouter]**，由 [@joostlek] 添加  
+  通过 OpenRouter API 访问 400 多种不同的大语言模型，为自动化中的 AI 集成提供统一接口。
+- **[Ubiquiti UISP airOS]**，由 [@CoMPaTech] 添加  
+  通过本地 API 监控和管理 airOS 设备，为你的无线点对点基础设施提供性能指标和设备状态信息。
+- **[Uptime Kuma]**，由 [@tr4nt0r] 添加  
+  使用 Uptime Kuma 监控你的服务和网站的运行时间与状态，直接在 Home Assistant 中掌握基础设施的健康状况。
+- **[Volvo]**，由 [@thomasddn] 添加  
+  将你的 Volvo 汽车连接到 Home Assistant，远程监控电池状态、位置和其他车辆信息。
 
 [@CoMPaTech]: https://github.com/CoMPaTech
 [@joostlek]: https://github.com/joostlek
@@ -177,10 +176,10 @@ We welcome the following new integrations in this release:
 [Uptime Kuma]: /integrations/uptime_kuma
 [Volvo]: /integrations/volvo
 
-This release also has new virtual integrations. Virtual integrations are stubs that are handled by other (existing) integrations to help with findability. These ones are new:
+本版本还有新的虚拟集成。虚拟集成是由其他（现有）集成处理的存根，用于帮助提高可发现性。以下是新增的虚拟集成：
 
-- **[Bauknecht]**, provided by [Whirlpool Appliances], added by [@thost96]
-- **[Z-Box Hub]**, provided by [Fibaro], added by [@rappenze]
+- **[Bauknecht]**，由 [Whirlpool Appliances] 提供，由 [@thost96] 添加
+- **[Z-Box Hub]**，由 [Fibaro] 提供，由 [@rappenze] 添加
 
 [@rappenze]: https://github.com/rappenze
 [@thost96]: https://github.com/thost96
@@ -189,30 +188,30 @@ This release also has new virtual integrations. Virtual integrations are stubs t
 [Whirlpool Appliances]: /integrations/whirlpool
 [Z-Box Hub]: /integrations/zbox_hub
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It is not just new {% term integrations %} that have been added; existing
-integrations are also being constantly improved. Here are some of the noteworthy
-changes to existing integrations:
+本版本不仅添加了新的 {% term integrations %}；现有
+集成也在不断改进。以下是一些对现有集成的显著
+变更：
 
-- The [PlayStation Network] integration received major updates from [@tr4nt0r] and [@JackJPowell], adding sensors to track your and your friends' online status, currently playing game, and last online time. Also a binary sensor for your PS Plus subscription status, and a notification platform. PS Vita is now supported as well!
-- [Reolink] cameras got multiple enhancements from [@starkillerOG]: WiFi signal sensors for IP cameras, post-recording time controls, and pre-recording entities.
-- The [AI Task] and [OpenAI Conversation] integrations now support camera and file attachments, thanks to [@balloob].
-- [YoLink] device support expanded with [@matrixd2] adding support for the YS8009, YS7A12, and YS6614 devices.
-- [@ricohageman] added dew point sensors to the [Awair] integration.
-- [@bieniu] enhanced both [GIOS] and [IMGW PIB] integrations with new sensors, including water flow monitoring for IMGW PIB.
-- [WiZ] now supports fans, added by [@arturpragacz].
-- [SwitchBot Cloud] gained fan platform support from [@XiaoLing-git].
-- [Velux] windows with rain sensors can now detect precipitation, thanks to [@wollew].
-- [SmartThings] added vacuum support, implemented by [@jennoian].
-- [AmberElectric] now provides forecast services, added by [@madpilot].
-- [OSO Energy] got holiday mode services and custom away mode functionality from [@osohotwateriot].
-- [Nord Pool] gained normalized price indices service, thanks to [@gjohansson-ST].
-- [Matter] continues to expand with microwave oven and temperature control device support from [@lboue].
-- [@noahhusby] added play media support to [Russound RIO].
-- [Pi-hole] users can now leverage API v6 functionality, enabled by [@HarvsG].
-- [Immich] users can now upload files directly through a new action, implemented by [@mib1185].
-- [KNX] now includes a new group monitor with improved filtering and search options, thanks to [@philippwaller].
+- [PlayStation Network] 集成从 [@tr4nt0r] 和 [@JackJPowell] 那里获得了重大更新，添加了用于跟踪你和好友在线状态、当前游玩游戏以及最后在线时间的传感器。还添加了用于 PS Plus 订阅状态的二进制传感器以及一个通知平台。现在还支持 PS Vita！
+- [Reolink] 摄像头从 [@starkillerOG] 那里获得了多项增强：IP 摄像头的 WiFi 信号传感器、录制后时间控制以及预录制实体。
+- 得益于 [@balloob]，[AI Task] 和 [OpenAI Conversation] 集成现在支持摄像头和文件附件。
+- [YoLink] 设备支持得到扩展，[@matrixd2] 添加了对 YS8009、YS7A12 和 YS6614 设备的支持。
+- [@ricohageman] 为 [Awair] 集成添加了露点传感器。
+- [@bieniu] 为 [GIOS] 和 [IMGW PIB] 集成增强了新传感器，包括 IMGW PIB 的水流监测。
+- [WiZ] 现在支持风扇，由 [@arturpragacz] 添加。
+- [SwitchBot Cloud] 从 [@XiaoLing-git] 那里获得了风扇平台支持。
+- 带雨量传感器的 [Velux] 窗户现在可以检测降水，感谢 [@wollew]。
+- [SmartThings] 添加了吸尘器支持，由 [@jennoian] 实现。
+- [AmberElectric] 现在提供预报服务，由 [@madpilot] 添加。
+- [OSO Energy] 从 [@osohotwateriot] 那里获得了度假模式服务和自定义离家模式功能。
+- [Nord Pool] 添加了归一化价格指数服务，感谢 [@gjohansson-ST]。
+- [Matter] 继续扩展，[@lboue] 添加了微波炉和温控设备支持。
+- [@noahhusby] 为 [Russound RIO] 添加了播放媒体支持。
+- [Pi-hole] 用户现在可以使用 API v6 功能，由 [@HarvsG] 启用。
+- [Immich] 用户现在可以通过新动作直接上传文件，由 [@mib1185] 实现。
+- [KNX] 现在包含一个改进了过滤和搜索选项的新分组监视器，感谢 [@philippwaller]。
 
 [@arturpragacz]: https://github.com/arturpragacz
 [@balloob]: https://github.com/balloob
@@ -254,38 +253,32 @@ changes to existing integrations:
 [WiZ]: /integrations/wiz
 [YoLink]: /integrations/yolink
 
-### Integration quality scale achievements
+### 集成质量分级成就
 
-One thing we are incredibly proud of in Home Assistant is our
-[integration quality scale]. This scale helps us and our contributors to ensure
-integrations are of high quality, maintainable, and provide the best possible
-user experience.
+在 Home Assistant 中，让我们无比自豪的事情之一就是我们的[集成质量分级]。该分级帮助我和我们的贡献者确保集成具有高质量、可维护，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved
-their quality scale:
+本版本中，我们庆祝多个 {% term integrations %}
+提升了其质量分级：
 
-- **5 integrations reached platinum** 🏆
-  - [AirGradient], thanks to [@joostlek]
-  - [inexogy], thanks to [@jpbede]
-  - [EHEIM Digital], thanks to [@autinerd]
-  - [Pegel Online], thanks to [@mib1185]
-  - [Tankerkönig], thanks to [@mib1185]
+- **5 个集成达到白金级** 🏆
+  - [AirGradient]，感谢 [@joostlek]
+  - [inexogy]，感谢 [@jpbede]
+  - [EHEIM Digital]，感谢 [@autinerd]
+  - [Pegel Online]，感谢 [@mib1185]
+  - [Tankerkönig]，感谢 [@mib1185]
   
-- **3 integrations reached silver** 🥈
-  - [Amazon Alexa Devices], thanks to [@chemelli74]
-  - [Homee], thanks to [@Taraman17]
-  - [Mealie], thanks to [@andrew-codechimp]
+- **3 个集成达到银级** 🥈
+  - [Amazon Alexa Devices]，感谢 [@chemelli74]
+  - [Homee]，感谢 [@Taraman17]
+  - [Mealie]，感谢 [@andrew-codechimp]
 
-- **2 integrations reached bronze** 🥉
-  - [Onkyo], thanks to [@arturpragacz]
-  - [Ring], thanks to [@sdb9696]
+- **2 个集成达到铜级** 🥉
+  - [Onkyo]，感谢 [@arturpragacz]
+  - [Ring]，感谢 [@sdb9696]
 
-This is a huge achievement for these integrations and their maintainers. The
-effort and dedication required to reach these quality levels is significant,
-as it involves extensive testing, documentation, error handling, and often
-complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要付出大量的努力和奉献，因为它涉及大量的测试、文档、错误处理，以及通常需要对集成的部分内容进行完全重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: https://www.home-assistant.io/docs/quality_scale/
 [@andrew-codechimp]: https://github.com/andrew-codechimp
@@ -308,36 +301,34 @@ A big thank you to all the contributors involved! 👏
 [Ring]: /integrations/ring
 [Tankerkönig]: /integrations/tankerkoenig
 
-### Now available to set up from the UI
+### 现已支持从 UI 设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant
-user interface, some were only available using YAML configuration. We keep moving
-more integrations to the UI, making them more accessible for everyone
-to set up and use.
+虽然大多数 {% term integrations %} 可以直接从 Home Assistant
+用户界面设置，但仍有一些只能通过 YAML 配置使用。我们会继续将更多集成迁移到 UI，
+让每个人都能更轻松地设置和使用。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现可通过 Home Assistant UI 使用：
 
-- **[Datadog]**, done by [@avedor]
+- **[Datadog]**，由 [@avedor] 完成
 
 [@avedor]: https://github.com/avedor
 [Datadog]: /integrations/datadog
 
-## Other noteworthy changes
+## 其他显著变化
+本次发布还包含许多其他改进；以下是一些其他值得关注的变更：
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
-
-- Home Assistant's interface has received a refresh for better accessibility! The primary color and button colors have been updated to meet [WCAG AA accessibility standards](https://www.w3.org/WAI/WCAG2AA-Conformance), improving contrast and readability throughout the interface. All buttons have been redesigned with distinct styles, sizes, and visual priority variants, making it much easier to distinguish between primary, secondary, and less prominent actions. This marks the beginning of a broader effort to update other UI components for improved accessibility and consistency across Home Assistant.
-- [@mib1185] added a new device class for **absolute humidity** with support for both sensor and number {% term entities %}. Nice!
-- Group management was improved by [@piitaya], who added the ability to reorder members within a group, making it easier to organize your device groups exactly how you want them. Thanks!
-- System diagnostics was extended by [@balloob] with the addition of a device analytics dump download feature. Awesome!
-- The [History Stats] {% term integration %} now includes a preview in the options flow, thanks to [@karwosts]. This makes it easier to configure your history statistics.
-- The [Template] {% term integration %} received a massive update from [@Petro31]! Here's what's new:
-  - Trigger-based numeric sensors can now be set to unknown state
-  - The cover, fan, light, lock, and vacuum platforms are now supported in the UI
-  - Availability templates are now supported in the UI for all available platforms
-  - Preview entity has been added to the UI for alarm control panel and select platforms
-  - Template locks now support the opening state
-  - The alarm control panel, fan, light, lock, switch, and vacuum platforms now support all optimistic YAML modes
+- Home Assistant 的界面为提升无障碍性进行了刷新！主色调和按钮颜色已更新，以符合 [WCAG AA 无障碍标准](https://www.w3.org/WAI/WCAG2AA-Conformance)，提升了整个界面的对比度和可读性。所有按钮都经过重新设计，具有不同的样式、尺寸和视觉优先级变体，使主要、次要和次要操作之间的区分更加容易。这标志着一项更广泛工作的开始，旨在更新其他 UI 组件，以提升 Home Assistant 的无障碍性和一致性。
+- [@mib1185] 为**绝对湿度**添加了新的设备类，同时支持传感器和数字实体 {% term entities %}。不错！
+- [@piitaya] 改进了分组管理，添加了在组内重新排序成员的功能，让您可以完全按照自己的意愿组织设备分组。谢谢！
+- [@balloob] 扩展了系统诊断功能，添加了设备分析数据转储下载功能。太棒了！
+- 感谢 [@karwosts]，[History Stats] {% term integration %} 现在在选项流程中包含预览。这让配置历史统计更加容易。
+- [Template] {% term integration %} 收到了来自 [@Petro31] 的大规模更新！以下是新增内容：
+  - 基于触发器的数字传感器现在可以设置为未知状态
+  - 窗帘、风扇、灯光、锁和吸尘器平台现在支持在 UI 中使用
+  - 所有可用平台现在都支持在 UI 中使用可用性模板
+  - 报警控制面板和选择平台在 UI 中添加了预览实体
+  - 模板锁现在支持打开状态
+  - 报警控制面板、风扇、灯光、锁、开关和吸尘器平台现在支持所有乐观 YAML 模式
 
 [@balloob]: https://github.com/balloob
 [@karwosts]: https://github.com/karwosts
@@ -346,91 +337,90 @@ There are many more improvements in this release; here are some of the other not
 [History Stats]: /integrations/history_stats
 [Template]: /integrations/template
 
-### Control individual members of a group
+### 控制分组中的单个成员
 
-[Groups](/integrations/group) are a great way to control multiple {% term entities %}
-at once, but sometimes you want to control individual members of a group.
+[分组](/integrations/group)是同时控制多个 {% term entities %}
+的好方法，但有时您想控制分组中的单个成员。
 
-So, for this release, [@piitaya] and [@MindFreeze] improved the entity information dialog to show the individual members of a light and cover group, allowing you to control them directly from that dialog. Super useful!
+因此，在本次发布中，[@piitaya] 和 [@MindFreeze] 改进了实体信息对话框，以显示灯光组和窗帘组的单个成员，让您可以直接从该对话框中控制它们。非常实用！
 
 <img class="no-shadow" alt="Screenshot showing the control of the individual group members when viewing a group helper entity in Home Assistant" src="/images/blog/2025-08/group-control-more-info.png" />
 
 [@MindFreeze]: https://github.com/MindFreeze
 [@piitaya]: https://github.com/piitaya
 
-### Weekdays in time trigger
+### 时间触发器中的星期几
 
-The [time trigger](/docs/automation/trigger/#time-trigger) is already very
-useful, but [@hmmbob] had [a feature request] that could improve it even more.
+[时间触发器](/docs/automation/trigger/#time-trigger)已经非常
+实用，但 [@hmmbob] 提出了[一个功能请求]，可以让它变得更好。
 
-He suggested adding the ability to specify weekdays in the time trigger,
-allowing users to create automations that only trigger at a specific time
-on specific days of the week.
+他建议添加在时间触发器中指定星期几的功能，
+允许用户创建仅在一周中特定日子的特定时间
+触发的自动化。
 
 <img class="no-shadow" alt="Screenshot showing the new weekday option when using the time trigger" src="/images/blog/2025-08/time-trigger-weekday.png" />
 
-This feature has been implemented in this release, allowing you to specify
-the weekdays in the time trigger. This is especially useful for automations
-that need to run on specific days, such as weekdays or weekends.
+此功能已在本次发布中实现，允许您在时间触发器中指定
+星期几。这对于需要在特定日子（例如工作日或周末）
+运行的自动化尤其有用。
 
 [a feature request]: https://github.com/orgs/home-assistant/discussions/26
 [@hmmbob]: https://github.com/hmmbob
 
-### Energy flow on your energy dashboard
+### 能源仪表盘上的能源流向
 
-The Home Assistant energy dashboard is great, but as of this release it's even a little better!
+Home Assistant 的能源仪表盘已经很棒了，但从本次发布开始它又更好了一点！
   
-Based on the [Sankey Chart custom card], [@MindFreeze] added a new
-energy flow visualization for the energy dashboard, which shows exactly where
-your energy is coming from and where it is going to.
+基于 [Sankey Chart 自定义卡片]，[@MindFreeze] 为能源仪表盘添加了新的
+能源流向可视化，可以准确显示您的能源来自哪里以及去向何方。
 
 <img class="no-shadow" alt="Screenshot showing the new energy flow on the Home Assistant energy dashboard" src="/images/blog/2025-08/energy-dashboard-energy-flow.png" />
 
-Really cool addition to the energy dashboard [@MindFreeze]!
+这是能源仪表盘上非常酷的补充，[@MindFreeze]！
 
 [@MindFreeze]: https://github.com/MindFreeze
 [Sankey Chart custom card]: https://github.com/MindFreeze/ha-sankey-chart
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.8 in August.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 8 月为 Home Assistant 2025.8 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，目标定在周五。
 
-### 2025.8.1 - August 11
+### 2025.8.1 - 8 月 11 日
 
-- Make Tuya complex type handling explicit ([@epenet] - [#149677])
-- Fix Enigma2 startup hang ([@BlackBadPinguin] - [#149756])
-- Fix dialog enhancement switch for Sonos Arc Ultra ([@PeteRager] - [#150116])
-- Bump ZHA to 0.0.67 ([@puddly] - [#150132])
-- Bump airOS to 0.2.6 improving device class matching more devices ([@CoMPaTech] - [#150134])
-- Handle HusqvarnaWSClientError ([@Thomas55555] - [#150145])
-- Fix Progettihwsw config flow ([@gaspa85] - [#150149])
-- Bump imgw_pib to version 1.5.3 ([@bieniu] - [#150178])
-- Fix description of `button.press` action ([@NoRi2909] - [#150181])
-- Migrate unique_id only if monitor_id is present in Uptime Kuma ([@tr4nt0r] - [#150197])
-- Silence vacuum battery deprecation for built in integrations ([@MartinHjelmare] - [#150204])
-- Bump ZHA to 0.0.68 ([@puddly] - [#150208])
-- Bump hass-nabucasa from 0.111.1 to 0.111.2 ([@ludeeus] - [#150209])
-- Fix JSON serialization for ZHA diagnostics download ([@puddly] - [#150210])
-- Ignore MQTT vacuum battery warning ([@MartinHjelmare] - [#150211])
-- Handle Unifi Protect BadRequest exception during API key creation ([@RaHehl] - [#150223])
-- Fix Tibber coordinator ContextVar warning ([@MartinHjelmare] - [#150229])
-- Fix handing for zero volume error in Squeezebox ([@peteS-UK] - [#150265])
-- Fix error on startup when no Apps or Radio plugins are installed for Squeezebox ([@peteS-UK] - [#150267])
-- Volvo: fix missing charging power options ([@thomasddn] - [#150272])
-- Constraint num2words to 0.5.14 ([@edenhaus] - [#150276])
-- Volvo: fix distance to empty battery ([@thomasddn] - [#150278])
-- Add GPT-5 support ([@Shulyaka] - [#150281])
-- Volvo: Skip unsupported API fields ([@thomasddn] - [#150285])
-- Remove misleading "the" from Launch Library configuration ([@NoRi2909] - [#150288])
-- Set suggested display precision on Volvo energy/fuel consumption sensors ([@steinmn] - [#150296])
-- Bump airOS to 0.2.7 supporting firmware 8.7.11 ([@CoMPaTech] - [#150298])
-- Update knx-frontend to 2025.8.9.63154 ([@philippwaller] - [#150323])
-- Update frontend to 20250811.0 ([@bramkragten] - [#150404])
-- Handle empty electricity RAW sensors in Tuya ([@epenet] - [#150406])
-- Lower Z-Wave firmware check delay ([@MartinHjelmare] - [#150411])
-- Fix issue with Tuya suggested unit ([@epenet] - [#150414])
+- 使 Tuya 复杂类型处理显式化 ([@epenet] - [#149677])
+- 修复 Enigma2 启动挂起问题 ([@BlackBadPinguin] - [#149756])
+- 修复 Sonos Arc Ultra 的对话增强开关 ([@PeteRager] - [#150116])
+- 将 ZHA 升级到 0.0.67 ([@puddly] - [#150132])
+- 将 airOS 升级到 0.2.6，改进设备类匹配以支持更多设备 ([@CoMPaTech] - [#150134])
+- 处理 HusqvarnaWSClientError ([@Thomas55555] - [#150145])
+- 修复 Progettihwsw 配置流程 ([@gaspa85] - [#150149])
+- 将 imgw_pib 升级到 1.5.3 版本 ([@bieniu] - [#150178])
+- 修复 `button.press` 动作的描述 ([@NoRi2909] - [#150181])
+- 仅在 Uptime Kuma 中存在 monitor_id 时迁移 unique_id ([@tr4nt0r] - [#150197])
+- 为内置集成静默吸尘器电池弃用警告 ([@MartinHjelmare] - [#150204])
+- 将 ZHA 升级到 0.0.68 ([@puddly] - [#150208])
+- 将 hass-nabucasa 从 0.111.1 升级到 0.111.2 ([@ludeeus] - [#150209])
+- 修复 ZHA 诊断下载的 JSON 序列化 ([@puddly] - [#150210])
+- 忽略 MQTT 吸尘器电池警告 ([@MartinHjelmare] - [#150211])
+- 处理 Unifi Protect 在 API 密钥创建期间的 BadRequest 异常 ([@RaHehl] - [#150223])
+- 修复 Tibber 协调器的 ContextVar 警告 ([@MartinHjelmare] - [#150229])
+- 修复 Squeezebox 中零音量错误的处理 ([@peteS-UK] - [#150265])
+- 修复 Squeezebox 未安装 Apps 或 Radio 插件时启动时的错误 ([@peteS-UK] - [#150267])
+- Volvo：修复缺失的充电功率选项 ([@thomasddn] - [#150272])
+- 将 num2words 约束到 0.5.14 ([@edenhaus] - [#150276])
+- Volvo：修复电池剩余续航距离 ([@thomasddn] - [#150278])
+- 添加 GPT-5 支持 ([@Shulyaka] - [#150281])
+- Volvo：跳过不支持的 API 字段 ([@thomasddn] - [#150285])
+- 从 Launch Library 配置中移除误导性的 "the" ([@NoRi2909] - [#150288])
+- 为 Volvo 能源/燃油消耗传感器设置建议的显示精度 ([@steinmn] - [#150296])
+- 将 airOS 升级到 0.2.7，支持固件 8.7.11 ([@CoMPaTech] - [#150298])
+- 将 knx-frontend 更新到 2025.8.9.63154 ([@philippwaller] - [#150323])
+- 将前端更新到 20250811.0 ([@bramkragten] - [#150404])
+- 处理 Tuya 中空的电力 RAW 传感器 ([@epenet] - [#150406])
+- 降低 Z-Wave 固件检查延迟 ([@MartinHjelmare] - [#150411])
+- 修复 Tuya 建议单位的问题 ([@epenet] - [#150414])
 
 [#149677]: https://github.com/home-assistant/core/pull/149677
 [#149756]: https://github.com/home-assistant/core/pull/149756
@@ -489,40 +479,40 @@ release once a week, aiming for Friday.
 [@thomasddn]: https://github.com/thomasddn
 [@tr4nt0r]: https://github.com/tr4nt0r
 
-### 2025.8.2 - August 15
+### 2025.8.2 - 8 月 15 日
 
-- Add pymodbus to package constraints ([@epenet] - [#150420])
-- Fix enphase_envoy non existing via device warning at first config. ([@catsmanac] - [#149010])
-- Handle non-streaming TTS case correctly ([@synesthesiam] - [#150218])
-- Pi_hole - Account for auth succeeding when it shouldn't ([@HarvsG] - [#150413])
-- Bump habiticalib to version 0.4.2 ([@tr4nt0r] - [#150417])
-- Fix optimistic set to false for template entities ([@Petro31] - [#150421])
-- Fix error of the Powerfox integration in combination with the new Powerfox FLOW adapter ([@DavidCraftDev] - [#150429])
-- Bump python-snoo to 0.7.0 ([@kevin-david] - [#150434])
-- Fix brightness command not sent when in white color mode ([@wedsa5] - [#150439])
-- Bump cookidoo-api to 0.14.0 ([@miaucl] - [#150450])
-- Fix YoLink valve state when device running in class A mode ([@matrixd2] - [#150456])
-- Additional Fix error on startup when no Apps or Radio plugins are installed for Squeezebox ([@peteS-UK] - [#150475])
-- Fix re-auth flow for Volvo integration ([@thomasddn] - [#150478])
-- Improve Z-Wave manual config flow step description ([@MartinHjelmare] - [#150479])
-- Add missing boost2 code for Miele hobs ([@astrandb] - [#150481])
-- Bump airOS to 0.2.8 ([@CoMPaTech] - [#150504])
-- Bump aiowebostv to 0.7.5 ([@thecode] - [#150514])
-- Bump bleak-retry-connector to 4.0.1 ([@bdraco] - [#150515])
-- Bump aiodhcpwatcher to 1.2.1 ([@bdraco] - [#150519])
-- Bump python-snoo to 0.8.1 ([@Lash-L] - [#150530])
-- Bump uv to 0.8.9 ([@edenhaus] - [#150542])
-- Bump python-snoo to 0.8.2 ([@Lash-L] - [#150569])
-- Change Snoo to use MQTT instead of PubNub ([@Lash-L] - [#150570])
-- Make sure we update the api version in philips_js discovery ([@elupus] - [#150604])
-- Bump pymiele to 0.5.3 ([@astrandb] - [#150216])
-- Bump pymiele to 0.5.4 ([@astrandb] - [#150605])
-- Bump airOS to 0.2.11 ([@CoMPaTech] - [#150627])
-- Bump uiprotect to 7.21.1 ([@bdraco] - [#150657])
-- Bump onvif-zeep-async to 4.0.3 ([@bdraco] - [#150663])
-- Bump python-snoo to 0.8.3 ([@Lash-L] - [#150670])
-- Fix missing labels for subdiv in workday ([@gjohansson-ST] - [#150684])
-- Improve handling decode errors in rest ([@gjohansson-ST] - [#150699])
+- 将 pymodbus 添加到包约束中 ([@epenet] - [#150420])
+- 修复 enphase_envoy 首次配置时不存在的 via 设备警告。([@catsmanac] - [#149010])
+- 正确处理非流式 TTS 情况 ([@synesthesiam] - [#150218])
+- Pi_hole - 处理不应成功却成功的身份验证 ([@HarvsG] - [#150413])
+- 将 habiticalib 升级到 0.4.2 版本 ([@tr4nt0r] - [#150417])
+- 修复模板实体的乐观模式设置为 false 的问题 ([@Petro31] - [#150421])
+- 修复 Powerfox 集成与新的 Powerfox FLOW 适配器结合使用时的错误 ([@DavidCraftDev] - [#150429])
+- 将 python-snoo 升级到 0.7.0 ([@kevin-david] - [#150434])
+- 修复白色颜色模式下未发送亮度命令的问题 ([@wedsa5] - [#150439])
+- 将 cookidoo-api 升级到 0.14.0 ([@miaucl] - [#150450])
+- 修复 YoLink 阀门在设备以 A 类模式运行时的状态 ([@matrixd2] - [#150456])
+- 额外修复 Squeezebox 未安装 Apps 或 Radio 插件时启动时的错误 ([@peteS-UK] - [#150475])
+- 修复 Volvo 集成的重新身份验证流程 ([@thomasddn] - [#150478])
+- 改进 Z-Wave 手动配置流程步骤描述 ([@MartinHjelmare] - [#150479])
+- 为 Miele 灶具添加缺失的 boost2 代码 ([@astrandb] - [#150481])
+- 将 airOS 升级到 0.2.8 ([@CoMPaTech] - [#150504])
+- 将 aiowebostv 升级到 0.7.5 ([@thecode] - [#150514])
+- 将 bleak-retry-connector 升级到 4.0.1 ([@bdraco] - [#150515])
+- 将 aiodhcpwatcher 升级到 1.2.1 ([@bdraco] - [#150519])
+- 将 python-snoo 升级到 0.8.1 ([@Lash-L] - [#150530])
+- 将 uv 升级到 0.8.9 ([@edenhaus] - [#150542])
+- 将 python-snoo 升级到 0.8.2 ([@Lash-L] - [#150569])
+- 将 Snoo 改为使用 MQTT 而非 PubNub ([@Lash-L] - [#150570])
+- 确保在 philips_js 发现中更新 API 版本 ([@elupus] - [#150604])
+- 将 pymiele 升级到 0.5.3 ([@astrandb] - [#150216])
+- 将 pymiele 升级到 0.5.4 ([@astrandb] - [#150605])
+- 将 airOS 升级到 0.2.11 ([@CoMPaTech] - [#150627])
+- 将 uiprotect 升级到 7.21.1 ([@bdraco] - [#150657])
+- 将 onvif-zeep-async 升级到 4.0.3 ([@bdraco] - [#150663])
+- 将 python-snoo 升级到 0.8.3 ([@Lash-L] - [#150670])
+- 修复 workday 中 subdiv 缺失标签的问题 ([@gjohansson-ST] - [#150684])
+- 改进 rest 中解码错误的处理 ([@gjohansson-ST] - [#150699])
 
 [#149010]: https://github.com/home-assistant/core/pull/149010
 [#150115]: https://github.com/home-assistant/core/pull/150115
@@ -582,43 +572,43 @@ release once a week, aiming for Friday.
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@wedsa5]: https://github.com/wedsa5
 
-### 2025.8.3 - August 21
+### 2025.8.3 - 8 月 21 日
 
-- Bump to zcc-helper==3.6 ([@markhannon] - [#150608]) ([zimi docs])
-- fix(amberelectric): add request timeouts ([@JP-Ellis] - [#150613]) ([amberelectric docs])
-- Bump renault-api to 0.4.0 ([@epenet] - [#150624]) ([renault docs])
-- Update hassfest package exceptions ([@cdce8p] - [#150744])
-- Bump boschshcpy to 0.2.107 ([@tschamm] - [#150754]) ([bosch_shc docs])
-- Fix for bosch_shc: 'device_registry.async_get_or_create' referencing a non existing 'via_device' ([@tschamm] - [#150756]) ([bosch_shc docs])
-- Fix volume step error in Squeezebox media player ([@peteS-UK] - [#150760]) ([squeezebox docs])
-- Show charging power as 0 when not charging for the Volvo integration ([@thomasddn] - [#150797]) ([volvo docs])
-- Pin gql to 3.5.3 ([@joostlek] - [#150800])
-- Bump opower to 0.15.2 ([@tronikos] - [#150809]) ([opower docs])
-- Include device data in Withings diagnostics ([@joostlek] - [#150816]) ([withings docs])
-- Abort Nanoleaf discovery flows with user flow ([@joostlek] - [#150818]) ([nanoleaf docs])
-- Bump yt-dlp to 2025.08.11 ([@joostlek] - [#150821]) ([media_extractor docs])
-- Initialize the coordinator's data to include data.options. ([@LG-ThinQ-Integration] - [#150839]) ([lg_thinq docs])
-- Handle Z-Wave RssiErrorReceived ([@MartinHjelmare] - [#150846]) ([zwave_js docs])
-- Use correct unit and class for the Imeon inverter sensors ([@Imeon-Energy] - [#150847]) ([imeon_inverter docs])
-- Bump holidays to 0.79 ([@gjohansson-ST] - [#150857]) ([workday docs]) ([holiday docs])
-- Bump aiorussound to 4.8.1 ([@noahhusby] - [#150858]) ([russound_rio docs])
-- Add missing unsupported reasons to list ([@agners] - [#150866]) ([hassio docs])
-- Fix icloud service calls ([@epenet] - [#150881]) ([icloud docs])
-- Bump pysmartthings to 3.2.9 ([@joostlek] - [#150892]) ([smartthings docs])
-- Fix PWA theme color to match darker blue color scheme in 2025.8 ([@balloob] - [#150896]) ([frontend docs])
-- Bump bleak-retry-connector to 4.0.2 ([@bdraco] - [#150899]) ([bluetooth docs])
-- update pyatmo to v9.2.3 ([@cgtobi] - [#150900]) ([netatmo docs])
-- Fix structured output object selector conversion for OpenAI ([@balloob] - [#150916]) ([openai_conversation docs])
-- Matter valve Open command doesn't support TargetLevel=0 ([@kepstin] - [#150922]) ([matter docs])
-- Bump ESPHome minimum stable BLE version to 2025.8.0 ([@bdraco] - [#150924]) ([esphome docs])
-- Bump imgw-pib to version 1.5.4 ([@bieniu] - [#150930]) ([imgw_pib docs])
-- Fix update retry for Imeon inverter integration ([@Imeon-Energy] - [#150936]) ([imeon_inverter docs])
-- Bump python-mystrom to 2.5.0 ([@elsi06] - [#150947]) ([mystrom docs])
-- Ask user for Z-Wave RF region if country is missing ([@MartinHjelmare] - [#150959]) ([zwave_js docs])
-- Bump onvif-zeep-async to 4.0.4 ([@bdraco] - [#150969]) ([onvif docs])
-- Except ujson from license check ([@emontnemery] - [#150980])
-- Enable country site autodetection in Alexa Devices ([@chemelli74] - [#150989]) ([alexa_devices docs])
-- Update frontend to 20250811.1 ([@bramkragten] - [#151005]) ([frontend docs])
+- 将 zcc-helper 升级到 ==3.6 ([@markhannon] - [#150608]) ([zimi docs])
+- fix(amberelectric)：添加请求超时 ([@JP-Ellis] - [#150613]) ([amberelectric docs])
+- 将 renault-api 升级到 0.4.0 ([@epenet] - [#150624]) ([renault docs])
+- 更新 hassfest 包例外 ([@cdce8p] - [#150744])
+- 将 boschshcpy 升级到 0.2.107 ([@tschamm] - [#150754]) ([bosch_shc docs])
+- 修复 bosch_shc：'device_registry.async_get_or_create' 引用了不存在的 'via_device' ([@tschamm] - [#150756]) ([bosch_shc docs])
+- 修复 Squeezebox 媒体播放器中的音量步进错误 ([@peteS-UK] - [#150760]) ([squeezebox docs])
+- Volvo 集成在未充电时将充电功率显示为 0 ([@thomasddn] - [#150797]) ([volvo docs])
+- 将 gql 固定到 3.5.3 ([@joostlek] - [#150800])
+- 将 opower 升级到 0.15.2 ([@tronikos] - [#150809]) ([opower docs])
+- 在 Withings 诊断中包含设备数据 ([@joostlek] - [#150816]) ([withings docs])
+- 使用用户流程中止 Nanoleaf 发现流程 ([@joostlek] - [#150818]) ([nanoleaf docs])
+- 将 yt-dlp 升级到 2025.08.11 ([@joostlek] - [#150821]) ([media_extractor docs])
+- 初始化协调器的数据以包含 data.options。([@LG-ThinQ-Integration] - [#150839]) ([lg_thinq docs])
+- 处理 Z-Wave RssiErrorReceived ([@MartinHjelmare] - [#150846]) ([zwave_js docs])
+- 为 Imeon 逆变器传感器使用正确的单位和类 ([@Imeon-Energy] - [#150847]) ([imeon_inverter docs])
+- 将 holidays 升级到 0.79 ([@gjohansson-ST] - [#150857]) ([workday docs]) ([holiday docs])
+- 将 aiorussound 升级到 4.8.1 ([@noahhusby] - [#150858]) ([russound_rio docs])
+- 将缺失的不支持原因添加到列表中 ([@agners] - [#150866]) ([hassio docs])
+- 修复 icloud 服务调用 ([@epenet] - [#150881]) ([icloud docs])
+- 将 pysmartthings 升级到 3.2.9 ([@joostlek] - [#150892]) ([smartthings docs])
+- 修复 PWA 主题颜色以匹配 2025.8 中更深的蓝色配色方案 ([@balloob] - [#150896]) ([frontend docs])
+- 将 bleak-retry-connector 升级到 4.0.2 ([@bdraco] - [#150899]) ([bluetooth docs])
+- 将 pyatmo 更新到 v9.2.3 ([@cgtobi] - [#150900]) ([netatmo docs])
+- 修复 OpenAI 的结构化输出对象选择器转换 ([@balloob] - [#150916]) ([openai_conversation docs])
+- Matter 阀门 Open 命令不支持 TargetLevel=0 ([@kepstin] - [#150922]) ([matter docs])
+- 将 ESPHome 最低稳定 BLE 版本提升到 2025.8.0 ([@bdraco] - [#150924]) ([esphome docs])
+- 将 imgw-pib 升级到 1.5.4 版本 ([@bieniu] - [#150930]) ([imgw_pib docs])
+- 修复 Imeon 逆变器集成的更新重试 ([@Imeon-Energy] - [#150936]) ([imeon_inverter docs])
+- 将 python-mystrom 升级到 2.5.0 ([@elsi06] - [#150947]) ([mystrom docs])
+- 如果缺少国家信息，则询问用户 Z-Wave RF 区域 ([@MartinHjelmare] - [#150959]) ([zwave_js docs])
+- 将 onvif-zeep-async 升级到 4.0.4 ([@bdraco] - [#150969]) ([onvif docs])
+- 将 ujson 排除在许可证检查之外 ([@emontnemery] - [#150980])
+- 在 Alexa Devices 中启用国家站点自动检测 ([@chemelli74] - [#150989]) ([alexa_devices docs])
+- 将前端更新到 20250811.1 ([@bramkragten] - [#151005]) ([frontend docs])
 
 [#150115]: https://github.com/home-assistant/core/pull/150115
 [#150412]: https://github.com/home-assistant/core/pull/150412
@@ -716,35 +706,28 @@ release once a week, aiming for Friday.
 [zimi docs]: /integrations/zimi/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
+Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be,
-and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还有哪些可以求助的地方。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues)
-to get it fixed! Or check [our help page](/help) for guidance on more
-places you can go.
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关新功能、社区动态以及支持开放家庭的其他项目的最新消息直接送到你的收件箱。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter)
-to get the latest news about features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+## 不向后兼容的变更
 
-## Backward-incompatible changes
+我们尽力避免对现有功能进行可能会意外影响你的 Home Assistant 安装的更改。遗憾的是，有时这是不可避免的。
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes, it is inevitable.
-
-We always make sure to document these changes to make the transition as easy as
-possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让过渡尽可能轻松。本版本包含以下不向后兼容的变更：
 
 {% details "Android Debug Bridge (ADB)" %}
 
-Android Debug Bridge media players entities now report to be off where they previously reported to be in standby state.
+Android Debug Bridge 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Android Debug Bridge media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Android Debug Bridge 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148130]) ([documentation](/integrations/androidtv))
+([@emontnemery] - [#148130]) ([文档](/integrations/androidtv))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148130]: https://github.com/home-assistant/core/pull/148130
@@ -753,11 +736,11 @@ If you have automations or scripts that rely on the Android Debug Bridge media p
 
 {% details "Apple TV" %}
 
-Apple TV media players entities now report to be off where they previously reported to be in standby state.
+Apple TV 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Apple TV media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Apple TV 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148132]) ([documentation](/integrations/apple_tv))
+([@emontnemery] - [#148132]) ([文档](/integrations/apple_tv))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148132]: https://github.com/home-assistant/core/pull/148132
@@ -766,11 +749,11 @@ If you have automations or scripts that rely on the Apple TV media player report
 
 {% details "Cambridge Audio" %}
 
-Cambridge Audio media players entities now report to be off where they previously reported to be in standby state.
+Cambridge Audio 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Cambridge Audio media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Cambridge Audio 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148133]) ([documentation](/integrations/cambridge_audio))
+([@emontnemery] - [#148133]) ([文档](/integrations/cambridge_audio))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148133]: https://github.com/home-assistant/core/pull/148133
@@ -779,11 +762,11 @@ If you have automations or scripts that rely on the Cambridge Audio media player
 
 {% details "Ecovacs" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts or cards using the battery property and update the code to use the battery sensor instead.
+请检查你的自动化、脚本或使用电池属性的卡片，并更新代码以改用电池传感器。
 
-([@mib1185] - [#149084]) ([@edenhaus] - [#149581]) ([documentation](/integrations/ecovacs))
+([@mib1185] - [#149084]) ([@edenhaus] - [#149581]) ([文档](/integrations/ecovacs))
 
 [@mib1185]: https://github.com/mib1185
 [#149084]: https://github.com/home-assistant/core/pull/149084
@@ -794,9 +777,9 @@ Please review your automations, scripts or cards using the battery property and 
 
 {% details "Husqvarna Automower" %}
 
-The summary field of calendar events provided by the Husqvarna Automower calendar platform has been updated to include the device name as a prefix. This change improves clarity when multiple mowers are used, but may affect automations relying on the previous summary format.
+Husqvarna Automower 日历平台提供的日历事件的 summary 字段已更新为包含设备名称作为前缀。此更改在使用多台割草机时提高了清晰度，但可能会影响依赖先前 summary 格式的自动化。
 
-([@Thomas55555] - [#147405]) ([documentation](/integrations/husqvarna_automower))
+([@Thomas55555] - [#147405]) ([文档](/integrations/husqvarna_automower))
 
 [@Thomas55555]: https://github.com/Thomas55555
 [#147405]: https://github.com/home-assistant/core/pull/147405
@@ -805,11 +788,11 @@ The summary field of calendar events provided by the Husqvarna Automower calenda
 
 {% details "LOOKin" %}
 
-LOOKin media players entities now report to be off where they previously reported to be in standby state.
+LOOKin 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the LOOKin media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 LOOKin 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148134]) ([documentation](/integrations/lookin))
+([@emontnemery] - [#148134]) ([文档](/integrations/lookin))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148134]: https://github.com/home-assistant/core/pull/148134
@@ -818,11 +801,11 @@ If you have automations or scripts that rely on the LOOKin media player reportin
 
 {% details "Matter" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts or cards using the battery property and update the code to use the battery sensor instead.
+请检查你的自动化、脚本或使用电池属性的卡片，并更新代码以改用电池传感器。
 
-([@MartinHjelmare] - [#150061]) ([documentation](/integrations/matter))
+([@MartinHjelmare] - [#150061]) ([文档](/integrations/matter))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#150061]: https://github.com/home-assistant/core/pull/150061
@@ -831,11 +814,11 @@ Please review your automations, scripts or cards using the battery property and 
 
 {% details "Mediaroom" %}
 
-Mediaroom media players entities now report to be off where they previously reported to be in standby state.
+Mediaroom 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Mediaroom media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Mediaroom 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148135]) ([documentation](/integrations/mediaroom))
+([@emontnemery] - [#148135]) ([文档](/integrations/mediaroom))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148135]: https://github.com/home-assistant/core/pull/148135
@@ -844,11 +827,11 @@ If you have automations or scripts that rely on the Mediaroom media player repor
 
 {% details "Miele" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts or cards using the battery property and update the code to use the battery sensor instead.
+请检查你的自动化、脚本或使用电池属性的卡片，并更新代码以改用电池传感器。
 
-([@astrandb] - [#148765]) ([documentation](/integrations/miele))
+([@astrandb] - [#148765]) ([文档](/integrations/miele))
 
 [@astrandb]: https://github.com/astrandb
 [#148765]: https://github.com/home-assistant/core/pull/148765
@@ -857,9 +840,9 @@ Please review your automations, scripts or cards using the battery property and 
 
 {% details "Reolink" %}
 
-The Reolink Wi-Fi signal strength sensor has changed from an indicator value between 0 and 4 (amount of bars) to a value in dBm between -85 dBm and -30 dBm.
+Reolink Wi-Fi 信号强度传感器已从 0 到 4 之间的指示值（信号格数）更改为 -85 dBm 到 -30 dBm 之间的 dBm 值。
 
-Note that all values in this range are possible, but roughly the old values can be converted like this:
+请注意，此范围内的所有值都可能出现，但大致上旧值可以这样转换：
 
 - 0 > -85 dBm
 - 1 > -75 dBm
@@ -867,7 +850,7 @@ Note that all values in this range are possible, but roughly the old values can 
 - 3 > -55 dBm
 - 4 > -45 dBm
 
-([@starkillerOG] - [#149191]) ([documentation](/integrations/reolink))
+([@starkillerOG] - [#149191]) ([文档](/integrations/reolink))
 
 [@starkillerOG]: https://github.com/starkillerOG
 [#149191]: https://github.com/home-assistant/core/pull/149191
@@ -876,11 +859,11 @@ Note that all values in this range are possible, but roughly the old values can 
 
 {% details "Roborock" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts or cards using the battery property and update the code to use the battery sensor instead.
+请检查你的自动化、脚本或使用电池属性的卡片，并更新代码以改用电池传感器。
 
-([@luca-angemi] - [#150126]) ([documentation](/integrations/roborock))
+([@luca-angemi] - [#150126]) ([文档](/integrations/roborock))
 
 [@luca-angemi]: https://github.com/luca-angemi
 [#150126]: https://github.com/home-assistant/core/pull/150126
@@ -889,11 +872,11 @@ Please review your automations, scripts or cards using the battery property and 
 
 {% details "Roku" %}
 
-Roku media players entities now report to be off where they previously reported to be in standby state.
+Roku 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Roku media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Roku 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148137]) ([documentation](/integrations/roku))
+([@emontnemery] - [#148137]) ([文档](/integrations/roku))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148137]: https://github.com/home-assistant/core/pull/148137
@@ -902,11 +885,11 @@ If you have automations or scripts that rely on the Roku media player reporting 
 
 {% details "Snapcast" %}
 
-Snapcast media players entities now report to be off where they previously reported to be in standby state.
+Snapcast 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Snapcast media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Snapcast 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148138]) ([documentation](/integrations/snapcast))
+([@emontnemery] - [#148138]) ([文档](/integrations/snapcast))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148138]: https://github.com/home-assistant/core/pull/148138
@@ -915,11 +898,11 @@ If you have automations or scripts that rely on the Snapcast media player report
 
 {% details "Sony PlayStation 4" %}
 
-Sony PlayStation 4 media players entities now report to be off where they previously reported to be in standby state.
+Sony PlayStation 4 媒体播放器实体现在报告为关闭状态，而之前报告为待机状态。
 
-If you have automations or scripts that rely on the Sony PlayStation 4 media player reporting standby state, you will need to update them to use the new `off` state.
+如果你的自动化或脚本依赖于 Sony PlayStation 4 媒体播放器报告的待机状态，则需要更新它们以使用新的 `off` 状态。
 
-([@emontnemery] - [#148136]) ([documentation](/integrations/ps4))
+([@emontnemery] - [#148136]) ([文档](/integrations/ps4))
 
 [@emontnemery]: https://github.com/emontnemery
 [#148136]: https://github.com/home-assistant/core/pull/148136
@@ -928,11 +911,11 @@ If you have automations or scripts that rely on the Sony PlayStation 4 media pla
 
 {% details "Templates" %}
 
-Returning `None` from a template binary sensor's state template is now interpreted as `unknown` state instead of as `off` state.
+模板二进制传感器的状态模板返回 `None` 现在被解释为 `unknown` 状态，而不是 `off` 状态。
 
-If this behavior is not desired, you need to adjust your templates to return `False` explicitly.
+如果不希望出现此行为，你需要调整模板以显式返回 `False`。
 
-([@epenet] - [#128861]) ([documentation](/integrations/template))
+([@epenet] - [#128861]) ([文档](/integrations/template))
 
 [@epenet]: https://github.com/epenet
 [#128861]: https://github.com/home-assistant/core/pull/128861
@@ -941,11 +924,11 @@ If this behavior is not desired, you need to adjust your templates to return `Fa
 
 {% details "Tuya" %}
 
-The battery property on vacuum entities is being removed in Home Assistant. Therefore, this property is now removed from this integration and is replaced by a battery level sensor.
+吸尘器实体上的电池属性正在从 Home Assistant 中移除。因此，该属性现已从此集成中移除，并由电池电量传感器取代。
 
-Please review your automations, scripts or cards using the battery property and update the code to use the battery sensor instead.
+请检查你的自动化、脚本或使用电池属性的卡片，并更新代码以改用电池传感器。
 
-([@epenet] - [#150086]) ([documentation](/integrations/tuya))
+([@epenet] - [#150086]) ([文档](/integrations/tuya))
 
 [@epenet]: https://github.com/epenet
 [#150086]: https://github.com/home-assistant/core/pull/150086
@@ -954,27 +937,27 @@ Please review your automations, scripts or cards using the battery property and 
 
 {% details "UniFi Protect" %}
 
-Support for UniFi Protect installations running on versions below 6.0.0 has been removed.
+已移除对运行 6.0.0 以下版本的 UniFi Protect 安装的支持。
 
-This change is necessary as we are migrating the Home Assistant integration to use the new UniFi Protect Public API, which is only available in current versions.
+此更改是必要的，因为我们正在将 Home Assistant 集成迁移到使用新的 UniFi Protect Public API，该 API 仅在当前版本中可用。
 
-If you are running an older version of UniFi Protect, you will need to upgrade to at least version 6.0.0 in order to continue using this integration.
+如果你运行的是较旧版本的 UniFi Protect，则需要至少升级到 6.0.0 版本才能继续使用此集成。
 
-You can read more about the 6.0 release in Ubiquiti’s official blog post:
+你可以在 Ubiquiti 的官方博客文章中阅读有关 6.0 版本的更多信息：
 🔗 [Introducing Protect 6.0](https://blog.ui.com/article/introducing-protect-6-0)
 
-Note on future updates:
-The Public API is still under active development and may change over time. As we continue to migrate more features of the integration to use the Public API, it is likely that the minimum required version of UniFi Protect will increase further in upcoming Home Assistant releases. We will make these changes step by step as the API evolves and new capabilities become available.
+关于未来更新的说明：
+Public API 仍在积极开发中，可能会随时间变化。随着我们继续将集成的更多功能迁移到 Public API，在即将发布的 Home Assistant 版本中，UniFi Protect 的最低要求版本很可能会进一步提高。随着 API 的发展和新功能的推出，我们将逐步进行这些更改。
 
-**What do I need to do?**
+**我需要做什么？**
 
-Upgrade your UniFi Protect installation to version 6.0.0 or later.
+将你的 UniFi Protect 安装升级到 6.0.0 或更高版本。
 
-Be prepared for possible further minimum version increases in the future.
+请为将来可能进一步提高的最低版本要求做好准备。
 
-If you are already using version 6.0.0 or newer, and the user in use has sufficient permissions, the integration will attempt to automatically create a new API key. If this succeeds, no further action is required. If it fails, a reauthentication will be triggered, requiring you to re-enter your password and provide your API key manually.
+如果你已经在使用 6.0.0 或更新版本，并且所使用的用户具有足够的权限，集成将尝试自动创建新的 API 密钥。如果成功，则无需进一步操作。如果失败，将触发重新认证，需要你重新输入密码并手动提供 API 密钥。
 
-([@RaHehl] - [#149126]) ([documentation](/integrations/unifiprotect))
+([@RaHehl] - [#149126]) ([文档](/integrations/unifiprotect))
 
 [@RaHehl]: https://github.com/RaHehl
 [#149126]: https://github.com/home-assistant/core/pull/149126
@@ -983,9 +966,9 @@ If you are already using version 6.0.0 or newer, and the user in use has suffici
 
 {% details "Whirlpool Appliances" %}
 
-The door state for washer/dryer machines is now reported as a binary sensor instead of being part of the main machine state sensor, which now reports only the cycle states. Users relying on this state in automations or scripts will need to update their configurations to use the new binary sensor.
+洗衣机/烘干机的门状态现在作为二进制传感器报告，而不是作为主机器状态传感器的一部分，后者现在仅报告洗涤周期状态。在自动化或脚本中依赖此状态的用户需要更新其配置以使用新的二进制传感器。
 
-([@abmantis] - [#144078]) ([documentation](/integrations/whirlpool))
+([@abmantis] - [#144078]) ([文档](/integrations/whirlpool))
 
 [@abmantis]: https://github.com/abmantis
 [#144078]: https://github.com/home-assistant/core/pull/144078
@@ -994,24 +977,21 @@ The door state for washer/dryer machines is now reported as a binary sensor inst
 
 {% details "Z-Wave" %}
 
-With this release, you will need to update your zwave-js-server instance. You must use zwave-js-server 3.2.1 or greater (schema 44).
+在此版本中，你需要更新你的 zwave-js-server 实例。你必须使用 zwave-js-server 3.2.1 或更高版本（schema 44）。
 
-- If you use the Z-Wave JS add-on, you need at least version 0.20.0.
-- If you use the Z-Wave JS UI add-on, you need at least version [4.8.0](https://github.com/hassio-addons/addon-zwave-js-ui/releases/tag/v4.8.0).
-- If you use the Z-Wave JS UI Docker container, you need at least version [10.11.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v10.11.0).
-- If you run your own Docker container or some other installation method, you will need to update your zwave-js-server instance to at least 3.2.1.
+- 如果你使用 Z-Wave JS 附加组件，你需要至少 0.20.0 版本。
+- 如果你使用 Z-Wave JS UI 附加组件，你需要至少 [4.8.0](https://github.com/hassio-addons/addon-zwave-js-ui/releases/tag/v4.8.0) 版本。
+- 如果你使用 Z-Wave JS UI Docker 容器，你需要至少 [10.11.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v10.11.0) 版本。
+- 如果你运行自己的 Docker 容器或使用其他安装方法，你需要将你的 zwave-js-server 实例更新到至少 3.2.1。
 
-([@MartinHjelmare] - [#149616]) ([documentation](/integrations/zwave_js))
+([@MartinHjelmare] - [#149616]) ([文档](/integrations/zwave_js))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#149616]: https://github.com/home-assistant/core/pull/149616
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about changes and
-new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following changes are the most notable for this
-release:
+如果你是自定义集成开发者，并且想了解可用于你的集成的变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本版本中最值得注意的变更：
 
 - [Handling open file limit in add-ons since OS 16](https://developers.home-assistant.io/blog/2025/07/14/home-assistant-os-16-open-file-limit/)
 - [The media player STANDBY state is deprecated](https://developers.home-assistant.io/blog/2025/07/16/media-player-standby-state-deprecated)
@@ -1021,6 +1001,6 @@ release:
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of all changes made here: [Full changelog for Home Assistant Core 2025.8](/changelogs/core-2025.8)
+当然，本版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2025.8 完整变更日志](/changelogs/core-2025.8)

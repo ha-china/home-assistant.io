@@ -12,59 +12,59 @@ og_image: /images/blog/2024-10-zbt1-issue/art.jpg
 <img src='/images/blog/2024-10-zbt1-issue/art.jpg' alt="Home Assistant Connect ZBT-1 issue and replacement">
 
 {% note %}
-The replacement program is now operational, please contact the retailer where you purchased your device to request a replacement. The replacement program only covers ZBT-1 branded devices purchased prior to October 2024, and not SkyConnect-branded devices (identify which device you have [with this graphic](#do-i-have-a-zbt-1)).
+更换计划现已启动，请联系您购买设备的零售商申请更换。更换计划仅涵盖 2024 年 10 月之前购买的 ZBT-1 品牌设备，不包括 SkyConnect 品牌设备（[通过此图示](#do-i-have-a-zbt-1)确认您拥有的是哪种设备）。
 {% endnote %}
 
-We've found an issue in Home Assistant Connect ZBT-1 that has affected a small number of customers, which appears to be the result of a faulty part incorporated in the first production run of ZBT-1 devices, causing the device to fail and become completely unresponsive. We want to make sure everyone can get a replacement ZBT-1 and ensure they are covered far into the future.
+我们发现 Home Assistant Connect ZBT-1 存在一个问题，影响了少数客户，原因似乎是首批生产批次中使用了有缺陷的部件，导致设备失效并完全无响应。我们希望确保每个人都能获得更换的 ZBT-1，并确保他们在未来很长时间内都能得到保障。
 
-Though Home Assistant SkyConnect is identical to the ZBT-1 under the hood, **it is not affected**. The design is not what's at fault, but instead, a defective voltage regulator that was used in this specific production run that is causing the issue. When a ZBT-1 is inserted into certain USB-A ports, the voltage regulator can fail, fully bricking the device. We used high-quality manufacturing and quality control in this and previous production runs. We are undertaking an investigation to find out how this could happen and most importantly, to avoid a repeat of anything remotely similar in the future.
+尽管 Home Assistant SkyConnect 在内部设计与 ZBT-1 完全相同，但**它不受影响**。问题不在于设计，而是这一特定生产批次中使用的有缺陷的稳压器导致了此问题。当 ZBT-1 插入某些 USB-A 端口时，稳压器可能会失效，使设备完全变砖。我们在本次及之前的生产批次中都采用了高质量的制造和质量控制。我们正在进行调查，以查明这种情况是如何发生的，最重要的是，避免未来再次发生任何类似的事情。
 
-We're sorry for any inconvenience this may cause you. Below are details on our investigation, how devices are affected, and the replacement program.
-- [Background](#background)
-- [Do I have a ZBT-1?](#do-i-have-a-zbt-1)
-- [Pausing sales](#pausing-sales)
-- [Replacement Program](#replacement-program)
-- [Conclusion](#conclusion)
+对于由此给您带来的不便，我们深表歉意。以下是我们调查的详细信息、设备受影响的情况以及更换计划。
+- [背景](#background)
+- [我拥有的是 ZBT-1 吗？](#do-i-have-a-zbt-1)
+- [暂停销售](#pausing-sales)
+- [更换计划](#replacement-program)
+- [结语](#conclusion)
 
 <!--more-->
 
-## Background
+## 背景
 
-Around a month ago, we were contacted about one of our latest (and [recently rebranded](/blog/2024/06/13/zbt1-annoucement/)) Home Assistant Connect ZBT-1s not being detected and showing a deformation on the housing. A couple more similar issues were reported, and we began a dialogue with the small number of people who were affected, having them send us the devices to test.
+大约一个月前，有客户联系我们，反映我们最新（[最近更名](/blog/2024/06/13/zbt1-annoucement/)）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。
 
-<p class='img'><img src='/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">Circled in red the deformation on the case and the board showing the failed chip</p>
+<p class='img'><img src='/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">红圈标出的是外壳上的变形，电路板上显示的是失效的芯片</p>
 
-Indeed, the device no longer worked at all, not being detected by any device it was connected to. When we opened them, we found a dead voltage regulator. Though SkyConnect devices can also develop a small discoloration on the outside casing after long-term use, and this is not a sign of failure, the deeper deformation in the outer casing pictured above is a sign that the ZBT-1 has overheated and failed. All of our devices are certified by CE and ROHS, and the plastic shell has been designed not to combust. This is a real-life demonstration of just how important this certification is and why we take that step.
+确实，设备完全无法工作，连接到任何设备上都无法被检测到。当我们打开它们时，发现稳压器已经损坏。虽然 SkyConnect 设备在长期使用后外壳也可能出现轻微变色，但这并不是故障的迹象，但上图中显示的外壳较深的变形表明 ZBT-1 已经过热并失效。我们所有的设备都通过了 CE 和 ROHS 认证，塑料外壳的设计也确保不会燃烧。这是该认证重要性的真实体现，也是我们采取这一步骤的原因。
 
-We replaced the voltage regulator on the devices we tested, and the devices sprang back to life. We found our culprit, but why was it failing? As mentioned, the SkyConnect internal design and the manufacturing were effectively identical to the ZBT-1, and we received no reports of any such failures in the literally tens of thousands of them in the wild. In manufacturing runs there is always a little variance, and in this run, something went wrong with the voltage regulator that was sourced - again, we're looking into this.
+我们更换了测试设备上的稳压器，设备便恢复了工作。我们找到了罪魁祸首，但它为什么会失效呢？如前所述，SkyConnect 的内部设计和制造工艺实际上与 ZBT-1 完全相同，而市面上数以万计的 SkyConnect 设备中，我们没有收到任何此类故障的报告。生产批次中总会存在一些差异，而在这一批次中，所采购的稳压器出了问题——我们正在对此进行调查。
 
-It took us a couple of weeks to replicate the problem with our own units. We went down some wrong paths, but eventually found it was triggered only by certain devices, specifically certain desktop PCs (internally, we have only found one desktop that causes this failure). We have not observed the failure occur when the device has only been connected to a Home Assistant Green, Raspberry Pi, or even a Mac. If you have plugged your ZBT-1 into a different device, specifically a desktop PC, and it is not recognized by that system, inspect it for this deformation pictured above. Obviously, we want you to be able to use the device with any hardware, and even if only a small number of devices from this production run have reported issues, it is still unacceptable to us.
+我们花了几周时间才用自己的设备复现了这个问题。我们走过一些弯路，但最终发现该问题仅由某些设备触发，特别是某些台式电脑（在内部测试中，我们只发现一台台式电脑会导致此故障）。当设备仅连接到 Home Assistant Green、Raspberry Pi 甚至 Mac 时，我们没有观察到故障发生。如果您曾将 ZBT-1 插入其他设备，特别是台式电脑，而系统无法识别它，请检查它是否出现上图所示的变形。显然，我们希望您能够在任何硬件上使用该设备，即使这一生产批次中只有少数设备报告了问题，这对我们来说仍然是不可接受的。
 
-## Do I have a ZBT-1?
+## 我拥有的是 ZBT-1 吗？
 
 <img src='/images/blog/2024-10-zbt1-issue/skyconnect-zbt1.png' style='border: 0;box-shadow: none;' alt="SkyConnect (left) and ZBT-1 (right)">
-<p style="text-align: center; font-size: 0.9rem;">SkyConnect (left) and ZBT-1 (right) branded devices, SkyConnect are unaffected by this issue.</p>
+<p style="text-align: center; font-size: 0.9rem;">SkyConnect（左）和 ZBT-1（右）品牌设备，SkyConnect 不受此问题影响。</p>
 
-## Pausing sales
+## 暂停销售
 
-We have asked our distributors to pause sales and return all stock. For the next month, you will see "Out of Stock" banners, and if you are attempting to get a replacement device for a failed unit, this will not be possible until production is resumed.
+我们已要求经销商暂停销售并退回所有库存。在接下来的一个月里，您会看到"缺货"横幅，如果您想为故障设备获取更换设备，在生产恢复之前将无法实现。
 
-We are working to have replacement ZBT-1s shipped by early November.
+我们正在努力确保更换的 ZBT-1 在 11 月初发货。
 
-## Replacement Program
+## 更换计划
 
-If you have purchased Home Assistant Connect ZBT-1, we are working on a replacement program. This program will see Nabu Casa provide a replacement device free of charge for a period of 60 months (5 years) for verified purchases. Regardless of whether the device has failed, we will provide a replacement upon request.
+如果您购买了 Home Assistant Connect ZBT-1，我们正在制定更换计划。该计划将使 Nabu Casa 为经过验证的购买者免费提供更换设备，期限为 60 个月（5 年）。无论设备是否已失效，我们都会应要求提供更换。
 
-It is a core value of ours to do things as sustainably as possible, and that's why we've provided such a long coverage period. We want to give owners with working ZBT-1s, who do not expect to use the device in a different system for the foreseeable future, the ability to keep it operating with peace of mind.
+尽可能可持续地做事是我们的核心价值观，这也是我们提供如此长保障期的原因。我们希望让拥有正常工作的 ZBT-1、且在可预见的未来不打算在其他系统中使用该设备的用户，能够安心地继续使用它。
 
 {% note %}
-All ZBT-1 branded devices produced, as of October 2024, are believed to have this fault. You can tell if your device is a ZBT-1 by checking the white label on the back for “ZBT-1” (identify which device you have [with this graphic](#do-i-have-a-zbt-1)). There is no need to test if your device is affected by this fault.
+截至 2024 年 10 月，所有已生产的 ZBT-1 品牌设备均被认为存在此缺陷。您可以通过查看设备背面的白色标签上是否有"ZBT-1"来确认您的设备是否为 ZBT-1（[通过此图示](#do-i-have-a-zbt-1)确认您拥有的是哪种设备）。无需测试您的设备是否受此缺陷影响。
 {% endnote %}
 
-If it's working, keep it plugged into the device it's working with, and don't worry about a replacement until you need it. If you need or want a replacement, please contact the seller where you purchased your device, and they will arrange the return process and replacement. Replacement devices are expected by early November, and we will be prioritizing people with non-functioning devices.
+如果设备正常工作，请将其保持插在正在使用的设备上，在需要更换之前无需担心。如果您需要或想要更换，请联系您购买设备的卖家，他们将安排退货流程和更换。更换设备预计在 11 月初到货，我们将优先处理设备无法正常工作的用户。
 
-## Conclusion
+## 结语
 
-We're sorry for the inconvenience and any disruption to your smart home. As someone who uses Zigbee in their home, which many smart devices rely on, I would hate to have it out of commission.
+对于给您带来的不便以及对智能家居造成的任何干扰，我们深表歉意。作为一个在家中也在使用 Zigbee 的人——许多智能设备都依赖它——我非常不希望它无法使用。
 
-Worse things can happen, but this has been a gut punch. All our work at Nabu Casa is to fund the development of Home Assistant and support the Open Home. Issues like this eat into our time, and rob our users of new and great things. Ultimately, we're going to take this setback as a chance to prove we stand by our values and do the right thing.
+更糟糕的事情可能会发生，但这次事件确实是一次沉重的打击。我们在 Nabu Casa 的所有工作都是为了资助 Home Assistant 的开发并支持开放之家（Open Home）。这样的问题会占用我们的时间，剥夺用户获得新功能和优秀体验的机会。最终，我们将把这次挫折当作一个机会，来证明我们坚守自己的价值观，并做正确的事情。

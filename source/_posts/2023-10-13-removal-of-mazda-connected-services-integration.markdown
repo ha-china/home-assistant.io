@@ -8,13 +8,12 @@ author: Paulus Schoutsen
 comments: true
 categories: Public-Service-Announcement
 ---
+2023 年 10 月 11 日，我们获悉一位开源贡献者收到来自马自达北美运营公司（Mazda）的停止侵权函，涉及他编写的用于连接马自达服务的程序库。该程序库被 Home Assistant 集成 Mazda Connected Services 所使用，该集成同样由他维护。一封 [DMCA 通知](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md)已被发送至 GitHub，要求移除所有代码及分叉的仓库。
 
-On October 11, 2023, we were informed that an open-source contributor received a cease and desist letter from Mazda North American Operations (Mazda) regarding his library to connect with Mazda services. This library was used by the Home Assistant integration Mazda Connected Services, which he also maintained. A [DMCA notice](https://github.com/github/dmca/blob/master/2023/10/2023-10-10-mazda.md) was sent to GitHub requesting the removal of all code and forked repositories as well.
+该贡献者已遵守停止侵权函的要求。该程序库已不再可用，Mazda Connected Services 集成也已在 2023 年 10 月 12 日发布的 Home Assistant 2023.10.2 补丁版本中从 Home Assistant 移除。
 
-The contributor has complied with the cease and desist letter. The library is no longer available, and the Mazda Connected Services integration has been removed from Home Assistant in the 2023.10.2 patch release of Home Assistant released on October 12, 2023.
+Home Assistant 对马自达决定采取这一立场感到失望。同样令我们难过的是，马自达的第一反应不是联系我们和维护者，而是直接发送停止侵权函。
 
-Home Assistant is disappointed that Mazda has decided to take this position. We’re also sad that Mazda’s first recourse was not to reach out to us and the maintainer but to send a cease and desist letter instead.
+我们邀请马自达就此事与我们交流。我们非常乐意就 Home Assistant 集成为马自达及其客户带来的潜力展开开放且富有建设性的讨论。我们真诚地相信，在让马自达车主探索自己数据的可能性方面，我们与马自达之间存在共同点。
 
-We invite Mazda to speak with us about this topic. We would love to have an open and constructive discussion about the potential that a Home Assistant integration has for them and their customers. We genuinely believe there is a common ground between us and Mazda when it comes to enabling the owners of their cars to explore the possibilities of their own data.
-
-After all, other car manufacturers do see this potential. For example, Tesla has recently released [official API documentation](https://developer.tesla.com/docs/fleet-api) to support third-party apps. Volkswagen Group’s Audi brand has [launched an app store in their cars](https://cariad.technology/de/en/news/stories/launch-application-store-for-volkswagen-group.html) that features the Home Assistant app. We hope Mazda will see this potential, as well.
+毕竟，其他汽车制造商确实看到了这种潜力。例如，Tesla 最近发布了[官方 API 文档](https://developer.tesla.com/docs/fleet-api)以支持第三方应用。大众集团旗下的奥迪品牌已[在其车内推出了应用商店](https://cariad.technology/de/en/news/stories/launch-application-store-for-volkswagen-group.html)，其中包含 Home Assistant 应用。我们希望马自达也能看到这种潜力。

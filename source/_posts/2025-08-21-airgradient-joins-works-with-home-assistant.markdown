@@ -9,68 +9,67 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-08-airgradient/art.jpg
 ---
-
 <img src='/images/blog/2025-08-airgradient/art.jpg' style='border: 0;box-shadow: none;' alt="AirGradient joins Works with Home Assistant">
 
-We're excited to announce that [AirGradient](https://www.airgradient.com/) is the latest manufacturer to join the fast-growing [Works with Home Assistant](https://works-with.home-assistant.io/) program! They bring their air quality monitors to the program, with both indoor and outdoor models.
+我们很高兴地宣布，[AirGradient](https://www.airgradient.com/) 是最新加入快速发展的 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划的制造商！他们将自己的空气质量监测仪带入该计划，包括室内和室外型号。
 
-AirGradient is the first partner in the program focused on building advanced indoor and outdoor air quality monitors. They are also well known within our community for their powerful tech, and for their focus on open source and dedication to local air quality projects around the world.
+AirGradient 是该计划中首家专注于打造先进室内和室外空气质量监测仪的合作伙伴。他们凭借强大的技术在我们的社区中广为人知，并且专注于开源，致力于世界各地的本地空气质量项目。
 
 <!--more-->
 
-## A breath of fresh air
+## 一口新鲜空气
 
-AirGradient is the first partner to join that operates out of Thailand, and they initially started making their air monitors to help their local community. They actively support air quality improvement projects both in Thailand itself, but also globally. AirGradient donates monitors and has partnered with a variety of different organisations and NGOs, including [UNICEF](https://www.airgradient.com/blog/open-source-to-change-the-world/). These monitors are often placed in schools, helping young people to better understand and work to protect their air quality.
+AirGradient 是首家来自泰国的合作伙伴，他们最初制造空气质量监测仪是为了帮助当地社区。他们积极支持泰国本地乃至全球的空气质量改善项目。AirGradient 捐赠监测仪，并与包括 [UNICEF](https://www.airgradient.com/blog/open-source-to-change-the-world/) 在内的众多组织和 NGO 建立了合作关系。这些监测仪通常被安置在学校中，帮助年轻人更好地了解并努力保护他们的空气质量。
 
-<p class='img'><img src='/images/blog/2025-08-airgradient/outdoors.webp' style='border: 0;box-shadow: none;' alt="An Open Air Monitor mounted outdoors in Vietnam">An Open Air Monitor in Vietnam</p>
+<p class='img'><img src='/images/blog/2025-08-airgradient/outdoors.webp' style='border: 0;box-shadow: none;' alt="An Open Air Monitor mounted outdoors in Vietnam">越南的一台开放空气质量监测仪</p>
 
-Community is central to our work with AirGradient. Their hardware and software are open source, just like our own. Plus, they’ve taken an active role in integrating into Home Assistant, bringing [their local Wi-Fi integration](/integrations/airgradient/) up to not just the gold, but the platinum tier on our [integration quality scale.](/docs/quality_scale/) Like all of our _Works with_ partners, the devices work completely locally with no need for a cloud connection. What’s more, they really embrace the DIY aspect of the smart home, with their devices available fully assembled or as a build-it-yourself kit!
+社区是我们与 AirGradient 合作的核心。他们的硬件和软件都是开源的，正如我们自己一样。此外，他们积极参与 Home Assistant 集成工作，将[他们的本地 Wi-Fi 集成](/integrations/airgradient/)提升到了我们[集成质量标准](/docs/quality_scale/)的白金级别，而不仅仅是金牌级别。与我们所有的 _Works with_ 合作伙伴一样，这些设备完全在本地运行，无需云连接。更重要的是，他们真正拥抱智能家居的 DIY 精神，其设备既有完全组装好的成品，也有自己动手组装的套件！
 
-AirGradient’s open approach even extends to the data collected by their community of users. Whilst completely optional, users can share their air quality readings with the world (which they [visualize into an amazing map](https://www.airgradient.com/map/?zoom=1\&lat=49.2125578\&long=16.62662018\&org=ag\&meas=rco2)). This helpful air quality map grows every time a user opts to share their data, and is a fantastic open resource for climate researchers, students, or anyone concerned about air quality in their local area. If your area is a blank spot on this map, that is all the more reason to buy an AirGradient outdoor monitor.
+AirGradient 的开放理念甚至延伸到其用户社区收集的数据。虽然完全是可选的，但用户可以与世界分享他们的空气质量读数（他们[将这些数据可视化成一张精彩的地图](https://www.airgradient.com/map/?zoom=1\&lat=49.2125578\&long=16.62662018\&org=ag\&meas=rco2)）。每当有用户选择分享数据时，这张实用的空气质量地图就会不断扩展，对于气候研究人员、学生或任何关心当地空气质量的人来说，它都是一份绝佳的开放资源。如果你所在的地区在这张地图上还是空白，那就更有理由购买一台 AirGradient 室外监测仪了。
 
 <img src='/images/blog/2025-08-airgradient/visual-map.webp' style='border: 0;box-shadow: none;' alt="An online AirGradient air quality map">
 
-Each kit comes with a screwdriver and is designed for easy repair. Broken sensor? Swap it out. Firmware update needed? Flash it yourself. Sustainability is one of the core guiding principles of the Open Home Foundation, and we love that repairability is built in. AirGradient also donates at least 1% of annual sales to non-profits and community direct donations. In fact, they asked us to include in this blog an open invitation to our community: If you have a local project that you think would benefit from open source air quality monitors, get in touch through [this link](https://www.airgradient.com/support/).
+每个套件都附带一把螺丝刀，并且专为易于维修而设计。传感器坏了？换掉它。需要固件更新？自己刷写。可持续性是 Open Home Foundation 的核心指导原则之一，我们很高兴可维修性被融入其中。AirGradient 还将每年销售额的至少 1% 捐赠给非营利组织并直接捐赠给社区。事实上，他们请我们在这篇博客中向我们的社区发出公开邀请：如果你有一个你认为可以从开源空气质量监测仪中受益的本地项目，请通过[此链接](https://www.airgradient.com/support/)与他们联系。
 
 <div class="alert">
-    <p>"We're excited to join the Works with Home Assistant program because it aligns perfectly with our open-source philosophy. Home Assistant represents the same values we believe in - local control, privacy, and community-driven innovation. Together, we're proving that open systems don't just work better for users, they create better outcomes for the planet."</p>
-<em style="text-align: right; display: block;">- Achim Haug, Founder and CEO of AirGradient</em>
+    <p>"我们很高兴加入 Works with Home Assistant 计划，因为它与我们的开源理念完美契合。Home Assistant 代表了我们信奉的相同价值观——本地控制、隐私和社区驱动的创新。我们共同证明，开放系统不仅能为用户带来更好的体验，还能为地球创造更好的结果。"</p>
+<em style="text-align: right; display: block;">- Achim Haug，AirGradient 创始人兼 CEO</em>
 </div>
 
-## Certified Devices
+## 认证设备
 
-In case you’re new to [Works with Home Assistant](https://works-with.home-assistant.io/), unlike some certification programs, it’s not just a badge. We rigorously test items in-house and provide feedback to the manufacturers to ensure that products work easily out of the box and provide a seamless experience. The Works with program is operated by the [Open Home Foundation](https://www.openhomefoundation.org/) and funded by the support of [Home Assistant Link](/cloud/) (formerly known as Home Assistant Cloud) Subscribers.
+如果你刚接触 [Works with Home Assistant](https://works-with.home-assistant.io/)，需要说明的是，与某些认证计划不同，它不仅仅是一个徽章。我们会在内部对产品进行严格测试，并向制造商提供反馈，以确保产品开箱即用并提供无缝体验。Works with 计划由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，并由 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持资助。
 
-AirGradient has certified the following devices with us:  
+AirGradient 已与我们认证了以下设备：
 
 {% include integrations/device_list.html brand="airgradient" %}
 
-<p class="img"><img src='/images/blog/2025-08-airgradient/kitchen-counter.webp' style='border: 0;box-shadow: none;' alt="An AirGradient One sitting on a kitchen counter">Finally, a metric to show precisely how badly you burned your dinner</p>
+<p class="img"><img src='/images/blog/2025-08-airgradient/kitchen-counter.webp' style='border: 0;box-shadow: none;' alt="An AirGradient One sitting on a kitchen counter">终于有一个指标可以精确显示你把晚餐烧糊得有多严重了</p>
 
-When we talk about sustainability in relation to the smart home, it’s easy to focus on energy management and reducing our carbon impact. However, with AirGradient, you can deep dive into the impacts of the release of CO2 and other air pollutants, better understanding what you, your family, and friends breathe in every day. With an in-house science team of atmospheric chemists and public health experts, they ensure that the monitors are accurate and each of the fully assembled monitors are tested in a dedicated test chamber.
+当我们谈论智能家居的可持续性时，很容易只关注能源管理和减少碳足迹。然而，借助 AirGradient，你可以深入了解二氧化碳和其他空气污染物排放的影响，更好地了解你、你的家人和朋友每天吸入的是什么。凭借由大气化学家和公共卫生专家组成的内部科学团队，他们确保监测仪的准确性，并且每台完全组装的监测仪都在专用测试舱中进行过测试。
 
-Whether you want to see if your new furniture is putting dangerous VOCs into the air, or if a smelly candle is going to aggravate any allergies, the use cases are endless. The AirGradient One also has a built-in display with both detailed data and a set of LEDs to show general air quality at a glance. Both devices measure carbon dioxide, VOCs, nitrogen oxides, particulate matter, temperature, and humidity. AirGradient also provides helpful documentation on their website that helps you understand these measurements and the impact they can have on your household.
+无论你想了解新家具是否在向空气中释放危险的 VOC，还是想知道一支有气味的蜡烛是否会加重过敏，用例不胜枚举。AirGradient One 还内置了一块显示屏，既可显示详细数据，又配有一组 LED 灯，可让你一目了然地了解总体空气质量。两款设备均可测量二氧化碳、VOC、氮氧化物、颗粒物、温度和湿度。AirGradient 还在其网站上提供了实用的文档，帮助你理解这些测量值及其对家庭的影响。
 
-These devices can not only give you in-depth information about the air in and out of your home, but they can also unlock powerful automations. We often see these devices paired with door or window open/close sensors, air purifiers, dehumidifiers, or air conditioners to reduce particulates in the home from pets or carpets.
+这些设备不仅能为你提供关于室内外空气的深入信息，还能解锁强大的自动化。我们经常看到这些设备与门窗开合传感器、空气净化器、除湿机或空调搭配使用，以减少宠物或地毯带来的室内颗粒物。
 
-## Clearing the air
+## 净化空气
 
-We’re so excited to be partnered with AirGradient. Their mission is important, and their open and sustainable approach is precisely what we love to see. Partnerships like this are only possible with the support of [Home Assistant Link](/cloud/) subscribers. Many of us at the Open Home Foundation have picked up AirGradient monitors and are sharing our air quality data today, and we’d love for you to join us on the map!
+我们非常高兴能与 AirGradient 合作。他们的使命意义重大，他们开放且可持续的方式正是我们乐于看到的。这样的合作伙伴关系只有依靠 [Home Assistant Link](/cloud/) 订阅者的支持才成为可能。Open Home Foundation 的许多成员都已经入手了 AirGradient 监测仪，并从今天开始分享我们的空气质量数据，我们期待你也加入地图！
 
-## FAQs
+## 常见问题
 
-**Q: If I have a device that is not listed under Works with Home Assistant, does this mean it’s not supported?**
+**问：如果我有一台未列在 Works with Home Assistant 下的设备，这是否意味着它不受支持？**
 
-A: No! It just means that it hasn’t gone through a testing schedule with our team or doesn’t fit the requirements of the program. It might function perfectly well, but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don’t currently test under the program.
+答：不！这只是意味着它尚未经过我们团队的测试安排，或者不符合该计划的要求。它可能运行得非常好，只是会在稍后加入测试安排，或者它可能通过我们目前在该计划中不测试的其他连接类型工作。
 
-**Q: Ok, so what’s the point of the Works with program?**
+**问：那么，Works with 计划的意义是什么？**
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have full functionality within Home Assistant, operate locally without the need for cloud and will continue to do so long-term.
+答：它突出展示了我们已知能与 Home Assistant 良好协作的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，这些设备必须在 Home Assistant 中具备完整功能，在无需云端的情况下本地运行，并将长期保持这一状态。
 
-**Q: How were these devices tested?**
+**问：这些设备是如何测试的？**
 
-A: All devices in this list were tested using a standard HA Green Hub with the local AirGradient integration and a Wi-Fi network. HA will automatically discover them after they join your network (following the device's instructions to add it to the WiFi). If you have another setup, that’s not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+答：此列表中的所有设备均使用标准的 HA Green Hub、本地 AirGradient 集成和 Wi-Fi 网络进行测试。设备加入你的网络后（按照设备说明将其添加到 Wi-Fi），HA 会自动发现它们。如果你使用其他配置，那也没问题，但我们针对这些配置进行测试，因为这是我们团队在生态系统内进行认证的最有效方式。
 
-**Q: Will you be adding more AirGradient devices to the program?**
+**问：你们会向该计划添加更多 AirGradient 设备吗？**
 
-A: Why not! We’re thrilled to foster a close relationship with the team at AirGradient to work together on any upcoming releases or add in further products that are not yet listed here.
+答：为什么不呢！我们非常高兴能与 AirGradient 团队建立紧密的合作关系，共同致力于即将发布的产品，或添加此处尚未列出的更多产品。

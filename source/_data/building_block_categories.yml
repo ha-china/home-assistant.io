@@ -1,20 +1,20 @@
 - key: decisions
-  label: Making decisions
+  label: 做出决策
   icon: "mdi:call-split"
-  description: "These building blocks decide which steps run next, or whether the automation or script continues at all."
+  description: "这些构建块决定接下来运行哪些步骤，或者自动化或脚本是否继续运行。"
 - key: repeating
-  label: Repeating steps
+  label: 重复步骤
   icon: "mdi:refresh"
-  description: "These building blocks run the same steps more than once: a set number of times, once for each item in a list, or until a condition is met."
+  description: "这些构建块将相同的步骤运行多次：按设定的次数、针对列表中的每个项目各运行一次，或直到满足某个条件为止。"
 - key: waiting
-  label: Waiting
+  label: 等待
   icon: "mdi:timer-sand"
-  description: "These building blocks pause the automation or script: for a set time, until a template is true, or until a trigger reacts."
+  description: "这些构建块会暂停自动化或脚本：暂停一段设定的时间、直到模板为真，或直到触发器响应。"
 - key: running_together
-  label: Running steps together
+  label: 一起运行步骤
   icon: "mdi:format-list-group"
-  description: "These building blocks group steps, so they run one after the other or at the same time."
+  description: "这些构建块将步骤分组，使它们依次运行或同时运行。"
 - key: variables
-  label: Variables
+  label: 变量
   icon: "mdi:variable"
-  description: "These building blocks store values that later steps can use."
+  description: "这些构建块存储后续步骤可以使用的值。"

@@ -6,47 +6,46 @@ related:
   - docs: /docs/configuration/
     title: configuration.yaml file
 ---
+本节将向您介绍如何将 [Xiaomi 路由器](http://miwifi.com) 或 Xiaomi 摄像头集成到 Home Assistant 中。
 
-This section shows you how to integrate a [Xiaomi router](http://miwifi.com) or a Xiaomi camera into Home Assistant.
+## 摄像头
 
-## Camera
+**Xiaomi** 摄像头集成允许您在 Home Assistant 中使用 Xiaomi 摄像头。
 
-The **Xiaomi** camera integration allows you to use Xiaomi cameras within Home Assistant.
+### 前提条件
 
-### Prerequisites
+- 要成功实现此集成，Home Assistant 主机应能够同时进行多次读取。
+  - 对于每个并发的 Home Assistant 用户，每 10 秒都会与摄像头建立一次连接。这通常不会成为问题。
 
-- To successfully implement this integration, the Home Assistant host should be capable of multiple simultaneous reads.
-  - For every concurrent Home Assistant user, a connection will be made to the camera every 10 seconds. This should normally not be a problem.
+#### 准备设备
 
-#### Preparing the device
-
-1. To integrate the camera with Home Assistant, it is necessary to install a custom firmware on the device.
-   - To install the firmware, follow the steps in the model-specific documentation:
+1. 要将摄像头与 Home Assistant 集成，需要在设备上安装自定义固件。
+   - 要安装固件，请按照对应型号文档中的步骤操作：
    - [Yi 720p](https://github.com/fritz-smh/yi-hack)
    - [Yi Home 17CN / 27US / 47US / 1080p Home / Dome / 1080p Dome](https://github.com/shadow-1/yi-hack-v3)
-   - [Recent Yi 1080p Home / 1080p Dome](https://github.com/roleoroleo/yi-hack-MStar)
-   - [Xiaofang 1080p Camera](https://github.com/samtap/fang-hacks)
-2. Once installed, make sure you have enabled FTP.
+   - [较新的 Yi 1080p Home / 1080p Dome](https://github.com/roleoroleo/yi-hack-MStar)
+   - [Xiaofang 1080p 摄像头](https://github.com/samtap/fang-hacks)
+2. 安装完成后，请确保已启用 FTP。
 
 {% warning %}
-Currently, version 0.1.4-beta2 of the custom firmware is the highest supported. Firmwares higher than this version use [Pure-FTPd](https://www.pureftpd.org/project/pure-ftpd), which has a bug that prevents FFmpeg from correctly rendering video files.
+目前，自定义固件最高支持的版本为 0.1.4-beta2。高于此版本的固件使用 [Pure-FTPd](https://www.pureftpd.org/project/pure-ftpd)，其存在一个会导致 FFmpeg 无法正确渲染视频文件的错误。
 {% endwarning %}
 
 {% important %}
-Raspbian users: Don't forget to install `ffmpeg` support on your platform, otherwise, you'll not see video.
+Raspbian 用户：别忘了在您的平台上安装 `ffmpeg` 支持，否则您将无法看到视频。
 {% endimportant %}
 
 {% note %}
-The live stream writing by the camera is not a supported format when Home Assistant reads through FTP for Yi 720p and Xiaofang Cameras, so this platform retrieves the video which was saved 1 minute earlier.
+对于 Yi 720p 和 Xiaofang 摄像头，当 Home Assistant 通过 FTP 读取时，摄像头写入的实时流并不是受支持的格式，因此该平台会获取 1 分钟之前保存的视频。
 {% endnote %}
 
 {% tip %}
-If you enabled RTSP server, you can connect to your camera via other Home Assistant camera platforms. However, this RTSP server disables the ability to use the supremely-useful Mi Home app. To maintain both Home Assistant compatibility _and_ the native app, this platform retrieves videos via FTP.
+如果您启用了 RTSP 服务器，则可以通过其他 Home Assistant 摄像头平台连接到您的摄像头。但是，此 RTSP 服务器会使您无法使用非常好用的 Mi Home 应用。为了既保持与 Home Assistant 的兼容性，_又_能使用原生应用，该平台通过 FTP 获取视频。
 {% endtip %}
 
-### Configuration
+### 配置
 
-To enable the camera, add the following lines to your {% term "`configuration.yaml`" %} file:
+要启用摄像头，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 camera:
@@ -59,46 +58,46 @@ camera:
 
 {% configuration %}
 name:
-  description: A human-friendly name for the camera.
+  description: 便于识别的摄像头名称。
   required: true
   type: string
 host:
-  description: The IP address or hostname of the camera.
+  description: 摄像头的 IP 地址或主机名。
   required: true
   type: template
 model:
-  description: The model of Xiaomi Camera, currently supporting yi and xiaofang.
+  description: Xiaomi 摄像头的型号，目前支持 yi 和 xiaofang。
   required: true
   type: string
 password:
-  description: The password to the FTP server on the camera (from above), can be any string as the current firmware doesn't allow setting ftp passwords.
+  description: 摄像头上 FTP 服务器的密码（见上文），由于当前固件不允许设置 FTP 密码，因此可以是任意字符串。
   required: true
   type: string
 path:
-  description: The path to the raw MP4 files.
+  description: 原始 MP4 文件的路径。
   required: false
   type: string
   default: /media/mmcblk0p1/record
 username:
-  description: The user that can access the FTP server.
+  description: 可访问 FTP 服务器的用户。
   required: false
   type: string
   default: root
 ffmpeg_arguments:
-  description: Extra options to pass to `ffmpeg`.
+  description: 传递给 `ffmpeg` 的额外选项。
   required: false
   type: string
 {% endconfiguration %}
 
 {% important %}
-The default for `path:` will not work with all cameras. It may be needed that you add that key with the exact path for your device.
+`path:` 的默认值并不适用于所有摄像头。您可能需要添加该键，并为其指定适用于您设备的确切路径。
 {% endimportant %}
 
-### Image quality
+### 图像质量
 
-Any option supported by [`ffmpeg` camera](/integrations/camera.ffmpeg/) can be utilized via the `ffmpeg_arguments` configuration parameter.
+通过 `ffmpeg_arguments` 配置参数，可以使用 [`ffmpeg` 摄像头](/integrations/camera.ffmpeg/) 支持的任何选项。
 
-One particularly useful adjustment deals with video size. Since Yi videos are fairly large (especially on the 1080p cameras), the following configuration will bring them down to a manageable size:
+其中一项特别有用的调整与视频大小有关。由于 Yi 的视频相当大（尤其是在 1080p 摄像头上），以下配置可将它们减小到易于管理的大小：
 
 ```yaml
 camera:
@@ -111,9 +110,9 @@ camera:
     ffmpeg_arguments: "-vf scale=800:450"
 ```
 
-### Hostname template
+### 主机名模板
 
-The hostname/IP address can be provided either a value or from the existing {% term entity %} attributes.
+主机名/IP 地址既可以作为值直接提供，也可以从现有的 {% term entity %} 属性中获取。
 
 ```yaml
 camera:
@@ -125,13 +124,13 @@ camera:
     path: /tmp/sd/record
 ```
 
-## Router
+## 路由器
 
-The **Xiaomi** router integration offers presence detection by looking at connected devices to a [Xiaomi](http://miwifi.com) router.
+**Xiaomi** 路由器集成通过查看连接到 [Xiaomi](http://miwifi.com) 路由器的设备来提供在家检测功能。
 
-### Configuration
+### 配置
 
-To use an Xiaomi router in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中使用 Xiaomi 路由器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -143,25 +142,25 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: "The IP address of your router, e.g., `192.168.0.1`."
+  description: "路由器的 IP 地址，例如 `192.168.0.1`。"
   required: true
   type: string
 username:
-  description: The admin username.
+  description: 管理员用户名。
   required: false
   default: admin
   type: string
 password:
-  description: The password for the admin account.
+  description: 管理员账户的密码。
   required: true
   type: string
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+请参阅[设备追踪集成页面](/integrations/device_tracker/)，了解如何配置要追踪的人员。
 
-### Compatibility test
+### 兼容性测试
 
-To ensure that your router is compatible, navigate to `http://YOUR_ROUTER_IP/api/misystem/devicelist`.
-You should see a listing of the device currently connected to your router.
+要确保您的路由器兼容，请访问 `http://YOUR_ROUTER_IP/api/misystem/devicelist`.
+您应该会看到当前连接到路由器的设备列表。
 
-However, some users report that even when the previous URL does not work, they have been able to integrate their Mi Router 3 in Home Assistant. E.g., some users with the Mi Router 3 and firmware version 2.10.46 Stable have integrated their routers successfully and an alternative URL to test integration with is `http://YOUR_ROUTER_IP/cgi-bin/luci/api/misystem/devicelist`. Navigating to this page should show the `{"code":401,"msg":"Invalid token"}` message.
+不过，一些用户报告说，即使前面的 URL 无法访问，他们也能够将 Mi Router 3 集成到 Home Assistant 中。例如，一些使用 Mi Router 3 且固件版本为 2.10.46 Stable 的用户已成功集成了他们的路由器，并且可用于测试集成的替代 URL 是 `http://YOUR_ROUTER_IP/cgi-bin/luci/api/misystem/devicelist`. Navigating to this page should show the `{"code":401,"msg":"Invalid token"}` 消息。

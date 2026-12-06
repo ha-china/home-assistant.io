@@ -9,66 +9,65 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-07-iotorero/art.webp
 ---
-
 <img src="/images/blog/2026-07-iotorero/art.webp" alt="IoTorero joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
-The Works with Home Assistant program powers up this month as we welcome our new partner, <a href="https://www.athom.tech/" target="_blank" rel="noopener noreferrer">IoTorero</a>! 🎉 Experts in pre-flashed smart home hardware, IoTorero bring the very first ESPHome-ready smart plugs and relays to the program (and that’s not all).<!--more-->
+"Works with Home Assistant"计划本月火力全开，我们迎来了新合作伙伴 <a href="https://www.athom.tech/" target="_blank" rel="noopener noreferrer">IoTorero</a>！🎉 作为预刷机智能家居硬件领域的专家，IoTorero 为该计划带来了首批支持 ESPHome 的智能插头和继电器（而且不止于此）。<!--more-->
 
-## IoTorero enters the ring
+## IoTorero 登场
 
-If you’ve spent any time browsing pre-flashed smart home tech online, there’s a good chance you’ve come across IoTorero. And if you haven’t, let us introduce you! Founded in 2020, the company (formerly Athom Technology) was tinkering with <a href="https://esphome.io/" target="_blank" rel="noopener noreferrer">ESPHome</a> right out of the gate. Their new name is a nod to the Internet of Things (IoT), but unlike standard IoT gadgets that stop working if your internet drops or a company closes its servers, IoTorero champion open source firmware.
+如果你曾在网上浏览过预刷机的智能家居产品，很可能已经见过 IoTorero。如果还没有，那就让我们来介绍一下吧！这家公司成立于 2020 年（前身为 Athom Technology），从一开始就一直在钻研 <a href="https://esphome.io/" target="_blank" rel="noopener noreferrer">ESPHome</a>。他们的新名字致敬了物联网（IoT），但与那些在断网或公司关闭服务器后就无法工作的普通 IoT 设备不同，IoTorero 坚持使用开源固件。
 
-Other smart devices run manufacturer-written software, which is tuned to work well with Home Assistant for certification to the program. IoTorero go a step further to make sure their tech is accessible for all: all seven of their certified devices are pre-flashed with ESPHome, meaning there’s no installation required – the devices will integrate into your Home Assistant setup straight out of the box. And because their devices are genuinely open, you can always tweak and customize them if you want to.
+其他智能设备运行的是厂商编写的软件，这些软件经过调优以与 Home Assistant 良好配合，从而获得该计划的认证。而 IoTorero 更进一步，确保他们的产品对所有人开放：他们所有七款认证设备都预刷了 ESPHome，这意味着无需任何安装——设备开箱即可集成到你的 Home Assistant 设置中。而且由于他们的设备是真正开放的，你随时都可以按自己的需求进行调整和定制。
 
 <div class="alert">
-<p>“Since inception in 2020, IoTorero (Athom Technology) has been dedicated to the research, development, and manufacturing of open source smart home hardware products. We provide Home Assistant users with high-quality devices pre-flashed with ESPHome firmware. By joining the Works with Home Assistant program, we ensure that customers can select and purchase our products with complete confidence.”</p>
-<em style="text-align: right; display: block;">- Aiden Tang, CTO and Co-Founder, IoTorero</em>
+<p>"自 2020 年创立以来，IoTorero（Athom Technology）一直致力于开源智能家居硬件产品的研发与制造。我们为 Home Assistant 用户提供预刷 ESPHome 固件的高品质设备。通过加入 Works with Home Assistant 计划，我们确保客户能够完全放心地选购我们的产品。"</p>
+<em style="text-align: right; display: block;">- IoTorero 首席技术官兼联合创始人 Aiden Tang</em>
 </div>
 
-That same spirit of openness carried over to last year’s Community Day, where IoTorero donated a stack of samples for attendees to try – a gesture we loved to see, and one that speaks to how seriously they take supporting our community 💪. It shows up in their approach to code, too: IoTorero maintain a public <a href="https://github.com/athom-tech/esp32-configs" target="_blank" rel="noopener noreferrer">GitHub repository</a> of configs for all their devices, free for anyone to learn from or build on.
+这种开放精神也延续到了去年的社区日（Community Day），IoTorero 捐赠了一批样品供与会者试用——我们非常乐见这样的举动，这也体现了他们对支持我们社区的重视程度 💪。这种精神同样体现在他们对待代码的方式上：IoTorero 维护着一个公开的 <a href="https://github.com/athom-tech/esp32-configs" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>，其中包含所有设备的配置，任何人都可以免费学习或在此基础上进行开发。
 
-Speaking of community, the development of projects like ESPHome from the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> is supported by Home Assistant Link (formerly known as Home Assistant Cloud) subscribers and anyone who purchases Home Assistant hardware. While all of IoTorero’s devices work locally, if you’re interested in remote access – for example to check your energy use or open the garage door from a distance – check out [Home Assistant Link](/cloud/).
+说到社区，<a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> 旗下 ESPHome 等项目的开发，离不开 Home Assistant Link（前身为 Home Assistant Cloud）订阅者以及所有购买 Home Assistant 硬件的用户的支持。虽然 IoTorero 的所有设备都可以在本地工作，但如果你对远程访问感兴趣——例如在远处查看用电量或打开车库门——请了解一下 [Home Assistant Link](/cloud/)。
 
-## Right on (Io)Time
+## 恰逢其时（Io Time）
 
-For anyone new to it, ESPHome is a powerful platform that allows smart home devices to operate completely locally via the chip inside, with no cloud required. Because IoTorero’s devices arrive pre-flashed, you get all that local power without having to learn how to build or compile firmware yourself. And it *just* got a major upgrade. The ESPHome team recently released a <a href="https://esphome.io/blog/2026/07/02/unbox-your-creativity-with-esphome-2026-6-0/" target="_blank" rel="noopener noreferrer">new UI and Device Builder</a>, swapping the old code editor-inspired dashboard for a visual workspace that can suggest components and layouts as you build.
+对于新手来说，ESPHome 是一个强大的平台，它让智能家居设备完全通过内部芯片在本地运行，无需云端。由于 IoTorero 的设备出厂即预刷固件，你无需学习如何构建或编译固件，就能获得全部本地化能力。而且它*刚刚*迎来了一次重大升级。ESPHome 团队最近发布了 <a href="https://esphome.io/blog/2026/07/02/unbox-your-creativity-with-esphome-2026-6-0/" target="_blank" rel="noopener noreferrer">全新 UI 和设备构建器（Device Builder）</a>，用可视化工作区取代了旧版仿代码编辑器的仪表盘，可以在你构建时建议组件和布局。
 
-Since IoTorero’s devices arrive pre-flashed, there’s nothing to set up in advance: just connect them, and they’ll show up in Home Assistant like any other device, ready to control and automate from your normal dashboard. The ESPHome Device Builder is there if you ever want to go further: it allows you to do things like renaming a device or tweaking its config, without needing to touch any code… unless you want to. Whether you’re new to the arena or a seasoned pro, it means a lot less guesswork (and a lot more fun!).
+由于 IoTorero 的设备出厂即预刷固件，无需提前做任何设置：只需连接设备，它们就会像其他设备一样出现在 Home Assistant 中，随时可以从你常用的仪表盘进行控制和自动化。如果你想更进一步，ESPHome 设备构建器随时可用：它让你可以重命名设备或调整配置，而无需接触任何代码……除非你想这么做。无论你是刚入行的新手还是经验丰富的老手，这都意味着更少的猜测（和更多的乐趣！）。
 
-## Devices
+## 设备
 
-Every device that earns Works with Home Assistant certification goes through our in-house testing process, checked against our core requirements of local control, privacy, and long-term support – and IoTorero meets that bar across the board. Their devices also carry the <a href="https://devices.esphome.io/made-for-esphome/" target="_blank" rel="noopener noreferrer">Made for ESPHome</a> certification, a separate badging program and prerequisite for any ESPHome devices joining Works with Home Assistant.
+每一款获得 Works with Home Assistant 认证的设备都要经过我们的内部测试流程，对照本地控制、隐私和长期支持等核心要求进行检查——而 IoTorero 在各方面都达到了这一标准。他们的设备还拥有 <a href="https://devices.esphome.io/made-for-esphome/" target="_blank" rel="noopener noreferrer">Made for ESPHome</a> 认证，这是一项独立的徽章计划，也是任何 ESPHome 设备加入 Works with Home Assistant 的前提条件。
 
-Here’s the full list of IoTorero’s certified devices:
+以下是 IoTorero 认证设备的完整列表：
 
 {% include integrations/device_list.html brand="iotorero" %}
 
-Sustainability is one of the Open Home Foundation’s core principles, and IoTorero’s ESP32-C3 plugs are a great example of what that looks like in practice. They turn an ordinary appliance into something smart and measurable, with all four regional variants monitoring voltage, current, power, and total consumption – making it easy to spot energy waste and cut your home’s carbon footprint, as well as your bill.
+可持续性是 Open Home Foundation 的核心原则之一，IoTorero 的 ESP32-C3 插头就是这一原则在实践中的绝佳范例。它们能把普通电器变成智能且可测量的设备，全部四种地区版本都能监测电压、电流、功率和总用电量——让你轻松发现能源浪费，减少家庭碳足迹，还能节省账单。
 
-The Power Monitoring Mini Relay brings that same convenience to hardwired setups. At roughly the size of a matchbox, it’s small enough to tuck behind a wall switch or inside a cabinet, and it’s built for switch control, garage and appliance automation, and other local smart home workflows a standard plug can’t reach.
+功率监测迷你继电器（Power Monitoring Mini Relay）则将同样的便利带到了硬接线场景中。它只有火柴盒大小，小到可以藏在墙壁开关后面或橱柜内部，专为开关控制、车库和电器自动化以及其他标准插头无法覆盖的本地智能家居工作流而设计。
 
-## Proxy points
+## 代理优势
 
-Another nifty feature across IoTorero’s devices is that they double as Bluetooth proxies. This means they pick up signals from nearby Bluetooth low-energy (BLE) devices and pass them on to Home Assistant, extending your Bluetooth range without having to buy an extra, dedicated device. The Open Home Foundation’s recent blog post, <a href="https://www.openhomefoundation.org/blog/proxy-all-the-things-no-device-left-behind/" target="_blank" rel="noopener noreferrer">Proxy all the things: no device left behind</a>, explains why this is so important: turning everyday hardware into a “bridge” for other devices means getting more out of what you already own, instead of buying something new for every job. And one less gadget to buy means one less device ending up as e-waste ♻️.
+IoTorero 设备的另一个巧妙之处在于，它们还可以充当蓝牙代理。这意味着它们能够接收附近低功耗蓝牙（BLE）设备的信号并转发给 Home Assistant，从而扩展你的蓝牙覆盖范围，而无需额外购买专用设备。Open Home Foundation 最近的博客文章 <a href="https://www.openhomefoundation.org/blog/proxy-all-the-things-no-device-left-behind/" target="_blank" rel="noopener noreferrer">Proxy all the things: no device left behind</a> 解释了为什么这一点如此重要：把日常硬件变成其他设备的"桥梁"，意味着能从已有的设备中获得更多价值，而不是为每项任务都购买新设备。少买一个设备，也就少一件电子垃圾 ♻️。
 
-## Old friends, new badge
+## 老朋友，新徽章
 
-As one of ESPHome’s earliest adopters, IoTorero have well and truly earned our formal badging, and we’re thrilled to bring their devices to the Home Assistant community – tested, certified, and ready to make the path from unboxing to automating that much smoother. Check out the full lineup of IoTorero’s devices, along with the full range of Works with Home Assistant-compatible tech over at our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener noreferrer">certified device list</a>.
+作为 ESPHome 最早的采用者之一，IoTorero 完全配得上我们的正式徽章认证，我们非常高兴能把他们的设备带给 Home Assistant 社区——经过测试、获得认证，让从开箱到实现自动化的过程更加顺畅。请前往我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener noreferrer">认证设备列表</a>，查看 IoTorero 设备的完整阵容，以及所有兼容 Works with Home Assistant 的产品。
 
-## FAQs
+## 常见问题
 
-Q: If I have a device that is not listed under Works with Home Assistant does this mean it’s not supported?
+问：如果我有一款设备未列入 Works with Home Assistant，这是否意味着它不受支持？
 
-A: No! It just means that it hasn’t gone through a testing schedule with our team or doesn’t fit the requirements of the program. It might function perfectly well but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don’t currently test under the program. We do not certify anything that relies on cloud control.
+答：不是！这只意味着它尚未经过我们团队的测试流程，或者不符合该计划的要求。它可能运行得很好，只是会在稍后被加入测试计划；也可能它使用的是我们目前在该计划中尚未测试的其他连接类型。我们不会认证任何依赖云端控制的设备。
 
-Q: OK, so what’s the point of the Works with program?
+问：那 Works with 计划的意义是什么？
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have the functionality you would expect within Home Assistant, operate locally without the need for cloud and that they will continue to do so long-term.
+答：它突出展示了我们已知与 Home Assistant 配合良好的设备，以及那些对持续支持这些设备做出长期承诺的品牌。认证协议规定，设备必须具备你在 Home Assistant 中所期望的功能，能够在无需云端的情况下本地运行，并且能够长期保持这一状态。
 
-Q: How were these devices tested?
+问：这些设备是如何测试的？
 
-A: All devices in this list were tested using a standard [Home Assistant Green](/green/) as a hub and using the [ESPHome integration](/integrations/esphome/). If you have a different set-up that’s not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+答：此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，并通过 [ESPHome 集成](/integrations/esphome/)进行测试。如果你使用的是其他配置也没有问题，但我们以这些设备为测试基准，因为这是我们团队在本生态系统中进行认证的最有效方式。
 
-Q: Will you be adding more IoTorero devices to the program?
+问：你们会向该计划添加更多 IoTorero 设备吗？
 
-A: Why not! We’re thrilled to foster a close relationship with the team at IoTorero to work together on any upcoming releases or add in further products that are not yet listed here.
+答：为什么不呢！我们非常高兴能与 IoTorero 团队建立紧密的合作关系，共同推进即将发布的产品，或添加此处尚未列出的更多产品。

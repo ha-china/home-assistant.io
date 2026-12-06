@@ -10,64 +10,45 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2023-03-supervisor-security-disclosure/social.png
 ---
+![请注意阅读](/images/blog/2023-03-supervisor-security-disclosure/social.png)
 
-![Attention please read](/images/blog/2023-03-supervisor-security-disclosure/social.png)
+我们获悉了一个影响使用 Home Assistant Supervisor 的安装的安全问题。该安全问题的修复已通过 Supervisor 自动更新系统推送给所有受影响的 Home Assistant 用户，此问题现已不存在。
 
-We were made aware of a security issue impacting installations using
-the Home Assistant Supervisor. A fix for this security issue has been rolled
-out to all affected Home Assistant users via the Supervisor auto-update system
-and this issue is no longer present.
+您可以在 {% my info title="Home Assistant About page" %} 上确认是否已收到更新，并确认您运行的是 Supervisor 2023.03.1 或更高版本。如果您的"关于"页面上没有显示 Supervisor 版本，则说明您使用的不是受影响的安装类型，因此不存在此漏洞。
 
-You can verify that you received the update on the {% my info title="Home Assistant About page" %}
-and verify that you are running Supervisor 2023.03.1 or later. If you do not
-see a Supervisor version on your About page, you do not use one of the affected
-installation types and have not been vulnerable.
-
-The issue has also been mitigated in Home Assistant 2023.3.0. This version
-was released on March 1 and has since been installed by [33% of our users][analytics].
+该问题也已在 Home Assistant 2023.3.0 中得到缓解。该版本于 3 月 1 日发布，此后已被 [33% 的用户][analytics] 安装。
 
 [analytics]: https://analytics.home-assistant.io/
 
-## Affected version
+## 受影响的版本
 
-The security issue affected installation types Home Assistant OS and
-Home Assistant Supervised. This includes installations running on the
-Home Assistant Blue and Home Assistant Yellow.
+该安全问题影响了 Home Assistant OS 和 Home Assistant Supervised 这两种安装类型。这包括运行在 Home Assistant Blue 和 Home Assistant Yellow 上的安装。
 
-The two other installation types, Home Assistant Container (Docker) and
-Home Assistant Core (own Python environment), have not been affected.
+另外两种安装类型，Home Assistant Container（Docker）和 Home Assistant Core（自建 Python 环境），未受影响。
 
-## Credits
+## 致谢
 
-The security issue was found by [Joseph Surin] from [elttam]. Many thanks for bringing this to our attention.
+该安全问题由 [elttam] 的 [Joseph Surin] 发现。非常感谢他将此问题提请我们注意。
 
 [Joseph Surin]: https://jsur.in
 [elttam]: https://www.elttam.com/
 
-## About the issue
+## 关于该问题
 
-The Supervisor is an application that is part of Home Assistant OS
-and Home Assistant Supervised installations and is responsible for
-system management. The issue allowed an attacker to remotely bypass
-authentication and interact directly with the Supervisor API. This gives
-an attacker access to install Home Assistant updates and manage add-ons
-and backups. Our analysis shows that this issue has been in Home Assistant
-since the introduction of the Supervisor in 2017.
+Supervisor 是 Home Assistant OS 和 Home Assistant Supervised 安装中的一个应用程序，负责系统管理。该问题允许攻击者远程绕过身份验证并直接与 Supervisor API 交互。这使攻击者能够安装 Home Assistant 更新并管理附加组件和备份。我们的分析表明，自 2017 年 Supervisor 推出以来，该问题就一直存在于 Home Assistant 中。
 
-We have published [security advisory CVE-2023-27482 on GitHub][advisory].
+我们已在 GitHub 上发布了[安全公告 CVE-2023-27482][advisory]。
 
 [advisory]: https://github.com/home-assistant/core/security/advisories/GHSA-2j8f-h4mr-qr25
 
-## FAQ
+## 常见问题
 
 ---
 
-### Has this vulnerability been abused?
+### 此漏洞是否已被利用？
 
-We don’t know. We have not heard any reports of people being hacked.
+我们不知道。我们没有收到任何用户被入侵的报告。
 
-### Is there a workaround?
+### 是否有临时解决方法？
 
-In case one is not able to upgrade the Home Assistant Supervisor or the
-Home Assistant Core application at this time, it is advised to not expose
-your Home Assistant instance to the internet.
+如果您目前无法升级 Home Assistant Supervisor 或 Home Assistant Core 应用程序，建议不要将您的 Home Assistant 实例暴露到互联网上。

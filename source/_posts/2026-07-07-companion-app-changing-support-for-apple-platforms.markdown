@@ -8,36 +8,35 @@ author: Bruno Pantaleão
 categories: Announcements
 og_image: /images/blog/2026-07-companion-app-changing-support-for-apple-platforms/art.webp
 ---
-
 <img src="/images/blog/2026-07-companion-app-changing-support-for-apple-platforms/art.webp" alt="Companion app: Changing support for Apple platforms" style="border: 0;box-shadow: none;">
 
-We’re updating which Apple platforms the <a href="https://apps.apple.com/us/app/home-assistant/id1099568401" target="_blank" rel="noopener noreferrer">Home Assistant Companion app</a> supports, and because transparency is core to how we work, we want to be upfront about what’s changing.
+我们正在更新 <a href="https://apps.apple.com/us/app/home-assistant/id1099568401" target="_blank" rel="noopener noreferrer">Home Assistant Companion app</a> 所支持的 Apple 平台，并且由于透明是我们工作的核心，我们希望坦诚地说明即将发生的变化。
 
-Starting with version 2026.8.0 of the Companion app, we will no longer support iOS 15, watchOS 8, or macOS 11. The last supported version for these platforms will be 2026.7.1.
+从 Companion app 2026.8.0 版本开始，我们将不再支持 iOS 15、watchOS 8 和 macOS 11。这些平台最后支持的版本将是 2026.7.1。
 
 <!--more-->
 
-Here’s everything you need to know:
+以下是您需要了解的全部信息：
 
-## Why we’re making the change
+## 我们为什么要做出这一改变
 
-At Home Assistant, we’re committed to helping you use your devices for the long haul. We know your hardware is something you rely on every day, which is why we try to keep the Companion app running on older devices for as long as possible. However, supporting older OS versions indefinitely comes at a cost, limiting our ability to adapt to modern technology.
+在 Home Assistant，我们致力于帮助您长期使用您的设备。我们知道您的硬件是您每天依赖的东西，这也是我们尽可能让 Companion app 在旧设备上持续运行的原因。然而，无限期地支持旧版操作系统是有代价的，它会限制我们采用现代技术的能力。
 
-From September this year, <a href="https://developer.apple.com/xcode/system-requirements/" target="_blank" rel="noopener noreferrer">Apple’s developer tools</a> will officially stop supporting watchOS 8 and macOS 11, making it technically difficult for us to keep building for them. With less than 1% of our users currently running these older OS versions, this update allows us to future-proof the Companion app for the vast majority of our community.
+从今年九月起，<a href="https://developer.apple.com/xcode/system-requirements/" target="_blank" rel="noopener noreferrer">Apple 的开发者工具</a> 将正式停止支持 watchOS 8 和 macOS 11，这使得我们在技术上难以继续为它们构建应用。由于目前只有不到 1% 的用户仍在运行这些旧版操作系统，此次更新让我们能够为社区中的绝大多数用户打造面向未来的 Companion app。
 
-By focusing our efforts on current operating system versions, we can keep our codebase maintainable for the long term. This shift removes some long-standing constraints, since older OS versions had been limiting our ability to make UX, stability, and performance improvements, including adding features such as Apple Watch complications and more advanced widgets.
+通过将精力集中在当前的操作系统版本上，我们可以长期保持代码库的可维护性。这一转变消除了一些长期存在的限制，因为旧版操作系统一直限制着我们改进用户体验、稳定性和性能的能力，包括添加 Apple Watch 复杂功能和更高级的小组件等功能。
 
-## What this means for you
+## 这对您意味着什么
 
-A recap of what’s changing:
+变化概要：
 
-- The last Companion app update for these platforms will be version 2026.7.1.
-- After version 2026.7.1, the minimum supported versions for the Companion app will be iOS 16.4, watchOS 9, and macOS 12.
+- 这些平台的最后一次 Companion app 更新将是 2026.7.1 版本。
+- 在 2026.7.1 版本之后，Companion app 的最低支持版本将为 iOS 16.4、watchOS 9 和 macOS 12。
 
-Importantly, this _doesn’t mean_ your older iOS devices will become unusable. You can still control your home using the Home Assistant frontend in your device’s web browser, which remains fully supported and receives regular monthly updates.
+重要的是，这 _并不意味着_ 您的旧 iOS 设备将无法使用。您仍然可以通过设备网页浏览器中的 Home Assistant 前端来控制您的家，该前端仍然得到完全支持，并每月定期更新。
 
-The last compatible Companion app version (2026.7.1) will also remain available on the App Store, and the <a href="https://github.com/home-assistant/iOS" target="_blank" rel="noopener noreferrer">source code</a> will stay accessible on GitHub for any users who want to compile the app themselves.
+最后一个兼容的 Companion app 版本（2026.7.1）也将继续在 App Store 上提供，<a href="https://github.com/home-assistant/iOS" target="_blank" rel="noopener noreferrer">源代码</a> 也将继续在 GitHub 上开放，供任何想要自行编译应用的用户使用。
 
-## Looking ahead
+## 展望未来
 
-This update means a stronger, more capable Companion app for everyone going forward, and it’s part of how we keep Home Assistant evolving. We appreciate your understanding and support through this change, and are looking forward to building what’s next.
+此次更新意味着未来每个人都能拥有一个更强大、更出色的 Companion app，这也是我们让 Home Assistant 不断演进的一部分。我们感谢您对这一变化的理解与支持，并期待构建下一个精彩。

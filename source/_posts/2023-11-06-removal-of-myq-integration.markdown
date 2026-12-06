@@ -8,30 +8,29 @@ author: Paulus Schoutsen
 comments: true
 categories: Public-Service-Announcement
 ---
+**简而言之：** MyQ 集成将于 2023 年 12 月 6 日发布的 2023.12 版本中从 Home Assistant 中移除。MyQ 的所有者 Chamberlain Group 已发表公开声明，表示将继续阻止第三方应用（如 MyQ 集成）的访问。对于当前的 MyQ 用户，我们推荐 [ratgdo]，这是一种物理连接到您的 MyQ 车库门开启器并允许您在本地控制它的设备。
 
-**TL;DR:** The MyQ integration will be removed from Home Assistant in release 2023.12 on December 6, 2023. Chamberlain Group, the owners of MyQ, have released a public statement saying they will continue blocking access to third-party apps, like the MyQ integration. For current MyQ users we recommend [ratgdo], a device that physically connects to your MyQ garage door opener and allows you to control it locally.
-
-If you own a garage door opener from Chamberlain or Liftmaster, you are probably familiar with MyQ. It’s a cloud-based smart home brand owned by Chamberlain Group, best known for its smart garage devices. MyQ is also currently one of the most problematic integrations for Home Assistant users. The MyQ garage door opener integration has, for the past months, been in a state of [constant repair](https://community.home-assistant.io/t/the-current-state-of-myq-from-the-codeowner/630623) as the integration breaks, is fixed, and then breaks again. This is a direct result of actions taken by MyQ to block access from third parties.
+如果您拥有 Chamberlain 或 Liftmaster 的车库门开启器，您可能对 MyQ 很熟悉。它是 Chamberlain Group 旗下的一个基于云的智能家居品牌，以其智能车库设备而闻名。MyQ 目前也是 Home Assistant 用户问题最多的集成之一。过去几个月里，MyQ 车库门开启器集成一直处于[不断修复](https://community.home-assistant.io/t/the-current-state-of-myq-from-the-codeowner/630623)的状态——集成坏了、修好、然后又坏。这是 MyQ 采取行动阻止第三方访问的直接结果。
 
 <!--more-->
-Last month, Chamberlain Group put out a [statement](https://chamberlaingroup.com/press/a-message-about-our-decision-to-prevent-unauthorized-usage-of-myq) by their CTO, Dan Phillips, on this matter:
+上个月，Chamberlain Group 的 CTO Dan Phillips 就此事发表了[声明](https://chamberlaingroup.com/press/a-message-about-our-decision-to-prevent-unauthorized-usage-of-myq)：
 
-> Chamberlain Group recently made the decision to prevent unauthorized usage of our myQ ecosystem through third-party apps. This decision was made so that we can continue to provide the best possible experience for our 10 million+ users, as well as our authorized partners who put their trust in us. We understand that this impacts a small percentage of users, but ultimately this will improve the performance and reliability of myQ, benefiting all of our users.
+> Chamberlain Group 最近决定阻止通过第三方应用对我们 myQ 生态系统的未授权使用。做出这一决定是为了让我们能够继续为超过 1000 万的用户以及信任我们的授权合作伙伴提供最佳体验。我们理解这会影响一小部分用户，但最终这将提升 myQ 的性能和可靠性，使我们所有的用户受益。
 
-This _‘unauthorized usage’_ appears to refer to the MyQ integration for Home Assistant which was added to Home Assistant in February, 2017. We have reached out to Chamberlain Group in several ways to see if we can come to an understanding, but we have not received an official response. We can only assume that this means Chamberlain Group has made its decision and will force customers to use only the MyQ app or those of their authorized partners.
+这个_"未授权使用"_似乎指的是 2017 年 2 月加入 Home Assistant 的 MyQ 集成。我们已通过多种方式联系 Chamberlain Group，希望能达成某种共识，但尚未收到官方回复。我们只能假设这意味着 Chamberlain Group 已做出决定，将强制客户只使用 MyQ 应用或其授权合作伙伴的应用。
 
-You may wonder if Home Assistant could become an authorized partner. In their partner program, the partner companies pay Chamberlain Group for the privilege of letting MyQ owners control their own garage doors. We are open to working together with Chamberlain Group, but as Home Assistant is an open-source project, we cannot pay a partnership fee. Not only is this financially not viable, it also goes against our values. MyQ users should be able to access the devices they paid for and the data they own in any way they want, without a third party having to pay an additional fee.
+您可能会想，Home Assistant 能否成为授权合作伙伴。在他们的合作伙伴计划中，合作公司需要向 Chamberlain Group 付费，以获得让 MyQ 用户控制自己车库门的特权。我们愿意与 Chamberlain Group 合作，但由于 Home Assistant 是一个开源项目，我们无法支付合作费用。这不仅在经济上不可行，也违背了我们的价值观。MyQ 用户应该能够以任何他们想要的方式访问他们付费购买的设备以及他们拥有的数据，而不需要第三方支付额外费用。
 
-So, to quote the maintainer of the MyQ integration, [Lash-L](https://github.com/Lash-L):
+因此，引用 MyQ 集成的维护者 [Lash-L](https://github.com/Lash-L) 的话：
 
-> We are playing a game of cat and mouse with MyQ and right now it looks like the cat is winning.
+> 我们正在与 MyQ 玩一场猫捉老鼠的游戏，而现在看起来猫占了上风。
 
-Once a company decides to be hostile to its customers, the only way we can win is by not playing their game at all. Do not buy products or services from companies that treat their customers this way. Tell your friends not to deal with companies that treat their customers this way. Buy products that work locally and won’t stop functioning when management wants an additional revenue stream.
+一旦一家公司决定对其客户采取敌对态度，我们唯一能赢的方式就是完全不玩他们的游戏。不要购买以这种方式对待客户的公司提供的产品或服务。告诉您的朋友不要与以这种方式对待客户的公司打交道。购买可以在本地工作、不会因为管理层想要额外收入来源就停止运行的产品。
 
-Because we cannot continue to work around Chamberlain Group if they keep blocking access to third parties, the MyQ integration will be removed from Home Assistant in the upcoming 2023.12 release on December 6, 2023. We are very disappointed that it has come to this and sincerely hope that Chamberlain Group is willing to reconsider its position. We would happily welcome this integration back if Chamberlain Group would work with us for the good of their customers.
+由于 Chamberlain Group 持续阻止第三方访问，我们无法继续绕过他们的限制，因此 MyQ 集成将于 2023 年 12 月 6 日发布的 2023.12 版本中从 Home Assistant 中移除。我们对事态发展到这一步感到非常失望，并真诚希望 Chamberlain Group 愿意重新考虑其立场。如果 Chamberlain Group 能为了客户的利益与我们合作，我们非常乐意欢迎这个集成回归。
 
-For now, if you are a MyQ owner, we’re afraid you are in the ‘small percentage of users’ Chamberlain Group refuses to serve. We recommend buying [ratgdo].
+就目前而言，如果您是 MyQ 用户，恐怕您就属于 Chamberlain Group 拒绝服务的"一小部分用户"。我们建议购买 [ratgdo]。
 
-Ratgdo is a fully local, ESPHome-based, solution that is compatible with MyQ’s security+ protocol and can be installed on an existing MyQ system by connecting three wires. It offers the same garage door controls that MyQ does and even adds features that MyQ does not have, like motion events, controlling the light, and locking out wired remotes.
+Ratgdo 是一个完全本地化、基于 ESPHome 的解决方案，兼容 MyQ 的 security+ 协议，只需连接三根线即可安装在现有的 MyQ 系统上。它提供与 MyQ 相同的车库门控制功能，甚至还增加了 MyQ 所没有的功能，例如运动事件、控制灯光以及锁定有线遥控器。
 
 [ratgdo]: https://paulwieland.github.io/ratgdo/

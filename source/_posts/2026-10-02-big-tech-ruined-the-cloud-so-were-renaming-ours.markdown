@@ -10,82 +10,81 @@ categories:
   - Cloud
 og_image: /images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/art.webp
 ---
-
 <img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/art.webp" alt="Big Tech ruined the cloud, so we’re renaming ours" style="border: 0;box-shadow: none;">
 
-From ever-increasing subscription prices to outages and data harvesting: we don’t like what the cloud has come to represent. So we’re redefining what an online service should be: private, optional, and free from lock-in or walled gardens.
+从不断上涨的订阅价格，到服务中断和数据收集：我们不喜欢云所代表的这一切。因此，我们正在重新定义在线服务应有的样子：私密、可选，并且没有锁定或围墙花园。
 
 <!--more-->
 
-That’s why today Nabu Casa is renaming [Home Assistant Cloud](/cloud/) to more accurately describe what the service *actually does*, and to better reflect our values. Allow us to introduce:
+正因如此，今天 Nabu Casa 将 [Home Assistant Cloud](/cloud/) 更名，以更准确地描述这项服务*实际*做的事情，并更好地体现我们的价值观。请允许我们介绍：
 
 <p style="text-align: center; font-size: 1.4em;"><strong>Home Assistant Link</strong></p>
 
-I’m Carl, Vice President of Commercial at Nabu Casa. You probably know us as the folks making all that sleek, highly optimized Home Assistant hardware. Beyond hardware, we also manage and run Home Assistant Link, and as one of the Open Home Foundation’s commercial partners, we’re here to help fund all their amazing work. We feel pretty passionately about the word cloud, and we’d love to explain how the old name never fit, and why Link finally does.
+我是 Carl，Nabu Casa 商务副总裁。大家可能知道我们是打造那些时尚、高度优化的 Home Assistant 硬件的团队。除了硬件之外，我们还管理和运营 Home Assistant Link，并且作为 Open Home Foundation 的商业合作伙伴之一，我们在这里帮助资助他们所有出色的工作。我们对"云"这个词有着强烈的感受，我们很乐意解释为什么旧名称从来都不合适，而 Link 为什么终于名副其实。
 
-## Created for the community
+## 为社区而生
 
-Home Assistant began with a group of core developers working nights and weekends alongside their regular jobs to create the platform – a good recipe for burnout, and one that has ended plenty of similar open source projects. So in 2018, we founded Nabu Casa and created Home Assistant Cloud to make sure that didn’t happen.
+Home Assistant 始于一群核心开发者，他们在本职工作之余，利用夜晚和周末打造这个平台——这是导致倦怠的绝佳配方，也让许多类似的开源项目走向终结。因此在 2018 年，我们创立了 Nabu Casa 并推出了 Home Assistant Cloud，以确保这种情况不会发生。
 
-Home Assistant Cloud set out to make Home Assistant easier for more people to use, starting with a problem many of you had: reaching your Home Assistant when you’re not at home, without having to spend a weekend on it. It was also built to make Home Assistant’s development sustainable.
+Home Assistant Cloud 的初衷是让更多人更轻松地使用 Home Assistant，首先解决的是你们许多人遇到的问题：不在家时也能访问你的 Home Assistant，而不必为此花掉一个周末。它同时也是为了让 Home Assistant 的开发能够持续下去。
 
-The intent was never to just ask for donations, but to build an optional service that benefited the community and funded the work at the same time. The majority of profits from subscriptions now fund the Open Home Foundation. That money supports everyone working on Home Assistant – from salaried staff to volunteers – keeping the project sustainable. That shift took Home Assistant from a passion project to one that could invest back into its community, and one that could stick around for the long haul.
+我们的意图从来不只是请求捐赠，而是打造一项可选的服务，既惠及社区，又为工作提供资金。订阅收入的大部分利润现在用于资助 Open Home Foundation。这笔钱支持着所有为 Home Assistant 工作的人——从受薪员工到志愿者——让项目得以持续。这一转变让 Home Assistant 从一个热情驱动的项目，变成了一个能够回馈社区、并能够长期坚持下去的项目。
 
-## A breath of fresh air
+## 一股清新的空气
 
-<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image1.webp" alt="The Nabu Casa logo without the word cloud"/>We even took it out of the Nabu Casa logo… did we take this too far? <span style="font-style: normal;">🤔</span></p>
+<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image1.webp" alt="The Nabu Casa logo without the word cloud"/>我们甚至把它从 Nabu Casa 的标志中移除了……我们是不是做得太过了？<span style="font-style: normal;">🤔</span></p>
 
-We had a service that we and the community loved, but the name just didn’t feel right. For example, there were times when Paulus, founder of Home Assistant and President of the Open Home Foundation, was on stage saying “don’t buy products that require the cloud to work,” then in the next breath having to explain how Home Assistant Cloud is different, despite the name. That created unnecessary friction.
+我们有一项自己和社区都喜爱的服务，但这个名字总觉得不对劲。例如，Home Assistant 创始人、Open Home Foundation 主席 Paulus 有时会在台上说"不要购买依赖云才能工作的产品"，紧接着又不得不解释 Home Assistant Cloud 有所不同，尽管名字如此。这造成了不必要的摩擦。
 
-It also caused confusion, since some new users thought (and continue to think) Home Assistant Cloud is a way to run Home Assistant in the cloud. This has never been the case, because we believe Home Assistant should *always be run locally, in your home*.
+它还引起了困惑，因为一些新用户以为（并且仍在以为）Home Assistant Cloud 是一种在云端运行 Home Assistant 的方式。事实从来不是这样，因为我们相信 Home Assistant 应该*始终在本地、在你的家中运行*。
 
-Big Tech has given the cloud a bad name, and while Link does run online, it is very different from other cloud-powered smart home services:
+大型科技公司已经让"云"声名狼藉，虽然 Link 确实在线上运行，但它与其他云驱动的智能家居服务截然不同：
 
 <table>
 <thead style="font-size: 18px;">
 <tr>
 <th>Home Assistant Link</th>
-<th>A Big Tech cloud</th>
+<th>大型科技公司的云</th>
 </tr>
 </thead>
 <tbody style="font-size: 16px;">
 <tr>
-<td><strong>Optional:</strong> your smart home will still work without it, lights and all.</td>
-<td><strong>Required:</strong> all or most features won’t work without it.</td>
+<td><strong>可选：</strong> 没有它，你的智能家居依然可以正常工作，包括灯光在内。</td>
+<td><strong>必需：</strong> 没有它，全部或大部分功能都无法使用。</td>
 </tr>
 <tr>
-<td><strong>No lock-in:</strong> you can use this service or someone else’s, and you’ll never be stuck.</td>
-<td><strong>A walled garden:</strong> you’ll be locked into that one service, and all its outages or price increases.</td>
+<td><strong>无锁定：</strong> 你可以使用这项服务或其他人的服务，永远不会被困住。</td>
+<td><strong>围墙花园：</strong> 你会被锁定在那唯一一项服务上，连同它所有的服务中断和涨价。</td>
 </tr>
 <tr>
-<td><strong>Your data’s private:</strong> your data is yours, and will always stay that way.</td>
-<td><strong>Your data’s monetized:</strong> you’re the product, and your data is used for ads, AI training, and sometimes sold to third parties.</td>
+<td><strong>你的数据是私密的：</strong> 你的数据属于你，并将永远如此。</td>
+<td><strong>你的数据被变现：</strong> 你就是产品，你的数据被用于广告、AI 训练，有时还会出售给第三方。</td>
 </tr>
 <tr>
-<td><strong>Funds a nonprofit:</strong> Nabu Casa contributes the majority of profits from subscriptions to the Open Home Foundation, supporting their fight for privacy, choice, and sustainability.</td>
-<td><strong>Funds investors first:</strong> profits flow to shareholders, debt repayment, and a bunch of other stuff first, and funding developers is an afterthought.</td>
+<td><strong>资助非营利组织：</strong> Nabu Casa 将订阅利润的大部分捐给 Open Home Foundation，支持他们为隐私、选择权和可持续性而战。</td>
+<td><strong>投资者优先：</strong> 利润首先流向股东、偿还债务和其他一堆事情，资助开发者只是事后才想起的事。</td>
 </tr>
 </tbody>
 </table>
 
-Your subscriptions help sustain Home Assistant, but we’ve been clear from the beginning that you do not need Link to use the platform. We hate what Big Tech has done to smart devices, turning them into paperweights when they drop support. Thermostats that can’t be scheduled or cameras that can’t detect motion, giving the smart home a bad reputation and making a mountain of e-waste. By not using Link, you’ll miss out on some extras, but that’s all they are: extras. And if you *do* use Link but have to unsubscribe, your smart home will keep working.
+你的订阅帮助维持 Home Assistant 的运转，但我们从一开始就明确表示：你不需要 Link 也能使用这个平台。我们痛恨大型科技公司对智能设备所做的一切——一旦停止支持，设备就变成了镇纸。无法设定日程的恒温器、无法检测移动的摄像头，给智能家居带来了坏名声，还制造了堆积如山的电子垃圾。不使用 Link，你会错过一些额外功能，但它们仅仅是：额外功能。而且如果你*确实*使用了 Link 但不得不退订，你的智能家居仍会继续正常工作。
 
-Big Tech treats your data as a commodity and a tool for mass surveillance: sold to advertisers, used to train AI, and dealt to third parties for the best price. We think this is morally bankrupt. That’s why when you use Home Assistant Link, your data is encrypted, and only you have the key. Neither Nabu Casa nor the Open Home Foundation want your data, and we work hard to never have an opportunity to see it.
+大型科技公司把你的数据当作商品和大规模监控的工具：出售给广告商、用于训练 AI，并以最好的价格卖给第三方。我们认为这在道德上是破产的。正因如此，当你使用 Home Assistant Link 时，你的数据是加密的，而且只有你拥有密钥。无论是 Nabu Casa 还是 Open Home Foundation 都不想要你的数据，我们努力确保永远没有机会看到它。
 
-This is what tech serving people looks like: data that’s yours, and a smart home that answers to you – not corporate shareholders.
+这就是科技服务于人的样子：数据属于你，智能家居听命于你——而不是企业股东。
 
-## Choose your own path
+## 选择你自己的道路
 
-Many of you build DIY projects to customize your setup, and Home Assistant isn’t going anywhere on that front. But for those who’d like a simpler approach, Link makes using Home Assistant easier, opening up the local and private smart home to more people. For example, connecting to Alexa and Google Home can be complex to set up yourself, but Link allows you to… ahem… *link* them to Home Assistant without the hassle. Not having the time or know-how shouldn’t be a barrier to using the platform, and Link ensures it isn’t.
+你们中的许多人通过 DIY 项目来定制自己的配置，Home Assistant 在这方面不会改变。但对于希望更简单方式的人来说，Link 让使用 Home Assistant 变得更容易，让本地且私密的智能家居向更多人敞开。例如，自行连接 Alexa 和 Google Home 可能设置起来很复杂，但 Link 让你能够……咳咳……轻松地将它们*链接*到 Home Assistant，省去麻烦。没有时间或专业知识不应成为使用这个平台的障碍，而 Link 确保了这一点。
 
-On top of things that can only be done online, there are other features that just work better with Link’s connected services. For instance, online speech-to-text tends to be faster, supports more languages, and is more reliable than self-hosted alternatives. Likewise, Link offers a way to store a backup online, so your data is always recoverable while remaining private. Plus, if you run into trouble with a feature, we have *real humans* you can contact to help you out. You heard that right. A real person.
+除了只能在线完成的功能之外，还有一些功能在 Link 的联网服务下运行得更好。例如，在线语音转文字往往比自托管的替代方案更快、支持更多语言、也更可靠。同样，Link 提供了一种在线存储备份的方式，让你的数据始终可以恢复，同时保持私密。此外，如果你在使用某个功能时遇到问题，我们有*真人*可以联系来帮助你。你没听错，是真人。
 
-<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image2.webp" alt="The new Nabu Casa account page"/>See everything at a glance on our new account page.</p>
+<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image2.webp" alt="The new Nabu Casa account page"/>在我们全新的账户页面上，一切尽收眼底。</p>
 
-We’re also constantly [improving the service](/blog/2026/09/02/release-20269/#home-assistant-link) and are now working to add new features. You may have noticed the new, easier-to-use <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">account page</a>, the [speech-to-text Labs test](/blog/2026/09/02/release-20269/#test-the-new-voice-processing), or the [new settings page](/blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore) in Home Assistant with a setup wizard. What you probably won’t notice is the massive backend update to improve the responsiveness of your remote access (we’ve migrated to a new bare-metal setup that always tries to get you on the closest server, and it’s *fast* 🏎️). Most importantly, these updates let us add new security features, account management tools, and more.
+我们还在不断[改进这项服务](/blog/2026/09/02/release-20269/#home-assistant-link)，目前正在努力添加新功能。你可能已经注意到全新的、更易用的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">账户页面</a>、[语音转文字 Labs 测试](/blog/2026/09/02/release-20269/#test-the-new-voice-processing)，或者 Home Assistant 中带有设置向导的[全新设置页面](/blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore)。你可能不会注意到的是，为了提升远程访问的响应速度而进行的大规模后端更新（我们已迁移到全新的裸机架构，它总是尽力让你连接到最近的服务器，而且*非常快* 🏎️）。最重要的是，这些更新让我们能够添加新的安全功能、账户管理工具等等。
 
-## What’s in a name?
+## 名字里有什么？
 
-In the end, our actions speak louder than product names, and we’ll continue to run a subscription that’s about privacy, transparency, and not locking users in, all the while supporting the development of Home Assistant.
+归根结底，行动比产品名称更有说服力，我们将继续运营一项注重隐私、透明、不锁定用户的订阅服务，同时支持 Home Assistant 的开发。
 
-Whenever features get renamed, we always come to you, the community, first. Even though this is a service from <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a>, Home Assistant is a community project, and we value your opinion and thoughts. Love the new name? Something we didn’t consider? We’re all ears. We intend to make the name change official in the December 2026.12 release, so please provide all your feedback well before then! 👇
+每当功能需要更名时，我们总是首先来找你们——社区。尽管这是来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的服务，但 Home Assistant 是一个社区项目，我们重视你的意见和想法。喜欢新名字？有我们没有考虑到的方面？我们洗耳恭听。我们计划在 2026.12 版本中正式启用新名称，所以请在此之前尽早提供你的所有反馈！👇

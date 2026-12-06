@@ -9,69 +9,68 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-05-zunzunbee/art.webp
 ---
-
 <img src="/images/blog/2026-05-zunzunbee/art.webp" alt="zunzunbee joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
-We are often asked if we prioritize "Big Tech" firms in the Works with program, but we've always been clear that newer companies are just as important to our certification as household names. Start-ups are innovators, and have their fingers on the pulse of community needs much more than brands that are only at the mercy of their investors.
+我们经常被问到是否在 Works with 计划中优先考虑"大型科技公司"，但我们一直明确表示，新兴公司与家喻户晓的品牌对我们的认证同样重要。初创企业是创新者，比起那些只受投资者摆布的品牌，它们更能把握社区需求的脉搏。
 
-That's just one reason we're thrilled to welcome <a href="https://zunzunbee.com/" target="_blank" rel="noopener">zunzunbee</a> to the program! They really stood out from the crowd at CES 2026 this January with their new product, the <a href="https://zunzunbee.com/product/slate-switch/" target="_blank" rel="noopener">Slate Switch</a>. This battery-powered smart scene controller simply snaps over existing switches – ideal if you rent your home, or don't fancy working with wiring. We're always on the lookout for devices that make setting up your smart home easier, so we're delighted to have zunzunbee on board!<!--more-->
+这只是我们热烈欢迎 <a href="https://zunzunbee.com/" target="_blank" rel="noopener">zunzunbee</a> 加入该计划的原因之一！今年一月的 CES 2026 上，他们凭借新产品 <a href="https://zunzunbee.com/product/slate-switch/" target="_blank" rel="noopener">Slate Switch</a> 真正脱颖而出。这款电池供电的智能场景控制器可以直接吸附在现有开关上——如果你是租房，或者不想摆弄线路，那就再理想不过了。我们一直在寻找能让智能家居设置更轻松的设备，所以很高兴迎来 zunzunbee 的加入！<!--more-->
 
-## A clean slate for switches
+## 开关的全新起点
 
-While zunzunbee are newcomers to the market, founder Harish Raman has more than 18 years' experience in lighting and connected systems – including senior engineering roles at [Leviton](/blog/2022/07/27/leviton-partner/) and Philips. Harish designed the Slate Switch to cut the complexity sometimes found in smart homes, by bringing back simple, tactile control without any installation headaches. And because it builds on top of your existing switches rather than replacing them, it means less waste and more value from the things you already own.
+虽然 zunzunbee 是市场新秀，但创始人 Harish Raman 在照明和互联系统领域拥有超过 18 年的经验——包括在 [Leviton](/blog/2022/07/27/leviton-partner/) 和 Philips 担任高级工程职位。Harish 设计 Slate Switch 的目的，是消除智能家居中有时存在的复杂性，重新带来简单、直观的触感控制，而且没有任何安装烦恼。由于它是在你现有开关的基础上构建而非替换，这意味着更少的浪费，也能让你已有的物品发挥更多价值。
 
 <div class="alert">
-<p>"At zunzunbee, we believe smart home control should feel natural, reliable, and stay under the user's control. The Home Assistant community shares that same philosophy, with a focus on local control, flexibility, and deep customization.</p>
-<p>Slate Switch was designed to solve everyday friction in smart homes, and we are excited to bring it to a community that values thoughtful automation and truly understands how homes should work."</p>
-<em style="text-align: right; display: block;">- Harish Raman, Founder</em>
+<p>"在 zunzunbee，我们相信智能家居控制应该是自然、可靠的，并且始终掌握在用户手中。Home Assistant 社区秉持着同样的理念，注重本地控制、灵活性和深度自定义。</p>
+<p>Slate Switch 的设计初衷是解决智能家居中的日常摩擦，我们很高兴能把它带给一个重视用心自动化、并真正懂得家居应该如何运作的社区。"</p>
+<em style="text-align: right; display: block;">- Harish Raman，创始人</em>
 </div>
 
-## Not just for newbies
+## 不只是新手专属
 
-The Slate Switch isn't just a low-barrier entry point for beginners. It also tackles an issue that can crop up in more complex smart home setups: someone flipping a wall switch that controls your smart bulbs so all your carefully configured automations stop working 😩. Slate Switch keeps those bulbs permanently powered, while giving everyone in the household a familiar, physical button right where they expect it. If you prefer, you can also make use of the snap-on snap-off magnetic function to pick up the switch and take it with you. You can use it as a remote, and each of the zones can support both a tap or long-press action, making it a perfect partner to have in a pocket.
+Slate Switch 不仅仅是新手的低门槛入门之选。它还解决了更复杂的智能家居设置中可能出现的一个问题：有人随手拨动了控制智能灯泡的墙壁开关，导致你精心配置的所有自动化全部失效 😩。Slate Switch 让这些灯泡始终保持供电，同时为家中每个人在他们习惯的位置提供一个熟悉的实体按钮。如果你愿意，还可以利用可吸附可取下的磁吸功能，把开关拿起来随身携带。你可以把它当作遥控器使用，每个区域都支持点按或长按动作，是放在口袋里的完美伙伴。
 
-A cost-effective device is also a low-risk way to experiment, with plenty of possibilities to explore without a big outlay. And once you're hooked, multipacks of two or four are available so you can roll them out across your home.
+一款高性价比的设备也是低风险的尝试方式，无需大笔开销就能探索诸多可能。而一旦你上了瘾，还有两只装或四只装的多件套装，方便你在家中的各个角落部署。
 
-## The right buzz
+## 恰到好处的"嗡嗡"声
 
-Two bs and a lot of zs:  it's no coincidence that zunzunbee uses Zigbee for the Slate Switch. If you've not heard of Zigbee before, it's an open wireless standard built for low-power smart home devices – which describes the Slate Switch to a tee, since it runs on a single CR2450 coin cell with up to two years of battery life.
+两个 b 和一大堆 z：zunzunbee 在 Slate Switch 上采用 Zigbee 并非巧合。如果你之前没听说过 Zigbee，它是一个专为低功耗智能家居设备打造的开源无线标准——这恰好完美契合 Slate Switch，因为它仅靠一颗 CR2450 纽扣电池就能运行长达两年。
 
-Zigbee works entirely locally with no dependency on the cloud, so your smart home stays in your hands and the Slate Switch keeps working even if you lose internet connection. If you want that same security and control when you're away, <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a> (formerly known as Home Assistant Cloud) offers fully encrypted remote access – and as an added bonus 😉 subscribing directly funds the <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>'s fight for privacy, choice and sustainability for smart homes (and this very program too!).
+Zigbee 完全在本地运行，不依赖云端，因此你的智能家居始终掌握在自己手中，即使断网，Slate Switch 也能继续工作。如果你在外出时也想要同样的安全性和控制力，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a>（前身为 Home Assistant Cloud）提供完全加密的远程访问——而且作为额外福利 😉，直接订阅还能为 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 捍卫智能家居隐私、选择权和可持续性的事业（以及这个计划本身！）提供资金支持。
 
-By choosing Zigbee, zunzunbee support that fight… and they've been proactive contributors to our community as well. They've published official <a href="https://community.home-assistant.io/t/zunzunbee-slate-switch-sswz8t-home-assistant-blueprints-zha-zigbee2mqtt/981991" target="_blank" rel="noopener">Home Assistant blueprints</a> to make setup as smooth as possible, and contributed code to Zigbee2MQTT (another popular community-maintained open source project) on GitHub. It's exactly what we love to see from our partners!
+选择 Zigbee，zunzunbee 就是在支持这项事业……而且他们一直是我们社区的积极贡献者。他们发布了官方 <a href="https://community.home-assistant.io/t/zunzunbee-slate-switch-sswz8t-home-assistant-blueprints-zha-zigbee2mqtt/981991" target="_blank" rel="noopener">Home Assistant 蓝图</a>，让设置尽可能顺畅，还在 GitHub 上为 Zigbee2MQTT（另一个广受欢迎的社区维护开源项目）贡献了代码。这正是我们最乐见于合作伙伴身上的品质！
 
 <p class='img'><img src="/images/blog/2026-05-zunzunbee/image1.webp" alt="The Slate Switch simply snaps over your existing wall switches.">
-The Slate Switch simply snaps over your existing wall switches.
+Slate Switch 可以直接吸附在你现有的墙壁开关上。
 </p>
 
-## Devices
+## 设备
 
-As with every device in the Works with Home Assistant program, the Slate Switch has been through our full certification process: tested for performance, reliability, and compatibility with our principles. By joining the program, zunzunbee also commits to providing long-term support and firmware updates, so you can purchase with confidence.
+与 Works with Home Assistant 计划中的每款设备一样，Slate Switch 经历了我们完整的认证流程：经过性能、可靠性以及与我们原则的兼容性测试。通过加入该计划，zunzunbee 还承诺提供长期支持和固件更新，让你可以放心购买。
 
 {% include integrations/device_list.html brand="zunzunbee" %}
 
-It may be just one small device, but it gives you mighty choice! 💪The Slate Switch arrives as a blank canvas, with two sheets of stickers so you can label and arrange up to eight tappable zones exactly how you want them, and reconfigure just as easily if your needs change. And it's not only about switching scenes or triggers: there's a built-in ambient temperature sensor in the switch too, opening up even more automation possibilities straight out of the box.
+它可能只是一款小设备，却能给你强大的选择自由！💪Slate Switch 以一张白纸的姿态到来，附带两张贴纸，让你可以随心标记和排列最多八个可点按区域，需求变化时也能轻松重新配置。而且它不仅仅用于切换场景或触发器：开关内还内置了环境温度传感器，开箱即可解锁更多自动化可能。
 
-Jimmy over at the <a href="https://www.youtube.com/watch?v=VEp8kA2n5Zw" target="_blank" rel="noopener">Automated House YouTube channel</a> has a great hands-on walkthrough if you want to see it all in action.
+如果你想看看它的实际表现，<a href="https://www.youtube.com/watch?v=VEp8kA2n5Zw" target="_blank" rel="noopener">Automated House YouTube 频道</a> 的 Jimmy 有一段很棒的实操演示。
 
-## Ready to make the switch?
+## 准备好换新了吗？
 
-We love it when a fresh idea from a new face lands in our orbit (and passes muster!) – and we have a feeling the Home Assistant community is going to have a lot of fun with this one. Whether you're just dipping your toe into smart home control, or looking for new ways to push your existing setup further, the Slate Switch has you covered. Check out our <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">certified device list</a> to see what else is out there!
+我们喜欢来自新面孔的新颖创意进入我们的视野（并通过考验！）——而且我们感觉 Home Assistant 社区一定会从中获得很多乐趣。无论你是刚刚踏入智能家居控制的世界，还是正在寻找让现有设置更进一步的新方法，Slate Switch 都能满足你。快来看看我们的 <a href="https://works-with.home-assistant.io/certified-products/" target="_blank" rel="noopener">认证设备列表</a>，了解更多好物吧！
 
-## FAQs
+## 常见问题
 
-Q: If I have a device that is not listed under "Works with Home Assistant" does this mean it's not supported?
+问：如果我的设备没有列在"Works with Home Assistant"之下，是不是意味着它不受支持？
 
-A: No! It just means that it hasn't gone through a testing schedule with our team or doesn't fit the requirements of the program. It might function perfectly well but be added to the testing schedule later down the road, or it might work under a different connectivity type that we don't currently test under the program.
+答：不是！这只意味着它尚未经过我们团队的测试安排，或者不符合该计划的要求。它可能运行得很好，只是会在之后被加入测试安排，也可能它使用的是我们目前在该计划中不测试的其他连接类型。
 
-Q: OK, so what's the point of the Works with program?
+问：那么，Works with 计划的意义是什么？
 
-A: It highlights the devices we know work well with Home Assistant and the brands that make a long-term commitment to keeping support for these devices going. The certification agreement specifies that the devices must have the functionality you would expect within Home Assistant, operate locally without the need for cloud, and that they will continue to do so long-term.
+答：它突出展示我们确认能与 Home Assistant 良好协作的设备，以及那些为持续支持这些设备做出长期承诺的品牌。认证协议规定，这些设备必须具备你在 Home Assistant 中所期望的功能，能够在无需云端的情况下本地运行，并且长期保持如此。
 
-Q: How were these devices tested?
+问：这些设备是如何测试的？
 
-A: All devices in this list were tested using a standard [Home Assistant Green](/green/) as a hub with the [Home Assistant Connect ZBT-2](/connect/zbt-2/), and with ZHA, our [Zigbee integration](/integrations/zha/). If you have another hub/adapter set-up/integration that's not a problem, but we test against these as they are the most effective way for our team to certify within our ecosystem.
+答：此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/integrations/zha/) ZHA 进行测试。如果你使用其他集线器/适配器设置/集成也没有问题，但我们以这些配置进行测试，因为这是我们团队在生态系统内进行认证的最有效方式。
 
-Q: Will you be adding more zunzunbee devices to the program?
+问：你们会向该计划添加更多 zunzunbee 设备吗？
 
-A: Why not! We're thrilled to foster a close relationship with the team at zunzunbee and we're excited to see how they grow their product line in the future. We're looking forward to working together on any upcoming releases or adding in further products that are not yet listed here.
+答：为什么不呢！我们很高兴能与 zunzunbee 团队建立紧密的关系，也期待看到他们未来如何扩展产品线。我们期待在即将发布的产品上携手合作，或添加更多尚未列出的产品。

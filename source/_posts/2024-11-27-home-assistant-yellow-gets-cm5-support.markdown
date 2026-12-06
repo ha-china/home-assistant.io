@@ -11,57 +11,56 @@ categories:
 - Hardware
 og_image: /images/blog/2024-11-cm5/art.jpg
 ---
-
 <img src='/images/blog/2024-11-cm5/art.jpg' alt="Home Assistant Yellow in all its glory">
 
-We launched our [Home Assistant Yellow](/yellow/) over two years ago, with the design philosophy that it would grow and extend its capabilities with its users' needs. Need more storage, add an NVMe drive. Need Matter over Thread instead of Zigbee, change the firmware.
+我们在两年多前推出了 [Home Assistant Yellow](/yellow/)，其设计理念是能够随着用户的需求而成长并扩展其功能。需要更多存储空间？加装一块 NVMe 硬盘。需要通过 Thread 使用 Matter 而不是 Zigbee？更换固件即可。
 
-Thanks to Raspberry Pi providing us with an early sample, we have been able to add **Compute Module 5 (CM5) compatibility to the Home Assistant Yellow**, which will be included in Home Assistant OS 14 (along with some [other hardware support](#other-additions-to-haos-14)). This gives current and future users a great option to get more performance if they need it, but we must say that CM4 is still more than enough for most Home Assistant users' needs.
+感谢 Raspberry Pi 向我们提供了早期样品，我们已经为 **Home Assistant Yellow 增加了对 Compute Module 5（CM5）的兼容性**，该支持将包含在 Home Assistant OS 14 中（同时还带来一些[其他硬件支持](#other-additions-to-haos-14)）。这为现有和未来的用户提供了一个在需要时获得更强性能的绝佳选择，但我们必须说明，对于大多数 Home Assistant 用户的需求来说，CM4 仍然绰绰有余。
 
-As part of the Open Home Foundation, we fight for privacy, choice, and sustainability in the smart home. The Yellow achieves all three, and this announcement only improves the choices available and long-term sustainability.
+作为 Open Home Foundation 的一部分，我们为智能家居中的隐私、选择和可持续性而奋斗。Yellow 实现了这三点，而这次公告只会让可用的选择更多、长期可持续性更好。
 
 <!--more-->
 
-## Using Compute Modules
+## 使用计算模块
 
-When designing Yellow to give our users the ability to expand the capabilities of the device we chose Raspberry Pi's Compute Module platform. It allows users to increase the RAM, add eMMC, built-in Bluetooth, or even get more speed 😉 - without having to replace the Yellow - all you need to do is get a new module. This is also great for the repairability of the product over its lifetime.
+在设计 Yellow 时，为了让用户能够扩展设备的功能，我们选择了 Raspberry Pi 的 Compute Module 平台。它允许用户增加内存、添加 eMMC、内置蓝牙，甚至获得更快的速度 😉——而无需更换 Yellow——你只需要换一个新模块。这对产品在整个生命周期内的可维修性也非常有利。
 
-Though it was designed for the Compute Module 4 (CM4), we always hoped it would be compatible with its future successors. Over the past couple of months, we've been updating firmware and testing early hardware, and it is indeed compatible. Due to changes on CM5, the installation method is slightly more complex than it was on CM4, which is detailed below.
+虽然它是为 Compute Module 4（CM4）设计的，但我们一直希望它能兼容未来的后继产品。在过去几个月里，我们一直在更新固件并测试早期硬件，事实证明它确实是兼容的。由于 CM5 上的一些变化，安装方法比在 CM4 上稍微复杂一些，详情见下文。
 
-## What CM5 could bring
+## CM5 能带来什么
 
-I must admit, it is fun to play with the latest and greatest hardware (while also finding new uses for the hardware it replaces - old Pi products make great [Wyoming satellites](https://github.com/rhasspy/wyoming-satellite)). In most use cases, such as running automations or connecting an average home's worth of devices, the majority of users will not notice any difference between a Green, CM4, or CM5.
+我必须承认，把玩最新最强的硬件是很有趣的（同时也会为被替换下来的硬件找到新用途——旧的 Pi 产品是很好的 [Wyoming 卫星](https://github.com/rhasspy/wyoming-satellite)）。在大多数使用场景中，比如运行自动化或连接一个普通家庭规模的设备，大多数用户不会察觉 Green、CM4 或 CM5 之间有任何区别。
 
-For certain power user needs CM5 might provide big improvements. Some Pi 5 users have seen nearly [3x improvements](https://www.youtube.com/watch?v=kaVND-M9pkA&t=415s) in ESPHome compilation times; saving a minute or two per device can really add up in big deployments. Another area where CM5 can excel over CM4 is running local speech-to-text processing if you're using [Assist](/voice_control/) fully locally.
+对于某些高级用户的需求，CM5 可能会带来巨大的提升。一些 Pi 5 用户发现 ESPHome 编译时间有近 [3 倍的提升](https://www.youtube.com/watch?v=kaVND-M9pkA&t=415s)；在大型部署中，每台设备节省一两分钟真的会积少成多。CM5 相比 CM4 的另一个优势领域是，如果你完全在本地使用 [Assist](/voice_control/)，运行本地语音转文字处理时会表现更出色。
 
-## Installing on CM5
+## 在 CM5 上安装
 
-For the Home Assistant Yellow, we have two ways to install Home Assistant OS onto the Compute Module. One is very easy and quick (using USB 2.0), while the other is more complex (using rpiboot). Unfortunately, due to firmware differences with CM5 it cannot boot off USB 2.0 devices (though the USB 2.0 ports work once the device is booted).
+对于 Home Assistant Yellow，我们有两种方式将 Home Assistant OS 安装到计算模块上。一种非常简单快捷（使用 USB 2.0），另一种则更复杂（使用 rpiboot）。遗憾的是，由于 CM5 的固件差异，它无法从 USB 2.0 设备启动（不过设备启动后 USB 2.0 端口是可以正常工作的）。
 
-If you already have a Yellow running Home Assistant OS, upgrading to CM5 can be a drop-in replacement, but in some circumstances it can be more complex,
+如果你已经有一台运行 Home Assistant OS 的 Yellow，升级到 CM5 可以直接替换，但在某些情况下可能会更复杂：
 
-- **CM4 Lite (no eMMC) with NVMe storage** - Update to the latest HAOS (version 14.0 or greater), power it down, swap the CM4 Lite for a CM5 Lite, and you're good to go.
+- **带 NVMe 存储的 CM4 Lite（无 eMMC）**——更新到最新的 HAOS（14.0 或更高版本），关机，将 CM4 Lite 换成 CM5 Lite，就可以直接使用了。
 
-- **CM4 with eMMC (regardless if you are using NVMe or not)** -  Download a backup of your Home Assistant, power down your system, and install Home Assistant OS on the CM5 using [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25485061432093-Reinstall-the-Home-Assistant-Operating-System-on-Raspberry-Pi-CM5) (the more complex installation method). Once installed restore the backup.
+- **带 eMMC 的 CM4（无论你是否使用 NVMe）**——下载 Home Assistant 的备份，关闭系统，然后使用 [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25485061432093-Reinstall-the-Home-Assistant-Operating-System-on-Raspberry-Pi-CM5)（较复杂的安装方法）在 CM5 上安装 Home Assistant OS。安装完成后恢复备份。
 
-- **New Yellow with CM5**: You will need to install Home Assistant with [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25606333033501-Home-Assistant-Yellow-Kit-with-CM5) (the more complex installation method).
+- **搭载 CM5 的全新 Yellow**：你需要使用 [rpiboot](https://support.nabucasa.com/hc/en-us/articles/25606333033501-Home-Assistant-Yellow-Kit-with-CM5)（较复杂的安装方法）安装 Home Assistant。
 
-For full details on how to set up your Home Assistant Yellow [visit our documentation](https://support.nabucasa.com/hc/en-us/categories/24734575925149-Home-Assistant-Yellow).
+有关如何设置 Home Assistant Yellow 的完整详情，请[访问我们的文档](https://support.nabucasa.com/hc/en-us/categories/24734575925149-Home-Assistant-Yellow)。
 
-## CM4 is still great
+## CM4 依然出色
 
-If you have, or were looking at getting, a Home Assistant [Green](/green/) or [Yellow](/yellow/) with a CM4, both are more than capable. A third of all Home Assistant users are using Pi 4 class hardware.
+如果你已经拥有、或正打算购买搭载 CM4 的 Home Assistant [Green](/green/) 或 [Yellow](/yellow/)，两者都完全够用。三分之一的 Home Assistant 用户仍在使用 Pi 4 级别的硬件。
 
 <img src='/images/blog/2024-11-cm5/analytics.png' style='border: 0;box-shadow: none;' alt="In our analytics Pi 4 class hardware is the most used SBC">
 
-In fact, according to our [opt-in analytics](https://analytics.home-assistant.io/), more people are using Pi 3 hardware than Pi 5 hardware (granted the Pi 5 has only had official support since [February this year](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)). Home Assistant continues to get updates that improve its speed on all hardware, most recently [faster backups](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups) and [reboots](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast). This allows people to keep hardware running longer, and in the end that is our goal 🌎.
+事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
 
-CM4 is not only powerful enough for most users, it also has a long life ahead of it. Raspberry Pi has even confirmed that they will **fully support CM4 [until 2034](https://www.raspberrypi.com/products/compute-module-4/?variant=raspberry-pi-cm4001000#:~:text=Obsolescence%20Statement)💪,** and will continue to manufacture them.
+CM4 不仅对大多数用户来说足够强大，而且还有很长的生命周期。Raspberry Pi 甚至确认他们将**[在 2034 年之前](https://www.raspberrypi.com/products/compute-module-4/?variant=raspberry-pi-cm4001000#:~:text=Obsolescence%20Statement)💪完全支持 CM4**，并会继续生产。
 
-## Other additions to HAOS 14
+## HAOS 14 的其他新增内容
 
-On the topic of newly supported hardware, our release of Home Assistant OS 14 will bring support not only for CM5 but also for the Hailo-8 AI accelerator. This is the AI accelerator found in the [Raspberry Pi AI Kit](https://www.raspberrypi.com/documentation/accessories/ai-kit.html) or the even more powerful Raspberry Pi AI HAT+ [released](https://www.raspberrypi.com/news/raspberry-pi-ai-hat/) last month, which is exclusively for the Raspberry Pi 5. For those using a Pi 5 they can now offload AI processing, like object or person detection, to this efficient add-on.
+说到新支持的硬件，我们发布的 Home Assistant OS 14 不仅将支持 CM5，还将支持 Hailo-8 AI 加速器。这是 [Raspberry Pi AI Kit](https://www.raspberrypi.com/documentation/accessories/ai-kit.html) 中所使用的 AI 加速器，也是上个月[发布](https://www.raspberrypi.com/news/raspberry-pi-ai-hat/)的更强大的 Raspberry Pi AI HAT+ 所使用的加速器，后者专为 Raspberry Pi 5 设计。使用 Pi 5 的用户现在可以将 AI 处理任务（如物体或人员检测）卸载到这个高效的附加组件上。
 
-## Conclusion
+## 结语
 
-We're incredibly proud that, all this time later, the Home Assistant Yellow continues to be one of the best options for power users. We are excited to see how our users take advantage of CM5, and it's great to see CM4 continue to be a great option with long-term support.
+让我们无比自豪的是，时至今日，Home Assistant Yellow 仍然是高级用户的最佳选择之一。我们很期待看到用户如何利用 CM5，也很高兴看到 CM4 在长期支持下继续成为一个出色的选择。

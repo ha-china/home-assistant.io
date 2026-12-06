@@ -50,9 +50,9 @@
 {% assign words = page.content | strip_html | number_of_words %}
 {% assign reading_time = words | divided_by: 200 %}
 {% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
-<meta name="twitter:label1" value="Reading time">
-<meta name="twitter:data1" value="~{{ reading_time }} minute{% if reading_time > 1 %}s{% endif %}">
-<meta name="twitter:label2" value="Written by">
+<meta name="twitter:label1" value="阅读时间">
+<meta name="twitter:data1" value="~{{ reading_time }} 分钟{% if reading_time > 1 %}{% endif %}">
+<meta name="twitter:label2" value="作者">
 <meta name="twitter:data2" value="{% if page.author.first %}{{ page.author | join: ", " | escape_once }}{% else %}{{ page.author | default: site.author | escape_once }}{% endif %}">
 {% endif %}
 

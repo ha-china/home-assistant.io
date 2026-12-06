@@ -9,17 +9,15 @@ comments: true
 categories: Assist
 og_image: /images/blog/2023-04-27-year-of-the-voice-chapter-2/social.png
 ---
+今年是 Home Assistant 的[语音之年]。我们的 2023 年目标是让用户用自己的语言控制 Home Assistant。今天我们呈现第二章，这是朝着这一目标迈进的第二个里程碑。
 
+在[第一章]中，我们专注于意图——即用户想做什么。如今，Home Assistant 社区已将常见的智能家居命令和回复翻译成[45 种语言]，正在逼近 Home Assistant 支持的 62 种语言。
 
-This year is Home Assistant’s [Year of the Voice]. It is our goal for 2023 to let users control Home Assistant in their own language. Today we’re presenting Chapter 2, our second milestone in building towards this goal.
+在第二章中，我们将范围从文本扩展到了音频；具体来说，就是把音频（语音）转换为文本，再把文本转换回语音。借助这一功能，[Home Assistant 的 Assist 功能][assist]现在能够为用户提供完整的语音交互界面。
 
-In [Chapter 1], we focused on intents – what the user wants to do. Today, the Home Assistant community has translated common smart home commands and responses into [45 languages], closing in on the 62 languages that Home Assistant supports.
+语音助手还需要硬件，所以今天我们发布了针对 Assist 的 ESPHome 支持；此外，我们还将推出"全球最私密的语音助手"。请继续阅读，了解具体内容。
 
-For Chapter 2, we’ve expanded beyond text to now include audio; specifically, turning audio (speech) into text, and text back into speech. With this functionality, [Home Assistant’s Assist feature][assist] is now able to provide a full voice interface for users to interact with.
-
-A voice assistant also needs hardware, so today we’re launching ESPHome support for Assist and; to top it off: we’re launching the World’s Most Private Voice Assistant. Keep reading to see what that entails.
-
-_To watch the video presentation of this blog post, including live demos, check [the recording of our live stream.][live-stream]_
+_如需观看本篇博文的视频演示（包括现场演示），请查看[我们直播的录像。][live-stream]_
 
 <lite-youtube videoid="0YJzLIMrnGk" videotitle="World’s Most Private Voice Assistant"></lite-youtube>
 
@@ -31,62 +29,62 @@ _To watch the video presentation of this blog post, including live demos, check 
 
 <!--more-->
 
-## Composing Voice Assistants
+## 组建语音助手
 
-The new [Assist Pipeline integration] allows you to configure all components that make up a voice assistant in a single place.
+全新的 [Assist Pipeline 集成]允许你在一个地方配置构成语音助手的所有组件。
 
-For voice commands, pipelines start with audio. A speech-to-text system determines the words the user speaks, which are then forwarded to a conversation agent. The intent is extracted from the text by the agent and executed by Home Assistant. At this point, “turn on the light” would cause your light to turn on 💡. The last part of the pipeline is text-to-speech, where the agent’s response is spoken back to you. This may be a simple confirmation (“Turned on light”) or the answer to a question, such as “Which lights are on?”
+对于语音命令，流水线从音频开始。语音转文本系统确定用户所说的词语，然后将其转发给对话代理。代理从文本中提取意图并由 Home Assistant 执行。此时，"打开灯"就会让你的灯亮起 💡。流水线的最后一部分是文本转语音，代理的回复会被朗读给你听。这可能是一个简单的确认（"灯已打开"），也可能是对问题的回答，例如"哪些灯开着？"
 
 <p class='img'>
 <img src='/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-config.png'>
-Screenshot of the new Assist configuration in Home Assistant.
+Home Assistant 中全新 Assist 配置的截图。
 </p>
 
-With the new Voice Assistant settings page users can create multiple assistants, mixing and matching voice services. Want a U.S. English assistant that responds with a British accent? No problem. What about a second assistant that listens for Dutch, German, or French voice commands? Or maybe you want to throw ChatGPT in the mix. Create as many assistants as you want, and use them from the [Assist dialog] as well as voice assistant hardware for Home Assistant.
+通过全新的语音助手设置页面，用户可以创建多个助手，混合搭配语音服务。想要一个用英国口音回复的美式英语助手？没问题。再要一个监听荷兰语、德语或法语语音命令的助手呢？或者你想把 ChatGPT 也加入其中。你可以创建任意数量的助手，并在 [Assist 对话框]以及 Home Assistant 的语音助手硬件中使用它们。
 
-Interacting with many different services means that many different things can go wrong. To help users figure out what went wrong, we’ve built extensive debug tooling for voice assistants into Home Assistant. You can always inspect the last 10 interactions per voice assistant.
+与众多不同的服务交互意味着可能出问题的地方也很多。为了帮助用户弄清楚哪里出了问题，我们在 Home Assistant 中为语音助手构建了全面的调试工具。你随时可以查看每个语音助手最近 10 次的交互记录。
 
 <p class='img'>
 <img src='/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-debug.png'>
-Screenshot of the new Assist debug tool.
+全新 Assist 调试工具的截图。
 </p>
 
 [Assist Pipeline integration]: https://www.home-assistant.io/integrations/assist_pipeline/
 [Assist dialog]: /voice_control/
 
-## Voice Assistant powered by Home Assistant Link
+## 由 Home Assistant Link 驱动的语音助手
 
-The [Home Assistant Link][nc] (formerly known as Home Assistant Cloud) subscription, besides end-to-end encrypted remote connection, includes state of the art speech-to-text and text-to-speech services. This allows your voice assistant to speak 130+ languages (including dialects like Peruvian Spanish) and is extremely fast to respond. Sample:
+[Home Assistant Link][nc]（前身为 Home Assistant Cloud）订阅除了端到端加密的远程连接外，还包含最先进的语音转文本和文本转语音服务。这使你的语音助手能够说 130 多种语言（包括秘鲁西班牙语等方言），并且响应速度极快。示例：
 
 <audio preload controls src="/images/assist/ha_cloud.mp3"></audio>
 
-As a subscriber, you can directly start using voice in Home Assistant. You will not need any extra hardware or software to get started.
+作为订阅者，你可以直接在 Home Assistant 中开始使用语音。你无需任何额外的硬件或软件即可上手。
 
-In addition to high quality speech-to-text and text-to-speech for your voice assistants, you will also be supporting the development of Home Assistant itself.
+除了为你的语音助手提供高质量的语音转文本和文本转语音之外，你还将支持 Home Assistant 本身的开发。
 
-[Join Home Assistant Link today][nc]
+[立即加入 Home Assistant Link][nc]
 
 [nc]: https://www.nabucasa.com
 
-## The fully local voice assistant
+## 完全本地的语音助手
 
-With Home Assistant you can be guaranteed two things: there will be options and one of those options will be local. With our voice assistant that’s no different.
+使用 Home Assistant，你可以确信两件事：一定会有多种选择，而且其中一种选择一定是本地的。我们的语音助手也不例外。
 
-### Piper: our new model for high quality local text-to-speech
+### Piper：我们用于高质量本地文本转语音的新模型
 
-To make quality text-to-speech running locally possible, we’ve had to create our own text-to-speech system that is optimized for running on a Raspberry Pi 4. It’s called Piper.
+为了让高质量的文本转语音能够在本地运行，我们必须创建自己的文本转语音系统，并针对在 Raspberry Pi 4 上运行进行了优化。它叫做 Piper。
 
 <img style='width: 100%' src='/images/assist/piper-logo.svg' alt='Piper logo' class='no-shadow'>
 
-Piper uses [modern machine learning algorithms][mm-algo] for realistic-sounding speech but can still generate audio quickly. On a Raspberry Pi 4, Piper can generate 2 seconds of audio with only 1 second of processing time. More powerful CPUs, such as the Intel Core i5, can generate 17 seconds of audio in the same amount of time. Sample:
+Piper 使用[现代机器学习算法][mm-algo]来实现逼真的语音效果，同时仍能快速生成音频。在 Raspberry Pi 4 上，Piper 只需 1 秒的处理时间就能生成 2 秒的音频。更强大的 CPU（如 Intel Core i5）则能在相同时间内生成 17 秒的音频。示例：
 
 <audio preload controls src="/images/assist/piper.wav"></audio>
 
-_For more samples, see [the Piper website][piper-samples]_
+_更多示例请参见 [Piper 网站][piper-samples]_
 
-An {% my supervisor_addon addon="core_piper" title="add-on with Piper" %} is available now for Home Assistant with [over 40 voices across 18 languages][piper-samples], including: Catalan, Danish, German, English, Spanish, Finnish, French, Greek, Italian, Kazakh, Nepali, Dutch, Norwegian, Polish, Brazilian Portuguese, Ukrainian, Vietnamese, and Chinese. Voices for Piper are trained from [open audio datasets][open-audio], many of which come from [free audiobooks read by volunteers][audiobook]. If you’re interested in contributing your voice, [let us know!][contact]
+Home Assistant 现已提供 {% my supervisor_addon addon="core_piper" title="add-on with Piper" %}，包含[18 种语言的 40 多种声音][piper-samples]，包括：加泰罗尼亚语、丹麦语、德语、英语、西班牙语、芬兰语、法语、希腊语、意大利语、哈萨克语、尼泊尔语、荷兰语、挪威语、波兰语、巴西葡萄牙语、乌克兰语、越南语和中文。Piper 的声音由[开放的音频数据集][open-audio]训练而来，其中许多来自[志愿者朗读的免费有声读物][audiobook]。如果你有兴趣贡献自己的声音，[请告诉我们！][contact]
 
-You can also run [Piper as a standalone Docker container](https://hub.docker.com/r/rhasspy/wyoming-piper).
+你也可以[将 Piper 作为独立的 Docker 容器运行](https://hub.docker.com/r/rhasspy/wyoming-piper)。
 
 [mm-algo]: https://github.com/jaywalnut310/vits/
 [piper-samples]: https://rhasspy.github.io/piper-samples
@@ -94,73 +92,73 @@ You can also run [Piper as a standalone Docker container](https://hub.docker.com
 [audiobook]: https://librivox.org/
 [contact]: mailto:voice@nabucasa.com
 
-### Local speech-to-text with OpenAI Whisper
+### 使用 OpenAI Whisper 进行本地语音转文本
 
-[Whisper] is an open source speech-to-text model created by OpenAI that runs locally. Since its release in 2022, Whisper has been improved by the open source community to run on less powerful hardware by projects such as [whisper.cpp] and [faster-whisper]. In less than a year of progress, Whisper is now capable of providing speech-to-text for [dozens of languages][whisper-lang] on small servers and single-board computers!
+[Whisper] 是 OpenAI 创建的一个可在本地运行的开源语音转文本模型。自 2022 年发布以来，开源社区通过 [whisper.cpp] 和 [faster-whisper] 等项目不断改进 Whisper，使其能够在性能较弱的硬件上运行。在不到一年的进展中，Whisper 现在已能够在小型服务器和单板计算机上为[数十种语言][whisper-lang]提供语音转文本功能！
 
-An {% my supervisor_addon addon="core_whisper" title="add-on using faster-whisper" %} is available now for Home Assistant. On a Raspberry Pi 4, voice commands can take around 7 seconds to process with about 200 MB of RAM used. An Intel Core i5 CPU or better is capable of sub-second response times and can run larger (and more accurate) versions of Whisper.
+Home Assistant 现已提供 {% my supervisor_addon addon="core_whisper" title="add-on using faster-whisper" %}。在 Raspberry Pi 4 上，处理语音命令大约需要 7 秒，占用约 200 MB 内存。Intel Core i5 或更好的 CPU 能够实现亚秒级的响应时间，并可运行更大（也更准确）的 Whisper 版本。
 
-You can also run [Whisper as a standalone Docker container](https://hub.docker.com/r/rhasspy/wyoming-whisper).
+你也可以[将 Whisper 作为独立的 Docker 容器运行](https://hub.docker.com/r/rhasspy/wyoming-whisper)。
 
 [Whisper]: https://github.com/openai/whisper
 [whisper-lang]: https://github.com/openai/whisper#available-models-and-languages
 [whisper.cpp]: https://github.com/ggerganov/whisper.cpp
 [faster-whisper]: https://github.com/guillaumekln/faster-whisper/
 
-## Wyoming: the voice assistant glue
+## Wyoming：语音助手的粘合剂
 
-Voice assistants share many common functions, such as speech-to-text, intent-recognition, and text-to-speech. We created the [Wyoming protocol][Wyoming] to provide a small set of standard messages for talking to voice assistant services, including the ability to stream audio.
+语音助手有许多共同的功能，例如语音转文本、意图识别和文本转语音。我们创建了 [Wyoming 协议][Wyoming]，为与语音助手服务通信提供一小组标准消息，包括流式传输音频的能力。
 
-Wyoming allows developers to focus on the core of a voice service without having to commit to a specific networking stack like HTTP or MQTT. This protocol is compatible with the upcoming [version 3.0 of Rhasspy][Rhasspy], so both projects can share voice services.
+Wyoming 让开发者可以专注于语音服务的核心，而不必绑定到特定的网络协议栈（如 HTTP 或 MQTT）。该协议与即将推出的 [Rhasspy 3.0 版本][Rhasspy]兼容，因此两个项目可以共享语音服务。
 
-With Wyoming, we’re trying to kickstart a more interoperable open voice ecosystem that makes sharing components across projects and platforms easy. Developers and scientists wishing to experiment with new voice technologies need only implement a small set of messages to integrate with other voice assistant projects.
+通过 Wyoming，我们希望推动一个更具互操作性的开放语音生态系统，让跨项目和跨平台共享组件变得容易。希望试验新语音技术的开发者和科学家只需实现一小组消息，即可与其他语音助手项目集成。
 
-The Whisper and Piper add-ons mentioned above are integrated into Home Assistant via the new [Wyoming integration]. Wyoming services can also be run on other machines and still integrate into Home Assistant.
+上文提到的 Whisper 和 Piper 附加组件通过全新的 [Wyoming 集成]集成到 Home Assistant 中。Wyoming 服务也可以在其他机器上运行，并仍然集成到 Home Assistant 中。
 
 [Wyoming]: https://github.com/rhasspy/rhasspy3/blob/master/docs/wyoming.md
 [Rhasspy]: https://github.com/rhasspy/rhasspy3/
 [Wyoming integration]: https://www.home-assistant.io/integrations/wyoming/
 
-## ESPHome powered voice assistants
+## 由 ESPHome 驱动的语音助手
 
-[ESPHome] is our software for microcontrollers. Instead of programming, users define how their sensors are connected in a YAML file. ESPHome will read this file and generate and install software on your microcontroller to make this data accessible in Home Assistant.
+[ESPHome] 是我们面向微控制器的软件。用户无需编程，只需在 YAML 文件中定义传感器的连接方式。ESPHome 会读取该文件，并在你的微控制器上生成并安装软件，使这些数据可以在 Home Assistant 中访问。
 
-Today we’re launching support for building voice assistants using ESPHome. Connect a microphone to your ESPHome device, and you can control your smart home with your voice. Include a speaker and the smart home will speak back.
+今天我们发布了使用 ESPHome 构建语音助手的支持。将麦克风连接到你的 ESPHome 设备，你就可以用语音控制你的智能家居。再加上一个扬声器，智能家居就会开口回应。
 
 <lite-youtube videoid="w6QxGdxVMJs" videotitle="$13 voice assistant for Home Assistant"></lite-youtube>
 
-We’ve been focusing on the [M5STACK ATOM Echo][atom-echo] for testing and development. For $13 it comes with a microphone and a speaker in a nice little box. We’ve created a tutorial to turn this device into a voice assistant directly from your browser!
+我们一直专注于 [M5STACK ATOM Echo][atom-echo] 进行测试和开发。只需 13 美元，它就能在一个漂亮的小盒子里提供麦克风和扬声器。我们创建了一个教程，可以直接从浏览器将这个设备变成语音助手！
 
-[Tutorial: create a $13 voice assistant for Home Assistant.](https://www.home-assistant.io/voice_control/thirteen-usd-voice-remote/)
+[教程：为 Home Assistant 打造一个 13 美元的语音助手。](https://www.home-assistant.io/voice_control/thirteen-usd-voice-remote/)
 
-[ESPHome Voice Assistant documentation.](https://esphome.io/components/voice_assistant.html)
+[ESPHome 语音助手文档。](https://esphome.io/components/voice_assistant.html)
 
 [ESPHome]: https://esphome.io
 [atom-echo]: https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit
 
-## World’s Most Private Voice Assistant
+## 全球最私密的语音助手
 
-If you were designing the world’s most private voice assistant, what features would it have? To start, it should only listen when you’re ready to talk, rather than all the time. And when it responds, you should be the only one to hear it. This sounds strangely familiar…🤔
+如果你要设计全球最私密的语音助手，它会具备哪些功能？首先，它应该只在你准备说话时才监听，而不是一直监听。而且当它回应时，应该只有你能听到。这听起来莫名地熟悉……🤔
 
-A phone! No, not the featureless rectangle you have in your pocket; an analog phone. These great creatures once ruled the Earth with twisty cords and unique looks to match your style. Analog phones have a familiar interface that’s hard to beat: pick up the phone to listen/speak and put it down when done.
+一部电话！不，不是你口袋里那个毫无特色的矩形设备，而是模拟电话。这些奇妙的生物曾凭借卷曲的电话线和独特的外观统治过地球，与你的风格相得益彰。模拟电话拥有难以超越的熟悉界面：拿起电话即可听/说，说完放下即可。
 
-With Home Assistant’s new [Voice-over-IP integration][voip], you can now use an “old school” phone to control your smart home!
+借助 Home Assistant 全新的[网络电话（Voice-over-IP）集成][voip]，你现在可以使用"老式"电话来控制你的智能家居！
 
 <lite-youtube videoid="0YJzLIMrnGk" videotitle="World’s Most Private Voice Assistant"></lite-youtube>
 
-By configuring off-hook autodial, your phone will automatically call Home Assistant when you pick it up. Speak your voice command or question, and listen for the response. The conversation will continue as long as you please: speak more commands/questions, or simply hang up. Assign a unique voice assistant/pipeline to each VoIP adapter, enabling dedicated phones for specific languages.
+通过配置摘机自动拨号，你的电话在你拿起时会自动呼叫 Home Assistant。说出你的语音命令或问题，然后聆听回应。对话可以随心持续：继续说更多的命令/问题，或者直接挂断。你可以为每个 VoIP 适配器分配一个独特的语音助手/流水线，从而为特定语言配备专用电话。
 
-We’ve focused our initial efforts on supporting [the Grandstream HT801 Voice-over-IP box][ht801]. It works with any phone with an RJ11 connector, and connects directly to Home Assistant. There is no need for an extra server.
+我们最初的工作重点是支持 [Grandstream HT801 网络电话盒][ht801]。它适用于任何带有 RJ11 接口的电话，并直接连接到 Home Assistant，无需额外的服务器。
 
-[Tutorial: create your own World’s Most Private Voice Assistant](https://www.home-assistant.io/voice_control/worlds-most-private-voice-assistant/)
+[教程：打造你自己的全球最私密语音助手](https://www.home-assistant.io/voice_control/worlds-most-private-voice-assistant/)
 
 
 <p class='img'>
 <lite-youtube videoid="eLx8_NAqptk" videotitle="World’s Most Private Voice Assistant meets ChatGPT"></lite-youtube>
-Give your voice assistant personality using the OpenAI integration.
+使用 OpenAI 集成为你的语音助手赋予个性。
 </p>
 
 [voip]: https://www.home-assistant.io/integrations/voip/
 [ht801]: https://www.amazon.com/dp/B06XW1BQHC
 
-_Some links on this page are affiliate links and purchases using these links support the Home Assistant project._
+_本页面上的某些链接是联盟营销链接，通过这些链接进行的购买将为 Home Assistant 项目提供支持。_

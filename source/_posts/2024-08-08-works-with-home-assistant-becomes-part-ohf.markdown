@@ -13,38 +13,38 @@ og_image: /images/blog/2024-08-wwha-update/art.jpg
 ---
 <p class='img'><img src='/images/blog/2024-08-wwha-update/art.jpg' style='border: 0;box-shadow: none;' alt="Works with Home Assistant becomes part of the Open Home Foundation">Art by Clelia Rella</p>
 
-After two successful years of [Works with Home Assistant](https://partner.home-assistant.io/), we’re continuing our work to improve this program. With this in mind, the program will move to the non-profit organization that owns Home Assistant, the [Open Home Foundation](https://www.openhomefoundation.org/), which will ensure it is always aligned with the [values of the Open Home](https://www.openhomefoundation.org/about/).
+在 [Works with Home Assistant](https://partner.home-assistant.io/) 成功运行两年之后，我们将继续努力改进这一计划。为此，该计划将移交至拥有 Home Assistant 的非营利组织 [Open Home Foundation](https://www.openhomefoundation.org/)，以确保它始终与[开放之家的价值观](https://www.openhomefoundation.org/about/)保持一致。
 
-Read on to see how we're making several small but important changes to add more clarity to the program, and ultimately working to build a better, larger hardware ecosystem of smart home devices.
+请继续阅读，了解我们如何对该计划做出几项虽小但重要的改动，使其更加清晰透明，并最终致力于打造一个更好、更庞大的智能家居设备硬件生态系统。
 
 <!--more-->
 
-## What is Works with Home Assistant
+## 什么是 Works with Home Assistant
 
-When you want to add something to your smart home the choices can be daunting; we want stable, supported devices that are built on standards that last. We understood how hard it could be to navigate all this and [set up Works with Home Assistant in 2022](/blog/2022/07/12/partner-program/), clearly indicating to users which brands provided the best smart home experiences and will continue to do so into the future. While also encouraging brands to step up their openness, compatibility, and long-term support.
+当你想为智能家居添加新设备时，选择之多可能令人望而生畏；我们希望拥有稳定、有支持保障、且建立在持久标准之上的设备。我们深知要在其中 navigate 有多难，因此于 2022 年[设立了 Works with Home Assistant](/blog/2022/07/12/partner-program/)，向用户明确指出哪些品牌能提供最佳的智能家居体验，并将持续如此。同时也鼓励品牌提升其开放性、兼容性和长期支持。
 
 <p class='img'><img src='/images/blog/2024-08-wwha-update/wwha-company-logos.png' style='border: 0;box-shadow: none;' alt="Full list of Works with Home Assistant company logos"></p>
 
-This program has been quite successful and now includes seven companies, including [Leviton](/blog/2022/07/27/leviton-partner/), [Third Reality](/blog/2022/10/13/third-reality-partner/), [Ultraloq](/blog/2022/10/25/ultraloq-partner/), [Jasco](/blog/2022/10/26/jasco-partner/), [Heltun](/blog/2023/03/03/heltun-partner/), [HomeSeer](/blog/2023/04/11/homeseer-partner/), and  [HomeWizard](/blog/2023/12/07/homewizard-joins-works-with-home-assistant-program/). Our community regularly recommends the brands in this program, not only because they carry the “Works with” logo but because they just work. This seamless operation is because Nabu Casa tests devices and works with the brand to ensure their software meets our requirements to provide what we consider to be the best Home Assistant experience. They also guarantee when joining that they will address issues and maintain support with Home Assistant over time.
+该计划已取得相当大的成功，目前包括七家公司：[Leviton](/blog/2022/07/27/leviton-partner/)、[Third Reality](/blog/2022/10/13/third-reality-partner/)、[Ultraloq](/blog/2022/10/25/ultraloq-partner/)、[Jasco](/blog/2022/10/26/jasco-partner/)、[Heltun](/blog/2023/03/03/heltun-partner/)、[HomeSeer](/blog/2023/04/11/homeseer-partner/) 和 [HomeWizard](/blog/2023/12/07/homewizard-joins-works-with-home-assistant-program/)。我们的社区经常推荐该计划中的品牌，不仅因为它们带有 "Works with" 标志，更因为它们确实好用。这种无缝体验是因为 Nabu Casa 会对设备进行测试，并与品牌合作，确保其软件满足我们的要求，从而提供我们认为最佳的 Home Assistant 体验。品牌在加入时还承诺会解决问题，并长期保持对 Home Assistant 的支持。
 
-We have had lots of positive feedback from the brands in the program. First off, if you’re already doing things right, i.e. focusing on local control, supporting users, and keeping software compatible, it's relatively easy to join. It is also significantly more affordable compared to other partner programs. We want to connect our users to good hardware and help reward the brands that make the right decisions: win-win.
+我们从计划中的品牌那里收到了许多积极反馈。首先，如果你本来就在做正确的事情，即专注于本地控制、支持用户并保持软件兼容，那么加入该计划相对容易。与其他合作伙伴计划相比，它的费用也明显更低。我们希望将用户与优质硬件连接起来，并帮助奖励那些做出正确决策的品牌：双赢。
 
-## Open Home Foundation steps in
+## Open Home Foundation 接手
 
-This year we [announced the Open Home Foundation](https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/), a non-profit organization that now owns and governs the Home Assistant project. It makes logical sense that Works with Home Assistant now sits alongside its parent organization, but there are other key benefits. Specifically, it is now clear that this program is not a commercial endeavor; it is solely here to encourage a better-supported hardware ecosystem for Home Assistant.
+今年我们[宣布成立 Open Home Foundation](https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/)，这是一个如今拥有并治理 Home Assistant 项目的非营利组织。Works with Home Assistant 现在归入其母组织名下合乎逻辑，但还有其他关键好处。具体而言，现在可以明确该计划并非商业行为；它的存在 solely 是为了鼓励为 Home Assistant 打造一个支持更完善的硬件生态系统。
 
-Nabu Casa, the commercial partner of the Open Home Foundation, previously successfully administered the program. By placing the program under the foundation, it provides another layer to ensure the program remains focused on its mission.
+Nabu Casa 作为 Open Home Foundation 的商业合作伙伴，此前成功地管理着该计划。将该计划置于基金会之下，又增加了一层保障，确保计划始终专注于其使命。
 
-## The update
+## 本次更新
 
-While we’re making this shift from Nabu Casa to the Open Home Foundation, we’re also taking the opportunity to do some housekeeping, improving the program on several fronts.
+在我们将计划从 Nabu Casa 移交至 Open Home Foundation 的同时，我们也借此机会进行一些整理，在多个方面改进该计划。
 
-From now on the program will be certifying individual devices instead of whole brands. Previously, an integration was approved for Works with Home Assistant, and all devices that could work with the integration could fall under the program. By making testing and certification device-specific, it becomes much clearer to users which devices they can purchase with confidence. We will soon start listing devices that have been certified specifically.
+从现在起，该计划将认证单个设备，而不是整个品牌。此前，是针对某个集成批准 Works with Home Assistant，所有能与该集成配合使用的设备都可纳入该计划。通过将测试和认证细化到具体设备，用户可以更清楚地知道哪些设备可以放心购买。我们很快将开始列出已通过专项认证的设备。
 
-<p class='img'><img src='/images/blog/2024-08-wwha-update/wwha-badges.png' style='border: 0;box-shadow: none;' alt="Full list of Works with Home Assistant badges">No brands have used the Cloud badge before, so no one is affected by its removal.</p>
+<p class='img'><img src='/images/blog/2024-08-wwha-update/wwha-badges.png' style='border: 0;box-shadow: none;' alt="Full list of Works with Home Assistant badges">此前没有品牌使用过 Cloud 徽章，因此其移除不会影响任何人。</p>
 
-The cloud badge has been discontinued and this is due to our belief, and observation, that all [cloud-based products are always doomed to stop working](https://newsletter.openhomefoundation.org/all-cloud-based-products-will-come-to-an-end/), some sooner than others. Considering the [cases over the past year](https://newsletter.openhomefoundation.org/all-cloud-based-products-will-come-to-an-end/#:~:text=How%20not%20to%20phase%20out%20cloud%2Dbased%20products) of cloud-based devices becoming useless after the cloud service they depended on was shut down, and the lengths needed to keep them somewhat functional, we no longer believe the Works with Home Assistant promise can be upheld by cloud-based devices.
+云徽章已被停用，这是因为我们相信并观察到，所有[基于云端的产品注定会停止工作](https://newsletter.openhomefoundation.org/all-cloud-based-products-will-come-to-an-end/)，只是时间早晚而已。鉴于[过去一年中](https://newsletter.openhomefoundation.org/all-cloud-based-products-will-come-to-an-end/#:~:text=How%20not%20to%20phase%20out%20cloud%2Dbased%20products)多起基于云端的设备在其依赖的云服务关闭后变成废品的案例，以及为让它们勉强继续工作所需付出的努力，我们不再认为基于云端的设备能够兑现 Works with Home Assistant 的承诺。
 
-## Conclusion
+## 结语
 
-We want to see Works with Home Assistant continue to grow, ultimately covering every smart home device category, allowing for a home completely made of products that will give the best experience. We’d recommend users to always consider these products first, and also encourage more brands to [get in touch to join](https://partner.home-assistant.io/). Let’s build a more open hardware ecosystem together.
+我们希望 Works with Home Assistant 持续发展，最终覆盖每一个智能家居设备类别，让整个家都由能带来最佳体验的产品组成。我们建议用户始终优先考虑这些产品，同时也鼓励更多品牌[联系我们加入](https://partner.home-assistant.io/)。让我们一起打造一个更加开放的硬件生态系统。
