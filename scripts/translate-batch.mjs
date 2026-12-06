@@ -525,26 +525,35 @@ let index = 0;
 let done = 0;
 const startedAt = Date.now();
 
+const INFINITE_RETRY = process.env.INFINITE_RETRY === "1";
+
 async function runner() {
   while (index < pending.length) {
     const path = pending[index++];
     let ok = false;
-    for (let attempt = 1; attempt <= 3 && !ok; attempt++) {
+    let round = 0;
+    while (!ok) {
+      round++;
       try {
         const t0 = Date.now();
         const result = await translateFile(path);
-        done++;
-        const rate = done / ((Date.now() - startedAt) / 3600000);
-        console.log(`${result.status}: ${path} (${((Date.now() - t0) / 1000) | 0}s, ${rate.toFixed(1)}/h, ${done}/${pending.length})`);
-        // translateFile already retries once internally on structure
-        // mismatch; a third outer attempt is the last chance, then the
-        // file is left English for a later run.
-        ok = result.status === "translated";
-        if (!ok) break;
+        if (result.status === "translated") {
+          done++;
+          const rate = done / ((Date.now() - startedAt) / 3600000);
+          console.log(`${result.status}: ${path} (${((Date.now() - t0) / 1000) | 0}s, ${rate.toFixed(1)}/h, ${done}/${pending.length})`);
+          ok = true;
+          break;
+        }
+        // Structure mismatch: translateFile already re-attempted twice
+        // internally. Infinite-retry mode keeps grinding (backoff capped at
+        // 10 min); otherwise leave the file English for a later run.
+        if (!INFINITE_RETRY && round >= 3) break;
+        console.error(`round ${round} failed (${path}), retrying`);
+        await new Promise((r) => setTimeout(r, Math.min(round * 30000, 600000)));
       } catch (error) {
-        console.error(`${error.message} (${path}, attempt ${attempt}/5)`);
-        // 502/503 storms need longer backoff than the per-file retries.
-        await new Promise((r) => setTimeout(r, attempt * 30000));
+        console.error(`${error.message} (${path}, round ${round})`);
+        if (!INFINITE_RETRY && round >= 3) break;
+        await new Promise((r) => setTimeout(r, Math.min(round * 30000, 600000)));
       }
     }
     if (!ok) {
